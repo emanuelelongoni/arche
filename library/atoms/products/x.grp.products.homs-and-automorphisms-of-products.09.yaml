@@ -15,3 +15,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The group $C_p^n$ is an elementary abelian group, and its non-zero elements and subgroups of order $p$ are the objects counted here.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Part (a) asks for automorphisms of $C_p^n$ sending one element or generating tuple to another.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Part (a) speaks of $n$-tuples that generate $C_p^n$.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Part (b) counts the subgroups of order $p$ in $C_p^n$.

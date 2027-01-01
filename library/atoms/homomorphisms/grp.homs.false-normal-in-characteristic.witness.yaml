@@ -22,3 +22,19 @@ references:
 - grp.homs.eg-alternating-four
 - grp.homs.eg-six-small-groups
 - grp.zoo.dn
+requires:
+- atom: grp.homs.eg-alternating-four
+  capability: apply
+  reason: The fact that $V$ is characteristic in $A_4$ and the double transpositions it contains are supplied by the example on $V$ in $A_4$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The subgroup $H = \lbrace e, (1\,2)(3\,4) \rbrace$ and conjugation by $(1\,2\,3)$ are computed among permutations of four points.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The cycle notation $(1\,2)(3\,4)$ and $(1\,2\,3)$ used in that conjugation is the cycle notation for permutations.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Since $V$ is the abelian group containing $H$, every subgroup of $V$ is normal, so $H$ is normal in $V$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Conjugation by $(1\,2\,3)$ carries $H$ to another subgroup, so the definition of a normal subgroup shows that $H$ is not normal in $A_4$.

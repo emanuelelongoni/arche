@@ -25,6 +25,22 @@ references:
 - grp.foundations.exponent-two-abelian
 - grp.homs.butterfly-normality
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.homs.butterfly-configuration
+  capability: recognise
+  reason: The answer checks that $A = A_0$ and $B = B_0$ in $S_4$ satisfy the hypotheses of a butterfly configuration and reads off $K = (A_0 \cap B)(A \cap B_0)$ from it.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The example works in $S_4$ with the permutations $(1\,3)$, $(1\,4)$ and $(1\,2)$ and with the permutations fixing $2$ or fixing $4$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugating $(1\,3)$ by $(1\,4) \in A$ replaces each entry by its image and so gives $(4\,3)$, while conjugating by $(1\,2) \in B$ gives $(2\,3)$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: To show that $K$ is not normal in $A$ the answer exhibits the conjugate $(4\,3)$ of $(1\,3) \in K$ and notes $(3\,4) \notin K$.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The subgroup $K = (A_0 \cap B)(A \cap B_0)$ is a product of two subgroups as sets, which is why $A_0 \cap B = A \cap B_0 = A \cap B$ gives $K = \lbrace e, (1\,3) \rbrace$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]]. After $S_3$ and $D_4$ give nothing, the next standard group,

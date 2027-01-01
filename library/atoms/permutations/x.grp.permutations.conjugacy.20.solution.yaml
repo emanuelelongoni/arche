@@ -46,6 +46,40 @@ references:
 - tech.fibres-are-cosets
 - tech.realise-inside-a-concrete-group
 - x.grp.permutations.conjugacy.11
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Membership $g\in N_{S_n}(H)$ is tested by $gHg^{-1}=H$, and $N_{S_n}(H)$ is identified with the set of $g$ satisfying $gcg^{-1}=c^a$.
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: It gives $gHg^{-1}=\langle gcg^{-1}\rangle$ and preserves the order of $H$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: It identifies $gcg^{-1}$ as a $k$-cycle and gives its support as the image of $1, \ldots, k$ under $g$.
+- atom: grp.permutations.power-of-a-cycle
+  capability: apply
+  reason: It gives the order $k$ of $gcg^{-1}$ and the support of each power $c^a$.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: It says an element of order $k$ in the cyclic group $H$ of order $k$ is exactly $c^a$ with $gcd(a,k)=1$.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: It supplies $g_a$ conjugating $c$ to $c^a$ and says the set of such $g$ is the left coset $g_a C_{S_n}(c)$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The proof uses the centraliser $C_{S_n}(c)$, the set of elements of $S_n$ that commute with $c$.
+- atom: grp.permutations.centraliser-of-permutation
+  capability: apply
+  reason: It gives $|C_{S_n}(c)|=k(n-k)!$ for the cycle type $k,1^{n-k}$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The sets of conjugators are left cosets $g_a C_{S_n}(c)$, so the notion of a coset is needed.
+- atom: grp.cosets.cosets-same-size
+  capability: apply
+  reason: The count multiplies the number $\varphi(k)$ of cosets by the common size $|C_{S_n}(c)|$.
+- atom: grp.cosets.conjugates-of-subgroup-count
+  capability: apply
+  reason: Part (b) computes $126=[S_7:N_{S_7}(H)]=5040/40$ with this index formula.
 annotations:
   technique_note:
   - '[[tech.fibres-are-cosets]], [[tech.realise-inside-a-concrete-group]], [[tech.act-by-conjugation-on-subgroups]].'

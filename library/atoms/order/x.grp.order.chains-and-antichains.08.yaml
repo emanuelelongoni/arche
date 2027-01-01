@@ -19,3 +19,10 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.cosets.conjugate-subset
+  capability: read
+  reason: The set $S$ is defined by the condition $gHg^{-1} \subseteq H$, so the meaning of the conjugate of a subset is needed.
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: read
+  reason: The assertions that conjugation by $g$ is injective and that conjugating an equality back recovers the original subset concern the conjugation bijection.

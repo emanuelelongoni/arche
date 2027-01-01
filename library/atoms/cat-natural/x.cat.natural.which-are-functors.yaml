@@ -18,6 +18,19 @@ source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: In case (b) the set $E(G)$ consists of the elements of order exactly $2$, so the definition of the order of an element is used.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: In case (c) the set $\mathcal S(G)$ consists of all subgroups of $G$, so the definition of a subgroup is used.
+- atom: cat.forget.functor
+  capability: read
+  reason: The question asks whether the assignments extend to functors from groups to sets, so the definition of a functor is needed.
+- atom: cat.square.opposite
+  capability: read
+  reason: The last part asks for a functor from the opposite of the category of groups to sets, so the opposite category is constructed.
 exercises:
 - atom: cat.forget.functor
   capability: apply

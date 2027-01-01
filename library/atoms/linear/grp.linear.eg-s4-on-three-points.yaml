@@ -18,3 +18,37 @@ source:
   last: 457
 references:
 - grp.permutations.normal-subgroups-of-s4
+requires:
+- atom: grp.linear.iwasawa
+  capability: apply
+  reason: The conclusion that every normal subgroup of $S_4$ is contained in $K=V_4$ or contains $S_4'=A_4$ is the application of Iwasawa's criterion described there.
+- atom: grp.linear.two-transitive-action-is-primitive
+  capability: apply
+  reason: The passage from the $2$-transitive action on $X$ to its primitivity uses this result.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The order $24/3=8$ of the stabiliser of $x_2$ follows from the finite orbit-stabiliser formula.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The image of $S_4$ in the permutations of $X$ has order $6$, so the first isomorphism theorem gives $24/6=4$ for the order of the kernel $K$.
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: The example identifies the kernel $K$ with the normal four-group $V_4$ of double transpositions described there.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Since $A=\langle c\rangle$ has index $2$ in the stabiliser, this theorem makes $A$ normal there.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The statement that a normal subgroup inside $V_4$ containing one of the three conjugate products must contain all three uses the definition of a normal subgroup.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The three conjugates of $A$ and the fact that all $3$-cycles are conjugate are consequences of conjugacy in $S_n$ being determined by cycle type.
+- atom: grp.permutations.an-generated-by-3-cycles
+  capability: apply
+  reason: Once $M$ contains every $3$-cycle, this theorem gives $A_4\le M$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The last step uses that $A_4$ is the even subgroup of index $2$ in $S_4$, so an odd element such as $c$ together with $A_4$ generates $S_4$.
+- atom: grp.solvable.eg-derived-subgroup-of-symmetric-groups
+  capability: apply
+  reason: The criterion mentions $S_4'=A_4$, which is the value computed for symmetric groups here.

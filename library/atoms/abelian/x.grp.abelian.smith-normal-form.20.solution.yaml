@@ -30,6 +30,22 @@ references:
 - grp.abelian.smith-normal-form-unique
 - tech.diagonalise-the-relation-matrix
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.abelian.relation-matrix
+  capability: read
+  reason: It turns each displayed presentation into the $2\times2$ relation matrix $A$ whose row subgroup defines the group being classified.
+- atom: grp.abelian.smith-normal-form-unique
+  capability: apply
+  reason: It gives $d_1=\Delta_1(A)$ and $d_2=\lvert\det A\rvert/d_1$ for a $2\times2$ relation matrix with nonzero determinant, so the calculations need no reduction.
+- atom: grp.abelian.quotient-from-the-diagonal
+  capability: apply
+  reason: It reads the quotient off the diagonal as $C_2\times C_{10}$ or $C_{20}$, the two types obtained for the four groups.
+- atom: grp.abelian.finitely-generated-invariants-unique
+  capability: apply
+  reason: It separates the two invariant-factor lists, so $C_2\times C_{10}$ and $C_{20}$ are not isomorphic.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: It defines the determinant evaluated in $\det=36-16=20$ and in the other computations.
 annotations:
   technique_note:
   - '[[tech.diagonalise-the-relation-matrix]], [[tech.distinguish-by-an-invariant]].'

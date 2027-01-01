@@ -14,6 +14,13 @@ source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
 references: []
+requires:
+- atom: logic.diagonal.universal
+  capability: read
+  reason: The identities use the notation $\varphi_e(x)$ for the partial function numbered $e$, which is introduced there.
+- atom: logic.diagonal.computable
+  capability: read
+  reason: Part (a) asks for a total computable function $c$ and part (b) for the program $u$, so the notion of a program computing a function on $\mathbb{N}$ is needed.
 exercises:
 - atom: logic.diagonal.universal
   capability: apply

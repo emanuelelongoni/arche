@@ -19,3 +19,19 @@ source:
 references:
 - grp.foundations.order-of-conjugate
 - grp.foundations.order-of-element
+requires:
+- atom: grp.foundations.order-of-conjugate
+  capability: apply
+  reason: Statement 1 turns $(a b a^{-1})^{2^j}$ into $a b^{2^j} a^{-1}$ in the induction step.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The induction step and the simplification $b=a^5 b a^{-5}=b^{32}$ use the laws of exponents.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The conclusion that the order of $b$ divides $31$ and is therefore $1$ or $31$ uses the definition of order.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: It supplies the residues modulo $31$ on which the permutations $a(x)=2x$ and $b(x)=x+1$ act.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: It makes the bijections of the residue set into a group under composition, so $a(x)=2x$ and $b(x)=x+1$ can witness the relations.

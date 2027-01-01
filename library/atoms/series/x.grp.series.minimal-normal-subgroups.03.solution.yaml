@@ -32,6 +32,37 @@ references:
 - grp.series.minimal-normal-subgroup-exists
 - grp.zoo.false-normal-in-normal-is-normal
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.series.minimal-normal-subgroup-exists
+  capability: apply
+  reason: Its first part gives a minimal normal subgroup inside a non-trivial normal subgroup as soon as the group is finite, proving the first assertion.
+- atom: grp.pgroups.normal-meets-centre
+  capability: apply
+  reason: It gives $M\cap Z(G)\ne1$ for the minimal normal subgroup $M$ of the finite $p$-group $G$.
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: It makes $\langle z\rangle$ normal in $G$ because $z$ is central.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It lets a suitable power of a non-identity element whose order is a power of $p$ have order $p$, giving $z$ of order $p$.
+- atom: grp.series.minimal-normal-subgroup
+  capability: apply
+  reason: Minimality of $M$ forces $M=\langle z\rangle$, and is also the notion tested in the counterexamples.
+- atom: grp.zoo.v4
+  capability: read
+  reason: It defines the Klein four-group $V_4$, in particular that it is abelian, which the minimality and normality checks use.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: It gives the three subgroups of order $2$ in $V_4$, used as $\langle a\rangle$ and $\langle b\rangle$ and in the failure of normality in $A_4$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The normal subgroup definition shows that every subgroup of the abelian $V_4$ is normal and that $\langle a\rangle$ is not normal in $A_4$ because the conjugate $c$ lies outside it.
+- atom: grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4
+  capability: apply
+  reason: It states that $A_4$ has the unique minimal normal subgroup $V_4$ and describes the conjugation of its subgroups, giving the counterexamples involving $A_4$ and $V_4$.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: It gives the dichotomy $K=1$ or $K=S$ for a simple normal subgroup $S$, and shows that $V_4$ is not simple.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] for the witnesses, all inside $A_4$.'

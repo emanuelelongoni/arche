@@ -19,3 +19,19 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The argument uses words, the length of $c$, and initial and final segments of $u$, $v$ and $w$.
+- atom: grp.free.word
+  capability: read
+  reason: The formal inverse of a segment and the words built from letters are defined there.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The argument discusses reduced words, inverse pairs and deleting an inverse pair.
+- atom: grp.free.free-group
+  capability: read
+  reason: The product denoted by a star and the reduced words of $F(X)$ are those of the free group.
+- atom: grp.free.reduced-words
+  capability: read
+  reason: Step (E) speaks of the reduced form of a word, which is well defined by the uniqueness of the reduced word.

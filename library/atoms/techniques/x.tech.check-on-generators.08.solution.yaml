@@ -22,6 +22,28 @@ references:
 - grp.cosets.normality-on-generators
 - grp.zoo.dn-normal-subgroups.proof-test-the-list-on-generators
 - tech.check-on-generators
+requires:
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: It makes $n \mapsto t n t^{-1}$ a homomorphism for line B and an injective map for line F.
+- atom: grp.homs.preimage-of-subgroup
+  capability: apply
+  reason: It shows that the set of $n \in N$ with $t n t^{-1} \in N$ is a subgroup of $N$, as line B states.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: A subgroup containing $S$ is all of $N=\langle S\rangle$ in line E, and $N$ consists of words in $S$.
+- atom: grp.foundations.generating-set
+  capability: apply
+  reason: Because $T$ generates $G$, a subgroup of $G$ containing $T$ must be $G$ in line D.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: It defines the normaliser to which line F attaches $t$ once $t N t^{-1}=N$.
+- atom: grp.cosets.normaliser-universal-property
+  capability: apply
+  reason: It supplies the fact in line D that $N_G(N)$ is a subgroup of $G$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Line A concludes normality of $N$ from $g N g^{-1}=N$ for every $g$.
 annotations:
   technique_note:
   - '[[tech.check-on-generators]], twice.'

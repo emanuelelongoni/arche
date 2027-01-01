@@ -28,6 +28,19 @@ references:
 - grp.zoo.dic3
 - grp.zoo.dicn
 - x.grp.free.presentations-of-standard-groups.13
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The group $G$ is given by the presentation $\langle a, b \mid a^{2n},\ a^n b^{-2},\ b a b^{-1} a \rangle$ and the relators say the three relations listed.
+- atom: grp.zoo.dicn
+  capability: read
+  reason: Part 2 says that $G$ is dicyclic of order $4n$ with standard pair $(a, b)$, so that $G \cong \mathrm{Dic}_n$.
+- atom: grp.free.quaternion-presentation
+  capability: state
+  reason: Part 3 identifies the case $n = 2$ with the first presentation of $Q_8$ given there.
+- atom: grp.zoo.dic3
+  capability: read
+  reason: Part 3 states that for $n = 3$ the group is the dicyclic group $\mathrm{Dic}_3$ of order $12$.
 relations:
 - relation: generalises
   target: grp.free.quaternion-presentation

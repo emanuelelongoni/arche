@@ -16,3 +16,13 @@ task:
   form: prove
 references:
 - grp.foundations.eg-glide-reflections-with-equal-squares
+requires:
+- atom: grp.foundations.torsion
+  capability: read
+  reason: Part (a) assumes that $G$ is torsion-free, so the definition of torsion and torsion-free elements is needed.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The equations $x^n=y^n$ and $f^2=f_{2,0}$ use powers in groups, so integer-power notation must be understood.
+- atom: grp.foundations.eg-glide-reflections-with-equal-squares
+  capability: read
+  reason: Part (b) names the group $K$ from this example and uses its elements $f_{k,l}$ and composition rule.

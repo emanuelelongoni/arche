@@ -21,3 +21,19 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.products.internal-product-of-many
+  capability: read
+  reason: The group is given as an internal direct product $G = \langle z_1 \rangle \times \cdots \times \langle z_r \rangle$, so the recognition of such products is needed.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The factors $\langle z_1 \rangle, \dots, \langle z_r \rangle$ and the sets of generators in the lines are generated subgroups.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The displayed lines speak of a homomorphism $\varphi$, its image and its kernel, so the definitions of these terms are required.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: Line C refers to $G[p]$ and its order $p^r$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The orders $|z_i| = d_i$ in the hypotheses use the order of an element.

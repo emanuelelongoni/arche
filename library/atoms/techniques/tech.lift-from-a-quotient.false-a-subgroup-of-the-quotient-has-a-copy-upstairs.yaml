@@ -13,3 +13,16 @@ source:
   first: 174
   last: 184
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The claim is formulated inside the quotient $G/N$ of a normal subgroup $N$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: It supplies the meaning of a subgroup being isomorphic to $K$ in the quotient and in $G$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The first particular assertion concerns decomposition as an internal direct product of two non-trivial subgroups.
+- atom: grp.products.complement
+  capability: read
+  reason: The second particular assertion concerns a complement to $M/N$ in $G/N$ and to $M$ in $G$.

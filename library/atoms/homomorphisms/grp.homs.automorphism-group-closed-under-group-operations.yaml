@@ -9,3 +9,13 @@ cluster: homomorphisms
 status: draft
 references:
 - grp.homs.automorphism-group
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The statement uses $\operatorname{Aut}(G)$ as the set of automorphisms of $G$, so its definition is needed.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The phrase permutation group on the underlying set of $G$ means the symmetric group of that set.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The assertion that $\operatorname{Aut}(G)$ is a subgroup must be read with the subgroup condition of closure under products and inverses.

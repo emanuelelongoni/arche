@@ -12,3 +12,19 @@ source:
   first: 187
   last: 189
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The elements of $V$ other than $e$ are products of two disjoint transpositions.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The theorem asserts that the elements of $V$ commute with one another.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Each element of $V$ other than $e$ is said to have order $2$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The theorem asserts that $V$ is a normal subgroup of $S_4$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The theorem asserts that $V$ lies in $A_4$.

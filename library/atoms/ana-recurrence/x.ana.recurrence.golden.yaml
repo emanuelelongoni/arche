@@ -16,6 +16,19 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: top.orbits.system
+  capability: read
+  reason: The maps $T(x)=x+\alpha$ and its iterates $T^n$ are the orbit motion in the question.
+- atom: ana.recurrence.rate
+  capability: read
+  reason: Part (c) quotes the theorem on the rate of return for $d=1$ and asks whether $n^{-1}$ can be replaced by $f(n)$ with $n\,f(n)\to0$.
+- atom: ana.line.supremum
+  capability: read
+  reason: The conclusion in part (c) is a statement about the limit $n\,f(n)\to0$.
+- atom: grp.zoo.circle
+  capability: read
+  reason: The map $T(x)=x+\alpha$ acts on the circle written as $\mathbb R/\mathbb Z$.
 exercises:
 - atom: ana.recurrence.rate
   capability: explain

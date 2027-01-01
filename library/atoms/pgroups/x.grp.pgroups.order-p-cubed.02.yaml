@@ -14,3 +14,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.pgroups.order-p-cubed
+  capability: read
+  reason: The question asks about the five groups of order $125$, which are the five groups of order $p^3$ at $p = 5$.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The question asks for the exponent of each group.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The question asks for the order of the centre of each group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question asks for the numbers of elements of orders $5$, $25$ and $125$.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The question asks for the number of conjugacy classes of each group.

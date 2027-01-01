@@ -14,3 +14,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The question asks when the two triples are equivalent extensions, so the reader needs the definition of an extension and of equivalence.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: The quotient $\mathbb{Z}/n$ and the reduction map $\pi$ are part of the proposed extension, so its group structure must be understood.

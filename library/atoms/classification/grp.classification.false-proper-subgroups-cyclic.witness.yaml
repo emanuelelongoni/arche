@@ -12,3 +12,19 @@ source:
   last: 353
 refutes: grp.classification.false-proper-subgroups-cyclic
 references: []
+requires:
+- atom: grp.zoo.v4-data
+  capability: apply
+  reason: The data sheet gives that $V_4$ has order $4$ and that every element other than the identity has order $2$.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: The subgroup list identifies the proper subgroups as the trivial group and three subgroups of order $2$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The definition of element order is needed to read the assertion that $V_4$ has no element of order $4$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The definition of a cyclic group connects being cyclic with generation by an element, which is what the absence of an order-$4$ element rules out.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The theorem on the order of a cyclic group says a cyclic group of order $4$ would need an element of order $4$, which $V_4$ does not have.

@@ -41,3 +41,25 @@ source:
   last: 143
 references:
 - grp.foundations.subgroups-of-cyclic
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: Both cases begin with chains of subgroups from the whole group to the trivial group, so the example works with the definition of a series.
+- atom: grp.series.refinement
+  capability: read
+  reason: The two series in each case are refined and then called equivalent, so the example uses the definitions of refinement and of equivalent series.
+- atom: grp.series.equivalence-ignores-trivial-factors
+  capability: apply
+  reason: The instruction to delete repeated terms from each refined series and the conclusion about the remaining equivalent series use the lemma that trivial factors may be deleted.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The inserted subgroups are obtained from sums and intersections of cyclic subgroups, using the formula for these operations in a cyclic group.
+- atom: grp.series.order-from-factors
+  capability: apply
+  reason: The factor lists $1, C_2, C_3, C_2$ and $1, C_3, C_2, C_2$ are read off from the displayed orders of the terms, so the example uses the order from the factors.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: read
+  reason: The chains through $S_4$, $A_4$ and $V_4$ use these as normal subgroups of $S_4$ so that they are valid series terms.
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: The factor $S_3$ is identified from the quotient of order $6$ that is not abelian, using the classification of groups whose order is a product of two primes.

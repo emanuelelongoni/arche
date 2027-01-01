@@ -14,6 +14,22 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: cat.cancel.mono
+  capability: read
+  reason: The arrows $f:X\to Y$ and $g:Y\to X$ are assumed to be monomorphisms, so the cancellation definition is needed.
+- atom: cat.subobjects.subobject
+  capability: read
+  reason: Part (a) speaks of increasing chains of subobjects of $X$ from $0$ to $X$, so the definition of a subobject is used.
+- atom: cat.abelian.jordan-hoelder
+  capability: read
+  reason: The condition that a chain can be refined to one whose quotients are simple uses simple quotients and objects of finite length.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: The conclusion asks that $f$ and $g$ be isomorphisms, so the notion of an isomorphism in a category is needed.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (b) asks for an example with abelian groups, so the definition of an abelian group is needed.
 exercises:
 - atom: cat.abelian.jordan-hoelder
   capability: select

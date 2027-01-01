@@ -43,6 +43,46 @@ references:
 - grp.sylow.sylow-of-sn
 - tech.commute-down-a-normal-subgroup
 - tech.realise-inside-a-concrete-group
+requires:
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: A subgroup of index $p$ in the finite $p$-group is normal, so conjugation by $x$ is an automorphism of $A$.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Conjugation by $x$ is an automorphism of $A$, which allows the operator $\xi$ and the map $\varphi(a)=a^x-a$ to be treated as endomorphisms.
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: The formula $[m,bx^j]=[m,x^j][m,b]^{x^j}$ uses commutator identities to get $[m,g]=m^{x^j}-m$.
+- atom: grp.nilpotent.lower-central-series
+  capability: apply
+  reason: The proof describes every term $\gamma_i(G)$ for $i\ge2$ and uses $\gamma_{i+1}=[\gamma_i,G]$.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Modulo $\varphi(A)$ the element $x$ commutes with $A$, so $G/\varphi(A)$ is abelian exactly because $G'\le\varphi(A)$.
+- atom: grp.sylow.sylow-of-sn
+  capability: apply
+  reason: Part (b) takes its Sylow $p$-subgroup $P=\langle a,t\rangle$ of $S_{p^2}$ from the cited theorem.
+- atom: lin.cyclic.quotient
+  capability: apply
+  reason: The identification $A\cong\mathbb{F}_p[\xi]/(\xi^p-1)$ uses the description of a cyclic subspace by the annihilating polynomial.
+- atom: ring.characteristic.additive-power
+  capability: apply
+  reason: The simplification $\xi^p-1=(\xi-1)^p$ in part (b) and the identity $\varphi^p=(\xi-1)^p$ use the characteristic-power formula.
+- atom: grp.nilpotent.class-bound-for-p-groups
+  capability: apply
+  reason: The answer $n-1$ is maximal because no class can exceed the bound for a group of order $p^n$.
+- atom: grp.nilpotent.dihedral-nilpotent
+  capability: apply
+  reason: For $p=2$ the proof uses that $D_{2^{n-1}}$ has the cyclic subgroup $\langle r\rangle$ of index $2$ and class $n-1$.
+- atom: grp.nilpotent.series-terms-characteristic
+  capability: apply
+  reason: The quotient $P/\gamma_n(P)$ has lower series $\gamma_i(P)/\gamma_n(P)$, as given by the behaviour of $\gamma_i$ under quotients.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: The groups $G_k=A_k\rtimes\langle x\rangle$ in the $p=3$ construction use the semidirect product with the displayed action.
+- atom: grp.abelian.index-is-determinant
+  capability: apply
+  reason: The size $\lvert\mathcal{O}/\pi\mathcal{O}\rvert=3$ is obtained from the determinant of multiplication by $\pi$.
 annotations:
   technique_note:
   - '[[tech.commute-down-a-normal-subgroup]] (the chain $A \ge [A, G] \ge [A, G, G] \ge \dots$, computed

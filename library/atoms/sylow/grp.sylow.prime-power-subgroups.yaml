@@ -16,6 +16,13 @@ references:
 - grp.actions.cauchy
 - grp.cosets.false-converse-of-lagrange
 - grp.sylow.false-normal-subgroup-of-each-p-power-order
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The claim is that subgroups of each order $p^k$ exist inside $G$ and inside its subgroups of order $p^n$.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Both the hypothesis $p^k$ divides $|G|$ and the conclusion are about the order of a group.
 relations:
 - relation: generalises
   target: grp.actions.cauchy

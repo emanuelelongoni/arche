@@ -22,3 +22,34 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.actions.kernel-of-transitive-action
+  capability: read
+  reason: The conclusion $N\le K$ refers to the kernel $K$ of the primitive action.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The lines work with the point stabiliser $G_x$ and with conjugates $G_{g\cdot x}$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The lines compare the normality of $N$ with the claimed normality of $G_x$.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The expressions $NG_x$ and the implications about $N\le G_x$ use products of subsets.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The split into $NG_x=G_x$ and $NG_x=G$ uses the maximality of $G_x$.
+- atom: grp.linear.primitive-iff-maximal-stabiliser
+  capability: read
+  reason: Primitivity is stated to imply that $G_x$ is a maximal subgroup.
+- atom: grp.cosets.subgroup-times-normal
+  capability: read
+  reason: The claim that $NG_x$ is a subgroup comes from $N$ being normal.
+- atom: grp.actions.stabilisers-conjugate
+  capability: read
+  reason: The assertion using $gG_xg^{-1}=G_{g\cdot x}$ is one of the lines to be placed.
+- atom: grp.linear.transitive-subgroup-factorisation
+  capability: read
+  reason: The assertion that a transitive subgroup $N$ satisfies $G=NG_x$ is one of the lines to be placed.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The conclusion that $N$ is transitive from $N\cdot x=X$ uses $G\cdot x=X$.

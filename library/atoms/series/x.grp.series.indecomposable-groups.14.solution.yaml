@@ -32,6 +32,22 @@ references:
 - grp.products.subgroups-of-cp-squared
 - grp.series.eg-decomposable-in-more-than-one-way
 - tech.count-elements-by-order
+requires:
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The order of $a^i b^j$ is read off from the orders of its two components.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: A decomposition $G = H \times K$ is recognised by two subgroups with $H \cap K = 1$ whose product is $G$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: It gives $|HK| = |H|\,|K|$ when $H \cap K = 1$, so that the orders of the two factors multiply to $|G|$.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: A cyclic group of order $p^2$ has $p^2 - p$ generators, which is used to count the cyclic subgroups of that order.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Each cyclic subgroup of order $p^2$ has exactly one subgroup of order $p$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

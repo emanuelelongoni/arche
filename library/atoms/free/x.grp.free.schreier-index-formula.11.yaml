@@ -19,3 +19,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.free.kernel-to-z2-infinite-rank
+  capability: read
+  reason: The problem takes the kernel $K$ of $\sigma \colon F(a, b) \to \mathbb{Z} \times \mathbb{Z}$ and the elements $c_{m,n}$ from the theorem on that kernel.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: Parts (a) and (b) use the commutator notation $[a^m,b^n]$ in the expressions to be proved.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Part (b) asks that the commutators with $m \ne 0$ and $n \ne 0$ generate $K$, so the meaning of a generating set is needed.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Part (c) asks whether $K$ is the derived subgroup of $F(a, b)$.

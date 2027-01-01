@@ -104,7 +104,7 @@ All directions with positive coordinates form a quarter of the plane. The matrix
 
 ## Is something larger hidden?
 
-A matrix with positive entries also has [eigenvectors with negative or complex coordinates](/read/dev.lin.invariant.field.quarter-turn). They were never seen in our experiments, because we began with positive numbers. Could one of them have an eigenvalue whose absolute value is larger than $\rho$?
+A matrix with positive entries can have other eigenvectors, too. For the matrix of the opening, $(-\sqrt2, 1)$ is one, with the eigenvalue $1 - \sqrt2$. For matrices with three or more rows the coordinates may also be [complex](/read/dev.lin.invariant.field.quarter-turn). Such eigenvectors were never seen in our experiments, because we began with positive numbers. Could one of them have an eigenvalue whose absolute value is larger than $\rho$?
 
 First change the units. Measure the coordinate $i$ in units of $v_i$ and divide the matrix by $\rho$. The new matrix has the entries $b_{ij} = \frac{a_{ij}v_j}{\rho v_i}$. They are positive, and *every row has the sum $1$*, because $Av = \rho v$. The eigenvalues are those of $A$ divided by $\rho$.
 

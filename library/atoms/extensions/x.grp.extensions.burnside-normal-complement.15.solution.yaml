@@ -34,6 +34,34 @@ references:
 - grp.sylow.order-60-sylow-numbers
 - grp.sylow.simple-of-order-60
 - tech.act-on-normal-subgroup-by-automorphisms
+requires:
+- atom: grp.sylow.eg-a5
+  capability: apply
+  reason: This example supplies the Sylow subgroups of $A_5$ for $p=2,3,5$ whose normalisers and centralisers are worked out in (a).
+- atom: grp.zoo.a4
+  capability: apply
+  reason: For $p=2$ the normaliser is the copy of $A_4$ fixing $5$, and in (d) $A_4/V_4$ has order $3$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The quoted counts $60/12=5$, $10$ and $6$ are the index of a Sylow normaliser by Sylow counting.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: The homomorphism $N_G(P)\to\operatorname{Aut}(P)$ with kernel $C_G(P)$ given there is what lets the normaliser act through $N_G(P)/C_G(P)$ in (b).
+- atom: grp.extensions.burnside-normal-complement
+  capability: apply
+  reason: In (c) Burnside's theorem would give a normal $p$-complement under the contrary hypothesis.
+- atom: grp.extensions.normal-p-complement
+  capability: read
+  reason: The proof in (c) uses that a normal $p$-complement $K$ has order prime to $p$ and $G/K$ a $p$-group, so $K\ne G$ and $K=\lbrace e\rbrace$ would make $G$ a $p$-group.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: In (c), if $G$ were a $p$-group this theorem would make its centre non-trivial and hence equal to $G$ by simplicity.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The argument in (c) uses simplicity to reject a non-trivial proper normal $K$ and a non-trivial centre.
+- atom: grp.extensions.simple-group-order-restriction.proof-normaliser-in-gl2
+  capability: apply
+  reason: Step 1 of this proof gives the $K\ne G$ and $K\ne\lbrace e\rbrace$ argument in (c), and part (d) follows its case analysis to $a=2$ and $q=3$.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]], to read $N_G(P)/C_G(P)$ as automorphisms of $P$.'

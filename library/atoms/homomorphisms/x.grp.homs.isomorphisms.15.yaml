@@ -21,3 +21,13 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The proof lines concern an isomorphism $f:\mathbb{Z}\to\mathbb{Q}$ and whether another claimed isomorphism statement belongs.
+- atom: grp.homs.hom-preserves-structure
+  capability: read
+  reason: It states that a homomorphism carries integer multiples, which is the fact behind the expression of every element as a multiple of $q$ in line D.
+- atom: set.size.same-size
+  capability: read
+  reason: Line C talks about the two groups having the same number of elements, so the pairing meaning of equal size must be known.

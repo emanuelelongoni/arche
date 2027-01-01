@@ -16,6 +16,10 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: ring.valuations.valuation
+  capability: apply
+  reason: The proof uses the valuation equalities for $v(a+b)$ and $v(ab)$ to estimate $v(d_k)+sk$ for every coefficient of $gh$.
 proves: ring.factoring.weights
 parts:
 - id: argument

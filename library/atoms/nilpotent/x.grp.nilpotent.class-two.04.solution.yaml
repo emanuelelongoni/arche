@@ -27,6 +27,31 @@ references:
 - grp.nilpotent.power-map-in-class-two
 - tech.compute-with-central-commutators
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.nilpotent.class-two-inner-automorphisms
+  capability: apply
+  reason: Since the class is at most $2$, this puts $G'$ inside $Z(G)$ and makes $\operatorname{Inn}(G)$ abelian.
+- atom: grp.cosets.quotient-inherits
+  capability: apply
+  reason: It explains why the cosets $xZ$ with $x\in S$ generate $G/Z(G)$ from the generating set $S$.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The conclusion that $G/Z(G)$ has exponent dividing $p$ uses the definition of the exponent of a group.
+- atom: grp.nilpotent.class-two-commutator-pairing
+  capability: apply
+  reason: Part 5 yields $g^p=e$ for every $g\in G'$ once $G/Z(G)$ has exponent $p$.
+- atom: grp.nilpotent.power-map-in-class-two
+  capability: apply
+  reason: The special case makes $x \mapsto x^p$ a homomorphism, whose kernel can then be used in the argument.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: It supplies the elements $s$ and $rs$ of order $2$ and the relation $r=(rs)s$ of order $4$ in $D_4$.
+- atom: grp.zoo.d4-quotient-by-centre
+  capability: apply
+  reason: It identifies the derived subgroup of $D_4$, which together with the class-two criterion confirms that this witness has class $2$.
+- atom: grp.homs.central-quotient-is-inner-automorphisms
+  capability: apply
+  reason: It identifies $G/Z(G)$ with $\operatorname{Inn}(G)$, so $G/Z(G)$ is abelian.
 annotations:
   technique_note:
   - '[[tech.compute-with-central-commutators]], [[tech.search-the-small-groups-first]].'

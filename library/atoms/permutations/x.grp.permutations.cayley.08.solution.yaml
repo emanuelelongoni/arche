@@ -16,6 +16,16 @@ references:
 - grp.actions.action
 - grp.permutations.false-right-multiplication-is-a-homomorphism
 - grp.permutations.symmetric-group
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The solution identifies the reversed product $\varphi(gh)=\varphi(h)\varphi(g)$ as failing the homomorphism law.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: For non-abelian $G$ the reversed product can fail, as the displayed $hg\ne gh$ in $S_3$ shows.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The counterexample takes $g=(1\,2)$ and $h=(1\,3)$ in $S_3$, where those two transpositions satisfy $hg\ne gh$.
 annotations:
   technique_note:
   - None from the registry. The flaw is found by evaluating both sides at a point and tracking which map

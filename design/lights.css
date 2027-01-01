@@ -1,0 +1,287 @@
+/* =========================================================================
+   The four lights of the site. Morning, day, evening and night take the place
+   of a light and a dark mode. The hour on the reader's clock chooses, and
+   nobody has to: web/lib/light.ts writes it on <html data-light="…">.
+
+   Day is tokens.css itself. The other three are only here, and they only give
+   the tokens other values, so a rule that names its colours by token is right
+   in all four. Never write a fixed colour for a surface or for text.
+
+   .light-now   an element that takes the light of the hour, whatever colours stand around it
+   .light-day   a sheet of paper with inks of its own, which stays as it is by day
+   .light-sheet the same, for a whole page or picture with colours of its own (a treatise, a day, a view): the light of
+                the hour falls on it, because each of its colours is multiplied by --lamp. So what was darker stays
+                darker and red stays red, in the drawing too. At night there are three kinds:
+                .light-dark  its paper is dark already, and it stays as it is;
+                .light-turns its light and dark change places and its hues stay (--turn), for pages whose words
+                             call nothing black, white, dark or pale;
+                neither      it lies in the moonlight, because its words do, or because it paints a place or a photo.
+                web/lib/sheets.ts says which page is which.
+   .plate, .fig a picture or an exercise. It takes the accents of the hour like everything else. What the words beside
+                it say of its colours stands in data-said (web/lib/said.ts), and the rules below keep it true.
+   Text and figures are always printed as by day.
+   ========================================================================= */
+
+@media screen {
+  html[data-light="morning"],
+  [data-light="morning"] .light-now {
+    --lamp: #fff3dc;
+    --air: #fdf8ee;
+    --air-2: #fffefa;
+    --air-3: #f6eedc;
+    --air-4: #ebdfc4;
+    --vellum: #f9efd8;
+    --moss-soft: #d0e8dc;
+    --canopy-tint: #d2e8dd;
+    --k-math-soft: #d2e8dd;
+    --ok-soft: #d2e8dd;
+    --glass-fill: rgba(255, 254, 250, 0.62);
+    --daylight: linear-gradient(180deg, rgba(255, 226, 168, 0.34) 0%, rgba(255, 226, 168, 0) 420px);
+    --scene-sea: #d3e6d6;
+    --scene-cloud: #fffcf5;
+    --sign: #12433c;
+    --moss: #6fae9b;
+    --sage: #4d8879;
+    --canopy: #256558;
+    --canopy-deep: #164840;
+    --evergreen: #164840;
+    --k-math: #256558;
+    --ok: #164840;
+    --mastery-learning: #b4d8c9;
+    --mastery-practising: #6fae9b;
+    --mastery-mastered: #164840;
+    --leaf-warm: #6f9a4a;
+    --leaf-cool: #23747a;
+    --other: #b3581c;
+    --other-soft: #f6cda6;
+    --sun: #c98a1c;
+    --field: #f4efd9;
+  }
+
+  html[data-light="evening"],
+  [data-light="evening"] .light-now {
+    --lamp: #fadcc0;
+    --air: #f8ebdf;
+    --air-2: #fff8f0;
+    --air-3: #f1ddcd;
+    --air-4: #e5c9b5;
+    --vellum: #f6e0c8;
+    --ink: #2a1c22;
+    --ink-2: #38272d;
+    --ink-3: #644c50;
+    --ink-4: #80676c;
+    --ink-5: #b9a2a2;
+    --sign: #472440;
+    --fruit: #cf6d22;
+    --moss: #b283a3;
+    --moss-soft: #ecd0dc;
+    --sage: #8a5f80;
+    --canopy: #6d3d64;
+    --canopy-deep: #4a2645;
+    --canopy-tint: #efd5df;
+    --canopy-fg: #fff8f0;
+    --k-math-soft: #efd5df;
+    --ok-soft: #efd5df;
+    --miss-soft: #f4d0c4;
+    --rule: rgba(66, 36, 44, 0.12);
+    --rule-strong: rgba(66, 36, 44, 0.25);
+    --rule-soft: rgba(66, 36, 44, 0.07);
+    --mastery-unseen: #eedfce;
+    --glass-fill: rgba(255, 248, 240, 0.62);
+    --glass-fill-warm: rgba(248, 235, 223, 0.72);
+    --glass-stroke: rgba(66, 36, 44, 0.12);
+    --daylight: linear-gradient(180deg, rgba(246, 176, 138, 0.3) 0%, rgba(246, 176, 138, 0) 420px);
+    --other: #a5580f;
+    --sun: #a8721c;
+    --k-physics: #456480;
+    --sun-soft: #f8dfb8;
+    --field: #f3dfd2;
+    --scene-sea: #e2dce6;
+    --scene-cloud: #ffe8d6;
+    --scene-ink: #331d27;
+    --evergreen: #4a2645;
+    --k-math: #6d3d64;
+    --ok: #4a2645;
+    --miss: #a8351c;
+    --mastery-learning: #d9b7c9;
+    --mastery-practising: #b283a3;
+    --mastery-mastered: #4a2645;
+    --leaf-warm: #b0603c;
+    --leaf-cool: #5c4a86;
+  }
+
+  html[data-light="night"],
+  [data-light="night"] .light-now {
+    --lamp: #98b1b0;
+    color-scheme: dark;
+    --air: #101d25;
+    --air-2: #182933;
+    --air-3: #1d313b;
+    --air-4: #2a434e;
+    --vellum: #232c2a;
+    --ink: #f1efe0;
+    --ink-2: #e2e2d3;
+    --ink-3: #aebcb2;
+    --ink-4: #8b9d96;
+    --ink-5: #5e736f;
+    --sign: #cfeee4;
+    --fruit: #f0a548;
+    --moss: #5fae9f;
+    --moss-soft: #1f474c;
+    --sage: #7fbfb1;
+    --canopy: #8ad4c2;
+    --canopy-deep: #b4e8da;
+    --canopy-tint: #1d444a;
+    --canopy-fg: #0c1f22;
+    --evergreen: #b4e8da;
+    --k-math: #8ad4c2;
+    --k-math-soft: #1d444a;
+    --k-physics: #93b7d6;
+    --k-physics-soft: #21394b;
+    --k-chemistry: #dcb457;
+    --k-chemistry-soft: #423818;
+    --k-history: #d59d7c;
+    --k-history-soft: #46301f;
+    --k-literature: #b9a2d8;
+    --k-literature-soft: #352c4a;
+    --k-philosophy: #a9bbbe;
+    --k-philosophy-soft: #2b3b40;
+    --k-theology: #dbb06a;
+    --k-theology-soft: #42351c;
+    --rule: rgba(226, 238, 222, 0.13);
+    --rule-strong: rgba(226, 238, 222, 0.28);
+    --rule-soft: rgba(226, 238, 222, 0.07);
+    --mastery-unseen: #22353c;
+    --mastery-learning: #2c5f60;
+    --mastery-practising: #5fae9f;
+    --mastery-mastered: #b4e8da;
+    --ok: #b4e8da;
+    --ok-soft: #1d444a;
+    --miss: #f3a28c;
+    --miss-soft: #4a2a25;
+    --glass-fill: rgba(24, 41, 51, 0.7);
+    --glass-fill-warm: rgba(16, 29, 37, 0.78);
+    --glass-stroke: rgba(226, 238, 222, 0.13);
+    --glass-shadow: 0 1px 0 rgba(0, 0, 0, 0.2), 0 24px 48px -36px rgba(0, 0, 0, 0.7);
+    --daylight: linear-gradient(180deg, rgba(40, 74, 100, 0.4) 0%, rgba(40, 74, 100, 0) 420px);
+    --redpen: #ff8f80;
+    --sun: #e6b659;
+    --sun-soft: #3d3419;
+    --leaf-warm: #b9d67e;
+    --leaf-cool: #6bbcd0;
+    --field: #1b3038;
+    --other: #f0a05a;
+    --other-soft: #5c3d1c;
+    --shade: #000;
+    /* For the sheet of the search. */
+    --veil: rgba(4, 10, 14, 0.62);
+    --cast: rgba(0, 0, 0, 0.6);
+    --scene-sea: #1a3040;
+    --scene-cloud: #5c7a98;
+    --scene-ink: #faf3da;
+    --read: #ef9d3c;
+    --read-edge: #ffc56b;
+    --read-soft: #5a4218;
+  }
+
+  /* Pictures and exercises stand on the page, in the accents of the hour. At night their first colour is the deeper one
+     and the second the paler one, as by day, so that "the dark points" are the darker ones. */
+  [data-light="night"] :is(.plate, .fig):not(.light-day, .light-day *) {
+    --canopy: #55aa95;
+    --canopy-deep: #8ad4c2;
+    --moss: #cdeedb;
+  }
+  [data-light="night"] .fig[data-said~="filled"] .c {
+    fill: #efe9d2;
+  }
+  /* Where the words call something green, it is green in the evening too. */
+  [data-light="evening"] :is(.plate, .fig)[data-said~="green"]:not(.light-day, .light-day *) {
+    --canopy: #4d6a35;
+    --canopy-deep: #35491f;
+    --canopy-tint: #d5dfb4;
+    --moss: #84984d;
+    --moss-soft: #d5dfb4;
+    --sage: #66764a;
+  }
+  /* Where the words call something green, both are greens at night, and the first is the darker one. */
+  [data-light="night"] :is(.plate, .fig)[data-said~="green"]:not(.light-day, .light-day *) {
+    --canopy: #3f9a78;
+    --canopy-tint: #28502f;
+    --moss: #9be088;
+    --moss-soft: #28502f;
+  }
+  [data-light="night"] .plate[data-said~="brown"]:not(.light-day, .light-day *) {
+    --other: #b98a63;
+    --other-soft: #4d3a29;
+  }
+  /* Where they call something black, white or pale, the picture is a sheet in the moonlight, with dark inks.
+     What is shaded is darker than the sheet, and what is white is lighter. */
+  [data-light="night"] :is(.plate, .fig)[data-said~="shade"]:not(.light-day, .light-day *) {
+    color-scheme: light;
+    color: var(--ink);
+    --air: #e6f0ed;
+    --air-2: #eef5f2;
+    --air-3: #a3beb8;
+    --air-4: #8eaea7;
+    --field: #b4cbc6;
+    --other: #8a470c;
+    --ink: #0b191d;
+    --ink-2: #132429;
+    --ink-3: #1f3539;
+    --ink-4: #35504f;
+    --ink-5: #5b7876;
+    --canopy: #17433d;
+    --canopy-deep: #0f322e;
+    --canopy-tint: #89aaa2;
+    --moss: #42766a;
+    --moss-soft: #89aaa2;
+    --sage: #2f5f55;
+    --rule: rgba(11, 25, 29, 0.18);
+    --rule-strong: rgba(11, 25, 29, 0.38);
+  }
+  [data-light="night"] .fig[data-said~="shade"]:not(.plate *, .light-day *) {
+    background: var(--field);
+    border-radius: 2px;
+    box-shadow: 0 -4px 0 6px var(--field);
+  }
+}
+
+@media screen {
+  html:is([data-light="morning"], [data-light="evening"]) .light-sheet::after,
+  html[data-light="night"] .light-sheet:not(.light-dark, .light-turns)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3; /* under the line at the top of the site */
+    pointer-events: none;
+    background: var(--lamp);
+    mix-blend-mode: multiply;
+  }
+  html[data-light="night"] :is(.light-turns:not(.treatise), .treatise.light-turns canvas, .stage:not(.light-dark) > .stage__say) {
+    filter: var(--turn);
+  }
+  /* A picture whose words call something black or pale is turned back, on a sheet of its own. */
+  html[data-light="night"] .light-turns .plate[data-said~="shade"] svg {
+    filter: brightness(0.72) var(--turn);
+    background: var(--ground);
+    border-radius: 2px;
+    box-shadow: 0 0 0 10px var(--ground);
+  }
+  /* White paper that has turned takes the colour of the page behind it. */
+  html[data-light="night"] .light-turns[data-view="is-a-case-of"] {
+    mix-blend-mode: lighten;
+  }
+}
+:root {
+  --turn: invert(0.93) hue-rotate(180deg);
+}
+.light-now {
+  color: var(--ink);
+}
+:where(.light-sheet) {
+  position: relative;
+}
+.light-day {
+  color-scheme: light;
+  color: var(--ink);
+}

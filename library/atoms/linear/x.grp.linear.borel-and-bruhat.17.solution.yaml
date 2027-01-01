@@ -40,6 +40,43 @@ references:
 - tech.count-fixed-points-mod-p
 - tech.restrict-the-action-to-a-subgroup
 - tech.rewrite-to-a-normal-form
+requires:
+- atom: grp.linear.flag-action
+  capability: apply
+  reason: The proof identifies $\mathcal F$ with the left cosets of $B$ via $gB\leftrightarrow g\cdot\mathcal V$ and uses the action of $B$ on those cosets.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The objects $gB$, $P_wB$ and the left cosets contained in $BP_wB$ are cosets of $B$.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The orbit of $P_wB$ under $B$ is the set of cosets $bP_wB$ whose union is $BP_wB$.
+- atom: grp.cosets.cosets-same-size
+  capability: apply
+  reason: Counting the cosets inside $BP_wB$ as $|BP_wB|/|B|$ uses that every left coset of $B$ has $|B|$ elements.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The decomposition $B=UT$ and the fact that $T$ consists of diagonal matrices are used to show $tP_w\cdot\mathcal V=P_w\cdot\mathcal V$.
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: apply
+  reason: The relation $P_w^{-1}tP_w\in T$ and the products of permutation matrices come from the permutation-matrix lemma.
+- atom: grp.linear.bruhat-cell-size
+  capability: apply
+  reason: The count $|BP_wB|/|B|=q^{\ell(w)}$ of left cosets in the cell is the cell-size formula.
+- atom: grp.linear.bruhat
+  capability: apply
+  reason: Every left coset lies in exactly one cell $BP_wB$, so the $n!$ cell orbits cover $\mathcal F$.
+- atom: grp.linear.bruhat-normal-form
+  capability: apply
+  reason: Part (b) writes every $g\in BP_wB$ uniquely as $uP_wb$ with $u\in U_w$ and $b\in B$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: From $uP_wB=u'P_wB$ the proof passes to $uP_w=u'P_wb$ for some $b\in B$, using the coset equality test.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: For the $p$-group $U$, the congruence between the number of fixed points and the size of the set gives the conclusion in (c).
+- atom: grp.permutations.inversions
+  capability: apply
+  reason: The only $w$ with $q^{\ell(w)}=1$ is $\ell(w)=0$, which by the definition via inversions is $w=e$.
 annotations:
   technique_note:
   - '[[tech.restrict-the-action-to-a-subgroup]]: the action of $G$ on flags is restricted to $B$ and to $U$, and

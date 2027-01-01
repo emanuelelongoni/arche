@@ -25,3 +25,16 @@ source:
 references:
 - grp.foundations.exponent-and-element-orders
 - grp.products.direct-product
+requires:
+- atom: grp.foundations.exponent-and-element-orders
+  capability: apply
+  reason: Part 3 says that the exponent of a finite group is the least common multiple of the element orders, which computes every row.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The table's column of exponents uses the definition of the exponent of a group.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The row $\mathbb{Z}/4\times\mathbb{Z}/6$ is the direct product of the two additive cyclic groups.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The final assertion that $(1,1)$ has order $12$ follows from the order of a pair in a direct product.

@@ -26,6 +26,19 @@ references:
 - grp.actions.pair-triangle-colourings-and-square-conjugation
 - tech.build-a-set-to-act-on
 - tech.count-fixed-points-mod-p
+requires:
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: Applied to $C_p$ of order $p$, it turns the count $a$ of fixed strings into $a \equiv a^p \pmod p$.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: A string fixed by the whole group is in particular fixed by $1$, and the constant strings are exactly the fixed ones.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: The acting group is $C_p=\mathbb{Z}/p\mathbb{Z}$, a group of order $p$.
+- atom: grp.actions.action
+  capability: read
+  reason: The definition of an action is checked by noting that $0$ shifts by nothing and that shifts compose by adding $k+l$.
 annotations:
   technique_note:
   - '[[tech.build-a-set-to-act-on]], [[tech.count-fixed-points-mod-p]].'

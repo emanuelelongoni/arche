@@ -14,6 +14,13 @@ source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
 references: []
+requires:
+- atom: ana.quantum.questions
+  capability: read
+  reason: Both parts concern methods that ask a bounded number of questions about a table $x\in\{0,1\}^n$.
+- atom: ana.measure.probability
+  capability: read
+  reason: Part (b) allows coins and bounds the probability that a method errs by $(\frac34)^k$.
 exercises:
 - atom: ana.quantum.polynomials
   capability: apply

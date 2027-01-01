@@ -34,6 +34,40 @@ references:
 - grp.zoo.s3-times-c2
 - tech.compare-sizes-to-force-equality
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The proof uses homomorphisms in the construction of $\varphi$ and in the meaning of an automorphism.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The elements $a=(1\,2\,3)$ and $b=(1\,2)$ in $S_3$, their orders and the three transpositions come from the data sheet for $S_3$.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The order of $(x,u)$ in $S_3\times C_2$ is the least common multiple of the orders of its two coordinates.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: An automorphism carries $R$ to an element of order $6$ and $S$ to an element of order $2$.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: An automorphism of $G$ is determined by its values on the generators $R$ and $S$.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: The theorem gives $\operatorname{Inn}(G)\cong G/Z(G)$ and states that $\operatorname{Inn}(G)$ is a subgroup of $\operatorname{Aut}(G)$, so $|\operatorname{Inn}(G)|=|G|/|Z(G)|$.
+- atom: grp.zoo.s3-times-c2
+  capability: apply
+  reason: The entry gives the componentwise product in $G=S_3\times C_2$ and the centre of order $2$.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The map $\bar\varepsilon$ sending even elements to $e$ and odd elements to $c$ is the sign homomorphism used to define $\varphi$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The map $\varphi$ is a homomorphism and no conjugation changes the second coordinate because $C_2$ is abelian.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Since $\mathrm{Inn}(G)$ has order $6$ and is a subgroup of $\mathrm{Aut}(G)$, Lagrange's theorem makes $|\mathrm{Aut}(G)|$ a multiple of $6$.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: Being inner means being a conjugation, which shows that $\varphi$ is not inner since conjugations preserve the second coordinate.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]] for the upper bound; [[tech.compare-sizes-to-force-equality]] in

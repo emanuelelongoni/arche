@@ -16,3 +16,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The hypothesis on $G$ is that all its Sylow subgroups are cyclic, so the definition of Sylow subgroup is required.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The hypothesis also uses the definition of a cyclic group.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Part (a) asks for a subgroup of order $d$ for every divisor $d$ of $|G|$, so the definition of subgroup is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (b) requires every term $G_i$ of the series to be normal in $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The factors $G_i/G_{i-1}$ in part (b) are quotient groups.

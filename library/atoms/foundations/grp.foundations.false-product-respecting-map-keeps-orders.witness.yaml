@@ -12,6 +12,13 @@ source:
   last: 482
 refutes: grp.foundations.false-product-respecting-map-keeps-orders
 references: []
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The counterexample is the reduction map $k \mapsto [k]$ from $\mathbb{Z}$ to $\mathbb{Z}/2$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The map fails to keep orders because $1$ has infinite order in $\mathbb{Z}$ while $[1]$ has order $2$.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B08.lean
   declaration: Arche.Lessons.Sol.L1.B08.productRespectingMapOrders

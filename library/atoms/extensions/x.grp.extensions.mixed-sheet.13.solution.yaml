@@ -38,6 +38,25 @@ references:
 - tech.control-fusion-in-the-normaliser
 - tech.use-the-transfer
 - x.grp.extensions.burnside-normal-complement.16
+requires:
+- atom: grp.extensions.burnside-normal-complement
+  capability: apply
+  reason: Solution A invokes it to get the normal $p$-complement $K$ from $N_G(P) = C_G(P)$.
+- atom: grp.extensions.normal-p-complement
+  capability: apply
+  reason: Item 1 gives $G/K \cong P$ immediately after $K$ is produced.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: It gives $G' \le K$ because $G/K$ is abelian, contradicting $G' = G$ with $K \ne G$.
+- atom: grp.extensions.focal-subgroup
+  capability: apply
+  reason: Part 3 gives $\mathrm{Foc}_G(P) = P \cap G' = P \cap G = P$ and its generators $x^{-1} y$.
+- atom: grp.extensions.burnside-fusion
+  capability: apply
+  reason: It gives $u \in N_G(P)$ with $y = u x u^{-1}$ when $x, y \in P$ are conjugate.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The assumption says $u$ then lies in $C_G(P)$, so it commutes with $x$.
 annotations:
   technique_note:
   - '[[tech.use-the-transfer]] and [[tech.abelianise]] in Solution A; [[tech.control-fusion-in-the-normaliser]]

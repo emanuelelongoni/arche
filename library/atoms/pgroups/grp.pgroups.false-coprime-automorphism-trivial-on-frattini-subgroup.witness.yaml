@@ -12,3 +12,16 @@ source:
   last: 622
 refutes: grp.pgroups.false-coprime-automorphism-trivial-on-frattini-subgroup
 references: []
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: It supplies the quaternion group whose elements $i$, $j$ and $k$ are permuted by the counterexample.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The multiplication in $Q_8$ shows that the cycle $i\mapsto j\mapsto k\mapsto i$, which fixes $\pm1$, is compatible with the products and has order $3$.
+- atom: grp.zoo.q8-automorphisms
+  capability: apply
+  reason: It gives the automorphisms determined by the images of two elements of order $4$, so the stated cyclic shift is indeed an automorphism.
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: For the $2$-group $Q_8$ it computes $\Phi(Q_8)$ from squares and commutators, giving the two elements fixed by the automorphism.

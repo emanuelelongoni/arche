@@ -22,6 +22,25 @@ references:
 - grp.linear.psl-simple
 - tech.transport-structure-along-an-isomorphism
 - x.grp.linear.gl-and-sl.16
+requires:
+- atom: lin.spaces.kernel-image
+  capability: apply
+  reason: The set $V^O$ is an intersection of kernels of the maps $g-I$, and kernels are subspaces by this statement.
+- atom: grp.linear.p-subgroups-fix-a-vector
+  capability: apply
+  reason: The theorem shows that the finite $p$-group $O$ fixes a non-zero vector, so $V^O$ contains more than zero.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The equality $gOg^{-1}=O$ used to keep $V^O$ invariant under $G$ is the definition of normality.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The groups $U_n(\mathbb{F}_q)$ and $B_n(\mathbb{F}_q)$ and their matrix entries are read from this definition.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: The conclusion $V^O=\langle e_1 \rangle$ writes the fixed space as the span of $e_1$.
+- atom: grp.linear.transvection
+  capability: apply
+  reason: The elementary transvection $E_{i,i+1}(1)$ acts by $E_{i,i+1}(1)v - v = v_{i+1}e_i$, so a vector fixed by it has $v_{i+1} = 0$.
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]].'

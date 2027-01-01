@@ -18,6 +18,13 @@ references:
 - grp.abelian.rank-well-defined
 - grp.foundations.cyclic-classification
 - grp.zoo.cn-quotients
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The proof supposes that one element $(a, b)$ generates $\mathbb{Z} \times \mathbb{Z}$ and shows no element generates, which is not being cyclic.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The multiples of $(a, b)$ are computed coordinatewise, giving $(1, 0) = k(a, b)$ and $(0, 1) = l(a, b)$.
 annotations:
   technique_note:
   - None from the registry. The solution writes two elements as multiples of a supposed generator and compares coordinates.

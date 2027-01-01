@@ -24,3 +24,22 @@ references:
 - grp.free.invariants-from-presentations
 - grp.free.polyhedral-presentations
 - grp.solvable.abelianisation
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The notation $\langle a,b\mid a^2,b^3,(ab)^2\rangle$ is read from the definition of a presentation and its relators.
+- atom: grp.free.invariants-from-presentations
+  capability: apply
+  reason: The theorem on invariants read from a presentation gives the relators $2a=0$, $3b=0$ and $2a+2b=0$ for $G^{\mathrm{ab}}$.
+- atom: grp.solvable.abelianisation
+  capability: read
+  reason: The abelianisation $G^{\mathrm{ab}}$ is the group whose relator calculation decides whether $G$ is separated from $H$.
+- atom: grp.solvable.abelianisation-universal-property
+  capability: apply
+  reason: The universal property shows that a homomorphism into the abelian group $\mathbb{Z}/2$ forces $G^{\mathrm{ab}}$ to be non-trivial.
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: A choice of images $a\mapsto1$, $b\mapsto0$ that satisfies the relators defines the homomorphism into $\mathbb{Z}/2$.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: The residue groups $\mathbb{Z}/2$ and $\mathbb{Z}/3$ are cyclic groups of those orders, so they are $C_2$ and $C_3$.

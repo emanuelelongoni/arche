@@ -11,6 +11,16 @@ source:
   first: 129
   last: 133
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: 'The index $n = [G : Z(G)]$ is taken of the centre $Z(G)$.'
+- atom: grp.cosets.index
+  capability: read
+  reason: The number $n$ is the index of $Z(G)$ in $G$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The conclusion $g^n = e$ is asserted for every $g$ in the derived subgroup $G'$.
 relations:
 - relation: uses
   target: grp.extensions.transfer-into-central-subgroup

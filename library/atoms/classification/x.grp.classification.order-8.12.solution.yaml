@@ -23,6 +23,31 @@ references:
 - grp.classification.false-normal-subgroups-force-abelian
 - grp.cosets.dedekind-group
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: All conjugations, inverses and orders in the proof are computed coordinatewise in the direct products.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The statement that $j i j^{-1}=-i$ and that $Q_8$ is non-abelian comes from the multiplication of $Q_8$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: For an element $x$ of order $4$ in $Q_8$, the subgroup it generates has index $2$ and is normal.
+- atom: grp.foundations.conjugation-preserves-order
+  capability: apply
+  reason: The conjugate of $x$ lies in its cyclic subgroup and still has order $4$, so it is $x$ or $x^{-1}$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normality of the arbitrary subgroup is concluded from the fact that every conjugate of each of its elements stays inside it.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The proof leaves the second coordinate unchanged because $C_2$ is abelian.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The order of $(i,c)$ is given by the least common multiple of the orders of its two coordinates.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: The comparison of $(i^3,c)$ with the powers of $(i,c)$ uses the distinctness of the four powers of an element of order $4$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]]: the search starts from $Q_8$, the smallest witness, and tries

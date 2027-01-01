@@ -13,3 +13,16 @@ source:
   first: 127
   last: 133
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The theorem counts elements of $D_n$ written as rotations $r^k$ and reflections $s r^k$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The table gives, for each $m$, how many elements of $D_n$ have order $m$.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The first part of the statement lists the involutions of $D_n$, that is, its elements of order $2$.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The number of rotations of order $m$ is given by Euler's function $\varphi(m)$.

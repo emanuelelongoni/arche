@@ -13,3 +13,13 @@ source:
 refutes: grp.pgroups.false-omega-and-quotient-same-order-infinite
 references:
 - grp.zoo.q-and-q-mod-z
+requires:
+- atom: grp.zoo.q-and-q-mod-z
+  capability: recognise
+  reason: The group $A$ of all roots of unity of $p$-power order is the infinite abelian $p$-group $\mathbb{Z}(p^\infty)$.
+- atom: grp.pgroups.omega-and-p-th-powers
+  capability: read
+  reason: It introduces $\Omega_1(A)$ and $A^p$, whose orders are compared here for an infinite group.
+- atom: grp.zoo.roots-of-unity-cyclic
+  capability: apply
+  reason: The $p$-th roots of unity are exactly $p$ in number, so $\Omega_1(A)$ has order $p$.

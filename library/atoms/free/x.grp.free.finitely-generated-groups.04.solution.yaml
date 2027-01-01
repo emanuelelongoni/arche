@@ -17,6 +17,19 @@ techniques: []
 references:
 - grp.abelian.finitely-generated-structure
 - grp.foundations.generated-by-commuting
+requires:
+- atom: grp.foundations.generated-by-commuting
+  capability: apply
+  reason: Because the $g_i$ commute, every product of them and their inverses can be rearranged as $g_1^{a_1}g_2^{a_2}\cdots g_n^{a_n}$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It lets the proof write $m_i=|g_i|$ and use $g_i^{m_i}=e$.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: It justifies replacing each exponent $a_i$ by its remainder $r_i$ with $0\le r_i<m_i$ in $g_i^{a_i}$.
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The final sentence applies the count to any finite generating set, which is what finitely generated means.
 annotations:
   technique_note:
   - None from the registry. The solution rearranges commuting factors and reduces each exponent modulo

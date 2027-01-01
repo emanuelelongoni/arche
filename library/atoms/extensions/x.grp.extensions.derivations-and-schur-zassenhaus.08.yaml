@@ -20,3 +20,25 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.products.complement
+  capability: read
+  reason: The proposed proof claims that $A$ has a complement, so that notion is being tested.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Step 1 forms the quotient $Q=C_4/A=\lbrace e,t\rbrace$ as a group.
+- atom: grp.cosets.abelian-all-normal
+  capability: read
+  reason: It makes $A$ normal in $C_4$, because every subgroup of an abelian group is normal.
+- atom: grp.extensions.section
+  capability: read
+  reason: Step 2 chooses a normalised section $s$ of the quotient map $C_4\to C_4/A$.
+- atom: grp.extensions.factor-set
+  capability: read
+  reason: Steps 3 and 6 work with the factor set of a section and its change by a cochain.
+- atom: grp.extensions.two-cocycle
+  capability: read
+  reason: Steps 4 and 5 use cocycles, coboundaries and the differential notation $dc$.
+- atom: grp.extensions.split-iff-complement
+  capability: read
+  reason: Step 6 concludes that the image of a homomorphic section is a complement.

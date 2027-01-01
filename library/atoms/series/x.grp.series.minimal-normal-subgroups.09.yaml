@@ -16,3 +16,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: The assumption that $N$ is the only minimal normal subgroup uses the notion defined there.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: Parts (b) and (c) speak of a faithful action and of elements moving points, which are defined through the permutation representation here.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: The action of $G$ on the left cosets of $H$ is the coset action defined there.
+- atom: grp.actions.eg-s4-on-cosets-of-d4
+  capability: read
+  reason: The question's final case concerns the action of $S_4$ on the cosets of $D_4$ described there.

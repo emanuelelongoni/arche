@@ -23,6 +23,25 @@ source:
 references:
 - grp.zoo.dn-normal-form
 - grp.zoo.false-relations-force-the-order
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The theorem compares $G$ with $D_n$ and its standard generators $\rho$ and $\sigma$.
+- atom: grp.zoo.dn-normal-form
+  capability: read
+  reason: Part 1 says that products in $G$ follow the multiplication rule for $r^k$ and $s r^k$ stated in the normal form of $D_n$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Parts 3 and 4 turn on whether the element $r$ has order exactly $n$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part 2 asserts a unique surjective homomorphism $\varphi \colon D_n \to G$ and uses its kernel.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part 2 describes $G$ as the quotient $D_n / \ker\varphi$.
+- atom: grp.free.presentation
+  capability: read
+  reason: Part 5 is about the group given by the presentation $\langle a, b \mid a^n, b^2, baba \rangle$.
 relations:
 - relation: uses
   target: grp.free.von-dyck

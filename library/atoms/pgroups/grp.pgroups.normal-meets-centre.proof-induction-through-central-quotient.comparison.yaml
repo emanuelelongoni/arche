@@ -24,3 +24,16 @@ source_proof_group:
 references:
 - grp.nilpotent.finite-characterisation
 - grp.pgroups.centre-nontrivial
+requires:
+- atom: grp.pgroups.normal-meets-centre.proof-union-of-classes
+  capability: read
+  reason: The comparison contrasts this proof's class-by-class count inside $N$ with the central-quotient argument.
+- atom: grp.pgroups.normal-meets-centre.proof-induction-through-central-quotient
+  capability: read
+  reason: The comparison describes this proof's use of a central element of prime order and its induction through quotients.
+- atom: grp.pgroups.centre-nontrivial
+  capability: read
+  reason: The special case $N=G$ identified in the comparison is the statement that a finite $p$-group has non-trivial centre.
+- atom: grp.nilpotent.finite-characterisation
+  capability: read
+  reason: The finite characterisation expresses a finite nilpotent group through its normal Sylow subgroups and their direct product, so a non-trivial quotient again has a Sylow factor and, with the centre theorem, a non-trivial centre.

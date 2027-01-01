@@ -20,6 +20,13 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: logic.sentences.truth
+  capability: read
+  reason: The induction in Step 1 evaluates atomic formulas and the cases $\neg\varphi$, $\varphi\wedge\psi$ and $\exists x\,\psi$ using the definition of truth in a structure.
+- atom: logic.sentences.isomorphism
+  capability: apply
+  reason: For atomic formulas the proof relies on $a_i\mapsto b_i$ being an isomorphism between the substructures, which carries atomic statements to true ones.
 proves: logic.models.games
 parts:
 - id: idea

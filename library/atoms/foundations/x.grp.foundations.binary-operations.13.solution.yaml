@@ -27,6 +27,16 @@ references:
 - grp.foundations.subgroup
 - tech.compare-sizes-to-force-equality
 - tech.evaluate-a-product-two-ways
+requires:
+- atom: grp.foundations.monoid
+  capability: read
+  reason: The calculation uses the neutral element $e$ and associativity in $M$, which the monoid axioms supply.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: 'The step from the injective map $\lambda_b : M \to M$ to $bc = e$ for some $c$ is exactly injectivity implying surjectivity for a self-map of a finite set.'
+- atom: grp.foundations.eg-maps-of-a-set-under-composition
+  capability: read
+  reason: The counterexample with $s(n) = n + 1$ and $t(n) = \max(n - 1, 0)$ is the infinite monoid of maps of a set under composition.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]] (injective on a finite set, hence surjective), [[tech.evaluate-a-product-two-ways]]

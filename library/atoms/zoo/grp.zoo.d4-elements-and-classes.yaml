@@ -16,3 +16,19 @@ source:
   first: 161
   last: 170
 references: []
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The theorem is about the symmetries of the square, written with the rotation $r$ and the reflection $s$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The first part counts the elements of $D_4$ of each order.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The second part lists the conjugacy classes of $D_4$ and the class sizes.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The third part states that $Z(D_4) = \lbrace e, r^2 \rbrace$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The last part gives the centralisers $C(r)$, $C(s)$ and $C(rs)$.

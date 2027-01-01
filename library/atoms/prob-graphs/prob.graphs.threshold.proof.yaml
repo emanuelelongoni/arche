@@ -22,6 +22,19 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: prob.graphs.model
+  capability: apply
+  reason: The proof uses that the union of independent $G(n,p)$ and $G(n,r)$ is a $G(n,q)$ with $q=1-(1-p)(1-r)$, and that the union of $m$ copies is $G(n,1-(1-p)^m)$.
+- atom: ana.ineq.bernoulli
+  capability: apply
+  reason: Bernoulli's inequality gives $q=1-(1-p)^m\le mp$ when $mp\le1$.
+- atom: ana.cont.continuous
+  capability: apply
+  reason: Since $P(G(n,p)\in A)$ is a polynomial in $p$, it is continuous on $[0,1]$.
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: As the polynomial takes the value $0$ at $p=0$ and $1$ at $p=1$, the intermediate value theorem gives $p^*$ with $P(G(n,p^*)\in A)=\frac12$.
 proves: prob.graphs.threshold
 parts:
 - id: idea

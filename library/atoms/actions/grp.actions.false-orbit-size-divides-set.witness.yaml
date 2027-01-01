@@ -13,3 +13,7 @@ source:
 refutes: grp.actions.false-orbit-size-divides-set
 references:
 - grp.actions.false-all-orbits-same-size.witness
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: The orbit of $1$ consists of $1$ and $2$, so its size $2$ fails to divide $|X| = 3$.

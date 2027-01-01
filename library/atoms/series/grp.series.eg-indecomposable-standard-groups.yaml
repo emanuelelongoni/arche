@@ -20,3 +20,22 @@ source:
 references:
 - grp.series.decomposition-of-dihedral-groups
 - grp.series.indecomposable-cyclic-groups
+requires:
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The whole list is a list of indecomposable groups, so the reader needs the definition of indecomposable and of a decomposition into two factors.
+- atom: grp.series.indecomposable-cyclic-groups
+  capability: apply
+  reason: Parts 1 and 3 of this theorem supply the indecomposability of the finite cyclic groups $C_{p^k}$ and of $\mathbb{Z}$, $\mathbb{Q}$ and the Prüfer groups.
+- atom: grp.series.decomposition-of-dihedral-groups
+  capability: apply
+  reason: The assertions for $S_n$, $Q_8$, $A_4$ and for $D_n$ with $n \not\equiv 2 \pmod 4$ come from this theorem on decomposable dihedral groups.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The first item enters every simple group because it has no normal subgroups other than $1$ and itself, so the definition of a simple group is used.
+- atom: grp.permutations.an-simple
+  capability: apply
+  reason: The examples $A_n$ for $n \ge 5$ are included because these alternating groups are simple.
+- atom: grp.homs.simple-abelian-iff-cyclic-prime-order
+  capability: apply
+  reason: The examples $C_p$ for $p$ prime are included because a cyclic group of prime order is simple.

@@ -18,6 +18,22 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: cat.complete.complete
+  capability: read
+  reason: The hypothesis that $\mathcal E$ has all small limits supplies the product of all $S_i$ and the limit over all arrows $W\to W$.
+- atom: cat.families.product
+  capability: apply
+  reason: The object $W$ is the product of the $S_i$, and the projections compose with arrows $S_i\to X$ to give an arrow to every $X$.
+- atom: cat.limits.limit
+  capability: apply
+  reason: The arrow $e:I\to W$ is a leg of a limit cone over the diagram of all endomorphisms of $W$; the cone condition gives $ae=e$, and uniqueness of arrows into the limit makes $e$ a monomorphism.
+- atom: cat.pullback.equaliser
+  capability: read
+  reason: The arrow $k:J\to I$ is the equaliser of $f$ and $g$, so in particular $fk=gk$.
+- atom: cat.cancel.mono
+  capability: apply
+  reason: Cancelling the monomorphism $e$ in $(ekt)e=e$ gives $kte=1_I$, which is then used to compare $f$ and $g$.
 proves: cat.adjunction.initial
 parts:
 - id: idea

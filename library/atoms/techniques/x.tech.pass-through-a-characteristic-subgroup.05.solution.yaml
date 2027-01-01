@@ -26,6 +26,34 @@ references:
 - grp.sylow.conjugacy
 - grp.sylow.p-core
 - tech.combine-all-conjugates
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The solution uses that a Sylow $2$-subgroup of $S_4$ has order $8$.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: The solution identifies the Sylow $2$-subgroups of $S_4$ as the conjugates of $P$, so it uses the conjugacy theorem for Sylow subgroups.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The number of Sylow $2$-subgroups is made to divide $3$, which is what forces the count $3$ once it exceeds $1$.
+- atom: grp.cosets.core
+  capability: apply
+  reason: The largest normal subgroup of $S_4$ inside $P$ is identified with the core $C$, the intersection of its conjugates.
+- atom: grp.sylow.p-core
+  capability: apply
+  reason: Because $V_4$ is a normal $2$-subgroup of $S_4$, the proposition puts it inside every Sylow $2$-subgroup and hence inside $C$.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: The proof uses that $V_4$ is a normal subgroup of $S_4$ consisting of the identity and three double transpositions.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem forces intersections of subgroups of order $8$ to have order at most $4$, which gives $|C|\le 4$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The explicit conjugate by a transposition is checked using the rule for relabelling under conjugation.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: A conjugate of a subgroup has the same order, so the displayed conjugate of $P$ is again a Sylow $2$-subgroup.
 annotations:
   technique_note:
   - '[[tech.combine-all-conjugates]]; the second route uses none from the registry, only conjugacy classes

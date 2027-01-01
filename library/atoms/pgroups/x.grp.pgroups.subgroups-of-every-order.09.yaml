@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The chain consists of normal subgroups $N_i$ of $G$, so normality is part of the hypothesis.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The target statement concerns the centre of $G/N_i$, so the quotient group must be understood.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The condition that $N_{i+1}/N_i$ lies in the centre of $G/N_i$ uses the definition of the centre.

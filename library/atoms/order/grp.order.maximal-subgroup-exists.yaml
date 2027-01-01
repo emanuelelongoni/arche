@@ -16,6 +16,13 @@ source:
 references:
 - grp.order.false-every-group-has-maximal-subgroup
 - grp.order.false-proper-subgroup-in-maximal
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The theorem says that a proper subgroup $H$ lies in a maximal subgroup.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The hypothesis is that $H$ together with finitely many elements generates $G$, and the special cases concern finitely generated groups.
 relations:
 - relation: generalises
   target: grp.order.finite-poset-has-maximal

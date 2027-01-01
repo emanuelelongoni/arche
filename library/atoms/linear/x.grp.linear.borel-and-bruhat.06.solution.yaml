@@ -20,6 +20,22 @@ references:
 - grp.linear.bruhat
 - grp.linear.bruhat-normal-form
 - grp.linear.permutation-matrices-and-inversions
+requires:
+- atom: grp.linear.borel-subgroup
+  capability: apply
+  reason: It gives the decomposition $B=UT$ used at the start of part (a).
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: apply
+  reason: Statement 2 gives $T P_w=P_w(P_w^{-1}TP_w)=P_wT$, which lets $T$ pass through $P_w$.
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: The equalities rearrange products of subsets such as $B P_w B=U\,P_w\,B$ and absorb $T$ in $B$.
+- atom: grp.linear.bruhat
+  capability: apply
+  reason: Different permutations give disjoint cells, so equality of cells forces $w=w^{-1}$, and the cell containing $I$ must be $C(e)$.
+- atom: grp.foundations.subgroup-identity
+  capability: apply
+  reason: A subgroup such as $B P_w B$ contains the identity matrix $I$.
 annotations:
   technique_note:
   - None from the registry. Each part applies a statement of the lesson directly.

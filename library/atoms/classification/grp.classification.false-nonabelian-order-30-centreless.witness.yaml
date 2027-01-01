@@ -12,3 +12,22 @@ source:
   last: 373
 refutes: grp.classification.false-nonabelian-order-30-centreless
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The witness is the direct product of $C_5$ and $S_3$, whose centre is computed coordinatewise.
+- atom: grp.products.product-centre-coordinatewise
+  capability: apply
+  reason: The centre of a product is the product of the centres, which gives the first factor and only the identity in the second.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The witness computes the centre of the product, so the definition of the centre is needed.
+- atom: grp.zoo.s3-classes-and-trivial-centre
+  capability: apply
+  reason: The centre of $S_3$ is the identity only, so only the first factor survives in the centre of the product.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The cyclic factor $C_5$ is abelian.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Since $C_5$ is cyclic of order $5$, together with the six elements of $S_3$ the product has the required order, and the centre has order $5$.

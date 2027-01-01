@@ -19,3 +19,16 @@ references:
 - grp.nilpotent.normaliser-condition
 - grp.pgroups.centre-nontrivial
 - grp.sylow.existence
+requires:
+- atom: grp.pgroups.normalisers-grow.proof-centre-induction
+  capability: read
+  reason: The comparison describes this proof's use of the centre and induction to find a larger normaliser.
+- atom: grp.pgroups.normalisers-grow.proof-h-acts-on-its-own-cosets
+  capability: read
+  reason: The comparison describes this proof's count of the cosets fixed by $H$ and the resulting congruence for the normaliser.
+- atom: grp.nilpotent.normaliser-condition
+  capability: read
+  reason: The comparison says the centre proof extends to nilpotent groups with the upper central series in place of the centre, which is this theorem.
+- atom: grp.actions.p-subgroup-normaliser-congruence
+  capability: read
+  reason: The stronger statement that a $p$-subgroup of any finite group whose index is divisible by $p$ has larger normaliser is exactly this result.

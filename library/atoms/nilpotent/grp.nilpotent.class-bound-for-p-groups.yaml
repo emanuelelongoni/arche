@@ -11,3 +11,16 @@ source:
   first: 155
   last: 159
 references: []
+requires:
+- atom: grp.nilpotent.p-groups-nilpotent
+  capability: apply
+  reason: This result makes the nilpotency class $c$ of the $p$-group available so that $Z_{c-1}$ is defined.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The integer $c$ is the nilpotency class of $G$, and that entry supplies that definition.
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: The term $Z_{c-1}$ and the assertion about the last factor come from the upper central series.
+- atom: grp.cosets.index
+  capability: read
+  reason: 'The inequality $[G : Z_{c-1}] \ge p^2$ uses the index of a subgroup.'

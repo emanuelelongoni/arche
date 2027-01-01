@@ -16,6 +16,13 @@ source:
   last: 417
 references:
 - grp.actions.smallest-prime-index
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim concerns a normal subgroup of $G$, so the conjugation condition defining normality is needed.
+- atom: grp.cosets.index
+  capability: read
+  reason: The claim's conclusion is about the index of a subgroup, so the notion of index must be understood.
 title: A normal subgroup of prime index, and the prime not the smallest
 gist: Normality of a subgroup of prime index says nothing about which prime the index is.
 parts:

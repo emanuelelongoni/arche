@@ -29,6 +29,19 @@ references:
 - grp.permutations.cycle-type-of-a-translation
 - grp.permutations.eg-cayley-small-groups
 - tech.act-on-itself-by-translation
+requires:
+- atom: grp.permutations.regular-representation
+  capability: read
+  reason: The table computes each $\lambda(g)$ by left multiplication, which sends $a^j$ to $a^{j+k}$ and hence label $j+1$ to label $j+k+1$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The rows are written as products of disjoint cycles, and the check $1\mapsto 3\mapsto 5\mapsto 1$ uses cycle notation.
+- atom: grp.permutations.sign-formulas
+  capability: apply
+  reason: 'The signs in the table are read from the cycle lengths: a $6$-cycle is odd, two $3$-cycles are even, and three transpositions are odd.'
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The table's sign $+1$ marks exactly the rows listed as the even permutations.
 annotations:
   technique_note:
   - '[[tech.act-on-itself-by-translation]].'

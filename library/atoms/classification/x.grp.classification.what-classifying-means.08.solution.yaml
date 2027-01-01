@@ -18,6 +18,25 @@ references:
 - grp.classification.false-agreeing-invariants-isomorphic
 - grp.classification.false-involutions-complete-on-order-8
 - grp.classification.order-8
+requires:
+- atom: grp.classification.isomorphism-invariant
+  capability: apply
+  reason: Step (5) fails because the four quantities do not form a complete invariant, and $C_9$ with $C_3\times C_3$ is the witness.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Both $C_9$ and $C_3\times C_3$ are abelian, so each centre is the whole group of order $9$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: An element of order $2$ would generate a subgroup of order $2$, and $2$ does not divide $9$ by Lagrange.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The group $C_3\times C_3$ is a direct product in which every element $x$ satisfies $x^3=e$.
+- atom: grp.classification.standard-invariants
+  capability: apply
+  reason: The difference that $C_9$ has an element of order $9$ while $C_3\times C_3$ does not separates the two by an invariant of isomorphism.
+- atom: grp.zoo.s3-times-c2
+  capability: apply
+  reason: The true conclusion $S_3\times C_2\cong D_6$ is supplied by that theorem rather than by the failed step (5).
 annotations:
   technique_note:
   - None from the registry. Each step is tested against what it claims; step (5) is refuted by a witness.

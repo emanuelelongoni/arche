@@ -22,6 +22,19 @@ references:
 - grp.pgroups.order-16-invariants
 - grp.pgroups.order-p-squared-classification
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.pgroups.eg-groups-of-order-27
+  capability: apply
+  reason: It gives the pairs $H_3$ and $C_3^3$, and $C_9\rtimes C_3$ and $C_9\times C_3$, with the required element-order counts at order $27$.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: It says an isomorphism preserves commutativity, so each abelian member is not isomorphic to its non-abelian partner.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: It makes every group of prime order cyclic, so there is only one group of prime order up to isomorphism.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: It gives $C_{p^2}$ with $p-1$ elements of order $p$ and $C_p\times C_p$ with $p^2-1$, which shows no two groups of order $p^2$ have the same counts.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]]: commutativity separates groups that the element counts do not.'

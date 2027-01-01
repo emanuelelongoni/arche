@@ -13,6 +13,19 @@ source:
   last: 463
 references:
 - grp.zoo.dn-vertex-labelling
+requires:
+- atom: grp.zoo.affine-group-of-fp
+  capability: state
+  reason: It provides $G_U$, the maps $t_1$ and $m_{-1}$, and relation (F3), $s r s^{-1} = t_{-1} = r^{-1}$.
+- atom: grp.zoo.dn-vertex-labelling
+  capability: apply
+  reason: By it the symmetries of the regular $p$-gon act on the labels exactly as the maps $x \mapsto \pm x + k$, so $G_U \cong D_p$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The conclusion identifies $G_U$ with the dihedral group $D_p$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The step $G_U \cong D_p$ uses the definition of an isomorphism of groups.
 relations:
 - relation: uses
   target: grp.zoo.dn-vertex-labelling

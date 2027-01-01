@@ -21,3 +21,31 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.solvable.p-complement
+  capability: read
+  reason: The claim and proof concern a group that has a $p$-complement for every prime $p$, so this definition is required.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The conclusion to be examined is that a group with all these complements is solvable, so the reader must know what solvability means.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Step 1 concludes that $G$ is a non-abelian simple group, so the definition of simple group is needed.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Step 2 speaks of a normal Sylow subgroup in a group of order $p^aq^b$, so the Sylow subgroup notion must be known.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: Step 3 chooses a minimal normal subgroup $N$ of $H_1$, so the notion of minimal normal subgroup is used.
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  capability: read
+  reason: Step 3 says that the minimal normal subgroup $N$ of the solvable group $H_1$ is a $p_i$-group, which is the structure theorem for solvable groups.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Step 1 forms the quotient group G/N, so quotient groups are needed.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Step 1 uses that if $N$ and $G/N$ are solvable then $G$ is solvable with them, which is the extension part of this theorem.
+- atom: grp.solvable.hall-subgroups-in-normal-subgroups-and-quotients
+  capability: apply
+  reason: Step 1 uses that a p-complement passes to a normal subgroup and to the quotient by it.

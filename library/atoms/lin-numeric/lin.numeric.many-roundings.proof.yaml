@@ -22,6 +22,10 @@ source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
 references: []
+requires:
+- atom: ana.ineq.bernoulli
+  capability: apply
+  reason: Step 2 invokes Bernoulli's inequality for the estimate $(1-u)^k$ at least $1-ku$.
 proves: lin.numeric.many-roundings
 parts:
 - id: idea

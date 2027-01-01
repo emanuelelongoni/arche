@@ -23,3 +23,19 @@ references:
 - grp.foundations.generator-test
 - grp.foundations.primitive-root-mod-p
 - grp.foundations.root-bound-mod-p
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: The construction on the expressions $a + bi$ is checked to be a field through its addition, multiplication and inverses of non-zero elements.
+- atom: grp.foundations.root-bound-mod-p
+  capability: apply
+  reason: The root bound in $F$ is obtained from the remark after the theorem, so a polynomial over $F$ has no more roots than its degree.
+- atom: grp.foundations.primitive-root-mod-p
+  capability: apply
+  reason: The entry transfers both proofs of the theorem to the group $F^\times$, concluding that $F^\times$ is cyclic of order $8$.
+- atom: grp.foundations.generator-test
+  capability: apply
+  reason: The test with the prime divisor $2$ says that $g = 1 + i$ generates exactly when $g^4 \ne 1$.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: It identifies the generators as those $g^k$ with $k$ odd and gives the elements of orders $4$ and $2$ among the powers of $g$.

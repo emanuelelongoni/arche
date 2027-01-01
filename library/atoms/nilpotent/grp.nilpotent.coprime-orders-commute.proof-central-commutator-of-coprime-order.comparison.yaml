@@ -18,3 +18,13 @@ source_proof_group:
 - grp.nilpotent.coprime-orders-commute.proof-sylow-subgroups-centralise-each-other
 - grp.nilpotent.coprime-orders-commute.proof-central-commutator-of-coprime-order
 references: []
+requires:
+- atom: grp.nilpotent.coprime-orders-commute.proof-sylow-subgroups-centralise-each-other
+  capability: read
+  reason: The comparison describes the Sylow proof as using the decomposition $G = P_1 \times \cdots \times P_k$ and proving both directions.
+- atom: grp.nilpotent.coprime-orders-commute.proof-central-commutator-of-coprime-order
+  capability: read
+  reason: The comparison contrasts this proof's use of only the upper central series and commutator algebra.
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: The second proof is described as using the upper central series and nothing from Sylow theory.

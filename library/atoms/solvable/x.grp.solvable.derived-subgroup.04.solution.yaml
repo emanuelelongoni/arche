@@ -33,6 +33,34 @@ references:
 - grp.solvable.eg-counting-homomorphisms-to-abelian-groups
 - tech.abelianise
 - tech.factor-through-the-quotient
+requires:
+- atom: grp.solvable.abelianisation-universal-property
+  capability: apply
+  reason: It turns homomorphisms $G \to C_m$ into homomorphisms $G^{\mathrm{ab}} \to C_m$ for each part of the count.
+- atom: grp.solvable.eg-counting-homomorphisms-to-abelian-groups
+  capability: apply
+  reason: It supplies the counts $\gcd(k, m)$ and $\gcd(2, m)^2$ for homomorphisms from $C_k$ and from a Klein four-group.
+- atom: grp.solvable.eg-derived-subgroup-of-symmetric-groups
+  capability: apply
+  reason: It gives the derived subgroup of $S_4$, and the consequent value $S_4^{\mathrm{ab}} \cong C_2$ yields $\gcd(2, 6) = 2$ in part (a).
+- atom: grp.solvable.eg-derived-subgroup-of-dihedral-groups
+  capability: apply
+  reason: Because $6$ is even, it supplies that $D_6^{\mathrm{ab}}$ is a Klein four-group, giving $\gcd(2, 4)^2 = 4$.
+- atom: grp.zoo.a4-derived-subgroup-and-quotient
+  capability: apply
+  reason: It supplies $A_4^{\mathrm{ab}} \cong C_3$, which yields $\gcd(3, 6) = 3$ in part (c).
+- atom: grp.solvable.derived-subgroup-functorial
+  capability: apply
+  reason: Statement 4 gives $(Q_8 \times C_3)' = Q_8' \times \lbrace e \rbrace$ in part (d).
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It gives the isomorphism $(x, y)(Q_8' \times \lbrace e \rbrace) \mapsto (xQ_8', y)$ from the kernel of the displayed surjection.
+- atom: grp.solvable.eg-derived-subgroup-of-q8
+  capability: apply
+  reason: It supplies that $Q_8^{\mathrm{ab}}$ is a Klein four-group, so the factor in the final count is $\gcd(2,6)^2$.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The last count treats homomorphisms from the direct product $Q_8 \times C_3$, whose componentwise multiplication is used when the restrictions are combined.
 annotations:
   technique_note:
   - '[[tech.abelianise]], [[tech.factor-through-the-quotient]].'

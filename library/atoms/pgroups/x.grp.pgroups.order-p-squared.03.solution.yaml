@@ -18,6 +18,16 @@ references:
 - grp.cosets.coset
 - grp.cosets.quotient-by-centre-cyclic
 - tech.turn-coset-equality-into-membership
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The equality $(gZ)^i=g^i Z$ and the rule for negative powers use multiplication in $G/Z$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Passing from $aZ=g^i Z$ to $a=g^i z$ with $z\in Z$ uses the criterion for equality of two cosets.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The observation $a=ae\in aZ$ uses the definition of the coset $aZ$.
 annotations:
   technique_note:
   - '[[tech.turn-coset-equality-into-membership]].'

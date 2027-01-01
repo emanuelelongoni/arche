@@ -21,6 +21,13 @@ source:
 references:
 - grp.permutations.eg-order-landau-table
 - grp.permutations.order-from-cycle-type
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The definition of the order of an element supplies the quantity whose largest value in $S_n$ is assumed by $g(n)$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The symmetric group definition supplies $S_n$ and its elements, among which the largest order is taken.
 relations:
 - relation: uses
   target: grp.permutations.order-from-cycle-type

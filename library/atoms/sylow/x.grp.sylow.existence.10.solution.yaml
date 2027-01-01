@@ -29,6 +29,31 @@ references:
 - grp.sylow.existence.proof-embed-in-gl
 - grp.sylow.sylow-of-gl
 - tech.stabilise-a-flag
+requires:
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: Evaluating its formula gives $|GL_3(\mathbb{F}_2)|=7\cdot6\cdot4=168=2^3\cdot21$ in part (a).
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The diagonal entries of an upper unitriangular matrix are $1$, so the three entries above them give $|U|=2^3=8$ and decide when $M_\sigma\in U$.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: It gives the matrix product and invertibility in $GL_3(\mathbb{F}_2)$ used to read membership in $gUg^{-1}$ from the action on the columns $f_1, f_2, f_3$.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: It gives $|S_3|=6$, so the full power of $2$ in $|S_3|$ is $2$ and the subgroup sought has order dividing $6$.
+- atom: grp.homs.preimage-of-subgroup
+  capability: apply
+  reason: It makes the set of $\sigma$ with $M_\sigma\in gUg^{-1}$ a subgroup of $S_3$ as the preimage of a subgroup under the homomorphism $\sigma\mapsto M_\sigma$.
+- atom: grp.homs.image-of-normal-subgroup
+  capability: apply
+  reason: It makes the image of that subgroup under the injective homomorphism into $gUg^{-1}$ a subgroup, so its order divides $8$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: It gives that $gUg^{-1}$ has order $8$, which is used when the image subgroup is bounded by that order.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It bounds the resulting subgroup order by the divisors of both $|S_3|=6$ and $8$, so that it is a power of $2$ dividing $6$.
 annotations:
   technique_note:
   - '[[tech.stabilise-a-flag]].'

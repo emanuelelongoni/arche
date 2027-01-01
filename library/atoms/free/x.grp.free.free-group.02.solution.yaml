@@ -24,6 +24,25 @@ techniques: []
 references:
 - grp.free.eg-computing-in-f2
 - grp.free.homs-out-of-a-presentation
+requires:
+- atom: grp.free.universal-property
+  capability: apply
+  reason: The opening sentence uses the universal property to evaluate $f$ and $g$ on a word letter by letter.
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: Products such as $(1\,2)(1\,2\,3)=(2\,3)$ are computed in the symmetric group $S_3$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The transpositions $(1\,2)$, $(2\,3)$ and the cycles $(1\,2\,3)$, $(1\,3\,2)$ are read in cycle notation.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The description of $f(w_1)=(2\,3)$ as $(1\,2)$ with its points renamed by $(1\,2\,3)$ uses that conjugation relabels a permutation.
+- atom: grp.foundations.integer-powers
+  capability: apply
+  reason: The signed sums such as $g(w_1)=-3+2+3$ and the positive and negative permutation powers use integer powers.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: To decide kernel membership, the solution checks whether the computed value is $e$, using the definition of the kernel of a homomorphism.
 annotations:
   technique_note:
   - None from the registry; the solution applies the formula of the universal property.

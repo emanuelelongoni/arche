@@ -20,3 +20,25 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The argument begins with $\Phi=\Phi(G)$ and forms $V=G/\Phi$, so the Frattini subgroup must be understood.
+- atom: grp.pgroups.rank-of-p-group
+  capability: read
+  reason: The exponent $d=d(G)$ in the count $(p^{d-1}-1)/(p-1)$ uses the rank of a $p$-group.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The group $V=G/\Phi$ and the images $H\Phi/\Phi$ are quotient-group constructions.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The pairs $(H,M)$ use a maximal subgroup $M$ of $G$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Step (3) counts subgroups of index $p$ of $V$ containing the line $H\Phi/\Phi$.
+- atom: grp.zoo.elementary-abelian-subgroups-are-subspaces
+  capability: read
+  reason: In the elementary abelian group $V$, the line $H\Phi/\Phi$ and the subgroups of index $p$ are treated as vector subspaces and hyperplanes.
+- atom: grp.homs.correspondence
+  capability: read
+  reason: Step (3) passes from maximal subgroups containing $H$ to subgroups of $V$ containing $H\Phi/\Phi$ by the correspondence theorem.

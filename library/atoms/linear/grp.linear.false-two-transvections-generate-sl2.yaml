@@ -12,3 +12,13 @@ source:
   last: 450
 references:
 - grp.linear.sl2-over-the-integers
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The group $SL_2(F)$ whose generation is claimed is the group of determinant-one matrices.
+- atom: grp.linear.transvection
+  capability: read
+  reason: '$E_{12}(1)$ and $E_{21}(1)$ are elementary transvections, so their definition is needed.'
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The claim says these two elements generate $SL_2(F)$.

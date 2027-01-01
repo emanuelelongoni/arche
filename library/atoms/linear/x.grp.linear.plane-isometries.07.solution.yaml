@@ -17,6 +17,13 @@ references:
 - grp.linear.euclidean-group-decomposition.proof-translate-back-to-the-origin
 - grp.linear.false-every-isometry-is-linear
 - grp.linear.pgl2-sharply-three-transitive
+requires:
+- atom: grp.linear.plane-isometry
+  capability: read
+  reason: The definition makes $O_2$ the set of isometries fixing $0$, so the solution can say that $f(0)=0$ only when $f\in O_2$ and that the constructed $s$ lies in $O_2$.
+- atom: grp.linear.false-every-isometry-is-linear.witness
+  capability: apply
+  reason: The witness is a distance-preserving map that is not linear, which shows that line D is the line not belonging to the proof.
 annotations:
   technique_note:
   - None from the registry. The lines follow [[grp.linear.euclidean-group-decomposition.proof-translate-back-to-the-origin]].

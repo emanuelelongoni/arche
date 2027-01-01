@@ -42,3 +42,37 @@ references:
 - grp.series.minimal-normal-subgroup
 - grp.series.normal-subgroups-of-products-of-simple-groups
 - grp.zoo.a5-normal-subgroups
+requires:
+- atom: grp.zoo.a4
+  capability: read
+  reason: Case 1 works inside $A_4$ and uses its subgroup $V_4$ consisting of the double transpositions.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: read
+  reason: The claim that $V_4$ is normal in $A_4$ uses that conjugation preserves the cycle type $2+2$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Both cases ask whether $V_4$ and $B$ are simple and use the exclusion of normal subgroups strictly between $1$ and the whole group.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The text repeatedly tests whether a subgroup is normal in $A_4$, $V_4$, $B$, or $W$.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: read
+  reason: The subgroups of $V_4$ being $1$, the three of order $2$, and $V_4$ restricts the normal subgroups of $A_4$ inside $V_4$.
+- atom: grp.zoo.a5
+  capability: read
+  reason: Case 2 uses the group $A_5$ of even permutations of five points and its order $60$.
+- atom: grp.zoo.a5-normal-subgroups
+  capability: apply
+  reason: Simplicity of the two copies of $A_5$ is used to show that $A$ and $A^\ast$ have no proper non-trivial normal subgroups.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: Elements of $A$ and $A^\ast$ move disjoint sets of points, so they commute and $AA^\ast$ is a direct product.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The subgroup $B = A A^\ast$ is recognised as the internal direct product $A \times A^\ast$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroup $B$ is normal in $W$ because its index in $W$ is $2$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The argument that no normal subgroup lies strictly between $1$ and $B$ uses that $A$ has trivial centre.

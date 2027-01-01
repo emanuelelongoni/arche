@@ -14,3 +14,16 @@ source:
   last: 169
 references:
 - grp.solvable.abelian-quotient-criterion
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The abelianisation is the quotient of $G$ by its derived subgroup $G'$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: '$G^{\mathrm{ab}}$ is defined as the quotient group $G / G''$.'
+- atom: grp.homs.canonical-projection
+  capability: read
+  reason: The definition includes the quotient map $\pi(g) = gG'$.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: It supplies that $G'$ is normal, so that $G/G'$ is a group, and that this quotient is abelian.

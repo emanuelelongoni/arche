@@ -19,3 +19,16 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The map $\rho$ sends $h$ to the coset $hN$ in the quotient group $G/N$, whose elements and multiplication must be understood.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Step (1) checks the product-preserving condition for $\rho$, and the missing step concerns its kernel.
+- atom: grp.homs.first-isomorphism
+  capability: read
+  reason: Step (4) quotes the first isomorphism theorem to obtain $H/(H\cap N)\cong HN/N$ from the map on $H$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis $N\trianglelefteq G$ and the normality needed for the quotient $G/N$ express the notion of a normal subgroup.

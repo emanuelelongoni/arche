@@ -20,6 +20,22 @@ references:
 - grp.extensions.central-extensions-of-c2-by-v4
 - grp.extensions.commutator-pairing
 - tech.compute-with-central-commutators
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: Two lifts of the same element of $V_4$ differ by a kernel element, which gives every element as $\iota(a)$ times one of $e, g, h, gh$.
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: The kernel elements $\iota(a)$ are central, so they commute with $g$ and $h$ when the products are compared.
+- atom: grp.extensions.commutator-pairing
+  capability: apply
+  reason: Since $V_4$ is abelian, item 1 gives that $[h, g]$ lies in $\iota(A)$ and is central.
+- atom: grp.pgroups.class-two-identities
+  capability: apply
+  reason: With central commutators the exchange rule gives $(gh)^2 = [h, g]\, g^2 h^2$, so $g^2 = h^2 = (gh)^2 = e$ forces $[h, g] = e$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The four elements $e$, $\pi(g)$, $\pi(h)$ and $\pi(gh)$ exhaust $V_4$, so their lifts together with the kernel give every element of $G$.
 annotations:
   technique_note:
   - '[[tech.compute-with-central-commutators]].'

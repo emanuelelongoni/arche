@@ -33,3 +33,16 @@ references:
 - grp.homs.correspondence
 - grp.pgroups.maximal-subgroups
 - grp.pgroups.two-groups-of-maximal-class-data
+requires:
+- atom: grp.pgroups.cyclic-index-p-normal-form
+  capability: apply
+  reason: The example uses the power formula of part 5 to compute $(xy)^2 = x^{1+r+s}$.
+- atom: grp.pgroups.two-groups-of-maximal-class-data
+  capability: apply
+  reason: The rows for element orders, centre and derived subgroup at $n = 4$ come from this data theorem on the four families of $2$-groups.
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: The statement that a maximal subgroup has index $2$ and contains the square of every element uses the theorem on maximal subgroups of a $p$-group.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The correspondence between the three subgroups of order $2$ of $G/\langle x^2 \rangle$ and the three maximal subgroups uses the correspondence theorem.

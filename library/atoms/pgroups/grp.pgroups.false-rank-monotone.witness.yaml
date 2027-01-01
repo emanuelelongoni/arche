@@ -17,3 +17,13 @@ source:
 refutes: grp.pgroups.false-rank-monotone
 references:
 - grp.classification.order-up-to-15
+requires:
+- atom: grp.pgroups.rank-of-p-group
+  capability: apply
+  reason: The claim is refuted by computing $d(G) = 2$ and $d(H) = 3$.
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: It gives $\Phi(G) = G^p G'$, from which one finds $\Phi(G) = \langle a^2, b \rangle$ and that $\Phi(H)$ is trivial.
+- atom: grp.zoo.elementary-abelian
+  capability: recognise
+  reason: You must see that $H = \langle a^2, b, c \rangle$, of order $8$, is elementary abelian.

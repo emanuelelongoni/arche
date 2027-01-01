@@ -12,3 +12,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.series.chief-series
+  capability: read
+  reason: The question asks for the number of chief series of the two groups, so the definition of a chief series is essential.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Both groups are written as direct products, $C_p\times C_p$ and $D_4\times C_2$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The group $D_4$ in the second direct product is the dihedral group described in this data sheet.

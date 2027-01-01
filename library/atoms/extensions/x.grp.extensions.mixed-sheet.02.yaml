@@ -17,3 +17,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $Q=G/A$ and its element $t=1+A$ are read in the quotient group of $G$ by the subgroup $A$.
+- atom: grp.extensions.section
+  capability: read
+  reason: The map $s$ with $s(t^k)=k$ is a section for the extension $G\to Q$, and part (b) asks when such a section is homomorphic.
+- atom: grp.extensions.factor-set
+  capability: read
+  reason: Part (a) asks for the factor set of the section $s$, so the notion defined by the factor-set theorem is needed.
+- atom: grp.products.complement
+  capability: read
+  reason: Part (c) asks how many complements the normal subgroup $A$ has in $G$, which is the notion defined for a normal subgroup and a subgroup meeting it trivially.

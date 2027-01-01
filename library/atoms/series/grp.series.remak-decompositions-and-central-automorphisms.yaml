@@ -24,3 +24,25 @@ source:
   last: 258
 references:
 - grp.series.exchange-property
+requires:
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: The hypothesis of the theorem is that $G$ satisfies Max-n and Min-n, so those conditions must be known.
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The terms Remak decomposition and the factors $H_i$, $K_i$ come from the definition of a Remak decomposition.
+- atom: grp.products.internal-product-of-many
+  capability: read
+  reason: The projections $\pi_i$ and $p_i$ onto the factors of a Remak decomposition are the projections of an internal product of several factors.
+- atom: grp.series.central-automorphism
+  capability: read
+  reason: The conclusion that $\theta$ is a central automorphism uses the definition of a central automorphism.
+- atom: grp.series.exchange-property
+  capability: state
+  reason: The numbering of the $K_i$ is the one from part 2 of the exchange property, and the formula for $\theta$ depends on that numbering.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Part 2 says that the action of $\operatorname{Aut}_c(G)$ on the Remak decompositions is transitive, so the notion of transitive action is needed.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Part 3 counts the orbit $\mathcal{R}(G)$ and uses the finite orbit–stabiliser formula with stabiliser $S$.

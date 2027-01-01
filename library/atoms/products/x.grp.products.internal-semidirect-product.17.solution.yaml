@@ -24,6 +24,22 @@ references:
 - grp.products.eg-no-decomposition
 - grp.products.eg-triangular-by-diagonal
 - grp.products.semidirect-by-retraction
+requires:
+- atom: grp.products.semidirect-by-retraction
+  capability: apply
+  reason: The retraction criterion gives the bijection between idempotent endomorphisms and decompositions $G=N \rtimes H$ used for all four counts.
+- atom: grp.products.eg-no-decomposition
+  capability: apply
+  reason: The example states that $C_4$ and $Q_8$ admit no non-trivial semidirect decomposition, giving their count $2$.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: It provides the three subgroups of order $2$ of $V_4$ that are counted with their complements.
+- atom: grp.products.complement
+  capability: read
+  reason: The counts for $V_4$ and $S_3$ use the meaning of a complement of a normal subgroup.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: It lists the three subgroups of order $2$ of $S_3$ and shows that $A_3$ is normal, so those three subgroups are precisely the complements of $A_3$.
 annotations:
   technique_note:
   - None from the registry. The count is read off the bijection of [[grp.products.semidirect-by-retraction]].

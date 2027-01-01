@@ -24,3 +24,16 @@ references:
 - grp.linear.count-independent-tuples
 - grp.pgroups.elementary-abelian-subgroup-count
 - grp.zoo.elementary-abelian-subgroup-count
+requires:
+- atom: grp.zoo.elementary-abelian-subgroups-are-subspaces
+  capability: apply
+  reason: The lemma identifies the subgroups of $E=C_p^n$ of order $p^k$ with the $k$-dimensional subspaces.
+- atom: grp.linear.count-independent-tuples
+  capability: apply
+  reason: The count of linearly independent $k$-tuples supplies the numerator $(p^n-1)(p^n-p)\cdots(p^n-p^{k-1})$.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: The notions of basis and dimension are what make each $k$-dimensional subspace counted by its ordered bases.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The fibre rule justifies dividing the number of ordered bases by the fixed number of bases belonging to each subspace.

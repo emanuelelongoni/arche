@@ -14,3 +14,22 @@ source_proof_group:
 - grp.series.composition-series-through-a-normal-subgroup.proof-refine-until-the-length-bound
 - grp.series.composition-series-through-a-normal-subgroup.proof-splice-composition-series-of-the-factors
 references: []
+requires:
+- atom: grp.series.composition-series-through-a-normal-subgroup.proof-refine-until-the-length-bound
+  capability: reconstruct
+  reason: The comparison says this insertion proof is a global count that forces a process to stop and needs no existence theorem.
+- atom: grp.series.composition-series-through-a-normal-subgroup.proof-splice-composition-series-of-the-factors
+  capability: reconstruct
+  reason: The comparison says this splicing proof works gap by gap and needs existence only for the factors.
+- atom: grp.series.refinement
+  capability: read
+  reason: The comparison speaks of composition series refining a given series.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The choice in each gap is a composition series of the corresponding factor.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The characterisation of refinements by independent choices in the factors comes from the correspondence theorem.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The factors are the quotient groups $G_i/G_{i+1}$ whose composition series are chosen.

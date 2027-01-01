@@ -15,6 +15,22 @@ techniques: []
 references:
 - grp.classification.order-up-to-15
 - grp.permutations.minimal-degree
+requires:
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: Cayley's theorem identifies each group of order $n$ with a subgroup of $S_n$.
+- atom: grp.homs.isomorphic-groups
+  capability: apply
+  reason: The counting separates isomorphism classes and notes that each class gives at least one subgroup of $S_n$ while different classes give different subgroups.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The number of $n$-element subsets of $S_n$ is $\binom{n!}{n}$ because $S_n$ has $n!$ elements.
+- atom: comb.tally.maps
+  capability: apply
+  reason: Part (a) counts an $n \times n$ array with entries in $\{1,\dots,n\}$ as a word of length $n^2$, giving $n^{n^2}$ possible arrays.
+- atom: grp.foundations.cayley-table
+  capability: apply
+  reason: A group on $\lbrace 1,\dots,n\rbrace$ is fixed by its multiplication table, an $n \times n$ array with entries in $\lbrace 1,\dots,n\rbrace$.
 annotations:
   technique_note:
   - None from the registry. The proof is a pigeonhole count over a finite set that Cayley's theorem provides.

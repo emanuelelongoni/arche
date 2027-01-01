@@ -20,3 +20,10 @@ source:
 references:
 - grp.free.false-unshortenable-set-is-a-basis
 - grp.free.nielsen-schreier.proof-nielsen-reduction
+requires:
+- atom: grp.free.nielsen-schreier.proof-nielsen-reduction
+  capability: apply
+  reason: The shortening moves replace entries by inverse and product operations while keeping the subgroup generated, which justifies the three successive lists leading to $b,\ a$.
+- atom: grp.free.free-group
+  capability: read
+  reason: The definition of a free basis tells why reaching $\langle a, b \rangle = F(a, b)$ gives the basis $\lbrace a, b \rbrace$, while a non-empty reduced word with value $e$ shows that the original three words are not one.

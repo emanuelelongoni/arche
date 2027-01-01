@@ -23,6 +23,22 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: Step 4 uses the action of permutations on the pentads as a homomorphism into the symmetric group on them.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The proof speaks of fixed points, transpositions and the disjoint cycles of permutations.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: A fixed-point-free involution on the six pentads is concluded to be a product of three disjoint transpositions by the disjoint cycle decomposition.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The last sentence decides whether the resulting automorphism is inner, so the definition of an inner automorphism is needed.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: An inner automorphism is said to carry transpositions to transpositions because conjugation only relabels the moved points.
 proves: grp.small-simple.synthemes
 parts:
 - id: idea

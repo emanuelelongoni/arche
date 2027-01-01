@@ -20,3 +20,28 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.free.sanov-subgroup
+  capability: read
+  reason: The opening refers to the theorem on two shears for $|m|\ge 2$, which fixes the range left for exploration.
+- atom: grp.free.word
+  capability: read
+  reason: Parts (c) and (e) speak of a reduced word in $x,y$ and of its value at $(a_m,b_m)$.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: Parts (c) and (e) require the notion of a non-empty reduced word.
+- atom: grp.free.free-group
+  capability: read
+  reason: Parts (e) and (f) ask whether $a_m,b_m$ are a free basis, which is the free-group notion.
+- atom: grp.extensions.elementary-trace-identities
+  capability: read
+  reason: Part (a) asks for the trace of $a_m^p b_m^q$, and the trace of a square matrix is the sum of its diagonal entries.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: Part (b) concerns a real $2\times 2$ matrix $M$ of determinant $1$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (b) asks for the order of $M$ when its trace is $0$, $1$ or $-1$.
+- atom: ring.poly.evaluation
+  capability: read
+  reason: Part (e) asks when $m$ is a root of a non-zero polynomial with integer coefficients, which is the vanishing of its evaluated value.

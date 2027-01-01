@@ -41,6 +41,34 @@ references:
 - grp.zoo.dn-two-involutions
 - tech.check-on-generators
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The proof passes from a subgroup containing $a$ and $c$ to containment of the whole generated group $G$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The equalities $a^{-1}=a$ and $b^{-1}=b$, and the contradiction with $b$ having order $2$, use the element-order condition.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: The elements sending $N$ to itself form the normaliser, and it contains the generators of $G$.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: The proof uses that $N\langle a\rangle$ is a subgroup when $N$ is normal.
+- atom: grp.products.semidirect-decomposition
+  capability: apply
+  reason: From $G=N\langle a\rangle$ and $N\cap\langle a\rangle=\lbrace e\rbrace$ it obtains $G=N\rtimes\langle a\rangle$.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: The recognition theorem identifies $G$ with the semidirect product with action given by inversion.
+- atom: grp.products.semidirect-relabel-factors
+  capability: apply
+  reason: Relabelling $\langle a\rangle$ as $C_2$ is needed before writing $G\cong\operatorname{Dih}(N)$.
+- atom: grp.products.generalised-dihedral
+  capability: apply
+  reason: The cases $N\cong C_n$ and $N\cong\mathbb{Z}$ give $\operatorname{Dih}(C_n)\cong D_n$ and $\operatorname{Dih}(\mathbb{Z})\cong D_\infty$.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: The cyclic subgroup $N=\langle c\rangle$ is identified with $C_n$ when $c$ has order $n$ and with $\mathbb{Z}$ when $c$ has infinite order.
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]]; [[tech.check-on-generators]] for the normality of $N$.'

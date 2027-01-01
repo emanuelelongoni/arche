@@ -17,3 +17,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: All three parts are assertions about elements of $S_n$ or $S_3$, so the symmetric groups must be understood.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The definition given in the question, and parts (a) and (b), use elements of order exactly $2$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (c) asks for two involutions that commute, so the definition of commuting elements is needed.

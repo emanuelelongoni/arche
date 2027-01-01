@@ -17,3 +17,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.rank
+  capability: read
+  reason: The question asks for ranks of subgroups and for a subgroup free of rank $10$ or rank $8$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The question fixes subgroups of index $5$, index $4$ or finite index and asks in part (b) for an index.

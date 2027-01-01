@@ -16,3 +16,13 @@ source_proof_group:
 - grp.zoo.cn-generators.proof-bezout
 - grp.zoo.cn-generators.proof-order-of-a-power
 references: []
+requires:
+- atom: grp.zoo.cn-generators.proof-bezout
+  capability: read
+  reason: The comparison says the Bezout proof works with subgroups, shows $\langle k\rangle = \langle \gcd(k, n)\rangle$, and needs the lattice theorem.
+- atom: grp.zoo.cn-generators.proof-order-of-a-power
+  capability: read
+  reason: The comparison says this counting proof imports the order of a power and counts residues to get the elements of order $d$ without the subgroup picture.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The comparison describes the elements of order $d$ as coming in one block of $\varphi(d)$ generators of the single subgroup of order $d$.

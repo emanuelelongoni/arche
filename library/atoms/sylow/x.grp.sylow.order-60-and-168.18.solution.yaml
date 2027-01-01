@@ -33,6 +33,40 @@ references:
 - grp.sylow.product-with-normal-p-subgroup
 - tech.pass-through-a-characteristic-subgroup
 - tech.show-normal-by-uniqueness
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: It gives $|N_G(P)|=60/n_5=10$ and the values of $n_5$ in groups of order $20$ and $10$ used later.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: If $P$ normalises $L$, then the factors permute, so $PL=LP$ is a subgroup of $G$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The size of $PL$ is $5|L|$, giving $15$, $20$ or $30$ in the three cases.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: The orders $5$ and $|L|$ are coprime, so $P\cap L$ is trivial in the product formula.
+- atom: grp.sylow.order-pq-structure
+  capability: apply
+  reason: For the product of order $15$, it supplies the uniqueness of the subgroup of order $5$.
+- atom: grp.sylow.order-30
+  capability: apply
+  reason: A group of order $30$ has exactly one subgroup of order $5$, so in the case $|PL|=30$ the subgroup $P$ is unique.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Uniqueness of the subgroup of order $5$ in $PL$ makes $P$ normal in $PL$.
+- atom: grp.cosets.normaliser-universal-property
+  capability: apply
+  reason: It turns normality of $P$ in $PL$ into $PL\le N_G(P)$, contradicting the order $10$, and also says a normal $L$ is normalised by $P$.
+- atom: grp.sylow.order-12
+  capability: apply
+  reason: A group $N$ of order $12$ has a normal Sylow $2$- or Sylow $3$-subgroup $M$.
+- atom: grp.homs.characteristic-subgroup
+  capability: apply
+  reason: A subgroup of order $4$ or $3$ that is unique in $N$ is carried to itself by every automorphism of $N$, hence is characteristic in $N$.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: Since $M$ is characteristic in the normal subgroup $N$, it is normal in $G$, giving a forbidden normal subgroup of order $3$ or $4$.
 annotations:
   technique_note:
   - '[[tech.pass-through-a-characteristic-subgroup]], [[tech.show-normal-by-uniqueness]].'

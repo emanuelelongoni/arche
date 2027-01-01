@@ -21,3 +21,28 @@ references:
 - grp.series.maximal-normal-subgroup
 - grp.series.subnormal-closure-properties
 - grp.zoo.pruefer-group-subgroups
+requires:
+- atom: grp.series.composition-series-exists.proof-descend-through-maximal-normal-subgroups
+  capability: reconstruct
+  reason: The comparison says this descending proof builds the series one simple quotient at a time and needs maximal normal subgroups and falling orders.
+- atom: grp.series.composition-series-exists.proof-take-a-series-of-greatest-length
+  capability: reconstruct
+  reason: The comparison says this proof shows a longest series must be a composition series and uses the bound $n\le log_2 |G|$.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The comparison asks when a longest series without repeated terms is a composition series and when a group has one.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The chain conditions and the transitivity step concern subnormal subgroups and subnormal series.
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: The generalisation assumes the ascending and descending chain conditions on subnormal subgroups.
+- atom: grp.series.subnormal-closure-properties
+  capability: apply
+  reason: The descent stays inside subnormal subgroups because subnormality is transitive, so a normal subgroup of a term is subnormal in $G$.
+- atom: grp.series.maximal-normal-subgroup
+  capability: apply
+  reason: The descent can always continue because every non-trivial relevant group has a maximal normal subgroup.
+- atom: grp.zoo.pruefer-group-subgroups
+  capability: state
+  reason: The Prüfer group shows that the descending chain condition alone does not provide a maximal proper subgroup from which the descent can start.

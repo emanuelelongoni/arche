@@ -22,6 +22,31 @@ references:
 - grp.zoo.d4-recognition
 - grp.zoo.q8
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: The solution says an automorphism is determined by the images of $r$ and $s$, which uses the theorem on homomorphisms determined on generators.
+- atom: grp.homs.automorphisms-permute-classes
+  capability: apply
+  reason: The image of $s$ is known to have order $2$ because an automorphism preserves element orders.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The count looks for images of $s$ that are elements of order $2$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The four reflections and the products $r^k s$ are the elements of $D_4$ listed there.
+- atom: grp.zoo.d4-recognition
+  capability: apply
+  reason: Each reflection $b$ gives an automorphism because $b \notin \langle r \rangle$, $b^2 = e$ and $brb^{-1} = r^{-1}$, which is the recognition lemma.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: The centraliser of $r$ is $C(r) = \langle r \rangle$ by the class and centraliser information for $D_4$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The notation $C(r)$ and the condition that $g$ commutes with $r$ use the centraliser of an element.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The final distinction between the inner automorphisms $\alpha^0$ and $\alpha^2$ and the outer ones uses the definition of inner automorphisms.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]].'

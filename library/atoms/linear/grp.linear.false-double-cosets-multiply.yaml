@@ -12,3 +12,13 @@ source:
   last: 728
 references:
 - grp.linear.bn-pair-of-gl
+requires:
+- atom: grp.linear.bruhat
+  capability: read
+  reason: The cells $BP_wB$ and $BP_{w'}B$ multiplied in the claim are the Bruhat double cosets defined there.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The subgroup $B$ is the upper triangular matrix subgroup appearing in each double coset.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The product $(BP_wB)(BP_{w'}B)$ is a product of two subsets of the group, whose definition is needed.

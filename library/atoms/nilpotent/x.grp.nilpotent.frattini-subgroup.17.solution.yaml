@@ -26,6 +26,16 @@ references:
 - grp.nilpotent.abelian-normal-complemented
 - tech.choose-an-extremal-object
 - tech.supplement-a-maximal-subgroup
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: It gives a maximal subgroup $K$ when $N \cap H \not\le \Phi(H)$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The maximality of $K$ is used to force $(N \cap H)K = H$ once it is a larger subgroup.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Since $N \cap H$ is normal in $H$, the product $(N \cap H)K$ is a subgroup of $H$.
 annotations:
   technique_note:
   - '[[tech.choose-an-extremal-object]], [[tech.supplement-a-maximal-subgroup]].'

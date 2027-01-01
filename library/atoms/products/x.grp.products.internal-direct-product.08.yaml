@@ -19,3 +19,22 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis says that $N_1$ and $N_2$ are each normal in both $H_1$ and $H_2$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: All four factors such as $H_1/N_1$ and $H_2/N_2$ are quotient groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The expressions compared on the two sides use the direct product of two quotient groups.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The true-or-false question asks whether the two products are isomorphic.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: Part (a) assumes that the ambient group is the internal direct product of $H_1$ and $H_2$.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Part (d) uses the orders $|H_1|$, $|H_2|$, $|N_1|$ and $|N_2|$.

@@ -29,6 +29,22 @@ references:
 - grp.permutations.generators-of-sn.proof-sort-by-adjacent-swaps
 - tech.reach-a-known-generating-set
 - tech.reduce-to-the-identity-by-generators
+requires:
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The opening computation reads $\psi_k$ as the reversal sending $i$ to $k-i$ and identifies $\psi_{k+1}\psi_k$ with the cycle $(1\,2\,\cdots\,k)$.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Since each $\psi_k$ is built from transpositions and is its own inverse, undoing the right multiplications recovers $\pi$ as a product of them.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: The transpositions in each $\psi_k$ have disjoint supports, so they commute and their product is an involution.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: A group containing $(1\,2)$ and $(1\,2\,\cdots\,n{-}1)$ contains the subgroup they generate, which is $S_{n-1}$.
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: Part (iv) of the theorem says that $(1\,2)$ and $(1\,2\,\cdots\,n{-}1)$ generate $S_{n-1}$.
 annotations:
   technique_note:
   - '[[tech.reach-a-known-generating-set]] (first proof); [[tech.reduce-to-the-identity-by-generators]]

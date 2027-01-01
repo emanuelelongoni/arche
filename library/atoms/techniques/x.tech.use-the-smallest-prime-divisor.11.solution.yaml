@@ -21,6 +21,16 @@ references:
 - grp.sylow.p-core
 - grp.sylow.product-with-normal-p-subgroup
 - tech.multiply-by-a-normal-subgroup
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The proof takes a Sylow $p$-subgroup $P$ and uses that $P$ already has the largest possible $p$-power order, so $NP=P$.
+- atom: tech.multiply-by-a-normal-subgroup
+  capability: apply
+  reason: Because $N$ is normal, the product $NP$ is a subgroup of $G$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange makes $|N\cap P|$ divide the $p$-power orders of the factors, so the displayed quotient is a power of $p$.
 annotations:
   technique_note:
   - '[[tech.multiply-by-a-normal-subgroup]]. The move is not used: the hypothesis on $p$ is idle.'

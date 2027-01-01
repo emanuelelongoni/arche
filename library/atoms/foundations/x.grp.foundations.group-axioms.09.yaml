@@ -30,3 +30,25 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The claim says that the non-zero classes form a group and the proof checks associativity, a neutral element and inverses, so the definition of a group is used.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The symbols $[1],[2],\dots,[n-1]$ denote the non-zero residue classes of $\mathbb{Z}/n$.
+- atom: nt.division.congruence
+  capability: read
+  reason: Passing multiplication to classes and using $[ax]=[ay]$ to infer $[x-y]=[0]$ uses congruence modulo $n$ and its compatibility with products.
+- atom: grp.foundations.operation
+  capability: read
+  reason: Line (4) asserts that multiplication is a binary operation on the set $N$ of non-zero classes.
+- atom: grp.foundations.associativity
+  capability: read
+  reason: Line (1) asserts that multiplication of classes is associative and line (4) uses that property, so the meaning of associativity must be known.
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: Lines (1) and (4) say that $[1]$ is neutral, so the defining property of a neutral element is needed.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: read
+  reason: Line (6) uses that an injective map from the finite set $N$ to itself is onto.

@@ -15,3 +15,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The question studies the subgroup lattice of the cyclic group $C_n$.
+- atom: grp.foundations.subgroups-form-a-complete-lattice
+  capability: read
+  reason: The join $H\vee K$ in the definition of a complement is taken in the lattice $\operatorname{Sub}(C_n)$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The question asks for the number of maximal subgroups of $C_n$.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: It asks whether $\operatorname{Sub}(C_n)$ is a chain.
+- atom: grp.order.distributive-lattice
+  capability: read
+  reason: It asks whether $\operatorname{Sub}(C_n)$ is isomorphic to a lattice of subsets, a Boolean lattice notion.

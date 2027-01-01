@@ -33,6 +33,16 @@ references:
 - grp.free.walks-in-a-tree
 - tech.choose-an-extremal-object
 - tech.walk-in-a-tree
+requires:
+- atom: grp.free.free-action-on-a-tree
+  capability: apply
+  reason: It supplies the free action, tree automorphisms and invariant distances used when examining $d(v,gv)$ and the translates by $g^k$.
+- atom: grp.free.walks-in-a-tree
+  capability: apply
+  reason: Statement 1 says that the non-backtracking walk of length $km$ from $v$ to $g^kv$ cannot close, so $g^kv\ne v$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Having $g^k\ne e$ for every $k\ge1$ is precisely what it means for $g$ to have infinite order.
 annotations:
   technique_note:
   - '[[tech.choose-an-extremal-object]]: a vertex moved the least distance. [[tech.walk-in-a-tree]] (proposed

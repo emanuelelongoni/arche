@@ -38,6 +38,34 @@ references:
 - tech.act-by-conjugation-on-elements
 - tech.bound-the-index-of-an-intersection
 - tech.check-on-generators
+requires:
+- atom: grp.actions.conjugation-action-properties
+  capability: apply
+  reason: The proof identifies the class of each $g_i$ with the orbit and $C_G(g_i)$ with the stabiliser under conjugation.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: 'It concludes that $[G : C_G(g_i)]$ is the size of the class by the orbit-stabiliser relation.'
+- atom: grp.cosets.centre-from-generators
+  capability: apply
+  reason: The step $Z(G) = \bigcap_i C_G(g_i)$ uses that the $g_i$ generate $G$ and that commuting with each generator means commuting with all of $G$.
+- atom: grp.cosets.poincare
+  capability: apply
+  reason: Poincaré's index bound gives finite index for the intersection $\bigcap_i C_G(g_i)$ of the finitely many finite-index centralisers.
+- atom: grp.extensions.schur-centre-finite-index
+  capability: apply
+  reason: The finiteness of $G'$ is then exactly Schur's theorem for the finite-index centre just proved.
+- atom: grp.abelian.finitely-generated-structure
+  capability: apply
+  reason: Applied to the finitely generated abelian group $G/G'$, it gives the finite torsion subgroup $\bar T$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The proof uses that $G'$ is the commutator subgroup and that $G/G'$ is abelian.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The identity coset $G'$ in the quotient gives $(gG')^r = G'$ exactly when $g^r \in G'$, which is used in both directions of the finite-order argument.
+- atom: tech.lift-from-a-quotient
+  capability: apply
+  reason: The preimage $T$ of $\bar T$ is normal with $|T| = |\bar T| \cdot |G'|$, as lifting a subgroup through the quotient multiplies its order by the finite kernel.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-elements]]; [[tech.bound-the-index-of-an-intersection]] (through [[grp.cosets.poincare]]);

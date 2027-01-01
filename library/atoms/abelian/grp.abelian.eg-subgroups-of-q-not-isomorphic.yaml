@@ -33,3 +33,16 @@ references:
 - grp.abelian.finitely-generated-subgroups-of-q
 - grp.homs.first-isomorphism
 - grp.zoo.q-subgroup-classification
+requires:
+- atom: grp.abelian.finitely-generated-subgroups-of-q
+  capability: apply
+  reason: Parts 1 and 2 show that any two elements of each of the five groups lie in a cyclic subgroup and that each of these subgroups of $\mathbb{Q}$ is indecomposable.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The identification $A/pA \cong \mathbb{Z}/p\mathbb{Z}$ is the first isomorphism theorem for $c \mapsto c+pA$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $A/pA$ is formed from the subgroup $pA$ and requires the quotient group construction.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: The existence of $w$ with $w m^k \equiv 1 \pmod p$ uses that a residue coprime to the divisor is invertible.

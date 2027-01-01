@@ -19,3 +19,16 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.cosets.double-coset
+  capability: read
+  reason: Part (a) asks about the number of elements of $HgH$, and parts (b) and (c) ask when two elements lie in different double cosets of $B$.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Part (a) asks whether the number of elements of $HgH$ divides $|\Gamma|$, the order of the finite group.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: Parts (b) and (c) place $g$ in $GL_n(F)$ and $GL_2(F)$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The double cosets in parts (b) and (c) are those of the triangular subgroup $B$.

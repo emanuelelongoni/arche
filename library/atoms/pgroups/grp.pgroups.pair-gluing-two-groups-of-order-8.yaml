@@ -40,3 +40,13 @@ source:
   last: 145
 references:
 - grp.pgroups.false-central-products-of-different-factors-differ
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The table of elements with $g^2=e$ and with $g^2=z$ for $D_4$ comes from its squares and centre.
+- atom: grp.pgroups.elementary-abelian
+  capability: read
+  reason: The observation that the quotient by $Z$ is a vector space over $\mathbb{F}_2$ of dimension $2$ or $4$ identifies an elementary abelian $2$-group.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The multiplication theorem gives $A^2=B^2=C^2=-I$, so all of $\pm A,\pm B,\pm C$ square to $-I$, and it shows that $-I$ commutes while the six elements do not all commute; thus $I,-I$ are the only elements with trivial square and $-I$ is the central element of order $2$.

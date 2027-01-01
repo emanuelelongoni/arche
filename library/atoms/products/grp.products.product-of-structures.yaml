@@ -17,6 +17,13 @@ source:
   last: 182
 references:
 - grp.products.false-product-of-fields-is-a-field
+requires:
+- atom: grp.foundations.algebraic-structure
+  capability: read
+  reason: The construction is for any algebraic structure given by operations and named elements, with the product defined entry by entry.
+- atom: grp.foundations.operation
+  capability: read
+  reason: Understanding what an operation and a named element are is needed before every operation is declared entry by entry on $A\times B$.
 relations:
 - relation: generalises
   target: grp.products.direct-product

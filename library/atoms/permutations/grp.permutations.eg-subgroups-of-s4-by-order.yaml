@@ -26,3 +26,22 @@ source:
 references:
 - grp.zoo.s4-subgroups
 - grp.zoo.s4-subgroups-of-order-6
+requires:
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: The entries $V$ and $d_i$ in the rows of orders $2$ and $4$ are the Klein four-group and its non-identity elements.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The row of order $12$ is $A_4$, and the closing comparison concerns what subgroups it has.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The table and the cyclic-subgroup count speak of transpositions and of $3$-cycles and $4$-cycles.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: 'The rows of orders $6$ and $8$ use stabilisers of points of the acted-on sets: a point of $\{1,2,3,4\}$ and a pairing in the set of the three pairings.'
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: The numbers six $4$-cycles and eight $3$-cycles are the numbers of permutations of those cycle types.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: Describing the generated subgroups as cyclic of orders $3$ and $4$, with two cycles in each, uses the orders of those cycles.

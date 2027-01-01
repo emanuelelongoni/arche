@@ -29,6 +29,31 @@ references:
 - grp.nilpotent.p-groups-nilpotent
 - grp.zoo.dic3-data-sheet
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The argument uses the definition of nilpotence to know that abelian groups are nilpotent, so a non-nilpotent group of order less than $12$ is non-abelian.
+- atom: grp.nilpotent.p-groups-nilpotent
+  capability: apply
+  reason: It rules out groups of prime-power order as non-nilpotent examples below order $12$.
+- atom: grp.classification.order-2p
+  capability: apply
+  reason: It identifies the only non-abelian groups of orders $6$ and $10$ as $S_3$ and $D_5$.
+- atom: grp.nilpotent.eg-frattini-of-dihedral-groups
+  capability: apply
+  reason: It supplies the triviality of $\Phi(S_3)$ and the value $\Phi(D_9) = \langle r^3 \rangle$.
+- atom: grp.nilpotent.eg-frattini-of-s3-a4-s4-a5-sl2-dic3
+  capability: apply
+  reason: It supplies the value $\langle b^2 \rangle$ for the Frattini subgroup of $C_3 \rtimes C_4$.
+- atom: grp.nilpotent.finite-characterisation
+  capability: apply
+  reason: It gives that in a finite nilpotent group elements of coprime orders commute, which excludes $a$ and $b$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The check that $D_9$ has trivial centre is a direct use of commuting with every element.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The rotation and reflection notation $r^k$, $s$ and $r^i s$ in $D_9$ comes from the dihedral group presentation.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

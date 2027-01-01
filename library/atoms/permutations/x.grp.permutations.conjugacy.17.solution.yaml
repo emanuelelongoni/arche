@@ -50,6 +50,22 @@ references:
 - grp.permutations.normal-iff-union-of-classes
 - tech.tabulate-and-guess
 - x.grp.permutations.conjugacy.04
+requires:
+- atom: grp.permutations.centraliser-of-permutation
+  capability: apply
+  reason: Class sizes are computed as $n!$ divided by the centraliser order $\prod_i i^{m_i}m_i!$, and the proof of part (b) compares this $z$ with $n-1$.
+- atom: grp.permutations.eg-conjugacy-classes-of-s4
+  capability: apply
+  reason: The full list for $n=4$ is taken from this example.
+- atom: grp.zoo.s5-class-sizes-by-cycle-type
+  capability: apply
+  reason: The complete list of class sizes for $n=5$ referred to for the $n=5$ row is supplied by that statement.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The lists are indexed by cycle type because each cycle type is one conjugacy class in $S_n$, and part (b) compares classes through their types.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The table and lists use cycle types such as $3,2$ and $1^4$, so cycle type must be understood.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]].'

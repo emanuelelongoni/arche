@@ -12,6 +12,16 @@ source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The claim concerns real square matrices $M$ and $N$.
+- atom: lin.pivot.product
+  capability: read
+  reason: Matrix multiplication gives the entries $(MN)_{ij}=\sum_k M_{ik}N_{kj}$.
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: read
+  reason: The conclusion is that $M$ and $N$ are permutation matrices.
 relations:
 - relation: contrasts-with
   target: ana.quantum.eg-root-of-not

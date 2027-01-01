@@ -22,6 +22,22 @@ source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
 references: []
+requires:
+- atom: ana.near.norm
+  capability: read
+  reason: The proof uses the norm and distance of the complete normed space when it forms the Cauchy sequence $x_n$ and its limit $x$.
+- atom: top.baire.complete
+  capability: apply
+  reason: Completeness is what turns the Cauchy sequence $x_n$ into a vector $x$ with a limit in the space.
+- atom: ana.operators.continuous
+  capability: apply
+  reason: The proof uses that a continuous linear map $T$ has a finite operator norm and stretches vectors by at most this norm.
+- atom: ana.operators.bounded
+  capability: read
+  reason: The inequality for the operator norm controls the difference between the values of $T_n$ at $x$ and at $x_n$.
+- atom: ana.line.supremum
+  capability: apply
+  reason: The first estimate takes a supremum over $h$, and the choice of $T_n$ with norm at least $4^n$ uses that the norms are not bounded above.
 proves: ana.fourier.uniform-boundedness
 parts:
 - id: idea

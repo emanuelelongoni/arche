@@ -19,3 +19,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.abelian.relation-matrix
+  capability: read
+  reason: The group is described by generators $x, y, z$ and three relations, so the relation-matrix construction for abelian groups is needed.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (a) asks for $G$ as a product of cyclic groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The required decomposition is a direct product of cyclic groups, so direct products must be understood.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Parts (b) and (c) ask for orders of elements and numbers of elements of order $2$ or $4$.

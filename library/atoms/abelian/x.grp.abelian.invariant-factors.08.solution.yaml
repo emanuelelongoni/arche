@@ -18,6 +18,13 @@ references:
 - grp.abelian.false-number-of-factors-is-number-of-primes
 - grp.abelian.generators-and-invariant-factors
 - grp.abelian.generators-and-invariant-factors.proof-through-the-p-torsion
+requires:
+- atom: grp.abelian.generators-and-invariant-factors
+  capability: apply
+  reason: The decisive formula $d(G) = \max_p \log_p |G[p]|$ is taken from the theorem on the least number of generators.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The meaning of $G[p]$ in the bound $|G[p]| \le p^2$ comes from the definition of the torsion subgroup.
 annotations:
   technique_note:
   - None from the registry. The answer applies the theorem on generators directly.

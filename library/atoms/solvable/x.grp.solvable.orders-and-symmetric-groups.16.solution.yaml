@@ -43,6 +43,46 @@ references:
 - tech.compare-the-order-with-n-factorial
 - tech.list-the-possible-kernels
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: They give $n_5\mid 24$ and $n_5\equiv 1\pmod 5$, hence $n_5\in\{1,6\}$, and supply the Sylow $5$-subgroups on which $G$ acts.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: It makes $G$ act by conjugation on its six Sylow $5$-subgroups.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: It turns the action on the six Sylow subgroups and the action on three cosets into homomorphisms $G\to S_6$ and $A_6\to S_3$.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: It rules out every nontrivial proper normal subgroup and an index-$2$ normal subgroup of the simple group $G$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: It makes the kernels of the two homomorphisms normal subgroups, so the simplicity arguments apply.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Once those kernels are shown trivial, this gives injectivity of $G\to S_6$ and $A_6\to S_3$.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: It identifies $A_6$ as the index-$2$ kernel of the sign on $S_6$, so $\varphi(G)\cap A_6$ has index $1$ or $2$ in $\varphi(G)$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It gives the index $360/120=3$ of $\varphi(G)$ in $A_6$ and makes the order of a composition factor divide $120$.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: It supplies the action of $A_6$ on the three left cosets of $\varphi(G)$.
+- atom: grp.permutations.an-simple
+  capability: apply
+  reason: It says $A_6$ is simple, so the kernel of $A_6\to S_3$, contained in the proper subgroup $\varphi(G)$, is trivial.
+- atom: grp.solvable.nonsolvable-section-criterion
+  capability: apply
+  reason: Its part (b) produces a non-abelian simple composition factor $F$ from the non-solvable group of order $120$.
+- atom: grp.sylow.no-simple-below-60
+  capability: apply
+  reason: It rules out an order below $60$ for the simple composition factor $F$.
+- atom: grp.sylow.simple-of-order-60
+  capability: apply
+  reason: It identifies the resulting simple factor of order $60$ as isomorphic to $A_5$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]]; [[tech.act-by-conjugation-on-subgroups]]; [[tech.act-on-cosets]];

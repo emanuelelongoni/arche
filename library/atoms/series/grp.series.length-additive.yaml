@@ -16,6 +16,13 @@ source:
   last: 207
 references:
 - grp.series.false-subgroup-factors-among-group-factors
+requires:
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The formulas count the multiplicity $m_S$ of each simple factor $S$ and the composition length $l$ of $G$, $N$ and $G/N$.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The second claim bounds the composition factors of a subgroup $H$ that is subnormal in $G$.
 relations:
 - relation: uses
   target: grp.series.refine-to-composition-series

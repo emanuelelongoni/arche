@@ -21,3 +21,28 @@ references:
 - grp.series.eg-s3-a4-s4
 - grp.series.eg-s5
 - grp.series.length-additive
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The chains shown for $Q_8$ and $S_5$ are read as composition series, so the reader needs that notion.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: Each line states composition factors and, for some groups, composition length, so the meanings of these two quantities are needed.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: '$Q_8$ has three steps of index $2$, and each quotient of order $2$ must be seen to be a simple group for the steps to be composition factors.'
+- atom: grp.series.composition-series-of-cyclic-groups
+  capability: apply
+  reason: The entry for $C_n$ comes from the theorem that its composition factors are one $C_p$ for each prime factor $p$ of $n$, with multiplicity.
+- atom: grp.series.length-additive
+  capability: apply
+  reason: The factor description for $D_n$ uses that the index-two rotations have the factors of $C_n$, with one more $C_2$.
+- atom: grp.series.eg-s3-a4-s4
+  capability: apply
+  reason: The listed factors of $S_3$, $A_4$ and $S_4$ are quoted from that example.
+- atom: grp.series.eg-s5
+  capability: apply
+  reason: The factors and the unique series of $S_5$ are taken from that example.
+- atom: grp.series.composition-factors-of-products
+  capability: apply
+  reason: The factors of $C_2 \times A_5$ are supplied by the theorem on composition factors of direct products.

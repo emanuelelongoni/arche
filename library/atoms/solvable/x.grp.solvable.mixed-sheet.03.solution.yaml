@@ -35,6 +35,28 @@ references:
 - grp.solvable.eg-triangular-matrices-2x2
 - grp.solvable.triangular-matrices-solvable
 - tech.write-generators-as-commutators
+requires:
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Since $F^\times$ is abelian, part 2 puts $\mathrm{Aff}(F)'$ inside the kernel $T$ of the map to $F^\times$.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: The equality $\mathrm{Aff}(F)'=T$ follows once every translation $(1,b)$ is shown to be a commutator.
+- atom: grp.solvable.metabelian-group
+  capability: read
+  reason: It identifies $\mathrm{Aff}(F)$ as metabelian once $\mathrm{Aff}(F)''=1$ is established.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: Solution B places $\mathrm{Aff}(F)$ inside $B_2(F)$ and multiplies its upper triangular matrices.
+- atom: grp.solvable.triangular-matrices-solvable
+  capability: apply
+  reason: It supplies the bound $1+\lceil\log_2 2\rceil=2$ on the derived length of $B_2(F)$.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Part 1 passes the derived-length bound from $B_2(F)$ to a subgroup.
+- atom: grp.solvable.derived-series-functorial
+  capability: apply
+  reason: The injective homomorphism onto a subgroup carries the derived series, so the bound for the image gives the bound for $\mathrm{Aff}(F)$.
 annotations:
   technique_note:
   - '[[tech.write-generators-as-commutators]] for $T \le \mathrm{Aff}(F)''$ in Solution A.'

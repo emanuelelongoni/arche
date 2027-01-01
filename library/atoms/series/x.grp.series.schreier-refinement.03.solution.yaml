@@ -25,6 +25,28 @@ references:
 - grp.homs.second-isomorphism
 - tech.slide-across-the-diamond
 - x.grp.series.schreier-refinement.11
+requires:
+- atom: grp.series.butterfly-grid
+  capability: apply
+  reason: It supplies the grid definitions used to compute $H_{1,1}$, $H_{1,2}$, $K_{1,1}$, $K_{1,2}$, $X_{1,1}$ and $Y_{1,1}$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Each term listed has index $2$ in the preceding one, so both series are subnormal.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: With $H_{1,1}=H_{1,2}X_{1,1}$ and intersection $Y_{1,1}$, it gives the isomorphism $X_{1,1}/Y_{1,1}\cong H_{1,1}/H_{1,2}$, and similarly on the $K$ side.
+- atom: grp.series.perspective-factors
+  capability: apply
+  reason: Its definition shows that one quotient must contain the other for perspectivity, and that both are projective through $X_{1,1}/Y_{1,1}$.
+- atom: grp.cosets.coset
+  capability: apply
+  reason: The lists $\lbrace e,s\rbrace,\lbrace r^2,r^2s\rbrace$ and $\lbrace e,rs\rbrace,\lbrace r^2,r^3s\rbrace$ are obtained as left cosets, and $eH_{1,2}=sH_{1,2}$ in part (c).
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The normal form $r^is^j$ gives the products such as $r^2\cdot rs=r^3s$ and $s\cdot rs=r^{-1}$ needed for the element lists.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: It identifies the subgroups $\langle r^2,s\rangle$, $\langle r^2,rs\rangle$, $\langle s\rangle$, $\langle rs\rangle$ and $\langle r^2\rangle$, and their intersections.
 annotations:
   technique_note:
   - '[[tech.slide-across-the-diamond]]: each wing is identified with $X/(X \cap B)$ for the subgroup $B$

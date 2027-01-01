@@ -14,6 +14,22 @@ refutes: grp.linear.false-psl2-three-transitive
 references:
 - grp.linear.pgl2-sharply-three-transitive
 - grp.linear.psl2-two-transitive
+requires:
+- atom: grp.linear.psl2-two-transitive
+  capability: apply
+  reason: Statement 2 makes $H=\pi(SL_2(F))$ the kernel of the determinant-class map, so a matrix of non-square determinant represents an element outside $PSL_2(F)$, while statement 4 gives the odd-$q$ orbit count and the equality $PSL_2(\mathbb{F}_q)=PGL_2(\mathbb{F}_q)$ for even $q$.
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The line $P^1(\mathbb{F}_3)$ has four points, hence $4\cdot3\cdot2=24$ ordered triples of distinct points.
+- atom: grp.permutations.k-transitive
+  capability: read
+  reason: If the action were $3$-transitive, those $24$ ordered triples would form one orbit, which a group of order $12$ cannot contain.
+- atom: grp.linear.pgl2-sharply-three-transitive
+  capability: apply
+  reason: Sharp $3$-transitivity supplies the unique element of $PGL_2(\mathbb{F}_3)$ sending $(0,1,\infty)$ to $(0,2,\infty)$, namely $z\mapsto2z$.
+- atom: grp.linear.psl-inside-pgl
+  capability: apply
+  reason: Statement 4 gives $[PGL_2(\mathbb{F}_q):\pi(SL_2(\mathbb{F}_q))]=\gcd(2,q-1)$, so with statement 1 and $|PGL_2(\mathbb{F}_3)|=24$ it gives $|PSL_2(\mathbb{F}_3)|=12$.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B12.lean
   declaration: Arche.Lessons.Sol.L4.B12.psl2_three_transitive

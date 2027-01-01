@@ -19,3 +19,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: It supplies $SL_2(\mathbb{F}_q)$ over an odd prime power field, the group in all three parts.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: It supplies $PSL_2(\mathbb{F}_q)$ and its use as a subgroup and as a direct factor in parts (b) and (c).
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (a) concerns elements of order $2$, and part (b) asks for a subgroup isomorphic to $PSL_2(\mathbb{F}_q)$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The question asks whether $SL_2(\mathbb{F}_q)$ has a subgroup isomorphic to $PSL_2(\mathbb{F}_q)$ and whether it is isomorphic to a product.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (c) concerns the direct product $PSL_2(\mathbb{F}_q)\times C_2$.

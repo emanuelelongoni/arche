@@ -11,3 +11,13 @@ source:
   first: 445
   last: 453
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroups $H_1, H_2, H_3$ are assumed to be normal.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The hypothesis says that $H_1, H_2, H_3$ generate $G$.
+- atom: grp.products.internal-direct-sum
+  capability: read
+  reason: The conclusion is that $G = H_1 \times H_2 \times H_3$ is an internal product of the three subgroups.

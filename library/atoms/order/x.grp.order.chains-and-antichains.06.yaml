@@ -17,3 +17,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The question counts maximal chains in each of three posets, so the reader needs the definition of a chain.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (c) names the group $C_p$, whose meaning as a cyclic group is needed to identify the subgroups being counted.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (c) works with $C_p \times C_p$, so the construction of an external direct product is needed to interpret its elements and subgroups.

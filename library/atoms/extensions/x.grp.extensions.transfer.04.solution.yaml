@@ -21,6 +21,22 @@ references:
 - grp.solvable.abelianisation-universal-property
 - grp.solvable.perfect-group
 - tech.abelianise
+requires:
+- atom: grp.extensions.transfer-homomorphism-and-transversal-independence
+  capability: apply
+  reason: The transfer is a homomorphism from $G$ to the abelian group $H/H'$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The proof uses $G'$ and $H'$ in the hypothesis $G'=G$ and in the target $H/H'$.
+- atom: grp.solvable.abelianisation
+  capability: read
+  reason: The quotient $H/H'$ is the abelianisation of $H$, so it is an abelian quotient.
+- atom: grp.solvable.abelianisation-universal-property
+  capability: apply
+  reason: Every homomorphism into an abelian group factors through $G/G'$, so here the transfer factors through the trivial quotient.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Since $G'=G$, the quotient $G/G'$ has one element and the induced map on it is trivial.
 annotations:
   technique_note:
   - '[[tech.abelianise]]. The question about a homomorphism into an abelian group is pushed into $G/G''$.'

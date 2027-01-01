@@ -11,6 +11,22 @@ source:
   first: 126
   last: 128
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The cosets in question are $aZ(G)$ and $bZ(G)$, so the centre $Z(G)$ and its meaning are used throughout.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The hypothesis speaks of equality of cosets $aZ(G)=a'Z(G)$ and $bZ(G)=b'Z(G)$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The number $n=[G:Z(G)]$ is the index of the centre, which counts these cosets.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The conclusion is about commutator values $[a,b]$ and the case $[a,b]=e$.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The bounds $n^2$ and $(n-1)^2+1$ come from counting pairs of the $n$ cosets, with the central coset contributing only $e$.
 relations:
 - relation: same-idea-as
   target: grp.extensions.commutator-pairing

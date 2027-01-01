@@ -24,6 +24,34 @@ references:
 - grp.abelian.exponent
 - grp.foundations.commuting-coprime-orders
 - tech.compute-order-as-lcm
+requires:
+- atom: grp.abelian.converse-of-lagrange
+  capability: apply
+  reason: (a) and (d) use the converse of Lagrange's theorem for abelian groups to turn the divisibility of $15$ into $30$ and of $8$ into $16$ into subgroups of those orders.
+- atom: grp.abelian.cauchy-abelian
+  capability: apply
+  reason: Part (b) finds elements $x$ of order $3$ and $y$ of order $5$ by Cauchy's theorem for abelian groups.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The proof works in an abelian group, so $x$ and $y$ commute and powers of $xy$ split.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The rewriting $(xy)^k=e$ as $x^k=y^{-k}$, and the check $(xy)^{15}=x^{15}y^{15}=e$, need the laws of exponents for commuting elements.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Once $x^k=e$ forces $3$ to divide $k$ and $y^k=e$ forces $5$ to divide $k$, this criterion is used together with $(xy)^{15}=e$ to identify the order of $xy$.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: It forces $x^k=y^{-k}$ in $\langle x\rangle\cap\langle y\rangle$ to be $e$, because the finite subgroups of coprime orders $3$ and $5$ meet only in the identity.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element $x$ of order $3$, respectively $y$ of order $5$, generates a cyclic subgroup of that same order, to which the coprime-intersection statement applies.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The final assertion that $xy$ has order $15$ uses the definition of the order of an element.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The counterexample $C_2\times C_2\times C_2\times C_2$ consists of quadruples, so every element squares to $e$ coordinatewise.
 annotations:
   technique_note:
   - '[[tech.compute-order-as-lcm]] in (b).'

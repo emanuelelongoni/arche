@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* The map $T(x)=m+e\sin x$ on $\mathbb R$ has exactly one fixed point. By [[ana.deriv.mean-value]] $|\sin x-\sin y|\le|x-y|$, so $|T(x)-T(y)|\le e|x-y|$. The line is complete. Use [[ana.contract.banach]].
 
-  *Step 2.* For $e=\frac12$ and $m=1$ the number $1.4985$ has an error of less than $0.01$. We begin with $1$ and round to four decimals: $1+\frac12\sin1=1.4207$, then $1+\frac12\sin1.4207=1.4944$ and $1+\frac12\sin1.4944=1.4985$. Let $y=1.4985$. Then $T(y)=1.4987$ up to rounding, so $|y-T(y)|<0.001$. For the solution $p$ we have $|y-p|\le|y-T(y)|+|T(y)-T(p)|\le|y-T(y)|+\frac12|y-p|$. So $|y-p|\le2|y-T(y)|<0.002$. $\blacksquare$
+  *Step 2.* For $e=\frac12$ and $m=1$ the number $1.4985$ has an error of less than $0.01$. We begin with $1$ and round to four decimals: $1+\frac12\sin1\approx1.4207$, then $1+\frac12\sin1.4207\approx1.4944$ and $1+\frac12\sin1.4944\approx1.4985$. Let $y=1.4985$. Then $T(y)\approx1.4987$, so $|y-T(y)|<0.001$. For the solution $p$ we have $|y-p|\le|y-T(y)|+|T(y)-T(p)|\le|y-T(y)|+\frac12|y-p|$. So $|y-p|\le2|y-T(y)|<0.002$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true

@@ -15,6 +15,16 @@ source:
   last: 170
 references:
 - grp.solvable.false-solvable-group-has-normal-subgroup-of-prime-index
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Both parts assume that the relevant group is solvable.
+- atom: grp.homs.maximal-normal-subgroup
+  capability: read
+  reason: Part 1 concerns the index of a maximal normal subgroup of $G$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Both conclusions say that a subgroup has prime index, so the index of a subgroup is required.
 relations:
 - relation: same-idea-as
   target: grp.solvable.minimal-normal-elementary-abelian

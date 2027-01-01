@@ -20,6 +20,19 @@ references:
 - grp.actions.orbits-partition
 - grp.pgroups.normal-meets-centre.proof-fixed-points-of-conjugation
 - tech.count-fixed-points-mod-p
+requires:
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The number $f$ is the size of the set of points fixed by all of $G$, which gives the term removed from $|X|$.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: The orbits partition $X$, so $|X|-f$ is the sum of the sizes of the orbits with more than one point.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: The size of the orbit of a point is the index of its point stabiliser, and this is the number shown to be a multiple of $p$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: For a finite group the index of a subgroup divides the group order, so the orbit size divides $p^n$ and, being greater than $1$, is a multiple of $p$.
 annotations:
   technique_note:
   - '[[tech.count-fixed-points-mod-p]].'

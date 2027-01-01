@@ -17,3 +17,25 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The actions come from the group of symmetries of a square, whose elements and actions on diagonals, mid-lines, corners and sides are at issue.
+- atom: grp.actions.action
+  capability: read
+  reason: The question speaks of the action of $D_4$ on the diagonals, mid-lines, corners and sides, so the definition of a group action is needed.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The question asks for kernels and faithfulness of actions and for a homomorphism combining two actions, which are the notions defined there.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part (b) asks for a homomorphism from $D_4$ to a group of order $4$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (b) refers to $D_4 / Z(D_4)$, so the centre $Z(D_4)$ is needed.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (b) asks what the homomorphism shows about $D_4 / Z(D_4)$, so quotient groups are needed.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Part (c) asks about $D_4$ as a subgroup of $S_n$, so the symmetric group is needed.

@@ -30,3 +30,19 @@ references:
 - grp.permutations.normal-subgroups-of-sn
 - grp.sylow.no-simple-below-60
 - grp.zoo.psl2-f7
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The claim that each group listed is or is not simple uses the definition that its only normal subgroups are the trivial subgroup and itself.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The arguments for $Q_8$, $A_4$, the integers and the rationals exhibit a proper non-trivial normal subgroup.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The alternating subgroup of $S_n$ and the rotation subgroup of $D_n$ are normal because they have index $2$.
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: The subgroup formed by $1$ and $-1$ in $Q_8$ is its centre, hence normal by the general property of centres.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: The normal four-group $V_4$ gives a proper non-trivial normal subgroup of $A_4$.

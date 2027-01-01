@@ -17,3 +17,19 @@ source_proof_group:
 - grp.products.affine-group-classes.proof-solve-for-the-fixed-point
 - grp.products.affine-group-classes.proof-centraliser-is-a-point-stabiliser
 references: []
+requires:
+- atom: grp.products.affine-group-classes.proof-solve-for-the-fixed-point
+  capability: read
+  reason: The comparison describes this proof's explicit conjugating translation or multiplication and its validity over every field.
+- atom: grp.products.affine-group-classes.proof-centraliser-is-a-point-stabiliser
+  capability: read
+  reason: The comparison describes this proof's count through centralisers, which requires the field to be finite.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The comparison uses the centraliser of an element with multiplier $a\ne1$ and of a translation.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The comparison says the centraliser of an element with $a\ne1$ is the stabiliser of its unique fixed point.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Both compared proofs turn on the unique fixed point of a map with multiplier $a\ne1$.

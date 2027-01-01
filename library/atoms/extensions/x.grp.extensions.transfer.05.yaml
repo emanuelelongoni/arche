@@ -12,3 +12,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.extensions.transfer
+  capability: read
+  reason: The symbol $V(g)$ is the transfer from $G$ to $H/H'$, and the proposed identity concerns its values.
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis is that $H$ has index $2$ in $G$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The expression $g^2H'$ uses the derived subgroup $H'$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The coset $g^2H'$ is taken in the quotient $H/H'$, where transfer values lie.

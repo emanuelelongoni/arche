@@ -17,3 +17,19 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.series.operator-group
+  capability: read
+  reason: Part (a) asks for the $W$-subgroups of $V$ when $W$ consists of the scalars and $A$.
+- atom: grp.series.operator-composition-series
+  capability: read
+  reason: A $W$-composition series in a suitable basis is the object described in part (a).
+- atom: grp.series.operator-jordan-holder
+  capability: read
+  reason: Part (b) explicitly asks what the Jordan–Hölder theorem with operators says about diagonal blocks.
+- atom: lin.invariant.blocks
+  capability: read
+  reason: The block triangular form and diagonal blocks are read through invariant subspaces as described there.
+- atom: lin.bases.matrix
+  capability: read
+  reason: The matrix $A$ over $K$ is the matrix of a linear operator on $V=K^n$.

@@ -25,6 +25,25 @@ references:
 - grp.linear.false-triangular-normal-in-gl
 - grp.linear.triangular-and-diagonal-groups
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: Associativity, additive closure and the zero matrix are read from the matrix ring laws when the group and monoid properties are checked.
+- atom: grp.foundations.group
+  capability: apply
+  reason: The failure in (b) is exactly the failure of inverses for the zero matrix, while the other group laws hold.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: apply
+  reason: It defines the lower and upper triangular groups $B_n^-(\mathbb{R})$ and $B_n(\mathbb{R})$ and states that they are subgroups of $GL_n(\mathbb{R})$.
+- atom: grp.linear.transvection
+  capability: apply
+  reason: The matrix $E_{21}(1)$ is an elementary transvection lying in $G$ but not in $B_n(\mathbb{R})$.
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: The map $\varphi(A)=w_0Aw_0^{-1}$ is shown to be a bijective homomorphism, hence an isomorphism $G\to B_n(\mathbb{R})$.
+- atom: lin.pivot.product
+  capability: apply
+  reason: The row-by-column multiplication rule proves that products of upper triangular matrices are upper triangular and gives the displayed index formula.
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]].'

@@ -28,6 +28,28 @@ references:
 - grp.permutations.sign
 - grp.zoo.dn-vertex-labelling
 - tech.check-on-generators
+requires:
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The sign is a homomorphism to $\lbrace 1,-1\rbrace$, so the even elements form the kernel of its restriction to $D_n$.
+- atom: grp.zoo.dn-vertex-labelling
+  capability: apply
+  reason: It makes $\rho$ an $n$-cycle and describes $\sigma$ on the vertices, which yields the cycle counts used for their signs.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: An $n$-cycle has sign $(-1)^{n-1}$, so $\rho$ is even exactly when $n$ is odd.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: It says every element of $D_n$ is a power of $\rho$ or $\sigma$ times one, so a subgroup containing $\rho$ and $\sigma$ is all of $D_n$.
+- atom: grp.zoo.dn-order
+  capability: apply
+  reason: The order $2n$ of $D_n$ is used when a kernel of index $2$ is said to have $2n/2=n$ elements.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Since the sign maps onto $\lbrace 1,-1\rbrace$, the first isomorphism theorem gives the kernel index $2$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem turns index $2$ in a group of order $2n$ into $2n/2=n$ kernel elements.
 annotations:
   technique_note:
   - '[[tech.check-on-generators]]: the even elements form a subgroup, so it is enough to test the two generators.'

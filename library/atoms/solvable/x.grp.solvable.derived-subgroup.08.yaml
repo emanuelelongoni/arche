@@ -13,3 +13,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis says $N$ is a normal subgroup of $G$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The intersection $N \cap G' = \lbrace e \rbrace$ uses the derived subgroup $G'$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The proofs involve $N \le Z(G)$ and $Z(G/N) = Z(G)/N$, so the centre is needed.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $G/N$ and the quotient $Z(G)/N$ in the statement require the quotient group definition.

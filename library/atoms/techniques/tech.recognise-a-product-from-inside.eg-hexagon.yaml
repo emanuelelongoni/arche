@@ -20,3 +20,28 @@ references:
 - grp.cosets.index-two-normal
 - grp.products.dihedral-as-semidirect
 - grp.products.internal-direct-product
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The elements of $D_6$ and the conjugation identities such as $s r s^{-1} = r^{-1}$ and $r s r^{-1} = r^2 s$ used in the three splittings come from the normal form in dihedral groups.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Each splitting first verifies that the chosen $N$ is normal or that a subgroup is not normal.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroups $\langle r \rangle$ and $\langle r^2, s \rangle$ have index $2$, so the theorem gives that they are normal.
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: The notation $D_6 = \langle r \rangle \rtimes \langle s \rangle$ and the statement that directness depends on the pair use the definition of an internal semidirect product.
+- atom: grp.products.semidirect-finite-criterion
+  capability: apply
+  reason: The equalities $6 \cdot 2 = 12$, $2 \cdot 6 = 12$ and $3 \cdot 4 = 12$, together with trivial intersections, are used to identify $D_6$ as a semidirect product.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The splitting with both subgroups normal is recognised as an internal direct product, giving $\langle r^3 \rangle \times \langle r^2, s \rangle \cong C_2 \times S_3$.
+- atom: grp.zoo.v4-characterisation
+  capability: apply
+  reason: The subgroup $H = \lbrace e, r^3, s, r^3 s \rbrace$ has order $4$ with every element of order at most $2$, so the characterisation identifies it with $V_4$.
+- atom: grp.zoo.eg-triangle-is-s3
+  capability: apply
+  reason: The subgroup $\langle r^2, s \rangle$ has order $6$ and is identified with $S_3$ by the isomorphism between the dihedral triangle group and $S_3$.

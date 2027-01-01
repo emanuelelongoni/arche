@@ -15,3 +15,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: ring.characteristic
+  capability: read
+  reason: The hypothesis that the characteristic of $F$ is not $p$ is part of the statement.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: The maps act on a non-zero vector space $V$ over $F$.
+- atom: lin.maps.linear
+  capability: read
+  reason: The group $G$ consists of invertible linear maps $V \to V$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The conclusion is that every subgroup of $G$ of order $p^2$ is cyclic.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The last question asks what follows for a Sylow $p$-subgroup of $G$.

@@ -36,6 +36,61 @@ references:
 - tech.lift-from-a-quotient
 - tech.search-the-small-groups-first
 - x.grp.order.subgroup-lattice.13
+requires:
+- atom: grp.order.one-maximal-subgroup
+  capability: apply
+  reason: It says $C_n$ has $\omega(n)$ maximal subgroups, so the cyclic examples have exactly three primes dividing $n$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: In the non-cyclic case no cyclic subgroup $\langle g\rangle$ equals $G$.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: Each $\langle g\rangle$ is a subgroup, hence proper because $G$ is not cyclic.
+- atom: grp.order.finite-poset-has-maximal
+  capability: apply
+  reason: Every proper subgroup of the finite group $G$ lies in a maximal subgroup, giving $G=M_1\cup M_2\cup M_3$ and placing any proper Sylow subgroup in some $M_i$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The proof works with the three maximal subgroups $M_1,M_2,M_3$ and their index-$2$ nature.
+- atom: grp.foundations.union-of-two-subgroups
+  capability: apply
+  reason: The argument of 9(b) uses that $G$ cannot be the union of two proper subgroups to see that $M_1,M_2,M_3$ are distinct and none contains another.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The argument of 9(b) uses order-index relations, and later $|S|$ divides $|M_i|=|G|/2$ with $S$ a Sylow $2$-subgroup.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: In the cited argument the subgroups $M_1,M_2,M_3$ of index $2$ are normal.
+- atom: grp.order.join-of-subgroups
+  capability: apply
+  reason: The cited argument uses that a product of subgroups with one normal is a subgroup, forcing it to be the whole group.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The cited argument uses the product formula to relate the sizes inside the union of three subgroups.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: The cited argument concludes that the intersection is normal as an intersection of normal subgroups.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The cited argument uses correspondence to compare subgroups above $N$ with those of $G/N$ when proving the quotient is $V_4$.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: The cited argument distinguishes a cyclic quotient of order four from $V_4$.
+- atom: grp.zoo.v4-characterisation
+  capability: apply
+  reason: The cited argument concludes $G/N\cong V_4$ from its order $4$ and non-cyclicity.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The conclusion and the converse use the quotient $G/N$ and identify it with $V_4$.
+- atom: grp.sylow.existence
+  capability: apply
+  reason: It supplies a Sylow $2$-subgroup $S$ whose order is the highest power of $2$ dividing $|G|$.
+- atom: grp.order.correspondence-lattice-isomorphism
+  capability: apply
+  reason: The maximal subgroups containing $N$ correspond to maximal subgroups of $G/N\cong V_4$.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: '$V_4$ has exactly three maximal subgroups, its three order-$2$ subgroups, so the matching interval has three maximal elements.'
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] to find the examples; [[tech.lift-from-a-quotient]] for the

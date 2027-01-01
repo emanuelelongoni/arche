@@ -28,3 +28,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.foundations.semigroup
+  capability: read
+  reason: The argument is about a semigroup $S$, so its associative operation is the setting of every step.
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: The argument turns on the difference between a left identity and a right identity when it writes $ba=(ba)e$.
+- atom: grp.foundations.group
+  capability: read
+  reason: The conclusion claimed is that $S$ is a group, so the reader must know the group axioms being checked.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: Every element is assumed to have a right inverse, $ab = e$, and step (5) claims a two-sided inverse.

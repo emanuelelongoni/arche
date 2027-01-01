@@ -15,3 +15,16 @@ task:
   marking: judged
   form: fill-step
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The letter $g$ denotes a matrix in $GL_n(F)$ and its action on vectors.
+- atom: grp.linear.projective-space-action
+  capability: read
+  reason: It explains what it means for $g$ to fix every point of $P^{n-1}(F)$, and hence the scalars $\lambda_v$.
+- atom: grp.linear.linear-independence
+  capability: read
+  reason: The pair $u,v$ is assumed linearly independent, and that condition is used to read off the coefficients.
+- atom: lin.maps.linear
+  capability: read
+  reason: The step $g(u+v)=gu+gv$ uses that $g$ acts as a linear map.

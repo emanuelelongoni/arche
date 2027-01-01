@@ -18,6 +18,16 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: ring.quivers.representation
+  capability: read
+  reason: The proof uses what an isomorphism and an indecomposable direct decomposition of the representations $V(\lambda)$ mean.
+- atom: lin.maps.direct
+  capability: read
+  reason: The decomposition $V(\lambda)=X\oplus Y$ induces the corresponding direct decomposition of the component planes $V_0=K^2$.
+- atom: lin.dimension.grassmann
+  capability: apply
+  reason: Since $K^2$ is the direct sum of the nonzero proper subspaces $X_0$ and $Y_0$, the dimension formula makes each of them a line.
 proves: ring.quivers.four-lines
 parts:
 - id: idea

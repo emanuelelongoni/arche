@@ -2,14 +2,13 @@ id: grp.zoo.eg-a5-generated-by-orders-three-and-five
 kind: example
 cluster: zoo
 status: draft
-body: '**Example (any element of order $3$ and any element of order $5$ generate $A_5$).** Let $u, v \in
-  A_5$ have orders $3$ and $5$, and let $H = \langle u, v \rangle$. By [[grp.cosets.lagrange]], $3$ and
-  $5$ divide $|H|$, so $15$ does, and $|H|$ is $15$, $30$ or $60$. There is no subgroup of order $15$
-  or $30$ ([[grp.zoo.a5-missing-subgroup-orders]]), so $H = A_5$. For instance $(1\,2\,3)(3\,4\,5) = (1\,2\,3\,4\,5)$,
-  so $(1\,2\,3)$ and $(3\,4\,5)$ already generate $A_5$: the subgroup they generate contains elements
-  of orders $3$ and $5$. The argument fails for other pairs of orders: $(1\,2\,3\,4\,5)$ and $(2\,5)(3\,4)$
-  generate only the subgroup $D_5$ of order $10$, and two elements of order $3$ may generate a subgroup
-  $A_4$, such as $(1\,2\,3)$ and $(2\,3\,4)$, which both fix $5$.'
+body: '**Example (any element of order $3$ and any element of order $5$ generate $A_5$).** Let $u, v \in A_5$ have
+  orders $3$ and $5$, and let $H = \langle u, v \rangle$. By [[grp.cosets.lagrange]], $3$ and $5$ divide $|H|$,
+  so $15$ does, and $|H|$ is $15$, $30$ or $60$. There is no subgroup of order $15$ or $30$ ([[grp.zoo.a5-missing-subgroup-orders]]),
+  so $H = A_5$. For instance $(1\,2\,3)(3\,4\,5) = (1\,2\,3\,4\,5)$, so $(1\,2\,3)$ and $(3\,4\,5)$ already generate
+  $A_5$: the subgroup they generate contains elements of orders $3$ and $5$. The argument fails for other pairs
+  of orders: $(1\,2\,3\,4\,5)$ and $(2\,5)(3\,4)$ generate only the subgroup $D_5$ of order $10$, and two elements
+  of order $3$ may generate a subgroup $A_4$, such as $(1\,2\,3)$ and $(2\,3\,4)$, which both fix $5$.'
 source:
   path: lessons/groups/zoo/11-a5-and-s5.md
   first: 527
@@ -17,3 +16,27 @@ source:
 references:
 - grp.cosets.lagrange
 - grp.zoo.a5-missing-subgroup-orders
+requires:
+- atom: grp.zoo.a5
+  capability: read
+  reason: The example concerns elements of orders $3$ and $5$ in $A_5$, a group of order $60$.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: It forms $H=\langle u,v\rangle$ and uses that $H$ contains $(1\,2\,3)$ and $(1\,2\,3\,4\,5)$ when those are the chosen elements.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis and conclusion refer to elements of orders $3$ and $5$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: If $3$ and $5$ divide $|H|$, then $15$ divides $|H|$, so $|H|$ is $15$, $30$, or $60$.
+- atom: grp.zoo.a5-missing-subgroup-orders
+  capability: apply
+  reason: It rules out subgroups of $A_5$ of orders $15$ and $30$, leaving only $H=A_5$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The explicit product $(1\,2\,3)(3\,4\,5)=(1\,2\,3\,4\,5)$ is computed in cycle notation.
+lean:
+  path: lean/Arche/Lessons/EasyPieces/OrdersThreeAndFive.lean
+  declaration: Arche.Lessons.EasyPieces.OrdersThreeAndFive.main
+  scope: 'With letters numbered from 0: any elements of orders 3 and 5 generate A5; the products and examples of
+    the text; and the two pairs that generate a dihedral group of order 10 and a copy of A4.'

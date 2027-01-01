@@ -35,6 +35,19 @@ references:
 - grp.homs.fibres-of-homomorphism
 - grp.homs.homomorphism
 - grp.homs.kernel-image-subgroups
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The first case uses addition of residue classes modulo $6$, with residues added by adding representatives.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The second case starts with $GL_2(\mathbb{R})$ and uses invertible matrix multiplication as its group operation.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The formulas $\det(AB)=\det(A)\det(B)$, $\det A_d=d$ and $\det(A_d^{-1}B)=\det(B)/d$ use the multiplicativity and values of the determinant.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The sets $r+6\mathbb{Z}$ and $A_d\,\mathrm{SL}_2(\mathbb{R})$ are identified as cosets of the subgroups sent to the identity.
 title: Reduction modulo six and the determinant
 gist: Two maps that respect an operation, set side by side with a question about what each sends to the
   identity and to any other value.

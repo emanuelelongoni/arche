@@ -21,6 +21,19 @@ references:
 - grp.pgroups.order-p-cubed
 - grp.solvable.central-commutator-powers
 - tech.compute-with-central-commutators
+requires:
+- atom: grp.solvable.central-commutator-powers
+  capability: apply
+  reason: It supplies both $[x^m,y]=c^m$ and, for the pair $u=x^m$ and $v=y$, the identity $[u,v^n]=d^n$.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: It passes from $c$ commuting with $x$ and $y$ to $d=c^m$ commuting with $u=x^m$ and with $v=y$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: It turns $(c^m)^n$ into $c^{mn}$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The conclusion writes $[x^m,y^n]=(c^m)^n$ and then $c^{mn}=x^my^nx^{-m}y^{-n}$ using the commutator definition.
 annotations:
   technique_note:
   - '[[tech.compute-with-central-commutators]].'

@@ -15,6 +15,28 @@ source:
   first: 155
   last: 163
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The theorem speaks of elements of order $4$ and of squares equal to $e$ or $a^2$, so the order of an element must be understood.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: For an element $a$ of order $4$ the theorem forms the subgroup $A=\langle a\rangle$ of its powers.
+- atom: grp.cosets.index-two-subgroup
+  capability: read
+  reason: The subgroup $A$ is asserted to have index $2$ in $G$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $A$ is asserted to be normal, and the conjugation equation $b a b^{-1}=a^3$ is part of that structure.
+- atom: grp.foundations.involution
+  capability: read
+  reason: When the common square is $e$, every element outside $A$ is called an involution.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The first conclusion is $G\cong D_4$, so the reader needs the definition of $D_4$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The second conclusion is $G\cong Q_8$, so the reader needs the definition of $Q_8$.
 relations:
 - relation: contrasts-with
   target: grp.free.metacyclic-by-generators

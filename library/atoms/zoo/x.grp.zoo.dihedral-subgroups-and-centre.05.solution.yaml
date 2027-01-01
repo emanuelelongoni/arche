@@ -22,6 +22,31 @@ references:
 - grp.zoo.dn-involutions
 - grp.zoo.false-subgroups-of-equal-order-are-conjugate
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.zoo.dn-involutions
+  capability: apply
+  reason: For odd $n$ it identifies the elements of order $2$ as the reflections, so $x = s r^k$ for some $k$, and it gives that $r^q$ has order $4$ when $n=4q$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: An element $g$ normalises $\lbrace e, x \rbrace$ exactly when its conjugate of $x$ is still $x$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The solution identifies the normaliser with the centraliser of $x$, so the notion of centraliser must be available.
+- atom: grp.zoo.dn-conjugacy-classes
+  capability: apply
+  reason: The centraliser of the reflection $x$ is $\lbrace e, x \rbrace$ for odd $n$, so the normaliser has only two elements.
+- atom: grp.zoo.dn-subgroups
+  capability: apply
+  reason: The subgroup $H_{n/2,0}=\lbrace e, r^{n/2}, s, s r^{n/2}\rbrace$ is one of the listed subgroups and has order $4$ when $n=4q$.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Conjugating by an element is an isomorphism, so it carries the cyclic group $\langle r^q\rangle$ to a group of the same kind.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: An isomorphism preserves being cyclic, so the cyclic group $\langle r^q\rangle$ cannot be conjugate to the non-cyclic subgroup of order $4$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Since $r^q$ has order $4$, the subgroup $\langle r^q\rangle$ is cyclic of order $4$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]]: in (b), being cyclic is preserved by conjugation and differs between

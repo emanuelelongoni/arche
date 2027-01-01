@@ -21,6 +21,28 @@ references:
 - grp.nilpotent.false-extension-closed
 - grp.nilpotent.finite-characterisation
 - grp.zoo.dn
+requires:
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: For $t=r^{2^a}$ it gives the order $n/\gcd(n,2^a)=b$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Since $t$ has order $b$, the subgroup $\langle t\rangle$ has $b$ elements, so $H$ has order $2b$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The proof computes the centre of $D_b$ and finds it trivial for odd $b\ge3$.
+- atom: grp.nilpotent.upper-central-series
+  capability: apply
+  reason: A trivial centre forces all $Z_i$ to be trivial, so the upper series never reaches $D_b$.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: This is why $D_b$ is not nilpotent.
+- atom: grp.nilpotent.closure-properties
+  capability: apply
+  reason: Subgroups of nilpotent groups are nilpotent, so $D_n$ cannot be nilpotent when it contains the subgroup $H\cong D_b$.
+- atom: grp.classification.dihedral-from-inverting-involution
+  capability: apply
+  reason: The subgroup $H$ has order $2b$ and contains $t$ of order $b$ inverted by the involution $s\notin\langle t\rangle$, so the recognition lemma gives $H\cong D_b$.
 annotations:
   technique_note:
   - None from the registry. The solution transfers a known failure from a subgroup to the whole group,

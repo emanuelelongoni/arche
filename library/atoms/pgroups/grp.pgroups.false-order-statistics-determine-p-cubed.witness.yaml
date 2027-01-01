@@ -14,3 +14,22 @@ refutes: grp.pgroups.false-order-statistics-determine-p-cubed
 references:
 - grp.pgroups.false-modular-distinguished-by-order-statistics
 - grp.pgroups.order-p-cubed-invariants
+requires:
+- atom: grp.pgroups.order-p-cubed-invariants
+  capability: apply
+  reason: For $p=3$, the table gives $p^3 - 1 = 26$ elements of order $3$ in both $H_3$ and $C_3^3$.
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: The group $H_3$ is the Heisenberg group supplied by that definition, including its multiplication and non-abelian character.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The group $C_3^3$ is read as an elementary abelian group, which supplies its abelianness and element orders.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The distinction between the two groups is that one is abelian and the other is not, so the definition of an abelian group is used.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The pair is meant to refute a statement about isomorphic groups, so the difference in abelianness is read against the definition of an isomorphism.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The witness counts elements of order $1$ and order $3$, so element order is directly in the argument.

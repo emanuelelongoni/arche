@@ -19,3 +19,10 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The argument concerns an equivalence relation on a group and the class of $e$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The claimed conclusion is about a left coset $xH$ of the subgroup $H$, and step (4) uses $y\in xH$.

@@ -19,6 +19,28 @@ techniques: []
 references:
 - grp.actions.false-orbit-size-divides-set
 - grp.cosets.lagrange
+requires:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: It is the step behind the claim that every orbit of a free action of a finite group has exactly $|G|$ points.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: The orbits partition $X$, so $|X|$ is $|G|$ times their number.
+- atom: grp.actions.free-action
+  capability: read
+  reason: The element $t = (1\,2)(3\,4)$ fixes no point, so the witness action is free.
+- atom: grp.actions.regular-action
+  capability: read
+  reason: The last sentence uses that the action is regular exactly when there is one orbit.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Step (5) needs $G \cdot x = X$, that is, transitivity, which is not assumed.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The subset $G \cdot x$ is the orbit of $x$, whose possible equality with $X$ is at issue.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The witness permutation $t = (1\,2)(3\,4)$ is written in cycle notation, which also tells that it fixes no point.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against what it claims to follow from.

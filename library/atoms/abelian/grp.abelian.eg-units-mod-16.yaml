@@ -23,3 +23,28 @@ source:
   last: 386
 references:
 - grp.zoo.units-mod-n
+requires:
+- atom: grp.zoo.units-mod-n
+  capability: read
+  reason: '$A=(\mathbb{Z}/16)^\times$ is the group of invertible residues modulo $16$.'
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The orders $1,4,2$ of the elements and the cyclic subgroups $\langle3\rangle$ and $\langle5\rangle$ are read off in the group $A$ of order $8$, and no element of order $8$ means $A$ is not cyclic.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $A/\langle3\rangle$ has the two cosets $\langle3\rangle$ and $5\langle3\rangle$.
+- atom: grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order.proof-divide-the-exponent
+  capability: apply
+  reason: Part 2 of the lemma promises a lift of order $2$ and its construction finds it from $5^2=25\equiv9=3^2$, giving $5\cdot3^{-1}\equiv7$.
+- atom: grp.abelian.cyclic-of-maximal-order-is-direct-factor.proof-lift-generators-of-the-quotient
+  capability: apply
+  reason: The lifting proof produces a complement of $\langle3\rangle$ from an element of order $2$ in the quotient and gives $A=\langle3\rangle\times\langle7\rangle$.
+- atom: grp.abelian.cyclic-of-maximal-order-is-direct-factor.proof-largest-subgroup-missing-the-cyclic
+  capability: apply
+  reason: The largest-complement proof says that the maximal subgroups meeting $\langle3\rangle$ only in $1$, namely $\langle7\rangle$ and $\langle15\rangle$, are complements.
+- atom: grp.abelian.cyclic-of-maximal-order-is-direct-factor.proof-extend-the-identity
+  capability: apply
+  reason: The homomorphism-extension proof extends the identity on $\langle3\rangle$ by choosing $w=3$ or $w=11$ with $w^2=9$ and gives the kernels $\{1,7\}$ and $\{1,15\}$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The decompositions $A=\langle3\rangle\times\langle7\rangle$ and $A=\langle3\rangle\times\langle15\rangle$ exhibit complements of $\langle3\rangle$.

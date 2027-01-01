@@ -21,3 +21,13 @@ references:
 - grp.foundations.eg-units-mod-19-by-order
 - grp.foundations.generators-of-cyclic
 - grp.foundations.primitive-root-mod-p
+requires:
+- atom: grp.foundations.primitive-root-mod-p
+  capability: apply
+  reason: The search for each prime uses part 3 of the theorem, testing $g^{(p-1)/q}$ for the primes $q$ dividing $p-1$.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: Once a primitive root $g$ is found, the list of all others as powers $g^k$ with $k$ coprime to $p-1$ comes from the theorem on generators of cyclic groups.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The counts written $\varphi(6)=2$, $\varphi(10)=4$ and similarly are values of Euler's totient.

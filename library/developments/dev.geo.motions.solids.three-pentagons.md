@@ -208,6 +208,10 @@ $$2 - \frac2N = \Bigl(1 - \frac12\Bigr) + \Bigl(1 - \frac1p\Bigr) + \Bigl(1 - \f
 
 and so $\frac1p + \frac1q = \frac12 + \frac2N$. With $N = 2E$ this is, letter for letter, the equation of the edges. *For $p, q \ge 3$ we have solved it already, with cardboard.* And if $p = 2$, every $q$ is possible, with $N = 2q$. This is the orange, and the line $2, 2, n$ of the table.
 
+:::note
+*Once more, with mirrors.* A triangle with the angles $90°$, $\frac{180°}p$ and $\frac{180°}q$ [can be drawn on a ball](/atom/geo.tilings.triangle) exactly if $\frac1p + \frac1q > \frac12$. Reflect it in the planes through its sides and the centre, again and again, and [its images cover the ball](/atom/geo.tilings.poincare) without overlap. For $p, q \ge 3$ there are [$24$, $48$ or $120$ of them](/atom/geo.tilings.spherical), two for each turn, since an even number of reflections makes a turn.
+:::
+
 ::drills turns
 
 :::recall guess

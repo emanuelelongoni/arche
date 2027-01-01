@@ -21,6 +21,22 @@ references:
 - grp.sylow.counting
 - tech.count-fixed-points-mod-p
 - x.grp.pgroups.centre.08
+requires:
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: It makes the number of common fixed points congruent to $|X|$ modulo $p$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: It shows every orbit size divides $p^n$, so each orbit has size $1$ or a multiple of $p$.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: It makes $|X|$ the sum of the orbit sizes in the alternative argument.
+- atom: grp.permutations.regular-representation
+  capability: apply
+  reason: It supplies the action of $C_p$ on itself by left multiplication used in the counterexample.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: From $gh=h$ it cancels on the right to give $g=e$, so the left multiplication action has no fixed point.
 annotations:
   technique_note:
   - '[[tech.count-fixed-points-mod-p]].'

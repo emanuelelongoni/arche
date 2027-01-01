@@ -13,3 +13,22 @@ source:
 refutes: grp.abelian.false-quotient-is-a-complementary-subgroup
 references:
 - grp.abelian.eg-characters-of-c4
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The groups $G=C_4=\langle g\rangle$ and $H=\langle g^2\rangle$ are cyclic groups and their cyclic subgroups.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: In $C_4$ the subgroup $H$ is the only subgroup of order $2$, because a cyclic group has at most one subgroup of each order.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $G/H$ is a group of order $2$ and is used in the product $H\times G/H$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Every group of prime order $2$ is cyclic, so $G/H$ is a $C_2$ and $H\times G/H$ is $C_2\times C_2$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The product $H\times G/H$ with componentwise multiplication is the direct product defined there.
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: To see that $C_4$ is not isomorphic to $C_2\times C_2$, it uses that an isomorphism preserves the existence of an element of order $4$.

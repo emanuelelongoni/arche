@@ -36,6 +36,40 @@ references:
 - grp.order.galois-closure
 - tech.combine-all-conjugates
 - x.grp.order.closure-operator.05
+requires:
+- atom: grp.order.eg-normal-subgroup-lattices
+  capability: apply
+  reason: It lists the six normal subgroups of $D_4$, for which the normal closure and core equal the subgroup and the normaliser is $D_4$.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: It supplies $Z$, $K_1$, $K_2$ and $\langle r\rangle$, shows that $\langle s\rangle$ lies in $K_1$, and lists the subgroups of order $4$.
+- atom: grp.cosets.eg-conjugate-subgroups-s3-d4
+  capability: apply
+  reason: It gives the conjugate reflection subgroups of $D_4$, so $\langle s\rangle$ and $\langle r^2s\rangle$ form the conjugates in $K_1$ and $rs$ with $r^3s$ those in $K_2$.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: It gives the centre $Z$ and the class behaviour of the reflections, which with the subgroup list determines the centralisers and double centralisers in the table.
+- atom: grp.cosets.normal-closure
+  capability: read
+  reason: It defines the smallest normal subgroup containing $H$ that is computed for each subgroup.
+- atom: grp.cosets.core
+  capability: read
+  reason: It defines the core as the largest normal subgroup inside $H$, which is trivial for the reflection subgroups.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: It defines $N(H)$ as the elements whose conjugation carries $H$ onto itself.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: It defines $C(H)$ and hence the double centraliser $C(C(H))$.
+- atom: grp.order.galois-closure
+  capability: apply
+  reason: Passing through a Galois connection twice gives a closure, making the double centraliser a closure operator.
+- atom: grp.order.eg-core-as-interior
+  capability: apply
+  reason: It states that the core map is an interior operator on subgroups.
+- atom: grp.order.generated-from-below
+  capability: apply
+  reason: It identifies the normal closure as the closure operator attached to the intersection-closed family of normal subgroups, so the normal-closure map is extensive, order-preserving and idempotent.
 annotations:
   technique_note:
   - '[[tech.combine-all-conjugates]]: normal closures and cores are computed from the conjugates of each

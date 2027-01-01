@@ -22,3 +22,19 @@ references:
 - grp.series.central-automorphism
 - grp.series.decomposition-of-dihedral-groups
 - grp.series.remak-decompositions-and-central-automorphisms
+requires:
+- atom: grp.series.decomposition-of-dihedral-groups
+  capability: apply
+  reason: Part 2 gives the two decompositions of $D_6$, with first factor $\langle r^2, s \rangle$ or $\langle r^2, sr \rangle$ and second factor $\langle r^3 \rangle$.
+- atom: grp.series.krull-remak-schmidt
+  capability: apply
+  reason: The assertion that these are all the Remak decompositions uses that every Remak decomposition of $D_6$ has two factors.
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: Both decompositions are said to be Remak decompositions, so the reader needs the definition of a Remak decomposition.
+- atom: grp.series.central-automorphism
+  capability: apply
+  reason: Part 4 is used to decide when $\mathrm{id} + z$ is an automorphism, namely exactly when $z(r^3) \ne r^{-3} = r^3$.
+- atom: grp.series.remak-decompositions-and-central-automorphisms
+  capability: apply
+  reason: Part 3 gives the count $2 / 1 = 2$ because only the identity keeps the first decomposition.

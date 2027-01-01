@@ -16,6 +16,22 @@ references:
 - grp.actions.coset-action
 - grp.actions.false-kernel-of-coset-action-is-h
 - x.grp.actions.subgroups-and-subsets.05
+requires:
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: Part 5 gives the correct description of the kernel as the intersection of the conjugates $aHa^{-1}$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The criterion for $haH=aH$ shows that this equality requires $a^{-1}ha\in H$, whereas $h\in H$ only gives $hH=H$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: It gives the meaning of the conjugate subgroup $aHa^{-1}$ in which an element must lie if it is to fix the coset $aH$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: It defines the product of permutations as composition, which fixes how $(1\,2)(1\,3)=(1\,3\,2)$ is evaluated.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: It gives the meaning of the subgroup $H=\langle(1\,2)\rangle$ used in $S_3$.
 annotations:
   technique_note:
   - None from the registry. Each step is checked against the criterion for equal cosets.

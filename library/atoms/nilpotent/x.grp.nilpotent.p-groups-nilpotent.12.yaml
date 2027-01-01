@@ -13,6 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The statement concerns a finite $p$-group $G$ and orders $p^k$ and $p^j$ in it.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The statement asks for normal subgroups of $G$ contained in the normal subgroup $N$.
 relations:
 - relation: generalises
   target: grp.pgroups.subgroups-of-every-order

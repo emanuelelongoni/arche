@@ -25,6 +25,25 @@ references:
 - grp.foundations.torsion
 - grp.zoo.q-and-q-mod-z
 - tech.work-in-a-quotient
+requires:
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The steps $f(x)=f(x/n)^n$, $f(a^m)$ and $f(e)=0$ use that homomorphisms preserve powers and identity in additive notation.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: This result shows that the $n$-th power of every element of the group $H$ of order $n$ is the identity.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: In part (b) every subgroup $N$ is normal because $\mathbb{Q}$ is abelian.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: A subgroup of finite index gives a finite quotient group $\mathbb{Q}/N$.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: The projection $\pi:\mathbb{Q}\to\mathbb{Q}/N$ is used, and its kernel being $N$ gives $N=\mathbb{Q}$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Part (c) takes an element $a$ of finite group $G$ and its order $m\ge1$ to obtain $a^m=e$.
 annotations:
   technique_note:
   - '[[tech.work-in-a-quotient]] in (b): the question whether $x$ lies in $N$ becomes the question whether

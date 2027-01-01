@@ -20,6 +20,16 @@ references:
 - grp.classification.standard-invariants.proof-carry-across
 - grp.homs.aut-of-cyclic
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: The ordering of the lines uses that an isomorphism respects products and is injective.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Line F identifies the order by the set of positive exponents, so the same qualifying integers give $|\varphi(g)|=|g|$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Line H is rejected because $\varphi(g^{-1})=\varphi(g)^{-1}$, which differs from $\varphi(g)$ whenever $\varphi(g)$ has order greater than $2$.
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]].'

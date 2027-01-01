@@ -12,3 +12,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question asks whether the Sylow $7$-subgroup is normal.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The phrase normal Sylow $7$-subgroup uses the definition of a normal subgroup.

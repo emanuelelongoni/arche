@@ -19,3 +19,28 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.products.infinite-direct-product
+  capability: read
+  reason: Parts (a) to (d) concern products of families of groups, including $\prod_{n \in \mathbb{N}} C_2$ and $\prod_{n \in \mathbb{N}} \mathbb{Z}$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (a) asks whether a direct product of abelian groups is abelian, which uses the condition that all elements in each factor commute.
+- atom: grp.zoo.cn
+  capability: read
+  reason: Part (b) uses countably many copies of the cyclic group $C_2$.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Part (b) asks whether $\prod_{n \in \mathbb{N}} C_2$ is finitely generated.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (c) asks whether $\prod_{n \in \mathbb{N}} \mathbb{Z}$ has a non-zero element of finite order.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Part (d) assumes every $G_i$ is a simple group and asks whether the product is simple.
+- atom: grp.products.direct-sum
+  capability: read
+  reason: Part (e) asks whether the direct sum of any family of countable groups is countable.
+- atom: set.size.same-size
+  capability: read
+  reason: Part (e) uses the countability of the groups and of the direct sum, which is a question about the size of sets.

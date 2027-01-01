@@ -15,3 +15,22 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (b) asks whether a union of abelian subgroups remains abelian, so commutativity of elements is directly at stake.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (a) asks whether every $H_i$ being normal in $G$ forces their union to be normal in $G$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (c) asks whether the union is cyclic, so the definition of a cyclic group is needed.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Part (f) asks about finitely generated subgroups, which uses the notion of a finite generating set.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (g) speaks of the order of every element being a power of a fixed prime $p$.
+- atom: grp.foundations.subgroup-conventions
+  capability: read
+  reason: Part (e) asks whether the union is a proper subgroup of $G$, so the meaning of proper must be understood.

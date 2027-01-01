@@ -18,6 +18,16 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: logic.modal.frames
+  capability: read
+  reason: The formulas in parts (a)–(d) use $\Box$ on the variables $p$ and $q$, so the syntax and meaning of modal formulas must be known.
+- atom: logic.modal.logics
+  capability: read
+  reason: Membership $F\leftrightarrow A(F)\in\mathrm{GL}$ is provability in the modal logic GL, so the definition of a normal modal logic is needed.
+- atom: logic.modal.fixed-points
+  capability: read
+  reason: The equations in parts (a)–(d) are equations for a formula occurring under boxes, whose solvability in the logic of provability is the content of this statement.
 exercises:
 - atom: logic.modal.fixed-points
   capability: apply

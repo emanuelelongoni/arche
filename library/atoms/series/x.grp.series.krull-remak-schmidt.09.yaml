@@ -20,3 +20,25 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: It defines Remak decompositions and indecomposable direct factors, the objects in four of the assertions.
+- atom: grp.products.direct-product
+  capability: read
+  reason: It gives the triple direct product notation used in the assertion about three copies.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: It defines what it means for a subgroup to be a direct factor, as in the assertion about $K$ and $G$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: It defines the isomorphism relation used in two assertions.
+- atom: grp.series.central-automorphism
+  capability: read
+  reason: It defines central automorphisms, the subject of the assertion about commutators.
+- atom: grp.cosets.centre
+  capability: read
+  reason: It defines a trivial centre, the hypothesis of the final assertion.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: It defines an automorphism of a group, whose action on a Remak decomposition is asserted.

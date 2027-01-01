@@ -14,3 +14,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The group is given by the presentation $\langle x,y\mid x^3=y^4=e,\ yxy^{-1}=x^2\rangle$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question asks for the order of each of the twelve elements represented by $x^i y^j$.

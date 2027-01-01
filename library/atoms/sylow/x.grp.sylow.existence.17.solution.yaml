@@ -22,6 +22,19 @@ references:
 - grp.actions.lucas-congruence
 - grp.sylow.binomial-congruence
 - grp.sylow.binomial-congruence.proof-count-in-a-cyclic-group
+requires:
+- atom: comb.count.binomial
+  capability: apply
+  reason: It supplies the binomial coefficient $\binom Nr$ that part (a) rewrites by the ratio identity $\binom Nr=\frac Nr\binom{N-1}{r-1}$.
+- atom: nt.division.exponents
+  capability: apply
+  reason: It handles $v(N-i)=v(i)$ and the additivity of $v$ on products, which gives $v(QB)=v(Q)+v(B)$ and $p\nmid Q$ from $QB=A$.
+- atom: nt.division.congruence
+  capability: apply
+  reason: It lets the congruences modulo $p$ be multiplied to obtain $A\equiv(-1)^{p^n-1}B\pmod p$ and $QB\equiv(-1)^{p^n-1}B$.
+- atom: nt.division.cancel
+  capability: apply
+  reason: It allows cancellation of the invertible factor $B$ in $QB\equiv(-1)^{p^n-1}B\pmod p$ because $p\nmid B$.
 annotations:
   technique_note:
   - None from the registry. The move is to pair each factor $N - i$ of the numerator with the factor $i$

@@ -13,3 +13,16 @@ source:
 refutes: grp.pgroups.false-normal-of-order-p-squared-central
 references:
 - grp.pgroups.normal-of-order-p-squared
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The rotation subgroup in $D_4$ is the example, so you need the presentation of $D_4$ to see that the subgroup is normal of order $4$ while $r$ is not central.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normality of the rotation subgroup is part of what refutes the claim.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The element $r$ is not central, which is judged by the centre of $D_4$.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The ambient group must be a $2$-group, so you need the definition to recognise $D_4$ as one.

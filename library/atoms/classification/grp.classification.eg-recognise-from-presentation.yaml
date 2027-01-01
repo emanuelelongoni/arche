@@ -27,6 +27,31 @@ source:
 references:
 - grp.classification.eg-a4-not-d6
 - grp.free.von-dyck
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: Both groups are given by presentations such as $P = \langle a, b \mid a^2 = b^2 = (ab)^5 = e \rangle$, so the presentation notation and relators must be known.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: The maps to $D_5$ and $A_4$ are extended to homomorphisms because the images satisfy the relations, which is von Dyck's theorem.
+- atom: grp.foundations.conjugation-preserves-order
+  capability: apply
+  reason: The conjugates $v$ and $w$ of $x$ have order dividing $2$, so conjugation preserving order is used.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The set $K$ is shown to be normal in $Q$, so the definition of normal subgroup is needed.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The image containing elements of order $2$ and $3$ has order divisible by $6$, which uses the divisibility of element orders into the group order.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The first presentation is identified with $D_5$ using a pentagon, rotation and reflection, so the dihedral group definition is needed.
+- atom: grp.zoo.a4
+  capability: read
+  reason: The second presentation is identified with $A_4$ by sending $x$ and $y$ to permutations of four points, so the data sheet of $A_4$ is needed.
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: apply
+  reason: The image of $Q$ in $A_4$ cannot have order $6$ because $A_4$ has no subgroup of order $6$, forcing the image to be all of $A_4$.
 relations:
 - relation: uses
   target: grp.free.von-dyck

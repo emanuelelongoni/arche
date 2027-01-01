@@ -35,6 +35,19 @@ references:
 - grp.foundations.eg-subsets-of-a-monoid
 - grp.zoo.cn
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.foundations.associativity
+  capability: read
+  reason: The solution tests associativity by comparing $(x\ast y)\ast z$ with $x\ast(y\ast z)$ in the tables $T_1$ and $T_4$.
+- atom: grp.foundations.commutative-operation
+  capability: read
+  reason: Commutativity is tested by comparing $q\ast r=q$ with $r\ast q=r$ for $T_3$, and $p\ast q$ with $q\ast p$ for $T_4$.
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: A left neutral row repeats the column labels and a right neutral column repeats the row labels, which identifies the neutral elements in the four tables.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Under the renaming $q,r,p$ as $0,1,2$, associativity of $T_2$ is reduced to associativity of addition modulo $3$.
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]] for $T_2$. The other tables are settled by recognising the

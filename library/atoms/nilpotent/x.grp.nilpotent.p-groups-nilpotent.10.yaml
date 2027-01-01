@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The question asks for the number of conjugacy classes, so the definition of conjugate elements and classes is needed.
+- atom: grp.nilpotent.maximal-class
+  capability: read
+  reason: Part (b) asks about a group of order $p^4$ of maximal class, so the definition of maximal class is needed.

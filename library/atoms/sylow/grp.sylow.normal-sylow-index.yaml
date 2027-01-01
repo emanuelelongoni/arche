@@ -13,6 +13,16 @@ source:
   first: 171
   last: 177
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The hypothesis that $N$ is a Sylow $p$-subgroup uses the definition of that notion.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The condition that $N$ is normal in $G$ uses the definition of a normal subgroup.
+- atom: grp.cosets.index
+  capability: read
+  reason: 'The conclusion that $p$ does not divide $[G : N]$ uses the index of a subgroup.'
 relations:
 - relation: uses
   target: grp.actions.cauchy

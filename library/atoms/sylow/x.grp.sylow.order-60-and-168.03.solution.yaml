@@ -34,6 +34,31 @@ references:
 - tech.count-two-ways
 - tech.interpret-the-fixed-points
 - tech.orbit-sizes-divide-the-order
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The equivalence between fixing $P$ and belonging to $N_{A_5}(P)$ is the definition of the normaliser, and the solution computes $N_{A_5}(P)$ and the subgroups $N(Q)$.
+- atom: grp.sylow.eg-a5
+  capability: apply
+  reason: The explicit normaliser $\langle c,r\rangle$ of order $10$ with $rcr^{-1}=c^{-1}$ is taken from the worked description of the Sylow $5$-subgroups of $A_5$.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: The sentence that the same holds for every Sylow $5$-subgroup since they are conjugate uses conjugacy of Sylow subgroups.
+- atom: grp.permutations.classes-of-a5
+  capability: apply
+  reason: The count that the $15$ elements of order $2$ form one conjugacy class of $A_5$ uses the class list of $A_5$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The exclusion of an element of order $3$ from a normaliser of order $10$, because $3\nmid 10$, uses the theorem that an element's order divides its group's order.
+- atom: grp.actions.orbit-size-divides-group-order
+  capability: apply
+  reason: The statements that the orbits have size $1$ or the order of the acting element, such as the other five subgroups forming one orbit, use that an orbit size divides the group order.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The final patterns are read as a $5$-cycle with a fixed point, two $3$-cycles, and two transpositions with two fixed points, which uses the notion of cycle type.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: The observation that if $s$ fixes $Q$ then $gsg^{-1}$ fixes $gQg^{-1}$ uses the conjugation action of $A_5$ on its subgroups.
 annotations:
   technique_note:
   - '[[tech.interpret-the-fixed-points]], [[tech.count-two-ways]], [[tech.orbit-sizes-divide-the-order]].'

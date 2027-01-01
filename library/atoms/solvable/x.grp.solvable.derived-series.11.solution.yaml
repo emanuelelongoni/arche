@@ -24,6 +24,28 @@ references:
 - grp.solvable.derived-series-functorial
 - grp.solvable.minimal-normal-elementary-abelian
 - tech.pass-through-a-characteristic-subgroup
+requires:
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Because $G'$ is cyclic, it is abelian and hence $G$ is metabelian.
+- atom: grp.solvable.metabelian-group
+  capability: apply
+  reason: The definition $G'' = 1$, equivalently $G'$ abelian, is the first conclusion.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Every subgroup $K$ of $G' = \langle c \rangle$ has the form $\langle c^m \rangle$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The identification of $\langle c^m \rangle$ with the $m$-th powers uses $x^m = (c^m)^k$ and $(c^m)^k = (c^k)^m$ for $x = c^k$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: For an automorphism $\beta$, the step $\beta(x^m) = \beta(x)^m$ preserves $m$-th powers.
+- atom: grp.homs.characteristic-subgroup
+  capability: apply
+  reason: It gives that $K$ characteristic in $G'$ and normal in $G$ because $G'$ is normal in $G$.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Its first part supplies that $G'$ is normal in $G$.
 annotations:
   technique_note:
   - '[[tech.pass-through-a-characteristic-subgroup]].'

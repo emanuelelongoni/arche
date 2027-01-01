@@ -12,3 +12,13 @@ source:
   last: 403
 references:
 - grp.extensions.outer-action
+requires:
+- atom: grp.extensions.section
+  capability: read
+  reason: The claim chooses lifts $s(q)$ with $s(e)=e$, so the notion of a normalized section of an extension is needed.
+- atom: grp.extensions.outer-action
+  capability: read
+  reason: The symbol $\kappa_{s(q)}$ and its dependence on the lift come from the outer-action theorem.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The assertion is that a certain map is a homomorphism into the automorphism group, so the product-preserving condition for a homomorphism is needed.

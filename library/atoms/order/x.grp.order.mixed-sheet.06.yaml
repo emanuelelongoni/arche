@@ -21,3 +21,25 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Parts (b), (d) and (g) turn on the definition of a maximal subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (b) assumes that $N$ is a normal subgroup of $G$.
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: Part (c) speaks of an order-preserving bijection between subgroup lattices.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: read
+  reason: Part (c) asks whether the order-preserving bijection is an isomorphism of lattices, whose definition as a bijective lattice homomorphism is given there.
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: Part (c) views $\operatorname{Sub}(G)$ and $\operatorname{Sub}(H)$ as lattices.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (e) uses the finite index $[G:H]$ and the index $[K:H\cap K]$.
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: Parts (f) and (g) use the definition of a finitely generated group.

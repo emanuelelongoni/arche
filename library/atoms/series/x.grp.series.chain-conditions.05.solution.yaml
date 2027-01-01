@@ -27,6 +27,19 @@ references:
 - grp.series.max-iff-subgroups-finitely-generated.proof-largest-finitely-generated-subgroup
 - tech.carry-over-by-analogy
 - tech.choose-an-extremal-object
+requires:
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: Max-n is applied to the family $\mathcal{F}$ of normal subgroups of $G$ through this definition.
+- atom: grp.cosets.normal-closure
+  capability: apply
+  reason: It states that $\langle X \rangle^G$ is the smallest normal subgroup containing $X$, which shows each member lies in $N$ and $\langle X \cup \lbrace x \rbrace \rangle^G$ properly contains $M$.
+- atom: grp.order.union-of-chain-of-subgroups
+  capability: apply
+  reason: It gives that the union $U$ of the ascending chain is a normal subgroup of $G$.
+- atom: grp.series.eg-two-generator-group-of-maps-of-q
+  capability: apply
+  reason: Its point 1 gives $a^k b a^{-k} = \tau_{2^k}$ generating $A$, which shows $A = \langle b \rangle^G$.
 annotations:
   technique_note:
   - '[[tech.choose-an-extremal-object]]; [[tech.carry-over-by-analogy]]: the theorem on Max with "normal

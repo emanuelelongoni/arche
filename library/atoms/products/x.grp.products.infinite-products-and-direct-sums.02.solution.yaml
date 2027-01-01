@@ -23,6 +23,16 @@ references:
 - grp.products.direct-sum
 - grp.products.eg-functions-into-a-group
 - grp.products.infinite-direct-product
+requires:
+- atom: grp.products.infinite-direct-product
+  capability: apply
+  reason: The ambient product $\prod_i G_i$ is known to be a group under componentwise multiplication, so the subgroup test can be applied to it.
+- atom: grp.products.support
+  capability: apply
+  reason: The checks $(fg)(i)=e\cdot e=e$ outside the supports and $\operatorname{supp}(f^{-1})=\operatorname{supp} f$ use the support definition.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The three bullets check that D contains the identity and is closed under products and inverses, which are exactly the conditions of the subgroup tests.
 annotations:
   technique_note:
   - None from the registry. The solution applies the subgroup test, with the facts about supports as the

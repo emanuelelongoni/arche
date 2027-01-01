@@ -18,6 +18,22 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: ring.multiple.simple
+  capability: apply
+  reason: The roots with multiplicities give the linear factors used to form the logarithmic derivative of $f$.
+- atom: ring.multiple.derivative
+  capability: apply
+  reason: The proof differentiates the polynomial $f$ and uses its derivative in $f'(z)$ and $f'(z)/f(z)$.
+- atom: ring.multiple.product
+  capability: apply
+  reason: The product rule yields $0=\frac{f'(z)}{f(z)}=\sum_i\frac1{z-\alpha_i}$ away from the roots.
+- atom: geo.vanish.conjugation
+  capability: read
+  reason: The proof identifies $\frac1{z-\alpha_i}$ with $\frac{\overline z-\overline{\alpha_i}}{|z-\alpha_i|^2}$ and conjugates the equation.
+- atom: ring.seq.sizes
+  capability: read
+  reason: The positive numbers $s_i=\frac1{|z-\alpha_i|^2}$ use the complex modulus and its positivity away from $\alpha_i$.
 proves: ring.roots.gauss-lucas
 parts:
 - id: idea

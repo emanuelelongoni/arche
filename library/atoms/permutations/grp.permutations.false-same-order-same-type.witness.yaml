@@ -13,3 +13,10 @@ source:
 refutes: grp.permutations.false-same-order-same-type
 references:
 - grp.permutations.false-same-order-conjugate
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The witness states that $(1\,2)$ and $(1\,2)(3\,4)$ both have order $2$, so it uses the definition of order given there.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The types $1^2 2^1$ and $2^2$ displayed for those elements are read from the definition of cycle type.

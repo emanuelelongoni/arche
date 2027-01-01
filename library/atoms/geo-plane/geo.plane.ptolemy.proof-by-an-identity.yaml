@@ -22,6 +22,16 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: lin.turn.fields
+  capability: read
+  reason: The four points are complex numbers, and the proof uses products, conjugates and absolute values of differences such as $(a-c)(b-d)$.
+- atom: lin.nearest.cauchy-schwarz
+  capability: apply
+  reason: It gives the triangle inequality for the complex absolute value used after taking absolute values of $(a-c)(b-d)$.
+- atom: grp.homs.circle-models
+  capability: read
+  reason: The last step writes circle points as complex numbers of modulus one and uses their order around the circle.
 proves: geo.plane.ptolemy
 parts:
 - id: idea

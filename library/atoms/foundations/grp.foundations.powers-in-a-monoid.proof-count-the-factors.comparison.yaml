@@ -20,3 +20,19 @@ source_proof_group:
 - grp.foundations.powers-in-a-monoid.proof-induction-on-the-exponent
 - grp.foundations.powers-in-a-monoid.proof-count-the-factors
 references: []
+requires:
+- atom: grp.foundations.powers-in-a-monoid.proof-induction-on-the-exponent
+  capability: reconstruct
+  reason: This is the inductive proof that builds the exponent one factor at a time using the associative law.
+- atom: grp.foundations.powers-in-a-monoid.proof-count-the-factors
+  capability: reconstruct
+  reason: This is the factor-counting proof that uses the theorem on bracketings and shows both sides contain the same factors.
+- atom: grp.foundations.generalised-associativity
+  capability: read
+  reason: The comparison says the factor-counting proof uses the theorem on bracketings to compare products of the same factors.
+- atom: grp.foundations.associativity
+  capability: read
+  reason: The comparison distinguishes the step-by-step associative law in the inductive proof.
+- atom: grp.foundations.commutative-operation
+  capability: read
+  reason: The comparison contrasts rearranging $a$ and $b$ that commute with assuming the whole operation is commutative.

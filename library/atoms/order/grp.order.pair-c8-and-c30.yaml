@@ -38,3 +38,25 @@ references:
 - grp.order.subgroups-form-a-chain
 - grp.order.subgroups-of-cyclic-as-divisors
 - x.grp.order.mixed-sheet.21
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: read
+  reason: Case 1 lists the subgroups of $C_8$ and their containment using the subgroup theorem for cyclic groups.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: read
+  reason: Case 2 uses that the subgroup of order $d$ lies in the subgroup of order $d'$ exactly when $d$ divides $d'$.
+- atom: grp.order.eg-subsets-as-squarefree-divisors
+  capability: read
+  reason: For squarefree $30$, the divisibility order on divisors is read as inclusion between sets of prime labels.
+- atom: grp.order.eg-divisors-as-exponent-vectors
+  capability: read
+  reason: The decision between a chain, a lattice of subsets and neither uses the description of divisors by exponent vectors.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The cases and the prompt speak of maximal subgroups and of having exactly one maximal subgroup.
+- atom: grp.order.one-maximal-subgroup
+  capability: read
+  reason: The classification of finite groups with one maximal subgroup or a chain of subgroups as cyclic of prime-power order is quoted.
+- atom: grp.order.boolean-subgroup-lattice
+  capability: read
+  reason: The classification of finite groups whose subgroup lattice is a lattice of subsets as cyclic of squarefree order is quoted.

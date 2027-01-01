@@ -16,6 +16,16 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: geo.motions.space
+  capability: read
+  reason: The question is set in Euclidean space with coordinates, with the cube $W=[-2,2]^n$ and the balls around the points $(\pm1,\ldots,\pm1)$.
+- atom: top.base.metric
+  capability: read
+  reason: The closed balls of radius $1$ and $r$ around the given centres are balls of the Euclidean distance.
+- atom: top.nearness.closure-interior
+  capability: read
+  reason: The condition that the middle ball has no interior point in common with the given balls uses the interior of a set.
 exercises:
 - atom: geo.convex.hull
   capability: recognise

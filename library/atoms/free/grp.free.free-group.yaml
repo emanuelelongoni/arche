@@ -17,6 +17,19 @@ source:
 references:
 - grp.free.reduced-words-form-a-group
 - grp.free.universal-property
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: A map from the basis is extended to a homomorphism in exactly one way.
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The elements of the model are words in the symbols and their formal inverses.
+- atom: grp.free.reduced-words
+  capability: read
+  reason: The product of two words is the one reduced form of the words written one after the other.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The elements of the model are the reduced words, those without an inverse pair.
 relations:
 - relation: contrasts-with
   target: grp.abelian.free-abelian-group

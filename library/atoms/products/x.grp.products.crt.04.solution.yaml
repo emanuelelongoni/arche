@@ -32,6 +32,31 @@ references:
 - grp.products.lcm-equals-product
 - tech.compare-sizes-to-force-equality
 - tech.map-into-a-product-by-components
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: The proof defines the reduction map from residues modulo $M$ by reducing modulo each $m_i$ and uses that reduction respects sums.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The target is the direct product of the residue groups modulo the $m_i$, and the homomorphism is checked entry by entry.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The proof calls the map a homomorphism, forms its kernel, and uses that its kernel is trivial.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: It passes from the trivial kernel of the map to injectivity, using the kernel test for homomorphisms.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: Because both sides have $M$ elements, injectivity is converted into bijectivity on finite sets.
+- atom: grp.products.lcm-equals-product
+  capability: apply
+  reason: Pairwise coprime moduli have product $M$ equal to their least common multiple, so divisibility by all of them gives divisibility by $M$.
+- atom: grp.foundations.lattice-of-z
+  capability: apply
+  reason: Part (c) uses that the common multiples of the $m_i$ are exactly the multiples of their least common multiple.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The assertion that both groups have $M$ elements counts the factors of the direct product and multiplies their sizes, using the product rule of counting.
 annotations:
   technique_note:
   - '[[tech.map-into-a-product-by-components]] and [[tech.compare-sizes-to-force-equality]] in (a): a

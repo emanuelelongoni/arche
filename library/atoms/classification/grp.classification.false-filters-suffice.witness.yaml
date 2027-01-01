@@ -14,3 +14,19 @@ refutes: grp.classification.false-filters-suffice
 references:
 - grp.classification.eg-sieve-table
 - grp.sylow.eg-order-56-both-ways
+requires:
+- atom: grp.classification.order-sieve
+  capability: apply
+  reason: Checking that $56$ is neither a prime power nor twice an odd number uses the tests of the sieve.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The numbers $n_7$ and $n_2$ count Sylow subgroups, so the definition of Sylow subgroup is needed.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The allowed values for $n_7$ and $n_2$ follow from the Sylow count, which makes the number divide the index and be congruent to $1$ modulo the prime.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The contradiction requires the definition of a simple group.
+- atom: grp.sylow.no-simple-below-60
+  capability: apply
+  reason: This theorem says every simple group of order below $60$ has prime order, so an order $56$ cannot be the order of a simple group.

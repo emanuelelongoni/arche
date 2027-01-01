@@ -21,6 +21,25 @@ techniques: []
 references:
 - grp.products.false-product-of-torsion-is-torsion
 - grp.products.order-in-product
+requires:
+- atom: grp.products.infinite-direct-product
+  capability: apply
+  reason: The equation $mf=0$ is read place by place as $m f(n) \equiv 0 \pmod n$, which is addition in the product.
+- atom: grp.products.support
+  capability: apply
+  reason: The supports of $x$, $y$ and $z$ are $\lbrace 2, 3, 4 \rbrace$, the even numbers and $\lbrace 2, 3, 4, \dots \rbrace$, so support decides which lie in the direct sum.
+- atom: grp.products.direct-sum
+  capability: apply
+  reason: Membership in the direct sum is decided by the support being finite, so $x$ is in while $y$ and $z$ are not.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The values $12$, $2$ and infinite order are the least $m \ge 1$ with $mf=0$ when such an $m$ exists.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: For a coordinate, $mf=0$ holds exactly when $m$ is a multiple of its order, so the order of $f$ is the least common multiple of the coordinate orders.
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: The theorem that $\mathbb{Z}/n$ is cyclic of order $n$ gives the orders $2$, $3$ and $4$ of $1$ in $\mathbb{Z}/2$, $\mathbb{Z}/3$ and $\mathbb{Z}/4$.
 annotations:
   technique_note:
   - None from the registry. Each order is read off coordinate by coordinate, as in [[grp.products.order-in-product]],

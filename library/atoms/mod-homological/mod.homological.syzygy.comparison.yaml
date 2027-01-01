@@ -12,6 +12,19 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: mod.homological.resolution
+  capability: read
+  reason: Both sides of the comparison talk about resolutions and about the values $\operatorname{Tor}_p(M,k)$, whose definitions are given there.
+- atom: mod.homological.balance
+  capability: read
+  reason: The sentence that the symmetry of Tor allows one to resolve $k$ instead of $M$ uses the isomorphism between $\operatorname{Tor}_p(M,k)$ and $\operatorname{Tor}_p(k,M)$.
+- atom: mod.homological.koszul
+  capability: read
+  reason: It defines the Koszul complex $K(x_1,\ldots,x_n;M)$ and states that $K(x_1,\ldots,x_n;S)$ is a free resolution of $k$ of length $n$.
+- atom: mod.homological.dimension
+  capability: read
+  reason: The second route bounds projective dimension, and the final remark replaces the field by a ring all of whose modules have bounded projective dimension.
 compares:
 - mod.homological.syzygy.proof-by-koszul
 - mod.homological.syzygy.proof-by-variables

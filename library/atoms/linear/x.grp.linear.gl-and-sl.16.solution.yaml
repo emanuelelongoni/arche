@@ -33,6 +33,25 @@ references:
 - grp.sylow.sylow-of-gl
 - tech.stabilise-a-flag
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.linear.unitriangular-normal-in-triangular
+  capability: apply
+  reason: It gives $B_n(F)\subseteq N_{GL_n(F)}(U_n(F))$ because $U_n(F)$ is normal in $B_n(F)$.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: To prove equality with the normaliser, $g$ is assumed to carry $U_n(F)$ to itself by conjugation, and the aim is $g\in B_n(F)$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: apply
+  reason: The claims identify $W_k(U_n(F))$ with $V_k$, and the flag description then says that a matrix stabilising every $V_k$ lies in $B_n(F)$.
+- atom: lin.maps.linear
+  capability: read
+  reason: Each map $v\mapsto hv-v$ is linear, which allows the condition defining $W_k(H)$ to describe a subspace.
+- atom: lin.spaces.subspace-test
+  capability: apply
+  reason: The induction that each $W_k(H)$ is a subspace uses the subspace test on preimages of subspaces under linear maps.
+- atom: grp.linear.transvection
+  capability: apply
+  reason: The choice $h=E_{kj}(1)$ is an elementary transvection in $U_n(F)$ since $k<j$, and $hv-v=v_j e_k$ witnesses failure when $j>k$.
 annotations:
   packaging:
   - Two inductions on $k$ and a direct conclusion.

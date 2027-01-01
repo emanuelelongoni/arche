@@ -17,3 +17,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quantities $|F/3F|$, $|G/2G|$ and $|G/3G|$ are orders of quotients by the subgroups $nG$, so the quotient group notion is needed.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The groups $\mathbb{Z}\times C_2$ and $\mathbb{Z}^2\times C_6$ are direct products, so their construction must be understood.
+- atom: grp.zoo.cn
+  capability: read
+  reason: The symbols $C_2$ and $C_6$ denote cyclic groups of orders $2$ and $6$.
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: Part (c) asks whether $G$ is free abelian, so the meaning of free abelian is needed.

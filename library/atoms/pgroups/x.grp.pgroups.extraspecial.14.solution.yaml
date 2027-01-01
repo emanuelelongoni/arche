@@ -47,6 +47,46 @@ references:
 - tech.compute-with-central-commutators
 - tech.do-linear-algebra-over-fp
 - tech.turn-the-commutator-into-a-form
+requires:
+- atom: grp.pgroups.p-th-power-map-class-two
+  capability: apply
+  reason: For this extraspecial group the cited theorem makes $x\mapsto x^p$ a homomorphism $G\to Z$ whose kernel is $K$.
+- atom: grp.foundations.exponent-and-element-orders
+  capability: apply
+  reason: The exponent $p^2$ makes the $p$-th power map non-trivial and shows that an element with $x\notin K$ has order $p^2$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: A surjective homomorphism from $G$ onto the group $Z$ of order $p$ gives a kernel $K$ of index $p$.
+- atom: grp.pgroups.extraspecial-symplectic-form
+  capability: apply
+  reason: It supplies the non-degenerate commutator form $f$ on $V=G/Z$ with $f(\omega,\omega)=0$, which turns $\ker q$ into $\omega^\perp$ and makes $f(\eta,\omega)=1$ give $[x_1,y_1]=z$.
+- atom: grp.pgroups.extraspecial-power-form
+  capability: apply
+  reason: It gives the $p$-th power map $q$ on $V$, so that $K/Z=\ker q$, $q\ne0$, and finally $q(\eta)=f(\omega,\eta)=-1$.
+- atom: lin.dimension.injective-iff-surjective
+  capability: apply
+  reason: Since $v\mapsto f(v,\cdot)$ is injective between spaces of equal finite dimension, this theorem makes it a bijection and yields the unique $\omega$ with $q(v)=f(\omega,v)$.
+- atom: grp.pgroups.extraspecial-classes
+  capability: apply
+  reason: Part 2 gives $\dim((\omega^\perp)^\perp)=2n-(2n-1)=1$, hence $(\omega^\perp)^\perp=\langle\omega\rangle$ and $Z(K)$ is its preimage.
+- atom: lin.dimension.complement
+  capability: apply
+  reason: It provides a subspace $U$ with $\omega^\perp=\langle\omega\rangle\oplus U$ and $\dim U=2n-2$.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: It recognises $K=E\times\langle w\rangle$ once $E\langle w\rangle=K$ and $E\cap\langle w\rangle=\{e\}$ have been checked.
+- atom: grp.products.product-centre-coordinatewise
+  capability: apply
+  reason: The equality $|Z(K)|=|Z(E)|\cdot p$ uses that the centre of the direct product $K=E\times\langle w\rangle$ is the product of the two centres.
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: It yields $\Phi(E)=E^pE'=Z$ from $E'=Z$ and the fact that every $p$-th power in $E$ is trivial.
+- atom: grp.pgroups.elementary-abelian-classification
+  capability: apply
+  reason: For $n=1$ it identifies the elementary abelian group $K=Z(K)$ of order $p^2$ as $C_p\times C_p$.
+- atom: grp.pgroups.extraspecial-central-product-decomposition
+  capability: apply
+  reason: It defines a symplectic family for $z$ and guarantees that the extraspecial group $E$ has one, so the chosen $x_2,y_2,\dots,x_n,y_n$ and the check of the enlarged list are justified.
 annotations:
   technique_note:
   - '[[tech.turn-the-commutator-into-a-form]] and [[tech.do-linear-algebra-over-fp]]: the homomorphism

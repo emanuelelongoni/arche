@@ -29,6 +29,37 @@ references:
 - grp.pgroups.order-p-squared
 - grp.products.internal-direct-product
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (a) argues from two elements that do not commute, and part (b) uses that in an abelian group all elements commute.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: The conclusion $y=e$ from $xy=x$ cancels the $x$ on the left.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: The conclusion $x=e$ from $xy=y$ cancels the $y$ on the right.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: Part (b) states that the orders of the elements divide $4$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element of order $4$ generates the whole group, and $H=\langle x\rangle=\lbrace e,x\rbrace$ for an element $x$ of order $2$.
+- atom: grp.classification.order-complete-on-cyclic
+  capability: apply
+  reason: A cyclic group of order $4$ is $C_4$, so the group with an element of order $4$ is isomorphic to $C_4$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Both subgroups $H$ and $K$ are normal because $G$ is abelian.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The recognition of $G$ as the internal direct product of $H$ and $K$ is the linked criterion.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The group obtained is $C_2\times C_2=V_4$.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: The final step that $C_4$ and $V_4$ differ because one has an element of order $4$ and the other does not uses preservation of element orders.
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]] in (b). Part (a) uses none from the registry: it counts

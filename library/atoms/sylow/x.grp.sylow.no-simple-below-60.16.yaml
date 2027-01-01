@@ -19,3 +19,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Part (b) asks that no group of order $p^k m$ is simple, so the defining condition of simplicity is part of the question.
+- atom: grp.sylow.prime-power-factorial-test
+  capability: read
+  reason: Part (c) refers to the prime-power test, whose statement decides when an order $2^k m$ is excluded.

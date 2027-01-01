@@ -19,6 +19,19 @@ source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
+requires:
+- atom: mod.exact.sequence
+  capability: read
+  reason: Each displayed row is an exact sequence of abelian groups, so images and kernels at the empty and displayed places are what determine the missing groups.
+- atom: mod.first.numbers
+  capability: read
+  reason: Abelian groups are modules over $\mathbb{Z}$, so exactness of arrows such as multiplication by $8$ can be read with the module notion of kernel and image.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The question asks for all abelian groups up to isomorphism, so the notion of an isomorphism of groups is required.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: The groups $\mathbb{Z}/12$, $\mathbb{Z}/3$, $\mathbb{Z}/5$ and $\mathbb{Z}/2$ in the sequences are the groups of residues under addition described there.
 exercises:
 - atom: mod.sequences.ends
   capability: apply

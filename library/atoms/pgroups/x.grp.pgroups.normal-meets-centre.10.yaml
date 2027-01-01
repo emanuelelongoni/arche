@@ -16,3 +16,22 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Parts (a), (b) and (d) ask for normal subgroups $N$ of groups of order $16$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (b) asks for $N\cong C_4$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (a) asks for $N\cong C_2\times C_2$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Parts (a) and (b) require $N$ not to be contained in $Z(G)$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Parts (c) and (d) use the centraliser $C_G(N)$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (c) asks for $[G:C_G(N)]$ and part (d) compares $|C_G(N)|$ with $4$.

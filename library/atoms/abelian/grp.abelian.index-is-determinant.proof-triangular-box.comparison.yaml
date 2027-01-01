@@ -19,3 +19,16 @@ source_proof_group:
 - grp.abelian.index-is-determinant.proof-from-the-smith-form
 - grp.abelian.index-is-determinant.proof-triangular-box
 references: []
+requires:
+- atom: grp.abelian.index-is-determinant.proof-from-the-smith-form
+  capability: reconstruct
+  reason: The comparison uses this diagonalisation proof's claim that the Smith normal form gives the group and not only its order.
+- atom: grp.abelian.index-is-determinant.proof-triangular-box
+  capability: reconstruct
+  reason: The comparison uses this proof's row operations and its representatives in $\mathbb{Z}^n / R(A)$.
+- atom: grp.abelian.smith-normal-form
+  capability: read
+  reason: The diagonalisation proof is said to be short once the Smith normal form is known, so its content is part of the contrast.
+- atom: grp.abelian.relation-matrix
+  capability: read
+  reason: The expression $R(A)$ and the row operations on $\mathbb{Z}^n$ are introduced in that definition.

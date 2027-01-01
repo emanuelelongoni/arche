@@ -26,6 +26,25 @@ references:
 - grp.series.normal-endomorphism-properties
 - grp.series.sum-of-endomorphisms
 - grp.series.sum-of-nilpotent-normal-endomorphisms.proof-kernel-of-one-summand-is-fixed-by-the-other
+requires:
+- atom: grp.series.normal-endomorphism
+  capability: read
+  reason: The proof turns on whether the normal endomorphisms $f$ and $a = f \circ \alpha^{-1}$ are nilpotent.
+- atom: grp.series.sum-of-endomorphisms
+  capability: apply
+  reason: It shows that $f + \alpha$ is a normal endomorphism and that composing with $\alpha^{-1}$ distributes over the sum.
+- atom: grp.series.normal-endomorphism-properties
+  capability: apply
+  reason: It gives that the composite $f \circ \alpha^{-1}$ is again a normal endomorphism.
+- atom: grp.series.indecomposable-normal-endomorphisms
+  capability: apply
+  reason: In the indecomposable group $G$ a normal endomorphism is nilpotent or an automorphism, which is applied to $a$ and to $h \circ \alpha^{-1}$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The injectivity argument uses $a(x^{-1}) = a(x)^{-1}$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The counterexample in part (b) is built from two maps of $V_4 = \langle a \rangle \times \langle b \rangle$.
 annotations:
   technique_note:
   - None from the registry. The key step iterates the relation $a(x) = x^{-1}$ until a power of the nilpotent

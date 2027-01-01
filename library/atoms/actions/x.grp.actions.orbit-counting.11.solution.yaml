@@ -39,6 +39,25 @@ references:
 - grp.actions.weighted-orbit-counting
 - tech.count-orbits-by-averaging
 - tech.count-two-ways
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: The solution defines $w(x)$ as a number of orbits and sums these weights over the orbits on $X$.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The counts use $G_x$ as the subgroup of elements fixing $x$, so the stabiliser notion is needed throughout.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: The first step compares the stabiliser of the translated point with the conjugate of the original stabiliser and shows that $w$ is constant on an orbit.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: Orbit counting is applied first to $G$ acting on the product of $X$ and $Y$ and then to each $G_x$ acting on $Y$.
+- atom: grp.actions.weighted-orbit-counting
+  capability: apply
+  reason: The sum of the orbit weights is evaluated by the weighted orbit-counting theorem with weight $w$.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The proof writes the fixed sets in $X$ and $Y$ and counts pairs fixed by a group element.
 annotations:
   technique_note:
   - '[[tech.count-two-ways]], [[tech.count-orbits-by-averaging]].'

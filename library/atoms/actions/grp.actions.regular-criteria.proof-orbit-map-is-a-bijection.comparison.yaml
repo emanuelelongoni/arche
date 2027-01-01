@@ -25,3 +25,25 @@ references:
 - grp.actions.regular-criteria.proof-conjugate-stabilisers
 - grp.actions.regular-criteria.proof-orbit-map-is-a-bijection
 - grp.actions.transitive-is-coset-action
+requires:
+- atom: grp.actions.regular-criteria
+  capability: state
+  reason: The comparison refers to parts 1, 2 and 3 of the criteria for a regular action, so that theorem's wording is needed.
+- atom: grp.actions.regular-action
+  capability: read
+  reason: The notion of a regular action is what the criteria characterise and what is said to be transported to left multiplication.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The stated equivalence for $g \cdot x$ and $h \cdot x$ uses the point stabiliser $G_x$.
+- atom: grp.actions.regular-criteria.proof-conjugate-stabilisers
+  capability: recognise
+  reason: The comparison describes the proof that works on the acting side and moves the stabiliser by conjugation.
+- atom: grp.actions.regular-criteria.proof-orbit-map-is-a-bijection
+  capability: recognise
+  reason: The comparison describes the proof that works with one orbit map and never mentions conjugation.
+- atom: grp.actions.stabilisers-conjugate
+  capability: read
+  reason: The conjugation proof is said to use that the stabilisers are conjugates of one of them, so this theorem is needed.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The conjugation proof compares orders through $|X|\cdot |G_x|=|G|$, which is the finite orbit–stabiliser formula.

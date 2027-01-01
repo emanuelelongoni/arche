@@ -16,6 +16,22 @@ references:
 - grp.free.von-dyck
 - grp.zoo.infinite-dihedral
 - tech.rewrite-to-a-normal-form
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The group $G=\langle a, b \mid a^2,\ b^2 \rangle$ is given by a presentation.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The model takes permutations of $\mathbb{Z}$ under composition.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Von Dyck's theorem supplies the homomorphism from $G$ to the permutations of $\mathbb{Z}$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The conclusion that $ab$ has infinite order uses the definition of order.
+- atom: grp.homs.order-of-image-element
+  capability: apply
+  reason: If the image of $ab$ is the translation $x \mapsto x-1$ of infinite order, then $ab$ itself cannot have finite order.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B38.lean
   declaration: Arche.Lessons.Sol.L8.B38.shapes_bound_witness

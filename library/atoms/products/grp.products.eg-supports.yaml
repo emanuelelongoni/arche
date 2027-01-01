@@ -14,3 +14,13 @@ source:
   last: 428
 references:
 - grp.products.support
+requires:
+- atom: grp.products.support
+  capability: read
+  reason: The example reads off supports such as $\lbrace 2, 3 \rbrace$ from the places where entries differ from the identity, so the definition of support is used.
+- atom: grp.products.infinite-direct-product
+  capability: read
+  reason: The sequence $a$ is examined as an element of the product of countably many copies, so the definition of the product of a family is used.
+- atom: grp.products.direct-sum
+  capability: read
+  reason: The statements that $a$ does not lie in the direct sum and that $b$ does lie in it use the definition of the direct sum as families of finite support.

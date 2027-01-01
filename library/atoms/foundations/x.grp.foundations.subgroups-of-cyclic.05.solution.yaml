@@ -22,6 +22,13 @@ references:
 - grp.foundations.order-divides-group-order
 - grp.foundations.subgroups-of-cyclic.proof-uniqueness-by-solutions
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: It shows that the divisibility claim is true without Lagrange's theorem, since $h$ has order $d$ in the group $G$ of order $n$.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: The remark that closure under products alone does not make $S_d$ a subgroup, but closure together with $e\in S_d$ and finiteness does, is exactly the finite subgroup test.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]].'

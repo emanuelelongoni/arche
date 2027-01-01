@@ -14,3 +14,10 @@ task:
   form: compute
 references:
 - grp.free.eg-q8-from-a-template
+requires:
+- atom: grp.free.template
+  capability: read
+  reason: The displayed $[a,b,c\mid a^2=b^2=c^2=abc]$ is a template, so the definition of a fitting group is needed.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The groups are to be found up to isomorphism.

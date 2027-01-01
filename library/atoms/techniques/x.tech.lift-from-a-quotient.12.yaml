@@ -19,3 +19,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Each part speaks of the quotient $G/N$ and of properties of $G/N$ that are to be compared with those of $G$.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Part (a) assumes that $N$ and $G/N$ are $p$-groups for the same prime $p$ and asks whether $G$ is one.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (b) asks whether abelianness of $N$ and $G/N$ forces $G$ to be abelian.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (c) asks whether cyclicness of $N$ and $G/N$ forces $G$ to be cyclic.

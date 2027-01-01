@@ -19,6 +19,16 @@ references:
 - grp.extensions.factor-set
 - grp.extensions.false-any-function-is-a-factor-set
 - grp.extensions.group-from-cocycle
+requires:
+- atom: grp.extensions.two-cocycle
+  capability: apply
+  reason: The corrected cocycle identity at $(t,t,t)$ is $t\cdot f(t,t)+f(t,e)=f(t,t)+f(e,t)$, which is checked against the definition.
+- atom: grp.extensions.group-from-cocycle
+  capability: apply
+  reason: Item 1 makes failure of this identity destroy associativity of the product, while item 3 gives the normality and square conclusions once a cocycle is present.
+- atom: grp.cosets.index-two-contains-squares
+  capability: apply
+  reason: Since $u$ lies outside the index-two subgroup $A$, it puts $u^2$ inside $A$, where inversion gives $u^2=-u^2$.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against the definition of a cocycle; the last paragraph

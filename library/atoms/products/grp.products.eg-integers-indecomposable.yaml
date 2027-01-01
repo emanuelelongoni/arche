@@ -13,3 +13,10 @@ source:
   last: 426
 references:
 - grp.zoo.z
+requires:
+- atom: grp.zoo.z-subgroups
+  capability: state
+  reason: The classification of the subgroups of $\mathbb{Z}$ says that every non-zero subgroup is $m\mathbb{Z}$ with $m\ge1$.
+- atom: grp.products.internal-direct-sum
+  capability: apply
+  reason: Any two subgroups $m\mathbb{Z}$ and $n\mathbb{Z}$ meet in the non-zero element $mn$, and the same intersection argument in $\mathbb{Q}$ rules out a direct sum because the two subgroups cannot meet only in the identity.

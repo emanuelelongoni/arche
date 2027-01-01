@@ -31,6 +31,31 @@ references:
 - grp.products.hom-counts-determine-group
 - grp.products.product-universal-property
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The proof sets $Q=G/N$ and uses the quotient map $\pi:G\to Q$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: The quotient $G/N$ exists because $G$ is abelian, and the resulting complement $K$ is normal because every subgroup of $G$ is normal.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The proof forms $\mathrm{Hom}(Q,G)$ and uses homomorphisms, their images and their kernels.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The hypothesis $G\cong N\times Q$ uses the notion of an isomorphism of groups, namely a bijective homomorphism.
+- atom: grp.products.product-universal-property
+  capability: apply
+  reason: Homomorphisms into $N\times Q$ are pairs of homomorphisms into the two factors, which gives the product of the cardinalities.
+- atom: grp.extensions.split-iff-complement
+  capability: apply
+  reason: The homomorphism $s$ with $\pi\circ s=\mathrm{id}_Q$ yields the complement $K=s(Q)$.
+- atom: grp.extensions.retraction-gives-direct-product
+  capability: apply
+  reason: With $K$ normal in the abelian group, the split extension gives the internal direct product $G=N\times K$.
+- atom: grp.homs.order-of-image-finite-domain
+  capability: apply
+  reason: The finite domain $\mathrm{Hom}(Q,G)$ with kernel $\mathrm{Hom}(Q,N)$ gives $|\mathrm{im}\Pi|=|\mathrm{Hom}(Q,G)|/|\mathrm{Hom}(Q,N)|$.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]].'

@@ -21,3 +21,28 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The lines refer to $Z(G)$ and to $|Z(G)|$, so the definition of the centre is needed to read what they claim about central elements.
+- atom: grp.actions.action
+  capability: read
+  reason: Line C sets up an action of $G$ on its own elements, so the definition of a group action is needed to understand that step.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Lines A and E use the fixed points of that action, so the notion of a fixed point is required to read them.
+- atom: grp.actions.fixed-point-congruence
+  capability: state
+  reason: Line E invokes the congruence between the number of fixed points and $p^n$ modulo $p$, so its exact statement must be known to judge that line.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: Line B speaks of a conjugacy class as a subgroup, so the definition of conjugacy classes is needed to understand the claim.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Line B calls a conjugacy class a subgroup, so the content of being a subgroup is needed to see why that claim fails.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Line F speaks of an element of order $p$, so the definition of the order of an element is needed to read Cauchy's assertion.
+- atom: grp.actions.cauchy
+  capability: state
+  reason: Line F quotes Cauchy's theorem to produce an element of order $p$, so the wording of that theorem is needed to assess it.

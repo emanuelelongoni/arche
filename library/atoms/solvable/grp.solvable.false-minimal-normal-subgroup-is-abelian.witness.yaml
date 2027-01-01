@@ -16,3 +16,25 @@ references:
 - grp.series.minimal-normal-subgroup
 - grp.solvable.an-perfect
 - grp.solvable.smallest-nonsolvable-group
+requires:
+- atom: grp.series.minimal-normal-subgroup
+  capability: recognise
+  reason: To see that $A_5$ has no smaller normal subgroup of $S_5$, the reader needs the defining minimality condition for a minimal normal subgroup.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The reduction of $N \cap A_5$ to either $1$ or $A_5$ uses simplicity of $A_5$, so the defining condition of a simple group is required.
+- atom: grp.permutations.an-simple
+  capability: apply
+  reason: The theorem that $A_5$ is simple supplies the fact used when intersecting a normal subgroup of $S_5$ with $A_5$.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The alternating group theorem gives the order and index of $A_5$ in $S_5$ needed to bound a normal subgroup with trivial intersection and to rule out abelianness.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: The fact that $Z(S_5) = 1$ rules out the remaining normal subgroup of order $2$ in $S_5$.
+- atom: grp.homs.simple-abelian-iff-cyclic-prime-order
+  capability: apply
+  reason: Since $A_5$ is simple and has order $60$, the classification of simple abelian groups shows that $A_5$ is not abelian.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The step saying a normal subgroup of order $2$ would be central uses normality, because conjugation must preserve its only nonidentity element.

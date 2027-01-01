@@ -19,3 +19,22 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The hypothesis and all five parts refer to Sylow $p$-subgroups of $G$, so their definition is required.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The hypothesis that all Sylow subgroups are cyclic uses the definition of a cyclic group.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Parts (a) and (b) use the derived subgroup in $|G'|$ and $[G:G']$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Parts (b) and (c) use the index $[G:G']$ and an index-$2$ subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Parts (a) to (e) speak of normal Sylow subgroups, normal subgroups of index $2$ or order $2$, and normal subgroups generally.
+- atom: grp.products.complement
+  capability: read
+  reason: Part (e) asks whether every normal subgroup has a complement, which uses the definition of a complement.

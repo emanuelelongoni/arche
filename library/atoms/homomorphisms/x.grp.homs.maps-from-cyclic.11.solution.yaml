@@ -23,6 +23,19 @@ references:
 - grp.homs.first-isomorphism
 - grp.homs.homs-between-cyclic
 - tech.squeeze-by-coprime-divisibility
+requires:
+- atom: grp.homs.counting-homs-from-cyclic
+  capability: apply
+  reason: It reduces counting homomorphisms to comparing the solution sets of $x^n=e$ and $x^d=e$ in $G$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem shows that the order of the subgroup $\langle x\rangle$, hence $|x|$, divides $|G|$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: It says that $\langle x\rangle$ has exactly $|x|$ elements, which is the subgroup to which Lagrange's theorem is applied.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: It gives $x^n=e$ if and only if $|x|$ divides $n$, allowing the condition to be passed to $\gcd(n,|G|)=d$.
 annotations:
   technique_note:
   - '[[tech.squeeze-by-coprime-divisibility]] in part (a).'

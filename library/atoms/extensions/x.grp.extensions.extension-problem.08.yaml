@@ -21,3 +21,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The argument concerns extensions $(G, \iota, \pi)$ of $N$ by $Q$, so the defining properties of $\iota$ and $\pi$ are needed to judge each step.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The hypothesis is that $\iota(N)$ lies in the centre of $G$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The claimed conclusion is that the middle group is isomorphic to $N \times Q$, the direct product of the two groups.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The claim that the extension has middle group isomorphic to $N \times Q$ uses the notion of an isomorphism of groups.

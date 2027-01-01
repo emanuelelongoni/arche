@@ -14,3 +14,13 @@ refutes: grp.free.false-braid-relations-present-sn
 references:
 - grp.free.trefoil-two-presentations
 - grp.free.von-dyck
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The group $B_n$ is given by generators and relations, so its definition as a presented group is used.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Sending every generator to $1$ makes the two sides of each relator equal, so von Dyck gives a homomorphism $B_n\to\mathbb{Z}$.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The theorem on the order of $S_n$ gives the finiteness of $S_n$, while the onto map to the infinite group $\mathbb{Z}$ makes $B_n$ infinite.

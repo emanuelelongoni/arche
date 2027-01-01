@@ -28,6 +28,25 @@ references:
 - grp.sylow.order-pq
 - grp.sylow.order-pq-structure
 - grp.zoo.dn
+requires:
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: It shows every group of order $85$ is cyclic and gives the classification of groups of order $39$ used in (a) and (d).
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Once groups of order $85$ are known to be cyclic, this makes them abelian.
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: apply
+  reason: A cyclic group of order $pq$ exists for every pair of primes, supplying the abelian counterexample in (b).
+- atom: grp.sylow.order-pq-structure
+  capability: apply
+  reason: It gives the possible values of $n_2$ in a group of order $2q$ for (c) and determines the group when the Sylow $3$-subgroup of a group of order $21$ is normal in (e).
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: A normal subgroup of order $3$ is the unique Sylow $3$-subgroup, so $n_3=1$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element of order $2$ generates a subgroup of order $2$, which is what pairs elements of order $2$ with subgroups of order $2$ in the count.
 annotations:
   technique_note:
   - None from the registry. Each part applies one statement of this lesson directly.

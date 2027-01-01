@@ -14,3 +14,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The groups in the question are the direct products $C_3 \times C_3$ and $C_p \times C_p$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The question asks for pairs of subgroups with $G = H \times K$ internally.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors $C_3$ and $C_p$ are cyclic groups.

@@ -18,6 +18,19 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: prob.finite.space
+  capability: apply
+  reason: The proof uses independent uniform birthdays, the probability $\frac1n$ that a pair agrees, and subadditivity over the pairs.
+- atom: comb.tally.maps
+  capability: apply
+  reason: The total lists of birthdays are $n^k$, and the lists with all days different are $n(n-1)\cdots(n-k+1)$.
+- atom: comb.count.binomial
+  capability: apply
+  reason: The number of pairs of people is $\frac{k(k-1)}2$, and the sum of $\frac1n$ over these pairs gives the lower bound.
+- atom: ana.ineq.exponential-tangent
+  capability: apply
+  reason: The bound $1-x\le e^{-x}$ gives $p\le e^{-(1+2+\cdots+(k-1))/n}$.
 proves: prob.finite.birthday
 parts:
 - id: idea

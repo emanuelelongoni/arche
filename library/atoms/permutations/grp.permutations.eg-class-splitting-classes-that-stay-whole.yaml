@@ -13,3 +13,22 @@ source:
 references:
 - grp.permutations.class-splitting-in-an
 - grp.permutations.three-cycles-conjugate-in-an
+requires:
+- atom: grp.permutations.class-splitting-in-an
+  capability: apply
+  reason: The criterion deciding whether the $S_n$-class of an even permutation splits into two $A_n$-classes is applied to the types $3,1,1,\dots,1$ and $3,3$.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The types $3,1,1,\dots,1$ and $3,3$ are the cycle types whose repeated parts determine whether the class stays whole.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: The number $40$ of elements of type $3,3$ is the count of permutations of that cycle type.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The computation with $y=(1\,2\,3)(4\,5\,6)$ and $w=(1\,4)(2\,5)(3\,6)$ uses cycle notation and the relabelling of the two $3$-cycles.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: Calling $w$ an odd permutation and placing $y$ in $A_6$ uses the definition of even and odd permutations.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The step that relabelling $y$ by $w$ gives $(4\,5\,6)(1\,2\,3)=y$ uses the rule for conjugate permutations.

@@ -22,6 +22,28 @@ references:
 - grp.sylow.index-below-p.proof-core-of-the-sylow
 - tech.act-on-cosets
 - tech.compare-the-order-with-n-factorial
+requires:
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: The valid sequence begins with the coset action and its kernel in line F.
+- atom: grp.cosets.core
+  capability: apply
+  reason: The kernel $K$ is the core of $S$, so in particular $K \le S$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The solution refers to the quotient $G/K$ and its order.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: This turns the homomorphism into the embedding of $G/K$ in a symmetric group asserted in line G.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange gives that $|G/K|$ divides $m!$, which combines with $p \nmid m!$ in line A.
+- atom: grp.cosets.index
+  capability: apply
+  reason: 'The text computes $[G : K] = m$ when $K = S$ and uses the index of the kernel in discussing line H.'
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Since the completed proof gives $S$ normal, it forces $n_p = 1$, which is used to show that line H fails when $m > 1$.
 annotations:
   technique_note:
   - '[[tech.act-on-cosets]], [[tech.compare-the-order-with-n-factorial]].'

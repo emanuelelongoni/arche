@@ -15,3 +15,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The question counts $3$-cycles, $4$-cycles, $7$-cycles and products of disjoint transpositions, all read from the cycle definition.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: Part (c) asks for the cycle types $3^2$ and $1^2 2^2$, whose notation is supplied by the definition of cycle type.

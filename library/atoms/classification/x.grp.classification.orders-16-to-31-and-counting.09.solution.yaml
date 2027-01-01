@@ -27,6 +27,19 @@ references:
 - grp.classification.twice-odd-with-cyclic-half
 - grp.products.crt
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.classification.eg-order-15
+  capability: apply
+  reason: The example gives $\operatorname{gnu}(15) = 1$, so there is only one group of order $15$ as required by the witness.
+- atom: grp.classification.order-30
+  capability: apply
+  reason: The theorem lists the four groups of order $30$, namely $C_{30}$, $D_{15}$, $C_5 \times S_3$ and $C_3 \times D_5$, which refutes the claim that there are exactly two.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Counting the elements of order $2$ in the four groups uses the definition of the order of an element.
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: The differing numbers $1$, $15$, $3$ and $5$ of elements of order $2$ rule out isomorphisms because isomorphisms preserve element orders.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

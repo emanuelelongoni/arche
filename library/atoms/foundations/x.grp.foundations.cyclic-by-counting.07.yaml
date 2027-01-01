@@ -18,3 +18,16 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The problem counts elements of order $k$ by $N_k$ and quotes the criterion that $x^d=e$ exactly when the order divides $d$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The hypothesis is that $G$ has at most one cyclic subgroup of each order.
+- atom: grp.foundations.totient
+  capability: read
+  reason: Euler's function $\varphi(k)$ appears in the quoted steps (3) and (4).
+- atom: grp.foundations.totient-sum
+  capability: read
+  reason: Step (4) quotes the identity $\sum_{k\mid d}\varphi(k)=d$.

@@ -13,3 +13,10 @@ source:
 refutes: grp.nilpotent.false-trivial-on-centre-coprime
 references:
 - grp.nilpotent.eg-q8-on-its-frattini-quotient
+requires:
+- atom: grp.zoo.q8-automorphisms
+  capability: apply
+  reason: It provides the automorphism of $Q_8$ that permutes $i$, $j$ and $k$ cyclically.
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: The centre of $Q_8$ is $\lbrace \pm 1 \rbrace$, so this automorphism fixes the centre elementwise.

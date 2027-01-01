@@ -13,3 +13,13 @@ source:
 refutes: grp.extensions.false-complements-are-conjugate
 references:
 - grp.extensions.derivation
+requires:
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The counterexample is the four-group $V_4$ with the subgroups $\langle a \rangle$, $\langle b \rangle$ and $\langle ab \rangle$.
+- atom: grp.products.complement
+  capability: apply
+  reason: You must check that both $\langle b \rangle$ and $\langle ab \rangle$ are complements of $A = \langle a \rangle$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Because $V_4$ is abelian, conjugation fixes every subgroup, so the two complements are not conjugate.

@@ -20,6 +20,16 @@ references:
 - grp.classification.standard-invariants
 - grp.zoo.q-and-q-mod-z
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: apply
+  reason: The proof starts with $G=\langle g\rangle$ and shows that its image generates $H$, which uses the definition of a cyclic group.
+- atom: grp.classification.standard-invariants.proof-carry-across
+  capability: apply
+  reason: For positive $k$, the equality $\varphi(g^k)=\varphi(g)^k$ is the power calculation from the proof of the standard invariants.
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: The argument uses that $\varphi$ respects products, sends $e$ to $e$, and is surjective onto $H$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]].'

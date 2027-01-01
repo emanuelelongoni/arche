@@ -18,3 +18,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The definition of the lifting property uses surjective homomorphisms and a homomorphism $s$ with a composite equal to the identity.
+- atom: grp.free.free-group
+  capability: read
+  reason: Parts (a), (c) and (d) concern free groups and free bases.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (b) uses the cyclic group $C_2$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Parts (c) and (d) ask for isomorphism to a subgroup and for the class of groups with the property.

@@ -18,6 +18,13 @@ references:
 - grp.foundations.cancellation-left
 - grp.foundations.cancellation-right
 - grp.foundations.false-one-sided-division
+requires:
+- atom: grp.foundations.semigroup
+  capability: read
+  reason: The theorem characterizes when a non-empty semigroup $S$ is a group, so the definition of a semigroup is used.
+- atom: grp.foundations.group
+  capability: read
+  reason: The equivalence states exactly when the semigroup $S$ satisfies the definition of a group.
 relations:
 - relation: uses
   target: grp.foundations.one-sided-axioms

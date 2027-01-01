@@ -12,6 +12,13 @@ source:
   last: 429
 references:
 - grp.sylow.elements-of-order-p
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The claim counts elements through the Sylow $p$-subgroups of $G$.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The phrase element of $p$-power order takes its meaning as a $p$-element from that entry.
 relations:
 - relation: contrasts-with
   target: grp.sylow.elements-of-order-p

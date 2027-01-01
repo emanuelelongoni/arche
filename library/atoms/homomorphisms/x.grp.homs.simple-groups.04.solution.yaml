@@ -25,6 +25,34 @@ references:
 - grp.pgroups.order-p-squared
 - grp.series.composition-series
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: The witness $C_4$ is shown not simple because $N$ is a normal subgroup other than $\lbrace e \rbrace$ and $C_4$.
+- atom: grp.homs.simple-abelian
+  capability: apply
+  reason: The quotients of prime order $2$ are simple by the theorem on simple abelian groups.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: In $C_4 = \langle c \rangle$ the subgroup $N = \langle c^2 \rangle$ has order $2$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: '$C_4$ is abelian because it is cyclic, which makes its subgroups normal.'
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Because $C_4$ is abelian, the subgroup $N$ is normal and can be used to see that $C_4$ is not simple.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The proof works with the quotients $C_4/N$ and $S_3/A_3$ and reads their orders as $2$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A group of prime order is cyclic, which is used for the quotients of order $2$ and $3$ and for groups of prime order $2$ or $3$ among the smaller cases.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: No smaller non-abelian group exists because a group of order $4$ is abelian.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: It gives $A_3$ as a normal subgroup of $S_3$ of order $3$, so $S_3$ has a proper non-trivial normal subgroup.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]]: the witnesses are $C_4$, the smallest group that is neither

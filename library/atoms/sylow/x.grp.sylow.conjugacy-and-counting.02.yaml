@@ -17,3 +17,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.a5
+  capability: read
+  reason: The definition of $A_5$ supplies its natural action on five points, needed for the Sylow $2$-subgroup $V$ that fixes the point $5$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question asks about the Sylow $p$-subgroups and the sets $\operatorname{Syl}_5(A_5)$, $\operatorname{Syl}_3(A_5)$ and $\operatorname{Syl}_2(A_5)$.
+- atom: grp.sylow.counting
+  capability: read
+  reason: The symbols $n_5$, $n_3$ and $n_2$ name the numbers of Sylow subgroups whose values are requested.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Part (a) asks for the order of the normaliser of a Sylow $p$-subgroup for each prime.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: Parts (b) and (c) use the conjugation action of a Sylow subgroup on the set of Sylow subgroups and ask for the resulting orbits.

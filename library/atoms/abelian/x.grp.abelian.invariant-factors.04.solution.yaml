@@ -28,6 +28,28 @@ references:
 - lesson.grp.abelian.finite-structure
 - tech.argue-one-prime-at-a-time
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.products.crt
+  capability: apply
+  reason: Each product is split into prime-power cyclic pieces, as when the text compares lists such as $4, 2, 9$ and $2, 3, 4, 3$.
+- atom: grp.abelian.isomorphism-criterion
+  capability: apply
+  reason: The criterion decides the true and false cases once the elementary divisors or invariant factors have been compared.
+- atom: grp.abelian.elementary-divisors
+  capability: read
+  reason: The answer begins by comparing elementary divisors, such as $4, 2, 3$ against $2, 4, 3$ in part (a).
+- atom: grp.abelian.invariant-factors
+  capability: apply
+  reason: The text reads off invariant factors such as $2, 12$ and $2, 36$, and uses them to tell the groups apart.
+- atom: grp.abelian.size-of-killed-subgroup
+  capability: apply
+  reason: In part (b) the count $|G[3]|$ equal to $3$ or $9$ distinguishes the two groups.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The notation $|G[3]|$ in part (b) requires the definition of the torsion subgroup whose order is written there.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: In part (c) the first group has exponent $6$, which rules out an element of order $9$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]], [[tech.argue-one-prime-at-a-time]].'

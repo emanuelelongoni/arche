@@ -30,6 +30,22 @@ references:
 - grp.abelian.rank-well-defined.proof-count-f-mod-2f
 - tech.distinguish-by-an-invariant
 - tech.study-the-nth-power-map
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: In a direct product $n(x,y)=(nx,ny)$, so $n(G_1\times G_2)=nG_1\times nG_2$ and the quotient splits by components.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The componentwise surjection $G_1\times G_2\to G_1/nG_1\times G_2/nG_2$ gives the stated quotient isomorphism.
+- atom: grp.abelian.rank-well-defined.proof-count-f-mod-2f
+  capability: apply
+  reason: Its Step 2 gives the coordinate count for $F/2F$ that is followed here modulo $n$, and its Step 1 gives that $F/2F$ is infinite when $F$ has an infinite basis.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: apply
+  reason: It gives $|C_m/nC_m|=|C_m[n]|$ from the kernel and image sizes of multiplication by $n$.
+- atom: grp.abelian.free-abelian-group
+  capability: apply
+  reason: A free abelian group has no element of finite order other than $0$, which rules out $\mathbb{Z}^2\times C_6$ because $(0,0,1)$ has order $6$.
 annotations:
   technique_note:
   - '[[tech.study-the-nth-power-map]] (the quotients by $2G$ and $3G$ and their sizes); [[tech.distinguish-by-an-invariant]].'

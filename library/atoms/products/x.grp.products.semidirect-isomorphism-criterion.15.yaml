@@ -17,3 +17,13 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The numbers $a(p,q)$ and $b(p,q)$ count groups written as $C_p \rtimes C_{q^2}$ and $C_{p^2} \rtimes C_q$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors $C_p$, $C_{p^2}$, $C_q$ and $C_{q^2}$ are cyclic groups whose possible actions are being counted.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Both counts are taken up to isomorphism of the resulting semidirect products.

@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The groups in the question are labelled $C_6$, $C_4$, $C_{12}$, $C_2$, $C_{24}$, $C_3$ and $C_8$, so the reader must know that these are cyclic groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The question forms direct products of cyclic groups, so the direct product construction is needed.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The question asks to sort the groups into isomorphism classes, so the definitions of isomorphic groups and of an isomorphism class are needed.

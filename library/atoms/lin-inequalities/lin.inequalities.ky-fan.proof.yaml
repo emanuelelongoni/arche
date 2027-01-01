@@ -21,6 +21,19 @@ source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
 references: []
+requires:
+- atom: lin.spectral.normal
+  capability: apply
+  reason: The proof expands in an orthonormal eigenbasis of the Hermitian matrix $A$ when it introduces the vectors $e_j$ and weights $w_j$.
+- atom: lin.spectral.self-adjoint-real
+  capability: read
+  reason: The numerical order of the eigenvalues of the Hermitian matrix rests on their being real.
+- atom: lin.rail.inner
+  capability: read
+  reason: The proof uses the inner-product values on the orthonormal vectors to write the sum as a weighted combination of the eigenvalues.
+- atom: ana.hilbert.orthonormal
+  capability: apply
+  reason: 'Part (a) is Bessel''s inequality: for the orthonormal system $u_1,\dots,u_k$ and the unit vector $e_j$ it gives $w_j=\sum_{i\le k}|\langle u_i,e_j\rangle|^2\le\|e_j\|^2=1$.'
 proves: lin.inequalities.ky-fan
 parts:
 - id: idea

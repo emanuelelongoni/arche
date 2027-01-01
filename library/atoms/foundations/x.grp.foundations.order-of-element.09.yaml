@@ -21,3 +21,13 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The lines to order use $x^3$, $x^{-1}$ and $x^2$, so integer powers of a group element are needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Line G mentions order $3$, and lines B and D use the equation $x^3 = e$, so the order of an element must be understood.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: Line F invokes Lagrange's theorem to say that the number of elements of $S$ divides $|G|$, so the statement of the theorem must be understood.

@@ -22,6 +22,25 @@ references:
 - grp.homs.determined-on-generators
 - grp.pgroups.order-of-aut-divides
 - tech.act-freely-and-divide
+requires:
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Line (G) is justified because an automorphism agreeing with the identity on a generating tuple is the identity.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Line (E) follows from trivial stabilisers and the finite orbit–stabiliser formula.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The counterexample to line (B) uses the generating pair $(r,s)$ in $D_4$.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: The target states that isomorphisms preserve element orders, which rules out sending $r$ to $s$.
+- atom: grp.pgroups.aut-of-small-p-groups
+  capability: apply
+  reason: It gives $\lvert\operatorname{Aut}(D_4)\rvert=8$ in the check that equality fails.
+- atom: grp.pgroups.eg-generating-pairs-of-d4
+  capability: apply
+  reason: It shows that $(s,r)$ is also a generating pair and that $D_4$ has $24$ generating pairs, so $8\ne24$.
 annotations:
   technique_note:
   - '[[tech.act-freely-and-divide]].'

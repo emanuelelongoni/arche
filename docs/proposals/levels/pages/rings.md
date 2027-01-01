@@ -23,6 +23,7 @@ A ring is a collection of additive maps that is closed under sums, negatives and
    - *Afterwards the reader can* decide whether a given abelian group can be a module over $\mathbb Z/n$, $\mathbb Q$ or $\mathbb Z[i]$, and in how many ways
    - *Afterwards the reader can* say why the side on which the scalars stand matters if the ring does not commute
    - *Afterwards the reader can* find a ring among the additive maps of its own additive group
+   - *Helped by* [Why are tables multiplied in this strange way?](linear.md#tables): The product of two tables, and why the order matters.
    - *Helped by* [What do adding, shuffling and turning have in common?](groups.md#group-laws): Groups come from maps that can be undone. Here the maps can also be added, and need not be undone.
    - *Helped by* [What does Cayley's embedding look like among all permutations?](groups.md#coset-actions): Cayley's embedding of a group is the same argument with one operation.
    - *Leads to* [When does one vector carry the whole operator?](linear.md#annihilate): A vector space with one operator is a module over the polynomials. This is a theorem, [[mod.operator.structure]], and it is the action of a ring again.
@@ -746,6 +747,7 @@ Modulo $p$ the Gaussian integers are a field, two copies of a field, or a ring w
    - *Afterwards the reader can* decide what kind of ring $\mathbb Z[i]/(p)$ is and count its units
    - *Afterwards the reader can* write a prime number that is $1$ modulo $4$ as a sum of two squares, by one power of a nonsquare and Euclid's algorithm
    - *Afterwards the reader can* say which half of the argument fails for $\sqrt{-5}$
+   - *Needs* [What is a number that turns the plane?](logic.md#quarter-turns): Complex numbers, the conjugate, and that lengths are multiplied.
    - *Needs* [What is the value of a ring element at a point?](#ideal-points): Calculating modulo an ideal, and prime ideals.
    - *Needs* [Which pairs of remainders occur?](#split-ring): A ring can be a product of two others.
    - *Needs* [What is a prime, and what is only irreducible?](#unique-factorisation): Prime and irreducible are two different words.
@@ -785,7 +787,7 @@ Modulo $p$ the Gaussian integers are a field, two copies of a field, or a ring w
    - *Needs* [Why do all the cosets of a subgroup have the same size?](groups.md#fibres): The classes modulo $a+bi$ are translates of its multiples, and the numbers of classes multiply when one passes from a subgroup to a smaller one.
    - *Leads to* [Which rings with a square root of a negative number allow division?](#gaussian): Counting classes will show that some rings have no division at all.
    - *Leads to* [How much area does a lattice polygon have?](geometry.md#incidence): The square on $0$ and $a+bi$ has the area $a^2+b^2$. Is an area always a number of points?
-   - *For the writer:* The wrong turn is "what is left are the remainders modulo the norm". The numbers $5$ and $3+4i$ both have the norm $25$. Setting $3+4i$ to zero leaves the remainders modulo $25$, with $i=18$. Setting $5$ to zero leaves twenty-five classes too, but adding $1$ five times gives $0$. The attempt breaks where one solves $a+bi=0$ for $i$, because $b$ must have an inverse. The count is the best proof here. It is not clear how to list the classes modulo $z$, but those modulo the ordinary number $z\bar z$ are easy to list. The numbers of classes multiply, and $z$ and $\bar z$ leave equally many. Write the count for all rings of numbers $x+y\theta$ at once, as in the atom, because the next page needs it for $\sqrt{-n}$. No earlier page has them, so say in three lines what $\theta$, $\bar\theta$ and the norm are. The picture is the plane tiled by crosses with one cross coloured and the tilted square on $0$ and $2+i$ drawn over it. The proof for the tiles needs one estimate with three cases, and the reader should do $r=1$ by hand first. Say why the five numbers stay different, which the map $x-2y$ shows. Close with the tile of thirteen points and $3+2i$, as a thing to do by hand.
+   - *For the writer:* The wrong turn is "what is left are the remainders modulo the norm". The numbers $5$ and $3+4i$ both have the norm $25$. Setting $3+4i$ to zero leaves the remainders modulo $25$, with $i=18$. Setting $5$ to zero leaves twenty-five classes too, but adding $1$ five times gives $0$. The attempt breaks where one solves $a+bi=0$ for $i$, because $b$ must have an inverse. The count is the best proof here. It is not clear how to list the classes modulo $z$, but those modulo the ordinary number $z\bar z$ are easy to list. The numbers of classes multiply, and $z$ and $\bar z$ leave equally many. Write the count for all rings of numbers $x+y\theta$ at once, as in the atom, because the next page needs it for $\sqrt{-n}$. No earlier page has them, so say in three lines what $\theta$, $\bar\theta$ and the norm are. The picture is the plane tiled by crosses with one cross coloured and the tilted square on $0$ and $2+i$ drawn over it. The proof for the tiles needs one estimate with three cases, and the reader should do $r=1$ by hand first. Say why the five numbers stay different, which the map $x-2y$ shows. Close with the tile of thirteen points and $3+2i$, as a thing to do by hand. In the margin beside the crosses: the words of certain lengths can be tiled too, for example those of seven digits $0$ and $1$. By prob.codes.hamming every word lies in the ball of radius $1$ around exactly one word of a Hamming code, and so the code corrects one error.
 4. **Which rings with a square root of a negative number allow division?** *(tangent)* 5 atoms.
    - *Answer:* Take the numbers $x+y\sqrt{-n}$, and for $n$ that is $3$ modulo $4$ also the finer grid with the middles of the rectangles. Exactly five of these rings allow division, with $n=1,2$ for the first kind and $n=3,7,11$ for the second. In these the open discs of radius $1$ around the grid points cover the plane. In all others not only the usual size fails, but every size with the values $0,1,2,\dots$
    - *Opening:* Among the numbers $a+b\sqrt{-3}$ one has $2\cdot2=(1+\sqrt{-3})(1-\sqrt{-3})$, two different factorisations of $4$. Draw a disc of radius $1$ without its edge around each of these numbers. The discs cover the plane except the middle of each rectangle. Put a point exactly there. What happens to the two factorisations?
@@ -1012,7 +1014,7 @@ A module over a commutative ring can be looked at in four ways, at a point, near
    - *Helped by* [What stands in the place of a missing divisor?](#unique-factorisation): An ideal of functions on the circle that stands for a zero no single function has alone.
    - *Leads to* [How many generators does an ideal need if one is enough near every point?](#local): Two generators were enough in both examples. Is this an accident?
    - *Leads to* [What does a clutching map glue?](topology.md#bundles): The lines at half the angle form the Möbius strip over the circle, and one twist more gives the untwisted strip again. For complex lines over the sphere every integer gives another bundle.
-   - *For the writer:* The wrong turn is to glue the two generators to one. On the overlap of the two pieces they differ by the factor $\frac12(1+\sqrt{-5})$, which is a unit there. Gluing needs generators that agree, and this factor would have to be divided between units of the two pieces. That $I$ has no single generator is shown with the norm. The norm of a generator divides $4$ and $6$, so it is $1$ or $2$. It is not $2$, since $u^2+5v^2=2$ has no solution. It is not $1$, since in $I$ the numbers $u$ and $v$ are both even or both odd, and so $I$ is not everything. Then comes the matrix that contains both examples. Multiply its square out, for two rows it is short. From ring.projective.eg-minus-five take only the matrix, whose first row $-2$, $1-\sqrt{-5}$ generates $I$ as well, and leave classes of ideals aside. Say also that this matrix does not become diagonal over the ring, in any basis. The diagonal would have the entries $1$ and $0$, and the image would have a basis of one element, so $I$ would have one generator. The last page of the inquiry needs this. The proof on the circle is the one that teaches most. The reader knows from an earlier page that a function cannot change its sign exactly once on a walk around the circle. New is that a generator of $(1+\cos t,\sin t)$ would have to do so. Last the theorem on unique factorisation, a proof of a few lines. If $a'$ and $b'$ have no common factor and $b'$ divides $a'd$, then $b'$ divides $d$, as the exponents show. So $2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5})$ and $(1+x)(1-x)=y^2$ are the twist, seen by someone who factors. The picture has the Möbius strip over the circle, and beside it the two pieces $D(2)$ and $D(3)$ with the gluing factor written on the overlap. Close with x.ring.near.untwist. That all ideals of the ring on the circle are known is ring.circle.ideals, which the text names and does not use.
+   - *For the writer:* The wrong turn is to glue the two generators to one. On the overlap of the two pieces they differ by the factor $\frac12(1+\sqrt{-5})$, which is a unit there. Gluing needs generators that agree, and this factor would have to be divided between units of the two pieces. That $I$ has no single generator is shown with the norm. The norm of a generator divides $4$ and $6$, so it is $1$ or $2$. It is not $2$, since $u^2+5v^2=2$ has no solution. It is not $1$, since in $I$ the numbers $u$ and $v$ are both even or both odd, and so $I$ is not everything. Then comes the matrix that contains both examples. Multiply its square out, for two rows it is short. From ring.projective.eg-minus-five take only the matrix, whose first row $-2$, $1-\sqrt{-5}$ generates $I$ as well, and leave classes of ideals aside. Say also that this matrix does not become diagonal over the ring, in any basis. The diagonal would have the entries $1$ and $0$, and the image would have a basis of one element, so $I$ would have one generator. The last page of the inquiry needs this. The proof on the circle is the one that teaches most. The reader knows from an earlier page that a function cannot change its sign exactly once on a walk around the circle. New is that a generator of $(1+\cos t,\sin t)$ would have to do so. Last the theorem on unique factorisation, a proof of a few lines. If $a'$ and $b'$ have no common factor and $b'$ divides $a'd$, then $b'$ divides $d$, as the exponents show. So $2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5})$ and $(1+x)(1-x)=y^2$ are the twist, seen by someone who factors. The picture has the Möbius strip over the circle, and beside it the two pieces $D(2)$ and $D(3)$ with the gluing factor written on the overlap. Close with x.ring.near.untwist. That all ideals of the ring on the circle are known is ring.circle.ideals, which the text names and does not use. Say in the margin that a projection matrix that depends continuously on a point always describes a bundle, by top.bundles.projections. So the strip is there already in the matrix.
 5. **How many generators does an ideal need if one is enough near every point?** *(tangent)* 3 atoms.
    - *Answer:* At most two, if the ideal is finitely generated and has an element that lies in only finitely many maximal ideals. Every such element may be taken as the first one. If a ring has only finitely many maximal ideals, then for a finitely generated module as many generators as are enough at each of them are enough altogether. After division by the first generator one is in this case.
    - *Opening:* In the ring of the numbers $a+b\sqrt{-5}$ with whole $a$ and $b$ the ideal $(2,1+\sqrt{-5})$ needs two generators. A game is played with it. You name any element of the ideal except $0$, and I name one more, so that yours and mine together generate the ideal. For $1000$ I say $1+\sqrt{-5}$. For $6$ this does not do, because $6$ is a multiple of $1+\sqrt{-5}$. Do I always have an answer?
@@ -1254,7 +1256,7 @@ Over an algebraically closed field exactly if $1$ is not a combination of the eq
 ### How many equations does it take to cut a space down to a point?
 
 1. **What does one equation do?** 5 atoms.
-   - *Needs, traced:* [What do invariants know about a point?](#integral) · [What may be checked near each point?](#local) · [Can a field be made from finitely many numbers?](#nullstellensatz)
+   - *Needs, traced:* [What may be checked near each point?](#local) · [How many free coordinates has a set of solutions?](#nullstellensatz)
 2. **What does the growth of a graded ring measure?** 2 atoms.
    - *Needs, traced:* [How does one count what overlaps?](combinatorics.md#counting-means) · [What does one equation do?](#dimension-ring) · [What is division by several polynomials?](#groebner) · [Can a part need more generators than the whole?](#noetherian) · [If each element of an ideal kills something, is there one thing that all of them kill?](#noetherian) · [Can infinitely many equations say more than finitely many?](#noetherian)
 3. **How can algebra tell that a point is smooth?** 4 atoms.
@@ -1273,7 +1275,7 @@ Over an algebraically closed field exactly if $1$ is not a combination of the eq
 3. **What does a power series look like near a zero?** 4 atoms.
    - *Needs, traced:* [What is a completion?](#completion) · [When does $1+a+a^2+\cdots$ have a meaning?](#first-rings) · [What does a circle know about its inside?](analysis.md#holomorphic) · [Can fractions help to factor an integer polynomial?](#polynomials) · [Why does unique factorisation survive one more variable?](#polynomials) · [How does an integral count zeros?](analysis.md#residues) · [What happens near a hole?](analysis.md#residues)
 4. **Are fractional exponents enough?** *(tangent)* 2 atoms.
-   - *Needs, traced:* [When does a factorisation lift?](#completion)
+   - *Needs, traced:* [What happens if the digits go on to the left?](numbers.md#approximations) · [When does a factorisation lift?](#completion) · [What does convexity give for nothing?](analysis.md#inequalities-ana)
 5. **What does a complete ring contain?** *(tangent)* 2 atoms.
    - *Needs, traced:* [When does a factorisation lift?](#completion) · [How often can a root of an irreducible polynomial be repeated?](fields.md#separable)
 
@@ -1297,7 +1299,7 @@ Where elements fail to factor, ideals succeed.
 ### When is every ideal a product of primes?
 
 1. **Which rings have this property?** 4 atoms.
-   - *Needs, traced:* [What is a completion?](#completion) · [What is left if one looks only near a prime ideal?](#ideal-points) · [When does a shadow cover the whole line?](#integral) · [What can a calculation modulo $2$ say about real numbers?](#local) · [What may be checked near each point?](#local)
+   - *Needs, traced:* [What is a completion?](#completion) · [What is left if one looks only near a prime ideal?](#ideal-points) · [Which fractions belong to a curve?](#integral) · [What can a calculation modulo $2$ say about real numbers?](#local) · [What may be checked near each point?](#local) · [Can one go on for ever naming elements that are missing?](#noetherian) · [When are two factorisations the same?](#unique-factorisation)
 2. **What do modules over such a ring look like?** 2 atoms.
    - *Needs, traced:* [Which rings have this property?](#dedekind)
 3. **How do primes split in a larger ring?** 3 atoms.
@@ -1308,9 +1310,9 @@ Where elements fail to factor, ideals succeed.
 ### What can be seen of a field through its valuations?
 
 1. **When is divisibility a total order?** 3 atoms.
-   - *Needs, traced:* [In how many forms does choice appear?](logic.md#choice)
+   - *Needs, traced:* [In how many forms does choice appear?](logic.md#choice) · [What is the value of a ring element at a point?](#ideal-points) · [When does a shadow cover the whole line?](#integral) · [What else becomes zero?](#kill) · [Can one go on for ever naming elements that are missing?](#noetherian) · [How do the cosets form a group?](groups.md#quotient-group) · [When are two factorisations the same?](#unique-factorisation)
 2. **How are values of a polynomial bounded?** 2 atoms.
-   - *Needs, traced:* [What is a tropical curve?](geometry.md#tropical)
+   - *Needs, traced:* [What may be checked near each point?](#local) · [What is a tropical curve?](geometry.md#tropical)
 
 <a id="k0"></a>
 
@@ -1332,10 +1334,11 @@ Existence theorems turned into procedures.
 ### How can a machine decide whether a polynomial lies in an ideal?
 
 1. **What is division by several polynomials?** 4 atoms.
+   - *For the writer:* Begin Dickson's lemma with the game set.order.game. Two players name numbers $2^a3^b$, never a multiple of an earlier one. The game must end, and nobody can say when.
 2. **When is a set of generators good enough?** 3 atoms.
    - *Needs, traced:* [What is division by several polynomials?](#groebner)
 3. **How are unknowns eliminated?** 3 atoms.
-   - *Needs, traced:* [Can fractions help to factor an integer polynomial?](#polynomials)
+   - *Needs, traced:* [What does a linear map do to every volume?](linear.md#determinant) · [What does a determinant say where one cannot divide?](linear.md#determinant) · [Why are all volumes multiples of one?](linear.md#determinant) · [What is division by several polynomials?](#groebner) · [How does one adjoin a root?](#kill) · [Do its values determine a polynomial?](#polynomial-choices) · [Can fractions help to factor an integer polynomial?](#polynomials) · [What can one element generate?](#ring-actions)
 
 <a id="syzygies"></a>
 
@@ -1349,20 +1352,22 @@ Existence theorems turned into procedures.
 
 1. **Which polynomials survive every permutation?** 6 atoms.
 2. **Why are there finitely many generators?** 3 atoms.
-   - *Needs, traced:* [Can infinitely many equations say more than finitely many?](#noetherian)
+   - *Needs, traced:* [What does a prime see of a group action?](groups.md#fixed-points) · [Can infinitely many equations say more than finitely many?](#noetherian) · [Do its values determine a polynomial?](#polynomial-choices)
 3. **How are invariants counted?** 2 atoms.
-   - *Needs, traced:* [What does the sum of a diagonal know?](groups.md#characters) · [What does one equation do?](#dimension-ring) · [When is there a basis of eigenvectors?](linear.md#invariant) · [Why are there finitely many generators?](#invariants)
+   - *Needs, traced:* [What does the sum of a diagonal know?](groups.md#characters) · [When is there a basis of eigenvectors?](linear.md#invariant) · [Why are there finitely many generators?](#invariants) · [How many free coordinates has a set of solutions?](#nullstellensatz)
 4. **What are the invariants of the solids and of matrices?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [What can be made of a single permutation if one may rename the points?](groups.md#alternating) · [Which polynomials survive every permutation?](#invariants) · [Can one watch less of an icosahedron and still see a group?](groups.md#larger-specimens)
+   - *Needs, traced:* [What can be made of a single permutation if one may rename the points?](groups.md#alternating) · [What may a linear map do on a basis?](linear.md#basis) · [What does a linear map do to every volume?](linear.md#determinant) · [What can one know about the roots of an equation without finding them?](fields.md#group-of-equation) · [Which polynomials survive every permutation?](#invariants) · [Can one watch less of an icosahedron and still see a group?](groups.md#larger-specimens) · [Do its values determine a polynomial?](#polynomial-choices) · [Can one see that a factor occurs twice without finding it?](#polynomials)
 
 <a id="real-roots"></a>
 
 ### How are the real roots of a polynomial counted?
 
 1. **What do signs of coefficients show?** 4 atoms.
-   - *Needs, traced:* [Why does one square root pay for all real equations?](fields.md#adjoin)
+   - *Needs, traced:* [Why does one square root pay for all real equations?](fields.md#adjoin) · [Why is no value skipped?](analysis.md#continuity) · [How does one calculate with slopes, and what do they force?](analysis.md#derivative-first) · [What does the sign of a slope say?](analysis.md#derivative-first) · [Do its values determine a polynomial?](#polynomial-choices) · [Can one see that a factor occurs twice without finding it?](#polynomials) · [How often can a root of an irreducible polynomial be repeated?](fields.md#separable) · [Must one be able to divide in order to have one generator?](#unique-factorisation)
 2. **Where do the roots of the derivative lie?** 1 atoms.
+   - *Needs, traced:* [Can one see that a factor occurs twice without finding it?](#polynomials)
 3. **Why is Fermat's equation easy for polynomials?** *(tangent)* 2 atoms.
+   - *Needs, traced:* [Why is there no preferred square root of minus one?](fields.md#places-for-a-field) · [Do its values determine a polynomial?](#polynomial-choices) · [Do two polynomials share a root, if nobody can find the roots?](#polynomials)
 
 ## What a ring acts on
 
@@ -1570,6 +1575,7 @@ A ring through its simple modules.
 1. **What is the Jacobson radical?** 4 atoms.
    - *Needs, traced:* [Can a space be found again in its ring of functions?](#ideal-points) · [What does Schur's lemma say of a ring?](#semisimple) · [Can a function be zero at every point and not be zero?](#spectrum)
 2. **When does a law on powers force commutativity?** *(tangent)* 1 atoms.
+   - *Needs, traced:* [Can there be finite quaternions?](fields.md#finite-fields)
 
 <a id="weyl"></a>
 

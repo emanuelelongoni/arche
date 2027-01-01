@@ -12,3 +12,10 @@ source:
   last: 527
 references:
 - grp.products.semidirect-cyclic-acting-group
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The hypothesis says $H$ is cyclic, so the definition of a cyclic group is used.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: Both sides of the claimed isomorphism are semidirect products $N \rtimes_\varphi H$ and $N \rtimes_\psi H$, so the definition of a semidirect product is used.

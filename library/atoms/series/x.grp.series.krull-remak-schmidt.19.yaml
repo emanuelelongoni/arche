@@ -14,3 +14,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The external direct product written $S_3^{\,a}\times C_2^{\,b}$ is the product defined there.
+- atom: grp.series.central-automorphism
+  capability: read
+  reason: The central automorphisms whose number is asked for are the automorphisms defined there.
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The Remak decompositions of $G$, counted as sets of subgroups, are defined there.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The factor $S_3$ in $G$ is the symmetric group of degree three defined there.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors $C_2$ are cyclic groups in the sense defined there.

@@ -11,4 +11,23 @@ source:
   last: 616
 references:
 - grp.pgroups.eg-d8-commutators-not-central
+requires:
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: read
+  reason: The witness takes $D_8$ of order $16$ with rotation $r$ of order $8$ and reflection $s$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The subgroup $\langle r\rangle$ has index $2$ in $D_8$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The subgroup $\langle r\rangle$ is cyclic and abelian.
+- atom: grp.cosets.commutator-powers
+  capability: read
+  reason: The witness computes $[r,s]=r^2$ with the commutator of two elements.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The comparison $s r^2 s^{-1}=r^{-2}\ne r^2$ shows that $r^2$ is not central.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: A commutator outside the centre prevents the nilpotency class from being at most two.
 refutes: grp.pgroups.false-abelian-index-p-gives-class-two

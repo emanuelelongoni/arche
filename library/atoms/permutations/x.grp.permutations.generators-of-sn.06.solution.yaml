@@ -38,6 +38,34 @@ references:
 - grp.zoo.dn
 - tech.check-on-generators
 - tech.conjugate-by-relabelling
+requires:
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: The first case identifies the displayed pair with a generating pair from the theorem for $S_4$.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The values $24$ and $120$ in the answer list are the orders of $S_4$ and $S_5$.
+- atom: grp.permutations.eg-generators-square
+  capability: apply
+  reason: The square case bounds the edge-preserving subgroup by $8$, and the pentagon case repeats the same count.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The square and pentagon cases use that the order of a generated subgroup is a multiple of the order of a subgroup it contains.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It gives that the $4$-cycle and the $5$-cycle used as rotations have orders $4$ and $5$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The third case obtains the other transpositions by conjugating the displayed transposition by powers of the cycle.
+- atom: grp.permutations.transposition-graph
+  capability: apply
+  reason: The third case concludes generation of $S_4$ from the connectivity of the graph of the three transpositions.
+- atom: grp.permutations.transposition-and-n-cycle
+  capability: apply
+  reason: The fifth case uses the criterion for a transposition and a $5$-cycle to conclude generation of $S_5$.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The fourth case identifies the generated group by checking that a four-element set is closed under products and contains both given elements.
 annotations:
   technique_note:
   - '[[tech.conjugate-by-relabelling]] in (c); [[tech.check-on-generators]] in (b) and (f), where a property

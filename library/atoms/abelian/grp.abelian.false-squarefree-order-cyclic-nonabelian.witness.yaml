@@ -16,3 +16,13 @@ references:
 - grp.abelian.number-of-abelian-groups
 - grp.zoo.s3
 - tech.drop-a-hypothesis
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The witness takes $S_3$ with its permutation products and order $6$ from the data sheet.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The two different displayed products show that $S_3$ is not abelian, so the definition of commuting elements is used.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Since a cyclic group is abelian, showing that $S_3$ is not abelian rules out its being cyclic.

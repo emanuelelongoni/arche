@@ -18,3 +18,16 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The question asks for the order of each $\Phi(G)$ and for each quotient $G/\Phi(G)$.
+- atom: grp.cosets.index
+  capability: read
+  reason: 'Part (d) looks at the indices $[G : \Phi(G)]$, so the notion of index is needed.'
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Parts (a) and (b) use the quotient $G/\Phi(G)$ and compare $d(G/\Phi(G))$ with $d(G)$.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The number $d(G)$ is defined as the least number of elements that generate $G$, so generating sets are used.

@@ -27,6 +27,34 @@ references:
 - grp.sylow.order-pqr
 - tech.lift-from-a-quotient
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotients $G/R$, $G/Q$ and $G/P$ of orders $pq$, $pr$ and $qr$ are used as groups to which the Sylow count applies.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The Sylow counts in the quotients of orders $pq$, $pr$ and $qr$ use the counting theorem.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: A unique Sylow subgroup of a quotient gives a normal subgroup of that quotient, and the seven Sylow $3$-subgroups of $G$ are not normal because there is more than one.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The normal subgroup of the quotient is pulled back to a normal subgroup of $G$ of order $qr$ or $pr$ by the correspondence theorem.
+- atom: grp.sylow.affine-group-of-order-pq
+  capability: apply
+  reason: The witness uses $F_{21}$ as the affine group of maps $x \mapsto ax+b$ modulo $7$ with $a \in {1,2,4}$.
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: The classification of groups of order two primes gives the seven subgroups of order $3$ in $F_{21}$ and a unique subgroup of order $3$ in a group $K$ of order $6$.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Calling that subgroup characteristic in $K$ because it is the only subgroup of order $3$ needs the definition of a characteristic subgroup.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: If $K$ were normal in $G$, the characteristic subgroup of order $3$ would be normal in $G$ by the theorem on characteristic subgroups of normal subgroups.
+- atom: grp.order.product-of-coprime-lattices
+  capability: apply
+  reason: The assertion that the subgroups of order $3$ of $G=F_{21} \times C_2$ are exactly the subgroups $S \times 1$, and that $1 \times C_2$ is the only subgroup of order $2$, uses the theorem on subgroups of a direct product of coprime orders.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]], [[tech.narrow-the-sylow-count]].'

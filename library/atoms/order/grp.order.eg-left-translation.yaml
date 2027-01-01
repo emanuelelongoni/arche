@@ -14,3 +14,10 @@ source:
   last: 380
 references:
 - grp.order.one-sided-inverses
+requires:
+- atom: grp.order.one-sided-inverses
+  capability: apply
+  reason: The composites $\lambda_{a^{-1}}\circ\lambda_a=\mathrm{id}_G=\lambda_a\circ\lambda_{a^{-1}}$ exhibit a two-sided inverse and hence a bijection.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The test that $\lambda_a$ is a homomorphism only when $a=e$ uses the product rule and that a homomorphism sends $e$ to $e$.

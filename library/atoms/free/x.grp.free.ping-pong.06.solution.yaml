@@ -23,6 +23,19 @@ references:
 - grp.free.ping-pong
 - grp.free.ping-pong-for-free-products
 - tech.conjugate-to-a-convenient-form
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The laws combine $x^t$ with $x^{n_1}$ into $x^{t+n_1}$ and give the value $g^t\,\underline{w}\,g^{-t}$.
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: The choice of $t$ ensures that $w'=x^{t+n_1}y^{m_1}\cdots x^{n_k}y^{m_k}x^{-t}$ has no vanishing block and is reduced.
+- atom: grp.free.word
+  capability: apply
+  reason: The symbols $x,y$ and the values of words at $(g,h)$ are used to evaluate $w'$ and $w$.
+- atom: grp.free.free-group
+  capability: apply
+  reason: The equality $w'=x^t w x^{-t}$ is taken as an equality of elements of the free group on $x,y$.
 annotations:
   technique_note:
   - '[[tech.conjugate-to-a-convenient-form]].'

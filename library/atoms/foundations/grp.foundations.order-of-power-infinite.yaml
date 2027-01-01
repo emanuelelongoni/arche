@@ -17,3 +17,13 @@ source:
 references:
 - grp.foundations.order-of-power
 - grp.foundations.powers-of-a-power
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis is that $g$ has infinite order, and part 1 says the same of $g^k$ for $k \ne 0$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The statements are about the powers $g^j$ and $g^k$ with any integer exponents.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Part 2 asks when the subgroups $\langle g^j \rangle$ and $\langle g^k \rangle$ are equal.

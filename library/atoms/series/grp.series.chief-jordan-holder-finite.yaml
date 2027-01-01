@@ -9,6 +9,13 @@ source:
 body: For a finite group G, any two chief series have the same multiset of chief factors up to G-equivariant
   group isomorphism under conjugation.
 references: []
+requires:
+- atom: grp.series.chief-series
+  capability: read
+  reason: The claim speaks of chief series and their chief factors being G-equivariant under conjugation, which is the definition of those objects and of G-isomorphism.
+- atom: grp.order.multiset
+  capability: read
+  reason: The conclusion says the two chief series have the same multiset of chief factors, so the definition of multiset is used.
 relations:
 - relation: specialises
   target: grp.series.chief-jordan-holder

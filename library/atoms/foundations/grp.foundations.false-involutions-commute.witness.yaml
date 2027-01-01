@@ -13,6 +13,13 @@ source:
 refutes: grp.foundations.false-involutions-commute
 references:
 - grp.foundations.exponent-two-abelian
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The witness works in $S_3$ and compares the products of $t = (1\,2)$ and $u = (1\,3)$.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The witness asserts that $t$ and $u$ are involutions, so the definition of an involution is needed.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B05.lean
   declaration: Arche.Lessons.Sol.L1.B05.involutions_need_not_commute

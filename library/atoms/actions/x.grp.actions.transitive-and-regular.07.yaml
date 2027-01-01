@@ -19,3 +19,19 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.actions.free-action
+  capability: read
+  reason: The argument begins with a free action, so the condition that only the identity fixes a point is needed.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Both $G$ and $X$ are finite and the claim is $|X| = |G|$, so finite group order must be understood.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Step (2) writes $G_x = \lbrace e \rbrace$ for the stabiliser.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: state
+  reason: Step (3) invokes orbit–stabiliser as $|G \cdot x| = |G| / |G_x|$.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Steps (3) and (4) use the orbit $G \cdot x$ of $x$.

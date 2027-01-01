@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The problem starts with a simple group $G$, so the reader needs the definition of a simple group.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The problem speaks of an element that commutes with every element of $G$, so the reader needs the definition of commuting elements.

@@ -19,3 +19,13 @@ task:
   form: compute
 references:
 - grp.series.eg-two-generator-group-of-maps-of-q
+requires:
+- atom: grp.series.eg-two-generator-group-of-maps-of-q
+  capability: read
+  reason: The notation $[k, r]$, $\tau_r$, $R = \mathbb{Z}[\tfrac12]$ and $A = \tau_R$ is taken from the example of the two-generator group of maps of $\mathbb{Q}$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Parts (b) and (c) count and order normal subgroups of $G$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (d) asks for the index of $\tau_{45R}$ in $A$.

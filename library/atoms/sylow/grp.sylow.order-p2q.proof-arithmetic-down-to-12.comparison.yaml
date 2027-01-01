@@ -18,3 +18,13 @@ source_proof_group:
 - grp.sylow.order-p2q.proof-arithmetic-down-to-12
 references:
 - grp.sylow.mersenne-order
+requires:
+- atom: grp.sylow.order-p2q.proof-count-elements
+  capability: read
+  reason: This is the counting proof whose uniform element count the comparison describes.
+- atom: grp.sylow.order-p2q.proof-arithmetic-down-to-12
+  capability: read
+  reason: This is the arithmetic proof whose reduction to order $12$ and final naming step the comparison describes.
+- atom: grp.sylow.order-12
+  capability: apply
+  reason: The arithmetic proof ends with the theorem on order $12$, which is where it names the exceptional group.

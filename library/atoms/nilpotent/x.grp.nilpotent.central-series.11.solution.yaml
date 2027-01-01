@@ -26,6 +26,16 @@ references:
 - grp.pgroups.false-infinite-p-group-has-centre
 - grp.pgroups.subgroups-of-every-order
 - tech.induct-through-the-centre
+requires:
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: It shows that $Z = Z(G)$ is non-trivial, so $\lvert Z \rvert = p^k$ with $k \ge 1$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It yields $\lvert Z \rvert = p^k$ and the order $p^{n-k}$ of $\bar G = G/Z$.
+- atom: grp.nilpotent.upper-central-series
+  capability: apply
+  reason: Part 3 gives $Z_i(G)/Z = Z_{i-1}(\bar G)$.
 annotations:
   technique_note:
   - '[[tech.induct-through-the-centre]].'

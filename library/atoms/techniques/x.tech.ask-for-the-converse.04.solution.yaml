@@ -27,6 +27,13 @@ references:
 - grp.cosets.product-is-subgroup
 - grp.order.modular-lattice
 - tech.dualise-the-statement
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality of $N$ gives $m'^{-1} n m' \in N$, and normality of $M$ and $N$ puts the two factors of $g (mn) g^{-1}$ in $M$ and $N$.
+- atom: grp.foundations.join-of-subgroups
+  capability: read
+  reason: The verification that every subgroup containing $M$ and $N$ contains every product $mn$ shows that $MN$ is the join of $M$ and $N$.
 annotations:
   technique_note:
   - '[[tech.dualise-the-statement]]: the intersection is exchanged for the join, and the mirrored statement

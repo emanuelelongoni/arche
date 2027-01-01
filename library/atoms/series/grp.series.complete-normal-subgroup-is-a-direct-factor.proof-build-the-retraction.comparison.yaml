@@ -17,3 +17,22 @@ source_proof_group:
 - grp.series.complete-normal-subgroup-is-a-direct-factor.proof-build-the-retraction
 references:
 - grp.series.direct-factors-and-idempotents
+requires:
+- atom: grp.series.complete-normal-subgroup-is-a-direct-factor.proof-build-the-retraction
+  capability: reconstruct
+  reason: The comparison contrasts this projection proof, which uses $Z(N)=1$ to make the projection map well defined, with the correcting proof.
+- atom: grp.series.complete-normal-subgroup-is-a-direct-factor.proof-every-conjugation-is-inner-on-n
+  capability: reconstruct
+  reason: The comparison describes how this correcting proof obtains $G=N C_G(N)$ and keeps $Z(N)=1$ only for $N\cap C_G(N)=1$.
+- atom: grp.series.direct-factors-and-idempotents
+  capability: read
+  reason: The comparison identifies the projection composed with the inclusion of $N$ as the normal idempotent endomorphism that belongs to the decomposition.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The comparison writes $C_G(N)$ and its intersection with $N$, so the centraliser of a subset must be understood.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The comparison uses $Z(N)=1$ and $Z(N)$ as the meeting point of the two factors, so the centre of $N$ is needed.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The comparison names the step that every automorphism is inner, so the definition of an inner automorphism of $N$ is used.

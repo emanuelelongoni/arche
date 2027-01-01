@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.abelian.divisible-group
+  capability: read
+  reason: The hypothesis concerns a divisible abelian group $D$, and the deduction concerns a subgroup isomorphic to $\mathbb{Q}$.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The definition of finite generation is what the hypothesis on $G$ and the statement about $\mathbb{Z}^n$ require.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The problem asserts that every homomorphism $D \to G$ is zero.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The deduction speaks of a subgroup isomorphic to $\mathbb{Q}$, so the meaning of an isomorphism is needed.

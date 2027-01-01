@@ -19,3 +19,22 @@ source:
 references:
 - grp.products.crt
 - grp.products.crt.proof-bezout-idempotents
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: It gives the additive groups $\mathbb{Z}/mn$, $\mathbb{Z}/m$ and $\mathbb{Z}/n$ whose residue classes are mapped.
+- atom: grp.products.direct-product
+  capability: read
+  reason: It explains the pair $(x mod m, x mod n)$ as an element of $\mathbb{Z}/m\times\mathbb{Z}/n$ with coordinatewise addition.
+- atom: nt.division.euclid
+  capability: apply
+  reason: Coprimality of $m$ and $n$ gives $um+vn=1$.
+- atom: nt.division.congruence
+  capability: apply
+  reason: It is used to check $vn\equiv1 (mod m)$, $vn\equiv0 (mod n)$ and that changing $a$ by a multiple of $m$ changes $a\cdot vn$ by a multiple of $mn$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: It supplies the product preserving property needed to check that $\varphi$ is a homomorphism.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: It makes $\varphi$, being a bijective homomorphism with inverse $\psi$, an isomorphism.

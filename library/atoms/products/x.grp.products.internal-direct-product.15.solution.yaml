@@ -19,6 +19,31 @@ references:
 - grp.products.eg-d6-centre-times-s3
 - grp.products.quotient-of-internal-product
 - grp.products.semidirect-iterated
+requires:
+- atom: grp.products.direct-factor-quotient
+  capability: apply
+  reason: Part 2 carries the normality of $A$ and $B$ from $H$ up to $G$, because $H$ is a direct factor of $G$.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: The product $BK$ of the normal subgroups $B$ and $K$ is a normal subgroup of $G$.
+- atom: grp.cosets.product-set-basic-identities
+  capability: apply
+  reason: The equality $A(BK)=(AB)K=HK=G$ uses reassociation of subgroup products.
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: Normality of $A$ and $BK$, the product $A(BK)=G$ and $A\cap BK=\lbrace e\rbrace$ give that $G$ is their internal direct product.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Since $V$ has index $2$ in $D_4$, this theorem makes $V$ normal.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: The group $V$ is abelian, so its subgroup $T$ is normal in $V$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The conjugate $r s r^{-1}=r^2s\notin T$ shows that $T$ is not normal in $D_4$.
+- atom: grp.products.eg-d6-centre-times-s3
+  capability: apply
+  reason: It records that $D_4$ is not the internal direct product of two proper subgroups, so normality of $V$ alone does not make it a direct factor.
 annotations:
   technique_note:
   - None from the registry. Part (a) checks the three conditions of the definition, and part (b) computes

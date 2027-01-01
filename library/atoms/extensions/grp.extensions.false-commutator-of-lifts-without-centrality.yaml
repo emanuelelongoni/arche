@@ -11,3 +11,10 @@ source:
   first: 432
   last: 440
 references: []
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The assertion concerns an extension and lifts of elements of its abelian quotient, so the extension structure is needed.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The claim is about the commutator of two lifts, so the meaning of commutator is used.

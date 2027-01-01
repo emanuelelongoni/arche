@@ -43,3 +43,28 @@ references:
 - grp.zoo.a4-normal-subgroups
 - grp.zoo.a5-classes
 - grp.zoo.a5-normal-subgroups
+requires:
+- atom: grp.cosets.normal-union-of-classes
+  capability: apply
+  reason: It says a normal subgroup is a union of conjugacy classes, so its order is one plus a sum of class sizes.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The test adds sizes of conjugacy classes, so the reader needs the definition of conjugacy classes.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It gives that the order of a normal subgroup divides the order of the group, which filters the sums.
+- atom: grp.zoo.a4
+  capability: read
+  reason: It supplies the order $12$ and the class sizes $1, 3, 4, 4$ of $A_4$.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: It shows that the Klein four-group $V$ is normal in $A_4$.
+- atom: grp.zoo.a5
+  capability: read
+  reason: The second case is $A_5$ of order $60$, whose data sheet gives the group.
+- atom: grp.zoo.a5-classes
+  capability: read
+  reason: It supplies the class sizes $1, 15, 20, 12, 12$ of $A_5$.
+- atom: grp.zoo.a5-normal-subgroups
+  capability: apply
+  reason: It shows that $A_5$ has no normal subgroup other than the trivial one and $A_5$, which is the conclusion drawn here.

@@ -14,3 +14,28 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Both subgroups are assumed maximal, and the conclusion concerns their intersection and quotient.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The ambient group is a finite $p$-group.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The statement asks that the intersection be normal in $G$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The statement asks for the index of the intersection in $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The conclusion concerns the quotient of $G$ by the intersection.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The group $C_p$ in the conclusion denotes a cyclic group, so its definition is needed to read the target group.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The target $C_p \times C_p$ uses the notation of the external direct product.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The question asks when the quotient is isomorphic to $C_p \times C_p$, so the notion of isomorphism is required.

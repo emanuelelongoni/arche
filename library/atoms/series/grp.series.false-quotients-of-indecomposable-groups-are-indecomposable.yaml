@@ -11,3 +11,10 @@ source:
   first: 629
   last: 637
 references: []
+requires:
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The claim starts from a group that does not split as a direct product of two nontrivial subgroups.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The claim asks whether every nontrivial quotient group of such a group remains indecomposable.

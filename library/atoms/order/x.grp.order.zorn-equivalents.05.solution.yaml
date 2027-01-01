@@ -20,6 +20,16 @@ solves: x.grp.order.zorn-equivalents.05
 techniques: []
 references:
 - grp.order.eg-well-orderings
+requires:
+- atom: grp.order.chain-conditions
+  capability: apply
+  reason: The proof takes the least height $h$ among the heights of elements of $S$ and checks the least-element condition for the constructed orders.
+- atom: grp.order.poset
+  capability: read
+  reason: The solution says that copying the lexicographic order across the height-and-numerator map gives a total order on the rationals, so the definition of a total order is needed.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The counts of at most $2h - 1$ numerators and of exactly $4h$ pairs at a level use the rules of counting for finite sets.
 annotations:
   technique_note:
   - None from the registry. Each ordering is built by an injective rule into a set already well-ordered

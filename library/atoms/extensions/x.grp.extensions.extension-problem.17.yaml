@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The question speaks of equivalence classes of extensions, so the definition of extension and equivalence is needed.
+- atom: grp.extensions.outer-action
+  capability: read
+  reason: The map whose bijectivity is asserted sends an extension to its outer action, whose definition is required.
+- atom: grp.homs.outer-automorphism-group
+  capability: read
+  reason: The codomain consists of homomorphisms into $\operatorname{Out}(N)$, so the outer automorphism group must be defined.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The hypothesis on $N$ is that its centre is trivial, which uses the definition of the centre.

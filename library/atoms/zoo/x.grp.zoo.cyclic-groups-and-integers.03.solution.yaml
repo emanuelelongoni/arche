@@ -32,6 +32,22 @@ references:
 - grp.classification.order-up-to-7
 - grp.zoo.order-two-forced
 - grp.zoo.order-two-forced.proof-fill-the-table
+requires:
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: The exclusions of $ab=a$ and $a^2=e$ cancel $a$ on the left as in $xy=xz$.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: The exclusion of $ab=b=eb$ cancels $b$ on the right, as in $xa=ya$.
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: The comparison table uses the addition of $\mathbb{Z}/3$, with $1+1=2$, $2+2=1$ and $1+2=2+1=0$.
+- atom: grp.homs.isomorphic-groups
+  capability: apply
+  reason: The displayed bijection $e\mapsto0$, $a\mapsto1$, $b\mapsto2$ is shown to preserve the operation, which is what an isomorphism of groups requires.
+- atom: grp.homs.isomorphism-equivalence
+  capability: apply
+  reason: From every such group being isomorphic to $\mathbb{Z}/3$, the conclusion that any two are isomorphic to each other uses that being isomorphic is an equivalence relation.
 annotations:
   technique_note:
   - None from the registry. The solution fills the table by cancellation, as in [[grp.zoo.order-two-forced.proof-fill-the-table]].

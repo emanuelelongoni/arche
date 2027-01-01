@@ -31,3 +31,34 @@ references:
 - grp.pgroups.maximal-subgroups
 - grp.zoo.heisenberg-p
 - tech.discard-non-generators
+requires:
+- atom: tech.do-linear-algebra-over-fp.eg-rank-of-a-free-group
+  capability: apply
+  reason: The text takes $N=G'G^p$ as a normal subgroup and $V=G/N$ as a vector space over $\mathbb{F}_p$ from the previous instance.
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: Every maximal subgroup $M$ of $G$ is normal of index $p$ by this theorem.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Since $G/M$ has order $p$, this corollary says that it is abelian and that every element has order dividing $p$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The step saying that a subgroup of prime index is maximal is justified by Lagrange's theorem.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The preimage of a hyperplane has index $p$, and maximal subgroups are later read as preimages, using the correspondence between subgroups of $G/N$ and those of $G$.
+- atom: lin.coords.between
+  capability: apply
+  reason: For $v\ne0$ the text extends $v$ to a basis $v,v_2,\dots,v_d$, which is the basis extension result of that entry.
+- atom: lin.dual.hyperplane
+  capability: apply
+  reason: Hyperplanes are described as kernels of non-zero linear maps $V\to\mathbb{F}_p$ up to the $p-1$ non-zero scalars, which that entry supplies.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The symbol $\Phi(G)$ is the Frattini subgroup, namely the intersection of all maximal subgroups of $G$.
+- atom: grp.nilpotent.frattini-subgroup
+  capability: apply
+  reason: Elements of $\Phi(G)$ may be removed from a generating set because this theorem identifies them as non-generators.
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The number $d(G)$ used in the claim is the least number of generators defined in that entry.

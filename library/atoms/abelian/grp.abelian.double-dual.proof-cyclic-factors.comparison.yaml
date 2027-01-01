@@ -15,3 +15,16 @@ source_proof_group:
 - grp.abelian.double-dual.proof-separate-and-count
 - grp.abelian.double-dual.proof-cyclic-factors
 references: []
+requires:
+- atom: grp.abelian.double-dual.proof-separate-and-count
+  capability: read
+  reason: The point-separation proof is the first proof compared, and the comparison describes where its separation of points comes from.
+- atom: grp.abelian.double-dual.proof-cyclic-factors
+  capability: read
+  reason: The decomposition proof is the second proof compared, and the comparison describes how it derives separation from a decomposition of $G$.
+- atom: grp.abelian.character-extension
+  capability: read
+  reason: The comparison says that the point-separation proof gets separation of points from the character extension theorem.
+- atom: grp.abelian.finite-structure
+  capability: read
+  reason: The comparison says that the decomposition proof works from a decomposition of $G$ into cyclic factors.

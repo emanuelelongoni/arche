@@ -13,3 +13,13 @@ source:
 refutes: grp.permutations.false-same-order-conjugate
 references:
 - grp.permutations.order-from-cycle-type
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The witness states that $(1\,2)$ and $(1\,2)(3\,4)$ both have order $2$, so it uses the definition of order given there.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The cycle types $2,1,1$ and $2,2$ assigned to those elements have the meaning given by the definition of cycle type.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Because conjugacy is determined by cycle type, the differing types $2,1,1$ and $2,2$ show that the two elements are not conjugate.

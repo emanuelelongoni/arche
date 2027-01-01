@@ -23,3 +23,13 @@ source_proof_group:
 - grp.classification.order-statistics-complete-up-to-15.proof-abelian-subgroup-test
 references:
 - grp.classification.false-order-statistics-complete
+requires:
+- atom: grp.classification.order-statistics-complete-up-to-15.proof-compare-rows
+  capability: read
+  reason: The comparison calls this the table-comparison proof, which is a finite check that reads the table.
+- atom: grp.classification.order-statistics-complete-up-to-15.proof-abelian-subgroup-test
+  capability: read
+  reason: The comparison says the abelian-first proof uses the same table but puts in front the reason that an abelian group has subgroups where a non-abelian group may have only subsets.
+- atom: grp.classification.order-statistics
+  capability: read
+  reason: The comparison works with the numbers $s_d$ and the counts by order that the table records.

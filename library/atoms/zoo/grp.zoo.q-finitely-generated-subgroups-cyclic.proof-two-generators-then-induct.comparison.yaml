@@ -16,3 +16,19 @@ source_proof_group:
 - grp.zoo.q-finitely-generated-subgroups-cyclic.proof-common-denominator
 - grp.zoo.q-finitely-generated-subgroups-cyclic.proof-two-generators-then-induct
 references: []
+requires:
+- atom: grp.zoo.q-finitely-generated-subgroups-cyclic.proof-common-denominator
+  capability: reconstruct
+  reason: This is the common-denominator proof compared, which moves into a cyclic group containing all generators.
+- atom: grp.zoo.q-finitely-generated-subgroups-cyclic.proof-two-generators-then-induct
+  capability: reconstruct
+  reason: This is the two-generator proof compared, which stays in the given subgroup and uses induction.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: read
+  reason: The common-denominator proof is described as quoting the theorem on subgroups of cyclic groups.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The comparison speaks of a cyclic group containing all the generators and of a subgroup lying in a common cyclic subgroup.
+- atom: nt.division.euclid
+  capability: read
+  reason: The two-generator proof is said to quote nothing beyond Bézout's identity.

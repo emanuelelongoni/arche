@@ -17,3 +17,25 @@ source:
 references:
 - grp.actions.orbit-stabiliser-index
 - grp.cosets.lagrange
+requires:
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: Cayley's theorem places both groups of order $8$ inside $S_8$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The impossibility $D_4\le S_3$ uses that $8$ does not divide $6$, as Lagrange's theorem requires.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The description of $D_4$ as the symmetries of a square permuting its corners gives the embedding $D_4\cong\langle(1 2 3 4),(2 4)\rangle\le S_4$.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: The argument needs that every non-trivial subgroup of $Q_8$ contains the element $z$ corresponding to $-1$.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: For each point $x$ the stabiliser $H_x$ has index equal to the size of the orbit of $x$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The generators $(1 2 3 4)$ and $(2 4)$ are cycles in $S_4$.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The squares $A^2=B^2=C^2=-I$ show that every element of $Q_8$ other than $\pm 1$ has order $4$ and square $-1$.

@@ -33,6 +33,28 @@ references:
 - grp.order.generated-equivalence.proof-zigzags-from-below
 - tech.define-the-smallest-such-object
 - tech.generate-from-above-and-from-below
+requires:
+- atom: grp.cosets.coset
+  capability: apply
+  reason: The answers are written as cosets and the formula in the first task produces a left coset.
+- atom: grp.order.eg-cosets-with-the-empty-set
+  capability: apply
+  reason: The smallest left coset containing two elements is found by the formula $g\langle g^{-1}A\rangle$ recorded in this example.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The subgroups $\langle g^{-1}A\rangle$ and $\langle 0,4,12\rangle$ are evaluated using the definition of the generated subgroup.
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: The subgroup $\langle 0,4,12\rangle$ of $\mathbb{Z}$ is identified as $4\mathbb{Z}$ by the description of subgroups of the integers.
+- atom: grp.order.equivalence-relation
+  capability: apply
+  reason: Part (c) uses the classes of an equivalence relation and part (d) its transitivity, both defined there.
+- atom: grp.order.generated-equivalence
+  capability: apply
+  reason: The classes in the third task are read off from zigzags of the given pairs, as described there.
+- atom: grp.order.generated-from-below
+  capability: apply
+  reason: The transitive closures in the last task are computed by the rule stages of generation from below.
 annotations:
   technique_note:
   - '[[tech.define-the-smallest-such-object]]: (a) and (b) find the least coset by asking which subgroups

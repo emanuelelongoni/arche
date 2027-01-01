@@ -28,6 +28,8 @@ import astra  # noqa: E402
 import astra_work  # noqa: E402
 import release  # noqa: E402
 import release_tree  # noqa: E402
+import single  # noqa: E402
+import verify  # noqa: E402
 
 ONLINE = "origin/online"
 FIRST_DAY = datetime.date(2026, 12, 25)
@@ -114,10 +116,11 @@ def title_of(path, name):
     return (found[1] or found[2]).strip("\"'") if found else name
 
 
-here, online = astra.Tree(git("rev-parse", "HEAD").strip()), astra.Tree(ONLINE)
+here, online, ahead = astra.Tree(git("rev-parse", "HEAD").strip()), astra.Tree(ONLINE), astra.Tree(astra.AHEAD)
 claims, (read, _) = astra_work.board(), astra.records()
-done = {(r["unit"], r["text"]) for r in read}
+done = verify.reads(read)
 latest = {u: c for c in claims if c["kind"] == "review" for u in c["units"]}
+alone = {u: found for found in single.reviews(out.parent / "single.json").values() for u in found["marks"]}  # on pull requests of one text
 present = {u: here.fingerprint(u) for u in here.units()}
 before = {u: online.fingerprint(u) for u in online.units()}
 
@@ -135,24 +138,37 @@ renewed = written - in_chapters(online)
 before = {u: mark for u, mark in before.items() if u not in renewed}  # the old form was another text
 pulls = {}
 for p in astra_work.pulls_open():
-    if not p["head"]["ref"].startswith("codex/"):
+    if not p["head"]["ref"].startswith("codex/") and not p["base"]["ref"].startswith("claude/review-"):  # as in prepare.mjs
         pulls[p["number"]] = p
 drafts = {n for n, p in pulls.items() if p["draft"]}
-held, coded = {}, set()  # which open pull request adds a file; those that change the site itself too
+held, touched, unready, coded = {}, {}, set(), set()  # which open pull request adds a file, and which changes it last; files that a draft changes; those that change the site itself too
 refs = {p[end]["ref"] for p in pulls.values() for end in ("head", "base")}
 if refs:
     git("fetch", "-q", "origin", *[f"+refs/heads/{r}:refs/remotes/origin/{r}" for r in sorted(refs)])
-for n, p in pulls.items():
+gathered = set(git("rev-list", "HEAD", "--not", astra.AHEAD).split())
+for n, p in sorted(pulls.items(), key=lambda x: (not x[1]["draft"], x[0])):  # as in prepare.mjs
     head = f"origin/{p['head']['ref']}"
     base = git("merge-base", head, f"origin/{p['base']['ref']}").strip()
-    for f in git("diff", "--name-only", "--diff-filter=A", base, head).split("\n"):
-        held.setdefault(f, n)
+    if gathered.isdisjoint(git("rev-list", f"{base}..{head}").split()):
+        continue  # it was left out, so nothing of it is in the shown wording
+    for row in git("diff", "--no-renames", "--name-status", base, head).splitlines():
+        how, f = row.split("\t", 1)
+        if how == "A":
+            held[f] = n
+        touched[f] = n
+        if p["draft"]:
+            unready.add(f)
     if git("diff", "--name-only", f"origin/main...{head}", "--", "web/").strip() and git("diff", "--name-only", f"{astra.AHEAD}...{head}", "--", "web/").strip():
         coded.add(n)
 
 
 def review(unit):
     claim, fresh = latest.get(unit), (unit, present[unit]) in done
+    own = alone.get(unit)
+    if own and fresh and verify.when(done[unit, present[unit]]) > verify.when(own["url"]):
+        own = None  # the ledger has the last word on this wording
+    if own:
+        return "talk" if not own["settled"] else "read" if fresh or own["marks"][unit] == present[unit] else "changed"
     if claim is None:
         return "read" if fresh else "unread"
     if claim["state"] == "working":
@@ -160,6 +176,11 @@ def review(unit):
     if claim.get("turn") != astra_work.CLOSED:
         return "talk"
     return "read" if fresh else "changed"
+
+
+def spoken(unit):
+    """Where Astra's last review of a text stands."""
+    return alone[unit]["url"] if unit in alone else (latest.get(unit) or {}).get("said")
 
 
 # ---- what Lean has checked ----
@@ -311,13 +332,12 @@ for unit in present:
     proved = lean(files_of([unit, *also]))
     if unit in written:
         proved["unlisted"] = f"library/inquiries/{name}/{CLAIMS}" not in here.files
-    claim = latest.get(unit)
     texts.append({
         "id": unit, "kind": kind, "subject": subject, "group": group, "path": path,
         "title": designs[name]["title"] if kind == "design" else title_of(file, name),
         "mark": "-".join(present[u][:10] for u in [unit, *also]),
         "review": state, "lean": proved, "rests": rests.get(unit),
-        "said": claim.get("said") if claim else None, "pull": held.get(file), "draft": held.get(file) in drafts, "code": held.get(file) in coded, "needs": needs([unit, *also]), **triage(unit),
+        "said": spoken(unit), "pull": held.get(file), "draft": held.get(file) in drafts, "code": held.get(file) in coded, "needs": needs([unit, *also]), **triage(unit),
     })
     if unit in trusting:
         texts[-1]["trust"] = trusting[unit]
@@ -383,11 +403,12 @@ for (unit, path), what in zip(corrected, compared):
     subject, _, address = place(kind, name)
     also = [f"drills:{name}"] if f"drills:{name}" in present else []
     state, proved = review(unit), lean(files_of([unit, *also]))
+    pull = touched.get(path) if here.files[path] != ahead.files.get(path) else None  # None: it is in the working branch already
     size = release.share_changed(what, (prose if path.endswith(".tsx") else plain)(here.read(path)))
     texts.append({"id": unit, "kind": kind, "subject": "Corrections to what is online", "group": subject, "path": address, "title": title_of(path, name),
                   "mark": present[unit][:10], "review": state, "lean": proved, "rests": rests.get(unit),
-                  "said": (latest.get(unit) or {}).get("said"),
-                  "pull": None, "draft": False, "changes": what, "needs": needs([unit, *also]), **triage(unit, size)})
+                  "said": spoken(unit),
+                  "pull": pull, "draft": pull is not None and path in unready, "changes": what, "needs": needs([unit, *also]), **triage(unit, size)})
     covered.add(unit)
 
 for t in texts:

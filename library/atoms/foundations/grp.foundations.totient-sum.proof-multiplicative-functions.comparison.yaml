@@ -24,3 +24,25 @@ source_proof_group:
 references:
 - grp.foundations.cyclic-by-counting
 - grp.foundations.elements-of-order-d-multiple-of-phi
+requires:
+- atom: grp.foundations.totient-sum.proof-sort-elements-by-order
+  capability: apply
+  reason: The comparison identifies this as the order-sorting proof, whose classes labelled by the divisors $d$ are seen through group theory.
+- atom: grp.foundations.totient-sum.proof-fractions-in-lowest-terms
+  capability: apply
+  reason: The comparison identifies this as the fraction proof, which sees the same partition through denominators in lowest terms and arithmetic.
+- atom: grp.foundations.totient-sum.proof-multiplicative-functions
+  capability: apply
+  reason: The comparison identifies this as the multiplicativity proof, which compares the two sides at prime powers.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The comparison says the residue $k$ has order $n/\gcd(n, k)$, so the notion of the order of an element is in play.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The partition into classes of size $\varphi(d)$ uses Euler's function as the number counted in the class of $d$.
+- atom: nt.functions.multiplicative
+  capability: read
+  reason: The multiplicativity proof checks that both sides are multiplicative on coprime factors, so the comparison uses what a multiplicative function means.
+- atom: grp.order.partition
+  capability: read
+  reason: The comparison says the order-sorting and fraction proofs give the same partition of $n$ objects into classes labelled by divisors, so it uses partitions.

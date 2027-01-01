@@ -11,3 +11,19 @@ source:
   first: 329
   last: 333
 references: []
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The proof verifies associativity, the identity and inverses to show that rectangular matrices under addition form a group.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Commutativity of addition of real numbers is used to conclude that the group is abelian.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The comparison is with $GL_n(\mathbb{R})$ and its square matrices, whose group operation is multiplication rather than addition.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Listing entries row by row preserves addition, so it gives an isomorphism $M_{n\times m}(\mathbb{R})\cong(\mathbb{R}^{nm},+)$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Showing that $GL_n(\mathbb{R})$ is not a subgroup of $(M_n(\mathbb{R}),+)$ uses the subgroup condition, which fails at the zero matrix.

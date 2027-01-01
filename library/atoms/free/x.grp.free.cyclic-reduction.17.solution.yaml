@@ -31,6 +31,22 @@ references:
 - grp.free.torsion-in-free-products
 - grp.free.word-monoid
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.free.free-groups-torsion-free
+  capability: apply
+  reason: Parts (a) and (b) use the stated cyclic reduction and length of $g^k$ and $g^{-1}$ when $g$ is a non-identity element of a free group.
+- atom: grp.free.conjugacy-in-free-groups
+  capability: apply
+  reason: Conjugacy of $g$ with $g^k$ or $g^{-1}$ makes their cyclic reductions rotations of cyclic reductions, as stated in part 2 of the theorem.
+- atom: grp.free.word-monoid
+  capability: apply
+  reason: Part (b) uses that $(pq)^{-1}=q^{-1}p^{-1}$; comparing this with $qp$ gives $q=q^{-1}$, and cancelling the common left block then gives $p=p^{-1}$.
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: Part (b) uses that no inverse pair is a subword of a reduced word, so the blocks $p$ and $q$ of the reduced word $c$ are reduced.
+- atom: grp.free.cyclically-reduced-word
+  capability: read
+  reason: The solution starts from the cyclic reduction $c$ of $g$ and compares a cyclic word with its rotations.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]] in (c): being conjugate to one''s own square is preserved by

@@ -16,7 +16,7 @@ Here is a game for one player. Take any set $A$ of real numbers. There are two m
 Begin with the numbers between $0$ and $1$, without $0$ and $1$. Adding gives $0$ and $1$ as well. Swapping gives all numbers less than $0$ or greater than $1$. Adding puts $0$ and $1$ in again. And so it goes on. How many different sets come up?
 
 [^game]: ![game]
-  Dark lines are in the set. A full point belongs to it, an empty one does not. The fourth set is the complement of the first, so the next move leads back to the beginning.
+  Strong lines are in the set. A full point belongs to it, an empty one does not. The fourth set is the complement of the first, so the next move leads back to the beginning.
 
 :::pause
 Count them, and do not forget that one may also begin with a swap.

@@ -24,6 +24,16 @@ references:
 - grp.order.generated-from-below
 - tech.define-the-smallest-such-object
 - tech.induct-on-word-length
+requires:
+- atom: grp.foundations.word-in-a-set
+  capability: read
+  reason: The ordering of G, C, E and H depends on how words are formed and how the values of concatenated and reversed words behave.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Lines G and C verify the subgroup-test conditions and line E draws the subgroup conclusion from them.
+- atom: grp.foundations.false-generated-by-products-only.witness
+  capability: apply
+  reason: The example $S=\lbrace 1\rbrace$ in $\mathbb{Z}$ shows that even a finite $S$ can give an infinite set $W$.
 annotations:
   technique_note:
   - '[[tech.define-the-smallest-such-object]]: the subgroup is defined as the smallest one containing $S$ and then

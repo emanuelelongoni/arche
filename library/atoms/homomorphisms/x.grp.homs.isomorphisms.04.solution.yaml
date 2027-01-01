@@ -25,6 +25,28 @@ references:
 - grp.zoo.units-mod-n
 - tech.count-elements-by-order
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: The computations use that the units modulo $8$, $10$ and $12$ are the listed residues and multiply modulo $n$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The solution identifies elements of order $2$ and $4$, and observes that modulo $8$ there is no element of order $4$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Modulo $8$ and $12$ it concludes that the group is not cyclic, while modulo $10$ it writes the group as $\langle3\rangle$.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The maps $1\mapsto e$, $3\mapsto a$, $5\mapsto b$, $7\mapsto ab$ and the analogous map modulo $12$ use the multiplication and squaring in $V_4=\lbrace e,a,b,ab\rbrace$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Each displayed map is checked to be bijective and to respect multiplication, which is the criterion for an isomorphism.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Modulo $10$, the equality $3^{k+l}=3^k3^l$ justifies that $k\mapsto3^k$ preserves the group operation.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The domain written $\mathbb{Z}/4$ for the map $k\mapsto3^k$ is the additive group of residues modulo $4$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]], [[tech.count-elements-by-order]].'

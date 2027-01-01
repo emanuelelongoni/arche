@@ -19,3 +19,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: read
+  reason: The group $D_3=\langle r,s\rangle$ with $r^3=e$, $s^2=e$, $sr s^{-1}=r^{-1}$ and its normal forms $s^i r^k$ are supplied by the normal-form description.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The argument works with permutations such as $(2\,3)$ and $(1\,2\,3)$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Steps 2, 3 and 4 multiply and evaluate cycles such as $(1\,2\,3)(2\,3)$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Step 5 compares $\varphi(rs)$ with $\varphi(r)\varphi(s)$ to test the homomorphism condition.

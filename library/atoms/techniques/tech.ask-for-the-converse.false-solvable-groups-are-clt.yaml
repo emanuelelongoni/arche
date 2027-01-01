@@ -16,3 +16,10 @@ references:
 - grp.abelian.clt-groups
 - grp.abelian.converse-of-lagrange.proof-quotient-and-pull-back
 - tech.ask-for-the-converse.eg-converse-of-lagrange
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The false claim restricts the proposed converse to finite solvable groups, so the reader needs the definition of solvability.
+- atom: grp.abelian.clt-groups
+  capability: read
+  reason: The phrase about a subgroup of every order dividing the order is exactly the CLT property, so the reader needs the definition of a CLT group.

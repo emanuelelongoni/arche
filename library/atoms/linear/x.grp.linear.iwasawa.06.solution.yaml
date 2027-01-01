@@ -32,6 +32,37 @@ references:
 - grp.linear.primitive-iff-maximal-stabiliser
 - tech.ask-what-the-proof-used
 - tech.multiply-by-a-normal-subgroup
+requires:
+- atom: grp.cosets.product-set
+  capability: apply
+  reason: Writing an element in the given product as $g=ns$ uses the product of subsets.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The equality $gag^{-1} = n(sas^{-1})n^{-1}$ uses the formula for the inverse of a product.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality gives $sas^{-1}\in A$ and $a'n^{-1}a'^{-1}\in N$ in the computation.
+- atom: grp.cosets.product-set-basic-identities
+  capability: apply
+  reason: The step $N \cdot N \cdot A = NA$ uses absorption of a subgroup in a product of subsets.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: The assertion that $NA$ is a subgroup is the theorem that a subgroup times a normal subgroup is a subgroup.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Because $NA$ contains every conjugate of $A$, it contains the subgroup they generate, namely $G$.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: The second isomorphism theorem supplies $G/N = NA/N \cong A/(A\cap N)$.
+- atom: grp.linear.normal-subgroups-of-primitive-groups
+  capability: apply
+  reason: When $N$ is not in the kernel, the theorem on normal subgroups of primitive groups says that $N$ is transitive.
+- atom: grp.linear.transitive-subgroup-factorisation
+  capability: apply
+  reason: Once $N$ is transitive, a transitive subgroup and a point stabiliser fill the group, so $G = NG_x$.
+- atom: grp.linear.iwasawa
+  capability: read
+  reason: Part (c) compares the computation with statement 1 of Iwasawa's criterion and with its subgroup formulation.
 annotations:
   technique_note:
   - '[[tech.ask-what-the-proof-used]] for (c); [[tech.multiply-by-a-normal-subgroup]] for the subgroup $NA$.'

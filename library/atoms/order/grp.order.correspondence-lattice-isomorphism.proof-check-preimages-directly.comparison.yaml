@@ -30,6 +30,25 @@ references:
 - grp.order.correspondence-lattice-isomorphism.proof-check-preimages-directly
 - grp.order.false-multiplying-by-n-is-homomorphism
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The comparison begins with the correspondence theorem relating subgroups of $G/N$ to those above $N$.
+- atom: grp.order.isomorphism-invariants
+  capability: apply
+  reason: The order-isomorphism proof uses the general theorem on what an order isomorphism carries across.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Both descriptions concern a homomorphism $f\colon G\to G'$, its kernel and its image.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The image-of-joins claim uses $f(\langle S \rangle)=\langle f(S)\rangle$.
+- atom: grp.order.image-and-preimage
+  capability: read
+  reason: The comparison studies the maps $B\mapsto f^{-1}(B)$ and $H\mapsto f(H)$ on subsets and subgroups.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The injectivity claim uses $f^{-1}(f(H))=H\ker f$, so products of subsets are needed.
 title: Two proofs of the lattice form of the correspondence
 gist: One proof needs only the order; the other works for any homomorphism and shows which of meets and joins the image and preimage maps keep.
 parts:

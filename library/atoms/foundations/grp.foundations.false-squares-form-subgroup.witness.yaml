@@ -25,6 +25,10 @@ references:
 - grp.foundations.square-law-abelian
 - grp.zoo.a4
 - grp.zoo.dic3
+requires:
+- atom: grp.zoo.a4
+  capability: apply
+  reason: The first witness is $A_4$, and the entry defines it as the even permutations of four points and records its order $12$ and its elements by order, with one element of order $1$, three of order $2$ and eight of order $3$, which is used in listing its squares.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B08.lean
   declaration: Arche.Lessons.Sol.L1.B08.squaresFormSubgroup

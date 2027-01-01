@@ -21,6 +21,13 @@ references:
 - grp.foundations.order-of-power
 - grp.foundations.subgroups-of-cyclic
 - tech.ask-what-the-proof-used
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (a) uses that $rs$ is the least positive exponent of $a$ and that this least exponent of $a^r$ is $s$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: It rewrites $(a^r)^m = a^{rm}$ and $(a^r)^s = a^{rs}$ and uses $a^{rs} = e$, all through the laws of exponents.
 annotations:
   technique_note:
   - '[[tech.ask-what-the-proof-used]].'

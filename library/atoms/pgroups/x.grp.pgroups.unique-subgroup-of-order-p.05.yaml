@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The statement is about finite $p$-groups and their subgroups of order $p$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The hypothesis excludes cyclic $p$-groups from the conclusion.
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: read
+  reason: For $p=2$ the hypothesis also excludes generalised quaternion groups.

@@ -17,3 +17,19 @@ source_proof_group:
 - grp.classification.gnu-doubling.proof-count-homomorphisms
 references:
 - x.grp.classification.orders-16-to-31-and-counting.11
+requires:
+- atom: grp.classification.gnu-doubling.proof-cancellation
+  capability: read
+  reason: The comparison contrasts this proof's quotation of cancellation, and its source in unique decomposition into indecomposable factors, with the homomorphism-counting proof.
+- atom: grp.classification.gnu-doubling.proof-count-homomorphisms
+  capability: read
+  reason: The comparison describes this proof as deriving the cancellation it needs from scratch and as working for any finite factor $C$ in place of $C_m$.
+- atom: grp.products.cancellation
+  capability: state
+  reason: The first proof is said to quote cancellation as a theorem, while the second establishes the cancellation it needs directly.
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The comparison explains the usual source of cancellation through a decomposition into indecomposable factors.
+- atom: grp.series.krull-remak-schmidt
+  capability: state
+  reason: The comparison traces the usual form of cancellation to the uniqueness of the decomposition into indecomposable factors.

@@ -18,6 +18,22 @@ references:
 - grp.cosets.abelian-all-normal
 - grp.products.false-normal-subgroups-are-products
 - grp.products.goursat
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The witness lives in $C_2\times C_2=\lbrace (e,e),(a,e),(e,b),(a,b)\rbrace$ and uses its coordinatewise product.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: The diagonal $N$ is normal because in the abelian group $C_2\times C_2$ every subgroup is normal.
+- atom: grp.homs.image-and-preimage
+  capability: apply
+  reason: The equalities $A=p_1(N)$ and $B=p_2(N)$ make $A$ and $B$ images of $N$ under the coordinate projections.
+- atom: grp.homs.image-of-normal-subgroup
+  capability: apply
+  reason: The final verification of steps 2 and 3 uses that the projections carry a normal subgroup to a normal subgroup.
+- atom: grp.foundations.subgroup
+  capability: recognise
+  reason: The set $N=\lbrace(e,e),(a,b)\rbrace$ must be recognized as a subgroup of $C_2\times C_2$ before it can serve as the witness.
 annotations:
   technique_note:
   - None from the registry. The flaw is found by asking what membership in a projection says, and the

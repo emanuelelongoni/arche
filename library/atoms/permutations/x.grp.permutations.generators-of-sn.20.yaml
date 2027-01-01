@@ -17,3 +17,10 @@ task:
   form: prove
 references:
 - grp.permutations.minimal-transposition-length
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: A factorisation of length $n-1$ is a product of transpositions and an $n$-cycle, both read from the cycle definition.
+- atom: grp.permutations.minimal-transposition-length
+  capability: read
+  reason: The quoted fact that an $n$-cycle is not a product of fewer than $n-1$ transpositions explains why factorisations of length $n-1$ are shortest.

@@ -13,6 +13,16 @@ source:
 refutes: grp.zoo.false-quotient-by-centre-has-trivial-centre
 references:
 - grp.zoo.d4-quotient-by-centre
+requires:
+- atom: grp.zoo.d4-quotient-by-centre
+  capability: apply
+  reason: It gives $D_4 / Z(D_4)$ isomorphic to $V_4$, so the central quotient is an abelian group of order $4$.
+- atom: grp.zoo.v4-data
+  capability: apply
+  reason: The data for $V_4$ state that it is abelian and has order $4$, confirming the two properties used for the quotient.
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: It states that a group equals its centre exactly when it is abelian, so the abelian quotient has the whole quotient as its centre.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B6.lean
   declaration: Arche.Lessons.Sol.L8.B6.quotient_by_centre

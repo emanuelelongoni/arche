@@ -21,6 +21,13 @@ references:
 - grp.free.core-graph
 - grp.free.walks-in-folded-graphs
 - tech.pigeonhole-on-powers
+requires:
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: Finitely many vertices make two of the vertices $u \cdot x^i$ coincide.
+- atom: grp.free.walks-in-folded-graphs
+  capability: apply
+  reason: Reading $x^i$ from two different vertices cannot lead to the same vertex in a folded graph.
 annotations:
   technique_note:
   - '[[tech.pigeonhole-on-powers]]: among the powers of $x$ applied to $u$ two coincide, and cancelling

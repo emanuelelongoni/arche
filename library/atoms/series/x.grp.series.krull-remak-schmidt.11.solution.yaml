@@ -38,6 +38,28 @@ references:
 - grp.series.remak-decompositions-and-central-automorphisms
 - tech.homomorphisms-to-the-centre
 - tech.project-onto-a-factor
+requires:
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: It gives the centre of a product, placing each factor centre inside the centre of $G$.
+- atom: grp.series.remak-decompositions-and-central-automorphisms
+  capability: apply
+  reason: It produces a central automorphism between any two Remak decompositions and turns a central automorphism into a new Remak decomposition.
+- atom: grp.series.central-automorphism
+  capability: apply
+  reason: It writes a central automorphism as an added homomorphism into the centre, which makes the inverse construction possible.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: It makes the composite of the map $w$ with the projection a homomorphism, so the induced endomorphism is central.
+- atom: grp.products.maps-into-product
+  capability: apply
+  reason: It states that the coordinate projections are homomorphisms and lets the centre be followed coordinate by coordinate.
+- atom: grp.homs.inversion-automorphism
+  capability: apply
+  reason: It says inversion on the abelian centre is a homomorphism, which is used to build the inverse of the central automorphism.
+- atom: grp.series.indecomposable-group
+  capability: apply
+  reason: The direct-product definition supplies uniqueness of coordinates and trivial intersections of distinct Remak factors.
 annotations:
   technique_note:
   - '[[tech.homomorphisms-to-the-centre]]: a central automorphism is studied through its homomorphism

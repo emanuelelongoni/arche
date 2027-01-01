@@ -16,6 +16,13 @@ references:
 - grp.classification.eg-order-21
 - grp.classification.twist-congruence
 - grp.sylow.order-pq
+requires:
+- atom: grp.classification.cyclic-orders
+  capability: state
+  reason: The solution checks the hypothesis of the theorem on cyclic orders at the ordered pair $p=3$, $q=7$, where $3$ divides $7-1=6$, so the exact condition of that theorem is what must be read.
+- atom: grp.classification.eg-order-21
+  capability: apply
+  reason: The example gives a non-abelian group of order $21$, which shows that the conclusion of the supposed proof is false.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against the hypotheses of the theorem it cites.

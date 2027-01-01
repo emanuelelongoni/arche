@@ -28,6 +28,34 @@ references:
 - grp.pgroups.burnside-basis
 - grp.pgroups.frattini-of-p-group
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.free.rank.proof-quotient-by-squares-is-a-vector-space
+  capability: apply
+  reason: It shows that $\mathrm{Sq}$ is normal, that $V=F_n/\mathrm{Sq}$ is an $\mathbb{F}_2$-vector space, and that the images $q(x_1),\dots,q(x_n)$ form a basis.
+- atom: lin.bases.coordinate-map
+  capability: apply
+  reason: It gives coordinates in a basis of $V$ and so identifies the additive group of $V$ with the coordinate space.
+- atom: grp.zoo.elementary-abelian
+  capability: apply
+  reason: It identifies the additive group of the vector space over $\mathbb{F}_2$ with $C_2^n$, giving $F_n/\mathrm{Sq}\cong C_2^n$ and index $2^n$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: It supplies the quotient map $q$ and the interpretation of $|V|$ as the index $[F_n:\mathrm{Sq}]$.
+- atom: lin.coords.between
+  capability: apply
+  reason: It extends the non-zero vector $v=q(g)$ to a basis of $V$ in the converse.
+- atom: lin.maps.extension
+  capability: apply
+  reason: It produces the linear map $\lambda:V\to\mathbb{F}_2$ with $\lambda(v)=1$ and $\lambda=0$ on the other vectors of that basis.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: It makes $\lambda\circ q$ a homomorphism $F_n\to C_2$.
+- atom: grp.cosets.index-two-contains-squares
+  capability: apply
+  reason: It shows each subgroup of index $2$ contains every square and hence contains $\mathrm{Sq}$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It shows that the kernel of the onto homomorphism $\lambda\circ q$ is a subgroup of index $2$.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]]: the quotient by the squares is a vector space over $\mathbb{F}_2$,

@@ -1,0 +1,128 @@
+.face[data-face="hinge"] {
+  --ground: #ff4f1f;
+  --ink: #170a05;
+  --strip: #fff;
+  --on-strip: #170a05;
+}
+/* By moonlight the black letters could not be read on the red: at night the two change places. */
+@media screen {
+  html[data-light="night"] .face[data-face="hinge"] {
+    --ground: #170a05;
+    --ink: #ff6a3d;
+    --strip: #ff6a3d;
+  }
+}
+.hinge {
+  --size: clamp(15px, 2.05vw, 36px);
+  --row: calc(var(--size) * 1.52);
+  font: 500 var(--size) / var(--row) var(--font-mono);
+  font-variant-ligatures: none;
+  letter-spacing: 0;
+}
+.hinge__sheet {
+  --axis: 44%;
+  position: relative;
+  height: calc(var(--row) * var(--rows) + 2 * var(--edge));
+  overflow: hidden;
+}
+/* The one word that they have in common stands on a strip of white. */
+.hinge__axis {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--axis);
+  width: calc(var(--long) * 1ch + 0.5ch);
+  margin-left: -0.25ch;
+  background: var(--strip);
+  transition:
+    width 0.5s cubic-bezier(0.2, 0.7, 0.1, 1),
+    left 0.6s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.hinge__probe {
+  position: absolute;
+  left: 0;
+  visibility: hidden;
+}
+.hinge ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hinge li {
+  position: absolute;
+  top: var(--edge);
+  left: var(--axis);
+  font-size: calc(var(--size) * var(--small));
+  white-space: pre;
+  transform: translate(calc(var(--before) * -1ch), calc(var(--y) * var(--row)));
+  transition:
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.1, 1),
+    left 0.6s cubic-bezier(0.2, 0.7, 0.1, 1);
+  animation: hinge-come 0.5s;
+}
+@keyframes hinge-come {
+  from {
+    opacity: 0;
+  }
+}
+.hinge [data-at] {
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .hinge [data-at]:hover {
+    background: var(--ink);
+    color: var(--ground);
+  }
+}
+.face .hinge li a {
+  color: var(--on-strip);
+  font-weight: 700;
+}
+.hinge li a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.2em;
+}
+.hinge__words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 4px;
+  padding: 18px max(1vw, 6px) 0;
+}
+.face .hinge__words button {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  font: 500 clamp(16px, 1.35vw, 22px) / 44px var(--font-mono);
+}
+.face .hinge__words button:is(:hover, [aria-pressed="true"]) {
+  background: var(--strip);
+  color: var(--on-strip);
+}
+.hinge__now {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (max-width: 700px) {
+  .hinge {
+    --size: clamp(12.5px, 3.85vw, 15px);
+    --row: 38px;
+  }
+  /* The whole height of a row can be pressed, not only the letters. */
+  .hinge :is([data-at], li a) {
+    padding-block: 0.5em;
+    background-clip: content-box;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hinge li,
+  .hinge__axis {
+    transition: none;
+    animation: none;
+  }
+}

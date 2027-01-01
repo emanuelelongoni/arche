@@ -16,6 +16,19 @@ source:
   first: 165
   last: 174
 references: []
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The theorem is about a nilpotent group $G$ of class $c$, and $c$ bounds both the defect and the normaliser tower.
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: The chain from $H$ to $G$ is built from the products $H Z_i$ with the terms $Z_i$ of the upper central series.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: Part 1 concludes that $H$ is subnormal in $G$ with defect at most $c$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Part 2 iterates the normaliser, $N^{k+1}(H) = N_G(N^k(H))$.
 relations:
 - relation: generalises
   target: grp.nilpotent.normaliser-condition

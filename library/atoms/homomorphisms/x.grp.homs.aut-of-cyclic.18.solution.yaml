@@ -27,6 +27,31 @@ references:
 - grp.homs.units-mod-n-decomposition
 - grp.homs.units-mod-power-of-two
 - tech.tabulate-and-guess
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: The first reduction says a solution of $x^2=1$ modulo $n$ is a unit since $x$ times $x$ is $1$, so the invertible classes and their multiplication are used.
+- atom: grp.homs.units-mod-n-decomposition
+  capability: apply
+  reason: The coordinate decomposition of the unit group modulo $n$ into the unit groups modulo its prime-power factors gives $s(n)=s(q_1)$ times the remaining $s(q_k)$.
+- atom: x.grp.homs.aut-of-cyclic.04
+  capability: apply
+  reason: The quoted fact that an odd prime power has only the solutions $1$ and $-1$ to $x^2=1$ is what gives $s(p^b)=2$.
+- atom: grp.homs.units-mod-power-of-two
+  capability: apply
+  reason: Part 1 gives $s(2)=1$ and $s(4)=2$, while part 3 gives $s(2^a)=4$ for $a\ge 3$.
+- atom: grp.homs.cyclic-unit-groups
+  capability: apply
+  reason: Part (d) identifies the condition on $s(n)$ with exactly the list of $n$ for which the unit group modulo $n$ is cyclic.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: Writing $n$ as a product of the prime powers $q_i$ and reading the exponents uses unique factorisation.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The counterexample involving $C_3$ is asserted not to be cyclic, so the meaning of cyclic is used.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: 'The assertion that two copies of $C_3$ have no element of order $2$ and are not cyclic follows from the formula for orders of pairs in a product: every pair has order dividing $3$.'
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]].'

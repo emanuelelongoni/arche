@@ -22,3 +22,19 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.foundations.torsion
+  capability: read
+  reason: The set $T$ consists of elements of finite order and line F asserts that $A / T$ is torsion-free.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Lines A--C check addition, negatives and the zero in order to conclude that $T$ is a subgroup.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Lines D--F form the quotient $A / T$ and use its zero coset.
+- atom: grp.cosets.order-in-quotient
+  capability: read
+  reason: Line D's condition that $x + T$ has finite order in $A / T$ is the order of a coset described there.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Since $A$ is abelian, a subgroup such as $T$ is normal, which is needed for $A / T$ to be formed.

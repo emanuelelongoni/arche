@@ -22,6 +22,25 @@ references:
 - grp.nilpotent.lower-factors-from-generators
 - tech.check-well-definedness
 - tech.expand-a-commutator-of-products
+requires:
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: Rule (C4) is what names the required expression $[x, y]^w[w, y]$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The notation $[x, y]^w$ is conjugation by $w$, whose meaning is needed for the required form.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The elements $[x, y]$ and $[w, y]$ are commutators, so their definition is used.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: It puts the commutator $[x, y]$, and hence $[w, y]$, inside $G'$.
+- atom: grp.nilpotent.class-two-inner-automorphisms
+  capability: apply
+  reason: The hypothesis of class at most $2$ gives $G'\le Z(G)$, hence the commutator $[x, y]$ is central.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Centrality means that $w$ commutes with $[x, y]$ and that $[w, y]=e$ when $w$ is central.
 annotations:
   technique_note:
   - '[[tech.expand-a-commutator-of-products]], [[tech.check-well-definedness]].'

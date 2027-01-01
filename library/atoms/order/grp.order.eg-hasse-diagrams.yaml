@@ -37,3 +37,10 @@ source:
 references:
 - grp.foundations.subgroups-of-cyclic
 - grp.order.covering-and-hasse
+requires:
+- atom: grp.order.covering-and-hasse
+  capability: apply
+  reason: The covering pairs listed for each order determine the diagram and the paths, so $2\nmid 9$ and $6\lessdot72$ can be read from covers.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It gives the subgroups of $C_{12}$ as $\langle a^{12/d}\rangle$ of order $d$, which replaces each divisor in the diagram.

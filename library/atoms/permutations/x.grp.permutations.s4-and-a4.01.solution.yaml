@@ -26,6 +26,28 @@ references:
 - grp.permutations.eg-conjugacy-classes-of-s4
 - grp.permutations.order-of-sn
 - tech.count-by-successive-choices
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The counts distinguish the identity, transpositions, $3$-cycles, $4$-cycles and double transpositions.
+- atom: comb.count.binomial
+  capability: apply
+  reason: The counts of transpositions and of pairs of disjoint transpositions choose a two-element subset of four points.
+- atom: comb.tally.rules
+  capability: apply
+  reason: Multiplying successive choices and dividing by the number of representations uses the counting rules of product and equal fibres.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The five classes are identified by cycle type through the criterion that two permutations of $S_4$ are conjugate exactly when their cycle types agree.
+- atom: grp.permutations.cycle-as-transpositions
+  capability: apply
+  reason: The parity of the listed types is read from the fact that a $k$-cycle is a product of $k-1$ transpositions.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The final count is the number of even permutations, which form $A_4$.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The check against the total number of elements uses that $S_4$ has $24$ elements.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]].'

@@ -14,6 +14,16 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: grp.sylow.existence
+  capability: read
+  reason: The description of Artin's argument uses the existence of a Sylow subgroup, whose index separates the odd part of an extension from the power-of-$2$ part.
+- atom: fld.galois.closure
+  capability: read
+  reason: Laplace's proof is said to need a field containing all roots, which is the algebraic closure whose existence is stated there.
+- atom: fld.equation.symmetric
+  capability: read
+  reason: The other ingredient of Laplace's proof is the theorem on symmetric polynomials, which expresses symmetric expressions through the elementary symmetric ones.
 compares:
 - logic.real.adjoin-i.proof
 - logic.real.adjoin-i.proof-by-symmetric-functions

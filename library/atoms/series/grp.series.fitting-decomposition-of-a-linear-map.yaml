@@ -16,6 +16,19 @@ source:
   last: 242
 references:
 - grp.series.fitting-lemma-with-operators
+requires:
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: The theorem takes its setting of a vector space $V$ over a field $F$ and its subspaces from that entry.
+- atom: lin.maps.linear
+  capability: read
+  reason: 'The map $T : V \to V$ in the statement is a linear map in the sense defined there.'
+- atom: lin.spaces.kernel-image
+  capability: read
+  reason: The expressions $\operatorname{im} T^m$ and $\ker T^m$ in the stabilization and decomposition assertions are the image and kernel of a linear map.
+- atom: lin.maps.direct
+  capability: read
+  reason: The decomposition $V = \operatorname{im} T^n \oplus \ker T^n$ uses the notion of a direct sum of complementary subspaces.
 relations:
 - relation: specialises
   target: grp.series.fitting-lemma-with-operators

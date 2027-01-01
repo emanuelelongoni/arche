@@ -24,6 +24,19 @@ references:
 - grp.sylow.no-room-for-a-second-sylow
 - grp.sylow.order-30
 - tech.count-elements-by-order
+requires:
+- atom: grp.sylow.order-30
+  capability: apply
+  reason: The theorem on order $30$ supplies $n_3=n_5=1$ and the cyclic subgroup $H=P_3P_5$ of order $15$.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: With $n_3=n_5=1$, the theorem on elements of prime order gives exactly $2$ elements of order $3$ and $4$ of order $5$.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: It is used to count the elements of order $15$ in the cyclic group of order $15$, namely $\varphi(15)=8$.
+- atom: grp.cosets.index-two-contains-squares
+  capability: apply
+  reason: Because $H$ is a subgroup of index $2$, the theorem on what a subgroup of index $2$ contains places every element of order $15$, an odd order, in $H$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

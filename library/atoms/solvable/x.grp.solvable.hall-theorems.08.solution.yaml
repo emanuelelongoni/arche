@@ -26,6 +26,34 @@ references:
 - grp.sylow.counting
 - tech.act-by-conjugation-on-subgroups
 - x.grp.solvable.hall-theorems.02
+requires:
+- atom: grp.solvable.order-below-60-solvable
+  capability: apply
+  reason: It is the cited theorem making every group of order $30$ solvable.
+- atom: grp.solvable.hall-existence
+  capability: apply
+  reason: It gives that subgroups of order $10$ exist and form one conjugacy class.
+- atom: grp.solvable.hall-subgroup
+  capability: apply
+  reason: It identifies a subgroup of order $10$ and index $3$ as a Hall $\lbrace 2, 5 \rbrace$-subgroup.
+- atom: grp.actions.number-of-conjugates
+  capability: apply
+  reason: 'It gives that the conjugacy class of $H$ has $[G : N_G(H)]$ members.'
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: It gives $[G:H] = [G:N_G(H)][N_G(H):H]$, so the number divides $[G:H] = 3$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It supplies the index $[G:H]=3$ for a subgroup of order $10$ in a group of order $30$.
+- atom: grp.foundations.cyclic-group
+  capability: apply
+  reason: It identifies the cyclic group $C_{30}$ used for $k=1$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It gives that $C_{30}$ has exactly one subgroup of each order dividing $30$, in particular of order $10$.
+- atom: grp.solvable.pair-hall-subgroups-of-d15-and-a4xc5
+  capability: apply
+  reason: It supplies the three subgroups $\langle r^3, r^i s \rangle$ of order $10$ in $D_{15}$.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-subgroups]]: the number of conjugates of $H$ is the index of its normaliser,

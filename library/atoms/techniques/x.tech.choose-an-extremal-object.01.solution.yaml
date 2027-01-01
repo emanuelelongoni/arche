@@ -22,6 +22,13 @@ references:
 - grp.foundations.order-of-element
 - grp.foundations.subgroups-of-cyclic.proof-least-positive-exponent
 - tech.take-least-exponent-and-divide
+requires:
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Because each $H_i$ is a subgroup, $g^k,g^\ell\in H_i$ gives $g^{k+\ell}\in H_i$ and $g^k\in H_i$ gives $g^{-k}\in H_i$, which is why $K_i$ is closed under addition and under $k\mapsto -k$.
+- atom: grp.permutations.power-of-a-cycle
+  capability: apply
+  reason: The formula for powers of a cycle shows that $g^k$ sends each $j$ to the point congruent to $j+k$ modulo $6$, which the tests of $H_1$, $H_2$ and $H_3$ use.
 annotations:
   technique_note:
   - '[[tech.take-least-exponent-and-divide]].'

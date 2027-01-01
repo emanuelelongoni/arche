@@ -19,3 +19,16 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The assumptions $N\trianglelefteq G$ and $A\trianglelefteq G_x$, and the target $NA\trianglelefteq G$, are statements about normal subgroups.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: '$G_x$ is the stabiliser of $x$, the subgroup appearing in $G=NG_x$ and in $A\trianglelefteq G_x$.'
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The proof discusses the product $NA$ of two subgroups and whether it is a subgroup.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The argument conjugates $NA$ by $g$ and studies the conjugate $g(NA)g^{-1}$.

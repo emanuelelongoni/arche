@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.actions.action-on-subsets
+  capability: read
+  reason: The question specifies the action of $S_3$ on its subsets by left translation, so the reader needs that action on subsets.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The question asks for the sizes of the orbits, so the reader needs to know what an orbit is.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The question asks for the order of the stabiliser of a subset, so the reader needs the definition of a stabiliser.

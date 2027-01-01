@@ -13,3 +13,25 @@ source:
 refutes: grp.pgroups.false-normal-meets-centre-infinite
 references:
 - grp.pgroups.false-infinite-p-group-has-centre
+requires:
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The base $A$ is chosen as an infinite elementary abelian $p$-group, so you need that definition before building functions on it.
+- atom: grp.actions.action
+  capability: read
+  reason: The translation formula for $f$ by $a$ defines the action used in the semidirect product, so you need the definition of an action.
+- atom: grp.products.semidirect-product-is-a-group
+  capability: apply
+  reason: The set of pairs with the displayed twisted multiplication is a semidirect product, so you need the theorem that this multiplication gives a group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The calculation showing that every element of $W$ has order dividing $p^2$ uses the definition of the order of an element.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The base group is described as a kernel, so the reader needs the definition of a homomorphism and its kernel.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: That $B$ is normal is concluded because it is the kernel of the projection sending $(f, a)$ to $a$, so you need the theorem that kernels are normal.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The conclusion $Z(W) = 1$ and the comparisons with $(f, a)$ and $(0, b)$ need the definition of the centre.

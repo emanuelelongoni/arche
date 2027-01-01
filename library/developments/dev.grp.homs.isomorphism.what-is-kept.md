@@ -99,7 +99,7 @@ The product $AB$ moves a vector first by $B$ and then by $A$. So products of mat
 :::
 
 [^vectors]: ![vectors]
-  The four vectors with entries $0$ and $1$. The three dark ones, joined by dark lines, are permuted by each invertible matrix. If $1 + 1 = 0$, the sum of any two of them is the third.
+  The four vectors with entries $0$ and $1$. The three full ones, joined by strong lines, are permuted by each invertible matrix. If $1 + 1 = 0$, the sum of any two of them is the third.
 
 :::atom grp.linear.eg-gl2-f2-is-s3 | The matrices
 Let $GL_2(\mathbb{F}_2)$ be the group of the invertible $2 \times 2$ matrices over the field $\mathbb{F}_2 = \lbrace 0, 1 \rbrace$. Sending each matrix to the permutation of the three non-zero vectors that it causes is an isomorphism to $S_3$.

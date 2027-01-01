@@ -35,6 +35,37 @@ references:
 - tech.narrow-the-sylow-count
 - tech.rule-out-cyclic-central-quotient
 - tech.trap-a-commutator-in-two-normal-subgroups
+requires:
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The opening step restricts $|Z(G)|$ and excludes $Z(G)=G$ because $G$ is not abelian.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It makes $|Z(G)|$ divide $pq$ and controls the order of the quotient by $Z(G)$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: It identifies $G/Z(G)$ as a group of order the index when $|Z(G)|$ is $p$ or $q$.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: The explicit link gives that a cyclic $G/Z(G)$ would make $G$ abelian.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: It says the prime-order quotient and the subgroups $P$ and $Q$ are cyclic.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: It gives that $n_p$ divides $q$ and is congruent to $1$ modulo $p$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: It lets the commutator be placed in both $P$ and $Q$ from the normality of each subgroup.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: It is used to get that $P$ and $Q$ meet only in the identity because their orders are coprime.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: The explicit link gives the order $pq$ of $gh$ when $g$ and $h$ commute and have coprime orders.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: It explains why the final conclusion that $G$ is cyclic contradicts the hypothesis that $G$ is non-abelian.
 annotations:
   technique_note:
   - '[[tech.rule-out-cyclic-central-quotient]], [[tech.narrow-the-sylow-count]], [[tech.trap-a-commutator-in-two-normal-subgroups]],

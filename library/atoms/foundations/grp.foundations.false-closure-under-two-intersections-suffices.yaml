@@ -12,3 +12,10 @@ source:
   last: 552
 references:
 - grp.foundations.intersection-closed-family-is-complete-lattice
+requires:
+- atom: grp.foundations.closed-under-intersections
+  capability: read
+  reason: The hypothesis speaks of a family of subsets closed under intersections of two members, so the reader must know what such closure means.
+- atom: grp.foundations.lattice
+  capability: read
+  reason: The refuted assertion concludes that the family is a complete lattice under inclusion, so the meaning of a complete lattice is used directly.

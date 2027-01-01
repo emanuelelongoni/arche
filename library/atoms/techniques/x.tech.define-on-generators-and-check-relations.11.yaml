@@ -27,3 +27,25 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The question concerns the quaternion group $Q_8$ and its generators $a = i$ and $b = j$, so its elements and multiplication must be known.
+- atom: grp.free.presentation
+  capability: read
+  reason: The displayed presentation of $Q_8$ and the talk of relators use the notation for a group presentation.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Several proposed arguments claim that a map is a homomorphism, so the preservation of products must be understood.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The task is to show that $\varphi$ has order $3$ in $\operatorname{Aut}(Q_8)$, so automorphisms and their group must be known.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The order of an element is used for $\varphi$ and for the elements $b$ and $ab$ in the rejected argument.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The proposed computations contain expressions such as $a^{-2}$, $b^{-1}$ and $\varphi^3$, which use integer powers.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: One proposed final step concludes equality of homomorphisms from their agreement on the generators $a$ and $b$.

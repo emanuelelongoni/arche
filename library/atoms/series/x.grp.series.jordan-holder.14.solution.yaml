@@ -21,6 +21,16 @@ references:
 - grp.solvable.closure-properties
 - grp.solvable.supersolvable-group
 - tech.restrict-and-project-a-series
+requires:
+- atom: grp.series.series-on-subgroups-and-quotients
+  capability: apply
+  reason: Parts 1 and 3 give the series $H\cap G_i$ of $H$ and its factors, and parts 2 and 3 give the series $G_iK/K$ of $G/K$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It makes a subgroup or quotient of a factor of prime order have order $1$ or that prime.
+- atom: grp.series.equivalence-ignores-trivial-factors
+  capability: apply
+  reason: The deletion of repeated terms is justified by the lemma saying that repeated terms give trivial factors.
 annotations:
   technique_note:
   - '[[tech.restrict-and-project-a-series]].'

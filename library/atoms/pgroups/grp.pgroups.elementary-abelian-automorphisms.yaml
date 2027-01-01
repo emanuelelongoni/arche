@@ -16,6 +16,22 @@ source:
   last: 162
 references:
 - grp.pgroups.false-automorphisms-preserve-factors
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The theorem identifies the group $\operatorname{Aut}(C_p^n)$.
+- atom: grp.pgroups.elementary-abelian
+  capability: read
+  reason: It lets $C_p^n$ be treated as the vector space $\mathbb{F}_p^n$, whose subgroups and bases the statement uses.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The isomorphism sends an automorphism to an invertible matrix in $GL_n(\mathbb{F}_p)$.
+- atom: lin.coords.basis
+  capability: read
+  reason: Part 2 moves one ordered basis of $\mathbb{F}_p^n$ to another.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Part 3 says that $\operatorname{Aut}(C_p^n)$ acts transitively on non-zero elements and on subgroups of each order.
 relations:
 - relation: equivalent-to
   target: grp.linear.aut-of-elementary-abelian

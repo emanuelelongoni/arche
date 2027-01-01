@@ -48,3 +48,16 @@ source:
   first: 78
   last: 119
 references: []
+requires:
+- atom: grp.linear.determinant-laws
+  capability: read
+  reason: Both products are compared through their determinants, using that determinant takes products to products in the commutative field.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: Case 2 uses the invertible upper-triangular matrices of size two and the fact that diagonal entries multiply in a product.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The equality $YX = X^{-1}(XY)X$ explains why trace, order and characteristic polynomial agree on the two products.
+- atom: grp.extensions.elementary-trace-identities
+  capability: read
+  reason: Trace is one of the compared quantities, with values $1$ and $5$, and the example of trace $2$ for $E_{12}(1)$ and $E_{21}(1)$ uses it.

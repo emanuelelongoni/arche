@@ -41,3 +41,13 @@ references:
 - grp.foundations.cayley-table
 - grp.foundations.false-latin-square-is-a-group-table
 - grp.foundations.translations-are-bijections
+requires:
+- atom: grp.foundations.group
+  capability: apply
+  reason: The reason why rows and columns have no repeats is that one can multiply by the inverse of $x$ in any group.
+- atom: grp.foundations.cayley-table
+  capability: read
+  reason: Both cases are tables of a finite group, and the question is what their rows and columns show.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The symmetries of the rectangle are written in cycle notation on its four corners.

@@ -6,3 +6,10 @@ body: If $G$ is finite, then every prime divisor of $|G|$ divides $|G/\Phi(G)|$.
 source:
   path: migration/source/blueprint/grp.nilpotent.yaml
 references: []
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The statement and its quotient use the Frattini subgroup $\Phi(G)$ of the finite group.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The order $|G/\Phi(G)|$ is the order of the quotient group by that subgroup.

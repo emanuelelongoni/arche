@@ -46,6 +46,25 @@ references:
 - tech.apply-dedekind-modular-law
 - tech.lift-from-a-quotient
 - tech.slide-across-the-diamond
+requires:
+- atom: grp.series.minimal-normal-subgroup
+  capability: apply
+  reason: The definition says a normal subgroup of $G$ strictly inside $M$ is trivial, so $K\cap M$ is either $M$ or $1$.
+- atom: grp.series.minimal-normal-subgroups-commute
+  capability: apply
+  reason: Part 1 gives $M\cap L=1$ because $L$ does not contain $M$.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: The second isomorphism theorem gives $m(M\cap L)\mapsto mL$ as an isomorphism $M/(M\cap L)\to ML/L$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: A normal subgroup $X$ of $G/L$ inside $ML/L$ is written $X=K/L$ with $L\le K\le ML$ by the correspondence theorem.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: The products and intersections $ML$ and $K\cap M$ are normal because products and intersections of normal subgroups are normal.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Writing $x=ml$ for $x\in K\le ML$ uses the product of subsets $ML$.
 annotations:
   technique_note:
   - '[[tech.slide-across-the-diamond]] (from $M/(M \cap L)$ to $ML/L$); [[tech.apply-dedekind-modular-law]]

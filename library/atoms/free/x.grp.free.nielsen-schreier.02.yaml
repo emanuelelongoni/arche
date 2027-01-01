@@ -14,3 +14,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.free.eg-kernel-onto-c3
+  capability: read
+  reason: The group $K$ is the kernel described in this example, namely the words whose exponent sum is divisible by $3$.
+- atom: grp.free.schreier-transversal
+  capability: read
+  reason: The first part asks whether $T=\lbrace \epsilon,b,ab \rbrace$ is a right transversal of $K$ in $F(a,b)$.
+- atom: grp.free.schreier-basis
+  capability: read
+  reason: The elements $\gamma(t,x)$ and the claim that they form a free basis come from the statement of the Schreier basis theorem.
+- atom: grp.free.free-group
+  capability: read
+  reason: The ambient group $F(a,b)$ and the meaning of a free basis are those of the free group on $a$ and $b$.

@@ -32,3 +32,19 @@ source_proof_group:
 references:
 - grp.permutations.generators-of-sn
 - grp.permutations.minimal-transposition-length
+requires:
+- atom: grp.permutations.an-generated-by-3-cycles.proof-pair-up-transpositions
+  capability: reconstruct
+  reason: This is the pairing proof whose count of 3-cycles from pairs of transpositions the comparison examines.
+- atom: grp.permutations.an-generated-by-3-cycles.proof-fix-a-point-and-induct
+  capability: reconstruct
+  reason: This is the fixed-point proof that gives the bound $n - 2$ without factoring into transpositions.
+- atom: grp.permutations.minimal-transposition-length
+  capability: read
+  reason: The comparison uses the theorem for the least number of transpositions to test the bound on a shortest factorisation.
+- atom: grp.permutations.generators-of-sn
+  capability: read
+  reason: The comparison says the pairing proof leans on transpositions generating $S_n$ and the fixed-point proof matches the proof that adjacent transpositions generate.
+- atom: grp.permutations.sign
+  capability: read
+  reason: The pairing proof uses the fact that the parity of the number of transpositions is fixed.

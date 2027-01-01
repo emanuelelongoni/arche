@@ -14,3 +14,13 @@ refutes: grp.homs.false-normality-transitive
 references:
 - grp.classification.order-up-to-15
 - grp.homs.characteristic-in-normal
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The group $D_4$, its elements $r$ and $s$, and the relation $s r^{-1} = r s$ are those of the dihedral group of order $8$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The computation $r s r^{-1} = r^2 s$ exhibits a conjugate outside $\langle s \rangle$, so that subgroup is not normal in $D_4$ by definition.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Both $\langle s \rangle \le K_1$ and $K_1 \le D_4$ have index $2$, so the theorem on subgroups of index $2$ makes each normal in the next group.

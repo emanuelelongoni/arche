@@ -17,3 +17,28 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.gl2-f3
+  capability: read
+  reason: The group $G=GL_2(\mathbb{F}_3)$ is defined there.
+- atom: grp.series.chief-series
+  capability: read
+  reason: The question asks for all chief series and their factors.
+- atom: grp.series.centraliser-of-a-chief-factor
+  capability: read
+  reason: It says which chief factors are central.
+- atom: grp.series.socle
+  capability: read
+  reason: The question asks for the socle of $G$.
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The number $r(G)$ is read from the Remak decomposition defined there.
+- atom: grp.series.counting-composition-series
+  capability: read
+  reason: The symbol $c(G)$ denotes the number of composition series as defined there.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The number $l(G)$ is the composition length defined there.
+- atom: grp.series.characteristic-series
+  capability: read
+  reason: The number $\operatorname{ch}(G)$ is the characteristic length defined there.

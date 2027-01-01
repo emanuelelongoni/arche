@@ -15,6 +15,25 @@ source:
 references:
 - grp.pgroups.false-coprime-automorphism-trivial-on-frattini-subgroup
 - grp.pgroups.false-trivial-on-frattini-quotient-is-trivial
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The hypothesis $\alpha(x) \in x\Phi(G)$ uses the Frattini subgroup $\Phi(G)$.
+- atom: grp.pgroups.aut-acts-on-frattini-quotient
+  capability: read
+  reason: The equivalent formulation uses the map $\rho$ on the Frattini quotient.
+- atom: grp.pgroups.rank-of-p-group
+  capability: read
+  reason: The equivalent formulation writes $d$ for the dimension of the Frattini quotient in $GL_d(\mathbb{F}_p)$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The statement concerns an automorphism $\alpha$ of $G$ and subgroups of $\operatorname{Aut}(G)$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis that the automorphism has order prime to $p$ uses the order of an element.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The equivalent formulation places $A$ as a subgroup of $GL_d(\mathbb{F}_p)$.
 relations:
 - relation: specialises
   target: grp.nilpotent.stability-group-coprime

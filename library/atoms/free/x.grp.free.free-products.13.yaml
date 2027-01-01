@@ -19,3 +19,19 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.free.free-product
+  capability: read
+  reason: The groups studied are the images of homomorphisms from $C_2 \ast C_3$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The two factors $C_2$ and $C_3$ are cyclic groups.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question asks for homomorphisms from $C_2 \ast C_3$ onto $Q$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (b) asks which abelian groups occur, and parts (c) and (d) distinguish non-abelian groups.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Parts (c), (d) and (e) classify groups by their finite orders dividing by $6$, at most $12$, or up to $24$.

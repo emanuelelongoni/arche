@@ -26,6 +26,19 @@ references:
 - grp.foundations.totient-sum
 - grp.foundations.totient-sum.proof-sort-elements-by-order
 - tech.count-elements-by-order
+requires:
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: 'Step (1) uses its criterion: an element $x$ satisfies $x^d=e$ exactly when the order of $x$ divides $d$.'
+- atom: grp.foundations.elements-of-order-d-multiple-of-phi
+  capability: apply
+  reason: Step (2) writes $N_k$ as $\varphi(k)$ times the number of cyclic subgroups of order $k$, which is $0$ or $1$ by hypothesis.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The inequality $N_k\le\varphi(k)$ and the sum in step (3) compare counts with Euler's function $\varphi(k)$.
+- atom: grp.foundations.totient-sum
+  capability: apply
+  reason: Step (4) replaces $\sum_{k\mid d}\varphi(k)$ by $d$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

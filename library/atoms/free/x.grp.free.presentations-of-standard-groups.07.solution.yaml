@@ -31,6 +31,28 @@ references:
 - tech.count-elements-by-order
 - tech.distinguish-by-an-invariant
 - tech.rewrite-to-a-normal-form
+requires:
+- atom: grp.free.dicyclic-presentation
+  capability: apply
+  reason: The theorem gives $\lvert G\rvert=4n$, the normal forms $a^ib^j$ and the order $2n$ of $a$.
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: From $bab^{-1}=a^{-1}$ the proof obtains $ba^ib^{-1}=a^{-i}$ and hence $ba^i=a^{-i}b$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The simplifications of $(a^ib)^2$, of powers of $a$, and of products with $b$ use the laws of exponents.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: For $a^i$ with $0<i<2n$ one tests $a^{2i}=e$ by divisibility of $2i$ by $2n$, leaving only $i=n$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The proof identifies elements of order $2$ and of order $4$ by taking the least positive power equal to $e$.
+- atom: grp.free.dihedral-presentation
+  capability: apply
+  reason: The presentation $\langle r,s\mid r^{2n},s^2,srsr\rangle$ describes the dihedral group of order $4n$ and gives the two distinct involutions $s$ and $sr$.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: An isomorphism carries elements of order $2$ bijectively to elements of order $2$, whereas $G$ has only one and the dihedral group has at least two.
 annotations:
   technique_note:
   - '[[tech.rewrite-to-a-normal-form]], [[tech.count-elements-by-order]], [[tech.distinguish-by-an-invariant]].'

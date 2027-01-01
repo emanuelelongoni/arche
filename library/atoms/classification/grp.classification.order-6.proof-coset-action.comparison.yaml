@@ -16,3 +16,25 @@ source_proof_group:
 - grp.classification.order-6.proof-largest-order
 - grp.classification.order-6.proof-coset-action
 references: []
+requires:
+- atom: grp.classification.order-6.proof-largest-order
+  capability: read
+  reason: The comparison calls this the largest-order proof and says it builds the group from a normal cyclic subgroup and an outside element.
+- atom: grp.classification.order-6.proof-coset-action
+  capability: read
+  reason: The comparison calls this the three-cosets proof and says it identifies the group by a faithful action on three points.
+- atom: grp.classification.largest-order-dichotomy
+  capability: state
+  reason: The comparison says the largest-order proof needs the dichotomy, with its normal subgroup of index $2$.
+- atom: grp.cosets.lagrange
+  capability: state
+  reason: The comparison says the three-cosets proof uses Lagrange's theorem in its steps 2 and 3.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: state
+  reason: The comparison says the three-cosets proof uses the rule for commuting elements of coprime orders in the abelian case.
+- atom: grp.foundations.even-order-has-involution
+  capability: state
+  reason: The comparison lists the fact that a group of even order has an involution among what the three-cosets proof uses.
+- atom: grp.actions.kernel-of-left-coset-action
+  capability: state
+  reason: The comparison says the three-cosets proof uses that the kernel of the coset action is a normal subgroup lying in the subgroup.

@@ -19,3 +19,16 @@ source_proof_group:
 - grp.foundations.order-of-conjugate.proof-conjugation-is-an-automorphism
 references:
 - grp.foundations.eg-conjugation-relation-and-a-congruence
+requires:
+- atom: grp.foundations.order-of-conjugate.proof-conjugate-the-powers
+  capability: reconstruct
+  reason: This is the power-conjugating proof that obtains the formula $(xgx^{-1})^k=xg^kx^{-1}$ for every integer $k$.
+- atom: grp.foundations.order-of-conjugate.proof-conjugation-is-an-automorphism
+  capability: reconstruct
+  reason: This is the isomorphism proof whose induction with $f$ equal to conjugation is compared with the power-conjugating proof.
+- atom: grp.foundations.order-of-conjugate
+  capability: read
+  reason: The comparison refers to the statement that $ab$ and $ba$ have the same order and to the power formula for conjugates.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: read
+  reason: The comparison says the isomorphism proof shows at once that every isomorphism keeps orders.

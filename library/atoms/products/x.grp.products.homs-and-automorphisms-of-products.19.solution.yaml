@@ -30,6 +30,25 @@ references:
 - grp.products.internal-direct-product
 - grp.series.false-cancellation-in-all-groups
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.products.direct-sum
+  capability: read
+  reason: The group $W$ is the direct sum of countably many copies of $C_2$, the sequences with finitely many entries equal to $1$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Since $W$ is abelian, the subgroups $A$, $G$, $B$ and $H$ are all normal in $W$.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Part (b) uses that an internal direct product of two subgroups is isomorphic to the external direct product, which gives $A\times G\cong W$ and $B\times H\cong W$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The conclusion $A\times G\cong W\cong B\times H$ is about the external direct products of these subgroups.
+- atom: grp.homs.isomorphic-groups
+  capability: apply
+  reason: Parts (b) and (c) use that a bijective homomorphism gives an isomorphism and that cardinalities distinguish non-isomorphic groups.
+- atom: grp.products.infinite-direct-product
+  capability: read
+  reason: Part (d) repeats the construction in the group of all sequences with entries in $\mathbb Z/2$, without the finiteness condition on entries equal to $1$.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]]: a statement proved by counting, cancellation, is tested against

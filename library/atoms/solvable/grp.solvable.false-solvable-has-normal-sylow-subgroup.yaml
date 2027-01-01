@@ -13,3 +13,10 @@ source:
 references:
 - grp.solvable.nontrivial-normal-p-subgroup
 - grp.sylow.order-p2q
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The group in the claim is assumed finite solvable, so the reader needs the definition of a solvable group.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The claim asserts the existence of a normal Sylow subgroup, so the definition of a Sylow subgroup must be available.

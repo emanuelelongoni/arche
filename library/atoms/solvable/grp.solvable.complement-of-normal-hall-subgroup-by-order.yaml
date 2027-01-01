@@ -11,3 +11,13 @@ source:
   first: 165
   last: 169
 references: []
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: '$N$ is assumed to be a Hall subgroup, so its order and index are coprime.'
+- atom: grp.products.complement
+  capability: read
+  reason: The lemma decides when a subgroup $H$ is a complement of $N$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The criterion compares $|H|$ with the index $m = [G:N]$.

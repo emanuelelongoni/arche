@@ -22,6 +22,31 @@ references:
 - grp.permutations.generators-of-sn
 - grp.permutations.sign-is-unique
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The proof uses $\varphi(\tau)^2 = \varphi(\tau^2)$ and writes $\varphi(\pi(1 2)\pi^{-1})$ with $\varphi(\pi)^{-1}$, so it uses that homomorphisms preserve powers and inverses.
+- atom: grp.permutations.sign-is-unique
+  capability: apply
+  reason: Parts (a), (b) and (d) count homomorphisms into abelian groups, and the theorem says these are controlled by the sign.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: In $C_2 \times C_2$ all four elements satisfy $a + a = 0$, which uses componentwise addition in the direct product.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The argument needs that the only elements of $Q_8$ with square $1$ are $1$ and $-1$ and that they commute with every element.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Every transposition is written as $\pi(1 2)\pi^{-1}$, which is the statement that conjugate permutations have the same cycle type.
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: The conclusion that $\varphi$ is fixed by its value on transpositions uses that the transpositions generate $S_n$.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Once the transpositions generate $S_n$, the common value $z$ on them determines $\varphi$ by the theorem on homomorphisms and generators.
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: apply
+  reason: The elements of $C_m$ are the symbols $a^i$ with $a^i a^j=a^{(i+j)\bmod m}$, so $a^{2i}=a^0$ exactly when $2i\equiv 0\pmod m$, which gives the counts in $C_{12}$ and $C_m$.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]].'

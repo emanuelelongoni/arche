@@ -18,6 +18,22 @@ references:
 - grp.linear.false-double-cosets-equal-size
 - grp.cosets.lagrange
 - grp.linear.bruhat
+requires:
+- atom: grp.linear.bruhat
+  capability: apply
+  reason: It says the cells $C(231)$ and $C(312)$ are disjoint, so $P_{231}$ and its inverse lie in different double cosets.
+- atom: grp.linear.bruhat-gl2
+  capability: apply
+  reason: In $GL_2$ it gives the double-coset size $|BwB| = 4$ and the corresponding size over $\mathbb{F}_3$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: It gives $|GL_2(\mathbb{F}_2)| = 6$ and the order $48$ of $GL_2(\mathbb{F}_3)$.
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: apply
+  reason: It gives $P_w^{-1} = P_{w^{-1}}$ and hence pairs the inverse of $P_w$ with $w^{-1} = 312$.
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: It inverts the double coset to obtain $(BP_wB)^{-1} = BP_w^{-1}B$.
 annotations:
   technique_note:
   - None from the registry. The examples are read off from the list of cells and their sizes.

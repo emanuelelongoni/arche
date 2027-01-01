@@ -26,6 +26,31 @@ references:
 - grp.series.splicing-series
 - grp.zoo.false-normal-in-normal-is-normal
 - tech.restrict-and-project-a-series
+requires:
+- atom: grp.series.chief-series
+  capability: apply
+  reason: The counterexample and the corrected inequality use chief series, chief length and their factors.
+- atom: grp.series.subnormal-subgroup
+  capability: apply
+  reason: The explanation of step 3 concerns normal series, and the corrected argument uses that a subgroup normal in $G$ and contained in $N$ is normal in $N$.
+- atom: grp.series.chief-series-exists
+  capability: apply
+  reason: Part 3 supplies a chief series of $G$ having the given normal subgroup $N$ as a term.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The terms above $N$ in that chief series give a chief series of $G/N$ by the correspondence theorem.
+- atom: grp.series.chief-jordan-holder
+  capability: apply
+  reason: Part 2 bounds the length of the normal series of $N$ obtained from the terms below $N$ by $c(N)$.
+- atom: grp.series.eg-chief-series-of-standard-groups
+  capability: apply
+  reason: The example gives the chief series $A_4>V_4>1$ of length $2$, whose top factor $A_4/V_4$ is $C_3$.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: The subgroup $\langle a\rangle$ of order $2$ in $V_4$ comes from the subgroup list of $V_4$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Since $V_4$ is abelian, every subgroup is normal, so $V_4>\langle a\rangle>1$ is a chief series.
 annotations:
   technique_note:
   - '[[tech.restrict-and-project-a-series]] for the correct statement: a chief series through $N$ is cut

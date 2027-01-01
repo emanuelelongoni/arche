@@ -17,3 +17,16 @@ source:
 references:
 - grp.cosets.quotient-group
 - grp.zoo.circle
+requires:
+- atom: grp.zoo.circle
+  capability: read
+  reason: One of the three models is the circle group $\mathbb{T}$ of complex numbers of modulus $1$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Another model is the quotient $\mathbb{R}/\mathbb{Z}$, whose elements are the cosets $t + \mathbb{Z}$.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The third model $SO_2(\mathbb{R})$ consists of $2 \times 2$ real matrices under matrix multiplication, with a condition on the determinant.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The theorem says that $\Phi$ and $\Psi$ are isomorphisms between the three groups.

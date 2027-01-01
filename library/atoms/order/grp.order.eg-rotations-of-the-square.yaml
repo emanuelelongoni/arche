@@ -15,3 +15,13 @@ source:
 references:
 - grp.actions.orbits-partition
 - grp.order.counting-by-classes
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The notation $r=(1\,2\,3\,4)$ and the movement of each corner to the next are read from the definition of a cycle.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: The classes under being carried by some rotation are the orbits of the rotation action on corners, diagonals and pairs.
+- atom: grp.order.counting-by-classes
+  capability: apply
+  reason: The check $4+2=6$ for the six pairs of corners is the addition of the class sizes required by counting by classes.

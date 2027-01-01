@@ -15,3 +15,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.projective-space-action
+  capability: read
+  reason: The questions concern stabilisers of a point and of a line in $P^2(\\mathbb{F}_q)$ and pairs with the point on the line.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Parts (a), (b) and (c) ask for orders of stabilisers of a point, a line, or both.

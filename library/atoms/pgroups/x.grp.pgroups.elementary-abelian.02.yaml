@@ -14,3 +14,25 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: It defines $GL_2(\mathbb{F}_p)$ and $GL_3(\mathbb{F}_2)$, whose orders are asked for.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: It supplies the field $\mathbb{F}_p$ for the evaluations at $p=2,3,5$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Part (c) asks for an isomorphism $GL_2(\mathbb{F}_2)\cong S_3$, so the symmetric group on three letters must be known.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Part (d) asks for the automorphism group $\operatorname{Aut}(C_p^n)$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (d) asks explicitly for the centre of $\operatorname{Aut}(C_p^n)$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (c) asks that two groups be isomorphic, and this names the conclusion.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: It fixes the meaning of $C_p^n$ in part (d).

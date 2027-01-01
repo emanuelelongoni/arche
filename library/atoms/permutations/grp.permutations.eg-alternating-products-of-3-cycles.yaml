@@ -13,3 +13,10 @@ source:
   first: 413
   last: 419
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The example writes cycles as products of $3$-cycles and transpositions in cycle notation.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The claim that a product of two disjoint transpositions has order $2$ and a $3$-cycle has order $3$ uses the cycle-type order formula.

@@ -11,3 +11,13 @@ source:
   first: 356
   last: 364
 references: []
+requires:
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: Both sides of the asserted equality use the derived length, so the derived series and its length must be defined.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The term $\operatorname{dl}(G/N)$ applies the derived length to the quotient group by $N$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis is that $N \trianglelefteq G$, so the meaning of a normal subgroup of $G$ is required.

@@ -22,6 +22,22 @@ references:
 - grp.solvable.false-power-of-product-without-centrality
 - grp.solvable.power-of-product-with-central-commutator
 - tech.compute-with-central-commutators
+requires:
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: The first equality $y^m x=[y^m,x]xy^m$ is the commutator identity $ab=[a,b]ba$.
+- atom: grp.pgroups.class-two-identities
+  capability: apply
+  reason: Its part 3 gives the power rule $[y^m,x]=[y,x]^m$ when commutators are central.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Centrality is what allows $c^{m(m-1)/2}$ and $c^m$ to be moved past other factors in steps (3), (4) and (5).
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The expressions $[y^m,x]$ and $c=[y,x]$ are evaluated using the definition of commutator.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The powers $y^m$ and $c^m$ appearing in step (4) and in the exponent sum use integer powers.
 annotations:
   technique_note:
   - '[[tech.compute-with-central-commutators]].'

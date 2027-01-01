@@ -17,3 +17,22 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: All three questions ask for or exclude groups that are indecomposable or decomposable.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The first question asks for a decomposable normal subgroup and a decomposable quotient.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The first question refers to a quotient of the required group.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The second question asks for two indecomposable groups of order $12$ that are not isomorphic to each other.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The last question discusses the direct factors of a decomposable group.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The last question asks for a decomposable non-abelian group.

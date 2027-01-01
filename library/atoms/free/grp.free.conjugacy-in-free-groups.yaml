@@ -16,3 +16,13 @@ source:
   first: 155
   last: 164
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The theorem is about elements of the free group $F$, written as reduced words with length $\ell$.
+- atom: grp.free.cyclically-reduced-word
+  capability: read
+  reason: The criterion for conjugacy is stated with cyclically reduced words, their rotations and the cyclic reduction of an element.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The theorem decides when two elements satisfy $g c g^{-1} = d$ and describes each conjugacy class.

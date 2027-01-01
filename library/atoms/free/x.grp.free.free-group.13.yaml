@@ -19,3 +19,19 @@ task:
   form: explore
 references:
 - grp.free.free-group-exists-without-normal-forms
+requires:
+- atom: grp.free.free-group-exists-without-normal-forms
+  capability: read
+  reason: The question starts from construction 1 of this theorem and its group $F'$ of free-equivalence classes.
+- atom: grp.free.free-equivalence
+  capability: read
+  reason: The class notation and the multiplication rule in the question are those of free equivalence.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: Parts (b) and (c) speak of reduced words and of reducing a word.
+- atom: grp.free.word
+  capability: read
+  reason: Part (b)(ii) speaks of the values of words in a group, and part (a) uses words such as $ab$.
+- atom: grp.free.free-group
+  capability: read
+  reason: The group $F'$ is said in the question to be free on $X$, and being free on a set is defined there.

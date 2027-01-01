@@ -26,6 +26,25 @@ references:
 - grp.linear.sl-normal-in-gl
 - grp.products.internal-direct-product
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.linear.sl-normal-in-gl
+  capability: apply
+  reason: It gives that $SL_n(F)$ is a normal subgroup of $GL_n(F)$.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: The scalar matrices $cI$ are central, so conjugation fixes every element of $Z$ and $Z$ is normal.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The normality of the two subgroups is one of the hypotheses of the internal-direct-product criterion.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: They give the determinant $(-1)^2=1$ of $-I$, the determinant $c^2$ of $S\cdot cI$, and the determinant $2$ of $\mathrm{diag}(2,1)$.
+- atom: ring.residues.classes
+  capability: read
+  reason: The counterexample is worked in $\mathbb{F}_3$, where the squares of $1$ and $2$ are both $1$ and $2$ is not a square.
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: Its definition says that, once both subgroups are normal, the remaining conditions are $SL_n(F)Z=GL_n(F)$ and $SL_n(F)\cap Z=\lbrace I\rbrace$.
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]].'

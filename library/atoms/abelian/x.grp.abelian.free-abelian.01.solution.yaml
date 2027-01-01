@@ -27,6 +27,16 @@ references:
 - grp.abelian.eg-basis-of-a-subgroup-of-z3
 - grp.abelian.index-is-determinant
 - grp.abelian.rank-well-defined
+requires:
+- atom: grp.abelian.bases-and-unimodular-matrices
+  capability: apply
+  reason: The solution decides each list by the determinant criterion for a basis of $\mathbb{Z}^n$ stated in the theorem.
+- atom: grp.abelian.rank-well-defined
+  capability: apply
+  reason: Part (c) rules out three vectors in $\mathbb{Z}^2$ using the well-defined rank of a free abelian group.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: The determinants $3 \cdot 2 - 5 \cdot 1$, $2 \cdot 5 - 3 \cdot 4$ and the three-dimensional expansions are evaluated from the definition of determinant.
 annotations:
   technique_note:
   - None from the registry. Each part computes a determinant and applies the theorem on determinants;

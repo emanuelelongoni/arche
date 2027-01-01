@@ -16,6 +16,13 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: The proof uses the degree of a vertex and a neighbour of all other vertices, as defined for a graph.
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: With $n$ vertices and at most $n-1$ different degrees, the pigeonhole principle gives two vertices of the same degree.
 solves: x.comb.graphs.same-degree
 parts:
 - id: answer

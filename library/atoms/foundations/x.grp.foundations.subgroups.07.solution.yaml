@@ -25,6 +25,22 @@ references:
 - grp.foundations.powers-of-a-power.proof-bezout
 - grp.foundations.units-mod-n-form-a-group.proof-bezout
 - tech.bezout-on-exponents
+requires:
+- atom: nt.division.euclid
+  capability: apply
+  reason: Since $\gcd(j,k)=1$, Bézout's identity supplies integers $u,v$ with $uj+vk=1$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The laws of exponents give the displayed equality $a^{uj+vk}=(a^j)^u(a^k)^v$.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: The theorem says that a subgroup contains every integer power of each of its elements, so $(a^j)^u\in H$ and $(a^k)^v\in H$; it also supplies $G=\langle a\rangle$ in the example.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: The product $(a^j)^u(a^k)^v$ lies in $H$ because $H$ is a subgroup, and in part (a) the identity $a^n=e$ lies in $H$ for the same reason.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Part (a) uses $a^n=e$ for an element of order $n$, and the example in (b) takes $a$ of order $2$.
 annotations:
   technique_note:
   - '[[tech.bezout-on-exponents]]: from $uj + vk = 1$, $a$ is a product of powers of $a^j$ and $a^k$.'

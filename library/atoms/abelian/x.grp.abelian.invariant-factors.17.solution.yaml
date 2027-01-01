@@ -22,6 +22,19 @@ references:
 - grp.abelian.number-of-abelian-groups
 - grp.abelian.type-of-p-group-unique
 - tech.count-by-successive-choices
+requires:
+- atom: grp.abelian.generators-and-invariant-factors
+  capability: apply
+  reason: It gives $d(G) = \max_p m_p$, the largest number of parts among the partitions, which is the basis of the count.
+- atom: tech.count-by-successive-choices
+  capability: apply
+  reason: The product over the primes is obtained by choosing each partition of $a_i$ in turn.
+- atom: grp.abelian.eg-order-72
+  capability: apply
+  reason: The final check uses the table of $d(G)$ in the example with six groups of order $72$.
+- atom: grp.abelian.number-of-abelian-groups.proof-choose-a-type-for-each-prime
+  capability: apply
+  reason: The proof gives a bijection from isomorphism classes to tuples consisting of one partition for each prime exponent, and every such tuple occurs.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]].'

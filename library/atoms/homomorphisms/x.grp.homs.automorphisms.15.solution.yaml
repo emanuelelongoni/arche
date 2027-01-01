@@ -31,6 +31,31 @@ references:
 - grp.zoo.heisenberg-p
 - tech.compare-sizes-to-force-equality
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.homs.inversion-automorphism
+  capability: apply
+  reason: Part (a) uses that if $x \mapsto x^2$ is an endomorphism then $G$ is abelian.
+- atom: grp.foundations.even-order-has-involution
+  capability: apply
+  reason: The absence of an element of order $2$ forces $|G|$ to be odd by the involution theorem.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: In the converse, no element has order $2$ because the order of an element divides $|G|$ and $|G|$ is odd.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: The trivial kernel makes $x \mapsto x^2$ injective by the kernel criterion.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: Injectivity implies bijectivity because the self-map $x \mapsto x^2$ of the finite group $G$ is injective.
+- atom: grp.zoo.heisenberg-p
+  capability: recognise
+  reason: The triples $(a, b, c)$ modulo $3$ with the product $(a, b, c)(a', b', c') = (a + a', b + b', c + c' + ab')$ are the Heisenberg group over $\mathbb{F}_3$ in coordinates.
+- atom: grp.zoo.v4-data
+  capability: apply
+  reason: In $V_4$ every element is its own inverse, so the inversion map is the identity.
+- atom: grp.homs.inner-automorphism
+  capability: apply
+  reason: The identity map of $V_4$ is inner because it is $c_e$.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]] in (a); [[tech.search-the-small-groups-first]] in (b) and

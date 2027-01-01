@@ -25,6 +25,31 @@ references:
 - grp.actions.regular-criteria
 - grp.actions.transitive-orbit-stabiliser
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: Part (a) checks that $(0,0)\cdot n=n$ and that $((a,b)+(a',b'))\cdot n=(a,b)\cdot((a',b')\cdot n)$.
+- atom: grp.actions.transitive-action
+  capability: apply
+  reason: Part (a) shows transitivity by using $(m-n,0)$ to carry $n$ to $m$.
+- atom: grp.actions.regular-action
+  capability: apply
+  reason: Part (a) rules out regularity because a regular action is free while the stabiliser of $0$ is infinite.
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: Part (a) computes the stabiliser of $0$ as the infinite set of all $(0,b)$.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: Part (b) checks faithfulness because the non-identity $t$ moves $1$ and so is not the identity permutation.
+- atom: grp.actions.free-action
+  capability: apply
+  reason: Part (b) shows the action is not free because $t=(1\,2)$ fixes $3$.
+- atom: grp.actions.transitive-orbit-stabiliser
+  capability: apply
+  reason: Part (c) uses the orbit-stabiliser relation for the transitive action to restrict $|X|$.
+- atom: grp.actions.regular-criteria
+  capability: apply
+  reason: Part (c) applies part 3 to conclude regularity once $|X|=|G|$ is known.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]].'

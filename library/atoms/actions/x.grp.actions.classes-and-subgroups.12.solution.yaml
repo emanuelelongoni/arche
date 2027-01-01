@@ -13,6 +13,16 @@ source:
 solves: x.grp.actions.classes-and-subgroups.12
 techniques: []
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The proof works with $G/N$, the classes $\bar g=gN$, and the multiplication in the quotient.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: It defines $\mathrm{cl}_G(x)$ and the classes whose number is $k(G)$, and allows conjugation to be compared in $G$ and $G/N$.
+- atom: grp.actions.normal-subgroup-is-union-of-classes
+  capability: apply
+  reason: Because $N$ is normal, the class of every $n\in N$ lies wholly inside $N$, so at least two classes of $G$ map to the class $\{\bar e\}$.
 annotations:
   technique_note:
   - None from the registry. The classes of $G$ are mapped onto those of $G/N$ and counted.

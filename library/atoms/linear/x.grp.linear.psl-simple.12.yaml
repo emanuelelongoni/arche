@@ -17,3 +17,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.psl-simple
+  capability: read
+  reason: The condition that $(n,q)$ is not exceptional in part (a) comes from the theorem on $PSL_n(\mathbb{F}_q)$.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The questions concern the groups $GL_n(\mathbb{F}_q)$ and the listed examples over finite fields.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: Parts (a), (b) and (c) ask for the composition factors of the listed general linear groups.

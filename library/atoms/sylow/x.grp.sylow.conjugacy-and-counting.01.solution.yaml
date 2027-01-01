@@ -28,6 +28,22 @@ references:
 - grp.sylow.order-pq
 - grp.zoo.dn
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: Since $|D_6|=12=2^2\cdot3$, the Sylow $2$-subgroups are exactly the subgroups of order $4$ and the Sylow $3$-subgroups are the subgroups of order $3$.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: The commuting subgroups $\langle r^3\rangle$ and $\langle sr^i\rangle$ have product $S_i=\lbrace e,r^3,sr^i,sr^{i+3}\rbrace$ which is a subgroup.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The divisibility $n_2\mid3$ and the index formula $[D_6:N(S_i)]=3$ are supplied by the Sylow counting theorem.
+- atom: grp.zoo.dn-involutions
+  capability: apply
+  reason: The orders used in part (c), namely reflections of order $2$ and only $r^2,r^4$ of order $3$, follow from the element-order theorem for dihedral groups.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The conclusion $|N(S_i)|=4$ from $[D_6:N(S_i)]=3$ uses Lagrange's theorem.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]].'

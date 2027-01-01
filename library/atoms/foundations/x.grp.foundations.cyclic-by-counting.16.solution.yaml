@@ -47,6 +47,31 @@ references:
 - tech.compute-order-as-lcm
 - tech.search-the-small-groups-first
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.foundations.eg-square-roots-of-minus-one-in-q8
+  capability: apply
+  reason: It gives $Q_8$ and the fact that its only solutions of $x^2=1$ are $\pm1$, together with its element orders used for $u^3=1$ and $u^p=1$.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: It supplies the additive group $\mathbb{Z}/3$ used as the first factor in $\mathbb{Z}/3\times Q_8$.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: It allows the coordinatewise group $\mathbb{Z}/3\times Q_8$ of order $24$, whose powers are computed as $(a,u)^m=(ma,u^m)$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It turns $u^3=1$ and $u^p=1$ into divisibility of the order of $u$ by $3$ or $p$, and it also shows that $(a,u)^{12}=(0,1)$ rules out order $24$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Since $G$ has order $24$, cyclicity would require an element of order $24$, which the twelfth-power computation excludes.
+- atom: grp.foundations.cyclic-by-counting
+  capability: apply
+  reason: 'Part (d) uses condition 4 of the criterion: the checked divisors $1,2,4,8$ would force a group of order $8$ to be cyclic.'
+- atom: grp.foundations.q-not-finitely-generated
+  capability: apply
+  reason: It proves that the additive group $\mathbb{Q}$ is not finitely generated, hence not cyclic.
+- atom: grp.zoo.v4
+  capability: read
+  reason: It gives the Klein four-group, whose numbers of solutions for $d=1,2,4$ are $1,4,4$, so the only failing divisor is $2$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] in (a) and (e); [[tech.test-against-infinite-groups]] in (c). In (b)

@@ -22,3 +22,19 @@ references:
 - grp.zoo.dn
 - grp.zoo.euclidean-plane
 - grp.zoo.q8
+requires:
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: Both non-empty finite families of matrices are shown to be subgroups by this finite subgroup test.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The ambient groups over the real and complex numbers in which the subsets are tested are the general linear groups defined there.
+- atom: grp.zoo.euclidean-plane
+  capability: read
+  reason: The assertion that the eight symmetries also lie in the isometries of the plane uses the isometry group described there.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The eight symmetries of the square are identified as a copy of $D_4$, whose multiplication rules are recorded there.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The second family of eight matrices is identified as a copy of $Q_8$, whose definition is given there.

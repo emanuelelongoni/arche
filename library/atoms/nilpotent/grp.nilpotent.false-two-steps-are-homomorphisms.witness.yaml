@@ -12,3 +12,13 @@ source:
   last: 485
 refutes: grp.nilpotent.false-two-steps-are-homomorphisms
 references: []
+requires:
+- atom: grp.nilpotent.stability-group
+  capability: apply
+  reason: One checks that the inner automorphisms by elements of $A_3$ stabilise the chain $S_3 \ge A_3 \ge 1$.
+- atom: grp.zoo.s3-automorphisms
+  capability: apply
+  reason: Every automorphism of $S_3$ is inner, which limits the stability group to order $3$.
+- atom: grp.homs.order-of-image-coprime
+  capability: apply
+  reason: Groups of orders $2$ and $3$ admit only the trivial homomorphism, so $\mathrm{Hom}(C_2, C_3)$ is trivial.

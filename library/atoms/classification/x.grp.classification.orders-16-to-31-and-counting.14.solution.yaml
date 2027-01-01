@@ -39,6 +39,37 @@ references:
 - lesson.grp.classification.orders-4p-and-p-squared-q
 - tech.classify-actions-up-to-equivalence
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.classification.cyclic-orders
+  capability: apply
+  reason: For $33$, $35$ and $51$ the table's value $1$ uses the condition on prime factors that gives only the cyclic group.
+- atom: grp.classification.order-2p
+  capability: apply
+  reason: For $34$, $38$ and $46$ the value $2$ comes from the classification theorem cited for these orders.
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: For $39$ the value $2$ uses the divisibility $3 \mid 12$ in the cited classification.
+- atom: grp.classification.order-4p
+  capability: apply
+  reason: For $44$ and $52$ the values $4$ and $5$ use the residues $11 \equiv 3 \pmod 4$ and $13 \equiv 1 \pmod 4$.
+- atom: grp.classification.order-p-squared-q-scheme
+  capability: apply
+  reason: The count $\operatorname{gnu}(50) = 2 + 3 = 5$ is obtained by applying the cited scheme with $p = 5$ and $q = 2$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The identification $\mathrm{Aut}(N) \cong (\mathbb{Z}/25)^\times$ for $N = C_{25}$ comes from the automorphism theorem for cyclic groups.
+- atom: grp.homs.units-mod-odd-prime-power
+  capability: apply
+  reason: The group $(\mathbb{Z}/25)^\times$ is cyclic of order $20$ by the theorem on units modulo an odd prime power.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: The cyclic group $(\mathbb{Z}/25)^\times$ of order $20$ has exactly one element of order $2$, written $x \mapsto x^{-1}$, by the theorem on elements of each order in a cyclic group.
+- atom: grp.linear.aut-of-elementary-abelian
+  capability: apply
+  reason: For $N = C_5 \times C_5$ the equality $\mathrm{Aut}(N) = GL_2(\mathbb{F}_5)$ is the theorem identifying automorphisms of an elementary abelian group with matrices.
+- atom: lin.operator.diagonalisable
+  capability: apply
+  reason: A matrix $A$ with $A^2 = I$ is diagonalisable over $\mathbb{F}_5$ because $x^2 - 1$ has two different roots there.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], [[tech.classify-actions-up-to-equivalence]].'

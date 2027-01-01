@@ -14,6 +14,16 @@ refutes: grp.foundations.false-torsion-group-finite-exponent
 references:
 - grp.foundations.eg-torsion-of-complex-units-and-reals-mod-1
 - grp.foundations.exponent-and-element-orders
+requires:
+- atom: grp.foundations.eg-torsion-of-complex-units-and-reals-mod-1
+  capability: apply
+  reason: The witness works in the group $\mu$ of all complex roots of unity and uses that every one of its elements has finite order.
+- atom: grp.zoo.eg-roots-of-unity
+  capability: apply
+  reason: For each $n \ge 1$ the witness needs that $\cos(2\pi/n) + i \sin(2\pi/n)$ has order $n$.
+- atom: grp.foundations.exponent-and-element-orders
+  capability: apply
+  reason: The conclusion that there is no finite exponent from unbounded element orders uses part 2 of the theorem on the exponent and the orders of the elements.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B09.lean
   declaration: Arche.Lessons.Sol.L1.B09.torsion_unbounded_exponent

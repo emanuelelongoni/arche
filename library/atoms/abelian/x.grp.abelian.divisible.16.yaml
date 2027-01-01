@@ -14,3 +14,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.abelian.divisible-group
+  capability: read
+  reason: The statement asks about a subgroup $D$ whose elements are divisible by every positive integer, which is the condition defined in that entry.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The claim that $D$ is a direct summand means that $G$ is the internal direct product of $D$ and a complementary subgroup.

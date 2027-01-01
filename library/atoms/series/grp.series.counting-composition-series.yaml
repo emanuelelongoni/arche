@@ -28,6 +28,25 @@ references:
 - grp.series.composition-series-of-cyclic-groups
 - grp.series.false-count-multiplies-over-direct-products
 - x.grp.series.composition-series.11
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The number $c(G)$ counted by the theorem is the number of composition series of $G$.
+- atom: grp.homs.maximal-normal-subgroup
+  capability: read
+  reason: The recursion adds $c(M)$ over the maximal normal subgroups $M$ of $G$.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The formula for coprime orders uses the composition lengths $l(A)$ and $l(B)$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part 3 counts the composition series of the direct product $A \times B$.
+- atom: grp.pgroups.elementary-abelian
+  capability: recognise
+  reason: You need to see $C_p^n$ as a vector space over $\mathbb{F}_p$ to understand why subspaces appear in part 2.
+- atom: grp.linear.complete-flag
+  capability: read
+  reason: Part 2 identifies $c(C_p^n)$ with the number of complete flags of subspaces of $\mathbb{F}_p^n$.
 relations:
 - relation: generalises
   target: grp.series.composition-series-of-cyclic-groups

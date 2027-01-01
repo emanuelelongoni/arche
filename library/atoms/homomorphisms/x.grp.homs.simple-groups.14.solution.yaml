@@ -22,6 +22,34 @@ references:
 - grp.pgroups.elementary-abelian
 - grp.products.crt
 - tech.map-into-a-product-by-components
+requires:
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The witness uses $G=V_4$ with $M_1$, $M_2$ and $M_3$ the three order-two subgroups, whose orders and intersection are read in $V_4$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Each of the three subgroups has index $2$ in $V_4$, so this theorem makes it normal.
+- atom: grp.homs.maximal-normal-subgroup
+  capability: apply
+  reason: With index $2$ and quotient of order $2$, the maximal normal subgroup criterion makes each $M_i$ maximal normal.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The witness compares $G/D$ of order $4$ with the products of the quotients $G/M_i$ of order $2$.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The expression $G/M_1 \times G/M_2 \times G/M_3$ and its size $2^3=8$ use the direct product.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: An isomorphism preserves the number of elements, so orders $4$ and $8$ show that the displayed map cannot be an isomorphism.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The map into the direct product has kernel $D$, so the first isomorphism theorem identifies $G/D$ with its image.
+- atom: grp.homs.two-maximal-normal
+  capability: apply
+  reason: It gives $M_1M_2=G$, which underlies the two-factor case and explains the needed condition involving $M_1$, $M_2$ and $M_3$.
+- atom: grp.homs.quotient-by-intersection-of-normal-factors
+  capability: apply
+  reason: For two normal factors it turns the product condition into surjectivity, and for three factors it points to the condition on $M_1$, $M_2$ and $M_3$.
 annotations:
   technique_note:
   - '[[tech.map-into-a-product-by-components]]: the map into the product of the three quotients, with

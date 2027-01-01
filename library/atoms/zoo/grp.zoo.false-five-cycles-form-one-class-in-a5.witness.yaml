@@ -13,6 +13,10 @@ source:
 refutes: grp.zoo.false-five-cycles-form-one-class-in-a5
 references:
 - grp.zoo.a5-classes
+requires:
+- atom: grp.zoo.a5-classes
+  capability: apply
+  reason: It places $x$ and $x^2$ in different classes of $A_5$, and each of their classes contains $12$ elements.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B2.lean
   declaration: Arche.Lessons.Sol.L8.B2.five_cycles_witness

@@ -34,6 +34,31 @@ references:
 - grp.zoo.dn
 - grp.zoo.s3
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The identification of the six products $x^i y^j$ with the elements of $S_3$ uses the relations $x^3 = y^2 = e$ and $y x y^{-1} = x^{-1}$.
+- atom: grp.cosets.centre-from-generators
+  capability: apply
+  reason: Since $r^3$ commutes with the generators $r$ and $s$, this result makes it commute with everything in $D_6$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The assertion that $K$ is normal follows from the definition of a normal subgroup because $r^3$, and hence $K$, is fixed by conjugation.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: The six-element set $H$ is shown to be a subgroup from its closure under the product formula, which is the finite subgroup test.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Since $H$ has index $2$ in $D_6$, this theorem yields the normality of $H$ used in the internal direct product.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The count $|HK| = 6 \cdot 2 / 1 = 12$ is the product formula for subgroups.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Because $H$ and $K$ are normal, meet only in $e$ and satisfy $HK = D_6$, this recognition theorem gives $D_6 \cong H \times K$.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: It gives the normal form of the elements of $D_6$ and the relations $srs^{-1}=r^{-1}$ and $sr=r^{-1}s$ used throughout the proof.
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]].'

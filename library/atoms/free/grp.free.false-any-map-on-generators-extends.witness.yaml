@@ -13,3 +13,10 @@ source:
 refutes: grp.free.false-any-map-on-generators-extends
 references:
 - grp.free.von-dyck
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The witness uses the presentation $\langle a \mid a^2 \rangle$ and its relator $a^2$.
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: The witness rules out an extension because the relator reaches $1 + 1 = 2 \ne 0$, which is what this theorem tests.

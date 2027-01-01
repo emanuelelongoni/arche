@@ -22,3 +22,22 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The question assumes $M$ is a maximal subgroup, and maximality is used to conclude that the subgroup $MG_{i-1}$, which properly contains $M$, is all of $G$.
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: The finite group $G$ is supersolvable, which is what permits line C's normal series with prime-order factors.
+- atom: grp.cosets.index
+  capability: read
+  reason: The target $[G:M]$ and the indices in lines A, E and F are indices of subgroups.
+- atom: grp.cosets.product-formula
+  capability: read
+  reason: Line F explicitly invokes the product formula, and line D forms the product $MG_{i-1}$.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: Line A explicitly invokes Lagrange's theorem to pass from the prime index to equality of subgroups.
+- atom: grp.cosets.subgroup-times-normal
+  capability: read
+  reason: Line D uses that $MG_{i-1}$ is a subgroup because $G_{i-1}$ is normal in $G$.

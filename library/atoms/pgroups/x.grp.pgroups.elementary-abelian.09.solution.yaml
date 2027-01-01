@@ -29,6 +29,31 @@ references:
 - tech.do-linear-algebra-over-fp
 - tech.pass-through-a-characteristic-subgroup
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The proof checks that $pA$ is carried to itself by every automorphism, and later that no subgroup of order $2$ is carried to itself, so the definition of a characteristic subgroup is used.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: For an automorphism $\alpha$ one has $\alpha(px)=p\alpha(x)$, so $\alpha(pA)\subseteq pA$; this uses that homomorphisms preserve powers.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The subgroup $pA$ has order $p$ because the order of $pa$ in the cyclic factor is computed from the order of a power.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Showing $A$ is not cyclic uses that a cyclic group of order $p^3$ would have an element of order $p^3$, while here $p^2x=0$ for every $x$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Both examples $C_{p^2}\times C_p$ and $C_4\times C_4$ are built with the direct product operation, which determines their elements and orders.
+- atom: grp.linear.general-linear-group-over-a-commutative-ring
+  capability: apply
+  reason: Reading the entries of the matrix $g$ modulo $4$ gives an invertible matrix over the residue ring and hence an automorphism, using the criterion for inverses of square matrices over a commutative ring.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: The determinant of an invertible matrix over $\mathbb{F}_2$ is odd, hence a unit modulo $4$, by the description of invertible residue classes.
+- atom: grp.pgroups.elementary-abelian-automorphisms
+  capability: apply
+  reason: The three subgroups of order $2$ are permuted transitively because $GL_2(\mathbb{F}_2)$ permutes the lines of $\mathbb{F}_2^2$ transitively.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]]; in (b), [[tech.do-linear-algebra-over-fp]] on $\Omega_1(A)$.'

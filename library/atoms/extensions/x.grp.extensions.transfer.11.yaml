@@ -17,3 +17,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.extensions.transfer
+  capability: read
+  reason: The question asks to prove a formula for $V(h)$ and to compute the transfer on $V_4$, so the definition of the transfer is required.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (a) assumes $H$ normal and uses conjugates of $h$ by the transversal elements, so the normality condition must be understood.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The target factor $H'$ in part (a) requires the derived subgroup notation.

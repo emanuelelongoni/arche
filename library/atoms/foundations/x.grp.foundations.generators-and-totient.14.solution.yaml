@@ -27,6 +27,13 @@ references:
 - grp.actions.orbit-counting
 - grp.foundations.totient-sum
 - tech.count-two-ways
+requires:
+- atom: grp.foundations.totient
+  capability: apply
+  reason: It makes $\varphi(n/d)$ the number of $j$ with $1 \le j \le n/d$ and $\gcd(j, n/d) = 1$, which gives $|A_d| = \varphi(n/d)$.
+- atom: ring.gcd.scale
+  capability: apply
+  reason: It scales the gcd, giving $\gcd(dj, n) = \gcd(dj, d \cdot n/d) = d \gcd(j, n/d)$.
 annotations:
   technique_note:
   - '[[tech.count-two-ways]]: the sum is taken once term by term and once grouped by the value of $\gcd(k, n)$.'

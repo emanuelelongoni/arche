@@ -27,6 +27,28 @@ references:
 - grp.products.goursat
 - grp.products.subgroups-of-cp-squared
 - tech.count-by-successive-choices
+requires:
+- atom: grp.products.goursat
+  capability: apply
+  reason: A subgroup is represented by a Goursat quintuple $(A, A_0, B, B_0, \theta)$, which organizes the whole count.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A cyclic group of order $m$ has exactly one subgroup of each order $a$ dividing $m$, and that subgroup is cyclic.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: apply
+  reason: The quotients $A/A_0$ and $B/B_0$ are cyclic, so their common quotient has some order $d$.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: It identifies any two cyclic quotients of order $d$ with $C_d$, so an isomorphism between them is counted by an automorphism of $C_d$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The isomorphisms between two cyclic groups of order $d$ are counted by the automorphisms of $C_d$, giving $\varphi(d)$ choices.
+- atom: grp.foundations.totient-sum
+  capability: apply
+  reason: The final identity $\sum_{d \mid g} \varphi(d) = g$ turns the double sum over $d$ into the stated sum of $\gcd(a, b)$.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The count multiplies the choices of subgroups and isomorphisms and sums over the divisor pairs $a$, $b$.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]]: the orders $a$ and $b$, then the order $d$ of the quotient,

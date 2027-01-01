@@ -15,3 +15,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Part (a) asks for the centraliser of $E_{12}(1)$.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The groups $GL_2(F)$ and $GL_n(F)$ are the groups of invertible matrices used throughout.
+- atom: grp.linear.transvection
+  capability: read
+  reason: The matrix $E_{12}(1)$ in part (a) is the elementary transvection defined there.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Part (b) quantifies over $w \in S_n$ and its permutation matrix $P_w$.
+- atom: fld.power.one-field
+  capability: read
+  reason: The case $F=\mathbb{F}_q$ and the evaluations at $\mathbb{F}_2$ and $\mathbb{F}_3$ use the finite fields described there.

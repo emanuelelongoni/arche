@@ -25,3 +25,22 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.pgroups.central-product
+  capability: read
+  reason: The groups $G\circ_\theta H$ and the diagonal subgroup $D_\theta$ are defined by the central product.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The maps $\theta,\theta'$ have domain $Z(G)$ and codomain $Z(H)$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Steps 1 to 3 speak of automorphisms of $Z(G)$, of $G$, and of $G\times H$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The claim and the final step assert isomorphisms between the two central products.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Step 3 uses the direct product group $G\times H$ and its automorphisms.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The requested counterexample takes $G=H=C_2\times D_4$, so the group $D_4$ is part of the question.

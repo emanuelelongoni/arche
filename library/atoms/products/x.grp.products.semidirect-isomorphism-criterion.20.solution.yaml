@@ -47,6 +47,40 @@ references:
 - grp.classification.eg-order-45-and-75
 - tech.classify-actions-up-to-equivalence
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.foundations.units-mod-prime-cyclic
+  capability: apply
+  reason: It makes $\mathbb{F}_p^\times$ cyclic of order $p-1$, which produces the subgroup $\mu$ of order $q$ and the generator $\omega$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Because $q$ divides the order of the cyclic group $\mathbb{F}_p^\times$, it has exactly $q$ solutions of $\lambda^q=1$, forming $\mu$.
+- atom: ring.poly.root-bound
+  capability: apply
+  reason: Since $x^q-1$ is monic of degree $q$ and already has the $q$ roots in $\mu$, it equals $\prod_{\lambda\in\mu}(x-\lambda)$.
+- atom: lin.charpoly.polynomials
+  capability: apply
+  reason: The minimal polynomial of a matrix $A$ with $A^q=I$ divides $x^q-1$, which restricts its possible forms.
+- atom: lin.charpoly.cayley-hamilton
+  capability: apply
+  reason: Cayley–Hamilton forces the minimal polynomial of the $2\times2$ matrix $A$ to have degree at most $2$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Every subgroup of order $q$ is cyclic, so it has a generator $A$ of order $q$ to which part (a) applies.
+- atom: grp.linear.projective-space-action
+  capability: apply
+  reason: It gives the $q+1$ lines of the plane $\mathbb{F}_q^2$ on which the swap $[i:j]\mapsto[j:i]$ acts.
+- atom: grp.linear.conjugacy-classes-of-gl2
+  capability: apply
+  reason: A non-scalar matrix is classified up to conjugacy by its characteristic polynomial, so the distinct linear factor case is conjugate to the corresponding diagonal matrix and conjugate diagonal generators have their eigenvalue pairs equal up to order.
+- atom: grp.products.aut-of-elementary-abelian
+  capability: apply
+  reason: It identifies $\operatorname{Aut}(C_p\times C_p)$ with $GL_2(\mathbb{F}_p)$, converting the subgroup classes just counted into action classes.
+- atom: grp.products.unique-nontrivial-action-of-prime
+  capability: apply
+  reason: Part 1 turns the non-trivial homomorphisms $C_q\to GL_2(\mathbb{F}_p)$ into the $(q+3)/2$ equivalence classes counted by the subgroup orbits.
+- atom: grp.products.count-semidirect-products
+  capability: apply
+  reason: Part 2 says that, since $p^2$ and $q$ are coprime and $q$ is prime, these action classes together with the trivial one give exactly $(q+5)/2$ isomorphism classes of groups.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]], [[tech.classify-actions-up-to-equivalence]]; counting orbits

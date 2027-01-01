@@ -19,6 +19,16 @@ references:
 - grp.permutations.count-by-cycle-type
 - grp.permutations.eg-class-splitting-distinct-odd-types
 - grp.permutations.number-of-classes-of-an
+requires:
+- atom: grp.permutations.class-splitting-in-an
+  capability: apply
+  reason: The criterion says that a class splits exactly when its cycle type has odd, pairwise distinct parts, which produces the types for $n=8$ and $n=9$.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The argument speaks of the parts of a cycle type and of $m_i$, the number of parts equal to $i$, so the definition of cycle type is needed.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: With distinct parts each $m_i$ is $0$ or $1$, and the formula gives class sizes such as $40320/7=5760$ and $362880/15=24192$.
 annotations:
   technique_note:
   - None from the registry. The criterion is applied to each type and the count of a type is read from

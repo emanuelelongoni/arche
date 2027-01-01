@@ -15,3 +15,13 @@ source:
   first: 263
   last: 271
 references: []
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The chain $S_4 > A_4 > V_4 > Z > 1$ is tested as a subnormal series and as a normal series, and its factors are read from the definition.
+- atom: grp.series.refinement
+  capability: read
+  reason: The example says that deleting $Z$ gives a series of which the first is a proper refinement, so the notion of refinement is used.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: Normality of $V_4$ in $S_4$, and hence in $A_4$, supports the series $S_4 > A_4 > V_4 > 1$ and its factors.

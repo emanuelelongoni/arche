@@ -22,3 +22,37 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The assumption that $P$ is a Sylow $p$-subgroup gives that $|P|$ is a power of $p$ and that $p$ does not divide the index $r=[G:P]$, as used in the computation of $\gcd(r,|P|)$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The notation $r=[G:P]$ in the hypothesis is the index of the subgroup $P$ in $G$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map $V\colon G\to P$ and the kernel $K=\ker V$ are the homomorphism and kernel named in the set-up.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The assertion that $K$ is normal because it is a kernel uses the normality of kernels of homomorphisms.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The formula $|K| = |G| / |P| = r$ is obtained by the first isomorphism theorem for $V$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The equalities $r|P| = |G|$ and $|G| / |P| = r$ use that the order of a finite group is the subgroup order times the index.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: The factor $x^{|P|}$ is trivial because the order of $x$ divides the order of the finite group $P$.
+- atom: nt.division.euclid
+  capability: apply
+  reason: Choosing integers $u$ and $v$ with $ur+v|P|=1$ is an application of Bézout's identity to $r$ and $|P|$.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: The claim that $KP$ is a subgroup uses that the product of a subgroup with a normal subgroup is a subgroup.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The product formula gives $|K||P| / |K \cap P| = r|P|$ for the subgroup $KP$.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: The conclusion that $V$ is injective on $P$ from $K \cap P = \lbrace e \rbrace$ uses the kernel criterion for injectivity.

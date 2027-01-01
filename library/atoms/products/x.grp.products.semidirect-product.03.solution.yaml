@@ -22,6 +22,16 @@ references:
 - grp.products.internal-semidirect-product
 - grp.products.semidirect-direct-iff-trivial-action
 - grp.products.semidirect-structure
+requires:
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: The counterexamples and the products $(n,e)(e,h)$ and $(e,h)(n,e)$ are computed with the semidirect product law.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Distinct products in $C_3 \rtimes_{-1} C_2$ show that the product need not be abelian even when the factors are abelian.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The conjugate $(1,0)(0,1)(1,0)^{-1}=(2,1)$ lies outside $\widehat H$, so $\widehat H$ is not normal in this example.
 annotations:
   technique_note:
   - None from the registry. Parts (a) and (b) are settled by one computation in the smallest example;

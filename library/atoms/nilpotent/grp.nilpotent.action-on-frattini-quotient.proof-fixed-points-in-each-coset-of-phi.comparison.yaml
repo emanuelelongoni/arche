@@ -21,3 +21,10 @@ source_proof_group:
 references:
 - grp.nilpotent.p-groups-nilpotent
 - grp.nilpotent.stability-group-coprime
+requires:
+- atom: grp.nilpotent.action-on-frattini-quotient.proof-count-lifts-of-a-basis
+  capability: read
+  reason: The lifted-basis proof is followed for its exact bound $p^{d(n-d)}$ and its action on generating tuples.
+- atom: grp.nilpotent.action-on-frattini-quotient.proof-fixed-points-in-each-coset-of-phi
+  capability: read
+  reason: The fixed-point proof is followed for showing only that $K$ is a $p$-group by fixing a member of each coset of $\Phi$.

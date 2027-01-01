@@ -14,3 +14,10 @@ refutes: grp.products.false-holomorph-of-product
 references:
 - grp.products.aut-of-coprime-product
 - grp.products.false-aut-of-product
+requires:
+- atom: grp.products.holomorph
+  capability: apply
+  reason: The witness computes the orders of $\operatorname{Hol}(C_2)$, $\operatorname{Hol}(C_2 \times C_2)$ and the product holomorphs by evaluating this construction.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: It supplies the automorphisms of the four-group needed to obtain the quoted order $24$ of $\operatorname{Hol}(C_2 \times C_2)$.

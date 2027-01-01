@@ -25,3 +25,28 @@ source_proof_group:
 - grp.permutations.a4-no-subgroup-of-order-6.proof-neither-group-of-order-6-fits
 references:
 - grp.permutations.an-has-no-subgroup-of-index-two
+requires:
+- atom: grp.permutations.a4-no-subgroup-of-order-6.proof-index-two-contains-every-square
+  capability: reconstruct
+  reason: This is the square proof, which uses that a quotient of order $2$ forces squares into the subgroup.
+- atom: grp.permutations.a4-no-subgroup-of-order-6.proof-add-up-class-sizes
+  capability: reconstruct
+  reason: This is the class-size proof, which reads a possible subgroup of index $2$ as a union of classes.
+- atom: grp.permutations.a4-no-subgroup-of-order-6.proof-intersect-with-the-klein-four-group
+  capability: reconstruct
+  reason: This is the intersection proof, which uses $V$ and the product formula.
+- atom: grp.permutations.a4-no-subgroup-of-order-6.proof-neither-group-of-order-6-fits
+  capability: reconstruct
+  reason: This is the isomorphism-type proof, which never uses the index and instead rules out both groups of order $6$.
+- atom: grp.cosets.normality-at-index-two
+  capability: read
+  reason: Three of the proofs begin by making the subgroup normal through its index, which is this theorem.
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: The intersection proof uses $V$, the normal four-group defined there.
+- atom: grp.cosets.product-formula
+  capability: read
+  reason: The intersection proof uses the formula for the size of a subgroup product.
+- atom: grp.classification.order-6
+  capability: read
+  reason: The isomorphism-type proof needs the classification of groups of order $6$.

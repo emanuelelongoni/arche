@@ -13,3 +13,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.abelian.exponent-of-a-group
+  capability: read
+  reason: The question uses the finite exponent $E$ of $G$ and the largest element order of $S_3$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It asks whether elements of order $E$ generate $G$, so the order of an element must be understood.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Both questions concern generation of a group by the elements of a specified order.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The second question is about $S_3$ and the largest of its element orders.

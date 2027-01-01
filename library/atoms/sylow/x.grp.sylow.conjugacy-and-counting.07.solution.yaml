@@ -23,6 +23,25 @@ references:
 - grp.sylow.false-normalising-p-subgroup-lies-inside
 - grp.sylow.false-same-order-means-conjugate
 - grp.sylow.normaliser-p-elements
+requires:
+- atom: grp.sylow.normaliser-p-elements
+  capability: apply
+  reason: Step (2) is the lemma on $p$-subgroups in the normaliser of a Sylow $p$-subgroup used without the hypothesis that $R$ is Sylow.
+- atom: grp.zoo.v4
+  capability: read
+  reason: In $V_4$ two different subgroups $R$ and $T$ of order $2$ give $T\le N(R)=V_4$ without $T\le R$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The counterexample uses $N(R)=V_4$ as the normaliser of the subgroup $R$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: Step (1) is read as the meaning of a subgroup being fixed under conjugation on the set of subgroups.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The references to a member of $\Omega$ fixed by $A$ or by $B$ use the fixed-point notion for this action.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: Step (4) is correct because it is the fixed-point congruence for a group of order $p$ acting on $\Omega$.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against the hypotheses of the statement it quotes.

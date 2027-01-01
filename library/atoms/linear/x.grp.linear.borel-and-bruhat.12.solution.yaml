@@ -26,6 +26,34 @@ references:
 - grp.linear.false-diagonal-normal-in-triangular
 - grp.linear.false-normaliser-of-torus-over-f2
 - grp.linear.monomial-group
+requires:
+- atom: lin.pivot.product
+  capability: apply
+  reason: Right multiplication by a diagonal matrix multiplies column $i$ by $a$ and left multiplication multiplies row $i$ by $a$, as used in comparing $gt$ and $tg$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The subgroup $T$ consists of diagonal matrices, and the chosen $t$ with $a$ in place $i$ and $1$ elsewhere is the element used to force $g$ diagonal.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: The equality $C_G(T)=T$ is obtained by testing exactly which matrices commute with every element of $T$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The group $N_G(T)$ in parts (a) and (b) is the normaliser of $T$ in $G$.
+- atom: grp.linear.monomial-group
+  capability: apply
+  reason: Statement 3 gives $N_G(T)=N$, and statement 1 gives $N/T\cong W\cong S_n$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $N_G(T)/C_G(T)$ in (b) is the trivial group when both terms equal $G$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Part (c) proves $N$ is not normal by exhibiting the conjugate $E_{12}(1)P_{s_1}E_{12}(1)^{-1}\notin N$.
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: read
+  reason: The matrix $P_{s_1}$ used in the calculation is the permutation matrix of the adjacent transposition.
+- atom: grp.linear.elementary-matrix-relations
+  capability: read
+  reason: The matrix $E_{12}(1)$ and its inverse in the displayed conjugation are elementary transvections.
 annotations:
   technique_note:
   - None from the registry. Part (a) tests commutation against one well-chosen diagonal matrix for each coordinate

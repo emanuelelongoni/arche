@@ -39,6 +39,40 @@ references:
 - grp.linear.heisenberg-over-prime-fields
 - tech.check-on-generators
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.linear.heisenberg-group
+  capability: apply
+  reason: The coordinate product rule and the fact that $x$ and $y$ generate $H$ are what make all later maps computable.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The argument uses that an automorphism carries the centre $Z$ to itself.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The maps $\bar\varphi$ and $M$ are placed in $GL_2(\mathbb{F}_p)$, whose invertible matrices are defined there.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient $H/Z$ and the induced map $\bar\varphi(gZ)=\varphi(g)Z$ need the coset group structure defined there.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: The statement that inner automorphisms form a group isomorphic to $H/Z$, of order $p^2$, is applied directly.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The coordinate formula contains $\det(v, v')$ and the identity $\det(Mv, Mv') = \det M \cdot \det(v, v')$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: To identify the image of $\mathrm{Aut}(H)$ with its quotient by the kernel, the first isomorphism theorem is used.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order $|\mathrm{Aut}(H(\mathbb{F}_p))|$ is multiplied from kernel and image using Lagrange's theorem.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The value $|GL_2(\mathbb{F}_p)| = (p^2 - 1)(p^2 - p)$ is used in the order formula for $\mathrm{Aut}(H(\mathbb{F}_p))$.
+- atom: grp.linear.heisenberg-over-prime-fields
+  capability: apply
+  reason: For $p = 2$ the two elements of order $4$ are read from the theorem on powers in $H(\mathbb{F}_2)$.
+- atom: grp.homs.automorphisms-permute-classes
+  capability: apply
+  reason: An automorphism permutes elements of order $4$, so $\bar\varphi$ fixes $(1, 1)$.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]], [[tech.check-on-generators]].'

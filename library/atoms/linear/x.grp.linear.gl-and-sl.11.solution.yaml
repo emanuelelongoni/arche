@@ -25,6 +25,31 @@ techniques:
 references:
 - grp.zoo.circle
 - tech.realise-inside-a-concrete-group
+requires:
+- atom: grp.abelian.eg-three-multiplicative-groups
+  capability: read
+  reason: The source group is $\mathbb{C}^\ast$, and the complex product $zz'=(xx'-yy')+(xy'+yx')i$ determines the matrix product.
+- atom: lin.bases.matrix
+  capability: apply
+  reason: In the basis $1,i$, multiplication by $z=x+yi$ sends $1$ and $i$ to $x+yi$ and $-y+xi$, giving the matrix $\mu(z)=\begin{pmatrix}x&-y\\y&x\end{pmatrix}$.
+- atom: lin.pivot.product
+  capability: apply
+  reason: The row-column rule for matrix multiplication gives the displayed identity $\mu(z)\,\mu(z')=\mu(zz')$.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The determinant calculation gives $\det\mu(z)=x^2+y^2=|z|^2$, which is non-zero for $z\ne0$.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The non-zero determinant places $\mu(z)$ in $GL_2(\mathbb{R})$.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The displayed identity $\mu(z)\mu(z')=\mu(zz')$ is the product-preserving condition that makes $\mu$ a homomorphism.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The image $K=\mu(\mathbb{C}^\ast)$ is a subgroup, and injectivity makes it isomorphic to $\mathbb{C}^\ast$.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The condition $\mu(z)\in SL_2(\mathbb{R})$ is read from determinant $1$, which gives $|z|=1$.
 annotations:
   technique_note:
   - '[[tech.realise-inside-a-concrete-group]].'

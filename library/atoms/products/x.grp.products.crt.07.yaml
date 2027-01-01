@@ -17,3 +17,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors $G_i$ are cyclic and the question asks which elements generate their product, so the meaning of cyclic group and generator is needed.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The element $a$ is a tuple of entries from the direct product of the $G_i$, so that product construction is used.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The notation $|a_i|$ is the order of the element $a_i$, and the question compares those orders with the product of the $n_i$.

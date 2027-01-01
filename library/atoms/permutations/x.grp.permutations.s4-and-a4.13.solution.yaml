@@ -32,6 +32,31 @@ references:
 - grp.sylow.conjugacy
 - tech.compare-sizes-to-force-equality
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The step that $P \not\subseteq A_4$ because $8$ does not divide $12$, and the normality of $A_4$ used to form $P A_4$, rely on $A_4$ being the normal subgroup of index $2$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem turns $8$ not dividing $12$ into the exclusion of $P \subseteq A_4$ and relates the orders alike.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: Because $A_4$ is normal, the product $P A_4$ is a subgroup.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The product formula gives $|P \cap A_4| = 8 \cdot 12 / 24 = 4$.
+- atom: grp.permutations.subgroups-of-a4
+  capability: apply
+  reason: The only subgroup of order $4$ of $A_4$ is identified as $V$.
+- atom: grp.permutations.s4-modulo-v4
+  capability: apply
+  reason: 'The action $\varphi : S_4 \to \operatorname{Sym}(\Pi)$ on the pairings is onto with kernel $V$.'
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The correspondence theorem gives that $\varphi(P)$ has order $8/4 = 2$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The stabiliser of a pairing has order $24/3 = 8$ because its orbit consists of the three pairings.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]], [[tech.compare-sizes-to-force-equality]].'

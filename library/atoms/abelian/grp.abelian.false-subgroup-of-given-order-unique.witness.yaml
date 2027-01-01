@@ -12,3 +12,13 @@ source:
   last: 294
 refutes: grp.abelian.false-subgroup-of-given-order-unique
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The witness is $V_4=C_2\times C_2$, whose elements are $e$ and three elements of order $2$.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: Each element other than $e$ generates a subgroup $\langle x\rangle$ of order $2$, giving three different subgroups of order $2$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Every element other than $e$ in $V_4$ has order $2$.

@@ -19,3 +19,22 @@ source_proof_group:
 - grp.zoo.s3-realisations.proof-extend-linearly
 references:
 - grp.linear.exceptional-isomorphisms
+requires:
+- atom: grp.zoo.s3-realisations.proof-label-the-vertices
+  capability: reconstruct
+  reason: This is the proof of part 1 compared, which labels the three corners and names the symmetries.
+- atom: grp.zoo.s3-realisations.proof-act-on-the-nonzero-vectors
+  capability: reconstruct
+  reason: This is the counting proof of part 2 compared, which acts on the three non-zero vectors and counts.
+- atom: grp.zoo.s3-realisations.proof-extend-linearly
+  capability: reconstruct
+  reason: This is the second proof of part 2 compared, which constructs the linear map instead of counting.
+- atom: grp.zoo.s3-realisations
+  capability: read
+  reason: The comparison concerns the proofs of the theorem on the three models, in particular the two proofs of part 2.
+- atom: grp.permutations.faithful-representation
+  capability: read
+  reason: The shared idea is a faithful action on three objects, which is an injective homomorphism into permutations of those objects.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The comparison involves the order of $GL_2(\mathbb{F}_2)$ and the general action of $GL_n(\mathbb{F}_q)$ on lines.

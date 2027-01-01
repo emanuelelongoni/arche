@@ -38,6 +38,37 @@ references:
 - grp.zoo.d4-automorphisms
 - grp.zoo.q8-automorphisms
 - tech.left-and-right-translations-commute
+requires:
+- atom: grp.products.left-and-right-translations
+  capability: apply
+  reason: The set $P(G)$ is $LR$, and this theorem supplies its subgroup property, the count $|G|^2/|Z(G)|$ and the index formula used in every row.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: The proof uses $|\operatorname{Inn}(G)|=|G|/|Z(G)|$ inside the index formula.
+- atom: grp.homs.aut-of-s3
+  capability: apply
+  reason: For $S_3$ the isomorphism $S_3 \to \operatorname{Aut}(S_3)$ shows that every automorphism is inner and that the centre is trivial, giving index $1$.
+- atom: grp.zoo.q8-versus-d4
+  capability: apply
+  reason: The rows for $D_4$ and $Q_8$ use their order $8$ and centre of order $2$, giving $64/2=32$ and $32$ elements.
+- atom: grp.zoo.a4
+  capability: apply
+  reason: The $A_4$ row uses the stated order $12$ and trivial centre of $A_4$ to obtain $|P(A_4)|=12^2=144$.
+- atom: grp.zoo.d4-automorphisms
+  capability: apply
+  reason: The $D_4$ row uses eight automorphisms and four inner ones to obtain index $2$.
+- atom: grp.zoo.q8-automorphisms
+  capability: apply
+  reason: The $Q_8$ row uses $24$ automorphisms and four inner ones to obtain index $6$.
+- atom: grp.zoo.a4-automorphisms
+  capability: apply
+  reason: The $A_4$ row uses $24$ automorphisms and twelve inner ones to obtain index $2$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: For $C_8$ there are four automorphisms, so with one inner automorphism the index is $4$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Since $C_8$ is abelian the proof gets $Z=C_8$ and $P(G)=L$, giving $64/8=8$ elements.
 annotations:
   technique_note:
   - '[[tech.left-and-right-translations-commute]]: the two-sided translations are the image of $G \times

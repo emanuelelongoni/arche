@@ -20,3 +20,19 @@ references:
 - grp.nilpotent.frattini-subgroup
 - grp.pgroups.burnside-basis
 - grp.pgroups.frattini-of-p-group
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The hypothesis is that $P$ is a finite $p$-group of order $p^n$, and the conclusion says $K$ is a $p$-group.
+- atom: grp.pgroups.frattini-of-p-group
+  capability: read
+  reason: The target gives $\Phi(P)=P^pP'$, states that $\Phi(P)$ is characteristic, and shows that $P/\Phi(P)$ is elementary abelian.
+- atom: grp.pgroups.burnside-basis
+  capability: read
+  reason: The quoted equivalence between generating $P$ and spanning $P/\Phi$ is used in controlling the kernel $K$ on the Frattini quotient.
+- atom: grp.pgroups.elementary-abelian-automorphisms
+  capability: read
+  reason: The identification $\operatorname{Aut}(P/\Phi)\cong GL_d(\mathbb{F}_p)$ lets the induced map $a\mapsto\bar a$ be read on a vector space.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: Claim 3 bounds $|\operatorname{Aut}(P)|$ by a multiple of $|GL_d(\mathbb{F}_p)|$, so the group denoted by $GL_d(\mathbb{F}_p)$ must be understood.

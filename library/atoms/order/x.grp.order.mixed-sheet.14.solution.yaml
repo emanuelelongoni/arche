@@ -21,6 +21,37 @@ references:
 - grp.order.false-unique-maximal-is-greatest
 - grp.order.maximal-subgroup-exists
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.order.maximal-subgroup-exists
+  capability: apply
+  reason: It makes the assertion in the disputed line valid when $G$ is finite or finitely generated, but not in general.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The discussion concerns maximal subgroups and the claim that $\langle x\rangle$ lies in none.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The counterexample group $\mathbb{Q}\times C_2$ and its subgroup $M=\mathbb{Q}\times\lbrace 0\rbrace$ come from the direct product.
+- atom: grp.cosets.prime-index-maximal
+  capability: apply
+  reason: It makes a prime-index subgroup maximal, which is why $M=\mathbb{Q}\times\lbrace 0\rbrace$ is maximal in $\mathbb{Q}\times C_2$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It identifies the quotients of $\mathbb{Q}\times C_2$ by the relevant kernels with $\mathbb{Q}$, allowing the maximal-subgroup question to be transferred.
+- atom: grp.foundations.q-no-maximal-subgroup
+  capability: apply
+  reason: It says $\mathbb{Q}$ has no maximal subgroup, ruling out any maximal subgroup containing $\langle x\rangle$ and leaving only $M$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It transfers maximality between subgroups of a quotient and subgroups containing the kernel.
+- atom: grp.zoo.q-is-not-finitely-generated
+  capability: apply
+  reason: It says $\mathbb{Q}$ is not finitely generated and hence not cyclic, so $\mathbb{Q}\times C_2$ is not cyclic.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: apply
+  reason: A quotient of a cyclic group is cyclic, so a cyclic $\mathbb{Q}\times C_2$ would make its quotient $\mathbb{Q}$ cyclic.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: It makes $\langle x\rangle$ a subgroup for $x=(0,1)$.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]].'

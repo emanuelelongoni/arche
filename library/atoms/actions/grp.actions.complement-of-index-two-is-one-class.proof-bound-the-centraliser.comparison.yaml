@@ -18,3 +18,19 @@ source_proof_group:
 - grp.actions.complement-of-index-two-is-one-class.proof-bound-the-centraliser
 references:
 - grp.actions.false-complement-one-class-for-infinite-groups
+requires:
+- atom: grp.actions.complement-of-index-two-is-one-class.proof-count-distinct-conjugates
+  capability: recognise
+  reason: The conjugate-counting proof lets $H$ conjugate an outside element and sees $|H|$ distinct results.
+- atom: grp.actions.complement-of-index-two-is-one-class.proof-bound-the-centraliser
+  capability: recognise
+  reason: The centraliser-bounding proof lets $G$ conjugate the element and bounds the stabiliser.
+- atom: grp.actions.complement-of-index-two-is-one-class
+  capability: state
+  reason: The comparison concerns the theorem on the complement of an index-$2$ subgroup and its part 2.
+- atom: grp.cosets.index
+  capability: read
+  reason: The subgroup $H$ in both proofs has index $2$ in $G$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The second proof bounds the centraliser of an element outside $H$, using that it commutes with nothing in $H$ but $e$.

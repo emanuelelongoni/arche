@@ -20,6 +20,22 @@ source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
 references: []
+requires:
+- atom: top.compact.sequential
+  capability: read
+  reason: 'That entry fixes the three notions of the statement: finite subcovers, convergent subsequences, and finitely many balls of a fixed size.'
+- atom: top.base.metric
+  capability: read
+  reason: Metric balls and their openness are used when balls of radius $2^{-n}$ cover $X$ and when an open set contains a ball around $x$.
+- atom: top.baire.sequences
+  capability: read
+  reason: The proof uses the definitions of a convergent sequence and of a Cauchy sequence in the metric space.
+- atom: top.baire.complete
+  capability: apply
+  reason: Completeness supplies the limit $x$ of the Cauchy sequence of centres $x_n$.
+- atom: ana.near.limits
+  capability: apply
+  reason: Limit uniqueness and the triangle inequality imply that a Cauchy sequence with a convergent subsequence converges, while distances at least $\varepsilon$ prevent convergence.
 proves: top.compact.three-forms
 parts:
 - id: idea

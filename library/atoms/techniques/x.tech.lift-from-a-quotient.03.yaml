@@ -18,3 +18,22 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The statement begins with a finite group $G$, and finiteness is used for the index and quotient orders.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The proof uses that $G$ is abelian and that the quotient $K/H$ is then abelian.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The data form a chain $H\le K\le G$ of subgroups and seek another subgroup $L$ between them.
+- atom: grp.cosets.index
+  capability: read
+  reason: The number $[K:H]$ and the conclusion $[L:H]=d$ concern indices of subgroups.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The first step establishes that $H$ is normal in $K$, allowing the quotient $K/H$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Steps 2 and 4 work in the quotient group $K/H$ of order $[K:H]$.

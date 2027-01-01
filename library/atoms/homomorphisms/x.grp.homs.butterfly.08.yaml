@@ -21,3 +21,13 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.homs.butterfly-configuration
+  capability: read
+  reason: The exercise is set in a butterfly configuration, whose definition gives the subgroups $A_0 \trianglelefteq A$, $B_0 \trianglelefteq B$ and $C = A \cap B$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Lines (U) and (V) invoke $B_0 \trianglelefteq B$ and $A_0 \trianglelefteq A$, so normality of a subgroup must be understood to judge them.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The lines write elements of $L_0 = A_0(A \cap B_0)$ and of $K = (A_0 \cap B)(A \cap B_0)$ as products $x = ay$ and $x = ya'$, which is the set product of two subgroups.

@@ -24,6 +24,22 @@ references:
 - tech.average-over-the-group
 - tech.take-the-trace
 - x.grp.extensions.representations-and-maschke.06
+requires:
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The rejection of the irreducibility claim uses that $V$ is an arbitrary representation, and the direct-sum step uses invariant subspaces.
+- atom: grp.extensions.character
+  capability: read
+  reason: The value of $\operatorname{tr}P$ is interpreted through the character of the representation.
+- atom: grp.extensions.schur-lemma
+  capability: read
+  reason: It explains why the scalar conclusion is unavailable when $V$ is not assumed irreducible.
+- atom: grp.extensions.elementary-trace-identities
+  capability: apply
+  reason: It justifies the trace-of-a-sum step by which the trace of the average is rewritten as an average of character values.
+- atom: lin.operator.diagonalisable
+  capability: read
+  reason: The counterexample about a basis of eigenvectors compares two operators that have one with their sum, which has none.
 annotations:
   technique_note:
   - '[[tech.average-over-the-group]], [[tech.take-the-trace]].'

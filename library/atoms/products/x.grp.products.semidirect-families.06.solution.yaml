@@ -42,6 +42,49 @@ references:
 - grp.zoo.s3-times-c2
 - tech.distinguish-by-an-invariant
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.zoo.dn-centre
+  capability: apply
+  reason: The centre of $D_{15}$ is trivial because $15$ is odd, and the centres of the relevant dihedral groups are read from this theorem.
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: It gives $Z(D_5 \times C_3)=Z(D_5)\times C_3$, of order $3$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Isomorphic groups have centres of the same order, which contradicts the orders $1$ and $3$ in part (a).
+- atom: grp.zoo.eg-d1-and-d2
+  capability: apply
+  reason: The case $m=1$ uses the conventions that $D_2$ is a Klein group and $D_1\times C_2$ is $C_2\times C_2$.
+- atom: grp.zoo.dn
+  capability: apply
+  reason: It defines the dihedral groups $D_{2m}$ and $D_4$ whose elements and subgroups are studied in the proof.
+- atom: grp.zoo.dn-subgroups
+  capability: apply
+  reason: It supplies the subgroup $N=\langle r^2,s\rangle$ of order $2m$ in part (b).
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: It makes $N$ normal because $N$ has index $2$ in $D_{2m}$.
+- atom: grp.cosets.centre-from-generators
+  capability: apply
+  reason: To see that $r^m$ is central it suffices that it commutes with the generators $r$ and $s$.
+- atom: grp.products.semidirect-finite-criterion
+  capability: apply
+  reason: The count $|N|\cdot|Z|=4m=|D_{2m}|$ together with trivial intersection gives $NZ=D_{2m}$.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Two normal subgroups meeting trivially with full product make $D_{2m}$ their internal direct product.
+- atom: grp.products.semidirect-universal-property
+  capability: apply
+  reason: The map $C_m \rtimes_{-1} C_2\to N$ is a homomorphism because it is prescribed compatibly on the two factors.
+- atom: grp.products.dihedral-as-semidirect
+  capability: apply
+  reason: It identifies the bijective image with $D_m$, giving $N\cong D_m$.
+- atom: grp.products.affine-group
+  capability: apply
+  reason: Part (c) uses the affine composition rule to compare $f_{a,0}\circ t_1$ and $t_1\circ f_{a,0}$.
+- atom: grp.zoo.dn-conjugacy-classes
+  capability: apply
+  reason: Part (d) uses the two classes of reflections in $D_4$ and the single reflection class when $n$ is odd.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]] in (a); [[tech.recognise-a-product-from-inside]] in (b).'

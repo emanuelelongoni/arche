@@ -25,3 +25,16 @@ references:
 - grp.pgroups.p-th-power-map-class-two
 - x.grp.pgroups.order-p-cubed.14
 - x.grp.pgroups.order-p-cubed.15
+requires:
+- atom: grp.pgroups.non-abelian-order-p-cubed-odd
+  capability: read
+  reason: The comparison is about two proofs of this theorem.
+- atom: grp.pgroups.non-abelian-order-p-cubed-odd.proof-kernel-of-the-p-th-power-map
+  capability: read
+  reason: This is the proof by the kernel of the $p$-th power map.
+- atom: grp.pgroups.non-abelian-order-p-cubed-odd.proof-extend-a-normal-subgroup-of-order-p-squared
+  capability: read
+  reason: This is the proof by extending a normal subgroup of order $p^2$.
+- atom: grp.pgroups.class-two-identities
+  capability: state
+  reason: The comparison quotes the class-two power formula $(xy)^p = x^p y^p [y,x]^{p(p-1)/2}$, which is part 4 of this theorem.

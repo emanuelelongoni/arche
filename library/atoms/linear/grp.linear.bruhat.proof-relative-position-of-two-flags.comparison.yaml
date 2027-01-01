@@ -22,3 +22,16 @@ references:
 - grp.linear.bruhat.proof-ranks-of-corner-submatrices
 - grp.linear.bruhat.proof-relative-position-of-two-flags
 - grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots
+requires:
+- atom: grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots
+  capability: read
+  reason: The matrix proof reduces a matrix to a representative of its cell, which is one side of the comparison.
+- atom: grp.linear.bruhat.proof-ranks-of-corner-submatrices
+  capability: read
+  reason: The rank-invariant proof separates the double cosets by the corner ranks $r_g(i+1,j)$, the other side of the comparison.
+- atom: grp.linear.bruhat.proof-relative-position-of-two-flags
+  capability: read
+  reason: The flag proof supplies existence and expresses the same invariant through $V_i\cap gV_j$.
+- atom: grp.linear.bruhat-normal-form
+  capability: read
+  reason: The reduction algorithm is said to yield a left factor in $U_w$, a strengthening of the theorem by the normal-form statement.

@@ -28,6 +28,28 @@ references:
 - grp.permutations.a4-no-subgroup-of-order-6
 - tech.lift-from-a-quotient
 - tech.work-in-a-quotient
+requires:
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: They give the subgroup $P$ of order $p$, its unique count, and the Sylow $2$-subgroup $Q$ of order $4$.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: The orders $p$ and $4$ are coprime, so $P\cap Q=\{e\}$ and $Q$ maps injectively to $G/P$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient $G/P$ and later $G/H$ are used to compare subgroups and to see that $g^2\in H$ for a subgroup of index $2$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: A subgroup $H$ of index $2$ is normal, so $G/H$ is a group of order $2$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The map $H\mapsto H/P$ matches subgroups of $G$ containing $P$ with subgroups of $G/P$ and preserves the index.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: Thus the count reduces to $C_4$, with one subgroup of order $2$, or $V_4$, with three.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: For part (b), $A_4$ has order $12$ and eight $3$-cycles, while every $3$-cycle $c$ satisfies $c=(c^2)^2$, giving at least nine elements in an index-$2$ subgroup.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]], [[tech.work-in-a-quotient]].'

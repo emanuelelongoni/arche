@@ -14,6 +14,10 @@ refutes: grp.linear.false-iwasawa-with-any-normal-subgroup
 references:
 - grp.linear.false-iwasawa-without-generation
 - grp.linear.iwasawa-with-solvable-subgroup
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The argument checks that $A = D$ is normal in itself while $D$ is not normal in $G$ and $M$ is a normal subgroup.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B9.lean
   declaration: Arche.Lessons.Sol.L4.B9.iwasawaAnyNormalSubgroup

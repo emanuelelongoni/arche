@@ -28,6 +28,31 @@ references:
 - grp.classification.order-4
 - grp.pgroups.subgroups-of-every-order
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: It gives the orders of pairs such as $(x, y)$ in $C_4 \times C_2$ and the elements of $C_2^3$, yielding the counts of order $4$ and of involutions.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: The counts for $D_4$, including five involutions and the two order-$4$ elements $r$ and $r^3$, are exactly what the comparisons in (a) and (b) use.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The counts in (b) and (c) are counts of involutions, so the definition of an involution as an element of order $2$ is used.
+- atom: grp.classification.order-8
+  capability: read
+  reason: Part (c) and the list in (e) concern the five groups of order $8$, so the classification naming $C_8$, $C_4 \times C_2$, $C_2^3$, $D_4$ and $Q_8$ is needed.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: It states that every group of order $4$ is abelian; with the factor of order $2$, this makes $H \times K$ abelian and excludes $D_4$ and $Q_8$.
+- atom: grp.foundations.even-order-has-involution
+  capability: apply
+  reason: It guarantees an involution in each factor of even order, producing the three involutions in $H \times K$ used to exclude $C_8$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: A subgroup of order $4$ in a group of order $8$ has index $2$, so this result gives the normality claimed in (e).
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The exclusion of $Q_8$ in (c) and the subgroup $\langle i\rangle$ in (e) require the noncommutativity and the element orders in $Q_8$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]] in (a), (b) and (c), where element counts settle the question.'

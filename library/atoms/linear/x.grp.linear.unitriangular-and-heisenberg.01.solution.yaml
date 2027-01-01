@@ -21,6 +21,16 @@ references:
 - grp.linear.heisenberg-over-prime-fields
 - grp.pgroups.order-p-cubed
 - grp.zoo.heisenberg-p
+requires:
+- atom: grp.linear.heisenberg-group
+  capability: apply
+  reason: The product rule gives $xy=(1+4,2+0,3+1+1\cdot0)=(0,2,4)$ and the corresponding inverse and commutator.
+- atom: grp.linear.heisenberg-over-prime-fields
+  capability: apply
+  reason: The power formula gives $x^3=(3,6,9+3\cdot1\cdot2)=(3,1,15)=(3,1,0)$ and, since $5$ is odd, that every non-identity element has order $5$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The identity $xyx^{-1}y^{-1}=[x,y]$ converts the computed commutator into $xyx^{-1}=[x,y]\,y$.
 annotations:
   technique_note:
   - None from the registry. Each answer applies the product rule, the inverse, the commutator formula

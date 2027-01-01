@@ -33,6 +33,37 @@ references:
 - tech.identify-a-quotient-by-a-surjection
 - tech.study-the-nth-power-map
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: The proof begins by taking the internal direct product decomposition into cyclic subgroups $Z_1, \dots, Z_s$ from the structure theorem.
+- atom: grp.abelian.size-of-killed-subgroup
+  capability: apply
+  reason: The proof identifies $G[n]$ and $G^n$ factor by factor and computes their sizes with the theorem on killed and power subgroups.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Each $Z_i[n]$ is cyclic as a subgroup of a cyclic group, and its order is $\gcd(n, n_i)$.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The notation $G[n]$, $G^n$ and $Z_i^n$ throughout is the n-th torsion and n-th power setting.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: apply
+  reason: Each quotient $Z_i / Z_i^n$ is cyclic and of order $\gcd(n, n_i)$, and the quotient $\mathbb{Z} / n\mathbb{Z}$ has the stated order.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The map from $G$ to the product of the quotients is shown onto with kernel $G^n$, and the conclusion $G / G^n$ is isomorphic to that product uses the first isomorphism theorem.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The proof sends $g$ to a family of cosets in the external product and uses componentwise multiplication there.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The displayed rule for the map is checked to be a homomorphism and its kernel is computed, so both notions are needed.
+- atom: grp.zoo.s3
+  capability: read
+  reason: In part (b) the elements of $S_3$ satisfying $g^2 = e$ are counted as $e$ and the three transpositions.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The four such elements cannot form a subgroup because $4$ does not divide $6$, which uses Lagrange's theorem.
 annotations:
   technique_note:
   - '[[tech.study-the-nth-power-map]], [[tech.identify-a-quotient-by-a-surjection]], [[tech.test-against-infinite-groups]].'

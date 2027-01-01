@@ -28,6 +28,31 @@ references:
 - grp.actions.regular-criteria
 - grp.linear.rotation-groups-of-the-solids
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: It checks that a rotation sends a vertex-edge pair to a vertex-edge pair and that the two action axioms hold in each coordinate.
+- atom: grp.actions.eg-cube-rotations
+  capability: apply
+  reason: It uses the cube example for the $24$ rotations and for the stabiliser of a vertex consisting of the identity and two third-turn rotations.
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: A rotation fixing the pair must fix its vertex, and the calculation shows the stabiliser of the pair is trivial.
+- atom: grp.actions.free-action
+  capability: apply
+  reason: Since the stabiliser of the vertex-edge pair is trivial, the action is free.
+- atom: grp.actions.orbit
+  capability: apply
+  reason: The orbit of such a pair is then shown to be all $24$ vertex-edge pairs.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The orbit size is computed as $24/1=24$ from the trivial stabiliser.
+- atom: grp.actions.transitive-action
+  capability: apply
+  reason: An orbit equal to all the vertex-edge pairs shows that the action is transitive.
+- atom: grp.actions.regular-action
+  capability: apply
+  reason: Being both transitive and free, the action is regular.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]].'

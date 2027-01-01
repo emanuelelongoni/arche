@@ -30,6 +30,46 @@ references:
 - grp.sylow.order-pq.proof-semidirect-and-aut-of-cyclic
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.rule-out-cyclic-central-quotient
+requires:
+- atom: grp.sylow.eg-order-75
+  capability: apply
+  reason: This gives that the Sylow $5$-subgroup $P$ of the group of order $75$ is normal.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: Since $P$ is cyclic of order $25$, the classification of cyclic groups identifies it as $C_{25}$.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: 'Conjugation on the normal subgroup $P$ gives the homomorphism $c : G \to \mathrm{Aut}(P)$ with kernel $C_G(P)$.'
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: For the cyclic group $P$ of order $25$, this counts $|\mathrm{Aut}(P)|$ as the number of units modulo $25$, namely $20$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Because $P$ is cyclic it is abelian, so $P \le C_G(P)$.
+- atom: grp.cosets.index-multiplicative-finite-group
+  capability: apply
+  reason: 'From $P \le C_G(P)$ the index $|G / C_G(P)|$ divides $[G : P] = 3$.'
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The step considers the quotient groups $G/P$ and $G/Z(G)$.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: Once $G/Z(G)$ is cyclic, this theorem gives that $G$ is abelian.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A group of order $3$, such as $G/P$ or the required subgroup of order $3$, is cyclic.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Cauchy's theorem supplies a subgroup $T$ of order $3$ in the abelian group $G$.
+- atom: grp.products.coprime-normal-subgroups
+  capability: apply
+  reason: The normal subgroups $P$ and $T$ have coprime orders $25$ and $3$, so their product is their direct product and fills $G$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: In the abelian group $G$ the subgroup $T$ is asserted to be normal before the direct-product step.
+- atom: grp.products.crt
+  capability: apply
+  reason: The direct product $C_{25} \times C_3$ is cyclic because $25$ and $3$ are coprime.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.rule-out-cyclic-central-quotient]].'

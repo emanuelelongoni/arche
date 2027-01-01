@@ -44,3 +44,40 @@ references:
 - grp.zoo.a4
 - grp.zoo.d4
 - grp.zoo.q8
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The generators $r$ and $s$ and the relation $srs^{-1}=r^{-1}$ give the elements arranged in the subgroup lattice of $D_4$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The elements $\pm1,\pm i,\pm j,\pm k$ are those of the quaternion group whose subgroup row is listed.
+- atom: grp.zoo.a4
+  capability: read
+  reason: '$A_4$ is the even permutations of $\{1,2,3,4\}$, with the normal four-group $V$ used in its Hasse diagram.'
+- atom: grp.zoo.v4
+  capability: state
+  reason: The row for $V_4$ records its five subgroups, all normal.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: state
+  reason: The row for $S_3$ records six subgroups and three normal subgroups.
+- atom: grp.classification.eg-order-8-invariant-table
+  capability: state
+  reason: The subgroup count and orders for $C_4 \times C_2$ in the table are read from the group-of-order-eight data.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: The six subgroups of $C_{12}$ and the identification of $\operatorname{Sub}(C_{12})$ with $D(12)$ come from this theorem.
+- atom: grp.order.eg-normal-subgroup-lattices
+  capability: apply
+  reason: This example shows that every subgroup of $Q_8$ is normal, giving the normal count $6$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: In the abelian groups of the table every subgroup is normal.
+- atom: grp.order.covering-and-hasse
+  capability: apply
+  reason: The Hasse diagrams are specified by the subgroups each subgroup covers.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The word normal and the marked subgroups of the diagrams use the definition by containing all conjugates.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: state
+  reason: The assertion that only $\lbrace e \rbrace$, $V$ and $A_4$ are normal in $A_4$ is the content of this theorem.

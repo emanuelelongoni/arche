@@ -21,6 +21,31 @@ references:
 - grp.pgroups.elementary-abelian-subgroup-count
 - grp.products.complement
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.zoo.elementary-abelian-subgroups-are-subspaces
+  capability: apply
+  reason: The direct counts treat lines and planes as subgroups of orders $p$ and $p^2$, using that subgroups of an elementary abelian group are subspaces.
+- atom: grp.pgroups.elementary-abelian-subgroup-count
+  capability: apply
+  reason: The values $p+1$ and $p^2+p+1$ for the numbers of lines and planes are taken from the subgroup count for an elementary abelian group.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The planes containing a line $L$ correspond to the lines of $\mathbb{F}_p^3/L$, which uses the correspondence theorem for subgroups above $L$.
+- atom: lin.dimension.quotient
+  capability: apply
+  reason: The identification of $\mathbb{F}_p^3/L$ with $\mathbb{F}_p^2$ uses that quotienting by a one-dimensional subspace lowers dimension by one.
+- atom: grp.pgroups.elementary-abelian-complements
+  capability: apply
+  reason: The general count fixes a complement $U_0$ of $W$, whose existence in an elementary abelian $p$-group is supplied by the complement theorem.
+- atom: lin.spaces.kernel-image
+  capability: apply
+  reason: The projection $\pi$ is used through its kernel $W$, and its restriction to a complement is used through the criterion that a map with zero kernel is injective.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The equality $|W+U_f|=p^k p^{n-k}$ when $U_f\cap W=0$ uses the size formula for the product of two subgroups.
+- atom: lin.bases.free
+  capability: apply
+  reason: Finally, complements are parametrised by linear maps $U_0\to W$, and the number $p^{k(n-k)}$ comes from prescribing the images of a basis freely.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]]: a complement is the graph of a linear map.'

@@ -22,3 +22,10 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.order.lattice
+  capability: read
+  reason: The lines are to be reordered using absorption, meet and join in a lattice.
+- atom: grp.order.modular-lattice
+  capability: read
+  reason: Line A begins from a failure of the modular law, and lines G and H must be judged against that law.

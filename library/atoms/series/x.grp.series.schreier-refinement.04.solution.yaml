@@ -29,6 +29,22 @@ references:
 - grp.homs.butterfly
 - tech.multiply-by-a-normal-subgroup
 - x.grp.series.series-and-refinements.12
+requires:
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: The intersections $H_i\cap K_j$ and $H_i\cap K_{j-1}$ are subgroups of $H_i$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The normality of $H_{i+1}$ in $H_i$ and of $K_j$ in $K_{j-1}$ is used to show that conjugations preserve the relevant subgroups.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: Since every element of $H_i\cap K_j$ normalises $H_{i+1}$, the two factors satisfy $H_{i+1}(H_i\cap K_j)=(H_i\cap K_j)H_{i+1}$, so their product is a subgroup.
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: Conjugation preserves products of subsets, so $xPx^{-1}$ is the product $(xH_{i+1}x^{-1})(x(H_i\cap K_j)x^{-1})$.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Elements of $P$ and $Q$ are handled as products $h'y$ and $hx$ in the subgroup products.
 annotations:
   technique_note:
   - '[[tech.multiply-by-a-normal-subgroup]]: each product is a subgroup because one factor normalises

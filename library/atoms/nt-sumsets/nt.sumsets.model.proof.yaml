@@ -22,6 +22,22 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: nt.primes.infinite
+  capability: apply
+  reason: The proof chooses a prime $p$ larger than the absolute values of all elements of $D$.
+- atom: ring.residues.prime-field
+  capability: apply
+  reason: Since $p$ does not divide $d$, the residues $\langle qd\rangle$ for $q=1,\ldots,p-1$ are $1,\ldots,p-1$ in some order.
+- atom: nt.division.congruence
+  capability: apply
+  reason: The proof uses $\sigma$ congruent to $qd$ modulo $p$ and tests whether $N$ divides $\sigma$.
+- atom: comb.tally.double-count
+  capability: apply
+  reason: Counting all pairs of a factor $q$ and a difference $d$ with $\langle qd\rangle$ divisible by $N$ shows that at most $(|D|-1)\frac{p-1}N<p-1$ factors $q$ are bad.
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: Dividing $[0,p)$ into $s$ intervals puts at least $\frac{|A|}s$ of the values $\langle qa\rangle$ into one interval.
 proves: nt.sumsets.model
 parts:
 - id: idea

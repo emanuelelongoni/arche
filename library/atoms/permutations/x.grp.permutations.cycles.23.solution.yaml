@@ -24,6 +24,13 @@ references:
 - grp.permutations.conjugacy-is-cycle-type
 - grp.permutations.disjoint-permutations-commute
 - grp.permutations.order-from-cycle-type
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The solution reads the one-line words as cycles and evaluates the products $\sigma\tau$ and $\tau\sigma$ point by point.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: For $\sigma=ab$ with $a=(1\,4\,2)$ and $b=(3\,5)$ disjoint, the calculation of $\sigma^2$ and $\sigma^3$ uses that $a$ and $b$ commute.
 annotations:
   technique_note:
   - None from the registry. Each part follows points until they return, and the products are evaluated

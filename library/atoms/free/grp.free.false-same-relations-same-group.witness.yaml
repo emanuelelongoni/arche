@@ -13,3 +13,19 @@ source:
 refutes: grp.free.false-same-relations-same-group
 references:
 - grp.free.group-specified-by-relations
+requires:
+- atom: grp.free.word
+  capability: read
+  reason: The relations $a^2 = e$, $b^2 = e$ and $(ab)^2 = e$ are read as words having value $e$ in each of the two candidate groups.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The text says that two different elements other than $e$ generate $V_4$, which uses the definition of a generating set.
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: read
+  reason: The group $C_2$ in which $a=b$ is the element other than $e$ is the cyclic group of order two built here.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: '$V_4$ has four elements while $C_2$ has two, so the definition of isomorphic groups shows that they cannot be isomorphic.'
+- atom: grp.zoo.v4
+  capability: read
+  reason: The definition of $V_4$ gives its four elements, that every non-identity element has order $2$, and that the product of two distinct non-identity elements is the third and they generate $V_4$.

@@ -14,3 +14,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The group $C_6=\langle a\rangle$ is cyclic with generator $a$, so the definition of a cyclic group is needed to read its powers.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: read
+  reason: The six labels $a^k$ for $k=0,\ldots,5$ and the relation $a^6=e$ use the order of a cyclic group to know when the powers repeat.
+- atom: grp.permutations.regular-representation
+  capability: read
+  reason: The symbol $\lambda(a^k)$ is left translation by the element $a^k$, viewed as a permutation of the six group elements.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The task asks for each $\lambda(a^k)$ as a product of disjoint cycles, so the definition of cycles is required.
+- atom: grp.permutations.cycle-decomposition
+  capability: read
+  reason: Writing a permutation as a product of disjoint cycles uses the disjoint cycle decomposition theorem for finite permutations.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The requests to give its sign and to list the elements for which $\lambda(g)$ is even use the definition of the sign and of even permutations.

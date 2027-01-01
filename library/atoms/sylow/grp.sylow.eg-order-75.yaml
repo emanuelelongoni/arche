@@ -16,3 +16,19 @@ source:
 references:
 - grp.actions.smallest-prime-index
 - grp.sylow.order-p-times-q-power
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The example speaks of the Sylow $5$-subgroup of order $25$ and the Sylow $3$-subgroups of order $3$, so the Sylow notion is used throughout.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The possibilities for $n_5$ and $n_3$ are cut down by the rules that $n_p$ divides the index and is $1$ modulo $p$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The value $n_5=1$ is used to conclude that $P$ is normal, and uniqueness at $3$ is what would make a Sylow $3$-subgroup normal.
+- atom: grp.actions.smallest-prime-index
+  capability: apply
+  reason: The second reason for normality is that $[G:P]=3$ is the smallest prime index in a group of order $75$.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: The statement that $C_{75}$ has $n_3=1$ follows from the fact that a cyclic group has exactly one subgroup of each order dividing its order.

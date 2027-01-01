@@ -22,6 +22,16 @@ references:
 - grp.foundations.false-prime-power-formula-for-any-base
 - grp.foundations.totient-multiplicative
 - grp.zoo.units-mod-n
+requires:
+- atom: grp.foundations.totient
+  capability: apply
+  reason: It gives $\varphi(1) = 1$ and the values $1, 1, 2, 2, 4$ checked in parts (a) and (c), including $\varphi(3) = 2$ and $\varphi(6) = 2$.
+- atom: grp.foundations.totient-multiplicative
+  capability: apply
+  reason: Parts 1 and 2 give $\varphi(a) = \prod_p \varphi(p^{j_p})$ and, for $j_p \le k_p$, that $\varphi(p^{j_p})$ divides $\varphi(p^{k_p})$, and part 3 gives $\varphi(n^2) = n^2 \prod_{p \mid n}(1 - 1/p)$.
+- atom: nt.division.exponents
+  capability: apply
+  reason: It makes the exact powers $p^{j_p}$ and $p^{k_p}$ of a prime in $a$ and $b$ satisfy $0 \le j_p \le k_p$ and decides divisibility from these exponents.
 annotations:
   technique_note:
   - None from the registry. Each part is settled by the product formula or by small values.

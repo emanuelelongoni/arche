@@ -27,6 +27,25 @@ references:
 - grp.order.extremal-elements
 - grp.order.maximal-and-greatest
 - tech.dualise-the-statement
+requires:
+- atom: grp.order.supremum
+  capability: read
+  reason: It supplies the definitions of upper bound, greatest lower bound and least upper bound used in the answer.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: The characterization of the join and meet of $P$ as greatest and least elements uses the definitions of greatest and least.
+- atom: grp.order.maximal-and-greatest
+  capability: apply
+  reason: It says a poset has at most one greatest element, which makes a greatest element the only possible supremum of the whole poset.
+- atom: grp.order.eg-empty-join
+  capability: apply
+  reason: It supplies the values of the join and meet of the empty set as the least and greatest elements.
+- atom: grp.order.eg-two-divisor-sets
+  capability: apply
+  reason: The example compares a greatest element with two incomparable maximal elements, which supports the conclusion that $4$ and $9$ leave the set without a greatest element.
+- atom: grp.order.eg-number-orders
+  capability: apply
+  reason: It gives the least element $1$ and greatest element $0$ of $(\mathbb{N}, \mid)$.
 annotations:
   technique_note:
   - '[[tech.dualise-the-statement]]: the infimum of $P$ is the supremum of $P$ in the dual order, so only

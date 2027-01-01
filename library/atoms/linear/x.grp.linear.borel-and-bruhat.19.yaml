@@ -13,3 +13,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The assertion concerns a subgroup of $GL_n(F)$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The subgroup $B$ in $B\cup BP_wB$ is the upper triangular subgroup of $GL_n(F)$.
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: read
+  reason: The set $BP_wB$ uses the permutation matrix $P_w$ of $w\in S_n$.
+- atom: grp.cosets.double-coset
+  capability: read
+  reason: The set $BP_wB$ of the question is a double coset of $B$.

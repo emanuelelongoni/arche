@@ -23,6 +23,25 @@ references:
 - grp.permutations.disjoint-permutations-commute
 - grp.permutations.sign.proof-count-inversions
 - tech.conjugate-by-relabelling
+requires:
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The proof works throughout with transpositions and with the cycles produced by adjacent swaps.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: It is used to show that the permutations $s_i$ and $s_j$ commute when their supports are disjoint.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The relabelling of conjugate transpositions is used both for the braid relation and in the induction step.
+- atom: grp.permutations.cycle-as-transpositions
+  capability: apply
+  reason: Its second formula converts the product of two adjacent transpositions into the displayed cycle of length $3$.
+- atom: grp.permutations.adjacent-length-is-inversions
+  capability: apply
+  reason: It reduces the claim that no shorter adjacent product equals the given transposition to counting the inversions of that transposition.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It gives the order $3$ of the cycle obtained from the product of two adjacent transpositions.
 annotations:
   technique_note:
   - '[[tech.conjugate-by-relabelling]], in (a) and in the induction step of (b).'

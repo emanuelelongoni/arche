@@ -27,6 +27,19 @@ references:
 - grp.series.splicing-series
 - tech.assemble-from-normal-subgroup-and-quotient
 - tech.combine-all-conjugates
+requires:
+- atom: grp.actions.n-factorial
+  capability: apply
+  reason: It produces a normal subgroup $K$ of finite index inside the finite-index subgroup $H$.
+- atom: grp.series.composition-series-exists
+  capability: apply
+  reason: Since $H/K$ is finite, it has a composition series.
+- atom: grp.series.splicing-series
+  capability: apply
+  reason: It pulls a composition series of $H/K$ back and splices it onto a composition series of $K$, giving a composition series of $H$.
+- atom: grp.series.refine-to-composition-series
+  capability: apply
+  reason: Part 2 gives a composition series for every subnormal subgroup of $G$, in particular for the normal subgroup $K$.
 annotations:
   technique_note:
   - '[[tech.combine-all-conjugates]], [[tech.assemble-from-normal-subgroup-and-quotient]].'

@@ -28,3 +28,22 @@ references:
 - grp.solvable.supersolvable-chief-factors
 - grp.solvable.supersolvable-maximal-subgroups-prime-index
 - grp.solvable.supersolvable-subgroups-of-every-order
+requires:
+- atom: grp.solvable.supersolvable-group
+  capability: apply
+  reason: 'The failure of $A_4$ is read from the definition: a normal series with cyclic factors would have to exist, and none does.'
+- atom: grp.solvable.solvable-group
+  capability: recognise
+  reason: You must see that $A_4 > V_4 > 1$, with abelian factors, makes $A_4$ solvable.
+- atom: grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4
+  capability: apply
+  reason: It shows that the only normal subgroups of $A_4$ are $1$, $V_4$ and $A_4$, which leaves just two normal series to test.
+- atom: grp.solvable.p-groups-supersolvable
+  capability: apply
+  reason: It disposes of every order below $12$ that is a prime power.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: In a group of order $2p$ it supplies the subgroup of order $p$ that starts the series.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroup of order $p$ has index $2$ in a group of order $2p$, so it is normal.

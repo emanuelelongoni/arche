@@ -19,3 +19,25 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The notation $N \trianglelefteq G$ and the requirement on $N$ are read through the definition of a normal subgroup.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Each option asks when $G/N$ belongs to a class, so the quotient group $G/N$ must be understood.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The class of abelian groups is one of the four classes whose kernels are requested.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Parts (b) and (c) speak of cyclic-kernels, so the meaning of cyclic is needed.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The list of four classes includes solvable groups, and part (a) asks for their kernels.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The list of four classes includes nilpotent groups, whose kernels are requested.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Part (a) asks for the kernels of $S_4$, so the symmetric group on four points is part of the question.

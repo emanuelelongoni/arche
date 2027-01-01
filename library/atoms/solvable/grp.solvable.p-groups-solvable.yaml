@@ -12,6 +12,19 @@ source:
   last: 144
 references:
 - grp.solvable.false-infinite-p-group-is-solvable
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The claim is that a group of order $p^n$ is solvable.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The hypothesis is that the order of $G$ is a power of the prime $p$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Each term $G_{i+1}$ of the series has index $p$ in $G_i$.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The theorem concludes that every composition factor of $G$ has order $p$.
 relations:
 - relation: same-idea-as
   target: grp.nilpotent.p-groups-nilpotent

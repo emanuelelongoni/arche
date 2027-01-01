@@ -35,6 +35,43 @@ references:
 - tech.act-on-cosets
 - tech.compare-the-order-with-n-factorial
 - tech.list-the-possible-kernels
+requires:
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The kernel $K=\ker\varphi$ is normal in $S$, so the theorem on normal subgroups of $SL_n(F)$ applies to it.
+- atom: grp.linear.normal-subgroups-of-sl-and-gl
+  capability: apply
+  reason: It forces a normal subgroup of $S$ to lie in $Z(S)$ or to equal $S$, giving $K\le Z(S)$ or $K=S$.
+- atom: grp.homs.order-of-image-finite-domain
+  capability: apply
+  reason: It gives $|\varphi(S)|=|S|/|K|$, from which $|\varphi(S)|\ge |S|/|Z(S)|$ and the alternatives $|S|$ or $|S|/2$ follow.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: For $SL_2(\mathbb{F}_5)$ and $SL_2(\mathbb{F}_7)$ the centre has order $2$, and $|S|/|Z(S)|=|PSL_2(\mathbb{F}_q)|$ gives the required multiple.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: The action on the $m$ left cosets of $H$ gives the homomorphism $\varphi:S\to S_m$ whose kernel is contained in $H$.
+- atom: grp.linear.sl-perfect
+  capability: apply
+  reason: For $q=5$ and $q=7$ the group $S=SL_2(\mathbb{F}_q)$ is perfect, so its image $\varphi(S)$ is perfect.
+- atom: grp.solvable.derived-subgroup-functorial
+  capability: apply
+  reason: A homomorphism carries the derived subgroup to the derived subgroup, so the image $\varphi(S)$ of the perfect group is perfect.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The subgroup $\varphi(S)\cap A_m$ has index $1$ or $2$ in $\varphi(S)$, and $\varphi(S)\le A_m$ yields divisibility by $m!/2$.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: The quotient $\varphi(S)/(\varphi(S)\cap A_m)$ would be abelian of order $2$, so the criterion forces $\varphi(S)\cap A_m$ to contain the derived subgroup $\varphi(S)$, impossible at index $2$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem gives that $|PSL_2(\mathbb{F}_q)|$ divides $m!/2$ from $\varphi(S)\le A_m$.
+- atom: grp.linear.order-of-sl
+  capability: apply
+  reason: It supplies the group orders behind the numerical values $60$ and $168$ used in the divisibility tests $60$ and $168=7\cdot24$.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The quotient description of $PSL_n(\mathbb{F}_q)$ turns $|S|/|Z(S)|$ into $|PSL_n(\mathbb{F}_q)|$ in the estimate.
 annotations:
   technique_note:
   - '[[tech.list-the-possible-kernels]]; [[tech.act-on-cosets]]; [[tech.compare-the-order-with-n-factorial]].'

@@ -21,6 +21,19 @@ references:
 - grp.foundations.false-order-divisible-by-four-gives-order-four
 - grp.zoo.v4
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The answer works in $S_4$ and multiplies its permutations under composition.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The cycles $(1\,2\,3\,4)$ and $(1\,2\,4\,3)$, and the products $(1\,3\,2)$ and $(1\,4\,2)$, are read with the cycle notation and action on points.
+- atom: grp.permutations.cycle-power-length-and-count
+  capability: apply
+  reason: The description of the square of a $4$-cycle gives $a^2=(1\,3)(2\,4)$ and $b^2=(1\,4)(2\,3)$.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The squares $(1\,3)(2\,4)$ and $(1\,4)(2\,3)$ lie in the four commuting elements that form the copy of $V_4$, so both products equal $(1\,2)(3\,4)$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

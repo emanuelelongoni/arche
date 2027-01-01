@@ -26,6 +26,16 @@ references:
 - grp.sylow.eg-gl2-f3
 - grp.sylow.false-sylow-2-of-sn-is-dihedral
 - tech.count-elements-by-order
+requires:
+- atom: grp.sylow.sylow-of-sn
+  capability: apply
+  reason: The solution writes elements of $W_2$ as $g(x_1,x_2)=(x_1+u,x_2+f(x_1))$ and uses the order $|W_2|=p^{p+1}$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The calculation determines the order of $g$ by deciding when a power $g^m$ is the identity.
+- atom: comb.tally.maps
+  capability: apply
+  reason: The count of functions $f$ gives $p^p$ elements, and choosing all but one value freely gives $p^{p-1}$ functions with zero sum.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

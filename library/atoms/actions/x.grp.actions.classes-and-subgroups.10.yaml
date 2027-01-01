@@ -13,3 +13,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The question asks for a normal subgroup $N$ of a finite group $G$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The same subgroup must have index $5$.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The element $x \in N$ must have its class in $G$ equal to a union of five classes of $N$.

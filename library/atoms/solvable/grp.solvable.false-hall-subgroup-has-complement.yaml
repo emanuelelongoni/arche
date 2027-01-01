@@ -12,3 +12,10 @@ source:
   last: 531
 references:
 - grp.solvable.hall-existence
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The claim is about every Hall subgroup $H$ of a finite group, so the definition fixing the allowed prime set and complementary part of the order is used.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Because the defining condition for a complement contains $HK = G$, the reader needs the meaning of the product of the subgroups $H$ and $K$.

@@ -18,3 +18,22 @@ task:
 references:
 - grp.classification.order-12
 - grp.zoo.dic3
+requires:
+- atom: grp.classification.order-12
+  capability: read
+  reason: The question lists five possible groups of order $12$ and relies on the classification saying these exhaust them up to isomorphism.
+- atom: grp.zoo.dic3
+  capability: read
+  reason: The dicyclic group $\mathrm{Dic}_3$ in the list is the one described by its generators and relations in the question.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The group $A_4$ whose order counts are to distinguish is the alternating group on four letters.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The groups $C_{12}$ and the factors $C_6,C_2$ are cyclic, so counting their element orders uses the cyclic group definition.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $C_6\times C_2$ is an external direct product, so its elements and orders are read coordinatewise.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question asks for the number of elements of each order in each of the five groups.

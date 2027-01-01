@@ -11,3 +11,10 @@ source:
   first: 403
   last: 411
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: It defines $D_n$ and its reflections, the elements whose conjugacy is asserted.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The claim says all reflections are conjugate, so the definition of conjugate elements is needed.

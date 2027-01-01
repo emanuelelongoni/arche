@@ -13,3 +13,13 @@ source:
 refutes: grp.abelian.false-complement-of-torsion-unique
 references:
 - grp.zoo.z
+requires:
+- atom: grp.abelian.torsion-subgroup
+  capability: read
+  reason: The torsion subgroup of $G=\mathbb{Z}\times C_2$ is $T(G)=\{0\}\times C_2$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The witness is the product $G=\mathbb{Z}\times C_2$ with addition in each factor.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The condition is that a subgroup $F$ together with $T(G)$ gives $G=T(G)\oplus F$ with trivial intersection.

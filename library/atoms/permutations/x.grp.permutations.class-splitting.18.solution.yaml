@@ -41,6 +41,34 @@ references:
 - grp.zoo.f20
 - tech.fibres-are-cosets
 - tech.model-a-cycle-as-z-mod-k
+requires:
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Part (a) uses part 3 to pass from the one conjugator $m_k$ to all conjugators carrying $x$ to $x^k$.
+- atom: grp.permutations.centraliser-of-n-cycle
+  capability: apply
+  reason: Part (a) needs $C_{S_p}(x)=\langle x\rangle$ to list all conjugators as the elements $m_kx^b$.
+- atom: grp.permutations.conjugators-of-one-parity
+  capability: apply
+  reason: Part (b) uses part 3 to decide whether $x^k$ is conjugate to $x$ in $A_p$ by the parity of $m_k$.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: The parity of each $m_k$ is read from its cycle decomposition, and $m_g$ is a single cycle of length $p-1$.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Part (d) computes $\operatorname{sgn}(m_k)=(-1)^j$ from $m_k=m_g^j$ and uses multiplicativity in $\operatorname{sgn}(m_kx^b)=\operatorname{sgn}(m_k)$.
+- atom: grp.foundations.primitive-root-mod-p
+  capability: apply
+  reason: Part (d) uses a generator $g$ of $(\mathbb{Z}/p)^\times$ and the fact that every $k\ne0$ is $g^j$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Part (c) rewrites $h$ normalising $\langle x\rangle$ as $hxh^{-1}$ being one of the $p-1$ elements of order $p$ in $\langle x\rangle$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Part (b) uses that $\langle x\rangle\le A_p$ because $x$ is an even cycle, and the later count keeps the even elements of the normaliser.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: Part (c) uses that $x$ has order $p$, so its $p-1$ non-identity powers are the elements of order $p$ in $\langle x\rangle$.
 annotations:
   technique_note:
   - '[[tech.model-a-cycle-as-z-mod-k]], [[tech.fibres-are-cosets]].'

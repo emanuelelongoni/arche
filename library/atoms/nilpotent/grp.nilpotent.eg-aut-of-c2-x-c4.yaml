@@ -18,3 +18,22 @@ source:
   first: 429
   last: 431
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The additive groups $C_4$ and $C_2$ in the direct product are cyclic groups of those orders.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $G=C_4\times C_2$ with elements written $x=(1,0)$ and $y=(0,1)$ is an external direct product.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The example determines $\operatorname{Aut}(G)$ and asks which automorphisms preserve the chain.
+- atom: grp.nilpotent.stability-group
+  capability: read
+  reason: The conclusion that $\operatorname{Aut}(G)$ is the stability group of the chain uses the definition of the stability group.
+- atom: grp.nilpotent.finite-chain-stability-prime-support
+  capability: apply
+  reason: Since the three factors of $G>\Omega>\Phi>0$ have order $2$, this theorem makes the stability group a $2$-group.
+- atom: grp.nilpotent.stability-group-nilpotent
+  capability: apply
+  reason: For the normal chain of three steps, this theorem bounds the nilpotency class of its stability group by $2$.

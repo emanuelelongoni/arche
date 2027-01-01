@@ -23,6 +23,13 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: ring.divisors.ring
+  capability: apply
+  reason: The seven products and the formulas for $c_{11},c_{12},c_{21},c_{22}$ are expanded using the ring laws, including distributivity in $m_3+m_5$.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: Part (a) computes the product of two $2\times2$ matrices, and part (b) divides an $n\times n$ matrix into four blocks and multiplies the blocks.
 proves: logic.complexity.strassen
 parts:
 - id: idea

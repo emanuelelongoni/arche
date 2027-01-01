@@ -21,6 +21,19 @@ references:
 - grp.actions.orbit-counting
 - grp.actions.orbit-stabiliser-finite-count
 - grp.actions.orbits-partition
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: Step (1) is confirmed correct by the definition of an orbit.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The error in step (3) is that $(h^{-1}g)\cdot x=x$ places $h^{-1}g$ in the stabiliser $G_x$, not necessarily at $e$.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: This justifies step (5), since the disjoint orbits cover $X$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The corrected step (4) says that an orbit has size $|G|/|G_x|$, not $|G|$.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against the axioms of an action and the definition of the stabiliser.

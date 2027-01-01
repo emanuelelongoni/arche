@@ -17,3 +17,25 @@ source:
 references:
 - grp.linear.exceptional-cases-solvable
 - grp.linear.normal-subgroups-of-sl-and-gl
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The false statement compares a normal subgroup with $SL_n(\mathbb{F}_q)$, so its definition as the determinant-one subgroup is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim is about a normal subgroup of $GL_n(\mathbb{F}_q)$, and the witness checks normality of $Q_8$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: A subgroup called central lies in the centre, whose elements commute with everything and hence form an abelian group, whereas $Q_8$ is not abelian.
+- atom: grp.linear.exceptional-cases-solvable
+  capability: apply
+  reason: The theorem identifies $Q_8$ as the second derived subgroup in $GL_2(\mathbb{F}_3)$.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The phrase second derived subgroup means the second step of the derived series, which is the subgroup exhibited as $Q_8$.
+- atom: grp.solvable.derived-series-fully-invariant
+  capability: apply
+  reason: Invariance of every derived-series term under endomorphisms makes that second derived subgroup $Q_8$ normal in $GL_2(\mathbb{F}_3)$.
+- atom: grp.zoo.q8-hamiltonian
+  capability: apply
+  reason: The theorem states that $Q_8$ is not abelian, so it cannot be contained in the centre.

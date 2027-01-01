@@ -1,15 +1,14 @@
 import Link from "next/link";
-import { FIRST } from "../lib/days/days";
 import type { Facts } from "../lib/welcome";
 import { Html } from "./Html";
 import { TryOne } from "./TryOne";
 
-/** In one sentence. On the front page it stands right under the day. */
-export const Hello = ({ as: Title = "h2" }: { as?: "h1" | "h2" }) => (
+/** In one sentence. */
+const Hello = () => (
   <header className="hello">
-    <Title>A free place to study seriously, for a lifetime.</Title>
+    <h1>A free place to study seriously, for a lifetime.</h1>
     <p>
-      <i>Archē</i> is Greek for a beginning, and for the ground on which something stands. This one begins with mathematics. The sciences, philosophy and the other humanities are to follow.
+      <i>Archē</i> is Greek for a beginning, and for the ground on which something stands. This one is about mathematics.
     </p>
   </header>
 );
@@ -18,14 +17,14 @@ const NUMBERS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "E
 const word = (n: number) => NUMBERS[n] ?? String(n);
 
 /**
- * What this place is, for somebody who has come for the first time. It promises nothing: each part is a thing that is here
+ * What this place is, at /about, for whoever asks. The front page does not say it: there the library shows itself. It promises nothing: each part is a thing that is here
  * today and can be used on the spot, and every number is counted when the site is built.
  */
-export function Welcome({ facts: f, date, alone = false }: { facts: Facts; date: string; alone?: boolean }) {
-  const q = f.questions[(((Date.parse(date) - Date.parse(FIRST)) / 86_400_000) % f.questions.length + f.questions.length) % f.questions.length];
+export function Welcome({ facts: f }: { facts: Facts }) {
+  const q = f.question;
   return (
     <div className="welcome">
-      {alone && <Hello as="h1" />}
+      <Hello />
       <h2 className="welcome__now">What you can use today</h2>
 
       <section className="welcome__ask">
@@ -74,7 +73,7 @@ export function Welcome({ facts: f, date, alone = false }: { facts: Facts; date:
           <h3>It finds out where you stand</h3>
           <p>Some questions, each chosen by what you answered before, show how far you have come in each subject. After that there is something fitting to do every day. It is a proposal and never an order: every page is open to everybody.</p>
           <p>
-            <Link href="/next" prefetch={false} className="welcome__do">
+            <Link href="/way" prefetch={false} className="welcome__do">
               Find where to begin
             </Link>
           </p>

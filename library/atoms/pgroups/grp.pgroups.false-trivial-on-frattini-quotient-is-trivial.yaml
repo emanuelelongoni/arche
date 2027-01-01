@@ -11,3 +11,16 @@ source:
   first: 596
   last: 604
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The claim is about an automorphism of a $p$-group.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The map in the claim is an automorphism and its action on the quotient is considered.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The quotient in the claim is taken modulo the Frattini subgroup.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The phrase about inducing the identity on the Frattini quotient speaks of the quotient group by that subgroup.

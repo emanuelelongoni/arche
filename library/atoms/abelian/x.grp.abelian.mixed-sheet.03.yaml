@@ -21,3 +21,16 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The problem is set in $\mathbb{Q}/\mathbb{Z}$, so the additive group of rational classes must be known.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Several lines use the cyclic subgroup $\langle \overline{1/n} \rangle$, so the definition of cyclic group is needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Line B speaks of the order of the element $x$, so the order of an element must be understood.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: Lines F and G appeal to Lagrange's theorem, and line G uses it on the subgroup $H$ of finite order $n$.

@@ -22,3 +22,19 @@ source_proof_group:
 - grp.series.refinement-of-normal-series.proof-modular-lattice-perspectivity
 references:
 - grp.order.false-subgroup-lattice-modular
+requires:
+- atom: grp.series.refinement-of-normal-series.proof-butterfly-with-normal-terms
+  capability: read
+  reason: The comparison says this grid proof computes the two equalities with elements and uses only the normalities that make the products subgroups.
+- atom: grp.series.refinement-of-normal-series.proof-modular-lattice-perspectivity
+  capability: read
+  reason: The comparison says this proof runs the same computation in a modular lattice and reaches its last paragraph without elements.
+- atom: grp.order.modular-lattice
+  capability: read
+  reason: The comparison turns on what the argument says about two finite chains in a modular lattice and about joins.
+- atom: grp.homs.second-isomorphism
+  capability: read
+  reason: The comparison says the group theory needed in the modular-lattice proof is exactly the second isomorphism theorem.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The contrast is that the grid proof also applies to subnormal series, for which the subgroups need not be normal in the whole group.

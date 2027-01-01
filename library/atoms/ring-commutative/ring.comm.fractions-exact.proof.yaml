@@ -18,6 +18,19 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: ring.comm.fractions
+  capability: apply
+  reason: The argument works with fractions such as $\frac bs$ and $\frac{g(b)}s$ and uses the criterion for a fraction to be zero.
+- atom: mod.balance.linear
+  capability: apply
+  reason: The objects $A,B,C,N,M$ are modules and $f,g$ are linear maps, so kernels, images and submodules are understood in the module sense.
+- atom: mod.exact.sequence
+  capability: apply
+  reason: The hypothesis and the conclusion are statements of exactness, and the proof shows exactness after passing to fractions.
+- atom: mod.kernel.quotient
+  capability: apply
+  reason: The final claim forms the quotient module $M/N$ and compares its localization with $S^{-1}M/S^{-1}N$.
 proves: ring.comm.fractions-exact
 parts:
 - id: idea

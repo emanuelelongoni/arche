@@ -22,3 +22,28 @@ source:
   last: 223
 references:
 - grp.zoo.c7-c3
+requires:
+- atom: grp.zoo.c7-c3
+  capability: state
+  reason: The data sheet uses the group $G = C_7 \rtimes C_3$ with $a$ and $b$ satisfying $bab^{-1} = a^2$ and $ba = a^2b$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The rows listing element orders and the counts of elements of order $1$, $3$ and $7$ use the order of an element.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: 'The Classes row partitions the group into conjugacy classes such as $\{a, a^2, a^4\}$ and $\{a^i b : 0 \le i \le 6\}$.'
+- atom: grp.cosets.centre
+  capability: read
+  reason: The Centre row states that the centre is $\{e\}$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The Derived subgroup row identifies $\langle a\rangle$ as the derived subgroup.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The assertion that the quotient by $\langle a\rangle$ is cyclic of order $3$ uses quotient groups.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The subgroup row identifies the seven subgroups of order $3$ as the stabilisers of the seven points of $\mathbb{Z}/7$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The final row lists $\{e\}$, $\langle a\rangle$ and $G$ as the normal subgroups.

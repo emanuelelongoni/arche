@@ -15,3 +15,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.units-mod-prime-cyclic
+  capability: read
+  reason: The question explicitly allows the use that the non-zero residues modulo $p$ form a cyclic group under multiplication.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The claim is that the permutation $\mu_a$ is even exactly when $a$ is congruent to a square modulo $p$, so the definition of even permutations is required.

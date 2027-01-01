@@ -14,6 +14,28 @@ source:
   first: 203
   last: 210
 references: []
+requires:
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: The theorem starts with a finite supersolvable group, so the definition of supersolvable is part of its hypothesis.
+- atom: grp.series.chief-series
+  capability: read
+  reason: Both parts speak of a chief factor $H/K$ and of a chief series $G=G_0>\dots>G_n=1$, so those terms must be defined.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The assertions use commutators $[g,h]$ and $[x,y]$, so the commutator operation must be known.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The theorem works throughout with $G'$ and its intersections $D_i=G'\cap G_i$, so the derived subgroup must be defined.
+- atom: grp.solvable.supersolvable-chief-factors
+  capability: read
+  reason: The statement that a chief factor of a finite supersolvable group has prime order $p$ is supplied by the theorem on supersolvability by chief factors.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $G/C$ is asserted cyclic and central factors are taken in $G'/D_{i+1}$, so quotient groups must be known.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The conclusion says that the factors $D_i/D_{i+1}$ lie in the centre of the quotient, so the centre of a group must be defined.
 relations:
 - relation: illuminates
   target: grp.nilpotent.nilpotent-group

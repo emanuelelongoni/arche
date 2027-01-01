@@ -13,3 +13,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.linear.sl2-over-the-integers
+  capability: read
+  reason: The group $SL_2(\mathbb{Z})$ of $2\times2$ integer matrices of determinant $1$ is described there.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The target group $SL_2(\mathbb{F}_2)$ of determinant-one matrices over $\mathbb{F}_2$ is the special linear group.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question says that reduction modulo $2$ is a homomorphism onto $SL_2(\mathbb{F}_2)$.
+- atom: grp.extensions.split-extension
+  capability: read
+  reason: To ask whether the extension splits is to ask for a homomorphic section of this reduction.

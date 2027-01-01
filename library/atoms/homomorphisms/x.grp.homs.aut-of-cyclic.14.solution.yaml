@@ -26,6 +26,28 @@ references:
 - grp.homs.false-same-aut-same-group
 - grp.products.crt
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: The assertion that the abelian groups of orders $2$, $4$ and $6$ are $C_2$, $C_4$, $V_4$ and $C_6$ uses the primary cyclic decomposition of finite abelian groups.
+- atom: grp.products.crt
+  capability: apply
+  reason: The identification $C_2 \times C_3$ with $C_6$ for the abelian group of order $6$ is the Chinese remainder isomorphism for the coprime moduli $2$ and $3$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The description of automorphisms of a cyclic group gives that the automorphism group of $C_n$ has order given by Euler's function and yields the step from being $C_8$ to that value being $8$.
+- atom: grp.homs.eg-units-table
+  capability: apply
+  reason: The four explicit values for the automorphism groups of $C_3$, $C_5$, $C_8$ and $C_7$ are read off this table of units.
+- atom: grp.foundations.totient-multiplicative
+  capability: apply
+  reason: The prime-power factor $p^{a_p-1}(p-1)$ in Euler's function for each prime dividing $n$ comes from this multiplicative formula.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: Writing $n$ as a product of prime powers and collecting those factors uses unique factorisation of positive integers.
+- atom: grp.homs.cyclic-unit-groups
+  capability: apply
+  reason: The exclusion of $15$, $16$, $20$, $24$ and $30$ from the possible values of $n$ uses the theorem listing when the unit group modulo $n$ is cyclic.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]].'

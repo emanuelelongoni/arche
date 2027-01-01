@@ -34,6 +34,16 @@ references:
 - grp.zoo.q-subgroup-classification
 - tech.distinguish-by-an-invariant
 - tech.study-the-nth-power-map
+requires:
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: Unique factorisation turns $n^j=mc$ into the needed divisibility when the prime divisors agree, and rules out $m^k=pa$ when $p$ does not divide $m$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The equality $\varphi(pA)=pB$ for an isomorphism follows because homomorphisms preserve integer multiples.
+- atom: grp.homs.isomorphic-groups
+  capability: apply
+  reason: An isomorphism is a bijective homomorphism, so $\varphi$ carries $pA=A$ exactly to $pB=B$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]], [[tech.study-the-nth-power-map]] (the invariant is the set

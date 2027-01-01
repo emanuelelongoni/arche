@@ -27,6 +27,22 @@ references:
 - grp.zoo.false-elements-of-simple-groups-are-conjugate-to-their-inverses
 - tech.act-by-conjugation-on-elements
 - tech.tabulate-and-guess
+requires:
+- atom: grp.linear.special-linear-group
+  capability: apply
+  reason: Writing $k$ with entries $\alpha,\beta,\gamma,\epsilon$ and imposing $\det k=1$ uses the definition of $SL_2(\mathbb{F}_p)$.
+- atom: grp.cosets.conjugate
+  capability: apply
+  reason: The computation $k u k^{-1}=u^{-1}$ is the definition of $u^{-1}$ being conjugate to $u$ in $SL_2(\mathbb{F}_p)$.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: The final proof uses that $\mathbb{F}_p^\times$ is cyclic of order $p-1$ before asking for an element of order $4$.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: The passage from $-1=\alpha^2$ to an element of order $4$ and the condition that $4$ divides $p-1$ use the element-of-order test in a cyclic group of order $p-1$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Reading $-1=\alpha^2$ as saying that $\alpha$ has order $4$ uses the definition of the order of an element.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.act-by-conjugation-on-elements]].'

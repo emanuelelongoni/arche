@@ -12,3 +12,13 @@ source:
   last: 550
 references:
 - grp.classification.order-p-squared-q-scheme
+requires:
+- atom: grp.products.equivalent-actions
+  capability: read
+  reason: The claim uses equivalence of homomorphisms into the automorphism group, so the definition of equivalent actions explains what inequivalent means.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The products compared are the semidirect products formed from those homomorphisms.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The assertion that the semidirect products are non-isomorphic uses the definition of isomorphic groups.

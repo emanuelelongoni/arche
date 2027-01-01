@@ -18,3 +18,19 @@ source:
   last: 374
 references:
 - grp.permutations.sign
+requires:
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: The fibres $s^{-1}(\lbrace 0\rbrace)$ and the image of $A$ are computed with the definitions of image and preimage of subsets.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The assertion that squaring is not an additive homomorphism uses the product-preserving definition of homomorphism.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: The unequal fibre sizes $2,4,4,2$ show that the fibres are not the cosets of one kernel, as the fibres of a homomorphism would be.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The preimage of $\lbrace -1\rbrace$ is described as a coset of $A_3$, and the odd permutations form a coset rather than a subgroup.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: It supplies the sign homomorphism $\operatorname{sgn}:S_3\to\{1,-1\}$, with value $-1$ on every transposition.

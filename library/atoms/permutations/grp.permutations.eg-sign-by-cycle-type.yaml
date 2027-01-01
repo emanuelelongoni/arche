@@ -27,3 +27,13 @@ source:
 references:
 - grp.permutations.count-by-cycle-type
 - grp.permutations.sign-formulas
+requires:
+- atom: grp.permutations.sign-formulas
+  capability: apply
+  reason: The sign column is computed from the cycle type, with a permutation odd exactly when it has an odd number of cycles of even length.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: The Number columns for each cycle type in $S_5$ and $S_6$ are the counts supplied by the cycle-type counting theorem.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The table uses cycle types such as $2^2\,1$ and $4\,2$ to organise the permutations of $S_5$ and $S_6$.

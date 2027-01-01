@@ -19,3 +19,31 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The hypothesis speaks of every commutator being central, so the commutator notion is needed before the power maps are considered.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Centrality is measured by the centre of the group, so the hypothesis needs that notion.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Parts (a) and (c) are stated in terms of $G'$, the derived subgroup.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The number $d$ is the exponent of $G'$, and part (b) compares power maps with the exponent of the named groups.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The question asks when a power map is an endomorphism of $G$, so the definition of endomorphism is required.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (b) asks for the power maps of the dihedral group $D_4$ of order $8$.
+- atom: grp.nilpotent.unitriangular-nilpotent
+  capability: read
+  reason: The groups $U_3(\mathbb F_p)$, $U_3(\mathbb Z/9)$ and $U_3(\mathbb F_3)$ are matrix groups of the form $U_3(R)$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The last group $U_3(\mathbb F_3) \times C_9$ is a direct product, so its operation must be understood.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factor $C_9$ is a cyclic group of order $9$.

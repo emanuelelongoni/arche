@@ -20,3 +20,19 @@ source:
 references:
 - grp.order.abelian-maximal-subgroup-criterion
 - grp.order.basis-exists
+requires:
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: It explains what it means for $B$ to be a basis, so that spanning gives onto and independence gives one-to-one.
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: It provides a basis $B$ for the $\mathbb{F}_p$-vector space $E$.
+- atom: grp.products.direct-sum
+  capability: read
+  reason: The group of families $(c_b)$ with all but finitely many zero is the restricted direct product supplied by that definition.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map $(c_b)\mapsto\sum_b c_b b$ is checked to be a homomorphism of groups.
+- atom: grp.order.abelian-maximal-subgroup-criterion.proof-simple-abelian-quotient
+  capability: apply
+  reason: The proof constructs the vector space structure on $E/pE$ over the field with $p$ elements by $(k+p\mathbb{Z})\cdot g=kg$.

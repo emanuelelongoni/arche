@@ -13,3 +13,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The group $G$ is assumed simple, so its normal subgroups are restricted by the definition.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The question asks that the five subgroups of order $12$ be conjugate in $G$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The question asks that each subgroup be isomorphic to $A_4$, so the notion of isomorphic groups is used.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The group $A_4$ named in the question is the alternating group on four points.

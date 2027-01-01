@@ -36,6 +36,46 @@ references:
 - tech.pin-down-a-map-by-generator-images
 - tech.project-onto-a-factor
 - tech.tabulate-and-guess
+requires:
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: Part (a) uses the product $A=H\times K$, its projections $\pi_H$ and $\pi_K$, and their restrictions to a complement.
+- atom: grp.products.complement
+  capability: apply
+  reason: The solution shows that $K_\varphi$ and the subgroups $L$ are complements using the intersection and generation conditions.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The checks $e\in K_\varphi$, closure under products and inverses show that $K_\varphi$ is a subgroup.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The equalities $\varphi(e)=e$ and $(\varphi(k)k)^{-1}=\varphi(k^{-1})k^{-1}$ use that a homomorphism preserves identities and inverses.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The size $|K_\varphi|=|K|=|A|/|H|$ together with $H\cap K_\varphi=\{e\}$ shows that $K_\varphi$ is a complement.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: The restriction of $\pi_K$ to $L$ has kernel $L\cap H=\{e\}$, so it is injective.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: The inverse $\sigma:K\to L$ of the bijective restriction is again a homomorphism.
+- atom: grp.homs.homs-from-finite-cyclic
+  capability: apply
+  reason: In (b) a homomorphism $\langle y\rangle\to\langle x\rangle$ is determined by the image $x^j$ of $y$, and it exists exactly when $(x^j)^{p^b}=e$.
+- atom: grp.abelian.cyclic-of-maximal-order-is-direct-factor
+  capability: apply
+  reason: In (c), with $|u|=p^n$, the splitting theorem gives $A=\langle u\rangle\times X$.
+- atom: grp.abelian.p-group-product-of-cyclics
+  capability: apply
+  reason: The product theorem decomposes $X$ as $\langle w_1\rangle\times\cdots\times\langle w_s\rangle$ with $|w_j|=p^{f_j}$.
+- atom: grp.products.homs-out-of-product
+  capability: apply
+  reason: In (c) a homomorphism out of the product $X$ is determined by choosing an image of each $w_j$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The solution uses the orders $|u|=p^n$ and $|w_j|=p^{f_j}$ and the condition that an image has order dividing $|w_j|$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The count of $0\le j<p^a$ uses that $\langle x\rangle$ has $p^a$ elements, and the final count uses the product sizes.
 annotations:
   technique_note:
   - '[[tech.project-onto-a-factor]], in (a); [[tech.pin-down-a-map-by-generator-images]], in (b) and (c); [[tech.tabulate-and-guess]],

@@ -31,6 +31,28 @@ references:
 - grp.pgroups.order-p-cubed
 - grp.pgroups.order-p-squared-classification
 - tech.argue-one-prime-at-a-time
+requires:
+- atom: grp.nilpotent.finite-characterisation
+  capability: apply
+  reason: It identifies the nilpotent groups of order $n$ with products over the prime-power parts and shows every such product is nilpotent.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: It gives the two groups of order $p^2$ used in the counts.
+- atom: grp.pgroups.order-p-cubed
+  capability: apply
+  reason: It gives the five groups of order $p^3$ and their list for $p = 2$, which enters every case.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: It gives that there is exactly one group of order $p$ for every prime $p$, which starts the count.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The argument distinguishes the only Sylow subgroup for each prime in a nilpotent product.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: It lets the product count be reduced to isomorphism classes of the factor groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The ten groups of order $72$ are written as $A \times B$, so the product construction is used throughout.
 annotations:
   technique_note:
   - '[[tech.argue-one-prime-at-a-time]].'

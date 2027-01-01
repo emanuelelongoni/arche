@@ -19,6 +19,25 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: Since $4$ and the odd prime $p$ both divide $\langle x,y\rangle$, their coprime product $4p=n$ divides it.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The functions $F_a$ take values in $\mathbb F_p$, and the step $(p-1)!\ne0$ works because residues modulo the prime $p$ form a field.
+- atom: ring.divisors.field
+  capability: apply
+  reason: A field has no zero divisors, so the product of the nonzero factors of $F_a(a)$ is nonzero modulo $p$.
+- atom: lin.spaces.functions
+  capability: apply
+  reason: The family $F_a$ is considered as a linearly independent family in the vector space of functions $V\to\mathbb F_p$.
+- atom: lin.exchange.steinitz
+  capability: apply
+  reason: The bound on $|Q|$ from the number of monomial products uses that a linearly independent list is no longer than a spanning list.
+- atom: comb.count.binomial
+  capability: read
+  reason: There are $\sum_{i=0}^{p-1}\binom{n-1}i$ products, counted by binomial coefficients.
 proves: geo.discrete.no-right-angles
 parts:
 - id: idea

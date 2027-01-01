@@ -24,6 +24,25 @@ references:
 - tech.build-a-set-to-act-on
 - tech.count-fixed-points-mod-p
 - x.grp.actions.fixed-point-congruence.12
+requires:
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: The ordering uses the fixed-point congruence to infer from $|X|$ being a multiple of $p$ that the number of fixed tuples is too.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The conclusion that $|a| = p$ follows from $a^p = e$ and $a \ne e$, which needs the meaning of the order of an element.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The explanation that no power of an element whose order is prime to $p$ has order $p$ uses how the order of a power behaves.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The counterexample with a $3$-cycle in $S_3$ uses the order of that cycle, which comes from its single cycle length.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The counterexample takes a $3$-cycle in $S_3$, so the reader needs the notion of a cycle.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The counterexample uses $S_3$ with $p = 2$, so the reader needs that the symmetric group on three points has order divisible by $2$.
 annotations:
   technique_note:
   - '[[tech.build-a-set-to-act-on]], [[tech.count-fixed-points-mod-p]].'

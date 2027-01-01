@@ -20,3 +20,28 @@ task:
   form: find-flaw
 references:
 - grp.zoo.s3-automorphisms
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The quoted proof uses the centre $Z(G)$ of $G=S_3\times C_2$.
+- atom: grp.homs.centre-is-characteristic
+  capability: read
+  reason: Step (1) asserts that every automorphism carries the centre $Z(G)$ onto itself.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The question is about automorphisms of $G=S_3\times C_2$.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The question asks whether every automorphism of $G$ is inner, so the notion of an inner automorphism is needed.
+- atom: grp.zoo.s3-times-c2
+  capability: read
+  reason: The entry gives $G=S_3\times C_2$ with componentwise multiplication and describes its centre.
+- atom: grp.zoo.s3-automorphisms
+  capability: read
+  reason: Step (4) quotes that every automorphism of $S_3$ is conjugation by some element.
+- atom: grp.homs.determined-on-generators
+  capability: read
+  reason: Step (5) uses that two homomorphisms agreeing on a generating set of $G$ are equal.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Steps (2) and (3) discuss subgroups of $G$ isomorphic to $S_3$.

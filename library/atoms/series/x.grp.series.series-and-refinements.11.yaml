@@ -16,3 +16,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The assumption is a subnormal series of $G$ and the problem counts its non-trivial factors.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The hypothesis says that every factor of the subnormal series is cyclic.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Parts (a) and (b) ask how many elements are needed to generate $G$ and its subgroups.

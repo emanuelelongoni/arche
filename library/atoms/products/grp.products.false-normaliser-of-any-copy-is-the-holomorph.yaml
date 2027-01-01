@@ -12,3 +12,16 @@ source:
   last: 703
 references:
 - grp.products.normaliser-of-regular-subgroup
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The statement places $T$ inside $S_n$, the symmetric group on $n$ letters.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: '$N_{S_n}(T)$ is the normaliser of $T$, so the reader needs to know which elements normalise it.'
+- atom: grp.products.holomorph
+  capability: read
+  reason: The conclusion names $\operatorname{Hol}(G)$ on the right of the isomorphism.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The hypothesis that $T$ is isomorphic to $G$ uses the notion of a group isomorphism.

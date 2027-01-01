@@ -15,3 +15,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: Each part asks whether the group in question has a composition series, so the reader needs that definition.
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: Part (a) concerns $\mathbb{Q}/\mathbb{Z}$, so the reader needs that group.
+- atom: grp.permutations.finitary-alternating-group
+  capability: read
+  reason: Part (b) concerns $\mathrm{FAlt}(\mathbb{N})$, the even permutations of $\mathbb{N}$ with finite support, so the reader needs this definition.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Parts (c) and (d) use $\mathbb{Z} \times C_2$ and $\mathbb{Z} \times S_3$, so the reader needs the direct product of groups.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The group $C_2$ in part (c) is a cyclic group, so the reader needs that notion.

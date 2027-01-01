@@ -20,3 +20,13 @@ source_proof_group:
 references:
 - grp.zoo.dicn
 - grp.zoo.q8
+requires:
+- atom: grp.zoo.dn-presentation-rotation-reflection.proof-normal-form-bounds-the-order
+  capability: read
+  reason: The comparison calls it Proof 1, which builds the homomorphism by hand and checks the multiplication rule.
+- atom: grp.zoo.dn-presentation-rotation-reflection.proof-map-onto-the-polygon-group
+  capability: read
+  reason: The comparison calls it Proof 2, which gets the homomorphism from von Dyck's theorem and proves part 5.
+- atom: grp.zoo.dn-presentation-rotation-reflection
+  capability: state
+  reason: The comparison refers to part 5 of the theorem when it says that only Proof 2 proves it.

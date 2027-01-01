@@ -17,6 +17,22 @@ references:
 - grp.actions.p-subgroup-normaliser-congruence
 - grp.pgroups.eg-s3-in-s4
 - grp.pgroups.normalisers-grow.proof-h-acts-on-its-own-cosets
+requires:
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: The answer rejects step (3) because the congruence applies only when the acting group has prime-power order, whereas $K$ has order $6$.
+- atom: grp.pgroups.eg-s3-in-s4
+  capability: apply
+  reason: It supplies that $K$ has order $6$, index $4$, and is its own normaliser.
+- atom: grp.actions.cosets-fixed-by-a-subgroup
+  capability: apply
+  reason: It verifies step (5), the criterion for a coset to be fixed by every element of $K$.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: It shows that left multiplication on the four left cosets really is the action described in step (1).
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: The answer speaks of the orbits of $K$ on the four cosets, so the notion of an orbit and the partition of a set into orbits are needed.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against its stated reason.

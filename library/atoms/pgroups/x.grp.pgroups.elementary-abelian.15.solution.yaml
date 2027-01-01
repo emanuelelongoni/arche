@@ -25,6 +25,13 @@ references:
 - grp.pgroups.false-hamming-corrects-two-errors
 - grp.pgroups.hamming-code
 - grp.pgroups.linear-code
+requires:
+- atom: grp.pgroups.linear-code
+  capability: apply
+  reason: The syndrome is computed as the binary sum of the positions of the letters $1$, which is the syndrome rule for a Hamming code.
+- atom: grp.pgroups.hamming-code
+  capability: apply
+  reason: Part (d) uses the number of letters and the codeword count for $H_4$ supplied by the Hamming-code theorem.
 annotations:
   technique_note:
   - None from the registry. The solution applies the decoding rule.

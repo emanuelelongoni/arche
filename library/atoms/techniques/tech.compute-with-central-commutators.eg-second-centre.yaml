@@ -26,3 +26,25 @@ references:
 - grp.nilpotent.grun-lemma.proof-commutator-map-is-a-homomorphism
 - grp.nilpotent.upper-central-series
 - grp.solvable.abelian-quotient-criterion
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The text shows that $\varphi(g)=[x,g]$ is a homomorphism and speaks of its kernel and image.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The hypothesis $[x,g] \in Z(G)$ and the use that $[x,h]$ is central require the centre $Z(G)$.
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: The product rule $[x,gh]=[x,g]\,(g[x,h]g^{-1})=[x,g][x,h]$ is a commutator identity.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: The containment of $G'$ in the kernel because $\varphi$ maps into the abelian group $Z(G)$ uses the abelian quotient criterion.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The kernel is identified as the centraliser $C_G(x)$.
+- atom: grp.actions.class-size-is-centraliser-index
+  capability: apply
+  reason: 'The concluding equality $[G : C_G(x)] = \lvert \varphi(G) \rvert$ compares the class size with the centraliser index.'
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The set $\varphi(G)$ is used as a subgroup whose coset is the conjugacy class of $x$.

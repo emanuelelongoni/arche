@@ -142,6 +142,10 @@ So $s = 4r\sin\frac\varphi2$ and $y = 2r\sin^2\frac\varphi2 = \frac{s^2}{8r}$.
 On the arch of a cycloid that hangs down, a bead that starts at rest and slides without friction reaches the lowest point after the time $\pi\sqrt{\frac rg}$, from whatever higher point it starts.
 :::
 
+:::note
+*The quickest way down, too.* A ball starts at rest and slides without friction to a lower point that is not straight below. Among all smooth graphs between the two points, [the quickest is again an arc of a cycloid](/atom/ana.variations.brachistochrone). It leaves the start straight down.
+:::
+
 But a clock needs a thread and no rail. How does one lead the bob of a pendulum along a cycloid?
 
 :::pause

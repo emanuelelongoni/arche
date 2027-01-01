@@ -22,6 +22,13 @@ references:
 - grp.zoo.d4
 - grp.zoo.pair-triangle-and-binary-plane
 - grp.zoo.s3-subgroup-lattice
+requires:
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The identity, the four products and the inverses are checked against the subgroup test for $S_i=\lbrace e,\sigma_i\rbrace$.
+- atom: grp.zoo.pair-triangle-and-binary-plane
+  capability: apply
+  reason: Its first case defines each $\sigma_k$ as the reflection in the line through corner $k$ and the centre, so applying $\sigma_k$ twice is the identity.
 annotations:
   technique_note:
   - None from the registry. The solution applies the subgroup test directly to a set with two elements.

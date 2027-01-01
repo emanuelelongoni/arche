@@ -16,3 +16,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: '$C_p$ is the cyclic group of order $p$, and its additive structure is the object on which $\tau$ acts.'
+- atom: grp.products.direct-product
+  capability: read
+  reason: The object is the direct product $C_p \times C_p$, whose pairs $(x,y)$ are exchanged by $\tau$.
+- atom: grp.series.operator-group
+  capability: read
+  reason: The question asks for $\tau$-subgroups, so the notion of a group with a set of operators is needed.
+- atom: grp.series.operator-composition-series
+  capability: read
+  reason: The question asks for all $\tau$-composition series and for the action of $\tau$ on each factor.

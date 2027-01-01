@@ -17,3 +17,25 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The statement concerns a subnormal series $(G_i)$ of $G$ and a subgroup $H$ of $G$.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: read
+  reason: The groups $H\cap G_i$ and $H\cap G_{i+1}$ whose quotient is formed are intersections of subgroups.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $G_i/G_{i+1}$ and its cosets such as $gG_{i+1}$ occur throughout the quoted argument.
+- atom: grp.homs.canonical-projection
+  capability: read
+  reason: The quoted proof introduces the quotient map $q:G_i\to G_i/G_{i+1}$, $g\mapsto gG_{i+1}$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The text says that the restriction $\rho$ of $q$ to $H\cap G_i$ is a homomorphism and asks for its kernel.
+- atom: grp.homs.kernel-image-subgroups
+  capability: read
+  reason: The final quoted sentence uses that the image of $\rho$ is a subgroup of $G_i/G_{i+1}$.
+- atom: grp.homs.first-isomorphism
+  capability: read
+  reason: The final sentence invokes the first isomorphism theorem to identify the quotient by the kernel with the image.

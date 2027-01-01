@@ -21,3 +21,16 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The proposed scheme and its comparison use normal Sylow subgroups and Sylow subgroups for the other prime.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The scheme turns on noticing when a Sylow subgroup is normal.
+- atom: grp.classification.eg-order-12-case-tree
+  capability: read
+  reason: The question asks for the forks of the order-$12$ tree of cases that do or do not recur.
+- atom: grp.classification.order-6.proof-largest-order
+  capability: read
+  reason: The question compares the order-$20$ scheme with the method used in the order-$6$ proof.

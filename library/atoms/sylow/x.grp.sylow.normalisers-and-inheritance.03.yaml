@@ -14,3 +14,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question asks about the three Sylow $2$-subgroups of $S_4$ and the Sylow $2$-subgroups of $H$.
+- atom: grp.zoo.s4-sylow-subgroups
+  capability: read
+  reason: The existence and number of the three Sylow $2$-subgroups of $S_4$ used in the question come from this theorem.

@@ -19,3 +19,25 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis $N\trianglelefteq G$ uses the definition of a normal subgroup.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The condition that $N$ is transitive is the transitivity of its action on $X$.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The decomposition uses the point stabiliser $G_x$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The formula $sns^{-1}$ uses conjugation of elements of $N$.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Writing an element as $ns$ with $n\in N$ and $s\in G_x$ uses a product of subgroups.
+- atom: grp.zoo.s4
+  capability: read
+  reason: Part (c) asks about $S_4$ acting on four points.
+- atom: grp.zoo.f20
+  capability: read
+  reason: Part (c) asks about $F_{20}$ acting on $\mathbb{F}_5$.

@@ -14,3 +14,10 @@ source:
 references:
 - grp.series.cancellation-and-roots
 - grp.series.eg-two-decompositions-of-d6
+requires:
+- atom: grp.series.eg-two-decompositions-of-d6
+  capability: state
+  reason: This example supplies the decomposition $D_6\cong S_3\times C_2$ used to identify $D_6$.
+- atom: grp.series.cancellation-and-roots
+  capability: apply
+  reason: Part 1 cancels $C_2$ from $G\times C_2\cong S_3\times C_2$ and yields $G\cong S_3$.

@@ -29,6 +29,28 @@ references:
 - tech.squeeze-by-coprime-divisibility
 - x.grp.homs.second-isomorphism.09
 - x.grp.homs.second-isomorphism.13
+requires:
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: The solution starts from $HN/N\cong H/(H\cap N)$ and again treats $HN/N$ as a subgroup of $G/N$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: The isomorphism gives $|HN/N|=|H/(H\cap N)|$, since isomorphic groups have the same number of elements.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange in $H$ gives $[H:H\cap N]=|H|/|H\cap N|$ and Lagrange in $G/N$ gives divisibility by $[G:N]$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient $G/N$ is finite of order $[G:N]$, so $HN/N$ sits in a finite group of that order.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The triviality $hN=N$ for every $h\in H$ is turned into $H\subseteq N$ by the criterion for a coset to equal $N$.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The deduction uses that $A_n$ is normal of index $2$ in $S_n$ for $n\ge2$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The subgroup $H=\langle\sigma\rangle$ has the odd order of $\sigma$, so $2$ is coprime to $|H|$.
 annotations:
   technique_note:
   - '[[tech.slide-across-the-diamond]]: the image of $H$ in $G/N$ is identified with $H/(H \cap N)$, so

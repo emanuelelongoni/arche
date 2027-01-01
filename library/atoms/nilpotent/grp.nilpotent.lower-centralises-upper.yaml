@@ -13,6 +13,16 @@ source:
   first: 140
   last: 146
 references: []
+requires:
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The theorem is stated for every term $\gamma_i(G)$ of the lower central series.
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: The terms $Z_i(G)$ and $Z_j(G)$ are those of the upper central series.
+- atom: grp.solvable.commutator-of-subgroups
+  capability: read
+  reason: The expressions $[\gamma_i, Z_i]$ and $[\gamma_i, Z_j]$ use the commutator of two subgroups.
 relations:
 - relation: equivalent-to
   target: grp.nilpotent.lower-against-upper

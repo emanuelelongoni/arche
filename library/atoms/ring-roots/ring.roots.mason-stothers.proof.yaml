@@ -25,6 +25,28 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: ring.multiple.derivative
+  capability: read
+  reason: The proof forms $a',b',c'$ and uses $c'=a'+b'$ from $c=a+b$ for the formal derivative.
+- atom: ring.multiple.simple
+  capability: read
+  reason: A root $\alpha$ of $a$ of multiplicity $e$ is the repeated-factor case whose multiplicity is counted in the proof.
+- atom: ring.splitting.common
+  capability: apply
+  reason: Having no common root and working over the algebraically closed field makes $a$ and $b$ relatively prime, so the divisibility test may be applied.
+- atom: ring.gcd.euler
+  capability: apply
+  reason: From $ab'=a'b$ and the relative primality of $a$ and $b$, the proof concludes $a\mid a'$.
+- atom: ring.multiple.remove.proof
+  capability: apply
+  reason: At a root of multiplicity $e$, the derivative has multiplicity $e-1$, hence $(X-\alpha)^{e-1}$ divides both $a$ and $a'$ and therefore $W$.
+- atom: ring.splitting.one
+  capability: apply
+  reason: Because $K$ is algebraically closed, the polynomials split into linear factors, so their multiplicities sum to $\deg a+\deg b+\deg c$.
+- atom: ring.poly.product-degree
+  capability: apply
+  reason: The inequality $\deg a+\deg b+\deg c-N\le\deg W\le\deg a+\deg b-1$ uses that degree lowers under differentiation and adds under multiplication.
 proves: ring.roots.mason-stothers
 parts:
 - id: idea

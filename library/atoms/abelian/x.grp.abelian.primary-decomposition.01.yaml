@@ -14,3 +14,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group is $A=C_{12}\times C_{18}=\langle x\rangle\times\langle y\rangle$ with $|x|=12$ and $|y|=18$.
+- atom: grp.abelian.primary-component
+  capability: read
+  reason: The question asks for the primary components $A_2$ and $A_3$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: Each of $A_2$ and $A_3$ is to be written as an internal direct product of cyclic subgroups.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The generators $x$ and $y$ and the requested factors generate cyclic subgroups.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The statement specifies the element orders $|x|=12$ and $|y|=18$.

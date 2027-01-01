@@ -24,6 +24,22 @@ references:
 - grp.order.eg-maximal-subgroups-of-z
 - grp.order.eg-minimal-subgroups-of-s3
 - tech.choose-an-extremal-object
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: In (a), Lagrange's theorem gives that a subgroup of a group of prime order has order $1$ or $p$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: In (a), if $h$ has order $n$ and $p$ divides $n$, then $h^{n/p}$ has order $p$.
+- atom: grp.foundations.hasse-diagram
+  capability: apply
+  reason: The first argument uses that covering $\lbrace e\rbrace$ means there is no subgroup strictly between the two.
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: In (b), the subgroups of $\mathbb{Z}$ are precisely the $n\mathbb{Z}$ for $n\ge 0$.
+- atom: grp.order.eg-maximal-subgroups-of-z
+  capability: apply
+  reason: The coatoms of $\operatorname{Sub}(\mathbb{Z})$ are the maximal subgroups, which this example identifies as the $p\mathbb{Z}$ for primes $p$.
 annotations:
   technique_note:
   - '[[tech.choose-an-extremal-object]]: in (a), an atom is a minimal non-trivial subgroup, and minimality

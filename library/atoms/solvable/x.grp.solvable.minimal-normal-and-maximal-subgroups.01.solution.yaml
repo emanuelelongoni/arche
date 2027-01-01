@@ -20,6 +20,37 @@ references:
 - grp.pgroups.normal-meets-centre
 - grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4
 - grp.solvable.minimal-normal-elementary-abelian
+requires:
+- atom: grp.pgroups.normal-meets-centre
+  capability: apply
+  reason: For $D_4$ and $Q_8$ every non-trivial normal subgroup meets the centre, which forces a minimal normal subgroup to equal the order-$2$ centre.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: Minimality leaves only $N=Z$ once the reference order-$2$ normal subgroup $Z$ is contained in $N$.
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  capability: apply
+  reason: For $D_6$ the theorem says a minimal normal subgroup has order $2$, $3$ or $4$.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: read
+  reason: The centre of $D_4$ is $\langle r^2\rangle$ of order $2$, as recorded in the data for $D_4$.
+- atom: grp.zoo.q8-classes-and-centre
+  capability: read
+  reason: The centre of $Q_8$ is $\lbrace\pm1\rbrace$ of order $2$, as recorded in its classes and centre.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: In the abelian group $C_6$ every subgroup is normal, so the minimal normal subgroups are those of prime order.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: For $D_6$ the normal form gives the orders of rotations, the order $2$ of reflections and $r^is\,r^js=r^{i-j}$.
+- atom: grp.zoo.dn-involutions
+  capability: apply
+  reason: The elements of order $2$ in $D_6$ are $r^3$ together with the six reflections, so a subgroup of order $4$ avoiding $r^3$ would consist of reflections.
+- atom: grp.zoo.v4-characterisation
+  capability: apply
+  reason: Since no element of an order-$4$ subgroup of $D_6$ has order $4$, such a subgroup would be a Klein four-group.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The analysis of a normal subgroup of order $2$ or $4$ uses normality in the sense of containing every conjugate.
 annotations:
   technique_note:
   - None from the registry. The solution reads minimal normal subgroups off the centre of a $p$-group

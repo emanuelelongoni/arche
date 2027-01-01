@@ -16,3 +16,22 @@ source:
   last: 426
 references:
 - grp.classification.twist-congruence
+requires:
+- atom: grp.classification.twist-congruence
+  capability: apply
+  reason: Part 1 with $k=3$, $i=1$, $t=3$ gives $y^3 x y^{-3} = x^{27}$; since $y^3 = e$ this is $x = x^{27}$, and $x^4 = e$ gives $x^{27} = x^3$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The claim prescribes order $4$ for $x$ and order $3$ for $y$, so the reader needs the order of an element.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The claim says that $x$ and $y$ generate the group, and later $g^3$ and $g^2$ generate $C_6$, so the reader needs generating sets.
+- atom: grp.free.presentation
+  capability: read
+  reason: The argument passes to the group defined by the presentation $\langle x, y \mid x^4 = y^3 = e,\ y x y^{-1} = x^3 \rangle$, so the reader needs that definition.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The model is the cyclic group $C_6 = \langle g \rangle$, so the reader needs cyclic groups and a generator.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Since $g^3$ and $g^2$ satisfy the relations and generate $C_6$, von Dyck's theorem gives a homomorphism from the presented group onto $C_6$.

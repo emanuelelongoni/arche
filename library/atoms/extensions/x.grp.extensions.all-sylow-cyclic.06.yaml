@@ -13,3 +13,19 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question asks for a normal Sylow $p$-subgroup, so the definition of Sylow subgroup is required.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The hypothesis that all Sylow subgroups are cyclic uses the definition of a cyclic group.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The condition that $p$ does not divide $|G'|$ uses the derived subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The required Sylow subgroup is to be normal, which uses the definition of a normal subgroup.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The requirement that the normal Sylow subgroup not be central uses the definition of central elements.

@@ -24,3 +24,13 @@ references:
 - grp.linear.exceptional-isomorphisms
 - grp.linear.psl-simple
 - grp.linear.same-order-not-isomorphic
+requires:
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: Every group in the two tables is a projective special linear group $PSL_n(\mathbb{F}_q)$, the quotient of $SL_n$ by its scalar matrices.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The theorem says that all eleven listed groups are simple and singles out the simple $PSL_n(\mathbb{F}_q)$ of order below $2000$.
+- atom: fld.finite.context
+  capability: read
+  reason: The tables are indexed by finite fields such as $\mathbb{F}_4$, $\mathbb{F}_8$ and $\mathbb{F}_9$, which are not the integers modulo their size.

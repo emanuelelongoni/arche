@@ -20,6 +20,25 @@ references:
 - grp.actions.fixed-point-congruence
 - grp.actions.orbit-counting
 - grp.actions.pair-triangle-colourings-and-square-conjugation
+requires:
+- atom: grp.actions.colouring-action
+  capability: apply
+  reason: The induced action makes the quarter turn move one black corner round all four corners and lets $r$ swap the two opposite-corner colourings.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The answer sorts the colourings into orbits under $C_4$ and $D_4$ and gives their sizes.
+- atom: grp.actions.orbit-equation
+  capability: apply
+  reason: The displayed sum $16=1+1+4+4+4+2$ uses that the orbit sizes add to the size of the set.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The answer identifies the colourings fixed by $r^2$ and by a diagonal reflection, as well as those fixed by the whole group.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The quarter turn $r$, its square $r^2$, the diagonal reflection and the group $D_4$ come from this description of the symmetries of the square.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: It gives $16 \equiv 2 \pmod 2$ for the groups of order $4$ and $8$, and it makes the fixed counts of $r^2$ and of the reflection even.
 annotations:
   technique_note:
   - None from the registry. The orbits are found by listing, and the congruence is then checked against

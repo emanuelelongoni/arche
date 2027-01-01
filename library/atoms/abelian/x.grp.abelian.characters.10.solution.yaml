@@ -27,6 +27,28 @@ references:
 - grp.abelian.false-dual-has-order-of-group-nonabelian
 - grp.abelian.orthogonality-relations
 - grp.extensions.maschke
+requires:
+- atom: grp.abelian.orthogonality-relations
+  capability: apply
+  reason: Both computations of the sums over $\chi$ use the evaluation of $\sum_{\chi}\chi(g)\overline{\chi(h)}$ as $|G|$ or $0$.
+- atom: grp.abelian.character-extension
+  capability: apply
+  reason: The final step of (c) uses that $|\widehat{G}|=|G|$.
+- atom: grp.abelian.character
+  capability: read
+  reason: The notation $\chi\in\widehat{G}$, the values $\chi(g)$ and their inverses are those of characters of $G$.
+- atom: lin.spaces.functions
+  capability: apply
+  reason: The pointwise vector space of all functions $G\to\mathbb{C}$ is the ambient space in which part (c) speaks of a basis.
+- atom: lin.coords.between
+  capability: apply
+  reason: A spanning set of $|G|$ characters contains a basis, so this statement reducing a spanning set to a basis is used.
+- atom: grp.series.finite-bases-have-the-same-cardinality
+  capability: apply
+  reason: Once a basis contained in the characters is found, every basis has $|G|$ elements, so that basis must be the whole set of $|G|$ characters.
+- atom: lin.coords.basis
+  capability: read
+  reason: (c) concludes that the characters are a basis, so the definition of a basis is required.
 annotations:
   technique_note:
   - None from the registry. The solution exchanges two finite sums and applies the second orthogonality

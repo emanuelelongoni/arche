@@ -13,3 +13,13 @@ source:
 refutes: grp.sylow.false-different-t-different-groups
 references:
 - grp.sylow.order-pq-relation
+requires:
+- atom: grp.sylow.order-pq-presentation
+  capability: state
+  reason: The proof uses the generators $c,d$ of $G_4$ and verifies its relations inside $G_2$, so both presentations and their order $21$ are required.
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: The step from satisfying the relations to the homomorphism sending $c$ to $a$ and $d$ to $b^2$ is the universal property for homomorphisms out of a presented group.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The surjective homomorphism between the two groups of the same order $21$ is concluded to be an isomorphism.

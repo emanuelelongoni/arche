@@ -19,3 +19,10 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: For $D_3$ the normal form gives $r^3=e$, $s^2=e$ and $srsr=e$, which are the relations the proposed rewriting uses.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Step 4 says precisely that $f(gh)=f(g)f(h)$, which is the defining product rule for a homomorphism.

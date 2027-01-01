@@ -12,3 +12,22 @@ source:
   last: 344
 refutes: grp.sylow.false-factorial-converse
 references: []
+requires:
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: read
+  reason: The witness takes $G = C_6$ to be the cyclic group denoted there.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Since $C_6$ is cyclic, this theorem shows that $G = C_6$ is abelian.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: The subgroup $H$ of order $2$ of $G = C_6$ is the divisor subgroup supplied by that theorem.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: With $|G| = 6$ and $H$ of order $2$, Lagrange's theorem gives $[G:H] = 3$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Every subgroup of the abelian group $G = C_6$ is normal, in particular $H$ is normal.
+- atom: grp.cosets.core
+  capability: apply
+  reason: Because $H$ is normal, its conjugates are all $H$, so the core of $H$ is $H$ itself.

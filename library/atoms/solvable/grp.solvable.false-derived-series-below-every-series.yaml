@@ -12,3 +12,10 @@ source:
   last: 383
 references:
 - grp.solvable.derived-series-descends-fastest
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The quantified chain is a subnormal series, so the definition of a subnormal series and its terms is needed.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The assertion compares the derived series terms $G^{(i)}$ with the terms $G_i$ of an arbitrary subnormal series.

@@ -11,3 +11,13 @@ source:
   first: 488
   last: 496
 references: []
+requires:
+- atom: grp.linear.heisenberg-group
+  capability: read
+  reason: The claim concerns the group $H_p$ of unitriangular matrices over the field with $p$ elements.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The entries of the matrices lie in the residue field $\mathbb{F}_p$ modulo the prime $p$.
+- atom: grp.abelian.exponent-of-a-group
+  capability: read
+  reason: The claim asserts that $H_p$ has exponent $p$.

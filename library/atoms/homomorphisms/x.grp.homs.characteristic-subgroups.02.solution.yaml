@@ -43,6 +43,37 @@ references:
 - tech.search-the-small-groups-first
 - tech.show-normal-by-uniqueness
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.homs.false-normal-is-characteristic.witness
+  capability: apply
+  reason: The cited witness in $V_4$ exhibits an automorphism carrying $\lbrace e, a \rbrace$ to $\lbrace e, b \rbrace$.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: It furnishes the automorphism of the four-group $K_1$ that exchanges $r^2$ and $s$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It gives the unique subgroup of a given order in a finite cyclic group and the subgroups $n\mathbb{Z}$ when applied to $\mathbb{Z}$.
+- atom: grp.homs.centre-characteristic
+  capability: apply
+  reason: It says that subgroups determined by their order or by the centre are characteristic, used in the cyclic case and for $Z(D_4)$.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: An infinite cyclic group is isomorphic to $\mathbb{Z}$, which lets the infinite case be reduced to the subgroups of $\mathbb{Z}$.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: It identifies $K_1 = \lbrace e, r^2, s, r^2 s \rbrace$ as a four-group inside $D_4$.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: It supplies that $r^2$ is central in $D_4$ while $s$ is not.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Part (d) starts with the defining condition $f(H)=H$ for every $f\in\operatorname{Aut}(G)$.
+- atom: grp.homs.characteristic-implies-normal
+  capability: apply
+  reason: It gives that $H$ and $K$ are normal, so their product $HK$ is a subgroup.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: It guarantees that the product $HK$ of the two normal subgroups is a subgroup.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] for (a) and (c); [[tech.show-normal-by-uniqueness]] for the

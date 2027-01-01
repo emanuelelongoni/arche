@@ -12,3 +12,10 @@ source:
   last: 561
 references:
 - grp.products.product-of-structures
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: The claim says that the product of two fields is itself a field.
+- atom: grp.products.product-of-structures
+  capability: read
+  reason: The object under discussion is the product of two structures, here two fields.

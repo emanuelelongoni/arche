@@ -168,7 +168,7 @@ Let a rectangle be divided into squares by a grid, and let $d$ be differences on
 The second part has one idea. Let everybody who crosses the line upwards climb $s$, and descend $s$ if they cross it downwards. [Nobody climbs anywhere else.][^line] These are differences too. Around the missing square their sum is $s$, because one crosses the line once. Around another square that the line meets, one crosses it once upwards and once downwards, so the sum is $0$. So our differences and these have the same sum around every square. Subtract them, and all sums are $0$. By the first part the rest comes from heights, so it adds nothing along a closed walk. Along such a walk our differences have the same sum as those of the line, and that is $w \cdot s$. *After one has subtracted what comes from heights, all that was wrong stands on this line.*
 
 [^line]: ![line]
-  The dark square is missing. An arrow is a step up by $s$, and all other edges are level.
+  The shaded square is missing. An arrow is a step up by $s$, and all other edges are level.
 
 And the line could have been another one, straight or not, from the hole to the border, as long as it passes through no corner of a stone. (Then one counts how often a walk crosses it from its right side to its left, as seen from the hole.) It only has to be somewhere.
 

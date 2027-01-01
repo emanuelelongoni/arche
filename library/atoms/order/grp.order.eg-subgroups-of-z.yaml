@@ -16,3 +16,19 @@ references:
 - grp.order.eg-divisibility-complete
 - grp.order.eg-maximal-subgroups-of-z
 - grp.order.subgroups-of-cyclic-as-divisors
+requires:
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: The correspondence between subgroups and divisors reverses inclusion, so meet and join are computed from $\operatorname{lcm}$ and $\gcd$.
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: The intersection and join of two subgroups are the meet and join in the subgroup lattice.
+- atom: grp.order.eg-divisibility-complete
+  capability: apply
+  reason: The conventions $\operatorname{lcm}(m,0)=0$ and $\gcd(m,0)=m$, and the gcd of two integers, are taken from this complete lattice example.
+- atom: grp.order.eg-maximal-subgroups-of-z
+  capability: apply
+  reason: The coatoms of $\operatorname{Sub}(\mathbb{Z})$ are exactly the prime multiples $p\mathbb{Z}$.
+- atom: grp.order.covering-and-hasse
+  capability: read
+  reason: The phrase subgroup covering $\lbrace 0 \rbrace$ uses the covering relation defined there.

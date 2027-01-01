@@ -19,3 +19,13 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The argument is about a homomorphism $f:G\to H$, its preimage $f^{-1}(L)$, and the image $f(f^{-1}(L))$.
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: The expressions $f(f^{-1}(L))$ and $x\in f^{-1}(L)$ are the image and preimage of a subset, whose definitions the steps use.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The claim is made for every subgroup $L$ of $H$, and the counterexample must also use a subgroup.

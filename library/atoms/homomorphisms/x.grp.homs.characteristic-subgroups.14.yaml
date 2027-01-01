@@ -14,3 +14,16 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Both parts ask for a group of the smallest possible order.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (a) concerns a normal subgroup that is not characteristic.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Both parts use the notion of a characteristic subgroup.
+- atom: grp.homs.fully-invariant-subgroup
+  capability: read
+  reason: Part (b) concerns a characteristic subgroup that is not fully invariant.

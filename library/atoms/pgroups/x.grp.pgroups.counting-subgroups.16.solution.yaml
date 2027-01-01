@@ -41,6 +41,19 @@ references:
 - grp.pgroups.order-p-cubed
 - tech.do-linear-algebra-over-fp
 - tech.tabulate-and-guess
+requires:
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: For $k=n-1$ the subgroups of order $p^{n-1}$ being counted are exactly the maximal subgroups.
+- atom: grp.pgroups.maximal-subgroup-count
+  capability: apply
+  reason: It gives the number of maximal subgroups as $(p^d - 1)/(p - 1) = 1 + p + p^2 + \cdots + p^{d-1}$.
+- atom: grp.pgroups.cyclic-iff-one-maximal
+  capability: apply
+  reason: Since $G$ is not cyclic, it forces $d \ge 2$, so every term from $p^2$ onward is divisible by $p^2$.
+- atom: grp.pgroups.pair-subgroup-counts-of-d4-and-q8
+  capability: apply
+  reason: It supplies the counts $5$ and $1$ of subgroups of order $2$ in $D_4$ and $Q_8$, and the count $3$ of maximal subgroups in each.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.do-linear-algebra-over-fp]].'

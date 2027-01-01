@@ -22,6 +22,31 @@ references:
 - grp.abelian.cyclic-of-maximal-order-is-direct-factor
 - grp.abelian.false-every-cyclic-subgroup-is-a-factor
 - grp.abelian.false-maximal-cyclic-subgroup-is-a-factor
+requires:
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: The conditions $\langle(1,0)\rangle\cap X=\lbrace0\rbrace$ and product $A$, and similarly for $\langle v\rangle$, are the definition of an internal direct factor.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The additions and powers of the pairs $(0,1)$, $(4,1)$ and $(2,1)$ are taken componentwise in the direct product.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The solution says that $v$ has order $4$ and lists elements of order $2$ and $4$, so the definition of the order of an element is being used.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: The cyclic subgroups $\langle v\rangle$ and $\langle(a,b)\rangle$ are computed from the powers of their generators.
+- atom: grp.zoo.cn-generators
+  capability: apply
+  reason: It supplies the orders of residues in $\mathbb{Z}/8$ and $\mathbb{Z}/2$, which yield the elements of order $2$ and $4$ listed in $A$.
+- atom: grp.zoo.cn
+  capability: read
+  reason: The additions and residue representatives in $\mathbb{Z}/8$ and $\mathbb{Z}/2$ belong to these cyclic groups.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of a complement is read as $16/8=2$, and an order-$4$ subgroup is constrained by the divisors of $16$ and of $8$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: For $X=\langle x\rangle$ with intersection $\lbrace0\rbrace$, it gives $16$ elements for $\langle(1,0)\rangle X$, so that product is $A$.
 annotations:
   technique_note:
   - None from the registry. Part (a) relies on the existence of a complement proved in the third worked

@@ -15,3 +15,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The question concerns automorphisms of $Q_8$ and names the elements $A$, $B$ and $C$, so their definition is required.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Parts (a), (b) and (c) ask for automorphisms of $Q_8$, so the definition of an automorphism is required.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: Parts (a) and (b) ask which automorphisms are inner, so the definition of an inner automorphism is required.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (b) asks whether the automorphisms fixing $A$ form a cyclic group of order $4$, so the meaning of cyclic is needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (c) asks for the order of an automorphism, so the order of a group element must be understood.

@@ -12,3 +12,12 @@ source:
   last: 525
 refutes: grp.homs.false-fixed-point-free-infinite
 references: []
+requires:
+- atom: grp.zoo.z-automorphisms
+  capability: apply
+  reason: The map $f(a)=-a$ is an automorphism of $\mathbb{Z}$ under addition by the description of automorphisms of $\mathbb{Z}$, and it fixes only $a=0$.
+lean:
+  path: lean/Arche/Lessons/EasyPieces/FixedPointFreeInfinite.lean
+  declaration: Arche.Lessons.EasyPieces.FixedPointFreeInfinite.main
+  scope: The map a to -a on the integers fixes only 0, and -a + f(a) = -2a takes exactly the even values. For every
+    group the fibres of the map and its injectivity are as in the text. The false claim is refuted.

@@ -17,3 +17,22 @@ source_proof_group:
 - grp.foundations.finitely-generated-has-maximal.proof-enumerate-the-elements
 references:
 - tech.take-a-maximal-object-by-zorn
+requires:
+- atom: grp.foundations.finitely-generated-has-maximal
+  capability: read
+  reason: The comparison is about two proofs of this theorem on maximal subgroups of finitely generated groups.
+- atom: grp.foundations.finitely-generated-has-maximal.proof-union-of-chain-stays-proper
+  capability: read
+  reason: This is the proof through Zorn's lemma whose nonconstructive nature is compared.
+- atom: grp.foundations.finitely-generated-has-maximal.proof-enumerate-the-elements
+  capability: read
+  reason: This is the recursive enumeration proof whose construction of the maximal subgroup is compared.
+- atom: tech.finitely-many-elements-lie-in-one-member
+  capability: apply
+  reason: Both proofs use the fact that finitely many elements lying in the union of a chain lie in one member, which this technique states.
+- atom: grp.foundations.countable-generation
+  capability: apply
+  reason: The enumeration proof needs the group to be countable, and this theorem supplies countability from finite generation.
+- atom: grp.order.zorn
+  capability: read
+  reason: The first proof obtains the maximal subgroup from Zorn's lemma, whose statement is given there.

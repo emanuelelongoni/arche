@@ -17,6 +17,31 @@ source:
 references:
 - A.xIV.2.17
 - x.ring.witt.square
+requires:
+- atom: ring.witt.units
+  capability: apply
+  reason: In the division ring $R$ with $64$ elements, every nonzero element is a unit, so the unit group has order $63$.
+- atom: grp.sylow.existence
+  capability: apply
+  reason: Sylow existence gives a subgroup of order $9$ inside the unit group of order $63$.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: A group of order $9$, being the square of a prime, is abelian, so the Sylow subgroup $G$ is abelian.
+- atom: ring.seq.roman
+  capability: read
+  reason: The discussion of proper division subrings of $R$ uses the fact that a subring inherits the operations and constants of $R$.
+- atom: ring.witt.centre-subring
+  capability: read
+  reason: The centre is the subring of elements commuting with every element of $R$, which is where $G$ is placed in the final step.
+- atom: ring.witt.centraliser-division
+  capability: apply
+  reason: For every member of $G$, its ring centraliser is a division subring, so the elements commuting with every member of $G$ are governed by division subrings.
+- atom: ring.maps.subring-lattice
+  capability: apply
+  reason: The elements commuting with every member of $G$ form the intersection of those centralisers, and intersections of subrings are again subrings.
+- atom: ring.witt.centre-field
+  capability: apply
+  reason: The centre of a division ring is a field, hence a division subring to which the exclusion of proper division subrings applies.
 task:
   parts:
   - x.ring.witt.sixty-four.sylow

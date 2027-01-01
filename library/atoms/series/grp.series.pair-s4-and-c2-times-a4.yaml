@@ -35,3 +35,52 @@ references:
 - grp.series.counting-composition-series
 - grp.series.indecomposability-criteria
 - x.grp.series.chief-series.03
+requires:
+- atom: grp.zoo.s4
+  capability: read
+  reason: It supplies the group $S_4$ whose normal subgroups, chief series and composition series form Case 1.
+- atom: grp.zoo.a4
+  capability: read
+  reason: It supplies $A_4$, the nontrivial factor in $C_2\times A_4$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The direct product is the construction of $C_2\times A_4$, with $Z=C_2\times1$ and $A=1\times A_4$ as its two factors.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: This theorem gives the normal subgroups $1$, $V_4$, $A_4$, $S_4$ from which the unique chief series of $S_4$ is read.
+- atom: grp.series.chief-series
+  capability: read
+  reason: The comparison is about chief series, their number and their chief factors, so this definition supplies the terms.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The entries $c(S_4)=3$ and $c(G)=24$ count composition series of the two groups.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The assertion that the two groups have the same composition factors uses composition factors and composition length.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: The minimal normal subgroups of the two groups decide their socles and their decomposability.
+- atom: grp.series.socle
+  capability: read
+  reason: The socle orders $4$ for $S_4$ and $8$ for $C_2\times A_4$ are compared using this notion.
+- atom: grp.series.centraliser-of-a-chief-factor
+  capability: read
+  reason: Whether a chief factor is central is decided through its centraliser as defined there.
+- atom: grp.series.chief-jordan-holder
+  capability: apply
+  reason: It guarantees that matched chief factors are isomorphic and that the number of central chief factors does not depend on the chosen series.
+- atom: grp.zoo.s4-quotient-by-v4
+  capability: apply
+  reason: It supplies that $S_4/V_4$ is a non-abelian group of order $6$, so the factor $A_4/V_4$ is not central.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: It supplies $Z(S_4)=1$, which makes $V_4$ not central in $S_4$.
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The comparison of direct decompositions uses Remak decompositions and indecomposable factors.
+- atom: grp.series.indecomposability-criteria
+  capability: apply
+  reason: Part 2 shows that $S_4$, having a unique minimal normal subgroup, is indecomposable.
+- atom: grp.series.counting-composition-series
+  capability: apply
+  reason: It gives $c(S_4)=3$ and the recursion $c(G)=c(A_4)+c(C_2^3)=3+21=24$.

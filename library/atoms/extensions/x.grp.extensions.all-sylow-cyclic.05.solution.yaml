@@ -31,6 +31,46 @@ references:
 - grp.solvable.schur-zassenhaus
 - grp.sylow.normal-iff-unique
 - tech.pass-through-a-characteristic-subgroup
+requires:
+- atom: grp.extensions.all-sylow-cyclic
+  capability: apply
+  reason: Part (a) uses $G'=\langle a\rangle$ of order $m$ and $\gcd(m,n)=1$, and part (c) uses that $m$ is odd, from the structure theorem.
+- atom: grp.sylow.sylow-subgroup
+  capability: apply
+  reason: The subgroup $P$ of order $p^v$ is identified as a Sylow $p$-subgroup of $G$, which uses the definition of Sylow subgroup.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The existence and uniqueness of the subgroup of order $p^v$ in $\langle a\rangle$, and of a subgroup of index $2$ in a cyclic quotient, use the subgroup theorem for cyclic groups.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Uniqueness of the subgroup of its order in $\langle a\rangle$ makes it invariant under every automorphism, so the definition of a characteristic subgroup is what yields characteristicity.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: The step from characteristic in $G'$ to normal in $G$ is the proposition on characteristic subgroups of normal subgroups.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: In part (a) the normal Sylow subgroup is concluded to be the only one, and in parts (b) and (d) non-normality is read from there being three Sylow $2$-subgroups.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The counterexamples for parts (b) and (d) use $S_3$, its derived subgroup of index $2$, and its three subgroups of order $2$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The preimage in $G$ of a subgroup of $G/G'$ is a subgroup of the same index, which is the correspondence theorem for subgroups of a quotient.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The index-$2$ subgroup obtained from $G/G'$ is normal by the theorem on index-$2$ subgroups.
+- atom: grp.products.complement
+  capability: apply
+  reason: Part (e) uses the definition of a complement to rule out complements for the order-$2$ subgroup of $C_4$ and for the centre of the dicyclic group.
+- atom: grp.extensions.metacyclic-group
+  capability: read
+  reason: The witness $C_4$ is called a Z-group, so the definition of Z-group as a group all of whose Sylow subgroups are cyclic is used for the witnesses in part (e).
+- atom: grp.zoo.dic3-data-sheet
+  capability: apply
+  reason: The non-abelian witness of order $12$ has centre of order $2$ containing its only element of order $2$, as recorded for the dicyclic group of order $12$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: A subgroup of order $6$ has an element of order $2$ because $2$ divides its order, which is Cauchy's theorem.
 annotations:
   technique_note:
   - '[[tech.pass-through-a-characteristic-subgroup]], in (a).'

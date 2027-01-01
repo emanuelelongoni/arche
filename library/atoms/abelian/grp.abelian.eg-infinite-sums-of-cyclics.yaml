@@ -19,3 +19,28 @@ source:
 references:
 - grp.abelian.torsion-need-not-split
 - grp.order.eg-elementary-abelian-is-a-sum
+requires:
+- atom: grp.abelian.sum-of-cyclic-groups
+  capability: read
+  reason: The example lists groups such as $\bigoplus_{n\ge1}\mathbb{Z}$ and $\bigoplus_{n\ge2}\mathbb{Z}/n\mathbb{Z}$ that are direct sums of cyclic groups.
+- atom: grp.products.direct-sum
+  capability: read
+  reason: The symbol $\bigoplus$ denotes the direct sum of the cyclic summands, in which each element involves finitely many summands.
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: '$\Sigma=\bigoplus_{n\ge1}\mathbb{Z}$ and $\mathbb{Q}_{>0}$ are free abelian with the bases $\{e_n\}$ and the primes.'
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: Unique factorisation of positive integers gives that the primes form a basis of the multiplicative group $\mathbb{Q}_{>0}$.
+- atom: grp.abelian.torsion-subgroup
+  capability: read
+  reason: '$\bigoplus_{n\ge2}\mathbb{Z}/n\mathbb{Z}$ is a torsion group with elements of every finite order, and the torsion elements of $\prod_p\mathbb{Z}/p\mathbb{Z}$ are collected.'
+- atom: grp.abelian.torsion-need-not-split
+  capability: apply
+  reason: Part 1 identifies the torsion subgroup of $\prod_p\mathbb{Z}/p\mathbb{Z}$ as the direct sum $\bigoplus_p\mathbb{Z}/p\mathbb{Z}$.
+- atom: grp.order.eg-elementary-abelian-is-a-sum
+  capability: apply
+  reason: Any infinite abelian group $E$ with $pE=0$ for a prime $p$ is a direct sum of copies of $C_p$.
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The argument that finitely many elements involve only finitely many summands shows that none of these groups is finitely generated.

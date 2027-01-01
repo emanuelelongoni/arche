@@ -24,6 +24,16 @@ references:
 - grp.solvable.central-commutator-powers
 - tech.compute-with-central-commutators.eg-heisenberg-exponent
 - tech.expand-one-plus-nilpotent-binomially
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The powers of $A$ and $B$ are computed as powers of matrices in $GL_3(\mathbb{F}_3)$ and $GL_4(\mathbb{F}_3)$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The computations $B^3 \ne I$, $B^9 = I$, $A^3 = I$ and $A \ne I$ give the orders $9$ and $3$.
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: Since $I$ and $N$ commute, the binomial theorem expands $(I+N)^3$, and in characteristic $3$ its middle coefficients vanish.
 annotations:
   technique_note:
   - '[[tech.expand-one-plus-nilpotent-binomially]].'

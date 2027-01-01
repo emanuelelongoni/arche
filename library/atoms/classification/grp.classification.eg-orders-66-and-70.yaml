@@ -24,3 +24,28 @@ source:
   last: 324
 references:
 - grp.sylow.order-pq
+requires:
+- atom: grp.classification.order-30.proof-by-counting
+  capability: read
+  reason: The opening says the proof for order $30$ runs unchanged, and the counting of the unique subgroups of orders $3$, $5$ and $11$ or $7$ follows that argument.
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: The numbers of subgroups of order $11$, $7$ and $5$ are found from the Sylow divisibility and congruence conditions.
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: The subgroup $PQ$ of order $33$ or $35$ is cyclic by the cyclic statement for two primes.
+- atom: grp.classification.twist-is-unit-and-has-order-dividing-conjugator-order
+  capability: apply
+  reason: For the involution $b$ and the normal cyclic subgroup of order $33$ or $35$, this proposition gives $t^2 \equiv 1$ modulo that order.
+- atom: grp.classification.twist-determines-the-group
+  capability: apply
+  reason: Each admitted value of $t$ names the group, for instance $C_3\times D_{11}$ for $t=10$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The centres of orders $66,3,11,1$ and $70,5,7,1$ compare the four groups.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The counts $1,11,3,33$ and $1,7,5,35$ are counts of involutions, that is, elements of order $2$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The groups $D_{11}$, $D_{33}$, $D_7$ and $D_5$ are dihedral groups as defined there.

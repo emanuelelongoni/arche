@@ -17,6 +17,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: prob.independence.definition
+  capability: read
+  reason: The receiver is told one of the two other cards, so the conditional chances underlying $Y$ and $H(X\mid Y)$ are needed.
+- atom: prob.finite.entropy
+  capability: read
+  reason: Part (a) asks for the conditional entropy $H(X\mid Y)$ of the card drawn given what the receiver knows.
 exercises:
 - atom: prob.entropy.known-to-receiver
   capability: recognise

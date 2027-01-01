@@ -21,3 +21,16 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.sylow.counting
+  capability: state
+  reason: Line C uses the divisibility and congruence restrictions on $n_q$, and the question uses the notation $n_q$.
+- atom: grp.sylow.elements-of-order-p
+  capability: state
+  reason: Line A counts $p^2(q-1)$ elements of order $q$, which is what the theorem on elements of prime order allows.
+- atom: grp.sylow.normal-iff-unique
+  capability: state
+  reason: Lines E and F assert that a unique Sylow subgroup is normal, so the exact criterion is being examined.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The lines speak of Sylow $p$- and $q$-subgroups of orders $p^2$ and $q$, so their definition is needed.

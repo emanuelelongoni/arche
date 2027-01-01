@@ -17,3 +17,22 @@ source_proof_group:
 - grp.nilpotent.frattini-supplement.proof-discard-the-generators-of-phi
 references:
 - grp.nilpotent.false-frattini-supplement-infinite
+requires:
+- atom: grp.nilpotent.frattini-supplement.proof-put-h-inside-a-maximal-subgroup
+  capability: reconstruct
+  reason: This is the subgroup-and-intersection proof whose need to put a proper subgroup inside a maximal subgroup is contrasted.
+- atom: grp.nilpotent.frattini-supplement.proof-discard-the-generators-of-phi
+  capability: reconstruct
+  reason: This is the element-removing proof whose use of finitely many non-generators is contrasted.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The maximal-subgroup proof works with the description of $\Phi(G)$ as an intersection of maximal subgroups.
+- atom: grp.nilpotent.frattini-subgroup
+  capability: state
+  reason: The element-removing proof uses the description of $\Phi(G)$ as the set of non-generators.
+- atom: grp.order.maximal-subgroup-exists
+  capability: state
+  reason: The maximal-subgroup proof's need that every proper subgroup lie in a maximal subgroup is supplied by that theorem.
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The contrast between the hypotheses depends on whether $G$ or $\Phi(G)$ is finitely generated.

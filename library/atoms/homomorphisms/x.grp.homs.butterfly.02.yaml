@@ -17,3 +17,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.a4
+  capability: read
+  reason: The question takes place in $A_4$ and names its subsets $V_4$ and $T$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The elements $(1 2 3)$ and $(1 2)(3 4)$ are written in cycle notation.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The task is to check the normality hypotheses of the butterfly lemma and to ask for $B_0 \trianglelefteq B$.
+- atom: grp.homs.butterfly-configuration
+  capability: read
+  reason: The six subgroups $C$, $K$, $L$, $L_0$, $R$, $R_0$ and the three quotients are those of a butterfly configuration.

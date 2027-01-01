@@ -17,3 +17,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The problem asks about divisibility and products involving $\exp(G)$, $\exp(H)$ and $\exp(G/H)$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $G/H$ and its exponent appear in all three parts, so the reader needs the quotient group construction.
+- atom: grp.cosets.abelian-all-normal
+  capability: recognise
+  reason: Since $G$ is abelian, $H$ is normal and the quotient $G/H$ is defined without further check.

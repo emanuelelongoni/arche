@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The group has order $p^n$ and the desired factors and subgroups have specified orders.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The problem asks for a series whose terms are normal in $G$ and whose factors have order $p$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The requested series must have every term normal in $G$, and the conclusion requires normal subgroups of order $p^k$.

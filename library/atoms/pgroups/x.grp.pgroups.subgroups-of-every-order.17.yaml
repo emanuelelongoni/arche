@@ -19,3 +19,13 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Steps (2) and (3) speak of a subgroup being normal in $N$ and in $G$, so the definition of normality must be checked.
+- atom: grp.pgroups.subgroups-of-every-order
+  capability: read
+  reason: Step (2) invokes the theorem of the lesson applied to $N$ to get a normal subgroup of $N$ of order $p^{k-1}$.
+- atom: grp.pgroups.normal-subgroups-around-a-normal-subgroup
+  capability: read
+  reason: The question identifies the claim as part 1 of the theorem on normal subgroups around a normal subgroup in the case $j = k - 1$.

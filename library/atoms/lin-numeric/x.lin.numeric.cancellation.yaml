@@ -16,6 +16,13 @@ source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
 references: []
+requires:
+- atom: lin.numeric.floating
+  capability: read
+  reason: The calculations for $b=50$ are to be made with three decimal digits and rounded after every operation, which is rounded floating-point calculation.
+- atom: lin.numeric.rounding
+  capability: read
+  reason: Part (c) compares the relative error of $b-w$ with that of the rearranged formula.
 exercises:
 - atom: lin.numeric.floating
   capability: apply

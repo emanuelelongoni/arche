@@ -17,3 +17,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.powers-in-a-monoid
+  capability: read
+  reason: Part (a) asks for $a^n$ and $c^n$ with $n$ nonnegative in the monoid $M$, which are the powers in a monoid.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: Part (b) ranges over every integer $n$, so it uses the extension of powers to negative exponents in a group.
+- atom: ring.divisors.matrices
+  capability: read
+  reason: Part (c) takes place in the monoid of $2$-by-$2$ real matrices under multiplication, whose product is the matrix product.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: Part (c) asks that $g$ be not invertible, so the notion of an invertible element of a monoid is needed.

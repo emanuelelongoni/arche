@@ -12,3 +12,16 @@ source:
   last: 481
 references:
 - grp.zoo.q8
+requires:
+- atom: grp.actions.commuting-pairs
+  capability: apply
+  reason: The probabilities $3/6$ and $2/5$ are computed by counting the commuting pairs from the conjugacy classes.
+- atom: grp.actions.commuting-probability-bound
+  capability: apply
+  reason: The assertion that $D_4$ and $Q_8$ with $k = 5 = \frac{5}{8} \cdot 8$ attain the bound is this $5/8$ bound on the number of classes.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The orders of $Z$ in $S_3$, $D_4$, $Q_8$ and the trivial centre of $D_5$ are used in the quoted bound $(|G| + |Z|)/2$ and in counting classes.
+- atom: grp.zoo.q8-versus-d4
+  capability: read
+  reason: It states that $D_4$ and $Q_8$ both have class sizes $1, 1, 2, 2, 2$ and a centre of order $2$, giving $k=5$ and index $4$.

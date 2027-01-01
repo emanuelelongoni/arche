@@ -21,3 +21,13 @@ references:
 - grp.linear.bruhat-cell-size.proof-count-the-free-entries
 - grp.linear.bruhat-cell-size.proof-intersect-b-with-its-conjugate
 - x.grp.linear.borel-and-bruhat.17
+requires:
+- atom: grp.linear.bruhat-cell-size.proof-intersect-b-with-its-conjugate
+  capability: read
+  reason: The intersection proof counts the cell using only the double-coset size and $B\cap P_wBP_w^{-1}$.
+- atom: grp.linear.bruhat-cell-size.proof-count-the-free-entries
+  capability: read
+  reason: The normal-form proof parametrises $BP_wB$ and exhibits it in bijection with $F^{\ell(w)}\times B$.
+- atom: grp.linear.bruhat-normal-form
+  capability: read
+  reason: The comparison uses the entries of $U_w$ and their freedom inside $BP_wB$.

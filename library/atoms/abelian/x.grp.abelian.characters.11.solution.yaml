@@ -22,6 +22,22 @@ references:
 - grp.homs.correspondence
 - grp.order.lattice
 - tech.dualise-the-statement
+requires:
+- atom: grp.abelian.annihilator-correspondence
+  capability: apply
+  reason: The proof uses parts 3 and 4 of the annihilator correspondence to pass between $Y=L^\perp$ and $L\le H\cap K$.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: The assertions that $HK$ and $Y=H^\perp K^\perp$ are subgroups use the criterion for a product of subgroups to be a subgroup.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The products $HK$ and $H^\perp K^\perp$ in the text are products of subgroups as sets.
+- atom: grp.abelian.character
+  capability: read
+  reason: The step $\chi(hk)=\chi(h)\chi(k)=1$ uses that characters are homomorphisms.
+- atom: grp.abelian.double-annihilator
+  capability: read
+  reason: The notation $Y_\perp$ and $H^\perp$ in the proof is the annihilator notation.
 annotations:
   technique_note:
   - '[[tech.dualise-the-statement]].'

@@ -22,3 +22,31 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The context and several candidate lines speak of a normal Hall subgroup $N$ and of $N/Z$ as Hall in $G/Z$.
+- atom: grp.products.complement
+  capability: read
+  reason: Lines A, C and F discuss complements in $G$, $G/Z$ and $K$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The case under consideration has a Sylow $p$-subgroup $P$ of $N$.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Line B uses that $Z$ is characteristic in $P$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Line E introduces $Z=Z(P)$ and uses its abelianness.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Lines A, X and Y form and examine the quotients $G/Z$ and $N/Z$.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: It is what would justify the step in line B from characteristic in $P$ to normal in $G$.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: It is what makes the centre $Z=Z(P)$ in line E non-trivial.
+- atom: grp.solvable.schur-zassenhaus-abelian-case
+  capability: read
+  reason: Line F invokes the abelian case to obtain a complement $H$ in $K$.

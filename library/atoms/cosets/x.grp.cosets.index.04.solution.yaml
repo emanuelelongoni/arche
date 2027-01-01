@@ -21,6 +21,19 @@ references:
 - grp.cosets.lagrange
 - grp.cosets.product-formula
 - tech.partition-and-compare-sizes
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The lines speak of the indices $[G:H]=m$, $[H:K]=n$ and the conclusion $[G:K]=mn$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: All the lines use left cosets $g_iH$, $h_jK$ and $g_i h_j K$.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: Line D cites Lagrange's theorem, and the explanation says why quoting it here would also require $G$ to be finite.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Line H assumes $K$ is normal in $H$ to write $h_jK=Kh_j$, and the explanation says this is not given or needed.
 annotations:
   technique_note:
   - '[[tech.partition-and-compare-sizes]].'

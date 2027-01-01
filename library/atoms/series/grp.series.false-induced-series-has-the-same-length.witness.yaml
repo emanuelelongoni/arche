@@ -13,3 +13,10 @@ source:
 refutes: grp.series.false-induced-series-has-the-same-length
 references:
 - grp.series.subnormal-subgroup
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The witness writes the series $S_3$ over $A_3$ over $1$ and counts its non-trivial factors, so the definition of a series and its factors is needed.
+- atom: grp.series.series-on-subgroups-and-quotients
+  capability: apply
+  reason: The induced terms come from intersecting the original series with $H$, which is the subgroup part of the theorem.

@@ -12,3 +12,10 @@ source:
   last: 487
 references:
 - grp.order.finite-lattice-is-complete
+requires:
+- atom: grp.foundations.meet-and-join
+  capability: read
+  reason: It defines the meet of two elements, the operation every pair is assumed to have.
+- atom: grp.foundations.lattice
+  capability: read
+  reason: It defines a lattice as requiring both meets and joins, the property the claim asserts.

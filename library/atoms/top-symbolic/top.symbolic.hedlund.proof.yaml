@@ -21,6 +21,22 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: top.symbolic.subshift
+  capability: read
+  reason: The proof uses the metric topology on sequences and the fact that a subshift is closed and invariant under the shift.
+- atom: top.compact.countable-product
+  capability: apply
+  reason: The compactness of the product of finitely many symbols over the integers supplies a compact ambient sequence space.
+- atom: top.sep.cut
+  capability: apply
+  reason: A subshift is compact because it is a closed subset of that compact product.
+- atom: top.compact.heine-cantor
+  capability: apply
+  reason: Uniform continuity on the compact subshift gives one window size $r$ controlling the value at the zeroth place.
+- atom: top.infinity.bijection
+  capability: apply
+  reason: A continuous bijection from the compact subshift to a metric subshift has a continuous inverse.
 proves: top.symbolic.hedlund
 parts:
 - id: idea

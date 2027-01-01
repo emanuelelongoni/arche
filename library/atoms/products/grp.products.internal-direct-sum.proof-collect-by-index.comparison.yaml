@@ -19,3 +19,22 @@ source_proof_group:
 - grp.products.internal-direct-sum.proof-collect-by-index
 references:
 - grp.products.internal-product-of-many
+requires:
+- atom: grp.products.internal-direct-sum.proof-reduce-to-finitely-many
+  capability: read
+  reason: The finite-reduction proof is one of the two proofs compared, and the comparison follows its use of finitely many members.
+- atom: grp.products.internal-direct-sum.proof-collect-by-index
+  capability: read
+  reason: The collecting proof is the other proof compared, and the comparison follows its use of the elementwise hypotheses.
+- atom: grp.products.internal-product-of-many
+  capability: state
+  reason: The finite-reduction proof treats the finite theorem on products of several factors as a black box, so that theorem's content matters.
+- atom: grp.products.internal-direct-sum
+  capability: state
+  reason: The comparison refers to hypotheses (N), (I), (G), to the restricted product, and to part (d) of the internal direct sum theorem.
+- atom: grp.products.normal-trivial-intersection-commute
+  capability: read
+  reason: The collecting proof uses the fact that normal subgroups with trivial intersection commute.
+- atom: grp.products.independent-products-nontrivial
+  capability: read
+  reason: The collecting proof uses the cancellation property that non-trivial pieces in an independent family never cancel.

@@ -37,6 +37,34 @@ references:
 - grp.series.eg-idempotent-endomorphisms-of-small-groups
 - grp.series.false-sum-of-nilpotent-endomorphisms-is-nilpotent
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: It supplies that every element of $V_4$ other than $e$ has order $2$.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: Since every non-identity element has order $2$, this makes $V_4$ a vector space of dimension $2$ over $\mathbb{F}_2$.
+- atom: grp.zoo.v4-automorphisms
+  capability: apply
+  reason: This theorem gives the count of $6$ automorphisms by their action on the three elements other than $e$.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: The five subgroups listed there leave only the three order-$2$ subgroups as possible kernels of a non-zero nilpotent endomorphism.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The first isomorphism theorem accounts for the assertion that $\operatorname{im} f$ has order $2$ once $\ker f$ has order $2$.
+- atom: grp.series.normal-endomorphism
+  capability: read
+  reason: The definition of nilpotence is what excludes an endomorphism that fixes a non-zero $c'$ and singles out the maps $N_c$.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: It explains why the quotient map onto $V_4 / \langle c \rangle$ followed by the isomorphism onto $\langle c \rangle$ gives the endomorphism $N_c$.
+- atom: grp.series.sum-of-endomorphisms
+  capability: apply
+  reason: Part (b) uses the pointwise sum $N_c + N_d$ and evaluates it on $c$, $d$ and $cd$.
+- atom: lin.bases.matrix-laws
+  capability: apply
+  reason: Part (b) identifies linear endomorphisms of $\mathbb{F}_2^2$ with all $2 \times 2$ matrices over $\mathbb{F}_2$, so there are $16$.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]]: $V_4$ is read as a plane over $\mathbb{F}_2$.'

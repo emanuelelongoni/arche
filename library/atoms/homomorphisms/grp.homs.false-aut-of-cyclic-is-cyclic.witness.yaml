@@ -14,3 +14,16 @@ refutes: grp.homs.false-aut-of-cyclic-is-cyclic
 references:
 - grp.homs.cyclic-unit-groups
 - grp.zoo.false-aut-of-cyclic-is-cyclic
+requires:
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The opening identification of the automorphism group of $C_8$ with the unit group modulo $8$ comes from the theorem on automorphisms of a cyclic group.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The middle object is the group of units modulo $8$, so the definition of the unit group is used.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The right-hand group $V_4$ is not cyclic, so identifying the automorphism group with $V_4$ supplies the counterexample.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Cyclicity is preserved by an isomorphism, so a group isomorphic to the non-cyclic group $V_4$ cannot be cyclic.

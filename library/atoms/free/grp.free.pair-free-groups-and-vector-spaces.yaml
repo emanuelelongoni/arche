@@ -34,3 +34,25 @@ references:
 - grp.free.false-subgroup-rank-at-most-ambient-rank
 - grp.free.rank
 - grp.free.universal-property
+requires:
+- atom: grp.free.universal-property
+  capability: apply
+  reason: Case 1 counts homomorphisms out of $F(a)$ and $F(a,b)$ by this universal property, which makes a map a free choice of generator images.
+- atom: lin.maps.linear
+  capability: read
+  reason: Case 2 identifies linear maps out of $\mathbb{R}$ and $\mathbb{R}^2$ by their values on a basis.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: The conclusion that the pointwise-addition homomorphisms form a vector space over $\mathbb{F}_2$ needs the definition of a vector space.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: The standard bases of $\mathbb{R}$ and $\mathbb{R}^2$ and the basis carried by an isomorphism are the basis notion defined there.
+- atom: lin.further.basis-size
+  capability: apply
+  reason: The proof that $\mathbb{R}$ and $\mathbb{R}^2$ are not isomorphic rests on all bases of a vector space having the same size.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The comparison of $F(a)$ and $F(a,b)$ and the bijection of homomorphism sets use the notion of an isomorphism of groups.
+- atom: grp.free.rank
+  capability: read
+  reason: The number attached to a free group is its rank, whose invariance under changing symbols is the rank theorem cited in the conclusion.

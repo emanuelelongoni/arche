@@ -12,3 +12,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The question starts with a group $G$ of order $12$, so the order of a finite group is part of the data.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It specifies seven elements of order $2$, and this is the order of an element defined there.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The group is asked for up to isomorphism.

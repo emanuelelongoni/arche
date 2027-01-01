@@ -120,8 +120,11 @@ export function sayListen(asks, x, evenings, picked, refused) {
   if (picked >= 0) return `${names[picked]} asks. Whom? Press the person who is asked, or ${names[picked]} again for their own number.`;
   if (!evenings) return "The numbers of the first day are written inside. Press two people: the first one begins or ceases to ask the second one.";
   const r = Math.max(...x) - Math.min(...x), head = `Evening ${evenings}. `;
-  if (r < 0.05 && !meet(asks)) return `${head}All are at $${say(x[0], 1)}$, but only because of the numbers of the first day. **From most other numbers they would not agree.**`;
-  if (r < 0.05) return `${head}**All are at $${say(x[0], 1)}$.** The voices are ${list(voices(asks).map((v, i) => `$${say(v, 2)}$ for ${names[i]}`))}.`;
+  // Never more than is seen: a small range is not equality, and both ends are rounded outwards.
+  const low = Math.floor(100 * Math.min(...x) + 1e-6) / 100, high = Math.ceil(100 * Math.max(...x) - 1e-6) / 100;
+  const close = low === high ? `at $${say(low, 2)}$, as far as two decimals show` : `between $${say(low, 2)}$ and $${say(high, 2)}$`;
+  if (r < 0.05 && !meet(asks)) return `${head}All are ${close}. But this does not come from the arrows, and it need not last. **From most first numbers they would never agree.**`;
+  if (r < 0.05) return `${head}**All are nearly equal now**, ${close}. The voices are ${list(voices(asks).map((v, i) => `$${say(v, 2)}$ for ${names[i]}`))}.`;
   return `${head}The numbers lie between $${say(Math.min(...x), 1)}$ and $${say(Math.max(...x), 1)}$.${evenings >= 20 && !meet(asks) ? " **From most beginnings they will never agree.** Can you find two walkers who never meet?" : ""}`;
 }
 

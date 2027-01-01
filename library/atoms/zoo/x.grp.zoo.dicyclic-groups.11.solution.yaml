@@ -28,6 +28,34 @@ references:
 - grp.zoo.dicn-element-orders
 - tech.recognise-a-product-from-inside
 - tech.show-normal-by-uniqueness
+requires:
+- atom: grp.zoo.dicn
+  capability: read
+  reason: The answer uses $\mathrm{Dic}_5$ of order $20$ and its standard generator $a$.
+- atom: grp.zoo.dicn-element-orders
+  capability: apply
+  reason: The only element of order $2$ in $\mathrm{Dic}_5$ is $a^5$ by the element-order theorem.
+- atom: grp.foundations.order-of-conjugate
+  capability: apply
+  reason: The conjugate $gzg^{-1}$ has order $2$ because conjugates have the same order.
+- atom: grp.sylow.existence
+  capability: apply
+  reason: There is a subgroup $P$ of order $9$.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: A group of order $9=3^2$ is abelian.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of $P\cap\langle z\rangle$ divides both $9$ and $2$, so the intersection is trivial.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The product $P\langle z\rangle$ has $9\cdot 2=18$ elements.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Once every two elements $pz^\epsilon$ and $qz^\delta$ commute, the group $G$ is abelian.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The proof starts with an element $z$ of order $2$ and its subgroup $\langle z\rangle$.
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]] in (b); none from the registry in (a), which reads off a theorem of

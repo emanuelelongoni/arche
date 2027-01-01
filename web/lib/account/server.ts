@@ -80,6 +80,14 @@ export const ready = () =>
       sql()`create table if not exists study_reports (
         id uuid primary key default gen_random_uuid(), sent timestamptz not null default now(),
         page text not null, quote text not null, said text not null, sender text, done boolean not null default false)`,
+      // Who may comment on the live site as an editor, beside those named in EDITORS: lib/account/editors.ts.
+      sql()`create table if not exists study_editors (email text primary key, since timestamptz not null default now())`,
+      // What they say there. A comment is open until it is settled.
+      sql()`create table if not exists study_editorial (
+        id uuid primary key, reader text not null, page text not null, title text not null, spot json, words text not null, version text,
+        made timestamptz not null default now(), changed timestamptz not null default now(), handed timestamptz, reply text, replied timestamptz, settled timestamptz)`,
+      sql()`alter table study_editorial add column if not exists replied timestamptz`,
+      sql()`create index if not exists study_editorial_page on study_editorial (page)`,
     ])
     .catch((e: unknown) => {
       tables = null;

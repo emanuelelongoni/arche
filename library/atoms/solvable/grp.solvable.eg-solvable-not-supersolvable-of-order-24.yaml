@@ -30,6 +30,31 @@ references:
 - grp.solvable.supersolvable-maximal-subgroups-prime-index
 - grp.sylow.conjugacy
 - grp.zoo.s4-sylow-subgroups
+requires:
+- atom: grp.solvable.supersolvable-group
+  capability: apply
+  reason: 'Both groups fail the definition: a series with cyclic factors would end in a cyclic normal subgroup that cannot be extended.'
+- atom: grp.solvable.eg-derived-series-of-s4
+  capability: apply
+  reason: It gives the derived series of $S_4$, so $S_4$ is solvable of derived length $3$.
+- atom: grp.solvable.eg-sl2-f3-from-q8-and-c3
+  capability: apply
+  reason: It gives $SL_2(\mathbb{F}_3)$ with its subgroup $Q \cong Q_8$, its Sylow $3$-subgroups and its derived series.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: The list $1$, $V_4$, $A_4$, $S_4$ shows that $S_4$ has no non-trivial cyclic normal subgroup.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: A subgroup of order $12$ in $SL_2(\mathbb{F}_3)$ would be normal and so would contain every square.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: A normal subgroup of order divisible by $3$ contains an element of order $3$.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: A normal subgroup holding one Sylow $3$-subgroup of $SL_2(\mathbb{F}_3)$ holds all four.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Were $SL_2(\mathbb{F}_3)/\lbrace \pm I \rbrace$ abelian, the derived subgroup $Q$ would lie in $\lbrace \pm I \rbrace$.
 relations:
 - relation: illuminates
   target: grp.solvable.false-subgroups-of-every-order-implies-supersolvable

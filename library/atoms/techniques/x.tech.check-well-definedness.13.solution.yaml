@@ -25,6 +25,25 @@ references:
 - grp.homs.n-over-c
 - grp.products.semidirect-product
 - tech.check-well-definedness
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Cosets of $G/A$ multiply by $(gA)(kA)=gkA$ and the identity coset is $A$, which gives the action laws.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality of $A$ makes $gag^{-1}$ lie in $A$ for every $a\in A$, so $a\mapsto gag^{-1}$ maps $A$ to $A$.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: The well-definedness step uses that $a$ and $b$ commute in the abelian group $A$.
+- atom: grp.actions.action
+  capability: apply
+  reason: The action axioms are checked as $A\cdot a=a$ and $(gA)\cdot((kA)\cdot a)=(gkA)\cdot a$.
+- atom: grp.homs.automorphism-group
+  capability: apply
+  reason: The map $a\mapsto gag^{-1}$ preserves products and has inverse $a\mapsto g^{-1}ag$, so it is an automorphism.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: In the example $G=N=S_3$, the transposition $(1\,2)$ sends $(1\,2\,3)$ to $(1\,3\,2)$, showing that the single coset does not act trivially.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]].'

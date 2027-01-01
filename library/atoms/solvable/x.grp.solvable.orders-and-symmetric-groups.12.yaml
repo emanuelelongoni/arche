@@ -18,3 +18,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Statements (a), (b) and (d) speak of solvable subgroups, so that notion is needed to judge them.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Statements (a) to (c) concern $A_5$ and its place inside $S_5$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Statements (b), (c) and (d) concern subgroups of $S_5$ and $S_6$.

@@ -22,6 +22,28 @@ references:
 - grp.zoo.dicn
 - grp.zoo.q8
 - tech.act-by-conjugation-on-elements
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Since $(1\,2)(3\,4)$ and $(1\,3)(2\,4)$ are even permutations, they lie in $A_4$.
+- atom: grp.permutations.sign-formulas
+  capability: apply
+  reason: The products of two transpositions are even, while a transposition in $S_4$ is odd.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: Each product of two disjoint transpositions in part (a) squares to $e$ because the factors commute.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The conclusion that those elements have order $2$, and that an element of order $2$ is not $e$, uses the definition of order.
+- atom: grp.cosets.centre
+  capability: read
+  reason: An element $t$ that commutes with every $g$ lies in $Z(G)$ by the definition of the centre.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: The final step uses that the centre of $A_4$ is trivial, while $A_4$ has elements of order $2$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: In $S_4$, an element of order $2$ has cycles of length at most $2$ with at least one of length $2$, hence is a transposition or a double transposition.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-elements]]: part (b) uses that conjugation preserves orders, so a unique element

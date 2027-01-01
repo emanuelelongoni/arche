@@ -15,3 +15,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The expressions $G[n]$ and $G^n$ are the n-th torsion and n-th power subgroups whose definition is needed.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (a) asks about the quotient $G / G^n$, so quotient groups and cosets must be understood.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (a) asks for an isomorphism between two groups, so that notion is needed.
+- atom: grp.zoo.s3
+  capability: read
+  reason: Part (b) uses the group $S_3$ as its counterexample, so its elements and multiplication must be known.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Part (b) says that for $S_3$ the set $G[n]$ is not even a subgroup, so the subgroup test is needed.

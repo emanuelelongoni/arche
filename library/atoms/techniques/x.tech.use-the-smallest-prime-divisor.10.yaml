@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The question speaks of a subgroup of index $3$ and asks for the index $[K:K\cap H]$, so these indices must be understood.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: One of the assertions to prove is $HK=G$, so the product of the two subsets has to be understood.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: read
+  reason: The subgroup $K\cap H$ whose index and normality are asked about is an intersection of two subgroups.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The last assertion to prove is that $K\cap H$ is normal in $K$, so normality of a subgroup is required.

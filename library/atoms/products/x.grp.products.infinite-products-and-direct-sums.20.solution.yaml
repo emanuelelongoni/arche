@@ -46,6 +46,37 @@ references:
 - tech.abelianise
 - tech.distinguish-by-an-invariant
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: 'An isomorphism $\theta : X \to Y$ gives a bijection $\psi \mapsto \psi \circ \theta$ between the homomorphisms into $C_2$, so the counts decide isomorphism.'
+- atom: set.size.same-size
+  capability: apply
+  reason: The argument compares the sizes of two sets of homomorphisms and uses that at most $2$ is not uncountably many.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The argument counts homomorphisms into $C_2 = \lbrace 0, 1 \rbrace$.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: All transpositions of $S_n$ are conjugate, so a homomorphism into the abelian group $C_2$ takes the same value $v$ on all of them.
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: The transpositions generate $S_n$, so the value $v$ determines $\psi$.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Both values occur, since $v = 0$ gives the trivial map and $v = 1$ gives the sign.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: A homomorphism is determined by its values on a generating set, applied to the transpositions in $S_n$ and in $\operatorname{FSym}(\mathbb{N})$.
+- atom: grp.products.homs-from-sum-commuting-images
+  capability: apply
+  reason: 'Homomorphisms out of $\bigoplus_{n \ge 2} S_n$ correspond one to one with the families $(\psi_n)_{n \ge 2}$ of homomorphisms $\psi_n : S_n \to C_2$.'
+- atom: grp.products.cardinality-of-products
+  capability: apply
+  reason: The families are counted by $\prod_{n \ge 2} C_2$, which is uncountable.
+- atom: grp.permutations.finitary-permutation
+  capability: apply
+  reason: Every finitary permutation lies in some $S_m$, so it is a product of transpositions and the argument applies to $\operatorname{FSym}(\mathbb{N})$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]]: the number of homomorphisms to $C_2$. [[tech.abelianise]]:

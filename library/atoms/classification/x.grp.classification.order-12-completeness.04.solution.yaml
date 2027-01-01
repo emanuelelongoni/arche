@@ -27,6 +27,19 @@ references:
 - grp.foundations.commuting-coprime-orders
 - grp.zoo.q8
 - tech.compute-order-as-lcm
+requires:
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: In case (a) the commuting elements $a$ and $g$, of coprime orders $3$ and $4$, have a product of order $3 \cdot 4 = 12$ by this theorem.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The stated orders of $a$ and $g$ make the factor $a^3$ equal to $e$ in the calculation with $a^3 g^2$, and make $g^4 = e$.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: The fact that $g$ has order $4$ makes $g^2$ have order $2$, which shows that $(ag)^2 \ne e$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Since $(ag)^4 = g^4 = e$ makes the order of $ag$ divide $4$, this criterion together with $(ag)^2 \ne e$ forces that order to be $4$.
 annotations:
   technique_note:
   - '[[tech.compute-order-as-lcm]] in (a). Part (b) uses none from the registry: the product is squared

@@ -27,6 +27,13 @@ source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
 references: []
+requires:
+- atom: ana.series.sum
+  capability: read
+  reason: The proof writes $T(N)$ as a sum of partial sums of the series.
+- atom: ana.tauberian.methods
+  capability: read
+  reason: The hypothesis uses the $(C,1)$ method of summing by averages of partial sums.
 proves: ana.tauberian.gaps
 parts:
 - id: idea

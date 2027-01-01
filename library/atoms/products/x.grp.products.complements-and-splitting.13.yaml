@@ -14,3 +14,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The group $C_p$ in part (a) is cyclic of order $p$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (a) concerns the direct product $C_p\times C_p$.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The question asks about subgroups of order $p$ and about finite groups $E$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (b) assumes that every non-identity element has order $p$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The condition that any two elements of $E$ commute is the commuting condition stated in part (b).
+- atom: grp.products.complement
+  capability: read
+  reason: Both parts ask when a subgroup has a complement.

@@ -14,3 +14,16 @@ refutes: grp.homs.false-normal-image-means-normal
 references:
 - grp.homs.image-preimage-formulas
 - grp.homs.preimage-of-subgroup
+requires:
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The witness uses the sign homomorphism $S_3\to\lbrace 1,-1\rbrace$ and sends the transposition $(1\,2)$ to $-1$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: The image $\lbrace 1,-1\rbrace$ is normal because it is a subgroup of an abelian codomain.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion of the witness rests on knowing what it means that $T$ is not normal in $S_3$.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: The assertion that $T=\lbrace e,(1\,2)\rbrace$ is not normal in $S_3$ is read from the subgroup list for $S_3$.

@@ -27,6 +27,19 @@ references:
 - grp.permutations.orbits-of-a-permutation
 - grp.permutations.regular-representation
 - tech.act-on-itself-by-translation
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The condition $\lambda_g^k(x)=x$ is converted to $g^k=e$, whose least positive exponent is the order $m$ of $g$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The orbits are written as $m$-cycles $(x\ \ gx\ \dots\ g^{m-1}x)$, including the case of $1$-cycles when $g=e$.
+- atom: grp.permutations.orbits-of-a-permutation
+  capability: apply
+  reason: Parts 2 and 3 of the result on orbits give that each orbit has $m$ points and that $\lambda_g$ acts on it as an $m$-cycle.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: For $m\ge 2$ the permutation $\lambda_g$ is written as the product of the cycles belonging to its orbits.
 annotations:
   technique_note:
   - '[[tech.act-on-itself-by-translation]]: the orbits of the subgroup $\langle g \rangle$ acting by left

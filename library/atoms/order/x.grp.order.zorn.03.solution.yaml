@@ -26,6 +26,10 @@ references:
 - grp.order.false-union-of-chain-of-proper
 - tech.dualise-the-statement
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.order.zorn
+  capability: apply
+  reason: The solution confirms that the passage to a maximal element by Zorn's lemma would be valid if the claimed non-triviality of the intersection were true.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]]: the step is broken by $\mathbb{Z}$, the first infinite group

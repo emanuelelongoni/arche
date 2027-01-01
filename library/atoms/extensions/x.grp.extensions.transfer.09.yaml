@@ -22,3 +22,19 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.extensions.transfer
+  capability: read
+  reason: The lines being ordered are those that prove $V(g)$ does not depend on the transversal, so the reader needs the definition of $V$ and its factors.
+- atom: grp.cosets.transversal
+  capability: read
+  reason: The problem works with a second left transversal $t'_i$ indexed by the same cosets, so the notion of a left transversal must be known.
+- atom: grp.cosets.coset-equality
+  capability: read
+  reason: Lines B and F compare and identify the left cosets of $H$, which uses the equality test for left cosets.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Line C uses the claim that $H$ is normal to identify a conjugate, and checking why that line fails requires the meaning of normality.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: read
+  reason: Lines A and E multiply and cancel factors in $H/H'$, which requires knowing that this quotient is abelian.

@@ -24,6 +24,25 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: ring.residues.prime-field
+  capability: apply
+  reason: The inverse $x^{-1}$ modulo $p$ and the division by nonzero residues that appears in the proof require that the residues modulo the prime $p$ form a field.
+- atom: grp.zoo.circle
+  capability: read
+  reason: The exponential values in $K(a,b)$ lie on the unit circle, and the estimates for $|K(a,b)|$ use complex roots of unity.
+- atom: grp.abelian.character
+  capability: apply
+  reason: The additive maps occurring in $K(a,b)$ and in its powers are characters modulo $p$, so their multiplicativity is used when the sums are expanded.
+- atom: grp.abelian.orthogonality-relations
+  capability: apply
+  reason: The identity $\sum_{a,b}|K(a,b)|^4=p^2E$ results from summing $e(a(x+y-z-w)+\cdots)$ over all $a,b$, where orthogonality leaves only solutions of the two congruences.
+- atom: ring.free.roots
+  capability: apply
+  reason: When $x+y=z+w$ and $x^{-1}+y^{-1}=z^{-1}+w^{-1}$ force $xy=zw$, the conclusion $\{z,w\}=\{x,y\}$ uses that a quadratic is determined by its sum and product and has at most two roots.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The case split proving $E\le3(p-1)^2$, and the count of $p-1$ different pairs, use the rules for counting by cases and products.
 proves: nt.finite-equations.kloosterman
 parts:
 - id: idea

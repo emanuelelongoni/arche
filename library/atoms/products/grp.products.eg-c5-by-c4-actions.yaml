@@ -26,3 +26,28 @@ references:
 - grp.products.semidirect-centre
 - grp.zoo.dicn-uniqueness
 - grp.zoo.f20
+requires:
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The multiplication units $1, 2, 3, 4$ are used as the automorphisms of $\mathbb{Z}/5$.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: The example counts the homomorphisms $\mathbb{Z}/4 \to \operatorname{Aut}(\mathbb{Z}/5)$ by choosing the image of the generator.
+- atom: grp.products.equivalent-actions
+  capability: read
+  reason: The computation of the orbits uses relation $\mathrm{(E)}$ between equivalent actions.
+- atom: grp.products.semidirect-isomorphism-criterion
+  capability: apply
+  reason: Part 1 of the criterion gives the isomorphism $(x, j) \mapsto (x, 3j)$ between $C_5 \rtimes_2 C_4$ and $C_5 \rtimes_3 C_4$.
+- atom: grp.products.count-semidirect-products
+  capability: apply
+  reason: The orbit count and the coprime-prime-power hypothesis give the three non-isomorphic groups.
+- atom: grp.products.semidirect-centre
+  capability: apply
+  reason: The criterion $t x = x$ and $t^j = 1$ computes the centres that separate the three groups.
+- atom: grp.zoo.f20
+  capability: recognise
+  reason: For $t = 2$ or $3$ the example identifies the resulting group as the Frobenius group of order $20$.
+- atom: grp.zoo.dicn
+  capability: recognise
+  reason: The elements $a$ of order $10$ and $b$ of order $4$ generate the group of order $20$ and satisfy $b a b^{-1}=a^{-1}$, so it is dicyclic by definition.

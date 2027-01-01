@@ -37,6 +37,22 @@ references:
 - tech.compare-sizes-to-force-equality
 - tech.distinguish-by-an-invariant
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: It is used to check that the shift and the map sending $1$ to $2$ are homomorphisms, and that the assumed injections are homomorphisms.
+- atom: grp.homs.isomorphic-groups
+  capability: apply
+  reason: An injective homomorphism between finite groups of equal size is a bijection and hence an isomorphism, and $f\colon G\to H$ in the last part is such an isomorphism.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Part 6 carries doubles and part 2 carries elements of order $2$, so an isomorphism would send an order-$2$ non-double of $G$ to one of $H$.
+- atom: grp.products.direct-sum
+  capability: apply
+  reason: The groups $G$ and $H$ are direct sums described by sequences with only finitely many non-zero terms under termwise addition.
+- atom: grp.zoo.cn
+  capability: apply
+  reason: 'It supplies the residues and addition in $\mathbb{Z}/2$ and $\mathbb{Z}/4$: $0\ne 2$ makes $d$ injective, $2+2=0$ makes it a homomorphism, and $1+1=2$ shows that every order-$2$ element of $H$ is a double.'
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]], [[tech.distinguish-by-an-invariant]], [[tech.compare-sizes-to-force-equality]]

@@ -19,6 +19,13 @@ references:
 - grp.homs.first-isomorphism
 - tech.compare-sizes-to-force-equality.eg-kernel-of-the-action-on-pairings
 - tech.identify-a-quotient-by-a-surjection
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The proof checks that $x \mapsto |x|$ is a homomorphism and computes the set sent to $1$ as its kernel.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Since the absolute-value homomorphism is onto with kernel ${1, -1}$, it identifies $\mathbb{R}^\times / {1, -1}$ with $\mathbb{R}_{>0}$.
 annotations:
   technique_note:
   - '[[tech.identify-a-quotient-by-a-surjection]].'

@@ -27,6 +27,19 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: ana.series.sum
+  capability: apply
+  reason: The displayed formula for the finite sum of the first $n$ reciprocal terms lets the partial sums be identified, and the infinite sum is read as their limit.
+- atom: nt.approx.e
+  capability: read
+  reason: The comparison with $e$ uses that $e$ is irrational while $1$ is not and compares the displayed seven terms with the series for $e$.
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: Since the numbers $s_i$ exceed $1$ and no prime divides two of them, a prime divisor of each gives infinitely many different primes.
+- atom: ana.line.archimedean
+  capability: apply
+  reason: The term missing after $n$ partial sums tends to $0$ because the growing denominators exceed every prescribed bound.
 relations:
 - relation: illuminates
   target: nt.irrational.unit-fractions

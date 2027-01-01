@@ -15,3 +15,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.series.operator-composition-series
+  capability: read
+  reason: The question asks for all $G$-composition series of $N$ and their factors, which are defined there.
+- atom: grp.series.special-cases-of-operators
+  capability: read
+  reason: Conjugation by $G$ makes normal subgroups into admissible $G$-subgroups, the case used throughout.
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: It identifies the four-group $V_4$ inside $A_4$ and $S_4$ with its three involutions.
+- atom: grp.zoo.a4
+  capability: read
+  reason: Part (a) concerns $V_4$ as a subgroup of $A_4$, whose elements and action have to be known.
+- atom: grp.zoo.dn-normal-form
+  capability: read
+  reason: Parts (c) and (d) use the normal form $r^j$ and $s r^j$ in $D_4$ and $D_6$.

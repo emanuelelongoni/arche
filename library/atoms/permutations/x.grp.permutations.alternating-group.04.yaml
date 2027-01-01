@@ -14,3 +14,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The question explicitly asks for a proof from the definition of a normal subgroup, so that definition is the object to apply.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The subgroup whose normality is to be proved is $A_n$, so the alternating group and its place inside $S_n$ must be known.

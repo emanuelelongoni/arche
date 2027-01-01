@@ -16,3 +16,19 @@ source_proof_group:
 - grp.nilpotent.normaliser-condition.proof-induct-through-the-centre
 references:
 - grp.pgroups.normalisers-grow.proof-fixed-cosets
+requires:
+- atom: grp.nilpotent.normaliser-condition.proof-first-upper-term-outside-h
+  capability: reconstruct
+  reason: This is the upper-series proof that chooses the first upper term outside $H$.
+- atom: grp.nilpotent.normaliser-condition.proof-last-lower-term-outside-h
+  capability: reconstruct
+  reason: This is the lower-series proof that walks down to the last lower term outside $H$.
+- atom: grp.nilpotent.normaliser-condition.proof-induct-through-the-centre
+  capability: reconstruct
+  reason: This is the class-induction proof that reduces the statement to $G/Z(G)$.
+- atom: grp.nilpotent.central-series-definition
+  capability: read
+  reason: The common pattern uses a central series $1 = G_0 \le G_1 \le \cdots \le G_n = G$ with $[G_{k+1}, G] \le G_k$.
+- atom: grp.pgroups.normalisers-grow.proof-fixed-cosets
+  capability: reconstruct
+  reason: The paragraph on finite $p$-groups contrasts this coset-counting proof, which uses no central series.

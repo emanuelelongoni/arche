@@ -9,7 +9,7 @@ piles:
     marks: {purpose: recognise-stopping-times, capability: recognise, about: [prob.finite.martingale, prob.independence.stopped-sum], needs: [], world: a hundred throws, load: 2, belief: Every time that is described by the results is a stopping time.}
     form: choice
     many: true
-    question: 'A die is thrown $100$ times. Which of these are stopping times?'
+    question: 'A fair die is thrown $100$ times, and the throws are independent. Which of these are stopping times?'
     options:
     - The first throw at which the sum so far is more than $20$.
     - The throw with the last six, or $100$ if no six comes.
@@ -44,7 +44,7 @@ piles:
 - name: clock
   title: What is on the table at the end?
   show: 2
-  note: '*Find something whose average does not change.* Then compare the beginning with the end, and forget what lies between.'
+  note: '*Find a fair game.* On average its next value, given all that has happened, is the present one. Then compare the beginning with the end. If the game has no fixed bound, stop it after $n$ rounds first, and ask what happens when $n$ grows.'
   items:
   - id: dev.prob.independence.stopped-sum.first-girl/ruin
     marks: {purpose: fortune-stays, capability: apply, about: [prob.finite.ruin], needs: [], world: two players, load: 1}
@@ -82,7 +82,7 @@ piles:
     - Each toss has the average $0$, so the average of my win at the time $\tau$ is $0$.
     - But my win at the time $\tau$ is always $1$, so the theorem is false.
     answer: 2
-    explanation: 'The theorem needs a last round, and here there is none. If one stops after $n$ tosses at the latest, the average is $0$ for every $n$. The few games that are still going on then have a great loss. Here the average number of tosses is infinite, so even $0 \cdot E(\tau)$ has no meaning.'
+    explanation: 'The theorem needs a bound for the number of rounds that is fixed beforehand, and here there is none, although each game ends with the chance $1$. If one stops after $n$ tosses at the latest, the average is $0$ for every $n$. So the games that are still going on then make up for all the games that were won. On average their loss is $\frac{P(\tau \le n)}{P(\tau > n)}$, and this grows beyond every bound. The average number of tosses is infinite, too. A loss after $n$ tosses is at most $n$, so $n\,P(\tau > n) \ge P(\tau \le n)$, which tends to $1$. But if $E(\tau)$ were finite, $n\,P(\tau > n)$ would tend to $0$.'
     lean:
       status: open
       scope: To be written.
@@ -95,12 +95,12 @@ piles:
     - '$TH$ comes first with the chance $\frac34$.'
     - 'Each comes first with the chance $\frac12$.'
     - '$TH$ takes four tosses on average.'
-    - 'If the row begins with $T$, then $TH$ comes first.'
+    - 'If the row begins with $T$, then $TH$ comes first with the chance $1$.'
     notes:
     - '$HH$ comes first only if the row begins with it.'
     - 'This holds for $HH$ and $HT$. Here look at the toss before the first $HH$.'
     - 'At the end only the gambler who began the word has won, and has $4$ coins.'
-    - 'After a tails the next heads completes $TH$, before there can be two heads.'
+    - 'After a tails the next heads completes $TH$, before there can be two heads. And a heads comes with the chance $1$.'
     answer:
     - 0
     - 2

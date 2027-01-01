@@ -23,7 +23,7 @@ Eight lanes, one session each. Together they hold the 427 mathematical readings 
 
 ## One reading
 
-The example to match is `dev.nt.squares.next.fifteen-steps`, with its record in `library/quality/`. The owner compared it with its old version on 1 January 2027: "Superior in all respects. Not too long." Match its level, and not its devices: another subject asks for other ideas.
+The checklist is young and will change while the lanes run. Before you open a reading, fetch `origin/claude/inquiry-uniform-fibres`, merge it if `docs/quality/` changed, and work by the newest version. One lift and one spark may not be enough: if the quality documents ask for a second round, or the blind comparison shows that the text can still be much better, do lift and spark again before the check. Better than the old version is not the goal. The goal is a text that could not be bettered.
 
 1. `python3 tools/quality.py status <id>` says which passes are left. Audit no whole lane first: depth goes before breadth.
 2. Do the passes that the quality documents name for a text that exists already, each with a **fresh subagent of Opus 5.6** that gets the brief, the ID and nothing of your opinion. The reading has been written, so the draft is left out: lift, then spark, then check.

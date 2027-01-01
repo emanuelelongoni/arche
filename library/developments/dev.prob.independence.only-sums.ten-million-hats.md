@@ -205,7 +205,7 @@ Independence was never used, and it would be false: $\frac1{n(n-1)} \ne \frac1{n
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- For finitely many variables with finite expectations, the expectation of the sum is the sum of the expectations, whether they are independent or not. One adds the same table by rows and by columns.
+- For finitely many variables with finite expectations, the expectation of the sum is the sum of the expectations, whether they are independent or not. With finitely many outcomes, as for the hats, one adds the same table by rows and by columns. In general an integral takes the place of the table, and it respects sums as well.
 - To find an average number, give a $0$ or a $1$ to each place where something may happen, and add the chances.
 - For functions of two variables with finitely many values, only those of the form $a(x) + b(y)$ have this freedom. The variance of a sum needs the pairs.
 - The average of a sum does not see how its parts hang together. So you may choose the way in which it is easiest to find, as with the ring.

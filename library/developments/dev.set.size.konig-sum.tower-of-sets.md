@@ -116,7 +116,7 @@ Let $X_0=\mathbb N$, let $X_{n+1}$ be the set of all subsets of $X_n$, and let $
 Which is the rule, then, and which the exception? *Neither.* That $\mathbb N$ is small was not the reason. One can begin the tower with any set, and so beyond every size there are sets of this kind. And beyond every size there are also sets like the line, as the last problem shows.
 
 :::recall guess
-It is not a matter of being large. One can begin the tower with any set, as large as one likes. So beyond every size there are sets that have no room for their own sequences. The last problem shows that beyond every size there are also sets that have.
+It is not a matter of being large. Some sets that are larger than the line have room for all their sequences, and others have not.
 :::
 
 With *pairs* in place of sequences nothing of this kind can happen. An infinite set is never enlarged [by a second copy or by all its pairs](/read/dev.set.size.square.blind-to-the-plane).

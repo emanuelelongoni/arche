@@ -87,7 +87,7 @@ So we ask for less. Let the points of the space be *all* endless sequences $s=(s
 
 [^cauchy]: If the distance of two sequences is less than $2^{-k}$, they agree at the places $0,\dots,k$. So in a Cauchy sequence of sequences the square at each place no longer changes from some moment on. These last squares form the limit.
 
-In this space the words are easy. A set of sequences is *open* if for each sequence in it some finite beginning decides this already: all sequences with the same beginning lie in the set too. It is *dense* if every finite beginning can be continued to a sequence in the set. So Baire's theorem says here: *countably many demands that are open and dense can all be met by one sequence.*
+In this space the words are easy. A set of sequences is *open* if for each sequence in it some finite beginning decides this already: all sequences with the same beginning lie in the set too. It is *dense* if every finite beginning can be continued to a sequence in the set. So for a town with at least one square Baire's theorem gives: *countably many demands that are open and dense can all be met by one sequence.*
 
 For each $n$ let $U_n$ be the set of all sequences in which *at some place there stands a square to which a street leads from $s_n$*. It does not matter at which place.
 
@@ -127,7 +127,7 @@ The next examples come from other subjects. Take from them what you know. The be
 Assume only the axioms of set theory without the axiom of choice. If every product of compact spaces is compact, then the product of every family of nonempty sets is not empty.
 :::
 
-Here one adds one more point to every set, so that there is an element that everybody can name. So one can choose from finitely many of the sets and take the new point in all others. Compactness makes from this one choice from all sets. [The whole story](/read/dev.top.compact.tychonoff.shoes-and-socks) begins with shoes and socks.
+Here one adds one more point to every set, so that there is an element that everybody can name. So one can choose from finitely many of the sets and take the new point in all others. From these partial choices compactness makes a choice from all sets at once. [The whole story](/read/dev.top.compact.tychonoff.shoes-and-socks) begins with shoes and socks.
 
 Two more are quoted here without proof. That every vector space over every field [has a basis](/read/dev.lin.bases.existence.always-a-basis) gives back the axiom of choice, by a theorem of Andreas Blass. And so does the theorem that every commutative ring with $1\ne0$ has a maximal ideal, by a theorem of Wilfrid Hodges.
 

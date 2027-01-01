@@ -70,9 +70,9 @@ The same holds for *every* interval whose ends are fractions.
 
 So $A$ and its mirror image have the same share of each interval whose ends are fractions, and together they have everything except the fractions, which have the length $0$. This means that $A$ would fill exactly one half of each of these intervals, of each long one and of each short one. This is no set that one can draw. Take any set made of intervals. Where there is an interval, it has the whole, and where there is a gap, it has nothing. Nowhere does it have one half of *everything* however closely one looks.
 
-The same is true for all sets that have a length at all. Analysis gives a length to the intervals and to all sets that one can make from them with complements and countable unions. For such sets we [borrow a theorem][^crowded], which we do not prove here. It says: *if a set has a length and this is not $0$, then there is some interval of which the set fills more than three quarters.* Coarsely speaking, one comes near to such a set by intervals, and one of these must be nearly full.
+The same is true for all sets that have a length at all. Analysis gives a length to the intervals and to all sets that one can make from them with complements and countable unions, and also to every set that differs from one of these only inside a set of length $0$. For sets with a length we [borrow a theorem][^crowded], which we do not prove here. It says: *if a set has a length and this is not $0$, then there is some interval of which the set fills more than three quarters.* Coarsely speaking, one comes near to such a set by intervals, and one of these must be nearly full.
 
-[^crowded]: It is the theorem that [a set of positive measure almost fills some interval](/atom/ana.measure.crowded). There it is said of Borel sets, and every measurable set contains a Borel set of the same length. "To have a length" means here: to be *Lebesgue measurable*. All intervals are of this kind, and with sets of this kind also their complements and the unions of countably many of them.
+[^crowded]: It is the theorem that [a set of positive measure almost fills some interval](/atom/ana.measure.crowded). There it is said of Borel sets, and every measurable set contains a Borel set of the same length. "To have a length" means here: to be *Lebesgue measurable*.
 
 So let us suppose that $A$ has a length.
 

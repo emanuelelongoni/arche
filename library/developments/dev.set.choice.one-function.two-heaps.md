@@ -118,7 +118,7 @@ Order the *unfinished* choices. Such a choice takes one element from each of *so
 It is the matching of the two heaps once more: what cannot be continued is finished.
 :::
 
-[^hartogs]: This is [a theorem of Friedrich Hartogs](/atom/set.size.hartogs) from 1915. The idea: collect all well-orderings of all parts of $X$, and put them in a row by their length. (Of two well-orderings that are not equally long, one is exactly as long as an initial part of the other. So it makes sense to call it shorter.) This row is longer than each of them. It was Hartogs who noticed that the comparison of any two sets gives back the axiom of choice.
+[^hartogs]: This is [a theorem of Friedrich Hartogs](/atom/set.size.hartogs) from 1915. The idea: collect all well-orderings of all parts of $X$, and put them in a row by their length, where equally long ones share one place. (Of two well-orderings that are not equally long, one is exactly as long as an initial part of the other. So it makes sense to call it shorter.) The row of these lengths is longer than each of the well-orderings. It was Hartogs who noticed that the comparison of any two sets gives back the axiom of choice.
 
 :::atom set.match.comparable | That any two sets can be compared is the axiom of choice
 The following two statements are equivalent, and the equivalence is proved without the axiom of choice.

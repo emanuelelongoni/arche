@@ -64,6 +64,8 @@ So no axiom is needed if the squares fit into a list. One goes each time to the 
 One may think of $X$ as the squares of a town and of $x\mathrel Ry$ as a street that leads from $x$ to $y$. No square is a dead end. Then the axiom says that somebody can walk for ever.
 :::
 
+And where does the walk begin? Dependent choice does not say it. If you want to begin on your own square $a$, take as the town only those squares that can be reached from $a$. The walk begins on one of them, and a finite walk leads there from $a$. Put it in front.
+
 The two axioms differ in one point. In the first, infinitely many people choose *at the same moment*, each from a set of their own, and nobody has to know what the others do. In the second, one person chooses after another, and the set from which they may choose is known only when the one before has chosen.
 
 If you grant the full axiom of choice, you have both. For dependent choice let a choice function $c$ pick one element from *every* non-empty set of squares. With its help put [a signpost on every square][^posts]. On the square $x$ it points to the one that $c$ picks among all squares to which a street leads from $x$. Now follow the signposts. You walk for ever, and you decide nothing on the way.
@@ -101,8 +103,6 @@ The following is proved without the axiom of choice.
 
 (b) The axiom of dependent choice implies the axiom of countable choice.
 :::
-
-And where does the walk begin? Dependent choice does not say it. If you want to begin on your own square $a$, take as the town only those squares that can be reached from $a$. The walk begins on one of them, and a finite walk leads there from $a$. Put it in front.
 
 The idea behind (b) is used again and again: *let the square remember the whole way.*
 

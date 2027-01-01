@@ -122,7 +122,7 @@ Here $D$ is the set of all sets that do not contain themselves. The contradictio
 
 A real number is called *algebraic* if it is a root of a polynomial with integer coefficients, not all of them $0$. All fractions are algebraic, and so are $\sqrt2$ and $\sqrt[3]{5}-1$. Are all real numbers algebraic? For a given number, such as $\pi$, this is a hard question. But we need not look at any given number.
 
-An algebraic number has a name. Write down a polynomial of which it is a root. This polynomial has [only finitely many roots](/read/dev.ring.free.values.do-values-decide), so add which one is meant: the smallest, the second, and so on. The name consists of finitely many signs, and of each length there are only finitely many names. So one can write down first the shortest names, then the next ones, and so on. The algebraic numbers fit into one list, and the numbers of an interval do not. If only countably many of these were not algebraic, one could merge the two lists into one.
+An algebraic number has a name. Write down a polynomial of which it is a root. This polynomial has [only finitely many roots](/read/dev.ring.free.values.do-values-decide), so add which one is meant: the smallest, the second, and so on. The name consists of finitely many signs, and as only finitely many different signs are used, there are only finitely many names of each length. So one can write down first the shortest names, then the next ones, and so on. The algebraic numbers fit into one list, and the numbers of an interval do not. If only countably many of these were not algebraic, one could merge the two lists into one.
 
 :::atom nt.approx.transcendental-count | Most real numbers are transcendental
 The real algebraic numbers form a countable set. So between any two real numbers there are uncountably many numbers that are not algebraic. They are called *transcendental*.
@@ -139,7 +139,7 @@ As it stands, it names none. But one can make it name one. Write down a definite
 :::
 
 :::note
-*Numbers without a name?* One often hears that most real numbers cannot be described at all, since there are only countably many texts. One has to be careful. Correct is this: if it is *fixed* which text names which number, then some number has no text. But then the diagonal describes such a number in words. This description speaks about the whole list of names that was fixed, and so it is not one of them. A number without a name in one list can have a name in another.
+*Numbers without a name?* One often hears that most real numbers cannot be described at all, since there are only countably many texts. One has to be careful. Correct is this: if it is *fixed* which text names which number, then some number has no text. But then the diagonal describes such a number in words. This description cannot be one of its fixed names, for the number differs from every number that has one. It uses the whole list, and so it names the number only for somebody who knows the list.
 :::
 
 ::drills counting

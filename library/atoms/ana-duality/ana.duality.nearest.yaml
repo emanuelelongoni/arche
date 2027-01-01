@@ -1,0 +1,23 @@
+id: ana.duality.nearest
+kind: statement
+cluster: ana-duality
+status: draft
+title: Best points in reflexive spaces
+gist: In a reflexive space a closed convex set has a point of least distance, and every measurement has a largest value
+  on the ball.
+body: |-
+  Let $X$ be a reflexive real Banach space.
+
+  (a) Let $C\subseteq X$ be closed, convex and not empty, and let $x\in X$. There is $c\in C$ with $\|x-c\|\le\|x-y\|$ for all $y\in C$.
+
+  (b) For every $f\in X^*$ there is $x\in X$ with $\|x\|\le1$ and $f(x)=\|f\|$.
+
+  (c) Both can fail in a Banach space that is not reflexive. Let $f(x)=\sum_{n\ge1}2^{-n}x_n$ on $c_0$. Then $f$ has no largest value on the unit ball, and the closed convex set $\{x\in c_0:f(x)=1\}$ has no point of least norm.
+source:
+  path: docs/proposals/levels/designs/banach.yaml
+  original: true
+references: []
+requires:
+- atom: ana.duality.reflexive
+  capability: read
+  reason: Know reflexive spaces.

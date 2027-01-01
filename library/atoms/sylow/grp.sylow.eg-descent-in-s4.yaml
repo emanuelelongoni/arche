@@ -19,3 +19,13 @@ source:
   first: 375
   last: 387
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The order $8$ is called the full power of $2$ in $|S_4|=24$, so Sylow subgroups are identified by the defining maximal $2$-power order.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: The action of $H$ on the three left cosets of $P$ and the stabiliser formula $H\cap (2\,3)P(2\,3)$ come from the action on left cosets.
+- atom: grp.actions.orbit-size-divides-group-order
+  capability: apply
+  reason: The orbit sizes in this action are constrained because an orbit size divides the order $4$ of $H$, which forces the odd orbit of size $1$.

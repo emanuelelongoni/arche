@@ -6,7 +6,7 @@ body: |-
   **Two non-abelian groups of order 8, each with a cyclic subgroup of index 2.**
 
   *Case 1: $D_4$, with $a = r$ and $b = s$.* The subgroup $\langle r \rangle = \lbrace e, r, r^2, r^3 \rbrace$ of rotations has index $2$. Conjugating a permutation renames the points in its cycles, so
-  $s r s^{-1} = (s(1)\,s(2)\,s(3)\,s(4)) = (1\,4\,3\,2) = r^3$. And $s^2 = e$. The four elements outside $\langle r \rangle$ are the reflections $s$, $rs$, $r^2 s$, $r^3 s$, and each squares to $e$: for instance
+  with $r = (1\,2\,3\,4)$ and $s = (1\,2)(3\,4)$ one gets $s r s^{-1} = (s(1)\,s(2)\,s(3)\,s(4)) = (2\,1\,4\,3) = (1\,4\,3\,2) = r^3$. And $s^2 = e$. The four elements outside $\langle r \rangle$ are the reflections $s$, $rs$, $r^2 s$, $r^3 s$, and each squares to $e$: for instance
 
   $$(rs)^2 = r\,(s r s^{-1})\,s^2 = r \cdot r^3 \cdot e = e .$$
 
@@ -21,7 +21,7 @@ body: |-
   <details>
   <summary>What the two cases share, and what differs</summary>
 
-  They share $a^4 = e$, the index $2$ of $\langle a \rangle$, and the twist $t = 3$. They differ only in where $b^2$ lands inside $\langle a \rangle$: $b^2 = e$ in $D_4$ and $b^2 = a^2$ in $Q_8$.
+  They share $a^4 = e$, the index $2$ of $\langle a \rangle$, and the twist $t = 3$. Among these data, the order of $a$, the twist and the square of $b$, only the last differs: $b^2 = e$ in $D_4$ and $b^2 = a^2$ in $Q_8$.
 
   That one datum decides everything else. With the twist $t = 3$, every element outside $\langle a \rangle$ has the same square as $b$ (the computation above for $rs$ works for every $a^i b$, as [[grp.classification.order-8.proof-largest-element-order]] shows). So in $D_4$ all four elements outside $\langle r \rangle$ are involutions, and $D_4$ has five involutions ($r^2$ and the four reflections); in $Q_8$ all four have order $4$, and $-1$ is the only involution. These two are the only possibilities for a non-abelian group of order 8 ([[grp.classification.nonabelian-order-8]]), and together with the three abelian groups they give every group of order 8 ([[grp.classification.order-8]]).
 
@@ -34,3 +34,22 @@ references:
 - grp.classification.nonabelian-order-8
 - grp.classification.order-8
 - grp.classification.order-8.proof-largest-element-order
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The comparison takes $D_4$ with $a=r$ and $b=s$ and uses that $s r s^{-1}=r^3$ and $s^2=e$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The comparison uses the quaternion group $Q_8$ and its notation $1,-1,i,-i,j,-j,k,-k$, which this definition introduces.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The comparison computes $j i j^{-1}$ through the products $ji=-k$ and $kj=-i$ in $Q_8$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The comparison computes $s r s^{-1}$ by renaming the points in the cycles of the permutation $r$.
+- atom: grp.cosets.index
+  capability: read
+  reason: In both groups $\langle a \rangle$ has index $2$, so the elements outside it form one further coset of four elements.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: 'The answer compares the orders of the elements outside $\langle a \rangle$: all $2$ in $D_4$, all $4$ in $Q_8$.'

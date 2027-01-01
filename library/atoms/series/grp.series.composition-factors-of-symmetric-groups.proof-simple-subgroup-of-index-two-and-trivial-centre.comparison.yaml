@@ -25,3 +25,28 @@ source_proof_group:
 - grp.series.composition-factors-of-symmetric-groups.proof-simple-subgroup-of-index-two-and-trivial-centre
 references:
 - grp.series.eg-three-groups-with-factors-c2-and-a5
+requires:
+- atom: grp.series.composition-factors-of-symmetric-groups.proof-normal-subgroups-of-sn
+  capability: reconstruct
+  reason: The comparison describes this proof as taking the full list of normal subgroups of $S_n$ as input.
+- atom: grp.series.composition-factors-of-symmetric-groups.proof-simple-subgroup-of-index-two-and-trivial-centre
+  capability: reconstruct
+  reason: The comparison describes this proof as using only that $A_n$ is simple and that $S_n$ has trivial centre.
+- atom: grp.permutations.normal-subgroups-of-sn
+  capability: state
+  reason: The normal-subgroup proof takes this complete list of normal subgroups of $S_n$ as input, and the comparison re-derives the list.
+- atom: grp.permutations.an-simple
+  capability: state
+  reason: The case analysis is checked against the simplicity of $A_n$.
+- atom: grp.products.normal-trivial-intersection-commute
+  capability: apply
+  reason: In the general claim, the normal subgroups $M$ and $N$ meet only in the identity, so they commute and $M$ becomes central.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: In the second case $M$ embeds in $G/N$ and has order $p$, which is read through the second isomorphism theorem.
+- atom: grp.homs.diamond-indices-finite
+  capability: apply
+  reason: The conclusion $G=NM$ uses $|NM|=|N||M|=|G|$ when the two subgroups meet only in the identity.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The general claim concludes that $G>N>1$ is the only composition series, so the notion of composition series is used.

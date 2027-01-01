@@ -17,3 +17,13 @@ task:
   form: compute
 references:
 - grp.zoo.a5-icosahedron
+requires:
+- atom: grp.zoo.a5-icosahedron
+  capability: read
+  reason: The question concerns the rotation group $G$ of the icosahedron and its action on five triples of perpendicular edge axes, which that entry supplies.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The question asks for the cycle type of each induced permutation of the five triples, so this definition is needed.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The question asks how many triples a rotation fixes, and that entry says what it means for a permutation to fix a point.

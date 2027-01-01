@@ -39,6 +39,31 @@ references:
 - tech.compare-sizes-to-force-equality
 - tech.restrict-the-action-to-a-subgroup
 - x.grp.actions.orbit-stabiliser.03
+requires:
+- atom: grp.linear.projective-line-action
+  capability: apply
+  reason: It gives the action of $PGL_2$ on the projective line and the description that separates $P^1(\mathbb F_q)$ from its complement in $P^1(\mathbb F_{q^2})$.
+- atom: grp.linear.fixed-points-of-mobius-maps
+  capability: apply
+  reason: It turns a fixed point into $A(z,1)=\lambda(z,1)$ and also gives the eigenvalue criterion used over the quadratic extension.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: It makes $\mathbb F_{q^2}^\ast$, and therefore its quotient by $\mathbb F_q^\ast$, cyclic.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: apply
+  reason: The quotient of the cyclic group of order $q^2-1$ by the subgroup of order $q-1$ is cyclic of order $q+1$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The image of the stabiliser is a subgroup of a cyclic group and hence is cyclic.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: It gives $|S|=|PGL_2(\mathbb F_q)|/|\operatorname{orbit}(z)|$ for the stabiliser $S$ of $z$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It makes the order of an element of the stabiliser divide the stabiliser order $q+1$.
+- atom: fld.finite.splits-in-multiple
+  capability: apply
+  reason: It guarantees that the quadratic characteristic polynomial has a root in the degree-two field $\mathbb F_{q^2}$.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]], [[tech.restrict-the-action-to-a-subgroup]], [[tech.classify-matrices-by-canonical-form]].'

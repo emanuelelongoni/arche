@@ -12,3 +12,13 @@ source:
   last: 484
 references:
 - grp.nilpotent.coprime-orders-commute
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The statement covers a group, finite or not, and concludes that it is nilpotent, so the definition of nilpotency is needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis concerns elements of finite coprime orders, so the order of an element is used.
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: The hypothesis requires every two such elements to commute, so the definition of commuting elements is used.

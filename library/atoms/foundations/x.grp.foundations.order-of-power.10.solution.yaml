@@ -25,6 +25,28 @@ references:
 - grp.zoo.d4
 - lesson.grp.foundations.exponents
 - tech.bezout-on-exponents
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis $|a| = 5$ is used as $a^5 = e$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The preliminary discusses $x^m$ for every integer $m$ and passes to $x^{-1}$ for negative $m$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The identities $a = a^6 = (a^3)^2$ and $a = (a^n)^u (a^k)^v = (a^k)^v$ raise and combine integer powers of $a$.
+- atom: grp.foundations.powers-of-a-power
+  capability: apply
+  reason: Part (b) invokes the third part to conclude that $a$ is a power of $a^k$ when $\gcd(n, k) = 1$.
+- atom: nt.division.euclid
+  capability: apply
+  reason: The equation $1 = un + vk$ is Bézout's identity for the coprime pair $n$ and $k$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (c) takes the square symmetries in which $a = (1\,2\,3\,4)$ is a quarter turn and $b = (2\,4)$ a reflection.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The calculations in part (c) use cycle notation such as $a = (1\,2\,3\,4)$ and $a^2 = (1\,3)(2\,4)$.
 annotations:
   technique_note:
   - '[[tech.bezout-on-exponents]].'

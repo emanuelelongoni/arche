@@ -16,3 +16,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypotheses concern subgroups of index $4$ and index $5$, so the notion of index must be understood.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Both parts ask what follows from a solvable subgroup, so the definition of solvable must be understood.

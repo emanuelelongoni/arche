@@ -14,3 +14,13 @@ source_proof_group:
 - grp.sylow.maximal-has-full-order.proof-index-factorisation
 - grp.sylow.maximal-has-full-order.proof-conjugate-to-one-of-full-order
 references: []
+requires:
+- atom: grp.sylow.maximal-has-full-order.proof-conjugate-to-one-of-full-order
+  capability: read
+  reason: The comparison begins from what the conjugation proof does once a subgroup of order $p^n$ exists, so that proof must be understood.
+- atom: grp.sylow.maximal-has-full-order.proof-index-factorisation
+  capability: read
+  reason: The comparison contrasts the index-factorisation argument with the conjugation proof and describes what turning it into an existence proof would require.
+- atom: grp.sylow.existence
+  capability: read
+  reason: The sentences about a known subgroup of order $p^n$ and a possible proof of existence refer to the existence theorem.

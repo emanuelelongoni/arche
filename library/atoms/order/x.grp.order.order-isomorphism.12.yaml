@@ -15,3 +15,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: read
+  reason: The definition of $E(n)$ presupposes that the prime factorisation $n = p_1^{a_1} \cdots p_k^{a_k}$ is uniquely determined by $n$.
+- atom: nt.division.exponent
+  capability: read
+  reason: The exponents $a_i$ collected in $E(n)$ are the prime exponents, whose meaning is given there.
+- atom: grp.order.multiset
+  capability: read
+  reason: The object $E(n)$ is called a multiset, so equality has to allow reordering while keeping multiplicities.
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: The assertion $\operatorname{Sub}(C_m) \cong \operatorname{Sub}(C_n)$ concerns an order isomorphism between the two subgroup posets.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The groups $C_n$ appearing throughout are cyclic groups of order $n$.
+- atom: grp.foundations.subgroups-form-a-complete-lattice
+  capability: read
+  reason: The notation $\operatorname{Sub}(C_n)$ denotes the subgroups of $C_n$ ordered by inclusion.

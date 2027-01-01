@@ -3,6 +3,9 @@ id: dev.ring.crt.family.many-ideals
 title: What do many coprime ideals give?
 status: draft
 commission: many-ideals in docs/proposals/levels/designs/split-ring.yaml
+mathematics: dev.ring.crt.family.many-ideals/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 purpose: >-
   For a reader who knows which pairs of remainders occur for two ideals: when the remainders for several ideals can be
   chosen freely, how to write down an element that has them, and what changes when the ideals are not coprime in pairs,
@@ -34,6 +37,8 @@ And still one can get $1$ from the three together, for $6 + 10 - 15 = 1$. With t
 :::write guess short | A guess
 Which condition on three numbers could make sure that all triples of remainders occur?
 :::
+
+::live ring-crt/three
 
 ::drills how-many-lists
 
@@ -114,6 +119,8 @@ $$1 = (i + c)(j + d) = ij + (id + cj + cd) .$$
 
 The bracket lies in $K$, so $1$ is in $IJ + K$. No two factors were exchanged, so the same proof works in every ring.
 
+::proofs two-proofs
+
 :::pause
 Both proofs rest on $1 \cdot 1 = 1$. Which of the two would you follow if you have solved three congruences, and then a fourth is added? And which if the moduli stay, and the remainders change every day?
 +++
@@ -139,6 +146,8 @@ and all the integers that differ from it by a multiple of $m$.
 :::
 
 Here $M_k$ is the product of the other moduli, so it is $0$ modulo each of them. It is coprime to $m_k$, and so some multiple of it is $1$ modulo $m_k$. Two solutions differ by a number that every $m_k$ divides, and then the product $m$ divides it as well. For $3$, $5$, $7$ the numbers $M_k$ are $35$, $21$, $15$. Of these $21$ and $15$ are right at once. But $35$ leaves $2$ when divided by $3$, and its double $70$ leaves $1$.
+
+::live ring-crt/three show=weights
 
 ::drills work-it-out
 
@@ -186,6 +195,8 @@ For the primes up to any bound [there is such a number][^stairs], for example th
 
 [^stairs]: ![stairs]
   The remainders of $3$, $15$, $105$ and $1155$ modulo the first six primes. Dark dots mark the places where the remainder is the one we want, $1$ for the prime $2$ and $0$ for the others. In the other places stands the remainder itself. The band shows how far a number is right. Each goes one step further than the one before, and each fails at some later prime.
+
+::live ring-crt/every-prime
 
 And the missing list is no exception. It is known that the lists cannot be counted off one by one, while the integers can. So all lists are missing except those in a sequence.
 

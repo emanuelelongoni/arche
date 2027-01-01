@@ -19,3 +19,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: All three statements concern $SL_n(\mathbb{Q})$, $SL_2(F)$ and normal subgroups of $SL_2(F)$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Parts (a) and (b) ask when the relevant special linear group is simple.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (c) is about normal subgroups of $SL_2(F)$ other than $SL_2(F)$ itself.

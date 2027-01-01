@@ -23,3 +23,25 @@ references:
 - grp.series.chief-jordan-holder.proof-two-minimal-normal-subgroups
 - grp.series.operator-jordan-holder
 - grp.series.refine-to-composition-series
+requires:
+- atom: grp.series.jordan-holder.proof-equivalent-refinements-of-unrefinable-series
+  capability: read
+  reason: The comparison calls this the refinement proof and contrasts its count of repetitions with the other three proofs.
+- atom: grp.series.jordan-holder.proof-intersect-two-maximal-normal-subgroups
+  capability: read
+  reason: The comparison calls this the diamond proof and describes the bijection built inside it.
+- atom: grp.series.jordan-holder.proof-cut-one-series-by-the-others-first-term
+  capability: read
+  reason: The cutting proof is the one whose use of the Schreier grid against $G>N>1$ is spelled out.
+- atom: grp.series.jordan-holder.proof-induction-on-the-order
+  capability: read
+  reason: The order-induction proof is identified as the diamond proof with induction on the order.
+- atom: grp.homs.second-isomorphism
+  capability: read
+  reason: The comparison says the diamond proof needs only the second isomorphism theorem besides composition series of normal subgroups.
+- atom: grp.series.butterfly-grid
+  capability: read
+  reason: The refinement proof needs the refinement theorem and hence the butterfly lemma, so the grid is part of what the comparison evaluates.
+- atom: grp.series.refine-to-composition-series
+  capability: read
+  reason: The comparison uses the stronger statement that every subnormal series refines to one with the composition factors, to distinguish what the refinement proof alone shows.

@@ -16,3 +16,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.permutations.pair-pairings-and-double-transpositions
+  capability: read
+  reason: The three pairings and the action of $S_4$ on them occur in the definition of the map.
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: The subgroup $V$ in the second part is the normal four-group of $S_4$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Both $S_4$ and the symmetric group on the three pairings are needed.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The first part asks for the images in cycle notation on the pairings.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The second part lists subgroups of $S_4$ containing $V$.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The second part asks for the orders of those subgroups.

@@ -21,3 +21,13 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The proof concerns a finitely generated group $G$ and the finitely many generators used in line F.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Line C and the conclusion use the meaning of a maximal subgroup of $G$.
+- atom: grp.order.zorn
+  capability: read
+  reason: Line (A) applies Zorn's lemma to the ordered set $\mathcal{P}$ of proper subgroups containing $K$.

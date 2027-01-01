@@ -30,7 +30,7 @@
   lean:
     path: lean/Arche/Developments/InsteadOfExponents/Claim3.lean
     declaration: Arche.Developments.InsteadOfExponents.Claim3.certificate
-    scope: "For all rings R and S, commutative or not, every monoid M and every ring homomorphism φ from R to S, restricting to M is a bijection from the ring homomorphisms from R[M] to S that are φ on R to the maps from M to S that respect products and 1 and whose values commute with those of φ. For the five kinds of M such maps without the last condition correspond to the elements, the pairs of commuting elements, the invertible elements, the pairs of elements, and the elements s with s² = 1. A ring homomorphism from the integer polynomials sends the die to 6 if X goes to 1, to 0 if X goes to -1, and to 3 + 3g if X goes to an element g of a group with g² = 1."
+    scope: "For all rings R and S, commutative or not, every monoid M and every ring homomorphism φ from R to S, sending Φ to the map m ↦ Φ(1m) is a bijection from the ring homomorphisms from R[M] to S that are φ on R to the maps from M to S that respect products and 1 and whose values commute with those of φ. For the five kinds of M such maps without the last condition correspond to the elements, the pairs of commuting elements, the invertible elements, the pairs of elements, and the elements s with s² = 1. A ring homomorphism from the integer polynomials sends the die to 6 if X goes to 1, to 0 if X goes to -1, and to 3 + 3g if X goes to the element 1g of ℤ[G] for an element g of a group G with g² = 1."
     status: certified
     axioms: [propext, Classical.choice, Quot.sound]
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
@@ -57,7 +57,7 @@
     axioms: [propext, Classical.choice, Quot.sound]
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
-  place: '"A coin that hides everything"'
+  place: '"Told only even or odd"'
   claim: >-
     In Z[G] with G = {1, g}, g^2 = 1: (1 + g)(1 - g) = 0, and (3 + 3g)(a + bg) = 3(a + b)(1 + g) for all integers a, b. For every function f from six faces to the natural numbers, exactly 18 of the 36 pairs (i, k) with 1 <= i <= 6 and k a face have i + f(k) even.
     Let g be an element of a group G with g^n = 1, n >= 1, and e = 1 + g + ... + g^(n - 1) in R[G], for a ring R. Then e g = e and e (1 - g) = 0. If G = {1, g, ..., g^(n - 1)} with n different elements, then e u = (sum of the coefficients of u) e for every u in R[G].
@@ -80,7 +80,7 @@
     axioms: [propext, Classical.choice, Quot.sound]
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m8
-  place: 'Problem "Zero as a map, and not zero in the ring"'
+  place: 'Problem "A map of order three"'
   claim: >-
     Let T(x, y) = (-y, x - y) on Z^2. Then T^3 = 1 and 1 + T + T^2 = 0. Let G be the group {1, g, g^2} with three elements and g^3 = 1. In Z[G] 1 + g + g^2 is not 0, and the kernel of the ring homomorphism from Z[G] to End(Z^2) with g -> T consists of the elements a(1 + g + g^2) with a in Z.
   lean:

@@ -14,3 +14,19 @@ source:
   last: 401
 references:
 - grp.permutations.centraliser-distinct-cycle-lengths
+requires:
+- atom: grp.permutations.centraliser-distinct-cycle-lengths
+  capability: apply
+  reason: The cycle lengths $3$ and $4$ are distinct, so the centraliser is the set of $\lbrace (1\,2\,3)^a(4\,5\,6\,7)^b\rbrace$ of order $3\cdot4=12$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The order of $s$ is $\operatorname{lcm}(3,4)=12$, matching the order of its centraliser so that $C_{S_7}(s)=\langle s\rangle$.
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: The final count uses the size $5040/12=420$ of the class as the order of the group divided by the centraliser.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The numerator $5040$ is the number of elements of $S_7$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The cycle identities $s^4=(1\,2\,3)$ and $s^9=(4\,5\,6\,7)$ use the cycle notation in which $s$ was written.

@@ -318,10 +318,21 @@ export interface Asking {
   hard?: (1 | 2 | 3 | undefined)[];
   fewest?: number;
   most?: number;
+  /** Where the first question comes from: the subject that the reader named. */
+  first?: boolean[];
 }
+/** So probable must it be that the reader has what the first question is about. */
+const KNOWN = 0.5;
 /** The reading to ask about next, or null when it is time to stop. `open` says which can still be asked about. */
-export function ask(b: Belief, open: boolean[], guess: number[], asked: number, { among, hard, fewest = FEWEST, most = MOST }: Asking = {}): number | null {
+export function ask(b: Belief, open: boolean[], guess: number[], asked: number, { among, hard, fewest = FEWEST, most = MOST, first }: Asking = {}): number | null {
   if (asked >= most) return null;
+  // What tells most may lie in another subject, or far above what they said, and the first question should show that they were heard.
+  if (!asked && first) {
+    const own = b.held.map((h, i) => (open[i] && first[i] ? h : -1));
+    // Where nothing is so probable, what is most so.
+    const least = Math.min(KNOWN, Math.max(...own));
+    if (least >= 0) open = own.map((h) => h >= least);
+  }
   const g = gains(b, guess, open, among, hard);
   let best = -1;
   open.forEach((o, i) => {

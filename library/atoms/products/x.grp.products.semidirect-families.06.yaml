@@ -18,3 +18,25 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The groups $D_n$, $D_{15}$, $D_{2m}$ and $D_m$ and their elements outside $\langle r\rangle$ come from the dihedral group definition.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The cyclic groups $C_2$ and $C_3$ appear in parts (a) and (b).
+- atom: grp.products.direct-product
+  capability: read
+  reason: Parts (a) and (b) ask about isomorphisms with direct products such as $D_5 \times C_3$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Parts (a) and (b) assert that an isomorphism of groups exists between the groups named there.
+- atom: grp.products.affine-group
+  capability: read
+  reason: Part (c) asks whether $\operatorname{Aff}(\mathbb{F}_q)$ is abelian for every prime power $q$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (c) asks whether the affine group is abelian.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Part (d) asks whether elements lying outside $\langle r\rangle$ are conjugate in $D_n$.

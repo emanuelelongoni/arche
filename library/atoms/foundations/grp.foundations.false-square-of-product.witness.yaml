@@ -14,6 +14,10 @@ refutes: grp.foundations.false-square-of-product
 references:
 - grp.foundations.cancellation-left
 - grp.foundations.cancellation-right
+requires:
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The witness calculates $(ab)^2$ for $a = (1\,2)$ and $b = (2\,3)$ as permutations of three points, so the multiplication of those permutations is needed.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B08.lean
   declaration: Arche.Lessons.Sol.L1.B08.squareOfProduct

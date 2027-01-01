@@ -21,3 +21,19 @@ source_proof_group:
 - grp.foundations.commuting-powers.proof-conjugation-fixes-powers
 references:
 - grp.cosets.centraliser
+requires:
+- atom: grp.foundations.commuting-powers.proof-move-one-factor-at-a-time
+  capability: read
+  reason: The comparison's description of working with letters and exchanging one factor at a time refers to this proof.
+- atom: grp.foundations.commuting-powers.proof-conjugation-fixes-powers
+  capability: read
+  reason: The comparison's description of using conjugation and its fixed points refers to this proof.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The comparison says the one-factor-at-a-time proof needs only the definition of powers given there.
+- atom: grp.homs.conjugation-automorphism
+  capability: read
+  reason: The assertion that conjugation respects products and inverses is the automorphism property stated there.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The centraliser named at the end, the set of elements commuting with $a$, is defined there.

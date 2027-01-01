@@ -32,6 +32,34 @@ references:
 - grp.extensions.false-h2-ignores-the-action
 - grp.extensions.false-isomorphic-middle-groups-equivalent
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The solution organizes the candidates as pairs consisting of a middle group $G$ and a normal subgroup $K\cong V_4$ with $G/K\cong C_2$, which is the data of an extension of $V_4$ by $C_2$.
+- atom: grp.classification.order-8
+  capability: apply
+  reason: The list of possible middle groups of order $8$ comes from the classification of groups of order $8$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroup $K$ is declared normal because its index is $2$, which is the theorem on index two.
+- atom: grp.extensions.count-classes-on-a-middle-group
+  capability: apply
+  reason: The seven classes are counted on each middle group by the theorem on how many classes live on one middle group.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: The count uses that the automorphisms of $V_4$ permute its three non-identity elements and form a group of order six.
+- atom: grp.products.aut-of-elementary-abelian
+  capability: apply
+  reason: The description of $C_2^3$ as $\mathbb{F}_2^3$ with planes and the transitive action of the invertible $3\times 3$ matrices come from the identification of automorphisms of $C_2^3$ with linear maps.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The subgroups $K_1$ and $K_2$ of $D_4$ and the relation $srs^{-1}=r^{-1}$ are read off from the standard generators of $D_4$.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: The absence of a copy of $V_4$ in $Q_8$ uses that $Q_8$ has only one element of order $2$.
+- atom: grp.zoo.cn-subgroup-lattice
+  capability: apply
+  reason: The absence of a copy of $V_4$ in $C_8$ uses that its only subgroup of order $4$ is cyclic.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]] (the square of a lift, and the action, separate the classes

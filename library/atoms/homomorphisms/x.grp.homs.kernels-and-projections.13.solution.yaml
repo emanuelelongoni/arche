@@ -28,6 +28,31 @@ references:
 - grp.homs.image-of-normal-subgroup
 - grp.homs.preimage-of-subgroup
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Part (a) rules out the six-element union because a subgroup of $D_4$ has order dividing $8$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: It supplies the elements $r,s$, the element $r^2$, and the multiplication and squares used in $D_4$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The proof expands $N$, $rN$ and $sN$ as sets of elements and reasons about unions of cosets of $N$.
+- atom: grp.cosets.left-cosets-partition
+  capability: apply
+  reason: Part (b) uses that the distinct left cosets of $N$ partition $G$.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: It identifies $\pi$ as the projection with $\ker\pi=N$ and writes $U=\pi^{-1}(\mathcal{S})$.
+- atom: grp.homs.preimage-of-subgroup
+  capability: apply
+  reason: The set $\pi^{-1}(\mathcal{S})$ is a subgroup because it is the preimage of a subgroup.
+- atom: grp.homs.image-of-normal-subgroup
+  capability: apply
+  reason: Part (c) gets $\mathcal{S}=\pi(U)$ as a subgroup of $G/N$ because an image of a subgroup under a homomorphism is a subgroup.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Part (d) uses that the quotient $D_4/N$ is a group of order $4$ whose subgroups can be counted.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]].'

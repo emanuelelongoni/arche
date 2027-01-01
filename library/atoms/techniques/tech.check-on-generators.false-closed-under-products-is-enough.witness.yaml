@@ -19,6 +19,13 @@ references:
 - grp.cosets.false-conjugate-into-is-equal
 - grp.cosets.normality-on-generators
 - grp.foundations.false-generated-by-products-only
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The counterexample uses translation to make $\mathbb{Z}$ act on itself, and $1+A\subseteq A$ is the action condition on the generator.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: It supplies the hypothesis that the element $1$ generates $\mathbb{Z}$ under addition.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B36.lean
   declaration: Arche.Lessons.Sol.L8.B36.closed_under_products

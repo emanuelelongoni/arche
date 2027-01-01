@@ -13,3 +13,10 @@ source:
   last: 395
 references:
 - grp.permutations.finitary-alternating-group-simple
+requires:
+- atom: grp.permutations.finitary-alternating-group-simple
+  capability: apply
+  reason: The example uses that $\mathrm{FAlt}(\mathbb{N})$ is simple in order to make $\mathrm{FAlt}(\mathbb{N}) > 1$ a composition series.
+- atom: grp.series.composition-series
+  capability: read
+  reason: To see why the one-step chain $\mathrm{FAlt}(\mathbb{N}) > 1$ is a composition series, the reader needs the definition of a composition series.

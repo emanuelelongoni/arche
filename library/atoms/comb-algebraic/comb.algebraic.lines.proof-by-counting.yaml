@@ -22,6 +22,10 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: comb.tally.double-count
+  capability: apply
+  reason: The pairs $(x,\ell)$ with $x\notin\ell$ are summed first by rows and then by columns, using the $b-r_x$ lines missing $x$ and the $n-k_\ell$ points outside $\ell$.
 proves: comb.algebraic.lines
 parts:
 - id: idea

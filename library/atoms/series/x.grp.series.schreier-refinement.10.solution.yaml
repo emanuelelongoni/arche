@@ -17,6 +17,16 @@ references:
 - grp.series.jordan-holder
 - grp.series.refine-to-composition-series
 - grp.series.refinement
+requires:
+- atom: grp.series.composition-iff-unrefinable
+  capability: apply
+  reason: The answer is that a composition series has no proper subnormal refinement, which is exactly the cited theorem.
+- atom: grp.series.refinement
+  capability: apply
+  reason: Calling the refinement not proper means, by definition, that every term of it is already a term of the original.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The answer uses that a composition series has no repeated terms.
 annotations:
   technique_note:
   - None from the registry. The step is the definition of a proper refinement combined with one theorem.

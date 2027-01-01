@@ -23,6 +23,28 @@ references:
 - grp.actions.false-isomorphic-stabilisers-isomorphic-actions
 - grp.actions.stabilisers-under-equivariant-maps
 - tech.check-well-definedness
+requires:
+- atom: grp.actions.stabilisers-under-equivariant-maps
+  capability: apply
+  reason: Part 5 is the assertion used in line B that an isomorphism of actions does not change stabilisers.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: Part 4 is the coset-stabiliser statement used in line C.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: It is the criterion behind the well-definedness check in line F.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: It ties lines G and H to the definitions of an equivariant map and an isomorphism of actions.
+- atom: grp.zoo.d4
+  capability: read
+  reason: It gives $D_4$ with its relations, central half turn $r^2$ and corner action, so the sets $\langle r\rangle$ and $\lbrace e,r^2,s,r^2s\rbrace$ used against lines X and Y can be read off.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: It justifies that $\langle r\rangle$ and $\lbrace e,r^2,s,r^2s\rbrace$ are not isomorphic, since only the first contains an element of order $4$.
+- atom: grp.actions.false-isomorphic-stabilisers-isomorphic-actions.witness
+  capability: apply
+  reason: Its first witness, the two coset actions of $V_4$ on the subgroups $\langle a\rangle$ and $\langle b\rangle$, shows that isomorphic subgroups need not give isomorphic actions.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]] (line F).'

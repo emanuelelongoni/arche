@@ -30,3 +30,31 @@ references:
 - grp.solvable.eg-derived-subgroup-of-dihedral-groups
 - grp.zoo.a4-derived-subgroup-and-quotient
 - grp.zoo.dn
+requires:
+- atom: grp.solvable.abelianisation
+  capability: read
+  reason: The notation $G^{\mathrm{ab}}$ in the claim is the quotient by $G'$, so the reader needs the definition of the abelianisation.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The first step that a subgroup of index $2$ is normal with quotient of order $2$ uses the theorem on subgroups of index $2$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The proof forms the quotients $B/K$ and $G^{\mathrm{ab}}$ and speaks of their order and homomorphisms onto $C_2$, so the quotient-group construction is used.
+- atom: grp.zoo.order-two-forced
+  capability: apply
+  reason: The quotient of order $2$ is abelian, as the theorem on groups of order $2$ forces its table.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Since a group of order $2$ is abelian, the criterion says that a subgroup of index $2$ contains $G'$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The correspondence theorem identifies subgroups of $G$ containing $G'$ with subgroups of $G^{\mathrm{ab}}$ while preserving the index.
+- atom: grp.homs.order-of-image-index
+  capability: apply
+  reason: To count kernels of homomorphisms onto $C_2$ one uses that a homomorphism has as many values as its kernel has cosets, so an onto map to $C_2$ has kernel of index $2$.
+- atom: grp.products.homs-out-of-product
+  capability: apply
+  reason: A homomorphism from a direct product $C_{m_1} \times \dots \times C_{m_k}$ to the abelian group $C_2$ is determined by its restrictions to the factors.
+- atom: grp.homs.homs-between-cyclic
+  capability: apply
+  reason: The count of homomorphisms from each cyclic factor uses the theorem that $C_m$ has $\gcd(m, 2)$ homomorphisms to $C_2$.

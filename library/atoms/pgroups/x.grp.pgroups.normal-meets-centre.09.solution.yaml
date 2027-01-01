@@ -16,6 +16,19 @@ references:
 - grp.pgroups.false-every-subgroup-meets-centre
 - grp.pgroups.normal-meets-centre
 - tech.act-by-conjugation-on-subgroups
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: To see why step (1) is wrong, the proof checks whether $gHg^{-1}\subseteq H$ is needed for an action on the set $H$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The condition that every conjugate stays inside $H$ is exactly normality of $H$.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: The counterexample uses $D_4$, the subgroup $\langle s\rangle$ and the product $r s r^{-1}=r^2 s$.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: It identifies the centre of $D_4$ as $\langle r^2\rangle$, which $\langle s\rangle$ meets only in $e$.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against its stated warrant, and the one that uses an unstated

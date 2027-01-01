@@ -26,6 +26,34 @@ references:
 - grp.pgroups.normal-meets-centre
 - tech.do-linear-algebra-over-fp
 - x.grp.pgroups.subgroups-of-every-order.10
+requires:
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: It says that the maximal subgroups of these finite $p$-groups are exactly the subgroups of index $p$.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: It gives the additive coordinate descriptions of $C_4\times C_2$ and $C_2^3$ used in listing their order-$4$ subgroups.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: It distinguishes the cyclic order-$4$ subgroups from the non-cyclic one in $C_4\times C_2$.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: It lets $C_2^3$ be read as $\mathbb{F}_2^3$ and the quotient $G/Z$ as $\mathbb{F}_3^2$, so that subgroups are subspaces.
+- atom: comb.tally.rules
+  capability: apply
+  reason: It justifies the count using $7\cdot6$ ordered pairs and $3\cdot2$ pairs for each plane, giving the seven planes of $\mathbb{F}_2^3$.
+- atom: grp.actions.smallest-prime-index
+  capability: apply
+  reason: It makes every subgroup $M$ of order $9$ normal in the group of order $27$, since its index is $3$.
+- atom: grp.pgroups.normal-meets-centre
+  capability: apply
+  reason: It ensures that $M\cap Z$ is non-trivial, so $M$ contains the prime-order centre $Z$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: It supplies the quotient $G/Z$ and its order $9$ used in the correspondence argument.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It turns the four subgroups of order $3$ of $G/Z$ into the four maximal subgroups of the Heisenberg group.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]] for $C_2^3$ and for the Heisenberg group.'

@@ -15,3 +15,13 @@ source:
 references:
 - grp.foundations.transport-of-structure
 - grp.homs.circle-models
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The opening count of representatives in $[0,1)$ is about the cosets of the integer subgroup in the reals, so the notion of a coset is used.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The addition of cosets of the integers in the reals is the quotient-group operation whose transport gives the operation on $[0,1)$.
+- atom: grp.foundations.transport-of-structure
+  capability: apply
+  reason: Carrying the addition back along the bijection turns $[0,1)$ into a group and makes the bijection an isomorphism by transport of structure.

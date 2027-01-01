@@ -23,6 +23,16 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: nt.approx.continued-fraction
+  capability: apply
+  reason: The example computes the continued fractions of $\varphi$, $\sqrt2$ and $2\sqrt2$ from their partial quotients.
+- atom: lin.exterior.determinant
+  capability: apply
+  reason: The example computes that two of the displayed matrices have determinant $1$ and the last has determinant $2$.
+- atom: nt.good-fractions.same-end
+  capability: apply
+  reason: The assertion that no integer matrix with determinant $\pm1$ carries $\sqrt2$ to $2\sqrt2$ because their ends differ is the theorem stated there.
 relations:
 - relation: illuminates
   target: nt.good-fractions.same-end

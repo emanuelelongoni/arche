@@ -33,6 +33,40 @@ references:
 - grp.permutations.aut-of-sn
 - tech.let-the-group-act
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: It gives each orbit the size obtained by dividing $(n-1)!$ by the order of the automorphism group of the table.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: It identifies the stabiliser of a table $T$ with the automorphism group of the group that $T$ defines.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: It makes lying in one orbit the same as isomorphism of the groups on $\Omega$ with identity $e$.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: It supplies the groups of orders $4$, $5$ and $6$ that enter the three counts.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It gives the orders $2$, $4$ and $2$ for the automorphism groups of $C_4$, $C_5$ and $C_6$.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: It gives the rule for products in $V_4$ that lets every permutation of the three involutions be an automorphism.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: It supplies the generators $(1 2 3)$ and $(1 2)$, the two elements of order $3$ and the three involutions of $S_3$.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: It gives that the centre of $S_3$ is trivial, so two equal conjugations force $g=h$.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: It says an automorphism of $S_3$ is fixed by the images of $(1 2 3)$ and $(1 2)$, which generate it.
+- atom: grp.homs.automorphisms-permute-classes
+  capability: apply
+  reason: It forces the image of $(1 2 3)$ to have order $3$ and the image of $(1 2)$ to be an involution.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: It says conjugation by each of the $6$ elements is an automorphism and that two conjugations agree exactly when their quotient is central.
 annotations:
   technique_note:
   - '[[tech.let-the-group-act]] (the relabellings act on tables, orbits are isomorphism classes and stabilisers

@@ -22,3 +22,28 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The proof is about the group $(\mathbb{Z}/n)^\times$ of units in all its lines.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Line (B) writes a product of unit groups, and line (D) uses triples such as $(-1,1,1)$ in that product.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Line (B) uses $\cong$ and line (E) speaks of the isomorphism and carrying elements back, so group isomorphism must be understood.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Lines (C), (D) and (E) assert and transport elements of order $2$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The claim and lines (E) and (Y) concern whether a group is cyclic and what a cyclic group can have as an element of order $2$.
+- atom: grp.foundations.totient
+  capability: read
+  reason: Line (X) uses $\varphi(n)$, so Euler's function must be understood even though the line does not belong.
+- atom: grp.homs.units-mod-n-decomposition
+  capability: read
+  reason: Line (B) explicitly invokes the decomposition theorem for unit groups modulo coprime factors.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: read
+  reason: Line (E) uses that a cyclic group has at most one element of order $2$, and line (Y) states a related claim about cyclic groups.

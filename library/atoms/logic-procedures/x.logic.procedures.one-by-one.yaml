@@ -16,6 +16,10 @@ source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
 references: []
+requires:
+- atom: logic.diagonal.computable
+  capability: read
+  reason: Part (c) speaks of total computable functions agreeing with $f$ on $0,\ldots,N$ and asks whether $f$ is computable, so the notion of computable function is required.
 exercises:
 - atom: logic.diagonal.halting
   capability: apply

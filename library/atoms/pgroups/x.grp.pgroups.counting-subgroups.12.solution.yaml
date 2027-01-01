@@ -19,6 +19,19 @@ references:
 - grp.pgroups.false-cyclic-subgroup-count
 - grp.zoo.cn-subgroup-lattice
 - tech.count-elements-by-order
+requires:
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element of order $p^k$ generates a cyclic subgroup of order $p^k$, so each such element lies in a unique cyclic subgroup $C$ of that order.
+- atom: grp.zoo.cn-subgroup-lattice
+  capability: apply
+  reason: It gives the unique subgroup of order $p^{k-1}$ of a cyclic group of order $p^k$ and the $p^{k-1}$ elements of order dividing $p^{k-1}$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem gives that an element of $C$ has order dividing $p^k$, so the remaining elements have order $p^k$.
+- atom: grp.pgroups.false-cyclic-subgroup-count.witness
+  capability: apply
+  reason: It supplies $C_4 \times C_2$ with $c_2=2$ and the four listed elements of order $4$ used in (b).
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

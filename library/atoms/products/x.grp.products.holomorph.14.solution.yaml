@@ -40,6 +40,55 @@ references:
 - grp.zoo.q8-automorphisms
 - tech.assemble-from-normal-subgroup-and-quotient
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.products.holomorph
+  capability: apply
+  reason: The holomorph supplies the normal copy of $G$ with quotient $\operatorname{Aut}(G)$ and the complementary copy of $\operatorname{Aut}(G)$.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The solution repeatedly decides whether $G$, $\operatorname{Aut}(G)$ and $\operatorname{Hol}(G)$ are solvable.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Closure under subgroups, quotients and extensions turns the semidirect-product structure into the criterion that $\operatorname{Hol}(G)$ is solvable if and only if both $G$ and $\operatorname{Aut}(G)$ are.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: The groups of order at most $7$ are listed as $C_1,\dots,C_7$, the four-group $V_4$ and $S_3$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: For the cyclic groups of order at most $7$, $\operatorname{Aut}(C_n)$ is abelian and hence solvable.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: The automorphism group of the four-group satisfies $\operatorname{Aut}(V_4)\cong S_3$.
+- atom: grp.homs.aut-of-s3
+  capability: apply
+  reason: The automorphism group of $S_3$ is again isomorphic to $S_3$, so it is solvable.
+- atom: grp.products.aut-of-elementary-abelian
+  capability: apply
+  reason: For $C_2^3$ it gives $\operatorname{Aut}(C_2^3)\cong GL_3(\mathbb{F}_2)$ and the order $7\cdot6\cdot4=168$.
+- atom: grp.linear.psl2-f7-is-gl3-f2
+  capability: apply
+  reason: This identifies $GL_3(\mathbb{F}_2)$ with $PSL_2(\mathbb{F}_7)$ so that its simplicity can be used.
+- atom: grp.zoo.psl2-f7-classes-and-simplicity
+  capability: apply
+  reason: '$PSL_2(\mathbb{F}_7)$ is simple and not abelian, so the group $GL_3(\mathbb{F}_2)$ has the same property.'
+- atom: grp.solvable.solvable-simple-is-prime-order
+  capability: apply
+  reason: A simple group of order $168$ is not cyclic of prime order, and hence is not solvable.
+- atom: grp.classification.order-up-to-15
+  capability: apply
+  reason: The list shows that the other groups of order $8$ are $C_8$, $C_4\times C_2$, $D_4$ and $Q_8$.
+- atom: grp.products.eg-aut-of-c4-times-c2
+  capability: apply
+  reason: For $C_4\times C_2$ the automorphism group has order $8$ and is $D_4$.
+- atom: grp.zoo.d4-automorphisms
+  capability: apply
+  reason: The automorphisms of $D_4$ form a group isomorphic to $D_4$.
+- atom: grp.zoo.q8-automorphisms
+  capability: apply
+  reason: The automorphism group of $Q_8$ is isomorphic to $S_4$.
+- atom: grp.solvable.order-below-60-solvable
+  capability: apply
+  reason: The orders $4$, $8$ and $24$ of the automorphism groups just listed are below $60$, so those groups are solvable.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]]; the reduction to $G$ and $\operatorname{Aut}(G)$ is [[tech.assemble-from-normal-subgroup-and-quotient]].'

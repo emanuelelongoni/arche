@@ -19,6 +19,10 @@ references:
 - grp.zoo.cn-generators
 - grp.zoo.false-aut-of-cyclic-is-cyclic
 - grp.zoo.zn-is-a-group
+requires:
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: Writing an element as $k\in\lbrace 0,\dots,n-1\rbrace$, reducing $r_n(2k)=0$ to divisibility by $n$, and using the inverse $n-k$, all use the group structure of $\mathbb{Z}/n$.
 annotations:
   technique_note:
   - None from the registry. The solution writes the condition $k + k = 0$ as a divisibility and bounds $2k$.

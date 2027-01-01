@@ -24,6 +24,19 @@ references:
 - grp.extensions.normal-p-complement
 - grp.products.internal-direct-product
 - tech.trap-a-commutator-in-two-normal-subgroups
+requires:
+- atom: grp.extensions.normal-p-complement
+  capability: apply
+  reason: The ordering of the lines uses $G = KP$ and $K \cap P = \lbrace e \rbrace$ for a normal $p$-complement, as stated in the proposition on normal $p$-complements.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Line (g) concludes $P \le Z(N_G(P))$, so the centre of the normaliser is used.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The letter $u$ ranges over $N_G(P)$, and the proof uses that conjugation by $u$ normalises $P$.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: Rejecting (f) while agreeing that $c$ is a $p'$-element uses that the order of an element divides the order of the group, which here is prime to $p$.
 annotations:
   technique_note:
   - '[[tech.trap-a-commutator-in-two-normal-subgroups]]: $c = [u, x]$ is bracketed once to lie in $K$

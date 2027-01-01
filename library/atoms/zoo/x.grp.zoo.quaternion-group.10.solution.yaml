@@ -26,6 +26,28 @@ references:
 - grp.zoo.q8-automorphisms
 - grp.zoo.q8-classes-and-centre
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.zoo.q8-automorphisms
+  capability: apply
+  reason: Item 1 supplies the four images of $B$ when $A$ goes to $B$ or is fixed, and it also gives uniqueness once the images of $A$ and $B$ are fixed.
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: It says the conjugate of $A$ is $\pm A$, so no inner automorphism can send $A$ to $B$.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The products $AC=-B$ and $BC=A$ give $\tau(C)=-B$ and $\sigma(C)=A$, and the multiplication rules also give that conjugation by $A$ sends $B$ to $-B$.
+- atom: grp.homs.automorphism-group
+  capability: apply
+  reason: The steps $\tau(C)=\tau(A)\tau(B)$ and $\sigma(C)=\sigma(A)\sigma(B)$ use that an automorphism preserves products.
+- atom: grp.homs.inner-automorphism
+  capability: apply
+  reason: Inner automorphisms are the conjugations, so the inner ones fixing $A$ are found by checking commutation with $A$ and the conjugation by $A$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The conclusions that $\tau$ has order $4$ and $\sigma$ has order $3$ use the meaning of the order of an element.
+- atom: grp.foundations.cyclic-group
+  capability: apply
+  reason: Since the powers of $\tau$ are the four automorphisms fixing $A$, the definition of a cyclic group shows that they form one.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]].'

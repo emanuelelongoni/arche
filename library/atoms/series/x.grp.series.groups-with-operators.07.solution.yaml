@@ -22,6 +22,22 @@ references:
 - grp.series.eg-maps-that-are-not-operators
 - grp.series.false-every-subgroup-is-admissible
 - tech.drop-a-hypothesis
+requires:
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: Since $A$ is abelian, commuting powers give $(xy)^n = x^n y^n$ and make $x \mapsto x^n$ an endomorphism.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: It yields $f(x^n) = f(x)^n$ for all integers $n$, including the negative ones because inverses are preserved.
+- atom: grp.series.operator-group
+  capability: apply
+  reason: The definitions of $\mathbb{Z}$-group, $\mathbb{Z}$-subgroup and $\mathbb{Z}$-homomorphism are checked in (a) and (b).
+- atom: grp.series.eg-maps-that-are-not-operators
+  capability: apply
+  reason: The $S_3$ computation here is the counterexample to (b), showing that the integers do not act by powers as operators.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: It supplies the cycle notation used in the $S_3$ computation.
 annotations:
   technique_note:
   - '[[tech.drop-a-hypothesis]] (part (b) drops "abelian" and finds the step, $(xy)^n = x^n y^n$, that

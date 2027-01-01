@@ -30,6 +30,37 @@ references:
 - tech.count-fixed-points-mod-p
 - tech.stabilise-a-flag
 - x.grp.pgroups.centre.09
+requires:
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: It gives $p^d\equiv0$ modulo $p$ for the number of vectors fixed by all of $P$.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Linear maps fix the zero vector, so the zero vector belongs to the fixed set $F$.
+- atom: lin.spaces.quotient
+  capability: apply
+  reason: It forms the quotient space $W=V/L$ used in the induction.
+- atom: lin.spaces.quotient-maps
+  capability: apply
+  reason: Since each element of $P$ preserves $L$, its action descends to a well-defined linear map on $W$.
+- atom: lin.dimension.quotient
+  capability: apply
+  reason: It gives the dimension of $W$ as $d-1$.
+- atom: lin.bases.coordinate-map
+  capability: apply
+  reason: It expresses every vector of $W$ in the basis $w_2,\ldots,w_d$, which makes the chosen preimages together with $v_1$ a basis of $V$.
+- atom: lin.bases.matrix
+  capability: apply
+  reason: It records the matrix of each $g$ in the chosen basis and hence its upper unitriangular shape.
+- atom: lin.bases.change
+  capability: apply
+  reason: It says the matrix in the new basis is $T^{-1}gT$, so $T^{-1}PT$ lies in the unitriangular group.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: apply
+  reason: It identifies the group of upper triangular matrices with diagonal $1$ where the conjugates land.
+- atom: grp.homs.finite-order-of-image-element-divides
+  capability: apply
+  reason: The image of the $p$-group $P$ in the linear maps of $W$ is again a finite $p$-group, since image element orders divide orders of $p$-elements.
 annotations:
   technique_note:
   - '[[tech.count-fixed-points-mod-p]], [[tech.stabilise-a-flag]].'

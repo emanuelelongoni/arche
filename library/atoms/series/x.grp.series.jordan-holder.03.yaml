@@ -16,3 +16,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The two displayed chains are composition series whose factors must be listed.
+- atom: grp.series.refinement
+  capability: read
+  reason: The question asks for the bijections that show the pairs of series are equivalent.
+- atom: grp.series.composition-series-of-cyclic-groups
+  capability: read
+  reason: The notation $U_{15}, U_5, U_{10}, U_2$ refers to the subgroups of the cyclic group $C_{30}$.
+- atom: grp.zoo.dn-subgroups
+  capability: read
+  reason: The subgroups occurring in the $D_6$ series, such as $\langle r^2, s \rangle$ and $\langle r^3 \rangle$, are identified there.

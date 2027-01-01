@@ -11,3 +11,10 @@ source:
   first: 451
   last: 459
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The matrix in the claim belongs to $GL_2(F)$, so the reader must know this group of invertible matrices.
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: Fixing three points of the projective line refers to the action of $GL_2(F)$ on the projective line, which that entry defines.

@@ -21,6 +21,16 @@ references:
 - grp.foundations.false-inverse-of-product-keeps-the-order
 - grp.foundations.inverse-of-product
 - grp.foundations.square-law-abelian
+requires:
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The reversal rule gives $(ab)^{-1}=b^{-1}a^{-1}$, and $(x^{-1})^{-1}=x$ identifies equality of $b^{-1}a^{-1}$ and $a^{-1}b^{-1}$ with $ab=ba$.
+- atom: grp.foundations.square-law-abelian
+  capability: apply
+  reason: The equation $(ab)^2=a^2b^2$ is equivalent to $ab=ba$ by this theorem, which settles the statement about (iii).
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Applying the single-pair statement to every pair is what makes $G$ abelian in the sense defined there.
 annotations:
   technique_note:
   - None from the registry. Each equivalence applies one rule, the reversal rule or cancellation, in both directions.

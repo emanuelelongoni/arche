@@ -21,3 +21,28 @@ source:
 references:
 - grp.zoo.d4
 - grp.zoo.s3
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The table concerns the dihedral groups $D_n$, their elements and their orders.
+- atom: grp.zoo.dn-subgroup-count
+  capability: apply
+  reason: It supplies $\tau(n)+\sigma(n)$ for the subgroup row.
+- atom: grp.zoo.dn-normal-subgroups
+  capability: apply
+  reason: It gives the alternatives $\tau(n)+1$ and $\tau(n)+3$ in the normal-subgroup row.
+- atom: grp.zoo.dn-conjugacy-classes
+  capability: apply
+  reason: It gives the class counts $(n+3)/2$, $(n+6)/2$ and $2n$ in the stated cases.
+- atom: grp.zoo.dn-centre
+  capability: apply
+  reason: It gives the centre orders $1$ or $2$ for $n\ge3$ and $2n$ for $n\le2$.
+- atom: grp.zoo.dn-automorphisms
+  capability: apply
+  reason: It counts the unit and reflection parameters that give $|\mathrm{Aut}(D_n)|=n\varphi(n)$.
+- atom: grp.zoo.v4-automorphisms
+  capability: recognise
+  reason: The six automorphisms of the four-group are what the exceptional value $|\mathrm{Aut}(D_2)|=6$ uses.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The symbol $\varphi(n)$ counts the coprime residues in the last formula.

@@ -22,3 +22,16 @@ source_proof_group:
 references:
 - grp.permutations.class-splitting-in-an
 - grp.permutations.count-by-cycle-type
+requires:
+- atom: grp.permutations.centraliser-of-permutation.proof-divide-by-the-class-size
+  capability: read
+  reason: The comparison describes how this class-size proof gets only the order and depends on counting the permutations of each type beforehand.
+- atom: grp.permutations.centraliser-of-permutation.proof-count-the-self-alignments
+  capability: read
+  reason: The comparison presents the renaming proof as describing the centraliser and avoiding both the count and Lagrange's theorem.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The comparison refers to the description of $C_{S_n}(\tau)$ and to the elements of the centraliser.
+- atom: grp.permutations.count-by-cycle-type
+  capability: read
+  reason: The comparison says that running the class-size proof backwards reproves this counting theorem and contrasts its use in the two proofs.

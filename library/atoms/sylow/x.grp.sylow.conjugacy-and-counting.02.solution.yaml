@@ -51,6 +51,37 @@ references:
 - tech.count-elements-by-order
 - tech.interpret-the-fixed-points
 - tech.restrict-the-action-to-a-subgroup
+requires:
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: It identifies the Sylow subgroup orders in $A_5$ as $5$, $3$ and $4$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A subgroup of prime order contains exactly the stated number of non-identity elements of that order, giving the counts by subgroups.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: It relates the number of Sylow subgroups to the normaliser index and gives the congruences used to check them.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: Every Sylow $2$-subgroup is conjugate to the explicitly described four-point subgroup, which yields the five subgroups of order $4$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: Under conjugation on subgroups, the stabiliser of $R$ is its normaliser, so fixed points correspond exactly to $P \le N(R)$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: A group of order $5$ can have only orbits of sizes $1$ or $5$ under conjugation.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: If the acting subgroup were inside a normaliser, its order would divide the order of that normaliser, ruling out fixed points when the normaliser order is $6$ or $12$.
+- atom: grp.sylow.p-subgroup-normalising-a-sylow-lies-inside
+  capability: apply
+  reason: A subgroup of order $5$ that normalises a Sylow $5$-subgroup must lie in it, so the only fixed Sylow $5$-subgroup is itself.
+- atom: grp.sylow.counting-mod-higher-power
+  capability: apply
+  reason: It gives the size of the orbit of a Sylow $2$-subgroup under $V$ as the index of the intersection $V \cap V_{Y'}$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugating a $3$-cycle carries its three-point support to the image of that set, so the orbits on Sylow $3$-subgroups are the orbits on three-point subsets.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]], [[tech.restrict-the-action-to-a-subgroup]], [[tech.interpret-the-fixed-points]].'

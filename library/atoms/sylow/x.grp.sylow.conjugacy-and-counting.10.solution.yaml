@@ -25,6 +25,22 @@ references:
 - grp.sylow.counting
 - grp.sylow.frattini-argument
 - grp.sylow.normaliser-self-normalising
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: apply
+  reason: The first paragraph checks that $P$ is still a Sylow $p$-subgroup of $H$, using that a $p$-subgroup of $H$ containing $P$ would be one of $G$.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: 'The computation $N_H(P) = \lbrace h \in H : hPh^{-1} = P \rbrace = H \cap N$ reads the definition of the normaliser inside $H$.'
+- atom: grp.cosets.normaliser-universal-property
+  capability: apply
+  reason: The chain $P \le N \le H \le G$ uses that $N_G(P)$ is a subgroup containing $P$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: 'The counting theorem applied in $G$ and in $H$ gives $n_p(G) = [G : N] \equiv 1 \pmod p$ and $n_p(H) = [H : N_H(P)] = [H : N] \equiv 1 \pmod p$.'
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: 'The tower law supplies $[G : N] = [G : H] \cdot [H : N]$, which is then read modulo $p$.'
 annotations:
   technique_note:
   - None from the registry. The solution applies [[grp.sylow.counting]] twice, in $G$ and in $H$, and

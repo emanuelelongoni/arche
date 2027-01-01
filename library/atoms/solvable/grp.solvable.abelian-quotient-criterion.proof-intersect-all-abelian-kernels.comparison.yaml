@@ -15,3 +15,19 @@ source_proof_group:
 - grp.solvable.abelian-quotient-criterion.proof-intersect-all-abelian-kernels
 references:
 - grp.solvable.derived-series
+requires:
+- atom: grp.solvable.abelian-quotient-criterion.proof-commutators-die-in-the-quotient
+  capability: read
+  reason: The comparison says this proof computes the commutator of two cosets and reads off when it is trivial.
+- atom: grp.solvable.abelian-quotient-criterion.proof-intersect-all-abelian-kernels
+  capability: read
+  reason: The comparison says this proof first closes the kernels with abelian quotient under intersection before identifying the smallest one.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The comparison computes with pairwise commutators and with the commutator of two cosets.
+- atom: grp.solvable.commutator-trivial-iff-commute
+  capability: read
+  reason: The comparison says the identity expressing a product through its commutator is used only in Step 3 and is where the content lies.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The subgroup $G'$, its normality and its quotient are named when the comparison identifies the smallest kernel.

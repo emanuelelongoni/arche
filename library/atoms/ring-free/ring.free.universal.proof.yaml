@@ -3,18 +3,19 @@ kind: proof
 cluster: ring-free
 status: draft
 title: The formula is forced, and it works when s commutes
-gist: Sums and products leave one possible value for each polynomial, and the products come out right because s
-  may pass the coefficients.
+gist: Once the images of the constants and of X are given, sums and products leave one possible value for each polynomial. The products come out right because s commutes with the images of the coefficients.
 body: |-
   *The argument*
 
+  Let $\varphi:R\to S$ be a ring homomorphism, so $\varphi(1)=1$, and $s\in S$.
+
   *Step 1.* If $\Phi$ exists, then $s$ commutes with each $\varphi(r)$, and $\Phi(\sum_ia_iX^i)=\sum_i\varphi(a_i)s^i$. In $R[X]$ we have $Xr=rX$. Applying $\Phi$ gives $s\varphi(r)=\varphi(r)s$. The formula follows since $\Phi$ respects sums and products.
 
-  *Step 2.* If $s$ commutes with all $\varphi(r)$, then the formula defines a ring homomorphism. A polynomial determines its coefficients, so $\Phi$ is well defined. It respects sums, because $\varphi$ does and by the distributive law. It sends $1$ to $\varphi(1)=1$. For products,
+  *Step 2.* If $s$ commutes with all $\varphi(r)$, then the formula defines a ring homomorphism. A polynomial determines its coefficients, and terms with the coefficient $0$ contribute $\varphi(0)s^i=0$, so $\Phi$ is well defined. It sends the constant $r$ to $\varphi(r)$ and $X=1X$ to $\varphi(1)s=s$. It respects sums, because $\varphi$ does and by the distributive law. It sends $1$ to $\varphi(1)=1$. For products,
   $$\Phi(aX^i)\Phi(bX^j)=\varphi(a)s^i\varphi(b)s^j=\varphi(a)\varphi(b)s^{i+j}=\varphi(ab)s^{i+j}=\Phi(aX^i\cdot bX^j).$$
-  Here $s^i$ has passed $\varphi(b)$. By the distributive laws this holds for all products of polynomials.
+  Here $s^i$ has passed $\varphi(b)$. For $i=0$ this is clear, and if $s^i$ commutes with $\varphi(b)$, then $s^{i+1}\varphi(b)=s^i\varphi(b)s=\varphi(b)s^{i+1}$. By the distributive laws this holds for all products of polynomials.
 
-  *Step 3.* If $(P,\iota,x)$ has the property in (b), then there is exactly one isomorphism $\theta:R[X]\to P$ with $\theta(r)=\iota(r)$ and $\theta(X)=x$. By (a) there is exactly one homomorphism $\theta$ with these values. By the property of $P$, applied to the inclusion $R\to R[X]$ and to $X$, there is a homomorphism $\eta:P\to R[X]$ with $\eta(\iota(r))=r$ and $\eta(x)=X$. The composite $\eta\theta:R[X]\to R[X]$ fixes $R$ and $X$, and so does the identity map. By the uniqueness in (a), $\eta\theta=\mathrm{id}$. The composite $\theta\eta:P\to P$ satisfies $\theta\eta\iota=\iota$ and $\theta\eta(x)=x$, and so does the identity map. By the uniqueness in the property of $P$, $\theta\eta=\mathrm{id}$. So $\theta$ is bijective. $\blacksquare$
+  *Step 3.* If $(P,\iota,x)$ has the property in (b), then there is exactly one isomorphism $\theta:R[X]\to P$ with $\theta(r)=\iota(r)$ and $\theta(X)=x$. By (a) there is exactly one homomorphism $\theta$ with these values. By the property of $P$, applied to the ring $S=R[X]$, to the inclusion $R\to R[X]$ and to $X$, there is a homomorphism $\eta:P\to R[X]$ with $\eta(\iota(r))=r$ and $\eta(x)=X$. The composite $\eta\theta:R[X]\to R[X]$ fixes $R$ and $X$, and so does the identity map. By the uniqueness in (a), $\eta\theta=\mathrm{id}$. The composite $\theta\eta:P\to P$ satisfies $\theta\eta\iota=\iota$ and $\theta\eta(x)=x$, and so does the identity map. By the uniqueness in the property of $P$, applied to $S=P$, $\varphi=\iota$ and $s=x$, $\theta\eta=\mathrm{id}$. So $\theta$ is bijective. $\blacksquare$
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -59,10 +60,17 @@ steps:
   - s1
   - s2
 hypotheses:
+- hypothesis: $\varphi$ is a ring homomorphism with $\varphi(1)=1$
+  used_in:
+  - s1
+  - s2
 - hypothesis: $s$ commutes with all $\varphi(r)$
   used_in:
   - s2
 - hypothesis: $x$ commutes with all $\iota(r)$ (in part b)
+  used_in:
+  - s3
+- hypothesis: $P$ has the property for every ring $S$, every $\varphi:R\to S$ and every $s$ that commutes with its values (in part b)
   used_in:
   - s3
 lean:

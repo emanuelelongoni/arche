@@ -31,6 +31,37 @@ references:
 - grp.zoo.d4-normality-not-transitive
 - grp.zoo.false-a4-normality-is-transitive
 - grp.zoo.q8-hamiltonian
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: Both implications use the definition of a composition series and the fact that its factors are simple.
+- atom: grp.series.chief-series
+  capability: read
+  reason: The proof compares composition series with chief series and uses that the terms of a chief series are normal in $G$.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The hypothesis in (ii) and the definition of a subnormal series are used in both directions.
+- atom: grp.series.composition-series-through-a-normal-subgroup
+  capability: apply
+  reason: It refines the subnormal series ending at $H$ to a composition series having $H$ as a term.
+- atom: grp.zoo.q8-hamiltonian
+  capability: apply
+  reason: It shows that every subgroup of $Q_8$ is normal, so $Q_8$ satisfies (ii).
+- atom: grp.zoo.s3
+  capability: apply
+  reason: Since the proper normal subgroups of $S_3$ reduce to $A_3$, every proper subnormal subgroup of $S_3$ lies in $A_3$ and is normal.
+- atom: grp.zoo.d4-normality-not-transitive
+  capability: apply
+  reason: The chain $\langle s \rangle \trianglelefteq \langle r^2, s \rangle \trianglelefteq D_4$ with $\langle s \rangle$ not normal refutes (ii) for $D_4$.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: Its normal-subgroup lists for $A_4$ and $S_4$ show that an order-$2$ subgroup of $V_4$ is normal in neither.
+- atom: grp.pgroups.subgroups-subnormal
+  capability: apply
+  reason: In a group of order $p^n$ every subgroup is subnormal, so (ii) reduces to every subgroup being normal.
+- atom: grp.nilpotent.dedekind-groups
+  capability: apply
+  reason: It classifies the finite $p$-groups in which every subgroup is normal, yielding the abelian ones and the $p = 2$ Dedekind examples such as $Q_8$.
 annotations:
   technique_note:
   - 'None from the registry. The proof passes between subgroups and series: a subnormal subgroup is a

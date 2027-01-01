@@ -12,3 +12,13 @@ source:
   last: 566
 references:
 - grp.series.normal-subgroups-of-products-of-simple-groups
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The group $S$ in the claim is simple, so it has only the trivial and the whole normal subgroup.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The listed subgroups $S\times S$, $S\times 1$, $1\times S$ and $1$ all live in the direct product $S\times S$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim asks for the complete list of normal subgroups of $S\times S$.

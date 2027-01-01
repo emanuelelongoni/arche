@@ -22,3 +22,22 @@ source:
   last: 535
 references:
 - grp.zoo.a5-icosahedron
+requires:
+- atom: grp.zoo.a5-icosahedron
+  capability: apply
+  reason: The example starts from the isomorphism $\rho$ between the rotation group of the icosahedron and $A_5$.
+- atom: grp.zoo.a5-classes
+  capability: apply
+  reason: The class sizes $15$, $20$ and the two classes of $12$ elements of order $5$ in $A_5$ are read from its conjugacy classes.
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: Elements of order $k$ on the icosahedron correspond to elements of the same order in $A_5$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Conjugation by an element of $G$ is carried by the isomorphism to conjugation in $A_5$, so conjugacy classes correspond.
+- atom: grp.linear.rotation-about-a-fixed-unit-vector
+  capability: apply
+  reason: The entry describes a rotation about a fixed unit axis by its angle in a positive orthonormal basis, and shows that viewing the same rotation from the opposite axis replaces the angle by its negative.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The text speaks of elements of order $k$ and of order $5$, so the definition of the order of an element is needed.

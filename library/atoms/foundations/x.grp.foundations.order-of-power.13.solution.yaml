@@ -22,6 +22,13 @@ references:
 - grp.cosets.lagrange
 - tech.act-on-itself-by-translation
 - tech.partition-and-compare-sizes
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Multiplying $g^i x = g^j y$ by $g^{-j}$ gives $y = g^{i-j} x$, and then $g^l y = g^{l+i-j} x$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The missing step uses negative powers $g^{-j}$ and $g^{j-i}$ of $g$.
 annotations:
   technique_note:
   - '[[tech.partition-and-compare-sizes]]; [[tech.act-on-itself-by-translation]].'

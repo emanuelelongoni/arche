@@ -22,6 +22,34 @@ references:
 - grp.solvable.false-solvable-has-series-with-cyclic-factors
 - grp.solvable.solvable-equivalent-definitions.proof-refine-abelian-factors-to-prime-order
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The counterexample $\mathbb{Z}$ has no subgroup of prime order because every non-zero element has infinite order.
+- atom: grp.homs.quotient-of-product
+  capability: apply
+  reason: Dividing $\mathbb{Z}/2 \times \mathbb{Z}$ by the subgroup of order $2$ leaves $\mathbb{Z}$.
+- atom: grp.solvable.solvable-group
+  capability: apply
+  reason: The text notes that $\mathbb{Z}$ is solvable, which is read from the definition of a solvable group.
+- atom: grp.series.eg-integers-no-composition-series
+  capability: apply
+  reason: That entry states that $\mathbb{Z}$ has no composition series.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: It makes step 2 correct because every subgroup of an abelian group is normal.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Step 4 uses it to pass between a subgroup of the quotient and its preimage.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: Step 4 uses it to identify the factors of the lifted chain with the factors in the quotient.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It shows that a group of prime order has no proper non-trivial subgroup, which is used to verify step 5.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: Step 5 says groups of prime order are simple, so the definition of a simple group must be understood.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]].'

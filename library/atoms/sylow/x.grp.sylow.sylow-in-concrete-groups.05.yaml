@@ -18,3 +18,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: It fixes the dihedral group $D_n$ and its rotations and reflections used in the four claims.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: It fixes the Sylow subgroups quantified in all four parts.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: It fixes what it means for a Sylow subgroup of $D_n$ to be cyclic in the third claim.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: It fixes what it means for a Sylow subgroup of $D_{12}$ or of $D_n$ to be normal.

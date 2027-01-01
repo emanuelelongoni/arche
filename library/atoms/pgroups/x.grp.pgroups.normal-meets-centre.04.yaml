@@ -15,3 +15,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The multiplication rule and the entries $(a,b,c)$ are read in the prime field $\mathbb{F}_p$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The question asks for all normal subgroups of $H_p$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The question asks for the intersection of each listed subgroup with the centre $Z(H_p)$.

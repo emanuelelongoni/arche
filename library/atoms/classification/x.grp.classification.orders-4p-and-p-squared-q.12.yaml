@@ -12,3 +12,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.classification.order-4p
+  capability: read
+  reason: The five groups of order $20$ for which the Sylow counts are requested are the groups in this classification.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question asks for the number of Sylow $2$-subgroups of each group.

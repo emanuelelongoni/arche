@@ -12,3 +12,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The quotient $G/Z(G)$ in the hypothesis is taken by the centre of $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The hypothesis and the conclusion speak of the quotient group $G/Z(G)$ and later of $G'$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The quotient is $S_3$, so the permutations and subgroups of $S_3$ are the objects with which the proof has to work.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The subgroup $G'$ whose cyclicity and order $3$ are to be shown is the derived subgroup.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The conclusion that $G'$ is cyclic of order $3$ uses the notion of a cyclic group.

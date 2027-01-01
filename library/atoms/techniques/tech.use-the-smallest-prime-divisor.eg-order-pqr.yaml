@@ -28,3 +28,25 @@ references:
 - tech.count-elements-until-no-room
 - tech.narrow-the-sylow-count
 - tech.pass-through-a-characteristic-subgroup
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The text repeatedly chooses Sylow subgroups $S$ and $R$ and uses their prime orders.
+- atom: tech.count-elements-until-no-room
+  capability: apply
+  reason: The proof starts from the fact that some Sylow subgroup is normal, which is the outcome of counting elements until no room is left.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: The proof applies Cauchy's theorem in $G/S$ and $G/R$ to obtain elements of orders $v$ and $q$.
+- atom: grp.actions.smallest-prime-index
+  capability: apply
+  reason: Three times a subgroup of index the smallest prime dividing the quotient order is declared normal.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It turns a normal subgroup of $G/S$ or $G/R$ into the normal preimage $M$ or the subgroup of order $qr$ in $G$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: A normal Sylow $r$-subgroup $R$ of $M$ is the only subgroup of $M$ of order $r$, which is then used for normality in $G$.
+- atom: tech.pass-through-a-characteristic-subgroup
+  capability: apply
+  reason: Since $R$ is the unique subgroup of its order in the normal subgroup $M$, that entry gives $R\trianglelefteq G$.

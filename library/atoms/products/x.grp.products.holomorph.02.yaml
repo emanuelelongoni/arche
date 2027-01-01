@@ -12,3 +12,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The group $C_n$ whose holomorph is asked about is a cyclic group of order $n$.
+- atom: grp.products.holomorph
+  capability: read
+  reason: The question asks for elements of $\operatorname{Hol}(C_n)$ and their orders.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: For each of $n=5$, $n=6$ and $n=8$ the task is to count elements of each order.

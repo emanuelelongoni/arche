@@ -26,6 +26,22 @@ references:
 - grp.zoo.q8
 - grp.zoo.v4-characterisation
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.zoo.v4-characterisation
+  capability: apply
+  reason: The criterion says a group of order $4$ is $C_4$ if it has an element of order $4$ and $V_4$ if it has none.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: The lists $1, 2, 3, 4$, $1, 3, 7, 9$ and $1, 5, 7, 11$ are the unit groups modulo $5$, $10$ and $12$.
+- atom: lin.turn.fields
+  capability: apply
+  reason: Complex multiplication gives $i^2 = -1 \ne 1$, so $i$ has order $4$.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: In the symmetries of a square the quarter turn has order $4$, accounting for case (e).
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The checks $2^2 = 4 \ne 1$ and $3^2 = 9 \ne 1$, and the squares of $5$, $7$ and $11$, decide the element orders used to apply the criterion.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]].'

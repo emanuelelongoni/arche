@@ -15,3 +15,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.products.internal-semidirect-product
+  capability: read
+  reason: The question asks whether a group is a semidirect product of two of its subgroups, so the internal notion is what must be understood.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (b) asks for an abelian subgroup, so the condition that its elements commute must be understood.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (b) asks for an abelian subgroup of index $p$, so the notion of index is used directly.

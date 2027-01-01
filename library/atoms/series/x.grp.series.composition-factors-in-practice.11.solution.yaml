@@ -20,6 +20,13 @@ references:
 - grp.series.length-additive
 - grp.series.splicing-series
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.series.composition-series
+  capability: apply
+  reason: The missing step must verify that every term is normal in the preceding one and every factor is simple, which is exactly the definition of a composition series.
+- atom: grp.series.subnormal-subgroup
+  capability: apply
+  reason: Placing a series of $N$ below the preimages produces the required subnormal chain down to the identity.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]]: the top of the series is pulled back from $G/N$.'

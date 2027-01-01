@@ -24,6 +24,25 @@ references:
 - grp.foundations.generated-subgroup
 - grp.foundations.subgroups-of-infinite-cyclic
 - tech.choose-an-extremal-object
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: It gives that $\langle x_j\rangle$, containing every $x_i$, contains $G=\langle x_1,\dots,x_r\rangle$ as the smallest subgroup containing the generators.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The equality $G=\langle x_j\rangle$ is what makes $G$ cyclic, and the trivial group in the case $r=0$ also counts as cyclic.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It gives the meaning of $x_j$ having finite or infinite order, used before applying the theorem on $\langle x_j\rangle$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: If $x_j$ had finite order, then $G=\langle x_j\rangle$ would be finite, which is the step from ruling out infinite order to concluding that $G$ is finite.
+- atom: grp.foundations.subgroups-of-infinite-cyclic
+  capability: apply
+  reason: For infinite order, comparability of $\langle x_j^2\rangle$ and $\langle x_j^3\rangle$ would force $3\mid2$ or $2\mid3$.
+- atom: grp.foundations.chain-of-subgroups-cyclic
+  capability: apply
+  reason: Once $G$ is finite and its subgroups are comparable, the theorem gives $|G|=p^k$.
 annotations:
   technique_note:
   - '[[tech.choose-an-extremal-object]]: the largest of finitely many comparable cyclic subgroups.'

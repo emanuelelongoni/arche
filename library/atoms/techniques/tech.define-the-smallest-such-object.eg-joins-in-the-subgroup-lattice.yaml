@@ -24,3 +24,13 @@ references:
 - grp.order.join-of-subgroups
 - grp.order.normal-subgroup-lattice
 - grp.order.subgroup-lattice
+requires:
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: Intersecting all subgroups that contain $H\cup K$ produces the smallest such subgroup, and intersections also supply the greatest lower bounds.
+- atom: grp.foundations.join-of-subgroups
+  capability: apply
+  reason: The smallest subgroup containing $H\cup K$ is the join $\langle H\cup K\rangle$ of $H$ and $K$, and the same definition handles an arbitrary family.
+- atom: grp.foundations.lattice
+  capability: read
+  reason: The conclusion says that the subgroups ordered by inclusion form a complete lattice, so the meaning of least upper and greatest lower bounds in a complete lattice is needed.

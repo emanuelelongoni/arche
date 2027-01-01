@@ -14,3 +14,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.classification.order-12
+  capability: read
+  reason: The question concerns the five groups of order $12$ that this theorem lists.
+- atom: grp.zoo.dic3
+  capability: read
+  reason: The question names $\mathrm{Dic}_3$, whose definition is needed to know which group is meant.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The first number asked for is the number of conjugacy classes, so conjugacy and its classes must be understood.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The second invariant asked for is the number of involutions, so the reader needs to know which elements are counted.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The demand to prove that no two of the five groups are isomorphic uses the definition of isomorphic groups.

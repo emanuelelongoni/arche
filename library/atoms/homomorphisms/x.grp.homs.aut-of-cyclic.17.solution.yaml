@@ -30,6 +30,34 @@ references:
 - grp.homs.units-mod-n-decomposition
 - grp.products.internal-direct-product
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The orders $|M|=m$ and $|N|=n$ are obtained by applying the order-of-a-power formula to $a^n$ and $a^m$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The conclusion that the order of $M$ intersected with $N$ divides both $m$ and $n$ uses Lagrange's theorem.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The proof uses that $G=C_{mn}$ is abelian when it declares $M$ and $N$ normal and when it multiplies the images of $xy$ and $x'y'$.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: The statement that $MN$ is a subgroup with $mn$ elements uses the product of a subgroup with a normal subgroup.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A cyclic group has exactly one subgroup of each order dividing its order, which forces $f(M)=M$ and $f(N)=N$.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: The identifications of $M$ with $C_m$ and $N$ with $C_n$ use the classification of cyclic groups by their order.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The final deduction identifying the unit group modulo $mn$ with the automorphism group of $C_{mn}$, and similarly for $m$ and $n$, uses this theorem.
+- atom: grp.homs.automorphism-group
+  capability: apply
+  reason: Automorphisms of $G$, $M$ and $N$ are composed and inverted when the restriction map is shown to be an isomorphism onto the product of the two automorphism groups.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The target automorphism product and the restriction map use componentwise multiplication in the direct product of two groups.
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]].'

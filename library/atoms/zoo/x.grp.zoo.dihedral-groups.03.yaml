@@ -14,3 +14,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The question asks about $\rho$, $\sigma$ and reflections in $D_n$, which this definition introduces.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Statement (f) asks whether $\rho^2$ has order $n$, so the notion of the order of an element must be known.

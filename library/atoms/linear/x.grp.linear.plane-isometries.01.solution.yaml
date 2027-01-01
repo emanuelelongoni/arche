@@ -17,6 +17,22 @@ references:
 - grp.linear.false-two-points-determine-an-isometry
 - grp.linear.o2-rotations-and-reflections.proof-follow-the-basis-vectors
 - grp.linear.odd-orthogonal-groups-split
+requires:
+- atom: grp.linear.plane-isometry
+  capability: apply
+  reason: The witness $\mathrm{Ref}(0)$ and the alternatives are isometries fixing $0$, so the definitions of $E_2$ and $O_2$ are used.
+- atom: grp.linear.o2-rotations-and-reflections
+  capability: apply
+  reason: Part 2 of the theorem says that $\mathrm{Ref}(0)$ is an isometry fixing $0$, so this witness lies in $O_2$.
+- atom: grp.linear.right-angle-by-distance
+  capability: apply
+  reason: The note that step (3) is correct uses the lemma that unit vectors at distance $\sqrt{2}$ are perpendicular.
+- atom: grp.linear.isometry-determined-by-three-points
+  capability: apply
+  reason: The note that step (6) is correct uses that three points not on a line determine an isometry.
+- atom: lin.singular.dots
+  capability: apply
+  reason: 'Step (4) is checked by writing a unit vector as $(w_1,w_2)$: with $w_1=0$ one gets $w_2=\pm1$.'
 annotations:
   technique_note:
   - None from the registry. Each step is tested against the definitions and the lemma on right angles.

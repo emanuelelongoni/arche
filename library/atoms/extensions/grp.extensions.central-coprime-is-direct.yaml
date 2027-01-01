@@ -14,6 +14,22 @@ source:
   last: 217
 references:
 - grp.extensions.central-extension
+requires:
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: The claim concerns a central extension $E=(G,\iota,\pi)$ of $A$ by $Q$.
+- atom: grp.extensions.extension
+  capability: read
+  reason: The conclusion compares equivalence classes of extensions and equivalence with the direct-product extension.
+- atom: grp.products.complement
+  capability: read
+  reason: The theorem says that $\iota(A)$ has exactly one complement $K$ in $G$.
+- atom: grp.products.internal-direct-product
+  capability: read
+  reason: The conclusion says $G$ is the internal direct product of $\iota(A)$ and $K$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The theorem concludes $G\cong A\times Q$ and identifies the direct-product extension.
 relations:
 - relation: uses
   target: grp.extensions.schur-zassenhaus-abelian-kernel

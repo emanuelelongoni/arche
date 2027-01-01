@@ -7,11 +7,11 @@ body: |-
 
   *$p = 2$.* A group of order $8$ is a $2$-group, and its centre is not $\lbrace e \rbrace$ ([[grp.pgroups.centre-nontrivial]]).
 
-  *$p = 3$.* $A_4$ has trivial centre: a $3$-cycle $c$ fixes one point $k$, and a double transposition $d$ moves $k$, so $d c d^{-1}$ fixes $d(k) \ne k$ and differs from $c$; and a double transposition is not central, since $(1\,2\,3)$ conjugates $(1\,2)(3\,4)$ to $(2\,3)(1\,4)$.
+  *$p = 3$.* $A_4$ has trivial centre: its elements other than $e$ are the $3$-cycles and the double transpositions. Let $c$ be any $3$-cycle and $d$ any double transposition. Then $c$ fixes exactly one point $k$, and $d$ moves every point, so $d c d^{-1}$ fixes $d(k) \ne k$ and differs from $c$. So no $3$-cycle and no double transposition is central.
 
   *$p \ge 5$.* By [[grp.classification.order-4p]] and the table of [[grp.classification.order-4p-distinct]], the only group of order $4p$ with trivial centre is $F_{4p}$, which exists exactly when $p \equiv 1 \pmod 4$. The primes below $50$ that are $1$ modulo $4$ are $5, 13, 17, 29, 37, 41$.
 
-  The answer is the primes $p \equiv 1 \pmod 4$ together with $p = 3$, where $A_4$ has the centre $\lbrace e \rbrace$.
+  So among the primes below $50$ the answer is those with $p \equiv 1 \pmod 4$ together with $p = 3$, where $A_4$ has the centre $\lbrace e \rbrace$.
 source:
   path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
   first: 831
@@ -30,6 +30,25 @@ references:
 - grp.pgroups.centre-nontrivial
 - tech.eliminate-from-a-complete-list
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: For $p=2$ the group of order $8$ is a $2$-group, so its centre cannot be $\{e\}$.
+- atom: grp.classification.order-4p
+  capability: apply
+  reason: For $p\ge5$ it lists the possible groups of order $4p$, including the existence of $F_{4p}$ when $p\equiv1\pmod4$.
+- atom: grp.zoo.a4
+  capability: read
+  reason: The case $p=3$ concerns $A_4$ and its $3$-cycles and double transpositions.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The identities for $d c d^{-1}$ and the conjugate of $(1\,2)(3\,4)$ follow by relabelling the points of the cycles.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: To show that a $3$-cycle and a double transposition are not central, one uses the condition for belonging to the centre.
+- atom: grp.classification.order-4p-distinct
+  capability: apply
+  reason: Its table gives the order of the centre of each group, and only $F_{4p}$ has centre of order $1$.
 annotations:
   technique_note:
   - '[[tech.eliminate-from-a-complete-list]], [[tech.search-the-small-groups-first]].'

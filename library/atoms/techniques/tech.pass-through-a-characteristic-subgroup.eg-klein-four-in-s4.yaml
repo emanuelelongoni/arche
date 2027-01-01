@@ -17,3 +17,19 @@ references:
 - grp.cosets.lagrange
 - grp.zoo.a4-derived-subgroup-and-quotient
 - grp.zoo.s4
+requires:
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: This lists the elements of $A_4$ as $e$, the three products of two disjoint transpositions and the eight three-cycles, which leaves $V_4$ as the only subgroup of order $4$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: '$A_4$ has index $2$ in $S_4$, so this result makes $A_4$ normal in $S_4$.'
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It rules out an element of order $3$ in a subgroup of order $4$, since the cyclic subgroup such an element generates would have order dividing $4$.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: An automorphism of $A_4$ must send $V_4$ to the unique subgroup of order $4$, which is what it means for $V_4$ to be characteristic in $A_4$.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: With $V_4$ characteristic in $A_4$ and $A_4$ normal in $S_4$, this implication gives that $V_4$ is normal in $S_4$.

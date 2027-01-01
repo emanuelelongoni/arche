@@ -22,6 +22,19 @@ references:
 - grp.cosets.transversal
 - grp.order.transversal
 - tech.count-by-successive-choices
+requires:
+- atom: grp.order.one-sided-inverses
+  capability: apply
+  reason: A right inverse would force $f$ to be surjective and a left inverse would force $g$ to be injective.
+- atom: grp.homs.image-and-preimage
+  capability: apply
+  reason: The descriptions of the inverses use the points of $f(X)$ and the fibres $f^{-1}(\lbrace y \rbrace)$.
+- atom: comb.tally.maps
+  capability: apply
+  reason: The factor $m^{n-m}$ counts the free choices of values on the $n-m$ points outside $f(X)$.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The product $\prod_y |f^{-1}(\lbrace y \rbrace)|$ counts independent choices in the fibres by the product rule.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]].'

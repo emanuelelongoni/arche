@@ -19,6 +19,19 @@ references:
 - grp.zoo.q8
 - grp.zoo.s3
 - grp.zoo.v4
+requires:
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The product of two different elements $x, y$ of $\lbrace a, b, ab \rbrace$ is the third by item 3, which forces $H = V$.
+- atom: grp.foundations.hasse-diagram
+  capability: apply
+  reason: The covering relation defined for a Hasse diagram decides which of the six drawn lines are exactly the coverings.
+- atom: grp.foundations.one-step-subgroup-test
+  capability: apply
+  reason: The sets $\lbrace e, x \rbrace$ are shown to be subgroups by containing $e$, being closed under products and containing inverses.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: Since $x^2 = e$ and $x^{-1} = x$, the powers of $x$ are just $e$ and $x$, so $\lbrace e, x \rbrace = \langle x \rangle$.
 annotations:
   technique_note:
   - 'None from the registry. The solution uses closure under products: a subgroup containing two involutions contains

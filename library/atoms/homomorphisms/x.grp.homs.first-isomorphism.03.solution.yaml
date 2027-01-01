@@ -37,6 +37,25 @@ references:
 - grp.homs.quotient-universal-property
 - tech.check-well-definedness
 - tech.factor-through-the-quotient
+requires:
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: It gives a map on $\mathbb{Z}/m\mathbb{Z}$ with $g(x+m\mathbb{Z})=F(x)$ exactly when $m\mathbb{Z}\subseteq\ker F$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: It supplies the definitions by which $F(x)=cx+n\mathbb{Z}$ is a homomorphism and its kernel and image are taken.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: It says $\ker F$ is a subgroup, so $m\mathbb{Z}\subseteq\ker F$ is equivalent to $m\in\ker F$.
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: It describes the subgroups of $\mathbb{Z}$ as $n\mathbb{Z}$, which is used to read $\ker F$ and kernels such as $5\mathbb{Z}/10\mathbb{Z}$.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: It supplies arithmetic in the residue classes, including the tests $2x\equiv0\pmod{10}$ and $3x\equiv0\pmod 9$.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: In (c) the induced map has trivial kernel, and that entry concludes that it is injective.
 annotations:
   technique_note:
   - '[[tech.factor-through-the-quotient]], which here decides the question that [[tech.check-well-definedness]]

@@ -18,3 +18,13 @@ references:
 - grp.free.paths-in-the-tree
 - grp.free.ping-pong
 - grp.free.ping-pong-on-generators
+requires:
+- atom: grp.free.ping-pong
+  capability: apply
+  reason: The checks that multiplying a word in $B$ by $a^n$ lands in $A$ and multiplying one in $A$ by $b^n$ lands in $B$, together with the empty word, verify the hypotheses and statement 3 of the ping-pong lemma.
+- atom: grp.free.ping-pong-on-generators
+  capability: apply
+  reason: The four starting-letter sets $D(y)$ and the point $\epsilon$ are used to invoke ping-pong with one set for each generator and its inverse.
+- atom: grp.free.free-group
+  capability: read
+  reason: The free group on two symbols and the notion of a free basis come from the definition of the free group.

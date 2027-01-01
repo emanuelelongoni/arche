@@ -6,6 +6,8 @@ commission: point-stabiliser in docs/proposals/levels/designs/complements.yaml
 purpose: >-
   For a reader who knows complements and conjugation in symmetric groups: why the Klein group in S_4 has no counterpart
   for five or more points, shown by an automorphism that cannot exist.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.products.complement-is-transversal-subgroup, capability: apply}
   - {atom: grp.products.semidirect-structure, capability: read}
@@ -114,6 +116,8 @@ Let $K$ be one. Only $e$ in $K$ sends $4$ to $4$. If some $k \neq e$ in $K$ fixe
 :::recall guess
 Up to $n = 4$ there is one, and from $n = 5$ on there is none.
 :::
+
+::live grp-products/exchange
 
 ::drills automorphisms
 

@@ -20,3 +20,25 @@ source_proof_group:
 - grp.zoo.f20-not-dicyclic.proof-compare-centres
 - grp.zoo.f20-not-dicyclic.proof-count-involutions
 references: []
+requires:
+- atom: grp.zoo.f20-not-dicyclic.proof-compare-centres
+  capability: read
+  reason: This is the centre proof whose greater explanatory power is compared here.
+- atom: grp.zoo.f20-not-dicyclic.proof-count-involutions
+  capability: read
+  reason: This is the involution-counting proof compared here.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The comparison uses the centrality of those elements of $C_4$ that act as the identity on $C_5$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: read
+  reason: It explains why the acting group $C_4$ is abelian in the argument that elements acting trivially are central.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The kernel $\lbrace e,\beta^2\rbrace$ of inversion and the faithful multiplication by $2$ are read through the kernel of a homomorphism and injectivity.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Counting involutions is counting the elements of order $2$ listed for the five groups.
+- atom: grp.classification.order-4p-distinct
+  capability: read
+  reason: It supplies the invariant counts $1,3,11,1,5$ for the five groups of order $20$.

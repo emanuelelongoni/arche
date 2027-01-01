@@ -19,3 +19,16 @@ references:
 - grp.foundations.order-of-power
 - grp.foundations.subgroups-of-cyclic
 - grp.foundations.totient-sum
+requires:
+- atom: grp.foundations.totient
+  capability: read
+  reason: The value $\varphi(d)$ counts the integers coprime to $d$, which here become the generators of a cyclic group of order $d$.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: Every element of $C_n$ has order dividing $n$, so only divisors $d\mid n$ occur when the elements are sorted by order.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: For each divisor $d$ of $n$, $C_n$ has exactly one subgroup of order $d$, and it is cyclic, so the elements of order $d$ are its generators.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The element $c^k$ has order $d/\gcd(d,k)$, which equals $d$ exactly when $\gcd(d,k)=1$, giving $\varphi(d)$ generators.

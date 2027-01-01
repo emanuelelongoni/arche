@@ -24,6 +24,34 @@ references:
 - grp.abelian.order-p-squared
 - grp.abelian.primary-decomposition-unique
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The example begins with $C_4\times C_2=\langle x\rangle\times\langle y\rangle$ and computes products such as $xy$ and $x^2y$ componentwise.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The equality $4\cdot2=8$ and trivial intersection are used to show that $A=\langle xy\rangle\times\langle x^2y\rangle$.
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: The example verifies a two-factor internal direct product by intersecting the factors trivially and matching their product size with $|A|$.
+- atom: grp.abelian.primary-decomposition
+  capability: apply
+  reason: The exclusion of smaller groups refers to the primary decomposition itself when all primary components are cyclic.
+- atom: grp.abelian.primary-decomposition-unique
+  capability: apply
+  reason: The solution uses the paragraph on the cyclic case to say that a group with cyclic primary components has only one such decomposition.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: For orders $2,3,5,7$ and for the components of order $6$, the prime-order components are cyclic.
+- atom: grp.abelian.order-p-squared
+  capability: apply
+  reason: The only remaining order below $8$ is $4$, where $A$ is $C_4$ or $C_2\times C_2$.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: In $C_2\times C_2$ there is no element of order $4$ and its three subgroups of order $2$ force two decompositions to share a factor.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The example uses $|x|=4$, $|y|=2$ and computes that $xy$ has order $4$ and $x^2y$ has order $2$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

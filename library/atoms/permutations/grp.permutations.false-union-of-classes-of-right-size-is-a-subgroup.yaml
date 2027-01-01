@@ -12,3 +12,10 @@ source:
   last: 513
 references:
 - grp.permutations.normal-iff-union-of-classes
+requires:
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The hypothesis speaks of a union of conjugacy classes containing $e$, so the definition of conjugacy classes is needed to read the claim.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim concludes that such a union is a normal subgroup, so the definition of a normal subgroup is needed.

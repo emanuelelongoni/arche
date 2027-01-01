@@ -6,6 +6,8 @@ commission: counts in docs/proposals/levels/designs/cyclic.yaml
 purpose: >-
   For a reader who knows the subgroups of a cyclic group: how many elements of each order there are, why a finite
   group is cyclic if the equations x^d = e have few solutions, and how to test a single element.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.foundations.subgroups-of-cyclic, capability: apply}
   - {atom: grp.foundations.order-of-element, capability: apply}
@@ -136,6 +138,8 @@ and there must be equality in every place. In particular there are $\varphi(n) \
 [^places]: ![places]
   For $n = 12$. Each divisor $d$ has a frame with $\varphi(d)$ places for the elements of order $d$. If no frame overflows, the twelve elements all find a place, and there are only twelve places. So the frame for $12$ is full too.
 
+::live grp-foundations/own-count
+
 :::recall guess
 Was your answer right, and did you count the same things?
 :::
@@ -200,6 +204,8 @@ Modulo $13$ there are twelve units. Does $2$ generate them? Does $3$?
 +++
 The primes that divide $12$ are $2$ and $3$, so we compute the powers with the exponents $6$ and $4$. We have $2^4 = 16 = 3$ and $2^6 = 64 = 12$. Neither is $1$, so $2$ generates the group. But $3^3 = 27 = 1$, so $3^6 = 1$, and $3$ does not.
 :::
+
+::live grp-foundations/own-generator
 
 ::drills short-test
 

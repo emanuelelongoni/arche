@@ -9,7 +9,7 @@ body: |-
   2. $\langle a \rangle \cap \langle b \rangle = \lbrace e \rbrace$;
   3. $a$ and $b$ are powers of $ab$: if $u, v$ are integers with $um + vn = 1$, then $a = (ab)^{vn}$ and $b = (ab)^{um}$. Consequently $\langle a, b \rangle = \langle ab \rangle$, a cyclic group of order $mn$.
 
-  Both hypotheses are needed. Without $ab = ba$ the conclusion fails in $S_3$ ([[grp.foundations.false-coprime-orders-without-commuting]]); the hypothesis is used at one step of each proof, to write $(ab)^k = a^k b^k$. Without coprimality part 1 always fails: commuting elements whose orders are not coprime never have a product of order $mn$ ([[grp.foundations.false-factorisation-without-coprimality]]). Part 2 is proved inside the trivial-intersection proof and part 3 inside the Bézout proof.
+  Both hypotheses are needed for parts 1 and 3. Without $ab = ba$ part 1 fails in $S_3$ ([[grp.foundations.false-coprime-orders-without-commuting]]); the proofs use the hypothesis to write $(ab)^k = a^k b^k$. Part 2 needs only the orders: a common element of $\langle a \rangle$ and $\langle b \rangle$ has an order that divides $m$ and $n$. Without coprimality part 1 always fails: commuting elements whose orders are not coprime never have a product of order $mn$ ([[grp.foundations.false-factorisation-without-coprimality]]). The trivial-intersection proof proves part 2 on its way to part 1, and the Bézout proof proves all three parts.
 source:
   path: lessons/groups/foundations/13-coprime-orders.md
   first: 131
@@ -17,6 +17,19 @@ source:
 references:
 - grp.foundations.false-coprime-orders-without-commuting
 - grp.foundations.false-factorisation-without-coprimality
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypotheses and the conclusion $|ab| = mn$ concern the orders of $a$, $b$ and $ab$.
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: The theorem assumes $ab = ba$, that is, that $a$ and $b$ commute.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Parts 2 and 3 compare the subgroups $\langle a \rangle$, $\langle b \rangle$, $\langle a, b \rangle$ and $\langle ab \rangle$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part 3 concludes that $\langle a, b \rangle$ is a cyclic group of order $mn$.
 relations:
 - relation: specialises
   target: grp.foundations.order-of-commuting-product

@@ -1,0 +1,51 @@
+# The mathematics that the text states in its own words and that no atom holds (R16). The certificates are still to be written.
+- id: m1
+  place: The opening
+  claim: Let n >= 1 and let m be an n by n matrix over the field with two elements. Then m is not invertible if and only if some non-empty set of its columns
+    has the sum zero. If each entry is chosen independently, 0 and 1 with chance 1/2, then for each non-empty set of columns its sum is zero with the chance
+    2^(-n), so the expected number of non-empty sets of columns with the sum zero is (2^n - 1) 2^(-n).
+  lean:
+    status: open
+    scope: To be written.
+- id: m2
+  place: '"One vector after the other", the false count'
+  claim: For a field with q elements, (q^n - 1)(q^n - q)...(q^n - q^(n-1)) equals q^(1+2+...+(n-1)) times (q^n - 1)(q^(n-1) - 1)...(q - 1).
+  lean:
+    status: open
+    scope: To be written.
+- id: m3
+  place: '"Most of the danger lies in the last columns"'
+  claim: If the first k columns of an n by n matrix over a field with q elements are independent, 0 <= k < n, and the next column is chosen uniformly, it
+    lies in the span of the first k with the chance q^(k-n). The shares P_n(2) are 0.5, 0.375, 0.328, 0.308, 0.298, 0.293 to three places for n = 1,...,6,
+    P_n(2) >= 9/32 for n >= 2, P_100(2) = 0.2888 to four places, and P_n(101) lies between 0.98 and 0.991 for every n >= 1.
+  lean:
+    status: open
+    scope: To be written.
+- id: m4
+  place: '"One danger on the average"'
+  claim: For an n by n matrix m over the field with two elements the number of non-empty sets of columns with the sum zero is 2^d - 1, where d is the dimension
+    of the space of the x with mx = 0, and every d with 0 <= d <= n occurs. With N(n,k) the product of the 2^n - 2^i for 0 <= i < k, exactly N(n,d) N(n,n-d) / N(d,d) matrices belong to d. For n = 100 and uniformly chosen m the chances of d = 0, 1, 2, 3 are 0.289, 0.578, 0.128, 0.005 to three places.
+    For N = 2^100 - 1 the number (1 - 1/(N+1))^N is larger than 1/e by less than 1/N.
+  lean:
+    status: open
+    scope: To be written.
+- id: m5
+  place: '"The matrices of determinant one"'
+  claim: Over a field with q elements and for n >= 1, for every d other than 0 the number of n by n matrices of determinant d is |GL_n| / (q-1).
+  lean:
+    status: open
+    scope: To be written.
+- id: m6
+  place: The problem "One is missing"
+  claim: Over a field with q elements and n >= 1 the number of n by n matrices of rank n - 1 is (q^n - 1)/(q - 1) times the product of the q^n - q^i for
+    0 <= i <= n - 2, and its quotient by |GL_n| is (q^n - 1)/(q^(n-1) (q-1)^2). For q = 2 this is 2 - 2^(1-n).
+  lean:
+    status: open
+    scope: To be written.
+- id: m7
+  place: The problem "When not every number can be divided by"
+  claim: There are 96 invertible 2 by 2 matrices over Z/4 and 288 over Z/6. For m >= 2 the share of the invertible matrices among all 2 by 2 matrices over
+    Z/m is the product of (1 - 1/p)(1 - 1/p^2) over the primes p that divide m.
+  lean:
+    status: open
+    scope: To be written.

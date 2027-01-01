@@ -1,0 +1,56 @@
+id: lin.wedge.shortest.proof
+kind: proof
+cluster: lin-wedge
+status: draft
+title: Take away one plane at a time
+gist: One product is chosen such that nothing of two basis vectors is left.
+body: '*The idea*
+
+
+  If $p_{12}\ne0$, one product of two vectors has the same coordinates as $\omega$ in all places that contain the
+  index $1$ or $2$. Take it away.
+
+
+  *The argument*
+
+
+  Let $u_i=\sum_jp_{ij}e_j$ be the $i$-th row of the matrix, read as a vector.
+
+
+  *Step 1.* Part (a) holds. Use induction on $n$. For $\omega=0$ take $r=0$. Otherwise number the basis such that
+  $p_{12}\ne0$. The coordinate of $u_1\wedge u_2$ at $\{i,j\}$ is $p_{1i}p_{2j}-p_{1j}p_{2i}$. For $i=1$ this is
+  $0-p_{1j}p_{21}=p_{12}p_{1j}$, and for $i=2$ it is $p_{12}p_{2j}$. So $\omega''=\omega-\frac1{p_{12}}u_1\wedge
+  u_2$ has the coordinate $0$ at every set that contains $1$ or $2$. It lies in $\Lambda^2V''$, where $V''$ is spanned
+  by $e_3,\ldots,e_n$. By induction $\omega''=v_3\wedge v_4+\cdots$ with independent vectors in $V''$. Put $v_1=\frac1{p_{12}}u_1$
+  and $v_2=u_2$. Then $v_1=e_2+\cdots$ and $v_2=-p_{12}e_1+\cdots$ up to elements of $V''$. So $v_1,v_2$ together
+  with the independent vectors in $V''$ are independent.
+
+
+  *Step 2.* Part (b) holds. For a linear map $\varphi\colon V\to K$ there is exactly one linear map $\Lambda^2V\to
+  V$ that sends each $v\wedge w$ to $\varphi(v)w-\varphi(w)v$, since this expression is alternating and bilinear.
+  If $\varphi$ is the $i$-th coordinate, it sends $\omega$ to $u_i$. So the images of $\omega$ under these maps
+  for all $\varphi$ form the span of the $u_i$. Take $\omega$ as in (a). As the $v_j$ are independent, there is
+  a $\varphi$ with $\varphi(v_1)=1$ and $\varphi(v_j)=0$ for the other $j$. It sends $\omega$ to $v_2$. In the same
+  way one gets each $\pm v_j$, and every image is a combination of them. So the span of the $u_i$ is the span of
+  $v_1,\ldots,v_{2r}$, and its dimension $2r$ is the rank of the matrix. $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/grassmann.yaml
+  original: true
+references: []
+proves: lin.wedge.shortest
+requires:
+- atom: lin.exterior.power
+  capability: apply
+  reason: Define linear maps on products.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: One plane at a time
+- id: s2
+  output: Part (b) holds.
+  title: What is spanned

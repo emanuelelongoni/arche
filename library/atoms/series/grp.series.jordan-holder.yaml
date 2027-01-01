@@ -20,6 +20,10 @@ references:
 - grp.series.eg-integers-no-composition-series
 - grp.series.false-same-length-series-are-equivalent
 - grp.series.false-unrefinable-series-are-equivalent
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The theorem compares any two composition series of $G$ through their lengths and their factors $G_i / G_{i+1}$.
 relations:
 - relation: uses
   target: grp.homs.two-maximal-normal

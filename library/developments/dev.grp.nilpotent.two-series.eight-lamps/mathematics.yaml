@@ -1,0 +1,66 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: lamps-doubling
+  place: Twice as far
+  claim: 'Let $n \ge 1$, and let $D$ map $f : \mathbb{Z}/n \to \mathbb{F}_2$ to $i \mapsto f(i) + f(i+1)$. Then $D^{2^k}f(i) = f(i) + f(i + 2^k)$. Some
+    power of $D$ is $0$ exactly if $n$ is a power of $2$. If $n$ is not a power of $2$, no power of $D$ takes the function $\delta$ with the one value $1$
+    to $0$. If $n = 2^k$, then $D^{n} = 0$ and $D^{n-1}\delta \ne 0$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: even-after-one
+  place: Twice as far
+  claim: 'Let $n \ge 1$. For every $f : \mathbb{Z}/n \to \mathbb{F}_2$ the function $Df$ has an even number of values $1$ (for $n = 1$ it is $0$), and each function has
+    at most two preimages under $D$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: six-lamps
+  place: Note on the first two ticks in "Twice as far"
+  claim: For $n = 6$ one has $D^8 = D^2$. The map $D$ is not injective, it is not injective on its image, and it is injective on the image of $D^2$.
+  lean:
+    status: open
+    scope: To be written.
+- id: lamps-commutator
+  place: Note on eight rounds in "Counting from above"
+  claim: 'In the group of the patterns $f : \mathbb{Z}/n \to \mathbb{F}_2$ and the turns, with $Sf = tft^{-1}$, one has $[ft^a, gt^b] = (1 + S^b)f + (1 + S^a)g$.
+    After $m \ge 1$ rounds of nested commutators one has an element of the image of $(1 + S)^m$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/EasyPieces/LampsCommutator.lean
+    declaration: Arche.Lessons.EasyPieces.LampsCommutator.main
+    scope: "For every positive n, with the group as a semidirect product of patterns and turns: the formula for the commutator, that the turn acts as the shift, and that a commutator of m + 1 elements has no turn and a pattern in the image of (1+S)^m."
+- id: triangle-forever
+  place: The tick is a commutator
+  claim: In the dihedral group with $srs^{-1} = r^{-1}$ one has $[r^k, s] = r^{2k}$, where $[a, b] = aba^{-1}b^{-1}$. If $r^3 = e$, then $[[r, s], s] =
+    r$.
+  lean:
+    status: open
+    scope: To be written.
+- id: survivors
+  place: Counting from below
+  claim: For a group $G$ let $Z_0 = \{e\}$ and let $Z_{i+1}$ be the set of all $g$ with $[g, x] \in Z_i$ for all $x \in G$. Then $g \in Z_i$ exactly if
+    $[\dots[[g, x_1], x_2], \dots, x_i] = e$ for all $x_1, \dots, x_i \in G$.
+  lean:
+    status: open
+    scope: To be written.
+- id: polygons
+  place: What to take with you
+  claim: For $n \ge 3$ the dihedral group with $2n$ elements is nilpotent exactly if $n$ is a power of $2$. For $n = 3, 4, 6, 8$ the orders of the terms
+    of its lower central series are $6, 3$ and $8, 2, 1$ and $12, 3$ and $16, 4, 2, 1$.
+  lean:
+    status: open
+    scope: To be written.
+- id: infinite-lamps
+  place: Problem "Lamps without end"
+  claim: Let $B$ be the group of the functions $\mathbb{Z} \to \mathbb{F}_2$ with finite support, and let $\mathbb{Z}$ act on it by shifts. The semidirect
+    product is not nilpotent, and its centre is trivial.
+  lean:
+    status: open
+    scope: To be written.
+- id: drill-product-series
+  place: Drills "The sizes of the terms" and "Class of a product"
+  claim: For $C_3 \times D_4$, where $D_4$ has eight elements, the lower central series has $24, 2, 1$ elements and the upper one $1, 6, 24$. The classes
+    of $C_{12}$, $D_4$, $D_8 \times D_4$ and $D_{16}$ are $1, 2, 3, 4$, where $D_n$ has $2n$ elements.
+  lean:
+    status: open
+    scope: To be written.

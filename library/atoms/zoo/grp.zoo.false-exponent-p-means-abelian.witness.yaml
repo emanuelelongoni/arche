@@ -14,6 +14,13 @@ refutes: grp.zoo.false-exponent-p-means-abelian
 references:
 - grp.zoo.false-exponent-p-implies-abelian
 - grp.zoo.heisenberg-p-exponent
+requires:
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: It defines $H_3$ and its $U$-notation, so the displayed products can be computed and seen to differ.
+- atom: grp.zoo.heisenberg-p-exponent
+  capability: apply
+  reason: Its power formula shows that all $26$ non-identity elements of $H_3$ have order $3$.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B2.lean
   declaration: Arche.Lessons.Sol.L8.B2.exponent_p_means_abelian_witness

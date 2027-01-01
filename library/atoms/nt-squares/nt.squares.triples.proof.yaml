@@ -24,6 +24,13 @@ source:
   path: docs/commissions/atoms-2026-12/b-number-theory.md
   original: true
 references: []
+requires:
+- atom: nt.division.congruence
+  capability: apply
+  reason: Step 2 rules out both $x$ and $y$ odd because then $z^2=x^2+y^2\equiv2\pmod4$, while a square is $0$ or $1$ modulo $4$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: If a prime divides a square, or if an odd prime divides $2m^2$, Euclid's lemma forces it to divide the underlying number.
 proves: nt.squares.triples
 parts:
 - id: idea

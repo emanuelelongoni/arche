@@ -25,6 +25,22 @@ references:
 - grp.foundations.eg-residues-under-addition
 - grp.foundations.transport-of-structure
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The counterexample $0\cdot b=0\ne1$ and the claims in parts (b), (c) and (d) are judged against the definition of a group.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: The construction in parts (b) and (c) starts with the fact that the residues $\mathbb{Z}/n$ form a group under addition.
+- atom: grp.foundations.transport-of-structure
+  capability: apply
+  reason: The formula $x\ast y=f\big(f^{-1}(x)+f^{-1}(y)\big)$ produces a group on $X$ by transport of structure.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (d) proves that a group with two elements $e,a$ is abelian because $ea=a=ae$ and each element commutes with itself.
+- atom: grp.foundations.eg-trivial-group
+  capability: apply
+  reason: The single-element case in part (d) is the trivial group, whose only operation is forced.
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]] in (b) and (c).'

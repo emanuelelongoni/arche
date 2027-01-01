@@ -49,6 +49,31 @@ references:
 - tech.abelianise.false-trivial-abelianisation-means-trivial
 - tech.detect-in-a-concrete-model
 - tech.diagonalise-the-relation-matrix
+requires:
+- atom: grp.solvable.abelianisation-universal-property
+  capability: apply
+  reason: The universal property makes the abelianisation the largest abelian quotient and says every homomorphism to an abelian group factors through it.
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: Parts 2 and 3 of the theorem describe maps into abelian groups by exponent-sum equations and identify the largest abelian quotient, supplying the exponent-sum vectors used here.
+- atom: grp.abelian.smith-normal-form
+  capability: apply
+  reason: Smith normal form puts the relation matrix into diagonal form with entries $d_1,d_2$.
+- atom: grp.abelian.smith-normal-form-unique
+  capability: apply
+  reason: The uniqueness theorem says the gcds of the entries and of the two-by-two minors are invariants, and for the diagonal form these gcds are $d_1$ and $d_1 d_2$.
+- atom: grp.abelian.quotient-from-the-diagonal
+  capability: apply
+  reason: Reading the quotient off the diagonal matrix yields $\mathbb{Z}/d_1\times\mathbb{Z}/d_2$.
+- atom: grp.free.polyhedral-presentations
+  capability: apply
+  reason: The polyhedral presentation theorem supplies the identifications for $n\le5$, the infinite case $n=6$, and the finiteness criterion.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Von Dyck's theorem produces the homomorphisms from $T(l,m,n)$ to permutation groups from images $x,y$ satisfying the three relators.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The orders of the displayed permutations are read from their cycle lengths, for example that $(1\,7\,2\,3\,4\,5\,6)$ has order $7$.
 annotations:
   technique_note:
   - '[[tech.abelianise]], with [[tech.diagonalise-the-relation-matrix]] for the formula; [[tech.detect-in-a-concrete-model]]

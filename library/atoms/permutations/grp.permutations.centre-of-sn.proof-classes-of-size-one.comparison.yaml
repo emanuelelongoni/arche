@@ -20,3 +20,22 @@ source_proof_group:
 - grp.permutations.centre-of-sn.proof-classes-of-size-one
 references:
 - x.grp.permutations.conjugacy.10
+requires:
+- atom: grp.permutations.centre-of-sn.proof-classes-of-size-one
+  capability: read
+  reason: The comparison describes how this proof uses class sizes and centralisers to get the answer by arithmetic without producing a witness.
+- atom: grp.permutations.centre-of-sn.proof-conjugate-by-a-transposition
+  capability: read
+  reason: The comparison presents the arrow-moving proof as exhibiting, for each $\sigma\ne e$, an element that does not commute with it.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The comparison uses the centraliser $C_{S_n}(\sigma)$ and the bound on its order.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The bound $|C_{S_n}(\sigma)|\le\prod_i (i m_i)!$ uses $m_i$ for the number of cycles of length $i$ in the cycle type of $\sigma$.
+- atom: grp.actions.class-size-is-centraliser-index
+  capability: apply
+  reason: The step from $|C_{S_n}(\sigma)|\le\prod_i (i m_i)!$ to the lower bound for the class of $\sigma$ uses the class size as the index of the centraliser.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The displayed lower bounds $n!/\prod_i (i m_i)!$ and $n!/(2!(n-2)!)$ use that the order $n!$ is the size of $S_n$.

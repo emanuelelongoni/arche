@@ -13,3 +13,10 @@ source:
 references:
 - grp.cosets.dedekind-law
 - grp.order.modular-lattice
+requires:
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: The claim concerns the subgroup lattice of every group, so the reader needs its order and lattice operations.
+- atom: grp.order.modular-lattice
+  capability: read
+  reason: The claim applies the defining equation of a modular lattice, $H \vee (K \cap L) = (H \vee K) \cap L$ whenever $H \le L$.

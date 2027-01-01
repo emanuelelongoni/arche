@@ -22,6 +22,19 @@ references:
 - grp.foundations.eg-trivial-group
 - grp.foundations.false-coprime-residues-below-n-for-every-n
 - grp.foundations.false-units-of-a-structure-without-associativity
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The conclusion that $(S,\ast)$ is not a group when $S$ has at least two elements rests on the group axioms.
+- atom: grp.foundations.associativity
+  capability: read
+  reason: Associativity is verified because both $(a\ast b)\ast c$ and $a\ast(b\ast c)$ equal $u$.
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: The supposition that $\varepsilon$ is an identity yields $a=\varepsilon\ast a=u$ for every $a\in S$, which uses the defining property of an identity.
+- atom: grp.foundations.eg-trivial-group
+  capability: recognise
+  reason: When $S$ has the single element $u$, the proof identifies the operation $u\ast u=u$ with the trivial group.
 annotations:
   technique_note:
   - None from the registry. The solution tests axiom (G2) directly and finds that it forces the set to have one

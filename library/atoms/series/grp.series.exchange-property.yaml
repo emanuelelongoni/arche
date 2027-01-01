@@ -38,3 +38,22 @@ source:
   last: 208
 references:
 - grp.series.false-any-isomorphic-factor-can-be-exchanged
+requires:
+- atom: grp.products.internal-product-of-many
+  capability: read
+  reason: The theorem compares two ways of writing $G$ as an internal direct product of several normal subgroups.
+- atom: grp.series.direct-factors-and-idempotents
+  capability: read
+  reason: The maps $\pi$ and $p_j$ are the projections belonging to a direct decomposition, regarded as normal endomorphisms of $G$.
+- atom: grp.series.normal-endomorphism
+  capability: read
+  reason: Part (a) asserts that each $f_j = \pi \circ p_j$ is a normal endomorphism of $H$.
+- atom: grp.series.sum-of-several-normal-endomorphisms
+  capability: state
+  reason: The identity $f_1 + \dots + f_s = \mathrm{id}_H$ uses the sum of endomorphisms, which is taken pointwise in $G$.
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The hypotheses that $H$ and $K_j$ are indecomposable, and the notion of a Remak decomposition in part 2, come from here.
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: Parts (b) and 2 assume that the group satisfies both Max-n and Min-n.

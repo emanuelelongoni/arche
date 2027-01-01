@@ -20,6 +20,13 @@ references:
 - grp.solvable.closure-properties
 - grp.solvable.solvable-residual
 - tech.work-in-a-quotient
+requires:
+- atom: grp.solvable.derived-series
+  capability: apply
+  reason: The statement that line E concerns only the case $m=1$ uses the derived length $m$ of $G/N$.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: To see that $m=1$ makes $G/N$ abelian, the criterion identifying abelian quotients through the derived subgroup is used.
 annotations:
   technique_note:
   - '[[tech.work-in-a-quotient]].'

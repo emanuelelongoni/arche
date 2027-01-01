@@ -53,6 +53,55 @@ references:
 - tech.count-elements-by-order
 - tech.rewrite-to-a-normal-form
 - x.grp.foundations.coprime-orders.14
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The first sentence uses that $a$ and $b$ commute because $G$ is abelian, and part (c) says $G$ and $G'$ are abelian.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: The solution uses the powers $\langle a \rangle$, $\langle b \rangle$ and $\langle a^i \rangle$ as cyclic subgroups when it forms $C = \langle a \rangle \cap \langle b \rangle$ and $\langle a^i \rangle \cap \langle b^j \rangle \subseteq C$.
+- atom: grp.foundations.generated-by-commuting
+  capability: apply
+  reason: Part (a) writes every element as $a^i b^j$ with $0 \le i \le 3$ and $0 \le j \le 5$ because $a$ and $b$ commute.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: Part (a) treats $C = \langle a \rangle \cap \langle b \rangle$ as a subgroup of both cyclic groups.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Part (a) concludes that $|C|$ divides $4$ and $6$ because $C$ is a subgroup of the cyclic groups $\langle a \rangle$ and $\langle b \rangle$.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: Part (a) uses that exactly one $i'$ mod $4$ satisfies $a^{i - i'} = c$ and exactly one $j'$ mod $6$ satisfies $b^{j' - j} = c$.
+- atom: comb.tally.rules
+  capability: apply
+  reason: Part (a) counts the $24$ pairs $(i, j)$ with each element named exactly $|C|$ times to get $|G| = \frac{24}{|C|}$.
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: Part (a) exhibits the values $12$ and $24$ using $\mathbb{Z}/12$ and $\mathbb{Z}/4 \times \mathbb{Z}/6$ as cyclic coordinate groups.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Part (a) realises the value $24$ in the direct product $\mathbb{Z}/4 \times \mathbb{Z}/6$, with addition in each coordinate.
+- atom: grp.foundations.element-of-lcm-order
+  capability: apply
+  reason: Part (b) uses that an abelian group with elements of orders $4$ and $6$ has an element of order $12$.
+- atom: grp.foundations.cyclic-group
+  capability: apply
+  reason: Part (b) concludes that the $12$-element group is cyclic because it has an element whose powers give all $12$ elements.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: Part (b) obtains $1, 1, 2, 2, 2, 4$ elements of the several orders from the cyclic count at order $d$.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The same counts use the values of $\varphi(d)$ for $d$ dividing $12$.
+- atom: grp.foundations.order-of-commuting-product
+  capability: apply
+  reason: For $|G| = 24$ the solution uses part 4 to get $|a^i b^j| = \operatorname{lcm}(|a^i|, |b^j|)$ once the intersection is trivial.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: Part (c) concludes that the two cyclic groups of order $12$ are isomorphic by the classification of cyclic groups.
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: Part (c) verifies $f(a^i b^j) = a'^i b'^j$ is a bijection respecting products, which is the definition of an isomorphism.
 annotations:
   technique_note:
   - '[[tech.rewrite-to-a-normal-form]], to list the group as $a^i b^j$ and count how many names an element has;

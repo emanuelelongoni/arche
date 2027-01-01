@@ -1,0 +1,176 @@
+owner: dev.prob.chains.share.knight-in-the-corner
+piles:
+- name: streets
+  title: Count the streets
+  show: 2
+  note: '*Each street carries the same traffic.* So only the number of streets at a place counts.'
+  items:
+  - id: dev.prob.chains.share.knight-in-the-corner/town
+    marks: {purpose: find-the-shares, capability: apply, about: [lin.positive.graph-walk], needs: [], world: a small town, load: 1}
+    form: numbers
+    question: A town has the squares $a, b, c, d$ and the streets $ab$, $ac$, $bc$, $cd$. A walker takes one of the streets at each square, each with the
+      same chance. How many steps does the way back take on average, from $c$ and from $d$?
+    rows:
+    - from c
+    - from d
+    answer:
+    - 8/3
+    - 8
+    explanation: There are $4$ streets, so the sum of the numbers of streets is $8$. The square $c$ has $3$ of them and $d$ has $1$. So the shares are $\frac38$
+      and $\frac18$, and the times are $\frac83$ and $8$. From $d$ one comes to $c$ at once, but then one often walks round the triangle for a while before
+      one takes the street to $d$ again.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chains.share.knight-in-the-corner/king
+    marks: {purpose: find-the-shares, capability: apply, about: [lin.positive.graph-walk], needs: [], world: a chessboard, load: 2}
+    form: numbers
+    question: A king moves on an empty chessboard and takes each of its possible moves with the same chance. It has $3$ moves in a corner, $5$ on each of the other squares at the edge and $8$ on every
+      square inside. How many moves does the way back to its corner take on average?
+    rows:
+    - moves
+    answer:
+    - 140
+    explanation: There are $4$ corners, $24$ other squares at the edge and $36$ inside. The sum of the moves is $12 + 120 + 288 = 420$. So the way back
+      takes $\frac{420}3 = 140$ moves. For the knight it is $168$, although the knight makes larger jumps. The size of the jumps does not enter at all,
+      only the number of ways into the corner compared with all ways.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chains.share.knight-in-the-corner/far
+    marks: {purpose: find-what-counts, capability: explain, about: [lin.positive.graph-walk], needs: [], world: two towns, load: 2}
+    form: choice
+    question: In a connected town the square $x$ has two streets and $y$ has two streets as well. The square $x$ is in the busy centre, $y$ is at the end
+      of a long quiet road. A walker takes each of the streets at a square with the same chance. For which of the two is the mean share of the time in the long run larger?
+    options:
+    - For neither, the two are equal.
+    - For $x$, because more ways lead through the centre
+    - For $y$, because the walker is caught on the long road
+    - This depends on where the walker begins.
+    notes:
+    - ''
+    - Only the streets that touch the square count. Many ways lead through the squares near $x$, but only two streets lead into $x$ itself.
+    - However long they stay near the end of the road, only the number of streets at $y$ itself counts in the long run.
+    - In a connected town with finitely many streets the mean shares in the long run do not depend on it.
+    answer: 0
+    explanation: 'The mean share tends to the number of streets at the square divided by twice the number of all streets. So it is the same for $x$ and $y$. How the visits
+      are spread in time can be different, but this depends on the whole map, and we do not know it. The average does not see it.'
+    lean:
+      status: open
+      scope: To be written.
+- name: cut
+  title: Cut and shift
+  show: 2
+  note: '*Shift the time by one.* What comes in, what goes out, and what stays?'
+  items:
+  - id: dev.prob.chains.share.knight-in-the-corner/two-rooms
+    marks: {purpose: find-the-stationary, capability: apply, about: [prob.chains.kac], needs: [], world: two rooms, load: 1}
+    form: numbers
+    question: From the first room one stays with the chance $\frac12$ and changes with the chance $\frac12$. From the second room one always changes. How
+      long does it take on average to come back to the first room, and to the second one?
+    rows:
+    - first room
+    - second room
+    answer:
+    - 3/2
+    - 3
+    explanation: 'For the first room: with the chance $\frac12$ one step, with the chance $\frac12$ two steps. This is $\frac32$ on average. So the share
+      of the first room is $\frac23$, and the second one has the rest, $\frac13$. Its way back takes $3$ steps. One can find the second number without following
+      a single walk from the second room, because the shares have the sum $1$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chains.share.knight-in-the-corner/visits
+    marks: {purpose: count-visits, capability: apply, about: [prob.chains.kac.proof], needs: [], world: a city with shares, load: 2}
+    form: numbers
+    question: The stationary shares of three squares $a$, $b$, $c$ are $\frac12$, $\frac13$ and $\frac16$, and one can get from everywhere to everywhere.
+      How often is a walker at $b$ on average between a visit to $a$ and the next visit to $a$? How often between a visit to $c$ and the next one?
+    rows:
+    - between visits to a
+    - between visits to c
+    answer:
+    - 2/3
+    - 2
+    explanation: The average numbers of visits during a round trip from $a$ are proportional to the shares, and for $a$ itself the number is $1$. So for
+      $b$ it is $\frac{1/3}{1/2} = \frac23$. For round trips from $c$ it is $\frac{1/3}{1/6} = 2$. Of course one is not at a place $\frac23$ times. In some
+      round trips one does not see $b$ at all, and in others one sees it once or more often.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chains.share.knight-in-the-corner/unique
+    marks: {purpose: use-uniqueness, capability: explain, about: [prob.chains.kac.proof], needs: [], world: many round trips, load: 2}
+    form: choice
+    question: In one irreducible chain with finitely many states take two states $a$ and $b$. With the round trips from $a$ one finds a stationary distribution whose value at $a$ is one divided by the average time of the way back to
+      $a$. With the round trips from $b$ one finds another one. Why are they equal?
+    options:
+    - Because an irreducible chain has only one stationary distribution.
+    - Because each round trip from $a$ passes through $b$.
+    - Because the way from $a$ to $b$ takes as long as the way from $b$ to $a$.
+    - Because both have the sum $1$.
+    notes:
+    - ''
+    - A round trip from $a$ need not touch $b$.
+    - This is false in general. Think of a square at the end of a road and its neighbour.
+    - Many different distributions have the sum $1$.
+    answer: 0
+    explanation: A single construction gives the formula only for the state from which one counts. The step from one state to all states is uniqueness,
+      and for this one needs that a function that is the average of its values one step later is constant. If one cannot get everywhere, there can be several
+      stationary distributions, and then the round trips from different states can find different ones.
+    lean:
+      status: open
+      scope: To be written.
+- name: average
+  title: What settles
+  show: 2
+  note: '*Distinguish the walk and its averages.* The one can go on for ever while the other comes to rest.'
+  items:
+  - id: dev.prob.chains.share.knight-in-the-corner/exists
+    marks: {purpose: tell-apart, capability: recognise, about: [prob.chains.share], needs: [], world: two states, load: 1}
+    form: yesno
+    question: A walker begins in the first of two rooms and changes the room in every step. Is it true that the average share of the time in the first room tends to $\frac12$, although
+      the chance to be there after $t$ steps has no limit?
+    answer: true
+    explanation: After $t$ steps the chance is $1$ or $0$, in turn. So it has no limit. The average of $1, 0, 1, 0, \ldots$ over the first $n$ times is
+      $\frac12$ or a little more, and it tends to $\frac12$. The theorem on the shares needs only that one can get from everywhere to everywhere. For the
+      chances themselves one needs in addition that the start is forgotten.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chains.share.knight-in-the-corner/cancel
+    marks: {purpose: use-the-sum, capability: apply, about: [prob.chains.share.proof], needs: [], world: a sum that cancels, load: 2}
+    form: numbers
+    question: A walker changes between two rooms in every step and begins in the first one. The average share of the time $0, \ldots, n - 1$ in the first
+      room differs from $\frac12$ by at most $\frac Cn$. What is the smallest $C$ that works for all $n$?
+    rows:
+    - C
+    answer:
+    - 0.5
+    explanation: 'For even $n$ the share is exactly $\frac12$. For odd $n$ it is $\frac{(n + 1)/2}n = \frac12 + \frac1{2n}$. So $C = \frac12$. The error
+      comes from one visit that has no partner. In the general proof it is the same: nearly everything in the sum cancels, and what remains at the two ends
+      does not grow with $n$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chains.share.knight-in-the-corner/knight-odd
+    marks: {purpose: apply-to-the-knight, capability: recognise, about: [prob.chains.share], needs: [], world: a chessboard, load: 2}
+    form: choice
+    question: A knight begins in the corner. After a very large *even* number of moves the chance to be in this corner is nearly $\frac1{84}$. Which fact
+      explains the factor $2$ in comparison with $\frac1{168}$?
+    options:
+    - At even times it is certainly on one half of the squares, and these have half of the weight.
+    - The corner is visited twice as often as the formula says.
+    - A corner has two moves.
+    - The knight moves twice as fast as the king.
+    notes:
+    - ''
+    - The formula is exact for the average over all times.
+    - This is already in the number $\frac2{336} = \frac1{168}$.
+    - The speed does not occur in the shares.
+    answer: 0
+    explanation: At even times the knight stands on a square of its first colour. The shares of these $32$ squares have the sum $\frac12$, because every
+      move leads from one colour to the other. So on this half the shares, each taken twice, are a distribution, and two moves do not
+      change it. Looked at after every second move, the walk forgets its start among these $32$ squares, so its chances tend to these numbers. At odd times the chance is $0$, and the average of $\frac1{84}$
+      and $0$ is $\frac1{168}$.
+    lean:
+      status: open
+      scope: To be written.

@@ -19,11 +19,35 @@ source:
   first: 198
   last: 208
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The first part says that every group of order $pq$ is cyclic when $p$ does not divide $q - 1$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: When $p$ divides $q - 1$, the second group of order $pq$ is singled out as the one that is not abelian.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The groups of order $pq$ are counted up to isomorphism, and several models are said to be isomorphic to one another.
+- atom: grp.free.presentation
+  capability: read
+  reason: The group $G_t$ is given by the generators $a$, $b$ and three relations.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: One description of the non-abelian group is the semidirect product of $C_q$ by $C_p$ for a non-trivial action.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The integer $t$ and the maps $x \mapsto cx + d$ with $c^p = 1$ live in the group of invertible classes modulo $q$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The integer $t$ must have order $p$ modulo $q$, and the elements of orders $p$ and $q$ are counted.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The one subgroup of order $q$ is said to be normal.
 relations:
 - relation: uses
   target: grp.homs.aut-of-cyclic
-  reason: A non-abelian group of order pq with p < q needs an automorphism of C_q of order p; Aut(C_q)
-    is cyclic of order q - 1, so such an automorphism exists exactly when p divides q - 1.
+  reason: A non-abelian group of order pq with p < q needs an automorphism of C_q of order p; Aut(C_q) has order q - 1, so by the theorems of Lagrange and Cauchy such an automorphism exists exactly when p divides q - 1.
 - relation: uses
   target: grp.sylow.counting
   reason: The first proof of the structure theorem reads the possible values of n_q and n_p off the two

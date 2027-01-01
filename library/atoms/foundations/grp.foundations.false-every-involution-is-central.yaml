@@ -12,3 +12,10 @@ source:
   last: 433
 references:
 - grp.foundations.unique-involution-central
+requires:
+- atom: grp.foundations.involution
+  capability: read
+  reason: The claim quantifies over every involution, so the reader must know what an involution is.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The assertion is that every involution commutes with every element, so the definition of commuting elements in a group is needed.

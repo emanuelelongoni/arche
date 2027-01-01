@@ -16,6 +16,10 @@ source:
   last: 367
 references:
 - grp.homs.injective-iff-trivial-kernel
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The assertion concerns arbitrary maps between groups and their identity $e$, so the group notion and its identity element are in use even though no homomorphism is assumed.
 title: The kernel test for an arbitrary map
 gist: For a map between groups that is not a homomorphism, what is sent to the identity says nothing about
   collisions elsewhere.

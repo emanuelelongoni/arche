@@ -1,0 +1,20 @@
+id: lin.wedge.false-two.witness
+kind: witness
+cluster: lin-wedge
+status: draft
+title: A quarter turn
+gist: A matrix without a real eigenvector gives four lines that no line meets.
+body: In $\mathbb R^2\oplus\mathbb R^2$ take $L_1=\{(v,0)\}$, $L_2=\{(0,v)\}$, $L_3=\{(v,v)\}$ and $L_4=\{(v,Mv)\}$
+  with $M=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$, a quarter turn. As $M$ is invertible, $L_4$ has only $0$ in common
+  with $L_1$ and with $L_2$. As $Mv=v$ only for $v=0$, the same holds for $L_3$. But $M$ keeps no line of $\mathbb
+  R^2$. By [[lin.wedge.four-lines]] no line meets all four. Over $\mathbb C$ there are two, for the eigenvalues
+  $i$ and $-i$.
+source:
+  path: docs/proposals/levels/designs/grassmann.yaml
+  original: true
+references: []
+refutes: lin.wedge.false-two
+requires:
+- atom: lin.wedge.four-lines
+  capability: apply
+  reason: Turn the question into one on eigenvectors.

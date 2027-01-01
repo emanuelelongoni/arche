@@ -20,6 +20,25 @@ references:
 - grp.actions.cauchy
 - grp.foundations.even-order-has-involution
 - tech.pair-off-with-an-involution
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The verification that lines B and D hold for inversion uses the laws of exponents.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Line G is rejected because $e$ lies in $S$ and has order $1$ rather than order $3$.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: To reject line F, the reader must know Lagrange's theorem, which speaks about the order of a subgroup and not an arbitrary set such as $S$.
+- atom: grp.permutations.eg-conjugacy-classes-of-s4
+  capability: apply
+  reason: The counterexample in $S_4$ counts the identity and the eight $3$-cycles, that is $9$ solutions of $x^3 = e$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: To see that in $S_4$ the solutions of $x^3 = e$ are only the identity and the $3$-cycles, the order of a permutation must be read from its cycle type.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The count uses that a permutation with $x^3 = e$ has order dividing $3$, so in $S_4$ its order is $1$ or $3$.
 annotations:
   technique_note:
   - '[[tech.pair-off-with-an-involution]].'

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "can-every-map-be-stopped-half-way" of the inquiry "exponential" in docs/proposals/levels (issue 1651)
 checks: dev.ana.ode.logarithm.wheels-that-turn-back/checks/
 mathematics: dev.ana.ode.logarithm.wheels-that-turn-back/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -30,6 +32,8 @@ Take a rotation of the plane by the angle $\varphi$. It is $e^{\varphi J}$ with 
 A logarithm of a matrix of size at least one, if there is one, is not the only one, at least over the complex numbers: with $B$ also $B + 2\pi i$ is a logarithm.
 
 ::drills pictures
+
+::live ana-ode/coach
 
 ## A logarithm for every invertible matrix
 
@@ -98,6 +102,8 @@ Two things can prevent a real logarithm in the plane: a determinant that is not 
 :::
 
 ::drills real
+
+::live ana-ode/half-way
 
 ## A law that comes round
 

@@ -48,6 +48,25 @@ references:
 - tech.bezout-on-exponents
 - tech.pair-off-with-an-involution
 - x.grp.foundations.cyclic-by-counting.18
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: The proof works inside the group $(\mathbb{Z}/n)^\times$ of units modulo $n$ and uses its elements and their inverses.
+- atom: grp.foundations.product-of-all-elements
+  capability: apply
+  reason: The theorem is applied to $(\mathbb{Z}/n)^\times$ to turn $W(n)$ into the product of the elements of order $2$, according to whether $x^2 \equiv 1 \pmod n$ has only the solutions $x \equiv \pm 1$ or another solution.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The proof identifies the class of $-1$ as an element of order $2$ and counts elements of order $2$ when $x^2 \equiv 1 \pmod n$ has extra solutions.
+- atom: nt.division.euclid
+  capability: apply
+  reason: In the remaining case the proof chooses integers $u, v$ with $ua + vb = 1$, which is Bézout's identity for $\gcd(a, b) = 1$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: Part (a) puts the whole of $p^k$ into one factor of $(x-1)(x+1)$; part (b) combines $2$ with $p^k$, and later $a$ with $b$, when two coprime divisors divide the same integer.
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: The existence of the odd prime factor $p$ when $n$ is not a power of $2$ comes from the fact that every number greater than one has a prime divisor.
 annotations:
   technique_note:
   - '[[tech.pair-off-with-an-involution]], through the product theorem, which reduces the question to counting the

@@ -14,6 +14,16 @@ refutes: grp.linear.false-euclidean-group-is-a-direct-product
 references:
 - grp.linear.translations-normal-in-euclidean-group
 - grp.products.internal-direct-product
+requires:
+- atom: grp.linear.plane-isometry
+  capability: read
+  reason: It defines the sets $E_2$, $O_2$ and $\mathrm{Trans}_2$, and introduces the translations $t_a$ and rotations $\mathrm{Rot}(\theta)$ used in the counterexample.
+- atom: grp.linear.translations-normal-in-euclidean-group
+  capability: apply
+  reason: The conjugation formula in part 1 gives $\mathrm{Rot}(\pi)\,t_{e_1} = t_{-e_1}\,\mathrm{Rot}(\pi)$.
+- atom: grp.products.internal-direct-product-equivalents
+  capability: apply
+  reason: In an internal direct product the two factors commute elementwise, which the non-commuting pair $\mathrm{Rot}(\pi)$ and $t_{e_1}$ rules out.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B7.lean
   declaration: Arche.Lessons.Sol.L4.B7.euclideanNotDirect

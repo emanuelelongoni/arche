@@ -10,3 +10,10 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: The statement is set in a ring with $1$, where the products $ab$ and $ba$ and the elements $1-ab$, $1-ba$ make sense.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: The hypothesis that $1-ab$ has a two-sided inverse $u$ and the conclusion about $1-ba$ both use the notion of a two-sided inverse.

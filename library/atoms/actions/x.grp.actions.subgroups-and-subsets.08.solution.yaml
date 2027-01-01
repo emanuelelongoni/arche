@@ -23,6 +23,16 @@ references:
 - grp.pgroups.normalisers-grow
 - grp.sylow.normaliser-self-normalising
 - tech.measure-the-failure-with-a-subgroup
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The lines D and E establish $H$ contained in $N_G(H)$ and normality there, and line C identifies $N_G(H)$ as the largest such subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Line E and line B use normality of $H$ in $N_G(H)$ and in $K$, while line F is rejected because a normaliser need not be normal.
+- atom: grp.cosets.index
+  capability: read
+  reason: Line G is rejected because no finiteness is given and it speaks of the indices $[G:N_G(H)]$ and $[G:H]$.
 annotations:
   technique_note:
   - '[[tech.measure-the-failure-with-a-subgroup]].'

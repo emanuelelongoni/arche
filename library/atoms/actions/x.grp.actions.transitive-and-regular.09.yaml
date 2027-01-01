@@ -15,3 +15,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The action is that of $D_4$, the symmetries of the square, on the corners of the square.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The problem asks for the subsets left in place by every symmetry, namely the fixed points of the action.
+- atom: grp.actions.orbit-representatives
+  capability: read
+  reason: It asks for one chosen subset from each non-trivial orbit.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: For each chosen representative the problem asks for the symmetries that leave that subset in place, its stabiliser.
+- atom: grp.actions.orbit-equation
+  capability: read
+  reason: The last request is the equation obtained by adding the sizes of all orbits.

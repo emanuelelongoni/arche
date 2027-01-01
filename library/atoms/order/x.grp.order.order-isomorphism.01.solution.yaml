@@ -28,6 +28,25 @@ references:
 - grp.order.eg-doubling-is-an-embedding
 - grp.order.eg-order-reversing-bijections
 - grp.order.finite-injective-iff-surjective
+requires:
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: The classification in each part uses the definitions of order-preserving, order-reversing and order embedding.
+- atom: grp.foundations.order-isomorphism
+  capability: read
+  reason: The answer uses the definition of an order isomorphism as a bijection that preserves and reflects the order.
+- atom: grp.order.eg-doubling-is-an-embedding
+  capability: apply
+  reason: The doubling example supplies the equivalence $m \mid n \iff 2m \mid 2n$ that settles part (d).
+- atom: grp.order.eg-order-reversing-bijections
+  capability: apply
+  reason: The divisor reversal supplies the implication from $d \mid d'$ to $(12/d') \mid (12/d)$ and the self-inverse bijection used in part (e).
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: Unique factorisation is what lets the prime exponents $\alpha$ and $\beta$ decide $m^2 \mid n^2$ in the converse of part (g).
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: It defines an anti-isomorphism as a bijection with $x \le y \iff f(y) \le f(x)$, the notion behind the answers to (e) and (f), and shows that an order isomorphism is the same as a surjective order embedding.
 annotations:
   technique_note:
   - None from the registry. Each part tests the definitions on the map, with a pair of elements as witness

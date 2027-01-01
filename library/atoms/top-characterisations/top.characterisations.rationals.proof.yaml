@@ -28,13 +28,13 @@ proves: top.characterisations.rationals
 requires:
 - atom: top.characterisations.rationals
   capability: read
-  reason: Know the three hypotheses.
+  reason: Know the hypotheses.
 - atom: top.characterisations.partition
   capability: apply
   reason: Cut clopen sets into infinitely many small clopen sets.
 - atom: top.characterisations.cantor
   capability: apply
-  reason: See that a countable space without isolated points is not compact.
+  reason: See that a nonempty countable metrizable space without isolated points is not compact.
 - atom: set.size.continuum
   capability: apply
   reason: Know that there are uncountably many sequences of zeros and ones.
@@ -67,9 +67,16 @@ steps:
   - s2
   - s3
 hypotheses:
+- hypothesis: $X$ is metrizable.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
 - hypothesis: $X$ is countable.
   used_in:
   - s1
+  - s2
   - s3
 - hypothesis: $X$ has no isolated points.
   used_in:

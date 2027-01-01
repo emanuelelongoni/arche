@@ -22,6 +22,16 @@ references:
 - grp.sylow.normal-sylow-index.proof-p-element-from-the-quotient
 - grp.sylow.product-with-normal-p-subgroup.proof-second-isomorphism
 - tech.work-in-a-quotient
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The proof works in the quotient group $G/N$ and uses the quotient map $\pi$ on the subgroup $Q$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of the subgroup $\pi(Q)$ divides the group order $[G:N]$.
+- atom: grp.homs.order-of-image-finite-domain
+  capability: apply
+  reason: The image $\pi(Q)$ has order dividing $|Q|=p^a$, because $|Q|$ is the product of its image and kernel sizes.
 annotations:
   technique_note:
   - '[[tech.work-in-a-quotient]].'

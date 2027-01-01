@@ -29,6 +29,25 @@ references:
 - grp.linear.order-of-gl
 - grp.sylow.sylow-of-gl
 - tech.let-the-group-act
+requires:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The finite orbit-stabiliser formula turns the orbit size $p^2-1$ and stabiliser order $p(p-1)$ into the order of the general linear group and supplies the induction step for $GL_n$.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The group $GL_n$ in the induction consists of the invertible $n$ by $n$ matrices over the field with $p$ elements.
+- atom: lin.bases.finite-selection
+  capability: apply
+  reason: In part (a) a non-zero vector is extended by a second vector to a basis, and the same extension to a basis is used in the induction.
+- atom: grp.linear.ordered-bases-are-a-torsor
+  capability: apply
+  reason: Ordering a basis as columns gives an invertible matrix sending $e_1$ to its first column, which identifies the possible images with invertible matrices.
+- atom: lin.exterior.block-triangular
+  capability: apply
+  reason: The determinant of the block matrix is the determinant of $A$, so the matrix is invertible exactly when $A$ is in $GL_{n-1}$.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The product rule counts the $p^n$ vectors in $n$ coordinates, gives $p(p-1)$ from $p$ choices of $b$ and $p-1$ choices of $d$, and gives the factor $p^{n-1}$ times the order of $GL_{n-1}$.
 annotations:
   technique_note:
   - '[[tech.let-the-group-act]].'

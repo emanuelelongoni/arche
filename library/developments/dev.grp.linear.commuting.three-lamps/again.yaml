@@ -1,0 +1,24 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: One pattern tells all
+  ask: The tick $(a, b, c) \mapsto (b, c, a + b)$ moves one pattern of lamps through all seven patterns with some light. Why do only the ticks themselves commute with the tick, among the
+    invertible matrices?
+  say: A commuting matrix $h$ is known from its value at one pattern with some light, because $h$ sends $000$ to $000$, and every other pattern with some light is a number of ticks away. This value
+    is one of seven patterns, and each of them is already the value of some number of ticks.
+- part: A vector that carries the whole space
+  ask: Let the images $v, gv, g^2v, \dots$ span the space. What do you know about a matrix that commutes with $g$?
+  say: It is known from where it sends $v$, and it may send $v$ to any vector. It is a polynomial in $g$. It is invertible exactly if it sends $v$ to a
+    vector whose images also span the space. So over a finite field there are as many invertible commuting matrices as there are such vectors.
+- part: Only its powers?
+  ask: Are the invertible matrices that commute with $g$ always powers of $g$?
+  say: No. With $\operatorname{diag}(1, 2)$ over the field with $5$ elements all $16$ invertible diagonal matrices commute, and it has only $4$ powers.
+    If one vector is moved by $g$ through all vectors other than $0$, it is true.
+- part: The sizes of the classes
+  ask: What have the lines that an invertible $2 \times 2$ matrix keeps to do with the size of its class?
+  say: If the matrix is scalar, it keeps all $q + 1$ lines, every matrix commutes with it, and its class has one element. If it is not scalar, the vectors
+    other than $0$ that lie on none of the kept lines are its cyclic vectors, and there are as many commuting invertible matrices. With $r$ kept
+    lines over a field with $q$ elements these are $q^2 - 1 - r(q - 1)$. The size of the class is the order of the whole group divided by this.
+- part: A field inside the matrices
+  ask: Why can one divide by every matrix other than $0$ that commutes with a $2 \times 2$ matrix $g$ which keeps no line?
+  say: The vectors that $h$ sends to $0$ are mapped into themselves by $g$, if $h$ commutes with $g$. They cannot be a line. So for $h \ne 0$ only the vector
+    $0$ goes to $0$, and $h$ has an inverse, which commutes with $g$ too. All matrices that commute with $g$, the zero matrix included, also commute with
+    one another. So they form a field.

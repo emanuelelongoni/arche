@@ -51,6 +51,34 @@ references:
 - tech.ask-what-the-proof-used
 - tech.choose-an-extremal-object
 - tech.tabulate-and-guess
+requires:
+- atom: grp.actions.pair-element-orders-in-s3-and-a4
+  capability: read
+  reason: The element orders of $S_3$ and $A_4$ give the values $1, 2, 3$ in the first and fourth rows of the table.
+- atom: grp.products.eg-dihedral-element-orders
+  capability: read
+  reason: The element orders of $D_4$ and $D_6$ give the rows $1, 2, 4$ and $1, 2, 3, 6$ of the table.
+- atom: grp.products.dihedral-as-semidirect
+  capability: apply
+  reason: In $D_6$ it makes the reflection $s$ invert the rotations, so $s r^2 s = r^{-2} = r^4 \ne r^2$ and $r^2$ and $s$ do not commute.
+- atom: grp.zoo.q8-multiplication
+  capability: read
+  reason: The multiplication of $Q_8$ determines the element orders $1, 2, 4$ shown in its row.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: Part (b) conjectures the equality for finite nilpotent groups and part (c) tests whether $D_6$ is nilpotent, so the meaning of nilpotent is directly at work.
+- atom: grp.nilpotent.coprime-orders-commute
+  capability: apply
+  reason: It is applied to the finite nilpotent group in (b) to show that $a^{p^j}$ and $b^v$ commute, and it rules out a nilpotent $D_6$ because $r^2$ and $s$ do not commute.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: It turns the commuting elements $a^{p^j}$ and $b^v$ of coprime orders $u$ and $p^i$ into their product of order $p^i u > m$.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: From $a$ of order $m = p^j u$ and $b$ of order $n = p^i v$ it supplies the orders $u$ and $p^i$ of $a^{p^j}$ and $b^v$.
+- atom: grp.zoo.s4-cycle-types
+  capability: read
+  reason: It states that the element orders of $S_4$ are $1,2,3,4$ and that the exponent is $12$, which gives the last row.
 annotations:
   technique_note:
   - '[[tech.choose-an-extremal-object]]; [[tech.tabulate-and-guess]] for the conjecture; [[tech.ask-what-the-proof-used]]

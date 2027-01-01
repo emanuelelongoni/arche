@@ -12,3 +12,10 @@ source:
   last: 427
 references:
 - grp.nilpotent.series-terms-characteristic
+requires:
+- atom: grp.homs.fully-invariant-subgroup
+  capability: read
+  reason: The refuted assertion says that the terms of the upper central series are fully invariant under every endomorphism.
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: The claim concerns the terms $Z_i(G)$ of the upper central series.

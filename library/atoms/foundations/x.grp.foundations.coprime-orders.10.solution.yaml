@@ -32,6 +32,25 @@ references:
 - grp.products.crt
 - tech.compute-order-as-lcm
 - tech.count-elements-by-order
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: It supplies the additive group modulo $30$ used for the witness in part (a).
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It gives the orders of powers such as $a^3$ and $b^5$ and the order computations in the additive example.
+- atom: grp.foundations.order-of-commuting-product
+  capability: apply
+  reason: It forces the order of $ab$ in part (c) to divide $30$ and to be a multiple of $15$.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: It limits a finite cyclic group to at most one element of order $2$ in part (d).
+- atom: grp.foundations.cyclic-is-abelian
+  capability: read
+  reason: It tells us that $a$ and $b$ commute because they lie in the cyclic group of part (d).
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: It expands $a^{15}b^{15}$ as $(a^3)^5(b^5)^3$ in part (d).
 annotations:
   technique_note:
   - '[[tech.compute-order-as-lcm]] for (b) and (c). For (d), [[tech.count-elements-by-order]]: a cyclic group has

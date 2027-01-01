@@ -13,3 +13,10 @@ source:
 references:
 - grp.linear.aut-of-elementary-abelian
 - grp.linear.eg-gl2-f2-is-s3
+requires:
+- atom: grp.linear.aut-of-elementary-abelian
+  capability: apply
+  reason: The counts $|GL_2(\mathbb{F}_3)|=48$, $|\mathrm{Aut}(C_2^3)|=168$ and $|\mathrm{Aut}(C_5^2)|=480$ come from the theorem on the automorphisms of $C_p^n$.
+- atom: grp.linear.eg-gl2-f2-is-s3
+  capability: apply
+  reason: The identification $\mathrm{Aut}(C_2\times C_2)\cong GL_2(\mathbb{F}_2)\cong S_3$ uses the example that $GL_2(\mathbb{F}_2)$ is $S_3$.

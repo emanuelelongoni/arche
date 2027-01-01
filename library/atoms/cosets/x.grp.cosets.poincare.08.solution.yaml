@@ -24,6 +24,16 @@ references:
 - grp.cosets.index-of-intersection-equality
 - grp.cosets.intersection-of-cosets
 - tech.turn-coset-equality-into-membership
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The conclusion that $g = ah$ lies in $aH$ and that $g = b k^{-1}$ lies in $bK$ uses the definition of the left cosets $aH$ and $bK$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The membership $k^{-1} \in K$ used for $g \in bK$ follows because $K$ is a subgroup and closed under inverses.
+- atom: grp.foundations.cancellation-solve-right
+  capability: apply
+  reason: From $a^{-1} b = hk$ the proof obtains $h = a^{-1} b k^{-1}$ by solving on the right for $h$, which is the right-solution rule.
 annotations:
   technique_note:
   - '[[tech.turn-coset-equality-into-membership]]: a question about two cosets meeting becomes the membership $a^{-1}

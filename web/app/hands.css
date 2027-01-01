@@ -16,8 +16,6 @@
 
 /* ── A plate: as wide as the text and its margin ─────────────────────────────────────────── */
 .page .plate {
-  --field: #eef3e4;
-  --other: #b9671a; /* the second walker, beside the green of the first */
   clear: right; /* it reaches into the margin, so it waits for the notes there */
   margin: 44px 0 52px;
   padding: 26px 30px 24px;
@@ -570,11 +568,11 @@ svg.art svg {
   background: var(--canopy);
 }
 .trick .grid [data-on="many"] {
-  background: #f3cf9f;
+  background: var(--other-soft);
 }
 .trick .grid [data-on="none"] {
   color: var(--ink-3);
-  background: repeating-linear-gradient(45deg, transparent 0 6px, rgba(74, 98, 83, 0.16) 6px 7px);
+  background: repeating-linear-gradient(45deg, transparent 0 6px, var(--rule-strong) 6px 7px);
 }
 .trick .grid [data-last] {
   outline: 2.5px solid var(--ink);
@@ -753,4 +751,9 @@ svg.art svg {
   .comeback {
     display: none;
   }
+}
+/* A step that cannot be taken now. */
+.page .plate .hands__acts .drill__link:disabled {
+  opacity: 0.45;
+  cursor: default;
 }

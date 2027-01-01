@@ -22,3 +22,16 @@ references:
 - grp.free.free-group-satisfies-only-forced-relations
 - grp.free.rank
 - grp.permutations.cayley
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The free group $F(X)$ and its one-letter words are what the renamed-letter map $\alpha_*$ acts on.
+- atom: grp.free.universal-property
+  capability: apply
+  reason: The homomorphism $\alpha_*$ with $\alpha_*(x)=\alpha(x)$, and the agreement of homomorphisms on $X$, come from the universal property.
+- atom: grp.foundations.check-on-generators
+  capability: apply
+  reason: A subgroup of $F(Y)$ containing $Y$ is all of $F(Y)$, since $Y$ generates $F(Y)$.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The image of $\alpha_*$ is a subgroup, so when $\alpha$ is onto it is a subgroup containing the generators $Y$ of $F(Y)$.

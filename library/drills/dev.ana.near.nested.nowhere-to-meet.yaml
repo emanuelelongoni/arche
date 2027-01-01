@@ -26,8 +26,9 @@ piles:
     answer:
     - 0
     - 2
-    explanation: 'Whole numbers that are closer than $1$ are equal, so a sequence that settles there stands still. In the
-      third set only $0$ can be a limit without being a term again and again, and $0$ is in the set. The positive numbers
+    explanation: 'Whole numbers that are less than $1$ apart are equal, so a sequence that settles there stands still from some place on. In the
+      third set let a sequence settle. On the line it converges to some $p$. If $p$ is not $0$, only finitely many numbers of the set are
+      farther from $0$ than half of $|p|$, so from some place on all terms are equal to $p$. And $0$ is in the set. The positive numbers
       lack the limit of $1, \tfrac12, \tfrac13, \dots$ And irrational numbers can converge to a fraction: $\sqrt2, \tfrac{\sqrt2}2,
       \tfrac{\sqrt2}3, \dots$ converge to $0$.'
     lean:
@@ -36,7 +37,7 @@ piles:
       declaration: Arche.Drills.Items.NowhereToMeet.which_are_complete
       scope: 'With the usual distance the whole numbers (with or without the negative ones) and the set of 1, 1/2, 1/3,
         … and 0 are complete, and the positive numbers and the irrational numbers are not. The reasons of the explanation
-        are proved too: Cauchy sequences of whole numbers stand still, a limit other than 0 in the third set is equal to
+        are proved too: Cauchy sequences of whole numbers stand still from some place on, a limit other than 0 in the third set is equal to
         all terms from some place on, and the two sequences named converge to 0.'
   - id: dev.ana.near.nested.nowhere-to-meet/powers-and-area
     marks: {purpose: for-the-given-distance, capability: explain, about: [ana.near.eg-missing-function, top.baire.complete],
@@ -48,20 +49,21 @@ piles:
       to a continuous curve for this distance?
     answer: true
     explanation: The area under $x^n$ is $\tfrac1{n + 1}$, and it goes to $0$. So they converge to the curve that is $0$
-      everywhere. The area does not notice a single point. The jump of the values at $x = 1$ proves nothing, because for
-      the area it is not the values at each $x$ that must converge to the limit.
+      everywhere. The area does not notice a single point. At each single $x$ the values converge to $0$ for $x < 1$ and to $1$ for $x = 1$.
+      This limit is not continuous at $x = 1$, so for the values at each point there is no continuous limit. But if one changes it at this one point, it is $0$
+      everywhere, and for the area it is not the values at each $x$ that must converge.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/NowhereToMeet.lean
       declaration: Arche.Drills.Items.NowhereToMeet.powers_and_area
       scope: For the area between two curves the curves of xⁿ converge to the continuous curve 0 and to no other, and the
         area under xⁿ is 1/(n + 1). At 1 all values are 1, at each other x they go to 0, and no continuous curve is their
-        limit at every x. A curve that is 0 except at the point 1 encloses no area.
+        limit at every x. The function that is 1 at the point 1 and 0 elsewhere encloses no area.
 - name: fences
   title: Inside the fences
   show: 1
   place: after "left out by some fence"
-  note: '*Look for the culprit.* Each set lies in the one before, none is empty, all are closed, their sizes go to zero,
+  note: '*Look for the culprit.* Each set lies in the one before, none is empty, all are closed, their diameters go to $0$,
     and the space is complete. When a common point is missing, which of these has failed?'
   items:
   - id: dev.ana.near.nested.nowhere-to-meet/who-is-inside
@@ -83,9 +85,8 @@ piles:
     answer:
     - 0
     - 3
-    explanation: 'In the first case it is $0$, and in the last each $x$ from $0$ to $1$, although these sets do not shrink
-      to size zero. The second sets are not closed on the line: $0$ is missing. For the third only $\sqrt2$ would do, and
-      it is not a fraction. These sets are closed among the fractions and shrink, but the space is not complete.'
+    explanation: 'In the first case it is $0$, and in the last each $x$ from $0$ to $1$, although the diameters do not go to $0$. A point in all the second sets would satisfy $0 \le x \le \tfrac1n$ for every $n$, so it would be $0$, and $0$ is not in them. These sets
+      are not closed on the line. For the third only $\sqrt2$ would do, and it is not a fraction. These sets are not empty, they are closed among the fractions, since the condition passes to limits, and their diameters are at most $\tfrac2n$. But the space is not complete.'
     lean:
       status: certified
       path: lean/Arche/Drills/Items/NowhereToMeet.lean
@@ -115,21 +116,21 @@ piles:
     - 4
     - 2
     explanation: The way is $5 + \tfrac52 + \tfrac54 + \cdots = 10$ metres long, so it leads somewhere. The first coordinate
-      changes by $5, -\tfrac54, \tfrac5{16}, \dots$, each time $-\tfrac14$ of the last change. The sum is $\frac5{1 + 1/4}
-      = 4$. The second changes by $\tfrac52, -\tfrac58, \dots$, and the sum is $\frac{5/2}{1 + 1/4} = 2$.
+      changes in the first step, the third, the fifth and so on, by $5, -\tfrac54, \tfrac5{16}, \dots$, each time by $-\tfrac14$ of its last change. The sum is $\frac5{1 + 1/4}
+      = 4$. The second changes in the steps between, by $\tfrac52, -\tfrac58, \dots$, and the sum is $\frac{5/2}{1 + 1/4} = 2$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/NowhereToMeet.lean
       declaration: Arche.Drills.Items.NowhereToMeet.turn_left
-      scope: The corners of the way, and with them all points between the corners, converge to (4, 2) and to no other point.
-        Each step is a turn to the left by a right angle and half as long as the one before, and the way is 10 long. The
+      scope: The corners of the way converge to (4, 2) and to no other point, and so does every choice of one point on each piece between two corners.
+        Each step after the first comes from the one before by a turn to the left by a right angle and is half as long, and the way is 10 long. The
         two coordinates change as the explanation says, with the sums 4 and 2.
   - id: dev.ana.near.nested.nowhere-to-meet/only-the-lengths
     marks: {purpose: finite-length, capability: recognise, about: [ana.near.absolute-series], needs: [], world: normed spaces,
       load: 2, belief: 'If the steps go to zero, the walk converges.'}
     form: choice
     many: true
-    question: In a complete normed space with more than one point somebody takes steps $v_1, v_2, v_3, \dots$ You know only
+    question: In a complete normed space over the real numbers, with more than one point, somebody takes steps $v_1, v_2, v_3, \dots$ You know only
       their lengths. In which cases can you be sure that the walk converges?
     options:
     - $\|v_n\| = \frac1{2^{n - 1}}$
@@ -145,8 +146,9 @@ piles:
     - 0
     - 2
     explanation: It is sure if the lengths have a finite sum. In the first case the sum is $2$. In the third $\tfrac1{n(n
-      + 1)} = \tfrac1n - \tfrac1{n + 1}$, so it is $1$. In the two other cases the sum is infinite. If all steps go in the
-      same direction, the walk leaves every ball.
+      + 1)} = \tfrac1n - \tfrac1{n + 1}$, so it is $1$. In the two other cases the sum is infinite. The terms
+      $\tfrac13 + \tfrac14$, then the four from $\tfrac15$ to $\tfrac18$, then the next eight and so on each give at least $\tfrac12$, and $\tfrac1{\sqrt n} \ge \tfrac1n$. If all steps go in the
+      same direction, the distance from the start is the sum of the lengths, and the walk leaves every ball.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/NowhereToMeet.lean
@@ -199,7 +201,7 @@ piles:
   title: Distance from a wall
   show: 1
   place: after "show what can happen"
-  note: '*What controls a coordinate?* Not the length of its basis vector, but how far this vector is from the wall that
+  note: '*What controls a coordinate?* The length of its basis vector alone does not tell it. What counts is how far this vector is from the wall that
     the others span.'
   items:
   - id: dev.ana.near.nested.nowhere-to-meet/how-large-a-coordinate
@@ -216,8 +218,8 @@ piles:
     - 2
     explanation: The distance of $b_2$ from the line through $0$ and $b_1$ is $4$, and $t_1b_1 + t_2b_2$ is $|t_2|$ times
       as far. The line contains $0$, so $4|t_2| \le 8$. The line through $0$ and $b_2$ consists of the points with $4x =
-      3y$, and the distance of $b_1$ from it is $\tfrac45$. So $\tfrac45|t_1| \le 8$. Vectors of length $8$ at a right angle
-      to the line reach these values.
+      3y$, and the distance of $b_1$ from it is $\tfrac45$. So $\tfrac45|t_1| \le 8$. Both values are reached, but not by the same vector. $(0, 8)$ stands at a right angle to $b_1$ and has $|t_2| = 2$, and $(\tfrac{32}5, -\tfrac{24}5)$ stands at a right
+      angle to $b_2$ and has $|t_1| = 10$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/NowhereToMeet.lean
@@ -253,7 +255,8 @@ piles:
     - 3
     explanation: 'Measuring $|x^3 - y^3|$ means to measure on the image under $x \mapsto x^3$. This is again the whole line,
       for every number is a cube, and the line is complete. The image under $x \mapsto 2^x$ consists of the positive numbers:
-      $-1, -2, -3, \dots$ settles, and nothing is at $0$. For the last two the same sequences settle as in the usual sense,
+      the images of $-1, -2, -3, \dots$ go to $0$, so this sequence settles, but $0$ is not an image. For the third distance less than $\varepsilon$ means less than $\tfrac\varepsilon5$ in the usual sense.
+      For the last one it means the same as usual if $\varepsilon \le 1$. So for both the same sequences settle as in the usual sense,
       and they have the same limits.'
     lean:
       status: certified

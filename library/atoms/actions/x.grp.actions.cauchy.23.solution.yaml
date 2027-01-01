@@ -42,6 +42,31 @@ references:
 - grp.foundations.cyclic-by-counting
 - tech.build-a-set-to-act-on
 - tech.tabulate-and-guess
+requires:
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It identifies $s_d$ as the number of elements whose order divides $d$, the observation from which the table is computed.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: It gives the element orders of $A_4$ from which the row $s_1 = 1$, $s_2 = 4$, $s_3 = 9$, $s_4 = 4$, $s_6 = 12$, $s_{12} = 12$ is read.
+- atom: grp.zoo.s4-cycle-types
+  capability: apply
+  reason: It supplies the $9$ elements of order $2$, $8$ of order $3$ and $6$ of order $4$ in $S_4$ and rules out the remaining orders.
+- atom: grp.actions.rotation-of-tuples-with-product-e
+  capability: read
+  reason: It gives the action of $\rho$ on the $4$-tuples with product $e$ and the fixed tuples on which the count is based.
+- atom: grp.actions.orbit-size-divides-group-order
+  capability: apply
+  reason: It restricts the orbit sizes under the order-$4$ cyclic group to $1$, $2$ or $4$.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The product rule counts $|X_4| = |G|^3$ and, for each $a$, the $s_2$ choices of $b$ giving $|G| s_2$ tuples.
+- atom: grp.zoo.s3-exponent
+  capability: apply
+  reason: It states that the element orders in $S_3$ are $1$, $2$ and $3$, occurring $1$, $3$ and $2$ times, which gives $s_1=1$, $s_2=4$, $s_3=3$ and $s_6=6$.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: Its multiplication rules give one element of order $1$, one of order $2$ and six elements of order $4$ in $Q_8$, which gives $s_1=1$, $s_2=2$, $s_4=8$ and $s_8=8$.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.build-a-set-to-act-on]].'

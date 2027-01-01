@@ -36,6 +36,28 @@ references:
 - grp.zoo.euclidean-plane
 - tech.interpret-the-fixed-points
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.linear.plane-isometry
+  capability: read
+  reason: The sets $E_2$ and $O_2$ and the expression $f=t_a s$ are the setting in which fixed points and conjugacy are computed there.
+- atom: grp.linear.o2-rotations-and-reflections
+  capability: apply
+  reason: It identifies every element of $O_2$ as a rotation or a reflection, the two cases treated here.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: It is used to compute $\det(I-\mathrm{Rot}(\theta))=2-2\cos\theta$, whose nonvanishing gives the unique fixed point in (a).
+- atom: lin.coords.basis
+  capability: apply
+  reason: It allows $a$ and $x$ to be written with coordinates $\lambda,\mu$ and $\alpha,\beta$ in the basis $u_\varphi,v_\varphi$.
+- atom: grp.linear.eg-rotation-about-another-point
+  capability: apply
+  reason: Once $c-\mathrm{Rot}(\theta)c=a$, this example identifies $t_c\,\mathrm{Rot}(\theta)\,t_{-c}$ as rotation about $c$.
+- atom: grp.linear.eg-glide-reflection
+  capability: apply
+  reason: When $\lambda\ne0$, it identifies $f$ as the glide reflection with the axis and slide found from the coordinates.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The meaning of conjugacy $gfg^{-1}$ is used to turn conjugacy into the fixed-point condition in (d).
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]], [[tech.interpret-the-fixed-points]].'

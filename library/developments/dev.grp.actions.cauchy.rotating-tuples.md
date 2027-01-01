@@ -9,7 +9,7 @@ purpose: >-
   same idea, said with products equal to the identity, works for every prime p: rotate the p-tuples whose
   product is e, and count those that do not change. This proves Cauchy's theorem, and it also gives the number of elements of order p modulo p.
 raised: 2026-12-27
-mathematics-changed: no
+mathematics-changed: yes
 assumes:
   - {atom: grp.actions.fixed-point-exists, capability: apply}
   - {atom: grp.foundations.order-of-element, capability: apply}
@@ -66,11 +66,11 @@ In $S_3$ there are $36$ triples with $abc = e$, because $a$ and $b$ can be anyth
 
 ## Cauchy's theorem
 
-Let $G$ be a finite group and $p$ a prime. We take $p$ entries from $G$. The set is
+Now let $|G|$ be finite and a multiple of the prime $p$. We take $p$ entries from $G$. The set is
 
 $$X = \lbrace (a_1, a_2, \dots, a_p) : a_1 a_2 \cdots a_p = e \rbrace .$$
 
-The first $p - 1$ entries are free and the last is determined, so $X$ has $|G|^{p-1}$ elements, a multiple of $p$ if $p$ divides $|G|$. A group of order $p$ turns the ring, for as before $a_2 \cdots a_p a_1 = a_1^{-1}(a_1 a_2 \cdots a_p)a_1 = e$. Its fixed points are the $(a, a, \dots, a)$ with $a^p = e$, and one of these is $(e, e, \dots, e)$. Since $p$ is a prime, all other rings go off in families of $p$. So the number of fixed rings is a multiple of $p$, like $|X|$. It is not zero, so it is at least $p$. So some $a \ne e$ has $a^p = e$. Its order divides $p$ and is not $1$, so it is $p$.
+The first $p - 1$ entries are free and the last is determined, so $X$ has $|G|^{p-1}$ elements, and this is a multiple of $p$. A group of order $p$ turns the ring, for as before $a_2 \cdots a_p a_1 = a_1^{-1}(a_1 a_2 \cdots a_p)a_1 = e$. Its fixed points are the $(a, a, \dots, a)$ with $a^p = e$, and one of these is $(e, e, \dots, e)$. Since $p$ is a prime, all other rings go off in families of $p$. So the number of fixed rings is a multiple of $p$, like $|X|$. It is not zero, so it is at least $p$. So some $a \ne e$ has $a^p = e$. Its order divides $p$ and is not $1$, so it is $p$.
 
 :::atom grp.actions.cauchy | Cauchy's theorem
 Let $G$ be a finite group, and let $p$ be a prime that divides $|G|$. Then $G$ has an element of order $p$.
@@ -88,7 +88,7 @@ There are $4^3 = 64$ rings with product $e$. How does the half turn act on them?
 
 ::drills not-a-prime
 
-Two things have gone wrong. The half turn sends $(a, b, c, d)$ to $(c, d, a, b)$. So a ring such as $(a, b, a, b)$ with $a \ne b$ [comes back after a half turn][^half], so there are families of two, and from the sizes of the families we learn only that the number of fixed rings is even. [It is in fact a multiple of $4$][^frobenius], but turning rings does not show it. And knowing it would not help, because a fixed ring only gives $a^4 = e$, and that is true of an element of order $2$ as well. For a prime $p$, $a^p = e$ leaves no choice: the order of $a$ is $1$ or $p$.
+Two things have gone wrong. The half turn sends $(a, b, c, d)$ to $(c, d, a, b)$. So a ring such as $(a, b, a, b)$ with $a \ne b$ [comes back after a half turn][^half], so there are families of two, and from the sizes of the families we learn only that the number of fixed rings is even. [It is in fact a multiple of $4$][^frobenius], but the possible sizes alone, one, two and four, do not show it. And knowing it would not help, because a fixed ring only gives $a^4 = e$, and that is true of an element of order $2$ as well. For a prime $p$, $a^p = e$ leaves no choice: the order of $a$ is $1$ or $p$.
 
 [^half]: ![half-turn]
   Here $a \ne b$. A quarter turn of the ring gives another ring, and one more quarter turn brings the first one back.
@@ -97,7 +97,7 @@ Two things have gone wrong. The half turn sends $(a, b, c, d)$ to $(c, d, a, b)$
 
 ## The argument counts
 
-We asked for one element, and the method has told us more. It says that the number of solutions of $a^p = e$ is a multiple of $p$. Take away $e$, and the elements of order $p$ are left. Each subgroup of order $p$ holds $p - 1$ of them, and [two different such subgroups share only $e$][^packets]. And every element of order $p$ lies in one of them, the subgroup of its powers.
+We asked for one element, and the method has told us more. It says that, when the prime $p$ divides $|G|$, the number of solutions of $a^p = e$ is a multiple of $p$. Take away $e$, and the elements of order $p$ are left. Each subgroup of order $p$ holds $p - 1$ of them, and [two different such subgroups share only $e$][^packets]. And every element of order $p$ lies in one of them, the subgroup of its powers.
 
 [^packets]: ![packets]
   The eight elements of order $3$ in $A_4$ lie in four subgroups of order $3$. Each arm together with $e$ is one of them.

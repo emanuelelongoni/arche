@@ -13,3 +13,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The subgroup $N$ is assumed to be a normal Hall subgroup.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $G/N$ is assumed to be cyclic.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The required subgroup and the quotient are described as cyclic.
+- atom: grp.products.complement
+  capability: read
+  reason: The task is to find a complement of $N$.

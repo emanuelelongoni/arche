@@ -20,6 +20,22 @@ references:
 - grp.linear.false-triangular-group-always-non-abelian
 - grp.linear.monomial-group
 - x.grp.linear.gl-and-sl.06
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: It defines $T_n(F)$ as the diagonal group, so its elements commute with $\mathrm{diag}(t, 1, \dots, 1)$ and for $\mathbb{F}_2$ it equals $\lbrace I \rbrace$.
+- atom: grp.linear.transvection
+  capability: read
+  reason: It supplies the elementary matrix $E_{12}(1)$ used as the non-scalar commuting matrix over $\mathbb{F}_2$.
+- atom: lin.pivot.product
+  capability: apply
+  reason: The row product rule gives $(AD)_{ij} = a_{ij} d_j$ and $(DA)_{ij} = d_i a_{ij}$, hence $a_{ij}(d_j - d_i) = 0$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: It explains the single cycle $c = (1\,2\,\cdots\,n)$ whose orbit forces all diagonal entries $a_j$ to be equal.
+- atom: grp.linear.centre-of-gl
+  capability: read
+  reason: It supplies the notion of a scalar matrix against which the commuting matrices are shown not to be scalar.
 annotations:
   technique_note:
   - None from the registry. The centralisers are computed entry by entry.

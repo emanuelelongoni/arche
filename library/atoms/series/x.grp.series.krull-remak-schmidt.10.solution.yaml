@@ -34,6 +34,34 @@ references:
 - grp.series.completely-reducible-groups
 - grp.series.composition-factors-of-products
 - tech.apply-dedekind-modular-law
+requires:
+- atom: grp.series.chief-series-exists
+  capability: apply
+  reason: It guarantees that a finite group has a chief series, so that the chief length $n$ exists.
+- atom: grp.series.chief-jordan-holder
+  capability: apply
+  reason: It supplies the common length of chief series and the comparison between that length and any normal series without repeated terms.
+- atom: grp.series.indecomposable-group
+  capability: apply
+  reason: The Remak decomposition supplies the nontrivial direct factors and their mutual intersections.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: The recognition theorem for several normal factors gives trivial intersection with the preceding product, making the sequence of partial products strictly increasing.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: It gives normality of products and intersections of normal subgroups used to build the series and compare intermediate subgroups.
+- atom: grp.series.chief-series
+  capability: apply
+  reason: It tells when the strict normal series is already a chief series, namely when no normal subgroup lies strictly between consecutive terms.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: Dedekind's law describes the subgroups between consecutive partial products as products with an intersection inside $H_i$.
+- atom: grp.products.direct-factor-quotient
+  capability: apply
+  reason: The statement about normal subgroups of a direct factor makes a subgroup normal in $H_i$ also normal in $G$.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: The nonexistence of proper nontrivial normal subgroups is exactly simplicity of $H_i$.
 annotations:
   technique_note:
   - '[[tech.apply-dedekind-modular-law]]: the subgroups between $N_{i-1}$ and $N_{i-1} \times H_i$ are

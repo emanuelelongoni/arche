@@ -1,0 +1,35 @@
+/* The powers of an element, one beside the other. Those in N lie lower. */
+.falls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  min-height: 118px;
+  margin-bottom: 12px;
+}
+.falls > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.falls i {
+  font-size: 15px;
+  color: var(--ink-3);
+}
+.falls b {
+  padding: 5px 9px;
+  font-size: 16px;
+  font-weight: 400;
+  font-feature-settings: "lnum";
+  background: #f3cf9f;
+  border-radius: var(--r-md);
+}
+.falls [data-in] {
+  margin-top: 22px;
+}
+.falls [data-in] b {
+  background: var(--moss-soft);
+}
+.falls [data-first] b {
+  color: var(--air);
+  background: var(--canopy);
+}

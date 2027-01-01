@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The question asks for all Hall $\pi$-subgroups of $S_4$ and when a subgroup is a Hall subgroup.
+- atom: grp.zoo.s4
+  capability: read
+  reason: The question works with the subgroups and orders of the particular group $S_4$.

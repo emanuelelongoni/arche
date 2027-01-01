@@ -23,3 +23,10 @@ source_proof_group:
 - grp.extensions.central-extensions-of-c2-by-v4.proof-enumerate-the-cocycles
 references:
 - grp.extensions.h2-of-cyclic
+requires:
+- atom: grp.extensions.central-extensions-of-c2-by-v4.proof-squares-of-lifts-form-a-quadratic-form
+  capability: read
+  reason: The comparison describes this proof's invariant, the square of a lift, and its quadratic-form attack on the middle group.
+- atom: grp.extensions.central-extensions-of-c2-by-v4.proof-enumerate-the-cocycles
+  capability: read
+  reason: The comparison describes this proof's use of cocycles alone and the identification of $H^2$ with quadratic forms through $D$.

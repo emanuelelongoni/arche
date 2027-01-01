@@ -24,6 +24,31 @@ references:
 - grp.zoo.infinite-dihedral
 - tech.build-a-semidirect-product
 - tech.extend-from-a-free-basis
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient map $\pi:G\to G/N$ and the coset interpreted as its fibre are used throughout the bijection argument.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: Because $G/N$ is infinite cyclic on $c$, each $t$ gives the homomorphism $s_t$ with $s_t(c^k)=t^k$.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: To see that $\pi\circ s_t$ is a homomorphism fixing $c$, the quotient map is composed with the homomorphism $s_t$.
+- atom: grp.extensions.split-iff-complement
+  capability: apply
+  reason: The image $\langle t\rangle$ of a section is a complement of $N$, and conversely a complement gives such a section.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The construction uses the semidirect product with multiplication $(a, k)(b, l) = (a + (-1)^k b,\ k + l)$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Since $N$ is the kernel of $(a,k)\mapsto k$, the first isomorphism theorem gives $G/N\cong\mathbb{Z}$.
+- atom: grp.extensions.retraction-gives-direct-product
+  capability: apply
+  reason: If a complement were normal, the split extension would make $G$ isomorphic to $N\times\mathbb{Z}$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The comparison $N\times\mathbb{Z}\cong C_3\times\mathbb{Z}$ and the conclusion that this product is abelian use the direct product construction.
 annotations:
   technique_note:
   - '[[tech.extend-from-a-free-basis]] in (a); [[tech.build-a-semidirect-product]] in (b).'

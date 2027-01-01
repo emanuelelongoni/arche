@@ -13,3 +13,19 @@ source:
 references:
 - grp.foundations.false-counting-criterion-infinite
 - grp.foundations.false-prime-exponents-suffice
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The integer $n$ is the order of the finite group whose divisors index the inequalities.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The expression $N_d(G)$ counts the elements of order $d$, so the order of an element is the notion used throughout.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The bound uses Euler's function $\varphi(d)$ and the conclusion has $\varphi(n)\ge1$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The final conclusion is that $G$ is cyclic.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element of order $n$ in a group of order $n$ generates the whole group, which uses the size of the cyclic subgroup it generates.

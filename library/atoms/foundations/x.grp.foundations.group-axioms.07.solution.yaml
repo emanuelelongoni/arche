@@ -40,6 +40,25 @@ references:
 - grp.zoo.dn
 - grp.zoo.q8
 - tech.realise-inside-a-concrete-group
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: Multiplying $xy=xz$ on the left, or $yx=zx$ on the right, by the group inverse $x^{-1}$ and regrouping uses the defining associativity, identity and inverse laws of a group.
+- atom: grp.foundations.cayley-table
+  capability: read
+  reason: The answer arranges all products in a table whose rows and columns are indexed by $e,a,b,c$, as for the table of a finite group.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: The matrices $I,R,R^2,R^3$ are multiplied under the matrix multiplication, which is associative and has identity $I$.
+- atom: grp.foundations.eg-quarter-turn-and-shear
+  capability: apply
+  reason: The matrix $R$ with rows $(0,-1)$ and $(1,0)$ and its relation $R^4=I$ are those of the quarter turn used to produce a group of four matrices.
+- atom: grp.foundations.powers-in-a-monoid
+  capability: apply
+  reason: The checks $R^iR^j=R^{i+j}$ and $R^iR^{4-i}=I$ use the rules for powers of an element.
+- atom: grp.foundations.transport-of-structure
+  capability: apply
+  reason: The renaming $e,a,b,c$ to $I,R,R^2,R^3$ transfers the matrix group operation to the table by transport of structure.
 annotations:
   technique_note:
   - '[[tech.realise-inside-a-concrete-group]]: associativity, the hardest axiom to check from a table, is borrowed

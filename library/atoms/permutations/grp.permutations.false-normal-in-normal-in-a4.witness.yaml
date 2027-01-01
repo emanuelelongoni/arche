@@ -13,3 +13,22 @@ source:
 refutes: grp.permutations.false-normal-in-normal-in-a4
 references:
 - grp.cosets.false-normality-transitive
+requires:
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: The witness uses $V$, $d_1$ and $d_3$, and their identities and normality in $S_4$ come from the theorem on the normal four-group of $S_4$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The witness tests normality in $A_4$, so the reader needs the definition of the alternating group that contains the even permutations used in the test.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: The witness uses $(1\,2\,3)$ as an element of $A_4$, so the rule for the sign of a cycle is needed to see that this cycle is even.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The witness concludes that $K$ is normal in $V$ but not in $A_4$, so the reader needs the condition that a normal subgroup contain every conjugate of each of its elements.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: The step from $V$ being abelian to $K$ being normal in $V$ uses that every subgroup of an abelian group is normal.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The conjugation and the elements $d_1$ and $d_3$ are written with cycle notation, so the definition of cycles is needed to follow the calculation.

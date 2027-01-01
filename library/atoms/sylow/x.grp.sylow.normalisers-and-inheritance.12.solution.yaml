@@ -18,6 +18,25 @@ references:
 - grp.sylow.normaliser-self-normalising
 - tech.frattini-argument
 - x.grp.sylow.normalisers-and-inheritance.05
+requires:
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: The conjugacy theorem in $N$ is what ensures $x$ can be chosen in $N$; using it in $G$ would only produce an element of $G$ and is therefore rejected.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality of $N$ puts the conjugate $gPg^{-1}$ inside $N$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: The conjugate $gPg^{-1}$ has the same subgroup status as $P$, so once inside $N$ it is another Sylow $p$-subgroup of $N$.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: The desired conclusion is that $y$ normalises $P$, which is exactly membership in the normaliser of $P$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The argument compares being a Sylow $p$-subgroup of $N$ with being one of $G$, and notes that $P$ need not be Sylow in $G$.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The argument concludes that the product of an element of $N$ and an element normalising $P$ gives every $g$, so it uses a product of subgroup subsets.
 annotations:
   technique_note:
   - '[[tech.frattini-argument]].'

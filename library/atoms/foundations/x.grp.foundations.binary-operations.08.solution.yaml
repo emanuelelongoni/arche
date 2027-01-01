@@ -17,6 +17,16 @@ techniques: []
 references:
 - grp.cosets.centraliser
 - grp.foundations.powers-in-a-monoid
+requires:
+- atom: grp.foundations.eg-maps-of-a-set-under-composition
+  capability: apply
+  reason: The counterexample is in $\mathrm{Map}(\lbrace1,2\rbrace)$ under composition, where $[2,1]\circ[1,1]=[2,2]$ and $[1,1]\circ[2,1]=[1,1]$.
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: The statement that $b$ commutes with every element fails because the identity commutes with the swap, while the swap does not commute with the constant map $[1,1]$.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: The step assuming that $a^n$ is invertible is excluded because an element of a monoid need not be invertible.
 annotations:
   technique_note:
   - None from the registry. The proof is an induction on $n$, and the order is found by matching where each line

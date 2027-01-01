@@ -1,0 +1,20 @@
+id: ring.zeros.all-points
+kind: statement
+cluster: ring-zeros
+status: draft
+title: Equations over a finite field
+gist: Over a field with q elements the equations X^q = X are the only ones that the points do not see.
+body: 'Let $K$ be a field with $q$ elements, $R=K[X_1,\ldots,X_n]$ and $E=(X_1^q-X_1,\ldots,X_n^q-X_n)$. Then $I(K^n)=E$,
+  and for every ideal $J$ of $R$
+
+  $$I(V(J))=J+E,$$
+
+  where $V(J)$ is the set of common zeros in $K^n$.'
+source:
+  path: docs/proposals/levels/designs/nullstellensatz.yaml
+  original: true
+references: []
+requires:
+- atom: geo.vanish.dictionary
+  capability: read
+  reason: Know the two directions between points and equations.

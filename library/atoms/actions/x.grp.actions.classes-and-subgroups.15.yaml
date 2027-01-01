@@ -15,3 +15,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The statement assumes that $H$ has index $2$.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The numbers $k(G)$ and $k(H)$ in the inequality count conjugacy classes.

@@ -4,6 +4,7 @@
     python3 tools/check.py --base origin/claude/inquiry-uniform-fibres
     python3 tools/check.py --record              # ...and write the result into the open pull request
     python3 tools/check.py --only lean           # one part: content, tests, lean or web
+    python3 tools/check.py --evidence           # save a local JSON record in build/checks
     python3 tools/check.py --full                # all Python tests and all of Lean (hours without an earlier build)
 
 What each part does:
@@ -20,6 +21,7 @@ What it does not see: two modules, both sound, that give the same name to differ
 all of Lean finds that; GitHub makes one twice a week (.github/workflows/validate.yml).
 """
 import argparse
+from importlib import metadata
 import json
 import os
 import re
@@ -110,10 +112,11 @@ def run(command, cwd=ROOT, **options):
 
 class Report:
     def __init__(self):
-        self.failed, self.passed = [], []
+        self.failed, self.passed, self.steps = [], [], []
 
     def add(self, name, result):
         good, output, seconds = result
+        self.steps.append(dict(name=name, passed=good, seconds=round(seconds, 3)))
         print(f"{'ok  ' if good else 'FAIL'} {name} ({seconds:.0f} s)", flush=True)
         if not good:
             print("\n".join("     " + line for line in output.strip().splitlines()[-60:]), flush=True)
@@ -127,9 +130,12 @@ def content(report, fork, full):
         "atoms": py("tools/validate_atoms.py"),
         "drills": py("tools/drills.py"),
         "mistakes": py("tools/mistakes.py"),
+        "form of readings": py("tools/form.py"),
         "pages": py("tools/pages.py"),
         "what a reader takes in hand": py("tools/hands.py"),
+        "records of quality": py("tools/quality.py"),
         "levels": py("tools/levels.py"),
+        "placement": py("tools/placement.py"),
         "frozen graph": py("tools/validate.py"),
         "anchor file": py("tools/gen_anchor_check.py", "--check"),
         "book indexes": py("tools/book_index.py", "--check"),
@@ -196,8 +202,8 @@ def lean(report, fork, full):
 
 
 def web(report, fork, full):
-    if not full and not any(path.startswith(("web/", "library/inquiries/")) for path in changed_paths(fork)):
-        print("     nothing in web/ or library/inquiries/ has changed")
+    if not full and not any(path.startswith(("web/", "library/inquiries/", "tests/fixtures/form/")) for path in changed_paths(fork)):
+        print("     nothing in web/ or library/inquiries/ has changed, and no example of the form of readings")
         return
     folder = ROOT / "web"
     if not (folder / "node_modules").exists() and not report.add("npm ci", run(["npm", "ci"], folder)):
@@ -249,24 +255,56 @@ def record(report, parts, base, full):
         raise SystemExit(f"Not recorded: no open pull request ends with this commit.\nFor the pull request: {line}")
 
 
+def inputs(base):
+    """Committed inputs are identified by their trees. Flag any local differences separately."""
+    return dict(head=git("rev-parse", "HEAD"), tree=git("rev-parse", "HEAD^{tree}"),
+                base=git("rev-parse", "--verify", "--end-of-options", base + "^{commit}"),
+                dirty=bool(git("status", "--porcelain")))
+
+
+def evidence(report, before, args, fork, parts):
+    after = inputs(args.base)
+    versions = {}
+    for package in ("pytest", "pytest-xdist", "jsonschema", "pyyaml"):
+        try:
+            versions[package] = metadata.version(package)
+        except metadata.PackageNotFoundError:
+            versions[package] = None
+    folder = ROOT / "build/checks"
+    folder.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile("w", dir=folder, prefix=before["head"][:12] + "-",
+                                     suffix=".json", delete=False) as stream:
+        result = dict(before=before, after=after, merge_base=fork, parts=parts,
+                      command=["python3", "tools/check.py", *sys.argv[1:]], python=sys.version.split()[0],
+                      packages=versions, steps=report.steps, passed=not report.failed,
+                      artifact=str(Path(stream.name).relative_to(ROOT)))
+        json.dump(result, stream, indent=2)
+    print(f"Local check record: {result['artifact']}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--base", default="origin/main", help="the branch that the change goes into")
     parser.add_argument("--only", action="append", choices=PARTS, help="run this part only; may be given twice")
     parser.add_argument("--full", action="store_true", help="all Python tests, all of Lean and the site")
     parser.add_argument("--record", action="store_true", help="write the result into the pull request")
+    parser.add_argument("--evidence", action="store_true", help="write a local check record in build/checks")
     args = parser.parse_args()
     parts = [part for part in PARTS if part in (args.only or PARTS)]
     try:
         fork = git("merge-base", args.base, "HEAD")
     except subprocess.CalledProcessError as error:
         parser.error(error.stderr.strip())
+    if args.evidence:
+        before = inputs(args.base)
     report = Report()
     for part in parts:
         print(f"-- {part}", flush=True)
         globals()[part](report, fork, args.full)
     print(f"\n{len(report.passed)} passed, {len(report.failed)} failed"
           + (f": {', '.join(report.failed)}" if report.failed else ""))
+    if args.evidence:
+        evidence(report, before, args, fork, parts)
     if args.record:
         record(report, parts, args.base, args.full)
     raise SystemExit(1 if report.failed else 0)

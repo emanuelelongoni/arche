@@ -15,3 +15,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.zoo.sl2-f3
+  capability: read
+  reason: The question is set in $SL_2(\mathbb{F}_3)$, so the definition of this matrix group is needed.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The domain is the quaternion group $Q_8$ with distinguished elements $i$ and $j$, so its definition is needed.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question asks for an injective homomorphism $Q_8 \to SL_2(\mathbb{F}_3)$ with prescribed values, so homomorphism must be understood.

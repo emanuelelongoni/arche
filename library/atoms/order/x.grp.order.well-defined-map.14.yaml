@@ -17,3 +17,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.intersection-of-subgroups
+  capability: read
+  reason: The index $[G:H\cap K]$ and the subgroup $H\cap K$ require that the intersection of two subgroups is again a subgroup.
+- atom: grp.cosets.index
+  capability: read
+  reason: Parts (a) and (b) concern the indices $[G:H]$, $[G:K]$ and $[G:H\cap K]$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (c) asks for a homomorphism $G/N\to G/M$ between quotient groups.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part (c) asks that $gN\mapsto gM$ be a surjective homomorphism and asks for its kernel.

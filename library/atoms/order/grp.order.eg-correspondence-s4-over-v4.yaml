@@ -20,3 +20,22 @@ source:
 references:
 - grp.classification.order-up-to-7
 - grp.order.correspondence-lattice-isomorphism
+requires:
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: The normal subgroup $V$ of order $4$, each non-identity element of which moves all four points, is the four-group described there.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $S_4/V$ and the computation with the cosets of $(1 2)$ and $(1 3)$ use the quotient-group structure.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: The non-abelian group of order $6$ is identified as a copy of $S_3$ by this classification theorem.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: The six subgroups of $S_3$ and their maximal members determine the six entries of the correspondence table.
+- atom: grp.order.correspondence-lattice-isomorphism
+  capability: apply
+  reason: The matching of subgroups above $V$ with subgroups of $S_3$, including preservation of index and normality, uses statement 3 of this theorem.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The remark that subgroups of order $3$ or $6$ cannot contain $V$ uses Lagrange's theorem and the fact that $V$ is a four-group.

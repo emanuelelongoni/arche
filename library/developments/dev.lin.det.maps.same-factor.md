@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-map-do-to-volume" of the inquiry "determinant" in docs/proposals/levels (issue 1297)
 checks: dev.lin.det.maps.same-factor/checks/
 mathematics: dev.lin.det.maps.same-factor/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -60,6 +62,8 @@ By (a) there is only one number that does this, and (a) mentions no basis. The n
 :::
 
 *A quantity that is described without a basis does not depend on the basis.* There is nothing to calculate, and one needs no formula for a change of basis.
+
+::live lin-det/own-factor show=all
 
 ::drills factor
 
@@ -135,6 +139,8 @@ $$\begin{aligned} & \sum_{i=1}^n f(v_1, \dots, Tv_i, \dots, v_n) \\ & = \tau\, f
 :::
 
 For (b) put in the basis. In $\omega(b_1, \dots, Tb_j, \dots, b_n)$ only the part of $Tb_j$ at $b_j$ counts, since the other parts give a repeated basis vector. It is the $j$th diagonal entry. For (c), the diagonal entries depend linearly on $T$, and the rest is a small calculation: with the entries $s_{ij}$ and $t_{ij}$ both sides are the sum of all $s_{ij}t_{ji}$.
+
+::live lin-det/own-factor show=one
 
 So the determinant and the trace are two answers to one question. *Apply $T$ to all vectors at once, and volumes are multiplied by the determinant. Apply it to one at a time and add up, and they are multiplied by the trace.* The first respects products, and the second respects sums.
 

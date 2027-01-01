@@ -24,6 +24,28 @@ references:
 - grp.products.semidirect-isomorphism-criterion
 - grp.products.unique-nontrivial-action-of-prime
 - tech.classify-actions-up-to-equivalence
+requires:
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: 'The list $\operatorname{Aut}(\mathbb{Z}/9)=\lbrace \mu_t : t = 1, 2, 4, 5, 7, 8 \rbrace$ and the rule $\mu_t^3=\mu_{t^3}$ are the power-automorphism description of a cyclic group.'
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: The residues modulo $9$ are read in the cyclic group $\mathbb{Z}/9$.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The products $P_4$ and $P_7$ use the semidirect multiplication $(x,b^j)(y,b^k)=(x+t^j y,b^{j+k})$, with $t=4$ and $t=7$ respectively.
+- atom: grp.products.semidirect-abelian-iff
+  capability: apply
+  reason: It distinguishes the abelian product $P_1$ from the non-abelian $P_4$ and $P_7$ according to whether the action is trivial.
+- atom: grp.homs.existence-of-homs-from-cyclic
+  capability: apply
+  reason: The assignment $b\mapsto\mu_t$ is a homomorphism exactly when $t^3\equiv1\pmod 9$.
+- atom: grp.products.semidirect-isomorphism-criterion
+  capability: apply
+  reason: It supplies the isomorphism $(x,b^j)\mapsto(x,b^{2j})$ between the products for $t=7$ and $t=4$.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: It states that an abelian group cannot be isomorphic to a non-abelian one, separating $P_1$ from the other two.
 annotations:
   technique_note:
   - '[[tech.classify-actions-up-to-equivalence]].'

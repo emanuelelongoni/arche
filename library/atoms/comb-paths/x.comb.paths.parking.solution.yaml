@@ -23,6 +23,13 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: comb.tally.maps
+  capability: apply
+  reason: The total number of lists with arbitrary wishes in $\{1,\ldots,n+1\}$ is $(n+1)^n$, the number of maps from $n$ cars to $n+1$ places.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The $(n+1)^n$ lists split into equal groups of $n+1$ under adding $1$ to all wishes, so the number with free place $n+1$ is $(n+1)^{n-1}$.
 solves: x.comb.paths.parking
 parts:
 - id: answer

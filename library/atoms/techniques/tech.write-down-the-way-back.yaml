@@ -73,6 +73,10 @@ references:
 - tech.compare-sizes-to-force-equality
 - tech.pair-off-with-an-involution
 - top.nearness.squeeze.proof
+requires:
+- atom: grp.order.one-sided-inverses
+  capability: apply
+  reason: The inference from $g(f(x))=x$ and $f(g(y))=y$ to the claim that $f$ repeats nothing and misses nothing is the statement on one-sided inverses.
 grain: strategy
 parts:
 - id: cue

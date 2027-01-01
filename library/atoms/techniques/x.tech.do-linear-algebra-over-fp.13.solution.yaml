@@ -25,6 +25,31 @@ references:
 - tech.abelianise.eg-rank-of-a-free-group
 - tech.do-linear-algebra-over-fp
 - tech.do-linear-algebra-over-fp.eg-rank-of-a-free-group
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Normality of $N_m$ and $N_n$ is what makes $F_m/N_m$ and $F_n/N_n$ groups, as the quotient step requires.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: From $(xy)^2=e$, $x^2=e$ and $y^2=e$ one obtains $xy=y^{-1}x^{-1}=yx$ as stated in the discussion of the abelian step.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: It supplies the passage from every element squaring to the identity to a vector space over $\mathbb{F}_2$.
+- atom: lin.maps.linear
+  capability: apply
+  reason: An isomorphism of groups between spaces over $\mathbb{F}_2$ is linear because the only scalars are $0$ and $1$.
+- atom: lin.exchange.steinitz
+  capability: apply
+  reason: 'It supplies both dimension bounds: images of $n$ elements span in dimension at most $n$, and a surjection onto an $n$-dimensional space forces dimension at least $n$.'
+- atom: lin.exchange.isomorphic
+  capability: apply
+  reason: A linear bijection between the two quotient spaces forces their dimensions to be equal.
+- atom: grp.free.cardinality-of-free-group
+  capability: apply
+  reason: It makes the finite-rank free groups here countably infinite, so cardinality alone cannot distinguish their ranks as the final wrong line suggests.
+- atom: grp.free.free-group-rank-one-and-nonabelianness
+  capability: apply
+  reason: It identifies $F_1$ with $\mathbb{Z}$, confirming the example $F_1=\mathbb{Z}$ against the false inference.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]].'

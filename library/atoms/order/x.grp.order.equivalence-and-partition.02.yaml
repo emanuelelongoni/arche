@@ -17,3 +17,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Part (a) asks for the conjugacy classes of $D_4$ and $Q_8$, so the notion of conjugacy and of a conjugacy class is needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (b) asks for the classes of the relation $|x|=|y|$ on $D_4$ and on $Q_8$.
+- atom: grp.order.equivalence-and-partition
+  capability: read
+  reason: Part (c) asks that the partition into conjugacy classes refine the partition by order, so partition and refinement are in use.

@@ -18,3 +18,13 @@ source_proof_group:
 - grp.nilpotent.commutator-of-normal-products.proof-expand-the-commutator
 - grp.nilpotent.commutator-of-normal-products.proof-centralise-in-the-quotient
 references: []
+requires:
+- atom: grp.nilpotent.commutator-of-normal-products.proof-centralise-in-the-quotient
+  capability: read
+  reason: The comparison contrasts this proof's replacement of computation by the fact that a centraliser is a subgroup.
+- atom: grp.nilpotent.commutator-of-normal-products.proof-expand-the-commutator
+  capability: read
+  reason: The comparison describes how this proof works with elements and the facts that $HK$ is a subgroup and that $K$ normalises $[H,L]$.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: The proof uses that the centraliser $C_{\bar G}(\bar L)$ of the subgroup $\bar L$ is a subgroup.

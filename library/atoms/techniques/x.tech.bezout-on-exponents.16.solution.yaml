@@ -35,6 +35,31 @@ references:
 - grp.zoo.heisenberg-p
 - tech.bezout-on-exponents
 - tech.evaluate-a-product-two-ways
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The final cancellation gives $yx=xy$, so the solution uses the meaning of $G$ being abelian.
+- atom: nt.division.euclid
+  capability: apply
+  reason: The solution uses integers $a$ and $b$ with $3a+nb=1$ because $3\nmid n$, which is Bézout's identity.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: It gives that every $z\in G$ has order dividing $n=|G|$, so the factor $z^n$ in $z=(z^a)^3(z^n)^b$ is trivial.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It turns the fact that $|z|$ divides $n$ into $z^n=e$, which makes the factor $z^n$ in $z=(z^a)^3(z^n)^b=(z^a)^3$ vanish.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: The computation cancels $x$ on the left in $xyxyxy=xxxyyy$.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: The computation cancels $y$ or $x$ on the right in $xyxyxy=xxxyyy$ and the later equations.
+- atom: grp.cosets.eg-unitriangular
+  capability: read
+  reason: It provides the group of upper unitriangular $3 \times 3$ matrices over $\mathbb{F}_3$ of order $27$ used as the counterexample.
+- atom: tech.expand-one-plus-nilpotent-binomially
+  capability: apply
+  reason: It expands $(I+N)^3=I+3N+3N^2+N^3$ in characteristic $3$, giving $g^3=I$ for every $g=I+N$.
 annotations:
   technique_note:
   - '[[tech.bezout-on-exponents]] in Step 3; [[tech.evaluate-a-product-two-ways]] in Steps 1, 2 and 4.'

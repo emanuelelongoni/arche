@@ -16,3 +16,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The field in which the polynomial roots are counted is $\mathbb{Z}/q$, a field because $q$ is prime.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The set $R$ is a subset of $(\mathbb{Z}/q)^\times$, so its multiplication uses the unit group modulo $q$.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The last assertion that every element of $R$ other than $1$ generates $R$ uses generated subgroups.
+- atom: ring.poly.too-many
+  capability: state
+  reason: The problem explicitly quotes the fact that a polynomial of degree $n \ge 1$ over a field has at most $n$ roots.
+- atom: ring.reduction.root
+  capability: read
+  reason: The elements of $R$ satisfy $t^p=1$, so they are roots of the polynomial in question.

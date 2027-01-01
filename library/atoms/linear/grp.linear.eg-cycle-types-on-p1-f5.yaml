@@ -19,3 +19,22 @@ source:
   last: 376
 references:
 - grp.linear.fixed-points-of-mobius-maps
+requires:
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The table treats Möbius maps on the six points of $P^1(\mathbb{F}_5)$, including $\infty$, using the projective line and its action.
+- atom: grp.linear.fixed-points-of-mobius-maps
+  capability: apply
+  reason: The column $\Delta=t^2-4\delta$ and the predicted number of fixed points are supplied by the theorem on fixed points of Möbius maps.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The cycle entries $(0\,1\,2\,3\,4)$ and $(0\ \infty)(1\,4)$ are read as permutations of the six points, with fixed points.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The order column records the order of each map, such as the order $5$ of $z\mapsto z+1$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The displayed orders $5$, $4$, $2$ and $5$ are read from the lengths of the cycles in the table.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The arithmetic of $\mathbb{F}_5$, including its nonzero squares $1$ and $4$, takes place in the prime field of five elements.

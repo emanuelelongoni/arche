@@ -14,3 +14,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The question asks for the maximal subgroups of the three displayed groups.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The groups $C_4$ and $C_2$ occurring in the first two questions are cyclic groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The groups $C_4\times C_2$ and $C_2^3$ are direct products.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The Heisenberg group in the question is written with triples over $\mathbb{F}_3$.

@@ -17,6 +17,13 @@ techniques: []
 references:
 - grp.free.reduced-product-length
 - grp.free.universal-property.proof-evaluate-words
+requires:
+- atom: grp.free.word
+  capability: apply
+  reason: The formal inverse of $c$ is written by reversing its letters and inverting each one.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The calculation uses the rule for the inverse of a product repeatedly, as in the displayed identity.
 annotations:
   technique_note:
   - None from the registry; the step is the rule for the inverse of a product.

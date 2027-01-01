@@ -26,3 +26,16 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The claim and its proof concern when $\sigma$ or $\sigma^m$ is an $n$-cycle and use the cycle of $\sigma$ through $y$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The iterates $\sigma^m(y),\sigma^{2m}(y),\dots,\sigma^{(n-1)m}(y)$ use integer powers of $\sigma$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Candidates (i) and (iii) speak about the order of $\sigma^m$ or $\sigma$.
+- atom: grp.permutations.power-of-a-cycle
+  capability: read
+  reason: Candidate (iv) explicitly quotes part 2 of this theorem for a power of a cycle.

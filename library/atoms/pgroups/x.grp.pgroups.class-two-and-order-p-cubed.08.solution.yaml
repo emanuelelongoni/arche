@@ -21,6 +21,25 @@ references:
 - grp.pgroups.eg-d8-commutators-not-central
 - grp.pgroups.false-abelian-index-p-gives-class-two
 - grp.classification.eg-order-16-families
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The candidate $C_2 \times D_4$ and its componentwise product are used when commutators are computed in each coordinate.
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: It gives the coordinatewise formula $[(a,g),(b,h)]=([a,b],[g,h])$ and the centrality test in a direct product.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The proof computes $[(a,g),(b,h)]$ and $[r,s]=r^2$ using the commutator definition.
+- atom: grp.pgroups.pair-d4-and-q8-commutators-and-squares
+  capability: apply
+  reason: It supplies the facts that in $D_4$ every commutator lies in $\{e,r^2\}$ and that $r^2$ is central.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The statement that $r^2$ and every commutator are central is checked through the centre and commuting elements.
+- atom: grp.pgroups.eg-d8-commutators-not-central
+  capability: apply
+  reason: This witness is cited for $D_8$, where $[r,s]=r^2$ is moved to $r^6$ by conjugation with $s$.
 annotations:
   technique_note:
   - None from the registry. The solution takes a direct product with a known group of class two and computes

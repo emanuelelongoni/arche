@@ -1,0 +1,200 @@
+owner: dev.top.most.two-mosts.halving-the-umbrellas
+piles:
+- name: game
+  title: Can one still get there?
+  show: 2
+  place: after the comparison of chance and the game
+  note: '*Think of the next move.* In the space of sequences a property holds for most if it follows from countably many goals such that, after any beginning, each of them can be reached for good by finitely many more entries.'
+  items:
+  - id: dev.top.most.two-mosts.halving-the-umbrellas/how-many-heads
+    marks:
+      purpose: share-after-a-move
+      capability: apply
+      about:
+      - top.most.no-share
+      needs: []
+      world: coins
+      load: 2
+      belief: After a long beginning the share can hardly be moved.
+    form: numbers
+    question: $1000$ results of a coin are written down, all of them tails. First one writes heads until the share of heads is at least $\frac{99}{100}$.
+      Then one writes tails until the share of heads is at most $\frac1{100}$. How many are needed at least?
+    rows:
+    - heads
+    - then tails
+    answer:
+    - 99000
+    - 9800000
+    explanation: After $h$ heads the share is $\frac h{1000 + h}$, and this is $\frac{99}{100}$ for $h = 99\,000$. Now there are $100\,000$ results. For
+      the share $\frac1{100}$ the $99\,000$ heads must stand among $9\,900\,000$ results, so $9\,800\,000$ tails are added. The moves get longer and longer,
+      but each is finite.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.most.two-mosts.halving-the-umbrellas/most-sequences
+    marks:
+      purpose: properties-of-most-sequences
+      capability: recognise
+      about:
+      - top.most.no-share
+      - top.most.meagre
+      needs: []
+      world: coins
+      load: 2
+      belief: Most sequences behave like typical coin tosses.
+    form: choice
+    question: Two sequences of zeros and ones are close if they agree at the first $n$ places for a large $n$. Which of these hold for most sequences, in
+      the sense that the others form a meagre set?
+    many: true
+    options:
+    - The entry $1$ occurs infinitely often.
+    - The first entry is $1$.
+    - From some place on all entries are equal.
+    - Somewhere there are $1000$ zeros one after the other.
+    notes:
+    - ''
+    - Are the others few?
+    - How many such sequences are there?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: After any beginning one can write a $1$, or a thousand zeros. This gives open dense sets, for the first property one for each number of
+      places. The sequences that begin with $1$ are a ball, and so are those that begin with $0$, and no ball is meagre. A sequence that is constant from
+      some place on is known by its beginning and one more digit, so there are only countably many of them.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.most.two-mosts.halving-the-umbrellas/first-million
+    marks:
+      purpose: properties-of-most-sequences
+      capability: explain
+      about:
+      - top.most.no-share
+      needs: []
+      world: coins
+      load: 2
+      belief: Dense means most.
+    form: yesno
+    question: A set of sequences of zeros and ones contains, for each finite beginning, at least one sequence with this beginning. Must it contain most
+      sequences?
+    answer: false
+    explanation: 'The sequences with only finitely many ones have this property: after any beginning write zeros for ever. But there are only countably
+      many of them, so they form a meagre set. The set is dense. To contain most sequences it would be enough to be open as well, or to contain an intersection
+      of countably many open dense sets.'
+    lean:
+      status: open
+      scope: To be written.
+- name: heaps
+  title: Which heap?
+  show: 2
+  place: after the theorem on the two heaps
+  note: '*Two questions for each set.* Can it be covered, for every $\varepsilon > 0$, by countably many open intervals of a total length less than $\varepsilon$? Does it fit into countably many closed sets without an interval of positive length?
+    Do not let the answer to one decide the other.'
+  items:
+  - id: dev.top.most.two-mosts.halving-the-umbrellas/total-width
+    marks:
+      purpose: length-of-a-cover
+      capability: apply
+      about:
+      - top.most.two-mosts
+      needs: []
+      world: real line
+      load: 1
+      belief: A dense open set must be long.
+    form: numbers
+    question: The fractions are on a list $q_1, q_2, \dots$ At stage $m$ the fraction $q_k$ gets an open interval of the length $\frac1{2^{k+m}}$ with $q_k$
+      in the middle. What is the sum of all lengths at these stages, and from which stage on is it less than $\frac1{1000}$?
+    rows:
+    - stage $1$
+    - stage $4$
+    - less than $\frac1{1000}$ from stage … on
+    answer:
+    - 1/2
+    - 1/16
+    - 10
+    explanation: At stage $m$ the sum is $\frac1{2^m}\bigl(\frac12 + \frac14 + \frac18 + \cdots\bigr) = \frac1{2^m}$. And $\frac1{1024} < \frac1{1000} <
+      \frac1{512}$. All these stages cover the points that are covered at every stage, so these have length zero.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.most.two-mosts.halving-the-umbrellas/only-fractions
+    marks:
+      purpose: dry-at-every-stage
+      capability: explain
+      about:
+      - top.most.two-mosts
+      needs: []
+      world: real line
+      load: 2
+      belief: What is covered by shrinking intervals must be one of their centres.
+    form: fault
+    question: 'Each fraction $q_k$ of a list has at stage $m$ an open interval of the length $\frac1{2^{k+m}}$ around it. Someone “proves”: *only fractions
+      are covered at every stage.* Which is the first line that does not follow?'
+    lines:
+    - Let $x$ be covered at every stage. For each $m$ there is a $k$ with $|x - q_k| < \frac1{2^{k+m}}$.
+    - So for each $m$ there is a fraction at a distance less than $\frac1{2^m}$ from $x$.
+    - So there is a $k$ with $|x - q_k| < \frac1{2^{k+m}}$ for every $m$.
+    - This distance is less than every positive number, so $x = q_k$.
+    answer: 2
+    explanation: The number $k$ belongs to the stage $m$, and it may change from stage to stage. Then $x$ has a distance of less than $\frac1{2^m}$ from the fraction that belongs to the stage $m$. These distances tend to $0$, and still $x$ need not be equal to any of the fractions. By Baire’s theorem most numbers are of this kind.
+    lean:
+      status: open
+      scope: To be written.
+- name: both
+  title: Two senses at once
+  show: 2
+  place: after the two theorems on normal numbers
+  note: '*Say which most.* In these questions *almost all* speaks of length and *most* speaks of meagre sets. Look for what the two have in common, and
+    for the one sentence that connects them.'
+  items:
+  - id: dev.top.most.two-mosts.halving-the-umbrellas/closed-and-short
+    marks:
+      purpose: length-and-room
+      capability: explain
+      about:
+      - top.most.two-mosts
+      needs: []
+      world: real line
+      load: 2
+      belief: Length and room have nothing to do with each other.
+    form: yesno
+    question: Can a closed set of length zero contain most points of the interval $[0, 1]$, in the sense that the others form a meagre set?
+    answer: false
+    explanation: A set of length zero contains no interval of positive length. If it is closed, it is nowhere dense. Then the points of $[0, 1]$ in it form
+      a meagre set, and if the others did too, the whole interval would be meagre, against Baire’s theorem.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.most.two-mosts.halving-the-umbrellas/sort-by-both
+    marks:
+      purpose: length-and-room
+      capability: recognise
+      about:
+      - top.most.two-mosts
+      needs: []
+      world: real line
+      load: 2
+      belief: A set that is small in one sense is small in the other.
+    form: choice
+    question: Which of these sets have length zero *and* are meagre?
+    many: true
+    options:
+    - the fractions
+    - the numbers in $[0, 1]$ whose binary digits have the share $\frac12$ of ones in the limit
+    - Cantor’s set
+    - an open set that contains all fractions and has a total length less than $1$
+    notes:
+    - ''
+    - What does the law of large numbers say about them?
+    - ''
+    - What is its complement like?
+    answer:
+    - 0
+    - 2
+    explanation: The fractions are countably many points. Cantor’s set is closed, contains no interval of positive length, and is covered by $2^n$ intervals of a total length
+      a little above $(\frac23)^n$. The numbers with the share $\frac12$ are almost all numbers in the sense of length. And they are meagre, since most
+      numbers have no share at all. A dense open set is never meagre in the line, since its complement is closed and contains no interval of positive length.
+    lean:
+      status: open
+      scope: To be written.

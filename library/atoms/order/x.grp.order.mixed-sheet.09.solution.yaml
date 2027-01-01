@@ -32,6 +32,46 @@ references:
 - tech.lift-from-a-quotient
 - x.grp.order.poset.07
 - x.grp.order.subgroup-lattice.15
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The proof distinguishes $G=\langle g\rangle$ from the non-cyclic case where every $\langle g\rangle$ is proper.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: It guarantees that each $\langle g\rangle$ is a subgroup, so in the non-cyclic case it is a proper subgroup containing $g$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The argument forms the quotient $G/N$ and finally identifies it as $V_4$.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: The three order-$2$ subgroups of $V_4$ cover $V_4$, so their preimages are the three proper subgroups in the cover.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It gives the preimages of the three subgroups of $G/N\cong V_4$ as subgroups of index $2$, and makes $H/N,K/N,L/N$ distinct.
+- atom: grp.foundations.union-of-two-subgroups
+  capability: apply
+  reason: It implies that $G$ cannot be the union of two proper subgroups, so none of $H,K,L$ lies in the union of the other two.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It converts $|G|<3|H|$ into index information and supports the order equalities obtained from $|K|=2|N|$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: A subgroup of index $2$ is normal, giving normality of $H$ and later of $H,K,L$.
+- atom: grp.order.join-of-subgroups
+  capability: apply
+  reason: Because $H$ is normal, $HK$ is a subgroup; since $K\not\subseteq H$, it strictly contains $H$ and therefore equals $G$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: It yields $|G|=|H||K|/|N|$ from $HK=G$, and hence $|K|=2|N|$.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: As $H$ and $K$ are normal, their intersection $N=H\cap K$ is normal.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: A cyclic group of order $4$ has exactly one subgroup of order $2$, so $G/N$ cannot be cyclic of order $4$.
+- atom: grp.zoo.v4-characterisation
+  capability: apply
+  reason: An order-$4$ group that is not cyclic is isomorphic to $V_4$, yielding $G/N\cong V_4$.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]] for the converse: three subgroups of $V_4$ are lifted to $G$.'

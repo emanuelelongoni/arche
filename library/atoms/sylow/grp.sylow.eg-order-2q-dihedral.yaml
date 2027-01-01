@@ -16,3 +16,10 @@ source:
   first: 506
   last: 508
 references: []
+requires:
+- atom: grp.sylow.affine-group-of-order-pq
+  capability: read
+  reason: The list of maps $x\mapsto x+d$ and $x\mapsto -x+d$ on $\mathbb{Z}/q$ is the affine group $\mathrm{Aff}_2(q)$ as constructed in this target.
+- atom: grp.zoo.dn
+  capability: read
+  reason: To call these maps the dihedral group $D_q$ acting on a regular $q$-gon, the reader needs the rotation-and-reflection definition of $D_q$.

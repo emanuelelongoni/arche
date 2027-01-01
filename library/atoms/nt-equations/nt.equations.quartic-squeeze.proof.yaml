@@ -29,6 +29,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: The proof compares $64f$ with $g^2$ coefficient by coefficient and uses the highest terms to see that the left side grows like $16x^2$ while the right side grows only linearly.
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: The hypothesis $y^2=f(x)$ and expressions such as $g(x)$ require substituting the integer $x$ into the polynomials $f$ and $g$.
 proves: nt.equations.quartic-squeeze
 parts:
 - id: idea

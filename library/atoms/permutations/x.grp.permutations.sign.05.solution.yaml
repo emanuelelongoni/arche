@@ -18,6 +18,13 @@ references:
 - grp.permutations.sign
 - grp.permutations.sign.proof-count-cycles
 - grp.permutations.transposition-merges-or-splits
+requires:
+- atom: grp.permutations.inversions
+  capability: apply
+  reason: The witness $\sigma = \tau = (1\,2)$ in $S_2$ has one inversion each while $\sigma\tau = e$ has none.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The witness uses the cycle notation $(1\,2)$ and the identity permutation $e$.
 annotations:
   technique_note:
   - None from the registry. The flaw is found by testing the claimed equation on the smallest case.

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-names-change" of the inquiry "series-memory" in docs/proposals/levels
 checks: dev.comb.genfun.labelled.names-change/checks/
 mathematics: dev.comb.genfun.labelled.names-change/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -101,6 +103,8 @@ The exponential series $B$ of the Bell numbers is $\exp\bigl(\exp(X) - 1\bigr)$.
 
 The first formula we have just seen for $n = 3$, and nothing in the argument depends on the $3$. Read it as a statement about the series $B = \sum B_n\frac{X^n}{n!}$. On the left stand the Bell numbers for one more guest, so this is the derivative $B'$. On the right the guests are divided into those who sit with the new one, where nothing is left to choose, and the others. So
 
+::live comb-genfun/tables
+
 $$B' = \exp(X) \cdot B .$$
 
 In $\exp(\exp(X) - 1)$ the series $\exp(X) - 1$ [is put into another one][^compose]. The result satisfies the same equation, by the chain rule. And such an equation computes each coefficient from the ones before it. So two solutions that both begin with $1$ are equal.
@@ -122,6 +126,8 @@ Now forget which part was the first. How many of these divisions become the same
 For selections in which a letter may be repeated [this division failed](/read/dev.comb.tally.multinomial.how-many-choices), because an exchange of two equal letters changes nothing. Here two parts are never equal, since nobody is in both and neither is empty. That is why objects with names are often easier to count than objects without.
 
 Now take the structure "these people sit at one table", which every non-empty set carries exactly once. Its series is $A = \exp(X) - 1$. So a set of tables has the series $\exp(\exp(X) - 1)$.
+
+::proofs guest-tables
 
 There is a second example that everybody has met. In a permutation of a finite set let each element point to the one that takes its place. If one follows the arrows, one comes back to the start. So the set falls into circles, the *cycles* of the permutation, and an element that stays is a circle of its own. Conversely, a set of circles gives a permutation.
 

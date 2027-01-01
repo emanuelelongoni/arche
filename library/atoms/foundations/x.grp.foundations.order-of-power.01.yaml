@@ -16,3 +16,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The problem starts with an element of order $60$ and asks for the orders of its powers.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: It uses powers with positive, negative and zero exponents, including the set of powers of $g^{25}$.

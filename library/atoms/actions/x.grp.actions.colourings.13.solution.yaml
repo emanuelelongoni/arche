@@ -32,6 +32,25 @@ references:
 - tech.count-two-ways
 - tech.sum-over-orbits
 - x.grp.actions.fixed-point-congruence.06
+requires:
+- atom: grp.actions.colouring-action
+  capability: read
+  reason: The colouring $f$ and its values $f(i+q)$ are moved by the rotations as prescribed by this action.
+- atom: grp.actions.colouring-count
+  capability: apply
+  reason: The rotations with orders dividing the number of beads fix $2^2$ and $2^3$ colourings, and a single cycle has the two constant colourings.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: Conjugate stabilisers inside the abelian rotation group are equal, which shows all colourings in an orbit have the same period.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: The colourings split into orbits, so adding their sizes gives $k^n$ and counting them gives the total number of necklaces.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: A primitive colouring with trivial stabiliser has an orbit of size $6$, giving $L(6)=54/6=9$.
+- atom: grp.actions.necklace-count.proof-count-colourings-by-period
+  capability: apply
+  reason: The period-sorting proof of the necklace count gives both the necklace formula used in the first claim and the decomposition of colourings by period used for the two identities.
 annotations:
   technique_note:
   - '[[tech.count-two-ways]] and [[tech.sum-over-orbits]] in (b): the $k^n$ colourings are counted at

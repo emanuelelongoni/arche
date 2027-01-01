@@ -23,6 +23,16 @@ references:
 - grp.free.word-problem
 - grp.permutations.generators-of-sn
 - tech.rewrite-to-a-normal-form
+requires:
+- atom: grp.free.symmetric-group-presentation
+  capability: apply
+  reason: The three arrows are justified by the defining relations of $G_5$, namely $s_3 s_2 s_3 = s_2 s_3 s_2$, the commutation of $s_4$ with $s_2$, and $s_4 s_3 s_4 = s_3 s_4 s_3$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The evaluation $s_4 s_3 s_2 s_3 s_4 = (4\,5)\big[(3\,4)(2\,3)(3\,4)\big](4\,5) = (4\,5)(2\,4)(4\,5) = (2\,5)$ uses that conjugating a transposition relabels its two points.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The products $(4\,5)$, $(2\,4)$ and $(2\,5)$ are read as transpositions in cycle notation.
 annotations:
   technique_note:
   - '[[tech.rewrite-to-a-normal-form]].'

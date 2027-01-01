@@ -18,6 +18,22 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: lin.rail.inner
+  capability: read
+  reason: The functions in parts (a) and (c) use the scalar product and the vectors $T(\theta)$ and $N(\theta)$.
+- atom: ana.integral.antiderivative
+  capability: apply
+  reason: The identity $\gamma'(\theta)=\varrho(\theta)T(\theta)$ and the formula for the difference after a full turn come from differentiating the defining integral.
+- atom: geo.curves.curvature
+  capability: read
+  reason: The statement identifies curvature as the quotient of the change of direction by the speed of a plane curve.
+- atom: ana.deriv.sign
+  capability: apply
+  reason: The sign of $h'(\theta)=\varrho(\theta)\sin(\theta-\theta_0)$ makes $h$ increase and then decrease between its two zeros.
+- atom: ana.deriv.chain
+  capability: apply
+  reason: The converse uses $\frac{d\gamma}{d\theta}=\frac1\kappa T$ together with $\frac{d\theta}{ds}=\kappa$ as a chain rule.
 proves: geo.roads.closing
 parts:
 - id: argument

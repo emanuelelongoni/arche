@@ -14,3 +14,16 @@ refutes: grp.extensions.false-complement-passes-down
 references:
 - grp.classification.order-up-to-7
 - grp.extensions.false-every-extension-splits
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $C_4\times C_2$ is written additively as the direct product of two cyclic factors, and its elements are pairs.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Since $G$ is abelian, the subgroup $M=\langle(2,0)\rangle$ is normal as the claim requires.
+- atom: grp.products.complement
+  capability: read
+  reason: A complement of $M$ must meet $M$ trivially and together with $M$ give all of $G$.
+- atom: grp.nilpotent.eg-maximal-subgroups-of-order-eight
+  capability: apply
+  reason: It lists the three subgroups of order $4$ in $C_4\times C_2$, each of which contains $(2,0)$.

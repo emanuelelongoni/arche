@@ -17,6 +17,28 @@ references:
 - grp.permutations.eg-conjugacy-classes-of-s4
 - grp.permutations.false-union-of-classes-of-right-size-is-a-subgroup
 - grp.permutations.normal-iff-union-of-classes
+requires:
+- atom: grp.permutations.normal-iff-union-of-classes
+  capability: apply
+  reason: The error in the third step is that being a union of conjugacy classes is a criterion for normality, not for every subgroup.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The index of a putative subgroup of order $6$ is $4$ because $S_4$ has $24$ elements.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The index $4$ is computed from the group and subgroup orders by Lagrange's theorem.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The transpositions used to show that the subgroup of order six is not a union of classes are written in cycle notation.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The transposition missing from the copy of $S_3$ is computed as a conjugate by relabelling.
+- atom: grp.permutations.eg-conjugacy-classes-of-s4
+  capability: apply
+  reason: The class sizes $1,6,3,8,6$ of $S_4$ are taken from the cited example.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The permutations fixing $4$ form a copy of $S_3$, whose elements are the symmetric permutations of the remaining three points.
 annotations:
   technique_note:
   - None from the registry. The flaw is found by asking which hypothesis of [[grp.permutations.normal-iff-union-of-classes]]

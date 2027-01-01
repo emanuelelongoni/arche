@@ -18,6 +18,22 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: geo.curves.curvature
+  capability: apply
+  reason: The cancellation in $c'=T+\rho'N+\rho N'=T+\rho'N-\rho\kappa T$ uses the curvature relation $N'=-\kappa T$ for an arc-length parametrised plane curve.
+- atom: ana.deriv.chain
+  capability: apply
+  reason: The steps $c'=T+\rho'N+\rho N'$ and $\rho'=-\frac{\kappa'}{\kappa^2}$ use the chain and product rules for derivatives.
+- atom: ana.integral.fundamental-two
+  capability: apply
+  reason: The integral formula $c(t)-c(s)=\int_s^t\rho'(u)N(u)\,du$ is the fundamental theorem applied to $c'=\rho'N$.
+- atom: ana.integral.rules
+  capability: apply
+  reason: The estimate of $\int_s^t|\rho'(u)|\langle-N(u),e\rangle\,du$ by $\int_s^t|\rho'|$ uses monotonicity and absolute-value bounds for integrals.
+- atom: lin.nearest.cauchy-schwarz
+  capability: apply
+  reason: The strict inequality $\langle-N(u),e\rangle<1$ for unit vectors uses the Cauchy-Schwarz bound on scalar products.
 proves: geo.curves.nested
 parts:
 - id: idea

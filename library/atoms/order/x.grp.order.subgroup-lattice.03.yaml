@@ -20,3 +20,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.foundations.one-step-subgroup-test
+  capability: read
+  reason: Step 5 invokes the subgroup test, and the missing step must bring $x$ and $y$ into one member so that the test applies to $xy^{-1}$.
+- atom: grp.foundations.join-of-subgroups
+  capability: read
+  reason: Step 6 says that $U$ is the least upper bound of the family, which is what the join of a family of subgroups means.
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: The join and the order in which it is taken live in $\operatorname{Sub}(G)$, the lattice of subgroups of $G$.

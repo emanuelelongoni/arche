@@ -21,3 +21,19 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.series.counting-composition-series-flags-and-shuffles
+  capability: read
+  reason: The symbols $c(N)$ and $c(G)$ in the claim denote composition-series counts as defined by this proposition.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The proof and claim throughout concern composition series and their simple factors.
+- atom: grp.series.composition-series-exists
+  capability: read
+  reason: Step (1) uses that the finite quotient $G/N$ has a composition series.
+- atom: grp.homs.correspondence
+  capability: read
+  reason: Step (2) identifies the terms $G_i$ as preimages and uses the correspondence between subgroups above $N$ and subgroups of the quotient.
+- atom: grp.homs.third-isomorphism
+  capability: read
+  reason: Step (2) uses the third isomorphism theorem to identify the successive quotients of the preimage series with those of the quotient series.

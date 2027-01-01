@@ -26,6 +26,40 @@ references:
 - grp.zoo.dicn-uniqueness
 - grp.zoo.dn
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.zoo.dicn
+  capability: apply
+  reason: The definition of $\mathrm{Dic}_n$ supplies the standard pair $(a,b)$ whose images determine an automorphism.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: An automorphism $\phi$ is an invertible homomorphism, and its values on the generators are used.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: The image of an automorphism is fixed once the images $a$ and $b$ are chosen.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: The automorphism preserves orders, so $\phi(a)$ has order $2n$.
+- atom: grp.zoo.dicn-element-orders
+  capability: apply
+  reason: The elements outside $\langle a\rangle$ have order $4<2n$ when $n\ge3$.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: The elements $a^k$ with $\gcd(k,2n)=1$ are the $\varphi(2n)$ generators of $\langle a\rangle$ and can be images of $a$.
+- atom: grp.zoo.dicn-uniqueness
+  capability: apply
+  reason: Part 4 turns a standard pair $(x,y)$ into an isomorphism sending $a$ to $x$ and $b$ to $y$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The subgroup $\langle x,y\rangle$ has more than $2n$ elements and its order divides $4n$, so it is $G$; in the $n=2$ case it gives $\langle x,y\rangle=Q_8$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: For $n=2$ the subgroup $\langle x\rangle$ has index $2$ and is normal, so the conjugate $yxy^{-1}$ lies in it.
+- atom: grp.foundations.order-of-conjugate
+  capability: apply
+  reason: The conjugate $yxy^{-1}$ has the same order $4$ as $x$.
+- atom: grp.foundations.generated-by-commuting
+  capability: apply
+  reason: If $yxy^{-1}=x$, then $x$ and $y$ commute and the theorem on commuting generators makes $Q_8=\langle x,y\rangle$ abelian.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]].'

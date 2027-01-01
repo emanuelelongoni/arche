@@ -14,3 +14,22 @@ source:
   first: 137
   last: 144
 references: []
+requires:
+- atom: grp.linear.transvection
+  capability: read
+  reason: Every part concerns the maps $t_{u,f}(v) = v + f(v)\,u$ with $f(u) = 0$.
+- atom: lin.dual.hyperplane
+  capability: read
+  reason: Condition (b) describes a transvection through a hyperplane $H$ that it fixes pointwise, namely $\ker f$.
+- atom: lin.systems.rank
+  capability: read
+  reason: Condition (c) says that $g - I$ has rank $1$.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: Part 3 says that every transvection has determinant $1$ and so lies in $SL_n(F)$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part 4 determines the order of a transvection.
+- atom: ring.characteristic
+  capability: read
+  reason: Whether a transvection has order $p$ or infinite order depends on the characteristic of $F$.

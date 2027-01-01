@@ -10,7 +10,7 @@ const still = async (page: Page) => {
 const side = (page: Page) => page.getByRole("complementary", { name: "What is chosen" });
 const bar = (page: Page) => page.getByRole("navigation", { name: "Views of the catalogue" });
 
-test("one bar leads from the map through every view to the list by name", async ({ page }) => {
+test("one bar leads from the map through every view to Reference", async ({ page }) => {
   await page.goto("/map");
   for (const [tab, title] of [
     ["Rests on", "What rests on what"],
@@ -18,12 +18,15 @@ test("one bar leads from the map through every view to the list by name", async 
     ["Is a case of", "What is a case of what"],
     ["Is made of", "What is made of what"],
     ["Is proved by", "What is proved by what"],
-    ["By name", "All subjects"],
   ]) {
     await bar(page).getByRole("link", { name: tab }).click();
     await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
     await expect(bar(page).getByRole("link", { name: tab })).toHaveAttribute("aria-current", "page");
   }
+  await bar(page).getByRole("link", { name: "Reference" }).click();
+  await expect(page).toHaveURL("/library");
+  await expect(page.getByRole("heading", { name: "Reference", level: 1 })).toBeVisible();
+  await expect(bar(page)).toHaveCount(0);
 });
 
 test("the mountain shows the way to a goal, shorter by what one knows, and the address keeps it", async ({ page }) => {

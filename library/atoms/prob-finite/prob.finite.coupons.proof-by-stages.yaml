@@ -21,6 +21,13 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: prob.finite.space
+  capability: apply
+  reason: The recursion $a_k(t+1)=\frac kn a_k(t)+\frac{n-k+1}n a_{k-1}(t)$ comes from the uniform independent next draw and the two ways to have $k$ kinds.
+- atom: ana.series.ratio-root
+  capability: apply
+  reason: Since $0\le a_k(t)\le n(1-\frac1n)^t$, the root test shows that each series $\sum_t a_k(t)$ converges.
 proves: prob.finite.coupons
 parts:
 - id: idea

@@ -33,3 +33,16 @@ source:
 references:
 - grp.series.eg-grid-in-d4
 - grp.series.perspective-factors
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: state
+  reason: The series $\mathcal{H}$ and $\mathcal{K}$ are subnormal series, and the theorem claims that the two new chains are again such series.
+- atom: grp.series.refinement
+  capability: read
+  reason: The new series $\mathcal{H}^\ast$ and $\mathcal{K}^\ast$ are asserted to refine $\mathcal{H}$ and $\mathcal{K}$.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Each term such as $H_{i+1}(H_i\cap K_j)$ is a product of two subsets, which part 1 shows to be a subgroup.
+- atom: grp.series.perspective-factors
+  capability: state
+  reason: Part 3 says that matching factors are perspective to $X_{i,j}/Y_{i,j}$ and hence projective.

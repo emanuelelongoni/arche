@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* After two presses the number lies in $[0,1]$. The first press leads into $[-1,1]$. There the cosine is positive, because $1<\frac\pi2$, and it is at most $1$.
 
-  *Step 2.* For $x,y\in[0,1]$ we have $|\cos x-\cos y|\le s|x-y|$ with $s=\sin1<1$. By the mean value theorem the quotient of the differences is $-\sin\xi$ with $\xi$ between $x$ and $y$, and the sine increases on $[0,1]$.
+  *Step 2.* For $x,y\in[0,1]$ we have $|\cos x-\cos y|\le s|x-y|$ with $s=\sin1<1$. For $x=y$ both sides are $0$. For $x\ne y$ the mean value theorem gives $\cos x-\cos y=-\sin\xi\,(x-y)$ with $\xi$ strictly between $x$ and $y$, and $0\le\sin\xi\le\sin1$, since the sine increases on $[0,1]$.
 
   *Step 3.* There is exactly one fixed point $p$. The function $x-\cos x$ is negative at $0$ and positive at $1$, so it has a zero in $[0,1]$. By Step 1 every fixed point lies in $[0,1]$, since it does not change when one presses twice. For two of them $|p-p'|\le s|p-p'|$ by Step 2, so $p=p'$.
 

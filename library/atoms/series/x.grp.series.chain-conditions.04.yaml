@@ -22,3 +22,22 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: Max, Min and Max-n in the eight questions are the chain conditions defined there.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Parts (a) and (b) speak of elements of finite order.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (d) uses the quotient group $G/N$.
+- atom: grp.series.composition-series
+  capability: read
+  reason: Part (f) uses the notion of a composition series.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Parts (g) and (h) use the direct product $G\times H$ and $\mathbb{Z}^2$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part (h) asks about a surjective homomorphism $\mathbb{Z}^2 \to \mathbb{Z}^2$.

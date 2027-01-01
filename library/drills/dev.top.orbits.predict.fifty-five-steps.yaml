@@ -1,0 +1,158 @@
+owner: dev.top.orbits.predict.fifty-five-steps
+piles:
+- name: growth
+  title: How long does the forecast last?
+  show: 2
+  place: after the remark on safe statements
+  note: '*A difference is doubled in each step*, as long as it is at most $\frac14$.'
+  items:
+  - id: dev.top.orbits.predict.fifty-five-steps/how-many-steps
+    marks:
+      purpose: growth-of-an-error
+      capability: apply
+      about:
+      - top.orbits.doubling-separates
+      needs: []
+      world: circle
+      load: 1
+      belief: A thousand times the precision gives a thousand times as many steps.
+    form: numbers
+    question: Two points on the circle have the distance $\frac1{1000}$. After how many doublings are they at least $\frac14$ apart for the first time?
+      And if the distance is $\frac1{1000000}$?
+    rows:
+    - from a thousandth
+    - from a millionth
+    answer:
+    - 8
+    - 18
+    explanation: After $n$ steps the distance is $\frac{2^n}{1000}$, if it was at most $\frac14$ at all the times $0, 1, \dots, n - 1$. For $n = 7$ this is $0.128$, for $n = 8$
+      it is $0.256$. For a millionth, $2^{17} = 131072$ is not enough, and $2^{18} = 262144$ is.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.orbits.predict.fifty-five-steps/order-of-words
+    marks:
+      purpose: order-of-the-choices
+      capability: explain
+      about:
+      - top.orbits.sensitive
+      needs: []
+      world: meaning
+      load: 2
+      belief: Sensitive means that some points go apart.
+    form: choice
+    question: 'Someone writes: "For every $x$ there are a $c > 0$, a point $y$ and a time $n$ with $d(T^n(x), T^n(y)) \ge c$." Why is this not sensitive
+      dependence?'
+    options:
+    - The time $n$ should be chosen before $y$.
+    - Nothing requires that $y$ is close to $x$.
+    - The distance should be greater than $c$, not equal to it.
+    notes:
+    - The time may depend on $y$.
+    - ''
+    - With $\frac c2$ in place of $c$ this makes no difference.
+    answer: 1
+    explanation: As it stands, one could take $n = 0$ and any point $y \ne x$. The sentence never asks that $y$ be close to $x$. In addition $c$ has to
+      be the same for all points.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.orbits.predict.fifty-five-steps/computer-start
+    marks:
+      purpose: what-a-computer-shows
+      capability: recognise
+      about:
+      - top.orbits.eg-tenth
+      needs: []
+      world: computer
+      load: 1
+      belief: The computer shows what the true orbit does.
+    form: choice
+    question: A computer with $53$ binary digits doubles modulo $1$ and starts with a stored number between $0$ and $1$. What does it show after a very
+      long time, whatever the start was?
+    options:
+    - Always $0$.
+    - A cycle that depends on the start.
+    - A dense orbit for most starts.
+    notes:
+    - ''
+    - A cycle with more than one point needs an odd denominator greater than $1$.
+    - No stored number has a dense orbit.
+    answer: 0
+    explanation: Each stored number is a fraction whose denominator is a power of $2$. Each doubling takes one factor $2$ away, so at some time a whole
+      number is left, and this is $0$ on the circle.
+    lean:
+      status: open
+      scope: To be written.
+- name: which
+  title: Which motions can be predicted?
+  show: 2
+  place: after the turning circle
+  note: '*Do distances grow?* And do they grow by a fixed size, for points as close as one likes?'
+  items:
+  - id: dev.top.orbits.predict.fifty-five-steps/which-sensitive
+    marks:
+      purpose: sensitive-or-not
+      capability: recognise
+      about:
+      - top.orbits.sensitive
+      needs: []
+      world: maps
+      load: 2
+      belief: Only complicated motions depend sensitively on the start.
+    form: choice
+    question: Which steps depend sensitively on the start?
+    many: true
+    options:
+    - $x \mapsto 3x$ on the circle
+    - $x \mapsto x + \sqrt2$ on the circle
+    - $x \mapsto 2x$ on the line
+    - $x \mapsto \frac x2$ on the line
+    notes:
+    - ''
+    - What becomes of a distance?
+    - ''
+    - What becomes of a distance?
+    answer:
+    - 0
+    - 2
+    explanation: On the circle $3x$ multiplies a distance by $3$ as long as it is at most $\frac16$. So the distance of two different points, however small at first, cannot stay below $\frac16$ for ever. On the line $2x$ doubles every distance, so the distance of two different points exceeds every bound, although nothing complicated happens. Turning keeps all distances. Halving makes the distance of two different points smaller.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.orbits.predict.fifty-five-steps/finite-space
+    marks:
+      purpose: why-infinitely-many-points
+      capability: explain
+      about:
+      - top.orbits.dense-cycles
+      needs: []
+      world: finite
+      load: 2
+      belief: The two assumptions on regions are enough in every space.
+    form: yesno
+    question: A cycle of five points is a metric space with a continuous step. One can get from everywhere to everywhere, and every point lies on a cycle.
+      Does the step depend sensitively on the start?
+    answer: false
+    explanation: Take $\varepsilon$ smaller than all distances between different points. Then $y$ has to be $x$ itself, and the two orbits agree. The theorem
+      asks for infinitely many points, so that there are two different cycles.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.orbits.predict.fifty-five-steps/dense-not-enough
+    marks:
+      purpose: dense-orbit-and-prediction
+      capability: recognise
+      about:
+      - top.orbits.false-unpredictable
+      needs: []
+      world: circle
+      load: 1
+      belief: Who visits every place cannot be predicted.
+    form: yesno
+    question: A continuous map of the circle has a dense orbit. Does it follow that it depends sensitively on the start?
+    answer: false
+    explanation: Turning by an irrational part of the circle has only dense orbits, and it keeps all distances.
+    lean:
+      status: open
+      scope: To be written.

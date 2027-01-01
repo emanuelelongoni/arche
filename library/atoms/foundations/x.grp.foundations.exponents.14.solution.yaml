@@ -34,6 +34,22 @@ references:
 - grp.zoo.c7-c3
 - tech.realise-inside-a-concrete-group
 - tech.rewrite-to-a-normal-form
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The induction uses identities such as $a^{2^n-1}b^nab=a^{2^{n+1}-1}b^{n+1}$, and part (c) uses the sum $1+4+16=21$ of exponents.
+- atom: grp.foundations.order-of-conjugate
+  capability: apply
+  reason: The identity $ba^jb^{-1}=(bab^{-1})^j$ is the statement that conjugation carries a power of $a$ to that power of the conjugate.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Since $(ab)^3=e$ and $ab\ne e$ when $a\ne e$, the criterion gives that $ab$ has order $3$, and the same notion gives the orders $7$ and $3$ in part (d).
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Part (d) takes $a(x)=x+1$ and $b(x)=2x$ as permutations of the residues modulo $7$, so a group of permutations is needed.
+- atom: nt.division.congruence
+  capability: apply
+  reason: The identities $2\cdot4\equiv1$, $2(4x+1)\equiv x+2$, $a^7(x)=x$ and $b^3(x)=x$ are checked modulo $7$ using congruence arithmetic.
 annotations:
   technique_note:
   - '[[tech.rewrite-to-a-normal-form]]: the relation moves every $b$ to the right of every $a$, so each product

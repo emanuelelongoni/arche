@@ -3,9 +3,9 @@ kind: witness
 cluster: classification
 status: draft
 body: |-
-  There are five groups of order $20$ ([[grp.classification.eg-order-20]]) and four of order $28$ ([[grp.classification.eg-order-28]]).
+  Up to isomorphism there are five groups of order $20$ ([[grp.classification.eg-order-20]]) and four of order $28$ ([[grp.classification.eg-order-28]]).
 
-  *Where the argument fails.* The steps are the same, but Step 3 counts the solutions of $t^4 \equiv 1 \pmod p$ of order $4$, and there are two of them when $4 \mid p - 1$ and none otherwise. The count is $4$ or $5$ according to $p$ modulo $4$.
+  *Where the argument fails.* The steps are the same, but Step 3 counts the solutions of $t^4 \equiv 1 \pmod p$ of order $4$, and there are two of them when $4 \mid p - 1$ and none otherwise. The two give isomorphic groups, so they add one group. The count is $4$ or $5$ according to $p$ modulo $4$.
 source:
   path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
   first: 504
@@ -14,6 +14,13 @@ refutes: grp.classification.false-4p-count-constant
 references:
 - grp.classification.eg-order-20
 - grp.classification.eg-order-28
+requires:
+- atom: grp.classification.eg-order-20
+  capability: apply
+  reason: This example gives five groups of order $20$.
+- atom: grp.classification.eg-order-28
+  capability: apply
+  reason: This example gives four groups of order $28$, so the two counts for order $4p$ differ.
 lean:
   path: lean/Arche/Lessons/Sol/First/B02.lean
   declaration: Arche.Lessons.Sol.First.B02.fourPCountNotConstant

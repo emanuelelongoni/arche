@@ -13,6 +13,13 @@ source:
 refutes: grp.linear.false-three-fixed-lines-means-identity-matrix
 references:
 - grp.linear.kernel-on-lines
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The witness is the matrix $-I$ in $GL_2(\mathbb{F}_3)$ and its difference from $I$.
+- atom: grp.linear.projective-line-action
+  capability: apply
+  reason: It is because $-I$ fixes every point of $P^1(\mathbb{F}_3)$ that all four points of the line are fixed.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B13.lean
   declaration: Arche.Lessons.Sol.L4.B13.threeFixedLines

@@ -30,6 +30,28 @@ references:
 - grp.classification.twice-odd-with-cyclic-half
 - grp.sylow.order-pq
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.classification.twice-odd-index-two
+  capability: apply
+  reason: It produces a subgroup of order $65$ in a group of order $130$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: It forces the number of subgroups of order $13$ in a group of order $65$ to be $1$.
+- atom: grp.classification.twist-congruence
+  capability: apply
+  reason: It turns the action of an element of order $5$ on one of order $13$ into a twist satisfying $t^5 \equiv 1 \pmod{13}$.
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: It concludes that a group of order $65$ is cyclic because $5$ does not divide $12$.
+- atom: grp.products.crt-congruences
+  capability: apply
+  reason: The Chinese remainder theorem combines the choices modulo $5$ and modulo $13$ into the four twists modulo $65$.
+- atom: grp.classification.twice-odd-with-cyclic-half
+  capability: apply
+  reason: It lists all groups of order $2m$ with a cyclic subgroup of order $m$, counts the $2^3$ twists for $m = 105$ and gives the centre orders from the fixed primes.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element of order $105$ generates a cyclic subgroup with $105$ elements, so the group has the cyclic half required by the classification.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]].'

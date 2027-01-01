@@ -1,0 +1,160 @@
+owner: dev.top.orbits.flow.three-photographs
+piles:
+- name: times
+  title: When will it be back?
+  show: 2
+  place: after three-halves
+  note: '*Add and subtract the times of return.* Is there a smallest positive one among those that you get, or do they come as near to $0$ as one likes?'
+  items:
+  - id: dev.top.orbits.flow.three-photographs/common-period
+    marks:
+      purpose: largest-possible-period
+      capability: apply
+      about:
+      - top.orbits.three-orbits
+      needs: []
+      world: fractions
+      load: 1
+      belief: The least period is one of the times that were seen.
+    form: choice
+    question: A lamp under a flow on a metric space is at the same place at the times $0$, $\frac34$ and $\frac{5}{6}$, and it does move. What is the longest its least period
+      can be?
+    options:
+    - $\frac34$
+    - $\frac16$
+    - $\frac1{12}$
+    - There is no longest one.
+    notes:
+    - Then it would not be back after $\frac56$.
+    - Is $\frac34$ a multiple of $\frac16$?
+    - ''
+    - It has to divide both times.
+    answer: 2
+    explanation: All times of return that follow are $\frac34m + \frac56n = \frac{9m + 10n}{12}$. As $10 - 9 = 1$, these are the multiples of $\frac1{12}$.
+      A round trip in $\frac1{12}$ second agrees with all three photographs.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.orbits.flow.three-photographs/rest-or-not
+    marks:
+      purpose: rest-from-return-times
+      capability: recognise
+      about:
+      - top.orbits.three-orbits
+      needs: []
+      world: pairs
+      load: 2
+      belief: Two irrational times always mean rest.
+    form: choice
+    question: A point moves under a flow on a metric space. For which pairs of times of return can one be sure that it rests?
+    many: true
+    options:
+    - $\sqrt2$ and $\sqrt8$
+    - $\sqrt2$ and $\sqrt3$
+    - $1$ and $\pi$
+    - $1$ and $1.4142$
+    notes:
+    - What is the quotient?
+    - ''
+    - ''
+    - Is this $\sqrt2$?
+    answer:
+    - 1
+    - 2
+    explanation: 'What counts is whether the quotient is a fraction. If it is not, the two times are not multiples of one positive number. So the closed group of all times of return is $\mathbb R$, and the point rests. $\pi$ is known to be irrational. And $\sqrt3 : \sqrt2 = \frac pq$ would give $2p^2 = 3q^2$, where the prime $3$ occurs an even number of times on the left and an odd number of times on the right. But $\sqrt8 : \sqrt2 = 2$ is a fraction, so the point may go round in $\sqrt2$ seconds. And $1$ and $1.4142$ are both multiples of $0.0002$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.orbits.flow.three-photographs/steps-and-irrational
+    marks:
+      purpose: why-continuity-is-needed
+      capability: explain
+      about:
+      - top.orbits.three-orbits
+      - top.orbits.flow
+      needs: []
+      world: no-continuity
+      load: 2
+      belief: The law of a flow alone gives the three kinds of motion.
+    form: yesno
+    question: For all times $s$ and $t$ let $\varphi_0(x) = x$ and $\varphi_s(\varphi_t(x)) = \varphi_{s+t}(x)$, but let nothing be said about continuity. A point is back after $1$
+      and after $\sqrt2$ seconds. Must it rest?
+    answer: false
+    explanation: The numbers $m + n\sqrt2$ form a group $G$ that is not all of $\mathbb R$. Let the places be the classes of numbers that differ by a member of $G$, any two of them at the distance $1$, and let $t$ be added. Each point is back exactly at the times in $G$. Every open interval of time contains members of $G$ and members of $\frac12 + G$. At these the point is at two different places, at the distance $1$ from each other. So its way is continuous at no time. Only continuity carries rest from the times in $G$ to all others.
+    lean:
+      status: open
+      scope: To be written.
+- name: film
+  title: Photograph of a flow?
+  show: 2
+  place: after the half turn
+  note: '*Look for an obstacle.* Can the step be undone, and continuously? Does a cycle of two or more points stand alone among the cycles of its length? Would two points have to meet?'
+  items:
+  - id: dev.top.orbits.flow.three-photographs/which-steps
+    marks:
+      purpose: step-of-a-flow-or-not
+      capability: recognise
+      about:
+      - top.orbits.step-of-a-flow
+      - top.orbits.false-every-step
+      needs: []
+      world: maps
+      load: 2
+      belief: Every reversible continuous step can be filmed.
+    form: choice
+    question: Which of these steps are $\varphi_1$ for a flow on the same space?
+    many: true
+    options:
+    - $x \mapsto \frac x2$ on the line
+    - $x \mapsto x^2$ on the line
+    - $x \mapsto -2x$ on the line
+    - $x \mapsto x + \frac13$ on the circle of the length $1$
+    notes:
+    - ''
+    - Can it be undone?
+    - Where does the way from $1$ to $-2$ pass?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: For $x \mapsto \frac x2$ take $2^{-t}x$. Turning by any angle is a step of a steady rotation. $x^2$ on the line takes $1$ and $-1$ to the
+      same place. For $T(x) = -2x$ the point $0$ would rest during the whole flow, since $T(\varphi_s(0)) = \varphi_s(T(0)) = \varphi_s(0)$ and $0$ is the only point that $T$ leaves in place. The way from $1$ to $-2$ would meet it, and two points never meet.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.orbits.flow.three-photographs/one-cycle-alone
+    marks:
+      purpose: a-cycle-that-stands-alone
+      capability: explain
+      about:
+      - top.orbits.step-of-a-flow
+      needs: []
+      world: plane
+      load: 1
+      belief: In the plane there is always room.
+    form: yesno
+    question: A homeomorphism $T$ of the plane has exactly three points with the least period $3$. Can it be the step $\varphi_1$ of a flow?
+    answer: false
+    explanation: Under the flow such a point would be back after $3$ seconds without being at rest. Its orbit would be a circle, and every point of it would
+      have the least period $3$ under $T$. So there would be infinitely many.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.orbits.flow.three-photographs/distinct-pasts
+    marks:
+      purpose: two-points-never-meet
+      capability: apply
+      about:
+      - top.orbits.flow
+      needs: []
+      world: meeting
+      load: 1
+      belief: Points that come closer meet in the end.
+    form: yesno
+    question: Under a flow two different points can come closer and closer together. Can they be at the same place after one hour?
+    answer: false
+    explanation: From $\varphi_t(x) = \varphi_t(y)$ one gets $x = y$ by going back for the time $t$. Under $\varphi_t(x) = e^{-t}x$ all points come closer
+      to each other, and none ever meet.
+    lean:
+      status: open
+      scope: To be written.

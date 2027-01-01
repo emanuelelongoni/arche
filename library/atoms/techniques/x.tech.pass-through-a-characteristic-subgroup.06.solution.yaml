@@ -25,6 +25,31 @@ references:
 - grp.nilpotent.frattini-of-normal-subgroup
 - tech.pass-through-a-characteristic-subgroup
 - tech.pass-through-a-characteristic-subgroup.eg-fitting-subgroup
+requires:
+- atom: grp.nilpotent.fitting-subgroup
+  capability: apply
+  reason: The proof uses maximality of $F(N)$ inside $N$ and of $F(G)$ inside $G$ to compare nilpotent normal subgroups.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: Nilpotency is the property that an automorphism carries from $F(N)$ to its image.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The proof concludes that $F(N)$ is characteristic in $N$, meaning invariant under every automorphism of $N$.
+- atom: grp.homs.image-of-normal-subgroup
+  capability: apply
+  reason: An automorphism of $N$ carries the normal subgroup $F(N)$ to a subgroup normal in its image, which is $N$.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: Since $F(N)$ is characteristic in $N$ and $N$ is normal in $G$, the proposition makes $F(N)$ normal in $G$.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: The group $F(G)\cap N$ is normal in $G$ because it is an intersection of two normal subgroups.
+- atom: grp.nilpotent.closure-properties
+  capability: apply
+  reason: The group $F(G)\cap N$ is a subgroup of the nilpotent group $F(G)$, so the closure theorem makes it nilpotent.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The step that a subgroup normal in $G$ is also normal in $N$ uses the definition of a normal subgroup.
 annotations:
   technique_note:
   - '[[tech.pass-through-a-characteristic-subgroup]] for the first inclusion. The second is a direct check.'

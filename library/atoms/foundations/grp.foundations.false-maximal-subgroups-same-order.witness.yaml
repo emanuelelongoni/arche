@@ -15,6 +15,16 @@ source:
 refutes: grp.foundations.false-maximal-subgroups-same-order
 references:
 - grp.foundations.eg-subgroups-of-small-groups
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Maximality is checked by showing that no subgroup lies properly between each listed subgroup and $S_3$.
+- atom: grp.foundations.eg-subgroups-of-small-groups
+  capability: apply
+  reason: The list of subgroups of $S_3$ shows that the subgroup of order $2$ and the subgroup of order $3$ have only $S_3$ properly above them.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The notation $(1\,2)$ and $(1\,2\,3)$ names the two listed subgroups of $S_3$.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B47.lean
   declaration: Arche.Lessons.Sol.L1.B47.maximalSubgroupOrders

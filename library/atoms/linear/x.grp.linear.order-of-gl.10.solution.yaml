@@ -27,6 +27,25 @@ references:
 - grp.linear.p-subgroups-fix-a-vector
 - grp.products.semidirect-product
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.linear.aut-of-elementary-abelian
+  capability: apply
+  reason: It identifies each automorphism of $\mathbb{F}_3^2$ with a map $x \mapsto Ax$ for $A \in GL_2(\mathbb{F}_3)$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The relations $A^2 = I \ne A$ and $A^4 = I \ne A^2$ determine the orders of the exhibited automorphisms.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The $2 \times 2$ determinant formula gives the value $1 - 2 = -1$ in the check of $\det(A - I)$.
+- atom: lin.spaces.kernel-image
+  capability: read
+  reason: Fixed vectors are those with $(A - I)x = 0$, that is, vectors in the kernel of $A - I$.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: When $A - I$ is singular its kernel is non-zero, so some $x \ne 0$ has $Ax = x$.
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: Since $A$ and $I$ commute, it gives $(A - I)^3 = A^3 - 3A^2 + 3A - I$, which equals $A^3 - I$ in characteristic $3$.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]].'

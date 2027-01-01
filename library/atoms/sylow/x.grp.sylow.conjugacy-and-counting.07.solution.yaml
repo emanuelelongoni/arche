@@ -5,9 +5,9 @@ status: draft
 body: |-
   **Answer.** Step (2).
 
-  Step (2) is part 1 of the lemma [[grp.sylow.normaliser-p-elements]] with its hypothesis left out: the lemma needs $R$ to be a Sylow $p$-subgroup, that is, a maximal $p$-subgroup. For a subgroup $R$ of order $p$ that is not maximal the step is false: in $V_4$, with $R$ and $T$ two different subgroups of order $2$, $T$ lies in $N(R) = V_4$ and not in $R$.
+  Step (2) is part 1 of the lemma [[grp.sylow.normaliser-p-elements]] with its hypothesis left out: the lemma needs $R$ to be a Sylow $p$-subgroup, that is, a maximal $p$-subgroup. If $R$ is not maximal the step can fail: in $V_4$, with $R$ and $T$ two different subgroups of order $2$, $T$ lies in $N(R) = V_4$ and not in $R$.
 
-  Every other step is correct as an inference from the steps before it: (1) is the meaning of a fixed point under conjugation; (3) and (6) follow from (1) and (2); (4) is the fixed-point congruence together with (3); (5) follows from (4).
+  Every other step is correct as an inference from the steps before it: (1) is the meaning of a fixed point under conjugation; (3) follows from (1) and (2); (6) follows from (1) and (2) for the subgroup $R$ that $B$ fixes by (5); (4) is the fixed-point congruence together with (3); (5) follows from (4).
 
   The claim itself is false: the three subgroups of order $2$ of $V_4$ are not conjugate ([[grp.sylow.false-same-order-means-conjugate]]). When $p$ divides $|G|$ and $p^2$ does not, the subgroups of order $p$ are the Sylow $p$-subgroups, step (2) is the lemma, and the argument is the conjugate-action proof of [[grp.sylow.conjugacy]].
 source:
@@ -17,16 +17,42 @@ source:
 solves: x.grp.sylow.conjugacy-and-counting.07
 techniques: []
 references:
-- grp.pgroups.counting-subgroups
+- grp.sylow.subgroups-of-prime-power-order-modulo-p
 - grp.sylow.conjugacy
 - grp.sylow.false-conjugate-count-of-any-p-subgroup
 - grp.sylow.false-normalising-p-subgroup-lies-inside
 - grp.sylow.false-same-order-means-conjugate
 - grp.sylow.normaliser-p-elements
+requires:
+- atom: grp.sylow.normaliser-p-elements
+  capability: apply
+  reason: Step (2) is the lemma on $p$-subgroups in the normaliser of a Sylow $p$-subgroup used without the hypothesis that $R$ is Sylow.
+- atom: grp.zoo.v4
+  capability: read
+  reason: In $V_4$ two different subgroups $R$ and $T$ of order $2$ give $T\le N(R)=V_4$ without $T\le R$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The counterexample uses $N(R)=V_4$ as the normaliser of the subgroup $R$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: Step (1) is read as the meaning of a subgroup being fixed under conjugation on the set of subgroups.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The references to a member of $\Omega$ fixed by $A$ or by $B$ use the fixed-point notion for this action.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: Step (4) is correct because it is the fixed-point congruence for a group of order $p$ acting on $\Omega$.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against the hypotheses of the statement it quotes.
   related_uses:
-  - The same missing word "maximal" is the content of [[grp.sylow.false-normalising-p-subgroup-lies-inside]]
-    and of [[grp.sylow.false-conjugate-count-of-any-p-subgroup]]. For subgroups of a given order $p^k$
-    below the full power, what survives is a count modulo $p$ of all of them, not conjugacy ([[grp.pgroups.counting-subgroups]]).
+  - The same missing word "maximal" is the content of [[grp.sylow.false-normalising-p-subgroup-lies-inside]] and
+    of [[grp.sylow.false-conjugate-count-of-any-p-subgroup]]. For subgroups of a given order $p^k$ below the full
+    power, conjugacy can fail, but the count survives. Their number is $1$ modulo $p$ ([[grp.sylow.subgroups-of-prime-power-order-modulo-p]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L5/S8.lean
+  declaration: Arche.Lessons.Sol.L5.S8.faultyStep
+  scope: Step 2 fails in V4, steps 1, 3, 4, 5 and 6 follow as implications for every finite group (the steps using
+    step 2 take it as hypothesis), the claim is false in V4, and when p divides the order and p squared does not,
+    step 2 holds and the two subgroups are conjugate. That the step can fail when R is not
+    maximal is shown by one pair of subgroups of V4.

@@ -18,3 +18,16 @@ source_proof_group:
 - grp.homs.inner-automorphisms.proof-cosets-of-centre
 references:
 - grp.homs.fibres-of-homomorphism
+requires:
+- atom: grp.homs.inner-automorphisms.proof-cosets-of-centre
+  capability: read
+  reason: The comparison says this proof writes out the first isomorphism theorem for the single homomorphism $c$ and reads the fibres as cosets of the centre.
+- atom: grp.homs.inner-automorphisms.proof-first-isomorphism
+  capability: read
+  reason: The comparison says this shorter proof obtains the result by applying the first isomorphism theorem to the action on the group by conjugation.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: read
+  reason: The comparison states that the chain of equivalences does the work that this theorem does in general for the fibres of a homomorphism.
+- atom: grp.homs.first-isomorphism
+  capability: read
+  reason: The comparison identifies the coset-map proof as a written-out proof of the first isomorphism theorem and the other as an application of that theorem.

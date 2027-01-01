@@ -15,3 +15,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.order.closure-operator
+  capability: read
+  reason: The question asks which maps satisfy axioms (C1), (C2) and (C3), which define a closure operator.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Parts (c) and (d) use the centraliser $C_G(A)$ of a set of elements of $G$.
+- atom: grp.cosets.conjugate-subset
+  capability: read
+  reason: Part (b) uses $gAg^{-1}$ for subsets of $G$, so conjugation of a subset must be defined.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (e) fixes a normal subgroup $N$ of $G$, and that condition is used in the definition of the map.
+- atom: grp.cosets.core
+  capability: read
+  reason: Part (f) uses $\operatorname{core}_G(H)$, which must be defined before the map on $\operatorname{Sub}(G)$ can be tested.

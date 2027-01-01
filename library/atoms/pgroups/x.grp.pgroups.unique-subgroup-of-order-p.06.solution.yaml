@@ -34,6 +34,46 @@ references:
 - grp.classification.eg-order-16-families
 - grp.pgroups.two-groups-of-maximal-class-data
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.pgroups.unique-subgroup-of-order-p
+  capability: apply
+  reason: Part (a) uses it to restrict a group of order $16$ with one involution to the cyclic or generalised quaternion case.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: It shows that $C_{16}$ has one involution and counts the elements killed by squaring in $C_8$ and $C_4$.
+- atom: grp.pgroups.generalised-quaternion-properties
+  capability: apply
+  reason: It gives that $Q_{16}$ has one involution and that in $Q_8$ the equation $q^2 = e$ has only the solutions $\pm 1$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The groups $C_8 \times C_2$, $C_4 \times C_4$ and $C_2 \times Q_8$ and their squares are computed componentwise.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: It distinguishes the element orders available in $C_8 \times C_2$, $C_4 \times C_4$ and $C_2 \times Q_8$.
+- atom: grp.pgroups.two-groups-of-maximal-class-data
+  capability: apply
+  reason: It supplies the fact that $M_{16}$ has three involutions.
+- atom: grp.pgroups.modular-group
+  capability: read
+  reason: The definition of $M_{16}$ shows that it contains an element of order $8$.
+- atom: grp.pgroups.eg-c4-by-c4-no-element-of-order-8
+  capability: apply
+  reason: It gives the elements of order $1,2,4$ in $C_4 \rtimes C_4$ and the squares $e,a^2,b^2$ used to separate it.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Abelianness, element orders and the number of squares are preserved by isomorphism, so they separate the five groups.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: In part (c) it gives a nontrivial centre, from which a central involution $u$ is obtained.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: It produces an element of order $2$ in the centre of the finite $2$-group in part (c).
+- atom: grp.zoo.v4
+  capability: read
+  reason: The set $V = \{e,u,v,uv\}$, closed under multiplication with every nonidentity element of order $2$, is a Klein subgroup in part (c).
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion that $V$ is normal follows from its being carried to itself by conjugation.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]] in (b): commutativity, the largest order of an element and the

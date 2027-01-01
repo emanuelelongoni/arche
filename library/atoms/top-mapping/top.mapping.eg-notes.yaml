@@ -20,6 +20,22 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: top.dyadic.floor
+  capability: apply
+  reason: The floor inequality gives $|f(\frac i{10})-g(\frac i{10})|<\frac1{10}$ from equal lists and forces adjacent floor values to differ by at most $1$.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The bound $11\cdot3^{10}=649539$ comes from one initial choice and at most three choices at each of the remaining ten places.
+- atom: top.trace.angles
+  capability: apply
+  reason: The sine is continuous with values in $[-1, 1]$, so each $h_j(x) = \frac12\bigl(1 + \sin(2^j\pi x)\bigr)$ is a continuous function $[0,1] \to [0,1]$.
+- atom: ana.exchange.uniform
+  capability: read
+  reason: The example shows that no subsequence of $h_0,h_1,\ldots$ converges uniformly and uses the uniform error bound $\frac15$.
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: If finitely many lists sufficed, two of the infinitely many $h_j$ would share a list, contradicting that different ones differ by $\frac12$.
 relations:
 - relation: illuminates
   target: top.mapping.ascoli

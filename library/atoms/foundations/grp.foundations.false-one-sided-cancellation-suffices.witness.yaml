@@ -12,6 +12,16 @@ source:
   last: 511
 refutes: grp.foundations.false-one-sided-cancellation-suffices
 references: []
+requires:
+- atom: grp.foundations.semigroup
+  capability: read
+  reason: The witness uses the finite semigroup on $\lbrace p, q \rbrace$ with $x \ast y = y$.
+- atom: grp.foundations.finite-cancellative-monoid
+  capability: read
+  reason: The check $a \ast x = a \ast y$ implies $x = y$ verifies the left cancellation condition named in the claim.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: Since $p \ast p = q \ast p$ with $p \ne q$, right cancellation fails, and a group would satisfy this cancellation law.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B06.lean
   declaration: Arche.Lessons.Sol.L1.B06.one_sided_cancellation_false

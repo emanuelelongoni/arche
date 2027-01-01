@@ -12,3 +12,19 @@ source:
   last: 400
 refutes: grp.actions.false-equal-sizes-means-regular
 references: []
+requires:
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: Faithfulness is checked by observing that the four elements are distinct permutations, so the notion of a faithful permutation representation is needed.
+- atom: grp.actions.regular-action
+  capability: read
+  reason: To see the counterexample refutes the claim, the reader must know that a regular action is both transitive and free.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The orbits $\lbrace 1, 2 \rbrace$ and $\lbrace 3, 4 \rbrace$ show the action is not transitive, so transitivity must be known.
+- atom: grp.actions.free-action
+  capability: read
+  reason: The transposition of $3$ and $4$ fixes $1$, so the action is not free and the definition of a free action is used.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The subgroup is taken inside $S_4$ and its elements are written as permutations of $1,2,3,4$, so the symmetric group setting is needed.

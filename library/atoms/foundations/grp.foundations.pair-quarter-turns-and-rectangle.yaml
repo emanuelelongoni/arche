@@ -33,3 +33,13 @@ references:
 - grp.foundations.eg-subgroups-of-small-groups
 - grp.foundations.isomorphic-groups
 - grp.zoo.v4
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The second case is the Klein four-group $V_4$, whose elements and multiplication are used in the subgroup list.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Both cases enumerate and compare the subgroups of the two four-element groups.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The final argument supposes a bijection $f:C_4\to V_4$ with $f(gk)=f(g)f(k)$ and tests whether it is an isomorphism.

@@ -1,0 +1,61 @@
+id: x.lin.skew.even-neighbours.solution
+kind: solution
+cluster: lin-skew
+status: draft
+title: A table of ones and zeros
+gist: Balanced sets are the solutions of a homogeneous system over the field with two elements.
+body: '*The answer*
+
+
+  (c) For four people only the empty set. For five people the empty set and the set of the first, the third and
+  the fifth.
+
+
+  *The argument*
+
+
+  Let $K$ be the field with two elements, and let $a_{ij}=1$ if $i$ and $j$ know each other, and $a_{ij}=0$ otherwise.
+  As $a_{ij}=a_{ji}=-a_{ji}$ and $a_{ii}=0$, the matrix $A$ is alternating. Write a set $S$ as the column $x\in
+  K^n$ with $x_i=1$ for $i\in S$.
+
+
+  *Step 1.* The set $S$ is balanced exactly if $Ax=0$. The entry $i$ of $Ax$ is the number of members of $S$ that
+  $i$ knows, modulo $2$.
+
+
+  *Step 2.* Parts (a) and (b) hold. By [[lin.skew.rank]] $A$ has an even rank $2r$. So the solutions form a space
+  of dimension $k=n-2r$, and there are $2^k$ of them. The numbers $k$ and $n$ are both even or both odd. For odd
+  $n$ we get $k\ge1$, so there are at least two solutions.
+
+
+  *Step 3.* Part (c) holds. The first person knows only the second one, so $x_2=0$. The second one knows the first
+  and the third, so $x_1=x_3$, and in the same way $x_2=x_4$, and so on. For four people the last one gives $x_3=0$,
+  so all are $0$. For five people the last one gives $x_4=0$, and $x_1=x_3=x_5$ can be $0$ or $1$. $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/symplectic.yaml
+  original: true
+references: []
+solves: x.lin.skew.even-neighbours
+requires:
+- atom: lin.skew.rank
+  capability: apply
+  reason: Know the parity of the rank.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $S$ is balanced exactly if $Ax=0$.
+  title: Balanced sets as solutions
+- id: s2
+  output: Parts (a) and (b) hold.
+  title: The number of solutions
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Rows of people
+  after:
+  - s1

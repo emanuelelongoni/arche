@@ -18,3 +18,19 @@ source:
   last: 119
 references:
 - grp.abelian.false-power-map-homomorphism-nonabelian
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The sets $G[n]$ and $G^n$ are considered in an abelian group, where the power map respects products.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: Both sets and the map $\pi_n$ are defined through the powers $g^n$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The proposition says that $\pi_n$ is a homomorphism with kernel $G[n]$ and image $G^n$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The second statement concerns the quotient group $G/G[n]$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: That quotient is claimed to be isomorphic to $G^n$.

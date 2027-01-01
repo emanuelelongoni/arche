@@ -14,3 +14,13 @@ source:
   last: 353
 references:
 - grp.order.subgroups-of-cyclic-as-divisors
+requires:
+- atom: grp.order.poset
+  capability: recognise
+  reason: You must see that the usual order and divisibility on $\mathbb{N}$ satisfy the axioms of a partial order, the first one totally.
+- atom: grp.order.extremal-elements
+  capability: recognise
+  reason: The example identifies $1$ as the least and $0$ as the greatest element of $(\mathbb{N}, \mid)$.
+- atom: grp.order.supremum
+  capability: apply
+  reason: It shows that supremum and infimum in $(\mathbb{N}, \mid)$ are the least common multiple and the greatest common divisor.

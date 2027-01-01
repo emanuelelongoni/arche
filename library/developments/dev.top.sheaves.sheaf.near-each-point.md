@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-sheaf" of the inquiry "sheaves" in docs/proposals/levels, asked for in issue 1582
 checks: dev.top.sheaves.sheaf.near-each-point/checks/
 mathematics: dev.top.sheaves.sheaf.near-each-point/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: top.built.patching, capability: apply}
   - {atom: grp.cosets.quotient-group, capability: apply}
@@ -107,6 +109,8 @@ For a function we can speak of its value at a point. Has a section of a sheaf so
   These two functions have the same germ at $a$, although they part on both sides, farther away. At $b$ they have the same value, but not the same germ.
 
 For continuous functions the germ knows more than the value. The functions $x$ and $0$ have the same value at $0$, but they agree on no open set around $0$. The germ does not know everything either. It does not say how the function goes on.
+
+::live top-sheaves/own-germs
 
 ::drills germs
 

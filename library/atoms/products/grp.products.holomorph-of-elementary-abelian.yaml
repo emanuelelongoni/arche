@@ -21,6 +21,19 @@ references:
 - grp.linear.false-affine-line-is-holomorph-for-prime-powers
 - grp.products.affine-group
 - grp.products.holomorph-of-cyclic
+requires:
+- atom: grp.products.holomorph
+  capability: read
+  reason: The theorem identifies $\operatorname{Hol}(C_p^n)$ inside $\operatorname{Sym}(V)$ with the affine group.
+- atom: grp.products.affine-group
+  capability: read
+  reason: The affine group $AGL_n(\mathbb{F}_p)=\lbrace v\mapsto Mv+w\rbrace$ is defined there.
+- atom: grp.products.aut-of-elementary-abelian
+  capability: apply
+  reason: Writing the linear part as $M\in GL_n(\mathbb{F}_p)$ uses the identification of $\operatorname{Aut}(C_p^n)$ with the invertible matrices.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The product formula for the order of $\operatorname{Hol}(C_p^n)$ uses the order of $GL_n(\mathbb{F}_p)$.
 relations:
 - relation: specialises
   target: grp.products.holomorph

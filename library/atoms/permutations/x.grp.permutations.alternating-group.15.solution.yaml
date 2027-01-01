@@ -23,6 +23,22 @@ references:
 - grp.permutations.subgroup-half-even
 - grp.zoo.dn
 - grp.zoo.s4
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The cycle structures of rotations and of the two kinds of reflections are the actions of the symmetries of the regular $n$-gon on its labelled vertices.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The rotation $r=(1 2 \ldots n)$ and the reflections written as products of disjoint transpositions are read as cycle permutations.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The condition $D\le A_n$ and the final comparisons with $A_3$ concern the alternating group.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: The sign $(-1)^{n-1}$ of the $n$-cycle $r$ is the sign of a cycle of length $n$.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The signs of $r^k$ and of a reflection made of several transpositions are obtained by multiplying the signs of the factors.
 annotations:
   technique_note:
   - None from the registry. Each sign is read off from the cycle type of a symmetry.

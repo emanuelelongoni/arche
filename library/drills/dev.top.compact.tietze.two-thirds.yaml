@@ -1,0 +1,207 @@
+owner: dev.top.compact.tietze.two-thirds
+piles:
+- name: one-round
+  title: One round after another
+  show: 2
+  place: after Tietze's theorem
+  note: '*High, low, or in the middle?* Each round looks only at the third in which a value lies. The *bound* for the error
+    becomes two thirds of what it was.'
+  items:
+  - id: dev.top.compact.tietze.two-thirds/first-round
+    marks:
+      purpose: one-round
+      capability: apply
+      about:
+      - top.compact.tietze
+      needs: []
+      world: real functions
+      load: 1
+      belief: The guess has the right values at the ends.
+    form: numbers
+    question: A continuous function on a closed set takes at some points the values below. The bound is $c = 1$. How large
+      is $f - g_1$ there after the first round?
+    rows:
+    - $f = 1$
+    - $f = \frac12$
+    - $f = -\frac56$
+    answer:
+    - 2/3
+    - 1/6
+    - -1/2
+    explanation: For $f \ge \frac13$ the guess is $g_1 = \frac13$, and for $f \le -\frac13$ it is $-\frac13$. For values strictly
+      between $-\frac13$ and $\frac13$ one could not say what $g_1$ is, but only that the error is at most $|f| + \frac13$,
+      and so less than $\frac23$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.compact.tietze.two-thirds/how-many-rounds
+    marks:
+      purpose: error-after-rounds
+      capability: apply
+      about:
+      - top.compact.tietze
+      needs: []
+      world: real functions
+      load: 1
+      belief: The error is halved in each round.
+    form: numbers
+    question: The bound at the beginning is $1$.
+    rows:
+    - What is the smallest bound for the absolute value of the error that is certain after $3$ rounds, whatever the function
+      is?
+    - After how many rounds is the bound for the error less than $\frac1{10}$ for the first time?
+    - How large can $|g_3|$ be at most?
+    answer:
+    - 8/27
+    - '6'
+    - 4/27
+    explanation: The error is at most $(\frac23)^n$, and where $f = 1$ it is equal to this number. We have $(\frac23)^5 =
+      \frac{32}{243} > \frac1{10}$ and $(\frac23)^6 = \frac{64}{729} < \frac1{10}$. The third correction is at most one third
+      of the bound after two rounds, $\frac13 \cdot \frac49$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.compact.tietze.two-thirds/which-extend
+    marks:
+      purpose: decide-extension
+      capability: recognise
+      about:
+      - top.compact.tietze
+      needs: []
+      world: real line
+      load: 1
+      belief: Functions on sets that are not closed never extend.
+    form: choice
+    many: true
+    question: The functions are continuous on a part of the line. Which are restrictions of continuous functions on the whole
+      line?
+    options:
+    - $\sin \frac1x$ for $x > 0$
+    - $x \sin \frac1x$ for $x > 0$
+    - $n^2$ on the whole numbers $n$
+    - $\frac x{|x|}$ for $x \ne 0$
+    - the function on the fractions with the value $x^2$ at $x$
+    notes:
+    - What happens near $0$?
+    - ''
+    - ''
+    - Compare both sides of $0$.
+    - ''
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: The second tends to $0$ for $x \to 0$. So a set need not be closed for an extension to exist, but without
+      closedness nothing is guaranteed. The whole numbers are closed, and there every function extends. The last is the restriction
+      of $x^2$.
+    lean:
+      status: open
+      scope: To be written.
+- name: targets-and-bounds
+  title: Targets and bounds
+  show: 2
+  place: after the theorem on bounded functions
+  note: '*Is the set closed in a normal space? And which values may the extension take?* If all real numbers are allowed,
+    or all points of $\mathbb R^n$, one can extend each coordinate. If the values have to stay in a smaller set, there may
+    be no extension.'
+  items:
+  - id: dev.top.compact.tietze.two-thirds/press-and-stretch
+    marks:
+      purpose: unbounded-extension
+      capability: reconstruct
+      about:
+      - top.compact.tietze
+      needs: []
+      world: normal spaces
+      load: 2
+      belief: An extension of values below one stays below one.
+    form: fault
+    question: Let $f$ be continuous on the closed set $A$ in the normal space $X$, not bounded. Someone extends it. Which
+      is the first line that does not follow?
+    lines:
+    - The function $f' = \frac f{1 + |f|}$ is continuous on $A$, with values strictly between $-1$ and $1$.
+    - By Tietze's theorem for functions with values from $-1$ to $1$ it has a continuous extension $F$ to $X$ with $|F| \le
+      1$.
+    - So $\frac F{1 - |F|}$ is defined and continuous on all of $X$.
+    - On $A$ it is equal to $f$.
+    answer: 2
+    explanation: Outside $A$ there may be points with $|F| = 1$, and there the denominator is $0$. One way out is to multiply
+      $F$ first by a continuous function with values from $0$ to $1$ that is $1$ on $A$ and $0$ at these points.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.compact.tietze.two-thirds/good-targets
+    marks:
+      purpose: good-targets
+      capability: recognise
+      about:
+      - top.functions.normal-tests
+      needs: []
+      world: plane figures
+      load: 2
+      belief: Only the values of the function matter, not the space of values.
+    form: choice
+    many: true
+    question: Which spaces $Y$ have the property that every continuous map from a closed part of a normal space to $Y$ extends
+      to the whole space?
+    options:
+    - the plane
+    - two points, each open by itself
+    - the closed square
+    - the line without $0$
+    - a closed half line
+    notes:
+    - ''
+    - Extend from the two ends of an interval.
+    - ''
+    - Send one end of an interval to $-1$ and the other to $1$.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: For the plane and the square extend each coordinate, and cut it off if necessary. For the half line of all
+      $t \ge 0$ replace the extended function by $\max(0, F)$. In the second and fourth space there are two points that no
+      path joins.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.compact.tietze.two-thirds/bounded-means-compact
+    marks:
+      purpose: bounded-functions
+      capability: apply
+      about:
+      - top.functions.bounded-compact
+      needs: []
+      world: plane
+      load: 1
+      belief: Bounded functions say only that the set is bounded.
+    form: yesno
+    question: On a part $X$ of the plane every continuous real function is bounded. Must $X$ be closed in the plane?
+    answer: true
+    explanation: '$X$ has a distance, so it is compact, and compact parts of the plane are closed and bounded. One can also
+      see it directly: if a point $p$ outside $X$ is touched by $X$, the function $\frac1{|x - p|}$ is continuous on $X$ and
+      not bounded.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.compact.tietze.two-thirds/prescribe-anything
+    marks:
+      purpose: prescribe-values
+      capability: recognise
+      about:
+      - top.functions.bounded-compact
+      - top.compact.tietze
+      needs: []
+      world: plane
+      load: 2
+      belief: At separate points one can prescribe any bounded values.
+    form: yesno
+    question: Let $x_1, x_2, \dots$ be a sequence of different points in the plane that converges to a point outside the sequence.
+      Is there for any bounded values $c_1, c_2, \dots$ a continuous function on the plane with $f(x_n) = c_n$?
+    answer: false
+    explanation: The values have to converge to the value at the limit. For $c_n = (-1)^n$ there is no such function. The
+      set of all $x_n$ is not closed in the plane.
+    lean:
+      status: open
+      scope: To be written.

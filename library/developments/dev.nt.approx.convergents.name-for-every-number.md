@@ -5,6 +5,8 @@ status: draft
 commission: the reading "name-for-every-number" of the inquiry "approximations" in docs/proposals/levels (lane numbers of docs/commissions/first-readings)
 checks: dev.nt.approx.convergents.name-for-every-number/checks/
 mathematics: dev.nt.approx.convergents.name-for-every-number/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -114,6 +116,8 @@ The digit $15$ stands after $\frac{22}7$. So $\frac{22}7$ is a good place to sto
 
 Does the digit $292$ itself have a reason? None is known. Nobody has found a pattern in the digits of $\pi$, and nobody knows whether there is a largest one.
 
+::live nt-approx/own-number
+
 ::drills error
 
 ## Is every list a name?
@@ -185,6 +189,8 @@ We have $|7\pi - 22| = 0.0088\dots$ and $|99\pi - 311| = 0.0176\dots$ So here $\
 There are *two meanings of "best"*. In the first one a large denominator has to pay for itself. If only the distance counts, other fractions can win too.
 :::
 
+::live nt-approx/own-number show=best
+
 ::drills closest
 
 ## Which number is larger?
@@ -209,6 +215,8 @@ Such a place exists, because different numbers have different names. As long as 
   The numbers from $1$ to $3$ by their first digit. Below, those that begin with $1$ by their second digit, and those that begin with $1, 2$ by their third. Each line has its own scale. The directions alternate.
 
 ::drills order
+
+::live nt-approx/own-digits
 
 ## One equation behind it all
 

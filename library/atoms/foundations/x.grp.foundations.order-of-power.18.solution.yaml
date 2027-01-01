@@ -25,6 +25,28 @@ references:
 - grp.foundations.order-of-power
 - grp.products.crt
 - tech.bezout-on-exponents
+requires:
+- atom: nt.division.euclid
+  capability: apply
+  reason: Part (a) starts from $1 = um + vn$ given by Bézout's identity.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Part (a) computes $|x| = mn / \gcd(mn, vn)$ with the formula for the order of a power.
+- atom: ring.gcd.scale
+  capability: apply
+  reason: The same part rewrites $\gcd(mn, vn) = n \gcd(m, v)$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The step from $|x|=m$ and $|y|=n$ to $x^m=e$ and $y^n=e$ uses the definition of order.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: Part (b) uses $g^{vn} = x^{vn} y^{vn}$ after noting that powers of $g$ commute.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Part (b) reduces $x^{vn} = x^{1 - um} = x$ and $y^{vn} = e$ by exponent laws.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: Part (d) lists only $e$ and $g^2$ among the powers of $g$ of order dividing $2$ for $|g| = 4$.
 annotations:
   technique_note:
   - '[[tech.bezout-on-exponents]].'

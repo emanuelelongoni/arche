@@ -17,6 +17,13 @@ source:
   first: 134
   last: 144
 references: []
+requires:
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The number $N(n)$ counts isomorphism classes of abelian groups of order $n$.
+- atom: grp.abelian.invariant-factors
+  capability: read
+  reason: It explains the divisor chains with product $n$ that $N(n)$ also counts.
 relations:
 - relation: uses
   target: grp.abelian.isomorphism-criterion

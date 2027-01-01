@@ -13,6 +13,19 @@ source:
 refutes: tech.ask-for-the-converse.false-one-hall-subgroup-is-enough
 references:
 - tech.ask-for-the-converse.eg-hall-converse
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: It defines a Hall ${2,3}$-subgroup, so the copies of $A_4$ of order $12$ can be recognised as such.
+- atom: grp.zoo.a5-subgroups
+  capability: apply
+  reason: It gives the five copies of $A_4$ in $A_5$, of order $12$.
+- atom: grp.zoo.a5-normal-subgroups
+  capability: apply
+  reason: It shows that $A_5$ has no normal subgroups other than ${e}$ and itself.
+- atom: grp.solvable.simple-solvable-iff-cyclic-prime-order
+  capability: apply
+  reason: Together with the simplicity of $A_5$, it shows that $A_5$ is not solvable, since a simple solvable group is cyclic of prime order and $A_5$ is non-abelian.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B35.lean
   declaration: Arche.Lessons.Sol.L8.B35.one_hall_subgroup

@@ -13,3 +13,19 @@ source:
 refutes: grp.sylow.false-normal-in-normal-is-normal
 references:
 - grp.cosets.index-two-normal
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The counterexample lives in $D_4$, written as permutations of the four corners with $r = (1\,2\,3\,4)$ and $s = (2\,4)$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: '$K$ fails to be normal in $D_4$ because the conjugate $rsr^{-1}$ lies outside $K$.'
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: '$N$ is normal in $D_4$ because it has index $2$.'
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: '$K$ is normal in $N$ because every subgroup of the abelian group $N$ is normal.'
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The conjugate $rsr^{-1}$ is computed by relabelling the transposition $(2\,4)$ as $(r(2)\ r(4))$.

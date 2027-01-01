@@ -19,3 +19,19 @@ source_proof_group:
 - grp.series.unique-composition-series.proof-subnormal-subgroups-form-a-chain
 references:
 - grp.series.counting-composition-series
+requires:
+- atom: grp.series.unique-composition-series.proof-first-step-is-forced
+  capability: read
+  reason: The comparison describes this forced-step proof as a computation that stops once two maximal normal subgroups appear and notes its use of finiteness.
+- atom: grp.series.unique-composition-series.proof-subnormal-subgroups-form-a-chain
+  capability: read
+  reason: The comparison says this proof describes the series as the list of all subnormal subgroups when they form a chain.
+- atom: grp.series.counting-composition-series
+  capability: apply
+  reason: The comparison says the forced-step proof uses the count of composition series and therefore finiteness throughout.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The chain proof is about whether the subnormal subgroups of the group line up, so the definition of subnormal subgroup is needed.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The comparison speaks throughout of unique and existing composition series, so their definition is used.

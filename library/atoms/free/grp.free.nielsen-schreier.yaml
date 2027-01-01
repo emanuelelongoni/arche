@@ -12,6 +12,13 @@ source:
   last: 198
 references:
 - grp.free.schreier-index-formula
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The theorem speaks of a group free on a subset $B$, both for $G$ and for its subgroup $H$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The claim is about an arbitrary subgroup $H$ of a free group.
 relations:
 - relation: uses
   target: grp.free.schreier-lemma

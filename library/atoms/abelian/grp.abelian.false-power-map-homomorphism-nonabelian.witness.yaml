@@ -13,3 +13,13 @@ source:
 refutes: grp.abelian.false-power-map-homomorphism-nonabelian
 references:
 - grp.abelian.power-and-torsion-subgroups
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The elements of $S_3$ in $G[n]$ and $G^n$ are listed and raised to powers in cycle notation.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: It introduces the sets $G[n]$ and $G^n$, which are computed here for $S_3$.
+- atom: grp.foundations.subgroup
+  capability: recognise
+  reason: The reader has to see that a set of four elements of $S_3$, among them $e$ and three others, is not a subgroup.

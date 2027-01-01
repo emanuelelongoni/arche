@@ -23,3 +23,16 @@ references:
 - grp.products.holomorph-of-complete-group
 - grp.products.inner-action-gives-direct-product
 - grp.products.semidirect-relabel-factors
+requires:
+- atom: grp.products.inner-action-gives-direct-product
+  capability: apply
+  reason: Part 2 gives $G\rtimes G\cong G\times G$ when $G$ acts on itself by conjugation.
+- atom: grp.homs.aut-of-s3
+  capability: apply
+  reason: The theorem makes every automorphism of $S_3$ inner and makes $h\mapsto c_h$ an isomorphism onto $\operatorname{Aut}(S_3)$, so the conjugation action is faithful.
+- atom: grp.products.holomorph
+  capability: read
+  reason: The semidirect product with the automorphism group is the holomorph, so $S_3\rtimes S_3$ under conjugation is $\operatorname{Hol}(S_3)$.
+- atom: grp.products.semidirect-relabel-factors
+  capability: apply
+  reason: Relabelling the second factor turns that semidirect product into the holomorph with its second factor identified with $\operatorname{Aut}(S_3)$.

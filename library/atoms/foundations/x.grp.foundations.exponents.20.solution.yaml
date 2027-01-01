@@ -28,6 +28,25 @@ references:
 - grp.foundations.shifted-power-law
 - grp.foundations.three-consecutive-powers.proof-compare-consecutive-identities
 - tech.evaluate-a-product-two-ways
+requires:
+- atom: grp.foundations.shifted-power-law
+  capability: apply
+  reason: The hypothesis at $n$ is turned into $(ba)^{n-1}=a^{n-1}b^{n-1}$ by the shifted law.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The equality $(ba)^n=(ba)^{n-1}(ba)$ is a law of exponents used to compare the two evaluations.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: Cancelling $a$ on the right reduces $b^n a^{n-1} a=a^{n-1} b^n a$ to the desired commutation.
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: The counterexample is the Heisenberg group over the field with three elements, whose matrices and product are defined there.
+- atom: grp.zoo.heisenberg-p-exponent
+  capability: apply
+  reason: The statement that every cube is $I$ follows from the power formula for the Heisenberg group at exponent $3$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Showing that $X^2$ is not central requires the definition of a central element.
 annotations:
   technique_note:
   - '[[tech.evaluate-a-product-two-ways]]: $(ba)^n$ is computed once by the hypothesis and once through the shifted

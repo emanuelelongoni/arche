@@ -21,3 +21,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Parts (a) and (d) assert or deny that the whole group is abelian.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Parts (b) and (d) refer to Sylow $2$-subgroups and their normality.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Parts (b), (c) and (d) speak of normal Sylow subgroups and normal subgroups of a given order.

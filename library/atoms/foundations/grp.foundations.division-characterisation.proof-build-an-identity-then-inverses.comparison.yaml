@@ -17,3 +17,13 @@ source_proof_group:
 - grp.foundations.division-characterisation.proof-build-an-identity-then-inverses
 references:
 - grp.foundations.one-sided-axioms
+requires:
+- atom: grp.foundations.division-characterisation.proof-build-an-identity-then-inverses
+  capability: read
+  reason: The comparison's description of the self-contained symmetric proof and its evaluation of products refers to this proof.
+- atom: grp.foundations.division-characterisation.proof-reduce-to-one-sided-axioms
+  capability: read
+  reason: The comparison's description of the shorter proof handing its work to one-sided axioms refers to this proof.
+- atom: grp.foundations.one-sided-axioms
+  capability: read
+  reason: The theorem to which the left-sided proof hands its work is the statement that one-sided axioms suffice.

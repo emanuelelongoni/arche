@@ -17,6 +17,25 @@ source:
 references:
 - grp.pgroups.order-p-squared
 - grp.products.internal-direct-product
+requires:
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: It shows that a group of order $9$ is abelian.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: The order of each element divides $9$, which splits the argument into two cases.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: An element of order $9$ generates a group isomorphic to $C_9$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It forces $\langle a \rangle \cap \langle b \rangle$ to be trivial inside a group of order $3$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: It shows that $\langle a \rangle \langle b \rangle$ has $9$ elements and is therefore all of $G$.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: It turns the two subgroups of order $3$ into an isomorphism $G \cong C_3 \times C_3$.
 relations:
 - relation: uses
   target: grp.pgroups.order-p-squared

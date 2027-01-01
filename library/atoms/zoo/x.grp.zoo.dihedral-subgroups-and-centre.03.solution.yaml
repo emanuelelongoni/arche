@@ -24,6 +24,13 @@ references:
 - grp.permutations.conjugacy-is-cycle-type
 - grp.zoo.dn-conjugacy-classes
 - tech.act-by-conjugation-on-elements
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The rules for conjugating $r^k$ and $s r^k$ by rotations and reflections give the stated classes such as $\lbrace r^k, r^{-k} \rbrace$ and $\lbrace s, s r^2, s r^4, s r^6 \rbrace$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The computation checks that these are precisely the conjugates of each element, forming its conjugacy class.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-elements]]: the classes are the orbits of the action by conjugation, computed

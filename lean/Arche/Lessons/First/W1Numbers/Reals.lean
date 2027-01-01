@@ -475,8 +475,8 @@ theorem rational_below {ε : R} (hε : 0 < ε) : ∃ r : ℚ, 0 < r ∧ ι r < �
 
 /-! ### Step 6: limits exist -/
 
-/-- The fraction `q` with denominator `k + 1` and `q ≤ ξ < q + 1 / (k + 1)`: its numerator is the
-largest integer that is at most `(k + 1) ξ`. -/
+/-- There is a fraction `q` with `q ≤ ξ < q + 1 / (k + 1)`. The proof takes `q = m / (k + 1)`, perhaps not
+in lowest terms, where `m` is the largest integer that is at most `(k + 1) ξ`. -/
 theorem fraction_below (ξ : R) (k : ℕ) :
     ∃ q : ℚ, ι q ≤ ξ ∧ ξ < ι (q + 1 / ((k : ℚ) + 1)) := by
   have hk : (0 : R) < (k : R) + 1 := by positivity

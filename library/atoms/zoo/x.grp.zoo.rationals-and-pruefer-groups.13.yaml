@@ -18,3 +18,19 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The task is to complete a proof that $R$ is a subgroup of $\mathbb{Q}$, so the subgroup conditions must be available.
+- atom: grp.zoo.q-subgroup-denominators
+  capability: read
+  reason: The defining condition and the proof both speak of the reduced denominator $d$ and the reduced denominator $d''$ of a sum.
+- atom: nt.division.exponent
+  capability: read
+  reason: The inequalities use $v_p(d)$, $v_p(l)$ and $v_p(d'')$ for primes $p$, so the exponent $v_p$ must be defined.
+- atom: nt.division.exponents
+  capability: apply
+  reason: Prime exponents add under products and decide divisibility, which turns the bounds for $d$ and $d'$ into the displayed bound on $v_p(l)$.
+- atom: ring.gcd.extrema
+  capability: read
+  reason: The proof uses $l = \operatorname{lcm}(d, d')$, so the least common multiple as a common multiple dividing the others must be known.

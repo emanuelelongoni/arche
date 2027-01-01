@@ -27,6 +27,28 @@ references:
 - grp.products.product-abelian-iff
 - grp.products.product-universal-property
 - tech.map-into-a-product-by-components
+requires:
+- atom: grp.products.product-universal-property
+  capability: apply
+  reason: The map $\delta(g)=(g,g)$ is obtained as the map into $G\times G$ given by the two identity maps.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The product $(x,e)(g,g)(x,e)^{-1}=(xgx^{-1},g)$ is computed with componentwise multiplication in $G\times G$.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The image of $\delta$ is the subgroup $\Delta$, because images of homomorphisms are subgroups.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: Once $\delta$ is shown injective, the embedding statement makes it an isomorphism onto its image $\Delta\cong G$.
+- atom: grp.products.product-abelian-iff
+  capability: apply
+  reason: If $G$ is abelian then $G\times G$ is abelian, as quoted for direct products.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: In the abelian group $G\times G$ every subgroup, in particular $\Delta$, is normal.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: In the converse a conjugate of $(g,g)$ by $(x,e)$ must remain in $\Delta$ by the definition of normality.
 annotations:
   technique_note:
   - '[[tech.map-into-a-product-by-components]].'

@@ -21,6 +21,22 @@ references:
 - grp.foundations.primitive-root-mod-p
 - grp.foundations.roots-of-identity-among-powers
 - grp.zoo.circle
+requires:
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: In (a) and (c) the value $n / \gcd(n, k)$ is taken from the formula for the order of a power.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The identification $|\zeta_n| = n$ in (a) measures against the first exponent for which $\zeta_n^m = e^{2\pi i m/n}$ equals $1$.
+- atom: grp.foundations.roots-of-identity-among-powers
+  capability: apply
+  reason: Part (d) uses the count $\gcd(12, 18) = 6$ for the powers $\zeta_{18}^j$ satisfying $z^{12} = 1$.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: The $18$ powers $\zeta_{18}^j$ with $0 \le j \le 17$ are said to be different so that they account for all roots of $z^{18}-1$.
+- atom: ring.poly.root-bound
+  capability: apply
+  reason: Part (d) bounds the roots of $z^{18}-1$ by $18$, so the listed powers exhaust the solutions of $z^{18} = 1$.
 annotations:
   technique_note:
   - None from the registry. The solution identifies the roots of unity with the powers of one element and applies

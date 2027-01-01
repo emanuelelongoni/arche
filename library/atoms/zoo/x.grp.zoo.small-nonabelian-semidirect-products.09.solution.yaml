@@ -15,6 +15,19 @@ techniques: []
 references:
 - grp.zoo.dicn-element-orders
 - grp.zoo.dn-centre
+requires:
+- atom: grp.zoo.heisenberg-p-data-sheet
+  capability: apply
+  reason: Its commutator formula $[U(a,b,c),U(a',b',c')]=U(0,0,ab'-a'b)$ shows that $H_p$ is not abelian, and it gives the central quotient as $C_p\times C_p$, which is not cyclic.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The central quotient $C_p\times C_p$ in the answer is a quotient group in the sense defined there.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: To see that $C_p\times C_p$ is not cyclic, the definition of a cyclic group is needed.
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: It states that an abelian group is its own centre, which is the reason line H fails even as a general statement.
 annotations:
   technique_note:
   - None from the registry. The centre is found by testing commutation with two elements and then checking the converse.

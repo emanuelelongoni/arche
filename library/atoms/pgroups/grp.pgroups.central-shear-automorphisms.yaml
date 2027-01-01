@@ -21,6 +21,25 @@ source:
   last: 205
 references:
 - grp.pgroups.aut-acts-on-frattini-quotient
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The element $z$ is taken in $Z(G)$ and the shear uses that it commutes with every element of $G$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The maps $\lambda \colon G \to \mathbb{Z}/p$ and $\lambda \mapsto \sigma_\lambda$ are homomorphisms, so their product rule is used here.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Parts 1 and 2 place every $\sigma_\lambda$ in $\operatorname{Aut}(G)$ and discuss its order there.
+- atom: grp.pgroups.frattini-of-p-group
+  capability: read
+  reason: The condition $z \in \Phi(G)$ and the comparison with $\Phi(G)=\lbrace e\rbrace$ require the Frattini subgroup of a finite $p$-group.
+- atom: grp.pgroups.aut-acts-on-frattini-quotient
+  capability: read
+  reason: The subgroup $K$ and the integers $d$ and $n$ come from the action on the Frattini quotient, giving the bounds involving $p^d$ and $p^{d(n-d)}$.
+- atom: grp.pgroups.elementary-abelian
+  capability: read
+  reason: The final alternative says that $G$ is elementary abelian exactly when $\Phi(G)$ is trivial.
 relations:
 - relation: specialises
   target: grp.nilpotent.stability-group-of-two-steps

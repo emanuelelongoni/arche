@@ -17,3 +17,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: read
+  reason: The requested form $r^is^j$ with $0\le i<8$ and $j\in\lbrace0,1\rbrace$ is the normal form of elements of $D_8$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (h) asks for the orders of the elements $r^6$, $r^3s$ and $r^3$.
+- atom: grp.foundations.order-of-power-finite
+  capability: read
+  reason: The order of $r^6$ is computed from the order $8$ of $r$ by the rule for powers.

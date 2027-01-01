@@ -25,6 +25,28 @@ references:
 - grp.series.false-factors-are-unique-as-subgroups
 - tech.ask-what-the-proof-used
 - x.grp.series.fitting-lemma.07
+requires:
+- atom: grp.series.normal-endomorphism
+  capability: apply
+  reason: It gives the defining commutation with conjugation that shows normality of one endomorphism does not force two normal endomorphisms to commute.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: It supplies the Klein four-group and its order-two subgroups used in the two decompositions with non-commuting projections.
+- atom: grp.series.direct-factors-and-idempotents
+  capability: apply
+  reason: It gives normality of projections associated with a direct decomposition and the image-kernel decomposition for a normal idempotent endomorphism.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: It justifies splitting the factor $H_i$ along the image and the kernel in the way the claimed argument intends.
+- atom: grp.series.normal-endomorphism-properties
+  capability: apply
+  reason: It confirms that the composite of two normal endomorphisms is normal once the commuting assumption is granted.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: It keeps the intersection of the two normal subgroups normal in $G$, as asserted in the verification.
+- atom: grp.series.indecomposable-group
+  capability: apply
+  reason: It turns the decomposition of $H_i$ into the alternative that one of the two factors must be trivial.
 annotations:
   technique_note:
   - '[[tech.ask-what-the-proof-used]]: the argument never used a property that $V_4$ lacks, although the

@@ -13,3 +13,16 @@ source:
 refutes: grp.extensions.false-lifts-give-an-action
 references:
 - lesson.grp.extensions.split-extensions
+requires:
+- atom: grp.extensions.outer-action
+  capability: apply
+  reason: The witness evaluates $\kappa_{s(q)}$ as conjugation and composes two such maps, which uses the definition and multiplicativity of $\kappa$ from this theorem.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The claim that a conjugation is not the identity is tested through centrality, so the definition of the centre is needed.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: '$S_3$ has trivial centre by this theorem, so the witness''s 3-cycle is not central and its conjugation is not the identity.'
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: The maps $c_g$ are defined there as conjugation by $g$, and multiplicativity gives $c_g c_g=c_{g^2}$.

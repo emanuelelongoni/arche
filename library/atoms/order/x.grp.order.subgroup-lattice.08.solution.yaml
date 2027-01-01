@@ -20,6 +20,25 @@ references:
 - grp.order.normal-subgroup-lattice.proof-conjugate-each-factor
 - tech.check-on-generators
 - x.grp.order.subgroup-lattice.13
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The remark that E needs no more than $J$ being the smallest subgroup containing $S$ rests on $J=\langle S\rangle$.
+- atom: grp.homs.preimage-of-subgroup
+  capability: apply
+  reason: E works because the preimage $c_g^{-1}(J)$ of the subgroup $J$ under the homomorphism $c_g$ is a subgroup.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Line A's $c_g$ is a homomorphism, so preimages of subgroups under it are subgroups and $c_g(J)\subseteq J$ says what E claims.
+- atom: grp.foundations.union-of-two-subgroups
+  capability: apply
+  reason: In $V_4$ the set $\langle a\rangle\cup\langle b\rangle$ is a union of two subgroups that is not a subgroup, which is why line G fails.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: It supplies the subgroups $\langle a\rangle$ and $\langle b\rangle$ of $V_4$ used to refute G.
+- atom: grp.order.join-of-subgroups
+  capability: apply
+  reason: Line F handles only finite products of members, while the join of a family is the set of finite products taken from the union.
 annotations:
   technique_note:
   - '[[tech.check-on-generators]]: line E checks normality of $J$ on its generating set $S$ only, by showing

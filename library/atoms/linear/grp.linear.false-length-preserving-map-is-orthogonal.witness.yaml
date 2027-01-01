@@ -12,6 +12,13 @@ source:
   last: 449
 refutes: grp.linear.false-length-preserving-map-is-orthogonal
 references: []
+requires:
+- atom: lin.rail.real
+  capability: read
+  reason: The fold $f(x_1, x_2) = (x_1, |x_2|)$ is checked to keep every length using the real plane length.
+- atom: grp.linear.plane-isometry
+  capability: read
+  reason: Since $f(e_2) = f(-e_2) = e_2$, the fold is not injective and hence not an isometry of the plane.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B9.lean
   declaration: Arche.Lessons.Sol.L4.B9.foldPreservesLength

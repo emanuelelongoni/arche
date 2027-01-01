@@ -16,6 +16,13 @@ references:
 - grp.foundations.cyclic-group
 - grp.foundations.inverse-in-a-monoid-unique
 - grp.foundations.powers-in-a-monoid
+requires:
+- atom: grp.foundations.powers-in-a-monoid
+  capability: apply
+  reason: The missing expression $(aa')^n$ and the equality $a^n(a')^n=(aa')^n$ come from the powers theorem, and the induction uses $e^{n+1}=e^n e$.
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: The induction step simplifies the product $e e$ to $e$ because $e$ is neutral.
 annotations:
   technique_note:
   - None from the registry. The step is law 3 of the powers theorem, applied to a commuting pair that the proof

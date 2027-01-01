@@ -36,6 +36,19 @@ references:
 - grp.pgroups.order-p-cubed
 - tech.compute-with-central-commutators
 - tech.expand-a-commutator-of-products
+requires:
+- atom: grp.nilpotent.lower-central-series
+  capability: apply
+  reason: The vanishing of $\gamma_3$ or $\gamma_4$ makes the relevant commutators central and puts $[x,y,x]$ in $\gamma_3$.
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: The identities (C2), (C3) and (C4) give the recurrences for $[x^{n+1},y]$ and for $[x,y^{n+1}]$, and $c^x=c d$.
+- atom: grp.nilpotent.dihedral-nilpotence-and-class
+  capability: apply
+  reason: It shows that $D_8=\langle r,s\rangle$ has class $3$, so it may serve as the counterexample to part (b).
+- atom: grp.pgroups.eg-d8-commutators-not-central
+  capability: read
+  reason: It gives $|r|=8$ and $[r,s]=r^2$ in $D_8$, so $[s,r]^2=r^{-4}\ne e$ and the required power identity fails.
 annotations:
   technique_note:
   - '[[tech.expand-a-commutator-of-products]], with an induction on $n$.'

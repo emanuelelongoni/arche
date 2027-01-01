@@ -17,3 +17,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The first part asks for the structure of the group $(\mathbb{Z}/n)^\times$ of units modulo $n=360$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (a) asks to write $(\mathbb{Z}/n)^\times$ as a direct product, so the direct product construction must be understood.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (a) asks for cyclic factors in that direct product.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The request that each factor have prime-power order uses the order of a group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (c) asks for the largest order of a unit, that is, the largest order of an element of the unit group.

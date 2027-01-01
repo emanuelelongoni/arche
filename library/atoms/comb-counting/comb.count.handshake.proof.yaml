@@ -18,6 +18,10 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: comb.tally.double-count
+  capability: apply
+  reason: The proof counts the pairs of an edge and one of its ends by vertices and by edges to obtain $\sum_vd(v)=2e$.
 proves: comb.count.handshake
 parts:
 - id: idea

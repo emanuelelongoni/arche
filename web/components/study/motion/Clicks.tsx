@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { say, useClock } from "./clock";
 
 const THREADS = { squares: [10, 40, 90, 160], even: [40, 80, 120, 160] } as const;
@@ -23,9 +23,17 @@ export function Clicks({ state, onChange }: { state?: Partial<ClicksState>; onCh
   const times = heights.map((h) => arrival(h, PULL[own.where], own.power));
   const last = times[times.length - 1];
   const sound = useRef<AudioContext | null>(null);
+  const coming = useRef<OscillatorNode[]>([]);
   const clock = useClock(last + 0.25);
+  /** Clicks that were given to the sound card and have not sounded yet belong to a fall that no longer goes on. */
+  const hush = () => {
+    for (const o of coming.current) o.disconnect();
+    coming.current = [];
+  };
+  useEffect(() => hush, []);
   const set = (s: Partial<ClicksState>) => {
     clock.stop();
+    hush();
     const next = { ...own, ...s };
     setOwn(next);
     onChange?.(next);
@@ -34,10 +42,12 @@ export function Clicks({ state, onChange }: { state?: Partial<ClicksState>; onCh
     // The clicks are given to the sound card beforehand: a drawing that stutters must not make them uneven.
     const ac = (sound.current ??= new AudioContext());
     void ac.resume();
+    hush();
+    const base = ac.currentTime + 0.02;
     for (const t of times) {
       const o = ac.createOscillator();
       const g = ac.createGain();
-      const at = ac.currentTime + t + 0.02;
+      const at = base + t;
       o.frequency.value = 1900;
       g.gain.setValueAtTime(0.0001, at);
       g.gain.exponentialRampToValueAtTime(0.35, at + 0.002);
@@ -45,6 +55,7 @@ export function Clicks({ state, onChange }: { state?: Partial<ClicksState>; onCh
       o.connect(g).connect(ac.destination);
       o.start(at);
       o.stop(at + 0.05);
+      coming.current.push(o);
     }
     clock.start();
   };
@@ -97,21 +108,24 @@ export function Clicks({ state, onChange }: { state?: Partial<ClicksState>; onCh
         {times.map((s, i) => (
           <g key={i} opacity={clock.t !== null && t >= s ? 1 : 0.22}>
             <path className="l" style={{ strokeWidth: 3 }} d={`M${x(s)} 96V120`} />
-            <text x={(x(s) + x(s - gaps[i])) / 2} y={90} textAnchor="middle">
+            <text x={128 + i * 42} y={184} textAnchor="middle">
               {say(gaps[i], 2)}
             </text>
           </g>
         ))}
         {clock.t !== null && <path className="x" d={`M${x(Math.min(t, last))} 100V126`} />}
         <text x={112} y={146}>
-          seconds from click to click
+          seconds to the first click,
+        </text>
+        <text x={112} y={162}>
+          and from click to click:
         </text>
       </svg>
       <p className="motion__do">
         <button type="button" onClick={go} disabled={clock.running}>
           Let go
         </button>
-        <span>You will hear a click for each nut. The sound is made by the page. On your floor the nuts make it themselves.</span>
+        <span>You will hear one click for each of the four raised nuts. The sound is made by the page. On your floor the nuts make it themselves.</span>
       </p>
     </div>
   );

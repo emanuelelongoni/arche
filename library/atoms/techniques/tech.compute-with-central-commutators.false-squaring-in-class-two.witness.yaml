@@ -17,6 +17,22 @@ references:
 - grp.classification.order-up-to-7
 - grp.nilpotent.false-power-of-product-in-class-two
 - grp.pgroups.false-p-th-power-map-homomorphism
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The group $D_4=\langle r, s \rangle$ and the orders of its rotation and reflection are the object being used.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The values $(rs)^2=e$ and $r^2 s^2=r^2$ follow from the normal form and relations in $D_4$.
+- atom: grp.zoo.d4-quotient-by-centre
+  capability: apply
+  reason: The statement that the commutators are $e$ and $r^2$, central and of order at most $2$, uses the derived subgroup and centre of $D_4$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The phrase that the commutators have order at most $2$, and the distinction from $r^2 \ne e$, use the order of an element.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The two different values of $(rs)^2$ and $r^2 s^2$ are enough only against the defining rule of a homomorphism.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B38.lean
   declaration: Arche.Lessons.Sol.L8.B38.squaring_witness

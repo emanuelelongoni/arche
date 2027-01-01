@@ -36,6 +36,34 @@ references:
 - grp.zoo.units-mod-n
 - tech.argue-one-prime-at-a-time
 - tech.compute-order-as-lcm
+requires:
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: Step 1 expands $(1+p^{j+1}t)^p$ using the binomial theorem.
+- atom: ring.characteristic.middle
+  capability: apply
+  reason: For $2\le i\le p-1$ the coefficient $\binom{p}{i}$ is divisible by $p$, so those terms have the required extra factor of $p$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Steps 2 and 3 pass between congruences to the identity and divisibility of the orders of $1+p$ and $g$.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: The order $|g|$ divides $|G|=p^{k-1}(p-1)$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Step 3 uses that $g^{p^i}$ has order $p-1$ once $|g|=(p-1)p^i$.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: The group $(\mathbb{Z}/p)^\times$ is cyclic of order $p-1$, allowing a generator to be lifted.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: In Step 4 the commuting elements $g^{p^i}$ and $1+p$ of coprime orders have product of order $(p-1)p^{k-1}$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element whose order equals $|G|$ generates $G$, so $G$ is cyclic.
+- atom: x.grp.abelian.p-groups.15.solution
+  capability: apply
+  reason: The case $p=2$ uses the squaring formula and the non-cyclicity result proved in the solution to Exercise 15.
 annotations:
   technique_note:
   - '[[tech.compute-order-as-lcm]], in Step 4; [[tech.argue-one-prime-at-a-time]], since the parts of order $p -

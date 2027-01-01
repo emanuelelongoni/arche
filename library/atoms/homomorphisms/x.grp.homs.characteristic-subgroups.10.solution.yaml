@@ -30,6 +30,28 @@ references:
 - grp.sylow.normal-iff-unique
 - tech.describe-by-an-invariant-property
 - tech.squeeze-by-coprime-divisibility
+requires:
+- atom: grp.homs.normal-hall-characteristic
+  capability: apply
+  reason: The first solution uses the description $H=\lbrace g\in G:g^m=e\rbrace$ from the theorem, and the second notes that its assertion about subgroups of order dividing $m$ gives the conclusion for $f(H)$ in one line.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The step $f(h)^m=f(h^m)=f(e)=e$ uses that a homomorphism preserves powers and the identity.
+- atom: grp.homs.fully-invariant-subgroup
+  capability: read
+  reason: The conclusion $f(H)\subseteq H$ for every endomorphism is exactly full invariance.
+- atom: grp.homs.order-of-image-finite-domain
+  capability: apply
+  reason: The second solution uses that the order of $f(H)$ divides $m$ because $f(H)$ is the image of the finite group $H$.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: The identification $f(H)H/H\cong f(H)/(f(H)\cap H)$ is the second isomorphism theorem.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $G/H$ and the subgroup $f(H)H/H$ must be understood as quotient groups.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: In the second solution Lagrange gives that the order of a subgroup of $G/H$ divides $n=[G:H]$.
 annotations:
   technique_note:
   - '[[tech.describe-by-an-invariant-property]] for the first solution; [[tech.squeeze-by-coprime-divisibility]]

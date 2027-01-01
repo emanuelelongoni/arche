@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { VIEWS, type ClothIn } from "../../lib/views/types";
 import { Close, Finder, Head, useData, Waiting } from "./parts";
 
@@ -57,9 +57,10 @@ function Woven({ data }: { data: ClothIn }) {
     side.current?.scrollTo(0, 0);
     if (at !== null) loom.current?.querySelector(`[data-idea="${at}"]`)?.scrollIntoView({ block: "nearest" });
   }, [at]);
-  useEffect(() => {
+  // Before the page is painted, so that Escape works from the first moment that there is something to let go of.
+  useLayoutEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if (e.key !== "Escape" || document.querySelector("dialog[open]")) return;
+      if (e.key !== "Escape" || document.querySelector("dialog[open], .going-veil, .sheet-veil")) return;
       if (typed) setTyped("");
       else keep(null, only);
     };

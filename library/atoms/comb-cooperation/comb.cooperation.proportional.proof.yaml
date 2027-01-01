@@ -25,6 +25,22 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: ana.measure.space
+  capability: read
+  reason: The proof works with finite measures $\mu_i$ on Borel intervals $[c,d]$ and their values $\mu_i([c,t])$.
+- atom: ana.measure.continuity
+  capability: apply
+  reason: The convergence of $\mu((s,t_k])$ to $0$ uses continuity of measure from above, so $F(t)=\mu([c,t])$ is continuous.
+- atom: ana.cont.continuous
+  capability: read
+  reason: The proof establishes that $F(t)=\mu([c,t])$ is continuous from the convergence of its values, so it uses the definition of continuity for real functions.
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: For each $i$, continuity of $F$ gives a point $t_i\in[c,d]$ with $\mu_i([c,t_i])=\frac{m_i}n$.
+- atom: ana.line.supremum
+  capability: apply
+  reason: Choosing a least $t_i$ with $\mu_i([c,t_i])=\frac{m_i}n$ uses the least upper bound property to pass from existence to that least point.
 proves: comb.cooperation.proportional
 parts:
 - id: idea

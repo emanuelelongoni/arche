@@ -21,6 +21,19 @@ references:
 - grp.cosets.product-formula
 - grp.foundations.eg-bijections-of-a-set
 - grp.foundations.units-of-a-monoid
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The arguments use the identity $e$, the inverse $b^{-1}$ and the inverse $g^{-1}$ from the group $G$ to compute $GB=G$ and the products $\{g\}\{g^{-1}\}$.
+- atom: grp.foundations.neutral-element-unique
+  capability: apply
+  reason: The claim that a monoid has only one neutral element forces any inverse of $\varnothing$ to be taken relative to $\{e\}$.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: Part (a) says $\varnothing B=\varnothing$ for every $B$, so no inverse exists relative to $\{e\}$, and part (c) uses the same definition of inverse.
+- atom: grp.foundations.eg-trivial-group
+  capability: apply
+  reason: When $G$ is trivial its only non-empty subset is $\{e\}$, and these non-empty subsets form the trivial group.
 annotations:
   technique_note:
   - None from the registry. Parts (a) and (b) each exhibit an element with no inverse; part (c) cancels in $G$.

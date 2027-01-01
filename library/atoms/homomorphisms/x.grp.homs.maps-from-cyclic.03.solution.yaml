@@ -17,6 +17,16 @@ techniques: []
 references:
 - grp.foundations.eg-residues-under-addition
 - grp.homs.homs-from-cyclic.proof-normal-form
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Step (4) computes $b^i b^j=b^{i+j}=(b^m)^q b^r=b^r$ using the exponent laws.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: For a homomorphism $\psi$ it gives $\psi(a^i)=b^i$ and $b^m=\psi(a^m)=\psi(e)=e$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The order $m$ of $a$ is what makes the reductions in step (3) valid, matching the use of $b^m=e$ in step (4).
 annotations:
   technique_note:
   - None from the registry. The missing step is the law of exponents applied in the target, mirroring

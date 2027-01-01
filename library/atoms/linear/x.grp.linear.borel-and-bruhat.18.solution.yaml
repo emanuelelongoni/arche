@@ -29,6 +29,46 @@ references:
 - grp.solvable.closure-properties
 - grp.zoo.s4
 - tech.assemble-from-normal-subgroup-and-quotient
+requires:
+- atom: grp.linear.parabolic-subgroups
+  capability: apply
+  reason: The proper subgroups of $GL_3(F)$ containing $B$ are exactly $B$, $P_{\{1\}}$ and $P_{\{2\}}$, as stated there.
+- atom: grp.linear.triangular-group-solvable
+  capability: apply
+  reason: The subgroup $B$ is solvable, which starts the reduction to $GL_2(F)$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map sending a block matrix to $(a,A)$ is checked to be a homomorphism onto $F^\ast\times GL_2(F)$, and its kernel is described.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The codomain $F^\ast\times GL_2(F)$ is a direct product, where multiplication is componentwise as used to check the map.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The abelian kernel $K$ is a normal subgroup of $P_{\{2\}}$, so it can serve as the solvable normal subgroup in the reduction.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Subgroups, quotients and extensions of solvable groups are solvable, which reduces solvability of the two proper parabolics to that of $GL_2(F)$.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: For $GL_2(\mathbb F_3)$ the centre $Z$ has order $2$, formed by the scalar matrices.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The quotient $GL_2(\mathbb F_3)/Z$ is $PGL_2(\mathbb F_3)$ by the definition of the projective general linear group.
+- atom: grp.linear.eg-lines-over-f2-and-f3
+  capability: apply
+  reason: Over $\mathbb F_3$, $PGL_2(\mathbb F_3)$ acts faithfully on the four points of $P^1$ and is isomorphic to $S_4$.
+- atom: grp.zoo.s4
+  capability: apply
+  reason: The group $S_4$ is solvable, as recorded in its data sheet.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: '$SL_2(\mathbb F_4)$ is the determinant-one subgroup contained in $GL_2(\mathbb F_4)$.'
+- atom: grp.linear.sl-perfect
+  capability: apply
+  reason: The quoted requirement that $SL_2(\mathbb F_4)$ is perfect and non-trivial is supplied there.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: A non-trivial perfect group is not solvable because its derived series never reaches the trivial group.
 annotations:
   technique_note:
   - '[[tech.assemble-from-normal-subgroup-and-quotient]]: solvability of $P$ is decided from an abelian normal subgroup

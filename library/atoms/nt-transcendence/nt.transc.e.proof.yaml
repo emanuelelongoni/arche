@@ -24,6 +24,28 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: nt.primes.infinite
+  capability: apply
+  reason: The proof chooses a prime $p$ larger than both $n$ and $|a_0|$, which requires arbitrarily large primes.
+- atom: ana.deriv.derivative
+  capability: read
+  reason: The argument differentiates $-e^{t-u}F(u)$ and the polynomial $f$, so the ordinary derivative of a real function is used.
+- atom: ana.deriv.chain
+  capability: apply
+  reason: The identity for $I(t)$ follows by differentiating the product $-e^{t-u}F(u)$ with the product and chain rules.
+- atom: ana.integral.riemann
+  capability: read
+  reason: The quantities $I(t)$ and $J$ are definite integrals of the function $f$ on intervals between $0$ and $n$.
+- atom: ana.integral.fundamental-two
+  capability: apply
+  reason: The derivative identity is integrated from $0$ to $t$ to obtain $I(t)=e^tF(0)-F(t)$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: To see that $p$ does not divide $\bigl((-1)^nn!\bigr)^p$ when $p>n$, the proof uses that a prime dividing a product divides one of the factors.
+- atom: ana.series.ratio-root
+  capability: apply
+  reason: The estimate $\frac{n^{(n+1)p}}{(p-1)!}$ tends to $0$ as $p\to\infty$, because successive terms are eventually a fixed factor below $1$ times the previous one.
 proves: nt.transc.e
 parts:
 - id: idea

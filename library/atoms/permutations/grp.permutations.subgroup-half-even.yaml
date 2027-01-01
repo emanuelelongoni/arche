@@ -12,6 +12,22 @@ source:
   first: 158
   last: 163
 references: []
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The subgroup $A_n$ and the division into even and odd permutations are the subject of that entry.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion says that $H\cap A_n$ is a normal subgroup of $H$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The conclusion gives index $2$ for $H\cap A_n$ in $H$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The odd elements of $H$ are stated to form the coset $h(H\cap A_n)$.
+- atom: grp.permutations.order-of-sn
+  capability: read
+  reason: The parenthetical that $H$ is finite uses the finite order of $S_n$ given there.
 relations:
 - relation: generalises
   target: grp.permutations.alternating-group

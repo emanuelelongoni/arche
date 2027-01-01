@@ -13,3 +13,25 @@ source:
 refutes: grp.products.false-normal-and-product-suffice
 references:
 - grp.products.normal-trivial-intersection-commute
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The witness is set in the quaternion group $Q_8$, whose elements $i$ and $j$ give $H$ and $K$.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: It gives $ij = k$ and $ji = -k$, so $ij \ne ji$.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: It shows that $H = \langle i \rangle$ and $K = \langle j \rangle$ have order $4$ and meet in $\lbrace \pm 1 \rbrace$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Both $H = \langle i \rangle$ and $K = \langle j \rangle$ have index $2$, so both are normal.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The quoted value $|HK| = 4 \cdot 4 / 2 = 8$ is computed by the product formula.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The pairs $(i, 1)$ and $(1, j)$ live in $H \times K$, and the argument uses multiplication in the direct product.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: A homomorphism from $H \times K$ would send the equal products $(i, 1)(1, j)$ and $(1, j)(i, 1)$ to the same element, forcing $ij = ji$.

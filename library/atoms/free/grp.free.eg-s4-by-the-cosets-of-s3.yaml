@@ -36,3 +36,13 @@ source:
   last: 688
 references:
 - grp.free.false-far-commutation-is-automatic
+requires:
+- atom: grp.free.symmetric-group-presentation
+  capability: apply
+  reason: It identifies $G_4$, gives the bound $\lvert H \rvert \le 6$ for the image of $G_3$, and supplies the normal-form shape reached at the end.
+- atom: grp.free.symmetric-group-presentation.proof-count-cosets-of-the-previous-group
+  capability: apply
+  reason: Its coset-counting proof supplies the four cosets $K_4, K_3, K_2, K_1$ and cases (i)-(iv) that give the action of the $s_j$ on them.
+- atom: grp.free.symmetric-group-presentation.proof-one-occurrence-of-the-last-generator
+  capability: apply
+  reason: Its rewriting proof supplies the transformations and the shape $u\, s_3\, v$ used to bring $w = s_3 s_2 s_3 s_1 s_2 s_3 s_2$ to normal form.

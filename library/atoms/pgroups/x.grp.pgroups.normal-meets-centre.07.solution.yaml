@@ -30,6 +30,19 @@ references:
 - grp.pgroups.aut-of-small-p-groups
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The centralisers $C_{D_8}(N)$ and the kernels of the conjugation maps are centralisers of subsets in the sense defined there.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: The order of the group induced by conjugation on $N$ is computed as $[D_8:C_{D_8}(N)]$ by the $N/C$ theorem.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The theorem supplies $\operatorname{Aut}(C_4)$ of order $2$ and $\operatorname{Aut}(C_8)$ of order $4$, and identifies every automorphism of a cyclic group as a power map, which the solution compares with the maps induced by conjugation.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: The count for $N=\langle r^2,s\rangle$ uses that an automorphism of $N$ is determined by the images of the generators $r^2$ and $s$.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.pin-down-a-map-by-generator-images]].'

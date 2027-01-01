@@ -17,3 +17,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The question works with pairs in $G \times G$ and with multiplication in this direct product.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: 'Part (a) asks to show that $\Delta = \lbrace (g, g) : g \in G \rbrace$ is a subgroup of $G \times G$.'
+- atom: grp.cosets.coset
+  capability: read
+  reason: Parts (b) and (c) ask for the left cosets $(x, y)\Delta$ and the right cosets $\Delta(x, y)$ of a subgroup.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Part (c) chooses $G = S_3$, the symmetric group on three letters, and computes with its permutations.

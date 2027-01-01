@@ -22,6 +22,40 @@ references:
 - grp.classification.eg-a4-not-d6
 - grp.classification.order-12
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The computations decide membership in $Z(S_3\times C_2)$ and $Z(A_4)$ using the condition that a central element commutes with every element.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The elements $(a,e)$ and $(a,z)$ and the cosets in $S_3\times C_2$ are computed coordinatewise in the direct product.
+- atom: grp.products.product-centre-coordinatewise
+  capability: apply
+  reason: The equality $Z(S_3\times C_2)=Z(S_3)\times C_2$ computes the centre coordinate by coordinate in a direct product.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The assertion that a subgroup of order $6$ has index $2$, and the passage through the cosets of the subgroup of order $3$, rely on Lagrange's theorem.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The facts that a transposition does not commute with a $3$-cycle, that different transpositions do not commute, and that $A_3$ consists of the even elements are read from the data on $S_3$.
+- atom: grp.zoo.a4
+  capability: apply
+  reason: The double transpositions and $3$-cycles whose conjugation is traced are the even permutations described by $A_4$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugation by $c$ sends a permutation swapping $i$ and $j$ to one swapping $c(i)$ and $c(j)$, which is how the three double transpositions are cycled.
+- atom: grp.classification.eg-a4-not-d6
+  capability: apply
+  reason: The fact that an index-$2$ subgroup contains every square, and that $A_4$ has no subgroup of order $6$, is taken from the $A_4$ versus $D_6$ example.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The third subgroup of order $6$ is described as the kernel of a homomorphism sending an element to the sign of its $S_3$ coordinate.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: To see that this kernel is a subgroup of $S_3\times C_2$, the solution uses that kernels of homomorphisms are subgroups.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The element $(c,z)$ has order the least common multiple of $3$ and $2$, and this product order gives the count of elements of order $6$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]].'

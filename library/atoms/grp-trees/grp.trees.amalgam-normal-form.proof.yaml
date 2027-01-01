@@ -24,6 +24,16 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: grp.trees.amalgam
+  capability: read
+  reason: The proof writes $P=G*_AH$ and uses that an action of $P$ is obtained from actions of $G$ and $H$ agreeing on $A$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The sets $S$ and $T$ choose one representative of each of the relevant cosets $Ag$ and their analogues in $H$.
+- atom: grp.actions.action
+  capability: read
+  reason: The proof defines actions of $G$ and $H$ on the set $N$ of normal forms and combines them into an action of $P$.
 proves: grp.trees.amalgam-normal-form
 parts:
 - id: idea

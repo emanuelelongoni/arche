@@ -18,3 +18,13 @@ source_proof_group:
 - grp.homs.aut-of-v4.proof-linear-algebra
 references:
 - grp.products.aut-of-elementary-abelian
+requires:
+- atom: grp.homs.aut-of-v4.proof-by-the-table
+  capability: read
+  reason: The comparison describes the table-checking proof as showing directly that every permutation of the three non-identity elements gives an automorphism.
+- atom: grp.homs.aut-of-v4.proof-linear-algebra
+  capability: read
+  reason: The comparison refers to the linear-algebra proof's injection into $S_3$ and its use of a count for surjectivity.
+- atom: grp.products.aut-of-elementary-abelian
+  capability: apply
+  reason: The comparison quotes the generalisation $\operatorname{Aut}(C_p^n) \cong \mathrm{GL}_n(\mathbb{F}_p)$ and its order formula from this theorem.

@@ -12,3 +12,16 @@ source:
   last: 648
 references:
 - grp.abelian.primary-decomposition-unique
+requires:
+- atom: grp.abelian.torsion-subgroup
+  capability: read
+  reason: The claim is about the torsion subgroup $T(G)$ of a finitely generated abelian group $G$.
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: The subgroup $F$ in $G=T(G)\oplus F$ is required to be free abelian.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The class of groups in the claim is the finitely generated abelian groups.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: In additive notation, $G=T(G)\oplus F$ means that $G$ is the internal direct product of $T(G)$ and $F$, with $F$ a direct summand.

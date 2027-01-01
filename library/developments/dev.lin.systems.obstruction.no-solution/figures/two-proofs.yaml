@@ -1,0 +1,43 @@
+# The two proofs that a system without a solution has a combination that says so. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise from one root and meet at the top. Root: one can divide by every element of K other than 0. Left stem, by elimination: R = PA is reduced and P is invertible; a zero row of R stands beside an entry of Pb that is not 0, and this row of P is y. Right stem, by a function: a basis of U together with b is independent and can be completed; so a linear function is 0 on U and 1 at b, and written as a row it is y. At the top: if Av = b has no solution, some row y has yA = 0 and yb not 0.
+caption: 'Here $U$ is the space of all $Av$. Read it from the bottom: what stands lower is used by what stands higher.'
+height: {wide: 580, narrow: 660}
+ground: {wide: 424, narrow: 492}
+rooms:
+  goal:
+    text: 'No solution of $Av = b$: some $y$<br>has $yA = 0$ and $yb \neq 0$'
+    wide: [50, 46, 50, 72]
+    narrow: [50, 44, 84, 76]
+    tone: goal
+  lefttop:
+    text: 'A zero row of $R$ beside<br>an entry $\neq 0$ of $Pb$:<br>this row of $P$ is $y$'
+    wide: [23, 196, 42, 88]
+    narrow: [25, 196, 47, 134]
+  righttop:
+    text: 'A linear function is<br>$0$ on $U$ and $1$ at $b$:<br>as a row, it is $y$'
+    wide: [77, 196, 42, 88]
+    narrow: [75, 196, 47, 134]
+  leftlow:
+    text: '$R = PA$ is reduced,<br>and $P$ is invertible'
+    wide: [23, 344, 42, 84]
+    narrow: [25, 378, 47, 120]
+  rightlow:
+    text: 'A basis of $U$ and $b$<br>are independent: part<br>of a basis of $K^m$'
+    wide: [77, 344, 42, 96]
+    narrow: [75, 378, 47, 120]
+  ground:
+    text: 'One can divide by every<br>element of $K$ other than $0$'
+    wide: [50, 506, 54, 84]
+    narrow: [50, 578, 88, 92]
+    tone: ground
+struts:
+  - [lefttop, goal, 15, -30]
+  - [righttop, goal, 15, 30]
+  - [leftlow, lefttop, 14, 0]
+  - [rightlow, righttop, 14, 0]
+  - [ground, leftlow, 17, -60]
+  - [ground, rightlow, 17, 60]
+routes:
+  - {text: by<br> elimination, wide: [9, 432], narrow: [13, 460]}
+  - {text: by<br> a function, wide: [91, 432], narrow: [87, 460]}

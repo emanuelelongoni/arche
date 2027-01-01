@@ -27,6 +27,46 @@ references:
 - grp.homs.power-subgroup-fully-invariant
 - tech.describe-by-an-invariant-property
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: x.grp.homs.characteristic-subgroups.01.solution
+  capability: apply
+  reason: The lists of elements of order $2$ and order $4$ in $C_2\times C_4$, namely $a$, $b^2$, $ab^2$ and $b$, $b^3$, $ab$, $ab^3$, are taken from Exercise 1.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The calculation $(a^i b^j)^2=b^{2j}$ uses componentwise multiplication in the direct product.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: A non-cyclic subgroup of order $4$ consists of $e$ and three elements of order $2$, as the classification of groups of order $4$ shows.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Elements of order $4$ give cyclic subgroups of order $4$, and elements of order $2$ give subgroups of order $2$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange limits the possible subgroup orders, so the count of eight subgroups is complete.
+- atom: grp.homs.power-subgroup-fully-invariant
+  capability: apply
+  reason: The description $\langle b^2\rangle$ as the set of $x^2$ with $x\in G$ exhibits it as $G^2$, which is fully invariant.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Deciding that the remaining four subgroups are not characteristic uses the definition of a characteristic subgroup.
+- atom: grp.homs.fully-invariant-subgroup
+  capability: read
+  reason: The conclusion that fully invariant subgroups are characteristic uses the definition of full invariance.
+- atom: grp.products.homs-out-of-product
+  capability: apply
+  reason: A homomorphism out of $G$ is specified by the images $\alpha$ and $\beta$ of $a$ and $b$ that commute.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: The rules sending $a$ to $a$ and $b$ to $ab$ are defined on cyclic factors by prescribed generator images satisfying $\alpha^2=\beta^4=e$.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The image contains $a$ and $ab$, hence $b$, and being a subgroup it must therefore be all of $G$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: Once the endomorphism of the finite group $G$ is onto, the finite-set criterion makes it bijective and hence an automorphism.
+- atom: grp.homs.centre-characteristic.proof-push-the-property
+  capability: apply
+  reason: For $\Omega=\{x\in G:x^2=e\}$ the proof gives $f(x)^2=f(x^2)=e$ for every endomorphism $f$ and notes that bijectivity was never used, so $\Omega$ is fully invariant.
 annotations:
   technique_note:
   - '[[tech.describe-by-an-invariant-property]], [[tech.pin-down-a-map-by-generator-images]].'

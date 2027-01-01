@@ -20,6 +20,22 @@ references:
 - grp.homs.canonical-projection
 - grp.homs.kernel-normal
 - tech.turn-coset-equality-into-membership
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The answer uses $\ker\rho$ and tests when $\rho(h)$ is the identity, so it reads the kernel and the product-preserving condition from the definition of a homomorphism.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The identity in $G/N$ is the coset $N$, so testing whether $\rho(h)$ is the identity takes place in the quotient group $G/N$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The equivalence $hN=N$ if and only if $h\in N$ is the equality test for cosets of $N$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The closing step identifies $H/\ker\rho$ with $\operatorname{im}\rho$ by the first isomorphism theorem, using the kernel $H\cap N$ found here.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The statement that $HN$ is a subgroup and that $N\trianglelefteq HN$ uses the product of $H$ and $N$.
 annotations:
   technique_note:
   - '[[tech.turn-coset-equality-into-membership]]: $hN = N$ is rewritten as $h \in N$.'

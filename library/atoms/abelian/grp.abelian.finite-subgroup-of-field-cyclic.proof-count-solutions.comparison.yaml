@@ -23,3 +23,16 @@ source_proof_group:
 - grp.abelian.finite-subgroup-of-field-cyclic.proof-count-solutions
 references:
 - grp.abelian.maximal-order-and-exponent
+requires:
+- atom: grp.abelian.finite-subgroup-of-field-cyclic.proof-roots-against-exponent
+  capability: reconstruct
+  reason: The comparison uses this proof's single application of the root bound to $X^E - 1$ and its appeal to the exponent theorem.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic.proof-count-solutions
+  capability: reconstruct
+  reason: The comparison uses this proof's use of the root bound for every $d$ and the way the counting criterion hides the commutativity of $G$.
+- atom: grp.abelian.maximal-order-and-exponent
+  capability: apply
+  reason: Statement 3 is quoted to show that $|G| \le \exp(G)$ forces $\exp(G) = |G|$, which is the criterion making the group cyclic.
+- atom: grp.cosets.euler-phi
+  capability: read
+  reason: The quoted identity $\sum_{d \mid n} \varphi(d) = n$ uses Euler's function $\varphi$.

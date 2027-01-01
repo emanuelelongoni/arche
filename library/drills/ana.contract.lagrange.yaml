@@ -1,0 +1,111 @@
+owner: ana.contract.lagrange
+piles:
+- name: set-up
+  title: What is the value, what is the condition?
+  show: 2
+  place: after the table of problems
+  note: '*Name both functions.* The value is $f$, and the condition is written as $g = 0$. Then compare the two rows of partial derivatives.'
+  items:
+  - id: ana.contract.lagrange/box
+    marks:
+      purpose: candidates-under-a-condition
+      capability: apply
+      about:
+      - ana.contract.lagrange
+      needs: []
+      world: space
+      load: 2
+      belief: The best box is a cube.
+    form: numbers
+    question: A box without a lid has a square bottom with the side $x$ and the height $h$. It must hold $4$ litres, so $x^2h = 4$ (in decimetres). For
+      which $x$ and $h$ is the area $x^2 + 4xh$ of its walls and bottom least?
+    rows:
+    - $x$
+    - $h$
+    answer:
+    - 2
+    - 1
+    explanation: 'The derivatives are $(2x + 4h,\ 4x)$ and $(2xh,\ x^2)$. From $4x = \lambda x^2$ we get $\lambda x = 4$. Then $2x + 4h = 2h \cdot 4$, so
+      $x = 2h$, and $4h^3 = 4$. A least area exists: it grows without bound if $x$ becomes very large or very small.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.contract.lagrange/same-ratio
+    marks:
+      purpose: meaning-of-the-equation
+      capability: recognise
+      about:
+      - ana.contract.lagrange
+      needs: []
+      world: plane
+      load: 1
+      belief: The two derivatives must be equal.
+    form: choice
+    question: At a best point under $g(x, y) = 0$ we have $Dg = (3, 6)$. Which of these can $Df$ be there?
+    many: true
+    options:
+    - $(1, 2)$
+    - $(6, 3)$
+    - $(-2, -4)$
+    - $(0, 0)$
+    notes:
+    - ''
+    - Is there one factor for both places?
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: It must be a multiple of $(3, 6)$. The factor may be negative, and it may be $0$.
+    lean:
+      status: open
+      scope: To be written.
+- name: after
+  title: What is still to be done?
+  show: 2
+  place: after the paragraph on the sieve
+  note: '*A sieve lets suspects through.* Ask whether a best point exists, whether a suspect is missing, and which value is the best.'
+  items:
+  - id: ana.contract.lagrange/least-on-a-line
+    marks:
+      purpose: what-the-method-proves
+      capability: explain
+      about:
+      - ana.contract.lagrange
+      needs: []
+      world: plane
+      load: 1
+      belief: The only suspect must be both.
+    form: yesno
+    question: Under the condition $x + y = 2$ the function $xy$ has the only suspect $(1, 1)$. Is $1$ the largest *and* the least value of $xy$ on this
+      line?
+    answer: false
+    explanation: 'It is the largest value: $xy = 1 - (x - 1)^2$ on the line. There is no least value, since $x$ can be as large as one likes. The one suspect
+      cannot tell which of the two it is.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.contract.lagrange/sphere-values
+    marks:
+      purpose: what-the-method-proves
+      capability: apply
+      about:
+      - ana.contract.lagrange
+      needs: []
+      world: space
+      load: 2
+      belief: The largest value is where all coordinates are equal.
+    form: numbers
+    question: What are the largest and the least value of $x + 2y + 2z$ on the sphere $x^2 + y^2 + z^2 = 9$?
+    rows:
+    - largest
+    - least
+    answer:
+    - 9
+    - -9
+    explanation: The equation is $(1, 2, 2) = 2\lambda(x, y, z)$. So $(x, y, z) = \pm(1, 2, 2)$, since $1 + 4 + 4 = 9$. Both values exist, since the sphere
+      is closed and bounded, and its derivative is $0$ at no point of it. So one suspect is the best and the other the worst.
+    lean:
+      status: open
+      scope: To be written.

@@ -26,6 +26,19 @@ references:
 - grp.foundations.order-of-cyclic-group
 - grp.foundations.order-of-power-infinite
 - grp.foundations.powers-of-a-power
+requires:
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Part 3 gives that $a$ has infinite order because $G=\langle a\rangle$ is infinite.
+- atom: grp.foundations.powers-of-a-power
+  capability: apply
+  reason: Part 4 gives $\langle a^{-1}\rangle=\langle a\rangle$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Part 3 turns $(a^k)^l$ into $a^{kl}$ in the comparison of generators.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: Part 2 makes $a^1=a^{kl}$ force $kl=1$, because the powers of an infinite-order element are pairwise different.
 annotations:
   technique_note:
   - None from the registry. The solution writes the generator $a$ as a power of $a^k$ and compares exponents, which

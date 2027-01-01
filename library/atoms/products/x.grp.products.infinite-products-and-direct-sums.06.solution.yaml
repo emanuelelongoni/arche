@@ -21,6 +21,25 @@ references:
 - grp.free.false-countable-implies-fg
 - grp.products.cardinality-of-products
 - tech.check-on-generators
+requires:
+- atom: grp.products.direct-sum
+  capability: apply
+  reason: The answer identifies which lines concern the whole direct sum and says that line D starts from the conclusion that it lies in $S_F$.
+- atom: grp.products.support
+  capability: apply
+  reason: The set $F$ in line F is the union of the supports of the $f_t$, and a finite product of coordinate elements has finite support.
+- atom: grp.foundations.generating-set
+  capability: apply
+  reason: A draws its conclusion because the $f_t$ generate the whole direct sum, so the subgroup they generate is the whole direct sum.
+- atom: grp.foundations.check-on-generators
+  capability: apply
+  reason: E gives that $S_F$ is a subgroup containing the $f_t$, which is what makes $S_F$ contain the subgroup they generate.
+- atom: grp.products.cardinality-of-products
+  capability: apply
+  reason: Line G is rejected because the direct sum of countably many countable groups is countable, while the diagonal argument belongs to products.
+- atom: set.size.same-size
+  capability: read
+  reason: The words countable and uncountable in lines B and G refer to whether a set can be paired with the natural numbers, which is the set-size notion invoked.
 annotations:
   technique_note:
   - '[[tech.check-on-generators]]: the elements supported in $F$ form a subgroup containing the generators,

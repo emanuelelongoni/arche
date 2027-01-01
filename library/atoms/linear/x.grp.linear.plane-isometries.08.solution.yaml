@@ -24,6 +24,19 @@ references:
 - grp.actions.stabilisers-conjugate
 - grp.linear.eg-symmetries-of-the-square-in-o2
 - grp.zoo.dn
+requires:
+- atom: grp.linear.o2-rotations-and-reflections
+  capability: apply
+  reason: The theorem says every element of $O_2$ is a rotation or a reflection, which is why conjugating by those two kinds covers all conjugators.
+- atom: grp.linear.rotation-reflection-rules
+  capability: apply
+  reason: Rule (R1) gives $\mathrm{Rot}(\alpha)\mathrm{Rot}(\theta)\mathrm{Rot}(-\alpha)=\mathrm{Rot}(\theta)$ and rule (R3) gives the conjugate of a rotation by a reflection.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The computations list exactly the elements obtained by conjugating the given rotation or reflection, which is what the definition asks for in a conjugacy class.
+- atom: grp.linear.eg-symmetries-of-the-square-in-o2
+  capability: apply
+  reason: It identifies $D_4$ with the square symmetries inside $O_2$ and provides the conjugators $\mathrm{Rot}(k\pi/2)$ and $\mathrm{Ref}(j\pi/4)$ used in the comparison.
 annotations:
   technique_note:
   - None from the registry. The conjugates are computed with the multiplication rules.

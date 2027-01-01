@@ -16,6 +16,22 @@ source:
   last: 207
 references:
 - grp.free.false-schreier-transversal-has-shortest-representatives
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The transversals are taken for a subgroup $H$ of the free group $F(X)$, whose elements are reduced words.
+- atom: grp.cosets.coset
+  capability: read
+  reason: A right transversal picks exactly one element from each right coset $Hg$.
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: Being closed under prefixes, and being a shortest word with $\ell(t) \le \ell(g)$, are conditions on prefixes and lengths of words.
+- atom: grp.free.tree-of-reduced-words
+  capability: read
+  reason: Part 2 identifies Schreier transversals with certain subtrees of the tree $\mathcal{T}$ of reduced words.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Part 2 asks the subtree to contain exactly one vertex of each orbit of $H$ acting by left multiplication.
 relations:
 - relation: uses
   target: grp.order.zorn

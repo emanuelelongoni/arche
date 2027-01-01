@@ -27,6 +27,28 @@ references:
 - grp.zoo.heisenberg-p-data-sheet
 - grp.zoo.heisenberg-p-exponent
 - tech.count-elements-by-order
+requires:
+- atom: grp.zoo.heisenberg-p-exponent
+  capability: apply
+  reason: It gives that every element of $H_3$ other than $I$ has order $3$, so the $26$ such elements give $26/2=13$ subgroups of order $3$.
+- atom: grp.zoo.heisenberg-p-data-sheet
+  capability: apply
+  reason: It identifies the centre $Z_0$ of order $3$, the quotient $H_3/Z_0\cong C_3\times C_3$ from which the four subgroups of order $3$ are counted, and the class $xZ_0$ of $x$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It makes two different subgroups of order $3$ meet only in $I$, since an intersection order divides $3$.
+- atom: grp.actions.smallest-prime-index
+  capability: apply
+  reason: It gives that every subgroup of order $9$ has index $3$, the smallest prime dividing $27$, and is therefore normal.
+- atom: grp.pgroups.normal-meets-centre
+  capability: apply
+  reason: It gives that the non-trivial normal subgroup $K$ meets the centre, and since $Z_0$ has order $3$ this forces $Z_0\le K$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It matches the four subgroups of order $3$ of $H_3/Z_0$ with the subgroups $K$ containing $Z_0$ and having order $9$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: It is used to decide when the subgroups $\langle x\rangle$ of order $3$ are normal and when $Z_0$ is normal because it is central.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

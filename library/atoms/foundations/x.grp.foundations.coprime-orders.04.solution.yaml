@@ -19,6 +19,22 @@ references:
 - grp.foundations.order-of-commuting-product
 - grp.foundations.order-of-element
 - grp.foundations.order-of-power.proof-solve-the-divisibility
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: It gives $b^{kn}=(b^n)^k$, the power-of-a-power step in the computation of $b^{kn}$.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: It justifies the valid expansion in step (2) that the solution uses to obtain $a^{kn}=e$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Its criterion is applied to $a$ and the exponent $kn$ in step (4).
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: It allows the factor $b^{kn}=e$ to be dropped, leaving $a^{kn}=e$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: It is Euclid's lemma used in step (5).
 annotations:
   technique_note:
   - None from the registry. The step removes one factor of a product by raising to the order of that factor.

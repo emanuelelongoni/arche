@@ -14,6 +14,16 @@ refutes: grp.foundations.false-commuting-product-order-is-lcm
 references:
 - grp.foundations.eg-sums-in-z12-against-the-bounds
 - grp.foundations.order-of-commuting-product
+requires:
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: The witness takes the additive group $\mathbb{Z}/2$ and uses its elements $0$ and $1$, which this theorem describes.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The witness assigns orders to $1$, to $0$, and to the sum, so the definition of order of an element is used.
+- atom: nt.division.divides
+  capability: read
+  reason: The witness computes the least positive common multiple of the two orders as $2$, which this definition supplies for two integers.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B02.lean
   declaration: Arche.Lessons.Sol.L1.B02.commuting_product_order_witness

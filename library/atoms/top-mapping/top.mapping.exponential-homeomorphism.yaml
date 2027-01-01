@@ -1,0 +1,28 @@
+id: top.mapping.exponential-homeomorphism
+kind: statement
+cluster: top-mapping
+status: draft
+title: Freezing one variable or the other
+gist: For locally compact Hausdorff spaces of places and parameters, a map of two variables and a map into a space of maps
+  are the same, also in what is near.
+body: |-
+  Let $X$ and $Z$ be locally compact Hausdorff spaces and $Y$ any topological space. All sets of continuous maps have the compact-open topology. For $g\in C(X\times Z,Y)$ and $z\in Z$ let $\Phi(g)(z)$ be the map $x\mapsto g(x,z)$.
+
+  Then $\Phi$ is a homeomorphism
+  $$C(X\times Z,\,Y)\;\longrightarrow\;C\bigl(Z,\,C(X,Y)\bigr).$$
+source:
+  path: docs/proposals/levels/designs/function-spaces.yaml
+  original: true
+references: []
+requires:
+- atom: top.mapping.wishes
+  capability: read
+  reason: The compact-open topology, and that it lets exactly the films pass.
+- atom: top.built.product-map
+  capability: read
+  reason: The product of the two spaces.
+relations:
+- relation: illuminates
+  target: top.mapping.compact-films
+  reason: There single films are matched with single paths, for each space of parameters. Here nearness is matched too, for
+    locally compact Hausdorff spaces.

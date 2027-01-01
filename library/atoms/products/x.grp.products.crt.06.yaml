@@ -13,3 +13,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The question asks whether a direct product of cyclic groups can itself be cyclic when one factor is infinite, so the notion of a cyclic group is needed.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group in the question is a direct product of the groups $G_i$, so the direct product construction must be understood.

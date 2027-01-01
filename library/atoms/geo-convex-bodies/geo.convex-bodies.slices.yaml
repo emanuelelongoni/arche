@@ -14,3 +14,13 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: lin.rail.inner
+  capability: read
+  reason: The slice is cut out by the condition $x\cdot u=0$, so the scalar product must be understood.
+- atom: lin.rail.length
+  capability: read
+  reason: The vector $u$ is required to have Euclidean length $|u|=1$.
+- atom: ana.lebesgue.existence
+  capability: apply
+  reason: The value $A(0)$ is the $(n-1)$-dimensional volume of the slice, supplied by Lebesgue measure.

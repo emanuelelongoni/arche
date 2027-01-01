@@ -29,6 +29,19 @@ techniques:
 references:
 - grp.linear.order-of-gl
 - tech.tabulate-and-guess
+requires:
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The product formula starts from $|GL_n(\mathbb{F}_q)|=\prod_{i=0}^{n-1}(q^n-q^i)$ and turns it into $P_n(q)=\prod_{j=1}^n(1-q^{-j})$.
+- atom: ana.line.monotone
+  capability: apply
+  reason: Because $P_{n+1}(q)=P_n(q)(1-q^{-n-1})<P_n(q)$ and all terms stay above $0$, the sequence decreases and is bounded below, so it has a limit.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The fraction is obtained by dividing the number of invertible matrices by the total number $q^{n^2}$ of $n\times n$ matrices.
+- atom: ana.line.supremum
+  capability: apply
+  reason: The inequalities $P_\infty(2)\le P_3(2)$ and $P_\infty(q)\ge 1-1/q-1/q^2+1/q^5$ use that the limit of a decreasing sequence is at most its terms and at least any lower bound.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]].'

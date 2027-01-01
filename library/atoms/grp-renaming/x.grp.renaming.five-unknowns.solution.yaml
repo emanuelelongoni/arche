@@ -11,7 +11,7 @@ body: |-
   *Step 1.* We solve (a). A value of $x_1x_2+x_3x_4$ is given by the unknown that does not occur and by a division of the other four into two pairs. There are $5\cdot3=15$. A value of $p$ is given by the five pairs of neighbours when $1,\dots,5$ are placed on a circle. There are $5!$ orders, and $10$ of them, by turning and reflecting, have the same neighbours. So there are $12$ values.
 
   *Step 2.* We solve (b). The polynomial $s$ has one value. So for $\sigma\in S_5$
-  $$p(s-p)-\sigma\bigl(p(s-p)\bigr)=p(s-p)-\sigma p\,(s-\sigma p)=(p-\sigma p)(s-p-\sigma p) .$$
+  $$\begin{aligned} p(s-p)-\sigma\bigl(p(s-p)\bigr)&=p(s-p)-\sigma p\,(s-\sigma p) \\ &=(p-\sigma p)(s-p-\sigma p) . \end{aligned}$$
   This is $0$ exactly if $\sigma p=p$ or $\sigma p=s-p$. The polynomial $s-p=x_1x_3+x_3x_5+x_5x_2+x_2x_4+x_4x_1$ is also a value of $p$, and it is different from $p$. So the $\sigma$ that leave $p(s-p)$ alone are the $10$ that leave $p$ alone and $10$ others that carry $p$ to $s-p$. The number of values is $120:20=6$.
 
   *Step 3.* We solve (c). By [[grp.renaming.values]] the number of values is the index of a subgroup of $S_5$. By [[grp.permutations.small-index-in-sn]] a proper subgroup with an index less than $5$ is $A_5$, with the index $2$. So $3$ and $4$ do not occur.

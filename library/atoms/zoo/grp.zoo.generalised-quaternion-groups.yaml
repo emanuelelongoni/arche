@@ -16,6 +16,19 @@ source:
   last: 240
 references:
 - grp.pgroups.unique-subgroup-of-order-p
+requires:
+- atom: grp.zoo.dicn
+  capability: read
+  reason: The statement quantifies over a dicyclic group $G$ of order $4n$ with a standard pair $(a, b)$, so the reader must know that notion.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part 2 says every abelian subgroup of $G$ is cyclic, so the reader needs the definition of a cyclic group.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Part 3 calls $Q_{2^k}$ a non-abelian $2$-group, so the reader needs the definition of a group of prime power order.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The parts count elements of each order and mention one element of order $2$, so the reader needs the definition of the order of an element.
 relations:
 - relation: illuminates
   target: grp.pgroups.unique-subgroup-of-order-p

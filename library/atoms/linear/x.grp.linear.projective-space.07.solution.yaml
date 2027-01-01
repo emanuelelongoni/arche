@@ -41,6 +41,16 @@ references:
 - grp.permutations.transposition-and-n-cycle
 - tech.duality-by-transpose
 - x.grp.linear.gl-and-sl.14
+requires:
+- atom: grp.linear.fano-plane
+  capability: apply
+  reason: The incidence of the four listed lines and the unique common point of two different lines determine the images $010\\mapsto111$ and $001\\mapsto001$.
+- atom: grp.linear.ordered-bases-are-a-torsor
+  capability: apply
+  reason: Since $100,010,001$ is a basis, the images of these basis vectors determine the matrix; their columns give the matrix with rows $(1,1,0),(0,1,0),(0,1,1)$ in part (a).
+- atom: lin.pivot.product
+  capability: apply
+  reason: The checks such as $\\ell_1:010\\mapsto111$ use the row-by-column action to confirm the matrix on every point.
 annotations:
   technique_note:
   - '[[tech.duality-by-transpose]]: the action on lines is computed as an action on forms, through the inverse transpose.'

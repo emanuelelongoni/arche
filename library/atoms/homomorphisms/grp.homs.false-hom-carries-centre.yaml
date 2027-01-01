@@ -12,3 +12,10 @@ source:
   last: 433
 references:
 - grp.homs.isomorphism-invariants
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The statement asks whether a homomorphism carries the centre into the centre, so the notion of a homomorphism is part of the assertion.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The assertion is about the centre of a group, so the reader needs the definition of which elements are central.

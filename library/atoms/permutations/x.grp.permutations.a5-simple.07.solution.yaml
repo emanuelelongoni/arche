@@ -23,6 +23,25 @@ references:
 - grp.permutations.an-has-no-subgroup-of-index-two
 - grp.permutations.small-index-in-an
 - tech.list-the-possible-kernels
+requires:
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The solution uses that $A_5$ has $60$ elements to compute the index $60/30$ and to count its elements.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: In part (a) a subgroup of index $2$ in $A_5$ is normal.
+- atom: grp.permutations.a5-simple
+  capability: apply
+  reason: Both parts use that the only normal subgroups of $A_5$ are the identity subgroup and $A_5$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part (b) speaks of the kernel of a homomorphism and its values, so the reader needs the definition of homomorphism and kernel.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Part (b) uses that the kernel $K$ of $f$ is a normal subgroup of $A_5$.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Part (b) uses that $f$ is injective exactly when its kernel is the identity subgroup.
 annotations:
   technique_note:
   - '[[tech.list-the-possible-kernels]] for (b). Part (a) applies the theorem directly.'

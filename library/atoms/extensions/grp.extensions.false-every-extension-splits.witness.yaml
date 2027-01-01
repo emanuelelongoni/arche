@@ -12,3 +12,13 @@ source:
   last: 267
 refutes: grp.extensions.false-every-extension-splits
 references: []
+requires:
+- atom: grp.extensions.split-iff-complement
+  capability: apply
+  reason: It turns the question whether the extension of $C_4$ splits into whether $N = \lbrace 0, 2 \rbrace$ has a complement.
+- atom: grp.products.complement
+  capability: read
+  reason: The example shows that no subgroup of $C_4$ is a complement of $N = \lbrace 0, 2 \rbrace$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: A complement would need an element of order $2$ outside $N$, and the orders of the elements of $C_4$ show there is none.

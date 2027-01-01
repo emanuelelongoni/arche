@@ -15,6 +15,10 @@ techniques: []
 references:
 - grp.homs.aut-of-cyclic
 - grp.zoo.elementary-abelian-automorphisms
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: In the induction, $f(m \cdot v + v)=f(m \cdot v)+f(v)$ uses that the automorphism $f$ respects addition as a group homomorphism.
 annotations:
   technique_note:
   - None from the registry. The step is an induction on the number of terms in a repeated sum.

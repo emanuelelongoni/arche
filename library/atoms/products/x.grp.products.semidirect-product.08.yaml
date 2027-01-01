@@ -17,3 +17,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The problem asks for the centre of each listed semidirect product.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The groups whose centres are requested are described as semidirect products with cyclic factors and a specified twist.

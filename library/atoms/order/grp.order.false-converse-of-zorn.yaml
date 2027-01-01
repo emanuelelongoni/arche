@@ -11,3 +11,13 @@ source:
   first: 568
   last: 576
 references: []
+requires:
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: A maximal element in the hypothesis is defined by the absence of an element strictly above it.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The conclusion speaks of every chain of the poset, so the reader needs the definition of a chain.
+- atom: grp.order.supremum
+  capability: read
+  reason: The conclusion asserts that each chain has an upper bound, so the definition of an upper bound of a subset is needed.

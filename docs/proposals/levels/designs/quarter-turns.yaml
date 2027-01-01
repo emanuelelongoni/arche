@@ -1,0 +1,92 @@
+title: Numbers that turn
+question: What is a number whose square is $-1$?
+answer: >-
+  A quarter turn. Multiplying by $-1$ turns the number line half round, so a number that does half of this must leave the line. The numbers $a+bi$ are the points of the plane, and to multiply by one of them is to turn the plane and to stretch it. So lengths are multiplied and angles are added. With them every number other than $0$ has exactly $n$ roots of order $n$, and for $n\ge3$ they stand at the corners of a regular polygon. What is lost is the order: no number of the plane can be called positive in a way that fits the products.
+belongs: >-
+  A reading belongs if it makes the complex numbers, or shows what their arithmetic does in the plane, with school geometry alone. The exponential function and the measure of an angle belong with growing. That every polynomial has a root needs a limit and belongs to analysis, and whole complex numbers belong with gaussian.
+readings:
+  - id: what-number-turns-plane
+    question: What is a number that turns the plane?
+    exists: dev.set.complex.field.two-quarter-turns
+    role: spine
+    answer: >-
+      A point $a+bi$ of the plane, where $i$ stands for the quarter turn. To multiply by it means to take $a$ times an arrow and add $b$ times the arrow turned by a right angle. Two such instructions, one after the other, are one again, and this is the product. All laws of calculation hold, one can divide by everything except $0$, and lengths are multiplied. Only the order is lost.
+    opening: >-
+      Multiply every number on the line by $-1$. The line is turned half round about $0$. Do it twice and nothing has happened. Is there a number that does half of this, so that done twice it gives the half turn? On the line there is none, because no square is negative. But nobody has said that one must stay on the line.
+    able:
+      - add, multiply and divide complex numbers
+      - say what multiplying by $a+bi$ does to an arrow, without a formula
+      - explain why the rule for the product is forced
+      - find the mistake in a calculation with roots of negative numbers
+    needs:
+      numbers/pairs-as-numbers: New numbers are made from pairs of old ones, and the rules for them have to be checked.
+    helps:
+      numbers/filling-the-gaps: The numbers on the line are the real numbers.
+      maps/undo: Two instructions one after the other are a composite, and composites need no brackets.
+    atoms: [set.complex.field, set.complex.modulus]
+    shows:
+      terms: [set.complex.numbers]
+      proofs: [set.complex.field.proof, set.complex.modulus.proof]
+      refutes: [set.complex.false-roots]
+    leads:
+      quarter-turns/why-angles-add: Multiplying by a number turns the plane. By which angle, and what happens to the angles if one multiplies twice?
+      ring-actions/what-is-a-ring: Pairs multiplied place by place obey nearly all laws too, but two of them that are not zero can have the product zero.
+      gl/what-commutes: The complex numbers are the tables that do not mind whether a quarter turn comes before or after them.
+    note: >-
+      Begin with the half turn and do not write $\sqrt{-1}$ before the end. The fork is the product of pairs. Place by place looks natural and fails, since $(1,0)$ and $(0,1)$ have the product $0$. The good way is to read $a+bi$ as an instruction, "$a$ times the arrow and $b$ times the turned arrow". Then the brackets may be moved because instructions are carried out one after the other, and the order does not matter because all of them are made from the one quarter turn. This replaces the usual page of calculation. The division comes from $(a+bi)(a-bi)=a^2+b^2$. The last part asks what was lost. An order that fits the products makes every square of a number other than $0$ positive, also $i^2=-1$. End with the false rule $\sqrt a\sqrt b=\sqrt{ab}$, which proves $-1=1$.
+
+  - id: why-angles-add
+    question: Why do angles add when numbers are multiplied?
+    exists: dev.set.complex.turn.three-squares
+    role: spine
+    answer: >-
+      Because the point $zw$ lies in the cross made of the arrow $z$ and its quarter turn exactly as $w$ lies in the cross made of $1$ and $i$. So to go from $1$ to $w$ and to go from $z$ to $zw$ is the same turn and the same stretching. The formulas for the cosine and the sine of a sum say the same in coordinates.
+    opening: >-
+      Three equal squares stand side by side. From the lower left corner one draws the diagonal of the first square, of the first two together, and of all three. Each line makes an angle with the ground. How large are the three angles together? One can measure, and one can multiply three numbers.
+    able:
+      - read a product from a drawing, and a sum of angles from a product
+      - find the formulas for the cosine and the sine of a sum again when they are forgotten
+      - describe a turn about any point by a formula, and find what two turns make together
+      - prove a statement on squares or turns in the plane by calculating with points
+    needs:
+      quarter-turns/what-number-turns-plane: The product as an instruction for arrows, and that lengths are multiplied.
+    helps:
+      plane-motions/which-maps-keep-distances: Multiplying by a number of length $1$ keeps all distances.
+    atoms: [set.complex.turn, set.complex.addition]
+    shows:
+      proofs: [set.complex.turn.proof, set.complex.addition.proof]
+    leads:
+      quarter-turns/which-numbers-come-back: If a number is multiplied by itself again and again, its angle is added again and again. When is one back at the start?
+      tables/why-multiplied-so: The turns are tables of four numbers. Their product gives the addition formulas once more.
+      gaussian/which-angles-never-close: Points with whole coordinates have angles too. Which of them add up to whole turns?
+    note: >-
+      The three squares are the thread. $(1+i)(2+i)(3+i)=10i$, so the sum is a right angle, once one has seen that it is less than a whole turn. Prove the main fact with the picture of the turned cross and not with the addition formulas, which are then a consequence. Angles are the angles of school here. That one can measure them without a drawing is shown in growing. Angles are only known up to whole turns, and the page must say so before it adds three of them. Then the plane as a place for proofs: a turn about the point $c$ is $z\mapsto c+u(z-c)$. The gallows of triangle/why-strange-triangles-come-out drop out of this formula in one line, and that page is linked for the reason. The tool is squared paper with arrows whose angles are added, where the product decides exactly what a protractor cannot. Close with Machin’s formula as x.set.complex.machin.
+
+  - id: which-numbers-come-back
+    question: Which numbers come back to $1$?
+    exists: dev.set.complex.roots.five-steps-home
+    role: spine
+    answer: >-
+      Those of length $1$ whose angle is a fraction of a whole turn. The solutions of $z^n=1$ are the $n$ corners of a regular polygon, their sum is $0$ for $n\ge2$, and every number other than $0$ has $n$ roots of order $n$, which form such a polygon too. So every quadratic equation has solutions, and even real solutions of a cubic equation may have to be fetched from outside the line.
+    opening: >-
+      Walk one step, turn left by a fifth of a whole turn, walk one step, and so on. After five steps you are home. Turn by two fifths each time and you are home after five steps again, but on another way. Turn by $53.13010\ldots$ degrees, the angle of $3+4i$. Will you ever be home?
+    able:
+      - find all $n$-th roots of a number and draw them
+      - say how many steps a turn by $\frac kn$ of a whole turn needs until it returns
+      - explain why the corners of a regular polygon round $0$ have the sum $0$
+      - find the exact cosine of a fifth of a turn
+      - solve a quadratic equation with complex coefficients
+    needs:
+      quarter-turns/why-angles-add: Angles add and lengths are multiplied.
+    helps:
+      cyclic/counts: A turn returns after as many steps as its order says.
+    atoms: [set.complex.roots]
+    shows:
+      proofs: [set.complex.roots.proof]
+    leads:
+      growing/why-imaginary-power-turn: The corners of the polygon with $n$ corners are the powers $e^{2\pi ik/n}$. What has growth to do with turning?
+      gaussian/which-angles-never-close: There it is decided for every number with whole coordinates whether its direction ever returns.
+      triangle/every-polygon-regular: Every polygon is a sum of regular ones.
+      constructible/which-lengths-out-reach: The pentagon can be drawn since its cosine needs only a square root.
+    note: >-
+      The walk and the polygon round $0$ are two pictures of one thing, because the sums of the powers are the corners of the walk. The sum is $0$ since a fifth of a turn leaves the whole star as it is, and the only point that a turn leaves in its place is $0$. For $3+4i$ use the short argument that its powers leave the remainders $3$ and $4$ modulo $5$, so no power is $5^n$. The number of steps for $\frac kn$ is $\frac n{\gcd(k,n)}$. The golden ratio comes from $x=\zeta+\zeta^4$ with $x^2+x-1=0$. The last part is Bombelli's equation $x^3=15x+4$, x.set.complex.bombelli, with the three cube roots of $2+11i$. A second problem is the product of the lines from one corner of the polygon to the others, x.set.complex.chords. This is the historical reason why these numbers were taken seriously.

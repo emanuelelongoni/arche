@@ -31,6 +31,19 @@ references:
 - tech.check-well-definedness
 - tech.check-well-definedness.eg-projective-line
 - tech.factor-through-the-quotient
+requires:
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: For $2\times2$ matrices the determinant laws give $\det(\lambda A)=\lambda^2\det A$ and make $A\mapsto\det A$ multiplicative.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Quotients by the scalar subgroup and by the squares $S$ provide the quotient groups $PGL_2(F_5)$ and $F_5^\times/S$.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: Since $Z$ lies in the kernel of $A\mapsto(\det A)S$, the induced map on $PGL_2(F_5)$ is a homomorphism.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The product rule for homomorphisms makes $A\mapsto(\det A)S$ multiplicative and describes its kernel.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]] for (a) and for the map in (b); [[tech.factor-through-the-quotient]]

@@ -1,0 +1,207 @@
+owner: dev.grp.free.reduced-words.dead-ends
+piles:
+- name: reduce
+  title: Finish the word
+  show: 2
+  place: after the theorem on the reduced form
+  note: '*Go once from left to right.* Keep what is left so far. The next letter is added, or it takes the last one away.'
+  items:
+  - id: dev.grp.free.reduced-words.dead-ends/long-word
+    marks:
+      purpose: reduce-in-one-pass
+      capability: apply
+      about:
+      - grp.free.reduced-words
+      needs: []
+      world: word with nine letters
+      load: 2
+      belief: Pairs that become neighbours later cannot be struck out.
+    form: choice
+    question: What is the reduced form of $a\,b\,a^{-1}\,a\,b^{-1}\,b\,b\,a^{-1}\,a^{-1}$?
+    options:
+    - $ab^2a^{-2}$
+    - $b^2a^{-1}$
+    - $aba^{-2}$
+    answer: 0
+    notes:
+    - 'Kept so far: $a$, $ab$, $aba^{-1}$, $ab$, $a$, $ab$, $ab^2$, $ab^2a^{-1}$, $ab^2a^{-2}$.'
+    - Here the first $a$ and an $a^{-1}$ at the end have been struck out, but $b^2$ stands between them. Only neighbours may go.
+    - One $b$ too few. There are three letters $b$ and one $b^{-1}$, so two more $b$ than $b^{-1}$ must be left.
+    explanation: 'Going through from left to right, $a^{-1}a$ goes first, then $b\,b^{-1}$, and then nothing more. A check: the number of $b$ minus the number of $b^{-1}$ never changes in the game, and neither does that for $a$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.free.reduced-words.dead-ends/zero-sums
+    marks:
+      purpose: sums-do-not-decide
+      capability: recognise
+      about:
+      - grp.free.reduced-words
+      needs: []
+      world: sums of exponents
+      load: 2
+      belief: Equally many letters and partners cancel.
+    form: yesno
+    question: A word contains as many letters $a$ as $a^{-1}$ and as many $b$ as $b^{-1}$. Can it always be struck out completely?
+    answer: false
+    explanation: The word $aba^{-1}b^{-1}$ has such numbers, but no letter stands beside its partner. It is tempting to count, because the numbers would decide if letters could change places. Here they cannot.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.free.reduced-words.dead-ends/shorter
+    marks:
+      purpose: length-after-cancelling
+      capability: apply
+      about:
+      - grp.free.reduction-order
+      needs: []
+      world: word and its length
+      load: 2
+      belief: The reduced form can have any smaller length.
+    form: numbers
+    question: A word has nine letters. Which lengths can its reduced form *not* have? Count how many of the numbers from $0$ to $9$ are impossible.
+    rows:
+    - Impossible lengths
+    answer:
+    - 5
+    explanation: Each move takes two letters away. So from nine letters one can only come to $7$, $5$, $3$ or $1$, or stay at $9$. Each of these occurs. For $k = 0, 1, 2, 3, 4$ the word $a^{9-2k}(b\,b^{-1})^k$ has nine letters and leaves $a^{9-2k}$. The five even numbers $0, 2, 4, 6, 8$ are impossible. In particular a word with an odd number of letters never vanishes.
+    lean:
+      status: open
+      scope: To be written.
+- name: products
+  title: Multiply and undo
+  show: 2
+  place: after the free group
+  note: '*Backwards, and each letter with its partner.* This is the inverse of a word.'
+  items:
+  - id: dev.grp.free.reduced-words.dead-ends/inverse
+    marks:
+      purpose: invert-a-word
+      capability: apply
+      about:
+      - grp.free.reduced-words-form-a-group
+      needs: []
+      world: inverse of a word
+      load: 1
+      belief: The inverse keeps the order of the letters.
+    form: choice
+    question: What is the inverse of $ab^{-1}a^2b$ in $F(a,b)$?
+    options:
+    - $b^{-1}a^{-2}ba^{-1}$
+    - $a^{-1}ba^{-2}b^{-1}$
+    - $ba^2b^{-1}a$
+    answer: 0
+    notes:
+    - Read backwards, and take the partner of each letter.
+    - The order has been kept. Then $b$ meets $a^{-1}$ in the middle, and nothing cancels.
+    - This only reads backwards. The letters must be replaced by their partners too.
+    explanation: As with shoes and socks, what came last must be undone first.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.free.reduced-words.dead-ends/lost
+    marks:
+      purpose: letters-lost-in-a-product
+      capability: apply
+      about:
+      - grp.free.reduced-words-form-a-group
+      needs: []
+      world: product of two reduced words
+      load: 2
+      belief: Letters are lost only at the ends of short words.
+    form: numbers
+    question: How many letters does the reduced form of the product of $ab^2a^{-1}b$ and $b^{-1}ab^{-2}a$ have?
+    rows:
+    - Letters
+    answer:
+    - 2
+    explanation: Both words have five letters. Where they meet, $b\,b^{-1}$, then $a^{-1}a$, then $b\,b^{-1}$ and once more $b\,b^{-1}$ vanish. Left are $a$ from the first word and $a$ from the second. So the product is $a^2$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.free.reduced-words.dead-ends/square
+    marks:
+      purpose: no-element-of-order-two
+      capability: explain
+      about:
+      - grp.free.reduced-words-form-a-group
+      needs: []
+      world: square of a word
+      load: 3
+      belief: A word could be its own inverse.
+    form: yesno
+    question: Can a reduced word $w$ that is not empty be its own inverse, $w = w^{-1}$, in $F(a,b)$?
+    answer: false
+    explanation: Then the first letter of $w$ would be the partner of its last one, the second that of the last but one, and so on. If the number of letters is odd, the middle letter would be its own partner. If it is even, the two middle letters would be partners and stand side by side. Neither is possible in a reduced word.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.free.reduced-words.dead-ends/proof-places
+    marks:
+      purpose: find-the-gap
+      capability: explain
+      about:
+      - grp.free.reduced-words-form-a-group
+      needs: []
+      world: proof that cancels at two places
+      load: 3
+      belief: The two places never interfere.
+    form: fault
+    question: Somebody thinks about three words with the product $1$ and writes four lines. Which line is the first that is wrong?
+    options:
+    - Let $u$, $v$, $w$ be reduced words, not empty, and let their product be the identity.
+    - Then the long word $uvw$ can be struck out completely.
+    - The first pair to vanish stands where $u$ and $v$ or where $v$ and $w$ meet.
+    - So no letter of $u$ is ever struck out together with a letter of $w$.
+    answer: 3
+    explanation: 'For $u = ab$, $v = b^{-1}$, $w = a^{-1}$ the $a$ of $u$ goes together with the $a^{-1}$ of $w$, after $v$ has been used up. Lines 1 to 3 are right: inside a reduced word no pair stands side by side.'
+    lean:
+      status: open
+      scope: To be written.
+- name: walks
+  title: Lost in the tree
+  show: 2
+  place: after the count
+  note: '*Three roads lead away and one leads back.* Only at the beginning do all four lead away.'
+  items:
+  - id: dev.grp.free.reduced-words.dead-ends/distance
+    marks:
+      purpose: walk-and-distance
+      capability: apply
+      about:
+      - grp.free.tree-of-reduced-words
+      needs: []
+      world: walk in the tree
+      load: 2
+      belief: After four steps one has distance four or zero.
+    form: numbers
+    question: A walk with four steps begins at $\epsilon$. How many of the $256$ walks end at the distance $0$, $2$ and $4$?
+    rows:
+    - Distance $0$
+    - Distance $2$
+    - Distance $4$
+    answer:
+    - 28
+    - 120
+    - 108
+    explanation: The walks that never go back are the reduced words with four letters, $4 \cdot 3^3 = 108$. There are $28$ that end at the beginning. The others end at the distance $2$, and $256 - 108 - 28 = 120$. Odd distances are impossible after an even number of steps.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.free.reduced-words.dead-ends/one-letter
+    marks:
+      purpose: one-letter-tree
+      capability: recognise
+      about:
+      - grp.free.tree-of-reduced-words
+      needs: []
+      world: free group on one letter
+      load: 1
+      belief: With one letter there are finitely many reduced words.
+    form: yesno
+    question: Let there be only the letter $a$ and its partner. Is the town of reduced words an endless street?
+    answer: true
+    explanation: The reduced words are $\epsilon$, $a, a^2, a^3, \dots$ and $a^{-1}, a^{-2}, \dots$. Two roads meet at each. The free group on one letter is $\mathbb Z$ with the addition.
+    lean:
+      status: open
+      scope: To be written.

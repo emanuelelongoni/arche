@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { saidOfWords } from "../../../lib/said";
 
 /** The width that all pictures in the stories are drawn for. On a phone they shrink to about 350, so no lettering below 15. */
 export const W = 480;
@@ -6,7 +7,7 @@ export const W = 480;
 /** A picture in a story, in the colours of the day. `says` tells it to somebody who can't see it. */
 export function Plate({ height, says, caption, children }: { height: number; says: string; caption: ReactNode; children: ReactNode }) {
   return (
-    <figure className="plate">
+    <figure className="plate" data-said={saidOfWords(`${says} ${typeof caption === "string" ? caption : ""}`) || undefined}>
       <svg viewBox={`0 0 ${W} ${height}`} role="img" aria-label={says}>
         {children}
       </svg>

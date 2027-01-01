@@ -20,3 +20,22 @@ source:
 references:
 - grp.nilpotent.false-subgroup-of-product-is-product
 - grp.nilpotent.subgroups-split-over-primes
+requires:
+- atom: grp.nilpotent.subgroups-split-over-primes
+  capability: apply
+  reason: Part 2 says each subgroup is a product $A \times B$ of subgroups of the two factors, which gives the product counts in the table.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The order $\mathrm{lcm}(4, 9) = 36$ of a pair of generators comes from the theorem on the order of an element of a product.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: read
+  reason: The count of $10$ subgroups of $D_4$ is taken from its subgroup lattice.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: read
+  reason: The count of $6$ subgroups of $Q_8$ is taken from its subgroup lattice.
+- atom: grp.zoo.q8-hamiltonian
+  capability: apply
+  reason: The statement that all six subgroups of $Q_8$ are normal uses that every subgroup of $Q_8$ is normal.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The formula $a + 1$ for the subgroups of a cyclic group of order $p^a$ is used for the cyclic factors.

@@ -13,3 +13,13 @@ source:
 refutes: grp.free.false-cyclically-reduced-conjugates-are-equal
 references:
 - grp.free.conjugacy-in-free-groups
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The witness works in $F(a, b)$ and uses its reduced words $ab$ and $ba$.
+- atom: grp.free.cyclically-reduced-word
+  capability: read
+  reason: The witness asserts that $ab$ and $ba$ are cyclically reduced, which is checked by this definition.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The displayed equality exhibits $ba$ as a conjugate of $ab$ by this definition.

@@ -24,6 +24,22 @@ references:
 - grp.nilpotent.stability-group-coprime
 - grp.pgroups.central-shear-automorphisms
 - tech.shear-by-a-central-homomorphism
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Step 2 computes $\lambda(\sigma(g))=\lambda(g)+\lambda(g)\lambda(z)=\lambda(g)$ from the homomorphism rule.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The value $\lambda(gz^{\lambda(g)})$ uses that a homomorphism carries powers to multiples.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The powers combine as $g z^{k\lambda(g)} z^{\lambda(g)}=g z^{(k+1)\lambda(g)}$ and similarly in the iteration.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Part (b) takes $G=\mathbb{Z}/2\times\mathbb{Z}/2$ with componentwise addition.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: The additive group $\mathbb{Z}/2$ and its operation give $\sigma(a,b)=(2a,b)=(0,b)$ in the example.
 annotations:
   technique_note:
   - '[[tech.shear-by-a-central-homomorphism]].'

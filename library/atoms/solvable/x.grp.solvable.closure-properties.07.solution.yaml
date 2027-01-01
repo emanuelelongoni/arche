@@ -25,6 +25,22 @@ references:
 - grp.solvable.nonsolvable-section-criterion
 - tech.induct-along-a-series
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.series.composition-series
+  capability: apply
+  reason: The solution starts from a composition series $G = G_0 > G_1 > \dots > G_n = 1$ and uses its simple factors.
+- atom: grp.solvable.nonsolvable-section-criterion
+  capability: apply
+  reason: Each factor $G_i/G_{i+1}$ is abelian by the non-abelian simple section criterion applied to the solvable group $G$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The recursion $|G_i| = p_i |G_{i+1}|$ is Lagrange's theorem applied step by step.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The step that turns the simple quotient $G_i/G_{i+1}$ into the factor $p_i$ in $|G_i| = p_i |G_{i+1}|$ uses the order of a quotient group.
+- atom: grp.solvable.solvable-group
+  capability: apply
+  reason: Part (b) uses that $\mathbb{Z}$ is abelian, hence solvable, which reads solvability from the definition.
 annotations:
   technique_note:
   - '[[tech.induct-along-a-series]], [[tech.test-against-infinite-groups]].'

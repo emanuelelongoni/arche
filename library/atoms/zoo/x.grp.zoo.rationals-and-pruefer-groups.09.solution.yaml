@@ -19,6 +19,28 @@ references:
 - grp.zoo.false-every-finitely-generated-subgroup-cyclic-means-cyclic.witness
 - grp.zoo.q-not-finitely-generated
 - grp.zoo.q-subgroup-classification
+requires:
+- atom: grp.zoo.q-subgroup-exponent-sequence
+  capability: read
+  reason: The proposed answers are described as $S_{z,M}$ and by conditions on the numbers $m_p$, including every $m_p = 1$.
+- atom: grp.zoo.q-subgroup-classification
+  capability: apply
+  reason: It is the cited theorem showing that the squarefree-denominator set $S$ is a subgroup.
+- atom: grp.zoo.q-subgroup-denominators
+  capability: read
+  reason: The argument writes $x = a/d$ reduced and compares the reduced denominator of $x/p^k$ with squarefree denominators.
+- atom: nt.division.exponent
+  capability: read
+  reason: The choice $k = v_p(a) + 2$ and the statement that only $p^{v_p(a)}$ cancels require the definition of the exponent $v_p$ in an integer.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The conclusion that $S$ is not cyclic uses the definition of a cyclic group.
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The argument separates cyclic from more general finitely generated subgroups, so the definition of finitely generated must be available.
+- atom: grp.zoo.q-not-finitely-generated
+  capability: apply
+  reason: It states that a finitely generated subgroup of $\mathbb{Q}$ contains $1/p$ for only finitely many primes $p$, whereas $S$ contains $1/p$ for every prime $p$.
 annotations:
   technique_note:
   - None from the registry. The example is chosen from the classification by prescribing the exponent sequence.

@@ -17,6 +17,13 @@ techniques: []
 references:
 - grp.cosets.index-two-normal
 - grp.cosets.lagrange
+requires:
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: The injection is proved by cancelling $g$ from $g h^{-1}=g k^{-1}$.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Taking inverses on both sides after cancellation uses the inverse-of-an-inverse rule to reach $h=k$.
 annotations:
   technique_note:
   - None from the registry. Step 4 is the pigeonhole principle for two subsets of one finite set, and step 2 is

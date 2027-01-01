@@ -20,6 +20,16 @@ references:
 - grp.linear.pgl2-sharply-three-transitive
 - grp.linear.stabilisers-on-the-line
 - grp.permutations.s4-modulo-v4
+requires:
+- atom: grp.linear.pgl2-sharply-three-transitive
+  capability: apply
+  reason: The theorem supplies the map $n$ carrying $(z_1,z_2,z_3)$ to $(\infty,0,1)$ and the uniqueness of the element swapping the four points in the required way.
+- atom: grp.linear.cross-ratio
+  capability: apply
+  reason: The number $\lambda$ is defined as $n\cdot z_4$, and statement 1 gives equality of cross-ratios for the reordered quadruples related by $PGL_2(F)$.
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The map $k:z\mapsto\lambda/z$, given by rows $(0,\lambda),(1,0)$, and the composition $g=n^{-1}kn$ are read as Möbius maps on $P^1(F)$.
 annotations:
   technique_note:
   - None from the registry. The proof moves three points to $\infty, 0, 1$, writes down the swap there, and conjugates

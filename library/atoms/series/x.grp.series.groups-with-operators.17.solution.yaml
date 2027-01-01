@@ -20,6 +20,34 @@ references:
 - grp.pgroups.centre-nontrivial
 - grp.series.special-cases-of-operators
 - tech.count-fixed-points-mod-p
+requires:
+- atom: grp.series.operator-group
+  capability: apply
+  reason: The conclusion that $\langle x\rangle$, fixed elementwise by $P$, is a $P$-subgroup uses the definition of admissible subgroups for these operators.
+- atom: grp.series.operator-composition-series
+  capability: apply
+  reason: The proof works with a factor $H/K$ of a $P$-composition series and uses $P$-simplicity to force $\langle x\rangle=H/K$.
+- atom: grp.series.special-cases-of-operators
+  capability: apply
+  reason: The second clause is what identifies a chief series of $P$ with a $P$-composition series of $N=P$ under conjugation, and the specialization also makes every $P$-subgroup normal in $H/K$.
+- atom: grp.pgroups.p-group
+  capability: apply
+  reason: Since $H/K$ and the fixed subgroup $F$ are non-trivial $p$-groups, their orders are divisible by $p$ and $F$ has an available element of order $p$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Both $H/K$ and $P/K$ are quotient groups whose coset multiplication is used in the conclusion.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: It gives that the number of fixed points of the action on $H/K$ is congruent to $|H/K|$ modulo $p$.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: It is used to view the fixed points $F$ of the action as a subgroup of $H/K$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Taking a power of a non-identity element of the $p$-group $F$ produces an element of order $p$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The equation $g h g^{-1} K = hK$ says that $hK$ commutes with every coset in $P/K$, so $hK$ lies in the centre.
 annotations:
   technique_note:
   - '[[tech.count-fixed-points-mod-p]].'

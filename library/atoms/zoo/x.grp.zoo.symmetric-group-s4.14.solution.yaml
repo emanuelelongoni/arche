@@ -22,6 +22,25 @@ references:
 - grp.zoo.a4
 - grp.zoo.sl2-f3
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: It gives that $H$ is normal when $[S_4:H]=2$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: It makes $S_4/H$ a group of order $2$, so $(gH)^2=H$ and hence $g^2 \in H$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It gives the order $12$ for $H$ from the index $2$ already specified.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: For a $3$-cycle $c$ it gives $c^3=e$, so $c=c^4=(c^2)^2$ shows that every $3$-cycle is a square.
+- atom: grp.permutations.an-generated-by-3-cycles
+  capability: apply
+  reason: Once $H$ contains all eight $3$-cycles, it yields $A_4 \le H$.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: It gives the order $12$ of $A_4$ and the fact that $A_4$ has index $2$ as the kernel of the sign.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]]: an inclusion between subgroups of order $12$.'

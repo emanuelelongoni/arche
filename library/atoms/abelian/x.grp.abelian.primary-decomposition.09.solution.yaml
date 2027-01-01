@@ -30,6 +30,13 @@ references:
 - grp.zoo.q-and-q-mod-z
 - tech.study-the-nth-power-map
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: apply
+  reason: The examples use the definitions of $A[n]$ and $A^n$, and the finite case uses the formula $|A[n]|=[A:A^n]$ from part 3.
+- atom: grp.cosets.index
+  capability: read
+  reason: The finite argument turns triviality of $A[n]$ into the index $[A:A^n]$ being $1$, hence into $A^n=A$.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]], [[tech.study-the-nth-power-map]].'

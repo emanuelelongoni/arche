@@ -18,6 +18,25 @@ references:
 - grp.foundations.subgroups-of-cyclic
 - grp.products.crt-prime-powers
 - tech.squeeze-by-coprime-divisibility
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: '$\mathbb{Z}/12$ is cyclic and has exactly one subgroup $\langle 12/d \rangle$ of order $d$ for each divisor $d$ of $12$.'
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: The group $\mathbb{Z}/12$ is cyclic, which is what lets the subgroup list be used.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: All subgroups of the cyclic group $\mathbb{Z}/12$ are normal.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: For $H \oplus K = \mathbb{Z}/12$ the solution takes $H \cap K = 0$ and $|H| \cdot |K| = 12$ by the product formula.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The subgroups $\langle 4 \rangle$ and $\langle 3 \rangle$ meet only in $0$ because the order of the intersection divides $\gcd(3, 4) = 1$.
+- atom: grp.products.internal-direct-sum
+  capability: apply
+  reason: The criterion for an internal direct sum is that $H \cap K = 0$ and that the orders multiply to the order of the group.
 annotations:
   technique_note:
   - '[[tech.squeeze-by-coprime-divisibility]].'

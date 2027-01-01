@@ -15,6 +15,19 @@ references:
 - grp.actions.false-equal-fixed-point-counts-isomorphic
 - grp.linear.false-points-and-lines-equivalent
 - grp.linear.points-and-hyperplanes
+requires:
+- atom: grp.linear.fano-plane
+  capability: read
+  reason: The Fano plane supplies the seven points and seven lines on which the two actions of $GL_3(\mathbb{F}_2)$ are compared.
+- atom: grp.linear.points-and-hyperplanes
+  capability: apply
+  reason: Statement 2 says every element of $GL_3(\mathbb{F}_2)$ fixes as many lines as points of the Fano plane, giving equal fixed-point counts.
+- atom: grp.linear.eg-fano-plane-and-a-point-stabiliser
+  capability: apply
+  reason: The stabiliser of the point $100$ fixes no line, so the two actions cannot be matched by an equivariant bijection.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: An equivariant bijection between points and lines would have to send the point fixed by the stabiliser to a line fixed by it.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B12.lean
   declaration: Arche.Lessons.Sol.L4.B12.same_fixed_points_not_iso

@@ -13,3 +13,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.abelian.exponent-of-a-group
+  capability: read
+  reason: The question asks for the exponent and the largest element order, the two notions defined together here.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $C_6\times C_{10}$ is an external direct product whose elements must be understood.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (b) asks about the group $D_4$ of order $8$, whose elements are defined there.
+- atom: grp.zoo.a4
+  capability: read
+  reason: Part (c) asks about $A_4$, defined there as the alternating group on four points.
+- atom: grp.zoo.s4
+  capability: read
+  reason: Part (d) asks about $S_4$, defined there as the symmetric group on four points.

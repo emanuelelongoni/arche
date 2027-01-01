@@ -23,6 +23,25 @@ references:
 - grp.linear.projective-groups-centreless
 - grp.zoo.s5-normal-subgroups-and-subgroups
 - tech.work-in-a-quotient
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The entry defines $GL_n(F)$, the group in which $N$ is taken to be normal.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The entry supplies $S=SL_n(F)$ as the determinant-one matrices, which is used in forming $N\cap S$ and in the conclusion that $N\ge S$.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: The entry identifies $Z(S)$ with the scalar matrices, so a commutator in $Z(S)$ is scalar and a scalar matrix $g$ gives $N\le Z(GL_n(F))$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The formula $[g,h]=g\cdot(hg^{-1}h^{-1})$ is what shows that a commutator of $g\in N$ and $h\in S$ lies in $N$ and has determinant $1$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normality makes $N\cap S$ a normal subgroup of $S$ and lets $N$ contain the conjugates appearing in $[g,h]$.
+- atom: grp.linear.normal-subgroups-of-sl-and-gl
+  capability: apply
+  reason: The theorem for $S$ gives that $N\cap S=S$ or $N\cap S\le Z(S)$, which separates the two cases in the ordered list.
 annotations:
   technique_note:
   - '[[tech.work-in-a-quotient]] in the form "up to scalars": the commutator is controlled only modulo

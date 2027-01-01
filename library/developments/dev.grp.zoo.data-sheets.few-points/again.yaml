@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'A group with twenty elements'
+  ask: 'The maps $x \mapsto cx + k$ modulo $5$, with $c \ne 0$: how do you see from the factors and the fixed points which of them are conjugate in this group?'
+  say: 'The element $g$ carries the fixed point $z$ of $f$ to the fixed point $g(z)$ of $gfg^{-1}$, and the factor stays. The shifts carry each point to each other. So for $c \ne 1$ the five maps with the factor $c$ form one class. Conjugation by a map with the factor $d$ turns the shift by $k$ into the shift by $dk$. So the four shifts other than the identity form one class. The identity is a class of its own.'
+- part: 'A second sheet'
+  ask: 'Modulo $7$, with the factors $1, 2, 4$ only: why is the shift by $1$ not conjugate to the shift by $6$, its inverse?'
+  say: 'Conjugation by a map with the factor $c$ turns the shift by $k$ into the shift by $ck$. From $k = 1$ this gives $1, 2, 4$, and never $6$. With all six factors other than $0$ it would give the shift by every $k$ other than $0$.'
+- part: 'Five points, all permutations'
+  ask: 'A union of classes contains $e$, and its size divides the order of the group. Why is it still not enough for a normal subgroup?'
+  say: 'Products may lead out of it, and then it is no subgroup. In $S_5$ the classes with $1$, $15$ and $24$ elements have $40$ together, and $40$ divides $120$. But $(1\,2)(3\,4)$ times $(1\,2)(3\,5)$ is a three-cycle. The test by sizes only excludes.'
+- part: 'The order of the work'
+  ask: 'In which order does one fill the data sheet of a small group that acts on few points?'
+  say: 'Sort the elements by what one sees, by the factor and the number of fixed points, or by the cycles. Find out which of the same sort are conjugate in the group, and check that the sizes add up. Then look for normal subgroups among the unions of classes, and count the Sylow subgroups.'

@@ -17,3 +17,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.abelian.divisible-structure
+  capability: read
+  reason: The theorem supplies the invariants $r_0$ and $r_p$ and the direct-sum description requested in all parts.
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The definition introduces $\mathbb{Q}$, $\mathbb{Q}/\mathbb{Z}$ and $\mathbb{Z}(2^\infty)$ occurring in the three quotients.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient group construction is needed for $\mathbb{Q}^2/\langle (1, 1) \rangle$ and the other quotients in the question.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The external direct product explains $\mathbb{Q}^2$ and $\mathbb{Z}(2^\infty) \times \mathbb{Z}(2^\infty)$ before quotienting.

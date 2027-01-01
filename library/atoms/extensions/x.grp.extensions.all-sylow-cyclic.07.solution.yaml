@@ -21,6 +21,28 @@ references:
 - grp.sylow.order-pq
 - grp.zoo.c7-c3
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The odd orders $3,5,7,11,13,17,19$ are ruled out because every group of prime order is cyclic.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: A cyclic group is abelian, so the prime-order cases and the cyclic groups of order $15$ are not non-abelian.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: The order $9$ is excluded because every group of order $p^2$ is abelian.
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: The order $15=3\cdot5$ is excluded because $3$ does not divide $5 - 1$, which forces every group of that order to be cyclic.
+- atom: grp.extensions.z-group-converse
+  capability: apply
+  reason: The existence of a Z-group $G(7,3,2)$ of order $21$ from $2^3\equiv1\pmod7$ is the converse theorem.
+- atom: grp.extensions.metacyclic-group
+  capability: apply
+  reason: The generators $a,b$ and the relation $bab^{-1}=a^2$ used to test the centre come from the definition of $G(7,3,2)$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The computation that $a^ib^j$ is central only for $i\equiv0\pmod7$ and $j\equiv0\pmod3$ uses the definition of the centre.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

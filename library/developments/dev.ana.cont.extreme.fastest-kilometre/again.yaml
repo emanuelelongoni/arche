@@ -1,0 +1,36 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'The best one, if there is one'
+  ask: >-
+    A runner is at the place $t^2$ at the time $t$, for $0 \le t \le 1$. Why has she no fastest stretch? Where has
+    the best one gone?
+  say: >-
+    Between the times $u < v$ her average speed is $u + v$. This comes as close as one likes to $2$, but no stretch
+    has it. Stretches whose speeds converge to $2$ shrink to the finish, and a single point is not a stretch. A
+    calculation that begins with "let this be the best one" can say what the best one would have to be. It does
+    not prove that there is one.
+- part: 'Better and better kilometres'
+  ask: >-
+    Why does a continuous function on $[a, b]$, with $a \le b$, have a largest value?
+  say: >-
+    Choose points whose values converge to the least upper bound, or grow beyond every bound if there is none.
+    Some of them converge, since they lie between $a$ and $b$, and the limit lies in the interval because it has
+    its ends. As the function is continuous there, its value at the limit is the limit of the values. So there is
+    a bound, and it is taken.
+- part: 'How often must the watch look?'
+  ask: >-
+    What more does uniform continuity ask than continuity? Why do continuous functions on $[a, b]$ have it?
+  say: >-
+    One $\delta$ for all points at once, and not one for each point. Let $\varepsilon$ be demanded. For each
+    point take a radius within which the values differ from its own by less than $\frac\varepsilon2$, and around it
+    the interval with half this radius. Finitely many of these intervals cover $[a, b]$, and the smallest of their
+    half radii is a $\delta$ for all. For two points closer than that lie within the full radius of one centre, and
+    both values are less than $\frac\varepsilon2$ away from the value there. On $(0, 1]$ the function $\frac1x$ is continuous and not uniformly
+    continuous.
+- part: 'Two tools'
+  ask: >-
+    What do the two tools do, selecting and covering?
+  say: >-
+    To select means to follow points whose values converge to the bound, and to look at the place to which some of
+    them converge. A covering does not look for a point: it makes one bound for all out of a bound near each
+    point, because finitely many of the sets are enough. Each of the two theorems, on the largest value and on the
+    one tolerance, can be proved in both ways.

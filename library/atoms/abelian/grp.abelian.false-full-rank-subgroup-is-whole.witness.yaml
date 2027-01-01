@@ -16,3 +16,16 @@ references:
 - grp.abelian.false-independent-set-extends-to-basis
 - grp.abelian.index-is-determinant
 - grp.abelian.rank-well-defined.proof-count-f-mod-2f
+requires:
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: The witness identifies $2e_1, \dots, 2e_n$ as a basis of the subgroup $2\mathbb{Z}^n$, using the notion of a basis of a free abelian group.
+- atom: grp.abelian.rank-of-free-abelian
+  capability: read
+  reason: Having exhibited a basis of $n$ elements, the witness concludes that $2\mathbb{Z}^n$ is free of rank $n$.
+- atom: grp.abelian.rank-well-defined.proof-count-f-mod-2f
+  capability: apply
+  reason: Step 2 of this proof gives the index $2^n$ of $2\mathbb{Z}^n$, which shows that the subgroup is not all of $\mathbb{Z}^n$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The witness says that $2\mathbb{Z}^n$ has index $2^n$ rather than being all of $\mathbb{Z}^n$, so the reader needs the index of a subgroup.

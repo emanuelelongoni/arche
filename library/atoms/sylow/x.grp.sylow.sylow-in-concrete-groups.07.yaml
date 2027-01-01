@@ -22,3 +22,22 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The lines ask about Sylow $p$-subgroups of $S_p$ and their number.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The lines speak of a single $p$-cycle and of the $p$-cycles contained in a subgroup.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The lines speak of an element of order $p$ in $S_p$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: One line speaks of the normaliser of a Sylow $p$-subgroup of $S_p$.
+- atom: grp.sylow.number-is-one-modulo-p
+  capability: read
+  reason: One line quotes the fact that the number of Sylow $p$-subgroups is $1$ modulo $p$.
+- atom: grp.cosets.fermat-euler
+  capability: read
+  reason: One line quotes Fermat's little theorem that $a^{p-1} \equiv 1 \pmod p$ for every $a$ prime to $p$.

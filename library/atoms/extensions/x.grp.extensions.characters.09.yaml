@@ -17,3 +17,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.extensions.character
+  capability: read
+  reason: The sets $K_\chi$ are defined using the values of a character, and part (b) quantifies over irreducible characters.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (a) asks that $K_\chi$ be normal and part (b) speaks of an arbitrary normal subgroup $N$.
+- atom: grp.extensions.eg-table-of-s4
+  capability: read
+  reason: Part (c) explicitly asks the reader to use the character table of $S_4$.

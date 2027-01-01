@@ -4,7 +4,7 @@ cluster: sylow
 status: draft
 body: For a group of each of the orders $40$, $56$ and $105$, and each prime $p$ dividing the order, list
   the values of $n_p$ that are not excluded by the theorem on the number of Sylow subgroups. For which
-  of the three orders does that list alone show that some Sylow subgroup is normal?
+  of the three orders do these lists alone show that, for some prime dividing the order, the Sylow subgroup is normal?
 source:
   path: lessons/groups/sylow/03-conjugacy-and-counting.md
   first: 643
@@ -14,3 +14,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: For each prime $p$ the question lists possible values of $n_p$ for the Sylow $p$-subgroups of the three orders.
+- atom: grp.sylow.counting
+  capability: read
+  reason: The possible values $n_p$ are those not excluded by the counting theorem for Sylow subgroups.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The final question asks for which orders the list alone shows that some Sylow subgroup is normal.

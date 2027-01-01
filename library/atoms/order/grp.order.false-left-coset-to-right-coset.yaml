@@ -11,6 +11,13 @@ source:
   first: 378
   last: 386
 references: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: It defines the left coset $gH$ and the right coset $Hg$ that the alleged rule would pair.
+- atom: grp.order.well-defined-map
+  capability: read
+  reason: It explains why a rule stated through representatives must give the same value for every name of a coset.
 relations:
 - relation: same-idea-as
   target: grp.cosets.false-gh-to-hg-well-defined

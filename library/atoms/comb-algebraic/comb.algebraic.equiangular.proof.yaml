@@ -16,6 +16,25 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: geo.motions.space
+  capability: read
+  reason: The vectors $v_i$ and their products $v_i\cdot v_j$ lie in $\mathbb R^n$ with its inner product, and $|v_i|=1$ uses its length.
+- atom: lin.nearest.cauchy-schwarz
+  capability: apply
+  reason: For unit vectors on different lines the inequality shows that $c<1$.
+- atom: lin.pivot.product
+  capability: apply
+  reason: Multiplying by $v_j^T$ from the left and by $v_j$ from the right evaluates the matrix products through the row-by-column rule.
+- atom: grp.linear.linear-independence
+  capability: read
+  reason: The matrices $v_iv_i^T$ are shown to be linearly independent by proving that $\sum_ia_iv_iv_i^T=0$ forces every $a_i=0$.
+- atom: lin.exchange.steinitz
+  capability: apply
+  reason: The $m$ independent matrices cannot exceed the dimension of the space that contains them.
+- atom: comb.count.binomial
+  capability: apply
+  reason: The off-diagonal symmetric entries correspond to choices of two indices, and the binomial coefficient counts these choices so that the dimension is $\frac{n(n+1)}2$.
 proves: comb.algebraic.equiangular
 parts:
 - id: idea

@@ -73,7 +73,8 @@ lemma normalOfOne (hl : l.Prime) (hG : Nat.card G = l * m) (hm : ¬ l ∣ m)
   obtain ⟨S, rfl⟩ := asSylow hl hG hm H hH
   exact S.normal_of_subsingleton
 
-/-- If a subgroup of order `l` is normal, it is the only one. -/
+/-- Let the order of the group be `l * m` with a prime `l` that does not divide `m`. If a subgroup of order `l` is
+normal, it is the only one. -/
 lemma oneOfNormal (hl : l.Prime) (hG : Nat.card G = l * m) (hm : ¬ l ∣ m) (H : Subgroup G)
     (hH : Nat.card H = l) (hn : H.Normal) :
     Nat.card {H : Subgroup G // Nat.card H = l} = 1 := by
@@ -127,7 +128,7 @@ end Counting
 
 /-! ### Groups of order `p * q` -/
 
-/-- The cyclic group of order `n`. -/
+/-- The cyclic group of order `n`, for `n > 0`. -/
 abbrev C (n : ℕ) : Type := Multiplicative (ZMod n)
 
 lemma cardC (n : ℕ) : Nat.card (C n) = n := Nat.card_zmod n
@@ -241,7 +242,8 @@ lemma recognise {G : Type*} [Group G] (hp : p.Prime) (hq : q.Prime) (hne : p ≠
   exact ⟨MulEquiv.ofBijective f ((Nat.bijective_iff_surjective_and_card f).mpr
     ⟨hs, le_antisymm (hle.trans hG.ge) (Nat.card_le_card_of_surjective f hs)⟩), h0, h1⟩
 
-/-- Commuting elements of orders `q` and `p` make the group cyclic. -/
+/-- In a group of order `p * q`, with different primes `p` and `q`, commuting elements of orders `q` and `p` make
+the group cyclic. -/
 lemma cyclicOfCommute {G : Type*} [Group G] (hp : p.Prime) (hq : q.Prime) (hne : p ≠ q)
     (hG : Nat.card G = p * q) {a b : G} (ha : orderOf a = q) (hb : orderOf b = p)
     (h : Commute a b) : IsCyclic G := by
@@ -250,7 +252,7 @@ lemma cyclicOfCommute {G : Type*} [Group G] (hp : p.Prime) (hq : q.Prime) (hne :
   rw [h.orderOf_mul_eq_mul_orderOf_of_coprime
     (by rw [ha, hb]; exact (Nat.coprime_primes hq hp).mpr hne.symm), ha, hb, hG, mul_comm]
 
-/-- A group of order `p * q` has elements of orders `q` and `p`, and the subgroup of order `q` is
+/-- For primes `p < q`, a group of order `p * q` has elements of orders `q` and `p`, and the subgroup of order `q` is
 normal; if the group is not abelian, conjugation by `b` raises `a` to a power `s` whose order modulo
 `q` is `p`. -/
 lemma relation {G : Type*} [Group G] (hp : p.Prime) (hq : q.Prime) (hpq : p < q)
@@ -325,8 +327,8 @@ lemma rootDvd (hp : p.Prime) (hq : q.Prime) {t : ZMod q} (ht : orderOf t = p) : 
     exact zero_ne_one this
   exact ht ▸ orderOf_dvd_of_pow_eq_one (ZMod.pow_card_sub_one_eq_one h0)
 
-/-- `Aff_p(q)`, the maps `x ↦ c x + d` on `ℤ/q` with `c ^ p = 1`, has order `p * q` and is not
-abelian. -/
+/-- If `p` divides `q - 1`, then `Aff_p(q)`, the maps `x ↦ c x + d` on `ℤ/q` with `c ^ p = 1`, has order `p * q`
+and is not abelian. -/
 lemma affine (hp : p.Prime) (hq : q.Prime) [Fact q.Prime] (hd : p ∣ q - 1) :
     Nat.card (Check02.aff q p) = p * q ∧ NonAbelian (Check02.aff q p) := by
   have : NeZero p := ⟨hp.ne_zero⟩

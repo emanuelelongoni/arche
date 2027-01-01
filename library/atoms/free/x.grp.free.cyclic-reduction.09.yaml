@@ -22,3 +22,13 @@ task:
   form: find-flaw
 references:
 - grp.free.false-cyclically-reduced-conjugates-are-equal
+requires:
+- atom: grp.free.cyclically-reduced-word
+  capability: read
+  reason: The argument deals with cyclically reduced words $c, d$ and with rotations $c'$, so those notions are needed.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The claim concerns $c$ and $d$ conjugate in $F$ and step (5) uses that $c'$ is conjugate to $c$, so the definition of conjugacy is needed.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The argument uses the reduced word $g$, its last letter, and inverse pairs at the two junctions, so reduced words and inverse pairs must be understood.

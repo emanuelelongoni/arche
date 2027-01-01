@@ -1,0 +1,133 @@
+.portrait .side,
+.portrait .glass,
+.portrait .way {
+  fill: none;
+  stroke: var(--ink-4);
+  stroke-width: 1.6;
+  vector-effect: non-scaling-stroke;
+}
+.portrait .glass {
+  stroke: var(--canopy);
+  stroke-width: 2.4;
+}
+.portrait .glass--two,
+.portrait .way {
+  stroke: var(--other);
+}
+.portrait .way {
+  stroke-width: 2.4;
+}
+.portrait .way__tip {
+  fill: var(--other);
+}
+.portrait .corner {
+  fill: var(--air);
+  stroke: var(--canopy);
+  stroke-width: 2;
+}
+.page .plate .portrait text {
+  font-size: 20px;
+}
+.portrait .flag {
+  fill: color-mix(in srgb, var(--canopy) 30%, transparent);
+  stroke: var(--canopy);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.portrait .flag--over {
+  fill: var(--air);
+}
+.portrait .flag--first {
+  fill: var(--canopy);
+}
+.page .plate .names {
+  width: auto;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 18px;
+}
+.page .plate .names :is(td, th) {
+  width: 40px;
+  height: 38px;
+  padding: 0;
+  text-align: center;
+  border: 0;
+}
+.names thead th {
+  color: var(--canopy-deep);
+  font-weight: 600;
+}
+.names button {
+  width: 36px;
+  height: 36px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--canopy-deep);
+  background: none;
+  border: 1.5px solid var(--hair, var(--ink-4));
+  border-radius: 10px;
+  cursor: pointer;
+}
+.names tr[data-now] {
+  background: color-mix(in srgb, var(--canopy) 14%, transparent);
+}
+.names tr[data-now] button {
+  color: var(--air);
+  background: var(--canopy);
+  border-color: var(--canopy);
+}
+.portrait .side--pale {
+  opacity: 0.45;
+}
+.portrait .side--new {
+  stroke: var(--other);
+  stroke-dasharray: 5 5;
+}
+.portrait .tag {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.portrait .tag:focus {
+  outline: none;
+}
+.portrait .tag:focus-visible .corner {
+  stroke-width: 4;
+}
+.portrait .corner--held {
+  stroke: var(--other);
+  stroke-width: 3.5;
+}
+.page .plate .motions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 1em;
+  padding: 0;
+  list-style: none;
+}
+.page .plate .motions li {
+  margin: 0;
+  padding: 2px 9px;
+  border: 1.5px solid var(--other);
+  border-radius: 9px;
+  font-size: 16px;
+}
+.page .plate .motions li::before {
+  content: none;
+}
+.page .plate .motions li[data-kept] {
+  background: color-mix(in srgb, var(--canopy) 16%, transparent);
+  border-color: transparent;
+}
+.portrait .mark {
+  fill: none;
+  stroke-width: 3.5;
+}
+.portrait .mark--one {
+  stroke: var(--other);
+}
+.portrait .mark--two {
+  stroke: var(--canopy);
+  stroke-dasharray: 5 4;
+}

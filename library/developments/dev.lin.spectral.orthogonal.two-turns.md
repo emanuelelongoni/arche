@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-orthogonal-map-look-like" of the inquiry "spectral" in docs/proposals/levels (issue 1297)
 checks: dev.lin.spectral.orthogonal.two-turns/checks/
 mathematics: dev.lin.spectral.orthogonal.two-turns/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -102,6 +104,10 @@ $(-b, a)$ and $(b, -a)$. In the first case $a = \cos\theta$ and $b = \sin\theta$
 
 ::drills pieces
 
+Two mirrors of your own show how reflections make a turn.
+
+::live lin-spectral/two-mirrors
+
 ## The axis
 
 Now back to the ball. In dimension three there are not many possibilities: three lines, or a line and a plane. Let the determinant be $1$, as for every turn. If there is a plane with a turn, whose determinant is $1$, then on the line $T$ is $1$. If there are three lines, the number of the signs $-1$ is even, so it is $0$ or $2$, and on at least one line $T$ is $1$. In each case some line stays fixed, point by point.
@@ -141,11 +147,15 @@ $(x, y, z) \mapsto (-y, -z, x)$. The matrix has only $0$ on the diagonal, so $1 
 :::
 
 [^ball]: ![ball]
-  The ball with the coordinate axes. The quarter turns are about $z$ and $x$. The dark line is the axis of the two together, and the two dots are the points that come back.
+  The ball with the coordinate axes. The quarter turns are about $z$ and $x$. The strong line is the axis of the two together, and the two dots are the points that come back.
 
 ::proofs to-the-axis
 
 ::drills axis
+
+Now choose two turns of your own.
+
+::live lin-spectral/own-turns
 
 :::write whole-proof proof | Pieces, and an axis
 Let $V$ be a real inner product space of finite dimension, and $T$ an operator on $V$ with $T^*T = 1$. Prove without looking back:

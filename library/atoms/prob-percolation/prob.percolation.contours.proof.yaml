@@ -21,6 +21,19 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: comb.graphs.graph
+  capability: apply
+  reason: The square grid, its dual and the edge set $F$ are graphs, and the argument uses paths, cycles and degrees in them.
+- atom: comb.walks.connected
+  capability: apply
+  reason: Part (b) uses a connected component $D$ of the complement and the fact that a function unchanged across internal edges is constant on the connected set $C$.
+- atom: comb.graphs.eulerian
+  capability: apply
+  reason: All degrees in $F$ are even, so the components of $F$ can be traversed in closed trails and split into cycles $F_1,\ldots,F_m$.
+- atom: nt.division.congruence
+  capability: apply
+  reason: Congruences modulo $2$ make changes at crossed edges additive, and uniqueness then gives $h_0\equiv h_1+\cdots+h_m\pmod2$.
 proves: prob.percolation.contours
 parts:
 - id: idea

@@ -39,6 +39,34 @@ references:
 - grp.pgroups.maximal-subgroup-count
 - tech.count-two-ways
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The additive group $E=C_p^n$ has every non-zero element of order $p$, which is used in both counts.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element $x\ne0$ of order $p$ generates a cyclic subgroup with $p$ elements, which is the unique subgroup of order $p$ containing $x$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A group of order $p$ is cyclic, so a subgroup of order $p$ has $p-1$ non-zero elements, a quotient $E/H$ of order $p$ is cyclic, and a non-zero image in $C_p$ is all of $C_p$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: A subgroup $H$ of index $p$ yields the quotient $E/H$ of order $p$ with coset multiplication.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A subgroup of order $p^{n-1}$ in $E$ of order $p^n$ has index $p$.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: The natural map $E\to E/H$ is a homomorphism onto the quotient with kernel $H$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The kernel of a non-zero homomorphism onto $C_p$ has index $p$, as the text invokes.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: Homomorphisms from $E$ with kernel exactly $H$ factor through the quotient $E/H$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: There are $p-1$ injective homomorphisms from a group of order $p$ to $C_p$, counted by the automorphisms of $C_p$.
 annotations:
   technique_note:
   - '[[tech.count-two-ways]], twice; [[tech.pin-down-a-map-by-generator-images]] for the number of homomorphisms.'

@@ -20,3 +20,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.series.normal-endomorphism
+  capability: read
+  reason: Every part of the question is about normal endomorphisms, so the defining identity for normality must be understood.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Parts (a) and (c) speak of a normal subgroup of $G$ and of images being normal.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Parts (b) and (f) use $Z(G)$, the centre of the group.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (e) uses the quotient group $G/N$ and the coset map $xN\mapsto f(x)N$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part (a) refers to the image of an endomorphism, so image of a homomorphism is needed.

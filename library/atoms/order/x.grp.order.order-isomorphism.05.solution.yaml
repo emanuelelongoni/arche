@@ -23,6 +23,16 @@ references:
 - grp.order.finite-injective-iff-surjective
 - grp.order.finite-monotone-bijection.proof-count-comparable-pairs
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: Steps (1) and the closing claim turn on the difference between a map preserving $x \le y$ and reflecting it, so the two notions must be known here.
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: The conclusion says that an order-preserving bijection is an automorphism of $P$, so the definition tells the reader what still has to be checked beyond bijectivity.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: Step (3) is accepted only when $R$ is finite, because there an injective map from $R$ to itself is surjective.
 annotations:
   technique_note:
   - None from the registry. The solution tests each step's warrant. The faulty step is the move [[tech.compare-sizes-to-force-equality]]

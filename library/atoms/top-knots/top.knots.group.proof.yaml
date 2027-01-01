@@ -20,6 +20,25 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: top.knots.diagram
+  capability: read
+  reason: The conjugation formulas are followed through moves I, II and III of knot diagrams.
+- atom: top.knots.colouring
+  capability: read
+  reason: The colouring equation $z=2x-y$ is matched in part (b) with the reflection relation in the dihedral group.
+- atom: grp.zoo.dn-vertex-labelling
+  capability: apply
+  reason: The label description gives the reflections $\sigma_a$ on $\mathbb Z/n$ and the identity $\sigma_a\sigma_b\sigma_a^{-1}=\sigma_{2a-b}$.
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: The presentation property turns $n$-colourings into homomorphisms from $\pi(D)$ sending every generator to a reflection.
+- atom: top.knots.trefoil
+  capability: apply
+  reason: The trefoil described there is the three-crossing diagram to which part (b) and the presentation in part (c) are applied.
+- atom: grp.free.cyclic-and-abelian-presentations
+  capability: apply
+  reason: A circle has one arc and no crossing, so its presentation with one generator and no relation is identified with $\mathbb Z$.
 proves: top.knots.group
 parts:
 - id: idea

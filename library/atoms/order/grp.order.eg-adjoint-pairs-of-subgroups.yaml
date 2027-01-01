@@ -20,3 +20,19 @@ references:
 - grp.order.eg-core-as-interior
 - grp.order.galois-closure
 - grp.order.maps-induced-on-subgroups
+requires:
+- atom: grp.cosets.normal-closure
+  capability: read
+  reason: The equivalence $ncl_G(H)\le M$ if and only if $H\le M$ uses that $ncl_G(H)$ is the least normal subgroup containing $H$.
+- atom: grp.cosets.core
+  capability: read
+  reason: The equivalence $M\le H$ if and only if $M\le core_G(H)$ uses the description of $core_G(H)$ as the greatest normal subgroup inside $H$.
+- atom: grp.order.galois-connection
+  capability: read
+  reason: Calling $\operatorname{ncl}_G$ a lower adjoint and $\operatorname{core}_G$ an upper adjoint applies the notion of an adjunction between the two subgroup posets.
+- atom: grp.order.galois-closure
+  capability: apply
+  reason: The preservation of joins by $ncl_G$ and of meets by $core_G$ is obtained from statement 6 of this theorem.
+- atom: grp.order.eg-core-as-interior
+  capability: apply
+  reason: The agreement of joins in the normal-subgroup poset with joins in $Sub(G)$ is taken from the description of the normal subgroups in this example.

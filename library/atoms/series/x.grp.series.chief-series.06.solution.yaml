@@ -28,6 +28,31 @@ references:
 - grp.zoo.false-a4-normality-is-transitive.witness
 - grp.zoo.false-normal-in-normal-is-normal.witness
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.series.chief-series
+  capability: read
+  reason: The answers apply the definition of a chief series and of a $G$-isomorphic chief factor throughout.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: Part (a) uses that the only normal subgroups of $A_4$ are $1$, $V_4$ and $A_4$, so $A_4 > V_4 > 1$ is a chief series.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: 'Parts (a) and (e) use the Klein four-group $V_4$: its subgroup $\langle a \rangle$ is normal in $V_4$, and $V_4$ is abelian, so it acts trivially on its chief factors.'
+- atom: grp.series.chief-series-exists
+  capability: apply
+  reason: Part (b) is part 3 of the existence theorem for chief series of finite groups.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Part (c) uses that in an abelian group every subgroup is normal, so normal and subnormal series coincide.
+- atom: grp.series.composition-iff-unrefinable
+  capability: apply
+  reason: Part (c) uses that composition series are the series without repeated terms that cannot be refined by a subnormal series.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: Part (d) uses the subgroups in the chain $D_4 > \langle r^2, s \rangle > \langle s \rangle > 1$ to see that it is a composition series.
+- atom: grp.zoo.dn-normal-subgroups
+  capability: apply
+  reason: Part (d) uses the normal subgroups of $D_4$ to see that $\langle s \rangle$ is not normal and that all chief factors have order $2$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]]: the witnesses are $A_4$, $D_4$ and $V_4$.'

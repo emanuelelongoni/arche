@@ -22,3 +22,10 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.order.supremum
+  capability: read
+  reason: The terms upper bound, least upper bound, infimum and supremum in the quoted lines are all defined by that entry.
+- atom: grp.foundations.meet-and-join
+  capability: read
+  reason: Line (F) uses the join notation for the supremum of $S$, so the join and meet definition is needed.

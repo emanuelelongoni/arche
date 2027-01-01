@@ -1,0 +1,30 @@
+# How the two proofs hang together (web/lib/proofmap.ts). A strut from below says that the statement above uses the one below.
+alt: >-
+  Two proofs of Cayley's theorem, drawn as two stems on one ground. The left one takes the theorem on the core for the subgroup that contains only e. The right one asks where the permutation of g carries e. Both stand on the fact that only e leaves the point e in its place.
+caption: 'Both proofs stand on the same fact. The right one uses it directly. The left one takes the way through the core, which is also there for larger subgroups.'
+height: {wide: 472, narrow: 512}
+ground: {wide: 330, narrow: 350}
+rooms:
+  goal:
+    text: 'Every group is isomorphic to<br>a group of permutations'
+    wide: [50, 52, 50, 84]
+    narrow: [50, 52, 84, 88]
+    tone: goal
+  left:
+    text: '**By the core**<br>of $\lbrace e \rbrace$: nothing<br>is forgotten on<br>its cosets'
+    wide: [24, 224, 36, 132]
+    narrow: [23, 235, 43, 150]
+  right:
+    text: '**Where $e$ goes**<br>$x \mapsto gx$ carries<br>$e$ to $g$, and so<br>it tells $g$'
+    wide: [76, 224, 36, 132]
+    narrow: [77, 235, 43, 150]
+  ground:
+    text: 'Let $G$ move its own elements:<br>only $e$ leaves the point $e$ in its place'
+    wide: [50, 402, 56, 92]
+    narrow: [50, 432, 86, 112]
+    tone: ground
+struts:
+  - [left, goal, 14, -20]
+  - [right, goal, 14, 20]
+  - [ground, left, 14, -20]
+  - [ground, right, 14, 20]

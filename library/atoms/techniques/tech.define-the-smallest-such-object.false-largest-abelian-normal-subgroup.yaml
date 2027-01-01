@@ -14,3 +14,10 @@ source:
   last: 203
 references:
 - grp.sylow.p-core
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The claim selects the abelian normal subgroups of $G$, so the defining commutation condition is in use.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The family among which a largest member is claimed consists of normal subgroups.

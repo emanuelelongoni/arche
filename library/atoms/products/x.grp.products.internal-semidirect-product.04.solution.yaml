@@ -22,6 +22,37 @@ references:
 - grp.products.semidirect-finite-criterion
 - grp.products.semidirect-relabel-factors
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The first step needs $\langle x\rangle$ to have order $p$, so that the factor has the size required by the finite criterion.
+- atom: grp.products.semidirect-finite-criterion
+  capability: apply
+  reason: The coprime orders $q$ and $p$ multiply to $|G|$, and the finite criterion then gives $G=N\rtimes\langle x\rangle$.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: This identifies the internal decomposition $G=N\rtimes\langle x\rangle$ with an external semidirect product under conjugation.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Groups of prime order are cyclic, which supplies the identifications $N\to C_q$ and $\langle x\rangle\to C_p$.
+- atom: grp.products.semidirect-relabel-factors
+  capability: apply
+  reason: The relabelling theorem turns $N\rtimes_\varphi\langle x\rangle$ into $C_q\rtimes_\psi C_p$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It states that $\operatorname{Aut}(C_q)$ has order $q-1$, the group in which the image of $\varphi$ lies.
+- atom: grp.homs.order-of-image-finite-domain
+  capability: apply
+  reason: The image of $\varphi$ has order dividing $p$, so it is $1$ or $p$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem makes a subgroup of order $p$ impossible in a group of order $q-1$ when $p$ does not divide $q-1$.
+- atom: grp.products.crt
+  capability: apply
+  reason: The coprime cyclic groups $C_q$ and $C_p$ combine to $C_{pq}$ by the Chinese remainder theorem.
+- atom: grp.products.semidirect-direct-iff-trivial-action
+  capability: apply
+  reason: With the action trivial, the external semidirect product is the direct product, so the isomorphism $\mu$ exhibits $G$ as the internal direct product of $N$ and $\langle x\rangle$.
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]].'

@@ -22,6 +22,22 @@ references:
 - grp.abelian.torsion-generators-finite
 - tech.compare-sizes-to-force-equality
 - tech.cover-by-a-product-of-cyclics
+requires:
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The missing step begins by observing that the image of the homomorphism $\mu$ is a subgroup of $A$.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Since the image contains $u$ and $v$, it contains $\langle u\rangle$ and also the element $v\notin\langle u\rangle$, so it is strictly larger than $\langle u\rangle$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem says that the order of the image divides $p^2$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Because $u$ has order $p$, the subgroup $\langle u\rangle$ has order $p$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The elements $u=\mu(u,e)$ and $v=\mu(e,v)$ are known to have order $p$.
 annotations:
   technique_note:
   - '[[tech.cover-by-a-product-of-cyclics]], [[tech.compare-sizes-to-force-equality]].'

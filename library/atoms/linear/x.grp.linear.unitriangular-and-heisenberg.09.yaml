@@ -22,3 +22,13 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The ambient group $U_n(F)$ and its subgroup notation are read in the upper unitriangular setting defined there.
+- atom: grp.linear.superdiagonal-filtration
+  capability: read
+  reason: The levels $U_{n,i}$, $U_{n,j}$ and $U_{n,i+j}$ together with $\mathcal{N}_{i+j+1}$ are the levels and matrix sets defined there.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The bracket $[x,y]$ appearing in the assertion is the commutator defined there.

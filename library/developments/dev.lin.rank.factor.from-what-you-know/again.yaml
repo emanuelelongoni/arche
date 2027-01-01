@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'What was forgotten'
+  ask: 'You know $T(v)$. When can $S(v)$ be computed from it by a linear map?'
+  say: 'Exactly if $S$ forgets all that $T$ forgets: $\ker T \subseteq \ker S$. If not, some $v$ has $T(v) = 0$ and $S(v) \neq 0$. Then $v$ and $0$ look alike, and no function at all can help.'
+- part: 'What can be reached'
+  ask: 'When is there a linear plan $R$ with $T(R(z)) = S(z)$ for all orders $z$? Where does one have to be careful in the proof?'
+  say: 'Exactly if $T$ reaches all that $S$ reaches: $\operatorname{im} S \subseteq \operatorname{im} T$. One may choose the settings only for the members of a basis of the orders. If one chooses for each order separately, the plan need not be linear.'
+- part: 'Undoing'
+  ask: 'Which linear maps can be undone afterwards, and for which can one prepare beforehand?'
+  say: 'The injective ones have an $R$ with $R \circ T = \mathrm{id}$, and the surjective ones have an $R$ with $T \circ R = \mathrm{id}$. Between spaces of the same finite dimension each of the two equations gives the other.'
+- part: 'Where the field was needed'
+  ask: 'The map $x \mapsto 2x$ on the whole numbers forgets only $0$. Why can it not be undone by a map of the whole numbers that respects sums?'
+  say: 'Such an $R$ would have $R(1) + R(1) = R(2) = 1$. On the even numbers all is well, but $R$ cannot be extended to the others: the even numbers have no complement in $\mathbb{Z}$. Over a field there always is one.'

@@ -37,6 +37,46 @@ references:
 - tech.compare-sizes-to-force-equality
 - tech.count-elements-by-order
 - tech.follow-a-sylow-into-subgroup-or-quotient
+requires:
+- atom: grp.zoo.sl2-f3
+  capability: read
+  reason: It supplies the order $24 = 8 \cdot 3$ of $SL_2(\mathbb{F}_3)$, the group of matrices of determinant $1$ over $\mathbb{F}_3$.
+- atom: grp.linear.sl-normal-in-gl
+  capability: apply
+  reason: It makes $\det$ a homomorphism from $GL_2(\mathbb{F}_3)$ onto $\mathbb{F}_3^\times$ and $SL_2(\mathbb{F}_3)$ a normal subgroup.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: It evaluates the determinants of $i$ and $j$ as $1$ and $-1 - 1 = -2 = 1$, and gives $\det(-g) = (-1)^2 \det g$.
+- atom: grp.sylow.eg-gl2-f3
+  capability: apply
+  reason: It supplies the Sylow $2$-subgroup $S$ of $GL_2(\mathbb{F}_3)$ whose determinant $1$ matrices give the Sylow $2$-subgroup of $SL_2(\mathbb{F}_3)$.
+- atom: grp.sylow.sylow-of-normal-subgroup
+  capability: apply
+  reason: It shows that the determinant $1$ matrices in $S$ form a Sylow $2$-subgroup of $SL_2(\mathbb{F}_3)$.
+- atom: grp.sylow.sylow-of-gl
+  capability: apply
+  reason: It gives the eight elements of order $3$ in $GL_2(\mathbb{F}_3)$ as the non-identity elements of the four conjugates of $U$.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: It supplies the multiplication rules of $Q_8$ that the matrices $\pm I,\pm i,\pm j,\pm k$ satisfy.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: It turns the closure of the eight matrices under the rules of $Q_8$ into the statement that they form a subgroup.
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: It gives that a Sylow $2$-subgroup of $SL_2(\mathbb{F}_3)$ has $8$ elements.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It fixes the meaning of the element orders $3$ and $6$ used to exclude the $16$ elements from a Sylow $2$-subgroup.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: It makes every element of a Sylow $2$-subgroup have $2$-power order, so it contains none of the $16$ elements of order $3$ or $6$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: It concludes from uniqueness of the Sylow $2$-subgroup that it is normal.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: It supplies matrix addition and multiplication used to compute $i^2 = j^2 = -I$, $k = ij$, $k^2 = -I$ and $ji = -k$.
 annotations:
   technique_note:
   - '[[tech.follow-a-sylow-into-subgroup-or-quotient]], [[tech.count-elements-by-order]]; [[tech.compare-sizes-to-force-equality]]

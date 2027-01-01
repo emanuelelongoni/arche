@@ -12,6 +12,19 @@ source:
   last: 228
 refutes: tech.define-on-generators-and-check-relations.false-relations-hold-so-the-map-is-injective
 references: []
+requires:
+- atom: grp.zoo.v4
+  capability: apply
+  reason: It lists $V_4=\{e,a,b,ab\}$ with $a^2=b^2=e$, so the kernel of the map contains the nonidentity element $ab$.
+- atom: grp.free.cyclic-and-abelian-presentations
+  capability: apply
+  reason: It supplies the presentation $C_2\times C_2=\langle a,b\mid a^2,\ b^2,\ a b a^{-1} b^{-1}\rangle$ whose relators are evaluated at $c$.
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: Because $c^2=e$, all three relators have value $e$, so there is a homomorphism with $a\mapsto c$ and $b\mapsto c$.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: The kernel contains $\{e,ab\}$ and is therefore not trivial, so the homomorphism is not injective.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B39.lean
   declaration: Arche.Lessons.Sol.L8.B39.relations_hold_not_injective

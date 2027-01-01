@@ -12,3 +12,13 @@ source:
   last: 434
 references:
 - grp.nilpotent.normal-meets-centre
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis quantifies over every non-trivial normal subgroup, so the meaning of normality is needed.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The condition says such a subgroup meets the centre in more than the identity, so the centre of a group must be defined.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The conclusion is that the finite group is nilpotent, so the definition of a nilpotent group is needed.

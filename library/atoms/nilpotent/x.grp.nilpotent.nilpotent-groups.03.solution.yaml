@@ -28,6 +28,25 @@ references:
 - grp.nilpotent.series-terms-characteristic
 - grp.nilpotent.upper-central-series
 - tech.induct-along-a-series
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: It fixes the meaning of nilpotence and of the class bounds $d+i$ used in both parts.
+- atom: grp.nilpotent.upper-central-series
+  capability: apply
+  reason: It gives $Z_i(G)/Z_{i-1}(G)=Z(G/Z_{i-1}(G))$ in the induction step.
+- atom: grp.nilpotent.series-terms-characteristic
+  capability: apply
+  reason: The terms $Z_i$ are normal, so the quotients by them exist.
+- atom: grp.nilpotent.closure-properties
+  capability: apply
+  reason: Nilpotence passes to quotients, with the stated class bound, both for $G/Z_i$ and for quotients of $G/N$.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: It supplies $G/Z_i\cong (G/Z_{i-1})/Z(G/Z_{i-1})$ and $G/Z_i\cong (G/N)/(Z_i/N)$.
+- atom: grp.nilpotent.central-quotient-criterion
+  capability: apply
+  reason: If $\bar G/Z(\bar G)$ has class $d$, it gives $\bar G$ class at most $d+1$.
 annotations:
   packaging:
   - Induction on $i$.

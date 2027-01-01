@@ -22,3 +22,19 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.abelian.elementary-divisors
+  capability: read
+  reason: The question asks for an ordering that proves two finite abelian groups with the same elementary divisors are isomorphic, so the definition of elementary divisors and the primary cyclic decomposition must be understood.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Line D assigns order $q_i$ to the generators $g_i$ and $h_i$ and line F uses it, so the order of an element must be understood.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Lines C and H use a homomorphism and ask when it is bijective, so the definition of a homomorphism is needed.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: Line E reasons from the two groups having the same exponent, so the definition of the exponent of a group is required.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The goal is to prove that the two groups are isomorphic, so the meaning of an isomorphism is needed.

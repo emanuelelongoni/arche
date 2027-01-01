@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The groups in the inclusion $S \le H \le SL_n(F)$ are subgroups of the special linear group.
+- atom: grp.linear.projective-space-action
+  capability: read
+  reason: The point $x$ of $P^{n-1}(F)$ is what the stabiliser fixes.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The subgroup $S$ is by definition the stabiliser of $x$ in $SL_n(F)$.

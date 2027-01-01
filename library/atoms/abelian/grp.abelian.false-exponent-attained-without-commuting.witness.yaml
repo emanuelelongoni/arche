@@ -12,3 +12,13 @@ source:
   last: 260
 refutes: grp.abelian.false-exponent-attained-without-commuting
 references: []
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The witness uses the group $S_3$ of permutations of three points, whose construction this data sheet defines.
+- atom: grp.zoo.s3-exponent
+  capability: apply
+  reason: The refutation uses the value that the exponent of $S_3$ is $6$, which is the theorem on the exponent of $S_3$.
+- atom: grp.abelian.exponent-of-a-group
+  capability: read
+  reason: To compare the exponent $6$ with the largest element order $3$, the reader needs the definitions of exponent and largest element order.

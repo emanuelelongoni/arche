@@ -14,3 +14,16 @@ refutes: grp.homs.false-intersection-distributes
 references:
 - grp.cosets.dedekind-law
 - grp.zoo.v4
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The sets $X=\{e,ab\}$, $Y=\{e,a\}$ and $Z=\{e,b\}$ lie in $V_4$, where $a$, $b$ and $ab$ have order $2$.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The evaluation $YZ=\{e,a,b,ab\}=V_4$ uses the product of the subgroups $Y$ and $Z$.
+lean:
+  path: lean/Arche/Lessons/EasyPieces/IntersectionDistributes.lean
+  declaration: Arche.Lessons.EasyPieces.IntersectionDistributes.main
+  scope: 'The Klein four-group as pairs mod 2 with the three subgroups of the entry: YZ is everything, X meets YZ
+    in X, and the right side is trivial. The false claim is refuted, and Dedekind''s law is proved for all groups
+    in Type. Left out: the remark on the butterfly.'

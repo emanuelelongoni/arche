@@ -1,0 +1,159 @@
+owner: dev.geo.conics.cone.same-at-both-ends
+piles:
+- name: cut
+  title: Balls, foci, half axes
+  show: 3
+  note: '*Three numbers and one equation.* $2a$ is the sum of the distances, $2c$ the distance of the foci, and $a^2 = b^2 + c^2$.'
+  items:
+  - id: dev.geo.conics.cone.same-at-both-ends/from-foci
+    marks: {purpose: use-the-definition, capability: apply, about: [geo.conics.focal], needs: [], world: an ellipse, load: 1}
+    form: numbers
+    question: Take the set of all points of the plane whose distances from two points $6$ apart have the sum $10$. It is an ellipse.
+    rows:
+    - How long is it?
+    - How wide is it?
+    answer:
+    - 10
+    - 8
+    explanation: $2a = 10$ and $2c = 6$. So $b^2 = 25 - 9 = 16$, and the width is $2b = 8$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.cone.same-at-both-ends/other-balls
+    marks: {purpose: read-on-the-cone, capability: apply, about: [geo.conics.dandelin-ellipse], needs: [], world: a paper cone, load: 2}
+    form: numbers
+    question: The cone has $\alpha = 45^\circ$, and a plane touches a ball with the radius $1$ and one with the radius $16$ on different sides, both in
+      the upper half. Each ball also touches the cone in a circle. For a cone and its two balls $b^2$ is the product of the two radii.
+    rows:
+    - the length of the cut
+    - the width of the cut
+    answer:
+    - 15
+    - 8
+    explanation: The centres have the heights $\sqrt2$ and $16\sqrt2$. So $2a = \frac{15\sqrt2}{\sqrt2} = 15$. And $b^2 = 1 \cdot 16$, so $2b = 8$. As a check, the foci have the distance $2c$ with $(2c)^2 = (15\sqrt2)^2 - 17^2 = 161$, and $15^2 - 161 = 64 = 8^2$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.cone.same-at-both-ends/horizontal
+    marks: {purpose: special-case, capability: recognise, about: [geo.conics.dandelin-ellipse], needs: [], world: a horizontal cut, load: 1}
+    form: choice
+    question: The plane is perpendicular to the axis of the cone and does not contain the tip. Where do the two balls touch it?
+    options:
+    - both at the same point
+    - at two different points
+    - the lower one not at all
+    - each along a circle
+    notes:
+    - ''
+    - Look from the side. Where is the lowest point of the upper ball?
+    - Start with a tiny ball near the tip and let it grow and rise, so that it always touches the cone all around. Does its top reach the plane?
+    - How many common points have a ball and a plane that touches it?
+    answer: 0
+    explanation: Both touch it on the axis. The foci fall together, and the cut is a circle around this point.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.cone.same-at-both-ends/which-point
+    marks: {purpose: use-the-definition, capability: recognise, about: [geo.conics.focal], needs: [], world: points beside an ellipse, load: 1}
+    form: choice
+    question: Let $E$ be the ellipse of the points $X$ with $|X - F_1| + |X - F_2| = 8$, where the foci are $5$ apart. For which of these sums does a point
+      lie *inside* $E$?
+    options:
+    - $7$
+    - $8$
+    - $9$
+    - $4$
+    notes:
+    - ''
+    - Where does the sum $8$ lead?
+    - Go along the line through the foci. What happens to the sum once you have passed a focus?
+    - Can the sum be less than the distance of the foci?
+    answer: 0
+    explanation: Inside the sum is less than $8$, and $7$ occurs. With the foci at $(\pm2.5, 0)$ the point $(3.5, 0)$ has the distances $1$ and $6$, and it is inside, since the ellipse reaches to $(4, 0)$. But it is never less than $5$, by the triangle inequality. So no point has the sum $4$.
+    lean:
+      status: open
+      scope: To be written.
+- name: equations
+  title: Which curve is it?
+  show: 3
+  note: '*First the part of degree two.* Two eigenvalues of the same sign, of different signs, or one that is zero. Then look at what is left.'
+  items:
+  - id: dev.geo.conics.cone.same-at-both-ends/signs
+    marks: {purpose: signs-of-the-eigenvalues, capability: apply, about: [geo.table.by-motion], needs: [], world: an equation, load: 1, belief: The mixed
+        term does not matter for the kind of curve.}
+    form: choice
+    question: Which curve is $x^2 + 4xy + y^2 = 1$?
+    options:
+    - a hyperbola
+    - an ellipse
+    - a parabola
+    - two lines
+    notes:
+    - ''
+    - Find the determinant of the matrix with the entries $1, 2, 2, 1$.
+    - Is an eigenvalue zero?
+    - When does a conic with eigenvalues of different signs become two lines?
+    answer: 0
+    explanation: The matrix has the eigenvalues $3$ and $-1$. The equation becomes $3u^2 - v^2 = 1$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.cone.same-at-both-ends/almost-nothing
+    marks: {purpose: compare-the-signs, capability: recognise, about: [geo.table.by-motion], needs: [], world: equations of degree two, load: 2}
+    form: choice
+    many: true
+    question: Which of these sets are neither an ellipse nor a hyperbola nor a parabola?
+    options:
+    - $x^2 + 2xy + y^2 = 4$
+    - $x^2 - 2x + y^2 + 1 = 0$
+    - $x^2 + y = 0$
+    - $xy = 1$
+    notes:
+    - ''
+    - ''
+    - Which curve is $y = -x^2$?
+    - Turn the axes by $45^\circ$.
+    answer:
+    - 0
+    - 1
+    explanation: The first is $(x + y)^2 = 4$, two parallel lines. The second is $(x - 1)^2 + y^2 = 0$, one point. The third is a parabola, and the fourth
+      is a hyperbola.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.cone.same-at-both-ends/plane-through-tip
+    marks: {purpose: shift-to-the-tip, capability: explain, about: [geo.table.which-cones], needs: [], world: planes and a cone, load: 2, belief: A steep
+        plane cuts a parabola.}
+    form: choice
+    question: A plane does not contain the tip of a cone. The parallel plane through the tip contains exactly two lines of the cone. What does the first
+      plane cut?
+    options:
+    - a hyperbola
+    - a parabola
+    - an ellipse
+    - two lines
+    notes:
+    - ''
+    - Then the parallel plane contains just one line of the cone.
+    - Then the parallel plane meets the cone only in the tip.
+    - This is what the plane through the tip cuts.
+    answer: 0
+    explanation: The curve runs away in the two directions of these lines.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.cone.same-at-both-ends/parabola-focus
+    marks: {purpose: use-the-definition, capability: apply, about: [geo.conics.focal], needs: [], world: a parabola, load: 1}
+    form: numbers
+    question: The parabola $y^2 = 12x$ consists of the points with the same distance from a point $(f, 0)$ and from a line $x = -f$. The point with $x =
+      5$ and $y > 0$ lies on it.
+    rows:
+    - $f$
+    - the distance of the point from the focus
+    answer:
+    - 3
+    - 8
+    explanation: '$4f = 12$. The distance from the line $x = -3$ is $5 + 3 = 8$. Check: $y^2 = 60$ and $(5-3)^2 + 60 = 64$.'
+    lean:
+      status: open
+      scope: To be written.

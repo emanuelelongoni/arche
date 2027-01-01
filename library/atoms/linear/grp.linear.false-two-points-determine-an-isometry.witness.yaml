@@ -13,6 +13,13 @@ source:
 refutes: grp.linear.false-two-points-determine-an-isometry
 references:
 - grp.linear.isometry-determined-by-three-points
+requires:
+- atom: grp.linear.plane-isometry
+  capability: read
+  reason: The map $\mathrm{Ref}(0)$ is an isometry of the plane, the class of maps discussed in the claim.
+- atom: grp.linear.o2-rotations-and-reflections
+  capability: read
+  reason: The notation $\mathrm{Ref}(0)$ and the fact that it is the reflection in the $x_1$-axis, fixing $0$ and $e_1$ and sending $e_2$ to $-e_2$, come from the description of the isometries fixing $0$.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B14.lean
   declaration: Arche.Lessons.Sol.L4.B14.two_points_do_not_determine

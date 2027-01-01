@@ -21,3 +21,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: The definition of $C(A)$ uses the phrase that elements commute with every element of $A$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Part (d) takes $A = \lbrace (1\,2) \rbrace$ in $S_4$, so the symmetric group on four points is needed.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The entry $(1\,2)$ is a cycle, whose action as a permutation is used in the calculation in $S_4$.

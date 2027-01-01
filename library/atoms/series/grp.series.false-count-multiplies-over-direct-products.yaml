@@ -12,3 +12,16 @@ source:
   last: 479
 references:
 - grp.series.counting-composition-series
+requires:
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The formula uses the composition lengths $l(A)$ and $l(B)$.
+- atom: comb.count.binomial
+  capability: read
+  reason: The right-hand side contains the binomial coefficient $\binom{l(A) + l(B)}{l(A)}$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The claim concerns the direct product $A \times B$ of two finite groups.
+- atom: grp.series.counting-composition-series-flags-and-shuffles
+  capability: read
+  reason: It defines $c(G)$ as the number of composition series and states the coprime product formula used in the claim.

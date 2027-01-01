@@ -21,3 +21,22 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.cosets.core
+  capability: read
+  reason: The opening line and the coset action refer to the core $N$ of $H$, whose definition must be known to inspect the argument.
+- atom: grp.actions.n-factorial
+  capability: state
+  reason: The quoted proof uses that the kernel of the coset action is the core and that its index divides $3!$, which is the content of the $n!$ theorem under examination.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The second line uses the first isomorphism theorem to identify $G/N$ with a subgroup of $S_3$.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The third line uses $[G:N]=[G:H]\,[H:N]=3\,[H:N]$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The fourth line uses Lagrange's theorem to say that $[H:N]$ divides $|H|=4$.
+- atom: grp.actions.smallest-prime-index
+  capability: state
+  reason: The fifth line invokes the theorem on subgroups of smallest prime index, whose exact hypothesis about the smallest prime dividing $|G|$ must be checked.

@@ -37,6 +37,19 @@ references:
 - tech.abelianise
 - tech.abelianise.eg-trefoil-group-is-infinite
 - tech.detect-in-a-concrete-model
+requires:
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: The theorem produces the homomorphisms from $G$ to $\mathbb{Z}/2$ and to the bijections of $\mathbb{Z}^2$ once the relation is checked.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: The group $\mathbb{Z}/2$ with elements $0$ and $1$ is the target used to separate $x$ and $y$.
+- atom: grp.foundations.eg-bijections-of-a-set
+  capability: read
+  reason: The maps $X$ and $Y$, and their products, are bijections of the set $\mathbb{Z}^2$, which form a group under composition.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The proof that $x y^{-1}$ has infinite order uses the definition of infinite order.
 annotations:
   technique_note:
   - '[[tech.abelianise]] in (a); [[tech.detect-in-a-concrete-model]] in (b) and (c).'

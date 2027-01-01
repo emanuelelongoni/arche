@@ -54,6 +54,37 @@ references:
 - x.grp.abelian.characters.17
 - x.grp.abelian.invariant-factors.07
 - x.grp.abelian.p-groups.15
+requires:
+- atom: grp.foundations.totient
+  capability: apply
+  reason: Step 1 works with Euler's totient $\varphi(n)$, the number of integers up to $n$ coprime to $n$.
+- atom: grp.foundations.totient-multiplicative
+  capability: apply
+  reason: The formula $\varphi(n)=\varphi(2^a)2^b4^c16^d$ for $n=2^a3^b5^c17^d$ uses multiplicativity on coprime factors.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: Step 1 writes the prime divisors of $n$ as $2,3,5,17$ and lets each of $3,5,17$ occur at most once, using unique factorisation.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: For $p=3,5,17$ the groups $(\mathbb Z/p)^\times$ are cyclic by the cited theorem.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: For $8$, all units square to $1$ in a group of order $4$, so the group is $C_2\times C_2$ by the classification of groups of order $4$.
+- atom: grp.abelian.eg-units-mod-16
+  capability: apply
+  reason: The cited example supplies $(\mathbb Z/16)^\times\cong C_4\times C_2$.
+- atom: grp.products.crt-units
+  capability: apply
+  reason: Splitting $40,48,60$ into coprime prime-power factors multiplies their unit groups by the unit form of the Chinese remainder theorem.
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: For $n=32$, $|G[2]|=4$ shows that a cyclic decomposition has two factors, leaving only $C_8\times C_2$ or $C_4\times C_4$.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The notation $G[2]$ for the elements killed by $2$ is the $n$-torsion subgroup used in the count for $32$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: Step 2 works with $(\mathbb Z/n)^\times$ as the group of invertible classes modulo $n$, whose order is $\varphi(n)$.
 annotations:
   technique_note:
   - '[[tech.separate-existence-completeness-distinctness]]: Step 1 is completeness of the list of moduli;

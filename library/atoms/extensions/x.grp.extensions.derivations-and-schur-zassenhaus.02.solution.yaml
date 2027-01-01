@@ -16,6 +16,13 @@ solves: x.grp.extensions.derivations-and-schur-zassenhaus.02
 techniques: []
 references:
 - grp.extensions.group-from-cocycle
+requires:
+- atom: grp.extensions.derivation
+  capability: apply
+  reason: The derivation identity at $(x^{-1},x)$ gives $0=d(e)=d(x^{-1})+x^{-1}\cdot d(x)$, and the witness is checked against the same identity.
+- atom: grp.extensions.two-cocycle
+  capability: read
+  reason: The witness uses the $Q$-module action $t\cdot a=-a$ on $\mathbb{Z}/3$, so the action in the module definition is being used.
 annotations:
   technique_note:
   - None from the registry. The solution reads the derivation identity at one pair and checks a witness

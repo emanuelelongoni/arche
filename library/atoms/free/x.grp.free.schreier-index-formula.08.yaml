@@ -17,3 +17,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The groups $H_1$ and $H_2$ are given by finite generating lists.
+- atom: grp.free.free-group
+  capability: read
+  reason: Both subgroups lie in $F(a,b)$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The question asks whether each index is finite and what it is.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The question asks whether each subgroup is normal.

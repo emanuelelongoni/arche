@@ -14,3 +14,10 @@ references:
 - grp.abelian.divisible-structure
 - grp.abelian.finitely-generated-structure
 - grp.abelian.properties-of-sums-of-cyclics
+requires:
+- atom: grp.abelian.torsion-subgroup
+  capability: read
+  reason: The claim concerns the torsion subgroup of an abelian group, whose definition and subgroup property are given there.
+- atom: grp.products.internal-direct-sum
+  capability: read
+  reason: Being a direct summand means taking part in an internal direct sum decomposition of the group, as defined there.

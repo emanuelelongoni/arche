@@ -12,3 +12,16 @@ source:
   last: 395
 refutes: grp.free.false-surjective-endomorphism-is-injective
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The witness takes the free group $F(X)$ on the infinite set $X = \lbrace x_1, x_2, x_3, \dots \rbrace$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The image of a homomorphism and its kernel are used when $f$ is shown not injective and $\ker f$ is formed.
+- atom: grp.free.homs-from-a-free-group
+  capability: apply
+  reason: Every map from $X$ to a group extends to a homomorphism on $F(X)$, so there is an $f$ with $f(x_1)=e$ and $f(x_{i+1})=x_i$.
+- atom: grp.free.reduced-words-form-a-group
+  capability: apply
+  reason: Part 3 says $X$ generates $F(X)$, and part 1 says the empty word is the identity, so the one-letter word $x_1$ is not the identity; hence the image of $f$ contains every generator and $f(x_1)=e$ shows that $f$ is not injective.

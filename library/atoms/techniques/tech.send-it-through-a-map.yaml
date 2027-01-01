@@ -72,6 +72,10 @@ references:
 - tech.look-through-every-map
 - tech.work-in-a-quotient
 - top.sheaves.exponential.proof
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The reading step speaks of elements lying in the kernel, so the reader needs the notion of a homomorphism and its kernel.
 grain: strategy
 parts:
 - id: cue

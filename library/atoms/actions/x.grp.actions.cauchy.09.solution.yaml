@@ -26,6 +26,22 @@ references:
 - grp.foundations.order-of-power
 - grp.homs.correspondence
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: Part (c) concludes that the order $p$ of the coset $xN$ divides $|x|$ from $(xN)^{|x|} = N$, which is the behaviour of orders in a quotient.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Part (d) uses that $x^{|x|/p}$ has order $p$ when $p$ divides $|x|$, and the example uses the orders of $g$ and $g^3$ in $C_4$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The solution speaks of elements and cosets of order $p$ and uses the order of $x$, so it needs the definition of the order of an element.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The example identifies the coset $gN$ as the set of $g$ and $g^3$, so it uses the definition of a coset.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The counterexample works in the quotient group $G/N$, so its product and identity coset must be understood.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]]: the witness for (a) and (b) is found among the groups of

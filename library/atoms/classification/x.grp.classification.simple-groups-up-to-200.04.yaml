@@ -17,3 +17,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Parts (a), (b) and (c) all speak of simple groups.
+- atom: grp.cosets.index
+  capability: read
+  reason: The question asks about subgroups of index $5$, or of index $2$, $3$, $4$, $5$ or $6$.
+- atom: grp.zoo.a5
+  capability: read
+  reason: Part (a) asks whether the group must be isomorphic to $A_5$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (a) uses the meaning of being isomorphic to a named group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (b) asks for an element of order $4$.

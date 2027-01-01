@@ -33,6 +33,28 @@ references:
 - tech.act-by-conjugation-on-elements
 - tech.interpret-the-fixed-points
 - tech.orbit-sizes-divide-the-order
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality of $N$ is what makes conjugation by $G$ an action on the subset $N$.
+- atom: grp.actions.conjugation-action-properties
+  capability: apply
+  reason: It identifies the orbits with conjugacy classes of $G$ inside $N$ and the fixed points with $N\cap Z(G)$.
+- atom: grp.actions.orbit-equation
+  capability: apply
+  reason: Sorting $N$ into fixed points and remaining orbits yields the equation for line H.
+- atom: grp.actions.orbit-size-divides-group-order
+  capability: apply
+  reason: Each orbit size divides $|G|=p^n$, and if it exceeds $1$ it is consequently divisible by $p$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Since $|N|$ divides $p^n$ and $N\ne\lbrace e\rbrace$, the order $|N|$ is divisible by $p$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The dihedral group $D_4$ has order $2^3$ and is not abelian, refuting line D.
+- atom: grp.cosets.class-of-central-element
+  capability: apply
+  reason: The identity has a one-element class, so an orbit with more than one element cannot be a subgroup and line G fails.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-elements]], [[tech.interpret-the-fixed-points]], [[tech.orbit-sizes-divide-the-order]].

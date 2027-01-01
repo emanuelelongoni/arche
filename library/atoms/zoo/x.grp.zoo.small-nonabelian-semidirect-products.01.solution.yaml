@@ -26,6 +26,16 @@ references:
 - grp.zoo.dicn-uniqueness
 - grp.zoo.dn-normal-form
 - tech.rewrite-to-a-normal-form
+requires:
+- atom: grp.zoo.c7-c3
+  capability: read
+  reason: The rewriting starts from $bab^{-1} = a^2$ and ends with expressions $a^6$, $e$ and $a^4$ in this group.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Reducing powers with $b^3$ and $a^7$ to $e$ in the computation requires the meaning of the orders of $a$ and $b$.
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: The step $b a^k b^{-1} = (bab^{-1})^k = a^{2k}$ uses that conjugation carries a power to the same power of the conjugate.
 annotations:
   technique_note:
   - '[[tech.rewrite-to-a-normal-form]].'

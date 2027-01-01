@@ -24,3 +24,28 @@ references:
 - grp.homs.inner-automorphisms
 - grp.homs.isomorphism-invariants
 - grp.pgroups.aut-of-small-p-groups
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The computation uses $D_4 = \langle r, s \rangle$ and the product rule for its elements when it checks that $\tau$ respects products.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: It supplies the listed conjugacy classes of $D_4$ and the centre $Z(D_4) = \lbrace e, r^2 \rbrace$.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: The order formula for inner automorphisms gives $|\operatorname{Inn}(D_4)| = 8/2 = 4$ and shows that $\operatorname{Inn}(D_4)$ is a subgroup of $\operatorname{Aut}(D_4)$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: An automorphism preserves element orders, so $f(r)$ must be one of the elements of order $4$, namely $r$ or $r^3$.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Since an automorphism of $D_4$ is determined by the images of $r$ and $s$, the possible choices give at most $2\times 4 = 8$ automorphisms.
+- atom: grp.homs.automorphisms-permute-classes
+  capability: apply
+  reason: The image $\tau(s) = rs$ lies outside the conjugacy class of $s$, so the proposition shows that $\tau$ is outer.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The subgroup $\operatorname{Inn}(D_4)$ of order $4$ divides the order of $\operatorname{Aut}(D_4)$, and the presence of $\tau$ makes that order larger than $4$.
+- atom: grp.homs.outer-automorphism-group
+  capability: read
+  reason: The closing claim about the order of the outer automorphism group uses the definition of $\operatorname{Out}(D_4)$.

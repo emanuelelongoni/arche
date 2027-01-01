@@ -15,6 +15,16 @@ source:
   first: 132
   last: 140
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Each subgroup $G_i$ in the chain is required to be normal in $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The centrality condition is stated inside the quotient group $G/G_i$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Each step $G_{i+1}/G_i$ is required to lie in the centre of $G/G_i$.
 relations:
 - relation: illuminates
   target: grp.nilpotent.p-groups-nilpotent

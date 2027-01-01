@@ -11,3 +11,13 @@ source:
   first: 452
   last: 460
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The hypothesis that $d$ divides the order of a finite group $G$ uses the meaning of the order of a group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The conclusion is the existence of an element of order $d$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The equation $x^d = e$ uses integer powers of an element.

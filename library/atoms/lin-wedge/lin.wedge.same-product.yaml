@@ -1,0 +1,34 @@
+id: lin.wedge.same-product
+kind: statement
+cluster: lin-wedge
+status: draft
+title: When two lists have the same product
+gist: Two lists of independent vectors have the same product exactly if slides lead from one to the other.
+body: 'Let $V$ be a vector space of finite dimension over a field, let $v_1,\ldots,v_k\in V$ be independent, $k\ge1$,
+  and let $w_1,\ldots,w_k\in V$.
+
+
+  (a) If $w_j=\sum_ic_{ij}v_i$ for all $j$, and $C=(c_{ij})$, then $w_1\wedge\cdots\wedge w_k=\det C\cdot v_1\wedge\cdots\wedge
+  v_k$.
+
+
+  (b) The following are equivalent.
+
+
+  - $w_1\wedge\cdots\wedge w_k=v_1\wedge\cdots\wedge v_k$.
+
+  - The $w_j$ lie in the span of $v_1,\ldots,v_k$, and the matrix $C$ in (a) has the determinant $1$.
+
+  - One gets from the list $v_1,\ldots,v_k$ to the list $w_1,\ldots,w_k$ by finitely many slides. A *slide* adds
+  a multiple of one vector of the list to another one.'
+source:
+  path: docs/proposals/levels/designs/grassmann.yaml
+  original: true
+references: []
+requires:
+- atom: lin.exterior.power
+  capability: apply
+  reason: Know products of vectors.
+- atom: lin.exterior.decomposable
+  capability: apply
+  reason: Know that a product remembers the span.

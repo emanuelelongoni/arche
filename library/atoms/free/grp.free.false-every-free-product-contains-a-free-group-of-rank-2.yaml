@@ -12,3 +12,13 @@ source:
   last: 738
 references:
 - grp.free.free-product-contains-free-group
+requires:
+- atom: grp.free.free-product
+  capability: read
+  reason: The claim concerns a free product of two non-trivial groups, which is the construction defined there.
+- atom: grp.free.free-group
+  capability: read
+  reason: The phrase free subgroup of rank $2$ uses the definition of a free group and its free bases.
+- atom: grp.free.rank
+  capability: read
+  reason: The rank $2$ in the claim is the rank of a free group defined there.

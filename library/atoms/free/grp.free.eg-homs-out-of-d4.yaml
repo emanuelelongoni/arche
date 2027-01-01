@@ -23,3 +23,25 @@ references:
 - grp.free.homs-out-of-a-presentation
 - grp.zoo.d4-automorphisms
 - grp.zoo.d4-elements-and-classes
+requires:
+- atom: grp.free.dihedral-presentation
+  capability: apply
+  reason: It gives $D_4\cong\langle r,s\mid r^4,s^2,srsr\rangle$, the description from which all homomorphisms are counted.
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: It turns homomorphisms $D_4\to H$ into pairs $(x,y)$ in $H$ satisfying $x^4=y^2=(yx)^2=e$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The count of endomorphisms and automorphisms works with the rotations $\rho^k$ and the four reflections of the square.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: It gives the six elements of $D_4$ with square $e$ and shows that all element orders are $1$, $2$ or $4$.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Since $C_2$ and $V_4$ are abelian, $(yx)^2=y^2x^2$, so every pair is a solution there.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: An endomorphism is onto exactly when its images $x$ and $y$ generate $D_4$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The example counts the endomorphisms of $D_4$ and then picks out the automorphisms among them.

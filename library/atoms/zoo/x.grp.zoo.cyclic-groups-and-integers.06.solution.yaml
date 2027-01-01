@@ -22,6 +22,10 @@ references:
 - grp.foundations.order-of-element
 - grp.zoo.cn-subgroup-lattice.proof-least-positive-element
 - tech.take-least-exponent-and-divide
+requires:
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Deciding which lines belong uses closure of a subgroup under addition and negatives, so $h\in H$ gives $2h\in H$ in line d and $qn\in H$ is what line a needs.
 annotations:
   technique_note:
   - '[[tech.take-least-exponent-and-divide]]: the least positive element of $H$ divides every element, because the

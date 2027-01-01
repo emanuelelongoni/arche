@@ -17,3 +17,28 @@ source:
 references:
 - grp.sylow.no-simple-below-60
 - grp.sylow.simple-of-order-60
+requires:
+- atom: grp.series.completely-reducible-groups
+  capability: read
+  reason: The characterization that a completely reducible group is a direct product of simple groups is used throughout.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The products $C_{p_1}^{a_1}\times\cdots\times C_{p_t}^{a_t}$ and $C_{30}\times C_2$ are external direct products of cyclic groups.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: Unique factorisation of $n=p_1^{a_1}\cdots p_t^{a_t}$ fixes which prime powers can occur among the factors.
+- atom: grp.sylow.simple-of-order-60
+  capability: apply
+  reason: For $n=60$ it identifies $A_5$ as the only non-abelian simple group of that order.
+- atom: grp.sylow.no-simple-below-60
+  capability: apply
+  reason: It shows that for $n<60$ no non-abelian simple factor can occur.
+- atom: grp.homs.simple-abelian-iff-cyclic-prime-order
+  capability: apply
+  reason: Every abelian simple factor is therefore cyclic of prime order.
+- atom: grp.products.product-commutative-associative
+  capability: apply
+  reason: Commutativity and associativity up to isomorphism allow the factors to be collected as $C_{p_1}^{a_1}\times\cdots\times C_{p_t}^{a_t}$.
+- atom: grp.products.product-of-cyclics-cyclic-iff
+  capability: apply
+  reason: It says that a product of finite cyclic groups is cyclic exactly when their orders are pairwise coprime, so here exactly when every prime exponent is one, that is, when $n$ is squarefree.

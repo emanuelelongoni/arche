@@ -30,6 +30,19 @@ references:
 - grp.permutations.order-of-sn
 - grp.permutations.sign-formulas
 - tech.count-by-successive-choices
+requires:
+- atom: grp.permutations.sign-formulas
+  capability: apply
+  reason: Step 2 uses $sgn(\sigma) = (-1)^{n - c(\sigma)}$, the cycle formula for the sign.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Step 1 cuts $n$ out of its cycle and inserts it after $p$, so the cycle structure of a permutation is used.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: Cutting $n$ out of its cycle and inserting it after $p$ uses the disjoint cycle decomposition of a permutation.
+- atom: grp.permutations.even-and-odd
+  capability: apply
+  reason: At $x = 1$ the left side is read as the number of even permutations minus the number of odd ones.
 annotations:
   packaging:
   - Induction on $n$, through a map $S_n \to S_{n-1}$ all of whose fibres have $n$ elements; then a substitution.

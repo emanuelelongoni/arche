@@ -1,0 +1,22 @@
+id: set.complex.modulus
+kind: statement
+cluster: set-complex
+status: draft
+title: Lengths are multiplied
+gist: The mirror image of a number gives its length, and the length of a product is the product of the lengths.
+body: |-
+  For $z=a+bi$ with real $a,b$ the number $\bar z=a-bi$ is called the *conjugate* of $z$, and $|z|=\sqrt{a^2+b^2}$ its *absolute value*. By the theorem of Pythagoras $|z|$ is the length of the arrow $z$, and $|z-w|$ is the distance of the points $z$ and $w$. For all complex numbers $z$ and $w$ the following hold.
+
+  (a) $\overline{z+w}=\bar z+\bar w$, $\overline{zw}=\bar z\,\bar w$ and $z\bar z=|z|^2$.
+
+  (b) $|zw|=|z|\,|w|$. For real numbers $a,b,c,d$ this says $(a^2+b^2)(c^2+d^2)=(ac-bd)^2+(ad+bc)^2$.
+
+  (c) $|z+w|\le|z|+|w|$, and equality holds exactly if one of the two numbers is a real multiple $t\ge0$ of the other.
+source:
+  path: docs/proposals/levels/designs/quarter-turns.yaml
+  original: true
+references: []
+requires:
+- atom: set.complex.field
+  capability: apply
+  reason: Sums and products of complex numbers obey the usual laws.

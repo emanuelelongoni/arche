@@ -18,3 +18,13 @@ references:
 - grp.foundations.commuting-powers
 - grp.foundations.eg-residues-under-addition
 - grp.foundations.integer-powers
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: It supplies the additive group of residues modulo $12$ in which the multiples are computed.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: It explains why the power $a^n$ in an additive group is written $na$ and called a multiple.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: Statement 2 turns $(ab)^n=a^n b^n$ into $n(a+b)=na+nb$ because addition of the residues is commutative.

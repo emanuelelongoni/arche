@@ -17,3 +17,19 @@ source_proof_group:
 - grp.abelian.annihilator-correspondence.proof-count
 - grp.abelian.annihilator-correspondence.proof-separate-in-the-quotient
 references: []
+requires:
+- atom: grp.abelian.annihilator-correspondence.proof-count
+  capability: read
+  reason: The inclusion-and-count proof is the first proof compared, and the comparison describes its use of inclusions and counts.
+- atom: grp.abelian.annihilator-correspondence.proof-separate-in-the-quotient
+  capability: read
+  reason: The point-separation proof is the second proof compared, and the comparison describes how it proves the hard inclusion from the quotient $G/H$.
+- atom: grp.abelian.dual-group
+  capability: read
+  reason: The comparison names the equality between the size of $G$ and the size of its dual group among the sizes needed by the counting proof.
+- atom: grp.abelian.double-annihilator
+  capability: read
+  reason: The comparison uses the annihilator of a subgroup and the dual annihilator of characters in its account of the sizes.
+- atom: grp.abelian.double-dual
+  capability: read
+  reason: 'Both proofs use the double dual for subgroups of $\widehat{G}$: the counting proof to count $X_\perp$, and the point-separation proof to move between $X_\perp$ and the annihilator of $X$ in $\widehat{\widehat{G}}$.'

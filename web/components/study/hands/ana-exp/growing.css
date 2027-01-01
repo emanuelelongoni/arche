@@ -1,0 +1,54 @@
+.art .gr-strip {
+  fill: var(--air);
+  stroke: var(--ink-4);
+  stroke-width: 1.2;
+}
+.art .gr-mark {
+  stroke: var(--ink-3);
+  stroke-width: 1.4;
+}
+.art text.gr-num {
+  font-size: 19px;
+  fill: var(--ink);
+  pointer-events: none;
+}
+.art .gr-pair {
+  stroke: var(--other);
+  stroke-width: 2.4;
+}
+.art .gr-hold {
+  cursor: grab;
+  touch-action: none;
+}
+.art .gr-hold:focus {
+  outline: none;
+}
+.art .gr-hold:focus-visible .gr-strip {
+  stroke: var(--canopy);
+  stroke-width: 2.5;
+}
+.art .gr-hold:active {
+  cursor: grabbing;
+}
+.art .gr-tri {
+  fill: var(--moss-soft);
+  fill-opacity: 0.75;
+  stroke: var(--canopy);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+/* On a phone the strips shrink to a third: larger numbers, and only the marks that can be told apart. */
+@media (max-width: 640px) {
+  .art.gr-wide text.gr-num {
+    font-size: 33px;
+  }
+  .art.gr-wide .gr-mark {
+    stroke-width: 2.4;
+  }
+}
+.art .gr-faint {
+  fill: none;
+  stroke: var(--ink-4);
+  stroke-width: 1.4;
+  pointer-events: none;
+}

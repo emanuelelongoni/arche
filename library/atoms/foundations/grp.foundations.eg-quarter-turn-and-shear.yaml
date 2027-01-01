@@ -22,3 +22,19 @@ source:
   last: 323
 references:
 - grp.foundations.distinct-powers
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The point of the example is that $|A| = 4$ while $B$ has infinite order.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: They give $A^{4q+r} = (A^4)^q A^r$ and relate the negative powers $B^{-m}$ to the inverses of $B^m$.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: It explains why the powers of $A$ are exactly four different matrices.
+- atom: grp.foundations.torsion
+  capability: read
+  reason: The conclusion is that $GL_2(\mathbb{R})$ is neither a torsion group nor torsion-free.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The rotation $A$ and the shear $B$ are elements of the group $GL_2(\mathbb{R})$ of invertible real matrices, multiplied as matrices.

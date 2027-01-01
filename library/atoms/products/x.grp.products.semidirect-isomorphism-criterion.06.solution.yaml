@@ -18,6 +18,16 @@ references:
 - grp.products.semidirect-isomorphism-criterion
 - grp.products.semidirect-relabel-factors
 - lesson.grp.classification.orders-4p-and-p-squared-q
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Line A splits both coordinates because $\alpha$ and $\beta$ respect products, and line G is rejected for confusing an automorphism with multiplication by its value.
+- atom: grp.homs.automorphism-group
+  capability: apply
+  reason: The assertion that $\psi_{\beta(h_1)}$ is an automorphism is what lets the text test the invalid equality $\gamma(a)\gamma(b) = \gamma(ab)$.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: Line C and the rejection of line D use the product rule in which the second element's $N$-coordinate is twisted by the first element's $H$-coordinate.
 annotations:
   technique_note:
   - None from the registry. The proof is a direct computation with the two product rules, the direct proof of [[grp.products.semidirect-isomorphism-criterion]].

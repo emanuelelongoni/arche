@@ -18,3 +18,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The groups $G$ and $G_m$ are defined by presentations with additional relators $a^m$, $b^m$, $c^m$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: Part (a) asks for identities involving $a^i$, $b^j$ and $c^{ij}$ for all integers $i,j$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (b) asks for the centre of $G$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (d) asks for the order of $ab$ in $G_m$.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: Part (d) also asks for the least $N$ such that $g^N=e$ for every element $g\in G_m$.

@@ -34,11 +34,13 @@ variable {B : Set (ℝ × ℝ)}
 def factors (B : Set (ℝ × ℝ)) (v : ℝ × ℝ) : Set ℝ := {r | 0 < r ∧ r⁻¹ • v ∈ B}
 
 open Classical in
-/-- The smallest factor, and `0` for `v = 0`. -/
+/-- `0` for `v = 0`, and `sInf` of the factors for `v ≠ 0`, which is their greatest lower bound if there are
+any. By `length_isLeast` it is the smallest factor of `v ≠ 0` if `B` is closed, bounded and contains a disc
+around `0`. -/
 noncomputable def length (B : Set (ℝ × ℝ)) (v : ℝ × ℝ) : ℝ :=
   if v = 0 then 0 else sInf (factors B v)
 
-/-- There are such `r`, because `B` contains a disc. -/
+/-- For `v ≠ 0` there are such `r`, because `B` contains a disc of positive radius around `0`. -/
 theorem factors_nonempty {ρ : ℝ} (hρ : 0 < ρ) (hd : ∀ v, two v ≤ ρ → v ∈ B) {v : ℝ × ℝ}
     (hv : v ≠ 0) : (factors B v).Nonempty := by
   have p := two_isNorm.pos hv
@@ -46,14 +48,15 @@ theorem factors_nonempty {ρ : ℝ} (hρ : 0 < ρ) (hd : ∀ v, two v ≤ ρ →
   rw [two_isNorm.smul, Real.norm_of_nonneg (by positivity)]
   field_simp
 
-/-- They do not come close to `0`, because `B` is bounded. -/
+/-- They are at least `|v|/R`, because `B` lies in the disc of radius `R`. For `v ≠ 0` this is positive. -/
 theorem factors_bound {R : ℝ} (hR : 0 < R) (hb : ∀ v ∈ B, two v ≤ R) {v : ℝ × ℝ} {r : ℝ}
     (hr : r ∈ factors B v) : two v / R ≤ r := by
   have := hb _ hr.2
   rw [two_isNorm.smul, Real.norm_of_nonneg (inv_nonneg.2 hr.1.le), inv_mul_le_iff₀ hr.1] at this
   rwa [div_le_iff₀ hR]
 
-/-- There is a smallest one, because `B` is closed. -/
+/-- For `v ≠ 0` there are factors, and they have a positive lower bound. Because `B` is closed, `v` divided by
+their greatest lower bound is in `B` too, so this bound is the smallest factor. -/
 theorem length_isLeast (hc : IsClosed B) {ρ R : ℝ} (hρ : 0 < ρ) (hd : ∀ v, two v ≤ ρ → v ∈ B)
     (hR : 0 < R) (hb : ∀ v ∈ B, two v ≤ R) {v : ℝ × ℝ} (hv : v ≠ 0) :
     IsLeast (factors B v) (length B v) := by

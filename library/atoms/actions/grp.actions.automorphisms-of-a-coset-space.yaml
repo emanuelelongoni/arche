@@ -13,6 +13,25 @@ source:
   first: 216
   last: 222
 references: []
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The subgroup $N=N_G(H)$ is the normaliser of $H$, whose conjugation condition enters the rule $\alpha_n(gH)=gn^{-1}H$.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: The theorem speaks of automorphisms of the action on $G/H$, so the reader needs the left multiplication action on the cosets.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: The target $\mathrm{Aut}_G(G/H)$ means automorphisms commuting with the $G$-action, which is the notion of an equivariant map.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map $n\mapsto\alpha_n$ is asserted to be a homomorphism with kernel $H$, so homomorphism and kernel must be understood.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $N_G(H)/H$ in the isomorphism requires the quotient group of a normal subgroup.
+- atom: grp.cosets.index
+  capability: read
+  reason: The finiteness condition and the count of automorphisms use the index $[N_G(H):H]$.
 relations:
 - relation: same-idea-as
   target: grp.actions.cosets-fixed-by-a-subgroup

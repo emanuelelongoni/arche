@@ -15,6 +15,10 @@ references:
 - grp.foundations.eg-chain-of-roots-of-unity
 - grp.foundations.finitely-generated-has-maximal
 - grp.foundations.q-no-maximal-subgroup
+requires:
+- atom: grp.foundations.q-no-maximal-subgroup
+  capability: apply
+  reason: The first witness is the theorem that $(\mathbb{Q}, +)$ has no maximal subgroup.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B03.lean
   declaration: Arche.Lessons.Sol.L1.B03.every_group_has_maximal_subgroup_witness

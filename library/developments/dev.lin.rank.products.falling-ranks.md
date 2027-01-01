@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-rank-behave-under-sums" of the inquiry "rank" in docs/proposals/levels (issue 1297)
 checks: dev.lin.rank.products.falling-ranks/checks/
 mathematics: dev.lin.rank.products.falling-ranks/mathematics.yaml
+raised: 2026-12-28
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -49,7 +51,7 @@ On the left stands how many dimensions $A$ kills in $\operatorname{im}(BC)$, and
 Let $A$ be a square matrix, and $A^0 = I$ the identity matrix. Take $A^k$ for $B$ and $A$ for $C$. Then the inequality compares the step from $A^{k+1}$ to $A^{k+2}$ with the step before it. So in the list of the ranks of $I, A, A^2, A^3, \dots$ [the drops never grow][^drops].
 
 [^drops]: ![drops]
-  The images of $I$, $A$, $A^2$ and $A^3$ for a matrix with five rows and columns, when the ranks are $5, 3, 2, 1$ and then $0$. The height is the rank. Light: what $A$ kills in each of them. Dark: what is left, the height of the next bar. The light part never grows.
+  The images of $I$, $A$, $A^2$ and $A^3$ for a matrix with five rows and columns, when the ranks are $5, 3, 2, 1$ and then $0$. The height is the rank. Upper part: what $A$ kills in each of them. Lower part: what is left, the height of the next bar. In the last bar nothing is left, so all of it is upper part. The upper part never grows.
 
 :::pause
 A matrix has $5$ rows and $5$ columns. Can the ranks of $I, A, A^2, A^3, A^4$ be $5, 3, 2, 0, 0$? Can they be $5, 3, 1, 0, 0$? What follows if two neighbours in the list are equal?
@@ -62,6 +64,8 @@ If two neighbours are equal, the drop is $0$, and all later drops are $0$ too. S
 :::
 
 ::drills powers
+
+::live lin-rank/own-ranks
 
 ## Two factors
 

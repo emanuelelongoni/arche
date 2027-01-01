@@ -1,0 +1,32 @@
+id: x.ring.over.signs
+kind: problem
+cluster: ring-over
+status: draft
+title: Forgetting a sign
+gist: Three invariants, one equation between them, and real values that no real point has.
+body: 'Let $K$ be a field with $1+1\ne0$, and let the group with two elements act on $K^2$ by $(x,y)\mapsto(-x,-y)$.
+
+
+  (a) Show that the invariant polynomials are the polynomials in $u=x^2$, $v=xy$, $w=y^2$.
+
+
+  (b) Let $K$ be algebraically closed. Show that $(u,v,w)\in K^3$ comes from a point of $K^2$ if and only if $uw=v^2$,
+  and that it then comes from one or two points. When from one?
+
+
+  (c) Which $(u,v,w)\in\mathbb R^3$ with $uw=v^2$ come from a point of $\mathbb R^2$? Where are the points of the
+  others?'
+source:
+  path: docs/proposals/levels/designs/integral.yaml
+  original: true
+references: []
+requires:
+- atom: ring.over.orbits
+  capability: read
+  reason: Know points with the same invariants.
+exercises:
+- atom: ring.over.orbits
+  capability: apply
+cue: named
+difficulty:
+- length

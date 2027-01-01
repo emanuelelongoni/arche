@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'How much is free?'
+  ask: 'How many solutions has the rule $a_n = a_{n-1} + a_{n-2}$?'
+  say: 'As many as there are pairs of numbers. One may choose $a_0$ and $a_1$, and then every later term is determined. Sums and multiples of solutions are solutions, so together they are like a plane with an origin.'
+- part: 'Good coordinates'
+  ask: 'Where does the irrational number in the formula for the Fibonacci numbers come from?'
+  say: 'A geometric sequence $1, \lambda, \lambda^2, \dots$ obeys the rule exactly if $\lambda^2 = \lambda + 1$. This has the two solutions $\varphi$ and $\psi$. Every solution of the rule is a combination of these two sequences, since they begin in two different directions and a solution is determined by its first two terms.'
+- part: 'A push at every step'
+  ask: 'Why is any one solution of $a_n = 2a_{n-1} + 1$ enough to find all others?'
+  say: 'The difference of two solutions obeys the rule without the $1$, so it is doubled at every step. The solution that stands still is $-1$. So every solution is $-1 + u \cdot 2^n$. Measured from $-1$ the push is gone.'
+- part: 'When two roots become one'
+  ask: 'Where does the factor $n$ come from, when two roots fall together?'
+  say: 'Let the roots be $1$ and $1 + h$. Then $1$ and $(1 + h)^n$ are solutions, and also their difference divided by $h$, which is $n + \binom n2h + \dots$ For $h \to 0$ the term $n$ remains. In the series it is a square in the denominator: $\frac1{(1-X)^2} = 1 + 2X + 3X^2 + \cdots$'

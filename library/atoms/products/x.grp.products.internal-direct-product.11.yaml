@@ -14,3 +14,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Part (b) assumes two different subgroups of order $p$.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The statements concern groups of order $4$ and of order $p^2$ and subgroups of order $p$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The groups $C_4$ and $C_p$ appearing in the conclusions are cyclic groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The target groups include the direct products $C_2\times C_2$ and $C_p\times C_p$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Both parts ask for isomorphisms between groups.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (b) assumes that $G$ is abelian.

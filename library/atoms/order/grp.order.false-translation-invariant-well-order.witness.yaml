@@ -12,3 +12,10 @@ source:
   last: 558
 refutes: grp.order.false-translation-invariant-well-order
 references: []
+requires:
+- atom: grp.order.chain-conditions
+  capability: read
+  reason: The witness shows that $C_2$ has no right-invariant total order, which rules out a right-invariant well-ordering.
+- atom: grp.order.poset
+  capability: read
+  reason: The two cases $e < a$ and $a < e$ exhaust a total order on the two elements of $C_2$.

@@ -24,6 +24,25 @@ references:
 - grp.cosets.index-of-intersection
 - grp.cosets.product-formula
 - grp.foundations.lattice-of-z
+requires:
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The subgroups $4\mathbb{Z}$ and $6\mathbb{Z}$ (and similarly $4\mathbb{Z}$ and $10\mathbb{Z}$) behave as multiples of an integer, which is what lets the solution test membership by parity.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The sum $H+K$ is the product set of the two subgroups, so its definition decides which integers are produced from $4\mathbb{Z}$ and $6\mathbb{Z}$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The sets $6\mathbb{Z}$, $2+6\mathbb{Z}$ and $4+6\mathbb{Z}$ are listed as cosets of $6\mathbb{Z}$ in $2\mathbb{Z}$, so the number three is obtained from the definition of cosets.
+- atom: grp.cosets.index
+  capability: read
+  reason: The value $[4\mathbb{Z}:12\mathbb{Z}]=3$ is read as the number of cosets of $12\mathbb{Z}$ in $4\mathbb{Z}$, which is the definition of index.
+- atom: grp.foundations.lattice-of-z
+  capability: apply
+  reason: The identifications $4\mathbb{Z}\cap 6\mathbb{Z}=12\mathbb{Z}$ and $4\mathbb{Z}\cap 10\mathbb{Z}=20\mathbb{Z}$ use the intersection rule in the lattice of subgroups of $\mathbb{Z}$.
+- atom: grp.cosets.product-formula
+  capability: recognise
+  reason: The closing check that the two counts agree with part 1 is the product formula applied to $H$ and $K$, which here have infinite order.
 annotations:
   technique_note:
   - None from the registry. The sets are computed from the arithmetic of $\mathbb{Z}$ and the counts compared

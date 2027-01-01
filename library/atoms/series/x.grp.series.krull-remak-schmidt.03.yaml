@@ -18,3 +18,19 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: It defines the direct product with factors $H$ and $L$, whose coordinates and projection occur in the argument.
+- atom: grp.products.maps-into-product
+  capability: read
+  reason: It states that the projection from a direct product onto a factor is a homomorphism, which is needed to read the displayed composite calculation.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: It provides the notions of kernel and image used when the text writes a kernel equal to $L$ and an image equal to $H$.
+- atom: grp.homs.hom-preserves-structure
+  capability: read
+  reason: It records that a homomorphism preserves inverses, which is used in the displayed equality for the composite.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: It defines the product of subsets of a group, which is the product written in the conclusion and in the last membership claim.

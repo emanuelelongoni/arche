@@ -23,6 +23,25 @@ references:
 - x.grp.abelian.exponent.05
 - x.grp.abelian.primary-decomposition.03
 - x.grp.abelian.primary-decomposition.11
+requires:
+- atom: grp.abelian.primary-component
+  capability: read
+  reason: The notation $G_2$ and $G_p$ refers to the primary components of the finite abelian group.
+- atom: grp.abelian.primary-decomposition
+  capability: apply
+  reason: The bound uses that $G$ is the direct product of its primary components, so $|G|\ge |G_2||G_p|$.
+- atom: grp.abelian.unique-subgroup-of-order-p-cyclic
+  capability: apply
+  reason: The $2$-component has exactly one subgroup of order $2$, and the cited criterion makes it cyclic.
+- atom: x.grp.abelian.primary-decomposition.11
+  capability: apply
+  reason: The cited result says a finite abelian group is cyclic exactly when all its primary components are cyclic.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A non-cyclic $p$-component must have order at least $p^2$, since groups of order $p$ are cyclic.
+- atom: grp.abelian.product-of-all-elements-sharp
+  capability: apply
+  reason: Case 2 of the sharp product theorem identifies the product of all eighteen elements with the unique element $t$ of order $2$.
 annotations:
   technique_note:
   - '[[tech.argue-one-prime-at-a-time]].'

@@ -13,6 +13,19 @@ source:
 refutes: grp.linear.false-unitriangular-has-exponent-p
 references:
 - grp.linear.orders-of-unipotent-matrices
+requires:
+- atom: grp.linear.heisenberg-group
+  capability: read
+  reason: The witness computes the order of the triple $(1,1,0)$ in the three-dimensional Heisenberg group and its identification with $U_3(\mathbb{F}_2)$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The ambient group $U_3(\mathbb{F}_2)$ is a unitriangular group as defined there.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The counterexample states that $(1,1,0)$ has order $4$, so element order is used.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The entries of $U_3(\mathbb{F}_2)$ lie in the two-element prime field.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B14.lean
   declaration: Arche.Lessons.Sol.L4.B14.unitriangular_not_exponent_p

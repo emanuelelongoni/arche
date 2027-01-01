@@ -17,3 +17,31 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The group $D_4=\langle r,s\rangle$ with $r=(1\,2\,3\,4)$ and $s=(2\,4)$ is the group examined.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: read
+  reason: The question uses all ten subgroups $H$ of $D_4$, including $Z$, $K_1$ and $K_2$.
+- atom: grp.cosets.normal-closure
+  capability: read
+  reason: The first map sends $H$ to the normal closure, the smallest normal subgroup containing $H$.
+- atom: grp.cosets.core
+  capability: read
+  reason: The core of a subgroup is one of the four maps on $\operatorname{Sub}(D_4)$ whose properties are requested.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The normaliser $N(H)$ is one of the four maps to be computed.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The double centraliser $C(C(H))$ is formed from the centraliser of a subgroup.
+- atom: grp.order.closure-operator
+  capability: read
+  reason: The question asks which of the four maps are closure operators.
+- atom: grp.foundations.order-isomorphism
+  capability: read
+  reason: The question asks which maps preserve order, so the definition of an order-preserving map is needed.
+- atom: grp.foundations.subgroups-form-a-complete-lattice
+  capability: read
+  reason: The order on $\operatorname{Sub}(D_4)$ is inclusion, which gives meaning to $f(H)\le H$ and to preserving order.

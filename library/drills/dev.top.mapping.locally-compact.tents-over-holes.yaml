@@ -1,0 +1,210 @@
+owner: dev.top.mapping.locally-compact.tents-over-holes
+piles:
+- name: order-of-choices
+  title: What was chosen first?
+  show: 2
+  place: after the proof for the fractions
+  note: '*Read a neighbourhood as a promise.* It is given first, and then it has to hold for everything that comes.'
+  items:
+  - id: dev.top.mapping.locally-compact.tents-over-holes/which-tents-film
+    marks:
+      purpose: film-of-tents
+      capability: recognise
+      about:
+      - top.mapping.locally-compact
+      needs: []
+      world: fractions
+      load: 2
+      belief: Tents that become narrower always tend to 0.
+    form: choice
+    many: true
+    question: The places are the fractions, and $f_\infty = 0$. Which sequences are films over the parameters $1, 2, \dots,
+      \infty$?
+    options:
+    - $\max(0, 2 - n|x - \sqrt3|)$
+    - $\max(0, 2 - n|x - \frac12|)$
+    - $\max(0, 2 - n|x - n|)$
+    - $\max(0, 2 - |x - n \sqrt2|) + \max(0, 1 - n|x|)$
+    notes:
+    - ''
+    - The place $\frac12$ is a fraction. What does it see?
+    - ''
+    - Look at the place $0$.
+    answer:
+    - 0
+    - 2
+    explanation: A sequence of narrower tents is a film with the last picture $0$ if around each place that is *there* all
+      the late tents are $0$. This holds for tents over a missing number, and also for tents that go to infinity. A tent that
+      stays over a place of the space is seen there for ever.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.mapping.locally-compact.tents-over-holes/too-early
+    marks:
+      purpose: choose-after
+      capability: reconstruct
+      about:
+      - top.mapping.locally-compact
+      needs: []
+      world: fractions
+      load: 2
+      belief: It does not matter over which missing number the tents stand.
+    form: fault
+    question: Someone wants to show that there is no right topology on $C(\mathbb Q, \mathbb R)$. Which is the first line
+      that does not follow?
+    lines:
+    - Put the tents $f_n$ over $\sqrt2$. They are a film with $f_\infty = 0$.
+    - Suppose that the topology lets every film pass and makes the evaluation continuous. Then there are a neighbourhood $U$
+      of the place $0$ and a neighbourhood $\mathcal W$ of the function $0$ with $|f(x)| < 1$ for $x \in U$ and $f \in \mathcal
+      W$.
+    - For some $n$ the tent $f_n$ lies in $\mathcal W$.
+    - Since $f_n$ has values greater than $1$, there is $x \in U$ with $f_n(x) > 1$.
+    answer: 3
+    explanation: The values greater than $1$ are taken near $\sqrt2$, and $U$ may be small and far away from $\sqrt2$. The
+      tents were fixed before $U$ was known. One has to wait for $U$, take an $r > 0$ such that $U$ contains all fractions
+      between $-r$ and $r$, and then choose a missing number of this real interval. The conclusion is true, and the proof
+      is not one.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.mapping.locally-compact.tents-over-holes/integers
+    marks:
+      purpose: good-space
+      capability: recognise
+      about:
+      - top.mapping.locally-compact
+      - top.mapping.wishes
+      needs: []
+      world: integers
+      load: 1
+      belief: A right topology needs a compact space of places.
+    form: yesno
+    question: Is there a right topology on the set of all functions from the whole numbers to $\mathbb R$?
+    answer: true
+    explanation: 'Every whole number is alone in an open set, so the set $\lbrace n \rbrace$ is a compact neighbourhood of
+      $n$. The right topology is that of the product: a compact set of whole numbers is finite, so near means near at finitely
+      many places. The space of the whole numbers is not compact, and it need not be. Only small compact neighbourhoods are
+      needed.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.mapping.locally-compact.tents-over-holes/in-time
+    marks:
+      purpose: tent-width
+      capability: apply
+      about:
+      - top.mapping.locally-compact
+      needs: []
+      world: fractions
+      load: 2
+      belief: A tent disturbs only the place under its top.
+    form: numbers
+    question: The tents $f_n(x) = \max(0, 2 - n|x - a|)$ stand over an irrational number $a$ with $0.3 < a < 0.4$.
+    rows:
+    - All $f_n$ with $n \ge N$ are $0$ on the fractions from $-0.1$ to $0.1$, whatever $a$ is. The least such $N$ is
+    - The greatest number of whole $n$ for which $f_n(0) > 1$ can hold, over all such $a$, is
+    answer:
+    - '10'
+    - '3'
+    explanation: The tent is $0$ at $x$ if $|x - a| \ge \frac2n$. For $|x| \le 0.1$ the distance from $a$ is more than $0.2$,
+      and it can be as near to $0.2$ as one likes. So $\frac2n \le 0.2$ is needed, $n \ge 10$. The value at $0$ is $\max(0,
+      2 - na)$, and it is greater than $1$ exactly for $n < \frac1a$. As $\frac1a < \frac1{0.3}$, at most $n = 1, 2, 3$ are
+      possible, and for $a < \frac13$ all three occur.
+    lean:
+      status: open
+      scope: To be written.
+- name: good-and-bad-places
+  title: Good and bad places
+  show: 2
+  place: after the theorem
+  note: '*Look for a sequence near the place that has nowhere to go.* If there is one in every neighbourhood, the place is
+    bad.'
+  items:
+  - id: dev.top.mapping.locally-compact.tents-over-holes/right-topology-exists
+    marks:
+      purpose: compact-neighbourhood
+      capability: recognise
+      about:
+      - top.mapping.locally-compact
+      needs: []
+      world: real line
+      load: 2
+      belief: A subset of the line is good if it has only a few holes.
+    form: choice
+    many: true
+    question: For which spaces $X$ is there a right topology on $C(X, \mathbb R)$?
+    options:
+    - the plane without a line
+    - all irrational numbers
+    - the interval $[0, 1)$
+    - the interval $[0, 1]$ without the numbers $1, \frac12, \frac13, \dots$
+    - the set $\lbrace 0, 1, \frac12, \frac13, \dots \rbrace$
+    notes:
+    - ''
+    - A sequence of them may tend to a fraction.
+    - ''
+    - The number $0$ belongs to it. What lies near $0$?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: 'In open subsets of the plane, in intervals of real numbers and in compact spaces with a distance each point
+      has compact neighbourhoods that are as small as one likes. Between the irrational numbers there are holes everywhere.
+      In the fourth space only $0$ is bad: each real interval around $0$ contains a missing number $\frac1k$ to which points
+      of the space tend. All its other points are good. One bad place is enough.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.mapping.locally-compact.tents-over-holes/one-bad-place
+    marks:
+      purpose: one-bad-place
+      capability: recognise
+      about:
+      - top.mapping.locally-compact
+      needs: []
+      world: metric space
+      load: 1
+      belief: If almost all places are good, the topology is still right.
+    form: yesno
+    question: A metric space has exactly one point without a compact neighbourhood. Can there be a right topology on its continuous
+      real functions?
+    answer: false
+    explanation: The proof needs only one such point. It names $U$ and $\mathcal W$ for this place, and it puts all tents
+      near it. The good places cannot help.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.mapping.locally-compact.tents-over-holes/what-survives
+    marks:
+      purpose: two-demands
+      capability: recognise
+      about:
+      - top.mapping.wishes
+      - top.mapping.locally-compact
+      needs: []
+      world: fractions
+      load: 2
+      belief: If a space of places is bad, the compact-open topology is of no use at all.
+    form: choice
+    many: true
+    question: The space $C(\mathbb Q, \mathbb R)$ gets the compact-open topology. What is true?
+    options:
+    - Every film passes.
+    - Only films pass.
+    - Some map $z \mapsto f_z$ is continuous although $(x, z) \mapsto f_z(x)$ is not.
+    - The tents over $\sqrt2$ do not tend to $0$.
+    notes:
+    - ''
+    - Then the topology would be right.
+    - ''
+    - They are a film.
+    answer:
+    - 0
+    - 2
+    explanation: 'That every film passes was proved by the tube lemma for each compact $K$, and nothing else was used of the
+      space. As there is no right topology, the other demand must fail. An example is the evaluation itself: the family $f
+      \mapsto f$ is continuous, and it is not a film.'
+    lean:
+      status: open
+      scope: To be written.

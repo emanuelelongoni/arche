@@ -40,6 +40,28 @@ references:
 - grp.zoo.s4
 - tech.define-on-generators-and-check-relations
 - tech.list-the-possible-kernels
+requires:
+- atom: grp.free.symmetric-group-presentation
+  capability: apply
+  reason: The prescribed images are checked against the six relators $s_1^2$, $s_2^2$, $s_3^2$, $(s_1 s_2)^3$, $(s_2 s_3)^3$ and $(s_1 s_3)^2$ of $S_4$.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: When all six relators evaluate to $e$, von Dyck gives the homomorphism $\varphi \colon S_4 \to S_3$.
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: The image contains $(1\,2)$ and $(2\,3)$, and these transpositions generate $S_3$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: For the impossible homomorphism from $S_5$ to $S_3$, the kernel is a normal subgroup.
+- atom: grp.homs.order-of-image-index
+  capability: apply
+  reason: A homomorphism onto $S_3$ has kernel of index $6$ because the image has order $6$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: An index $6$ subgroup of the group $S_5$ of order $120$ would have order $20$.
+- atom: grp.permutations.normal-subgroups-of-sn
+  capability: apply
+  reason: The normal subgroups of $S_5$ have orders $1$, $60$ and $120$, so none has order $20$.
 annotations:
   technique_note:
   - In (a), [[tech.define-on-generators-and-check-relations]]. In (b), [[tech.list-the-possible-kernels]].

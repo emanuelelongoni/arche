@@ -15,3 +15,22 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The proof starts with a maximal subgroup $M$ of $G$, so the definition of maximal subgroup is needed.
+- atom: grp.nilpotent.normaliser-condition
+  capability: apply
+  reason: The proof uses the normaliser condition to conclude $N_G(M) = G$ from the maximality of $M$, so this theorem is applied.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The step from $N_G(M) = G$ to $M$ being normal in $G$ uses the meaning of normal subgroup.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The proof then forms $Q = G/M$, so the quotient group of a normal subgroup and its order need to be understood.
+- atom: grp.homs.correspondence
+  capability: read
+  reason: The claim that $Q$ has only the subgroups $1$ and $Q$ follows from maximality of $M$ through the correspondence between subgroups of a quotient and subgroups containing $M$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The proof picks $x$ in $Q$ and concludes that $Q$ is cyclic because the powers of $x$ fill $Q$, so the definition of cyclic group is needed.

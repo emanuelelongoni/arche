@@ -22,6 +22,22 @@ references:
 - grp.products.cancellation
 - grp.products.false-cancellation-for-infinite-groups
 - x.grp.products.homs-and-automorphisms-of-products.19
+requires:
+- atom: grp.products.direct-sum
+  capability: apply
+  reason: The witness is $K=\bigoplus_{n \in \mathbb{N}} G$, so shifting one place or separating odd and even places must be checked to remain in the restricted direct sum.
+- atom: grp.products.support
+  capability: apply
+  reason: Both $\sigma$ and $\tau$ preserve finiteness because shifting adds at most one place to the support and interleaving uses a union of two finite supports.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The maps $\sigma$ and $\tau$ are defined on the direct products $G \times K$ and $K \times K$ and checked componentwise.
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: A bijective homomorphism such as $\sigma$ or $\tau$ is exactly what gives $G \times K \cong K$ or $K \times K \cong K$.
+- atom: grp.foundations.order-of-group
+  capability: apply
+  reason: In part (c), $|G|\cdot|K|=|K|$ forces $|G|=1$, and $|K|^2=|K|$ forces $|K|=1$, which says the group is trivial.
 annotations:
   technique_note:
   - None from the registry. The isomorphisms shift or interleave the coordinates, which works because

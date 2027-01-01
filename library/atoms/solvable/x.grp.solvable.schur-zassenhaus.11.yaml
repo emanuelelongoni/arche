@@ -22,3 +22,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.products.complement
+  capability: read
+  reason: The false claim and the final map concern a complement of $N$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Step 1 forms $Q=G/N$ and uses its elements.
+- atom: grp.products.section-of-quotient-map
+  capability: read
+  reason: Step 1 chooses $s(x)\in x$ for every $x\in Q$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: Steps 4 and 5 speak of $m$-th roots and $m$-th powers in $N$.

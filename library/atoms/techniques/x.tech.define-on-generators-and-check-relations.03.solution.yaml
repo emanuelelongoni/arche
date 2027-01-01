@@ -29,6 +29,22 @@ references:
 - grp.products.semidirect-isomorphism-criterion
 - grp.sylow.order-pq
 - tech.define-on-generators-and-check-relations
+requires:
+- atom: grp.free.cyclic-and-abelian-presentations
+  capability: apply
+  reason: The solution uses the one-relator presentation $\langle b \mid b^4 \rangle$ of $C_4$ when it imposes that $\mu_t^4$ equal the identity.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Von Dyck's criterion says that the assignment $b \mapsto \mu_t$ gives a homomorphism exactly when $\mu_t^4$ is the identity.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Both factors are cyclic, so this theorem justifies the assertion that $C_4$ and $\mathbb{Z}/13$ are abelian.
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: The group $\mathbb{Z}/13$ is cyclic by this theorem, which is needed to see that it is one of the abelian factors.
+- atom: grp.products.semidirect-abelian-iff
+  capability: apply
+  reason: The solution determines when the semidirect product is abelian by applying the criterion that this happens exactly for a trivial action.
 annotations:
   technique_note:
   - '[[tech.define-on-generators-and-check-relations]].'

@@ -20,3 +20,28 @@ references:
 - grp.actions.normal-of-smallest-prime-order-is-central
 - grp.classification.order-2p
 - tech.rule-out-cyclic-central-quotient
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The groups $G/N$ and $G/Z(G)$ are quotients, so their structure as quotient groups is used.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The proof writes $N\le Z(G)$ and considers the quotient $G/Z(G)$, so the centre $Z(G)$ must be known.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Because $|N|=p$ is prime, $N$ is cyclic, which is what lets its automorphisms be counted.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The conjugation map lands in $\operatorname{Aut}(N)$, whose order is $p-1$.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: The step that conjugation by elements of $G$ gives a homomorphism into $\operatorname{Aut}(N)$ is what this theorem supplies, so the coprime orders force the action to be trivial.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: apply
+  reason: After $N\le Z(G)$ one needs that a quotient of the cyclic group $G/N$ is still cyclic.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: It identifies $G/Z(G)$ with a quotient of $G/N$, because $N$ lies in $Z(G)$.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: Once $G/Z(G)$ is known to be cyclic, this theorem gives that $G$ is abelian.

@@ -18,6 +18,19 @@ references:
 - grp.sylow.containment
 - grp.sylow.sylow-of-gl
 - grp.sylow.sylow-of-gl.proof-flag-stabiliser
+requires:
+- atom: grp.sylow.sylow-of-gl
+  capability: apply
+  reason: It makes the unitriangular group $U$ a Sylow $p$-subgroup of $GL_n(\mathbb{F}_q)$.
+- atom: grp.sylow.containment
+  capability: apply
+  reason: It gives $Q \le gUg^{-1}$, hence $g^{-1} Q g \le U$, for some invertible $g$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: apply
+  reason: It gives that each matrix of $U$ fixes $e_1$ because its first column is $e_1$.
+- atom: lin.bases.matrix
+  capability: read
+  reason: It identifies a column with the image of a basis vector, so $g^{-1}xg\,e_1 = e_1$ implies $x(g\,e_1) = g\,e_1$.
 annotations:
   technique_note:
   - None from the registry. The solution applies the containment theorem to the Sylow subgroup $U$ and

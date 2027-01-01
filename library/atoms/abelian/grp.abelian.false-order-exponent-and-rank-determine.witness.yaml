@@ -16,3 +16,22 @@ references:
 - grp.abelian.generators-and-invariant-factors
 - grp.abelian.invariant-factors
 - grp.abelian.size-of-killed-subgroup
+requires:
+- atom: grp.abelian.exponent-of-a-group
+  capability: read
+  reason: The witness states that both displayed products have exponent 8, so the definition of exponent is used to read and verify that datum.
+- atom: grp.abelian.generators-and-invariant-factors
+  capability: apply
+  reason: The witness uses the theorem on the least number of generators to conclude from three invariant factors that both groups need exactly three generators.
+- atom: grp.abelian.invariant-factors
+  capability: apply
+  reason: It uses the divisor-chain description and uniqueness of invariant factors to say that the two groups are not isomorphic because their chains differ.
+- atom: grp.abelian.size-of-killed-subgroup
+  capability: apply
+  reason: The witness compares how many elements are killed by $4$ in the two products, and this theorem gives those sizes.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The notation for the elements killed by $4$ in the displayed counts is the $n$-torsion subset, whose definition is needed to read them.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The witness has to show that the two groups are not isomorphic, so the definition of a group isomorphism is needed.

@@ -1,0 +1,121 @@
+owner: dev.geo.circles.radii.never-a-quarter
+piles:
+- name: fourth
+  title: The two places
+  show: 2
+  note: '*Take both together.* Their sum needs no root.'
+  items:
+  - id: dev.geo.circles.radii.never-a-quarter/fourth-root
+    marks: {purpose: find-both-places, capability: apply, about: [geo.circles.fourth-circle], needs: [], world: three curvatures, load: 1}
+    form: numbers
+    question: Three circles, each outside of the others, touch each other in three different points. They have the curvatures $2$, $3$ and $6$. Which
+      curvatures do the two circles have that touch all three? (The curvature of a circle that contains the three gets a minus sign.)
+    rows:
+    - the larger number
+    - the smaller number
+    answer:
+    - 23
+    - -1
+    explanation: '$2 + 3 + 6 = 11$ and $\sqrt{6 + 18 + 12} = 6$. So $11 \pm 12$. The number $-1$ belongs to a circle of radius $1$ that contains the three.
+      The minus is no mistake: it says that we stand on its outer side.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.radii.never-a-quarter/fourth-exchange
+    marks: {purpose: exchange-a-circle, capability: apply, about: [geo.circles.fourth-circle], needs: [], world: four curvatures, load: 1}
+    form: numbers
+    question: In the figure circles with the curvatures $-1, 2, 2, 3$ touch each other. Which curvature has the circle that takes the place of one $2$?
+      Now exchange the circle with $-1$ instead. This gives four circles with $2, 2, 3, 15$. Which one takes the place of a $2$ there?
+    rows:
+    - in place of a $2$ in $-1, 2, 2, 3$
+    - in place of a $2$ in $2, 2, 3, 15$
+    answer:
+    - 6
+    - 38
+    explanation: 'Twice the sum of the three others minus the old one: $2(-1 + 2 + 3) - 2 = 6$ and $2(2 + 3 + 15) - 2 = 38$. No root is needed, because
+      one of the two places is already known. With the formula for one place alone one would first have to see that the number under the root is a square.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.radii.never-a-quarter/fourth-lines
+    marks: {purpose: use-lines, capability: apply, about: [geo.circles.fourth-circle], needs: [], world: two walls and a coin, load: 2}
+    form: choice
+    question: Two parallel lines are $2$ apart, and a circle of radius $1$ touches both. Which circles touch all three?
+    options:
+    - Two circles of radius $1$, one on each side of the first
+    - One circle of radius $1$ and one line
+    - Only one circle
+    - Infinitely many circles
+    notes:
+    - ''
+    - A third parallel line would not touch the circle.
+    - There are two places, left and right.
+    - A circle that touches both walls has the radius $1$, and one that also touches the first circle has its centre at the distance $2$ from the first centre. That leaves one place on each side.
+    answer: 0
+    explanation: The curvatures are $0, 0, 1$, and $k_\pm = 1 \pm 2\sqrt0 = 1$. Both places have the same curvature, but they are two different circles.
+      The formula gives the sizes and not the places. The three points of contact are different, because the two lines touch at $\infty$.
+    lean:
+      status: open
+      scope: To be written.
+- name: remainders
+  title: What never comes
+  show: 2
+  note: '*Look for something that a step cannot change.*'
+  items:
+  - id: dev.geo.circles.radii.never-a-quarter/remainders-pick
+    marks: {purpose: use-remainders, capability: apply, about: [geo.circles.residues], needs: [], world: four whole numbers, load: 1}
+    form: choice
+    question: Only one of these numbers can be a curvature in the figure of the text. Which one?
+    options:
+    - $102$
+    - $100$
+    - $101$
+    - $103$
+    notes:
+    - ''
+    - It leaves the remainder $4$ after division by $12$.
+    - It leaves the remainder $5$.
+    - It leaves the remainder $7$.
+    answer: 0
+    explanation: The allowed remainders after division by $12$ are $2$, $3$, $6$ and $11$, and $102 = 8 \cdot 12 + 6$. One can also look at $4$ and at $3$
+      one after the other. $100$ and $101$ fail for the $4$, and $103$ leaves the remainder $3$ there but fails for the $3$. That $102$ is allowed does
+      not yet prove that it occurs. But it does, since the chain with the curvatures $n^2 + 2$ is a part of the figure, and $102 = 10^2 + 2$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.radii.never-a-quarter/remainders-missing
+    marks: {purpose: do-not-turn-it-round, capability: explain, about: [geo.circles.residues], needs: [], world: the number 78, load: 2, belief: Everything
+        that is not excluded occurs}
+    form: choice
+    question: The number $78$ leaves the remainder $6$ after division by $12$, but no circle of the figure has this curvature. What does this show?
+    options:
+    - The remainders exclude numbers, but they do not promise any.
+    - The theorem on the remainders is wrong.
+    - One has not filled enough gaps.
+    - $78$ must have another forbidden remainder.
+    notes:
+    - ''
+    - It only says what the remainders of the curvatures are.
+    - The small circles do not overlap and lie in the large one, so only finitely many have a radius of at least $\frac1{78}$, and one can look at all of them.
+    - That $78$ is missing does not mean that a remainder excludes it. The theorem gives no reason of this kind.
+    answer: 0
+    explanation: 'The theorem has one direction: a curvature has one of the four remainders. The other direction would be a much stronger claim. For the
+      first few dozen numbers it looks true, and with $78$ it fails for the first time. A pattern in a table is a reason to ask and not a proof.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.radii.never-a-quarter/remainders-step
+    marks: {purpose: make-a-step, capability: apply, about: [geo.circles.fourth-circle], needs: [], world: the first circles, load: 1}
+    form: numbers
+    question: Begin with $-1, 2, 2, 3$. Which number comes if one replaces the $-1$, and which one if one replaces the $3$?
+    rows:
+    - in place of $-1$
+    - in place of $3$
+    answer:
+    - 15
+    - 3
+    explanation: '$2(2 + 2 + 3) + 1 = 15$ and $2(-1 + 2 + 2) - 3 = 3$. The second one is a surprise, but there are two gaps of the same size, above and
+      below. Modulo $4$ both steps change nothing: $15$ and $-1$ leave the same remainder $3$.'
+    lean:
+      status: open
+      scope: To be written.

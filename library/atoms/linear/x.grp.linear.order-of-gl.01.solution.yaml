@@ -23,6 +23,16 @@ references:
 - grp.linear.order-of-gl
 - grp.linear.order-of-sl
 - grp.sylow.sylow-of-gl
+requires:
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: It supplies the factors $q^n - q^i$ whose multiplications give the three orders of general linear groups.
+- atom: grp.linear.order-of-sl
+  capability: apply
+  reason: It is used to divide each general linear order by $q - 1$ to obtain the special linear order.
+- atom: fld.finite.quoted-characteristic
+  capability: apply
+  reason: It determines that the characteristic of $\mathbb{F}_4$ is $2$, not $4$, for the final check.
 annotations:
   technique_note:
   - None from the registry. The formulas of the two theorems are evaluated and factorised.

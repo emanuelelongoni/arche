@@ -1,0 +1,54 @@
+id: lin.wedge.plane-test.proof
+kind: proof
+cluster: lin-wedge
+status: draft
+title: Two rows of the table already are the plane
+gist: If one coordinate is not zero, two rows of the table give the only possible plane.
+body: '*The argument*
+
+
+  Put $p_{ji}=-p_{ij}$ and $p_{ii}=0$. Let $E(i,j,k,l)$ be the left side of the equation in (a), for any four indices.
+  If two indices are exchanged, $E$ changes its sign, and if two of them are equal, $E=0$. So the equations for
+  $i<j<k<l$ imply those for all indices, in any numbering of the basis.
+
+
+  *Step 1.* The coordinates of a product satisfy the equations. Let $p_{ij}=v_iw_j-v_jw_i$. First let the $v_i$
+  and $w_i$ be letters, and work with polynomials with whole coefficients. The determinant with the rows $v,w,v,w$
+  and the columns $i,j,k,l$ is $0$. For if one exchanges in each permutation the two columns that belong to the equal rows $1$ and $3$, the sum falls into pairs with the same product and opposite signs. In the sum over the permutations collect the terms by the two columns that the first two rows use. For each of the six choices the two orders in the first two rows and the two orders in the last two rows give a product of two minors, with the sign of the permutation that puts the chosen columns first. A choice and its complement give the same product with the same sign. So the determinant is $2(p_{ij}p_{kl}-p_{ik}p_{jl}+p_{il}p_{jk})$, and $2E(i,j,k,l)=0$, so
+  $E(i,j,k,l)=0$. Now put elements of $K$ for the letters.
+
+
+  *Step 2.* If the equations hold and $\omega\ne0$, then $\omega$ is a product. Number the basis such that $p_{12}\ne0$,
+  and let $u_1=\sum_jp_{1j}e_j$ and $u_2=\sum_jp_{2j}e_j$. The coordinate of $u_1\wedge u_2$ at $\{i,j\}$ is $p_{1i}p_{2j}-p_{1j}p_{2i}$.
+  The equation $E(1,2,i,j)=0$ says that this is $p_{12}p_{ij}$. So $\omega=\frac1{p_{12}}u_1\wedge u_2$.
+
+
+  *Step 3.* Part (b) holds. The square $\omega\wedge\omega$ is the sum of all $p_{ij}p_{kl}\,e_i\wedge e_j\wedge
+  e_k\wedge e_l$ with $i<j$ and $k<l$. For a set of four indices $i<j<k<l$ there are six terms, since each of the
+  three ways to form two pairs occurs in two orders. Sorting the factors gives $\omega\wedge\omega=2\sum_{i<j<k<l}E(i,j,k,l)\,e_i\wedge
+  e_j\wedge e_k\wedge e_l$. $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/grassmann.yaml
+  original: true
+references: []
+proves: lin.wedge.plane-test
+requires:
+- atom: lin.exterior.determinant
+  capability: apply
+  reason: Know the determinant as a sum over permutations.
+- atom: lin.wedge.algebra
+  capability: apply
+  reason: Multiply the element by itself.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The coordinates of a product satisfy the equations.
+  title: Products satisfy the equations
+- id: s2
+  output: If the equations hold and $\omega\ne0$, then $\omega$ is a product.
+  title: The equations give a plane
+- id: s3
+  output: Part (b) holds.
+  title: The square

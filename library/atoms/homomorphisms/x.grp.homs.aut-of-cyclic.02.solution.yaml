@@ -21,6 +21,16 @@ references:
 - grp.homs.eg-units-mod-32
 - grp.homs.order-of-one-plus-p
 - grp.sylow.sylow-of-gl
+requires:
+- atom: grp.homs.order-of-one-plus-p
+  capability: apply
+  reason: The solution writes each number as $1+p^j u$ and uses the theorem to read off the order $p^{e-j}$ modulo $p^e$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: In the direct check for $17$, the facts $17^2\equiv 33\not\equiv 1$ and $33^2\equiv 1$ determine the least positive exponent giving $1$, so the definition of order is used.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The direct check concludes the order is $4$ from $17^2\equiv 33\not\equiv 1$ and $33^2\equiv 1$, using that the least exponent must divide any exponent that gives $1$.
 annotations:
   technique_note:
   - None from the registry. The solution reads each order off [[grp.homs.order-of-one-plus-p]] once the

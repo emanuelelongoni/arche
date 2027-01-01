@@ -5,6 +5,8 @@ status: draft
 commission: the reading "when-categories-same" of the inquiry "same-everywhere" in docs/proposals/levels, lane categories of docs/commissions/first-readings/README.md
 checks: dev.cat.adjunction.equivalence.what-a-computer-misses/checks/
 mathematics: dev.cat.adjunction.equivalence.what-a-computer-misses/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -116,6 +118,8 @@ In a groupoid in which there is an arrow between any two objects let $a$ be an o
 [We have seen this before](/read/dev.cat.maps.isomorphisms-torsor.which-does-nothing), without the word. To go back one has to choose an arrow from $a$ to every object $x$. So such a groupoid, if it has an object at all, is a group, and many names for its one object.
 
 ::drills skeleton
+
+::live cat-adjunction/islands
 
 ## What the computer knows
 

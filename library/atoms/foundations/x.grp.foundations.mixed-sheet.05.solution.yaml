@@ -27,6 +27,25 @@ references:
 - grp.zoo.v4
 - tech.count-two-ways
 - x.grp.foundations.subgroup-lattice.12
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The distinctness checks, such as $ab = e$ forcing $b = a^{-1} = a$, use the group laws and inverses.
+- atom: grp.foundations.exponent-two-abelian
+  capability: apply
+  reason: Every square being $e$ makes $G$ abelian, so the products in $H$ may be reordered.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: It proves that the finite non-empty set $H = \lbrace e, a, b, ab \rbrace$ closed under products is a subgroup.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The uniqueness argument uses that a subgroup containing $a$ and $b$ must contain their product $ab$.
+- atom: comb.count.binomial
+  capability: apply
+  reason: The number $15 \cdot 14 / 2 = 105$ of two-element subsets is the binomial count of pairs from $15$ elements.
+- atom: comb.tally.double-count
+  capability: apply
+  reason: Counting the pairs (two-element set, four-element subgroup) in two ways gives $105 = 3N$.
 annotations:
   technique_note:
   - '[[tech.count-two-ways]] in (b). Part (a) applies the finite subgroup test directly.'

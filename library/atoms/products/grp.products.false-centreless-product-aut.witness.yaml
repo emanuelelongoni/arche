@@ -13,3 +13,16 @@ source:
 refutes: grp.products.false-centreless-product-aut
 references:
 - grp.products.aut-of-power
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The orders compared are those of $\operatorname{Aut}(S_3)$ and $\operatorname{Aut}(S_3 \times S_3)$, so the automorphism group notation is used.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The groups $S_3 \times S_3$ and $\operatorname{Aut}(S_3) \times \operatorname{Aut}(S_3)$ are direct products.
+- atom: grp.homs.aut-of-s3
+  capability: apply
+  reason: The count $36$ for $\operatorname{Aut}(S_3) \times \operatorname{Aut}(S_3)$ uses the theorem that describes the automorphisms of $S_3$.
+- atom: grp.products.aut-of-power
+  capability: apply
+  reason: The quoted order $72$ of $\operatorname{Aut}(S_3 \times S_3)$ is the case of the theorem on automorphisms of a direct power.

@@ -10,6 +10,19 @@ source:
   first: 255
   last: 265
 references: []
+requires:
+- atom: grp.order.interval-and-down-set
+  capability: read
+  reason: The ambient object is the interval $[a, b]$ between two elements of the lattice.
+- atom: grp.order.modular-lattice
+  capability: read
+  reason: The hypothesis that $[a, b]$ is an interval in a modular lattice is the setting of both assertions.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: Maximal chains and their length are the notions used in the statement.
+- atom: grp.order.covering-and-hasse
+  capability: read
+  reason: The criterion that each step in a finite chain is a cover uses the covering relation.
 relations:
 - relation: specialises
   target: grp.order.modular-chain-lengths

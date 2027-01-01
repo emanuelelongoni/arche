@@ -1,0 +1,30 @@
+id: x.lin.plane.fibonacci
+kind: problem
+cluster: lin-plane
+status: draft
+title: A table that adds
+gist: The powers of one small table contain a famous sequence, and the determinant proves an identity.
+body: |-
+  Let $u_0=0$, $u_1=1$ and $u_{n+1}=u_n+u_{n-1}$ for $n\ge1$. So the sequence begins with $0,1,1,2,3,5,8,13$. Let $F=\begin{pmatrix}1&1\\1&0\end{pmatrix}$.
+
+  (a) What does $F$ do with the arrow $(u_n,u_{n-1})$? Show that $F^n=\begin{pmatrix}u_{n+1}&u_n\\u_n&u_{n-1}\end{pmatrix}$ for $n\ge1$.
+
+  (b) Show that $u_{n+1}u_{n-1}-u_n^2=(-1)^n$ for $n\ge1$.
+
+  (c) Show that $u_{2n}=u_n(u_{n+1}+u_{n-1})$ for $n\ge1$. How can one use this to calculate $u_{64}$ quickly?
+source:
+  path: docs/proposals/levels/designs/tables.yaml
+  original: true
+references: []
+requires:
+- atom: lin.plane.product
+  capability: read
+  reason: Know the powers of a table.
+exercises:
+- atom: lin.plane.product
+  capability: apply
+- atom: lin.plane.area
+  capability: select
+cue: hinted
+difficulty:
+- idea

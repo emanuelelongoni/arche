@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The problem starts with the direct product $G = H \times K$ and asks about its subgroups.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The hypothesis is that $|H|$ and $|K|$ are finite and coprime.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The conclusion identifies $N$ as the internal direct product of $N \cap H$ and $N \cap K$.

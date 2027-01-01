@@ -17,3 +17,19 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: It gives $D_4$ together with its natural action on the four corners of a square, the group in which the examples are to be found.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: It defines a faithful action by trivial kernel, the property asked for in (a), (b) and (c).
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: It says what it means for an action on four points to be transitive.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: It defines when two actions are isomorphic, so 'up to isomorphism' and the distinctness in (a) are meaningful.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: It says when a group is abelian, so the demand for a non-abelian group in (c) is fixed.

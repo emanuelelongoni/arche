@@ -23,6 +23,25 @@ references:
 - grp.products.normal-trivial-intersection-commute
 - grp.sylow.counting
 - tech.act-by-conjugation-on-subgroups
+requires:
+- atom: grp.products.complements-are-isomorphic
+  capability: apply
+  reason: Part 3 of the cited theorem says the conjugates of $H$ in $G$ are exactly the subgroups $nHn^{-1}$ with $n\in N$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: Conjugation makes $N$ act on these conjugates, with the orbit of $H$ the whole set and its stabiliser equal to $N\cap N_G(H)$.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: Orbit–stabiliser gives that the number of conjugates is the index of the stabiliser in $N$.
+- atom: grp.products.complement
+  capability: read
+  reason: In proving that the stabiliser equals $C_N(H)$ the solution uses $N\cap H=\lbrace e\rbrace$ and the normality of $N$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Membership of $c=nhn^{-1}h^{-1}$ in both $H$ and $N$ uses closure of subgroups under products and inverses.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Since $N$ is finite, Lagrange's theorem converts the index $[N:C_N(H)]$ into $|N|$ divided by the number of fixed points.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-subgroups]].'

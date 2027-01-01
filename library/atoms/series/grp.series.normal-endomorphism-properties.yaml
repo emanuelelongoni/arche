@@ -18,3 +18,16 @@ references:
 - grp.homs.false-image-of-normal-is-normal
 - grp.homs.kernel-normal
 - grp.series.eg-retraction-of-s3
+requires:
+- atom: grp.series.normal-endomorphism
+  capability: read
+  reason: The theorem lists what is preserved by a normal endomorphism $f$ and gives another form of the condition.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part 2 says that the image $f(N)$ of a normal subgroup $N$ is again normal in $G$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The criterion in part 3 says that $g^{-1} f(g)$ lies in the centraliser $C_G(\operatorname{im} f)$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: For a surjective normal endomorphism the conclusion is that $g^{-1} f(g)$ lies in the centre $Z(G)$.

@@ -36,6 +36,34 @@ references:
 - grp.free.sanov-subgroup
 - tech.detect-in-a-concrete-model
 - tech.play-ping-pong
+requires:
+- atom: lin.pivot.product
+  capability: apply
+  reason: The computations multiply the displayed matrices and use the formulas $A^k(x,y)=(x+2ky,y)$ and $B^k(x,y)=(x,y+2kx)$.
+- atom: lin.pivot.invertible
+  capability: apply
+  reason: Negative powers are justified by a matrix with $-2|k|$ inverse to the one with $2|k|$ because their product is $I$, and part (e) checks a fourth power equal to $I$.
+- atom: grp.foundations.integer-powers
+  capability: apply
+  reason: The proof uses the meaning of $A^k$ for negative $k$ and the identity $A^t A^{-t}=I$ when it transfers the value of $a^t w\,a^{-t}$.
+- atom: grp.free.word
+  capability: read
+  reason: The solution evaluates words through $M(w)$, the value of a word under the assignment of the symbols.
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: The proof takes removal sequences and checks which words are reduced, as in reducing $a^{t} w a^{-t}$.
+- atom: x.grp.free.reduced-words.12.solution
+  capability: apply
+  reason: The block decomposition into alternating $a^k$ and $b^k$ with $k\ne0$ is quoted as Exercise 12.
+- atom: x.grp.free.reduced-words.14.solution
+  capability: apply
+  reason: Exercise 14 is used each time a removal step is said not to change the value of $a^t w\,a^{-t}$ or $w$.
+- atom: grp.free.reduced-product-length
+  capability: apply
+  reason: Part (d) uses statement 1 to know that $u'v'$ is reduced and that $uv$ reduces to it.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The equality $M(\mu_2^{-1})=M(\mu_2)^{-1}$ is checked through $g_n^{-1}\cdots g_1^{-1}=(g_1\cdots g_n)^{-1}$.
 annotations:
   technique_note:
   - '[[tech.play-ping-pong]], [[tech.detect-in-a-concrete-model]].'

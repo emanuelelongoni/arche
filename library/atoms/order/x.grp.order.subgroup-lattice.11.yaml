@@ -23,3 +23,13 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The sets $HK$ and $KH$ of the claim and of steps 3 to 6 are products of subsets that are subgroups.
+- atom: grp.foundations.join-of-subgroups
+  capability: read
+  reason: The claim and step 7 assert $H\vee K=HK$, where $H\vee K$ is the join of the two subgroups.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: 'Steps 1, 5 and 6 check the conditions for a subset to be a subgroup: it contains $e$ and is closed under products and inverses.'

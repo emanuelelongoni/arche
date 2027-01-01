@@ -27,6 +27,19 @@ references:
 - grp.permutations.order-from-cycle-type
 - tech.count-by-successive-choices
 - tech.pair-off-with-an-involution
+requires:
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It gives the order of each $x$ as the lcm of its cycle lengths, the expression on which the divisibility-by-$2$ test is applied.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: It gives the number $n!/(2^r r!(n-2r)!)$ of elements of type $1^{n-2r}2^r$ for each $r$.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The answer uses the type notation $1^{n-2r}2^r$ for the multiplicities of cycles including fixed points.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The arguments in (b) and (c) speak of fixed points, $2$-cycles and the removal of a cycle $(j\,n)$.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]] in (c): the partner of the point $n$ is chosen first, then the

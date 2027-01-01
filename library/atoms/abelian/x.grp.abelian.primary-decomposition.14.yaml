@@ -18,3 +18,22 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: Parts (a) and (b) quantify over the symmetric group $S_3$ and its elements.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Part (a) asks which of the sets $G[n]$ and $G^n$ are subgroups, and part (c) asks for both to be subgroups.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part (b) asks for which $n$ the power map $g\mapsto g^n$ is a homomorphism.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (d) concerns the quotient group $G/G[n]$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (d) asks for $G/G[n]\cong G^n$, so isomorphism of groups is involved.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (d) asks for a condition weaker than the assumption that $G$ is abelian.

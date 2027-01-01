@@ -27,6 +27,31 @@ references:
 - grp.permutations.order-from-cycle-type
 - grp.zoo.dn
 - x.grp.permutations.conjugacy.18
+requires:
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: The cases after the construction classify $\sigma$ by whether its disjoint cycles have length at least $3$, length $1$ or $2$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It gives the order $2$ of a non-empty product of disjoint transpositions, and the order $3$ of $(1 2 3)$.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: It gives $(a b)(c d)(c d)=(a b)$ in the last case of part (a).
+- atom: grp.foundations.involution
+  capability: read
+  reason: The proof checks that $s,t,\alpha,\beta$ have square equal to the identity and are not the identity, hence are involutions.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Part (c) swaps two adjacent factors because $\alpha$ and $\beta$ commute, giving $(\alpha\beta)^2=\alpha^2\beta^2$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (c) concludes that a product of two commuting involutions has order $1$ or $2$, while $(1 2 3)$ has order $3$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: Part (b) uses that the elements of $S_3$ are the identity, three transpositions and two $3$-cycles.
+- atom: x.grp.permutations.conjugacy.18.solution
+  capability: apply
+  reason: Part (a) uses the explicit permutations constructed there on each cycle, sending $a_i$ to $a_{-i}$ and to $a_{1-i}$.
 annotations:
   technique_note:
   - None from the registry. Part (a) repairs the factorisation of Exercise 18 in the cases where one factor

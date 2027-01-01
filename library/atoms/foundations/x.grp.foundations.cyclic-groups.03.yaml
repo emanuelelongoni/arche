@@ -19,3 +19,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Each part asks whether two named groups are isomorphic, so the definition of an isomorphism is needed.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: Parts (a) and (e) use the additive cyclic groups $\mathbb{Z}/4$ and $\mathbb{Z}/6$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Part (a) compares $\mathbb{Z}/4$ with $V_4$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: Parts (b) through (e) compare unit groups modulo $8$, $12$, $5$, $10$ and $7$.

@@ -52,6 +52,31 @@ references:
 - tech.build-a-semidirect-product
 - tech.commutate-to-shrink-support
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: The example $W$ is built as the semidirect product of the group $E$ of even subsets by $\mathrm{FAlt}(\mathbb{N})$.
+- atom: grp.permutations.finitary-alternating-group-simple
+  capability: apply
+  reason: Simplicity of $\mathrm{FAlt}(\mathbb{N})$ shows that no normal subgroup lies strictly between $E$ and $W$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It turns normal subgroups of $W$ between $E$ and $W$ into normal subgroups of $W/E$.
+- atom: grp.series.chief-iff-minimal-normal-factors
+  capability: apply
+  reason: It certifies that $W > E > 1$ is a chief series once nothing normal lies strictly between consecutive terms.
+- atom: grp.series.refine-to-composition-series
+  capability: apply
+  reason: A composition series of $W$ would give one of its normal subgroup $E$.
+- atom: grp.series.abelian-composition-series
+  capability: apply
+  reason: An infinite abelian group such as $E$ has no composition series.
+- atom: grp.series.composition-series-iff-chain-conditions
+  capability: apply
+  reason: Having a chief series gives that $W$ satisfies Max-n and Min-n.
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: The deductions are about which of Max-n, Min-n, Max-sn and Min-sn hold for $W$ and for $E$.
 annotations:
   technique_note:
   - '[[tech.build-a-semidirect-product]]; [[tech.test-against-infinite-groups]]; in Step 1, the move of

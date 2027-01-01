@@ -16,3 +16,22 @@ source_proof_group:
 - grp.solvable.solvable-simple-is-prime-order.proof-derived-subgroup-is-normal
 - grp.solvable.solvable-simple-is-prime-order.proof-shortest-abelian-series
 references: []
+requires:
+- atom: grp.solvable.solvable-simple-is-prime-order.proof-derived-subgroup-is-normal
+  capability: read
+  reason: The comparison contrasts the proof looking at the derived subgroup with the abelian-series proof, so that proof must be known.
+- atom: grp.solvable.solvable-simple-is-prime-order.proof-shortest-abelian-series
+  capability: read
+  reason: The comparison describes what the proof using an arbitrary abelian series proves and carries over, so that proof must be known.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The comparison distinguishes the proofs by whether they look at the subgroup $G'$, so the derived subgroup must be defined.
+- atom: grp.solvable.perfect-group
+  capability: read
+  reason: The comparison says the derived-subgroup proof shows a non-abelian simple group is perfect, so the term perfect group is used.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The abelian-series proof is about a simple solvable group, so solvability by an abelian series is part of the comparison.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Both proofs concern a simple group, so the definition of simple group is needed to follow what is being claimed.

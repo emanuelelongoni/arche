@@ -1,0 +1,263 @@
+owner: dev.set.choice.one-function.two-heaps
+piles:
+- name: three-steps
+  title: The three steps
+  show: 2
+  place: after the three steps of Zorn's lemma
+  note: >-
+    *Not empty, bounded, and then?* Check all three. The bound of a chain must itself belong to the order, and most
+    mistakes are made there.
+  items:
+  - id: dev.set.choice.one-function.two-heaps/which-chains-bounded
+    marks:
+      purpose: upper-bounds
+      capability: recognise
+      about:
+      - grp.order.zorn
+      needs: []
+      world: families of sets
+      load: 2
+      belief: The union of a chain always belongs to the family.
+    form: choice
+    many: true
+    question: >-
+      Each of these families of sets is ordered by inclusion. In which has every chain an upper bound that belongs
+      to the family?
+    options:
+    - subsets of $\mathbb N$ that do not contain two neighbours $n$ and $n+1$
+    - finite subsets of $\mathbb N$
+    - subsets of $\mathbb N$ that do not contain $0$
+    - subsets of $\mathbb N$ for which infinitely many numbers are missing
+    notes:
+    - ''
+    - Unite $\lbrace0\rbrace,\lbrace0,1\rbrace,\lbrace0,1,2\rbrace,\dots$
+    - ''
+    - Unite $\lbrace0\rbrace,\lbrace0,1\rbrace,\lbrace0,1,2\rbrace,\dots$
+    answer:
+    - 0
+    - 2
+    explanation: >-
+      The union of a chain of subsets without two neighbours has no two neighbours either, since two numbers of
+      the union lie together in one member of the chain. So it is an upper bound in the family. The same holds for
+      sets that do not contain $0$. The chain $\lbrace0\rbrace,\lbrace0,1\rbrace,\lbrace0,1,2\rbrace,\dots$ of finite
+      sets has no finite upper bound. And for sets with an infinite rest: the sets $\lbrace0,\dots,n\rbrace$ all
+      have an infinite rest, but their union is $\mathbb N$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.one-function.two-heaps/maximal-or-largest
+    marks:
+      purpose: maximal-not-largest
+      capability: state
+      about:
+      - grp.order.zorn
+      needs: []
+      world: small orders
+      load: 1
+      belief: A maximal element is larger than all others.
+    form: numbers
+    question: >-
+      Order the subsets of $\lbrace1,2,3,4,5\rbrace$ that do not contain two neighbours $n,n+1$ by inclusion. How
+      many maximal elements are there, and how many elements has the smallest of these maximal sets?
+    rows:
+    - number of maximal elements
+    - elements of the smallest maximal one
+    answer:
+    - 4
+    - 2
+    explanation: >-
+      To each maximal set no number can be added. They are $\lbrace1,3,5\rbrace$, $\lbrace1,4\rbrace$, $\lbrace2,4\rbrace$
+      and $\lbrace2,5\rbrace$. None of them is contained in another one, and none contains all the others. A maximal
+      element is one above which there is nothing. That is less than being above everything.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.one-function.two-heaps/forgotten-empty
+    marks:
+      purpose: non-empty
+      capability: explain
+      about:
+      - grp.order.zorn
+      needs: []
+      world: a family without members
+      load: 2
+      belief: The first step is a formality.
+    form: fault
+    question: >-
+      Somebody proves that there is a set $S$ of natural numbers that contains $0$, does not contain two neighbours,
+      contains $1$, and is as large as possible. Which is the first line that is false?
+    lines:
+    - Order the sets with the first three properties by inclusion.
+    - There is such a set, so the order is not empty.
+    - The union of a chain of such sets that is not empty has the three properties again.
+    - So there is a maximal one by Zorn's lemma.
+    answer: 1
+    explanation: >-
+      No set contains both $0$ and $1$ and no two neighbours. The family is empty. The argument speaks only of chains that are not empty, and here there are none. So only the first step notices that the family is empty. It is not a formality.
+    lean:
+      status: open
+      scope: To be written.
+- name: climb-up
+  title: Climb upwards
+  show: 2
+  place: after the pause on sequences
+  note: >-
+    *Is there something above everything so far?* As long as there is, the climb goes on. An upper bound of some
+    chain need not be maximal. For the whole climb every upper bound is maximal.
+  items:
+  - id: dev.set.choice.one-function.two-heaps/climb-divisors
+    marks:
+      purpose: climb-apply
+      capability: apply
+      about:
+      - set.choice.one-function
+      needs: []
+      world: divisors
+      load: 2
+      belief: The climb comes to the largest element.
+    form: choice
+    question: >-
+      The numbers $1,2,\dots,12$ are ordered by divisibility, so $a$ lies below $b$ if $a$ divides $b$. The choice
+      function takes the smallest number of each set. Where does the climb of our proof end?
+    options:
+    - at $8$
+    - at $11$
+    - at $12$
+    - at $6$
+    notes:
+    - ''
+    - Does $2$ divide it?
+    - What is taken above $4$?
+    - What is taken above $1$ and $2$?
+    answer: 0
+    explanation: >-
+      It begins with $1$, the smallest of all. Above $1$ lie all others, and the smallest is $2$. Above $1$ and
+      $2$ lie $4,6,8,10,12$, and the smallest is $4$. Above $4$ lie $8$ and $12$, and $8$ is taken. Above $8$ there
+      is nothing. So the climb is $1,2,4,8$. The number $8$ is maximal, although $12$ is larger in the usual sense.
+      Maximal are also $7,9,10,11,12$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.one-function.two-heaps/bound-not-maximal
+    marks:
+      purpose: false-proof
+      capability: explain
+      about:
+      - grp.order.zorn
+      needs: []
+      world: chains and bounds
+      load: 2
+      belief: An upper bound of a chain that never ends is maximal.
+    form: yesno
+    question: >-
+      In a partial order every chain has an upper bound. Let $x_0<x_1<x_2<\cdots$ be a chain in it. Can this chain
+      have a maximal element of the order as an upper bound?
+    answer: true
+    explanation: >-
+      Yes, it always has one. The chain has an upper bound $u$. The elements that are $u$ or lie above $u$ form
+      an order in which chains have upper bounds as well, and so by Zorn's lemma a maximal element $m$. It is an
+      upper bound of the chain. What is wrong is only that *every* upper bound is maximal.
+    lean:
+      status: open
+      scope: To be written.
+- name: circle
+  title: Which form suits?
+  show: 2
+  place: after the part on the circle
+  note: >-
+    *One object, many choices.* To get the axiom of choice from a statement one looks for one object from which
+    all choices can be read off, as the first elements in one well-ordering.
+  items:
+  - id: dev.set.choice.one-function.two-heaps/equivalent-means
+    marks:
+      purpose: all-or-one
+      capability: explain
+      about:
+      - grp.order.zorn-equivalents
+      needs: []
+      world: statements about all sets
+      load: 3
+      belief: Each single case of an equivalent of the axiom needs the axiom.
+    form: choice
+    question: >-
+      “Every set can be well-ordered” is equivalent to the axiom of choice. Does this show that one needs the axiom
+      to well-order the set of all fractions?
+    options:
+    - Yes, for the fractions are one of these sets.
+    - No. A list of the fractions without repetitions gives a well-ordering, and no axiom is needed.
+    - No, for the usual order of the fractions is a well-ordering.
+    notes:
+    - Is there a list of all fractions?
+    - ''
+    - Which is the smallest fraction larger than $0$?
+    answer: 1
+    explanation: >-
+      The equivalence is one between statements about *all* sets. So with the axiom of choice each single set can be
+      well-ordered, the fractions too. But it does not say that a single set needs the axiom. The fractions fit into
+      a list without repetitions, and the order of the list is a well-ordering. This is proved without any axiom of
+      choice.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.one-function.two-heaps/which-form
+    marks:
+      purpose: choose-form
+      capability: select
+      about:
+      - grp.order.zorn-equivalents
+      needs: []
+      world: tasks
+      load: 2
+      belief: Zorn's lemma is the best form for every task.
+    form: choice
+    question: >-
+      You look for a set of vertices in an infinite graph that contains no two neighbours and to which no vertex
+      can be added. Which form of the axiom leads there most directly?
+    options:
+    - a choice function for the sets of neighbours
+    - Zorn's lemma
+    - the comparison of two sets
+    notes:
+    - Would the chosen vertices be without neighbours among themselves?
+    - ''
+    - Which two sets?
+    answer: 1
+    explanation: >-
+      The words “to which none can be added” speak of a maximal element. Order the sets without two neighbours by
+      inclusion: the empty set is one, and the union of a chain of them is one again. Zorn's lemma gives the rest.
+      A well-ordering does it as well: go through all vertices, and take each one that has no neighbour among those
+      taken. To choose one vertex from each of some sets at once does not help, because the vertices have to know
+      of each other.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.one-function.two-heaps/circle-gap
+    marks:
+      purpose: compare-to-order
+      capability: reconstruct
+      about:
+      - set.match.comparable
+      needs: []
+      world: sets that are compared
+      load: 3
+      belief: If X fits into a well-ordered set, this says nothing about X.
+    form: choice
+    question: >-
+      Let $g:X\to W$ be injective and let $W$ be well-ordered. How does one get a well-ordering of $X$?
+    options:
+    - $x$ comes before $x'$ if $g(x)$ comes before $g(x')$.
+    - Take the least element of $X$ first, then the least of the others, and so on.
+    - It is possible only if $g$ is a bijection.
+    notes:
+    - ''
+    - In which order is it the least?
+    - Which order has the image of $g$?
+    answer: 0
+    explanation: >-
+      Let $x$ come before $x'$ if $g(x)$ comes before $g(x')$. Different elements have different images, so of any
+      two one comes first. A non-empty part $S$ of $X$ has a non-empty image, this has a least element, and its
+      preimage is the least element of $S$. With a *surjective* map $W\to X$ it would work too, if one takes for
+      each $x$ the first place that goes to it.
+    lean:
+      status: open
+      scope: To be written.

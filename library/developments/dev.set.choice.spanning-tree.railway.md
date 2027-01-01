@@ -25,16 +25,16 @@ A connected graph without cycles is called a [tree](/read/dev.comb.graphs.trees.
 
 In a tree there is exactly one way from each place to each other place. So there is exactly one way from a town to the capital. It begins at the town, and its next stop can only be one of the stations of this town, for from the town there are no other lines. *This station is the one that the town has chosen.*
 
-And now think of infinitely many towns. Let sets $X_i$ be given, one for each $i$ in some set $I$, and none of them empty. Make a town for each $i$, and for each element of $X_i$ a station in this town. Add a capital and the lines as above. The graph is connected. If it has a spanning tree, we can read off an element of every $X_i$: the first stop on the way from the town $i$ to the capital. This is a rule. Nobody has to choose anything.
+And now think of infinitely many towns. Let sets $X_i$ be given, one for each $i$ in some set $I$, and none of them empty. Make a town for each $i$, and for each element of $X_i$ a station in this town. Add a capital and the lines as above. The graph is connected, since no town is without a station. If it has a spanning tree, we can read off an element of every $X_i$: the first stop on the way from the town $i$ to the capital. This is a rule. Nobody has to choose anything.
 
 So whoever says "every connected graph has a spanning tree", *and means infinite graphs too*, has granted the axiom of choice.
 
 :::pause
-Where was it used that no $X_i$ is empty? And where would the argument go wrong if the tree were allowed to have cycles?
+Somebody wants to save the capital, and gives each town a little railway of its own: the town, its stations, a final stop, and the lines between them. What does a spanning tree cost for *one* of these railways? And for all of them?
 +++
-A town without stations would have no line. The graph would not be connected, and there would be no spanning tree.
+For one of them it costs nothing, even if the town has infinitely many stations. Take one station, and keep both of its lines. Of every other station keep the line to the town. This is *one* choice, and one choice needs no axiom.
 
-With cycles there may be several ways from a town to the capital, by several stations. Then one would have to choose one of them, and nothing would be gained.
+For all of them it is one choice for each town, and this is the whole price. But now there are infinitely many graphs, and we wanted to learn something from a theorem about *one* graph. *The capital ties infinitely many small questions together into a single large one.* So one answer has to contain them all.
 :::
 
 Conversely the axiom of choice gives all spanning trees. Use [Zorn's lemma in its three steps](/read/dev.set.choice.one-function.two-heaps). Order the sets of edges that contain no cycle by inclusion. The empty set is one of them. The union of a chain is one again, *since a cycle has only finitely many edges, and these lie together in one member of the chain*. So there is a set of edges without a cycle that cannot be enlarged. If it did not join all places, some edge of the graph would lead from one of its pieces to another. This edge could be added without making a cycle.
@@ -48,7 +48,7 @@ In this statement a graph may have infinitely many vertices. Walks, paths and cy
 :::
 
 :::recall guess
-In each town exactly one station has kept both of its lines. All others have kept exactly one.
+In each town exactly one station has kept both of its lines. All others have kept exactly one. You only wanted to save rails, and on the way you have made a choice from every set.
 :::
 
 ::drills railway
@@ -63,7 +63,9 @@ Somebody proves a theorem with Zorn's lemma. Does it follow that it cannot be pr
 No. Perhaps the proof is only more lavish than necessary. For instance one shows with Zorn's lemma that in a finitely generated group every proper subgroup lies in a maximal one. But such a group has a list of all its elements. One goes through the list and takes in each element with which the subgroup remains proper. This is a rule, and [no axiom of choice is used](/atom/grp.order.finitely-generated-maximal-subgroup-in-zf).
 :::
 
-There are two ways to show that a theorem does need some choice. The first is the one you have just seen. *Prove the axiom from the theorem.* The second is to build a world of sets in which all the other axioms hold and the theorem fails. This is the work of set theory, and we only quote its results.
+There are two ways to show that a theorem does need some choice. The first is the one you have just seen. *Prove the axiom from the theorem.* For the axiom itself [cannot be had from the others][^cohen], and so neither can the theorem. The second is to build a world of sets in which all the other axioms hold and the theorem fails. This is the work of set theory, and we only quote its results.
+
+[^cohen]: This was shown by Paul Cohen in 1963. It is quoted, and it holds if the other axioms are free of contradictions.
 
 For the first way one needs an idea each time. One looks for one object that is so built that *every* solution contains the choices. The railway is such an object. Here is another one.
 
@@ -73,7 +75,15 @@ Recall [the town without dead ends](/read/dev.set.choice.dependent.town-without-
 
 [Baire's theorem](/read/dev.top.most.baire.keep-some-room) says: in a complete metric space countably many dense open sets have a dense intersection. So if the space is not empty, there is a point that lies in all of them. Its proof takes a ball, in this a smaller one, in this again a smaller one. That is one choice after another, and dependent choice pays for it.
 
-For the way back we need a space and countably many dense open sets. Let the points of the space be *all* endless sequences $s=(s_0,s_1,s_2,\dots)$ of squares of the town. They need not be walks. They may jump as they like. Two sequences are near each other if they agree for a long time at the beginning. Exactly: their distance is $2^{-k}$ if $k$ is the first place at which they differ. This space is complete, for in a Cauchy sequence [more and more places stand still][^cauchy].
+For the way back we need a space and countably many dense open sets.
+
+:::pause
+The first idea is to take as points all endless *walks* in the town. Why is this of no use?
++++
+If there is no endless walk, this space is empty, and about the empty space Baire's theorem tells us nothing. That it has a point is just what we want to prove. We need a space of which we know *without any choice* that it has points.
+:::
+
+So we ask for less. Let the points of the space be *all* endless sequences $s=(s_0,s_1,s_2,\dots)$ of squares of the town. They need not be walks. They may jump as they like, or stand for ever on one square. So there are such sequences, and nothing has to be chosen for it. Two sequences are near each other if they agree for a long time at the beginning. Exactly: their distance is $2^{-k}$ if $k$ is the first place at which they differ. This space is complete, for in a Cauchy sequence [more and more places stand still][^cauchy].
 
 [^cauchy]: If the distance of two sequences is less than $2^{-k}$, they agree at the places $0,\dots,k$. So in a Cauchy sequence of sequences the square at each place no longer changes from some moment on. These last squares form the limit.
 
@@ -115,18 +125,20 @@ The best known example belongs to topology. If all products of compact spaces ar
 Assume only the axioms of set theory without the axiom of choice. If every product of compact spaces is compact, then the product of every family of nonempty sets is not empty.
 :::
 
-Here one adds one more point to every set, so that there is an element that everybody can name. Compactness then carries the choices from finitely many sets to all. [The whole story](/read/dev.top.compact.tychonoff.shoes-and-socks) has a reading of its own.
+Here one adds one more point to every set, so that there is an element that everybody can name. Compactness then carries the choices from finitely many sets to all. [The whole story](/read/dev.top.compact.tychonoff.shoes-and-socks) begins with shoes and socks.
 
 Two more are quoted here without proof. That every vector space over every field [has a basis](/read/dev.lin.bases.existence.always-a-basis) gives back the axiom of choice, by a theorem of Andreas Blass. And so does the theorem that every commutative ring with $1\ne0$ has a maximal ideal, by a theorem of Wilfrid Hodges.
 
 It is worth a look at what these theorems have in common. Each of them says of *very many* objects that there is something, and none of them says what. Nobody is surprised that there is a price for it. What is surprising is that it is so often exactly the same.
+
+Not always, though. Baire's theorem costs only dependent choice. And in the last problem you will meet a theorem about colours whose price is exactly this: to choose from all sets with *two* elements.
 
 ## What to take with you
 
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- To show that a theorem needs the axiom of choice, build one object of which every solution contains all choices. The railway is the model.
+- To show that a theorem needs the axiom of choice, build one object of which every solution contains all choices. The railway is the model, and its capital makes one question out of infinitely many.
 - "Proved with Zorn's lemma" does not mean "not to be had without it".
 - That every connected graph has a spanning tree is equivalent to the axiom of choice. So is Tychonoff's theorem.
 - Baire's theorem for all complete metric spaces is equivalent to dependent choice. The space for the proof consists of all sequences of squares.

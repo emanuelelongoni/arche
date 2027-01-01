@@ -20,7 +20,7 @@ export default function VotesOfFour() {
           {most.length === 1
             ? `${names[0]} alone has the most.`
             : most.length === 2
-              ? `${names.join(" and ")} have the most, and from this pair ${NAMES[taken]} is taken.`
+              ? `${names.join(" and ")} have the most, and from this pair ${NAMES[taken]} is taken.${Math.min(...c) ? " More evenly six votes cannot fall." : ""}`
               : `${names[0]}, ${names[1]} and ${names[2]} have the most. ${NAMES[taken]} is left over.`}
         </p>
       </div>

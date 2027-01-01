@@ -103,7 +103,17 @@ With four things some votes have symmetries too. In the third picture in the mar
 Yes. The turn leaves the fourth thing in place, and it is this one that the rule takes. For four things every vote has somebody who stays in place under all its symmetries. With three things there need not be anybody.
 :::
 
-For five things there is again a round table. Each is taken against the two that sit next on its left. This works for every odd number of things from three on. For six things use *two* tables with three seats each, and take from two things at different tables always the one at the first table. [Each table can be turned by itself][^two], and every vote stays as it was. The two turns together leave nobody in place.
+For five things there is again a round table. Each is taken against the two that sit next on its left. This works for every odd number of things from three on.
+
+:::pause
+Now seat six at one round table, and again let each be taken against the two next on its left. Which pairs have no vote yet? Can you give them one, so that the table can still be turned by one seat?
++++
+The three pairs that sit opposite each other. After half a turn such a pair sits on the same two seats again, but the two have changed places. If the one was taken before, the other would have to be taken now. But it is the same pair, and its vote is given once and for all. So whatever you decide, the table can no longer be turned by one seat.
+
+But there is a way out. Turn by *two* seats. Number the seats round the table from $1$ to $6$, and from each pair of opposite ones take the one with the odd number. This survives the turn, and nobody stays in place.
+:::
+
+*No symmetry of a vote exchanges two things*, because something has been chosen from the pair that they form. So six things cannot move in one circle. But they can in two circles of three. It is easiest to see with *two* tables that have three seats each. From two things at different tables take always the one at the first table. [Each table can be turned by itself][^two], and every vote stays as it was. Try it above with six things. If you turn round the right two arrows, all marks are gone.
 
 [^two]: ![two]
   Nine more arrows lead from each thing on the right to each on the left. They do not change if one of the tables is turned.
@@ -114,8 +124,21 @@ For $n\ge1$ there is a fair rule for $n$ elements if and only if $n$ is $1$, $2$
 
 For one thing there is nothing to decide, and for two the vote itself does it. For an even number $n\ge6$ take two tables with $3$ and $n-3$ seats. Both numbers are odd and at least $3$. So the three numbers $1$, $2$ and $4$ remain, and no others.
 
+## Why one, two and four?
+
+A strange list. Where does it come from?
+
+Look at what a symmetry does. It moves the things in circles. One goes to the place of a second, this one to the place of a third, and so on, until somebody comes to the place of the first. Whoever does not move is a circle alone. And *no circle has an even number of things*. For if one repeats the symmetry until the circle has gone half way round, this is a symmetry again, and it exchanges two things that stand opposite each other.
+
+So a symmetry that leaves nobody in place seats all the things at tables with $3$, $5$, $7$ or more seats, always an odd number. Six things can sit like this, and so can eight, as three and five. Which numbers of things cannot? [Only one, two and four][^seats].
+
+[^seats]: ![seats]
+  One to eight things at tables with an odd number of seats, and no table with one seat. With one, two and four things somebody is left over.
+
+*Four is three and one.* If three things go round in a circle, the fourth has nowhere to go. This is the one that the rule takes.
+
 :::recall guess
-Four things are more than three, and yet their task can be done. What counts is not how many they are, but whether the votes can treat all of them alike.
+Three things can be turned in a circle, and nobody is left over. Four cannot. So four things are more, and yet the task with four can be done by a fair rule, and the one with three cannot.
 :::
 
 ::drills tables
@@ -130,7 +153,7 @@ Has the round table proved it?
 No. It excludes one way, the natural one: a rule that looks at a set of three and the votes in it, and at nothing else. Perhaps somebody combines the choices from pairs in a wholly different way, with pairs that have been built out of other sets.
 :::
 
-That there is no other way either is a theorem about the axioms of set theory, which we [quote and do not prove][^quoted]. But look at what the simple argument gives. One sees *why* it goes wrong for three, and one sees it in a picture with three arrows. What a symmetry moves cannot be named. [The same thought](/read/dev.logic.sentences.symmetry.which-hand) tells in logic what a sentence can and cannot say about its objects.
+That there is no other way either is a theorem about the axioms of set theory, which we [quote and do not prove][^quoted]. But look at what the simple argument gives. One sees *why* a fair rule is impossible for three, and one sees it in a picture with three arrows. What a symmetry moves cannot be named. [The same thought](/read/dev.logic.sentences.symmetry.which-hand) tells in logic what a sentence can and cannot say about its objects.
 
 [^quoted]: If the usual axioms without the axiom of choice are free of contradictions, they remain so when one adds: there are choices from every family of pairs, but not from every family of sets with three elements. For which finite sizes the choices from some give the choices from others was studied by Andrzej Mostowski in 1945.
 
@@ -144,7 +167,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - For infinitely many sets one needs a rule or an axiom. A rule may use everything that is there, but no names that were not given.
 - Six votes cannot be shared equally among four things. So choices from all pairs give choices from all sets of four.
 - Look for a symmetry. If the symmetries of a picture together leave nobody in place, no rule can name somebody from this picture.
-- Votes of pairs give a fair rule for one, two and four things, and for no other number.
+- A symmetry of a vote moves the things in circles of odd length. Only one, two and four things cannot be divided into such circles without somebody left over. So only for these numbers do the votes of the pairs give a fair rule.
 - That the natural way fails does not prove that there is no way.
 :::
 
@@ -160,6 +183,6 @@ Let the things be $0,1,2,3,4$, seated in this order round a table. From a pair t
 Let everybody move one seat on. This is a bijection, and it carries the vote to itself, because "one of the two next after $x$" remains true when both move. A fair rule would take a winner that is carried to itself. But nobody stays in place. So there is no fair rule.
 :::
 
-In the last problem votes of the triples are added to those of the pairs. Alone they do not even help with four things. Together with the pairs they do something surprising.
+In the last problem votes of the triples are added to those of the pairs. Alone they do not even help with four things. Together with the pairs they do something surprising. Ask which circles they forbid.
 
 ::problem x.set.choice.six

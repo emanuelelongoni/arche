@@ -181,31 +181,42 @@ piles:
   place: after the recall on the two tasks
   note: >-
     *Who stays in place?* Look for renamings that respect every vote. What they move cannot be named. If one thing
-    is left in place by all of them, a rule can name it.
+    is left in place by all of them, a rule can name it. A symmetry moves things in circles of $3,5,7,\dots$
   items:
-  - id: dev.set.choice.fair-rule.rock-paper-scissors/five-votes
+  - id: dev.set.choice.fair-rule.rock-paper-scissors/which-circles
     marks:
-      purpose: round-table
-      capability: apply
+      purpose: odd-circles
+      capability: recognise
       about:
       - set.choice.fair-rule
       needs: []
-      world: a round table
-      load: 1
-      belief: The votes at a round table are unequal.
-    form: numbers
+      world: seven things in circles
+      load: 2
+      belief: Every renaming of the things respects some vote.
+    form: choice
+    many: true
     question: >-
-      Seven things sit at a round table, and each is taken against the three that come next on its left. How many
-      votes does each thing get? And how many pairs are there in all?
-    rows:
-    - votes for each
-    - pairs
+      Each pair of seven things has voted for one of the two. Some renaming respects all these votes. Which of these
+      can it be?
+    options:
+    - all seven in one circle
+    - three in a circle, three in another, and one stays
+    - four in a circle and three in another
+    - two are exchanged, and five stay
+    notes:
+    - ''
+    - ''
+    - Do it twice. What happens to two of the four that stand opposite each other?
+    - Who is taken from these two?
     answer:
-    - 3
-    - 21
+    - 0
+    - 1
     explanation: >-
-      Each thing is taken from three pairs. The $7\cdot3=21$ votes are as many as the pairs, $\frac{7\cdot6}2=21$.
-      All have the same number of votes, as it must be, because the table can be turned.
+      The first is the round table with seven seats. For the second take two tables with three seats and one thing
+      alone, and let it be taken from every pair in which it is. A circle of four looks harmless, since nobody
+      changes places with anybody at the first step. But done twice, the renaming exchanges two that stand opposite
+      each other, and it would still have to respect the vote of this pair. So look at what comes out if a symmetry
+      is repeated.
     lean:
       status: open
       scope: To be written.

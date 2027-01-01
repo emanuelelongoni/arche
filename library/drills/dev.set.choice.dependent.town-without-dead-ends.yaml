@@ -43,27 +43,28 @@ piles:
     lean:
       status: open
       scope: To be written.
-  - id: dev.set.choice.dependent.town-without-dead-ends/lanes-count
+  - id: dev.set.choice.dependent.town-without-dead-ends/finitely-many-streets
     marks:
-      purpose: lane-length
-      capability: apply
+      purpose: koenig
+      capability: explain
       about:
       - set.choice.false-long-walks
       needs: []
-      world: lanes of a town
-      load: 1
-      belief: One can decide on the way how far one goes.
-    form: numbers
+      world: a town with dead ends
+      load: 3
+      belief: If there are dead ends, walks of every length never give an endless one.
+    form: yesno
     question: >-
-      In the town with the lanes you want to take $100$ steps from $a$, and then you would like to go on as long
-      as you can. You have chosen the shortest lane that is long enough. How many steps can you take after the hundredth?
-    rows:
-    - further steps
-    answer:
-    - 0
+      Another town may have dead ends, but from every square lead only *finitely many* streets. From $a$ there are
+      walks of every length. Is there an endless walk from $a$? You may use any axiom of choice.
+    answer: true
     explanation: >-
-      The shortest lane that is long enough has exactly $100$ steps. After them you stand in its dead end. Whoever
-      wants to go further has to know it on the square $a$.
+      Yes. Call a square *good* if walks of every length begin on it. So $a$ is good. And from a good square a street
+      leads to another good one, or to itself. Otherwise each of the finitely many next squares would have a greatest
+      length, and the greatest of these, plus $1$, would bound the walks from the good square. So among the good squares
+      that one reaches from $a$ there is no dead end, and dependent choice gives the walk. This is *König's lemma*. In the town with the lanes
+      infinitely many streets leave $a$, and there is no greatest among infinitely many lengths. So look at how many
+      streets leave a square, and not only at the dead ends.
     lean:
       status: open
       scope: To be written.

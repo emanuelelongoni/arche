@@ -41,9 +41,12 @@ Here is a small case, in which one can carry it out. There are $24$ moments and 
 
 ::live choice/forecast
 
-Try to annoy the forecaster. You will succeed, since these are moments with a next one. But look at what happens at each error. The history that was believed is refuted, and the forecaster must go on to another one. It never comes back to an earlier one. *With each error the belief moves on in the row, to a later history.*
+Try to annoy the forecaster. You will succeed, since these are moments with a next one. The enemy can do it every time. But look at the beliefs that are refuted one after the other. None of them ever comes back, and their descriptions never become shorter. *With each error the belief moves on in the row, to a later history.*
 
-Let us see why. Let $h$ be the true history. At the moment $s$ you believe $h_s$, and at a later moment $t$ you believe $h_t$. The history $h_t$ agrees with the truth before $t$, and so also before $s$. So at the moment $s$ it would have fitted too. But you believed the *first* one that fits. So $h_s$ stands before $h_t$ in the row, or they are the same. And if you were wrong at $s$, they are not the same. For $h_t$ has at the moment $s$ the true colour, and $h_s$ has not.
+[Let us see why.][^beliefs] Let $h$ be the true history. At the moment $s$ you believe $h_s$, and at a later moment $t$ you believe $h_t$. The history $h_t$ agrees with the truth before $t$, and so also before $s$. So at the moment $s$ it would have fitted too. But you believed the *first* one that fits. So $h_s$ stands before $h_t$ in the row, or they are the same. And if you were wrong at $s$, they are not the same. For $h_t$ has at the moment $s$ the true colour, and $h_s$ has not.
+
+[^beliefs]: ![beliefs]
+  Below is the true lamp, and above it are the beliefs, one for each error. Each belief follows the truth up to its cross. The next one follows it further, and so it would have fitted before too. It was not taken, because it stands later in the row.
 
 > If you are wrong at $s$, every belief that you have later stands later in the row than $h_s$.
 
@@ -53,9 +56,9 @@ For this to work there must be a *first* history that fits. So the row must be s
 
 Now look at the set of all moments at which you are wrong, and take any non-empty part $E$ of it. To each moment in $E$ belongs a belief. Among these beliefs one stands first in the row. Let it belong to the moment $r$. Could there be another moment $s$ in $E$ before $r$? You were wrong at $s$, so $h_s$ would stand before $h_r$. But $h_r$ was the first. So $r$ is the *first moment* of $E$.
 
-So *the set of your errors is itself well-ordered*, by time. It may be infinite. But every part of it has a first moment.
+So *the set of your errors is itself well-ordered*, by time. It may be infinite. But every non-empty part of it has a first moment.
 
-What does such a set of moments look like on the line? After each error, except perhaps a last one, there is a *next* error. Between the two lies [an interval without any][^gaps]. In this interval there is a fraction. Different errors have different intervals, which do not overlap, and so different fractions. But the fractions fit into a list, and so the errors do too.
+What does such a set of moments look like on the line? After each error, except perhaps a last one, there is a *next* error. Between the two lies [an interval without any][^gaps]. In this interval there are fractions. Take the one that comes first in a fixed list of all fractions, and nothing has to be chosen. Different errors have different intervals, which do not overlap, and so different fractions. But the fractions fit into a list, and so the errors do too.
 
 [^gaps]: ![gaps]
   Errors on the line of time. After each one comes a stretch without errors. They may crowd together towards a moment from the left, but never from the right.
@@ -65,6 +68,8 @@ Let $W$ be a set of real numbers that is well-ordered by the usual order. Then $
 :::
 
 So you are wrong at countably many moments at most. The line has [more than countably many](/read/dev.set.match.missing-set.never-on-the-list). In every hour, and in every second, you are right at nearly all moments. *And this holds for every history, without any law.*
+
+How can this be, if the past says nothing about the present? The past does not say what is true. It says which histories are *refuted*. Each error refutes one more belief, and the beliefs move only forwards in the row. Forwards in a well-ordered row, and forwards in time: on the real line there is not enough room for more than countably many such steps.
 
 :::atom set.choice.prediction | To know the present from the past
 Let $T$ be a totally ordered set, whose elements are called moments, and let $C$ be a non-empty set of colours. A *history* is a map $h:T\to C$. A *forecaster* $G$ gives for every moment $t$ and every map $g:T_{<t}\to C$ a colour $G(t,g)\in C$, where $T_{<t}$ is the set of all moments before $t$. The forecaster is *wrong* at $t$ for the history $h$ if $G(t,h|_{T_{<t}})\ne h(t)$.
@@ -79,14 +84,14 @@ Assume the axiom of choice.
 Christopher Hardin and Alan Taylor proved this [in 2008](https://doi.org/10.1080/00029890.2008.11920502). The number of colours does not matter. There may be as many as you like, one for each real number, say.
 
 :::recall guess
-Countably many errors in the worst case, and often fewer. Compare this with the lamp on the stairs, where you can be wrong always. There too the set of errors is well-ordered. But in $0,1,2,\dots$ this says nothing, for every part of it is.
+Countably many errors in the worst case, and often fewer. Compare this with the lamp on the stairs, where you can be wrong always. There too the set of errors is well-ordered. But in $0,1,2,\dots$ this says nothing, for there every set of moments is well-ordered.
 :::
 
 ::drills beliefs
 
 ## It cannot be done better
 
-Perhaps another method makes even fewer errors? No. Give the enemy any well-ordered set $E$ of moments. At all other moments the lamp has, say, always the same colour. And now the enemy goes through the moments of $E$ in their order. Each time the whole past is fixed already. So what you will say is fixed too, and the lamp takes another colour. *For every method there is a history with which it is wrong at all moments of $E$.*
+Perhaps another method can promise even fewer errors? No. Give the enemy any well-ordered set $E$ of moments. At all other moments the lamp has, say, always the same colour. And now the enemy goes through the moments of $E$ in their order. Each time the whole past is fixed already. So what you will say is fixed too, and the lamp takes another colour. Two colours are enough for this, say red and green: the lamp is red, unless you say red, and then it is green. So the enemy has a rule and needs no axiom. *For every method there is a history with which it is wrong at all moments of $E$.*
 
 On the line, for example, $E$ may consist of all integers from $0$ on. Or it may be [much more crowded][^crowd]. So well-ordered sets of errors are exactly what one has to put up with.
 
@@ -110,7 +115,7 @@ But one would like to go from the one to the other. Take all pairs of a history 
 
 So the set of these pairs cannot be measured, since $0$ is not $\frac12$. We have met such sets before. [The left socks](/read/dev.set.choice.socks-of-numbers.which-is-the-left-sock) have no length, and here certain errors have no chance. Once more the axiom of choice has made something that is there and that nobody can show. Nobody will ever grow rich with this forecaster. To carry out the method, one would need a row of all histories, and nobody has one.
 
-You may remember [the people with hats](/read/dev.set.maps.choice.hats-in-a-line), who see all hats ahead of them and do not know their own. They too are right with finitely many exceptions, by a plan that they cannot tell each other. It is the same theorem, with the line of people read backwards. The last problem shows this.
+You may remember [the people with hats](/read/dev.set.maps.choice.hats-in-a-line), who see all hats ahead of them and do not know their own. They too are right with finitely many exceptions, and nobody can write their plan down. It is the same theorem, with the line of people read backwards. The last problem shows this. And there the forecaster on the real line gets even more than the present: at nearly every moment also a little piece of the future.
 
 ::drills chance
 

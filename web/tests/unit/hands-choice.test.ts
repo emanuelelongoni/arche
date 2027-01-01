@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { believed, forecasts } from "../../components/study/hands/choice/belief.ts";
+import { believed, enemy, forecasts, told } from "../../components/study/hands/choice/belief.ts";
 import { climb, first } from "../../components/study/hands/choice/climbing.ts";
 import { decide, levels, open, order } from "../../components/study/hands/choice/ordering.ts";
 import { both, full, press, state } from "../../components/study/hands/choice/rails.ts";
+import { has, leap, named, RULES, step, type Place } from "../../components/study/hands/choice/rows.ts";
 import { leads, N, NUMBERS, residue } from "../../components/study/hands/choice/socks.ts";
 import { counts, empty, fixed, rule, symmetries, type Votes } from "../../components/study/hands/choice/voting.ts";
 
@@ -85,4 +86,35 @@ test("the forecaster believes what fits, and never goes back in the row", () => 
     });
     all.slice(1).forEach(({ belief }, t) => assert.equal(all[t].wrong, belief.join("") !== all[t].belief.join("")));
   }
+});
+
+test("each of the three rules names for what has been collected what its words say", () => {
+  const halved = (x: number): number => (x === 0 ? Infinity : x % 2 ? 0 : 1 + halved(x / 2));
+  const rank = [() => 0, (x: number) => x % 2, halved];
+  RULES.forEach((r, i) => {
+    const walk: Place[] = [{ rows: 0, more: 0 }];
+    for (let k = 0; k < 5; k++) walk.push(step(walk[walk.length - 1]), step(step(walk[walk.length - 1])), leap(walk[walk.length - 1]));
+    if (i === 2) walk.push({ rows: Infinity, more: 0 }, { rows: Infinity, more: 1 });
+    for (const at of walk.filter((p) => p.rows <= r.rows && (p.rows < r.rows || i === 2 || p.more === 0))) {
+      const missing = Array.from({ length: 400 }, (_, x) => x).filter((x) => !has(r, at, x));
+      const best = missing.sort((x, y) => (rank[i](x) === rank[i](y) ? x - y : rank[i](x) - rank[i](y)))[0] ?? 0;
+      assert.deepEqual(named(r, at), { x: best, known: !missing.length }, `${r.name} ${JSON.stringify(at)}`);
+    }
+  });
+});
+
+test("the enemy is right about every moment, and the refuted beliefs never become shorter", () => {
+  const lamp = enemy();
+  assert.ok(forecasts(lamp).every((f) => f.wrong));
+  const size = lamp.map((_, t) => told(lamp.slice(0, t))).map(({ begin, block }) => begin.length + block.length);
+  size.slice(1).forEach((n, i) => assert.ok(n >= size[i]));
+});
+
+test("as long as one set leads, its share of the step doubles when the steps are halved", () => {
+  for (const { x } of NUMBERS)
+    for (let n = 1; n <= 20; n++) {
+      const share = (m: number) => Math.min(residue(x, m) * m, 1 - residue(x, m) * m);
+      if (leads(x, n) === leads(x, 2 * n)) assert.ok(Math.abs(share(2 * n) - 2 * share(n)) < 1e-9);
+      else assert.ok(share(n) > 0.25);
+    }
 });

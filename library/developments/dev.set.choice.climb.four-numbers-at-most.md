@@ -25,6 +25,8 @@ It matters that I may look at one number before I name the next set. If I had to
 
 [^eight]: For each single set one can write numbers beside the seven others in such a way that no two of these seven do what I claim. If only the whole set is missing, for instance, write beside each of the others a number that does not lie in it. Then no number lies in its own set, as it should in the larger one.
 
+  Three looks are not enough either, however cleverly one asks. A computer that tries all ways of asking finds this at once.
+
 ## The next set is the old one and its name
 
 First I look at the empty set. You have written $2$, say. Then I look at $\lbrace2\rbrace$. Beside it you have written $3$, and I look at $\lbrace2,3\rbrace$. *I always add the number that I have just read.*
@@ -43,7 +45,9 @@ Or so it seems.
 
 ## After all of these steps
 
-Here is a rule for sets of natural numbers. [It names the smallest even number that the set lacks.][^rule] If no even number is missing, it names the smallest odd number that is missing. If nothing at all is missing, it names $0$.
+In a town without dead ends [a signpost on every square](/read/dev.set.choice.dependent.town-without-dead-ends) was enough for an endless walk. But no signpost says what comes after the whole walk. Here we have more. Something stands beside every *set*.
+
+Take this rule for sets of natural numbers. [It names the smallest even number that the set lacks.][^rule] If no even number is missing, it names the smallest odd number that is missing. If nothing at all is missing, it names $0$.
 
 [^rule]: In signs, $f(A)$ is the least element of $E\setminus A$ if $A$ does not contain the set $E$ of the even numbers. It is the least element of $\mathbb N\setminus A$ if $E\subseteq A\ne\mathbb N$, and $f(\mathbb N)=0$.
 
@@ -51,7 +55,13 @@ Begin with the empty set. The rule names $0$, then $2$, then $4$. This goes on f
 
 It is not, if one asks the right question. Do not ask what comes after the last step. There is no last step. Ask what the rule says to *everything that has been collected so far*. This is a set, the set of all even numbers, and the rule knows a name for every set. Here it is $1$.
 
-So after infinitely many steps the number $1$ comes, and then $3$, and $5$. [And after these too][^past] one can ask again. Now everything has been collected, and the rule names $0$. This is there already, and the climb is over.
+So after infinitely many steps the number $1$ comes, and then $3$, and $5$. [And after these too][^past] one can ask again. Now everything has been collected, and the rule names $0$. This is there already, and the climb is over. So here too there are two sets with the same name, $\varnothing$ and the set of *all* natural numbers.
+
+Below is the same climb, and two others. The third rule brings one endless row after the other, and the rows have no end either. Where does it stop?
+
+::live choice/past-the-end
+
+It does not matter how wild the climb has become. What has been collected is always one set, and the rule has a name for it. In the third climb infinitely many rows are full, and only $0$ is missing. So $0$ comes, and then the climb is over.
 
 [^past]: ![past]
   The climb for this rule. The number $1$ comes directly after no single number. It comes directly after a *set*.
@@ -81,7 +91,15 @@ An order is *total* if of any two different elements one is the smaller. The nat
 Now let $X$ be any set, and let $f$ be a rule that names an element $f(A)$ of $X$ for every subset $A$. *A climb* with this rule is a subset $A$ of $X$ with a well-ordering in which every element is the one that the rule names for all before it:
 $$f(A_{<x})=x\quad\text{for every }x\in A.$$
 
-The empty set is a climb. How many climbs are there?
+The empty set is a climb.
+
+:::pause
+Take the rule from above that names the even numbers first. Is $\lbrace0,2,4\rbrace$ a climb with a suitable order? Is $\lbrace0,1,2\rbrace$? And is the set that consists of all even numbers and of $1$?
++++
+The first is one, in the order $0,2,4$, and the third is one too, with $1$ at the end.
+
+The second is none. In it $1$ would have to stand after *all* even numbers, for only then does the rule name $1$. The climbs with this rule are exactly the beginnings of the row $0,2,4,\dots,1,3,5,\dots$
+:::
 
 Suppose that two people climb by the same rule, each for themselves. Both begin with $f(\varnothing)$. As long as they have collected the same things in the same order, the rule tells both of them the same. They could part only at a first place, and at a first place they cannot part. So [one of the two climbs is the beginning of the other][^parallel].
 
@@ -155,12 +173,14 @@ With the axiom of choice there is such a function $c$ for every non-empty set. S
 
 This is Ernst Zermelo's [theorem of 1904][^zermelo], the *well-ordering theorem*. Think of what it says about the real numbers. They can be put in a row in which every non-empty part has a first element. Not in the usual order, of course, for there even the numbers larger than $0$ have no first one. It is some other order, and nobody has ever seen it. [There is no rule for it][^norule] of which one could prove that it gives such an order. But with one choice function for the sets of real numbers it is there.
 
+See how little of the axiom has been used. It speaks *once*, before the first step, and gives the function $c$. From then on everything follows a rule, and nobody decides anything on the way, however long the way is.
+
 [^zermelo]: This proof is in essence the one that Zermelo gave in 1904, on three pages. It was attacked at once, because of the choice function, and in 1908 he answered with a second proof and with axioms for the theory of sets.
 
 [^norule]: This is quoted, and it holds if the usual axioms are free of contradictions.
 
 :::recall guess
-The next set was the old one together with its name. The same sentence, read for *every* set that has been collected, and not only for the last step, leads past every limit.
+The next set was the old one together with the number beside it. The same sentence, read for *every* set that has been collected, and not only for the last step, leads past every limit.
 :::
 
 ::drills left

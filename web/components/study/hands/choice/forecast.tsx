@@ -2,15 +2,30 @@
 
 import { useState } from "react";
 import { Choose, Scrub } from "../kit";
-import { forecasts, MOMENTS } from "./belief";
+import { enemy, forecasts, MOMENTS, told, type Told } from "./belief";
 import "./choice.css";
 
 const make = (f: (i: number) => boolean) => Array.from({ length: MOMENTS }, (_, i) => Number(f(i)));
 const LAMPS = [
   { name: "every third", lamp: make((i) => i % 3 === 2) },
-  { name: "a change of mind", lamp: make((i) => (i < 11 ? i % 2 === 1 : i % 4 === 3)) },
-  { name: "always on", lamp: make(() => true) },
+  { name: "a change", lamp: make((i) => (i < 11 ? i % 2 === 1 : i % 4 === 3)) },
+  { name: "the enemy", lamp: enemy() },
 ];
+
+const words = (v: number[]) => v.map((x) => (x ? "on" : "off")).join(" ");
+/** A history in short: its beginning, and underlined the block that is repeated. */
+const Short = ({ begin, block }: Told) => (
+  <span className="lamps__told" role="img" aria-label={`${begin.length ? `${words(begin)}, then ` : ""}${words(block)} again and again`}>
+    {begin.map((v, i) => (
+      <i key={i} data-on={v || undefined} />
+    ))}
+    <span>
+      {block.map((v, i) => (
+        <i key={i} data-on={v || undefined} />
+      ))}
+    </span>
+  </span>
+);
 
 /** A lamp at 24 moments, and a forecaster who believes the simplest history that fits the past. */
 export default function Forecast() {
@@ -18,7 +33,8 @@ export default function Forecast() {
   const [t, setT] = useState(5);
   const all = forecasts(lamp);
   const { belief, wrong } = all[t];
-  const errors = all.slice(0, t + 1).filter((f) => f.wrong).length;
+  const refuted = all.flatMap((f, i) => (i <= t && f.wrong ? [told(lamp.slice(0, i))] : []));
+  const errors = refuted.length;
   const preset = LAMPS.findIndex((l) => l.lamp.every((v, i) => v === lamp[i]));
   const colour = (v: number) => (v ? "on" : "off");
   return (
@@ -49,12 +65,16 @@ export default function Forecast() {
           ))}
         </div>
       </div>
+      <div className="lamps__refuted">
+        <span>Refuted so far, one after the other. What is underlined is repeated.</span>
+        <div>{refuted.length ? refuted.map((h, i) => <Short key={i} {...h} />) : "none"}</div>
+      </div>
       <div className="duo__say" aria-live="polite" style={{ "--say": "5.4em" } as React.CSSProperties}>
         <p className="big">
           The forecast is {colour(belief[t])}. {wrong ? "That is wrong." : "That is right."}
         </p>
         <p>
-          {errors === 0 ? "No error" : errors === 1 ? "One error" : `${errors} errors`} up to now. {wrong ? "The next belief must stand later in the row." : t + 1 < MOMENTS ? "The belief stays as it is." : ""}
+          {errors === 0 ? "No error" : errors === 1 ? "One error" : `${errors} errors`} up to now. {wrong ? "This belief is refuted, and another one has to be found." : t + 1 < MOMENTS ? "The belief stays as it is." : ""}
         </p>
       </div>
     </>

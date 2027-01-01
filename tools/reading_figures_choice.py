@@ -46,6 +46,20 @@ with Fig("two", 150) as f:
         votes(f, [turn(x, 76, 44, i, 3, t0 + 60) for i in range(3)], CIRCLE, r=5, cut=11)
     f.arrow(152, 76, 106, 76, cut=(0, 0), head=5)
 
+with Fig("seats", 226) as f:
+    for n in range(1, 9):
+        x, y = 34 + 62 * ((n - 1) % 4), 42 + 114 * ((n - 1) // 4)
+        tables = {1: [], 2: [], 3: [3], 4: [3], 5: [5], 6: [3, 3], 7: [7], 8: [3, 5]}[n]
+        alone = n - sum(tables)
+        assert (alone == 0) == (n not in (1, 2, 4)) and all(t % 2 and t > 2 for t in tables)
+        ys = [y] if len(tables) < 2 else [y - 19, y + 19]
+        for t, v in zip(tables, ys):
+            w, r = x - (8 if alone else 0), {3: 11, 5: 14, 7: 20}[t] if len(tables) > 1 else {3: 15, 5: 18, 7: 21}[t]
+            f.raw(f'<circle cx="{w}" cy="{n1(v)}" r="{r}" style="fill:none;stroke:var(--moss);stroke-width:1.4"/>')
+            for i in range(t): f.dot(*turn(w, v, r, i, t), "b", 3.8)
+        for i in range(alone): f.dot(x + (20 if tables else 16 * (i - (alone - 1) / 2)), y, "a", 5.2)
+        f.text(x, y + 56, str(n), size=15)
+
 
 # ---------------------------------------------------------------- If one can always take one more step, can one walk for ever?
 reading("dev.set.choice.dependent.town-without-dead-ends")
@@ -82,6 +96,20 @@ with Fig("town", 236) as f:
         f.text(x, y + 4, "(" + ", ".join(f"_{c}_" for c in w) + ")", size=15)
     f.text(128, 230, "⋮")
 
+with Fig("posts", 300) as f:
+    P = {(c, r): (36 + 60 * c + (7 if r == 1 else -5), 24 + 44 * r + (6 if c % 2 else -4)) for c in range(4) for r in range(3)}
+    OUT = (4, 1)
+    streets = [((0, 0), (1, 0)), ((1, 0), (2, 0)), ((2, 0), (3, 0)), ((3, 0), (3, 1)), ((0, 1), (0, 0)), ((0, 1), (1, 1)), ((1, 0), (1, 1)), ((1, 1), (2, 1)), ((1, 1), (1, 2)), ((2, 1), (2, 0)), ((2, 1), (3, 1)), ((3, 1), OUT), ((0, 2), (0, 1)), ((1, 2), (0, 2)), ((1, 2), (2, 2)), ((2, 2), (2, 1)), ((3, 2), (2, 2)), ((3, 2), (3, 1))]
+    posts = dict([((0, 0), (1, 0)), ((1, 0), (1, 1)), ((2, 0), (3, 0)), ((3, 0), (3, 1)), ((0, 1), (1, 1)), ((1, 1), (1, 2)), ((2, 1), (3, 1)), ((3, 1), OUT), ((0, 2), (0, 1)), ((1, 2), (2, 2)), ((2, 2), (2, 1)), ((3, 2), (2, 2))])
+    walk = [(0, 1), (1, 1), (1, 2), (2, 2), (2, 1), (3, 1), OUT]
+    assert set(posts) == set(P) and set(posts.items()) <= set(streets) and set(zip(walk, walk[1:])) <= set(streets)
+    for dy, bold in ((0, set(posts.items())), (158, set(zip(walk, walk[1:])))):
+        at = {k: (x, y + dy) for k, (x, y) in P.items()} | {OUT: (258, 62 + dy)}
+        for s in streets:
+            if s in bold: f.arrow(*at[s[0]], *at[s[1]], cut=(8, 8), head=5)
+            else: f.line(*[at[s[0]][i] + (at[s[1]][i] - at[s[0]][i]) * .2 for i in (0, 1)], *[at[s[0]][i] + (at[s[1]][i] - at[s[0]][i]) * .8 for i in (0, 1)], "h")
+        for k in P: f.dot(*at[k], "a" if any(s[0] == k for s in bold) else "b", 4.6)
+
 
 # ---------------------------------------------------------------- How does one go on after infinitely many steps?
 reading("dev.set.choice.climb.four-numbers-at-most")
@@ -110,6 +138,14 @@ with Fig("parallel", 128) as f:
 # ---------------------------------------------------------------- In how many forms does choice appear?
 reading("dev.set.choice.one-function.two-heaps")
 
+with Fig("clumsy", 104) as f:
+    X = [20 + 30 * i for i in range(8)]
+    for i, x in enumerate(X):
+        if i % 2 == 0: f.line(x, 30, x, 74)
+        for y in (30, 74): f.dot(x, y, "b" if i % 2 == 0 else "a", 5.4)
+        f.text(x, 17, str(i), size=14); f.text(x, 97, str(i), size=14)
+    for y in (34, 78): f.text(250, y, "…")
+
 with Fig("up", 200) as f:
     P = {"a": (128, 182), "b": (66, 138), "c": (128, 138), "d": (196, 130), "e": (44, 84), "g": (104, 90), "h": (176, 78), "i": (232, 72), "j": (80, 34), "k": (150, 24)}
     up = ["ab", "ac", "ad", "be", "bg", "cg", "ch", "dh", "di", "ej", "gj", "hk"]
@@ -132,6 +168,7 @@ with Fig("circle", 236) as f:
         f.arrow(*p[0], *p[1], bend=-12, cut=(0, 0), head=4.6)
         if star:
             t = math.radians((t0 + t1) / 2); f.text(c[0] + (r + 26) * math.cos(t), c[1] + (r + 26) * math.sin(t) + 6, star, size=20)
+    f.arrow(198, 100, 134, 36, bend=-10, cut=(0, 0), head=4.6)
 
 
 # ---------------------------------------------------------------- Which theorems of other fields are choice in disguise?
@@ -183,3 +220,25 @@ with Fig("gaps", 62) as f:
     for a, b in ((16, 104), (104, 172)):
         for i in range(30): f.dot(b - (b - a) * .68 ** i, 30, "a", max(.6, 4.8 * .86 ** i))
     for x in (172, 226): f.dot(x, 30, "a", 4.8)
+
+def believe(past, n):
+    """The history that the forecaster of the page believes: a beginning and a repeated block, the shortest that fits."""
+    for size in range(1, n + 1):
+        for begin in range(size):
+            at = lambda i: i if i < size else begin + (i - begin) % (size - begin)
+            word = {}
+            if all(word.setdefault(at(i), v) == v for i, v in enumerate(past)): return [word.get(at(i), 0) for i in range(n)]
+
+with Fig("beliefs", 148) as f:
+    true = [0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0]
+    n = len(true); w = 17
+    wrong = [(t, b) for t in range(n) for b in [believe(true[:t], n)] if b[t] != true[t]]
+    rows = wrong[:4]
+    assert len(rows) == 4 and all(b[:t] == true[:t] for t, b in rows)
+    for k, (t, b) in enumerate(rows):
+        y = 16 + 27 * k
+        for i in range(t): f.dot(10 + w * i, y, "a" if b[i] else "l", 5)
+        x = 10 + w * t
+        f.path(f"M{x - 5} {y - 5}L{x + 5} {y + 5}M{x - 5} {y + 5}L{x + 5} {y - 5}", "l")
+    for i, v in enumerate(true): f.dot(10 + w * i, 134, "a" if v else "l", 5)
+    f.line(4, 118, 250, 118, "h")

@@ -23,7 +23,7 @@ Is anything still missing for this? If you think so, say what. If you think not,
 
 ## Walks of every length
 
-One thing is certain. *For every number $n$ there is a walk with $n$ steps.* This is an induction. A walk with no step is there. And a walk with $n$ steps ends on some square, a street leads on from there, and with it the walk has $n+1$ steps.
+One thing is certain. *For every number $n$ there is a walk with $n$ steps.* This is an induction. A walk with no step is there. And a walk with $n$ steps ends on some square, a street leads on from there, and with it the walk has $n+1$ steps. For a hundred steps one takes some street a hundred times. This does no harm, since a proof may choose [finitely often](/read/dev.set.maps.choice.hats-in-a-line).
 
 And now one would like to say: let $n$ grow, and in the end you have a walk without an end. Look at a town in which this goes wrong.
 
@@ -66,7 +66,20 @@ One may think of $X$ as the squares of a town and of $x\mathrel Ry$ as a street 
 
 The two axioms differ in one point. In the first, infinitely many people choose *at the same moment*, each from a set of their own, and nobody has to know what the others do. In the second, one person chooses after another, and the set from which they may choose is known only when the one before has chosen.
 
-If you grant the full axiom of choice, you have both. For dependent choice let a choice function $c$ pick one element from *every* non-empty set of squares. Then $c$ is a rule: on the square $x$ take the one that $c$ picks among all squares to which a street leads from $x$. Here choices have been made beforehand for all squares, also for those to which you will never come. So nothing has to be decided on the way.
+If you grant the full axiom of choice, you have both. For dependent choice let a choice function $c$ pick one element from *every* non-empty set of squares. With its help put [a signpost on every square][^posts]. On the square $x$ it points to the one that $c$ picks among all squares to which a street leads from $x$. Now follow the signposts. You walk for ever, and you decide nothing on the way.
+
+[^posts]: ![posts]
+  A piece of a town. Above, a signpost on every square. Below, one walk that leaves the picture, and nothing is said about the other squares.
+
+But somebody has worked far too much. There is a signpost on every square, also on those to which you will never come. You wanted one walk.
+
+:::pause no
+Suppose that somebody grants only this: *in every town without dead ends one can put a signpost on every square.* Is this less than the full axiom of choice?
++++
+No, it is the same. Let any family of non-empty sets be given. Build a town with one square for each set and one square for each element, all different. A street leads from each set to each of its elements, and from each element a street leads back to itself. There is no dead end. And the signpost on the square of a set points to one of its elements. So all choices are made.
+:::
+
+So one picture is enough to keep the two axioms apart. *The axiom of choice puts a signpost on every square. Dependent choice promises one endless walk.*
 
 And dependent choice gives countable choice. This is a pretty trick, for we have to turn choices that know nothing of each other into a walk.
 
@@ -92,7 +105,7 @@ The following is proved without the axiom of choice.
 The idea behind (b) is used again and again: *let the square remember the whole way.*
 
 :::recall guess
-The map was missing a rule, or an axiom in its place. That there is always a next street does not say which one is taken.
+That there is always a next street does not say which one is taken. So signposts were missing, or a rule that replaces them, or an axiom that promises the walk without them.
 :::
 
 ::drills axioms
@@ -134,6 +147,7 @@ With this theorem we could [make room](/read/dev.set.size.square.blind-to-the-pl
 From now on you will see these small payments everywhere.
 
 - "For each $n$ choose a point $x_n$ of the set at a distance less than $\frac1n$." Here all choices can be made at once. This is countable choice.
+- "Write a list of each of the countable sets $X_0,X_1,X_2,\dots$" This is how one shows that [all their elements fit into one list](/read/dev.set.match.next-fraction.no-fraction-twice). For each set some list has to be taken, and this can be done at once. It is countable choice again, and it is easily overlooked.
 - "Take a point, then a smaller ball inside the ball, then a smaller one inside that." Here each choice waits for the one before. This is dependent choice, and [Baire's theorem](/read/dev.top.most.baire.keep-some-room) is proved like this.
 - "If a partial order has no maximal element, one can go up for ever." This too is dependent choice. The streets lead from each element to all larger ones.
 - "Take the smallest number that does it." Here nothing is paid.
@@ -152,6 +166,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - From walks of every finite length it does not follow that there is an endless walk. Induction gives only the former.
 - If a rule names the next step, no axiom is needed. If the squares fit into a list, there is such a rule.
 - Countable choice: infinitely many choices at once, one for each number. Dependent choice: each choice depends on the one before.
+- The full axiom puts a signpost on every square of every town without dead ends. Dependent choice gives one endless walk.
 - To turn one kind into the other, let each square remember the whole way, or choose whole lists in place of single elements.
 - Every infinite set contains a list of different elements. Countable choice is enough for this.
 :::

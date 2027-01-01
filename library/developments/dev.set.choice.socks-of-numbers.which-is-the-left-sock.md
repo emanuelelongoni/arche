@@ -33,16 +33,20 @@ It depends on the number with which one begins, and not only on the pair. The nu
 Each of the two sets contains positive and negative numbers.
 :::
 
+One thing we know already. [At the round table](/read/dev.set.choice.fair-rule.rock-paper-scissors) no rule could name a winner, because a turn left the picture as it was and nobody in place. Here *the mirror* does the same. It carries every pair to itself and exchanges its two socks. So a rule that treats left and right alike has no chance, not even for a single pair. But our line has a left and a right, and a rule may use them. Is this enough?
+
 Let us try it with larger steps. Add to $x$ not all fractions, but only the *integers*. The set $x+\mathbb Z$ also has its mirror image $-x+\mathbb Z$. But now there is a rule. The numbers of the set stand at the distance $1$ from each other. So there is a first one to the right of $0$, and in the mirror image too. Of the two sets take the one that [comes first][^first]. For irrational $x$ they never come at the same time.
 
 [^first]: ![first]
   The set $x+\mathbb Z$ has one number $r$ between $0$ and $1$, and its mirror image has the number $1-r$ there. The left sock is the one whose number is smaller than $\frac12$. The number $\frac12$ itself does not occur, since $x$ is irrational.
 
-The same works with half steps, with thirds, and with the steps $\frac1n$ for every $n$. So let the steps become finer and finer. All fractions together are what comes in the end. Look at what becomes of the left sock.
+The same works with half steps, with thirds, and with the steps $\frac1n$ for every $n$. So let the steps become finer and finer. All fractions together are what comes in the end. Look at what becomes of the left sock, for $n=1,2,3,\dots$ and then for $n=1,2,4,8,\dots$
 
 ::live choice/left-sock
 
-It changes its mind, and it does not stop. *For every irrational $x$ the one set is first for infinitely many $n$, and the other one is first for infinitely many $n$ as well.* You can prove this. It is the first problem at the end.
+It changes its mind, and it does not stop. *For every irrational $x$ the one set is first for infinitely many $n$, and the other one is first for infinitely many $n$ as well.*
+
+With $n=1,2,4,8,\dots$ you can see why. The set that leads has its first number in the first half of a step. Now cut all steps into halves. As long as the same set leads, its first number stays where it is, and the step is only half as long. So its *share* of the step has doubled. This cannot go on for long, since the leader has less than one half. Every lead is used up by doubling. To write this down is the first problem at the end.
 
 And with all fractions at once there is no first number to the right of $0$. Both sets come as near to $0$ as you like. So nothing remains of the rule.
 
@@ -97,7 +101,7 @@ For a real number $x$ let $x+\mathbb Q$ be the set of all numbers $x+q$ with rat
 
 Perhaps the fault lies with the notion of length. Somebody might find a better one that gives a length to *all* sets. What should it do? The interval from $0$ to $1$ has the length $1$. Moving a set does not change its length. And if a set is cut into countably many pieces, their lengths add up. More we do not ask.
 
-Giuseppe Vitali showed in 1905 that even this is too much. He chose not between two sets, but *one number from each set $x+\mathbb Q$*. Such a number can be taken between $0$ and $1$, for every set $x+\mathbb Q$ comes into this interval. Let $V$ be the set of the chosen numbers.
+Giuseppe Vitali showed in 1905 that even this is too much. He chose not between two sets, but *one number from each set $x+\mathbb Q$*. This is again a use of the axiom of choice. Such a number can be taken from $0$ up to but not including $1$, for every set $x+\mathbb Q$ comes into this interval. Let $V$ be the set of the chosen numbers.
 
 Now move $V$ by all fractions $q$ between $-1$ and $1$. The sets $V+q$ have no number in common, because $V$ contains only one number of each class. They all have the same length as $V$. Together they cover the interval from $0$ to $1$. And they all lie between $-1$ and $2$.
 
@@ -119,7 +123,7 @@ There is no function $\lambda$ that assigns to every subset of $\mathbb R$ a num
 
 In analysis one draws a modest conclusion. One keeps the three properties and gives a length to some sets only, the measurable ones. All sets that one meets there are of this kind.
 
-In space something still stranger happens. There one can cut a ball into *finitely many* pieces, move these, and put them together to two balls, each as large as the first one. This is the theorem of Banach and Tarski, which we only mention. The pieces are made with choices of this kind, and they have no volume.
+In space something still stranger happens. There one can cut a ball into *finitely many* pieces, move these, and put them together to two balls, each as large as the first one. This is a theorem of Stefan Banach and Alfred Tarski from 1924, and we do not prove it here. The pieces are made with choices of this kind, and they cannot all have a volume. Otherwise the volumes of the pieces would add up to one ball and also to two.
 
 ## Three things that are not the same
 
@@ -133,6 +137,8 @@ The third one goes back to [Robert Solovay][^solovay]. He showed: even with depe
 
 [^solovay]: His theorem appeared in 1970. He assumes that a certain stronger list of axioms is free of contradictions. So under this assumption dependent choice does not give a choice from all our pairs.
 
+  For our socks one can even do without the stronger list. Saharon Shelah showed in 1984: if the usual axioms are free of contradictions, then with dependent choice they do not prove that there is a set without the *property of Baire*. This is a cousin of having a length. A set of left socks never has this property either, as one shows with [Baire's theorem](/read/dev.set.choice.spanning-tree.railway).
+
 :::pause yes
 Does it follow, under Solovay's assumption, that dependent choice does not allow to choose from all families of sets with two elements?
 +++
@@ -142,7 +148,7 @@ So to choose between *two* things, infinitely often, can already be more than de
 :::
 
 :::recall guess
-Whatever you have written, if it is a rule that works for all pairs, it describes a set without a length. Most attempts use something that one can measure, and so they must fail somewhere. Can you now say where yours fails?
+Whatever you have written, if it is a rule that works for all pairs, it describes a set without a length. Most attempts use only things that one can measure, and so they must fail somewhere. Can you now say where yours fails? Try it on $\sqrt2$ and on $\sqrt2-3$, which lie in the same sock.
 :::
 
 So this is what one buys with the axiom of choice: things that *are there* and that nobody can show. Some people have rejected the axiom for this reason. Most keep it, since it makes so many theorems simple. But one should know which of the things one speaks of are of this kind. In [the next story](/read/dev.set.choice.prediction.lamp-without-a-law) such a thing even seems to look into the future.

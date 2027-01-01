@@ -152,6 +152,19 @@ assert(X.forestWords([[0.5, 0.75], [1, 0.76], [1.5, 0.75], [2, 0.76], [2.5, 0.75
 assert(X.clockWords(10 ** 1.05, 100, 0.16).startsWith("Slow by about 11.2") && X.clockWords(10 ** 1.05, 100, 0.16).includes("Make the clock better"));
 for (let a = 0; a <= 5.56; a += 0.04) for (let b = -6; b <= 2; b += 0.05) for (const allowed of [0.05, 0.16, 0.7]) assert(X.clockDigits(10 ** b, 10 ** a, allowed) < 15);
 assert.equal(X.gapWords(X.families.outing.gap(X.screwAt(0.45), 0.7)), "0");
+assert.equal(X.gapWords(X.families.clock.gap(1, 3.1)), "just under 2"), assert.equal(X.gapWords(X.families.clock.upTo(1, 10)), "2.000"), assert.equal(X.gapWords(X.families.clock.ever(1)), "2.000");
+{
+  const [k] = X.sail(X.channels.bent, [0, 0], -1, 8);
+  assert(k === 7 && X.tackWords(X.channels.bent, k, 0, -1).includes("about 0.05 miles sailed, 0.035 miles to the north (7 steps)."));
+}
+// the numbers in the assignments: lists for the error 1/5, and the records of the golden number
+{
+  let c = Array(11).fill(1);
+  for (let k = 0; k < 10; k++) c = c.map((v, i) => (c[i - 1] ?? 0) + v + (c[i + 1] ?? 0));
+  assert.equal(c.reduce((a, b) => a + b), 457795);
+  const F = [0, 1, 1], phi = (1 + Math.sqrt(5)) / 2;
+  for (let m = 1; m < 20; m++) (F[m + 2] = F[m + 1] + F[m]), assert(Math.abs(F[m] * phi - F[m + 1] - (-1) ** (m + 1) * phi ** -m) < 1e-9 && F[m] * F[m + 2] - F[m + 1] ** 2 === (-1) ** (m + 1));
+}
 // the screw
 for (const [k, f] of Object.entries(X.families)) for (const z of [1, 0.3, 0.02, 0.001]) for (const T of [0.5, 10]) {
   const place = k === "clock" ? (z, t) => [Math.cos((1 - z) * t), Math.sin((1 - z) * t)] : (z, t) => [z ? (t <= z ? t / z : Math.max(0, 2 - t / z)) : 0, 0];

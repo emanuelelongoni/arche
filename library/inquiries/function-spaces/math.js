@@ -128,9 +128,9 @@ export function fewest(c) {
   }));
 }
 export const tackWords = (c, k, turns, dir) => {
-  const way = `${turns} ${turns === 1 ? "turn" : "turns"} so far, ${((Math.SQRT2 * k) / M).toFixed(2)} miles sailed, ${(k / M).toFixed(2)} miles to the north.`;
+  const way = `${turns} ${turns === 1 ? "turn" : "turns"} so far, ${k ? `about ${((Math.SQRT2 * k) / M).toFixed(2)}` : "0"} miles sailed, ${k ? (k / M).toFixed(3) : "0"} miles to the north (${k} ${k === 1 ? "step" : "steps"}).`;
   if (k < M) return `${way} You are sailing to the ${dir > 0 ? "north-east" : "north-west"}.`;
-  return `You have arrived with ${turns} ${turns === 1 ? "turn" : "turns"}, after 1.41 miles. ${turns > fewest(c) ? "It can be done with fewer turns." : "In such steps nobody can do it with fewer turns."}`;
+  return `You have arrived with ${turns} ${turns === 1 ? "turn" : "turns"}, after about 1.41 miles. ${turns > fewest(c) ? "It can be done with fewer turns." : "In such steps nobody can do it with fewer turns."}`;
 };
 
 // ---- the forest: a walk with five points
@@ -212,4 +212,4 @@ export const families = {
 };
 /** The place of the screw, rounded as it is said. */
 export const screwAt = (v) => +(10 ** -v).toPrecision(2);
-export const gapWords = (g) => (g < 1e-12 ? "0" : g < 0.001 ? "below 0.001" : g.toFixed(3));
+export const gapWords = (g) => (g < 1e-12 ? "0" : g < 0.001 ? "below 0.001" : g < 2 && g.toFixed(3) === "2.000" ? "just under 2" : g.toFixed(3));

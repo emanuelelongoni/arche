@@ -23,7 +23,7 @@ Looked up on 30 December 2026.
 
 ## On trust
 
-Nothing in the main line. Told as history, and named as such: the theorem of Gage, Hamilton and Grayson, Huisken's comparison, Gage's inequality for all convex islands and the limit $4\pi$, the statements on surfaces and in space. The answer to the opening question (both islands vanish at the same moment) uses the first of these, and the text says so.
+The conclusion of the main line, that every island lives until its area is used up and becomes round, rests on the theorem of Gage, Hamilton and Grayson. The proof that a convex symmetric island never gets less round uses the area formula with multiplicity, for the rings, and that from one coast there is only one way on, for the symmetry. The limit with $\ln2$ uses that limit and integral may be exchanged under a common integrable bound. Told, and named as such: the theorem of Gage, Hamilton and Grayson, Huisken's comparison, Gage's inequality for all convex islands and the limit $4\pi$, the statements on surfaces and in space. The answer to the opening question (both islands vanish at the same moment) uses the first of these, and the text says so.
 
 Used without a proof: the coast stays smooth for some time and there is only one way on (Haslhofer, Section 2).
 
@@ -36,7 +36,7 @@ Used without a proof: the coast stays smooth for some time and there is only one
 | The area of the set of points at a distance of at most $r$ from a convex set | `geo.integral.steiner` |
 | The sum of the turns on a sphere | `geo.surfaces.gauss-bonnet` |
 | A closed way in space turns by at least $2\pi$ | `geo.curves.fenchel` |
-| The point with the smallest sum of distances sees the sides at equal angles | `geo.plane.fermat` |
+| If all angles of a triangle are smaller than $120^\circ$, the point with the smallest sum of distances sees the three sides under equal angles | `geo.plane.fermat` |
 
 What else the text states and proves is in `mathematics.yaml`, without a certificate. Left out are the problems that are only numbers (`past`, `which_tool`).
 

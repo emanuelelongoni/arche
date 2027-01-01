@@ -52,15 +52,23 @@ If $m$ were larger than all values, all lever arms would point to the left, and 
 
 ## Is every average of this kind?
 
-People average in many ways. Some take the middle one of all values in order, the *median*. Some take the point half way between the smallest and the largest value. Do these belong to some weights as well?
+Suppose an institute publishes averages and keeps its weights secret. But it lets you use its machine: you type in one number for each outcome, and the machine shows the average.
 
-Let us not look at the recipes, but at what we want from an average. Take the outcomes $\Omega$ as given, a finite set that is not empty. An averaging rule $L$ gives a number $L(X)$ to every function $X$ from $\Omega$ to the real numbers. We ask for three things.
+:::pause
+What do you type in to learn the weight of the first outcome?
++++
+A $1$ for the first outcome and a $0$ for all others. All terms but one vanish, and the machine shows you the weight itself. Then ask in the same way about the second outcome.
+:::
+
+So weights cannot be kept secret from anybody who may ask. But perhaps there are no weights in the machine at all. People average in many ways. Some take the middle one of all values in order, the *median*. Some take the point half way between the smallest and the largest value. Do these belong to some weights as well?
+
+Let us not open the machine, but say what we want from an average. Take the outcomes $\Omega$ as given, a finite set that is not empty. An averaging rule $L$ gives a number $L(X)$ to every function $X$ from $\Omega$ to the real numbers. We ask for three things.
 
 - *It respects sums and multiples:* $L(X + Y) = L(X) + L(Y)$, and $L(cX) = c\,L(X)$. If each bus takes two more children on and later doubles its number, the average should follow.
 - *It respects order:* if no value of $X$ is negative, then $L(X)$ is not negative.
 - *It is right about constants:* if $X$ is $1$ for all outcomes, then $L(X) = 1$.
 
-Every expectation does all this. How many other rules are there? It seems hopeless to find out, for there are endlessly many functions $X$. So we ask the rule [only about the simplest ones][^basis].
+Every expectation does all this. How many other rules are there? It seems hopeless to find out, for there are endlessly many functions $X$. So we ask the rule [only what we asked the machine][^basis].
 
 [^basis]: *A linear map is known if one knows it on a basis.* The functions $1_{\{\omega\}}$ are a basis of the space of all functions on $\Omega$. See [what a linear map may do on a basis](/read/dev.lin.bases.maps.any-values). Here the two other wishes say which values are allowed.
 
@@ -78,7 +86,7 @@ Let $\Omega$ be a finite set that is not empty, and let $L$ give a real number t
 Then there is exactly one probability on $\Omega$ for which $L$ is the expectation. Its weights are $P(\omega) = L(1_{\{\omega\}})$.
 :::
 
-So if somebody gives you an average with these three properties, you may ask: *whose average is it, which weights?* There always is an answer, and only one. And you can find it by asking the rule about one outcome at a time.
+So about every average with these three properties you may ask: *whose average is it, which weights?* There always is an answer, and only one.
 
 :::pause
 Take three outcomes, and let $L$ be the median. Ask it about $(1, 0, 0)$, $(0, 1, 0)$ and $(0, 0, 1)$. Which wish does it not fulfil?
@@ -117,9 +125,17 @@ $$E'(N) = E(N) + \frac{\operatorname{Var}(N)}{E(N)} .$$
 So the new average is at least the old one. The two are equal only if $N$ has the same value at all outcomes with positive weight.
 :::
 
-For the buses the variance is $\frac{40^2 + 40^2}{2} = 1600$, and $50 + \frac{1600}{50} = 82$. One can also read it backwards. *From the numbers $50$ and $82$ alone one finds the variance $50 \cdot (82 - 50) = 1600$. So the two reports together tell how unequal the buses are, and nobody has to count a single bus.*
+For the buses the variance is $\frac{40^2 + 40^2}{2} = 1600$, and $50 + \frac{1600}{50} = 82$. One can also read it backwards, as a detective would.
 
-Try it with buses of your own.
+:::pause
+Another company has two buses. It reports $45$ children in a bus on average, counting both buses alike. Its children, all asked, give the average $50$. How many were on each bus?
++++
+The variance is $45 \cdot (50 - 45) = 225$. Two buses that are counted alike are equally far from their average, and the square of this distance is the variance. So the distance is $15$, and the buses carried $30$ and $60$ children. Indeed $\frac{30 \cdot 30 + 60 \cdot 60}{90} = 50$.
+:::
+
+*Neither report mentions a single bus, and together they give both away.* With more than two buses they no longer tell each number. But they still tell the variance, which says how unequal the buses are.
+
+Try it with three buses of your own.
 
 ::live prob-chance/own-buses
 
@@ -141,7 +157,7 @@ The children's average is not a trick with buses. Whoever asks from inside weigh
 
 *Waiting.* A tram comes after $5$ minutes, then after $15$, then after $5$, and so on. The average gap is $10$ minutes. You come to the stop in some minute, all minutes being equally likely. You fall into a long gap three times as often as into a short one. So the average gap that people find themselves in is $\frac14 \cdot 5 + \frac34 \cdot 15 = 12.5$ minutes. *It is not that trams hate you.* Long gaps catch more people.
 
-*Friends.* On average, the friends of a person have more friends than the person has, as soon as some two friends have different numbers of friends. People with many friends are on many lists of friends, so they are counted often. [But "on average" is not "for most people"][^most], and the first problem below shows why one has to be careful here.
+*Friends.* Take a group in which everybody has a friend. On average, the friends of a person have more friends than the person has, as soon as some two friends have different numbers of friends. People with many friends are on many lists of friends, so they are counted often. [But "on average" is not "for most people"][^most], and the first problem below shows why one has to be careful here.
 
 [^most]: *Averages do not count heads.* That the average of one number is larger than that of another one does not say that it is larger for more than half of all people. A few large differences can outweigh many small ones.
 
@@ -175,7 +191,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - An average belongs to weights. If two honest people report different averages, write both as sums over the same outcomes and compare the weights.
 - A rule that respects sums, multiples, order and constants on a finite set is an average with weights. Ask it about one outcome at a time, and it tells you the weights.
 - If one asks the members of groups, large groups answer more often. The average grows by the variance divided by the old average.
-- The two averages together tell how unequal the groups are.
+- The two averages together tell how unequal the groups are. If there are only two groups, counted alike, they tell both sizes.
 :::
 
 ## Problems

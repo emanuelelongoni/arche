@@ -20,3 +20,13 @@ export function many(p: number, runs: number, coin: () => boolean) {
   }
   return { yes, tosses };
 }
+/** The pieces at which the tosses stop, one for each length 1/2, 1/4, 1/8, ... Those with yes lie to the left of p, and their lengths have the sum p. */
+export function stops(p: number, n: number) {
+  let d = START;
+  return Array.from({ length: n }, () => {
+    const halves = [step(d, false), step(d, true)];
+    const open = halves.findIndex((h) => answer(h, p) === null);
+    d = halves[open];
+    return { ...halves[1 - open], yes: open === 1 };
+  });
+}

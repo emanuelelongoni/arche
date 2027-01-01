@@ -50,10 +50,10 @@ How many grains lie on $1 + 2 + 6$, and how many on $3 + 3 + 3$? Count the grain
 +++
 Three different numbers can be given to the three dice in $6$ ways, two equal ones and another one in $3$ ways, and three equal ones in $1$ way. So
 
-$$9:\ 6 + 6 + 3 + 3 + 6 + 1 = 25, \qquad 10:\ 6 + 6 + 3 + 6 + 3 + 3 = 27 .$$
+$$\begin{aligned} 9 &: \quad 6 + 6 + 3 + 3 + 6 + 1 = 25, \\ 10 &: \quad 6 + 6 + 3 + 6 + 3 + 3 = 27 . \end{aligned}$$
 :::
 
-The chances are $\frac{25}{216} \approx 0.116$ and $\frac{27}{216} = 0.125$. Out of a thousand throws, that is about nine more for me on average.
+The chances are $\frac{25}{216} \approx 0.116$ and $\frac{27}{216} = 0.125$. Out of a thousand throws, that is about nine more for me on average. Of the games that end, I win $27$ in $52$.
 
 :::recall guess
 The line worth least is $3 + 3 + 3$. It has a single grain, and $1 + 2 + 6$ has six. The sum $10$ has no such line. You wrote:
@@ -67,7 +67,7 @@ No. The dice are three things, whether we can tell them apart or not, and each o
 But this is a fact about dice, and one has to look at the world to know it. [For light it is not so.][^bose]
 :::
 
-[^bose]: *Other dice.* Let three photons spread over six states of equal energy. There physics does find that the $56$ lists without order are equally likely, and not the $216$ outcomes with colours. Bose saw this in 1924. Photons cannot be painted, not even in thought.
+[^bose]: *Other dice.* Let three photons spread over six states of equal energy, in a box that has one temperature everywhere. There physics does find that the $56$ lists without order are equally likely, and not the $216$ outcomes with colours. Bose saw this in 1924. Photons cannot be painted, not even in thought.
 
 Why did the table mislead us? Try to turn one die in it. What does a turn of the red die do to the line $1 + 4 + 4$? One cannot say, because the line does not tell which number is on the red die. The turn is a map on the outcomes, but not on the lines. *Six lines are six names, and no symmetry carries one of them to the others.*
 
@@ -120,45 +120,58 @@ With two orbits or more there are infinitely many, because one can move weight f
 
 ## Trust less
 
-Sometimes one can know the chance of an event without knowing all the weights. Look again at the theorem. An event $A$ takes some share of each orbit, a half of it, say, or nothing. Within an orbit all weights are equal, so $A$ gets the same share of its chance:
+Now somebody tells you that the green one of two dice may be loaded, and nobody knows how. You trust only the red one: whatever green shows, a turn of the red die changes no chance.
+
+:::pause
+How likely is the sum $7$ now? And what about the sum $6$?
++++
+The sum $7$ still has the chance $\frac16$. There are six orbits, one for each number on the green die. Whichever number green shows, exactly one of the six red numbers makes it a $7$. So the event takes one sixth of each orbit, and it doesn't matter how much each orbit weighs.
+
+For the sum $6$ this holds as long as green shows at most $5$. If green shows $6$, no red number helps, and the share is $0$. So the chance is somewhere between $0$ and $\frac16$, and it depends on how green is loaded.
+:::
+
+*One honest die is enough to make the sum $7$ honest.* So one can know the chance of an event without knowing all the weights. In general an event $A$ takes some share of each orbit, and it gets the same share of the orbit's chance:
 
 $$P(A) = w_1 \cdot \frac{|A \cap \Omega_1|}{n_1} + \dots + w_k \cdot \frac{|A \cap \Omega_k|}{n_k} .$$
 
 This is a weighted mean of the shares, and the weights are free. *So the chance of $A$ lies between the smallest and the largest share, and every number between them is possible. The symmetries fix the chance of $A$ exactly if $A$ takes the same share of each orbit.*
 
-You can now ask how little one has to trust. Take two dice, a red and a green one, and choose which symmetries you believe in.
+Choose for yourself what you trust. You can also add round a clock with six hours, where $1$ comes after $6$. Which symmetries are enough, each by itself, to know the chance of every hour?
 
 ::live prob-chance/own-symmetries
 
-:::pause
-Trust only the turns of the red die. The green one may be loaded, in any way. Why is the chance of the sum $7$ still $\frac16$? And why is that of the sum $6$ no longer known?
-+++
-There are six orbits, one for each number on the green die. For each green number exactly one red number gives the sum $7$. So the event takes one sixth of each orbit.
+On the clock one trusted die settles everything. Whatever green shows, the six red numbers lead to the six hours, [each of them once][^clock]. And this settles more than a game.
 
-For the sum $6$ this holds as long as green shows at most $5$. If green shows $6$, no red number helps, and the share is $0$. So if green is loaded to show mostly $6$, the sum $6$ is rare.
+[^clock]: ![clock]
+  The other dice have brought the hand to $4$. The six numbers of my die, on the arrows, lead from there to six different hours.
+
+:::pause
+Six people want to choose one of them by lot. Each has brought a die, and nobody trusts any die except their own. How can they choose so that all six are content?
++++
+They take the numbers from $1$ to $6$ as names. Each throws under a cup, so that nobody can answer to what another one has thrown. Then all cups are lifted, and the six numbers are added round the clock. The hour is the name of the one who is chosen.
+
+Ask me why I am content. I trust my die. Whatever the other five show, its six numbers lead to six different people. So each of us is chosen with the chance $\frac16$, even if the other five dice are loaded and their owners have made a plot against me. Ask the next one, and you hear the same reason about another die.
 :::
 
-One honest die is enough to make the sum $7$ honest.
+*Six people who do not agree about a single die agree about the result.* One honest die is enough, and nobody has to know [which one it is][^pad].
+
+[^pad]: *The same idea hides a secret.* Add a fair die, thrown in secret, to a secret number from $1$ to $6$, round the clock. Whatever the number was, all six results are equally likely. So whoever sees the result learns nothing. This cipher is called the *one-time pad*, because each throw may be used only once.
 
 ## Which symmetry do you mean?
-
-The dice, the coin and all quarrels about "equally likely cases" come down to the same mistake.
 
 Toss a coin twice. How likely is it that heads comes at least once? D'Alembert answered in the great French Encyclopédie, in 1754. If the first toss is heads, one can stop. So there are three cases: heads; tails, then heads; tails, then tails. In two of them heads has come. So the chance is $\frac23$.
 
 :::pause
 Say what is wrong, without calculating the right number first. Which symmetry would d'Alembert need?
 +++
-One that carries "heads" to "tails, then heads". But nothing that one can do to a coin before two tosses does this. The symmetries that we trust turn the coin over before the first toss, or before the second one. They act on the four outcomes $HH$, $HT$, $TH$, $TT$ and carry each to every other. The case "heads" consists of two of them, and each of the other two cases is a single one. So the chance is $\frac34$.
+One that carries "heads" to "tails, then heads". The symmetries that we trust turn the coin over before the first toss, or before the second one. They act on the four outcomes $HH$, $HT$, $TH$, $TT$ and carry each to every other. The case "heads" consists of two of them, and each of the other two cases is a single one. So the chance is $\frac34$.
 :::
 
 :::atom prob.chance.false-equal-cases | Three results are not three thirds
 *It is false* that a quantity which takes $n$ values, each with a positive chance, takes each of them with the chance $\frac1n$. The number of heads in two tosses of a fair coin takes the values $0$, $1$, $2$ with the chances $\frac14$, $\frac12$, $\frac14$.
 :::
 
-So a list of cases is never an argument, however complete it is. If two people quarrel about a chance, ask each of them: *which change do you believe to make no difference?* Often the quarrel ends there, because one of them has no answer.
-
-And if both have an answer? Then they disagree about the world, not about mathematics. That a turn of a die doesn't matter is no theorem. It is false for a loaded die, and one has to look and try. The theorem only says what follows if it is true.
+So a list of cases is never an argument, however complete it is. If two people quarrel about a chance, ask each of them: *which change do you believe to make no difference?* Often the quarrel ends there, because one of them has no answer. If both have one, they disagree about the world, not about mathematics. That a turn of a die doesn't matter is no theorem. It is false for a loaded die, and one has to look and try. The theorem only says what follows if it is true.
 
 [It also doesn't say that chances are equal only where one can see a symmetry.][^fair] Perhaps a crooked stone falls on each of its six sides equally often. Then this is a fact about how stones fall, and nobody will read it off its shape.
 
@@ -191,7 +204,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - Before counting cases, look for the outcomes behind them: reports so complete that a symmetry acts on them.
 - Symmetries that change no chance make the weights equal within each orbit. How much each orbit gets, they leave open.
-- To know the chance of one event, it is enough that it takes the same share of each orbit.
+- To know the chance of one event, it is enough that it takes the same share of each orbit. So one honest die among many can make a whole lottery honest.
 - "Equally likely" needs a reason, and the reason is a change that makes no difference. Whether it makes none is a question about the world.
 :::
 

@@ -1,10 +1,10 @@
 # For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Give the plan an end
+  ask: A player doubles the stake until heads comes, but stops after at most $k$ bets. What happens to the one bad evening as $k$ grows?
+  say: Its chance $\frac1{2^k}$ goes to zero and its loss $2^k - 1$ grows. The product is $1 - \frac1{2^k}$ and comes close to one whole coin. So every plan with a last bet is fair, and without a last bet the debt sits in an outcome of chance zero.
 - part: A table with two kinds of sums
-  ask: A player doubles the stake until heads comes. Each bet has the average zero, but the total is always one coin. How can both be true?
-  say: Put the wins, times their weights, into a table with a row for each bet and a column for each outcome. Each row has the sum zero, and the columns have the sums $\frac12, \frac14, \frac18, \dots$ In an endless table the total by rows and the total by columns can be different.
-- part: Give the loan an end
-  ask: What happens to the doubling player who must stop after at most $k$ bets?
-  say: They win one coin with the chance $1 - \frac1{2^k}$ and lose $2^k - 1$ coins with the chance $\frac1{2^k}$. The average is zero, as for every plan with finitely many fair bets.
+  ask: Each bet of the doubling player has the average zero, but the total is always one coin. How can both be true?
+  say: Put the wins, times their weights, into a table with a row for each bet and a column for each outcome. Each row has the sum zero, and the columns have the sums $\frac12, \frac14, \frac18, \dots$ In the first $k$ rows the missing debt stands to the right of the column $k$, and each new row pushes it further away.
 - part: An average that is infinite
   ask: A bank pays $2^n$ coins if the first heads comes at toss $n$. Why is the average infinite, and why does nobody pay a fortune for this game?
   say: Each $n$ contributes $2^n \cdot \frac1{2^n} = 1$. But a bank that owns $2^k$ coins and pays no more than it has makes the average only $k + 1$. The infinite value comes from payments that no bank can make.

@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Scrub } from "../kit";
+import { Choose, Scrub } from "../kit";
 import { gcd } from "../numbers";
 import { Fr, Say } from "../prob-shared/parts";
-import { ends, orbits, shares, type Trust } from "./pairs";
+import { ends, hour, orbits, shares, type Trust } from "./pairs";
 import "./chance.css";
 
 const NAMES: [keyof Trust, string][] = [
@@ -23,11 +23,13 @@ const NUMBERS = ["no", "one", "two", "three", "four", "five", "six"];
 export default function OwnSymmetries() {
   const [trust, set] = useState<Trust>({ red: false, green: false, both: false, swap: true });
   const [sum, put] = useState(7);
+  const [clock, round] = useState(false);
   const of = orbits(trust);
-  const s = shares(of, sum);
+  const s = shares(of, sum, clock);
   const { low, high } = ends(s);
   const known = s[low].in * s[high].all === s[high].in * s[low].all;
   const k = s.length;
+  const what = clock ? "hour" : "sum";
   return (
     <>
       <p>I trust that it makes no difference if I</p>
@@ -38,15 +40,25 @@ export default function OwnSymmetries() {
           </button>
         ))}
       </div>
+      <Choose
+        names={["add", "add round the clock"]}
+        at={clock ? 1 : 0}
+        on={(i) => {
+          if (clock === (i === 1)) return;
+          round(i === 1);
+          put(i ? hour(sum) : sum === 1 ? 7 : sum);
+        }}
+        label="How to add"
+      />
       <div className="duo">
-        <svg viewBox="0 0 300 300" className="art pc-square" role="img" aria-label={`The 36 outcomes in ${k} ${k === 1 ? "orbit" : "orbits"}. ${known ? `The sum ${sum} takes ${s[low].in} of ${s[low].all} everywhere.` : `The share of the sum ${sum} goes from ${s[low].in} of ${s[low].all} to ${s[high].in} of ${s[high].all}.`}`}>
+        <svg viewBox="0 0 300 300" className="art pc-square" role="img" aria-label={`The 36 outcomes in ${k} ${k === 1 ? "orbit" : "orbits"}. ${known ? `The ${what} ${sum} takes ${s[low].in} of ${s[low].all} everywhere.` : `The share of the ${what} ${sum} goes from ${s[low].in} of ${s[low].all} to ${s[high].in} of ${s[high].all}.`}`}>
           {of.map((o, x) => {
             const [r, g] = [Math.floor(x / 6), x % 6];
             const kind = known ? "pc-cell" : o === high ? "pc-cell pc-cell--high" : o === low ? "pc-cell pc-cell--low" : "pc-cell";
             return (
               <g key={x}>
                 <rect className={kind} x={36 + 43 * r} y={221 - 43 * g} width={39} height={39} rx={5} />
-                {r + g + 2 === sum && <circle className="pc-dot" cx={55.5 + 43 * r} cy={240.5 - 43 * g} r={7} />}
+                {(clock ? hour(r + g + 2) : r + g + 2) === sum && <circle className="pc-dot" cx={55.5 + 43 * r} cy={240.5 - 43 * g} r={7} />}
               </g>
             );
           })}
@@ -61,7 +73,7 @@ export default function OwnSymmetries() {
         </svg>
         <Say tall={11.5} narrow={17}>
           <p>
-            How likely is the sum <Scrub value={sum} min={2} max={12} px={18} label="The sum" on={put} />?
+            How likely is the {what} <Scrub value={sum} min={clock ? 1 : 2} max={clock ? 6 : 12} px={18} label={`The ${what}`} on={put} />?
           </p>
           <p className="big">
             {known ? (
@@ -76,10 +88,10 @@ export default function OwnSymmetries() {
             {k === 36
               ? "You trust no symmetry, so every outcome is an orbit of its own. The weights are completely free."
               : k === 1
-                ? "There is one orbit. All 36 outcomes are equally likely, and every sum has a known chance."
+                ? `There is one orbit. All 36 outcomes are equally likely, and every ${what} has a known chance.`
                 : known
-                  ? `There are ${k} orbits, and you do not know how likely each is. But the sum takes the same share of all of them.`
-                  : `There are ${k} orbits. The sum takes the largest share in the dark one, ${s[high].in} of ${s[high].all}, and the smallest in the ${s.filter((o) => o.in * s[low].all === s[low].in * o.all).length > 1 ? "outlined one, among others" : "outlined one"}, ${s[low].in} of ${s[low].all}.`}
+                  ? `There are ${k} orbits, and you do not know how likely each is. But the ${what} takes the same share of all of them.`
+                  : `There are ${k} orbits. The ${what} takes the largest share in the dark one, ${s[high].in} of ${s[high].all}, and the smallest in the ${s.filter((o) => o.in * s[low].all === s[low].in * o.all).length > 1 ? "outlined one, among others" : "outlined one"}, ${s[low].in} of ${s[low].all}.`}
           </p>
           {trust.both && !trust.red && !trust.green && <p>Equal sides, opposite sides, sides that share an edge: glued dice keep these {NUMBERS[3]} apart.</p>}
         </Say>

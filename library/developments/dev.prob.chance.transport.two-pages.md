@@ -40,17 +40,17 @@ Your page and your friend's page belong to two different maps. Are their laws di
 No. Each value from $1$ to $6$ comes from exactly one side, both for $X$ and for $Y$. So both laws give the weight $\frac16$ to each value.
 :::
 
-The same is true of whole pages. Turn the die upside down before each throw. This changes no chance, and it exchanges your page with your friend's. So each page of a hundred numbers is as likely for you as for your friend. *The stranger with one page cannot tell whose it is.* There is nothing to find, however clever one looks.
+The same is true of whole pages. Turn the die upside down before each throw. This changes no chance, and it exchanges your page with your friend's. So each page of a hundred numbers is as likely for you as for your friend. *The stranger with one page cannot tell whose it is.* 
 
 ## What the law still knows
 
-The law has forgotten the outcomes. That sounds like a heavy loss. Which questions about $X$ can it still answer?
+The law has forgotten the outcomes. Which questions about $X$ can it still answer?
 
-Take the three tosses, with $X$ as the number of heads. Somebody pays you $(X - 1)^2$ coins. How much is that on average? The honest way goes back to the outcomes: take the payment for each of the eight words, multiply it by $\frac18$, and add.
+Take the three tosses, with $X$ as the number of heads. Somebody pays you $(X - 1)^2$ coins. How much is that on average? Go back to the outcomes: add the payments for the eight words, each of which has the weight $\frac18$.
 
-$$\underset{TTT}{1} + \underset{HTT}{0} + \underset{THT}{0} + \underset{TTH}{0} + \underset{HHT}{1} + \underset{HTH}{1} + \underset{THH}{1} + \underset{HHH}{4}, \quad \text{divided by } 8 .$$
+$$\underset{TTT}{1} + \underset{HTT}{0} + \underset{THT}{0} + \underset{TTH}{0} + \underset{HHT}{1} + \underset{HTH}{1} + \underset{THH}{1} + \underset{HHH}{4} = 8 .$$
 
-The average is $1$. We call it the *expectation* $E\bigl((X-1)^2\bigr)$. In general, for a random variable $Z$ whose values are numbers, $E(Z)$ is the sum of $Z(\omega)P(\omega)$ over all outcomes.
+Times $\frac18$ this is $1$. We call it the *expectation* $E\bigl((X-1)^2\bigr)$. In general, for a random variable $Z$ whose values are numbers, $E(Z)$ is the sum of $Z(\omega)P(\omega)$ over all outcomes.
 
 :::pause
 You have lost the list of the eight words. All you have is the law of $X$, the weights $\frac18, \frac38, \frac38, \frac18$ on $0, 1, 2, 3$. Can you still find the average payment? Why does it come out the same?
@@ -60,7 +60,7 @@ Yes: $1 \cdot \frac18 + 0 \cdot \frac38 + 1 \cdot \frac38 + 4 \cdot \frac18 = 1$
 The payment is the same for all words with the same number of heads. So in the long sum we may put these words together first. The words with the value $s$ contribute $(s - 1)^2$ times the sum of their weights, and this sum is $P(X = s)$.
 :::
 
-This is the only idea on this page, and it is worth looking at closely. *Each outcome has exactly one value. So any sum over the outcomes can be sorted by the values:*
+This step is worth looking at closely, for every calculation with averages rests on it. *Each outcome has exactly one value. So any sum over the outcomes can be sorted by the values:*
 
 $$\sum_{\omega} f(\omega) = \sum_{s} \; \sum_{X(\omega) = s} f(\omega) .$$
 
@@ -95,7 +95,7 @@ People use the last formula so naturally that they often forget that there is so
 
 ## Two pages side by side
 
-One page of numbers can be exchanged for the other, and no stranger will notice. So the two variables are as good as equal, aren't they? Let us make use of that. You add the number on the top to both pages. The first page then shows $X + X$, and the second one shows $Y + X$. As $X$ and $Y$ have the same law, the new pages should have the same law too.
+No stranger will notice if one page takes the place of the other. So the two variables are as good as equal, aren't they? Let us make use of that. You add the number on the top to both pages. The first page then shows $X + X$, and the second one shows $Y + X$. As $X$ and $Y$ have the same law, the new pages should have the same law too.
 
 :::pause
 Do they? Write down the new numbers for each side of the die.
@@ -116,15 +116,27 @@ What has been lost? The law of $X$ says how much sand lies on each value, and it
 
 *To ask about two variables, make them one.* Send each outcome to the pair $(X(\omega), Y(\omega))$. This is one map with pairs as its values, and so it has a law, the *joint law* of $X$ and $Y$. It lies on a square, and the laws of $X$ and of $Y$ are what is left if one sweeps the square together into columns, or into rows. Then the theorem applies again: the joint law answers every question about the pair, like $X + Y$, or the chance that $X = Y$.
 
+:::pause no
+The stranger now has both pages, and sees that any two numbers side by side have the sum $7$. Can the stranger tell at last which of the two pages is yours?
++++
+No. Turn the die upside down before each throw once more. It exchanges the two pages and changes no chance. So the pair $(Y, X)$ has the same law as the pair $(X, Y)$. The joint law tells how the two lie together. Whose is whose it has forgotten, too.
+:::
+
 :::pause
 Without the joint law, is there anything left that one can know about $X + Z$ from the laws of $X$ and $Z$? Compare the averages of $2X$ and of $X + Y$ for the die.
 +++
 Both averages are $7$. The average of a sum is the sum of the averages, $E(X + Z) = E(X) + E(Z)$, since one can add outcome by outcome. So the average of a sum is known from the two laws, although the law of the sum is not. This small fact is stronger than it looks. [It solves problems that seem hopeless.](/read/dev.prob.independence.only-sums.ten-million-hats)
 :::
 
-Now make a variable of your own. Below, you say which number each side of the die gets. Then a second variable $Y$ is made that has the same law as yours, and you choose how the two lie together.
+Now make a variable of your own. Below, you say which number each side of the die gets. Then a second variable $Y$ is made that has the same law as yours, and you choose how the two lie together. Can you find other numbers than those of a die for which the sum is always the same?
 
 ::live prob-chance/own-variable
+
+:::pause
+For which of your variables $X$ can the sum $X + Y$ be always the same number $c$?
++++
+Then $Y$ has to be $c - X$. So it works exactly if $c - X$ has the same law as $X$. In the drawing this means that the heaps of $X$ look the same in a mirror. The mirror stands at $\frac c2$, and this is the average of $X$.
+:::
 
 How many variables with your law are there? One can hand out the same six numbers to the six sides in another order, and this is the only freedom. If your six numbers are all different, [there are $6! = 720$ ways](/read/dev.comb.tally.multinomial.how-many-choices), and fewer if some are equal. *So this is what the law forgets: which of these it came from.*
 
@@ -132,11 +144,19 @@ How many variables with your law are there? One can hand out the same six number
 
 ## Forgetting is a freedom
 
-One can turn the loss into a gain. If a question can be answered from the law of $X$ alone, then we may replace $X$ by any variable with the same law. So we choose one that is good for us, and nobody can object.
+One can turn the loss into a gain. If a question can be answered from the law of $X$ alone, then we may replace $X$ by any variable with the same law. So we choose one that is good for us.
 
-Here is an example. Two coins are not fair. The first shows heads with the chance $\frac25$, the second with the chance $\frac35$. Each is tossed $100$ times, and no toss influences another one. Clearly the second one is more likely to show at least $50$ heads. *Clearly?* To calculate both chances one has to add long sums, and then to compare them.
+What is the average of a die? Do not add anything. Your page and your friend's page have the same law, so they have the same average $m$. But together they always show $7$. So $m + m = 7$, and $m = \frac72$.
 
-Instead, take a fair die with ten sides, numbered from $1$ to $10$. Throw it once and let *both* coins be read from it: the first shows heads if the number is at most $4$, and the second if it is at most $6$. Each coin has the chance that it should have. But now, whenever the first shows heads, the second does so too. After $100$ throws the second has at least as many heads as the first, in every single outcome. So whenever the first has reached $50$, the second has too.
+:::pause
+Throw three fair dice. How likely is it that the sum is at most $10$? You need not count a single outcome.
++++
+One half. Let $S$ be the sum of the tops and $T$ the sum of the bottoms. They have the same law, and $S + T = 21$. So $S$ is at most $10$ exactly if $T$ is at least $11$. This is just as likely as that $S$ is at least $11$. One of the two events "$S \le 10$" and "$S \ge 11$" always happens, and never both. So each has the chance $\frac12$.
+:::
+
+Sometimes the good partner has to be built first. Two coins are not fair. The first shows heads with the chance $\frac25$, the second with the chance $\frac35$. Each is tossed $100$ times, and no toss influences another one. Clearly the second one is more likely to show at least $50$ heads. *Clearly?* To calculate both chances one has to add long sums, and then to compare them.
+
+Instead, take a fair die with ten sides, numbered from $1$ to $10$. Throw it once and let *both* coins be read from it: the first shows heads if the number is at most $4$, and the second if it is at most $6$. Each coin has the chance that it should have. Now whenever the first shows heads, the second does so too. After $100$ throws the second has at least as many heads as the first, in every single outcome. So whenever the first has reached $50$, the second has too. And if every throw shows a $5$, only the second has. So its chance is truly larger.
 
 The chance of at least $50$ heads for the first coin only depends on the law of its own tosses, and the same holds for the second one. So the comparison is right for any two such coins, also if they lie in different cities and have never met. This trick is called a *coupling*: one lets two variables with given laws live on the same outcomes, side by side, as one likes it best.
 
@@ -146,17 +166,17 @@ Let $X$ be a random variable on a finite probability space with values in a fini
 Sort the outcomes by their values.
 +++
 By definition $E(g(X)) = \sum_\omega g(X(\omega))P(\omega)$. Every outcome $\omega$ belongs to exactly one $s \in S$, namely to $s = X(\omega)$. So the sum is
-$$\sum_{s \in S} \; \sum_{X(\omega) = s} g(X(\omega))P(\omega) = \sum_{s \in S} g(s) \sum_{X(\omega) = s} P(\omega) = \sum_{s \in S} g(s)\,P(X = s) .$$
+$$\begin{aligned} \sum_{s \in S} \; \sum_{X(\omega) = s} g(X(\omega))P(\omega) &= \sum_{s \in S} g(s) \sum_{X(\omega) = s} P(\omega) \\ &= \sum_{s \in S} g(s)\,P(X = s) . \end{aligned}$$
 A value $s$ that is never taken gives an empty inner sum, and $P(X = s) = 0$ too.
 
 The right side contains only $g$ and the weights $P(X = s)$. So if $Y$ has the same weights, $E(g(Y))$ is the same number.
 :::
 
 :::recall guess
-From one page the stranger learns the law of the die, as well as a hundred throws can show it, and nothing about the side of the table. From two pages the stranger sees that each pair of numbers has the sum $7$. No single page contains this. You wrote:
+From one page the stranger learns the law of the die, as well as a hundred throws can show it, and nothing about the side of the table. From two pages the stranger sees that each pair of numbers has the sum $7$, which no single page contains. But whose page is whose, the stranger never learns. You wrote:
 :::
 
-We said "on average" several times, and meant the average over the outcomes with their weights. [But when somebody tells you an average, is it always clear which weights they used?](/read/dev.prob.chance.functional.two-buses)
+[When somebody tells you an average, is it always clear which weights they used?](/read/dev.prob.chance.functional.two-buses)
 
 There is another way to keep a law: as the coefficients of a polynomial. Then the sum of two dice becomes a product. This is how one finds [two dice with strange numbers whose sum has the same law as that of two ordinary dice](/read/dev.comb.genfun.operations.series-multiply).
 

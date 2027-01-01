@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Choose, Scrub, signed } from "../kit";
 import { Fr, Say } from "../prob-shared/parts";
-import { ahead, ends } from "./stakes";
+import { ahead, best, ends } from "./stakes";
 import "./chance.css";
 
 const GIVEN = [
@@ -21,7 +21,7 @@ export default function OwnStakes() {
   const q = ahead(out) * 64;
   const wide = Math.max(1, out.reduce((a, o) => a + (o.total > 0 ? o.weight * o.total : 0), 0));
   let from = 0;
-  const worst = Math.min(...out.map((o) => o.total));
+  const { loss, reached } = best(out);
   const [n, d] = q === 0 ? [0, 1] : [q / (q & -q), 64 / (q & -q)];
   return (
     <>
@@ -55,13 +55,13 @@ export default function OwnStakes() {
         </div>
         <Say tall={11} narrow={17}>
           <p className="big">You go home ahead with the chance <Fr n={n} d={d} />. The average is 0.</p>
-          <p>
-            {worst === 0
-              ? "You bet nothing, so nothing happens."
-              : q === 63
-                ? `Only one evening in 64 goes wrong. Then you lose ${-worst} coins.`
-                : `In the worst case you lose ${-worst} ${worst === -1 ? "coin" : "coins"}.`}
-          </p>
+          {loss === 0 ? (
+            <p>You bet nothing, so nothing happens.</p>
+          ) : (
+            <p>
+              In the worst case you lose {loss} {loss === 1 ? "coin" : "coins"}. With such a loss no plan wins more often than <Fr n={loss} d={loss + 1} /> of the time. {reached ? "Yours does it. Nobody can do better." : "Can you come closer?"}
+            </p>
+          )}
           <p>Each bar begins where the one above it ends. Whatever you stake, the last one ends in the middle, where the first began.</p>
         </Say>
       </div>

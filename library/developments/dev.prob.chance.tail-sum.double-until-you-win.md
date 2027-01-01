@@ -21,9 +21,36 @@ So you have found a way to earn one coin with certainty, out of nothing but fair
 Is there a mistake? If so, in which sentence?
 :::
 
+## Give the plan an end
+
+Something endless is hard to judge. So let the plan end, and see what happens when the end moves away. You make at most $k$ bets, and then you go home in any case. If tails comes $k$ times, you have lost $1 + 2 + \dots + 2^{k-1} = 2^k - 1$ coins.
+
+:::pause
+Calculate the average for this game. What would you say about it to a friend who wants to play with $k = 10$?
++++
+You win $1$ with the chance $1 - \frac1{2^k}$, and you lose $2^k - 1$ with the chance $\frac1{2^k}$. The average is
+$$\left(1 - \tfrac1{2^k}\right) \cdot 1 - \tfrac1{2^k} \cdot \left(2^k - 1\right) = 0 .$$
+With $k = 10$ your friend wins one coin in $1023$ of $1024$ evenings on average, and loses $1023$ coins in the one that is left. All the wins of almost three years are gone in one night.
+:::
+
+With a last bet, then, the game is fair. Now move the last bet away, and watch [the one bad evening][^debt].
+
+[^debt]: ![debt]
+  The plans with at most $1, 2, 3, 4$ bets. Width is chance, height is win, depth is loss. In each picture the two areas are equal. The debt gets thinner and deeper, and no smaller.
+
+| at most $k$ bets | $1$ | $2$ | $5$ | $10$ |
+|---|---|---|---|---|
+| chance of the bad evening | $\frac12$ | $\frac14$ | $\frac1{32}$ | $\frac1{1024}$ |
+| loss | $1$ | $3$ | $31$ | $1023$ |
+| chance times loss | $\frac12$ | $\frac34$ | $\frac{31}{32}$ | $\frac{1023}{1024}$ |
+
+The chance goes to zero. What the evening takes away from the average does not. It comes closer and closer to one whole coin. And now cross out the words "at most $k$ bets". The bad evening has become "tails for ever", with the chance $0$, and no sum over the other outcomes will ever mention it. *The debt has not been paid. It has moved into an outcome that weighs nothing.*
+
+There is your coin.
+
 ## A table with two kinds of sums
 
-Let us write everything down. The outcome is the number $j$ of the toss with the first heads. It [has the weight $\frac1{2^j}$](/read/dev.prob.chance.no-equal-weights.mine-or-yours), and these weights have the sum $1$. Let $X_n$ be your win in the bet number $n$, negative if you lose. The stake is $2^{n-1}$.
+One can watch the debt leave. The outcome is the number $j$ of the toss with the first heads. It [has the weight $\frac1{2^j}$](/read/dev.prob.chance.no-equal-weights.mine-or-yours), and these weights have the sum $1$. Let $X_n$ be your win in the bet number $n$, negative if you lose. The stake is $2^{n-1}$.
 
 :::pause
 What is $X_n$ if the first heads comes at toss $j$? Look at $j = n$, at $j > n$ and at $j < n$. What is its average $E(X_n)$?
@@ -33,11 +60,7 @@ If $j = n$, you win $2^{n-1}$. If $j > n$, you lose $2^{n-1}$. If $j < n$, you h
 The outcomes $j > n$ have the weight $\frac1{2^{n+1}} + \frac1{2^{n+2}} + \dots = \frac1{2^n}$ together, as much as the outcome $j = n$ alone. So $E(X_n) = 2^{n-1} \cdot \frac1{2^n} - 2^{n-1} \cdot \frac1{2^n} = 0$. Each bet is fair.
 :::
 
-Now add up all bets for one outcome $j$. You have lost $1 + 2 + \dots + 2^{j-2} = 2^{j-1} - 1$ and won $2^{j-1}$. So the total $S$ is $1$, for every $j$. And this gives two calculations:
-
-$$\begin{aligned} E(S) &= 1, \\ E(X_1) + E(X_2) + E(X_3) + \cdots &= 0 + 0 + 0 + \cdots = 0 . \end{aligned}$$
-
-Both are correct. They add up the same numbers in different orders. Put $X_n(j)\,P(j)$ into a table, with a row for each bet $n$ and a column for each outcome $j$.
+Put $X_n(j)$ times the weight $\frac1{2^j}$ into a table, with a row for each bet $n$ and a column for each outcome $j$.
 
 | | $j = 1$ | $2$ | $3$ | $4$ | $\cdots$ | sum |
 |---|---|---|---|---|---|---|
@@ -47,41 +70,41 @@ Both are correct. They add up the same numbers in different orders. Put $X_n(j)\
 | $4$ | $0$ | $0$ | $0$ | $\frac12$ | $\cdots$ | $0$ |
 | sum | $\frac12$ | $\frac14$ | $\frac18$ | $\frac1{16}$ | $\cdots$ | |
 
-The rows have the sum $0$, and the columns have the sums $\frac12, \frac14, \frac18, \dots$, which make $1$ together. [An endless table can give two different totals](/read/dev.ana.exchange.double-sum.coins-and-debts), one by rows and one by columns.
+Every row has the sum $0$, for the bets are fair. The column $j$ has the sum $\frac1{2^j}$, for the total win is $1$, whatever $j$ is. So by rows the table gives $0 + 0 + 0 + \cdots = 0$, and by columns it gives $\frac12 + \frac14 + \frac18 + \cdots = 1$. Both calculations are correct. [An endless table can have two different totals.](/read/dev.ana.exchange.double-sum.coins-and-debts)
+
+:::pause
+Add only the first $k$ rows. What stands in the first $k$ columns, and what stands to the right of them?
++++
+In the first $k$ columns the sums are complete, for below row $k$ these columns hold only zeros. They give $\frac12 + \dots + \frac1{2^k} = 1 - \frac1{2^k}$. All $k$ rows together give $0$. So to the right stands $-\left(1 - \frac1{2^k}\right)$.
+:::
+
+To the right stands the debt. Each new row pushes it one column further. Whoever adds by rows always has it. Whoever adds by columns walks after it and never meets it.
 
 :::atom prob.chance.false-infinite-sum | Infinitely many fair bets need not be fair
 *It is false* that $E(X_1 + X_2 + \cdots) = E(X_1) + E(X_2) + \cdots$ whenever all these averages exist and only finitely many bets are played in each outcome. For the player who doubles, the left side is $1$ and the right side is $0$.
 :::
 
-So the only wrong word in the opening is "so". *From fair bets it does not follow that an endless plan of them is fair.* The strategy, as described, does win one coin with the chance $1$. Why is nobody rich?
+So no sentence of the opening is false. You do win one coin with the chance $1$. What is false is the thought with which one refuses to believe it: *fair bets, however many, make a fair game.*
 
-## Give the loan an end
+Look at it from the other side of the table. The bank's bets are as fair as yours, one by one, and it loses a coin every evening. The single bets do not prefer you. *But you decide when it is time to go home.*
 
-Doubling needs money. Suppose that you can afford at most $k$ bets, and then you have to go home. If tails comes $k$ times, you have lost $1 + 2 + \dots + 2^{k-1} = 2^k - 1$ coins.
+With a last bet, this helps nobody. For *finitely* many bets the average of the sum is the sum of the averages. So every plan of stakes with a last bet is fair, if each stake is fixed before its toss.
 
-:::pause
-Calculate the average for this game. What would you say about it to a friend who wants to play with $k = 10$?
-+++
-You win $1$ with the chance $1 - \frac1{2^k}$, and you lose $2^k - 1$ with the chance $\frac1{2^k}$. The average is
-$$1 - \frac1{2^k} - \frac{2^k - 1}{2^k} = 0 .$$
-With $k = 10$ your friend wins one coin in $1023$ of $1024$ evenings on average, and loses $1023$ coins in the one that is left. All the wins of these years are gone in one night.
-:::
-
-It has to be so. For *finitely* many bets the average of the sum is the sum of the averages, because then a finite number of sums is added term by term. So any plan of stakes with a last bet is fair.
+Try it. You can bear a loss of $7$ coins, say. How often can you go home with a win?
 
 ::live prob-chance/own-stakes
 
 *You cannot change the average. You can only change its shape:* many small wins and a rare great loss, or the other way round.
 
-And what did the player without a last bet need? If heads comes at toss $j$, the stakes were $1 + 2 + \dots + 2^{j-1} = 2^j - 1$ coins together. So one needs a lender who asks no questions. How much does one need on average?
+## An average that is infinite
+
+Why, then, is nobody rich? If heads comes at toss $j$, you have put $1 + 2 + \dots + 2^{j-1} = 2^j - 1$ coins on the table. So you need a lender who asks no questions. How much do you need on average?
 
 $$\sum_{j \ge 1} (2^j - 1) \cdot \frac1{2^j} = \left(1 - \tfrac12\right) + \left(1 - \tfrac14\right) + \left(1 - \tfrac18\right) + \cdots = \infty .$$
 
 The terms come close to $1$, so the sum passes every bound. *The sure win of one coin is paid for with a loan whose average is infinite.*
 
-## An average that is infinite
-
-A strange thing has appeared: a number that is finite in every single outcome and still has no finite average. It is the subject of a famous riddle. A bank offers a game. A fair coin is tossed until the first heads. If it comes at toss $n$, you get $2^n$ coins. How much would you pay to play once?
+This number is finite in every single outcome and has no finite average. Add one coin to it, and you have a famous riddle. A bank tosses a fair coin until the first heads. If it comes at toss $n$, you get $2^n$ coins. How much would you pay to play once?
 
 :::pause
 Calculate the average win. How often do you get more than $16$ coins?
@@ -89,21 +112,21 @@ Calculate the average win. How often do you get more than $16$ coins?
 $2 \cdot \frac12 + 4 \cdot \frac14 + 8 \cdot \frac18 + \dots = 1 + 1 + 1 + \dots = \infty$. But you get more than $16$ coins only if the first four tosses are tails, and this has the chance $\frac1{16}$.
 :::
 
-This is the [Petersburg game][^petersburg]. If averages were all that matters, one should sell house and garden to play it once. Nobody does. Look at the bank. It owns $2^k$ coins, say, and pays no more than it has. Then the average is
+This is the [Petersburg game][^petersburg]. If averages were all that matters, one should sell house and garden to play it once. Nobody does. Suppose that the bank owns $2^k$ coins and pays no more than it has. Then the average is
 
 [^petersburg]: Nicolas Bernoulli asked the question in a letter in 1713. Daniel Bernoulli's answer appeared in the journal of the Academy of Saint Petersburg, and so the game got its name.
 
 $$1 + 1 + \dots + 1 + 2^k\left(\frac1{2^{k+1}} + \frac1{2^{k+2}} + \cdots\right) = k + 1 .$$
 
-A bank with about a million coins, $k = 20$, makes the game worth $21$ coins. For a bank that is a million times richer it is worth about $41$. *The infinite average comes only from payments that no bank can make.* The calculation is right. It speaks about a bank that does not exist.
+A bank with about a million coins, $k = 20$, makes the game worth $21$ coins. For a bank that is a million times richer it is worth about $41$. *The infinite average comes only from payments that no bank can make.*
 
 ::drills bets
 
 ## When may one exchange the sums?
 
-An endless table can give two totals. When is this impossible? There are two safe cases. We have met them for [tables in general](/read/dev.ana.exchange.double-sum.coins-and-debts), and here is what they say about chances.
+When can no debt slip away like this? There are two safe cases, the same as for [tables in general](/read/dev.ana.exchange.double-sum.coins-and-debts).
 
-- *No entry is negative.* Then both orders give the same, a number or $\infty$.
+- *No entry is negative.* Where nobody owes anything, both orders give the same, a number or $\infty$.
 - *The entries without their signs have a finite sum.* For bets this means that $E(|X_1|) + E(|X_2|) + \cdots$ is finite. Then the average of the sum is the sum of the averages.
 
 :::pause
@@ -112,9 +135,9 @@ Which of the two conditions does the player who doubles break, and how badly?
 Both. There are losses. And without the signs each row has the sum $E(|X_n|) = 2^{n-1} \cdot \frac1{2^n} + 2^{n-1} \cdot \frac1{2^n} = 1$. So the sum of all is $1 + 1 + 1 + \cdots = \infty$. The stakes grow just as fast as the chance to need them shrinks.
 :::
 
-The first case leads to a formula that one uses again and again. How long does one wait for something, on average?
+The first case asks for nothing but signs, and it gives a formula that one uses again and again. How long does one wait for something, on average?
 
-Let $N$ be a number of the kind $0, 1, 2, \dots$ that depends on chance, a waiting time for instance. It is often hard to say how likely $N = n$ is. It is easier to say how likely it is that one has to wait *at least* $n$ times. [Draw a column of height $N$ for each outcome][^stairs], as wide as its weight. The area of the staircase is the average.
+Let $N$ be a number of the kind $0, 1, 2, \dots$ that depends on chance, a waiting time for instance. Often it is easier to say how likely it is that one has to wait *at least* $n$ times than how likely $N = n$ is. [Draw a column of height $N$ for each outcome][^stairs], as wide as its weight. The area of the staircase is the average.
 
 [^stairs]: ![stairs]
   The number of tosses until the first heads. The columns have the widths $\frac12, \frac14, \frac18, \dots$ and the heights $1, 2, 3, \dots$ The rows have the lengths $1, \frac12, \frac14, \dots$
@@ -149,15 +172,15 @@ Let $\Omega$ be a set that can be listed, with weights $P(\omega) \ge 0$ of the 
 How many of the numbers $1, 2, 3, \dots$ are at most $N(\omega)$?
 +++
 Let $c_n(\omega) = 1$ if $N(\omega) \ge n$, and $0$ otherwise. For a fixed $\omega$ exactly the numbers $n = 1, \dots, N(\omega)$ give $1$. So $N(\omega) = \sum_{n \ge 1} c_n(\omega)$. Hence
-$$E(N) = \sum_\omega \sum_{n \ge 1} c_n(\omega)P(\omega) = \sum_{n \ge 1} \sum_\omega c_n(\omega)P(\omega) = \sum_{n \ge 1} P(N \ge n) .$$
+$$\begin{aligned} E(N) = \sum_\omega \sum_{n \ge 1} c_n(\omega)P(\omega) &= \sum_{n \ge 1} \sum_\omega c_n(\omega)P(\omega) \\ &= \sum_{n \ge 1} P(N \ge n) . \end{aligned}$$
 The second step exchanges the sums. This is allowed because no term is negative, and then both sides are equal also if they are $\infty$. In the last step the inner sum contains the weights of all $\omega$ with $N(\omega) \ge n$.
 :::
 
 :::recall guess
-Every sentence about the single bets is true, and so is the sure win. The word "so" before "out of nothing but fair bets" hides the exchange of two endless sums, and the plan hides a loan without a bound. You wrote:
+Every sentence is true. If you were sure that one must be false, you trusted a rule about finitely many bets where there are infinitely many. What is missing is a sentence about the loan. You wrote:
 :::
 
-The two sums over $n$ and $j$ are [two limits, and their order matters](/read/dev.ana.exchange.limits.syrup-and-water). Nothing in this belongs to chance alone. What does belong to it is the question that remains: [when may a gambler stop, so that a fair game stays fair?](/read/dev.prob.independence.stopped-sum.first-girl)
+The sums over the bets and over the outcomes are [two limits, and their order matters](/read/dev.ana.exchange.limits.syrup-and-water). What belongs to chance alone is the question that remains: [when may a gambler stop, so that a fair game stays fair?](/read/dev.prob.independence.stopped-sum.first-girl)
 
 ## What to take with you
 
@@ -166,7 +189,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - For finitely many bets with averages, the average of the sum is the sum of the averages. For infinitely many this needs a reason.
 - There are two good reasons: no term is negative, or the terms without signs have a finite sum.
-- If a plan wins almost always, ask what it loses in the rare case, and who lends the money.
+- If a plan wins almost always, multiply the rare loss by its chance. A chance that goes to zero can carry a loss that does not.
 - The mean of a waiting time is the sum of the chances that it lasts at least one, two, three times, and so on.
 - An average can be infinite although every single outcome is finite.
 :::
@@ -196,5 +219,5 @@ You play with a fair coin. Before each toss you choose a stake, a number $\ge 0$
 
 (c) Doubling, beginning with one coin, for at most $k$ tosses. The largest loss is $2^k - 1 = C$, and the chance to win one coin is $1 - \frac1{2^k} = \frac C{C+1}$.
 
-(d) At most with the chance $\frac{1000}{1001}$, whatever your plan is. And one can come as close to this as one likes: bet one coin each time until you have $1001$ coins or none, and let the last toss be far away. [A gambler of this kind reaches $1001$ before $0$ with the chance $\frac{1000}{1001}$.](/read/dev.prob.chains.first.last-hour) *A sure win does not exist. The closer you come to it, the larger is the loss that waits in the rare case.*
+(d) At most with the chance $\frac{1000}{1001}$, whatever your plan is. You never reach it exactly, for with at most $k$ tosses each chance is a whole number divided by $2^k$, and $1001$ is odd. But one can come as close to this as one likes: bet one coin each time until you have $1001$ coins or none, and let the last toss be far away. [A gambler of this kind reaches $1001$ before $0$ with the chance $\frac{1000}{1001}$.](/read/dev.prob.chains.first.last-hour) *With a loan that has a limit there is no sure win. The closer you come to it, the larger is the loss that waits in the rare case.*
 :::

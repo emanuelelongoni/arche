@@ -21,9 +21,9 @@ Who is right?
 
 ## Both of us are sure
 
-We cannot both be right, for each of two numbers cannot be larger than the other. But where is the mistake? Your argument is mine, with the names exchanged.
+Two numbers cannot each be larger than the other. But your argument is mine, with the names exchanged. Where is the mistake?
 
-Let us begin with something harmless. Draw both numbers from $1, 2, \dots, n$, all with the same chance, and mine without regard to yours. If mine is $k$, then $n - k$ of the $n$ numbers are larger. So yours wins with the chance $1 - \frac kn$.
+Begin with something harmless. Draw both numbers from $1, 2, \dots, n$, all with the same chance, and mine without regard to yours. If mine is $k$, then $n - k$ of the $n$ numbers are larger. So yours wins with the chance $1 - \frac kn$.
 
 :::pause
 Keep $k = 1\,000\,000$ and let $n$ grow. What happens to this chance? And what is the chance that you win if we have *not yet* looked at any number?
@@ -47,7 +47,7 @@ $$P(A_1 \cup A_2 \cup \cdots) = P(A_1) + P(A_2) + \cdots$$
 
 This is called [*countable additivity*][^why]. The whole road has the chance $1$, and no event has a chance below $0$.
 
-[^why]: *Why ask for this?* Toss a coin until heads comes. We want to say that heads comes at last with the chance $1$, and we know it only as the sum of the chances for the first toss, the second, the third and so on. Without the rule for sequences this sentence would have no basis.
+[^why]: *Why ask for this?* It says that no sand gets lost. All that lies on the road lies at some place of the road. Without the rule, each single place could be empty and the whole road still hold one unit.
 
 :::pause
 Every number gets the same weight $c$. Try $c > 0$, and then $c = 0$.
@@ -57,7 +57,7 @@ If $c > 0$, take more than $\frac1c$ numbers. Together they already have a chanc
 If $c = 0$, then the whole road has the chance $0 + 0 + 0 + \cdots = 0$, and not $1$. That is too little.
 :::
 
-There is no third possibility. *Zero is too little, and everything else is too much.*
+*Zero is too little, and everything else is too much.*
 
 :::atom prob.chance.no-equal-weights | No fair draw from an endless list
 Let $\Omega$ be a set that is finite or can be listed. Let $P$ give each subset a number $\ge 0$, with $P(\Omega) = 1$, such that $P$ is additive for every sequence of subsets that have no element in common.
@@ -67,9 +67,9 @@ Then $P$ is given by its weights: they have the sum $1$, and $P(A)$ is the sum o
 If $\Omega$ is infinite, the weights are not all equal.
 :::
 
-The part about weights looks harmless, and it is what makes our short argument complete. The set $A$ is the union of its single elements, and these can be listed. So the rule for sequences adds them up. Conversely, if weights are given and $A$ is cut into $A_1, A_2, \dots$, one may add the weights of $A$ in groups, first within each $A_i$ and then over $i$. [This is allowed because no weight is negative.](/read/dev.ana.exchange.double-sum.coins-and-debts)
+The part about weights holds for a simple reason. The set $A$ is the union of its single elements, and these can be listed. So the rule for sequences adds them up. Conversely, if weights are given and $A$ is cut into $A_1, A_2, \dots$, one may add the weights of $A$ in groups, first within each $A_i$ and then over $i$. [This is allowed because no weight is negative.](/read/dev.ana.exchange.double-sum.coins-and-debts)
 
-So a set of outcomes that can be listed, with weights of the sum $1$, is a good place for chances. It is called a *discrete* or *countable probability space*.
+A set of outcomes that can be listed, with weights of the sum $1$, is called a *discrete* or *countable probability space*.
 
 ## Heaps that halve
 
@@ -83,7 +83,7 @@ This is a real draw. Toss a fair coin until heads comes for the first time, and 
 :::pause
 We play our game with this draw, and now I look at my number and it is $k$. How likely is it that yours is larger, if no toss of yours depends on mine? For which $k$ would I give up?
 +++
-Yours is larger if your first $k$ tosses are all tails. This has the chance $\frac1{2^k}$. So I am never sure that you win. Already with $k = 1$ it is one half, and with $k = 2$ only a quarter. With my million I would be delighted.
+Yours is larger if your first $k$ tosses are all tails. This has the chance $\frac1{2^k}$, so I am never sure that you win. With $k = 1$ I may give up, for I cannot win. But already with $k = 2$ you beat me with the chance $\frac14$, and I beat you with the chance $\frac12$. With my million I would be delighted.
 :::
 
 "Only finitely many numbers are smaller, and infinitely many are larger" is still true. But it is not the *number* of larger numbers that counts. It is the sand that lies on them.
@@ -94,7 +94,7 @@ Yours is larger if your first $k$ tosses are all tails. This has the chance $\fr
 
 Where did the equal weights come from? On a die they come from symmetries. If a group of symmetries that change no chance carries each outcome to every other one, [then all outcomes are equally likely](/read/dev.prob.chance.symmetry.nine-or-ten).
 
-The integers $\dots, -2, -1, 0, 1, 2, \dots$ have such symmetries, too. A shift $x \mapsto x + a$ carries $x$ wherever we like. For a die the same thought led to the weights $\frac16$. What breaks here? *The last step, where $1$ is divided by the number of outcomes.* Now the theorem works against us: a probability that no shift changes would have equal weights, and there is none.
+The integers $\dots, -2, -1, 0, 1, 2, \dots$ have such symmetries, too. A shift $x \mapsto x + a$ carries $x$ wherever we like. What breaks here? *The last step, where $1$ is divided by the number of outcomes.* Now the theorem works against us: a probability that no shift changes would have equal weights, and there is none.
 
 :::pause
 Let a group move the elements of a set that can be listed. When does it surely change the chance of some event, whatever the probability is? Look at the orbits.
@@ -112,7 +112,7 @@ Something in you may still protest. Surely a whole number is even with the chanc
 
 They mean this. Among the numbers $1, \dots, n$ count those that belong to a set $A$, and divide by $n$. Call this part $a_n(A)$. If it tends to a limit as $n$ grows, we call the limit the *share* of $A$. It is also known as the *natural density*. The even numbers have the share $\frac12$, and the multiples of $7$ have the share $\frac17$. A shift does not change a share, since it changes the count by at most a fixed number.
 
-That looks exactly like the fair draw which we have just shown to be impossible. So one of the rules must break.
+That looks exactly like the fair draw that cannot exist. So one of the rules must break.
 
 :::pause
 Two sets without a common element have shares. What is the share of their union? And now think of the set $\{1\}$, the set $\{2\}$, the set $\{3\}$, and so on. What is the share of each, and what is the share of all together?
@@ -126,23 +126,47 @@ The set $\{k\}$ has the part $\frac1n$ as soon as $n \ge k$, and its share is $0
 *It is false* that shares may be added along a sequence of sets that exclude one another. Each single number has the share $0$, and all numbers together have the share $1$.
 :::
 
-It is the picture with the thin layer once more. For each $n$ the unit of sand is all there, but it is spread over $n$ places. A fixed place sees less and less of it. *In the limit the sand has not vanished. It has moved away along the road, past every place that one watches.* The limit over $n$ and the endless sum may not be exchanged.
+For each $n$ the unit of sand is all there, but it is spread over $n$ places. A fixed place sees less and less of it. *In the limit the sand has not vanished. It has moved away along the road, past every place that one watches.* The limit over $n$ and the endless sum may not be exchanged.
 
-So "half of all numbers are even" is a true sentence about shares, and a useful one. It is not the chance of an event for some draw with equal weights.
+So "half of all numbers are even" is a true sentence about shares. It is not the chance of an event for some draw with equal weights.
 
-One can choose to give up the rule for sequences, and only ask for sums of finitely many events. Then there *is* a way to give a chance to every set of positive whole numbers that no shift changes. [It comes from a limit that is forced upon sequences which have none](/read/dev.ana.duality.banach-limit.never-settles); the proof does not tell how to write it down. For such a "draw" our game is as strange as at the beginning. This is a good reason to keep the rule.
+One can choose to give up the rule for sequences, and only ask for sums of finitely many events. Then there *is* a way to give a chance to every set of positive whole numbers that no shift changes. [It comes from a limit that is forced upon sequences which have none](/read/dev.ana.duality.banach-limit.never-settles); the proof does not tell how to write it down. We keep the rule, and we shall see at once what our game would be like without it.
 
 ::drills shares
 
 ## Who is right?
 
-Neither of us. Both arguments begin with the words "all numbers have the same chance", and there is no such draw. From an assumption that is impossible one can prove anything, also that each of us wins.
+Neither of us. There is no such draw, and from an impossible assumption one can prove anything, also that each of us wins.
+
+One can even watch the game destroy itself. Suppose that yours is larger with the chance $1$, *whatever* $k$ I find. What do I know before I look? I have to add over all $k$ the chance that I find it, times $1$. The sum is $1$, so yours is surely larger. You do the same, and mine is surely larger. Both cannot be. *To go from "whatever I may see" to "before I look", one adds along a sequence.* That step is the rule that an equal draw breaks.
 
 :::recall guess
 If your answer was "nobody", ask yourself what you had against the game. It was not that people cannot name huge numbers. *There are no weights for it.* You wrote:
 :::
 
-The question can come in disguise. Whenever somebody says "choose any whole number at random" or "I know nothing about this number, so all are equally likely", the same impossible draw is behind it. The last problem is a famous case.
+The question comes in disguise, too. Somebody says "choose any whole number at random", or "I know nothing about this number, so all are equally likely". The last problem is a famous case.
+
+## A game that does exist
+
+Here is a game that begins almost like ours. I write two different positive whole numbers on two cards, any two I like, and lay them face down. You choose a card with a fair coin and look at it. Then you have to say whether the number on the *other* card is larger or smaller.
+
+:::pause yes
+You know nothing about how I choose my numbers. Is there a way to be right with a chance above one half, whatever I have written?
++++
+Yes, and the heaps that halve are all you need. Before you look, toss a coin until heads comes, and let $T$ be the number of tosses. If the card shows a number that is at most $T$, say "the other one is larger". If it shows more than $T$, say "smaller".
+
+Let my numbers be $a < b$. If $T$ is less than both, you say "smaller" in any case, and you are right for one card of the two. If $T$ is at least $b$, you always say "larger", and again you are right for one of the two. But if $a \le T < b$, you are right *whichever* card you see. So your chance is
+$$\frac12 + \frac12\,P(a \le T < b) ,$$
+and this is more than $\frac12$, because $T = a$ has a chance above zero.
+:::
+
+So draw your own number $T$ first, and say "larger" exactly if your card shows at most $T$. Here it is tested on any two numbers.
+
+::live prob-chance/own-cards
+
+If my numbers are near a million, your advantage is unimaginably small. It is never zero, even if I know your rule. Nobody had to assume anything about my numbers. The only draw in the game is your own, and it does not have to be fair. *All numbers alike is more than an endless list can give. Something for every number it can give, and this is enough to win.*
+
+::drills cards
 
 :::write whole-proof proof | No equal weights
 Let $P$ give each set of positive whole numbers a number $\ge 0$, with $P = 1$ for the set of all, and additive for sequences of sets that have no element in common. Show without looking back that the single numbers do not all have the same chance.
@@ -165,7 +189,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Equal weights on an endless list are too little if they are zero, and too much if they are not.
 - What counts is not how many outcomes an event has, but how much weight lies on them.
 - The share of a set of numbers adds up for finitely many sets, and not along a sequence.
-- If a limit seems to lose something, look where it has gone. It may have moved away past every fixed place.
+- Weights that are all positive do exist, and they are often as good as equal ones. With them one can even guess which of two unknown numbers is larger, and be right more than half of the time.
 :::
 
 ## Problems

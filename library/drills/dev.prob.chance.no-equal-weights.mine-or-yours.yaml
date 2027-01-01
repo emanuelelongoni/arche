@@ -91,3 +91,42 @@ piles:
     lean:
       status: open
       scope: To be written.
+- name: cards
+  title: One card of two
+  show: 2
+  note: '*Ask where your own number falls.* Below both cards or above both, it does not help you. The whole advantage comes from one place, so look how much chance lies there.'
+  items:
+  - id: dev.prob.chance.no-equal-weights.mine-or-yours/three-and-five
+    marks: {purpose: use-positive-weights, capability: apply, about: [prob.chance.discrete], needs: [], world: two cards, load: 2, belief: Without knowledge of how two numbers were chosen one cannot do better than one half.}
+    form: numbers
+    question: 'The numbers $3$ and $5$ lie face down. You turn over one of them, chosen by a fair coin. You have also tossed another fair coin until heads came, $T$ times in all, and no toss influences another one. If your card shows at most $T$, you say that the other number is larger, and otherwise that it is smaller. How likely is it that you are right?'
+    rows:
+    - chance
+    answer:
+    - 19/32
+    explanation: 'If $T$ is $3$ or $4$, you are right for both cards. This has the chance $\frac18 + \frac1{16} = \frac3{16}$. In the other cases, with the chance $\frac{13}{16}$, you are right for exactly one of the two cards. Together this is $\frac3{16} + \frac12 \cdot \frac{13}{16} = \frac{19}{32}$. For $T = 5$ you say "larger" to both cards, since $5$ is at most $5$. In such counts look at the ends of the interval first.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chance.no-equal-weights.mine-or-yours/which-threshold
+    marks: {purpose: use-positive-weights, capability: explain, about: [prob.chance.discrete], needs: [], world: two cards, load: 2, belief: A threshold works best if it is fixed or uniform.}
+    form: choice
+    many: true
+    question: 'Two different positive whole numbers lie face down, and a fair coin decides which one you see. You say that the other number is larger exactly if the one you see is at most $T$. Here $T$ is a positive whole number that you got without regard to the cards and the coin. For which $T$ are you right with a chance above $\frac12$, *whatever* the two numbers are?'
+    options:
+    - 'You always take $T = 100$.'
+    - '$T$ is drawn from $1, 2, \dots, 1000$, all with the same chance.'
+    - '$T$ is $n$ with the chance $\frac2{3^n}$, for $n = 1, 2, 3, \dots$'
+    - '$T$ is $n$ with the chance $\frac1{n(n+1)}$, for $n = 1, 2, 3, \dots$'
+    notes:
+    - 'For the numbers $1$ and $2$ you say "larger" to both cards, and you are right half of the time.'
+    - 'For the numbers $2000$ and $3000$ you say "smaller" to both cards, and you are right half of the time.'
+    - 'Every positive whole number has a chance above zero, and the sum is $1$.'
+    - 'Every positive whole number has a chance above zero. The sum is $\left(1 - \frac12\right) + \left(\frac12 - \frac13\right) + \cdots = 1$.'
+    answer:
+    - 2
+    - 3
+    explanation: 'If the numbers are $a < b$, you win more than half of the time exactly if $T$ can fall on one of $a, a + 1, \dots, b - 1$. This must hold for $b = a + 1$ too, so $T = a$ needs a positive chance for every $a$. A fixed $T$ or a draw that ends somewhere leaves pairs for which $T$ never lies between. It is tempting to ask for equal chances, but here it only counts that no number is left out.'
+    lean:
+      status: open
+      scope: To be written.

@@ -39,12 +39,16 @@ export function orbits(t: Trust): number[] {
   return of;
 }
 
-/** For each orbit, how many of its pairs have the sum, and how many it has in all. */
-export function shares(of: number[], sum: number) {
+/** The sum on a clock with six hours, where 1 comes after 6. */
+export const hour = (sum: number) => ((sum - 1) % 6) + 1;
+
+/** For each orbit, how many of its pairs have the sum, and how many it has in all. With `clock` the sum is an hour from 1 to 6. */
+export function shares(of: number[], sum: number, clock = false) {
   const out = Array.from({ length: Math.max(...of) + 1 }, () => ({ in: 0, all: 0 }));
   of.forEach((o, x) => {
     out[o].all++;
-    if (Math.floor(x / 6) + (x % 6) + 2 === sum) out[o].in++;
+    const s = Math.floor(x / 6) + (x % 6) + 2;
+    if ((clock ? hour(s) : s) === sum) out[o].in++;
   });
   return out;
 }

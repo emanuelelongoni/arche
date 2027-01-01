@@ -31,19 +31,21 @@ Such a sequence is known from the word up to its last heads. First take the sequ
 Each single one has the chance $0$, and [chances add along a sequence of events that exclude one another](/read/dev.prob.chance.no-equal-weights.mine-or-yours). So the chance is $0 + 0 + 0 + \cdots = 0$.
 :::
 
-So heads never stops coming, as surely as one can wish. The same argument works for the sequences that repeat a word for ever from some place on, and for all those that a computer program can print. There are only as many programs as there are finite texts, and these can be listed. *Every set of sequences that can be listed has the chance zero.*
+So heads never stops coming, as surely as one can wish. We have used only one thing about these sequences, that they form a list. *Every set of sequences that can be listed has the chance zero.*
 
 Then let us go one step further. *All* sequences together consist of single sequences. Each has the chance zero. So all together have the chance $0$.
 
 :::pause
-But it is certain that some sequence comes, so the chance must be $1$. Which step does not work for all sequences?
+But it is certain that some sequence comes, so the chance must be $1$. Which word in the proof does not work for all sequences?
 +++
-The word "add". We may add along a sequence of events, first, second, third, and so on. For this the endless sequences of heads and tails would have to be put in a list. If there were such a list, we would get $1 = 0$.
+The word "list". We may add along a sequence of events, first, second, third, and so on. For this all endless sequences of heads and tails would have to stand in a list.
 :::
 
-This is the whole answer, and it is a strange and beautiful one. [*All endless sequences together cannot be listed.*][^cantor] There are too many of them. So their zeros can't be added up, and nothing forbids that a set of outcomes of chance zero has the chance one as a whole.
+If there were such a list, we would get $1 = 0$. So there is none. We were looking for a mistake about chances, and we have found a theorem about sets: [*all endless sequences together cannot be listed.*][^cantor] Their zeros cannot be added along a list, and nothing forbids that together they have the chance one.
 
-[^cantor]: *Cantor's theorem, by way of a coin.* The usual proof takes any list and builds a sequence that differs from the first one at the first place, from the second at the second place, and so on. Our proof says more: if fair endless tossing has chances at all, then a list always misses nearly everything.
+[^cantor]: *Cantor's theorem, by way of a coin.* The usual proof takes any list and builds a sequence that differs from the first one at the first place, from the second at the second place, and so on. So it finds one sequence that is missing. The coin finds that nearly everything is missing. But it relies on more: that fair endless tossing has chances at all.
+
+Look what a coin can do. Give me any list of endless sequences, as clever and as long as you like. I toss, and with the chance $1$ the sequence that comes is not in your list. Now take as your list all sequences that a computer program can print. There are only as many programs as finite texts, and these can be listed. *So a coin that is tossed for ever writes, with the chance $1$, something that no program can print.*
 
 :::atom prob.chance.false-zero | Zero is not never
 *It is false* that all outcomes of chance zero together have the chance zero. In endless tossing of a fair coin each single sequence has the chance $0$, and together they have the chance $1$.
@@ -108,11 +110,13 @@ But write any sequence with each letter doubled, $x_1, x_1, x_2, x_2, \dots$, an
 
 This shows the way in which such chances are calculated. *Look at the beginnings, find a bound for each length, and let the length grow.* An event that asks something of all tosses is contained in the events that ask it only of the first ones.
 
-Now make a rule of your own. Cut the tosses into pairs, and say which pairs are allowed.
+Now make a rule of your own. Cut the tosses into pairs, and say which pairs are allowed. Then change to the longer blocks. There one cuts the tosses into blocks of the lengths $2, 3, 4, 5, \dots$, and only a block of nothing but heads is forbidden.
 
 ::live prob-chance/own-dust
 
 Four allowed pairs forbid nothing. One allowed pair leaves a single sequence. With two or three the set can't be listed, and it is still without weight. It is a [dust like Cantor's](/read/dev.ana.length.dust.half-a-stick).
+
+With the longer blocks something is forbidden for ever, too, and every remaining piece is cut again and again. But this set has a chance of more than one half. *It does not matter how often something is taken away. It matters how much.* The last problem makes this exact.
 
 ::drills zero
 
@@ -122,12 +126,20 @@ An event of chance $1$ is said to happen *almost surely*. The word "almost" is t
 
 Then what does the chance zero forbid? Write down one endless sequence today, by any rule you like, and let the coin be tossed tomorrow. The chance that they agree is zero. If you write down a list of endless sequences, one for each day of all time, it is still zero.
 
-After the tosses, somebody points to the sequence that has come and says: "*This* had the chance zero!" That is right. But the event "this one" was not named before. It was painted around the arrow after the shot. [Chances speak about events that one can name without knowing the result][^before], and "one of the sequences will come" has the chance one.
+:::pause no
+You write down "tails for ever". A friend takes care to write down a sequence that looks really wild. Is your friend more likely to be right?
++++
+No. Both have the chance $0$, and already for the first ten tosses both have the chance $\frac1{1024}$. It is true that the coin will almost surely look wild. But very many sequences look wild, and your friend has chosen only one of them.
+:::
 
-[^before]: The same is true of a finite draw. Shuffle a pack of $52$ cards. The order that you see had the chance $\frac1{52!}$, less than one in $10^{67}$. You need not be surprised.
+After the tosses, somebody points to the sequence that has come and says: "*This* had the chance zero!" That is right. But nobody had named it before. The target was painted around the arrow after the shot. [Before the tosses][^before] one could only say "one of the sequences will come", and this has the chance one.
+
+[^before]: The same is true of a finite draw. Shuffle a pack of $52$ cards well. The order that you see had the chance $\frac1{52!}$, less than one in $10^{67}$. You need not be surprised. You would be, if you had written it down before.
+
+*The chance zero does not say that something cannot happen. It says that nobody can point to it in advance and hope to be right.*
 
 :::recall guess
-Nothing has gone wrong. Each sequence has the chance zero, and one of them comes. Chances add only along lists, and the endless sequences form no list. You wrote:
+Nothing has gone wrong. Each sequence has the chance zero, and one of them comes. If this looked like a contradiction, you had added up zeros without a list. You wrote:
 :::
 
 :::write whole-proof proof | A list weighs nothing
@@ -155,7 +167,7 @@ With this the question changes for good. We need no longer stop tossing before w
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Chances add along lists. A sum of zeros over a set that cannot be listed has no meaning.
+- Chances add along lists. If a set cannot be listed, the chances of its single elements may all be zero, and its own chance may still be anything from $0$ to $1$.
 - If single outcomes weigh nothing, give chances to events. Begin with those that finitely many steps decide.
 - To find the chance of an event about all tosses, bound it by its beginnings.
 - The chance zero does not mean "impossible", and the chance one does not mean "without exception". But an event of chance zero, named before, is one on which nobody should bet.
@@ -172,7 +184,7 @@ Toss a fair coin for ever, and cut the tosses into blocks of the lengths $2, 3, 
 
 (b) Show that $A$ is an event, and that $P(A) \ge \frac12$.
 
-(c) In the drill about pairs, or with the tool above, forbidding just one of the four pairs in every place made the chance zero. Here something is forbidden infinitely often, too. What is the difference?
+(c) With the tool above, forbidding just one of the four pairs in every place made the chance zero. Here something is forbidden infinitely often, too. What is the difference?
 +++ hint
 (b) How likely is it that at least one of the blocks consists of heads only? If events overlap, take from each the earlier ones away before you add.
 +++
@@ -180,5 +192,5 @@ Toss a fair coin for ever, and cut the tosses into blocks of the lengths $2, 3, 
 
 (b) Let $B_k$ be the event that the block of length $k$ shows heads only, for $k = 2, 3, \dots$ It depends on finitely many tosses, and $P(B_k) = \frac1{2^k}$. The union $B$ of all $B_k$ is an event, and so is $A$, its complement. Let $B_k'$ consist of the sequences in $B_k$ that are in none of the earlier ones. The $B_k'$ exclude one another and have the same union, so $P(B) = \sum_k P(B_k') \le \sum_k P(B_k) = \frac14 + \frac18 + \frac1{16} + \cdots = \frac12$. Hence $P(A) \ge \frac12$.
 
-(c) If one of the four pairs is forbidden everywhere, each new pair takes away the same part, a quarter of what is left. After $m$ pairs $\left(\frac34\right)^m$ is left, and this tends to $0$. In the blocks the forbidden parts become small so fast that their sum is only $\frac12$. *Something that gets another chance again and again, always as large as before, happens almost surely. If the chances shrink fast enough, it may never happen.*
+(c) If one of the four pairs is forbidden everywhere, each new pair takes away the same part, a quarter of what is left. After $m$ pairs $\left(\frac34\right)^m$ is left, and this tends to $0$. In the blocks the forbidden parts become small so fast that their sum is only $\frac12$. *What gets a new chance again and again, however often it has failed, and always the same positive one, happens almost surely. If the chances shrink fast enough, it may fail to happen, for ever, and with a positive chance.*
 :::

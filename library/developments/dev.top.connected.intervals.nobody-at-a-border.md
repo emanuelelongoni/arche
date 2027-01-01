@@ -163,7 +163,7 @@ A colouring can always be carried back along a continuous map, but not always fo
 
 :::note
 ![fold]
-*One place below, two above.* Below the graph of $|x|$ lie the points, beside it their images.
+*Two places, one image.* On the horizontal axis lie the places $-1$ and $1$, and on the vertical axis their common image $1$.
 :::
 
 Look at your own set once more, now together with its image under $x \mapsto |x - 4|$. This map folds the line at $4$.

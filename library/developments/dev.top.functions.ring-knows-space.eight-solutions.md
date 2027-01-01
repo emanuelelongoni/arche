@@ -116,7 +116,7 @@ One can find the whole space, if it is a compact Hausdorff space. So whatever pr
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - The points of a compact Hausdorff space are the maximal ideals of its ring of continuous real functions.
-- A set $A$ touches a point $x$ exactly if every function that is $0$ on $A$ is $0$ at $x$. So the ring gives back the topology too.
+- In such a space a set $A$ touches a point $x$ exactly if every continuous real function that is $0$ on $A$ is $0$ at $x$. So the ring gives back the topology too.
 - Compact Hausdorff spaces with isomorphic rings are homeomorphic. Sums and products are enough for this.
 - The solutions of $f^2 = f$ count the sets that are open and closed.
 - Without compactness, or without enough functions, the ring may belong to another space as well.

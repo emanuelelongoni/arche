@@ -47,6 +47,28 @@ theorem movingCut_lp (f : Signal) {ξ : ℝ → ℝ} (hξ : Measurable ξ)
   by_fibres (fun a => cut f a) (fun a => (Lp.stronglyMeasurable (cut f a)).measurable)
     (fun a => Lp.memLp (cut f a)) hξ hfin
 
+/-- Replacing each cut by another representative is harmless, since there are
+only finitely many exceptional null sets to discard. -/
+theorem movingCut_congr (f : Signal) {ξ : ℝ → ℝ} (hfin : (range ξ).Finite)
+    (P : ℝ → ℝ → ℂ) (hP : ∀ a ∈ range ξ, P a =ᵐ[volume] ⇑(cut f a)) :
+    (fun x => P (ξ x) x) =ᵐ[volume] movingCut f ξ := by
+  have hall : ∀ᵐ x, ∀ a ∈ range ξ, P a x = cut f a x :=
+    (ae_ball_iff hfin.countable).mpr hP
+  filter_upwards [hall] with x hx using hx (ξ x) (mem_range_self x)
+
+/-- Every pairing in the hypothesis is an actual integrable product. -/
+theorem pairing_integrable {F h : ℝ → ℂ} (hp : MemLp F 2 volume)
+    {E : Set ℝ} (hE : MeasurableSet E) (hfin : volume E ≠ ∞)
+    (hm : Measurable h) (hon : ∀ x ∈ E, ‖h x‖ ≤ 1) (hoff : ∀ x ∉ E, h x = 0) :
+    Integrable (fun x => F x * conj (h x)) := by
+  have hh : MemLp h 2 volume := by
+    refine (memLp_indicator_const 2 hE.nullMeasurableSet (1 : ℝ) (Or.inr hfin)).mono'
+      hm.aestronglyMeasurable (Filter.Eventually.of_forall fun x => ?_)
+    by_cases hx : x ∈ E
+    · simpa only [indicator_of_mem hx] using hon x hx
+    · simp [hx, hoff x hx]
+  exact hp.integrable_mul hh.star
+
 /-- On a positive level set the phase is defined without any zero denominator.
 The restricted integral of the norm is finite by L² on a set of finite measure. -/
 lemma phase_test {F : ℝ → ℂ} (hm : Measurable F) (hp : MemLp F 2 volume)
@@ -61,7 +83,7 @@ lemma phase_test {F : ℝ → ℂ} (hm : Measurable F) (hp : MemLp F 2 volume)
     rw [show h x = _ from indicator_of_mem hx _, norm_div, Complex.norm_real,
       Real.norm_of_nonneg (norm_nonneg _), div_self (ht.trans (hgt x hx)).ne']
   have hz (x : ℝ) (hx : x ∉ E) : h x = 0 := indicator_of_notMem hx _
-  refine ⟨h, hm', hn, hz, ?_⟩
+  refine ⟨h, hm', hn, hz, pairing_integrable hp hE hfin hm' (fun x hx => (hn x hx).le) hz, ?_⟩
   have hid : (fun x => F x * conj (h x)) =
       E.indicator (fun x => (‖F x‖ : ℂ)) := by
     funext x
@@ -74,8 +96,8 @@ lemma phase_test {F : ℝ → ℂ} (hm : Measurable F) (hp : MemLp F 2 volume)
   have hi : IntegrableOn (fun x => ‖F x‖) E volume :=
     ((hp.restrict E).integrable (by norm_num)).norm
   rw [hid, integral_indicator hE, integral_complex_ofReal, Complex.norm_real, Real.norm_eq_abs]
-  exact ⟨(integrable_indicator_iff hE).mpr hi.ofReal, (setIntegral_ge_of_const_le_real hE hfin
-    (fun x hx => (hgt x hx).le) hi).trans (le_abs_self _)⟩
+  exact (setIntegral_ge_of_const_le_real hE hfin (fun x hx => (hgt x hx).le) hi).trans
+    (le_abs_self _)
 
 /-- m5. The restricted tests imply the weak estimate for the actual moving cut. -/
 theorem weak_cut (ξ : ℝ → ℝ) (hξ : Measurable ξ) (hfin : (range ξ).Finite)

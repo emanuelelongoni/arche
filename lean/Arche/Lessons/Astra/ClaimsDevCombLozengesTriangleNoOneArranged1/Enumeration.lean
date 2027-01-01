@@ -72,6 +72,27 @@ theorem count (a b c : ℕ) (ha : 1 ≤ a) (hb : 1 ≤ b) (hc : 1 ≤ c) :
 theorem twenty_tilings : Nat.card (Tiling 2 2 2) = 20 :=
   (same_count 2 2 2 (by decide) (by decide)).trans macMahon.2
 
+/-- Cancel the rational denominators once, then evaluate twenty products
+of natural factorials in the kernel. -/
+theorem exact_count : Nat.card (Tiling 20 20 20) =
+    15903582500804731054469166508153509542504015776668691671980315420897593303913451678609559537356540537072433389911708414257469432313587968 := by
+  rw [same_count _ _ _ (by decide) (by decide)]
+  apply Nat.cast_injective (R := ℚ)
+  rw [step2,step4,prod_div_distrib,div_eq_iff]
+  · norm_cast
+  · exact prod_ne_zero_iff.mpr fun k _ => by positivity
+
+theorem digits :
+    (Nat.card (Tiling 20 20 20) : ℚ) =
+      (∏ i ∈ Icc 1 (20 : ℕ), ∏ j ∈ Icc 1 (20 : ℕ), ((i : ℚ) + j + 19) / (i + (j : ℚ) - 1)) ∧
+    10 ^ 136 ≤ Nat.card (Tiling 20 20 20) ∧ Nat.card (Tiling 20 20 20) < 10 ^ 137 := by
+  refine ⟨?_,?_⟩
+  · rw [(count 20 20 20 (by decide) (by decide) (by decide)).2.2,product]
+    refine prod_congr rfl fun i _ => prod_congr rfl fun j _ => ?_
+    push_cast
+    ring
+  · rw [exact_count]
+    decide
 
 end
 

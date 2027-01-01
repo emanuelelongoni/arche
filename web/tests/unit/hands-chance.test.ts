@@ -5,7 +5,7 @@ import { alike, law, mixed, opposed } from "../../components/study/hands/prob-ch
 import { between, play, right } from "../../components/study/hands/prob-chance/cards.ts";
 import { stack, views } from "../../components/study/hands/prob-chance/buses.ts";
 import { ahead, best, ends, mean } from "../../components/study/hands/prob-chance/stakes.ts";
-import { answer, many, START, step, stops } from "../../components/study/hands/prob-chance/dart.ts";
+import { answer, LIMIT, many, START, step, stops } from "../../components/study/hands/prob-chance/dart.ts";
 import { blocks, dust, weight } from "../../components/study/hands/prob-chance/dust.ts";
 
 const near = (a: number, b: number, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`);
@@ -27,6 +27,19 @@ test("no two buses on the beam overlap, and each stays at its number", () => {
           }
         }
       }
+});
+
+test("the ends of a piece are exact up to the last toss, and a dart without an answer does not count", () => {
+  for (const heads of [true, false]) {
+    let d = step(START, true);
+    while (d.tosses < LIMIT) d = step(d, heads);
+    assert.equal((d.b - d.a) * 2 ** LIMIT, 1);
+    assert.ok(Number.isInteger(d.a * 2 ** LIMIT));
+  }
+  const first = [true, ...Array(LIMIT - 1).fill(false)];
+  let i = 0;
+  const m = many(1 / 2, 3, () => (i < LIMIT ? first[i++] : false));
+  assert.deepEqual(m, { yes: 3, tosses: 3 });
 });
 
 test("the orbits on 36 pairs of dice", () => {

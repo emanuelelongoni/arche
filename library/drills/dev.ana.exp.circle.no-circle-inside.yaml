@@ -4,7 +4,7 @@ piles:
   title: Few terms, many digits
   show: 2
   place: before "Throw the drawing away"
-  note: '*The next term is the judge.* If the signs alternate and the terms become smaller, the error is smaller than the
+  note: '*The next term is the judge.* If the signs alternate and the sizes of the terms fall to $0$, the error is smaller in size than the
     first term that was left out, and it has the sign of that term.'
   items:
   - id: dev.ana.exp.circle.no-circle-inside/how-many-terms
@@ -18,7 +18,7 @@ piles:
       load: 2
       belief: One needs as many terms as digits.
     form: numbers
-    question: How many terms of $t-\frac{t^3}{3!}+\frac{t^5}{5!}-\cdots$ are needed so that the first term left out is less
+    question: How many terms of $t-\frac{t^3}{3!}+\frac{t^5}{5!}-\cdots$ must one take at least, so that the first term left out has a size less
       than $10^{-6}$?
     rows:
     - $t=0.1$
@@ -26,7 +26,7 @@ piles:
     answer:
     - 2
     - 5
-    explanation: For $t=0.1$ the terms are $0.1$, $0.00017$, $0.00000008$. The third is small enough, so two terms are needed.
+    explanation: For $t=0.1$ the sizes of the terms are about $0.1$, $0.00017$, $0.00000008$. The third is small enough, so two terms are needed.
       For $t=1$ they are $1$, $\frac16$, $\frac1{120}$, $\frac1{5040}$, $\frac1{362880}$ and $\frac1{39916800}$. The fifth
       is still $0.0000028$, the sixth is small enough.
     lean:

@@ -81,7 +81,7 @@ export const sides = [190, 140];
 export const triangle = (deg) => 0.5 * sides[0] * sides[1] * Math.sin((deg * Math.PI) / 180);
 export const hingeWords = (deg) => {
   const share = (100 * triangle(deg)) / triangle(90);
-  return `The angle at P is ${deg}°. The triangle has ${share > 99.995 ? "100" : share.toFixed(share > 99 ? 2 : 1)} % of the largest area that it can have. The length of the fence and the areas of the sickles are the same as before.`;
+  return `The angle at P is ${deg}°. The triangle has ${deg === 90 ? "100" : `about ${share.toFixed(share > 99 ? 2 : 1)}`} % of the largest area that it can have. The length of the fence and the areas of the sickles are the same as before.`;
 };
 
 // ---- forms on squared paper; the large square goes from 0 to 1
@@ -145,7 +145,11 @@ export const returnWords = (letters, start, length) => {
 // ---- the road
 /** The cost of a road that is level, climbs evenly from a to b by 2, and is level again. */
 export const cost = (a, b, even) => (even ? 4 / (b - a) : (4 * (b ** 3 - a ** 3)) / (3 * (b - a) ** 2));
-export const roadWords = (a, b, even, best) => `This road costs ${cost(a, b, even).toFixed(4)}. Your cheapest so far: ${best.toFixed(4)}.`;
+/** At the same price everywhere only the straight road costs 2, so no other cost is shown as 2. */
+const price = (v, even) => (even && v === 2 ? "exactly 2" : even && v.toFixed(4) === "2.0000" ? "a little above 2" : `about ${v.toFixed(4)}`);
+export const roadWords = (a, b, even, best) => `This road costs ${price(cost(a, b, even), even)}. Your cheapest so far: ${price(best, even)}. Costs are rounded to four decimal places.`;
+/** ε as a part of r, in percent. */
+export const partWords = (eps) => `${(100 * eps) % DISC ? "about " : ""}${Math.round((100 * eps) / DISC)} %`;
 
 // ---- the point q between k and d, for a disc of the radius DISC about 0
 export const DISC = 70;

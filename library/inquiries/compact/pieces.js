@@ -161,7 +161,7 @@ export const pieces = {
       kName.setAttribute("x", f1(k[0] * (1 + 26 / Math.hypot(...k))));
       kName.setAttribute("y", f1(k[1] * (1 + 26 / Math.hypot(...k)) + 7));
       hand.draw();
-      says.innerHTML = inline(`The distance from $p$ to $q$ is $\\varepsilon$, and $\\varepsilon$ is ${Math.round((100 * eps) / R)} % of $r$. The point $q$ divides the segment from $k$ to $d$ in the ratio $\\varepsilon : (r - \\varepsilon)$.`);
+      says.innerHTML = inline(`The distance from $p$ to $q$ is $\\varepsilon$, and $\\varepsilon$ is ${X.partWords(eps)} of $r$. The point $q$ divides the segment from $k$ to $d$ in the ratio $\\varepsilon : (r - \\varepsilon)$.`);
     };
     box.append(side(slider("Direction of the blue line", -85, 85, 1, tilt, (v) => ((tilt = v), draw())), slider("Size of ε", 6, 50, 1, eps, (v) => ((eps = v), draw())), says));
     draw();

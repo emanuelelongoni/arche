@@ -42,7 +42,7 @@
     path: lean/Arche/Developments/NowhereToMeet/Claim3.lean
     declaration: Arche.Developments.NowhereToMeet.Claim3.certificate
     scope: The claim, with 'distance from H_i' as the greatest lower bound of the distances from its points. Proved for
-      every field with a multiplicative size, the real numbers included. It does not say that delta_i is positive; that
+      every normed field with its absolute value, the real numbers included. It does not say that delta_i is positive; that
       is m4.
     status: certified
     axioms:
@@ -108,7 +108,7 @@
 - id: m7
   place: Problem 'Measured by the largest gap'
   claim: >
-    The continuous functions on [0,1] with the distance max |f - g| are a complete metric space.
+    The continuous real-valued functions on [0,1] with the distance max |f - g| are a complete metric space.
   lean:
     path: lean/Arche/Developments/NowhereToMeet/Claim7.lean
     declaration: Arche.Developments.NowhereToMeet.Claim7.certificate
@@ -141,7 +141,7 @@
   place: 'Exercise ''A point inside all fences'': no condition can be spared'
   claim: >
     Sets A_1, A_2, ... of points of a metric space X, for which exactly one of five conditions fails (X complete; A_(n+1)
-    in A_n; all A_n closed in X; none empty; diameters go to 0) and no point lies in all A_n: X = Q, A_n = {x in Q : |x
+    in A_n; all A_n closed in X; none empty; diameters go to 0, where the empty set has the diameter 0) and no point lies in all A_n: X = Q, A_n = {x in Q : |x
     - sqrt 2| <= 1/n}; X = R, A_n = {n}; X = R, A_n = {x : 0 < x < 1/n}; X = R, all A_n empty; X = R, A_n = {x : x >= n}
     (infinite diameter).
   lean:
@@ -173,3 +173,17 @@
       - Classical.choice
       - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m11
+  place: >-
+    The reader's own last evening, with the area and with the largest gap (web/components/study/hands/ana-near/evening.tsx)
+  claim: >-
+    For n >= 1 let f_n on [-1/2, 1/2] be 0 up to 0, then grow linearly to 1 on [0, 1/(n+1)], then stay 1. For s < t in
+    [-1/2, 1/2] let f be 0 up to s, grow linearly to 1 on [s, t], and stay 1. Then the integral of |f - f_n| tends to
+    the integral of |f - u|, where u(x) = 0 for x <= 0 and 1 for x > 0, and this is positive. For every continuous f
+    on [-1/2, 1/2] with values from 0 to 1 that nowhere decreases, the largest value of |f - f_n| tends to max(f(0), 1
+    - f(0)), which is at least 1/2.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaNearNestedNowhereToMeet1/Evening.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaNearNestedNowhereToMeet1.Evening.certificate
+    scope: "Uses the clipped linear ramps on the specified closed interval. Proves convergence of the absolute difference integrals and strict positivity for every s < t, plus existence and the exact limit and lower bound of the maximum gap for every continuous nondecreasing function into [0,1]. A switch (s = t) is not part of this claim; the reasons for it stand as a comment in web/components/study/hands/ana-near/ramps.ts."

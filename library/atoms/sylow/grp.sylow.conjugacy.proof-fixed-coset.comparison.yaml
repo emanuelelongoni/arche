@@ -6,9 +6,9 @@ body: |-
   **Comparing the two proofs of conjugacy.** They are different ideas: the conjugate-action proof lets a $p$-subgroup act on subgroups by conjugation, the fixed-coset proof lets it act on cosets by multiplication.
 
   - *What each uses.* The conjugate-action proof needs part 1 of the lemma ([[grp.sylow.p-subgroup-normalising-a-sylow-lies-inside]]), which rests on the product formula and not on Cauchy's theorem, but not the existence of a subgroup of order $p^n$. The fixed-coset proof needs exactly that existence, and nothing about normalisers.
-  - *What each shows on the way.* The conjugate-action proof shows that the number of conjugates of $S$ is $1$ modulo $p$, which becomes the congruence for $n_p$, and from it the order of $S$ (below). The fixed-coset proof shows at once that every Sylow $p$-subgroup is a conjugate of $P$ and so has order $p^n$; it says nothing about how many there are.
-  - *Same idea elsewhere.* In the previous lesson, a subgroup $H$ acting on the cosets of $P$ has an orbit of size prime to $p$, and the stabiliser $H \cap gPg^{-1}$ of a point of it has the full $p$-power order of $H$. The fixed-coset proof is that argument for a $p$-group $H$: an orbit of a $p$-group of size prime to $p$ is a single point, and the stabiliser is then all of $H$. One idea in two packagings.
-  - *Which generalises.* The argument of the conjugate-action proof works in any group, finite or not, in which a maximal $p$-subgroup has finitely many conjugates, once two of its steps are rewritten (Exercise 19): the lemma's part 1 is proved on elements instead of by counting $|ST|$, and the fixed-point congruence is applied to the finite image of the acting $p$-subgroup in the permutations of $\Omega$. The fixed-coset proof, run with any subgroup $H$ in place of a $p$-subgroup, is the descent of the previous lesson.
+  - *What each shows on the way.* The conjugate-action proof shows that the number of conjugates of $S$ is $1$ modulo $p$, which becomes the congruence for $n_p$. So $p$ does not divide $[G : N_G(S)]$. As it does not divide $[N_G(S) : S]$ either (part 3 of [[grp.sylow.normaliser-p-elements]]), $S$ has order $p^n$. The fixed-coset proof shows at once that every Sylow $p$-subgroup is a conjugate of $P$ and so has order $p^n$. As $gP \mapsto gPg^{-1}$ maps the $m$ cosets of $P$ onto the Sylow $p$-subgroups, there are at most $m$ of them; the congruence does not come out of it.
+  - *Same idea elsewhere.* In the previous lesson, a subgroup $H$ acting on the cosets of $P$ has an orbit of size prime to $p$, and the stabiliser $H \cap gPg^{-1}$ of a point of it has the full $p$-power order of $H$. The fixed-coset proof is that argument for a $p$-group $H$: an orbit of a $p$-group whose size is prime to $p$ is a single point, and the stabiliser is then all of $H$. One idea in two packagings.
+  - *Which generalises.* The argument of the conjugate-action proof works in any group, finite or not, in which a maximal $p$-subgroup has finitely many conjugates, where a $p$-subgroup is now one in which the order of each element is a power of $p$, once two of its steps are rewritten (Exercise 19): the lemma's part 1 is proved on elements instead of by counting $|ST|$, and the fixed-point congruence is applied to the finite image of the acting $p$-subgroup in the permutations of $\Omega$. For any subgroup $H$ in place of a $p$-subgroup, take instead of the fixed coset an $H$-orbit of size prime to $p$. The stabiliser $H \cap gPg^{-1}$ of a point $gP$ of it has as its order the full power of $p$ in $|H|$. This is the descent of the previous lesson.
 source:
   path: lessons/groups/sylow/03-conjugacy-and-counting.md
   first: 261
@@ -17,6 +17,7 @@ source_proof_group:
 - grp.sylow.conjugacy.proof-fixed-point-among-conjugates
 - grp.sylow.conjugacy.proof-fixed-coset
 references:
+- grp.sylow.maximal-has-full-order.proof-index-factorisation
 - grp.sylow.p-subgroup-normalising-a-sylow-lies-inside
 requires:
 - atom: grp.sylow.conjugacy.proof-fixed-point-among-conjugates

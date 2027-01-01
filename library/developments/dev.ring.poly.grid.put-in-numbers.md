@@ -4,6 +4,8 @@ title: How does one check a factorisation in many variables without multiplying 
 status: draft
 commission: the reading "which-values-determine-polynomial" of the inquiry "polynomials" in docs/proposals/levels/designs/polynomials.yaml (issue 1597)
 mathematics: dev.ring.poly.grid.put-in-numbers/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -43,6 +45,8 @@ Let $K$ be a field, $S$ a finite nonempty set of elements of $K$, and $f \ne 0$ 
 :::
 
 So a random point of the grid is a zero with a probability of at most $\tfrac d{\lvert S \rvert}$. In the opening this is $\tfrac{100}{10000}$.
+
+::live ring-grid/own-rare
 
 :::pause
 You repeat the test with new random numbers, independent of the first. How large is the probability that a false claim passes both tests? What have you proved if the claim passes ten tests? What if it fails one?

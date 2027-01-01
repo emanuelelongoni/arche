@@ -41,8 +41,8 @@ private noncomputable def cosetsInProduct (H K : Subgroup G) :
     simpa [← heq] using hk
 
 /-- Source: grp.cosets.product-formula. The subgroup `K.subgroupOf H` is the intersection
-viewed inside `H`. Its relative index is the cardinality of the left-coset quotient,
-including when infinite. -/
+viewed inside `H`. The index of this intersection in `H` is given as `Cardinal.mk` of the left-coset quotient, which
+keeps infinite cardinals; `Subgroup.relIndex` would be zero for them. -/
 theorem productFormula (H K : Subgroup G) :
     (∀ x : G, x ∈ (H : Set G) * (K : Set G) ↔ ∃ h : H, x ∈ (h : G) • (K : Set G)) ∧
     (∃ e : (H ⧸ K.subgroupOf H) ≃

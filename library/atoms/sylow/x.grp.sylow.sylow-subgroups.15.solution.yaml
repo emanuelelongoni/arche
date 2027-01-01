@@ -3,15 +3,13 @@ kind: solution
 cluster: sylow
 status: draft
 body: |-
-  (a) An element of a Sylow $p$-subgroup is a $p$-element, because its order divides the order of a $p$-group. Conversely, if $a$ is a $p$-element, then $\langle a \rangle$ is a $p$-subgroup, which by [[grp.sylow.first-facts]] (a) lies in some Sylow $p$-subgroup; so $a$ lies in the union.
+  (a) The identity lies in every Sylow $p$-subgroup, and there is one by [[grp.sylow.first-facts]] (a). An element of a Sylow $p$-subgroup other than $e$ is a $p$-element, because its order divides the order of a $p$-group. Conversely, if $a$ is a $p$-element, then $\langle a \rangle$ is a $p$-subgroup, which by [[grp.sylow.first-facts]] (a) lies in some Sylow $p$-subgroup; so $a$ lies in the union.
 
-  (b) Write $E$ for the set of $p$-elements.
+  (b) *If $n_p(G) = 1$.* Let $S$ be the only Sylow $p$-subgroup. By (a), $E$ is the union of the Sylow $p$-subgroups, which is $S$, a subgroup.
 
-  *If $n_p(G) = 1$.* Let $S$ be the only Sylow $p$-subgroup. By (a), $E$ is the union of the Sylow $p$-subgroups, which is $S$, a subgroup.
+  *If $E$ is a subgroup.* Every element of $E$ has order a power of $p$, so $E$ is a $p$-group: if a prime $q \ne p$ divided $|E|$, Cauchy's theorem would give an element of $E$ of order $q$. Every Sylow $p$-subgroup $P$ lies in $E$ by (a); since $E$ is a $p$-subgroup and $P$ is maximal, $P = E$. So every Sylow $p$-subgroup equals $E$, and $n_p(G) = 1$.
 
-  *If $E$ is a subgroup.* Every element of $E$ has order a power of $p$, so $E$ is a $p$-group: if a prime $q \ne p$ divided $|E|$, Cauchy's theorem would give an element of $E$ of order $q$. Every Sylow $p$-subgroup $P$ consists of $p$-elements, so $P \le E$; since $E$ is a $p$-subgroup and $P$ is maximal, $P = E$. So every Sylow $p$-subgroup equals $E$, and $n_p(G) = 1$.
-
-  In $S_3$ the $2$-elements are $e$ and the three transpositions, four elements, which do not form a subgroup; this matches $n_2(S_3) = 3$.
+  In $S_3$ with $p = 2$ the set $E$ consists of $e$ and the three transpositions, four elements, which do not form a subgroup; this matches $n_2(S_3) = 3$.
 source:
   path: lessons/groups/sylow/01-sylow-subgroups.md
   first: 650
@@ -43,8 +41,14 @@ requires:
   reason: If a prime $q\ne p$ divided the order of $E$, Cauchy's theorem would supply an element of $E$ of order $q$, contradicting the definition of $E$.
 annotations:
   technique_note:
-  - None from the registry. The set of $p$-elements is shown to be the only candidate for a Sylow subgroup,
-    using Cauchy's theorem to see that it is a $p$-group.
+  - None from the registry. If $E$ is a subgroup, Cauchy's theorem shows that it is a $p$-group, and then maximality
+    makes it the only Sylow $p$-subgroup.
   related_uses:
-  - The "if" half of (b) is [[grp.sylow.normal-iff-unique]] (iv) again. Whether the elements of a given
-    order generate a subgroup recurs in [[grp.permutations.an-generated-by-3-cycles]].
+  - The "if" half of (b) is [[grp.sylow.normal-iff-unique]] (iv) again. Here the question is whether $E$ itself
+    is closed under multiplication. In [[grp.permutations.an-generated-by-3-cycles]] it is which subgroup the $3$-cycles
+    generate.
+lean:
+  path: lean/Arche/Lessons/Astra/SylowSylowSubgroups2/Exercises.lean
+  declaration: Arche.Lessons.Astra.SylowSylowSubgroups2.Exercises.solution15
+  scope: The union is exactly the identity and the p-elements, and it is a subgroup exactly when the Sylow count
+    is one. The S3 example gives the precise four-element set and three Sylow 2-subgroups.

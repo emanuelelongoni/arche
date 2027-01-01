@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-equation-many-derivatives-ask" of the inquiry "exponential" in docs/proposals/levels (issue 1651)
 checks: dev.ana.ode.constant-coefficients.the-lost-solution/checks/
 mathematics: dev.ana.ode.constant-coefficients.the-lost-solution/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -85,6 +87,8 @@ For $c < 1$ the roots are $-c \pm i\sqrt{1 - c^2}$, and every real solution othe
 
 The solution with $y(0) = 1$ and $y'(0) = 0$ is then $(1 + t)e^{-t}$. It stays positive for all $t \ge 0$. The door closes without swinging through.
 
+::live ana-ode/door
+
 Does the lost solution come out of nothing? No. For two different roots $\lambda, \mu$ the function
 
 $$\frac{e^{\mu t} - e^{\lambda t}}{\mu - \lambda}$$
@@ -142,6 +146,8 @@ If the push has another rhythm, $g = \cos\omega t$ with $\omega > 0$ and $\omega
 [^square]: Its $n$-th derivative is $P_ne^{t^2}$ with $P_0 = 1$ and $P_{n + 1} = P_n' + 2tP_n$. So $P_n$ has the degree $n$. A combination of finitely many of them in which not all coefficients are $0$ has a term of highest degree, so it is not $0$.
 
 ::drills pushes
+
+::live ana-ode/rhythm
 
 :::write whole-proof proof | All that is killed
 Let $\lambda$ be a complex number and $m \ge 1$. Prove without looking back that the functions $y \colon \mathbb{R} \to \mathbb{C}$ that can be differentiated as often as one likes and satisfy $(D - \lambda)^my = 0$ are exactly the functions $e^{\lambda t}u(t)$ with a polynomial $u$ of degree less than $m$.

@@ -1,0 +1,32 @@
+# The two proofs that two hours are not enough for the ring of five. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise to one goal: two hours are not enough for five committees in a ring. The ground: neighbours have different hours. Left stem, walk around:
+  two hours would alternate, and after five steps one comes back to the first committee with the other hour. Right stem, count the places: of any three committees two are
+  neighbours, so at most two meet at the same hour, and two hours have only four places.
+caption: 'The left way finds every graph for which two colours are too few. The right one also works for more colours, by $a \cdot \chi(G) \ge n$.'
+height: {wide: 540, narrow: 620}
+ground: {wide: 416, narrow: 488}
+rooms:
+  goal:
+    text: 'Two hours are not enough<br>for the ring of five'
+    wide: [50, 54, 46, 88]
+    narrow: [50, 54, 80, 88]
+    tone: goal
+  walk:
+    text: '**Walk around**<br>Two hours would<br>alternate, but<br>five is odd'
+    wide: [23, 246, 35, 126]
+    narrow: [23, 266, 43, 150]
+  places:
+    text: '**Count the places**<br>At most two meet<br>at the same hour,<br>and $2 \cdot 2 < 5$'
+    wide: [77, 246, 35, 126]
+    narrow: [77, 266, 43, 150]
+  ground:
+    text: 'Neighbours have<br>different hours'
+    wide: [50, 480, 40, 84]
+    narrow: [50, 556, 70, 88]
+    tone: ground
+struts:
+  - [walk, goal, 14, -20]
+  - [places, goal, 14, 20]
+  - [ground, walk, 14, -20]
+  - [ground, places, 14, 20]

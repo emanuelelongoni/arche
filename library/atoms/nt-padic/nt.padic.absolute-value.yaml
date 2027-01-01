@@ -3,13 +3,13 @@ kind: definition
 cluster: nt-padic
 status: draft
 title: Absolute values and the size of a number at a prime
-gist: At a prime p a number is small if it is divisible by a high power of p.
+gist: At a prime p a nonzero rational number is small if p has a large positive exponent in its factorisation.
 body: |-
-  An *absolute value* on a field $K$ is a function $K\to[0,\infty)$, written $x\mapsto|x|$, with these properties for all $x,y\in K$: $|x|=0$ exactly for $x=0$; $|xy|=|x||y|$; and $|x+y|\le|x|+|y|$. It is called *nonarchimedean* if even $|x+y|\le\max(|x|,|y|)$. It is *trivial* if $|x|=1$ for all $x\ne0$. Two absolute values are *equivalent* if one is a power of the other with a positive exponent. The distance of $x$ and $y$ is $|x-y|$.
+  An *absolute value* on a field $K$ is a function $K\to[0,\infty)$, written $x\mapsto|x|$, with these properties for all $x,y\in K$: $|x|=0$ exactly for $x=0$; $|xy|=|x||y|$; and $|x+y|\le|x|+|y|$. It is called *nonarchimedean* if even $|x+y|\le\max(|x|,|y|)$. It is *trivial* if $|x|=1$ for all $x\ne0$. Two absolute values are *equivalent* if one is a power of the other with a positive exponent. We have $|1|=|1|^2$, so $|1|=1$, and $|-1|^2=1$, so $|-1|=1$. The distance of $x$ and $y$ is $|x-y|$, and this is $|y-x|$.
 
-  Let $p$ be a prime. Every rational $x\ne0$ can be written as $x=p^v\frac ab$ with integers $v,a,b$ such that $p$ divides neither $a$ nor $b$. The number $v=v_p(x)$ depends only on $x$. The *$p$-adic absolute value* is
+  Let $p$ be a prime. Every rational $x\ne0$ can be written as $x=p^v\frac ab$ with integers $v,a,b$ such that $p$ divides neither $a$ nor $b$. For write $x$ as a fraction and take out all factors $p$ above and below. The number $v=v_p(x)$ depends only on $x$. For if $p^v\frac ab=p^w\frac cd$ with $v<w$, then $ad=p^{w-v}bc$, and $p$ divides the right side and not the left one. The *$p$-adic absolute value* is
   $$|x|_p=p^{-v_p(x)},\qquad|0|_p=0.$$
-  It is nonarchimedean: if $p^v$ divides $x$ and $y$, it divides $x+y$. For example $|18|_3=\frac19$, $|\frac56|_3=3$ and $|7|_3=1$.
+  It is an absolute value: products of integers that $p$ does not divide are not divisible by $p$, so $v_p(xy)=v_p(x)+v_p(y)$ for $x,y\ne0$, and hence $|xy|_p=|x|_p|y|_p$. It is nonarchimedean. For $x,y\ne0$ let $v$ be the smaller of $v_p(x)$ and $v_p(y)$. Then $x/p^v$ and $y/p^v$ can be written with denominators that $p$ does not divide, and so can their sum. Hence $x+y=0$ or $v_p(x+y)\ge v$. If $x$ or $y$ is $0$, there is nothing to show. For example $|18|_3=\frac19$, $|\frac56|_3=3$ and $|7|_3=1$.
 source:
   path: docs/commissions/atoms-2026-12/b-number-theory.md
   original: true

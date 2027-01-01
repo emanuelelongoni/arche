@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-sum-compared-with-integral" of the inquiry "riemann-integral" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.series.stirling.pack-of-cards/checks/
 mathematics: dev.ana.series.stirling.pack-of-cards/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -50,6 +52,8 @@ This is not an approximation. It is exactly true for every $f$ with a continuous
 
 ::drills saw
 
+::live ana-series/half-ends
+
 ## Up to one number
 
 Take $f = \ln$. The function $x\ln x - x$ has the slope $\ln x$. So
@@ -79,6 +83,8 @@ $$\frac{n!}{\sqrt n\,\bigl(\frac ne\bigr)^n} \to C ,$$
 and for every $n$ the quotient is larger than $C$, but [at most by the factor $e^{1/(8n)}$][^error]. For the cards the quotient is larger than $C$ by less than three in a thousand. How large factorials are, in proportion, is now known *up to one single number*. It lies between $2.39$ and $2.72$.
 
 [^error]: Let $L \le 0$ be the limit of the integral. Then $\ln C = 1 + L$. The logarithm of the quotient is $1$ plus the integral up to $n$, and so it is larger than $\ln C$ by at most $\frac1{8n}$. With $n = 1$ the quotient is $e$, and this gives the bounds for $C$.
+
+::live ana-series/squeeze
 
 With a large $n$ one can calculate $C$ as exactly as one likes. But the method does not tell us which number this is, or that a circle is hidden in it.
 
@@ -174,6 +180,8 @@ For $x, x^2, x^3, \dots$ nothing is left over once one has made enough correctio
 [^gamma]: With $f(x) = \frac1x$ the first ten terms of $1 + \frac12 + \frac13 + \cdots$ are enough for [five digits of Euler's constant](/atom/ana.gamma.eg-euler-constant), the limit of $1 + \frac12 + \cdots + \frac1n - \ln n$.
 
 ::drills corrections
+
+::live ana-series/too-many
 
 ## What to take with you
 

@@ -10,6 +10,8 @@ purpose: >-
   pairing things off, and the group moves these things as it conjugates the subgroups. So one counts
   Sylow subgroups by counting things. Then every finite group borrows a Sylow subgroup from a group of
   matrices, which is a proof that they exist.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.sylow.sylow-subgroup, capability: read}
   - {atom: grp.sylow.conjugacy, capability: apply}
@@ -48,6 +50,8 @@ so $hgh^{-1}$ fixes the points of the line $hL$. In the same way it moves any po
 :::
 
 ::drills slides
+
+::live grp-sylow/own-matrix show=lines
 
 ## The things and their subgroups
 
@@ -181,6 +185,8 @@ So the lines carry the one prime, and [the pairings of the lines][^lines] carry 
   The nine points, with $0$ in the middle and the coordinates $-1, 0, 1$. The four lines through $0$ are split into two pairs, thick and thin. There are two more ways to do it.
 
 ::drills other-prime
+
+::live grp-sylow/own-matrix show=pairs
 
 :::recall guess
 How did you want to count the subgroups of order $3$? Which things did the counting for us here, and what must be true of such things?

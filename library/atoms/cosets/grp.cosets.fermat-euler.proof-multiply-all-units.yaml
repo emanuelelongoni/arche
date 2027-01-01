@@ -5,11 +5,11 @@ status: draft
 body: |-
   **Proof of Euler's theorem: multiply all the units together.**
 
-  *Idea.* Multiplying every unit by $a$ only reorders the units, so the product of all of them is unchanged; but it has also gained a factor $a^{\varphi(n)}$.
+  *Idea.* As $\gcd(a, n) = 1$, the class of $a$ is a unit modulo $n$. So modulo $n$, multiplying every unit by $a$ only reorders the units, so the product of all of them is unchanged modulo $n$. But it has also gained a factor $a^{\varphi(n)}$.
 
-  Let $u_1, \dots, u_k$ be the integers from $1$ to $n$ that are coprime to $n$, so $k = \varphi(n)$. Each product $a u_i$ is coprime to $n$: a prime dividing $n$ and $a u_i$ would divide $a$ or $u_i$, and so would be a common factor of $n$ with $a$ or with $u_i$, of which there are none. So $a u_i$ is congruent modulo $n$ to exactly one of $u_1, \dots, u_k$. Two different $i, j$ give different ones: if $a u_i \equiv a u_j$, multiplying by an inverse of $a$ modulo $n$ (which exists because $\gcd(a, n) = 1$) gives $u_i \equiv u_j$, so $i = j$ since $u_i$ and $u_j$ lie between $1$ and $n$. A map from a finite set to itself that is injective is a bijection, so the residues of $a u_1, \dots, a u_k$ are those of $u_1, \dots, u_k$ in some order.
+  Let $u_1, \dots, u_k$ be the integers from $1$ to $n$ that are coprime to $n$, so $k = \varphi(n)$. Each product $a u_i$ is coprime to $n$: a prime dividing $n$ and $a u_i$ would divide $a$ or $u_i$. So it would be a common prime divisor of $n$ and $a$ or of $n$ and $u_i$, but these are coprime. So $a u_i$ is congruent modulo $n$ to exactly one of $u_1, \dots, u_k$. Two different $i, j$ give different ones: if $a u_i \equiv a u_j$, multiplying by an inverse of $a$ modulo $n$ (which exists because $\gcd(a, n) = 1$) gives $u_i \equiv u_j$, so $i = j$ since $u_i$ and $u_j$ lie between $1$ and $n$. A map from a finite set to itself that is injective is a bijection, so the residues of $a u_1, \dots, a u_k$ are those of $u_1, \dots, u_k$ in some order.
 
-  Let $P = u_1 u_2 \cdots u_k$. Evaluate the product $(a u_1)(a u_2) \cdots (a u_k)$ in two ways. Reordering its factors, which is allowed because multiplication of integers is commutative, gives $a^k P$. Replacing each factor by the $u_j$ it is congruent to gives a product of all of $u_1, \dots, u_k$ in some order, which is $P$. So $a^k P \equiv P \pmod n$. Now $P$ is coprime to $n$, as a product of integers coprime to $n$, so it has an inverse modulo $n$; multiplying by it gives $a^{\varphi(n)} = a^k \equiv 1 \pmod n$. Fermat's little theorem follows as in [[grp.cosets.fermat-euler.proof-order-in-the-unit-group]]. $\blacksquare$
+  Let $P = u_1 u_2 \cdots u_k$. Evaluate the product $(a u_1)(a u_2) \cdots (a u_k)$ in two ways. Reordering its factors, which is allowed because multiplication of integers is commutative, gives $a^k P$. Replacing each factor by the $u_j$ it is congruent to does not change the product modulo $n$, and gives a product of all of $u_1, \dots, u_k$ in some order, which is $P$. So $a^k P \equiv P \pmod n$. Now $P$ is coprime to $n$, as a product of integers coprime to $n$, so it has an inverse modulo $n$; multiplying by it gives $a^{\varphi(n)} = a^k \equiv 1 \pmod n$. Fermat's little theorem follows as in [[grp.cosets.fermat-euler.proof-order-in-the-unit-group]]. $\blacksquare$
 source:
   path: lessons/groups/cosets/02-lagrange.md
   first: 222
@@ -31,13 +31,12 @@ annotations:
   - 'Direct: one product evaluated in two ways.'
 techniques:
 - atom: tech.compute-one-thing-in-two-ways
-  citation: The product of all $au_i$, with $u_i$ the units modulo $n$, is $a^{\varphi(n)}P$ when the factors $a$
-    are collected. It is also $P$, since multiplying by $a$ only reorders the units.
+  citation: The product of all $au_i$, with $u_i$ the units modulo $n$, is $a^{\varphi(n)}P$ with $P$ the product of all $u_i$, when the factors $a$
+    are collected. It is also congruent to $P$ modulo $n$, since $a$ is coprime to $n$ and so multiplying by $a$ only reorders the units modulo $n$.
   distance: 1
   span: whole
 - atom: tech.evaluate-a-product-two-ways
-  citation: The product $(au_1)\cdots(au_k)$ over all units modulo $n$ equals $a^kP$ after regrouping, and it equals
-    $P$ because its factors are the units in another order. Cancelling $P$ gives $a^k\equiv1$.
+  citation: The product $(au_1)\cdots(au_k)$ over all units modulo $n$ equals $a^kP$ after regrouping, and it is congruent to $P$ because $a$ is coprime to $n$, and so modulo $n$ its factors are the units in another order. Cancelling $P$, which is a unit, gives $a^k\equiv1$.
   distance: 1
   span: whole
 requires:
@@ -48,6 +47,5 @@ lean:
   path: lean/Arche/Lessons/GroupProofs/Cosets/EulerTheorem.lean
   declaration: Arche.Lessons.GroupProofs.Cosets.EulerTheorem.fermat_euler_by_product
   scope: Euler's theorem for every modulus n at least 1 and every integer a coprime to n, and both forms of Fermat's
-    little theorem. As in the prose, multiplication by a permutes the integers from 1 to n coprime to n, their product
-    is evaluated in two ways, and one multiplies by an inverse modulo n. The step from Euler to Fermat is a lemma
+    little theorem. As in the prose, multiplication by a, followed by taking the congruent number among 1, ..., n, permutes the integers from 1 to n coprime to n, also for n = 1, their product is evaluated modulo n in two ways, and one multiplies by an inverse modulo n. The step from Euler to Fermat is a lemma
     shared with the other proof, as the prose says.

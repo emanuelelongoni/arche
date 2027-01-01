@@ -8,7 +8,7 @@ gist: By induction the span of the other basis vectors is complete and so closed
 body: |-
   *The idea*
 
-  A coordinate $t_i$ can be read off geometrically. Its absolute value says how many times the vector $v$ is farther from the span of the other basis vectors than $b_i$ is. This works as soon as the distance of $b_i$ from that span is not $0$. The span has a smaller dimension, so an induction may assume that it is complete.
+  A coordinate $t_i$ can be bounded geometrically. The vector $v$ is at least $|t_i|$ times as far from $0$ as $b_i$ is from the span of the other basis vectors, since $v=t_i(b_i+h)$ with $h$ in that span if $t_i\ne0$. This bounds $|t_i|$ as soon as the distance of $b_i$ from that span is not $0$. The span has a smaller dimension, so an induction may assume that it is complete.
 
   *The argument*
 
@@ -90,6 +90,7 @@ hypotheses:
   - s2
   - s3
   - s4
+  - s5
 - hypothesis: The scalars are complete
   used_in:
   - s4

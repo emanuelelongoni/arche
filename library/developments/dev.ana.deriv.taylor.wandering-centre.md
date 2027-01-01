@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-well-polynomial-follow-function" of the inquiry "derivative-first" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.deriv.taylor.wandering-centre/checks/
 mathematics: dev.ana.deriv.taylor.wandering-centre/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -69,6 +71,8 @@ It goes on like this. Every term cancels what the one before has left, and in th
 $$E'(t) = -\frac{f^{(n + 1)}(t)}{n!}\,(x - t)^n .$$
 
 This one line contains everything. We know how fast the error changes at each moment, and that it ends at $0$. So we know how large it was at the beginning.
+
+::live ana-deriv/centre
 
 :::write two proof | Two ways to say it
 Let $n \ge 0$, and let $f$ have $n + 1$ derivatives on an interval that contains $a$ and $x \ne a$.
@@ -148,6 +152,8 @@ For $x \ne 0$ every derivative of $f$ is a sum of terms $\frac c{x^k}\,e^{-1/x^2
   $e^{-1/x^2}$. Near $0$ it is so flat that no Taylor polynomial at $0$ notices that it rises.
 
 The claim is false. At $0$ this function has the same derivatives as the function $0$, and it is a different function. One can even glue the two together there, and all derivatives still exist. This is [not a defect but a tool][^glue].
+
+::live ana-deriv/arrival
 
 [^glue]: With such functions one builds a function with derivatives of all orders that is $0$ outside of an interval and positive inside, and with these one cuts large problems into small ones. For functions on a connected open region of the complex plane that have [a derivative at every point](/atom/ana.complex.identity) nothing like this can happen: there one small piece decides everything.
 

@@ -2,7 +2,7 @@ id: ana.second-proofs.false-termwise.witness
 kind: witness
 cluster: ana-second-proofs
 status: draft
-title: A wave that becomes flat but keeps its slope
+title: A wave that becomes low but keeps its slope at zero
 gist: The functions x/(1+n²x²) tend uniformly to zero, and all of them have the slope one at zero.
 body: |-
   *The series*
@@ -11,11 +11,11 @@ body: |-
 
   *The derivatives*
 
-  We have $g_n'(x)=\frac{1-n^2x^2}{(1+n^2x^2)^2}$. The sum of the first $n$ derivatives is $g_n'(x)$. For $x\ne0$ it tends to $0$. For $x=0$ it is $1$ for all $n$. So $\sum f_n'(x)$ converges for every $x$, but $\sum f_n'(0)=1\ne0=f'(0)$.
+  We have $g_n'(x)=\frac{1-n^2x^2}{(1+n^2x^2)^2}$. The sum of the first $n$ derivatives is $g_n'(x)$. For $x\ne0$ it tends to $0$. For $x=0$ it is $1$ for all $n\ge1$. So $\sum f_n'(x)$ converges for every $x$, but $\sum f_n'(0)=1\ne0=f'(0)$.
 
   *It can be worse*
 
-  With $h_n(x)=\frac{\sin nx}n$ in the place of $g_n$ the series still converges uniformly to $0$. The partial sums of the derivatives at $x=\pi$ are $\cos n\pi=(-1)^n$, so there the series of the derivatives does not converge.
+  With $h_0=0$ and $h_n(x)=\frac{\sin nx}n$ for $n\ge1$ in the place of $g_n$ the series still converges uniformly to $0$. The partial sums of the derivatives at $x=\pi$ are $\cos n\pi=(-1)^n$, so there the series of the derivatives does not converge.
 
   *What is true*
 

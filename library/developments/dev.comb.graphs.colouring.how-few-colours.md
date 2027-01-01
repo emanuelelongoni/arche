@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-few-colours" of the inquiry "graph-means" in docs/proposals/levels
 checks: dev.comb.graphs.colouring.how-few-colours/checks/
 mathematics: dev.comb.graphs.colouring.how-few-colours/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -15,6 +17,8 @@ No three committees are such that *each* two of the three share a member. So now
 :::write guess line
 Are two hours enough? If you think not, is one of the committees the reason? Guess in one line.
 :::
+
+::live comb-graphs/rooms
 
 ## Two hours
 
@@ -103,6 +107,8 @@ For the first bound colour the vertices one after another, in any order. When a 
 
 Of any three points in the ring of five, two are neighbours. So at most two committees can meet at the same hour. So $2 \cdot \chi \ge 5$, and three hours are needed. This is a second proof, and it does not speak of walks at all. It shows something that the first one did not: two hours have only four places.
 
+::proofs walk-places
+
 The bound from above is reached by the complete graphs and by the odd cycles. Rowland Brooks proved in 1941 that all other connected graphs with largest degree $D$ need at most $D$ colours.
 
 :::pause
@@ -110,6 +116,8 @@ Colouring one after another never needs more than $D + 1$ colours. Does it alway
 +++
 No. Take a path with four points $a, b, c, d$ and colour first the two ends, then $b$, then $c$, always with the least colour that is free. The ends both get the colour $1$. Then $b$ gets the colour $2$, and $c$ has neighbours with the colours $1$ and $2$ and gets the colour $3$. But two colours are enough for a path.
 :::
+
+::live comb-graphs/greedy
 
 ::drills bounds
 
@@ -166,5 +174,5 @@ Suppose that two points with the distance $1$ always have different colours. The
 
 Now take a point $p$ and the circle around it with the radius $\sqrt 3$. All its points have the colour of $p$. But this circle has two points with the distance $1$, because its diameter is greater than $1$. This is a contradiction.
 
-So the plane needs at least four colours. It is known that seven are enough, and [since 2018](https://arxiv.org/abs/1804.02385) that four are not. In the autumn of 2026 [a proof was announced](https://en.wikipedia.org/wiki/Hadwiger%E2%80%93Nelson_problem) that five are not enough either. [Another paper](https://arxiv.org/abs/2610.15424) says that the proof has been checked by the computer program Lean. When this page was written, in December 2026, we knew of no published review by independent experts. If the proof is right, the number is $6$ or $7$, and nobody knows which.
+So the plane needs at least four colours. [In 2018](https://arxiv.org/abs/1804.02385) it was shown that four are not enough. In October 2026 OpenAI published [a proof](https://github.com/openai/math/tree/main/preprints/The-Euclidean-plane-is-not-five-colorable-September-23-2026), found by a language model, that five are not enough either, and the computer program Lean has checked it line by line. That seven are enough has long been known. So the number is $6$ or $7$, and nobody knows which.
 :::

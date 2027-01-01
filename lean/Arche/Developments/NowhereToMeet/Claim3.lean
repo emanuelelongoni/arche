@@ -12,7 +12,7 @@ namespace Arche.Developments.NowhereToMeet.Claim3
 
 open Metric
 
-/-- The claim `m3`, for real scalars and for all others with a multiplicative size. -/
+/-- The claim `m3`, for real scalars and for every normed field with its absolute value. -/
 theorem certificate {K V : Type*} [NormedField K] [NormedAddCommGroup V] [NormedSpace K V] {n : ℕ}
     (b : Module.Basis (Fin n) K V) (i : Fin n) (t : Fin n → K) :
     -- the distance of `t₁b₁ + ⋯ + tₙbₙ` from the span of the others is `|tᵢ|` times that of `bᵢ`

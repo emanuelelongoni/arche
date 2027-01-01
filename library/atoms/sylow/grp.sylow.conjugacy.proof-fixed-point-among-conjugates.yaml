@@ -11,7 +11,7 @@ body: |-
 
   $$\Omega = \lbrace gSg^{-1} : g \in G \rbrace ,$$
 
-  a finite set. By (F2) every member of $\Omega$ is a Sylow $p$-subgroup of $G$.
+  a finite set. Every member of $\Omega$ is a Sylow $p$-subgroup of $G$, because conjugation preserves maximality among $p$-subgroups ([[grp.sylow.first-facts]] (b)).
 
   *Step 1: any $p$-subgroup acts on $\Omega$.* Let $T$ be a $p$-subgroup of $G$. For $t \in T$ and $R = gSg^{-1} \in \Omega$ put $t \cdot R = tRt^{-1} = (tg)S(tg)^{-1}$, again a member of $\Omega$. This is an action: $eRe^{-1} = R$ and $(tt')R(tt')^{-1} = t\,(t'Rt'^{-1})\,t^{-1}$.
 
@@ -36,24 +36,25 @@ source:
   last: 260
 cited_uses:
 - atom: grp.actions.fixed-point-congruence
-  citation: '[[grp.sylow.normaliser-p-elements]], [[grp.actions.fixed-point-congruence]], (F2). Not [[grp.sylow.existence]].'
+  citation: '[[grp.sylow.normaliser-p-elements]], [[grp.actions.fixed-point-congruence]], [[grp.sylow.first-facts]] (b). Not [[grp.sylow.existence]].'
 - atom: grp.sylow.existence
-  citation: '[[grp.sylow.normaliser-p-elements]], [[grp.actions.fixed-point-congruence]], (F2). Not [[grp.sylow.existence]].'
+  citation: '[[grp.sylow.normaliser-p-elements]], [[grp.actions.fixed-point-congruence]], [[grp.sylow.first-facts]] (b). Not [[grp.sylow.existence]].'
 - atom: grp.sylow.normaliser-p-elements
-  citation: '[[grp.sylow.normaliser-p-elements]], [[grp.actions.fixed-point-congruence]], (F2). Not [[grp.sylow.existence]].'
+  citation: '[[grp.sylow.normaliser-p-elements]], [[grp.actions.fixed-point-congruence]], [[grp.sylow.first-facts]] (b). Not [[grp.sylow.existence]].'
 proves: grp.sylow.conjugacy
 scope_review: reconciled
 references:
+- grp.sylow.first-facts
 - grp.actions.fixed-point-congruence
 - grp.sylow.existence
 - grp.sylow.normaliser-p-elements
 annotations:
   uses_note:
-  - '[[grp.sylow.normaliser-p-elements]], [[grp.actions.fixed-point-congruence]], (F2). Not [[grp.sylow.existence]].'
+  - '[[grp.sylow.normaliser-p-elements]], [[grp.actions.fixed-point-congruence]], [[grp.sylow.first-facts]] (b). Not [[grp.sylow.existence]].'
   packaging:
   - 'Direct. The same argument is often set out as a contradiction: if a Sylow $p$-subgroup $T$ were not
     in $\Omega$ it would lie in no member of $\Omega$ (lying in one, it would equal it), so by step 2
-    it would fix nothing and $|\Omega| \equiv 0$, against $|\Omega| \equiv 1$ from the action of $S$.
+    it would fix nothing and $|\Omega| \equiv 0 \pmod p$, against $|\Omega| \equiv 1 \pmod p$ from the action of $S$.
     That is the same idea, not a second proof.'
 techniques:
 - atom: tech.count-fixed-points-mod-p
@@ -62,7 +63,7 @@ techniques:
   distance: 1
   span: whole
 - atom: tech.interpret-the-fixed-points
-  citation: A conjugate $R$ of $S$ is fixed by $T$ when $T$ normalises $R$, and for a Sylow subgroup $R$ this means
+  citation: A conjugate $R$ of $S$ is fixed by $T$ when $T$ normalises $R$, and for a Sylow $p$-subgroup $R$ this means
     that $T$ lies in $R$. So a fixed point is a conjugate of $S$ that contains $T$.
   distance: 1
   span: whole
@@ -72,7 +73,7 @@ requires:
   reason: Conjugates of S remain Sylow p-subgroups under the maximality definition.
 - atom: grp.sylow.normaliser-p-elements
   capability: apply
-  reason: A p-subgroup fixing a Sylow subgroup under conjugation lies inside that Sylow subgroup.
+  reason: A p-subgroup that fixes a Sylow p-subgroup R under conjugation lies inside R.
 - atom: grp.actions.fixed-point-congruence
   capability: apply
   reason: Counting the fixed points of S and then of T makes both fixed-point counts congruent modulo
@@ -80,4 +81,4 @@ requires:
 lean:
   path: lean/Arche/Lessons/Sylow/FixedAmongConjugates.lean
   declaration: Arche.Lessons.Sylow.FixedAmongConjugates.conjugacy
-  scope: "For a finite group, prime p and given Sylow subgroup S, counts fixed points on the conjugates of S to prove that the orbit size is 1 modulo p, every p-subgroup lies in a conjugate and every Sylow p-subgroup is a conjugate. No existence theorem is needed."
+  scope: "For a finite group, prime p and given Sylow p-subgroup S, counts fixed points on the conjugates of S to prove that the orbit size is 1 modulo p, every p-subgroup lies in a conjugate and every Sylow p-subgroup is a conjugate. No existence theorem is needed."

@@ -24,7 +24,7 @@ test("on a narrow screen a long reading is placed part by part, and then stands 
   await expect.poll(() => page.evaluate(`(${waiting})()`)).toBe(0);
   const height = await page.evaluate(() => document.documentElement.scrollHeight);
   // Where the reader does not begin at the top nothing is veiled.
-  const id = await page.evaluate(() => [...document.querySelectorAll("article > [id]")].at(-1)!.id);
+  const id = await page.evaluate(() => [...document.querySelectorAll("article [id^=part-]")].at(-1)!.id);
   await page.goto("/privacy");
   await page.goto(`${LONG}#${id}`);
   expect(await page.evaluate("'veil' in document.documentElement.dataset")).toBe(false);

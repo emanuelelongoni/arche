@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Proof of [[grp.classification.nonabelian-order-8]]: through the centre.**
 
-  *Idea.* The centre $Z$ of a non-abelian group of order $8$ has order $2$, say $Z = \lbrace e, z \rbrace$, and $G/Z$ has order $4$ and is not cyclic, so every square lies in $Z$. Squares are constant on the three non-trivial cosets of $Z$, and one identity, $(uv)^2 = z\,u^2 v^2$, ties the three values together. The group is $D_4$ when one coset squares to $z$ and $Q_8$ when all three do.
+  *Idea.* The centre $Z$ of a non-abelian group of order $8$ has order $2$, say $Z = \lbrace e, z \rbrace$, and $G/Z$ has order $4$ and is not cyclic, so every square lies in $Z$. Squaring is constant on each of the three non-trivial cosets of $Z$, and one identity, $(uv)^2 = z\,u^2 v^2$ for $u$ and $v$ in two different ones of them, ties the three values together. The group is $D_4$ when one coset squares to $z$ and $Q_8$ when all three do.
 
   *Step 1: the centre and the quotient.* $G$ has order $2^3$, so its centre $Z$ is not trivial ([[grp.pgroups.centre-nontrivial]]); and $Z \ne G$ since $G$ is not abelian. By Lagrange's theorem $|Z| \in \lbrace 2, 4 \rbrace$. If $|Z| = 4$, then $G/Z$ has order $2$ and is cyclic, and a group whose quotient by its centre is cyclic is abelian ([[grp.cosets.quotient-by-centre-cyclic]]), a contradiction. So $Z = \lbrace e, z \rbrace$ with $z$ an involution. The quotient $G/Z$ ([[grp.cosets.quotient-group]]) has order $4$ and, by the same theorem, is not cyclic; so it has no element of order $4$, and every element of $G/Z$ squares to the identity. That is, $g^2 \in Z$ for every $g \in G$.
 
@@ -27,7 +27,7 @@ body: |-
 
   *Step 6: part 3.* If $b^2 = e$, every element outside $A$ is an involution; if $b^2 = a^2 = z$, every one has order $4$. In each case $a^4 = e$, $b a b^{-1} = a^{-1}$, and $b^2 = e$ or $b^2 = a^2$; by [[grp.classification.dihedral-or-quaternion-from-index-two-relations]], these relations fix the table, and $G \cong D_4$ or $G \cong Q_8$ respectively. $\blacksquare$
 
-  In the language of step 3: of the three cosets of $Z$ other than $Z$, the number whose elements square to $z$ is odd, by the identity $(uv)^2 = z\,u^2 v^2$. It is $1$ in $D_4$ (the coset $\lbrace r, r^3 \rbrace$) and $3$ in $Q_8$.
+  In the language of step 3: of the three cosets of $Z$ other than $Z$, the number whose elements square to $z$ is odd, by the identity $(uv)^2 = z\,u^2 v^2$ for $u$ and $v$ in two different ones. It is $1$ in $D_4$ (the coset $\lbrace r, r^3 \rbrace$) and $3$ in $Q_8$.
 source:
   path: lessons/groups/classification/03-order-8.md
   first: 235

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "which-errors-build-group" of the inquiry "cocycle" in docs/proposals/levels, asked for in issue 1582
 checks: dev.grp.extensions.group-from-cocycle.one-equation-is-enough/checks/
 mathematics: dev.grp.extensions.group-from-cocycle.one-equation-is-enough/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: grp.sections.cocycle, capability: apply}
   - {atom: grp.sections.change, capability: apply}
@@ -48,6 +50,8 @@ On the left stands $-m + f(t, e) = -m$, and on the right $m + f(e, t) = m$. So $
 So the two wishes quarrel over $u(uu)$. What is left behind by two $t$ must pass the third one, and there it turns its sign. It has to be equal to its own negative.
 
 ::drills which-numbers
+
+::live grp-extensions/own-table
 
 ## The equation is enough
 
@@ -97,6 +101,8 @@ We get $(a, t)(a, t) = (a - a + 2,\ e) = (2, e)$ for every $a$. This is the only
 
 And the school rule of carrying is a theorem too. Take the digits $0, \dots, 9$ with addition modulo $10$ for $A$ and for $Q$, with the trivial action, and let $f(x, y)$ be $1$ if $x + y \ge 10$, and $0$ otherwise. Then the pairs form the remainders modulo $100$, written with two digits. That one carries correctly in long sums is the equation of the errors. If one goes on like this [without end](/read/dev.nt.digits.expansion.digits-to-the-left), one gets numbers with infinitely many digits.
 
+::live grp-extensions/own-table show=choice
+
 ## When are two of them the same?
 
 A group $G$ with a normal subgroup that is a copy of $A$, and with a quotient that is a copy of $Q$, is called an *extension* of $A$ by $Q$. To it belong the two maps: the one that puts $A$ into $G$, and the one from $G$ onto $Q$ that sends exactly this copy of $A$ to $e$. Two extensions $G$ and $G'$ are *equivalent* if there is a homomorphism $\theta \colon G \to G'$ that [is the identity on both ends][^ends]: it sends the copy of each $a$ in $G$ to the copy of $a$ in $G'$, and it does not change the image in $Q$.
@@ -125,6 +131,10 @@ In one direction, let $\theta$ be as above, and let $s$ be a section for $G$. Th
 :::
 
 We have seen the same story with [strips of paper](/read/dev.top.choices.classes.paper-rings). There one was given the differences between solutions, and built the problem out of the names that the solutions get. Here one is given the errors, and builds the group out of the names $(a, x)$ of its elements. Both times one equation for three things is all that is needed.
+
+:::aloud
+$H^2(Q, A)$ | H two of Q, with coefficients in A
+:::
 
 ## Same group, different extension
 

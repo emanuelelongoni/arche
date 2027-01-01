@@ -3,7 +3,7 @@ kind: proof
 cluster: lin-exterior
 status: draft
 title: Another alternating function
-gist: Applying A to every column first gives an alternating function, and there are not many of those.
+gist: Applying A to every column first gives an alternating multilinear function of the columns, and such a function is known from its value on the unit columns.
 body: |-
   *The idea*
 
@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The function $f(b_1,\ldots,b_n)=\det(Ab_1,\ldots,Ab_n)$ is alternating and multilinear. The map $b\mapsto Ab$ is linear, and equal columns have equal images.
+  *Step 1.* The function $f(b_1,\ldots,b_n)=\det(Ab_1,\ldots,Ab_n)$ is alternating and multilinear. The map $b\mapsto Ab$ is linear, because $R$ is commutative, and equal columns have equal images.
 
   *Step 2.* We have $\det(AB)=\det A\det B$. The columns of $AB$ are $Ab_1,\ldots,Ab_n$. By [[lin.exterior.characterised]] $f(b_1,\ldots,b_n)=\det B\cdot f(e_1,\ldots,e_n)$, and $f(e_1,\ldots,e_n)=\det A$. $\blacksquare$
 source:
@@ -40,6 +40,7 @@ steps:
 hypotheses:
 - hypothesis: The ring is commutative.
   used_in:
+  - s1
   - s2
 lean:
   path: lean/Arche/Lessons/Exterior/Product.lean

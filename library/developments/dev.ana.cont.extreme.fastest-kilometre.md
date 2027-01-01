@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-closed-interval-give" of the inquiry "continuity" in docs/proposals/levels, lane c1 of docs/proposals/coverage/README.md
 checks: dev.ana.cont.extreme.fastest-kilometre/checks/
 mathematics: dev.ana.cont.extreme.fastest-kilometre/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: [dev.ana.cont.universal-chord.kilometre-nobody-ran]
 ---
 
@@ -47,7 +49,7 @@ Take stretches whose speeds converge to $2$. [They run together][^triangle]: $u$
 
 For the kilometres, let $T(x)$ be the time when she passes the point $x$. The kilometre that begins at $x$ takes $w(x) = T(x + 1) - T(x)$, for $0 \le x \le 9$. She never stops, so $T$ is continuous, and [so is $w$][^before]. We look for a point where $w$ is least.
 
-[^before]: This is the window of [the page before](/read/dev.ana.cont.universal-chord.kilometre-nobody-ran). *Continuous at $x$:* for every $\varepsilon > 0$ there is a $\delta > 0$ such that the value changes by less than $\varepsilon$ if one goes less than $\delta$ away from $x$. So if points $x_n$ converge to $x$, their values converge to the value at $x$.
+[^before]: This is [the window that slides along the run](/read/dev.ana.cont.universal-chord.kilometre-nobody-ran). *Continuous at $x$:* for every $\varepsilon > 0$ there is a $\delta > 0$ such that the value changes by less than $\varepsilon$ if one goes less than $\delta$ away from $x$. So if points $x_n$ converge to $x$, their values converge to the value at $x$.
 
 No time is negative. So the numbers $w(x)$ have a greatest lower bound $m$. Is $m$ one of them? We can come close: for every $n \ge 1$ there is a kilometre, beginning at some $x_n$, that takes less than $m + \frac1n$, for otherwise $m + \frac1n$ would be a lower bound too.
 
@@ -83,6 +85,8 @@ The theorem speaks of a continuous function on an interval that is bounded and h
 
 In each case choose points whose values come as close as one likes to the least upper bound, or grow beyond every bound if there is none. In the first example they converge to a point that is missing. In the second they run away, and no selection of them converges. In the third they converge to $1$, but the values do not converge to $f(1)$.
 :::
+
+::live ana-cont/largest
 
 ::drills best
 
@@ -142,6 +146,8 @@ So the watch may look at regular times. There is a $\delta$ for ten metres, and 
 
 ::drills tolerance
 
+::live ana-cont/name-delta
+
 ## Two tools
 
 Each of the two theorems can be proved with either tool. We chose a selection for the first and a covering for the second. The other two proofs are short as well.
@@ -188,11 +194,11 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - First ask whether there is a best one. Then look for it.
 - Choose points whose values converge to the least upper bound, or to the greatest lower bound, and select some that converge. The limit is a best one, if it is still allowed and the function is continuous there.
 - When there is no best one, look where the points go whose values come close to the bound: to a missing point, away without end, or to a point where the function is not continuous.
-- If finitely many neighbourhoods are enough, bounds near each point give one bound for all: take the largest. For a tolerance, halve the neighbourhoods first, and take the smallest.
+- If finitely many neighbourhoods are enough, bounds near each point give one bound for all: take the largest. For a tolerance, ask each point for half of $\varepsilon$, cover with neighbourhoods of half the size, and take the smallest of these halves.
 - *For every point there is a $\delta$* is less than *there is a $\delta$ for every point*.
 :::
 
-What if she does stop? Then the time at which she passes a place jumps, although nobody jumps. The first problem shows what this can do, and [the next page](/read/dev.ana.cont.injective-monotone.first-arrivals) turns the story over.
+What if she does stop? Then the time at which she passes a place jumps, although nobody jumps. And the story can be [turned over](/read/dev.ana.cont.injective-monotone.first-arrivals): the clock instead of the way.
 
 ## Problems
 

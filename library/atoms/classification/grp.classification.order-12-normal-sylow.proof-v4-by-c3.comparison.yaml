@@ -3,12 +3,12 @@ kind: comparison
 cluster: classification
 status: draft
 body: |-
-  **Comparing the two proofs.** They share the count of Steps 1 and 2 and differ in how they reach $A_4$.
+  **Comparing the two proofs.** They share the count of [[grp.classification.normal-sylow-subgroups-of-order-twelve-by-counting]] and differ in how they reach $A_4$.
 
   - The four-subgroups proof finds four things for $G$ to permute and names the image by its order. It never looks inside $V$: that $V$ is not cyclic comes out at the end, as a fact about $A_4$. It needs the conjugacy of Sylow subgroups and the lemma on $S_4$. The same move, a faithful action on a small set followed by a count, identifies a simple group of order $60$ with $A_5$ ([[grp.sylow.simple-of-order-60]]).
-  - The semidirect proof works from the inside and shows why the answer is what it is: $C_4$ has no automorphism of order $3$, and $V_4$ has, up to renaming its elements, only one. It needs no action on a set of four and no fact about $S_4$. It is the method of the rest of this lesson with the two primes exchanged, and it is the one that carries over to other orders of the form $p^2 q$.
+  - The semidirect proof works from the inside and shows why the answer is what it is: $C_4$ has no automorphism of order $3$, and $V_4$ has, up to renaming its elements, only one. It needs no action on the four subgroups and not the lemma that $S_4$ has only one subgroup of index $2$. It only calculates with permutations in $A_4$. It is the method of the rest of this lesson with the two primes exchanged, and it is the one that carries over to other orders of the form $p^2 q$.
 
-  The two proofs give different descriptions of the isomorphism. The four-subgroups proof sends $g$ to the permutation it induces on the four subgroups of order $3$. The semidirect proof sends $u_i a^j$ to $u_i' a'^j$.
+  The two proofs give different descriptions of the isomorphism. The four-subgroups proof sends $g$ to the permutation it induces on the four subgroups of order $3$. The semidirect proof sends $v a^j$ to $\varphi(v)\, a'^j$ for $v \in V$, where $\varphi$ sends $e$ to $e$ and $u_i$ to $u_i'$.
 source:
   path: lessons/groups/classification/06-order-12-completeness.md
   first: 333
@@ -17,6 +17,7 @@ source_proof_group:
 - grp.classification.order-12-normal-sylow.proof-act-on-sylow-3-subgroups
 - grp.classification.order-12-normal-sylow.proof-v4-by-c3
 references:
+- grp.classification.normal-sylow-subgroups-of-order-twelve-by-counting
 - grp.sylow.simple-of-order-60
 requires:
 - atom: grp.classification.order-12-normal-sylow.proof-act-on-sylow-3-subgroups

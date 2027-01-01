@@ -4,6 +4,8 @@ title: Do two polynomials share a root, if nobody can find the roots?
 status: draft
 commission: the reading "when-two-polynomials-share-root" of the inquiry "polynomials" in docs/proposals/levels/designs/polynomials.yaml (issue 1597)
 mathematics: dev.ring.roots.resultant.nobody-finds-them/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -47,6 +49,8 @@ Let $K$ be a field, and let $f$ and $g$ be polynomials with coefficients in $K$,
 
 So the common roots of $f$ and $g$ are the roots of $d$.
 
+::live ring-common/own-meet
+
 ## A larger field changes nothing
 
 We have calculated with rational numbers, and the roots are complex. In a larger field a polynomial may get new factors: $X^2 + 1$ is irreducible over the rational numbers, and over the complex numbers it is $(X - i)(X + i)$. A common factor can split there, too. But can two polynomials that had only constants as common divisors get a common factor of positive degree in this way?
@@ -80,6 +84,8 @@ Let $f$ be irreducible over a field $K$, and let $g$ have coefficients in $K$. I
 :::
 
 So *a polynomial equation with coefficients in $K$ cannot distinguish the roots of an irreducible polynomial.* The polynomial $X^3 - X - 1$ is irreducible over the rational numbers: otherwise it would have a factor of degree $1$ and so a rational root, but [only $1$ and $-1$ are possible][^ratroot], and neither is a root. So the real number $r$ and its two complex companions satisfy exactly the same polynomial equations with rational coefficients. For such equations there is no "first" root. This is the beginning of the theory of Galois.
+
+::proofs remainder-or-one-root
 
 [^ratroot]: Let $\tfrac ab$ be a root in lowest terms, with $b \ge 1$. Then $a^3 = ab^2 + b^3$. So $b$ divides $a^3$, and $b = 1$. And $a$ divides $b^3 = 1$.
 
@@ -150,6 +156,8 @@ The column of $M'$ that belongs to the constant polynomial $1$ is a pair $(u, v)
 [^adj]: The adjugate matrix. [What does a determinant say where one cannot divide?](/read/dev.lin.det.division.one-in-five)
 
 ::drills primes
+
+::live ring-common/own-meet show=primes
 
 :::write whole-proof proof | All roots or none, from memory
 Let $K$ be contained in a field $L$, let $f$ be irreducible over $K$, and let $g$ have coefficients in $K$. Let $a$ in $L$ be a root of both. Prove that every root of $f$ in $L$ is a root of $g$. You may use that two polynomials over $K$ without a common divisor of positive degree over $K$ have a combination $uf + vg = 1$ with $u$, $v$ over $K$.

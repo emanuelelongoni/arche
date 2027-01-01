@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-all-places-together-know" of the inquiry "hasse" in docs/proposals/levels, asked for in issue 1582
 checks: dev.nt.quadratic.product.never-alone/checks/
 mathematics: dev.nt.quadratic.product.never-alone/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: nt.quadratic.symbol, capability: apply}
   - {atom: nt.quadratic.formulas, capability: apply}
@@ -48,6 +50,8 @@ What do you notice about the *number* of the places?
 +++
 In all these examples it is even. It can be $0$ or $2$, and with more primes also larger. For example $z^2 = -x^2 + 4389y^2$ with $4389 = 3 \cdot 7 \cdot 11 \cdot 19$ fails at exactly these four primes. But we have not met the number $1$. Is this always so?
 :::
+
+::live nt-quadratic/board
 
 ## The law
 
@@ -97,7 +101,7 @@ Check that this is the product formula for the pair $p, q$.
 The three signs are those at $p$, at $q$ and at $2$. Their product is $1$ if the signs at $p$ and $q$ are equal and the one at $2$ is $1$, or if they are different and the one at $2$ is $-1$. The sign at $2$ is $1$ if one of the primes leaves the remainder $1$ modulo $4$. These are the two cases of the law.
 :::
 
-So the product formula is proved, if one knows the law of reciprocity and the two rules for $-1$ and $2$. The law was first proved by Gauss, and the two rules are older. We use all three here [without a proof](/atom/nt.reciprocity.reciprocity.proof-dealing-cards). Conversely the formula contains all three. *One line says what was said in three, and it treats all places alike.*
+So the product formula is proved, if one knows the law of reciprocity and the two rules for $-1$ and $2$. The law was first proved by Gauss, and the two rules are older. All three have proofs of their own: [for $-1$](/atom/nt.reciprocity.minus-one.proof-by-eulers-criterion), [for $2$](/atom/nt.reciprocity.two.proof-an-eighth-root-of-unity), and [for the law](/atom/nt.reciprocity.reciprocity.proof-dealing-cards), where it comes from dealing cards. Conversely the formula contains all three. *One line says what was said in three, and it treats all places alike.*
 
 ## The last place for nothing
 
@@ -112,6 +116,8 @@ It can only fail at $2$, $3$ and $101$. At $2$ it does not fail, since $101$ lea
 We did not compute a single square modulo $101$.
 
 ::drills use
+
+::live nt-quadratic/board show=last
 
 ## Every even set
 

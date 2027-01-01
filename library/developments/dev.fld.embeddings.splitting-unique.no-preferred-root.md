@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-do-we-choose" of the inquiry "places-for-a-field" in docs/proposals/levels, for issue 1294 (docs/commissions/first-readings/README.md)
 checks: dev.fld.embeddings.splitting-unique.no-preferred-root/checks/
 mathematics: dev.fld.embeddings.splitting-unique.no-preferred-root/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: fld.extensions.one-element, capability: apply}
   - {atom: fld.extensions.product-basis, capability: apply}
@@ -25,6 +27,8 @@ So $\frac{2y+1}{\sqrt3}$ has the square $-1$. Found! But $-\frac{2y+1}{\sqrt3}$ 
   Your numbers and your friend's. The filled points on the right are $\pm\frac{2y+1}{\sqrt3}$. The level arrows show one way to match, the crossing ones the other.
 
 "Take the one with the plus sign", says your friend. But the equation $y^2+y+1=0$ has two solutions as well: with $y$ also $-1-y$ solves it. Had your friend given the name $y$ to the other solution, the two signs would be exchanged.
+
+::live fld-embeddings/friend
 
 :::write guess line
 Could you say something about $x$, using only real numbers and calculations, that is false for $-x$? Guess in one line.

@@ -7,6 +7,8 @@ purpose: >-
   For a reader who knows normal subgroups and kernels: the largest subgroup in which a given subgroup is normal, the
   elements that the subgroup does not notice, what the quotient of the two does, and how to calculate both from
   generators.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.cosets.normal-subgroup-equivalences, capability: apply}
   - {atom: grp.cosets.quotient-group, capability: apply}
@@ -107,6 +109,8 @@ Let $H$ have two elements. What can you say about $N_G(H)$ and $C_G(H)$?
 They are equal. An automorphism of $H$ leaves $e$ in its place, and so it leaves the other element in its place too. So $\operatorname{Aut}(H)$ has one element. In particular, a normal subgroup with two elements lies in the centre.
 :::
 
+::live grp-cosets/own-sub begin=0
+
 ::drills how-it-moves
 
 ## Products of subgroups
@@ -178,6 +182,8 @@ A subgroup $A$ is abelian exactly when it lies in its own centraliser, $A \subse
 :::atom grp.cosets.maximal-abelian-self-centralising | Maximal abelian subgroups
 Let $A \le G$. Then $C_G(A) = A$ holds exactly when $A$ is abelian and no larger subgroup of $G$ that contains $A$ is abelian. Such an $A$ is called a *maximal abelian* subgroup. It contains the centre $Z(G)$.
 :::
+
+::live grp-cosets/own-sub show=abelian begin=1
 
 Let $A$ be abelian. If $x$ commutes with all of $A$ and does not lie in $A$, then $A$ and $x$ generate a larger subgroup, and it is abelian, since its generators commute with each other. Conversely, if an abelian subgroup $B$ contains $A$, then $B$ lies in $C_G(A)$. If this is $A$, then $B = A$. And what commutes with all of $G$ commutes with $A$.
 

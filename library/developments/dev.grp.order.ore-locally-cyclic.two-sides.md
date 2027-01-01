@@ -7,6 +7,8 @@ purpose: >-
   For a reader who knows joins of subgroups, homomorphisms and the structure of finitely generated abelian groups: a law
   that always holds for sets, why only one half of it holds for subgroups, and why the whole law makes a group abelian
   and, if it is finite, cyclic.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.foundations.join-is-products-from-the-union, capability: apply}
   - {atom: grp.foundations.check-on-generators, capability: apply}
@@ -60,6 +62,8 @@ A join lies in a subgroup if both of its parts do. Now $A \cap B$ lies in $A$, a
 :::
 
 So the law can fail only in one way: an element of $A$ is made from elements of $B$ and $C$, but one cannot choose them all in $A$. This is what happened with $(1, 1) = (1, 0) + (0, 1)$.
+
+::live grp-order/three-subgroups
 
 ::drills one-half
 

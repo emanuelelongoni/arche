@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-many-choices" of the inquiry "counting-means" in docs/proposals/levels
 checks: dev.comb.tally.multinomial.how-many-choices/checks/
 mathematics: dev.comb.tally.multinomial.how-many-choices/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -87,6 +89,8 @@ The fraction is a whole number, because it counts something. So among other thin
 
 Now back to the words $aa$, $ab$, $ba$, $bb$. Nothing is wrong with the map that forgets the order. But its fibres have the sizes $1, 2, 1$. The word $aa$ has two places that one can exchange, and the result is the same word again. But if two *different* people change places in an arrangement, one sees that something has happened. Suppose that with every word one also counts all its other orders. Then division by $k!$ is right when all these words have $k$ *different* letters, and [not otherwise](/atom/comb.tally.false-divide).
 
+::live comb-tally/cups
+
 :::recall guess
 This was your guess. Would you change it?
 :::
@@ -113,6 +117,8 @@ This number is written $\binom n{k_1, \dots, k_r}$. For $r = 2$ it is $\binom n{
 
 How are the two proofs related? The first one makes a list that is too long, and divides. The second never counts anything twice. But look at [the maps][^tower]. From an arrangement with names one gets a word by forgetting the names. From a word one gets a set of places by forgetting which of the other letters stands where. The words are in the middle of a tower. The first proof comes down to them from above, and the second goes up to them from below.
 
+::proofs names-places
+
 [^tower]: ![tower]
   Each step forgets something, and all fibres of a step have the same size: $720 = 12 \cdot 60$ and $60 = 3 \cdot 20$.
 
@@ -123,6 +129,8 @@ And one may take both steps at once. From the arrangements to the sets of places
 :::
 
 ::drills letters
+
+::live comb-tally/letters
 
 :::write whole-proof proof | Words with prescribed letters, from memory
 Let $k_1, \dots, k_r \ge 0$ be whole numbers with the sum $n$, and $r \ge 1$. Prove that there are $\dfrac{n!}{k_1! \cdots k_r!}$ words of length $n$ in which the letter $i$ occurs exactly $k_i$ times, for each $i$. Say where you use that all fibres have the same size.

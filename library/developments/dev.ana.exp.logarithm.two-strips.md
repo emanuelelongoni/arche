@@ -59,7 +59,7 @@ The sign $\int_1^x\frac{dt}t$ stands for the area under the curve $\frac1t$ from
 
 [So there are many logarithms][^ln] and yet only one: $\log_ax$ and $\log x$ differ only by the fixed factor $\frac1{\log a}$. Going from the natural logarithm to the base $a$ multiplies all lengths on the strips by $\frac1{|\log a|}$, and the marks keep their proportions. For $a<1$ the strips also change their direction, and the larger numbers stand to the left. (For $a=\frac1e$ this is all that changes.)
 
-[^ln]: On this page $\log$ is the natural logarithm. Many books and most calculators write $\ln$ for it, and $\log$ for $\log_{10}$. Napier published the first table of this kind in 1614.
+[^ln]: On this page $\log$ is the natural logarithm. Many books and most calculators write $\ln$ for it, and $\log$ for $\log_{10}$. John Napier published the first table of logarithms in 1614. They were not yet the natural ones: his logarithms fell when the numbers grew.
 
 The law (a) is the rule of the powers, read backwards. If $x=a^u$ and $y=a^v$, then $xy=a^{u+v}$. So the exponent of $xy$ is $u+v$.
 
@@ -150,7 +150,7 @@ The second statement is the first one in other clothes. The logarithm of $\frac{
 :::pause
 Which is larger for large $x$, $\sqrt[100]x$ or $\log x$? And for $x=10^{100}$?
 +++
-For large $x$ the root. But at $x=10^{100}$ it is $10$, and the logarithm is $100\log10=230.2\ldots$ (The series gives $e^{2.302}<10<e^{2.303}$.) The root wins only much later: "in the end" says nothing about when.
+For large $x$ the root. But at $x=10^{100}$ it is $10$, and the logarithm is $100\log10=230.2\ldots$ (This is so because $e^{2.302}<10<e^{2.303}$.) The root wins only much later: "in the end" says nothing about when.
 :::
 
 ::drills growth

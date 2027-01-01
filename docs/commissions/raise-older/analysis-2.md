@@ -23,6 +23,7 @@ This lane holds the tool folders `ana-linearise`, `ana-operators`, `ana-ode`, `a
 - `dev.ana.contract.banach.one-proof-many-spaces` (9) How many theorems is one contraction?
 - `dev.ana.ode.exponential.ball-on-the-ice` (9) How is a linear law of change solved?
 - `dev.ana.operators.dual-norm.stick-in-the-dark` (8) Do measurements see all of a vector?
+- `dev.ana.deriv.newton.what-was-dropped` (7) How does Newton's method find a root?
 - `dev.ana.contract.picard.one-future` (6) When does a law of change fix the future?
 - `dev.ana.ode.stability.worse-before-better` (5) What do the powers of a matrix do in the long run?
 - `dev.ana.ode.constant-coefficients.the-lost-solution` (1) What does an equation with many derivatives ask?
@@ -31,4 +32,3 @@ This lane holds the tool folders `ana-linearise`, `ana-operators`, `ana-ode`, `a
 - `dev.ana.linearise.determinant.percents-add` (0) How does a volume begin to change?
 - `dev.ana.linearise.symmetric.four-corners` (0) Does it matter in which direction one differentiates first?
 - `dev.ana.ode.logarithm.wheels-that-turn-back` (0) Can every movement be stopped half way?
-- `dev.ana.tauberian.methods.doubling-for-ever` (0) How far can a divergent series be summed?

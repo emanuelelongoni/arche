@@ -1,6 +1,6 @@
 # Sylow, classification, small groups
 
-Lane `groups-6`, 19 readings. Start with `dev.grp.sylow.existence.full-power-subgroup`, in test 3. Then work from the top: the number says how many written readings rest on this one, directly or through others.
+Lane `groups-6`, 20 readings. Start with `dev.grp.sylow.existence.full-power-subgroup`, in test 3. Then work from the top: the number says how many written readings rest on this one, directly or through others.
 
 This lane holds the tool folders `grp-sylow`, `grp-classification`, `grp-small-simple`, `grp-zoo`, where they exist.
 
@@ -19,6 +19,7 @@ This lane holds the tool folders `grp-sylow`, `grp-classification`, `grp-small-s
 - `dev.grp.sylow.order-sixty.only-one-simple-group` (7) Why is there only one simple group of order sixty?
 - `dev.grp.sylow.all-normal.product-of-its-sylows` (4) Which group is the direct product of its Sylow subgroups?
 - `dev.grp.zoo.psl2-f7-fano-model.two-models` (2) Why do two kinds of matrices give the same group of $168$ elements?
+- `dev.grp.extensions.prime-power-class.two-primes` (1) What do representations prove about orders?
 - `dev.grp.sylow.flags.what-each-one-belongs-to` (1) What do the Sylow subgroups of matrices and of permutations belong to?
 - `dev.grp.sylow.sylow-of-subgroup.cut-and-divide` (1) What happens to Sylow subgroups in subgroups and quotients?
 - `dev.grp.classification.cyclic-orders.only-one-group` (0) Which orders allow only one group?

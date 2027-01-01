@@ -1,6 +1,6 @@
 # Factors and factoring
 
-Lane `rings-2`, 23 readings. Start with `dev.ring.factors.associates.forgetting-units`, in test 3. Then work from the top: the number says how many written readings rest on this one, directly or through others.
+Lane `rings-2`, 26 readings. Start with `dev.ring.factors.associates.forgetting-units`, in test 3. Then work from the top: the number says how many written readings rest on this one, directly or through others.
 
 This lane holds the tool folders `ring-circle`, `ring-factors`, `ring-near`, `ring-euclid`, `ring-factoring`, `ring-content`, `ring-gauss`, `ring-gcd`, where they exist.
 
@@ -19,10 +19,12 @@ This lane holds the tool folders `ring-circle`, `ring-factors`, `ring-near`, `ri
 - `dev.ring.circle.gcd.odd-number` (4) When does a greatest common divisor exist?
 - `dev.ring.circle.ideals.three-points` (3) What stands in the place of a missing divisor?
 - `dev.ring.factoring.degree-patterns.two-witnesses` (3) What do the remainders of a polynomial say about its factors?
+- `dev.ring.roots.resultant.nobody-finds-them` (3) Do two polynomials share a root, if nobody can find the roots?
 - `dev.ring.factoring.one-edge.a-tilted-line` (2) What if a prime divides almost all coefficients?
 - `dev.ring.near.checking.bring-a-solution` (2) What may be checked near each point?
 - `dev.ring.circle.cut.one-point-removed` (1) Can unique factorisation be repaired by admitting denominators?
 - `dev.ring.content.inheritance.two-kinds` (1) Why does unique factorisation survive one more variable?
+- `dev.ring.multiple.remove.nobody-looked` (1) Can one see that a factor occurs twice without finding it?
 - `dev.ring.near.fewest.hundred-columns` (1) When do generators at one point generate?
 - `dev.ring.circle.sphere.one-minus-height` (0) Why is factorisation unique on the sphere and not on the circle?
 - `dev.ring.factoring.capelli.minus-four` (0) When does a power minus a number factor?
@@ -32,3 +34,4 @@ This lane holds the tool folders `ring-circle`, `ring-factors`, `ring-near`, `ri
 - `dev.ring.factors.carlitz.black-beads` (0) If the factors can differ, is at least their number the same?
 - `dev.ring.gauss.directions.never-again` (0) If one turns again and again by the angle of $a+bi$, does one ever look in the first direction again?
 - `dev.ring.near.spread.is-fifty-possible` (0) What can a calculation modulo $2$ say about real numbers?
+- `dev.ring.poly.grid.put-in-numbers` (0) How does one check a factorisation in many variables without multiplying out?

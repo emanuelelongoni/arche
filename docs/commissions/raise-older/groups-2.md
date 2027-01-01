@@ -1,6 +1,6 @@
 # Maps between groups, orders, permutations
 
-Lane `groups-2`, 19 readings. Start with `dev.grp.homs.kernel.which-subgroups`, in test 3. Then work from the top: the number says how many written readings rest on this one, directly or through others.
+Lane `groups-2`, 18 readings. Start with `dev.grp.homs.kernel.which-subgroups`, in test 3. Then work from the top: the number says how many written readings rest on this one, directly or through others.
 
 This lane holds the tool folders `grp-homs`, `grp-order`, `grp-permutations`, where they exist.
 
@@ -24,10 +24,9 @@ This lane holds the tool folders `grp-homs`, `grp-order`, `grp-permutations`, wh
 ## Third
 
 - `dev.grp.order.closure-operator.rubber-band` (8) When is there a smallest closed set around every set?
-- `dev.grp.order.subgroup-lattice.hidden-names` (2) What does the pattern of subgroups remember of the group?
-- `dev.grp.homs.cyclic-unit-groups.which-moduli` (0) For which $n$ are the units modulo $n$ cyclic?
+- `dev.alg.closure.from-relation.who-speaks-what` (6) What happens if one asks for everything that fits, and then asks back?
+- `dev.alg.closure.models-laws.two-lists` (2) Which laws hold in all models of given laws, and which models have all laws of given ones?
+- `dev.alg.closure.adjoint-exists.how-many-coffees` (0) When can a map be undone as well as possible?
+- `dev.alg.closure.pol-inv.a-reason-for-every-no` (0) Is there always a reason why an operation cannot be built?
 - `dev.grp.order.algebraic-closure-operator.who-is-responsible` (0) Which closures come from operations?
-- `dev.grp.order.every-set-a-group.some-operation` (0) Can every set be made into a group?
-- `dev.grp.order.normal-subgroup-lattice.which-survive` (0) Which families of subgroups are closed under intersection and join?
-- `dev.grp.order.ore-locally-cyclic.two-sides` (0) When do intersection and join of subgroups distribute over each other?
 - `dev.grp.permutations.average-number-of-cycles.hundred-boxes` (0) How many cycles has a permutation on average?

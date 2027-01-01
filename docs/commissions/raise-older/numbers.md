@@ -1,6 +1,6 @@
 # Numbers
 
-Lane `numbers`, 18 readings. Start with `dev.nt.division.linear-equation.reached-from-two`, in test 2. Then work from the top: the number says how many written readings rest on this one, directly or through others.
+Lane `numbers`, 19 readings. Start with `dev.nt.division.linear-equation.reached-from-two`, in test 1. Then work from the top: the number says how many written readings rest on this one, directly or through others.
 
 This lane holds the tool folders `nt-quadratic`, `nt-places`, `nt-whole`, `nt-division`, `nt-digits`, `nt-padic`, `nt-approx`, where they exist.
 
@@ -9,6 +9,7 @@ This lane holds the tool folders `nt-quadratic`, `nt-places`, `nt-whole`, `nt-di
 - `dev.nt.division.linear-equation.reached-from-two` (77) Which numbers can be reached from two?
 - `dev.nt.division.linear-congruence.what-remainders-keep` (57) What can one still do when only remainders are kept?
 - `dev.nt.division.exponents.one-factorisation` (53) Why can a number not be factored in two ways?
+- `dev.grp.cosets.fermat-euler.what-powers-do` (30) When does a power return to 1?
 - `dev.nt.whole.powers.which-numbers-are-whole` (29) Which numbers deserve to be called whole?
 - `dev.nt.whole.norm.what-ordinary-integers-know` (14) What do ordinary integers know about a larger number?
 - `dev.nt.whole.gaussian-table.when-i-is-admitted` (10) What becomes of a prime number when i is admitted?

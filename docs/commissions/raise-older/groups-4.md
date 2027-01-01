@@ -1,6 +1,6 @@
 # Products of groups
 
-Lane `groups-4`, 17 readings. Start with `dev.grp.products.complement.transversal-subgroup`, in test 3. Then work from the top: the number says how many written readings rest on this one, directly or through others.
+Lane `groups-4`, 16 readings. Start with `dev.grp.products.complement.transversal-subgroup`, in test 3. Then work from the top: the number says how many written readings rest on this one, directly or through others.
 
 This lane holds the tool folders `grp-products`, `grp-sections`, where they exist.
 
@@ -16,7 +16,6 @@ This lane holds the tool folders `grp-products`, `grp-sections`, where they exis
 
 ## Third
 
-- `dev.grp.sections.cocycle.square-roots` (8) What does a section fail by?
 - `dev.grp.products.crt.two-wheels` (4) When is a product of cyclic groups cyclic?
 - `dev.grp.products.goursat.matching-quotients` (1) Which subgroups does a product have besides the obvious ones?
 - `dev.grp.products.aut-of-product-factorwise.more-than-pairs` (0) What are the symmetries of a product?

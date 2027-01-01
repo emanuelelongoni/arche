@@ -1,6 +1,6 @@
 # Groups: first steps
 
-Lane `groups-1`, 17 readings. Start with `dev.grp.foundations.units-of-a-monoid.undo`, in test 3. Then work from the top: the number says how many written readings rest on this one, directly or through others.
+Lane `groups-1`, 22 readings. Start with `dev.grp.foundations.units-of-a-monoid.undo`, in test 3. Then work from the top: the number says how many written readings rest on this one, directly or through others.
 
 This lane holds the tool folders `grp-foundations`, where they exist.
 
@@ -25,7 +25,12 @@ This lane holds the tool folders `grp-foundations`, where they exist.
 ## Third
 
 - `dev.grp.foundations.order-of-commuting-product.two-orders` (9) What is the order of a product of commuting elements?
+- `dev.grp.order.subgroup-lattice.hidden-names` (2) What does the pattern of subgroups remember of the group?
 - `dev.grp.foundations.one-sided-axioms.how-little` (1) How little must one assume to have a group?
 - `dev.grp.foundations.even-order-has-involution.left-alone` (0) Why do elements of order two decide a parity?
 - `dev.grp.foundations.exponent-two-abelian.which-rules` (0) Which rules for powers make a group abelian?
 - `dev.grp.foundations.primary-factorisation-of-element.one-prime-each` (0) How is an element made from pieces of prime power order?
+- `dev.grp.homs.cyclic-unit-groups.which-moduli` (0) For which $n$ are the units modulo $n$ cyclic?
+- `dev.grp.order.every-set-a-group.some-operation` (0) Can every set be made into a group?
+- `dev.grp.order.normal-subgroup-lattice.which-survive` (0) Which families of subgroups are closed under intersection and join?
+- `dev.grp.order.ore-locally-cyclic.two-sides` (0) When do intersection and join of subgroups distribute over each other?

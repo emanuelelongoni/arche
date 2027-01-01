@@ -1,6 +1,6 @@
 # Limits, continuity, derivatives, integrals, series
 
-Lane `analysis-1`, 23 readings. Start with `dev.ana.deriv.mean-value.two-cameras`, in test 1. Then work from the top: the number says how many written readings rest on this one, directly or through others.
+Lane `analysis-1`, 23 readings. Start with `dev.ana.deriv.mean-value.two-cameras`, in test 2. Then work from the top: the number says how many written readings rest on this one, directly or through others.
 
 This lane holds the tool folders `ana-near`, `ana-deriv`, `ana-line`, `ana-series`, `ana-cont`, `ana-integral`, `ana-length`, `ana-rates`, where they exist.
 
@@ -30,8 +30,8 @@ This lane holds the tool folders `ana-near`, `ana-deriv`, `ana-line`, `ana-serie
 ## Third
 
 - `dev.ana.cont.extreme.fastest-kilometre` (7) What does a closed interval give?
-- `dev.ana.deriv.newton.what-was-dropped` (7) How does Newton's method find a root?
 - `dev.ana.cont.injective-monotone.first-arrivals` (2) When can a function be undone?
 - `dev.ana.series.stirling.pack-of-cards` (2) How is a sum compared with an integral?
 - `dev.ana.rates.swing.the-shadow-of-a-wheel` (1) Why does nearly everything swing in the same way?
 - `dev.ana.cont.continuous-at-irrationals.marks-everywhere` (0) How bad can a function be?
+- `dev.ana.tauberian.methods.doubling-for-ever` (0) How far can a divergent series be summed?

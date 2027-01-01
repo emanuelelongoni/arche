@@ -1,8 +1,12 @@
 # Spectral theorem, nearest points, singular values, affine geometry
 
-Lane `linear-4`, 20 readings. Start with `dev.geo.affine.meet.when-flats-meet`, in test 3. Then work from the top: the number says how many written readings rest on this one, directly or through others.
+Lane `linear-4`, 21 readings. Start with `dev.grp.actions.torsor.points-without-origin`, in test 3. Then work from the top: the number says how many written readings rest on this one, directly or through others.
 
 This lane holds the tool folders `lin-spectral`, `lin-nearest`, `lin-svd`, `geo-affine`, where they exist.
+
+## First
+
+- `dev.grp.actions.torsor.points-without-origin` (123) What can one do with points when none of them is zero?
 
 ## Second
 

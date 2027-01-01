@@ -1,6 +1,6 @@
 # Fields and algebraic structures
 
-Lane `fields`, 20 readings. Start with `dev.fld.extensions.finite-domain.room-to-divide`, in test 2. Then work from the top: the number says how many written readings rest on this one, directly or through others.
+Lane `fields`, 16 readings. Start with `dev.fld.extensions.finite-domain.room-to-divide`, in test 2. Then work from the top: the number says how many written readings rest on this one, directly or through others.
 
 This lane holds the tool folders `fld-embeddings`, `fld-symmetry`, `fld-extensions`, `alg-closure`, `alg-structures`, where they exist.
 
@@ -23,9 +23,5 @@ This lane holds the tool folders `fld-embeddings`, `fld-symmetry`, `fld-extensio
 ## Third
 
 - `dev.fld.symmetry.larger-base.what-is-left` (8) What remains of the symmetry when the base grows?
-- `dev.alg.closure.from-relation.who-speaks-what` (6) What happens if one asks for everything that fits, and then asks back?
 - `dev.fld.embeddings.perfect.roots-coincide` (5) When can two roots of an irreducible polynomial coincide?
-- `dev.alg.closure.models-laws.two-lists` (2) Which laws hold in all models of given laws, and which models have all laws of given ones?
 - `dev.alg.structures.distributive.eight-cases` (1) Which algebras cannot be taken apart any further?
-- `dev.alg.closure.adjoint-exists.how-many-coffees` (0) When can a map be undone as well as possible?
-- `dev.alg.closure.pol-inv.a-reason-for-every-no` (0) Is there always a reason why an operation cannot be built?

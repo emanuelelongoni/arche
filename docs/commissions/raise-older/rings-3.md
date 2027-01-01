@@ -1,6 +1,6 @@
 # Points, spectra, polynomials, free modules, sequences
 
-Lane `rings-3`, 21 readings. Start with `dev.ring.points.first.what-is-a-value`, in test 3. Then work from the top: the number says how many written readings rest on this one, directly or through others.
+Lane `rings-3`, 18 readings. Start with `dev.ring.points.first.what-is-a-value`, in test 3. Then work from the top: the number says how many written readings rest on this one, directly or through others.
 
 This lane holds the tool folders `ring-points`, `ring-spec`, `ring-splitting`, `ring-roots`, `ring-multiple`, `ring-interpolation`, `ring-poly`, `mod-free`, `mod-sequences`, where they exist.
 
@@ -8,7 +8,8 @@ This lane holds the tool folders `ring-points`, `ring-spec`, `ring-splitting`, `
 
 - `dev.ring.points.first.what-is-a-value` (73) What is the value of a ring element at a point?
 - `dev.ring.points.fractions.in-a-denominator` (40) What may stand in a denominator?
-- `dev.mod.free.basis.exactly-one-way` (12) When does a module have a basis?
+- `dev.ring.crt.pair.which-remainders-occur` (39) Which pairs of remainders occur?
+- `dev.ring.crt.family.many-ideals` (32) What do many coprime ideals give?
 - `dev.ring.points.functions.a-space-from-its-ring` (12) Can a space be found again in its ring of functions?
 - `dev.mod.sequences.ends.twice-on-four-hours` (11) What does it mean that an arrow kills exactly what arrives?
 - `dev.ring.splitting.idempotent.one-element` (11) What inside a ring shows that it is a product?
@@ -23,10 +24,6 @@ This lane holds the tool folders `ring-points`, `ring-spec`, `ring-splitting`, `
 - `dev.ring.spec.pieces.two-islands` (4) When does the space of primes fall into two pieces?
 - `dev.mod.sequences.graph.nine-junctions` (3) What is left over if a sequence is not exact?
 - `dev.mod.sequences.short-five.not-yet-right` (3) How does one follow an element through a diagram?
-- `dev.ring.roots.resultant.nobody-finds-them` (3) Do two polynomials share a root, if nobody can find the roots?
-- `dev.ring.multiple.remove.nobody-looked` (1) Can one see that a factor occurs twice without finding it?
-- `dev.mod.free.rank.how-many` (0) How many elements does a basis have?
 - `dev.ring.interpolation.crt.three-theorems` (0) How many theorems is the theorem on remainders?
-- `dev.ring.poly.grid.put-in-numbers` (0) How does one check a factorisation in many variables without multiplying out?
 - `dev.ring.spec.glue.three-ways` (0) Can an element be put together from fractions?
 - `dev.ring.splitting.finite.local-pieces` (0) What does a finite commutative ring fall into?

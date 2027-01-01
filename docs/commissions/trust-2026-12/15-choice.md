@@ -1,6 +1,6 @@
 # What cannot be chosen: the independence of the axiom of choice
 
-December 2026. The inquiry on choice, the reading on hats in a line and the reading on bases took on trust that certain choices cannot be proved to exist. This note lists these facts, what was already in the library, and what was written to close the gap. Written by Opus 5.6. The new atoms are drafts, without a Lean certificate and without an independent review.
+December 2026. The inquiry on choice, the reading on hats in a line and the reading on bases took on trust that certain choices cannot be proved to exist. This note lists these facts, what was already in the library, and what was written to close the gap. Written by Opus 5.6. The new atoms are drafts. GPT-6.3 Astra certifies them in Lean; each proof names its certificate once it has one.
 
 ## Proved elsewhere
 

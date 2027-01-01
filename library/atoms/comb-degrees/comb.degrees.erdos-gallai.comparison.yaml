@@ -1,0 +1,51 @@
+id: comb.degrees.erdos-gallai.comparison
+kind: comparison
+cluster: comb-degrees
+status: draft
+compares:
+- comb.degrees.erdos-gallai.proof
+- comb.degrees.erdos-gallai.proof-by-halves
+title: Repair one vertex, or round the halves
+gist: One proof builds a graph vertex by vertex, the other separates the two conditions and shows what each of them
+  is for.
+body: |-
+  *What each proof does*
+
+  [[comb.degrees.erdos-gallai.proof]] keeps a graph in which no degree is too large, and fills one vertex after another. As long as the vertex is not full, one of four small changes helps. When none does, the inequality says that it is full.
+
+  [[comb.degrees.erdos-gallai.proof-by-halves]] first finds the degrees with edges that may be halves. Then it rounds.
+
+  *How they are related*
+
+  They are different ideas. In the first proof the inequality is used at the end of each round, and the even sum inside one of the four changes. In the second proof each condition has a place of its own. The inequalities say that no cut of a network is too small, and they are exactly what one needs for edges with weights $0$, $\frac12$ and $1$. The even sum is exactly what one needs to remove the halves. The first proof needs nothing beyond the definition of a graph. The second uses the theorem on flows and closed walks through all edges.
+
+  *How far it reaches*
+
+  The second proof hardly uses that every two vertices may be joined. Suppose that only some pairs are allowed as edges. Then a table with the given sums exists if and only if one can reach the sums with the weights $0$, $\frac12$ and $1$, and the smallest cut still decides this. Rounding needs an allowed edge between two closed walks of odd length, or a common vertex. Fulkerson, Hoffman and McAndrew proved the theorem in this form in 1965. If all numbers $d_i$ are $1$, the graph one looks for is a perfect matching. So a regular graph of degree at least $1$ with an even number of vertices has a perfect matching if any two of its odd cycles have a common vertex or are joined by an edge.
+
+  *Where it stops*
+
+  Take two triangles without an edge between them, and let all $d_i$ be $1$. With weight $\frac12$ on all six edges the sums are right, and the sum of all $d_i$ is even. But there is no perfect matching. So for an arbitrary graph one condition is missing, and it has to count odd pieces. This is what Tutte's theorem does [[comb.matchings.tutte]].
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-31-weekly.md
+  original: true
+requires:
+- atom: comb.degrees.erdos-gallai.proof
+  capability: read
+  reason: The proof that fills one vertex after another.
+- atom: comb.degrees.erdos-gallai.proof-by-halves
+  capability: read
+  reason: The proof with halves.
+- atom: comb.matchings.tutte
+  capability: read
+  reason: The theorem that replaces the even sum for arbitrary graphs.
+references: []
+parts:
+- id: what-each-proof-does
+  title: What each proof does
+- id: how-they-are-related
+  title: How they are related
+- id: reach
+  title: How far it reaches
+- id: stops
+  title: Where it stops

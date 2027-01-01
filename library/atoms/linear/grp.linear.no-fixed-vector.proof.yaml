@@ -1,0 +1,89 @@
+id: grp.linear.no-fixed-vector.proof
+kind: proof
+cluster: linear
+status: draft
+proves: grp.linear.no-fixed-vector
+title: Add the sums over the subgroups of prime order
+gist: The sum of the images of a vector under a subgroup is a fixed vector, hence zero, and a group of type (r,
+  r) has too many subgroups for this.
+body: |-
+  *The idea*
+
+  If one adds the images of a vector under all elements of a subgroup, the subgroup fixes the sum. So here every such sum is $0$. A group of order $r^2$ that is not cyclic is covered by $r+1$ subgroups of order $r$, and they overlap only in $e$. Comparing their sums with the sum over the whole group leaves $r$ times the vector itself.
+
+  *The argument*
+
+  *Step 1.* For a subgroup $C\ne\{e\}$ of $G$ and $v\in V$ we have $\sum_{c\in C}cv=0$. An element of $C$ only permutes the terms of the sum. So it fixes the sum, and since $C$ has an element different from $e$, the sum is $0$.
+
+  *Step 2.* The characteristic of $F$ does not divide $|G|$. Otherwise let $p$ be the characteristic. By Cauchy's theorem [[grp.actions.cauchy]] $G$ has an element $g$ of order $p$. In characteristic $p$ we have $(g-1)^p=g^p-1=0$, because $g$ commutes with $1$ and the binomial coefficients in between are divisible by $p$. Let $k\ge1$ be the smallest number with $(g-1)^k=0$. As $V\neq0$, there is a $w$ with $v=(g-1)^{k-1}w\ne0$. Then $gv=v$, which is excluded.
+
+  *Step 3.* A subgroup $W$ of order $r^2$ is cyclic. Suppose not. Then every element except $e$ has order $r$ by Lagrange's theorem [[grp.cosets.lagrange]]. Two different subgroups of order $r$ have only $e$ in common. So the $r^2-1$ elements different from $e$ are divided among the subgroups of order $r$, with $r-1$ in each, and there are $r+1$ such subgroups $C_0,\ldots,C_r$. For $v\in V$ add the sums of Step 1 over all of them. Each $c\neq e$ occurs once, and $e$ occurs $r+1$ times. Hence
+  $$0=\sum_{i=0}^r\sum_{c\in C_i}cv=\sum_{c\in W}cv+rv=rv.$$
+  By Step 2 the number $r$ is not $0$ in $F$. So $v=0$ for every $v\in V$, which contradicts $V\ne0$.
+
+  *Step 4.* A Sylow $r$-subgroup $P\ne\{e\}$ has exactly one subgroup of order $r$. Its centre is not trivial [[grp.pgroups.centre-nontrivial]], so it contains a subgroup $Z$ of order $r$. If $C$ were another subgroup of order $r$, then $ZC$ would be a group of order $r^2$ with two subgroups of order $r$. A cyclic group has only one [[grp.foundations.subgroups-of-cyclic]]. This contradicts Step 3. The groups of prime power order with exactly one subgroup of order $r$ are known [[grp.pgroups.unique-subgroup-of-order-p]]: they are cyclic, or $r=2$ and they are generalised quaternion groups. The trivial group is cyclic. $\blacksquare$
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-31-weekly.md
+  original: true
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: If the characteristic divided the order, there would be an element of that order.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The elements of a noncyclic group of order r² have order 1 or r, and two subgroups of order r meet trivially.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: It gives a central subgroup of order r in a Sylow subgroup.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A cyclic group has only one subgroup of order r.
+- atom: grp.pgroups.unique-subgroup-of-order-p
+  capability: apply
+  reason: It names the groups that have exactly one subgroup of order r.
+references: []
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: sums-vanish
+  title: Sums over subgroups vanish
+  output: For a subgroup C ≠ {e} and every v the sum of all cv is 0.
+- id: characteristic
+  title: The characteristic does not divide the order
+  output: The characteristic of F does not divide the order of G.
+- id: order-r-squared
+  title: Groups of order r² are cyclic
+  output: Every subgroup of order r² is cyclic.
+  after:
+  - sums-vanish
+  - characteristic
+- id: sylow
+  title: One subgroup of order r
+  output: A Sylow r-subgroup is cyclic, or r = 2 and it is generalised quaternion.
+  after:
+  - order-r-squared
+hypotheses:
+- hypothesis: Only e fixes a nonzero vector
+  used_in:
+  - sums-vanish
+  - characteristic
+- hypothesis: G is finite
+  used_in:
+  - characteristic
+  - order-r-squared
+  - sylow
+- hypothesis: V is not 0
+  used_in:
+  - characteristic
+  - order-r-squared
+techniques:
+- atom: tech.average-over-the-group
+  citation: The sum of all images of a vector is fixed by the group. Here this is used for every subgroup of order
+    r at once.
+  distance: 2
+  span:
+  - sums-vanish
+  - order-r-squared

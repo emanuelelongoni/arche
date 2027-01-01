@@ -1,0 +1,105 @@
+id: grp.permutations.an-simple.proof-fewest-moved-points
+kind: proof
+cluster: permutations
+status: draft
+proves: grp.permutations.an-simple
+title: Take an element that moves as few points as possible
+gist: Such an element commutes with every 3-cycle that could make it smaller, and only a 3-cycle can do that.
+body: |-
+  *The idea*
+
+  For a $3$-cycle $t$ and an element $x$ of a normal subgroup $N$, the element $y=txt^{-1}x^{-1}$ lies in $N$ and moves few points. If $x$ already moves as few points as possible, $y$ cannot move fewer, except if $y=e$. But $y=e$ means that $x$ and $t$ commute. So $x$ would have to commute with many $3$-cycles, and this is too much for a permutation that is not a $3$-cycle itself.
+
+  *Notation*
+
+  Products of permutations are composed from right to left. Let $n\ge5$, and let $N\ne\{e\}$ be a normal subgroup of $A_n$. Among the elements of $N$ other than $e$ let $x$ be one that moves as few points as possible. Let $M$ be the set of points that $x$ moves, and let $m=|M|$.
+
+  *The argument*
+
+  *Step 1.* Let $a\in M$ and $b=x(a)$, and let $t$ be a $3$-cycle on a set $T$ that contains neither $a$ nor $b$. Then $y=txt^{-1}x^{-1}$ lies in $N$, fixes $b$, and moves no point outside $T\cup x(T)$. The first claim holds because $t\in A_n$ and $N$ is normal. For the second, $x^{-1}$ carries $b$ to $a$, $t^{-1}$ fixes $a$, $x$ carries $a$ to $b$, and $t$ fixes $b$. For the third, $xt^{-1}x^{-1}$ is a $3$-cycle on $x(T)$ [[grp.permutations.conjugation-relabels]].
+
+  *Step 2.* If $T\subseteq M\setminus\{a,b\}$, then $x$ carries $T$ to itself and acts on it as a $3$-cycle. By Step 1 $y$ moves only points of $M$, and not $b$. These are fewer than $m$ points. So $y=e$ by the choice of $x$, and $x$ commutes with $t$. Hence $xtx^{-1}=t$, and $x(T)=T$. The permutations of three points that commute with a $3$-cycle are its powers, and $x$ moves the points of $T$.
+
+  *Step 3.* We have $m\le4$. Choose $a\in M$ and $b=x(a)$. If $m\ge6$, there are different points $c,d,f,g$ in $M\setminus\{a,b\}$. By Step 2 $x$ carries $\{c,d,f\}$ and $\{c,d,g\}$ to themselves, and so also $\{c,d\}$. But on $\{c,d,f\}$ it acts as a $3$-cycle, which carries no pair to itself. If $m=5$, then by Step 2 $x$ acts on the three points of $M\setminus\{a,b\}$ as a $3$-cycle, and it exchanges $a$ and $b$. Then $x$ is odd [[grp.permutations.sign-of-a-cycle]], which is not the case.
+
+  *Step 4.* We have $m\neq4$. Suppose $m=4$. A $4$-cycle is odd, so $x=(a\,b)(c\,d)$. Since $n\ge5$, there is a point $f$ that $x$ fixes. Take $t=(c\,d\,f)$. Here $x(T)=T$, so by Step 1 $y$ moves at most the three points $c,d,f$. It lies in $N$, so $y=e$ by the choice of $x$. But $x$ does not commute with $t$, because $xtx^{-1}=(d\,c\,f)\ne t$.
+
+  *Step 5.* So $m\le3$. An even permutation other than $e$ moves at least three points, and if it moves exactly three, it is a $3$-cycle. So $N$ contains a $3$-cycle, and $N=A_n$ by [[grp.permutations.normal-subgroup-containing-a-3-cycle]]. As $A_n$ is not trivial, it is simple. $\blacksquare$
+
+  *Remarks*
+
+  The hypothesis $n\ge5$ is used in Step 4 and in the lemma on $3$-cycles in Step 5. In $A_4$ there is no fifth point for Step 4, and there the elements $(a\,b)(c\,d)$ do form a normal subgroup together with $e$.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-31-weekly.md
+  original: true
+requires:
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: A conjugate of a 3-cycle on T is a 3-cycle on the image of T.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: The parity of cycles excludes two shapes of x.
+- atom: grp.permutations.normal-subgroup-containing-a-3-cycle
+  capability: apply
+  reason: One 3-cycle is enough to get the whole group.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: A conjugate of x times the inverse of x stays in N.
+references: []
+parts:
+- id: idea
+  title: The idea
+- id: notation
+  title: Notation
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: small
+  title: A small element of N
+  output: The element y lies in N, fixes b, and moves only points of T ∪ x(T).
+- id: commute
+  title: x commutes with many 3-cycles
+  output: On each three-element set T in M without a and b, x acts as a 3-cycle.
+  after:
+  - small
+- id: at-most-four
+  title: At most four points
+  output: x moves at most four points.
+  after:
+  - commute
+- id: not-four
+  title: Not four points
+  output: x does not move exactly four points.
+  after:
+  - small
+- id: three-cycle
+  title: A 3-cycle
+  output: N contains a 3-cycle and is A_n.
+  after:
+  - at-most-four
+  - not-four
+hypotheses:
+- hypothesis: n is at least 5
+  used_in:
+  - not-four
+  - three-cycle
+- hypothesis: N is a normal subgroup of A_n other than {e}
+  used_in:
+  - small
+  - commute
+  - not-four
+  - three-cycle
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: The element with the fewest moved points cannot be made smaller, so every attempt must give the identity.
+  distance: 1
+  span: whole
+- atom: tech.commutate-to-shrink-support
+  citation: The commutator of x with a 3-cycle moves only points near the 3-cycle, and one point fewer if a and
+    b are kept out.
+  distance: 1
+  span:
+  - small
+  - not-four

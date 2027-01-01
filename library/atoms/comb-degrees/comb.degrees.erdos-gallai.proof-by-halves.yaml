@@ -1,0 +1,91 @@
+id: comb.degrees.erdos-gallai.proof-by-halves
+kind: proof
+cluster: comb-degrees
+status: draft
+proves: comb.degrees.erdos-gallai
+title: Half edges first, whole edges afterwards
+gist: The inequalities say that no cut is too small, which gives the degrees with weights 0, 1/2 and 1, and the
+  even sum is what one needs to remove the halves.
+body: |-
+  *The idea*
+
+  A graph is a symmetric table of zeros and ones with zeros on the diagonal. Forget the symmetry at first. Then the question is one about flows, and the smallest cut gives the inequalities. Now make the table symmetric by taking the mean of the two entries for each pair. The sums stay the same, but some entries become $\frac12$. The pairs with a half form closed walks, and along such a walk one can round up and down in turn. If a walk has odd length, one unit is left over. The even sum says that these walks come in pairs.
+
+  *The argument*
+
+  *Step 1.* The degrees of a graph satisfy the conditions. Their sum is twice the number of edges. The edges between the first $k$ vertices contribute at most $k(k-1)$ to the sum of the first $k$ degrees. Each vertex with $i>k$ contributes at most $\min(d_i,k)$.
+
+  Now let the conditions hold, and let $D=d_1+\cdots+d_n$.
+
+  *Step 2.* For every set $I\subseteq\{1,\ldots,n\}$
+  $$\sum_{i\in I}d_i\le\sum_{j=1}^n\min\bigl(d_j,|I\setminus\{j\}|\bigr).$$
+  Let $k=|I|$. For $k=0$ both sides are $0$. Otherwise write the right side minus the left side as
+  $$\sum_{j=1}^n\min(d_j,k)-\sum_{j\in I}\bigl(d_j+\min(d_j,k)-\min(d_j,k-1)\bigr).$$
+  The number in the bracket is $d_j+1$ if $d_j\ge k$, and $d_j$ otherwise. So it is largest for the largest $d_j$, and it is enough to take $I=\{1,\ldots,k\}$. In this case the claim says
+  $$\sum_{i\le k}\bigl(d_i-\min(d_i,k-1)\bigr)\le\sum_{j>k}\min(d_j,k).$$
+  Let $r$ be the number of $i\le k$ with $d_i\ge k$. Only these $i$ contribute to the left side, and they are $1,\ldots,r$. If $r=0$, the left side is $0$. If $r\ge1$, the condition for $r$ gives
+  $$\sum_{i\le r}d_i\le r(r-1)+\sum_{i>r}\min(d_i,r)\le r(r-1)+(k-r)r+\sum_{i>k}\min(d_i,k),$$
+  and $r(r-1)+(k-r)r=r(k-1)$. This is the claim.
+
+  *Step 3.* There are numbers $m_{ij}\in\{0,1\}$ with $m_{ii}=0$ such that the $i$-th row and the $i$-th column both have the sum $d_i$, for each $i$. Take a network with a source $s$, a sink $t$, a point $r_i$ for each row and a point $c_j$ for each column. Let the capacity be $d_i$ from $s$ to $r_i$, $d_j$ from $c_j$ to $t$, $1$ from $r_i$ to $c_j$ for $i\neq j$, and $0$ otherwise. A cut consists of $s$, the points $r_i$ with $i\in I$ and some of the points $c_j$. For fixed $I$ a point $c_j$ adds $d_j$ to the capacity if it belongs to the cut, and $|I\setminus\{j\}|$ if it does not. So the capacity is at least
+  $$\sum_{i\notin I}d_i+\sum_j\min\bigl(d_j,|I\setminus\{j\}|\bigr)\ge D$$
+  by Step 2. By the theorem on the largest flow [[comb.order.max-flow]] there is a flow of value $D$ with integer values. It uses all capacities at $s$ and at $t$. Let $m_{ij}$ be its value from $r_i$ to $c_j$.
+
+  *Step 4.* Put $w_{ij}=\frac12(m_{ij}+m_{ji})$. These numbers are $0$, $\frac12$ or $1$, we have $w_{ij}=w_{ji}$ and $w_{ii}=0$, and $\sum_jw_{ij}=d_i$ for each $i$. Let $H$ be the graph of all pairs $ij$ with $w_{ij}=\frac12$. In $H$ every degree is even, since $d_i$ is an integer. Moreover the number of edges of $H$ is even. For if there are $h$ of them, and $w_{ij}=1$ for $g$ pairs, then $D=2g+h$, and $D$ is even.
+
+  *Step 5.* One can change the halves into zeros and ones without changing a sum. Each component of $H$ that has edges has a closed walk that uses each of its edges once [[comb.graphs.eulerian]]. Go along it and replace the weights by $1,0,1,0,\ldots$ or by $0,1,0,1,\ldots$. Whenever the walk passes through a vertex, one of the two weights grows by $\frac12$ and the other falls by $\frac12$. If the number of edges is even, this also holds at the vertex $u$ where the walk begins and ends. If it is odd, only the sum at $u$ changes. It grows by $1$ or falls by $1$, as we like.
+
+  By Step 4 the number of components with an odd number of edges is even. So they can be divided into pairs. Let $u$ and $u'$ be the starting vertices for such a pair. They lie in different components, so $w_{uu'}$ is $0$ or $1$. If $w_{uu'}=1$, replace it by $0$ and let both sums grow by $1$ along the walks. If $w_{uu'}=0$, replace it by $1$ and let both sums fall by $1$. Each pair of components uses its own pair $uu'$. In the end all weights are $0$ or $1$, and the sums are $d_1,\ldots,d_n$. The pairs of weight $1$ are the edges of the graph we want. $\blacksquare$
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-31-weekly.md
+  original: true
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Degrees, components and walks are used throughout.
+- atom: comb.order.max-flow
+  capability: apply
+  reason: A flow with integer values gives the table of zeros and ones.
+- atom: comb.graphs.eulerian
+  capability: apply
+  reason: The pairs of weight one half form closed walks.
+references: []
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: necessary
+  title: The conditions are necessary
+  output: The degrees of a graph satisfy the conditions.
+- id: all-sets
+  title: An inequality for every set
+  output: The inequality holds for every set I of indices.
+- id: table
+  title: A table that need not be symmetric
+  output: There is a table of zeros and ones with zeros on the diagonal and the sums d_i in rows and columns.
+  after:
+  - all-sets
+- id: halves
+  title: Halves
+  output: There are symmetric weights 0, 1/2, 1 with the sums d_i; the pairs of weight 1/2 form a graph with even
+    degrees and an even number of edges.
+  after:
+  - table
+- id: round
+  title: Rounding
+  output: There is a graph with the degrees d_i.
+  after:
+  - halves
+hypotheses:
+- hypothesis: The sum is even
+  used_in:
+  - halves
+  - round
+- hypothesis: The inequalities hold
+  used_in:
+  - all-sets
+- hypothesis: The numbers are in decreasing order
+  used_in:
+  - all-sets

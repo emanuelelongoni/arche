@@ -1,4 +1,4 @@
-# What the text states in its own words and no atom was found to hold. No certificates yet.
+# What the text states in its own words and no atom was found to hold. Only `two-digits` has a certificate.
 - id: six-columns
   place: 'The law "Six columns"'
   claim: 'Let $m\ge 1$ and let $E$ be an abelian group with an element $e$ of infinite order such that $E/\langle e\rangle$ is cyclic of order $m$, with a chosen generator $c$. There is exactly one $a\in\{0,\dots,m-1\}$ such that some $x\in E$ over $c$ has $mx=ae$. For another triple $(E'',e'',c'')$ with the same $m$ there is an isomorphism $E\to E''$ with $e\mapsto e''$ and $c\mapsto c''$ if and only if the two numbers $a$ are equal.'
@@ -37,7 +37,7 @@
   lean: {scope: To be written., status: open}
 - id: two-ninths
   place: 'The law "Two ninths, or none at all"'
-  claim: 'Let $E$ be an abelian group, $A$ a subgroup with $E/A$ of finite order $n$ and $s:E/A\to E$ with $s(c)\in c$ for all $c$. If $s(c)+s(d)\ne s(c+d)$ for fewer than $\frac29n^2$ pairs $(c,d)$, then there is a homomorphism $r:E/A\to E$ with $r(c)\in c$ for all $c$, and for each $c$ the equation $r(c)=s(c+u)-s(u)$ holds for more than $\frac23n$ elements $u$. For $E=\mathbb Z$, $A=3\mathbb Z$ and the values $-1,0,1$ there are exactly $2=\frac29\cdot 9$ such pairs, and no such $r$ exists. For $E=\mathbb Z\oplus\mathbb Z/24$, $A=\mathbb Z\oplus 0$ and $s(c)=(0,c),(1,c),(-1,c)$ for $c\equiv 0,1,2\pmod 3$ there are exactly $128=\frac29\cdot 576$ such pairs, and for each $c\not\equiv 0$ exactly two thirds of all $u$ satisfy $s(c+u)-s(u)=s(c)$.'
+  claim: 'Let $E$ be an abelian group, $A$ a subgroup with $E/A$ of finite order $n$ and $s:E/A\to E$ with $s(c)\in c$ for all $c$. If $s(c)+s(d)\ne s(c+d)$ for fewer than $\frac29n^2$ pairs $(c,d)$, then there is a homomorphism $r:E/A\to E$ with $r(c)\in c$ for all $c$, and for each $c$ the equation $r(c)=s(c+u)-s(u)$ holds for more than $\frac23n$ elements $u$. For $E=\mathbb Z$, $A=3\mathbb Z$ and the values $-1,0,1$ there are exactly $2=\frac29\cdot 9$ such pairs, and no such $r$ exists. For $E=\mathbb Z\oplus\mathbb Z/24$, $A=\mathbb Z\oplus 0$ and $s(c)=(0,c),(1,c),(-1,c)$ for $c\equiv 0,1,2\pmod 3$ there are exactly $128=\frac29\cdot 576$ such pairs, and for each $c\not\equiv 0\pmod 3$ exactly two thirds of all $u$ satisfy $s(c+u)-s(u)=s(c)$, and for each $c\equiv 0\pmod 3$ all $u$ do.'
   lean: {scope: To be written., status: open}
 - id: seven-ribbons
   place: 'The law "Seven ribbons"'
@@ -73,7 +73,7 @@
   lean: {scope: To be written., status: open}
 - id: two-digits
   place: 'The section "Still open"'
-  claim: 'For $b\ge 1$ let $C_b$ be the largest value of $b^{-4}\,|\{(p,q)\in S^2:p+q\in S\}|$ over all sets $S\subset\mathbb Z^2$ that contain exactly one element of each class modulo $b\mathbb Z^2$. For $b=4$ and $S=\{-1,0,1,2\}^2$ there are $144$ such pairs, and if $(2,-1)$ and $(-1,2)$ are replaced by $(-2,-1)$ and $(-1,-2)$, there are $150$. If $S_b$ contains from each class an element for which $x^2+xy+y^2$ is smallest, whichever is taken if there are several, the shares for $S_b$ tend to $\frac7{12}$, so $\liminf_b C_b\ge\frac7{12}>\frac9{16}$. If $c_b$ is the largest share for one digit, that is, for $b\mathbb Z\subset\mathbb Z$, then $c_b^2$ tends to $\frac9{16}$, and $C_b>c_b^2$ for $b=4$ and for all large $b$.'
+  claim: 'For $b\ge 1$ let $C_b$ be the largest value of $b^{-4}\,|\{(p,q)\in S^2:p+q\in S\}|$ over all sets $S\subset\mathbb Z^2$ that contain exactly one element of each class modulo $b\mathbb Z^2$. For $b=4$ and $S=\{-1,0,1,2\}^2$ there are $144$ such pairs, and if $(2,-1)$ and $(-1,2)$ are replaced by $(-2,-1)$ and $(-1,-2)$, there are $150$. If $S_b$ consists of exactly one element of each class, one for which $x^2+xy+y^2$ is smallest, whichever is taken if there are several, the shares for $S_b$ tend to $\frac7{12}$, so $\liminf_b C_b\ge\frac7{12}>\frac9{16}$. If $c_b$ is the largest share for one digit, that is, for $b\mathbb Z\subset\mathbb Z$, then $c_b^2$ tends to $\frac9{16}$, and $C_b>c_b^2$ for $b=4$ and for all large $b$.'
   lean:
     status: certified
     path: lean/Arche/Lessons/DigitPairs/Main.lean

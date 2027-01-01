@@ -12,7 +12,7 @@ const pane = (svg, x, y, w, h) => {
   S("rect", { x, y, width: w, height: h }, S("clipPath", { id }, svg));
   return group(svg, { "clip-path": `url(#${id})` });
 };
-/** We stand a little beside place 0, so that no ball hides behind another. */
+/** We stand a little beside place 0, so that in a column at rest no ball hides behind another. */
 const angle = (k, m) => (TAU * k) / m + 0.22;
 /** Balls on a column with m places: `at` lists [place, height], a step is `step` high. Balls behind are smaller and paler. */
 const ball = (g, { cx, base, r, step, m, turn = 0, up = 0 }, [k, h], cls, size = 11) => {
@@ -92,6 +92,7 @@ export const pieces = {
       some(true);
       post(g, cx, 130, H);
       some(false);
+      ball(g, { cx, base, r: 105, step, m, turn, up }, [0, 0], "trace", size + 3); // also seen when the orange ball is hidden
       for (const n of X.range(5)) S("line", { x1: 330, x2: 540, y1: base - (n - 1) * step, y2: base - (n - 1) * step, class: "rung" }, g);
       for (const n of X.range(3)) S("text", { x: 562, y: base - n * step + 5, class: "name" }, g).textContent = n + past;
       const x = X.range(m).map((i) => 350 + (i * 170) / (m - 1 || 1));
@@ -237,7 +238,7 @@ export const pieces = {
       if (r.every((h) => Math.abs(h) <= 1)) t = r;
       voted = true;
       draw();
-      say(result, words + (t === r ? "" : " It does not fit into the picture."));
+      say(result, words + (t === r ? "" : " Some of its heights lie outside the picture. The dots and the number above still show the old choice, and it stays in use."));
     }], ["Spoil three flat places", () => {
       const flat = X.range(n).filter((i) => !t[i]);
       if (flat.length < 3) return say(result, "Fewer than three places are still flat. Press “Flat again” first.");

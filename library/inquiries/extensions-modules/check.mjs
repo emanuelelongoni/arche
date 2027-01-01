@@ -62,6 +62,7 @@ for (let i = 0; i < 300; i++) {
 }
 // the clock with 36 hours
 assert(range(4).every((i) => (9 * i) % 4 === i) && (4 * 28) % 36 === 4 && mod(1 - 28, 36) === 9);
+for (const k of range(4)) assert(range(4).reduce((s, u) => s + k + u - ((k + u) % 4), 0) === 4 * k && mod(4 * 28 * k - 4 * k, 36) === 0 && mod(k - 28 * k - 9 * k, 36) === 0);
 
 // two ninths
 for (let i = 0; i < 3000; i++) {
@@ -82,7 +83,7 @@ for (let i = 0; i < 3000; i++) {
 { // -1, 0, 1 for three places: as screws, the choice over place 2 is 2x - e
   const t = [0, 0, -1];
   assert.equal(X.bad(t, 1), 2);
-  assert.deepEqual([1, 2].map((c) => X.poll(t, 1, c)[1]), [2, 2]);
+  assert.deepEqual([0, 1, 2].map((c) => X.poll(t, 1, c)[1]), [3, 2, 2]);
   assert.deepEqual(X.vote(t, 1).map((x) => x[0]), t);
 }
 { // the same heights again and again in a flat column with 24 places
@@ -92,7 +93,10 @@ for (let i = 0; i < 3000; i++) {
   assert.deepEqual(X.vote(t, 0).map((x) => x[0]), t);
   assert(X.vote(t, 0).every((x) => x[1] >= 16 && !x[2]));
   const tied = range(24).map((i) => i % 2);
-  assert.deepEqual(X.poll(tied, 0, 1).slice(1), [12, true]);
+  assert.deepEqual(X.vote(t, 0).map((x) => x[1]), range(24).map((i) => (i % 3 ? 16 : 24)));
+  // ties: the smallest offset wins, and then the opinion that is read first
+  assert.deepEqual(X.poll(tied, 0, 1), [1, 12, true]);
+  assert.deepEqual(X.poll(range(24).map((i) => +(i % 3 > 0)), 0, 1), [0, 8, true]);
   assert(/equally frequent/.test(X.voteWords(tied, 0)) && !/equally frequent/.test(X.voteWords(t, 0)));
 }
 assert(9 * 22 < 200 && 9 * 23 > 200);
@@ -149,7 +153,7 @@ for (const [, gift] of X.lists) for (const k of range(20).slice(1)) {
 for (const m of range(30).slice(1)) for (const a of range(m)) for (const b of range(m)) assert.equal(range(m).some((v) => gcd(v, m) === 1 && mod(v * b - a, m) === 0), X.common(a, m) === X.common(b, m));
 assert.deepEqual([1, 3, 5, 7].map((a) => X.higher(8, a)), [1, 3, 5, 7]);
 
-// the problems at the end
+// the problems at the end: helix, fifths and gear
 assert.equal(range(19).slice(1).find((k) => (5 * k) % 18 === 0), 18);
 assert.equal((5 * 11) % 18, 1);
 assert(12 * 7 === 84 && 84 / 12 === 7 && gcd(7, 12) === 1);

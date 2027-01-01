@@ -93,3 +93,11 @@ test("nothing comes from a subject that is withdrawn", () => {
     assert.deepEqual(all.filter((a) => !listed(a.replace(/^dev\./, "").split(".")[0])), [], id);
   }
 });
+test("the titles of the hinge are short and plain, and each word that is offered has enough of them", () => {
+  const { hinge } = made<{ hinge: { words: string[]; titles: [string, string][] } }>("hinge");
+  assert.equal(hinge.words.length, 12);
+  assert.ok(hinge.titles.length > 3000);
+  assert.equal(new Set(hinge.titles.map(([id]) => id)).size, hinge.titles.length);
+  for (const [id, title] of hinge.titles) assert.ok(hasAtom(id) && title.length <= 44 && !/[$\\<>_^]/.test(title), id);
+  for (const w of hinge.words) assert.ok(hinge.titles.filter(([, t]) => ` ${t.toLowerCase()} `.includes(` ${w} `)).length > 5, w);
+});

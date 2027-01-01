@@ -51,3 +51,8 @@ export interface Line {
 }
 export type Question = [id: string, title: string, kind: string, gist: string];
 export type Stripes = { title: string; families: { name: string; title: string; many: number }[] }[];
+export interface Hinge {
+  /** The words that are offered. */
+  words: string[];
+  titles: [id: string, title: string][];
+}

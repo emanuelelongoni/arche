@@ -112,6 +112,7 @@ Under the page of the day stands the whole catalogue, or something very large cu
 | `line` | White and orange on black: a whole proof in one line of letters as high as the screen, and the same proof small, which shows where one is. |
 | `spiral` | Crimson on pink: every question of the catalogue on one spiral, which winds as the page is scrolled. |
 | `stripes` | Upright stripes in nine soft colours: a row for each subject, a stripe for each family, one open in each row. |
+| `hinge` | Black typewriter letters on vermilion: titles that share one word, which stands on a strip of white. A press on another word turns them all to that one. |
 
 ## The crown
 

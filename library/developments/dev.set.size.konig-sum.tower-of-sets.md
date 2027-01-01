@@ -137,7 +137,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - If each family is too small for its own column, there is a choice from all columns that nobody has made. This is Cantor's diagonal with families in place of single rows.
 - König's inequality: if every $X_i$ is smaller than its partner $Y_i$, then all $X_i$ together are smaller than the product of all $Y_i$.
 - If the line is cut into countably many parts, one of them is as large as the line.
-- A union of countably many sets that are all smaller than it has more sequences than elements. The tower of the sets of subsets is an example, and it is larger than the line.
+- An infinite set that is a union of countably many smaller sets has more sequences than elements. The tower of the sets of subsets is an example, and it is larger than the line.
 :::
 
 ## Problems

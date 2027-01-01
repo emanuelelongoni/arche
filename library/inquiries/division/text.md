@@ -512,7 +512,7 @@ where $\lceil x \rceil$ means $x$ rounded up. For $k = 1$ this is $a^2 - a - 1$,
 $$\frac4n = \frac1x + \frac1y + \frac1z$$
 with positive whole numbers for each $n \ge 2$. The largest piece that fits leaves the numerator $3$ at most, so four pieces are always enough. If $n$ leaves $3$ on division by $4$, the first remainder is $1$ and two are enough. The question has been [checked for all $n$ up to $10^{17}$](https://en.wikipedia.org/wiki/Erd%C5%91s%E2%80%93Straus_conjecture). In general nobody has found a proof that others accept.
 
-**Only odd pieces.** Take a fraction with an odd denominator, and cut off the largest piece $\frac1m$ with *odd* $m$, again and again. Now $m$ can be larger by one than one would like, and the numerator of the rest need not become smaller. Does it end all the same? It did in every case that anybody has tried, and [nobody knows why](https://en.wikipedia.org/wiki/Odd_greedy_expansion). The argument that carried this whole page, "the remainder is smaller", is missing. And nothing has been found to replace it.
+**Only odd pieces.** Take a fraction with an odd denominator, and cut off the largest piece $\frac1m$ with *odd* $m$, again and again. Now $m$ can be larger by one than one would like, and the numerator of the rest need not become smaller. Does it end all the same? It did in every case that anybody has tried, and [nobody knows why](https://en.wikipedia.org/wiki/Odd_greedy_expansion). The argument that carried everything so far, "the remainder is smaller", is missing. And nothing has been found to replace it.
 
 :::answer 3
 **What does division with remainder decide?** Answer for the last time. Say what the quotients decide, what the remainders decide, and what they do not decide.

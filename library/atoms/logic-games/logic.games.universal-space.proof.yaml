@@ -19,6 +19,25 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: logic.games.space
+  capability: read
+  reason: It defines the space $\mathcal N$ of all sequences of natural numbers, the domain of the map $f$.
+- atom: top.base.metric
+  capability: read
+  reason: The construction uses closed balls of radius $2^{-n-2}$, diameters $2^{-n}$ and distances in the metric of $X$.
+- atom: top.base.dense
+  capability: apply
+  reason: A countable dense subset gives the countably many closed balls that cover $X_s$ at each stage.
+- atom: top.baire.closed
+  capability: apply
+  reason: Each $X_s$ is an intersection of closed balls, so the sets $X_s$ are closed.
+- atom: ana.near.nested
+  capability: apply
+  reason: Since $X$ is complete, the nonempty closed sets $X_{y|n}$ with diameters tending to $0$ have exactly one common point.
+- atom: ana.near.maps
+  capability: read
+  reason: 'Continuity of $f$ is checked in the metric sense: points agreeing on the first $n$ coordinates have images at distance at most $2^{-n}$.'
 proves: logic.games.universal-space
 parts:
 - id: idea

@@ -23,13 +23,43 @@ references:
 - grp.foundations.subgroups-of-cyclic
 - grp.foundations.unique-involution-central
 - lesson.grp.foundations.subgroup-lattice
+requires:
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: A subgroup contains all powers, and in (a) all multiples, of each of its elements, the closure principle used to rule out subgroups not listed.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: It shows that each finite set listed is a subgroup once closure under the operation is checked.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: It states that every subgroup containing an element contains all its powers, the containment principle used throughout to rule out subgroups not on the list.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: It describes $\mathbb{Z}/8$ and its multiples, allowing the residues $1,3,5,7$ and the subgroup $\lbrace0,2,4,6\rbrace$ to be read in (a).
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: It defines element order, so the residues $1,3,5,7$ have order $8$ while $r$ and $r^3$ have powers $e,r,r^2,r^3$ in (c).
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: It turns the displayed relation $s r^b=r^{-b}s$ into the power calculation behind $r^a s\cdot r^b s=r^{a-b}$ in (c).
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: It supplies the power identities behind $r^{-b}$ in $s r^b=r^{-b}s$ and the multiplication of the rotations in (c).
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: Since an element of order $8$ has eight distinct powers, a subgroup containing $1$, $3$, $5$ or $7$ must be the whole of $\mathbb{Z}/8$ in (a).
 annotations:
   technique_note:
-  - 'None from the registry. The solution closes up under powers and products: a subgroup containing an
-    element contains its powers, and one containing two elements contains their product. These three groups,
-    with $S_3$, $V_4$ and $\mathbb{Z}/6$ of [[grp.foundations.eg-subgroups-of-small-groups]], are the
-    ones in which statements about subgroups are usually tested first.'
+  - 'None from the registry. The solution closes up under powers and products: a subgroup containing an element
+    contains its powers, and one containing two elements contains their product. These three groups, with $S_3$,
+    $V_4$ and $\mathbb{Z}/6$ of [[grp.foundations.eg-subgroups-of-small-groups]], are the ones in which statements
+    about subgroups are usually tested first.'
   related_uses:
   - The subgroups of $\mathbb{Z}/8$ are one for each divisor of $8$, a case of [[grp.foundations.subgroups-of-cyclic]].
     $Q_8$ has a single subgroup of order $2$, which lies in every non-trivial subgroup; compare [[grp.foundations.unique-involution-central]].
     The lattice of subgroups of $D_4$ is drawn in [[lesson.grp.foundations.subgroup-lattice]].
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B28.lean
+  declaration: Arche.Lessons.Sol.L1.B28.list_subgroups
+  scope: For Z/8, Q8 (Mathlib quaternion group of order 8 with the stated relations) and D4, the complete lists
+    of subsets that are subgroups and their counts 4, 6 and 10 are proved.

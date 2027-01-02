@@ -16,3 +16,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.a5
+  capability: read
+  reason: It identifies $A_5$ as the group of the $60$ even permutations of $\lbrace 1, 2, 3, 4, 5 \rbrace$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The notation $A_5$ times $C_3$ means the direct product of order $180$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Parts (a) and (b) concern its Sylow $2$-, $3$- and $5$-subgroups.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: Part (b) uses the action by conjugation on the set of Sylow $5$-subgroups.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: Part (b) asks for the order of the kernel of that action.

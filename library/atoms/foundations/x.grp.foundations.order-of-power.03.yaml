@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The problem fixes $|g|=24$ and asks which powers $x$ of $g$ satisfy equations $x^9=e$, $x^{16}=e$ and $x^{-10}=e$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The variables $x$ range over the integer powers of $g$.

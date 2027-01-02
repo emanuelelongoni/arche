@@ -31,6 +31,12 @@ references:
 - grp.order.basis-exists
 - grp.series.finite-bases-have-the-same-cardinality
 proves: grp.linear.rank-nullity
+techniques:
+- atom: tech.choose-coordinates-that-fit
+  citation: The basis of V is chosen to contain a basis of the kernel of T. Then T sends that part to 0 and the
+    other basis vectors to a basis of the image, so the two dimensions add up.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.order.basis-exists
   capability: apply

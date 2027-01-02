@@ -5,9 +5,9 @@ status: draft
 body: |-
   The positive integers in $(\mathbb{Z}, +)$: a sum of positive integers is positive, but $0$ is not positive, and neither is $-1$. A multiplicative witness: $\lbrace 2^k : k \ge 0 \rbrace$ in $\mathbb{Q}^{\ast}$, which is closed under multiplication and misses $\tfrac12$.
 
-  *Every witness is infinite and contains an element of infinite order.* If every element of a non-empty closed subset has finite order, Proof A of the finite subgroup test applies word for word and the subset is a subgroup. So a witness has an element $a$ of infinite order; then $a, a^2, a^3, \dots$ lie in it and are pairwise different ([[grp.foundations.distinct-powers]]), so the witness is infinite.
+  *Every witness is infinite and contains an element of infinite order.* If every element of a non-empty closed subset has finite order, the positive-power proof of the finite subgroup test applies word for word and the subset is a subgroup. So a witness has an element $a$ of infinite order; then $a, a^2, a^3, \dots$ lie in it and are pairwise different ([[grp.foundations.distinct-powers]]), so the witness is infinite.
 
-  *Where the argument fails.* In Proof A ([[grp.foundations.finite-subgroup-test.proof-inverse-is-a-power]]) the step "$a$ has finite order" fails: $1$ has infinite order in $\mathbb{Z}$, so no positive multiple of $1$ is $0$ and its inverse $-1$ is not a positive multiple. In Proof B ([[grp.foundations.finite-subgroup-test.proof-translation-injective-on-subset]]) the step "injective, hence onto" fails: $x \mapsto 1 + x$ maps the positive integers injectively into themselves and misses $1$.
+  *Where the argument fails.* In the positive-power proof ([[grp.foundations.finite-subgroup-test.proof-inverse-is-a-power]]) the step "$a$ has finite order" fails: $1$ has infinite order in $\mathbb{Z}$, so no positive multiple of $1$ is $0$ and its inverse $-1$ is not a positive multiple. In the translation proof ([[grp.foundations.finite-subgroup-test.proof-translation-injective-on-subset]]) the step "injective, hence onto" fails: $x \mapsto 1 + x$ maps the positive integers injectively into themselves and misses $1$.
 source:
   path: lessons/groups/foundations/07-subgroups.md
   first: 465
@@ -17,3 +17,19 @@ references:
 - grp.foundations.distinct-powers
 - grp.foundations.finite-subgroup-test.proof-inverse-is-a-power
 - grp.foundations.finite-subgroup-test.proof-translation-injective-on-subset
+requires:
+- atom: grp.foundations.closed-subset
+  capability: read
+  reason: The fact that a sum of positive integers is positive is exactly closure of the positive integers under addition.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The missing $0$ and $-1$ show that the positive integers fall short of the definition of a subgroup of $(\mathbb{Z}, +)$.
+- atom: grp.foundations.subgroup-identity
+  capability: apply
+  reason: That a subgroup must contain $0$ and the inverse $-1$ is the lemma that a subgroup has the identity and inverses of the group.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B01.lean
+  declaration: Arche.Lessons.Sol.L1.B01.closed_subset_not_subgroup
+  scope: Positive integers and powers of 2 in the non-zero rationals are closed but not subgroups; a non-empty closed
+    subset of elements of finite order is a subgroup, so every witness is infinite with an element of infinite order;
+    and the two facts showing where each proof fails are proved.

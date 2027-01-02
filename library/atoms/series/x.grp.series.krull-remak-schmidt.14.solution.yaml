@@ -25,6 +25,31 @@ references:
 - grp.series.remak-decompositions-and-central-automorphisms
 - tech.homomorphisms-to-the-centre
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.series.remak-decompositions-and-central-automorphisms
+  capability: apply
+  reason: It puts all Remak decompositions in one orbit under central automorphisms, reducing uniqueness for the product of $S_3$ and $C_3$ to checking that orbit.
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: It gives the centre of the product of $S_3$ and $C_3$ from the centres of its factors, which identifies the target of $z$.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: It gives the trivial centre and derived subgroup of $S_3$, forcing the map from the $S_3$ factor into $C_3$ to be trivial.
+- atom: grp.solvable.abelianisation-universal-property
+  capability: apply
+  reason: A homomorphism from $S_3$ into the abelian group $C_3$ kills the derived subgroup and factors through the abelianisation, so it is trivial.
+- atom: grp.products.homs-out-of-product
+  capability: apply
+  reason: It separates a homomorphism out of the product of $S_3$ and $C_3$ into its two restrictions and yields the coordinate form of $z$.
+- atom: grp.homs.homs-from-finite-cyclic
+  capability: apply
+  reason: It restricts a homomorphism from a cyclic group to the choice of an image of a generator, giving the three possible values of the parameter for the cyclic factor.
+- atom: grp.series.central-automorphism
+  capability: apply
+  reason: It writes a central automorphism as the identity plus a homomorphism into the centre, which is the form whose effect on the two factors is checked.
+- atom: grp.series.decomposition-of-dihedral-groups
+  capability: apply
+  reason: For $n=6$, part 2 gives exactly the two displayed decompositions and says both are Remak decompositions, while part 3 shows that the factor $S_3$ cannot be split further.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]]: the witnesses are the first groups in which the phenomena

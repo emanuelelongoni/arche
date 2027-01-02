@@ -1,0 +1,30 @@
+id: top.sheets.cubic
+kind: statement
+cluster: top-sheets
+status: draft
+title: Six sheets over three
+gist: With z=u+1/u the cubic z³-3z becomes u³+1/u³, and over the three roots lies a covering with six sheets whose
+  symmetries permute the roots in all ways.
+body: |-
+  Let $\omega=e^{2\pi i/3}$, $f(z)=z^3-3z$, $B=\mathbb C\setminus\{2,-2\}$ and $E=\mathbb C\setminus\{1,-1,2,-2\}$. Let $\widehat E$ be the set of all complex numbers $u\ne0$ with $u^6\ne1$, and let $r(u)=u+\frac1u$ and $g(u)=u^3+\frac1{u^3}$.
+
+  (a) The map $r:\widehat E\to E$ is a covering with two sheets, $g:\widehat E\to B$ is a covering with six sheets, and $f\circ r=g$. The set $\widehat E$ is path connected.
+
+  (b) For $u\in \widehat E$ the three roots of $z^3-3z=g(u)$ are $r(u)$, $r(\omega u)$ and $r(\omega^2u)$.
+
+  (c) The deck transformations of $g$ are the six maps $u\mapsto\omega^ku$ and $u\mapsto\frac{\omega^k}u$ with $k=0,1,2$. They are transitive on each fibre, so $g$ is normal. They form a group isomorphic to $S_3$, and they permute the three functions in (b) in all six ways.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.coverings.deck
+  capability: read
+  reason: Deck transformations.
+relations:
+- relation: illuminates
+  target: top.sheets.closure
+  reason: This is the closure of the covering by the three roots.
+- relation: illuminates
+  target: top.sheets.false-alike
+  reason: Above the three sheets that are not alike lie six that are.

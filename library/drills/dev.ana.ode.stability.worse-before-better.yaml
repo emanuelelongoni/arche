@@ -1,0 +1,115 @@
+owner: dev.ana.ode.stability.worse-before-better
+piles:
+- name: steps
+  title: Powers in the long run
+  show: 1
+  place: before "Time without steps"
+  note: '*Look for the eigenvalues, not at the entries.* If a matrix is triangular, they stand on the diagonal. For size
+    two the trace and the determinant give them.'
+  items:
+  - id: dev.ana.ode.stability.worse-before-better/which-vanish
+    marks: {purpose: which-powers-vanish, capability: apply, about: [lin.positive.powers-vanish], needs: [], world: long
+        run of linear laws, load: 2, belief: 'If the entries are small, the powers tend to zero.'}
+    form: choice
+    many: true
+    question: For which matrices $A$ do all entries of $A^k$ tend to $0$ as $k$ grows?
+    options:
+    - $\begin{pmatrix} \frac12 & 100 \\ 0 & \frac13 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 2 \\ \frac14 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} \frac12 & \frac12 \\ \frac12 & \frac12 \end{pmatrix}$
+    - $\begin{pmatrix} \frac9{10} & \frac9{10} \\ 0 & -\frac9{10} \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The eigenvalues are $\frac12, \frac13$ for the first, $\pm\sqrt{\frac12}$ for the second, because its square
+      is $\frac12$, and $\frac9{10}, -\frac9{10}$ for the fourth. The third has the eigenvalue $1$ with the eigenvector
+      $(1, 1)$, although all entries are small. The last is a rotation, and all its powers are rotations.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeStabilityWorseBeforeBetter2/Powers.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter2.Powers.which_vanish
+      scope: "Entrywise limits for all five matrices over the complex numbers with the given real entries, including spectra for 1, 2, 4, the square of 2, a fixed vector for 3 and orthogonality and determinant one for every power of 5."
+- name: ruler
+  title: Finding a ruler
+  show: 2
+  place: before "Nearly linear"
+  note: '*Differentiate and compare.* Write the form with unknown coefficients, put in the law for $x^\prime$ and $y^\prime$,
+    and compare the coefficients. No solution is needed for this.'
+  items:
+  - id: dev.ana.ode.stability.worse-before-better/find-the-form
+    marks: {purpose: find-a-falling-form, capability: apply, about: [ana.ode.stability], needs: [], world: long run of linear
+        laws, load: 2}
+    form: numbers
+    question: For the law $x^\prime = -x + 2y$, $y^\prime = -y$ find $p$ and $r$ such that $V = x^2 + pxy + ry^2$ has along
+      every solution the slope $-2x^2 - 2y^2$.
+    rows:
+    - $p$
+    - $r$
+    answer:
+    - 2
+    - 3
+    explanation: The slope is $2x(-x + 2y) + p(-x + 2y)y - pxy - 2ry^2 = -2x^2 + (4 - 2p)xy + (2p - 2r)y^2$. So $p = 2$
+      and $2p - 2r = -2$, which gives $r = 3$. The form is $(x + y)^2 + 2y^2$, which is positive.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeStabilityWorseBeforeBetter2/Slopes.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter2.Slopes.find
+      scope: "Derivative along every solution, coefficient identity exactly at p=2 and r=3, completed square and strict positivity away from zero."
+  - id: dev.ana.ode.stability.worse-before-better/never-rises
+    marks: {purpose: what-a-form-that-does-not-rise-says, capability: explain, about: [ana.ode.stability], needs: [], world: long
+        run of linear laws, load: 2, belief: A form that does not rise forces everything to zero.}
+    form: choice
+    many: true
+    question: Let $V$ be a quadratic form on $\mathbb{R}^n$, $n \ge 1$, that is positive for every $x \ne 0$. Suppose that
+      $V$ *does not rise* along any solution of $x^\prime = Ax$. What follows?
+    options:
+    - Every solution is bounded for $t \ge 0$.
+    - Every solution tends to $0$ for $t \to \infty$.
+    - No eigenvalue of $A$ has a positive real part.
+    - The usual length $|x(t)|$ never rises.
+    answer:
+    - 0
+    - 2
+    explanation: $V(x(t)) \le V(x(0))$ for $t \ge 0$, so every solution stays in a bounded set. A complex eigenvalue with
+      a positive real part would give a real solution that is not bounded. For a quarter turn $A$ the form $x_1^2 + x_2^2$
+      is constant, and no solution but $0$ tends to $0$. And the usual length can rise, as for the machine at the beginning
+      of the page.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeStabilityWorseBeforeBetter2/Both.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter2.Both.classify
+      scope: "All positive matrix quadratic forms in every positive dimension with forward solutions on the closed half-line give boundedness and nonpositive real parts. Planar component examples refute decay and monotone length via squared length."
+- name: nearly
+  title: Nearly linear laws
+  show: 1
+  place: before the last proof
+  note: '*First the derivative at the point of rest.* The theorem speaks only if all its eigenvalues have negative real
+    parts. If one lies on the border, it says nothing, whatever the solutions really do.'
+  items:
+  - id: dev.ana.ode.stability.worse-before-better/where-it-applies
+    marks: {purpose: where-linear-part-decides, capability: explain, about: [ana.ode.linearise], needs: [], world: long
+        run of linear laws, load: 2, belief: 'If the solutions tend to zero, the linear part must show it.'}
+    form: choice
+    many: true
+    question: In each case $0$ is a point of rest. A second order equation is read as a law for $(\theta, \theta^\prime)$.
+      For which of them does the theorem "Stability near a point of rest" say that all solutions that begin near to $0$
+      tend to $0$?
+    options:
+    - $\theta^{\prime\prime} = -\sin\theta - \frac12\theta^\prime$
+    - $\theta^{\prime\prime} = -\sin\theta$
+    - $x^\prime = -x^3$
+    - $x^\prime = -x + y^2$, $y^\prime = -2y + x^2$
+    answer:
+    - 0
+    - 3
+    explanation: For the first the derivative at $0$ is $\begin{pmatrix} 0 & 1 \\ -1 & -\frac12 \end{pmatrix}$, with the
+      trace $-\frac12$ and the determinant $1$. So both real parts are $-\frac14$. Without friction the eigenvalues are
+      $\pm i$. For $x^\prime = -x^3$ the derivative is $0$. There the solutions do tend to $0$, but the theorem does not
+      say so. For the last one the eigenvalues are $-1$ and $-2$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeStabilityWorseBeforeBetter2/Linear.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter2.Linear.where_it_applies
+      scope: "Checks rest, regularity and strict spectral negativity for each field, with supporting Jacobian and eigenvalue calculations and cubic convergence. Tests applicability without reproving the general theorem."

@@ -11,3 +11,10 @@ source:
   first: 416
   last: 424
 references: []
+requires:
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The hypothesis compares class sizes, so what a conjugacy class and its size are must be understood.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The conclusion asserts that the two groups are isomorphic, so the notion of group isomorphism is required.

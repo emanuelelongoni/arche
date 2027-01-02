@@ -15,3 +15,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: The atoms and coatoms asked for are those of $\operatorname{Sub}(G)$, the lattice of all subgroups of $G$.
+- atom: grp.order.normal-subgroup-lattice
+  capability: read
+  reason: The atoms of $\operatorname{NSub}(G)$ are the minimal normal subgroups of $G$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Coatoms of $\operatorname{Sub}(G)$ are the maximal subgroups, and atoms of $\operatorname{NSub}(G)$ the minimal normal subgroups.
+- atom: grp.foundations.meet-and-join
+  capability: read
+  reason: The question asks for the meet of the coatoms and the join of the atoms.

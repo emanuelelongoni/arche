@@ -1,0 +1,32 @@
+id: mod.lost.snake-natural.proof
+kind: proof
+cluster: mod-lost
+status: draft
+title: Carry the choices along
+gist: The images of the elements that were chosen in the first diagram are allowed choices in the second.
+body: |-
+  *The argument*
+
+  *Step 1.* Write $\bar x$ for the image of an element $x$ of the first diagram in the second. Let $c\in\ker\gamma$, and let $b$ and $a'$ be as in [[mod.exact.snake]], so $g(b)=c$ and $\beta(b)=f'(a')$. As the squares commute, $\bar\gamma(\bar c)=0$, $\bar g(\bar b)=\bar c$ and $\bar\beta(\bar b)=\bar f'(\bar a')$. So $\bar b$ and $\bar a'$ are allowed choices for $\bar c$, and $\bar\delta(\bar c)$ is the class of $\bar a'$. This is the image of the class $\delta(c)$ of $a'$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: mod.lost.snake-natural
+requires:
+- atom: mod.exact.snake
+  capability: apply
+  reason: The value of the connecting map does not depend on the choice.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Write $\bar x$ for the image of an element $x$ of the first diagram in the second.
+  title: Carry the choices along
+lean:
+  path: lean/Arche/Lessons/Next/N9Lost/SnakeNatural.lean
+  declaration: Arche.Lessons.Next.N9Lost.SnakeNatural.snake_natural
+  scope: The full statement over any ring with 1. The connecting map of a diagram is characterised by its rule from
+    mod.exact.snake, and existence and uniqueness of such a map are proved from the certified snake lemma. The square
+    commutes by carrying the choices along, as in the prose.

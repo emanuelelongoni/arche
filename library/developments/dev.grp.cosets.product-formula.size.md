@@ -9,6 +9,8 @@ purpose: >-
   A first meeting with the product of two subgroups: a set that need not be a subgroup, its size found by
   trying and proved by cutting it into cosets of one factor, the exact condition for it to be a subgroup, and what
   a count can and cannot tell about this.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.foundations.subgroup, capability: apply}
   - {atom: grp.foundations.intersection-of-subgroups, capability: apply}
@@ -91,6 +93,8 @@ $$|HK| = \frac{|H| \cdot |K|}{|H \cap K|} .$$
 
 ::drills what-was-used
 
+::live grp-cosets/own-pair show=slabs begin=1
+
 Look at what was not used. The proof never asked whether $HK$ is a subgroup. The slabs are cosets of $K$ in the whole group, and there they have one size and do not overlap. That is why the formula was right for the four elements in $S_3$. The whole group need not be finite either.
 
 ::drills fill-in
@@ -128,6 +132,8 @@ The equation speaks of two sets. It does [not say that $hk = kh$][^sets]. It say
 [^sets]: In $S_3$ let $H = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ and $K = \lbrace e, (1\,2) \rbrace$. Then $HK$ and $KH$ are both all of $S_3$. But $(1\,2\,3)(1\,2) = (1\,3)$, and $(1\,2)(1\,2\,3) = (2\,3)$.
 
 ::drills two-orders
+
+::live grp-cosets/own-pair show=orders begin=2
 
 In an abelian group $HK = KH$ for all subgroups. In other groups it would have to be checked, and to compare two lists of products is tedious. Often a count is quicker.
 
@@ -167,7 +173,7 @@ If the count does not give the whole group, it may still show that $HK$ is not a
 
 ::drills what-numbers-say
 
-The count does not always decide. If $|HK|$ fails to divide $|G|$, then $HK$ is not a subgroup. If it does divide, one still has to look.
+The count does not always decide. If $|HK|$ fails to divide $|G|$, then $HK$ is not a subgroup. If it does divide, and $HK$ is larger than $H$ and $K$ but smaller than $G$, one still has to look.
 
 ## What to take with you
 

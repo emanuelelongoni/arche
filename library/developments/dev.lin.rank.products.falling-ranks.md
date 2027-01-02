@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-rank-behave-under-sums" of the inquiry "rank" in docs/proposals/levels (issue 1297)
 checks: dev.lin.rank.products.falling-ranks/checks/
 mathematics: dev.lin.rank.products.falling-ranks/mathematics.yaml
+raised: 2026-12-28
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -49,7 +51,7 @@ On the left stands how many dimensions $A$ kills in $\operatorname{im}(BC)$, and
 Let $A$ be a square matrix, and $A^0 = I$ the identity matrix. Take $A^k$ for $B$ and $A$ for $C$. Then the inequality compares the step from $A^{k+1}$ to $A^{k+2}$ with the step before it. So in the list of the ranks of $I, A, A^2, A^3, \dots$ [the drops never grow][^drops].
 
 [^drops]: ![drops]
-  The images of $I$, $A$, $A^2$ and $A^3$ for a matrix with five rows and columns, when the ranks are $5, 3, 2, 1$ and then $0$. The height is the rank. Light: what $A$ kills in each of them. Dark: what is left, the height of the next bar. The light part never grows.
+  The images of $I$, $A$, $A^2$ and $A^3$ for a matrix with five rows and columns, when the ranks are $5, 3, 2, 1$ and then $0$. The height is the rank. Upper part: what $A$ kills in each of them. Lower part: what is left, the height of the next bar. In the last bar nothing is left, so all of it is upper part. The upper part never grows.
 
 :::pause
 A matrix has $5$ rows and $5$ columns. Can the ranks of $I, A, A^2, A^3, A^4$ be $5, 3, 2, 0, 0$? Can they be $5, 3, 1, 0, 0$? What follows if two neighbours in the list are equal?
@@ -62,6 +64,8 @@ If two neighbours are equal, the drop is $0$, and all later drops are $0$ too. S
 :::
 
 ::drills powers
+
+::live lin-rank/own-ranks
 
 ## Two factors
 
@@ -119,7 +123,9 @@ Get the lower bound from the upper one, without a new argument about images.
 Write $A = (A + B) + (-B)$. The matrices $B$ and $-B$ have the same rank. So $\operatorname{rank} A \le \operatorname{rank}(A + B) + \operatorname{rank} B$, that is, $\operatorname{rank} A - \operatorname{rank} B \le \operatorname{rank}(A + B)$. Exchange $A$ and $B$ for the other sign.
 :::
 
-You know this pattern from the absolute value: $\big||x| - |y|\big| \le |x + y| \le |x| + |y|$. Indeed one can take $\operatorname{rank}(A - B)$ as the *distance* of two matrices. It is $0$ only if they are equal, it is the same in both directions, and a detour is never shorter. A matrix of rank $r$ is [a sum of $r$ products of a column and a row](/read/dev.lin.rank.rows.thousand-rows). So in this distance two matrices are close if they differ by a few such products, even if every single number is different.
+You know this pattern from the absolute value: $\big||x| - |y|\big| \le |x + y| \le |x| + |y|$. Indeed one can take $\operatorname{rank}(A - B)$ as the *distance* of two matrices. It is $0$ only if they are equal, it is the same in both directions, and [a detour is never shorter][^elsewhere]. A matrix of rank $r$ is [a sum of $r$ products of a column and a row](/read/dev.lin.rank.rows.thousand-rows). So in this distance two matrices are close if they differ by a few such products, even if every single number is different.
+
+[^elsewhere]: It is also unchanged if one adds the same matrix to both. But for real matrices with at least one row and one column it does not come from a length in the usual sense. Take a matrix $A \ne 0$. Then $2A$ should be twice as far from $0$ as $A$, and it has the same rank. [Which distances come from lengths?](/read/dev.ana.near.unit-ball.no-dents)
 
 ::drills sums
 

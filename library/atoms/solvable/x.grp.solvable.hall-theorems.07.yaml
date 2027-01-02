@@ -14,3 +14,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.solvable.sylow-system
+  capability: read
+  reason: The question asks to count the Sylow systems of the three groups.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: It asks for the subgroup of elements that normalise every member of a Sylow system.
+- atom: grp.cosets.index
+  capability: read
+  reason: It asks to compare the index of that subgroup with the count.
+- atom: grp.zoo.s4
+  capability: read
+  reason: The first group whose Sylow systems are counted is $S_4$.
+- atom: grp.zoo.a4
+  capability: read
+  reason: The second group is $A_4$, the alternating group on four points.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The third group is the dihedral group $D_{15}$.

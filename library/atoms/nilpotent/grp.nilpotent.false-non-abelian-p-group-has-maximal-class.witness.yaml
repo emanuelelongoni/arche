@@ -12,3 +12,10 @@ source:
   last: 492
 refutes: grp.nilpotent.false-non-abelian-p-group-has-maximal-class
 references: []
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The witness says $C_2 \times D_4$ has class $2$, not $3$, so the definition of nilpotency class is needed.
+- atom: grp.pgroups.eg-c2-times-d4
+  capability: read
+  reason: The group $C_2 \times D_4$, its order $2^4$ and its centre of order $4$ are supplied by the example on this group.

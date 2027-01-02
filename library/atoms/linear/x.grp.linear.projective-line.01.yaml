@@ -16,3 +16,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: It defines the projective line $P^1(F)$ and the Möbius maps represented by matrices, which the question gives by matrices.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: It says that over the primes $5$ and $7$ every non-zero residue class can be divided by, as required for finding all images and fixed points.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The question asks for the fixed points of each Möbius map.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The cycle type of the resulting permutation of the projective line is asked for.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The order of each Möbius map is asked for.

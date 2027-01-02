@@ -52,3 +52,14 @@ requires:
 - atom: grp.homs.homomorphism
   capability: apply
   reason: Use product preservation to evaluate a proposed sign homomorphism on any factorisation.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSign/ParityReduces.lean
+  declaration: Arche.Lessons.CertFour.PermSign.ParityReduces.reverseOneFactorisation
+  scope: 'Statement for every n, with parts 1, 2, 3 of the parity theorem as propositions about lists of transpositions
+    of Fin n: part 1 implies part 2; part 2 implies part 1; part 2 implies that there is exactly one function with
+    value (-1)^m on every product of m transpositions, that it is sgn (1 on products of an even number of transpositions,
+    -1 otherwise), that sgn is a homomorphism with value -1 on transpositions, and that it is onto for n >= 2; a
+    homomorphism with value -1 on transpositions implies part 2 and equals sgn. Proof as in the atom: one word read
+    backwards before the other, the empty product, two words one after the other, evaluation of the homomorphism
+    on a word. Mathlib supplies that every permutation of a finite set is a product of transpositions. Mathlib''s
+    sign is not used.'

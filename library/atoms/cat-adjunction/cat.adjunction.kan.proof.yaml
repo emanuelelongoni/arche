@@ -23,6 +23,25 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: cat.forget.functor
+  capability: read
+  reason: The construction uses functors $K$, $F$ and $H$, their action on arrows, and preservation of composites when $L(h)$ is defined.
+- atom: cat.bidual.transformation
+  capability: apply
+  reason: Natural transformations are compared component by component, and naturality gives $t_{a',f'}F(u)=t_{a,f'K(u)}$ and $H(h)t_{a,f}=t_{a,hf}$.
+- atom: cat.limits.colimit
+  capability: apply
+  reason: For each $b$ the object $L(b)$ is a colimit, and its arrows $\iota_{a,f}$ give the required bijection; the case of a category with a terminal object follows from the same universal property.
+- atom: cat.forget.tests
+  capability: read
+  reason: Full faithfulness of $K$ says that every $f:Ka\to Ka_0$ is $K(u)$ for exactly one $u:a\to a_0$.
+- atom: cat.cancel.initial
+  capability: read
+  reason: The notion of a terminal object is used when $(a_0,1)$ is seen to be terminal in $K/b$.
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: The value of the colimit at a terminal object gives an isomorphism $\iota_{a_0,1}:F(a_0)\to L(Ka_0)$, which yields $LK\cong F$.
 proves: cat.adjunction.kan
 parts:
 - id: idea

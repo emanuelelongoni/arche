@@ -28,6 +28,22 @@ references:
 - grp.pgroups.order-p-squared-classification.proof-distinct-by-elements-of-order-p
 - grp.pgroups.two-groups-of-maximal-class-data
 - tech.count-elements-by-order
+requires:
+- atom: grp.actions.count-of-elements-of-order-p
+  capability: apply
+  reason: The first sentence divides the number of elements of order $p$ by $p - 1$, and the same division is used for $8/2$ and $26/2$.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: The counts of elements of orders $1,2,3$ in $C_{32}$, $C_{27}$, $C_{16}$ and $C_9$ come from the element orders in a cyclic group.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The solutions of $g^2 = e$ in $C_{16} \times C_2$ and of $g^3 = e$ in $C_9 \times C_3$ are counted componentwise in the direct product.
+- atom: grp.pgroups.two-groups-of-maximal-class-data
+  capability: apply
+  reason: This theorem supplies the involution counts $17,1,9,3$ for the dihedral, quaternion, semidihedral and modular groups of order $32$.
+- atom: grp.pgroups.modular-group-properties
+  capability: apply
+  reason: Part 4 gives that $M_{27}$ has the same number of elements of each order as $C_9 \times C_3$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]]: the subgroups of order $p$ are counted through the elements of

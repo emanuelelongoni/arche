@@ -19,3 +19,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The notation $G=\langle x,y\mid x^2=y^2\rangle$ is the presentation of the group in the question.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (b) asks that $x y^{-1}$ have infinite order, so the definition of the order of an element is needed.

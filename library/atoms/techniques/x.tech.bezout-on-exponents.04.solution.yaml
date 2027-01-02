@@ -25,6 +25,10 @@ references:
 - grp.foundations.false-two-consecutive-powers
 - grp.foundations.three-consecutive-powers
 - tech.bezout-on-exponents
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: They turn $(x^3)^2$ into $x^6$ and $(x^5)^{-1}$ into a power so that $x=x^{6-5}=(x^3)^2(x^5)^{-1}$, and give the same reduction $y^{6-5}=y$.
 annotations:
   technique_note:
   - '[[tech.bezout-on-exponents]].'

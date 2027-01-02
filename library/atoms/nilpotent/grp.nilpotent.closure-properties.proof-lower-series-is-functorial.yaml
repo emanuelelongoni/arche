@@ -3,7 +3,7 @@ kind: proof
 cluster: nilpotent
 status: draft
 body: |-
-  **Proof A of the closure theorem: follow the lower central series.**
+  **Proof of the closure theorem: follow the lower central series.**
 
   *Idea.* The lower central series of a subgroup sits inside that of $G$, the lower central series of a quotient is the image of that of $G$, and the lower central series of a product is the product of those of the factors. So when $\gamma_{c+1}(G)$ is trivial, so are the corresponding terms for subgroups and quotients.
 
@@ -53,16 +53,21 @@ annotations:
 requires:
 - atom: grp.nilpotent.series-terms-characteristic
   capability: apply
-  reason: Subgroup inclusions send lower terms into lower terms, while quotient maps send them onto lower
-    terms.
+  reason: Subgroup inclusions send lower terms into lower terms, while quotient maps send them onto lower terms.
 - atom: grp.nilpotent.series-of-products
   capability: apply
-  reason: The lower term of a finite product is trivial exactly when the corresponding terms of all factors
-    are trivial.
+  reason: The lower term of a finite product is trivial exactly when the corresponding terms of all factors are
+    trivial.
 - atom: grp.nilpotent.nilpotent-group
   capability: apply
-  reason: The class is the first index at which the lower series reaches the identity, with the offset
-    by one.
+  reason: The class is the first index at which the lower series reaches the identity, with the offset by one.
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: Every homomorphic image is a quotient by the kernel.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/ClosureOfNilpotency.lean
+  declaration: Arche.Lessons.Nilpotent.ClosureOfNilpotency.lower_series_is_functorial
+  scope: 'All three parts, without any finiteness of the groups: subgroups, quotients and homomorphic images, and
+    products of k nilpotent groups, whose class is the maximum of the classes (0 when k = 0). The route is that
+    of the prose, with an induction on k from the formula for two factors, which is taken from Mathlib. The remarks
+    after the theorem on infinitely many factors are not part of this certificate.'

@@ -22,6 +22,22 @@ references:
 - grp.nilpotent.maximal-subgroups-normal
 - grp.pgroups.false-frattini-of-subgroup-in-general
 - grp.pgroups.frattini-of-subgroups-and-quotients
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: Steps 1 and 5 interpret $\Phi(G)$ and $\Phi(H)$ through their maximal subgroups.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: 'The contradiction at step 4 depends on the definition of a maximal subgroup: $\langle M, L \rangle$ strictly larger than $M$ must be $G$.'
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Part 1 makes $HM$ a subgroup, so maximality of $M$ gives $HM=G$, and part 4 gives $H/(H\cap M) \cong HM/M=G/M$.
+- atom: grp.cosets.prime-index-maximal
+  capability: apply
+  reason: Once $H \cap M$ has index $p$ in $H$, the prime-index theorem makes it a maximal subgroup of $H$.
+- atom: grp.nilpotent.maximal-subgroups-normal
+  capability: apply
+  reason: For a finite nilpotent group it says every maximal subgroup is normal of prime index, which makes step 4 valid there.
 annotations:
   technique_note:
   - None from the registry. The flaw is found by testing the step against a group in which the conclusion

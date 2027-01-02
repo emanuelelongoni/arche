@@ -1,0 +1,67 @@
+id: top.orbits.watched-quantity.proof
+kind: proof
+cluster: top-orbits
+status: draft
+title: A falling sequence has one limit
+gist: Along the orbit the quantity falls to one limit, which it must take at every point that the orbit approaches
+  again and again.
+body: |-
+  *The argument*
+
+  *Step 1.* There is a number $c$ with $V(q)=c$ for all $q\in\omega(x)$. The numbers $V(T^n(x))$ do not increase. Let $q\in\omega(x)$, and let $T^{n_k}(x)\to q$ with $n_1<n_2<\cdots$. Then $V(T^{n_k}(x))\to V(q)$. A sequence that does not increase and has a convergent subsequence converges to the same limit. So $V(q)=\lim V(T^n(x))$, and this number does not depend on $q$. As $T(q)\in\omega(x)$ by [[top.orbits.limit-set-basics]] (a), also $V(T(q))=V(q)$.
+
+  *Step 2.* Under the hypotheses of (b) every point of $\omega(x)$ is a fixed point. By Step 1 $V(T(q))=V(q)$ for $q\in\omega(x)$, and for a point that is not fixed this is excluded.
+
+  *Step 3.* Under the hypotheses of (b) the orbit of $x$ converges to a fixed point. By Steps 1 and 2 $\omega(x)$ consists of fixed points on one level of $V$, so it is finite. By [[top.orbits.finite-limit-set]] it is a single cycle. A cycle that contains a fixed point has only one point. So $\omega(x)$ is one point, and the orbit converges to it. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.orbits.watched-quantity
+requires:
+- atom: top.orbits.limit-set-basics
+  capability: apply
+  reason: The limit set is invariant.
+- atom: top.orbits.finite-limit-set
+  capability: apply
+  reason: A finite limit set is a cycle, and the orbit follows it.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a number $c$ with $V(q)=c$ for all $q\in\omega(x)$.
+  title: One value on the limit set
+- id: s2
+  output: Under the hypotheses of (b) every point of $\omega(x)$ is a fixed point.
+  title: Only fixed points are left
+  after:
+  - s1
+- id: s3
+  output: Under the hypotheses of (b) the orbit of $x$ converges to a fixed point.
+  title: The orbit converges
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $V$ and $T$ are continuous
+  used_in:
+  - s1
+  - s3
+- hypothesis: $V(T(y))\le V(y)$ for all $y$
+  used_in:
+  - s1
+- hypothesis: $V(T(y))<V(y)$ if $y$ is not fixed
+  used_in:
+  - s2
+- hypothesis: On each level there are finitely many fixed points
+  used_in:
+  - s3
+- hypothesis: $X$ is compact
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N14Orbits/WatchedQuantity.lean
+  declaration: Arche.Lessons.Next.N14Orbits.WatchedQuantity.watched_quantity
+  scope: Parts (a) and (b), by the three steps of the prose, with the limit of the falling sequence V(T^n(x)) and
+    the certified theorem on finite limit sets. If the limit set is empty, part (a) holds with any constant.

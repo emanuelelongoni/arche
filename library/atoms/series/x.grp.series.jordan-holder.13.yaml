@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: Part (a) assumes that $G$ has a composition series and asks what happens under $G\cong G\times H$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Both parts use the direct products $G\times H$ and $V\times C_2$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The assertions in both parts are stated using the isomorphism relation $\cong$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The group $C_2$ in part (b) is cyclic of order $2$.

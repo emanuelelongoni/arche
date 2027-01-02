@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { VERSION } from "../../lib/study/backup";
 import { board, device, drawn, look, settled, signIn, write } from "./account";
 
 const READING = "/read/dev.grp.cosets.lagrange.equal-cosets";
@@ -20,10 +21,10 @@ test("the account answers nobody else", async ({ page, request }) => {
   expect((await request.delete("/api/papers?reader=user-anna")).status()).toBe(401);
   await signIn(page, "closed");
   const ask = (reader: string) =>
-    page.evaluate(async (reader) => {
-      const body = await new Response(new Blob([JSON.stringify({ reader, form: 1, since: 0, send: [] })]).stream().pipeThrough(new CompressionStream("gzip"))).blob();
+    page.evaluate(async ({ reader, form }) => {
+      const body = await new Response(new Blob([JSON.stringify({ reader, form, since: 0, send: [] })]).stream().pipeThrough(new CompressionStream("gzip"))).blob();
       return (await fetch("/api/papers", { method: "POST", body })).status;
-    }, reader);
+    }, { reader, form: VERSION });
   expect(await ask("user-closed")).toBe(200);
   expect(await ask("user-anna")).toBe(409);
 });
@@ -33,16 +34,16 @@ test("a page written on one device appears on another, also while it is open the
   await signIn(pad, "two");
   await signIn(mac, "two");
   await pad.goto(READING);
-  await write(pad, 400);
-  await write(pad, 430);
+  await write(pad, 520);
+  await write(pad, 550);
   await settled(pad);
   await mac.goto(READING);
   await expect(drawn(mac)).toHaveCount(2);
   // Both write on it now, each without having seen the other's.
   await pad.goto(READING);
   await expect(drawn(pad)).toHaveCount(2);
-  await write(mac, 460);
-  await write(pad, 490);
+  await write(mac, 580);
+  await write(pad, 610);
   await expect(async () => {
     await look(mac);
     await look(pad);

@@ -1,0 +1,27 @@
+id: x.fld.power.cyclic-again
+kind: problem
+cluster: fld-power
+status: draft
+title: Finite groups inside a division ring
+gist: A finite group of nonzero elements in a division ring is examined, and the characteristic decides whether
+  it has to be cyclic.
+body: |-
+  Let $D$ be a division ring with $0\ne1$, not necessarily finite, and let $G$ be a finite subgroup of the group of its nonzero elements.
+
+  (a) Suppose that $p\cdot1=0$ in $D$ for some prime $p$. Show that $G$ is cyclic.
+
+  (b) Is this also true if no multiple $m\cdot1$ with $m\ge1$ is $0$? Which step of your proof fails?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.witt.wedderburn
+  capability: apply
+  reason: Finite division rings commute.
+exercises:
+- atom: ring.witt.wedderburn
+  capability: select
+cue: unnamed
+difficulty:
+- idea

@@ -20,3 +20,13 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question specifies an element $x$ of order $2^{n-1}$ in a group of order $2^n$.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The conditions $y\notin\langle x\rangle$ and the appearances of $\langle x\rangle$ use generated subgroups.
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: read
+  reason: The claim is that the relations force the dihedral $2$-group.

@@ -1,0 +1,31 @@
+id: logic.finite.syntactic
+kind: statement
+cluster: logic-finite
+status: draft
+title: The smallest monoid of a language
+gist: Two words count as the same if they may be exchanged inside every word, and the classes form the smallest
+  monoid that recognises the language.
+body: |-
+  Let $\Sigma$ be a finite alphabet and $L\subseteq\Sigma^*$. For words $u,v$ write $u\equiv v$ if for all $x,y\in\Sigma^*$
+  $$xuy\in L\iff xvy\in L.$$
+
+  (a) This is an equivalence relation. If $u\equiv v$ and $u'\equiv v'$, then $uu'\equiv vv'$. So the classes form a monoid $S(L)$ in which the class of $u$ times the class of $u'$ is the class of $uu'$. The language $L$ is a union of classes.
+
+  (b) Let $h:\Sigma^*\to M$ be a homomorphism to a monoid and $L=h^{-1}(P)$ for some $P\subseteq M$. If $h(u)=h(v)$, then $u\equiv v$. So there is a surjective homomorphism from the monoid $h(\Sigma^*)$ to $S(L)$ that sends $h(u)$ to the class of $u$.
+
+  (c) $L$ is regular if and only if $S(L)$ is finite. In this case $S(L)$ is isomorphic to the monoid of the maps $q\mapsto q\cdot u$ of the states of the smallest deterministic automaton for $L$, where a product means first the left map and then the right one.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.automata.monoid
+  capability: read
+  reason: Know what it means that a homomorphism to a monoid recognises a language.
+- atom: logic.automata.myhill-nerode
+  capability: read
+  reason: Part (c) speaks of the smallest deterministic automaton.
+relations:
+- relation: generalises
+  target: logic.automata.monoid
+  reason: The monoid is now determined by the language.

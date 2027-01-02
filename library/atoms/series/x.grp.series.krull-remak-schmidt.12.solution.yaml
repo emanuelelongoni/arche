@@ -42,6 +42,31 @@ references:
 - grp.series.krull-remak-schmidt
 - tech.recognise-a-product-from-inside
 - tech.tabulate-and-guess
+requires:
+- atom: grp.series.krull-remak-schmidt
+  capability: apply
+  reason: Starting from the coordinate decomposition of $C_p \times C_p$, it forces every Remak decomposition to consist of two subgroups of order $p$.
+- atom: grp.products.internal-direct-product-equivalents
+  capability: apply
+  reason: Two distinct subgroups of order $p$ meet only in $e$ and multiply to $C_p \times C_p$, so they form a direct decomposition.
+- atom: grp.series.indecomposable-cyclic-groups
+  capability: apply
+  reason: Parts 1 and 2 characterise the unique Remak decomposition of cyclic groups and supply the factors of orders $4$ and $3$ for $C_{12}$.
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: It expresses a finite abelian non-cyclic group as a direct product of cyclic subgroups of prime-power order, which are indecomposable.
+- atom: grp.products.crt
+  capability: apply
+  reason: If the prime-power orders were pairwise coprime, it would force $G$ to be cyclic, contrary to the hypothesis.
+- atom: grp.series.eg-remak-decompositions-of-three-abelian-groups
+  capability: apply
+  reason: It shows that $C_2 \times C_4$ has four Remak decompositions, as stated in the tests of the conjecture.
+- atom: comb.count.binomial
+  capability: read
+  reason: It counts the unordered pairs of different subgroups of order $p$, giving the formula $\binom{p+1}{2}$.
+- atom: grp.products.direct-factor-quotient
+  capability: apply
+  reason: Part 1 gives $G/R \cong \langle xy\rangle$ and $G/R \cong \langle x\rangle$, so $\langle xy\rangle \cong \langle x\rangle$.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]] for the formula and the conjecture. [[tech.recognise-a-product-from-inside]]:

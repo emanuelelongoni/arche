@@ -1,0 +1,32 @@
+id: x.alg.points.finite
+kind: problem
+cluster: alg-points
+status: draft
+title: From the order to the lattice and back
+gist: Find the irreducible divisors of 72, count the elements of the lattice of an order with four points, and count
+  homomorphisms by counting monotone maps.
+body: |-
+  (a) Find the irreducible elements of the lattice of the divisors of $72$, with their order. Check the number of divisors.
+
+  (b) Let $J$ have the four points $p,q,r,s$, where the only relations between different points are $p<r$, $q<r$ and $q<s$. How many elements has the distributive lattice that belongs to $J$? How many steps has a way from the bottom to the top?
+
+  (c) How many maps from the divisors of $8$ to the divisors of $72$ respect greatest common divisors and least common multiples and send $1$ to $1$ and $8$ to $72$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.order.birkhoff
+  capability: apply
+  reason: Lower sets of irreducible elements.
+- atom: cat.mirror.finite-orders
+  capability: apply
+  reason: Homomorphisms as monotone maps in the other direction.
+exercises:
+- atom: comb.order.birkhoff
+  capability: apply
+- atom: cat.mirror.finite-orders
+  capability: apply
+cue: named
+difficulty:
+- length

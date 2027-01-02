@@ -1,0 +1,23 @@
+id: logic.ordinals.no-shrink
+kind: statement
+cluster: logic-ordinals
+status: draft
+title: Nobody moves back
+gist: A map between ordinals that preserves the order never sends an ordinal to a smaller one, so a longer line
+  does not fit into a shorter one.
+body: |-
+  Let $\alpha$ and $\beta$ be ordinals, and let $f:\alpha\to\beta$ be a map such that $x<y$ implies $f(x)<f(y)$.
+
+  (a) Then $f(x)\ge x$ for all $x\in\alpha$.
+
+  (b) Then $\alpha\le\beta$.
+
+  (c) If $A$ is a set of ordinals smaller than $\beta$, then the ordinal that belongs to the well-ordered set $A$ is at most $\beta$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.sets.ordinals
+  capability: read
+  reason: Ordinals and their order.

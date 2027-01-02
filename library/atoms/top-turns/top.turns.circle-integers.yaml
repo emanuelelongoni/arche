@@ -1,0 +1,25 @@
+id: top.turns.circle-integers
+kind: statement
+cluster: top-turns
+status: draft
+title: The loops of the circle are the whole numbers
+gist: The degree is an isomorphism from the fundamental group of the circle to the integers.
+body: |-
+  Let $b\in S^1$. Homotopic loops at $b$ have the same degree, and
+  $$\pi_1(S^1,b)\to\mathbb Z,\qquad[\alpha]\mapsto\deg\alpha$$
+  is an isomorphism of groups. For $n\in\mathbb Z$ the loop $s\mapsto b\,e(ns)$ has the degree $n$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.loops.degree
+  capability: read
+  reason: The degree of a loop.
+- atom: top.loops.group
+  capability: read
+  reason: The fundamental group.
+relations:
+- relation: generalises
+  target: top.gear.winding
+  reason: The same theorem for the circle as the line modulo the integers and one base point.

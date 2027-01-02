@@ -22,6 +22,16 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: grp.zoo.roots-of-unity-cyclic
+  capability: read
+  reason: The number $\zeta=e^{2\pi i/k}$ has order exactly $k$, so $\zeta\ne1$ for $k\ge2$ and only the exponents divisible by $k$ give $1$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: After $\zeta^m=1$ or $\zeta^n=1$ is obtained, the criterion says that this forces $m$ or $n$ to be divisible by $k$.
+- atom: ring.divisors.field
+  capability: apply
+  reason: If the product of the two factors is $0$ in $\mathbb C$, one of the factors is $0$, so $\zeta^m=1$ or $\zeta^n=1$.
 proves: comb.games.bars
 parts:
 - id: idea
@@ -41,6 +51,13 @@ hypotheses:
 - hypothesis: There is a covering.
   used_in:
   - s2
+techniques:
+- atom: tech.find-an-invariant-of-the-moves
+  citation: The squares have powers of a root of unity as weights, and each bar covers squares with the sum $0$.
+    So laying a bar does not change the sum over the free squares, and a full covering needs the sum $0$ at the
+    start.
+  distance: 2
+  span: whole
 lean:
   path: lean/Arche/Lessons/Games/Bars.lean
   declaration: Arche.Lessons.Games.Bars.roots

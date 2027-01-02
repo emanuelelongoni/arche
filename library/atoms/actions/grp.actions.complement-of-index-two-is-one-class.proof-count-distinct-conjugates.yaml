@@ -3,7 +3,7 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof A of the theorem on the complement of an index-2 subgroup: count the conjugates by $H$.**
+  **Proof of the theorem on the complement of an index-2 subgroup: count the conjugates by $H$.**
 
   *Idea.* An element $a$ outside $H$ commutes with no element of $H$ other than $e$. So its $|H|$ conjugates by elements of $H$ are all different, and they fill the $|H|$ places outside $H$.
 
@@ -42,10 +42,9 @@ annotations:
   uses_note:
   - '[[grp.cosets.index-two-normal]], [[grp.actions.class-size-is-centraliser-index]], [[grp.cosets.lagrange]].'
   packaging:
-  - 'Direct. Step 2 lets only $H$ act by conjugation on $a$: the stabiliser of $a$ in $H$ is $C_G(a) \cap
-    H = \lbrace e \rbrace$, so the orbit of $a$ under $H$ has $|H|$ elements ([[tech.act-by-conjugation-on-elements]],
-    [[tech.restrict-the-action-to-a-subgroup]]). Step 3 is an inclusion between finite sets of equal size
-    ([[tech.compare-sizes-to-force-equality]]).'
+  - 'Direct. Step 2 lets only $H$ act by conjugation on $a$: the stabiliser of $a$ in $H$ is $C_G(a) \cap H = \lbrace
+    e \rbrace$, so the orbit of $a$ under $H$ has $|H|$ elements ([[tech.act-by-conjugation-on-elements]], [[tech.restrict-the-action-to-a-subgroup]]).
+    Step 3 is an inclusion between finite sets of equal size ([[tech.compare-sizes-to-force-equality]]).'
 requires:
 - atom: grp.cosets.index-two-normal
   capability: apply
@@ -62,3 +61,10 @@ requires:
 - atom: grp.actions.orbit-stabiliser-finite-count
   capability: apply
   reason: Make the size of the centraliser two when the complement is a single class.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/ComplementOfIndexTwo.lean
+  declaration: Arche.Lessons.Catalogue.Actions.ComplementOfIndexTwo.certificate
+  scope: 'All three parts: normality and the separation of H from its complement for any group, and for finite groups
+    the equivalence of (i) and (ii) and the description of the centralisers and orders of the elements outside H.
+    It follows the prose, with the conjugates by elements of H shown distinct and counted; that a subgroup of index
+    2 is normal and that the size of a class is the index of a centraliser are taken from Mathlib.'

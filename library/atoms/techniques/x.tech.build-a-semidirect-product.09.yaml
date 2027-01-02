@@ -24,3 +24,28 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The statement asks for a non-abelian group, so it uses the failure of commutativity.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The statement asks for an element of order $p^2$, so the definition of element order is used.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: The group $\mathbb{Z}/p^2$ in the lines about $\mu_t$ is the cyclic residue group modulo $p^2$.
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: The expansion $(1+p)^p=1+p\cdot p+\binom{p}{2}p^2+\dots+p^p$ is the binomial theorem at work.
+- atom: grp.homs.existence-of-homs-from-cyclic
+  capability: apply
+  reason: The assertion that there is a homomorphism $f\colon C_p\to\operatorname{Aut}(\mathbb{Z}/p^2)$ with $f(b)=\mu_t$ is the criterion for a homomorphism from a cyclic group.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The group $G=\mathbb{Z}/p^2\rtimes_f C_p$ is a semidirect product constructed from $f$.
+- atom: grp.products.semidirect-abelian-iff
+  capability: apply
+  reason: The claim that $G$ is not abelian because $f$ is not trivial uses the commutativity criterion for semidirect products.
+- atom: grp.zoo.cn-automorphisms
+  capability: apply
+  reason: It defines $\mu_t$ on $\mathbb{Z}/p^2$ and shows that $\mu_t$ is an automorphism exactly when $\gcd(t,p^2)=1$, and how such power maps compose.

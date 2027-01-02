@@ -47,13 +47,27 @@ annotations:
   uses_note:
   - '[[grp.actions.eg-cube-rotations]], [[grp.actions.colouring-count]].'
   packaging:
-  - 'Direct: $24$ rotations are found, shown to be all of the group by counting, and sorted into five
-    kinds.'
+  - 'Direct: $24$ rotations are found, shown to be all of the group by counting, and sorted into five kinds.'
+techniques:
+- atom: tech.choose-coordinates-that-fit
+  citation: The cube is placed with its vertices at $(\pm1,\pm1,\pm1)$. Then its $24$ rotations are the signed permutation
+    matrices of determinant $1$, and they fall into five kinds that can be listed.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.actions.eg-cube-rotations
   capability: apply
-  reason: Identify the cube’s signed-coordinate rotations and their action on vertices, face centres and
-    edge midpoints.
+  reason: Identify the cube’s signed-coordinate rotations and their action on vertices, face centres and edge midpoints.
 - atom: grp.actions.colouring-count
   capability: apply
   reason: Average the monomials with exponents given by the verified cycle counts on each set of features.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/CubeColourings.lean
+  declaration: Arche.Lessons.Catalogue.Actions.CubeColourings.cube_colourings
+  scope: The three counts, for colourings with values in any finite set of k colours. The cube has its corners at
+    (±1, ±1, ±1), the group is that of the rotations about the origin, as real matrices, that carry this set of
+    corners to itself, and faces and edges are named by their centres and midpoints, as in the prose. The 24 signed
+    permutation matrices of determinant 1 are shown to be the whole group because its order is 24, a fact taken
+    from the certificate of grp.zoo.s4-cube, and they are sorted into the five kinds with 1, 6, 3, 8 and 6 members.
+    The cycle counts of each rotation are found by a finite check over the list, not by the argument on fixed points
+    of the prose, and orbit counting then gives the polynomials.

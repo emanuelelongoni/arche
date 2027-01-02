@@ -24,6 +24,31 @@ references:
 - grp.actions.eg-left-regular-action
 - grp.actions.regular-criteria
 - x.grp.actions.orbit-stabiliser.14
+requires:
+- atom: grp.actions.decomposition-into-transitive-actions
+  capability: apply
+  reason: It says the same rule acts transitively on each orbit, and then the subset in (b) must be one orbit such as $GL_2(\mathbb{R}) \cdot y$.
+- atom: grp.actions.regular-criteria
+  capability: apply
+  reason: Part 2 with (b) implies (a) turns transitivity of $C$ and triviality of the stabiliser of $e_1$ into regularity.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The sets $\lbrace 0 \rbrace$ and $\mathbb{R}^2 \setminus \lbrace 0 \rbrace$ are found as the orbits of $0$ and of $e_1$.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The argument about a subset $Y$ on which the rule gives a transitive action uses that $Y$ must then be an orbit.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The stabiliser of $e_1$ consists of the matrices with first row $1, b$ and second row $0, d$ with $d \ne 0$.
+- atom: grp.actions.free-action
+  capability: read
+  reason: The infinite stabiliser shows that the action is not free, and hence not regular.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: Invertibility and determinants of matrices in $GL_2(\mathbb{R})$ are used for $M_v$ and for the stabiliser of $e_1$.
+- atom: grp.foundations.eg-rotation-scaling-matrices
+  capability: apply
+  reason: The matrices with first row $a, -b$ and second row $b, a$ multiply and invert among themselves, giving the copy of the non-zero complex numbers used for $C$.
 annotations:
   technique_note:
   - None from the registry. The orbits are read off from an invariant (being zero or not) and an explicit

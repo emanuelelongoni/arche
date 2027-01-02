@@ -1,0 +1,22 @@
+id: ring.near.finitely-many-points
+kind: statement
+cluster: ring-near
+status: draft
+title: Finitely many points need no additional generator
+gist: Over a ring with finitely many maximal ideals the number of generators that is enough at each of them is enough
+  altogether.
+body: Let $R$ be a commutative ring with exactly the maximal ideals $P_1,\dots,P_k$, where $k\ge1$. Let $M$ be a
+  finitely generated $R$-module and $n\ge0$ a number with $\dim_{R/P_i}M/P_iM\le n$ for all $i$. Then $M$ is generated
+  by $n$ elements.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.maximal.definition
+  capability: read
+  reason: The points here are the maximal ideals.
+relations:
+- relation: illuminates
+  target: ring.near.minimal-generators
+  reason: With one maximal ideal this is the count of generators there.

@@ -1,0 +1,25 @@
+id: comb.approx.colour-gap
+kind: statement
+cluster: comb-approximation
+status: draft
+title: It is hard to count colours even nearly right
+gist: A fast method that never uses four thirds of the least number of colours would solve every problem in NP.
+body: For a finite graph $G$ with at least one vertex let $\chi(G)$ be the least number of colours for the vertices
+  such that joined vertices have different colours. Let $1\le c<\frac43$. Suppose that some algorithm finds in polynomial
+  time, for each such graph $G$, a colouring of this kind with at most $c\,\chi(G)$ colours. Then $\mathbf P=\mathbf{NP}$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: comb.approx.algorithm
+  capability: read
+  reason: What it means to guarantee a factor.
+- atom: logic.complexity.graphs
+  capability: read
+  reason: The problem whether three colours are enough.
+relations:
+- relation: contrasts-with
+  target: comb.chromatic.vizing
+  reason: For the edges of a graph one colour more than the largest degree is always enough, and for the vertices
+    even a factor below $\frac43$ can only be guaranteed quickly if $\mathbf P=\mathbf{NP}$.

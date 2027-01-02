@@ -1,0 +1,61 @@
+id: x.logic.finite.digit-group.solution
+kind: solution
+cluster: logic-finite
+status: draft
+title: Stretch by a power of two and shift
+gist: A word stretches by its length and shifts by its number, and these two can be chosen freely.
+body: |-
+  *The answer*
+
+  (a) They are the maps $x\mapsto2^jx+c$ with $0\le j<k$ and $c$ any remainder. (b) Only for $m=1$. For $m=7$ the order is $21$.
+
+  *The argument*
+
+  Let $[u]$ be the number with the binary form $u$ and $|u|$ the length of $u$.
+
+  *Step 1.* For every word $u$ and every remainder $x$ we have $x\cdot u=2^{|u|}x+[u]$ modulo $m$. This holds for $\varepsilon$. If it holds for $u$, then for a digit $a$ we get $x\cdot ua=2(2^{|u|}x+[u])+a=2^{|ua|}x+[ua]$.
+
+  *Step 2.* The maps of words are exactly the maps $x\mapsto2^jx+c$ with $0\le j<k$ and $0\le c<m$. By Step 1 every map of a word has this form, since $2^{|u|}$ depends only on the remainder of $|u|$ modulo $k$. Conversely let $j$ and $c$ be given. Choose $n\ge1$ with $n\equiv j$ modulo $k$ and $2^n>c$. Then $c$ can be written with $n$ binary digits, with zeros in front if necessary. This word gives the map.
+
+  *Step 3.* There are exactly $km$ such maps, and they form a group. The map determines $c$, its value at $0$, and then $2^j$, its value at $1$ minus $c$. The powers $2^j$ with $0\le j<k$ have different remainders, because $2$ has an inverse modulo $m$ and $k$ was chosen as small as possible. So different pairs give different maps. The maps are bijective, since $2$ has an inverse. The set is closed under composition, because words can be put one after the other, and the empty word gives the identity. Let $f$ be one of the maps. The set is finite, so $f^r=f^s$ for some $r<s$, and $f^{s-r}$ is the identity because $f$ is bijective. So $f^{s-r-1}$ is the inverse of $f$, and it belongs to the set. This proves (a).
+
+  *Step 4.* The group is commutative only for $m=1$, and for $m=7$ it has $21$ elements. First $0$ and then $1$ gives $x\mapsto4x+1$. First $1$ and then $0$ gives $x\mapsto4x+2$. These are different unless $m=1$, and for $m=1$ there is only one map. Modulo $7$ we have $2^3=8\equiv1$, and $2$ and $4$ are not $1$, so $k=3$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.logic.finite.digit-group
+requires:
+- atom: logic.finite.eg-divisible-by-three
+  capability: apply
+  reason: The number of a word grows with each digit by the rule used there.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every word $u$ and every remainder $x$ we have $x\cdot u=2^{|u|}x+[u]$ modulo $m$.
+  title: The map of a word
+- id: s2
+  output: The maps of words are exactly the maps $x\mapsto2^jx+c$ with $0\le j<k$ and $0\le c<m$.
+  title: Which maps occur
+  after:
+  - s1
+- id: s3
+  output: There are exactly $km$ such maps, and they form a group.
+  title: The order and the group
+  after:
+  - s2
+- id: s4
+  output: The group is commutative only for $m=1$, and for $m=7$ it has $21$ elements.
+  title: Commuting
+lean:
+  path: lean/Arche/Lessons/Next/N13Memory/DigitGroup.lean
+  declaration: Arche.Lessons.Next.N13Memory.DigitGroup.cert
+  scope: Both parts, by the four steps of the prose, for every odd m, with k the least exponent k≥1 with 2^k=1 modulo
+    m (its existence is proved too). The formula for the map of a word, the maps of words as exactly the maps x↦2^j
+    x+c with j<k and c<m, the subgroup of the permutations of the remainders whose elements are exactly these maps,
+    its order km, that it is commutative only for m=1, and k=3 and order 21 for m=7. In Step 2 the length is chosen
+    as j+km.

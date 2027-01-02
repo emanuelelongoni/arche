@@ -24,6 +24,22 @@ references:
 - grp.free.von-dyck
 - grp.free.word
 - tech.detect-in-a-concrete-model
+requires:
+- atom: grp.free.word
+  capability: apply
+  reason: It defines the value of a word and lets an inverse pair contribute $y_G y_G^{-1}=e$.
+- atom: grp.free.free-equivalence
+  capability: read
+  reason: Inserting or deleting an inverse pair is the move defining free equivalence, so the value argument applies to $u\sim v$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The counterexamples use the group $S_3$ and composition of its permutations right to left.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The cycle forms $\alpha = (1\,2)$ and $\beta = (1\,2\,3)$ and their products are computed in this notation.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The last paragraph uses commutation in an abelian group to turn $a_G b_G a_G^{-1} b_G^{-1}$ into the identity.
 annotations:
   technique_note:
   - '[[tech.detect-in-a-concrete-model]].'

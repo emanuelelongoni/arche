@@ -15,3 +15,10 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The argument concludes $xy\sim x'y'$ from $xy\sim x'y$ and $x'y\sim x'y'$ by transitivity of $\sim$.
+- atom: grp.order.well-defined-operation
+  capability: read
+  reason: The hypothesis that $\sim$ is compatible on the left and on the right is condition (c) of that entry.

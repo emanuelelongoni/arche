@@ -8,7 +8,7 @@ body: |-
   (a) Show that $g \cdot T = \rho(g)\, T\, \bar\rho(g)^{-1}$ makes $A$ a $G$-module, and that multiplication by $n$ is a bijection of $A$.
   (b) Let $s \colon U \to V$ be a linear map with $q \circ s = \mathrm{id}_U$. Show that $d(g) = \rho(g)\, s\, \bar\rho(g)^{-1} - s$ lies in $A$, and that $d \colon G \to A$ is a derivation.
   (c) Deduce that there is a linear map $s' \colon U \to V$ with $q \circ s' = \mathrm{id}_U$ that commutes with the action of $G$, and that $s'(U)$ is an invariant subspace with $V = W \oplus s'(U)$.
-  (d) Write $s'$ out, and compare with Proof A of [[grp.extensions.maschke]].
+  (d) Write $s'$ out, and compare with the projection-averaging proof of [[grp.extensions.maschke]].
 source:
   path: lessons/groups/extensions/12-mixed-sheet.md
   first: 780
@@ -19,3 +19,19 @@ task:
   form: prove
 references:
 - grp.extensions.maschke
+requires:
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The question starts with a finite-dimensional representation and an invariant subspace over a field.
+- atom: lin.spaces.quotient
+  capability: read
+  reason: The construction of the quotient vector space $U=V/W$ and of the quotient map $q$ is used throughout the question.
+- atom: grp.extensions.two-cocycle
+  capability: read
+  reason: Part (a) asks that a certain rule make $A$ a $G$-module, whose definition is given there.
+- atom: grp.extensions.derivation
+  capability: read
+  reason: Part (b) asks one to verify that the map $d$ is a derivation.
+- atom: grp.extensions.maschke
+  capability: reconstruct
+  reason: Part (d) compares the resulting average with the projection-averaging proof of Maschke's theorem.

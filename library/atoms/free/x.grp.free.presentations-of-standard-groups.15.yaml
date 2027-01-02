@@ -19,3 +19,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The problem asks for presentations of the five groups, so generator and relator notation is needed.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Parts (a) and (d) are written with direct products $C_2 \times S_3$ and $S_3 \times S_3$.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: Parts (b), (c) and (e) use semidirect products such as $C_4 \rtimes C_4$ and the action described by $a \mapsto a^2$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors $C_2$, $C_3$, $C_4$ and $C_7$ are cyclic groups.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The problem uses $S_3$ and $S_4$ and calls $S_3$ the permutations fixing $4$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Part (e) writes the elements of $V_4$ as $(1\,2)(3\,4)$ and similar products in cycle notation.

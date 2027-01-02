@@ -32,6 +32,31 @@ references:
 - grp.free.nielsen-schreier
 - grp.zoo.q-and-q-mod-z
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The proof begins with an injective homomorphism $\varphi$ from each group into $F$, so the definition of a homomorphism is its setting.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: It turns group products in $\mathbb{Q}$, $\mathbb{Z} \times \mathbb{Z}$ and $K$ into products of images, for example $\varphi(1/k)^k=\varphi(1)$.
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: Part (a) uses $1=k\cdot(1/k)$ in the additive group $\mathbb{Q}$ to write $x=\varphi(1/k)^k$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (b) uses the componentwise addition in $\mathbb{Z} \times \mathbb{Z}$ to see that $(1,0)$ and $(0,1)$ commute and that $(j,0)=(0,i)$ forces $i=j=0$.
+- atom: grp.free.free-groups-torsion-free
+  capability: apply
+  reason: Part (a) uses that $x=h^k$ with $h \ne e$ gives $\ell(x)=\ell(h^k)\ge k$.
+- atom: grp.free.commuting-elements
+  capability: apply
+  reason: Part (b) writes the commuting images as $s=w^i$ and $t=w^j$.
+- atom: grp.free.eg-z2-and-klein-bottle-group
+  capability: apply
+  reason: 'Part (c) uses the properties of $K$: $\beta^2$ commutes with $\alpha$ and $\beta$, while $\alpha$ and $\beta$ do not commute.'
+- atom: grp.free.centralisers-cyclic
+  capability: apply
+  reason: Part (c) invokes consequence 2 to forbid $\varphi(\alpha)$ and $\varphi(\beta)$ both commuting with the non-identity $\varphi(\beta^2)$ without commuting with each other.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]]: each part finds a property that a free group has and that passes

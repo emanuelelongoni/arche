@@ -1,0 +1,221 @@
+owner: dev.ana.duality.mazur.fine-stripes
+piles:
+- name: weak
+  title: Weakly, in norm, or not at all?
+  show: 2
+  place: after the two words
+  note: '*First ask every single instrument. Then ask for the distance.*'
+  items:
+  - id: dev.ana.duality.mazur.fine-stripes/three-sequences
+    marks:
+      purpose: decide-the-kind
+      capability: recognise
+      about:
+      - ana.duality.weak-bounded
+      needs: []
+      world: real
+      load: 2
+      belief: A sequence that does not converge in norm does not converge weakly.
+    form: choice
+    question: Which of these sequences in $\ell^2$ converge weakly but not in norm?
+    many: true
+    options:
+    - $e_n$
+    - $\frac1n\,e_n$
+    - $n\,e_n$
+    - $e_1 + e_n$
+    notes:
+    - ''
+    - Its length tends to $0$.
+    - Can the lengths of a weakly convergent sequence be unbounded?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: The $e_n$ have the length $1$ and run away. In the last the vector $e_1$ stands still and $e_n$ runs away from it, so the weak limit is
+      $e_1$. The second goes to $0$ in norm, and in the third the length grows without bound, so it does not converge weakly.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.duality.mazur.fine-stripes/one-or-all
+    marks:
+      purpose: order-of-choice
+      capability: explain
+      about:
+      - ana.duality.weak-bounded
+      needs: []
+      world: real
+      load: 1
+      belief: From some day on no instrument can tell the wall from grey.
+    form: choice
+    question: What does it mean that the walls converge weakly to grey?
+    options:
+    - From some day on no instrument can tell the wall from grey.
+    - For every instrument there is a day from which on it reports nearly grey.
+    - The points of the wall become grey.
+    notes:
+    - For each day some instrument can tell them apart, for example $f_n - \frac12$.
+    - ''
+    - They are always black or white.
+    answer: 1
+    explanation: First the instrument is fixed, then one waits long enough. If the day is fixed first, there is an instrument with stripes just as fine that tells the wall from grey. For convergence in norm one day must serve all instruments $f$ with $\|f\| \le 1$ at once, for each error that one allows. For weak convergence the day may depend on the instrument.
+    lean:
+      status: open
+      scope: To be written.
+- name: lost
+  title: What can get lost
+  show: 2
+  place: after the three ways to disappear
+  note: '*The length of the limit is at most the liminf of the lengths. It can be less.*'
+  items:
+  - id: dev.ana.duality.mazur.fine-stripes/limit-length
+    marks:
+      purpose: possible-lengths
+      capability: apply
+      about:
+      - ana.duality.weak-bounded
+      needs: []
+      world: real
+      load: 1
+      belief: The length is continuous for weak limits.
+    form: choice
+    question: Vectors $x_n$ of $\ell^2$, all of the length $3$, converge weakly to $x$. Which values of $\|x\|$ are possible?
+    options:
+    - Only $3$
+    - Only $0$
+    - Any number from $0$ to $3$
+    - Any number from $3$ on
+    notes:
+    - Think of $e_n$.
+    - A constant sequence converges too.
+    - ''
+    - An honest measurement shows the full length of $x$.
+    answer: 2
+    explanation: It is at most $3$. Now take $x_n = ae_1 + \sqrt{9 - a^2}\,e_n$ with $n \ge 2$ and $0 \le a \le 3$. The limit is $ae_1$. So every
+      length from $0$ to $3$ occurs.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.duality.mazur.fine-stripes/mean-of-square
+    marks:
+      purpose: limit-of-squares
+      capability: apply
+      about:
+      - ana.duality.weak-bounded
+      needs: []
+      world: real
+      load: 1
+      belief: Weak limits may be squared.
+    form: numbers
+    question: The functions $h_n(t) = 1 + \sin(2\pi nt)$ converge weakly to $1$. To which number do the integrals $\int_0^1h_n(t)^2\,dt$ tend?
+    answer: 1.5
+    explanation: $h_n^2 = 1 + 2\sin(2\pi nt) + \sin^2(2\pi nt)$, and the integrals are $1$, $0$ and $\frac12$. The limit function has only $1$. The other
+      half sits in the oscillation.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.duality.mazur.fine-stripes/which-way
+    marks:
+      purpose: name-the-way
+      capability: recognise
+      about:
+      - ana.duality.weak-bounded
+      needs: []
+      world: real
+      load: 1
+      belief: A function that stays at one place does not disappear.
+    form: choice
+    question: On the interval from $0$ to $1$ let $h_n = \sqrt n$ between $\frac12$ and $\frac12 + \frac1n$, and $0$ elsewhere, for $n \ge 2$. How does the length disappear?
+    options:
+    - By oscillating
+    - By concentrating
+    - By running away
+    notes:
+    - For each $n$ it is a single step on one interval.
+    - ''
+    - It stays near $\frac12$.
+    answer: 1
+    explanation: The function gets higher and narrower at one place. Its square has the integral $1$ for every $n \ge 2$, but the piece on which it lives has a length that goes to $0$. The square of a measurement $\int gh_n$ with $g$ in $L^2$ is at most the integral of $g^2$ over this piece, and so the measurements tend to $0$.
+    lean:
+      status: open
+      scope: To be written.
+- name: averages
+  title: Averages
+  show: 2
+  place: after the proof of Mazur's theorem
+  note: '*Convex and closed: then weak limits stay inside.*'
+  items:
+  - id: dev.ana.duality.mazur.fine-stripes/average-en
+    marks:
+      purpose: length-of-average
+      capability: apply
+      about:
+      - ana.duality.mazur
+      needs: []
+      world: real
+      load: 1
+      belief: An average of vectors of length one has the length one.
+    form: numbers
+    question: In $\ell^2$ take the average of $e_1, \dots, e_{100}$. What is its length?
+    answer: 0.1
+    explanation: It has $100$ entries $\frac1{100}$, so the length is $\sqrt{100 \cdot \frac1{10000}} = \frac1{10}$. Each $e_n$ has the length $1$, and
+      their averages come near to the weak limit $0$ like $\frac1{\sqrt N}$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.duality.mazur.fine-stripes/not-convex
+    marks:
+      purpose: closed-but-not-weakly
+      capability: recognise
+      about:
+      - ana.duality.mazur
+      needs: []
+      world: real
+      load: 2
+      belief: A closed set contains weak limits.
+    form: choice
+    question: Which sets in $\ell^2$ contain the weak limits of all their weakly convergent sequences?
+    many: true
+    options:
+    - The sphere $\|x\| = 1$
+    - The ball $\|x\| \le 1$
+    - The set of all $x$ with $x_1 \ge 5$
+    - The set $\{e_1, e_2, e_3, \dots\}$
+    notes:
+    - Think of $e_n$.
+    - ''
+    - ''
+    - What is the weak limit of $e_n$?
+    answer:
+    - 1
+    - 2
+    explanation: The ball and the half-space are closed and convex. The sphere of all vectors of length $1$ is closed, but it contains all $e_n$ and not
+      their weak limit $0$. The set of the $e_n$ is closed too, since its points keep the distance $\sqrt2$, and it has the same fault.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.duality.mazur.fine-stripes/flaw-average
+    marks:
+      purpose: which-averages
+      capability: explain
+      about:
+      - ana.duality.mazur
+      needs: []
+      world: real
+      load: 2
+      belief: The theorem speaks about the usual average.
+    form: choice
+    question: '"By Mazur''s theorem the averages $\frac1N(x_1 + \dots + x_N)$ of a weakly convergent sequence always converge in norm." What is wrong?'
+    options:
+    - Nothing
+    - The averages converge only weakly, never in norm.
+    - The theorem promises suitable averages, not these.
+    notes:
+    - Read (b) once more.
+    - Some averages do converge in norm.
+    - ''
+    answer: 2
+    explanation: The theorem promises that *some* averages do, with weights that one has to choose. For the plain averages it can go wrong. In $\ell^2$ let $e_1$ come twice, then $e_2$ four times, then $e_3$ eight times, and so on. This converges weakly to $0$. But at the end of the $e_j$ the entry $j$ of the average is $\frac{2^j}{2 + 4 + \dots + 2^j} > \frac12$.
+    lean:
+      status: open
+      scope: To be written.

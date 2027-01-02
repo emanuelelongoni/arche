@@ -16,3 +16,10 @@ source:
 references:
 - grp.extensions.central-extensions-of-cyclic
 - grp.extensions.eg-c9-two-ways
+requires:
+- atom: grp.extensions.central-extensions-of-cyclic
+  capability: apply
+  reason: The classification by $C_m / n C_m$ and the presentation $G \cong \mathbb{Z}^2 / \langle (m, 0), (-k, n) \rangle$ for $u^n = \iota(k)$ are exactly what this theorem supplies.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The claim that the lift $u$ has order $n$ times the order of $k$ in $C_m$ uses the notion of the order of an element.

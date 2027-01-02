@@ -31,6 +31,34 @@ references:
 - tech.factor-through-the-quotient
 - tech.lift-from-a-quotient
 - tech.work-in-a-quotient
+requires:
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The proof concludes $f(K)\subseteq K$ for every automorphism to establish that $K$ is characteristic.
+- atom: grp.homs.characteristic-equivalent-forms
+  capability: apply
+  reason: The equality $f^{-1}(H)=H$ used for the kernel comes from the equivalent descriptions of characteristic.
+- atom: grp.homs.characteristic-implies-normal
+  capability: apply
+  reason: The quotient $G/H$ exists in part (a) because a characteristic subgroup is normal.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: The map $\pi:G\to G/H$ is a homomorphism onto the quotient with kernel $H$.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: The induced map on the quotient sending $gH$ to $f(g)H$ exists because $H$ lies in the kernel of $\pi f$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Injectivity on the quotient follows because the kernel of the composite is exactly $H$.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: The composite $\pi f$ is a homomorphism before the quotient universal property can be applied.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The proof concludes that the induced map is an automorphism of $G/H$ and that the assignment is a homomorphism between automorphism groups.
+- atom: grp.homs.false-normal-is-characteristic.witness
+  capability: apply
+  reason: Part (c) uses $G=V_4$ and $H=K={e,a}$ as a normal subgroup that is not characteristic.
 annotations:
   technique_note:
   - '[[tech.factor-through-the-quotient]], [[tech.lift-from-a-quotient]], [[tech.work-in-a-quotient]].'

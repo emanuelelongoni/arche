@@ -16,6 +16,16 @@ references:
 - grp.products.crt
 - grp.series.counting-composition-series
 - x.grp.series.composition-series.11
+requires:
+- atom: grp.series.counting-composition-series
+  capability: apply
+  reason: Parts 2 and 3 give the elementary abelian counts, the value for $C_3 \times C_3$, and the coprime-product factor used in all four answers.
+- atom: grp.products.crt
+  capability: apply
+  reason: The Chinese remainder theorem identifies $C_{10}$ with $C_2 \times C_5$, allowing the regrouping in part (c).
+- atom: comb.count.binomial
+  capability: apply
+  reason: The binomial coefficient occurring in the coprime-product count must be evaluated as part of the factor for part (c).
 annotations:
   technique_note:
   - None from the registry. Each part evaluates the formulas of the counting theorem.

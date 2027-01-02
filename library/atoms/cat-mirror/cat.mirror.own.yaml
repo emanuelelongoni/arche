@@ -1,0 +1,27 @@
+id: cat.mirror.own
+kind: statement
+cluster: cat-mirror
+status: draft
+title: Categories that are their own mirror image
+gist: Sets with relations, and finite abelian groups, form categories that are equivalent to their opposites, so
+  that monic and epic, initial and terminal arrows and objects change places inside them.
+body: |-
+  (a) The category of sets and relations is isomorphic to its opposite. Each set is sent to itself and each relation $R$ from $A$ to $B$ to the relation $\{(b,a):(a,b)\in R\}$ from $B$ to $A$.
+
+  (b) For a finite abelian group $G$ let $\widehat G$ be the group of homomorphisms from $G$ to the nonzero complex numbers, and for $\varphi:G\to H$ let $\widehat\varphi:\widehat H\to\widehat G$ send $\psi$ to $\psi\circ\varphi$. This is an equivalence between the category of finite abelian groups and its opposite.
+
+  (c) If $D:\mathcal C^{op}\to\mathcal C$ is an equivalence, then an arrow $f$ of $\mathcal C$ is monic if and only if $D(f)$ is epic, and epic if and only if $D(f)$ is monic. The category $\mathcal C$ has an initial object if and only if it has a terminal one.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.bidual.equivalence
+  capability: read
+  reason: Equivalent categories are compared.
+- atom: cat.examples.relations
+  capability: read
+  reason: The first example is this category.
+- atom: grp.abelian.double-dual
+  capability: read
+  reason: The second example uses characters of characters.

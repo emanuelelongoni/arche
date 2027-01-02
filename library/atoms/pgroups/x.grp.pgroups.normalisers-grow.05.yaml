@@ -17,3 +17,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The subgroup $M$ is assumed to have index $p$ in $G$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The assertion to be proved is that $M$ is normal in $G$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Part (a) studies the subgroups between $M$ and $N_G(M)$.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: Part (c) uses the action of $G$ on the left cosets of $M$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Part (c) looks at the image of that action inside the symmetric group on the cosets.

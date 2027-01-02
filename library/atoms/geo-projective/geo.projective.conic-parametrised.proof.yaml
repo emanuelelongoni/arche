@@ -20,6 +20,16 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: geo.varieties.projective
+  capability: read
+  reason: The parametrization is a bijection onto the points with $Q=0$, so projective points and homogeneous equations must be understood.
+- atom: grp.linear.projective-space-action
+  capability: apply
+  reason: The known point $p$ is moved to $(0:0:1)$ by the action of an invertible linear map on projective points.
+- atom: ring.differentials.derivation
+  capability: read
+  reason: The condition that not all partial derivatives of $Q$ vanish at $p$ is used to see that the linear form $\ell$ is nonzero.
 proves: geo.projective.conic-parametrised
 parts:
 - id: idea

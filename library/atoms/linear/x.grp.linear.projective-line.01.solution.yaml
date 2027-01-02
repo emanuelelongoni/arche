@@ -19,10 +19,34 @@ techniques: []
 references:
 - grp.linear.fixed-points-of-mobius-maps
 - grp.linear.projective-line-action
+requires:
+- atom: grp.linear.projective-line-action
+  capability: apply
+  reason: 'It gives the rules used here: $0\mapsto\infty$ when the denominator vanishes, $\infty\mapsto a/c$, and composition of Möbius maps.'
+- atom: ring.residues.classes
+  capability: apply
+  reason: All additions and multiplications in $\mathbb{F}_5$ and $\mathbb{F}_7$ are done with residue-class arithmetic.
+- atom: ring.residues.prime-field
+  capability: apply
+  reason: Since $5$ and $7$ are prime, it makes the residue rings modulo $5$ and modulo $7$ fields, so the non-zero residues used as denominators have inverses.
+- atom: grp.linear.fixed-points-of-mobius-maps
+  capability: apply
+  reason: It gives the quadratic $z^2-z-2=0$ and the discriminant test used to check the fixed points $2$ and $4$.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The traced permutation has cycle type $4+1+1$ in (a) and $3+3+1+1$ in (b).
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It gives the orders $4$ and $3$ as the least common multiples of the cycle lengths in the two cases.
 annotations:
   technique_note:
-  - None from the registry. The images are computed from the formula of [[grp.linear.projective-line-action]]
-    and the fixed points from [[grp.linear.fixed-points-of-mobius-maps]].
+  - None from the registry. The images are computed from the formula of [[grp.linear.projective-line-action]] and
+    the fixed points from [[grp.linear.fixed-points-of-mobius-maps]].
   related_uses:
-  - The same computation for all $336$ elements of $PGL_2(\mathbb{F}_7)$ is Exercise 16; the map in (b)
-    has order $3$ over every field because its matrix $A$ satisfies $A^3 = -I$, as in Exercise 7.
+  - The same computation for all $336$ elements of $PGL_2(\mathbb{F}_7)$ is Exercise 16; the map in (b) has order
+    $3$ over every field because its matrix $A$ satisfies $A^3 = -I$, as in Exercise 7.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B31.lean
+  declaration: Arche.Lessons.Sol.L4.B31.line01
+  scope: 'Both maps: all images, the fixed points, the cycle type of the permutation and the order. The list of
+    inverses, the fixed-point quadratics and the discriminant are not stated.'

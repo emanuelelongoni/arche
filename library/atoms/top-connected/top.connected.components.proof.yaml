@@ -1,0 +1,68 @@
+id: top.connected.components.proof
+kind: proof
+cluster: top-connected
+status: draft
+title: A piece that is open together with the rest
+gist: The set of points that paths reach is open, and so is its complement, so a connected set cannot go beyond
+  it.
+body: |-
+  *The idea*
+
+  Going from one point to all connected sets around it produces the components, going along all paths the path components. If one can walk near each point, then no border can stop the walker: the reachable points form an open set, and so do the points that are not reachable.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The set $\{x\}$ is connected, so $x\in C(x)$. By [[top.connected.building]] (a) the union $C(x)$ is connected, and by its definition it contains every connected subset that contains $x$. By part (b) of the same statement the closure of $C(x)$ is connected. So it lies in $C(x)$, and $C(x)$ is closed. If $z\in C(x)\cap C(y)$, then $C(x)$ is a connected set that contains $z$, so $C(x)\subseteq C(z)$. Hence $x\in C(z)$, and in the same way $C(z)\subseteq C(x)$. So $C(x)=C(z)$, and likewise $C(y)=C(z)$.
+
+  *Step 2.* Part (b) holds. The constant path leads from $x$ to $x$. A path from $x$ to $y$, run backwards, leads from $y$ to $x$. Two paths, from $x$ to $y$ and from $y$ to $z$, are run one after the other, each at double speed. So being joined by a path is an equivalence relation, and the sets $P(x)$ are its classes. A path in $X$ that starts at $x$ stays in $P(x)$, since each of its points is reached by the part of the path up to this point. So $P(x)$ is path connected. By [[top.trace.forward]] it is connected, and it contains $x$. By Step 1 $P(x)\subseteq C(x)$.
+
+  *Step 3.* Part (c) holds. Let $y\in P(x)$, and let $W$ be a path connected neighbourhood of $y$. From $x$ a path leads to $y$ and on to every point of $W$. So $W\subseteq P(x)$, and $P(x)$ is open. The complement of $P(x)$ is the union of the other path components, which are open too. So $C(x)$ is the union of the disjoint sets $P(x)$ and $C(x)\setminus P(x)$, both open in $C(x)$. The first is not empty and $C(x)$ is connected, so the second is empty. This shows $C(x)=P(x)$, and the components are open. Now let $U\subseteq X$ have an open intersection with each component. A set that is open in an open component is open in $X$, and $U$ is the union of these intersections. So $U$ is open. The converse holds in every space.
+
+  *Step 4.* Part (d) holds. Let $U$ be an open subset of $\mathbb R^n$. Around each point of $U$ there is a ball that lies in $U$, and two points of a ball are joined by a segment in it. So (c) applies to $U$. The components of $U$ are open in $U$, hence in $\mathbb R^n$. Now let $n=1$. A component of $U$ is a nonempty connected open subset of $\mathbb R$. By [[top.connected.intervals]] it contains with two numbers all numbers between them, so it is an interval, and as it is open it has no least and no greatest element. Each component contains a rational number, and different components contain different ones, since they are disjoint. As the rational numbers are countable, there are only countably many components. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.connected.components
+requires:
+- atom: top.connected.building
+  capability: apply
+  reason: Unions with a common point and closures of connected sets are connected.
+- atom: top.trace.forward
+  capability: apply
+  reason: A path connected set is connected.
+- atom: top.connected.intervals
+  capability: apply
+  reason: It says which subsets of the line are connected.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The largest connected sets
+- id: s2
+  output: Part (b) holds.
+  title: The points that paths reach
+- id: s3
+  output: Part (c) holds.
+  title: Walking near every point makes the pieces open
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: Open sets in space and on the line
+  after:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N4Pieces/Components.lean
+  declaration: Arche.Lessons.Next.N4Pieces.Components.components
+  scope: All four parts, with C(x) defined as the union of the connected subsets that contain x and P(x) as the
+    set of end points of paths from x, along the four steps of the prose. In (d) the intervals on the line are the
+    components themselves, and countability comes from a rational number in each; that unions with a common point
+    and closures of connected sets are connected, and which subsets of the line are connected, is taken from Mathlib,
+    as the prose cites it.

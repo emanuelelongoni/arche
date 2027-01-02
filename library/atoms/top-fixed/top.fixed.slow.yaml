@@ -1,0 +1,30 @@
+id: top.fixed.slow
+kind: statement
+cluster: top-fixed
+status: draft
+title: How slowly an orbit arrives if the multiplier is one
+gist: If near zero the step takes from a positive x about a constant times a power higher than the first, every
+  positive orbit that tends to zero dies like a negative power of the time, with a factor that does not depend on
+  the start.
+body: |-
+  Let $c,q,r>0$ be real numbers and let $f:(0,r]\to(0,\infty)$ be a function with
+  $$\frac{x-f(x)}{x^{q+1}}\to c\qquad\text{for }x\to0.$$
+
+  (a) There is $\delta$ with $0<\delta\le r$ such that $0<f(x)<x$ for $0<x\le\delta$. If moreover $f$ is continuous on $(0,\delta]$, then every orbit that begins in $(0,\delta]$ tends to $0$.
+
+  (b) Let $x_0,x_1,\ldots$ be numbers in $(0,r]$ with $x_{n+1}=f(x_n)$ and $x_n\to0$. Then
+  $$n^{1/q}\,x_n\to\frac1{(qc)^{1/q}}\qquad\text{for }n\to\infty.$$
+
+  The limit does not depend on $x_0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.orbits.system
+  capability: read
+  reason: Know orbits.
+relations:
+- relation: contrasts-with
+  target: top.fixed.multiplier
+  reason: There the distance shrinks geometrically.

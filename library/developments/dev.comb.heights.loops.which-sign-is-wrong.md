@@ -5,6 +5,8 @@ status: draft
 commission: the reading "when-differences-come-from-heights" of the inquiry "graph-means" in docs/proposals/levels, asked for in issue 1582
 checks: dev.comb.heights.loops.which-sign-is-wrong/checks/
 mathematics: dev.comb.heights.loops.which-sign-is-wrong/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -25,7 +27,7 @@ Suppose that you may correct only one of the four signs. Which one do you choose
 
 You can choose any of them. Write *12 steps down* on it, and everything fits, since $4 + 4 + 4 - 12 = 0$. Or change all four signs to $0$. Or change two, or three. Only one thing is fixed: your corrections must add up to $-16$. So the mistake is real, and it has a size. But it has no place. It belongs to the whole way around.
 
-Is this always so? Here is a second walk. Four villages lie on a round road, $A$, $B$, $C$ and $D$. In the middle stands a hut $M$, with a path to each village. Again there is [a sign on each way][^villages], and again exactly one of the signs is wrong.
+Is this always so? Here is a second walk. Four villages lie on a round road, $A$, $B$, $C$ and $D$. In the middle stands a hut $M$, with a path to each village. Again there is [a sign on each way][^villages], but this time we know that exactly one of the signs is wrong.
 
 [^villages]: ![villages]
   Eight signs. Each number says how much one climbs in the direction of the arrow. Against the arrow one climbs the opposite.
@@ -41,6 +43,8 @@ If only one sign is wrong, it lies on each of the two bad triangles. They share 
 So this mistake did have a place, because the round trips overlap. One round trip can only say *that* something is wrong. Several can say *where*, if one knows that there is only one mistake.
 
 ::drills signs
+
+::live comb-heights/tower
 
 Two questions remain. Do round trips find every contradiction? And how many of them must one test?
 
@@ -137,7 +141,7 @@ And why can nobody be more clever, with fewer but longer walks? Look again at si
 [^other-groups]: Choose $a \ne 0$ in $A$. If $za \ne 0$ for every integer $z \ne 0$, solve the equations with integers $z_i$ that are not all $0$, and let $c_i = z_ia$. Otherwise some multiple $b$ of $a$ has a prime number $p$ as its order. Then find integers $z_i$, not all divisible by $p$, that solve the equations modulo $p$, and let $c_i = z_ib$. The [proof](/atom/comb.heights.tree) has the details.
 
 :::note
-*The same thing as equations.* To look for heights is to solve one linear equation for each edge. That [only a contradiction](/read/dev.lin.systems.obstruction.no-solution) can prevent a solution holds for all linear equations with real numbers. A contradiction is a combination of the equations that says $0 = 1$. Here they have a shape: they are cycles.
+*The same thing as equations.* To look for heights is to solve one linear equation for each edge. That [only a contradiction](/read/dev.lin.systems.obstruction.no-solution) can prevent a solution holds for all linear equations with real numbers. A contradiction is a combination of the equations that says $0 = 1$. Here one need not look at all combinations. If there is a contradiction, the equations along some cycle already add up to $0 = s$ with $s \ne 0$. Divide by $s$, and this says $0 = 1$.
 :::
 
 ::drills tests
@@ -167,8 +171,10 @@ Let a rectangle be divided into squares by a grid, and let $d$ be differences on
 
 The second part has one idea. Let everybody who crosses the line upwards climb $s$, and descend $s$ if they cross it downwards. [Nobody climbs anywhere else.][^line] These are differences too. Around the missing square their sum is $s$, because one crosses the line once. Around another square that the line meets, one crosses it once upwards and once downwards, so the sum is $0$. So our differences and these have the same sum around every square. Subtract them, and all sums are $0$. By the first part the rest comes from heights, so it adds nothing along a closed walk. Along such a walk our differences have the same sum as those of the line, and that is $w \cdot s$. *After one has subtracted what comes from heights, all that was wrong stands on this line.*
 
+::live comb-heights/yard
+
 [^line]: ![line]
-  The dark square is missing. An arrow is a step up by $s$, and all other edges are level.
+  The shaded square is missing. An arrow is a step up by $s$, and all other edges are level.
 
 And the line could have been another one, straight or not, from the hole to the border, as long as it passes through no corner of a stone. (Then one counts how often a walk crosses it from its right side to its left, as seen from the hole.) It only has to be somewhere.
 

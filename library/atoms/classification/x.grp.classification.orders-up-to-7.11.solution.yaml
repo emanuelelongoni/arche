@@ -27,6 +27,28 @@ references:
 - grp.classification.order-up-to-7
 - grp.foundations.subgroups-of-cyclic
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: The link limits the check to the pairs $C_4,V_4$ and $C_6,S_3$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: For $C_4$ and $C_6$ the number of subgroups is the number of divisors, by the theorem on subgroups of a cyclic group.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The count for $V_4$ uses its three involutions and its five subgroups.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: 'Lagrange''s theorem restricts the order of any subgroup to a divisor of the group order: $1,2,4$ for $V_4$ and $1,2,3,6$ for $S_3$.'
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A subgroup of order $2$ is $\lbrace e,x\rbrace$, and a subgroup of order $3$ needs two elements of order $3$, as groups of prime order are cyclic.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: For $S_3$ the text counts the transpositions, the two $3$-cycles and the whole group.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The subgroups of order $2$ are counted through the involutions $x$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]]: the number of subgroups is preserved by isomorphisms, and it

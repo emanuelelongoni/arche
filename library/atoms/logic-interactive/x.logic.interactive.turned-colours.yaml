@@ -1,0 +1,37 @@
+id: x.logic.interactive.turned-colours
+kind: problem
+cluster: logic-interactive
+status: draft
+title: Turning the colours instead of mixing them
+gist: Someone renames three colours only by turning them round, and the question is what a patient listener learns.
+body: |-
+  In the conversation of [[logic.interactive.three-colouring]] a prover saves effort. In each round he chooses the renaming $\pi$ uniformly from the three turns only: nobody changes, or $1\to2\to3\to1$, or $1\to3\to2\to1$. The verifier asks as before.
+
+  (a) Is a false claim still accepted with probability at most $(1-\frac1m)^t$?
+
+  (b) Let $G$ be connected, and let $\kappa$ be the colouring of the prover. The verifier has seen the answer for every edge at least once. Show that he can write down $\kappa$ up to a turn.
+
+  (c) Let $\pi$ be drawn from the six permutations of $\{1,2,3\}$ with any probabilities. Suppose that for all $i\ne j$ the pair $(\pi(i),\pi(j))$ has the same distribution. Show that all six permutations are equally likely.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.interactive.three-colouring
+  capability: read
+  reason: Parts (a) and (b) modify its renaming choices and use the verifier who opens the two boxes of an edge, so the original protocol and its bound must be known.
+- atom: comb.walks.connected
+  capability: read
+  reason: Part (b) assumes that $G$ is connected, and uses that every two vertices are joined by a walk along which the revealed colours can be compared.
+- atom: prob.finite.space
+  capability: read
+  reason: The renaming is chosen uniformly from three turns, and part (c) considers probabilities on the six permutations, so finite outcomes with weights are needed.
+- atom: prob.chance.law
+  capability: read
+  reason: Part (c) compares the distribution of $(\pi(i),\pi(j))$ with the six possible permutations of $\{1,2,3\}$, which is a statement about the law of random variables.
+exercises:
+- atom: logic.interactive.three-colouring
+  capability: apply
+cue: hinted
+difficulty:
+- idea

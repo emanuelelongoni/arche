@@ -3,7 +3,7 @@ kind: proof
 cluster: order
 status: draft
 body: |-
-  **Proof A of the theorem on levels: heights rise along the order.**
+  **Proof of the theorem on levels: heights rise along the order.**
 
   *Idea.* A longest chain ending at $x$ can be extended by any $y > x$, so the height function strictly increases along the order, and two elements of equal height are incomparable. A chain meets each antichain at most once, which gives the lower bound.
 
@@ -30,11 +30,16 @@ annotations:
   uses_note:
   - '[[grp.order.chains-and-antichains]].'
   packaging:
-  - 'Direct; statement 3 by counting. Statements 1 and 2 use [[tech.choose-an-extremal-object]]: statement
-    1 takes a longest chain ending at $x$ and extends it, and statement 2 takes a longest chain of $P$
-    and shows $h(c_k) = k$, since otherwise a longer chain of $P$ could be built.'
+  - 'Direct; statement 3 by counting. Statements 1 and 2 use [[tech.choose-an-extremal-object]]: statement 1 takes
+    a longest chain ending at $x$ and extends it, and statement 2 takes a longest chain of $P$ and shows $h(c_k)
+    = k$, since otherwise a longer chain of $P$ could be built.'
 requires:
 - atom: grp.order.chains-and-antichains
   capability: apply
-  reason: Appending a larger point enlarges a chain, and an antichain contains at most one element of
-    a chain.
+  reason: Appending a larger point enlarges a chain, and an antichain contains at most one element of a chain.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/LevelsOfFinitePosets.lean
+  declaration: Arche.Lessons.GroupProofs.Order.LevelsOfFinitePosets.levels_by_heights
+  scope: All three statements for every finite non-empty poset, with height and the heights of elements defined
+    by longest chains and shown to exist, then the bound rs in both forms. The proof follows the prose. The theorem
+    also contains the example showing that rs is attained, which the atom leaves to an exercise.

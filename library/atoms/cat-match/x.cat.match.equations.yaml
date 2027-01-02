@@ -1,0 +1,32 @@
+id: x.cat.match.equations
+kind: problem
+cluster: cat-match
+status: draft
+title: Which parts are given by one equation?
+gist: Decide for five inclusions whether they are the place where two maps agree.
+body: |-
+  Which of these inclusions is an equaliser of two arrows in the category that is named?
+
+  (a) $A_3$ in $S_3$, among groups.
+
+  (b) $\{e,(1\,2)\}$ in $S_3$, among groups. Give the two homomorphisms.
+
+  (c) The natural numbers with $0$ in the integers, both with addition, among monoids.
+
+  (d) $\{0,2,3,4,\dots\}$ in $\{0,1,2,3,\dots\}$, both with addition, among monoids. (Think of a number line on which there are two ones.)
+
+  (e) The integers in the fractions, among commutative rings with $1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.match.subgroup
+  capability: apply
+  reason: It answers the question for groups.
+- atom: cat.equalisers.epic
+  capability: apply
+  reason: An equaliser that is epic is an isomorphism.
+cue: hinted
+difficulty:
+- idea

@@ -34,12 +34,17 @@ annotations:
 requires:
 - atom: grp.pgroups.class-two-identities
   capability: apply
-  reason: Central commutator identities make the pairing independent of coset representatives, bilinear
-    and alternating.
+  reason: Central commutator identities make the pairing independent of coset representatives, bilinear and alternating.
 - atom: grp.solvable.derived-subgroup
   capability: apply
   reason: The values of the pairing are all commutators, which generate the derived subgroup.
 - atom: grp.pgroups.elementary-abelian
   capability: apply
-  reason: When the quotient is killed by p, additivity of the pairing gives linearity over the field of
-    p elements.
+  reason: When the quotient is killed by p, additivity of the pairing gives linearity over the field of p elements.
+lean:
+  path: lean/Arche/Lessons/PGroups/ClassTwoCommutators.lean
+  declaration: Arche.Lessons.PGroups.ClassTwoCommutators.commutatorPairing
+  scope: The pairing is defined on cosets of the centre by the well-definedness argument of the prose, and parts
+    1 to 4 are read off from the identities. For a prime p, if G/Z(G) has exponent dividing p and G' has order p,
+    every generator of G' gives a vector space structure and a unique exponent function, which is an alternating
+    bilinear form with trivial radical.

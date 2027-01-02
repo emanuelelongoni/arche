@@ -18,3 +18,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: Part (a) asks for $\Phi(G)$ and its order, so the Frattini subgroup of $G = Q_8 \times C_9$ must be defined.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The quaternion group $Q_8$ is one of the two direct factors in the object under study.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Part (c) asks for the least number of elements that generate $G$, so the notion of a generating set is needed.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Part (d) asks for the maximal subgroups of $G$ and their orders.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (b) asks to identify $G/\Phi(G)$ up to isomorphism, so the quotient-group construction is used.

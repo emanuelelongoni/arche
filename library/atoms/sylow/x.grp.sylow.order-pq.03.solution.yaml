@@ -21,11 +21,27 @@ references:
 - grp.sylow.order-pq-structure
 - grp.sylow.order-pq-structure.proof-smallest-prime-index
 - tech.count-elements-by-order
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem restricts the possible subgroup orders of a group of order $55$ to $1$, $5$, $11$ or $55$.
+- atom: grp.sylow.order-pq-structure
+  capability: apply
+  reason: It gives the unique subgroup $Q$ of order $11$, the value $n_5=11$ in the non-abelian case, and the fact that every element outside $Q$ has order $5$.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: Different subgroups of order $5$ meet only in the identity, so the eleven such subgroups give $11\cdot4=44$ distinct elements of order $5$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element of order $55$ would generate a subgroup of order $55$, equal to all of $G$, contradicting that $G$ is not cyclic.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Since $G$ is not abelian it is not cyclic, which is why an element of order $55$ is ruled out.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'
   related_uses:
-  - The same sorting of elements by order gives $n_p = q$ in Proof B of the structure theorem ([[grp.sylow.order-pq-structure.proof-smallest-prime-index]]).
+  - The same sorting of elements by order gives $n_p = q$ in the smallest-prime proof of the structure theorem ([[grp.sylow.order-pq-structure.proof-smallest-prime-index]]).
     The census of $\mathrm{Aff}_5(11)$ in [[grp.sylow.eg-affine-maps]] is this answer in a concrete group.
     Counting the elements of prime order that the Sylow subgroups must hold is the main tool of the lesson
     of this cluster on counting elements.

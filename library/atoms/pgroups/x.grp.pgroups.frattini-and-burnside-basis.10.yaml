@@ -19,3 +19,22 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Step 1 introduces a minimal generating set $S$ of the abelian group $A$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Steps 2 and 3 form the quotient group $A/pA$ and its quotient map.
+- atom: grp.pgroups.elementary-abelian
+  capability: read
+  reason: Step 2 uses that the elementary abelian $p$-group $A/pA$ is a vector space over $\mathbb{F}_p$.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: Step 3 says that the image of $S$ spans $A/pA$.
+- atom: grp.linear.linear-independence
+  capability: read
+  reason: Step 4 claims that the displayed images are linearly independent.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: Step 5 concludes that the images form a basis and hence $k=\dim A/pA$.

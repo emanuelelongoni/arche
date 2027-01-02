@@ -19,6 +19,16 @@ references:
 - grp.linear.transvection-properties
 - grp.linear.unitriangular-group
 - x.grp.linear.transvections.15
+requires:
+- atom: grp.linear.transvection-properties
+  capability: apply
+  reason: Part 1 identifies the fixed hyperplane as $\ker f$, part 2 gives $t_{u,cf_0}=t_{cu,f_0}$ and the direction parametrisation, and part 4 supplies the product formula.
+- atom: grp.linear.transvection
+  capability: read
+  reason: The notation $t_{u,f}$ and the condition $f(u)=0$ for a transvection are used throughout.
+- atom: grp.linear.projective-hyperplane-duality
+  capability: apply
+  reason: It supplies a nonzero form $f_0$ with $\ker f_0=H$ and that two forms with the same kernel are proportional.
 annotations:
   technique_note:
   - None from the registry. Each part writes the set as the image of an injective homomorphism from a

@@ -25,3 +25,13 @@ references:
 - grp.foundations.square-law-abelian
 - grp.zoo.a4
 - grp.zoo.dic3
+requires:
+- atom: grp.zoo.a4
+  capability: apply
+  reason: The first witness is $A_4$, and the entry defines it as the even permutations of four points and records its order $12$ and its elements by order, with one element of order $1$, three of order $2$ and eight of order $3$, which is used in listing its squares.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B08.lean
+  declaration: Arche.Lessons.Sol.L1.B08.squaresFormSubgroup
+  scope: In A4 and in the dicyclic group of order 12 the squares are as described and are not a subgroup; the squares
+    of every group of order less than 12 form a subgroup, with the stated sets in S3, D4, Q8 and D5; the claim is
+    false.

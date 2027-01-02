@@ -20,13 +20,13 @@ source:
   last: 188
 cited_uses:
 - atom: grp.actions.action
-  citation: '[[grp.actions.action]], [[grp.linear.general-linear-group]], and from linear algebra: injective
-    linear maps preserve independence; independent sets extend to bases; a square matrix is invertible
-    exactly when its columns form a basis.'
+  citation: '[[grp.actions.action]], [[grp.linear.general-linear-group]], and from linear algebra: injective linear
+    maps preserve independence; independent sets extend to bases; a square matrix is invertible exactly when its
+    columns form a basis.'
 - atom: grp.linear.general-linear-group
-  citation: '[[grp.actions.action]], [[grp.linear.general-linear-group]], and from linear algebra: injective
-    linear maps preserve independence; independent sets extend to bases; a square matrix is invertible
-    exactly when its columns form a basis.'
+  citation: '[[grp.actions.action]], [[grp.linear.general-linear-group]], and from linear algebra: injective linear
+    maps preserve independence; independent sets extend to bases; a square matrix is invertible exactly when its
+    columns form a basis.'
 proves: grp.linear.regular-action-on-bases
 scope_review: reconciled
 references:
@@ -34,9 +34,9 @@ references:
 - grp.linear.general-linear-group
 annotations:
   uses_note:
-  - '[[grp.actions.action]], [[grp.linear.general-linear-group]], and from linear algebra: injective linear
-    maps preserve independence; independent sets extend to bases; a square matrix is invertible exactly
-    when its columns form a basis.'
+  - '[[grp.actions.action]], [[grp.linear.general-linear-group]], and from linear algebra: injective linear maps
+    preserve independence; independent sets extend to bases; a square matrix is invertible exactly when its columns
+    form a basis.'
   packaging:
   - Direct; statements 2 and 3 are reduced to statement 1.
 requires:
@@ -50,3 +50,13 @@ requires:
 - atom: grp.order.basis-exists
   capability: apply
   reason: Extend independent tuples and bases of subspaces to full ordered bases before applying transitivity.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinBasics/RegularAction.lean
+  declaration: Arche.Lessons.CertFour.LinBasics.RegularAction.regular
+  scope: 'For every field F and every n. (1) g(v_1..v_n) = (gv_1..gv_n) is an action of GL_n(F) on ordered bases,
+    for two ordered bases exactly one g carries the first to the second, and g -> (ge_1..ge_n), the columns of g,
+    is a bijection onto the ordered bases. (2) For 0 <= k <= n the same rule is an action on independent k-tuples,
+    transitive, on a non-empty set. (3) For 0 <= k <= n, gW = {gw} is an action on k-dimensional subspaces, transitive,
+    on a non-empty set. The route is that of the atom: the matrix M_B with the basis as columns, h = M_B'' M_B^-1,
+    extension of a tuple to a basis, a basis of W. Mathlib supplies that a matrix with independent columns is invertible
+    and that independent sets extend to bases. The action laws are in Shared.lean.'

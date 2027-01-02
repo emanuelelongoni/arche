@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof A of the annihilator correspondence: inclusions and counts.**
+  **Proof of the annihilator correspondence: inclusions and counts.**
 
   *Idea.* Each annihilator contains, by definition, what it must; the sizes, all computed from the extension theorem and the double dual, leave no room for more.
 
@@ -22,17 +22,13 @@ source:
   last: 491
 cited_uses:
 - atom: grp.abelian.character-extension
-  citation: '[[grp.abelian.character-extension]], [[grp.abelian.double-dual]], [[grp.homs.first-isomorphism]],
-    [[grp.homs.quotient-universal-property]].'
+  citation: '[[grp.abelian.character-extension]], [[grp.abelian.double-dual]], [[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]].'
 - atom: grp.abelian.double-dual
-  citation: '[[grp.abelian.character-extension]], [[grp.abelian.double-dual]], [[grp.homs.first-isomorphism]],
-    [[grp.homs.quotient-universal-property]].'
+  citation: '[[grp.abelian.character-extension]], [[grp.abelian.double-dual]], [[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]].'
 - atom: grp.homs.first-isomorphism
-  citation: '[[grp.abelian.character-extension]], [[grp.abelian.double-dual]], [[grp.homs.first-isomorphism]],
-    [[grp.homs.quotient-universal-property]].'
+  citation: '[[grp.abelian.character-extension]], [[grp.abelian.double-dual]], [[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]].'
 - atom: grp.homs.quotient-universal-property
-  citation: '[[grp.abelian.character-extension]], [[grp.abelian.double-dual]], [[grp.homs.first-isomorphism]],
-    [[grp.homs.quotient-universal-property]].'
+  citation: '[[grp.abelian.character-extension]], [[grp.abelian.double-dual]], [[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]].'
 proves: grp.abelian.annihilator-correspondence
 scope_review: reconciled
 references:
@@ -42,8 +38,7 @@ references:
 - grp.homs.quotient-universal-property
 annotations:
   uses_note:
-  - '[[grp.abelian.character-extension]], [[grp.abelian.double-dual]], [[grp.homs.first-isomorphism]],
-    [[grp.homs.quotient-universal-property]].'
+  - '[[grp.abelian.character-extension]], [[grp.abelian.double-dual]], [[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]].'
   packaging:
   - Direct; the main step compares sizes after proving an inclusion.
 requires:
@@ -59,3 +54,12 @@ requires:
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: The image of restriction identifies the quotient of the dual by its restriction kernel.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbDual/AnnihilatorCount.lean
+  declaration: Arche.Lessons.CertFour.AbDual.AnnihilatorCount.annihilatorCorrespondence
+  scope: 'For finite abelian G: H^⊥ and X_⊥ are subgroups with the stated elements; H^⊥ ≅ dual of G/H, (dual G)/H^⊥
+    ≅ dual of H, card(H^⊥) = [G : H]; (H^⊥)_⊥ = H, (X_⊥)^⊥ = X and H ↦ H^⊥ is a bijection between the sets of subgroups;
+    H ≤ K iff K^⊥ ≤ H^⊥; also ⊥^⊥ = ⊤, ⊤^⊥ = ⊥ and [dual G : H^⊥] = card(H). As in the atom, by inclusions and counts,
+    with card(X_⊥) = [dual G : X] through the double dual. Left out: the sentence on the subgroups between H and
+    G (it follows from parts 3 and 4) and the pointer to an exercise. H^⊥ is Shared.perp, X_⊥ is Shared.coperp,
+    the dual is G →* ℂˣ with Mathlib''s pointwise group structure.'

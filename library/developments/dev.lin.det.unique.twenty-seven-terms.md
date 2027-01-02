@@ -5,6 +5,8 @@ status: draft
 commission: the reading "why-there-only-one-alternating" of the inquiry "determinant" in docs/proposals/levels (issue 1297)
 checks: dev.lin.det.unique.twenty-seven-terms/checks/
 mathematics: dev.lin.det.unique.twenty-seven-terms/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -65,6 +67,8 @@ As for two vectors, $0 = f(\dots, x + y, x + y, \dots)$ shows that an exchange o
 
 So one value decides everything: *who knows $\omega(b_1, b_2, b_3)$, knows $\omega$.*
 
+::live lin-det/own-terms
+
 ::drills terms
 
 ## Is there a volume at all?
@@ -94,6 +98,8 @@ Let the columns $j$ and $k$ of $A$ be equal, with $j \ne k$. Why is the sum $0$?
 +++
 In the term for $\sigma\tau$ the columns $j$ and $k$ have exchanged their rows: it contains $a_{\sigma(k)j}\,a_{\sigma(j)k}$ instead of $a_{\sigma(j)j}\,a_{\sigma(k)k}$. Since the two columns are equal, this is the same product. But $\sigma\tau$ has the opposite sign. So the two terms cancel. Now $\sigma\tau \ne \sigma$, and $\sigma\tau\tau = \sigma$. So the permutations fall into such pairs, and nothing is left.
 :::
+
+::live lin-det/own-terms show=pairs
 
 Here we have used that the sign of a permutation is well defined. If some permutation were even and odd, every volume would satisfy $x = -x$ for its value $x$ at a basis, and over the integers all would be $0$. *So over the integers there can be a volume other than $0$ only because that theorem is true.*
 
@@ -237,7 +243,7 @@ For (a): each term takes one entry from each of the $s$ columns, in different ro
 
 (c) Work with integers. Put $a_{ij} = 1$ if person $i$ can do task $j$, and $a_{ij} = 0$ if not. If $r$ people together can do only $t < r$ tasks, then their rows have zeros in the other $s = n - t$ columns. And $r + s = n + r - t > n$. So by the proof of (a) every term is $0$. Each way to give out the tasks would be a permutation whose term is $1$, up to the sign. So there is none.
 
-The other direction is also true: if there is no such group of people, the tasks can be given out. This is a theorem of Hall, and it needs a new idea.
+The other direction is also true: if there is no such group of people, the tasks can be given out. This is [a theorem of Hall](https://doi.org/10.1112/jlms/s1-10.37.26), and it needs a new idea.
 :::
 
 :::write fewer-vectors proof | Fewer vectors than the dimension

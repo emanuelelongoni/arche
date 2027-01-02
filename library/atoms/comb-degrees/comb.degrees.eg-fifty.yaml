@@ -1,0 +1,55 @@
+id: comb.degrees.eg-fifty
+kind: example
+cluster: comb-degrees
+status: draft
+title: Fifty points with seven neighbours each
+gist: Five pentagons and five stars are joined by one linear rule modulo five, and no cycle of length three or four
+  arises.
+body: |-
+  *The graph*
+
+  All numbers are taken modulo $5$. The vertices are $p(h,j)$ and $q(i,j)$ for $h,i,j\in\mathbb Z/5$, together $50$. The edges are
+
+  - $p(h,j)\,p(h,j+1)$, which gives five pentagons,
+  - $q(i,j)\,q(i,j+2)$, which gives five stars, cycles with five vertices as well,
+  - $p(h,j)\,q(i,hi+j)$, for all $h,i,j$.
+
+  Each $p(h,j)$ has two neighbours in its pentagon and one in each star. Each $q(i,k)$ has two neighbours in its star and one in each pentagon, namely $p(h,k-hi)$. So all degrees are $7$.
+
+  *No short cycles*
+
+  A cycle of length $3$ or $4$ does not lie in one pentagon or star. So it contains both kinds of vertices. A vertex outside a pentagon or star has at most one neighbour in it.
+
+  - *One vertex of one kind.* Its two neighbours on the cycle are of the other kind and are connected by a path in this kind. So they lie in the same pentagon or star, which is impossible.
+  - *Two of each kind, in turn.* Let $p(h,j)$ and $p(h',j')$ both be neighbours of $q(i,k)$ and $q(i',k')$. Then $h\ne h'$ and $i\ne i'$. From $hi+j=h'i+j'$ and $hi'+j=h'i'+j'$ we get $(h-h')(i-i')=0$, which is impossible modulo the prime number $5$.
+  - *Two of each kind, side by side.* Let $p(h,j)$ and $p(h,j\pm1)$ be neighbours, and let their neighbours in the cycle be $q(i,k)$ and $q(i,k')$, which lie in the same star. Then $k'-k=\pm1$. But neighbours in a star differ by $\pm2$.
+
+  *What it shows*
+
+  By [[comb.graphs.moore]] a graph in which all degrees are $7$ and there are no cycles of length $3$ and $4$ has at least $50$ vertices. So this is a smallest one.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.moore
+  capability: read
+  reason: The graph reaches the bound given there for d = 7.
+relations:
+- relation: illuminates
+  target: comb.graphs.moore
+  reason: The case with fifty vertices.
+parts:
+- id: the-graph
+  title: The graph
+- id: no-short-cycles
+  title: No short cycles
+- id: what-it-shows
+  title: What it shows
+lean:
+  path: lean/Arche/Lessons/Next/N7Degrees/Fifty.lean
+  declaration: Arche.Lessons.Next.N7Degrees.Fifty.fifty
+  scope: The graph with the three kinds of edges of the prose has 50 vertices, all degrees 7 and no cycle of length
+    3 or 4; every finite graph with at least one vertex, all degrees 7 and no such cycles has at least 50 vertices,
+    by the certified Moore bound. The proof distinguishes the cases of the prose by the kinds of the vertices on
+    the cycle.

@@ -1,0 +1,53 @@
+# How the two proofs that Sylow subgroups are conjugate hang together. The format is that of web/lib/proofmap.ts.
+alt: >-
+  Two proofs that two Sylow p-subgroups S and T are conjugate. Both stand on one ground: if a group with p^k elements moves a finite set, its size and
+  the number of fixed points leave the same remainder modulo p. Left stem: T moves the m cosets of S. Since p does not divide m, some
+  coset gS is fixed, and T lies in gSg⁻¹. Right stem: T moves the conjugates of S and fixes one of them, R, and so T = R. This uses twice that a Sylow
+  subgroup fixes no Sylow subgroup but itself: once for S, to see that p does not divide the number of conjugates, and once for T.
+caption: 'Two sets for $T$ to move. For the cosets one knows at once that $p$ does not divide their number. For the conjugates $S$ has to move them first.'
+height: {wide: 720, narrow: 900}
+ground: {wide: 566, narrow: 742}
+rooms:
+  goal:
+    text: '$T = gSg^{-1}$ for some $g$'
+    wide: [50, 50, 38, 78]
+    narrow: [50, 46, 74, 70]
+    tone: goal
+  coset:
+    text: '$T$ fixes a coset $gS$,<br>and so $T \subseteq gSg^{-1}$'
+    wide: [20, 214, 32, 98]
+    narrow: [22, 214, 41, 140]
+  conjugate:
+    text: '$T$ fixes a conjugate $R$ of $S$, and so $T = R$'
+    wide: [74, 214, 36, 98]
+    narrow: [75, 214, 45, 140]
+  index:
+    text: '$S$ has $m$ cosets, and $p$ does not divide $m$'
+    wide: [12.5, 400, 23, 104]
+    narrow: [13.5, 420, 26, 140]
+  count:
+    text: 'The number of conjugates is $1$ modulo $p$'
+    wide: [62.5, 400, 23, 104]
+    narrow: [69, 580, 38, 112]
+  only:
+    text: 'A Sylow<br>$p$-subgroup fixes<br>no other one'
+    wide: [88, 400, 21, 104]
+    narrow: [84, 406, 30, 140]
+  points:
+    text: 'If a group with $p^k$ elements moves a finite set, its size and the number of fixed points leave the same remainder modulo $p$'
+    wide: [46, 630, 62, 104]
+    narrow: [50, 814, 95, 124]
+    tone: ground
+struts:
+  - [coset, goal, 14, -20]
+  - [conjugate, goal, 14, 20]
+  - [index, coset, 13, -6]
+  - [points, coset, 14, [6, 10]]
+  - [count, conjugate, 13, [-6, -120]]
+  - [only, conjugate, 13, 8]
+  - [only, count, 12]
+  - [points, count, 13]
+  - [points, conjugate, 13, [-310, -230]]
+routes:
+  - {text: cosets, wide: [17, 128], narrow: [14, 116]}
+  - {text: conjugates, wide: [80, 128], narrow: [84, 116]}

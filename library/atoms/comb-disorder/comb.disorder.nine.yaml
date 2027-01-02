@@ -1,0 +1,20 @@
+id: comb.disorder.nine
+kind: statement
+cluster: comb-disorder
+status: draft
+title: Three friends or four strangers
+gist: Among nine people there are three who all know each other or four who all do not, and eight are not enough.
+body: If all pairs of nine points are coloured red or blue, there are three points with only red pairs or four points
+  with only blue pairs. For eight points this is false. So $R(3,4)=9$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.ramsey.graphs
+  capability: read
+  reason: It defines the number R(s, t).
+relations:
+- relation: contrasts-with
+  target: comb.ramsey.six
+  reason: There both groups have three members.

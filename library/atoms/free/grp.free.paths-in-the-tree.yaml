@@ -14,3 +14,16 @@ source:
   last: 196
 references:
 - grp.actions.action
+requires:
+- atom: grp.free.tree-of-reduced-words
+  capability: read
+  reason: The lemma is about walks and edges in the tree $T$ whose vertices are the reduced words.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: A walk is claimed not to backtrack exactly when the word it reads is reduced.
+- atom: grp.free.free-action-on-a-tree
+  capability: read
+  reason: You need walks, backtracking, distance and automorphisms of a tree to read the three statements.
+- atom: grp.actions.action
+  capability: recognise
+  reason: The first statement says that $h \cdot r = hr$ is an action of $F$ on the vertices of $T$.

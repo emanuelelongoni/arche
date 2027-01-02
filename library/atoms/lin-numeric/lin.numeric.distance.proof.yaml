@@ -1,0 +1,50 @@
+id: lin.numeric.distance.proof
+kind: proof
+cluster: lin-numeric
+status: draft
+title: Remove the weakest direction
+gist: A change that sends some vector to zero must be as large as what the matrix makes of this vector.
+body: |-
+  *The idea*
+
+  To be not invertible, $A+E$ must send a unit vector to $0$. So $E$ must undo what $A$ makes of this vector, and this is never shorter than $\sigma_n$.
+
+  *The argument*
+
+  Let $Av_i=\sigma_iu_i$ be a singular value decomposition. As $A$ is invertible, all $\sigma_i>0$. For $x=\sum x_iv_i$ we have $\|Ax\|^2=\sum\sigma_i^2|x_i|^2\ge\sigma_n^2\|x\|^2$, with equality for $x=v_n$. So $\|A^{-1}\|=\frac1{\sigma_n}$.
+
+  *Step 1.* If $A+E$ is not invertible, then $\|E\|\ge\sigma_n$. There is a unit vector $z$ with $(A+E)z=0$. So $\|E\|\ge\|Ez\|=\|Az\|\ge\sigma_n$.
+
+  *Step 2.* For $E=-\sigma_nu_nv_n^*$ the matrix $A+E$ is not invertible, and $\|E\|=\sigma_n$. We have $(A+E)v_n=\sigma_nu_n-\sigma_nu_n=0$. And $\|Ez\|=\sigma_n|v_n^*z|\le\sigma_n\|z\|$, with equality for $z=v_n$. Dividing by $\|A\|=\sigma_1$ gives the last claim, since $\kappa(A)=\frac{\sigma_1}{\sigma_n}$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: lin.numeric.distance
+requires:
+- atom: lin.svd.existence
+  capability: apply
+  reason: Take the pair of vectors that belongs to the smallest singular value.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $A+E$ is not invertible, then $\|E\|\ge\sigma_n$.
+  title: Every such change is at least this large
+- id: s2
+  output: For $E=-\sigma_nu_nv_n^*$ the matrix $A+E$ is not invertible, and $\|E\|=\sigma_n$.
+  title: One change is exactly this large
+hypotheses:
+- hypothesis: A is invertible
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/C4Numeric/Distance.lean
+  declaration: Arche.Lessons.Next.C4Numeric.Distance.distance
+  scope: 'The full statement over ℝ and ℂ, for every singular value decomposition of A: σₙ = 1/‖A⁻¹‖, and both minima
+    are attained. The proof follows the prose with E = -σₙuₙvₙ*; the existence of the decomposition is taken from
+    the certificate of lin.svd.existence, as the prose does.'

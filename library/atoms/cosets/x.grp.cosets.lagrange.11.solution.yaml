@@ -34,9 +34,9 @@ annotations:
   technique_note:
   - '[[tech.count-elements-by-order]], [[tech.compare-sizes-to-force-equality]].'
   related_uses:
-  - The count is [[grp.foundations.elements-of-order-d-multiple-of-phi]] for $d = p$, where a cyclic subgroup
-    of order $d$ holds $\varphi(d)$ elements of order $d$. It is how Sylow counts become counts of elements
-    in [[grp.sylow.counting]] and in the arguments of [[grp.sylow.no-simple-below-60]].
+  - The count is [[grp.foundations.elements-of-order-d-multiple-of-phi]] for $d = p$, where a cyclic subgroup of
+    order $d$ holds $\varphi(d)$ elements of order $d$. It is how Sylow counts become counts of elements in [[grp.sylow.counting]]
+    and in the arguments of [[grp.sylow.no-simple-below-60]].
 requires:
 - atom: grp.foundations.intersection-of-subgroups
   capability: apply
@@ -53,3 +53,8 @@ requires:
 - atom: grp.zoo.a4
   capability: read
   reason: A_4 has eight elements of order 3.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B41.lean
+  declaration: Arche.Lessons.Sol.L1.B41.elements_of_prime_order
+  scope: Parts (a) and (b) for every finite group and prime, evenness for p = 3, and A_4 with eight elements of
+    order 3 (the 3-cycles) in four subgroups.

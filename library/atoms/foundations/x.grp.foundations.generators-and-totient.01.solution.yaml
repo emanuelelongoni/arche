@@ -23,9 +23,20 @@ references:
 - grp.foundations.eg-totient-values
 - grp.foundations.totient-multiplicative
 - x.grp.foundations.group-axioms.11
+requires:
+- atom: grp.foundations.totient-multiplicative
+  capability: apply
+  reason: Each numerical answer applies the product formula over prime powers supplied by that theorem.
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: The check that $97$ is prime uses that a composite number has a prime divisor no larger than its square root, which follows from this prime-divisor statement.
 annotations:
   technique_note:
   - None from the registry. The solution factorises and applies the product formula.
   related_uses:
-  - '[[grp.foundations.eg-totient-values]]; [[x.grp.foundations.group-axioms.11]], where $\varphi(2250)$
-    is found by inclusion and exclusion instead.'
+  - '[[grp.foundations.eg-totient-values]]; [[x.grp.foundations.group-axioms.11]], where $\varphi(2250)$ is found
+    by inclusion and exclusion instead.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B19.lean
+  declaration: Arche.Lessons.Sol.L1.B19.totientValues
+  scope: The six values of Euler's function.

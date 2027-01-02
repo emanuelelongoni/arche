@@ -14,6 +14,22 @@ source:
   last: 145
 references:
 - grp.extensions.transfer
+requires:
+- atom: grp.extensions.transfer
+  capability: apply
+  reason: The formula computes the transfer $V(g)$ from part 1 of the transfer theorem, that $g$ permutes the $n$ left cosets of $H$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The cycles are taken on the left cosets of $H$, and the representatives $x_j H$ are cosets.
+- atom: grp.cosets.index
+  capability: read
+  reason: The number $n$ of left cosets of $H$ is its index.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutation of the cosets is cut into cycles of lengths $n_1, \dots, n_r$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The value $V(g)$ of part 3 is read modulo the derived subgroup $H'$.
 relations:
 - relation: uses
   target: grp.actions.coset-action

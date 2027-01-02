@@ -24,10 +24,23 @@ references:
 - grp.order.isomorphism-invariants
 - grp.order.one-sided-inverses
 - grp.order.product-order
+requires:
+- atom: grp.order.one-sided-inverses
+  capability: apply
+  reason: The two-sided inverse read off coordinate by coordinate shows the map is a bijection by the criterion for one-sided inverses.
+- atom: grp.order.product-order
+  capability: read
+  reason: The equivalence between $E\subseteq F$ and $\chi_E\le\chi_F$ uses the definition of the product order on $\lbrace 0,1\rbrace^n$.
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: The conclusion that this bijection is an order isomorphism uses the definition through preserving and reflecting the order.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The count $3^n$ for pairs $u\le v$ is obtained by choosing one of the three coordinate pairs independently, which is the product rule of counting.
 annotations:
   technique_note:
   - None from the registry. Part (a) reads both orders off the definitions one coordinate at a time; part
     (b) counts in the product, where the count splits into coordinates.
   related_uses:
   - With [[grp.order.eg-subsets-as-squarefree-divisors]] this gives $D(p_1 \cdots p_n) \cong \lbrace 0,
-    1 \rbrace^n$. The indicator of a subset is also how preimages are computed in Proof B of [[grp.order.image-and-preimage]].
+    1 \rbrace^n$. The indicator of a subset is also how preimages are computed in the composition proof of [[grp.order.image-and-preimage]].

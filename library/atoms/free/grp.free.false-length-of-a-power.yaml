@@ -11,3 +11,13 @@ source:
   first: 473
   last: 481
 references: []
+requires:
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The claim compares the length of $w^n$ with the length of $w$, so the definition of word length is needed.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The claim concerns a reduced word $w$, so the definition of a reduced word is needed.
+- atom: grp.free.reduced-words
+  capability: read
+  reason: The phrase the reduced form of $w^n$ relies on uniqueness of the reduced form of a word.

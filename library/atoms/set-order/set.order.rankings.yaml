@@ -1,0 +1,31 @@
+id: set.order.rankings
+kind: statement
+cluster: set-order
+status: draft
+title: Every order has rankings
+gist: An order can be completed to a ranking, and two incomparable things can be put in either order.
+body: |-
+  A *ranking* of a partially ordered set $(X,\le)$ is a total order on $X$ that contains $\le$: if $x\le y$, then $x$ comes before $y$ in the ranking, or $x=y$.
+
+  (a) Every partially ordered set has a ranking.
+
+  (b) If $x\not\le y$, there is a ranking in which $y$ comes before $x$.
+
+  (c) So $x\le y$ holds if and only if $x$ is equal to $y$ or comes before $y$ in all rankings.
+
+  For infinite sets the axiom of choice is used.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: Partial and total orders.
+- atom: grp.order.zorn
+  capability: apply
+  reason: A maximal order that contains the given one.
+relations:
+- relation: generalises
+  target: x.grp.order.poset.15
+  reason: There the elements of a finite order are listed.

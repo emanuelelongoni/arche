@@ -16,3 +16,13 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: ring.gcd.extrema
+  capability: read
+  reason: The question compares $\gcd(a, b)\operatorname{lcm}(a, b) = ab$ and asks for a formula for $\operatorname{lcm}(a, b, c)$, so it needs the definition of a least common multiple as a common multiple dividing every common multiple.
+- atom: grp.foundations.lattice-of-z
+  capability: read
+  reason: Parts (a) and (d) work with the subgroups of $\mathbb{Z}$ and the property of those subgroups that the formula needs, so the theorem describing that subgroup lattice is required.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (d) asks whether every abelian group has the property, so the meaning of an abelian group is part of the question.

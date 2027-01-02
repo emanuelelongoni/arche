@@ -33,11 +33,46 @@ references:
 - grp.zoo.sl2-f3
 - tech.define-on-generators-and-check-relations
 - tech.realise-inside-a-concrete-group
+requires:
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: Cayley's theorem turns the faithful left action of $Q_8$ on its eight elements into an injective homomorphism into $S_8$.
+- atom: grp.zoo.q8-minimal-permutation-degree
+  capability: apply
+  reason: It gives that any faithful action of $Q_8$ has an orbit of $8$ points, ruling out an embedding into $S_7$.
+- atom: grp.linear.general-linear-group
+  capability: apply
+  reason: The matrices $A_3$ and $B_3$ are multiplied and inverted in $GL_2(\mathbb{F}_3)$, where their relations are checked.
+- atom: grp.zoo.q8-generators
+  capability: apply
+  reason: The relations $A_3^2=-I$, $B_3^2=-I$ and $B_3A_3B_3^{-1}=-A_3$ are matched with the presentation of $Q_8$ given there.
+- atom: grp.free.presentation-is-largest-model
+  capability: apply
+  reason: The largest-model theorem for a presentation gives a homomorphism from $Q_8$ onto $\langle A_3,B_3\rangle$ once the relators are checked.
+- atom: grp.homs.order-of-image-finite-domain
+  capability: apply
+  reason: It explains why the image of $Q_8$ has order dividing $8$, so containing more than four elements forces order $8$ and injectivity.
+- atom: grp.permutations.cycle-type-of-a-translation
+  capability: apply
+  reason: It gives four $2$-cycles for multiplication by $-I$ and two $4$-cycles for multiplication by an element of order $4$.
+- atom: grp.permutations.sign-formulas
+  capability: apply
+  reason: The sign rule makes a product of four disjoint transpositions even and also makes a product of two $4$-cycles even.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: Since all these permutations are even, the image of $Q_8$ lies in $A_8$.
 annotations:
   technique_note:
-  - '[[tech.realise-inside-a-concrete-group]] in (c), and [[tech.define-on-generators-and-check-relations]]
-    to make the map.'
+  - '[[tech.realise-inside-a-concrete-group]] in (c), and [[tech.define-on-generators-and-check-relations]] to make
+    the map.'
   related_uses:
-  - The copy in (c) is normal in $GL_2(\mathbb{F}_3)$ and is used in Proof B of [[grp.zoo.q8-automorphisms]];
-    it is the Sylow $2$-subgroup of $SL_2(\mathbb{F}_3)$ ([[grp.zoo.sl2-f3]]). The parity count in (d)
-    is the one for any regular permutation representation ([[grp.permutations.sign]]).
+  - The copy in (c) is normal in $GL_2(\mathbb{F}_3)$ and is used in the matrix-conjugation proof of [[grp.zoo.q8-automorphisms]];
+    it is the Sylow $2$-subgroup of $SL_2(\mathbb{F}_3)$ ([[grp.zoo.sl2-f3]]). The parity count in (d) is the one
+    for any regular permutation representation ([[grp.permutations.sign]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B26.lean
+  declaration: Arche.Lessons.Sol.L8.B26.sol12
+  scope: (a) and (d) injective homomorphisms into S8 and A8, the latter being left multiplication through a numbering
+    of Q8, with the cycle types of -I and of the elements of order 4; (b) no injective homomorphism into S7; (c)
+    the stated relations for the two matrices over F3 and an injective homomorphism into GL2(F3) sending A, B to
+    them with image the subgroup they generate.

@@ -21,6 +21,19 @@ references:
 - grp.classification.nonabelian-order-8
 - grp.classification.twist-determines-the-group.proof-normal-form
 - tech.rewrite-to-a-normal-form
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The inference that six different images of $a^0, \dots, a^5$ force $f(a)$ to have order $6$ uses the definition of order.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The relations $f(b)^2 = f(b^2)$ and $f(a^3) = r^3$ use that a homomorphism preserves powers.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The elements of order $6$ in $D_6$ are $r$ and $r^5$, and the check that no element squares to $r^3$ uses the normal form in $D_6$.
+- atom: grp.classification.dic3-two-presentations.proof-maps-normal-form-and-model
+  capability: apply
+  reason: The final statement that the twelve products really differ in $G$ relies on the model of $G$ with twelve elements constructed in this proof.
 annotations:
   technique_note:
   - '[[tech.rewrite-to-a-normal-form]].'

@@ -1,0 +1,28 @@
+id: nt.equations.false-moduli
+kind: refuted-claim
+cluster: nt-equations
+status: draft
+title: Does some modulus always notice?
+gist: It is claimed that an equation without solutions in nonzero integers has no solutions without a common divisor
+  modulo some number.
+body: Let an equation between polynomials with integer coefficients have no solution in integers different from
+  $0$. Then there is an $m\ge1$ such that no integers different from $0$ whose greatest common divisor is $1$ satisfy
+  the equation modulo $m$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.division.congruence
+  capability: read
+  reason: The conclusion concerns solutions of the equation modulo $m$, so congruence modulo $m$ is the relation being used.
+- atom: nt.division.divides
+  capability: read
+  reason: The claim restricts to solutions whose greatest common divisor is $1$, that is, to coprime integers as defined there.
+- atom: ring.poly.function
+  capability: read
+  reason: The equation between integer polynomials is tested on integer tuples and then on tuples modulo $m$, which uses the zero set of a polynomial function.
+relations:
+- relation: same-idea-as
+  target: nt.diophantine.false-congruence
+  reason: There the same hope is refuted for sums of cubes with p-adic numbers.

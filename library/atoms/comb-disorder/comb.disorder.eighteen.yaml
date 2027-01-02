@@ -1,0 +1,21 @@
+id: comb.disorder.eighteen
+kind: statement
+cluster: comb-disorder
+status: draft
+title: Four friends or four strangers
+gist: Among eighteen people there are four who all know each other or four who all do not, and seventeen are not
+  enough.
+body: If all pairs of eighteen points are coloured red or blue, there are four points whose pairs all have the same
+  colour. For seventeen points this is false. So $R(4,4)=18$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.ramsey.graphs
+  capability: read
+  reason: It defines the number R(s, t).
+relations:
+- relation: contrasts-with
+  target: comb.disorder.nine
+  reason: There one group has only three members.

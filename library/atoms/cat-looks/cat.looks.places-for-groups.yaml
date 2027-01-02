@@ -1,0 +1,27 @@
+id: cat.looks.places-for-groups
+kind: statement
+cluster: cat-looks
+status: draft
+title: Which groups tell all homomorphisms apart
+gist: A group is a separator exactly when it has the integers as a quotient, and among finite groups no single one
+  is.
+body: |-
+  A family of objects of a category *separates* if for any two different parallel arrows $f,g:X\to Y$ there are an object $S$ of the family and an arrow $s:S\to X$ with $f\circ s\ne g\circ s$. An object is a separator if it separates alone.
+
+  (a) A group $S$ is a separator of the category of groups if and only if there is a surjective homomorphism $S\to\mathbb Z$.
+
+  (b) In the category of groups the family of all finite groups does not separate. The additive group $\mathbb Q$ is not a separator either.
+
+  (c) In the category of finite groups no object is a separator. The finite cyclic groups together separate.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.receipts.separator
+  capability: read
+  reason: The statement says which groups have this property.
+relations:
+- relation: illuminates
+  target: cat.points.groups
+  reason: There the integers are shown to be a separator, and here all separators are found.

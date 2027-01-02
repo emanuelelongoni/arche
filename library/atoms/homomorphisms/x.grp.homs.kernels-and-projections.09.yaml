@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question is about a homomorphism $f:G\to H$ and the preimage $P=f^{-1}(L)$.
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: The notation $f^{-1}(L)$ and $f^{-1}(N_H(L))$ is preimage of a subset under $f$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The statement asks to compare the normalisers $N_H(L)$ and $N_G(P)$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (b) asks when $P$ is normal in $G$ and assumes $L$ is normal in $H$.

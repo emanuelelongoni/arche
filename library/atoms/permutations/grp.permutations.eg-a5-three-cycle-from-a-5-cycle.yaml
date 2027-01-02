@@ -20,3 +20,13 @@ source:
   last: 395
 references:
 - grp.permutations.commutator-shrinks-support
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The computation represents elements as cycles and speaks of the points moved by a product of $3$-cycles.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The formula $gxg^{-1}=(2 3 1 4 5)$ is obtained by applying $g$ to the entries of $x$, which is conjugation relabelling.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The conclusion that the product $(gxg^{-1})x^{-1}$ lies in every normal subgroup containing $x$ uses normality and closure under products.

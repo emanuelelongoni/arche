@@ -1,0 +1,62 @@
+id: x.nt.good-fractions.short-periods.solution
+kind: solution
+cluster: nt-good-fractions
+status: draft
+title: Read the equation backwards
+gist: The repetition gives a quadratic equation, and comparing it with that of the square root determines the last
+  digit.
+body: |-
+  *The answer*
+
+  Exactly for $d=a^2+r$ with integers $a\ge1$ and $r\ge1$ such that $r$ divides $2a$. Then $\sqrt d=\bigl[a;\tfrac{2a}r,2a,\tfrac{2a}r,2a,\ldots\bigr]$.
+
+  *The argument*
+
+  *Step 1.* Let $b,c\ge1$ be integers and let $y=[0;b,c,b,c,\ldots]$. Then $y$ is the positive root of $X^2+cX-\frac cb$. The digits repeat, so $y=\frac1{b+\frac1{c+y}}=\frac{c+y}{b(c+y)+1}$. This gives $by^2+bcy-c=0$. The two roots have the negative product $-\frac cb$, so only one is positive.
+
+  *Step 2.* If $\sqrt d=a+y$ with an integer $a$, then $c=2a$ and $d=a^2+\frac{2a}b$. By the first step $\bigl(y+\frac c2\bigr)^2=\frac{c^2}4+\frac cb$. Inserting $y=\sqrt d-a$ gives $d+\bigl(\frac c2-a\bigr)^2+2\bigl(\frac c2-a\bigr)\sqrt d=\frac{c^2}4+\frac cb$. As $\sqrt d$ is irrational, $\frac c2=a$. So $d=a^2+\frac{2a}b$. As $d$ is an integer, $r=\frac{2a}b$ is one, it divides $2a$, and $a=\frac c2>0$.
+
+  *Step 3.* If $d=a^2+r$ and $r$ divides $2a$, then $\sqrt d$ has these digits. Here $a^2<d<(a+1)^2$, so $d$ is not a square. Let $b=\frac{2a}r$ and $c=2a$. The number $\sqrt d-a$ is positive, and $(\sqrt d-a)^2+2a(\sqrt d-a)=d-a^2=r=\frac cb$. So it is the root of the first step. $\blacksquare$
+
+  *Remarks*
+
+  The least period is $1$ exactly if $b=c$, that is, for $d=a^2+1$. The numbers $a^2+1$, $a^2+2$, $a^2+a$ and $a^2+2a$ always belong to the list, and below $20$ it is $2,3,5,6,8,10,11,12,15,17,18$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.nt.good-fractions.short-periods
+requires:
+- atom: nt.continued-fractions.every-sequence
+  capability: apply
+  reason: The digits determine the number.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $b,c\ge1$ be integers and let $y=[0;b,c,b,c,\ldots]$.
+  title: The equation
+- id: s2
+  output: If $\sqrt d=a+y$ with an integer $a$, then $c=2a$ and $d=a^2+\frac{2a}b$.
+  title: The condition
+  after:
+  - s1
+- id: s3
+  output: If $d=a^2+r$ and $r$ divides $2a$, then $\sqrt d$ has these digits.
+  title: Every such number occurs
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N5GoodFractions/ShortPeriods.lean
+  declaration: Arche.Lessons.Next.N5GoodFractions.ShortPeriods.shortPeriods
+  scope: 'The whole answer: for an integer d ≥ 2 that is no square, the partial quotients of √d are A; b, c, b,
+    c, … for some integers A, b, c exactly if d = m² + r with m, r ≥ 1 and r | 2m; and every such m² + r is at least
+    2, no square, and has the digits m; 2m/r, 2m, 2m/r, 2m, …, both as partial quotients and as a limit of convergents.
+    The three steps are the separate theorems step1, step2 and step3 and follow the prose; that m² + r is no square,
+    which the prose leaves unsaid, is proved from m² < m² + r < (m+1)². The remarks are the separate theorem remark:
+    all digits after the first are equal exactly for d = n² + 1, r = 1, 2, m, 2m divide 2m, and the list below 20.'

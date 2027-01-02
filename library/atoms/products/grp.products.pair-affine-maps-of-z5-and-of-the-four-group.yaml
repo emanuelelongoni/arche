@@ -52,3 +52,25 @@ references:
 - grp.products.holomorph-as-normaliser
 - grp.products.pair-pentagon-and-affine-maps-of-z5
 - grp.products.semidirect-product
+requires:
+- atom: grp.products.pair-pentagon-and-affine-maps-of-z5
+  capability: read
+  reason: The first case repeats the twenty affine maps of $\mathbb{Z}/5$ met in the earlier pair, so that entry supplies the compared group there.
+- atom: grp.linear.eg-affine-groups-over-f2-on-four-and-eight-points
+  capability: read
+  reason: The second case is the group of translations and automorphisms of the four points of $V$, which this example identifies as the full affine group on four points.
+- atom: grp.homs.aut-of-cyclic
+  capability: read
+  reason: The first case counts the automorphisms of the cyclic group as the four maps $x \mapsto ax$, which is the theorem on automorphisms of cyclic groups.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The second case writes each automorphism as $v \mapsto Mv$ for an invertible $2 \times 2$ matrix over the field with two elements, so the general linear group supplies that matrix notion.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The shared formula for composing pairs is identified as the multiplication in a semidirect product whose acting group is the whole automorphism group.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The shared summary shows that the translations form a normal subgroup because conjugating one by an automorphism gives another translation, so normality is used.
+- atom: grp.products.holomorph
+  capability: read
+  reason: The shared construction for any group is then named the holomorph, so its definition is needed to follow that identification.

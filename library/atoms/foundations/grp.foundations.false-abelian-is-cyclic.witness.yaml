@@ -5,7 +5,7 @@ status: draft
 body: |-
   $V_4 = \lbrace e, a, b, ab \rbrace$ with $a^2 = b^2 = e$ and $ab = ba$ ([[grp.zoo.v4]]) is abelian, and each of its elements has order at most $2$, so it has no element of order $4$ and is not cyclic. It is a smallest witness: every group of order $1$, $2$ or $3$ is cyclic (Exercise 12). Infinite abelian groups that are not cyclic are listed in [[grp.foundations.eg-groups-that-are-not-cyclic]].
 
-  *Where the argument fails.* Proof A of [[grp.foundations.cyclic-is-abelian]] runs from "every element is a power of $g$" to "elements commute"; nothing runs back. Commutativity says how two elements combine, not that one element produces all the others: in $V_4$ the elements $a$ and $b$ commute, but neither is a power of the other.
+  *Where the argument fails.* The exponent-adding proof of [[grp.foundations.cyclic-is-abelian]] runs from "every element is a power of $g$" to "elements commute"; nothing runs back. Commutativity says how two elements combine, not that one element produces all the others: in $V_4$ the elements $a$ and $b$ commute, but neither is a power of the other.
 source:
   path: lessons/groups/foundations/10-cyclic-groups.md
   first: 420
@@ -15,3 +15,22 @@ references:
 - grp.foundations.cyclic-is-abelian
 - grp.foundations.eg-groups-that-are-not-cyclic
 - grp.zoo.v4
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The witness is $V_4 = \lbrace e, a, b, ab \rbrace$ with $a^2 = b^2 = e$ and $ab = ba$, whose multiplication and elements are those of the Klein four-group.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Checking that $V_4$ is abelian uses the definition of commuting elements and an abelian group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The statement that each element has order at most $2$ and none has order $4$ uses the definition of the order of an element.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The step from no element having order $4$ to $V_4$ not being cyclic uses the definition of a cyclic group.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B01.lean
+  declaration: Arche.Lessons.Sol.L1.B01.abelian_not_cyclic
+  scope: The Klein four group is abelian, of order 4, has no element of order 4 and is not cyclic, every group of
+    order 1, 2 or 3 is cyclic, and neither a nor b is a power of the other. The pointer to infinite examples is
+    left out.

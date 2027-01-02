@@ -12,6 +12,22 @@ source:
   first: 158
   last: 163
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis is that $H$ is a normal subgroup of $G$, so normality must be understood.
+- atom: grp.cosets.index
+  capability: read
+  reason: The theorem assumes $[G:H]=p$ and concludes that $[C_G(x):C_H(x)]=p$, so the index is used.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The argument uses $C_H(x)=C_G(x)\cap H$ and the centralisers $C_G(x)$ and $C_H(x)$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The conclusions concern $\mathrm{cl}_G(x)$ and its splitting into $p$ classes of $H$.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Case (a) concludes that $G=H\,C_G(x)$, a product of two subsets of $G$.
 relations:
 - relation: specialises
   target: grp.actions.class-splitting-in-normal-subgroup

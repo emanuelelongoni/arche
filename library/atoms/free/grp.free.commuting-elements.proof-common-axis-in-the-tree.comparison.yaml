@@ -2,12 +2,11 @@ id: grp.free.commuting-elements.proof-common-axis-in-the-tree.comparison
 kind: comparison
 cluster: free
 status: draft
-body: '**Comparing the two proofs on commuting elements.** Proof A goes through the conjugacy theorem
+body: '**Comparing the two proofs on commuting elements.** The conjugation proof goes through the conjugacy theorem
   and then through combinatorics of words: $v'' = c^k p$ with $pq = qp$, and two words that commute as
-  words are powers of one word. Proof B replaces the combinatorics of words by the fact that a group of
+  words are powers of one word. The common-axis proof replaces the combinatorics of words by the fact that a group of
   translations of a line, acting with no fixed point, is a subgroup of $\mathbb{Z}$; it finds the common
-  element as a generator of $S(c)$ without saying what it is, while Proof A names it as a word. Proof
-  A is the one to use by hand. Proof B is the one whose pattern (the centraliser of an element preserves
+  element as a generator of $S(c)$ without saying what it is, while the conjugation proof names it as a word. The conjugation proof is the one to use by hand. The common-axis proof is the one whose pattern (the centraliser of an element preserves
   its axis) recurs wherever groups act on trees; but to carry it to any group acting on a tree so that
   no element other than $e$ fixes a vertex or turns an edge round, one needs that every element other
   than $e$ of such a group has an axis on which it moves vertices the least. Here the axis was built from
@@ -22,3 +21,19 @@ source_proof_group:
 - grp.free.commuting-elements.proof-a-conjugator-of-c-to-itself
 - grp.free.commuting-elements.proof-common-axis-in-the-tree
 references: []
+requires:
+- atom: grp.free.commuting-elements.proof-a-conjugator-of-c-to-itself
+  capability: apply
+  reason: The comparison identifies this as the conjugation proof, which passes through the conjugacy theorem and the combinatorics of words.
+- atom: grp.free.commuting-elements.proof-common-axis-in-the-tree
+  capability: apply
+  reason: The comparison identifies this as the common-axis proof, which replaces word combinatorics by the action of translations of a line.
+- atom: grp.free.conjugacy-in-free-groups
+  capability: read
+  reason: The conjugation proof is said to go through the conjugacy theorem, which supplies the form $v' = c^k p$ used in the comparison.
+- atom: grp.free.cyclically-reduced-word
+  capability: read
+  reason: Both proofs reduce first to a cyclically reduced $u$, so the comparison uses the notion and reduction of such a word.
+- atom: grp.free.axis-of-a-cyclically-reduced-word
+  capability: apply
+  reason: The common-axis proof's axis of a cyclically reduced word, and the remark that this axis was built from such a word, require this lemma.

@@ -24,6 +24,19 @@ solves: x.grp.order.poset.10
 techniques: []
 references:
 - grp.order.isomorphism-invariants
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: The classification uses transitivity to extend a strict inequality through an intermediate element and checks the axioms of the orders being counted.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The proof sorts finite posets by the length of a longest strict chain and uses the antichain and chain shapes.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: It counts minimal and maximal elements and distinguishes two shapes by the presence of a least element.
+- atom: grp.order.covering-and-hasse
+  capability: read
+  reason: The argument reads the shapes from connected pieces of the diagram, so the covering relations that determine a finite order are used.
 annotations:
   technique_note:
   - None from the registry. The count sorts posets by a feature that an isomorphism preserves and counts

@@ -1,0 +1,51 @@
+id: set.choice.list-inside.proof
+kind: proof
+cluster: set-choice
+status: draft
+title: Choose finite lists and write them one behind the other
+gist: Choose a list of each finite length, all at once, and strike out what occurs twice.
+body: |-
+  *The idea*
+
+  The usual proof takes one element after another, and each choice depends on the earlier ones. Here all choices are made at the same time.
+
+  *The argument*
+
+  *Step 1.* For every $n\ge1$ there is a list of $n$ different elements of $X$. This is an induction. A list of $n$ different elements does not contain all elements of the infinite set $X$, so it can be continued.
+
+  *Step 2.* There is a sequence in $X$ that has at least $n$ different terms for every $n$. By Step 1 the set of all lists of $n$ different elements is not empty, for each $n\ge1$. By countable choice there is one list $s_n$ for each $n$. Write $s_1$, $s_2$, $s_3$, … one behind the other.
+
+  *Step 3.* If one strikes out from this sequence every term that has occurred before, an endless sequence of different elements remains. It could end only if the sequence had finitely many different terms. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: set.choice.list-inside
+requires:
+- atom: set.choice.dependent
+  capability: apply
+  reason: Countable choice gives a list of every length.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $n\ge1$ there is a list of $n$ different elements of $X$.
+  title: Finite lists
+- id: s2
+  output: There is a sequence in $X$ that has at least $n$ different terms for every $n$.
+  title: One endless list
+- id: s3
+  output: If one strikes out from this sequence every term that has occurred before, an endless sequence of different
+    elements remains.
+  title: Without repetitions
+lean:
+  path: lean/Arche/Lessons/Next/N8Choice/ListInside.lean
+  declaration: Arche.Lessons.Next.N8Choice.ListInside.list_inside
+  scope: 'The statement for every infinite set of one universe, by Steps 1 to 3 of the prose: lists of n different
+    elements by induction, one list for each n, the lists written one behind the other, and repeated terms struck
+    out. Countable choice is an explicit hypothesis, and only it makes the infinitely many choices of the construction.
+    Lean''s logic contains the axiom of choice, so "no other form of choice" is seen from the construction and is
+    not certified by Lean.'

@@ -42,6 +42,49 @@ references:
 - grp.zoo.s3
 - tech.compare-sizes-to-force-equality
 - tech.project-onto-a-factor
+requires:
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The map $s:S_3\to C_2$ that sends even permutations to $e$ and odd ones to $a$ is the sign homomorphism.
+- atom: grp.permutations.sign-formulas
+  capability: apply
+  reason: The parity of $(1\,2)$ as odd and of $(1\,2\,3)$ as even is read from the sign of these cycles.
+- atom: grp.products.eg-graph-of-a-homomorphism
+  capability: apply
+  reason: The graph $\Gamma=\lbrace(\sigma,s(\sigma)):\sigma\in S_3\rbrace$ is a subgroup of order $6$.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Both generators lie in $\Gamma$, so the subgroup $K$ they generate is contained in $\Gamma$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The orders $3$ and $2$ found in $K$ force $6$ to divide $|K|$ by Lagrange's theorem.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The data for $S_3$ supplies its six elements and $Z(S_3)=1$, which are used for the order $3$ subgroup and the centre argument.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The product formula computes $|HK|=|H||K|/|H\cap K|=36/3=12=|G|$.
+- atom: grp.products.maps-into-product
+  capability: apply
+  reason: The restrictions of $p_1$ to $H$ and to $K$ are homomorphisms onto $S_3$, so coordinate projections give the required isomorphisms.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: The fact that an isomorphism carries the centre onto the centre turns $H\cong S_3\cong K$ and $Z(S_3)=1$ into trivial centres for $H$ and $K$.
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: The formula $Z(G)=Z(S_3)\times Z(C_2)=1\times C_2$ computes the centre in part (d).
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The assertion that $H$ and $K$ are normal because each has index $2$ uses this theorem.
+- atom: grp.products.goursat
+  capability: apply
+  reason: Part (f) uses Goursat's description and the relation $|A|\cdot|B_0|=6$ to classify the order $6$ subgroups.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: The cases with $A=S_3$ or $A=A_3$ use the subgroup list of $S_3$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The internal direct product is defined by $H\trianglelefteq G$, $K\trianglelefteq G$, $HK=G$ and $H\cap K=\lbrace e\rbrace$; the last condition fails here.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]]: in (a) $K \le \Gamma$ and $|K| \ge 6 = |\Gamma|$, and in

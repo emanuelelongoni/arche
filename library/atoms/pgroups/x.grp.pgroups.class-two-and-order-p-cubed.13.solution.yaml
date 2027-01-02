@@ -22,6 +22,13 @@ references:
 - grp.pgroups.class-two-identities
 - grp.pgroups.p-th-power-map-class-two
 - tech.compute-with-central-commutators
+requires:
+- atom: grp.pgroups.class-two-identities
+  capability: apply
+  reason: Its formula $(xy)^n=x^ny^n[y,x]^{n(n-1)/2}$ decides when the power map is a homomorphism.
+- atom: grp.pgroups.non-abelian-order-p-cubed-shape
+  capability: apply
+  reason: It gives $G'=Z(G)$ of order $p$ and a non-identity commutator, so the condition is exactly $p\mid n(n-1)/2$.
 annotations:
   technique_note:
   - '[[tech.compute-with-central-commutators]].'

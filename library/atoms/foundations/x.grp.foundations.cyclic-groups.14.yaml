@@ -17,3 +17,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: ring.divisors.matrices
+  capability: read
+  reason: The object $R_t$ is a matrix and the questions concern products and powers, so the definition of matrix multiplication is needed.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The expression $(R_t)^k$ for every integer $k$ and the notation $|R_t|$ require integer powers of a group element.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The value $|R_t| = q$ and the infinite order in parts (b) and (c) are statements about the order of an element.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The subgroup $\langle R_t\rangle$ and the question whether it is isomorphic to a cyclic group require the definition of a cyclic group.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The conclusions $\langle R_t\rangle \cong \mathbb{Z}/q$ and $\langle R_t\rangle \cong \mathbb{Z}$ ask when two groups are isomorphic.
+- atom: grp.foundations.eg-standard-cyclic-groups
+  capability: read
+  reason: The targets $\mathbb{Z}/q$ and $\mathbb{Z}$ in parts (b) and (c) are the standard cyclic groups.

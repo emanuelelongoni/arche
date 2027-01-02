@@ -14,6 +14,19 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: grp.order.finite-injective-iff-surjective
+  capability: read
+  reason: Both proofs are described as resting on the fact that an injective map of a finite set to itself is surjective.
+- atom: logic.models.closed-fields
+  capability: read
+  reason: It states that the theory of algebraically closed fields of a fixed characteristic is complete, which the comparison names as the price of the transfer proof.
+- atom: fld.transcendental.basis
+  capability: read
+  reason: It says that this completeness rests on the size of transcendence bases, which is the equality of sizes stated there.
+- atom: ring.comm.weak-nullstellensatz
+  capability: read
+  reason: The reduction proof turns 'certain equations have no solution' into polynomial identities by Hilbert's theorem on zeros, as named in the comparison.
 compares:
 - logic.types.ax.proof-by-transfer
 - logic.types.ax.proof-by-reduction

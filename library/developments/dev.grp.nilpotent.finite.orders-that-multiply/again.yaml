@@ -1,0 +1,18 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: One pair says little
+  ask: Two elements $x, y$ have orders without a common prime factor, and $o(xy) = o(x)\,o(y)$. Why need they not commute?
+  say: Let $c$ generate $C_3$. In $C_3 \times S_3$ the elements $(c, (1\,2\,3))$ and $(e, (1\,2))$ have the orders $3$ and $2$, and their product has the order $6$. But they do
+    not commute.
+- part: Fill a box
+  ask: Let $G$ be finite, and let $o(xy) = o(x)\,o(y)$ whenever the two orders have no common prime factor. Which count shows that $G$ is nilpotent?
+  say: All $|G|$ products $x_1 \cdots x_k$ of elements of Sylow subgroups, one for each prime, are different. So every element is one of them, and an element
+    whose order is a power of $p_1$ lies in $P_1$. So each of these Sylow subgroups is normal, and $G$ is their direct product.
+- part: Subgroups that grow
+  ask: Let $H \ne G$ be a subgroup of a nilpotent group $G$. Where is an element of $N(H)$ that is not in $H$?
+  say: In $Z_{i+1}$, where $i$ is the last number with $Z_i \subseteq H$. Every element of $Z_{i+1}$ outside $H$ will do. For $z$ in $Z_{i+1}$ and $h$ in $H$ one has $zhz^{-1} = [z, h]\,h$.
+- part: The circle closes
+  ask: Why are all Sylow subgroups of a finite group normal if all maximal subgroups are?
+  say: If $P$ is not normal, then $N(P) \ne G$. As $G$ is finite, $N(P)$ lies in a maximal subgroup $M$. Such an $M$ is its own normaliser, but a normal $M$ has the normaliser $G$.
+- part: A normal subgroup of every size
+  ask: For which finite groups is there a normal subgroup with $d$ elements for each positive divisor $d$ of $|G|$?
+  say: 'Exactly for the nilpotent ones. Without the word "normal" this is false: $S_3$ has a subgroup of each size, but none of those with two elements is normal.'

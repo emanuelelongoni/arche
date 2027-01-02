@@ -26,3 +26,22 @@ source:
 references:
 - grp.abelian.isomorphism-criterion
 - grp.abelian.product-of-all-elements
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The eight classes prime to $20$ and the eight classes prime to $24$ form the two groups of units whose element orders and products are compared.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The classification of the classes modulo $20$ and modulo $24$ into elements of orders $2$ and $4$ uses the order of an element.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The question whether either unit group is cyclic uses the notion of a cyclic group.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: The conclusion that neither unit group is cyclic uses that a cyclic group of order $8$ has four elements of order $8$, while no listed unit has order $8$.
+- atom: grp.abelian.isomorphism-criterion
+  capability: apply
+  reason: The numbers of solutions of $x^2 = 1$, four modulo $20$ and eight modulo $24$, separate the two groups and identify $C_4 \times C_2$ and $C_2 \times C_2 \times C_2$.
+- atom: grp.abelian.product-of-all-elements
+  capability: apply
+  reason: Pairing each element with its inverse explains why the products of all units modulo $20$ and modulo $24$ are $1$, while modulo $5$ and $9$ the lone element of order $2$ survives.

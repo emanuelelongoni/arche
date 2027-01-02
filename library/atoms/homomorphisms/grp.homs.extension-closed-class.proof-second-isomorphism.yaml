@@ -3,7 +3,7 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof A of the theorem on closed classes: $HN$ as an extension of $N$ by a quotient of $H$.**
+  **Proof of the theorem on closed classes: $HN$ as an extension of $N$ by a quotient of $H$.**
 
   *Idea.* Inside $HN$ the subgroup $N$ is normal, and the quotient $HN/N$ is a copy of a quotient of $H$. Both pieces lie in $\mathfrak{X}$, so $HN$ does.
 
@@ -27,5 +27,11 @@ annotations:
 requires:
 - atom: grp.homs.second-isomorphism
   capability: apply
-  reason: Use normality of N in the product and identify the quotient of that product by N with a quotient
-    of H to apply extension closure.
+  reason: Use normality of N in the product and identify the quotient of that product by N with a quotient of H
+    to apply extension closure.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/ClosedClasses.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.ClosedClasses.product_by_second_isomorphism
+  scope: 'The same theorem, by the second isomorphism theorem, which the prose cites and Mathlib supplies: HN/N
+    is isomorphic to a quotient of H, and HN is an extension of N by it. The remarks on the need for the conditions,
+    which belong to other atoms, are left out.'

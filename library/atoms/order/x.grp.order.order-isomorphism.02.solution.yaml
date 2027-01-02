@@ -36,6 +36,34 @@ references:
 - grp.order.false-normaliser-is-monotone
 - grp.order.maps-induced-on-subgroups
 - grp.order.order-isomorphism
+requires:
+- atom: grp.order.maps-induced-on-subgroups
+  capability: apply
+  reason: Statement 4 makes the map induced by conjugation an automorphism of the subgroup lattice, which settles rule (a).
+- atom: grp.order.order-isomorphism
+  capability: apply
+  reason: Statement 1 that an order embedding is injective turns the repeated values in rules (b), (c), (e) and (f) into failure to be an embedding.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: The six subgroups of $S_3$, including $A_3$ and the three order-$2$ subgroups, are used repeatedly to test rules (b) to (g).
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Rule (c) uses that $N$ normal makes $HN$ a subgroup and gives $HN=NH$.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: The product of two subgroups is a subgroup when they permute, giving $HN$ as a subgroup in rule (c).
+- atom: grp.order.eg-centraliser-reverses-order
+  capability: apply
+  reason: The fact that centralisers reverse inclusion settles rule (d) before the values on $S_3$ are listed.
+- atom: grp.cosets.eg-conjugate-subgroups-s3-d4
+  capability: apply
+  reason: The conjugacy of the three subgroups of order $2$ in $S_3$ shows that their cores all equal the trivial subgroup in rule (f).
+- atom: grp.cosets.normal-closure
+  capability: apply
+  reason: The normal closure is the smallest normal subgroup containing $H$, so monotonicity in rule (g) and the value $S_3$ for each order-$2$ subgroup follow from it.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The definition of the normaliser explains why the normaliser of the trivial subgroup, of the normal subgroup $A_3$ and of $S_3$ are all $S_3$ in rule (e).
 annotations:
   technique_note:
   - None from the registry. Each part either follows an inclusion through the construction or exhibits

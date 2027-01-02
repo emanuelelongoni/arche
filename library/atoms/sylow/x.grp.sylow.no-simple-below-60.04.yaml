@@ -14,3 +14,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.sylow.counting
+  capability: read
+  reason: Only the Sylow counting theorem is used to restrict $n_2$, $n_3$ and $n_7$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The hypothesis that $G$ is simple is part of the question.
+- atom: grp.sylow.simple-embeds-in-alternating
+  capability: state
+  reason: The quoted test that $|G|$ divides $k!/2$ whenever there are $k > 1$ Sylow $p$-subgroups is the alternating-group embedding statement.

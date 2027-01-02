@@ -20,3 +20,16 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: comb.count.binomial
+  capability: read
+  reason: The displayed argument uses the coefficients $\binom{p}{i}$ and $\binom{p^n m}{p^n}$, so the reader needs the binomial coefficient definition.
+- atom: comb.count.binomial-theorem
+  capability: state
+  reason: The reader needs the binomial theorem to expand $(1+x)^p$ in step (1) and to compare the coefficient of $x^{p^n}$ in the missing step (4).
+- atom: nt.division.congruence
+  capability: read
+  reason: The argument works with coefficients modulo $p$ and concludes a congruence modulo $p$, so the reader needs congruence and its compatibility with addition and multiplication.
+- atom: ring.content.polynomials
+  capability: read
+  reason: The whole argument takes place among polynomials in $x$ with coefficients reduced modulo $p$, so the reader needs formal polynomials and their coefficients.

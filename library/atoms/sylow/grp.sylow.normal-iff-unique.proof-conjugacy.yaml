@@ -3,7 +3,7 @@ kind: proof
 cluster: sylow
 status: draft
 body: |-
-  **A second proof that a Sylow subgroup is normal exactly when it is the only one: the conjugacy class is a single subgroup.**
+  **A second proof that a Sylow $p$-subgroup is normal exactly when it is the only one: the conjugacy class is a single subgroup.**
 
   *Idea.* A subgroup is normal when it is its only conjugate. The conjugates of $S$ are Sylow $p$-subgroups, and conjugacy says that there are no others. So "only conjugate" and "only Sylow $p$-subgroup" mean the same.
 
@@ -15,7 +15,7 @@ body: |-
 
   *Step 3: unique implies normal.* Suppose $\operatorname{Syl}_p(G) = \lbrace S \rbrace$. By step 2, $\mathcal{C} \subseteq \lbrace S \rbrace$, and $S \in \mathcal{C}$, so $\mathcal{C} = \lbrace S \rbrace$. By step 1, $S$ is normal.
 
-  *Step 4: every Sylow subgroup is a conjugate.* By [[grp.sylow.conjugacy]], $\operatorname{Syl}_p(G) \subseteq \mathcal{C}$.
+  *Step 4: every Sylow $p$-subgroup is a conjugate.* By [[grp.sylow.conjugacy]], $\operatorname{Syl}_p(G) \subseteq \mathcal{C}$.
 
   *Step 5: normal implies unique.* Suppose $S$ is normal. By step 1, $\mathcal{C} = \lbrace S \rbrace$, so step 4 gives $\operatorname{Syl}_p(G) \subseteq \lbrace S \rbrace$. Since $S$ is itself a Sylow $p$-subgroup, $n_p(G) = 1$.
 
@@ -45,6 +45,14 @@ annotations:
   - '[[grp.sylow.conjugacy]] (step 4), [[grp.sylow.first-facts]] (a) and (b).'
   packaging:
   - Direct; the two directions are proved separately, so that the use of conjugacy is visible.
+techniques:
+- atom: tech.show-normal-by-uniqueness
+  citation: Every conjugate of the Sylow subgroup $S$ is again a Sylow $p$-subgroup. If there is only one such subgroup,
+    each conjugate must be $S$ itself, so $S$ is normal.
+  distance: 1
+  span:
+  - class
+  - unique-to-normal
 requires:
 - atom: grp.sylow.conjugacy
   capability: apply

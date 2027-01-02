@@ -1,0 +1,51 @@
+id: x.top.functions.between.solution
+kind: solution
+cluster: top-functions
+status: draft
+title: Constants near each point
+gist: Near each point a constant is an allowed choice, and half-lines and intervals are convex.
+body: |-
+  *The answer*
+
+  All three statements hold.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $C_x$ be the set of all numbers $\ge g(x)$. It is convex. Each point has an open neighbourhood on which $g$ is at most some number $c$, and there the constant function $c$ is an allowed choice. By [[top.functions.convex-choice]] there is a continuous $f$ with $f(x)\ge g(x)$ for all $x$.
+
+  *Step 2.* Part (b) holds. Let $C_x$ be the interval of all numbers between $g(x)$ and $h(x)$, without the ends. It is convex. For $p\in X$ choose a number $c$ with $g(p)<c<h(p)$. The set of all $x$ with $g(x)<c$ and $h(x)>c$ is open and contains $p$. On it the constant function $c$ is an allowed choice. Again there is a continuous choice on $X$.
+
+  *Step 3.* Part (c) holds. By [[top.functions.bounded-compact]] there is a continuous function $f:X\to\mathbb R$ that is not bounded. Then $|f|$ is not bounded above. Near each point $p$ it is at most $|f(p)|+1$. So $g=|f|$ is such a function. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.functions.between
+requires:
+- atom: top.functions.convex-choice
+  capability: apply
+  reason: Local choices from convex sets give a continuous choice on the whole space.
+- atom: top.functions.bounded-compact
+  capability: apply
+  reason: A metric space that is not compact has an unbounded continuous function.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Above a function
+- id: s2
+  output: Part (b) holds.
+  title: Between two functions
+- id: s3
+  output: Part (c) holds.
+  title: Unbounded functions
+lean:
+  path: lean/Arche/Lessons/Next/N4Functions/Between.lean
+  declaration: Arche.Lessons.Next.N4Functions.Between.solution
+  scope: The three parts for every metric space, by the averaging of convex choices with half-lines, open intervals
+    and constants, and by the absolute value of an unbounded continuous function. The averaging is used for values
+    in the line, from the same Lean proof as for the space of m coordinates.

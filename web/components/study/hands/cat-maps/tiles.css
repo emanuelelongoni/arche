@@ -1,0 +1,53 @@
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, 92px);
+  gap: 8px;
+  width: max-content;
+  margin: 0 auto;
+  padding: 10px;
+  border-radius: var(--r-lg);
+  background: color-mix(in srgb, var(--canopy) 14%, transparent);
+}
+.tiles button {
+  height: 92px;
+  font: inherit;
+  font-size: 34px;
+  color: var(--air);
+  background: var(--canopy);
+  border: 0;
+  border-radius: var(--r-md);
+  cursor: pointer;
+}
+.tiles button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.found {
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+  justify-content: center;
+  gap: 10px 18px;
+  margin-top: 18px;
+}
+.found > div {
+  display: grid;
+  grid-template-columns: repeat(2, 21px);
+  gap: 2px;
+  padding: 3px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--canopy) 10%, transparent);
+  font-size: 14px;
+  line-height: 21px;
+  text-align: center;
+}
+.found > div[data-now] {
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.found span {
+  height: 21px;
+}
+.found span[data-tile] {
+  color: var(--air);
+  background: var(--canopy);
+  border-radius: 3px;
+}

@@ -12,3 +12,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.triangular-and-diagonal-subgroups
+  capability: read
+  reason: The group whose conjugacy classes are counted is $U_3(\mathbb F_q)$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The question asks how many conjugacy classes $U_3(\mathbb F_q)$ has and the size of each.

@@ -25,6 +25,16 @@ references:
 - grp.pgroups.subgroups-of-every-order
 - tech.search-the-small-groups-first
 - x.grp.abelian.converse-of-lagrange.13
+requires:
+- atom: grp.abelian.eg-a4-not-clt
+  capability: apply
+  reason: It supplies the example $A_4$ of order $12$ that is not CLT, which starts the answer.
+- atom: grp.pgroups.subgroups-of-every-order
+  capability: apply
+  reason: For $n=p^k$ it provides subgroups of order $p^j$ for each $j\le k$, covering the prime-power orders below $12$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Since $2$ and $p$ divide $|G|=2p$, it gives elements of order $2$ and $p$, hence subgroups of those orders, without assuming $G$ is abelian.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

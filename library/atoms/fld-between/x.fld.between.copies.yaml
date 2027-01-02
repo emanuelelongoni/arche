@@ -1,0 +1,30 @@
+id: x.fld.between.copies
+kind: problem
+cluster: fld-between
+status: draft
+title: Count symmetries and copies
+gist: For fields in between the symmetries and the copies are counted with normalisers, and a prime degree leaves
+  only two possibilities.
+body: |-
+  (a) Let $c=\sqrt[4]2$ and $L=\mathbb Q(c,i)$. For each of the ten fields between $\mathbb Q$ and $L$ find the number of its automorphisms over $\mathbb Q$ and the number of its copies in $L$. Which of the fields of degree $4$ are isomorphic over $\mathbb Q$?
+
+  (b) Let $M/K$ be a separable extension of prime degree $p$. Show that $M$ has either one or $p$ automorphisms over $K$.
+
+  (c) Give an example for both cases in (b) with $p=3$ and $K=\mathbb Q$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.between.middle-symmetries
+  capability: apply
+  reason: The degree is the number of symmetries times the number of copies.
+- atom: fld.between.eg-ten-fields
+  capability: read
+  reason: The ten fields and their groups are listed there.
+exercises:
+- atom: fld.between.middle-symmetries
+  capability: apply
+cue: named
+difficulty:
+- idea

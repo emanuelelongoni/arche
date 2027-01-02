@@ -19,3 +19,19 @@ source:
 references:
 - grp.series.composition-series
 - grp.series.jordan-holder
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The chain $\lbrace I\rbrace<\lbrace I,-I\rbrace<S<H<G$ is checked to be a composition series because its four factors are simple.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The two series are compared as lists of composition factors $C_2,C_2,C_3,PSL_2(\mathbb{F}_7)$.
+- atom: grp.series.jordan-holder
+  capability: apply
+  reason: Jordan-Hölder produces the composition factors $C_2,\ C_2,\ C_3,\ PSL_2(\mathbb{F}_7)$ from the two series.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The four quotient factors must be simple for the chain to be a composition series.
+- atom: grp.zoo.psl2-f7-classes-and-simplicity
+  capability: read
+  reason: The factor $PSL_2(\mathbb{F}_7)$ is simple of order $168$.

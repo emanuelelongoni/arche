@@ -22,6 +22,16 @@ references:
 - grp.abelian.roots-of-roots-of-unity
 - grp.abelian.subgroups-of-prufer
 - tech.study-the-nth-power-map
+requires:
+- atom: grp.abelian.subgroups-of-prufer
+  capability: apply
+  reason: It supplies the layer description $P[27]=L_3$ and the solution count $3$ for the equation in $P=\mathbb{Z}(3^\infty)$.
+- atom: grp.abelian.subgroups-of-prufer.proof-largest-order-present
+  capability: apply
+  reason: The proof gives $P[54]=P[27]$, which forces every solution $y$ to be $\overline{a/27}$ with $0\le a<27$.
+- atom: nt.division.linear-congruence
+  capability: apply
+  reason: It turns $2a\equiv1\pmod9$ into the single residue class $a\equiv5\pmod9$, giving $a=5,14,23$.
 annotations:
   technique_note:
   - '[[tech.study-the-nth-power-map]]: the solutions of $ny = x$ form a coset of the kernel $P[n]$ of

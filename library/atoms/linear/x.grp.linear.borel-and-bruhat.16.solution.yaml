@@ -34,11 +34,40 @@ references:
 - grp.linear.bruhat-normal-form
 - grp.linear.eg-the-big-cell
 - grp.linear.false-lu-decomposition
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: Upper and lower triangular blocks, unitriangular matrices and the diagonal subgroup $T$ in part (c) are the objects used throughout.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The determinant of a product is used for the leading block $L_1U_1$, and $\det A$ is related to $\det(L'U')$ in the induction.
+- atom: grp.linear.general-linear-group-over-a-commutative-ring
+  capability: apply
+  reason: The implication from a non-zero leading minor to invertibility of the block $A$ uses that a square matrix is invertible exactly when its determinant is non-zero.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The equality $U'^{-1}L'^{-1}=A^{-1}$ follows from $A=L'U'$ and the inverse-of-a-product rule.
+- atom: lin.pivot.product
+  capability: apply
+  reason: The displayed block multiplication checking the proposed factors uses the entrywise rule for products of matrices.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Part (c) computes $|B^-B|=|B^-||B|/|B^-\cap B|$ by the product formula for subgroups.
+- atom: grp.linear.bruhat-cell-size
+  capability: apply
+  reason: The final equality $q^{N_0}|B|$ and the comparison with the big cell use the cell-size formula with $\ell(w_0)=N_0$.
 annotations:
   technique_note:
-  - None from the registry. Part (a) is an induction on $n$ with an explicit block factorisation; (b)
-    uses $U^- \cap B = \lbrace I \rbrace$, as in the uniqueness half of the normal form; (c) applies the
-    product formula.
+  - None from the registry. Part (a) is an induction on $n$ with an explicit block factorisation; (b) uses $U^-
+    \cap B = \lbrace I \rbrace$, as in the uniqueness half of the normal form; (c) applies the product formula.
   related_uses:
-  - '[[grp.linear.bruhat-normal-form]] (the same uniqueness argument); [[grp.linear.false-lu-decomposition]];
-    the product formula in [[grp.cosets.product-formula]].'
+  - '[[grp.linear.bruhat-normal-form]] (the same uniqueness argument); [[grp.linear.false-lu-decomposition]]; the
+    product formula in [[grp.cosets.product-formula]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B16.lean
+  declaration: Arche.Lessons.Sol.L4.B16.luDecomposition
+  scope: Over any field an invertible matrix is lower times upper triangular exactly when all leading principal
+    minors are non-zero, with unique factors when L has unit diagonal; over a finite field the number is q^N0 times
+    the order of B, which is (q-1)^n q^(2 N0), equal to the size of the big cell, and the set is that cell translated
+    by the order-reversing permutation matrix. The count uses unitriangular times upper triangular instead of the
+    product formula, and the remark on corner minors is not formalised.

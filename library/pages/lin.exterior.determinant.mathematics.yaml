@@ -1,0 +1,107 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: walk
+  place: the claim
+  claim: Over a commutative ring let [P, Q] = x y' − x' y for P = (x, y), Q = (x', y'). For points P_1, …, P_n (cyclic,
+    n ≥ 1) the sum of [P_i, P_(i+1)] does not change if the same vector c is added to all points. [P, Q] is linear in
+    both arguments and [P, P] = 0. If 1 < k ≤ n, the sum for P_1, …, P_k (closed) plus the sum for P_1, P_k, P_(k+1),
+    …, P_n (closed) is the sum for P_1, …, P_n (closed).
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/DeterminantPageA.lean
+    declaration: Arche.Drills.Claims.DeterminantPageA.walk
+    scope: The whole claim, over any commutative ring. The points are numbered from 0 instead of 1, and the side after
+      the last point leads back to the first.
+- id: field
+  place: the opening
+  claim: 'For (1, 1), (5, 2), (4, 5), (2, 4) the four numbers are −3, 17, 6, −2 with the sum 18. The area (Lebesgue measure)
+    of the parallelogram {s P + t Q : 0 ≤ s, t ≤ 1} in ℝ² is |[P, Q]|, and the area of the triangle with the corners P,
+    Q, R (convex hull) is half of |[P, Q] + [Q, R] + [R, P]|.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/DeterminantPageA.lean
+    declaration: Arche.Drills.Claims.DeterminantPageA.field
+    scope: The four numbers, their sum, and the areas of the parallelogram and of the triangle, as Lebesgue measure on
+      the real plane, also if the points lie on one line. That half the sum is the area of a meadow with more than three
+      corners is not part of it.
+- id: table
+  place: the table
+  claim: 'For n by n matrices over a commutative ring: adding a multiple of one column to another does not change the
+    determinant, exchanging two columns changes its sign, multiplying one column by c multiplies it by c, multiplying
+    the matrix by c multiplies it by cⁿ, the transposed matrix has the same determinant, det(AB) = det A · det B. Over
+    a field Ax = b has exactly one solution for every b if and only if det A ≠ 0. A matrix with integer entries has an
+    inverse with integer entries if and only if its determinant is 1 or −1. If for every permutation σ some entry a_{σ(j)
+    j} is 0, the determinant is 0.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/DeterminantPageB.lean
+    declaration: Arche.Drills.Claims.DeterminantPageB.table
+    scope: The whole claim, for square matrices of any size n, also n = 0. The first six rules and the statement on zero
+      terms are proved over every commutative ring, the statement on Ax = b over every field.
+- id: signs-pause
+  place: the pause
+  claim: The determinants of the 3 by 3 matrices with all entries 1 or −1 are exactly −4, 0 and 4. The matrix with rows
+    (1, 1, 1), (−1, 1, 1), (−1, −1, 1) has the determinant 4.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/DeterminantPageB.lean
+    declaration: Arche.Drills.Claims.DeterminantPageB.signs_pause
+    scope: 'The whole claim: the set of the values is equal to {−4, 0, 4}. The 512 choices of signs are tried one after
+      the other in the formula with six terms.'
+- id: one-rule
+  place: the claim
+  claim: Let K be a field, n ≥ 1, c a function from the permutations of 1, …, n to K, F(A) = Σ_σ c(σ) ∏_j a_{σ(j) j}.
+    If F(AB) = F(A)F(B) for all n by n matrices A, B, then F is 0 for all A or F(A) = det A for all A.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/DeterminantPageA.lean
+    declaration: Arche.Drills.Claims.DeterminantPageA.one_rule
+    scope: The whole claim, over any field. It is proved for n = 0 too.
+- id: changed-words
+  place: the second table
+  claim: For n ≥ 2 over a field in which 1 + 1 ≠ 0 the permanent does not satisfy per(AB) = per A · per B for all A, B;
+    if 1 + 1 = 0 the permanent equals the determinant. There are 24 permutations of four things. The sum of the 4 falling
+    diagonals (with wrap-around) with the sign + and the 4 rising ones with the sign −, and also with any other choice
+    of the eight signs, is not the determinant of 4 by 4 matrices over ℚ. For n = 3 the rule with 3 falling (+) and 3
+    rising (−) lines gives the determinant.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/DeterminantPageB.lean
+    declaration: Arche.Drills.Claims.DeterminantPageB.changed_words
+    scope: The whole claim. The statements on the permanent are proved over every commutative ring, not only over a field,
+      and the rule for n = 3 too. For n = 4 one matrix is given, the exchange of the first two of four things, for which
+      all eight products are 0 and the determinant is −1.
+- id: neighbours
+  place: neighbours
+  claim: A linear map of ℝⁿ with the matrix A multiplies the volume (Lebesgue measure) of every set by |det A|. A triangular
+    matrix has the product of its diagonal as determinant. For 2 by 2 real matrices det(A + B) = det A + det B fails for
+    A = B = I. The matrix (1/10)·I of size 100 has the determinant 10^(−100), and its inverse is 10·I.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/DeterminantPageC.lean
+    declaration: Arche.Drills.Claims.DeterminantPageC.neighbours
+    scope: All parts. The volume is Lebesgue measure on the functions from n places to the real numbers, and the set need
+      not be measurable; triangular matrices, upper and lower, are treated over any commutative ring.
+- id: lattice-triangle
+  place: problem
+  claim: 'If the three corners of a triangle in ℝ² have integer coordinates, half of |ad − bc|, with (a, b) and (c, d)
+    the two sides from one corner, is half of an integer. There are no three points with integer coordinates in ℝ² with
+    three equal distances s > 0. A triangle with three equal sides s has the area (√3/4)s², in the form: if |u| = |v|
+    = |u − v| = s for u = (a, b), v = (c, d) in ℝ², then |ad − bc| / 2 = (√3/4) s².'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/DeterminantPageC.lean
+    declaration: Arche.Drills.Claims.DeterminantPageC.lattice_triangle
+    scope: The whole claim, with the usual distance in the plane. The area enters only as half of |ad − bc|; that this
+      is the Lebesgue measure of the triangle is not part of this theorem.
+- id: zeros-block
+  place: problem
+  claim: Let A be an n by n matrix over a commutative ring, R a set of r rows and S a set of s columns with a_ij = 0 for
+    i in R and j in S. If r + s > n, then det A = 0. If r + s ≤ n, there are, for any such sets R and S, matrices with
+    these zeros and determinant 1 or −1 over ℤ; for R the first r rows and S the last s columns the identity matrix is
+    one.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/DeterminantPageC.lean
+    declaration: Arche.Drills.Claims.DeterminantPageC.zeros_block
+    scope: The whole claim. The first part holds over any commutative ring and for any sets R and S of rows and columns;
+      the examples with determinant 1 or −1 have integer entries.

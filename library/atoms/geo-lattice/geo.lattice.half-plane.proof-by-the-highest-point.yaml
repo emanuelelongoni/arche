@@ -20,6 +20,16 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: grp.linear.sl2-over-the-integers
+  capability: read
+  reason: The translation matrices $\begin{pmatrix}1&k\\0&1\end{pmatrix}$ and $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ used in Step 2 are elements of $SL_2(\mathbb Z)$.
+- atom: ana.line.archimedean
+  capability: apply
+  reason: The assertion that only finitely many integers $c,d$ give $|cz+d|\le1$ uses the Archimedean bound on integers in an interval.
+- atom: lin.rail.pair
+  capability: read
+  reason: The estimate $|cz+d|\ge|c|\operatorname{Im}z$ and the meaning of $|z'|\ge1$ use the complex modulus from complex pairs.
 proves: geo.lattice.half-plane
 parts:
 - id: idea

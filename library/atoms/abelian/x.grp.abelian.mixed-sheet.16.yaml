@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The relation asked about is isomorphism to one of the five abelian groups.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The five groups are singled out by their order $16$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The question asks when a group is isomorphic to the group of units $(\mathbb Z/n)^\times$ of the residue classes modulo $n$.

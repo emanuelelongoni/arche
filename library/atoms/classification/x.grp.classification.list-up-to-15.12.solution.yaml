@@ -26,6 +26,16 @@ references:
 - grp.sylow.normal-iff-unique
 - tech.count-elements-by-order
 - tech.eliminate-from-a-complete-list
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The subgroup of order $3$ in a group of order $12$ is a Sylow $3$-subgroup, so this definition is used in rejecting (F).
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: By this theorem a normal subgroup of order $3$, being Sylow, would be the only one, whereas the group has four.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The union of the four subgroups has $9$ elements but cannot be a subgroup since $9$ does not divide $12$.
 annotations:
   technique_note:
   - '[[tech.eliminate-from-a-complete-list]] in line E; [[tech.count-elements-by-order]] in lines A to

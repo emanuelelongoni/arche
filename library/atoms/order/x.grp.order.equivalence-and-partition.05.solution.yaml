@@ -21,6 +21,16 @@ techniques: []
 references:
 - grp.order.poset
 - grp.order.preorder-quotient
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: Parts (a) and (c) conclude equality by antisymmetry, and part (c) also uses reflexivity of a partial order.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: Parts (a), (b) and (d) check symmetry, reflexivity and transitivity, and part (d) concludes that the relation is an equivalence relation.
+- atom: grp.order.binary-relation
+  capability: read
+  reason: Part (b) uses the empty relation on a one-element set and sees that its symmetry and antisymmetry hold vacuously, which relies on relations being sets of pairs.
 annotations:
   technique_note:
   - None from the registry. Each part combines the axioms directly.

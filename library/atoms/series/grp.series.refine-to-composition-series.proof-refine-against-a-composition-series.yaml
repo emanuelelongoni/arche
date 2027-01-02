@@ -3,7 +3,7 @@ kind: proof
 cluster: series
 status: draft
 body: |-
-  **Proof A of the theorem on refining to a composition series: against a composition series.**
+  **Proof of the theorem on refining to a composition series: against a composition series.**
 
   *Idea.* Refine the given series and a composition series until they are equivalent. A composition series cannot be properly refined, so its refinement only repeats terms and has exactly $n$ non-trivial factors, all simple. The refinement of the given series then has the same non-trivial factors, and deleting its repetitions leaves a composition series.
 
@@ -13,7 +13,7 @@ body: |-
 
   *$\mathcal{C}^\ast$ has exactly $n$ non-trivial factors, the factors of $\mathcal{C}$.* Since $\mathcal{C}^\ast$ refines $\mathcal{C}$, there are positions $0 = j_0 < j_1 < \cdots < j_n = \ell$ with $C^\ast_{j_i} = C_i$ ([[grp.series.refinement]]); $C_i$ may stand at other positions too, but we use these. Fix $i < n$ and put $p = j_i$ and $q = j_{i+1}$. A term $C^\ast_r$ with $p \le r \le q$ satisfies $C_{i+1} \le C^\ast_r \le C_i$ and is a term $C_s$ of $\mathcal{C}$; since $\mathcal{C}$ decreases strictly, $s = i$ or $s = i + 1$. So positions $p, \dots, q$ hold $C_i$ some number of times and then $C_{i+1}$ some number of times; exactly one of the $q - p$ factors at positions $p, \dots, q - 1$ is $C_i / C_{i+1}$, which is simple, and the others are trivial. The ranges $j_i \le r < j_{i+1}$, for $0 \le i < n$, divide the factor positions $0, \dots, \ell - 1$ among themselves, each position in exactly one range. Over all $i$: $n$ simple factors and $\ell - n$ trivial ones.
 
-  *The refinement of $\mathcal{S}$.* By the equivalence, $\mathcal{S}^\ast$ also has $n$ factors isomorphic to simple groups, hence simple, and $\ell - n$ trivial factors. Let $\mathcal{S}^{\ast\ast}$ be the reduced series of $\mathcal{S}^\ast$ (delete repeated terms, as in Proof A of the refinement theorem). It is a subnormal series without repetition whose factors are the $n$ non-trivial factors of $\mathcal{S}^\ast$, all simple: a composition series of $G$. It refines $\mathcal{S}$, because $\mathcal{S}$ has no repeated terms and the reduced series keeps one copy of each term, in order. Since $\mathcal{S}$ is a subsequence of $\mathcal{S}^{\ast\ast}$, which has length $n$, we get $k \le n$.
+  *The refinement of $\mathcal{S}$.* By the equivalence, $\mathcal{S}^\ast$ also has $n$ factors isomorphic to simple groups, hence simple, and $\ell - n$ trivial factors. Let $\mathcal{S}^{\ast\ast}$ be the reduced series of $\mathcal{S}^\ast$ (delete repeated terms, as in the grid proof of the refinement theorem). It is a subnormal series without repetition whose factors are the $n$ non-trivial factors of $\mathcal{S}^\ast$, all simple: a composition series of $G$. It refines $\mathcal{S}$, because $\mathcal{S}$ has no repeated terms and the reduced series keeps one copy of each term, in order. Since $\mathcal{S}$ is a subsequence of $\mathcal{S}^{\ast\ast}$, which has length $n$, we get $k \le n$.
 
   *Part 2, subnormal subgroups.* Let $A$ be a subnormal subgroup of $G$. If $A = 1$, the series $1$ of length $0$ is a composition series of $A$. Otherwise there is a chain $A = A_d \trianglelefteq A_{d-1} \trianglelefteq \cdots \trianglelefteq A_0 = G$ ([[grp.series.subnormal-subgroup]]). Append the term $1$ and delete repeated terms: the result is a subnormal series of $G$ without repetition that has $A$ as a term. By part 1 it refines to a composition series $\mathcal{C}'$ of $G$, and $A$, being a term of the series refined, is a term of $\mathcal{C}'$, say $A = C'_p$. Then $A = C'_p > C'_{p+1} > \cdots > C'_n = 1$ is a subnormal series of $A$ whose factors are factors of $\mathcal{C}'$, so simple: a composition series of $A$.
 
@@ -62,8 +62,8 @@ requires:
   reason: Get equivalent refinements of the given series and the comparison composition series.
 - atom: grp.series.composition-iff-unrefinable
   capability: apply
-  reason: Use that the refinement of a composition series can only repeat its terms, leaving precisely its
-    old nontrivial factors.
+  reason: Use that the refinement of a composition series can only repeat its terms, leaving precisely its old nontrivial
+    factors.
 - atom: grp.series.refinement
   capability: apply
   reason: Keep the terms of the originally repetition-free series while removing repeated terms of its refinement.
@@ -73,3 +73,13 @@ requires:
 - atom: grp.series.splicing-series
   capability: apply
   reason: Turn the part of a composition series above a normal subgroup into a composition series for the quotient.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/RefineToComposition.lean
+  declaration: Arche.Lessons.GroupSeries.RefineToComposition.refine_against_composition_series
+  scope: 'Both numbered parts of the theorem, for an arbitrary group with a composition series C: every subnormal
+    series without repeated terms is at most as long as C and has a refinement that is a composition series, and
+    every subnormal subgroup and every quotient by a normal subgroup has a composition series. As in the prose,
+    Schreier''s theorem gives equivalent refinements and the refinement of C has no new terms because C is unrefinable;
+    the formal proof deletes the repeated terms on both sides, which gives back C itself, where the prose counts
+    the simple and the trivial factors. The two remarks after the numbered parts, that the hypotheses are needed,
+    are not formalised.'

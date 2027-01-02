@@ -18,6 +18,31 @@ references:
 - grp.series.dimension-from-jordan-holder
 - grp.series.length-additive
 - grp.series.operator-normal-subgroup-and-quotient
+requires:
+- atom: grp.series.dimension-from-jordan-holder
+  capability: apply
+  reason: It starts with the $K$-composition series of $V$ and supplies the dimension theorem that every basis of $X$ has $l_K(X)$ elements.
+- atom: grp.series.operator-normal-subgroup-and-quotient
+  capability: apply
+  reason: It shows that the subspace $U$ and $V/U$ have $K$-composition series and that $l_K(U) + l_K(V/U) = l_K(V) = n$.
+- atom: grp.series.operator-composition-series
+  capability: read
+  reason: The step from a $K$-simple factor $X_{i-1}/X_i$ to a one-dimensional space uses the definition of $K$-simple groups with operators.
+- atom: grp.series.special-cases-of-operators
+  capability: read
+  reason: It identifies the $K$-subgroups of the additive group of $V$ with the subspaces used in the basis construction.
+- atom: lin.coords.basis
+  capability: read
+  reason: The proof repeatedly constructs bases and writes elements in coordinates, as in $y + X_i = c(x_i + X_i)$.
+- atom: lin.spaces.quotient
+  capability: read
+  reason: Part (b) and the initial $K$-group argument use the quotient space $V/U$ and its cosets.
+- atom: lin.spaces.quotient-operations
+  capability: apply
+  reason: Addition and scalar multiplication of the cosets of $U$ justify the linear calculations in the quotient space.
+- atom: lin.maps.linear
+  capability: read
+  reason: The map $C \to V/U$, $c \mapsto c + U$, and the spans and linear combinations in part (b) are linear maps in the sense defined there.
 annotations:
   technique_note:
   - None from the registry. The solution reads dimension as a composition length and applies additivity

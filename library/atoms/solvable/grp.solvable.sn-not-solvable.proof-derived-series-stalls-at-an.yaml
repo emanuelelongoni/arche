@@ -3,7 +3,7 @@ kind: proof
 cluster: solvable
 status: draft
 body: |-
-  **Proof A for $S_n$: the derived series stops at $A_n$.**
+  **Proof for $S_n$: the derived series stops at $A_n$.**
 
   *Idea.* Compute the derived series. For $n \ge 5$ it reaches $A_n$ in one step and then stays there.
 
@@ -56,3 +56,8 @@ requires:
 - atom: grp.solvable.closure-properties
   capability: apply
   reason: Extend small-degree solvability to every subgroup.
+lean:
+  path: lean/Arche/Lessons/Astra/SolvableOrdersAndSymmetricGroups1/Symmetric.lean
+  declaration: Arche.Lessons.Astra.SolvableOrdersAndSymmetricGroups1.Symmetric.derived
+  scope: Stalled derived series from degree five, exact lengths for degrees one through four and solvability of
+    every subgroup in low degrees

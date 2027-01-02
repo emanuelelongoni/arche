@@ -1,0 +1,112 @@
+id: tech.count-with-zero-and-one
+kind: technique
+cluster: techniques
+status: draft
+title: Turn sets into zeros and ones
+gist: Replace each set by the function that is 1 on it and 0 elsewhere. Then calculate with functions and read the result
+  as a count.
+body: |-
+  *What one sees*
+
+  The question is about sets that overlap, or about conditions that are joined by "and", "or" and "not". How many numbers up to $100$ are divisible by none of $2$, $3$ and $5$? The number $30$ is a multiple of all three, and in a careless count it is subtracted three times. How many clubs can a town have, if certain clubs must have an even number of members in common?
+
+  *The move*
+
+  (a) For each set $A$ take the function $e_A$ with $e_A(x)=1$ if $x$ belongs to $A$, and $e_A(x)=0$ if not.
+
+  (b) Translate the question. "In $A$ and in $B$" becomes the product $e_Ae_B$. "Not in $A$" becomes $1-e_A$. "In $A$ or in $B$" becomes $1-(1-e_A)(1-e_B)=e_A+e_B-e_Ae_B$. The number of elements of a finite set becomes the sum of all values of its function.
+
+  (c) Choose where to calculate: with whole numbers, modulo $2$, in a finite field, with real functions. There, use a rule that was not made for sets. Multiply out a product, look for independent rows, compare degrees, take a trace or a limit.
+
+  (d) Translate the result back. If the calculation was modulo $p$, it tells the count only modulo $p$.
+
+  The hard step is (c). The same function can be written in many ways, and one needs a way for which a rule is waiting.
+
+  *The same move in different places*
+
+  | | Where the ones stand | The calculation | What it says |
+  |---|---|---|---|
+  | [[comb.count.inclusion-exclusion.proof-by-a-product|Avoiding several sets $A_i$]] | $e_i(x)=1$ for $x\in A_i$ | multiply out $\prod_i(1-e_i)$ and add over all $x$ | how many $x$ lie in no $A_i$ |
+  | [[comb.algebraic.oddtown.proof|Clubs of odd size, any two with an even number of common members]] | each club is a row, with $1$ for its members | modulo $2$ the rows are independent | there are at most as many clubs as people |
+  | [[nt.modular.warning-count.proof|Common zeros of polynomials of small degree over a finite field]] | a polynomial $P$ is $1$ exactly at the common zeros | the degree of $P$ is small too, so its values add up to $0$ | the characteristic divides the number of zeros |
+  | [[grp.actions.orbit-counting.proof-diagonal|Orbits of a finite group]] | on the diagonal of the matrix of $g$, at the points that $g$ fixes | the trace of the mean of all these matrices | the mean number of fixed points is the number of orbits |
+  | [[nt.dedekind-zeta.lattice-points.proof|Lattice points in a growing body]] | $1$ near those points of a fine grid that lie in the body | a limit of integrals | per unit of volume, the number of points has a limit |
+
+  The rules in the third column know nothing about sets: the distributive law, dimension, degree, trace, integral. They can be used because "does $x$ belong to it?" has been given a number as its answer.
+
+  *Where it fails*
+
+  *A sum is not the function of a union.* If $x$ lies in $A$ and in $B$, then $e_A(x)+e_B(x)=2$. The product $e_Ae_B$ must be subtracted, and for three sets this is still not the end. Let the sets be $\{1,2\}$, $\{1,3\}$ and $\{1,4\}$. The sizes add up to $6$, and any two sets have one common element, which gives $6-3=3$. But the union has $4$ elements. The element $1$ was added three times and subtracted three times. See [[comb.tally.false-pairs.witness]].
+
+  *A result modulo $p$ is not a count.* Over the field with $p$ elements, the polynomial $0$ in one variable has $p$ zeros, and the polynomial $1$ has none. Added up in this field, both numbers are $0$. So from the sum $0$ one learns that the number of zeros is divisible by $p$, and not that there are none.
+
+  *The calculation may say nothing.* Let all clubs have an even number of members, and any two an even number of common members. Modulo $2$ all products of rows are now $0$, and the rows need not be independent. Three couples who do everything together can form $8$ clubs, counting the empty one, with only $6$ people. See [[comb.algebraic.false-even.witness]].
+
+  *Not the same*
+
+  Do the parts overlap? If each thing lies in exactly one part, one can add the sizes at once: see [[tech.count-by-fibres]]. Is the count already a sum of sums? Then the next step is [[tech.exchange-the-order]].
+
+  *Try it*
+
+  Say in each case what gets a $1$, and where the calculation takes place.
+
+  - [[comb.algebraic.fisher]]: any two of the sets have $\lambda$ common elements, and $\lambda$ may be odd or even. Where can one calculate, if not modulo $2$?
+  - [[prob.finite.max-cut]]: which number $0$ or $1$ belongs to a single edge, and what is its mean if the division is made by tossing coins?
+  - [[nt.sieves.legendre]], part (a): which sum over divisors is $1$ if $n$ and $P$ have no common prime factor, and $0$ otherwise?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- comb.algebraic.false-even.witness
+- comb.algebraic.fisher
+- comb.algebraic.oddtown.proof
+- comb.count.inclusion-exclusion.proof-by-a-product
+- comb.tally.false-pairs.witness
+- grp.actions.orbit-counting.proof-diagonal
+- nt.dedekind-zeta.lattice-points.proof
+- nt.modular.warning-count.proof
+- nt.sieves.legendre
+- prob.finite.max-cut
+- tech.count-by-fibres
+- tech.exchange-the-order
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.count-with-zero-and-one
+  name: Turn sets into zeros and ones
+  cue: The question is about sets that overlap, and one would like to calculate.
+  move: Replace each set by the function that is 1 on it and 0 elsewhere. Then calculate with functions and read the
+    result as a count.
+  near:
+  - tech.exchange-the-order
+  - tech.count-by-fibres
+  - tech.average-forces-a-good-one
+requires:
+- atom: set.maps.subsets-as-maps
+  capability: read
+  reason: Shows that a set is known as soon as its function with the values 0 and 1 is known.
+relations:
+- relation: confusable-with
+  target: tech.exchange-the-order
+  reason: That is often the next step. Once a count is a sum of zeros and ones, there is a sum of sums, and its order
+    can be changed.
+- relation: confusable-with
+  target: tech.count-by-fibres
+  reason: There the set is cut into parts that do not overlap. Here the sets may overlap as they like, and the calculation
+    keeps account of it.
+- relation: confusable-with
+  target: tech.average-forces-a-good-one
+  reason: There the mean of a number shows that some case is good. The mean is often found by writing the number as a
+    sum of zeros and ones.

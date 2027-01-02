@@ -1,0 +1,51 @@
+id: x.geo.walls.eight-walls.solution
+kind: solution
+cluster: geo-walls
+status: draft
+title: Which two corners are left out?
+gist: Between the two corners that are left out there must be an even number of others.
+body: |-
+  *The answer*
+
+  (a) At most $20$, and this number occurs. The cube has $16$. (b) The nine sets that one gets by leaving out $p_i$ and $p_j$ with $j-i$ odd. This is $M(6,4)$.
+
+  *The argument*
+
+  *Step 1.* By [[geo.walls.upper-bound]] (b) the largest possible number is at most $M(8,4)=\frac{8\cdot5}2=20$. By [[geo.walls.upper-bound-reached]] it is reached. The cube is the intersection of the eight half-spaces $x_i\ge0$ and $x_i\le1$, and it has $2^4=16$ vertices.
+
+  *Step 2.* By [[geo.polytopes.cyclic]] (c) four of the vertices form a facet exactly if between the two others, $p_i$ and $p_j$ with $i<j$, there is an even number of vertices. This number is $j-i-1$. So $j-i$ is $1$, $3$ or $5$, and there are $5+3+1=9$ such pairs. And $M(6,4)=\frac{6\cdot3}2=9$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.geo.walls.eight-walls
+requires:
+- atom: geo.walls.upper-bound
+  capability: apply
+  reason: It gives the bound in dimension 4.
+- atom: geo.walls.upper-bound-reached
+  capability: apply
+  reason: The bound is reached.
+- atom: geo.polytopes.cyclic
+  capability: apply
+  reason: It is the rule for the facets.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: By [[geo.walls.upper-bound]] (b) the largest possible number is at most $M(8,4)=\frac{8\cdot5}2=20$.
+  title: Eight walls
+- id: s2
+  output: By [[geo.polytopes.cyclic]] (c) four of the vertices form a facet exactly if between the two others, $p_i$
+    and $p_j$ with $i<j$, there is an even number of vertices.
+  title: Pairs that are left out
+lean:
+  path: lean/Arche/Lessons/Next/N10Walls/EightWalls.lean
+  declaration: Arche.Lessons.Next.N10Walls.EightWalls.eight_walls
+  scope: Both parts. (a) At most 20 vertices for every list of 8 inequalities in R^4, an example with 20, and the
+    cube [0,1]^4 with 8 walls and 16 vertices. (b) For six points on the curve, numbered in the order of the parameters,
+    the rule that the two left out places have an odd difference; there are nine such sets and nine facets, and
+    M(6,4) = 9. The nine pairs are counted by a finite check instead of 5 + 3 + 1.

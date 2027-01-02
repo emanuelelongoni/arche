@@ -1,0 +1,97 @@
+owner: geo.curves.four-vertex
+piles:
+- name: ring
+  title: The ring around an oval
+  show: 2
+  note: '*Where the ring touches, the oval bends at least as much.*'
+  items:
+  - id: geo.curves.four-vertex/ring-touch
+    marks: {purpose: compare-with-the-circle, capability: recognise, about: [geo.curves.four-vertex], needs: [], world: a ring of radius 5, load: 1}
+    form: choice
+    question: The smallest ring around an oval has the radius $5$. What is known about the radius of curvature at a place of contact?
+    options:
+    - It is at most $5$.
+    - It is at least $5$.
+    - It is exactly $5$.
+    - Nothing, because only the point is common
+    notes:
+    - ''
+    - Then the oval would be flatter than the ring and would leave it on both sides.
+    - The two touch, but the oval may bend more sharply, as an ellipse does at its tips.
+    - The oval stays inside near the point, and this says something about the bend.
+    answer: 0
+    explanation: 'A curve that touches a circle from inside bends at least as much, so its curvature is at least $\frac15$ and its radius at most $5$. The
+      words "large curvature" and "large radius" are easily mixed up. A small coin in a large ring shows the right direction: it bends more, and its radius
+      is smaller.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.curves.four-vertex/ring-ellipse
+    marks: {purpose: find-the-ring, capability: apply, about: [geo.curves.four-vertex], needs: [], world: an ellipse with half axes 3 and 2, load: 1}
+    form: numbers
+    question: An ellipse has the half axes $3$ and $2$. Which radius has the smallest circle around it, and at how many places does it touch?
+    rows:
+    - the radius
+    - places of contact
+    answer:
+    - 3
+    - 2
+    explanation: The circle must contain both ends of the long axis, so its radius is at least $3$, and the circle around the middle with this radius contains
+      the ellipse. It touches only at these two ends. There the radius of curvature is $\frac43 < 3$, and at the ends of the short axis it is $\frac92 >
+      3$. So one sees the four vertices.
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.curves.four-vertex/ring-one
+    marks: {purpose: use-the-spread, capability: explain, about: [geo.curves.four-vertex], needs: [], world: a ring with one contact, load: 1}
+    form: yesno
+    question: Can the smallest ring around an oval touch it at one single place only?
+    answer: false
+    explanation: One place lies in an open half of the ring. Then one can push the ring a little towards this place, and it touches nowhere any more. So
+      a smaller ring would do. In the same way two places must lie exactly opposite each other. With three places the triangle between them has no obtuse
+      angle.
+    lean:
+      status: open
+      scope: To be written.
+- name: count
+  title: How many vertices?
+  show: 2
+  note: '*Each gap between two places of contact brings two.*'
+  items:
+  - id: geo.curves.four-vertex/count-three
+    marks: {purpose: count-by-contacts, capability: apply, about: [geo.curves.four-vertex], needs: [], world: a ring that touches three times, load: 1}
+    form: numbers
+    question: The smallest ring touches an oval at exactly three places. How many vertices has the oval at least? And for five places?
+    rows:
+    - three places
+    - five places
+    answer:
+    - 6
+    - 10
+    explanation: 'At or near each place of contact the curvature has a highest value, and in each gap between two neighbours a lowest one. So one counts
+      twice the number of places. This is only a lower bound: the oval can have further small rises and falls within a gap, and the ring sees nothing of
+      them.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.curves.four-vertex/count-loop
+    marks: {purpose: know-the-limits, capability: explain, about: [geo.roads.eg-two-vertices], needs: [], world: a curve with a loop inside, load: 2}
+    form: choice
+    question: The curve with a small loop inside bends to one side everywhere and has only two vertices. Where does the proof with the ring fail for it?
+    options:
+    - Between two places of contact the direction turns by more than half a turn.
+    - There is no smallest ring around it
+    - It touches the ring at no place
+    - At the places of contact it bends less than the ring
+    notes:
+    - ''
+    - There is one around every bounded figure.
+    - The smallest ring always touches.
+    - It lies inside the ring, so it bends at least as much there.
+    answer: 0
+    explanation: The claim on the gap compares the curve with the piece of the ring between the same two directions. If the curve makes an extra loop in
+      the gap, its direction makes an extra full turn, and the weight $\cos(\theta - \mu)$ is no longer positive. So the condition of one full turn is used
+      in the claim on the gap.
+    lean:
+      status: open
+      scope: To be written.

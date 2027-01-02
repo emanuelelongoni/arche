@@ -5,8 +5,8 @@
     For integers m, n let d(m,n) = 2^(-v) if m - n is not 0 and 2^v is the largest power of 2 dividing it, and d(m,m) =
     0; this is a metric, d(m,n) <= max(d(m,k), d(k,n)), and v is the number of times that m - n can be halved before it
     becomes odd. The sums 1 + 2 + ... + 2^(n-1) differ from -1 by 2^n and converge to -1. The size |n| = d(n,0) is multiplicative.
-    If w(0), w(1), ... are positive numbers that tend to 0 and one puts w(v) in place of 2^(-v), then a sequence of integers
-    x_n and an integer p have w-distance tending to 0 exactly when d(x_n, p) tends to 0.
+    If w(0), w(1), ... are positive numbers that tend to 0 and one puts w(v) in place of 2^(-v) (which need not give a metric),
+    then for integers x_n and p these numbers for x_n - p tend to 0 exactly when d(x_n, p) tends to 0.
   lean:
     path: lean/Arche/Developments/DistancesAlone/Claim1.lean
     declaration: Arche.Developments.DistancesAlone.Claim1.certificate
@@ -95,7 +95,8 @@
 - id: m6
   place: The pause on the square root
   claim: >
-    For 0 <= y <= x one has (sqrt x - sqrt y)^2 <= x - y. So on [0,1], |x - y| < epsilon^2 implies |sqrt x - sqrt y| < epsilon.
+    For 0 <= y <= x one has (sqrt x - sqrt y)^2 <= x - y. So for x, y in [0,1] and every epsilon > 0, |x - y| < epsilon^2 implies |sqrt x - sqrt y|
+    < epsilon.
     For every L there is x in (0,1] with sqrt x - sqrt 0 > L (x - 0), and sqrt x - sqrt 0 = (1/sqrt x) x for x > 0; for
     x = 1/10000 the factor is 100. So the root is not Lipschitz on [0,1].
   lean:
@@ -232,3 +233,29 @@
     - Classical.choice
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m14
+  place: >-
+    The two balls in the tree, and what is said of them (web/components/study/hands/ana-near/balls.tsx)
+  claim: >-
+    For the halving distance on the integers let r, s > 0. If the balls B(p, r) and B(q, s) have a common point and r
+    <= s, then B(p, r) is contained in B(q, s). For every integer d >= 0 the ball B(p, 2^(1-d)) is p + 2^d Z.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaNearLimitsDistancesAlone1/Balls.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaNearLimitsDistancesAlone1.Balls.certificate
+    scope: "Intersecting balls ordered by positive real radius are nested. The coset formula holds at every nonnegative integer depth, including zero."
+- id: m15
+  place: >-
+    The reader's own walk, and what its step does to two numbers (web/components/study/hands/ana-near/own-walk.tsx)
+  claim: >-
+    Let a, b, x_0 be integers, x_(n+1) = a + b x_n, and d the halving distance. Then x_(n+2) - x_(n+1) = b (x_(n+1) -
+    x_n). If b is odd, the map x -> a + b x keeps d, and (x_n) is a Cauchy sequence for d only if x_1 = x_0. If b is
+    even and not 0, and 2^k is the largest power of 2 dividing b, the map multiplies every d by 2^(-k), and (x_n) is a
+    Cauchy sequence for d; it converges to an integer if and only if 1 - b divides a, or x_1 = x_0, and then to a/(1 -
+    b). For the usual distance |x_n| is unbounded if x_1 is not x_0 and b is not -1 or 0; for b = -1 one has x_(n+2) =
+    x_n.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaNearLimitsDistancesAlone1/Walk.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaNearLimitsDistancesAlone1.Walk.certificate
+    scope: "All affine integer walks by recurrence, with step differences, exact odd and even distance scaling, Cauchy and integer-limit criteria including the quotient value, ordinary unboundedness and the period-two identity."

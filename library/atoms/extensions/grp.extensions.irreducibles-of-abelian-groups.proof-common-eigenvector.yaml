@@ -3,13 +3,13 @@ kind: proof
 cluster: extensions
 status: draft
 body: |-
-  **Proof B of part 1: a common eigenvector spans an invariant line.**
+  **Proof of part 1: a common eigenvector spans an invariant line.**
 
   *Idea.* The operators of an abelian group commute, so they have a common eigenvector; the line through it is invariant, and an irreducible representation that contains an invariant line is that line.
 
   Let $G$ be abelian and $(V, \rho)$ an irreducible representation over $\mathbb{C}$, finite-dimensional as noted after the statement, and non-zero. Any two of the maps $\rho(g)$, $g \in G$, commute, because $\rho(g)\rho(h) = \rho(gh) = \rho(hg) = \rho(h)\rho(g)$. By [[grp.extensions.commuting-maps-common-eigenvector]] there is $v \ne 0$ with $\rho(g)v \in \mathbb{C}v$ for every $g$. So the line $\mathbb{C}v$ is a non-zero invariant subspace, and as $V$ is irreducible, $V = \mathbb{C}v$. $\blacksquare$
 
-  Part 2 is not proved again; Proof A's argument for it uses neither Schur's lemma nor the lemma on commuting maps.
+  Part 2 is not proved again; the scalar proof's argument for it uses neither Schur's lemma nor the lemma on commuting maps.
 source:
   path: lessons/groups/extensions/10-representations-and-maschke.md
   first: 349
@@ -36,3 +36,10 @@ requires:
 - atom: grp.extensions.commuting-maps-common-eigenvector
   capability: apply
   reason: Find an invariant line by applying the common-eigenvector lemma to the commuting action.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ExtensionsCharacters2/AbelianEigenvector.lean
+  declaration: Arche.Lessons.GroupProofs.ExtensionsCharacters2.AbelianEigenvector.one_dimensional
+  scope: Every irreducible complex representation of a finite abelian group has dimension 1; the second clause is
+    the same for any abelian group, any algebraically closed field and a finite-dimensional space. As in the text,
+    the operators commute, the lemma on commuting maps (certified in another file) gives a common eigenvector, and
+    irreducibility makes its line the whole space.

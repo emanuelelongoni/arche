@@ -1,0 +1,35 @@
+id: grp.pieces.quarter-turn
+kind: statement
+cluster: grp-pieces
+status: draft
+title: A quarter turn of three small planes
+gist: A quarter turn of the plane over the field with p elements keeps one line for p = 2, two lines if p has the
+  remainder 1 modulo 4 and none otherwise, and the number of pieces is the number of prime factors of p among the
+  Gaussian integers.
+body: |-
+  Let $p$ be a prime number, $V=\mathbb F_p^2$ and $A(x,y)=(-y,x)$. Call a subspace $U$ of $V$ kept if $A$ maps it into itself.
+
+  (a) If $p\equiv1\pmod4$ and $a\in\mathbb F_p$ satisfies $a^2=-1$, there are exactly two kept lines, those of $(a,1)$ and of $(-a,1)$. On the first $A$ multiplies by $a$, on the second by $-a$, and $a\ne-a$.
+
+  (b) If $p\equiv3\pmod4$, there is no kept line.
+
+  (c) If $p=2$, there is exactly one kept line, that of $(1,1)$. On it and on the quotient of $V$ by it $A$ acts as the identity, but not on $V$.
+
+  (d) By $(x,y)\mapsto x+yi$ the kept subspaces of $V$ correspond to the ideals of $\mathbb Z[i]$ that contain $p$. A longest chain of kept subspaces from $V$ to $0$ has as many steps as $p$ has prime factors in $\mathbb Z[i]$, counted with multiplicity.
+
+  As a group $V$ is $C_p\times C_p$ and has two pieces for every $p$. With $A$ as an operator it has one piece in case (b). In case (a) the two pieces are isomorphic groups, but no isomorphism between them respects $A$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.series.operator-composition-series
+  capability: read
+  reason: Pieces of a group on which some maps act.
+relations:
+- relation: illuminates
+  target: grp.series.false-operator-length-equals-composition-length
+  reason: The same group has two pieces or one, depending on the maps.
+- relation: same-idea-as
+  target: ring.gauss.three-worlds
+  reason: The three cases are the three kinds of residue rings there.

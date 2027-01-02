@@ -1,0 +1,42 @@
+# Every strut is a true dependence: what stands lower is used by what stands higher (web/lib/proofmap.ts).
+alt: >-
+  Three stems that rise from one root to one goal. Root: x passes, that is, xHx⁻¹ lies in H. Goal: xHx⁻¹ is H. Left stem, for a finite H: both have equally many
+  elements. Middle stem, for an H of finite index: both have the same index in G, so xHx⁻¹ has index 1 in H. Right stem, for an x of finite order n: products of elements
+  that pass do pass, so xⁿ⁻¹, which is the inverse of x, passes too.
+caption: 'Each stem needs one assumption of its own, and one is enough. Without any of them only the root is left.'
+height: {wide: 560, narrow: 740}
+ground: {wide: 420, narrow: 606}
+rooms:
+  goal:
+    text: '$xHx^{-1} = H$'
+    wide: [50, 50, 32, 80]
+    narrow: [50, 50, 60, 80]
+    tone: goal
+  elements:
+    text: '**$H$ is finite**<br>$xHx^{-1}$ has as<br>many elements<br>as $H$'
+    wide: [16, 244, 25, 124]
+    narrow: [20, 236, 37, 132]
+  cosets:
+    text: '**Finite index**<br>$xHx^{-1}$ has the<br>same one, so its<br>index in $H$ is $1$'
+    wide: [50, 244, 25, 124]
+    narrow: [80, 236, 37, 132]
+  products:
+    text: '**$x$ has order $n$**<br>$x^{n-1}$ passes too,<br>and it is $x^{-1}$'
+    wide: [84, 244, 25, 124]
+    narrow: [50, 442, 38, 108]
+  passes:
+    text: '$x$ passes:<br>$xHx^{-1} \subseteq H$'
+    wide: [50, 486, 36, 92]
+    narrow: [50, 670, 84, 92]
+    tone: ground
+struts:
+  - [elements, goal, 14, [-40, -10]]
+  - [cosets, goal, 14, [0, 10]]
+  - [products, goal, 14, [40, 0]]
+  - [passes, elements, 14, [-40, -165]]
+  - [passes, cosets, 14, [0, 165]]
+  - [passes, products, 14, [40, 0]]
+routes:
+  - {text: count elements, wide: [13, 140], narrow: [15, 134]}
+  - {text: count cosets, wide: [60, 150], narrow: [86, 134]}
+  - {text: no counting, wide: [87, 140], narrow: [68, 346]}

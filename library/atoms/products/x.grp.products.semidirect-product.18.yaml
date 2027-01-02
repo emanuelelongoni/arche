@@ -17,3 +17,16 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The groups $C_n\rtimes_t C_2$ in the question are read through this construction, with the twist denoted by $t$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The group $D_n$ occurring in the case $t=-1$ and in the non-isomorphism question is the dihedral group whose content is fixed here.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The case $t=1$ names $C_n\times C_2$, the direct product whose elements and operation are needed to understand the comparison.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The request to tell whether $C_n\rtimes_t C_2$ is isomorphic to $D_n$ uses this definition of an isomorphism.

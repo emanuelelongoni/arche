@@ -19,6 +19,13 @@ references:
 - grp.free.false-countable-implies-fg
 - grp.free.free-group-small-rank
 - grp.free.q-not-finitely-generated
+requires:
+- atom: grp.free.q-not-finitely-generated
+  capability: apply
+  reason: Statement 1 makes every finitely generated subgroup of $\mathbb{Q}$ cyclic, while statement 2 says that $\mathbb{Q}$ itself is not finitely generated.
+- atom: grp.free.free-group-small-rank
+  capability: apply
+  reason: It identifies the trivial and infinite cyclic groups as free groups of rank $0$ and $1$, and bounds the rank of an abelian free group by $1$.
 annotations:
   technique_note:
   - None from the registry. The solution recalls a group whose finitely generated subgroups are all cyclic

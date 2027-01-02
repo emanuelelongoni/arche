@@ -1,0 +1,58 @@
+id: ana.exp.series.proof
+kind: proof
+cluster: ana-exp
+status: draft
+title: Multiply two infinite sums
+gist: The products with the same total degree add up to one term of the series for the sum.
+body: |-
+  *The argument*
+
+  *Step 1.* The series converges absolutely. For $z=0$ all terms after the first are $0$. For $z\ne0$ the quotient of two neighbouring terms has the absolute value $\frac{|z|}{k+1}$, and this is at most $\frac12$ for $k+1\ge2|z|$.
+
+  *Step 2.* Sums become products. Both series converge absolutely, so by [[ana.series.cauchy-product]] their product is the sum over $n$ of
+  $$\sum_{j+k=n}\frac{z^j}{j!}\,\frac{w^k}{k!}=\frac1{n!}\sum_{j+k=n}\binom njz^jw^k=\frac{(z+w)^n}{n!},$$
+  by the binomial theorem. With $w=-z$ we get $E(z)E(-z)=E(0)=1$.
+
+  *Step 3.* On the line it is a power. For $0\le x<y$ each term of $E(x)$ is at most the same term of $E(y)$, so $E$ does not fall for $x\ge0$, and $E(x)\ge1$ there. As $E(-x)=\frac1{E(x)}$, it does not fall for $x\le0$ either. So $E$ is monotone on $\mathbb R$, obeys the rule and has the value $e$ at $1$. By [[ana.exp.powers]] it is $e^x$.
+
+  *Step 4.* The function is its own slope. For $0<|h|\le1$
+  $$\Bigl|\frac{E(h)-1}h-1\Bigr|\le\sum_{k\ge2}\frac{|h|^{k-1}}{k!}\le|h|\sum_{k\ge2}\frac1{k!}=(e-2)\,|h| .$$
+  So $\frac{E(h)-1}h\to1$. By Step 2 $\frac{E(z+h)-E(z)}h=E(z)\,\frac{E(h)-1}h\to E(z)$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/growing.yaml
+  original: true
+references: []
+proves: ana.exp.series
+requires:
+- atom: ana.series.cauchy-product
+  capability: apply
+  reason: Multiply two absolutely convergent series.
+- atom: ana.series.ratio-root
+  capability: apply
+  reason: See the convergence from the quotients of neighbouring terms.
+- atom: ana.exp.powers
+  capability: apply
+  reason: There is only one monotone function with this rule and this value at $1$.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Convergence
+  output: The series converges absolutely.
+- id: s2
+  title: The product
+  output: Sums become products.
+  after:
+  - s1
+- id: s3
+  title: Real numbers
+  output: On the line it is a power.
+  after:
+  - s2
+- id: s4
+  title: The slope
+  output: The function is its own slope.
+  after:
+  - s1
+  - s2

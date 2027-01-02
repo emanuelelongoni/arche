@@ -12,3 +12,19 @@ source:
   last: 521
 refutes: grp.classification.false-larger-prime-normal
 references: []
+requires:
+- atom: grp.zoo.a4
+  capability: read
+  reason: The witness is $A_4$, whose data sheet supplies its order and elements.
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: The subgroup theorem for $A_4$ says there are four subgroups of order $3$.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: The theorem on normal subgroups of $A_4$ shows that none of those order $3$ subgroups is normal.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: An order $3$ subgroup is the Sylow subgroup for the larger prime $3$ in the given order.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim asks whether that Sylow subgroup is normal, and the witness has four none of which is normal.

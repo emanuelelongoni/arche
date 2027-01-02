@@ -10,5 +10,12 @@ source:
 references:
 - A.xIII.2.9
 - x.ring.witt.centre-facts
+requires:
+- atom: ring.witt.centre-subring
+  capability: read
+  reason: That entry defines the set the question refers to, namely the elements commuting with the entire ring.
+- atom: ring.seq.roman
+  capability: read
+  reason: The request is to prove that set is a subring, whose inherited operations and identity are described there.
 task:
   context: x.ring.witt.centre-facts

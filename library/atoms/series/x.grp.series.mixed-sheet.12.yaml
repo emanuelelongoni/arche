@@ -21,3 +21,16 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The numbers $m_S(G)$ are the multiplicities of the simple composition factor $S$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The statement is quantified over every simple group $S$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Several lines refer to the quotients $G/N$ and $H/(H\cap N)$.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The hypothesis $G=HN$ uses the product of the subsets $H$ and $N$.

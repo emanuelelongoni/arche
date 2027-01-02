@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Answer.** Step (5).
 
-  Step (5) concludes $c' = c$ from "$c'$ is conjugate to $c$". That is the statement being proved, used on $c$ and $c'$; and it is false, since $ab$ and its rotation $ba$ are different. Steps (1) to (4) are correct, and with (5) removed they are the induction step of Proof A of [[grp.free.conjugacy-in-free-groups]]: the right conclusion is that $c$ is a rotation of a rotation of ... of $d$, hence a rotation of $d$.
+  Step (5) concludes $c' = c$ from "$c'$ is conjugate to $c$". That is the statement being proved, used on $c$ and $c'$; and it is false, since $ab$ and its rotation $ba$ are different. Steps (1) to (4) are correct, and with (5) removed they are the induction step of the letter-peeling proof of [[grp.free.conjugacy-in-free-groups]]: the right conclusion is that $c$ is a rotation of a rotation of ... of $d$, hence a rotation of $d$.
 source:
   path: lessons/groups/free/05-cyclic-reduction.md
   first: 720
@@ -16,6 +16,13 @@ references:
 - grp.free.conjugacy-in-free-groups
 - grp.free.conjugacy-in-free-groups.proof-peel-the-conjugator
 - tech.choose-an-extremal-object
+requires:
+- atom: grp.free.cyclically-reduced-word
+  capability: apply
+  reason: The answer identifies the rotation $c'$ and compares the rotations of a cyclically reduced word when explaining why step (5) fails.
+- atom: grp.free.free-group
+  capability: apply
+  reason: Since $F(a,b)$ is by definition the set of reduced words, the distinct reduced words $ab$ and $ba$ are different elements of $F(a,b)$, so the rotation is not equal to the original word.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against what has been proved; step (5) assumes the conclusion.

@@ -19,3 +19,13 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.series.chief-series
+  capability: read
+  reason: The problem is about chief length and chief series, so the definition of chief series and its length must be known.
+- atom: grp.homs.correspondence
+  capability: read
+  reason: Step 2 quotes the correspondence theorem to turn a chief series of $G/N$ into subgroups $M_i$ of $G$.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: Steps 3 and 4 discuss normal series and subgroups normal in $N$ or in $G$, so the definitions of normal and subnormal series are needed.

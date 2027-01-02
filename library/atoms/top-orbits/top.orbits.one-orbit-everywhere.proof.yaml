@@ -1,0 +1,72 @@
+id: top.orbits.one-orbit-everywhere.proof
+kind: proof
+cluster: top-orbits
+status: draft
+title: Infinitely many wishes at once
+gist: To visit one region is a wish that a dense open set of points fulfils, and Baire's theorem fulfils countably
+  many such wishes at once.
+body: |-
+  *The argument*
+
+  *Step 1.* There are nonempty open sets $B_1,B_2,\ldots$ such that every nonempty open set contains one of them. Take the balls with the radii $1,\frac12,\frac13,\ldots$ around the points of a countable dense set. Let $V$ contain the ball with the centre $y$ and the radius $r$. Choose $k$ with $\frac2k\le r$ and a point $z$ of the dense set with $d(y,z)<\frac1k$. The ball around $z$ with the radius $\frac1k$ lies in $V$.
+
+  *Step 2.* If $(*)$ holds, then for each $k$ the set $G_k$ of the points whose orbit meets $B_k$ is open and dense. It is the union of the sets $\lbrace x:T^n(x)\in B_k\rbrace$ with $n\ge0$, and these are open because $T^n$ is continuous. By $(*)$ every nonempty open set $U$ contains a point of $G_k$.
+
+  *Step 3.* If also $X$ is complete, then the points with a dense orbit are dense in $X$. By [[top.baire.nested]] the intersection of all $G_k$ is dense in $X$. The orbit of a point $x$ in it meets every $B_k$, and so by Step 1 every nonempty open set. As $X$ is not empty, there is such a point.
+
+  *Step 4.* If the orbit of $x$ is dense and $X$ has no isolated point, then $(*)$ holds. Let $U$ and $V$ be nonempty and open. There is $i\ge0$ with $T^i(x)\in U$. A nonempty open set in $X$ is infinite, because otherwise each of its points would be isolated. So $V$ without the points $x,T(x),\ldots,T^i(x)$ is a nonempty open set, and the orbit meets it. This happens at a time $j>i$. So $T^{j-i}$ sends the point $T^i(x)$ of $U$ into $V$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.orbits.one-orbit-everywhere
+requires:
+- atom: top.baire.nested
+  capability: apply
+  reason: Countably many dense open sets have a dense intersection.
+- atom: top.orbits.system
+  capability: read
+  reason: Use orbits and iterates.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are nonempty open sets $B_1,B_2,\ldots$ such that every nonempty open set contains one of them.
+  title: Countably many regions are enough
+- id: s2
+  output: If $(*)$ holds, then for each $k$ the set $G_k$ of the points whose orbit meets $B_k$ is open and dense.
+  title: One region
+  after:
+  - s1
+- id: s3
+  output: If also $X$ is complete, then the points with a dense orbit are dense in $X$.
+  title: All regions
+  after:
+  - s1
+  - s2
+- id: s4
+  output: If the orbit of $x$ is dense and $X$ has no isolated point, then $(*)$ holds.
+  title: From an orbit to the condition
+hypotheses:
+- hypothesis: $T$ is continuous
+  used_in:
+  - s2
+- hypothesis: $X$ is complete
+  used_in:
+  - s3
+- hypothesis: $X$ has a countable dense subset
+  used_in:
+  - s1
+  note: Only for (a).
+- hypothesis: $X$ has no isolated point
+  used_in:
+  - s4
+  note: Only for (b).
+lean:
+  path: lean/Arche/Lessons/Next/N14Orbits/OneOrbitEverywhere.lean
+  declaration: Arche.Lessons.Next.N14Orbits.OneOrbitEverywhere.one_orbit_everywhere
+  scope: Both parts for a continuous map of a nonempty metric space, including that the points with a dense orbit
+    are dense. The four steps are those of the prose; Step 3 uses Mathlib's form of Baire's theorem (dense_iInter_of_isOpen),
+    which the prose cites. The balls have the radii 1/(n+1), and the countable dense set is numbered together with
+    them.

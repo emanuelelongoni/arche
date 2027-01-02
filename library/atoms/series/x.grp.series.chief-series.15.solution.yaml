@@ -31,6 +31,34 @@ references:
 - grp.series.chief-jordan-holder
 - grp.series.series-on-subgroups-and-quotients
 - tech.restrict-and-project-a-series
+requires:
+- atom: grp.series.chief-factor-centraliser-properties
+  capability: apply
+  reason: Part 1 makes each $C_G(G_i/G_{i+1})$ normal in $G$, and part 4 makes the centralisers of $G$-isomorphic factors equal.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: The intersection $F$ of the normal subgroups $C_G(G_i/G_{i+1})$ is normal in $G$.
+- atom: grp.series.chief-jordan-holder
+  capability: apply
+  reason: Part 1 matches the factors of the two chief series by $G$-isomorphisms.
+- atom: grp.series.centraliser-of-a-chief-factor
+  capability: apply
+  reason: The terms $C_G(G_i/G_{i+1})$ are centralisers of chief factors, whose definition is needed to read them.
+- atom: grp.solvable.commutator-of-subgroups
+  capability: apply
+  reason: Putting every commutator $fxf^{-1}x^{-1}$ into $F_{i+1}$ is exactly the condition $[F_i,F]\le F_{i+1}$.
+- atom: grp.nilpotent.central-series-definition
+  capability: apply
+  reason: Read from the bottom, the chain $1 = F_n \le F_{n-1} \le \cdots \le F_0 = F$ satisfies the definition of a central series of $F$.
+- atom: grp.nilpotent.nilpotent-group
+  capability: apply
+  reason: A group having a central series is nilpotent, which proves part (b).
+- atom: grp.series.eg-central-and-non-central-chief-factors
+  capability: apply
+  reason: The centralisers of the chief factors of $S_3$ and $A_4$ are recorded in this example.
+- atom: grp.series.eg-chief-factors-of-s4
+  capability: apply
+  reason: The centralisers of the three chief factors of $S_4$ are recorded in this example.
 annotations:
   technique_note:
   - '[[tech.restrict-and-project-a-series]]: the chief series of $G$ is intersected with $F$, and the

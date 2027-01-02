@@ -1,0 +1,60 @@
+id: x.top.most.breaks.solution
+kind: solution
+cluster: top-most
+status: draft
+title: Steep ramps in the place of jumps
+gist: Replace each jump by a ramp, and use that the rational numbers and their complement cannot both contain most
+  points.
+body: |-
+  *The answer*
+
+  (a), (c) and (d) hold. In (b) one can take $h_k(x)=\sum_{n=1}^k2^{-n}\min\bigl(1,\max(0,k(x-r_n))\bigr)$.
+
+  *The argument*
+
+  *Step 1.* The function $f$ is continuous exactly at the irrational numbers. For $x>r_n$ we have $f(x)\ge f(r_n)+2^{-n}$. So $f$ is not continuous at $r_n$. Let $x$ be irrational and let $N\ge1$. There is $\delta>0$ such that none of $r_1,\dots,r_N$ has a distance less than $\delta$ from $x$. If $|y-x|<\delta$, then $f(y)$ and $f(x)$ differ only by terms $2^{-n}$ with $n>N$. So $|f(y)-f(x)|\le2^{-N}$.
+
+  *Step 2.* The functions $h_k$ in the answer converge to $f$ at each point. Each $h_k$ is continuous. For fixed $x$ and $n$ the number $\min(1,\max(0,k(x-r_n)))$ is $0$ for all $k$ if $x\le r_n$, and it is $1$ for all large $k$ if $x>r_n$. Let $N\ge1$. For large $k$ the first $N$ terms of $h_k(x)$ are those of $f(x)$, and all others have together at most the sum $2^{-N}$ in both. So $|h_k(x)-f(x)|\le2^{-N}$.
+
+  *Step 3.* Part (c) holds. For $k\ge1$ let $G_k$ be the union of all open intervals $V$ such that $|g(y)-g(z)|<\frac1k$ for all $y,z\in V$. This set is open. If $g$ is continuous at $x$, then $x$ lies in all $G_k$. Conversely, if $x\in G_k$, then $|g(y)-g(x)|<\frac1k$ for all $y$ near $x$. So the points of continuity are the intersection of the $G_k$. Suppose that this intersection is $\mathbb Q$. Then each $G_k$ contains $\mathbb Q$, so it is dense. For each rational $q$ the set $\mathbb R\setminus\{q\}$ is open and dense too. By [[top.most.baire]] (a) these countably many sets have a common point. It is rational and different from every rational number, a contradiction.
+
+  *Step 4.* Part (d) holds. By [[top.most.pointwise-limit]] the function $u$ is continuous at some point $c$ of the given interval, and we may take $c$ inside it. Near $c$ the values of $u$ differ from $u(c)$ by less than $1$. They are whole numbers, so they are equal to $u(c)$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.most.breaks
+requires:
+- atom: top.most.baire
+  capability: apply
+  reason: Countably many dense open sets have a common point.
+- atom: top.most.pointwise-limit
+  capability: apply
+  reason: A limit of continuous functions is continuous at some point of each interval.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $f$ is continuous exactly at the irrational numbers.
+  title: Where the function jumps
+- id: s2
+  output: The functions $h_k$ in the answer converge to $f$ at each point.
+  title: Ramps
+- id: s3
+  output: Part (c) holds.
+  title: Where a function is continuous
+- id: s4
+  output: Part (d) holds.
+  title: Limits that are whole numbers
+lean:
+  path: lean/Arche/Lessons/Next/N4Most/Breaks.lean
+  declaration: Arche.Lessons.Next.N4Most.Breaks.breaks
+  scope: All of (a), (b), (c) and (d), by the four steps of the prose with the same ramps h_k. The list is counted
+    from 0, so the weights are (1/2)^(n+1), and h_k has the terms with the numbers 0 to k-1. In (c) the countably
+    many dense open sets of the two kinds are put into one list, and part (a) of Baire's theorem comes from N4Most/Baire.lean.
+    In (d) the limit is a function with values in the integers; the given interval is an open interval (a,b), which
+    each interval of positive length contains, and the interval found in it is closed. The point of continuity comes
+    from the certificate of top.most.pointwise-limit in N4Most/PointwiseLimit.lean.

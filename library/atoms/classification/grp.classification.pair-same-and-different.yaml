@@ -32,3 +32,25 @@ source:
   first: 100
   last: 125
 references: []
+requires:
+- atom: grp.zoo.cn
+  capability: read
+  reason: The cases use $C_6$ written as $\mathbb{Z}/6$ and $C_4$ written as $\mathbb{Z}/4$, and the later comparison uses $C_9$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The groups $C_2\times C_3$ and $V_4=C_2\times C_2$ and their componentwise pairs $(a,b)$ use the direct product.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Case 2 compares $C_4$ with $V_4$ and counts the solutions of $2x=0$ in $V_4$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map $f(k)=(k\bmod2,\ k\bmod3)$ is checked to be a homomorphism by $f(k+l)=f(k)+f(l)$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Both cases ask whether an isomorphism exists, yielding $C_6\cong C_2\times C_3$ and $C_4\not\cong V_4$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: In Case 2 the equation $\varphi(x)^2=\varphi(x^2)$ uses that a homomorphism preserves powers.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: The argument applies the same reasoning to the inverse isomorphism of $\varphi:C_4\to V_4$.

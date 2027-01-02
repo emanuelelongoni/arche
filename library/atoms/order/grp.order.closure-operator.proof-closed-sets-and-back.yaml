@@ -34,11 +34,24 @@ annotations:
   - '[[grp.order.intersection-structure]].'
   packaging:
   - Direct; statement 3 by composing the two passages each way.
+techniques:
+- atom: tech.define-the-smallest-such-object
+  citation: The closure $c(A)$ is the smallest closed set that contains $A$. It is the intersection of all closed
+    sets containing $A$, and intersections of closed sets are closed.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.order.intersection-structure
   capability: apply
-  reason: The least closed superset is the intersection of closed supersets, and closure of a union computes
-    the join.
+  reason: The least closed superset is the intersection of closed supersets, and closure of a union computes the
+    join.
 - atom: grp.order.complete-lattice
   capability: apply
   reason: The argument generalises to arbitrary meets by interpreting the empty meet as the greatest element.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/ClosureAndCompleteLattices.lean
+  declaration: Arche.Lessons.GroupProofs.Order.ClosureAndCompleteLattices.closure_operators
+  scope: Statements 1 to 5, with the correspondence given as a bijection, for subsets of a set, for every complete
+    lattice, and for interior operators. The arguments are those of the prose, but they are carried out once in
+    a complete lattice and then read for subsets, where the prose starts from subsets. Interior operators are treated
+    through the dual lattice, as in the prose.

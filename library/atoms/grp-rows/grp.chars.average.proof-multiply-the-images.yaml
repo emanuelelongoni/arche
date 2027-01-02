@@ -1,0 +1,51 @@
+id: grp.chars.average.proof-multiply-the-images
+kind: proof
+cluster: grp-rows
+status: draft
+title: Multiply the images under all symmetries
+gist: Put all the roots of unity into one field and multiply the images of the average under all symmetries of this
+  field, which gives an integer of absolute value less than one.
+body: |-
+  *The argument*
+
+  Let $N\ge1$ be a number with $\zeta_i^N=1$ for all $i$, and let $\zeta=e^{2\pi i/N}$. Then all $\zeta_i$ are powers of $\zeta$, and $\alpha\in\mathbb Q(\zeta)$. By the triangle inequality $|\alpha|\le1$.
+
+  *Step 1.* Let $|\alpha|<1$. By [[fld.galois.cyclotomic]] $\mathbb Q(\zeta)/\mathbb Q$ is a Galois extension with finitely many automorphisms $\sigma$. Each $\sigma$ sends $N$-th roots of unity to $N$-th roots of unity, so $\sigma(\alpha)$ is an average of $n$ roots of unity too, and $|\sigma(\alpha)|\le1$. A polynomial with integer coefficients and leading coefficient $1$ that is $0$ at $\alpha$ is $0$ at $\sigma(\alpha)$, so $\sigma(\alpha)$ is an algebraic integer. Let $\beta=\prod_\sigma\sigma(\alpha)$. Every automorphism only permutes the factors, so $\beta$ is rational. As a product of algebraic integers it is one, and by [[grp.chars.integers]] it is an integer. One of the factors is $\alpha$, so $|\beta|<1$ and $\beta=0$. So $\sigma(\alpha)=0$ for some $\sigma$, and $\alpha=0$.
+
+  *Step 2.* Let $|\alpha|=1$. Then $1=\alpha\overline\alpha=\frac1n\sum_i\operatorname{Re}(\zeta_i\overline\alpha)$, and each real part is at most $1$. So each is $1$. As $|\zeta_i\overline\alpha|=1$, we get $\zeta_i\overline\alpha=1$ and $\zeta_i=\alpha$ for all $i$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.chars.average
+requires:
+- atom: fld.galois.cyclotomic
+  capability: apply
+  reason: The symmetries of the field that a root of unity generates.
+- atom: grp.chars.integers
+  capability: apply
+  reason: The product is rational and an algebraic integer, so it is an integer.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $|\alpha|<1$.
+  title: A product that is an integer
+- id: s2
+  output: Let $|\alpha|=1$.
+  title: Absolute value one
+hypotheses:
+- hypothesis: The average is an algebraic integer
+  used_in:
+  - s1
+  note: So that the product is an integer.
+lean:
+  path: lean/Arche/Lessons/Next/N11Rows/AverageByProduct.lean
+  declaration: Arche.Lessons.Next.N11Rows.AverageByProduct.average
+  scope: 'For n ≥ 1 complex roots of unity whose average is an algebraic integer, the average is 0 or all the roots
+    of unity are equal. The proof follows the prose: all of them are powers of ζ = e^{2πi/N}, the images of α under
+    the automorphisms of ℚ(ζ) are averages of roots of unity and algebraic integers, their product β is fixed by
+    all automorphisms and so is an integer with |β| < 1, and Step 2 compares the real parts. That ℚ(ζ)/ℚ is a Galois
+    extension and that a rational algebraic integer is an integer are imported from the certificates of the two
+    cited atoms.'

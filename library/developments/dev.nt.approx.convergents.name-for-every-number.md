@@ -5,6 +5,8 @@ status: draft
 commission: the reading "name-for-every-number" of the inquiry "approximations" in docs/proposals/levels (lane numbers of docs/commissions/first-readings)
 checks: dev.nt.approx.convergents.name-for-every-number/checks/
 mathematics: dev.nt.approx.convergents.name-for-every-number/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -114,6 +116,8 @@ The digit $15$ stands after $\frac{22}7$. So $\frac{22}7$ is a good place to sto
 
 Does the digit $292$ itself have a reason? None is known. Nobody has found a pattern in the digits of $\pi$, and nobody knows whether there is a largest one.
 
+::live nt-approx/own-number
+
 ::drills error
 
 ## Is every list a name?
@@ -134,7 +138,7 @@ Let $a_0$ be an integer and let $a_1, a_2, \dots$ be integers that are at least 
 
 *There is a number.* Calculate $p_k$ and $q_k$ from the list by the rule. Neighbouring fractions $\frac{p_{k-1}}{q_{k-1}}$ and $\frac{p_k}{q_k}$ differ by $\frac{1}{q_{k-1} q_k}$. The sign of the difference alternates, and the differences become smaller. So the intervals between neighbours lie one inside the other, as in the picture for $\sqrt2$. The denominators are integers that grow from $q_1$ on, so the lengths tend to $0$. Such intervals have [exactly one common point][^nested], and we call it $\alpha$.
 
-[^nested]: *A property of the real numbers.* Closed intervals, each inside the one before, with lengths that tend to $0$, have exactly one point in common. Among the fractions this is false: around the hole at $\sqrt2$ the intervals of the picture have no common fraction.
+[^nested]: *A property of the real numbers.* Closed intervals, each inside the one before, with lengths that tend to $0$, have exactly one point in common. Among the fractions this is false: if the intervals of the picture are continued without end, they close in on the hole at $\sqrt2$, and no fraction lies in all of them.
 
 *It is irrational.* No end of an interval belongs to the interval two steps later. So $\alpha$ is not an end. It lies strictly between neighbours, and $0 < |q_k \alpha - p_k| < \frac{1}{q_{k+1}}$. If $\alpha$ were a fraction with the denominator $y$, the number in the middle would be at least $\frac1y$. For large $k$ this is impossible. *If $|q\alpha - p|$ can be made as small as we like without being $0$, then $\alpha$ is not a fraction.*
 
@@ -185,6 +189,8 @@ We have $|7\pi - 22| = 0.0088\dots$ and $|99\pi - 311| = 0.0176\dots$ So here $\
 There are *two meanings of "best"*. In the first one a large denominator has to pay for itself. If only the distance counts, other fractions can win too.
 :::
 
+::live nt-approx/own-number show=best
+
 ::drills closest
 
 ## Which number is larger?
@@ -209,6 +215,8 @@ Such a place exists, because different numbers have different names. As long as 
   The numbers from $1$ to $3$ by their first digit. Below, those that begin with $1$ by their second digit, and those that begin with $1, 2$ by their third. Each line has its own scale. The directions alternate.
 
 ::drills order
+
+::live nt-approx/own-digits
 
 ## One equation behind it all
 
@@ -263,7 +271,7 @@ For (c): the number of steps from the best tone to the true fifth is the smalles
 +++
 (a) If $2^{p/q} = \frac32$ with positive integers $p$ and $q$, then $2^{p + q} = 3^q$. The left side is even and the right side is odd. As $\alpha$ is positive, it is irrational.
 
-(b) The convergents are $\frac01, \frac11, \frac12, \frac35, \frac7{12}, \frac{24}{41}, \frac{31}{53}$. So they propose $1$, $2$, $5$, $12$, $41$ and $53$ steps. Scales of five tones are used in many places, though mostly with unequal steps, and twelve steps are the keys of a piano. With $53$ steps the fifth is almost exact. Such instruments have been built, but they are hard to play.
+(b) The convergents are $\frac01, \frac11, \frac12, \frac35, \frac7{12}, \frac{24}{41}, \frac{31}{53}$. So they propose $1$, $2$, $5$, $12$, $41$ and $53$ steps. Scales of five tones are used in many places, though mostly with unequal steps, and twelve steps are the keys of a piano. With $53$ steps the fifth is almost exact. Such instruments have been built, for example [a harmonium in London](https://collection.sciencemuseumgroup.org.uk/objects/co5865/bosanquets-enharmonic-harmonium-musical-instrument-harmonium) in 1872 and 1873, with $84$ keys in each octave.
 
 (c) For $q = 12$. The error is $|12\alpha - 7| = 0.0195\dots$ of a step. The next denominator is $41$, so by the theorem no $q < 41$ has a smaller error. And the proof shows that none has the same error, because equality needs $u = 1$ and $v = 0$.
 

@@ -11,3 +11,16 @@ source:
   first: 181
   last: 183
 references: []
+requires:
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The lemma is about the subgroups of an elementary abelian $p$-group $E$.
+- atom: grp.pgroups.elementary-abelian
+  capability: read
+  reason: It explains how $E$ is a vector space over $\mathbb{F}_p$, which is the structure the lemma refers to.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: The lemma compares subgroups with subspaces, so you need the definition of a subspace.
+- atom: lin.coords.basis
+  capability: read
+  reason: A subgroup of order $p^k$ is matched with a subspace of dimension $k$, the number of vectors in a basis.

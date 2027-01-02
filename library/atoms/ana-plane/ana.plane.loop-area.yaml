@@ -1,0 +1,20 @@
+id: ana.plane.loop-area
+kind: statement
+cluster: ana-plane
+status: draft
+title: What a triangle picks up from the mirror image
+gist: Round a triangle a complex linear function gives nothing, and the conjugate gives the area, wherever the triangle
+  lies.
+body: |-
+  Let $p,q,r\in\mathbb C$, and let $\gamma$ be the closed path that runs on segments from $p$ to $q$, to $r$ and back to $p$. Let
+  $$S=\tfrac12\operatorname{Im}\bigl(\overline{(q-p)}\,(r-p)\bigr),$$
+  which is the area of the triangle if $p,q,r$ are in counterclockwise order, and minus the area if they are in clockwise order. For all $a,b,c\in\mathbb C$
+  $$\int_\gamma(c+az+b\bar z)\,dz=2i\,b\,S.$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.holomorphic
+  capability: read
+  reason: The integral along a path.

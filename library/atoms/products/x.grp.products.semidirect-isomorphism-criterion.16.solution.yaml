@@ -17,6 +17,16 @@ references:
 - grp.products.semidirect-isomorphism-converse
 - grp.solvable.schur-zassenhaus-conjugacy
 - grp.sylow.conjugacy
+requires:
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: Its underlying pairs give $|G'|=|N|\cdot p$ when $N$ and $C_p$ are finite.
+- atom: grp.sylow.sylow-subgroup
+  capability: recognise
+  reason: Because $p$ does not divide $|N|$, a subgroup of order $p$ in $G'$ is a Sylow $p$-subgroup.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: Sylow conjugacy supplies $g\in G'$ with $g\,\theta(\widehat H)\,g^{-1}=\widehat H$, which is the missing step 3.
 annotations:
   technique_note:
   - None from the registry. The step quotes the conjugacy of Sylow subgroups.

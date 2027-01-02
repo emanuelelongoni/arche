@@ -17,3 +17,16 @@ source:
   first: 279
   last: 281
 references: []
+requires:
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: read
+  reason: The ten subgroups of $D_4$ are listed in order to sort them by order and by their position in a subnormal chain.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The notions of subnormal subgroup, defect and normal closure series are what the example determines.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The three subgroups of order $4$ have index $2$, so they are normal in $D_4$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Each Klein four-subgroup is abelian, so a reflection subgroup such as $\langle s\rangle$ is normal in it and has defect $2$ rather than $1$.

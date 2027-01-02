@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-last-step-tells" of the inquiry "series-memory" in docs/proposals/levels
 checks: dev.comb.paths.objects.same-cut/checks/
 mathematics: dev.comb.paths.objects.same-cut/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -44,6 +46,8 @@ Draw a convex polygon with $n + 3$ corners so that one side lies at the bottom. 
 
 Now one sees more than equal numbers. The letters are the sides, except the one at the bottom. The bottom side is the finished product. Every triangle is a multiplication: it takes two sides and returns the third. So [each way to cut the polygon *is* a way to compute the product][^same].
 
+::live comb-paths/product
+
 [^same]: ![same]
   Brackets, trees and cut pentagons, the same thing in every row. In each pentagon the letters $a, b, c, d$ stand at the four upper sides as in the first one. The trees show only the multiplications.
 
@@ -69,13 +73,15 @@ Missing is the one with the blocks $\lbrace 1, 3 \rbrace$ and $\lbrace 2, 4 \rbr
 For the cut look at the last number $n + 1$ and at the largest number $j$ besides it in its block. (If it is alone, let $j = 0$.) The block of $j$ and $n + 1$ contains nothing between them, because $j$ was the largest. Any other block with a number up to $j$ and one of $j + 1, \dots, n$ would cross it. So $j + 1, \dots, n$ have a partition of their own, and so have $1, \dots, j$, where $n + 1$ is only added to the block of $j$. Conversely any two such partitions that do not cross fit together. For each $j$ from $0$ to $n$ there are $C_jC_{n-j}$ of them.
 :::
 
-In each of these families there is one empty object, and every other object is cut into a pair of smaller ones, which may be any pair. Then one can translate from one family into another: cut the object, translate the two parts, and put them together again. So one gets not only equal numbers but a bijection.
+In each of these families there is one empty object, and every other object is cut into a pair of smaller ones. Any pair may occur, and it comes from exactly one object. Then one can translate from one family into another: cut the object, translate the two parts, and put them together again. So one gets not only equal numbers but a bijection.
 
 :::recall guess
 This was your guess. Were the letters and the multiplications where you had put them? Now turn the pentagon. What becomes of the letters?
 :::
 
 If the pentagon is turned, another side comes to lie at the bottom. The finished product takes the place of a letter, and one of the letters becomes the product. In a product one does not see that the four letters and the result all play the same part. In the polygon one does. The five ways to compute have a hidden symmetry.
+
+::live comb-paths/product show=turn
 
 ::drills cut
 
@@ -144,6 +150,8 @@ because $\binom{2n}{n+1} = \frac n{n+1}\binom{2n}n$. For $n = 3$ this is $20 - 1
 
 ::drills mistake
 
+::live comb-paths/mistake
+
 ::proofs two-ways
 
 The two proofs have only the brackets in common. The first cuts a *good* object into two good ones, and it does not care what the objects are. It works for polygons and trees without a translation, and for trees with three branches it gives an equation as well, though no longer a quadratic one. The second looks at the *bad* objects and needs a path that must pass through a certain height. For trees it is not clear what a bad tree should be. In return the same reflection also counts paths that begin and end at other heights.
@@ -172,7 +180,7 @@ Conversely this equation says that $P_0 = 1$ and that $P_{n+1}$ is computed from
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - To count objects, look for a last step and ask what remains without it.
-- If in two families every object is empty or cut into any pair of smaller ones, then they have the same numbers, and a bijection.
+- Suppose that in two families there is one empty object, and every other object is cut into a pair of smaller ones, with one step taken away. If every pair comes from exactly one object, then the two families have the same numbers, and there is a bijection.
 - Draw the same thing in several ways. One picture may show a symmetry that the others hide.
 - A cut into a pair becomes a square in an equation between series.
 - If good objects are hard to count, look at the first place where a bad one goes wrong.

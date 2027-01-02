@@ -1,0 +1,68 @@
+id: comb.moves.eg-seven-eight-nine
+kind: example
+cluster: comb-moves
+status: draft
+title: Seven, eight and nine as sums of different numbers
+gist: Moving a one to the largest term pairs all sums for eight, leaves one over for seven, and for nine leaves
+  two of opposite signs that a better rule pairs.
+body: |-
+  We write a number as a sum of different positive integers, without regard to the order. A sum is *even* if it has an even number of terms and *odd* otherwise. We want to know how many more even sums there are than odd ones.
+
+  *A first rule*
+
+  If $1$ is a term and there are others, take it away and add it to the largest term. If $1$ is not a term, take $1$ from the largest term and write it as a new term $1$. This is not allowed if the largest term minus $1$ is a term already, or if the largest term is $2$ and would become a second $1$. Where the rule is allowed, it changes the number of terms by one, and using it twice changes nothing.
+
+  *Eight*
+
+  $$8\leftrightarrow7+1,\qquad6+2\leftrightarrow5+2+1,\qquad5+3\leftrightarrow4+3+1.$$
+  These are all six sums. So there are three of each kind.
+
+  *Seven*
+
+  $$7\leftrightarrow6+1,\qquad5+2\leftrightarrow4+2+1.$$
+  The sum $4+3$ is left over, because $3+1+3$ has two equal terms. It is even. So there are three even sums and two odd ones.
+
+  *Nine*
+
+  $$9\leftrightarrow8+1,\qquad7+2\leftrightarrow6+2+1,\qquad6+3\leftrightarrow5+3+1.$$
+  Here $5+4$ and $4+3+2$ are left over. One of them is even and the other one odd, so there are again four of each kind. What a rule leaves over need not be what every rule leaves over. If one takes the $2$ away from $4+3+2$ and adds $1$ to each of the other two terms, one gets $5+4$. So a better rule may move more than a $1$, and it pairs these two as well.
+
+  *The better rule*
+
+  Draw the terms as rows of dots, the largest on top. The dots at the right ends of the first rows form a slope as long as each row is shorter by exactly one than the row before. If the smallest row is not longer than the slope, take it away and add one dot to each of the topmost rows, as many rows as it had dots. If it is longer, take the slope away and lay it below as a new row. This is the map in [[comb.partitions.pentagonal.proof-by-an-involution]]. By the theorem the numbers of even and of odd sums of $n$ differ by at most one, and they differ only for $n=1,2,5,7,12,15,22,26,\ldots$ and in the empty case $n=0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.moves.cancel
+  capability: apply
+  reason: The signed count is the signed count of what the map leaves alone.
+- atom: comb.partitions.pentagonal
+  capability: compare
+  reason: The example leads to the rule by which the general theorem is proved.
+relations:
+- relation: illuminates
+  target: comb.partitions.pentagonal.proof-by-an-involution
+  reason: The better rule for nine is the first case of the move on which this proof rests.
+- relation: illuminates
+  target: comb.partitions.pentagonal
+  reason: The cases of the numbers seven, eight and nine, with every sum written out.
+parts:
+- id: a-first-rule
+  title: A first rule
+- id: eight
+  title: Eight
+- id: seven
+  title: Seven
+- id: nine
+  title: Nine
+- id: the-better-rule
+  title: The better rule
+lean:
+  path: lean/Arche/Lessons/Next/N7Moves/Pairs.lean
+  declaration: Arche.Lessons.Next.N7Moves.Pairs.sevenEightNine
+  scope: The first rule is defined as in the prose and shown in general to keep the value, to change the number
+    of terms by one and to undo itself wherever it is allowed. The complete lists for 8, 7 and 9, the pairs, the
+    sums left over, the numbers of even and odd sums, and the move from 4+3+2 to 5+4 are computed. The better rule
+    for all numbers and the last sentence, the pentagonal number theorem, are not formalised here.

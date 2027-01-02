@@ -86,23 +86,26 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
-  place: '''When the polynomials never arrive'', the flat function'
-  claim: >
-    f(x) = e^(-1/x^2), f(0) = 0, has derivatives of all orders on the whole line, all are 0 at 0, f(x)/x^k goes to 0 for
-    every k, and f(x) > 0 for x != 0. e^(-100) has exactly 43 zeros after the point before its first other digit. For every
-    b > 0 some derivative of f of some order is negative at some point between 0 and b.
+  place: '''When the polynomials never arrive'', the flat function; the last pause of ''Signs are enough''; part 2 of the problem ''Peak, valley or neither?'''
+  claim: >-
+    f(x) = e^(-1/x^2), f(0) = 0, has derivatives of all orders on the whole line, all are 0 at 0, f(x)/x^k goes to 0 for every k, and f(x) > 0 for x !=
+    0. e^(-100) has exactly 43 zeros after the point before its first other digit. For every b > 0 some derivative of f of some order is negative at some
+    point between 0 and b. The function that is e^(-1/x^2) for x > 0 and 0 for x <= 0 has derivatives of all orders on the whole line, and all are 0 at
+    0. The function -f has derivatives of all orders, too, and at 0 the same ones as f, all 0; but f(x) > f(0) and -f(x) < -f(0) for all x != 0, so f has
+    a valley at 0 and -f a peak.
   lean:
     path: lean/Arche/Developments/WanderingCentre/Claim6.lean
     declaration: Arche.Developments.WanderingCentre.Claim6.certificate
-    scope: 'All parts of the claim. The 43 zeros are proved as 10^(-44) < e^(-100) < 10^(-43), with f(0.1) = e^(-100). The
-      negative derivative is found by the argument of the pause: with 0 in the place of f on the left the function is smooth,
-      and Bernstein''s theorem would make it 0. That each derivative is a sum of terms c/x^k e^(-1/x^2) is not stated here;
-      it is a step in the certificate of ana.deriv.false-taylor, which this one uses.'
+    scope: 'All parts of the claim. The 43 zeros are proved as 10^(-44) < e^(-100) < 10^(-43), with f(0.1) = e^(-100). The negative derivative is found
+      by the argument of the pause: with 0 in the place of f on the left the function is smooth, and Bernstein''s theorem would make it 0. That each derivative
+      is a sum of terms c/x^k e^(-1/x^2) is not stated here; it is a step in the certificate of ana.deriv.false-taylor, which this one uses. For the function
+      glued from 0 and e^(-1/x^2) it is stated that it is smooth and that its derivatives at 0 are 0; that its derivatives are the glued derivatives of
+      f is a step of the proof. The valley and the peak hold for all x != 0, not only near 0.'
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: Exercise 'Why the signs are enough'
@@ -150,10 +153,53 @@
     scope: All parts of the claim, by the proof of the page. It is enough that the derivatives up to the order m exist and
       are continuous near 0, so functions with continuous derivatives of all orders are included. For odd m every neighbourhood
       of 0 contains a point with a smaller and one with a larger value than f(0). What the problem says about e^(-1/x^2)
-      is not part of this certificate.
+      is not part of this certificate, but of that of m6.
     status: certified
     axioms:
     - propext
     - Classical.choice
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m10
+  place: The note that leads elsewhere
+  claim: Let f be a real polynomial, a a real number and n >= 0. The remainder of f on division by (x - a)^(n+1) is the sum over k from 0 to n of f^(k)(a)/k!
+    times (x - a)^k. For n = 0 it is the constant f(a).
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaDerivTaylorWanderingCentre1/Remainder.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaDerivTaylorWanderingCentre1.Remainder.certificate
+    scope: "For every real polynomial, real centre and natural n, division by the stated monic power leaves exactly the Taylor sum through degree n. Includes the constant remainder at n = 0."
+- id: m11
+  place: '''The centre goes for a walk'', the tool'
+  claim: >
+    Let f have n + 1 derivatives on an open interval that contains a and x, x not a, and let E(t) = f(x) - sum over k <= n of f^(k)(t)/k! (x - t)^k.
+    (1) If f^(n+1) is nowhere negative, or nowhere positive, strictly between a and x, then |E(t)| never grows while t goes from a to x.
+    (2) If t0 lies strictly between a and x, and f^(n+1) is positive on one side of t0 near t0 and negative on the other, then E has at t0 a
+    strict local maximum or minimum. (3) If f^(n+1) is 0 everywhere strictly between a and x, then E is 0 from a to x.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaDerivTaylorWanderingCentre2/Moving.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaDerivTaylorWanderingCentre2.Moving.certificate
+    scope: "All three conclusions on any open interval in either direction. A fixed weak sign gives nonincreasing absolute error toward x, opposite strict signs near an interior centre give a strict local extremum, and vanishing gives zero error on the closed segment."
+- id: m12
+  place: '''When the polynomials never arrive'', the tool, the sine and e^x'
+  claim: >
+    Let T_n be the Taylor polynomial of degree at most n at 0. For all real x and n >= 0: |sin x - T_n(x)| <= |x|^(n+1)/(n+1)!, and for odd n even
+    <= |x|^(n+2)/(n+2)!. |e^x - T_n(x)| <= max(1, e^x) |x|^(n+1)/(n+1)!. Let b_n be one of these two bounds (for the sine the better one for odd n).
+    For fixed x it goes to 0, and if b_(n+1) <= b_n and b_(n+2) <= b_n, then b_(m+1) <= b_m for all m >= n.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaDerivTaylorWanderingCentre2/Bounds.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaDerivTaylorWanderingCentre2.Bounds.certificate
+    scope: "Both Taylor error bounds at every real x and natural degree, including the sharper sine estimate for odd degrees. Proves convergence to zero and the stated two-comparison test for both bound sequences. The sine index is n + 1 + n % 2."
+- id: m13
+  place: '''When the polynomials never arrive'', the tool, 1/(1 + x^2)'
+  claim: >
+    The function f(x) = 1/(1 + x^2) has derivatives of all orders on the whole line. Its Taylor polynomials at 0 of the degrees 2m and 2m + 1 are both
+    1 - x^2 + x^4 - ... + (-1)^m x^(2m), and their error at x is (-1)^(m+1) x^(2m+2)/(1 + x^2). So T_n(x) goes to f(x) for |x| < 1. For |x| = 1 the error
+    has the size 1/2 for every n. For |x| > 1 its size grows beyond every bound.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaDerivTaylorWanderingCentre2/Rational.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaDerivTaylorWanderingCentre2.Rational.certificate
+    scope: "Smoothness on the real line, both Taylor polynomials and signed errors for every m and x, convergence for absolute x below one, constant absolute error one half at the endpoints and divergence of absolute error to infinity beyond them through all degrees."

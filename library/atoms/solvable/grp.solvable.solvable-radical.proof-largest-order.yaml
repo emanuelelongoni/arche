@@ -48,8 +48,7 @@ annotations:
 requires:
 - atom: grp.solvable.products-of-solvable-groups
   capability: apply
-  reason: Enlarge the chosen subgroup by another solvable normal subgroup while preserving solvability and
-    normality.
+  reason: Enlarge the chosen subgroup by another solvable normal subgroup while preserving solvability and normality.
 - atom: grp.homs.characteristic-subgroup
   capability: interpret
   reason: Translate invariance under automorphisms into characteristicity of the radical.
@@ -59,3 +58,8 @@ requires:
 - atom: grp.solvable.closure-properties
   capability: apply
   reason: Deduce that the lift is solvable and hence already contained in the radical.
+lean:
+  path: lean/Arche/Lessons/Astra/SolvableClosureProperties1/Radical.lean
+  declaration: Arche.Lessons.Astra.SolvableClosureProperties1.Radical.certificate
+  scope: Unique largest solvable normal subgroup by maximizing order, characteristicity and triviality of every
+    solvable normal subgroup in its quotient.

@@ -27,3 +27,22 @@ references:
 - grp.actions.eg-class-equation-of-a4
 - grp.permutations.conjugacy-is-cycle-type
 - grp.permutations.cycle-decomposition
+requires:
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: It makes a permutation fix exactly the points absent from its cycles, which determines the 'Points fixed' column.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: read
+  reason: For $S_4$ the rows of the table are conjugacy classes because conjugacy is cycle type.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: The values $24 / 24 = 1$ and $48 / 24 = 2$ are obtained by averaging $f(g)$ and $f(g)^2$ over the group.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The column for $A_4$ keeps only the even cycle types, which is the definition of the alternating group.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: It determines which listed cycle types are even, so the transpositions and $4$-cycles do not appear in $A_4$.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: The counts $1$, $6$, $3$, $8$, $6$ in the $S_4$ column and the $3$, $8$ among even types count the permutations of each cycle type.

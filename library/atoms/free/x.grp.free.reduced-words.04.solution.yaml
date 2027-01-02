@@ -24,6 +24,22 @@ references:
 - grp.free.free-groups-torsion-free
 - grp.free.reduced-product-length
 - grp.free.reduced-product-length.proof-cancel-at-the-junction
+requires:
+- atom: grp.free.reduced-product-length
+  capability: apply
+  reason: In (a) it gives $\rho(uv)=u'v'=a\,a$ and the length $5+5-8=2$, and the same junction cancellation test is used in (b) and (c).
+- atom: grp.free.free-equivalence-by-reduced-form
+  capability: apply
+  reason: In (c) it justifies replacing $\rho(w^n)\,w$ by $\rho(w^{n+1})$, because $w^n w$ and $\rho(w^n)\,w$ have the same reduced form.
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: The comparisons of final and initial letters decide whether an inverse pair remains, and words such as $a\, b\, a^{-1}$ are recognised as reduced.
+- atom: grp.free.words-over-an-alphabet
+  capability: apply
+  reason: The solution compares suffixes and computes lengths such as $5+5-8=2$ and $10-4=6$.
+- atom: grp.free.word
+  capability: apply
+  reason: The inverse words $u^{-1}=a^{-1} b\,a\,b^{-1} a^{-1}$ and $v^{-1}=a^{-1} b\,a^{-1} b^{-1} a$ are formed and read in part (b).
 annotations:
   technique_note:
   - None from the registry. The solution applies [[grp.free.reduced-product-length]], finding $c$ by comparing

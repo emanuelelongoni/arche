@@ -1,0 +1,16 @@
+id: prob.line.false-more-terms
+kind: refuted-claim
+cluster: prob-line
+status: draft
+title: Is the true model always the better one to use?
+gist: If a term really is there, it seems wrong to leave it out.
+body: Let $Y=\mu+\varepsilon$ in $\mathbb R^n$ with equal and uncorrelated errors, let $W_0\subset W$ be subspaces
+  with the orthogonal projections $P_0$ and $P$, and suppose that $\mu$ lies in $W$ and not in $W_0$. Then $E|PY-\mu|^2<E|P_0Y-\mu|^2$.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+requires:
+- atom: prob.line.new-data
+  capability: read
+  reason: The claim compares two models by their errors.

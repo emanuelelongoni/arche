@@ -1,0 +1,71 @@
+id: x.prob.walks.one-visit.solution
+kind: solution
+cluster: prob-walks
+status: draft
+title: Rarely there, but then for long
+gist: A distant height is reached with a small chance, but whoever is there comes back to it often, and the two
+  effects cancel.
+body: |-
+  *The answer*
+
+  (a) $\frac1{2|k|}$. (b) $1-\frac1{2|k|}$. (c) $E(V_k)=1$ for every $k\ne0$.
+
+  *The argument*
+
+  By symmetry let $k>0$.
+
+  *Step 1.* Part (a). The first step has to go to $1$, with the chance $\frac12$. From $1$ the walk reaches $k$ before $0$ with the chance $\frac1k$, by [[prob.finite.ruin]] with the goal $k$. For $k=1$ this is right too, as it is at the goal already.
+
+  *Step 2.* Part (b). To reach $0$ before it is at $k$ again, the walk has to step to $k-1$, with the chance $\frac12$, and then reach $0$ before $k$. This has the chance $1-\frac{k-1}k=\frac1k$. If the walk steps to $k+1$, it almost surely comes to $k$ again before it can reach $0$, by [[prob.walks.first-return]]: a fair walk almost surely comes back, and so it comes back from one step above its start. So the walk is at $k$ again before it reaches $0$ with the chance $1-\frac1{2k}$.
+
+  *Step 3.* Part (c). At each visit to $k$ the walk begins afresh. So for $m\ge1$ the chance of at least $m$ visits is $\frac1{2k}\bigl(1-\frac1{2k}\bigr)^{m-1}$. The sum over $m\ge1$ is $E(V_k)=\frac1{2k}\cdot2k=1$.
+
+  *Step 4.* Part (d). By [[prob.walks.first-return]] a return is certain. The time until the first return is the number of the times before it. At one of them the walk is at $0$, and at each other one it is at some $k\ne0$. So the mean time is $1+\sum_{k\ne0}E(V_k)=\infty$, by [[ana.measure.monotone]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.prob.walks.one-visit
+requires:
+- atom: prob.finite.ruin
+  capability: apply
+  reason: It gives the chance to reach one of two heights before the other.
+- atom: ana.measure.monotone
+  capability: apply
+  reason: Means of infinitely many nonnegative variables are added.
+- atom: prob.walks.first-return
+  capability: apply
+  reason: A fair walk almost surely comes back to its start.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a).
+  title: Getting there
+- id: s2
+  output: Part (b).
+  title: Staying there
+- id: s3
+  output: Part (c).
+  title: The mean
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (d).
+  title: The time
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N12Walks/OneVisit.lean
+  declaration: Arche.Lessons.Next.N12Walks.OneVisit.one_visit
+  scope: All four parts, for every k different from 0 and every sequence of independent fair steps on any probability
+    space; the visits are counted along the endless walk before its first return. As in the prose, (a) and (b) come
+    from the first step and the certificate of prob.finite.ruin, (c) from the chance of at least m visits, proved
+    by cutting the walk at its first visit to k, and (d) from counting the times before the return. In (b) the walk
+    starts at k. That a walk which steps from k to k+1 comes back to k almost surely, and that the walk returns
+    to 0 almost surely, is taken from prob.walks.tilted with p = 1/2. The hint to guess the answer first is not
+    formalised.

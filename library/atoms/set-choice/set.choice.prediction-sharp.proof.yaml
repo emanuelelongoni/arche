@@ -1,0 +1,42 @@
+id: set.choice.prediction-sharp.proof
+kind: proof
+cluster: set-choice
+status: draft
+title: Contradict the forecaster at every moment of the set
+gist: Go through the set in its order and give each moment a colour that was not named.
+body: |-
+  *The argument*
+
+  *Step 1.* There is a history $h$ for which $G$ is wrong at every $t\in E$. Fix two different colours $a$ and $b$. Let $h(t)=a$ for all $t\notin E$. For $t\in E$ suppose that $h$ is already defined on $E_{<t}$. Then it is defined at all moments before $t$. Let $h(t)=a$ if $G$ does not name $a$ at the moment $t$, and $h(t)=b$ otherwise. As $E$ is well-ordered, this defines $h$ on all of $E$: if there were a moment in $E$ at which $h$ is not defined, there would be a first one, and there the rule defines it. $\blacksquare$
+
+  *Remarks*
+
+  So for $T=\{0,1,2,\ldots\}$ every forecaster is wrong at all moments of some history. On the real line $E$ is countable, by [[set.choice.well-ordered-reals]], but it can be any well-ordered set. So nobody can improve part (a) of [[set.choice.prediction]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: set.choice.prediction-sharp
+requires:
+- atom: set.choice.climb
+  capability: compare
+  reason: A definition that uses all earlier values, as in the climb.
+- atom: set.choice.well-ordered-reals
+  capability: compare
+  reason: It says how large the set can be on the real line.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There is a history $h$ for which $G$ is wrong at every $t\in E$.
+  title: The history
+lean:
+  path: lean/Arche/Lessons/Next/N8Choice/Prediction.lean
+  declaration: Arche.Lessons.Next.N8Choice.Prediction.prediction_sharp
+  scope: The full statement for every totally ordered set of moments, every set with two different colours, every
+    forecaster and every well-ordered set E of moments. The history is defined as in the prose, by recursion along
+    E, with the colour a outside E. That the axiom of choice is not used cannot be certified in Lean, whose library
+    uses it freely; the remarks are not formalised.

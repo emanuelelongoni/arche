@@ -13,6 +13,19 @@ source:
   first: 174
   last: 180
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The codomain $A$ is assumed to be an abelian group with identity $1_A$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: 'The map $\varphi : S_n \to A$ is a homomorphism, and the theorem classifies such maps.'
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The element $(1\,2)$ is a transposition, and values on every transposition are discussed.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The conclusion distinguishes even and odd $\sigma$ and refers to $\operatorname{sgn}$.
 relations:
 - relation: uses
   target: grp.permutations.generators-of-sn

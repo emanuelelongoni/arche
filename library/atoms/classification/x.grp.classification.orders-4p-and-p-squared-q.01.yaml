@@ -3,7 +3,7 @@ kind: problem
 cluster: classification
 status: draft
 body: List the groups of order $44$ and the groups of order $52$ up to isomorphism. For each non-abelian
-  one, give how an element of order $4$, or the subgroup $V_4$, acts on an element $a$ of order $11$ or
+  one, give how an element of order $4$, or a Sylow $2$-subgroup $V_4$, acts on an element $a$ of order $11$ or
   $13$.
 source:
   path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
@@ -14,3 +14,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question asks for an element of order $4$ and an element $a$ of order $11$ or $13$.
+- atom: grp.classification.order-4
+  capability: read
+  reason: The subgroup $V_4$ appearing in the question is the four-group classified among the groups of order $4$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The phrase how an element or $V_4$ acts on $a$ refers to conjugation of $a$.

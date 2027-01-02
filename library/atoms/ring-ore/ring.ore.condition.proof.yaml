@@ -34,6 +34,28 @@ source:
   path: docs/commissions/atoms-2026-12/l-missing-algebra.md
   original: true
 references: []
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: The construction checks ring laws and embeds $R$ using its addition, multiplication and identity $1\ne0$.
+- atom: ring.divisors.regular
+  capability: apply
+  reason: The hypothesis that $R$ has no zero divisors is used when $xr=0$ with $x\ne0$ forces $r=0$.
+- atom: ring.split.ideals
+  capability: read
+  reason: Partial maps are defined on nonzero left ideals, and sums and products of partial maps are defined on left ideals built from intersections and images.
+- atom: mod.balance.linear
+  capability: read
+  reason: A partial map is a homomorphism of left modules $f:I\to R$, so the proof uses $(rx)f=r(xf)$ and composition of linear maps.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: Partial maps are identified when they agree on a nonzero left ideal, and the proof checks that this relation is transitive.
+- atom: grp.foundations.invertible-element
+  capability: apply
+  reason: A nonzero partial map is shown to be injective, and its inverse map on the image gives both inverse products for its class.
+- atom: ring.forced.map
+  capability: read
+  reason: Part (b) asks for an isomorphism of division rings fixing $R$, so the proof uses ring homomorphisms preserving addition, multiplication and the identity.
 proves: ring.ore.condition
 parts:
 - id: idea
@@ -84,6 +106,14 @@ hypotheses:
   - s2
   - s3
   - s4
+  - s5
+techniques:
+- atom: tech.make-it-from-its-descriptions
+  citation: The fraction $a^{-1}b$ is described by a linear map on a left ideal that sends $a$ to $b$. Two such
+    maps mean the same if they agree on some nonzero left ideal, and the classes form the ring of fractions.
+  distance: 3
+  span:
+  - s3
   - s5
 lean:
   path: lean/Arche/Lessons/MissingAlgebra/Modules/Condition.lean

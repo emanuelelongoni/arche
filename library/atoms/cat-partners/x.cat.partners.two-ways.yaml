@@ -1,0 +1,27 @@
+id: x.cat.partners.two-ways
+kind: problem
+cluster: cat-partners
+status: draft
+title: Two conditions, and two ways to fail
+gist: Use the conditions of the adjoint functor theorem once to find a partner and twice to see what is missing.
+body: |-
+  (a) Let $D$ be the functor of [[cat.partners.networks]] that sends a set to a network of strangers. Show with [[cat.adjunction.freyd]], without speaking of chains, that $D$ has a left adjoint. Which set belongs to a network $X$?
+
+  (b) Let $\mathcal T$ be the category of the abelian groups in which every element has finite order. Show that it has all small products, and that its inclusion in the category of abelian groups has no left adjoint. Which condition of the theorem fails?
+
+  (c) Which hypothesis of the theorem fails for the inclusion of the finite groups in the category of groups?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.adjunction.freyd
+  capability: apply
+  reason: Its two conditions are tested.
+- atom: cat.partners.networks
+  capability: read
+  reason: Part (a) finds one of its adjoints in another way.
+cue: named
+difficulty:
+- idea
+- coordination

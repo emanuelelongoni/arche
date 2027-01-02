@@ -20,6 +20,25 @@ references:
 - grp.actions.transitive-action
 - grp.permutations.generators-of-sn
 - grp.permutations.order-from-cycle-type
+requires:
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: 'It gives the homomorphism $\rho : G \to \mathrm{Sym}(X)$ whose image $H$ acts on $X$ with the same orbits.'
+- atom: grp.permutations.sym-depends-only-on-cardinality
+  capability: apply
+  reason: Numbering the $p$ points identifies $\mathrm{Sym}(X)$ with $S_p$, so the subgroup $H$ is finite.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The finite orbit-stabiliser formula gives that the orbit size $p$ divides $|H|$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: It gives an element $\sigma$ of $H$ of order $p$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It says that the order of $\sigma$ is the least common multiple of its cycle lengths, so each cycle length divides $p$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: It identifies a cycle of length $p$ as a $p$-cycle using all of $X$.
 annotations:
   technique_note:
   - None from the registry. The solution passes to the image of $G$ in $S_p$, applies the orbit–stabiliser

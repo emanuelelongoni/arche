@@ -22,3 +22,10 @@ references:
 - grp.classification.order-12
 - grp.cosets.lagrange
 - grp.sylow.order-pq
+requires:
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: A classification lists groups so that each group of the family is isomorphic to exactly one of them.
+- atom: grp.classification.isomorphism-invariant
+  capability: read
+  reason: The definition is restated as finding a complete invariant on the family, with its values and a way to compute them.

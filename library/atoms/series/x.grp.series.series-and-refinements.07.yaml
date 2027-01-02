@@ -16,3 +16,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The problem assumes $G$ finite, uses $|G|$, and compares factor orders with $2$.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: Part (a) counts non-trivial factors of a subnormal series and part (b) concerns subnormal series of $G$.
+- atom: grp.series.refinement
+  capability: read
+  reason: Part (b) asks for a subnormal refinement without repetitions that has no proper subnormal refinement.

@@ -3,7 +3,7 @@ kind: solution
 cluster: solvable
 status: draft
 body: |-
-  (a) Supersolvable. The translations $t \mapsto t + b$ form the kernel $T$ of the homomorphism $(t \mapsto at + b) \mapsto a$ onto $\mathbb{F}_p^{\times}$; so $T$ is normal, cyclic of order $p$, and the quotient is isomorphic to $\mathbb{F}_p^{\times}$, which is cyclic ([[grp.abelian.finite-subgroup-of-field-cyclic]]). $\mathrm{AGL}_1(\mathbb{F}_p) > T > 1$ is a normal series with cyclic factors. The group of order $21$ in the pair is a subgroup of $\mathrm{AGL}_1(\mathbb{F}_7)$, and the affine group of order $42$ of lesson 6 ([[grp.solvable.eg-maximal-subgroups-of-affine-group-of-order-42]]) is $\mathrm{AGL}_1(\mathbb{F}_7)$ itself.
+  (a) Supersolvable. The translations $t \mapsto t + b$ form the kernel $T$ of the homomorphism $(t \mapsto at + b) \mapsto a$ onto $\mathbb{F}_p^{\times}$; so $T$ is normal, cyclic of order $p$, and the quotient is isomorphic to $\mathbb{F}_p^{\times}$, which is cyclic ([[grp.abelian.finite-subgroup-of-field-cyclic]]). $\mathrm{AGL}_1(\mathbb{F}_p) \ge T > 1$ is a normal series with cyclic factors (for $p = 2$ the first two terms are equal, and one leaves one of them out). The group of order $21$ in the pair is a subgroup of $\mathrm{AGL}_1(\mathbb{F}_7)$, and the affine group of order $42$ of lesson 6 ([[grp.solvable.eg-maximal-subgroups-of-affine-group-of-order-42]]) is $\mathrm{AGL}_1(\mathbb{F}_7)$ itself.
 
   (b) Not supersolvable; the group is $A_4$ acting on the four elements of $\mathbb{F}_4$. The $12$ maps permute the four points. A translation by $b \ne 0$ moves every point and has order $2$ (since $b + b = 0$), so it is a product of two disjoint transpositions; a map $t \mapsto \omega t$ fixes $0$ and permutes $1 \mapsto \omega \mapsto \omega^2 \mapsto 1$ in a $3$-cycle; and every element is a product of such maps. All of these are even permutations, so the group, of order $12$, is the alternating group of the four points, which is not supersolvable ([[grp.solvable.eg-a4-not-supersolvable]]).
 
@@ -34,11 +34,35 @@ references:
 - grp.solvable.supersolvable-maximal-subgroups-prime-index
 - tech.realise-inside-a-concrete-group
 - tech.tabulate-and-guess
+requires:
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: The normal series $\mathrm{AGL}_1(\mathbb{F}_p) \ge T > 1$ with cyclic factors is used here in the sense fixed by the definition of a supersolvable group.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: The quotient is isomorphic to $\mathbb{F}_p^{\times}$, and the theorem on finite multiplicative groups of fields supplies its cyclicity.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The map $(t \mapsto at+b)\mapsto a$ has kernel $T$, so the first isomorphism theorem identifies the quotient with $\mathbb{F}_p^{\times}$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The translation subgroup $T$ has order $p$, so the theorem on groups of prime order makes it cyclic.
+- atom: grp.permutations.sign-formulas
+  capability: apply
+  reason: The statement that a product of two disjoint transpositions and the $3$-cycle $1 \mapsto \omega \mapsto \omega^2 \mapsto 1$ are even permutations follows from their cycle types.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: A group of order $12$ consisting of even permutations of the four points is the alternating group $A_4$.
+- atom: grp.solvable.eg-a4-not-supersolvable
+  capability: apply
+  reason: The identification as $A_4$ then gives that the group is not supersolvable.
+- atom: grp.solvable.supersolvable-chief-factors
+  capability: apply
+  reason: The translation group $T$ is a minimal normal subgroup of order $p^n$ not a prime, so the chief-factor criterion makes $\mathrm{AGL}_1(F)$ fail to be supersolvable.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.realise-inside-a-concrete-group]].'
   related_uses:
-  - Minimal normal subgroups found by a transitive action on non-zero vectors appear in [[grp.solvable.minimal-normal-irreducible-action]]
-    and in Exercise 16. The case $q = 4$ gives $V_4$ inside $A_4$ ([[grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4]]),
+  - The criterion in [[grp.solvable.minimal-normal-irreducible-action]] is that no subspace other than $0$ and the whole space is invariant. Here it holds because the action on the non-zero vectors is transitive. Exercise 16 shows it by ruling out a common invariant line. The case $q = 4$ gives $V_4$ inside $A_4$ ([[grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4]]),
     and the pair of lesson 6 ([[grp.solvable.pair-v4-in-s4-and-c7-in-affine-group]]) sets $V_4$ in $S_4$
     beside the translations of an affine group of prime degree.

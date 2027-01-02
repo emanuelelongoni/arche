@@ -1,0 +1,69 @@
+id: logic.self.undecided.proof
+kind: proof
+cluster: logic-self
+status: draft
+title: Which comes first?
+gist: A theory that decides everything would separate the programs that answer 0 from those that answer 1.
+body: |-
+  *The idea*
+
+  The sentence $\rho(e)$ says that at some time the clock shows the answer $0$, and that it has not shown the answer $1$ before. If the program answers $0$ or $1$, even a weak theory finds out whether $\rho(e)$ holds.
+
+  *The argument*
+
+  Suppose that $T$ proves $A$ or $\neg A$ for each sentence $A$. For $e\in\mathbb N$ let $\rho(e)$ be the sentence
+  $$\exists t\,\bigl(C(\overline e,\overline e,t)=\overline1\land\forall s\,(s<t\to C(\overline e,\overline e,s)\ne\overline2)\bigr).$$
+
+  *Step 1.* The set $D$ of all $e$ for which $T$ proves $\rho(e)$ is decidable. List the theorems of $T$ and wait until $\rho(e)$ or $\neg\rho(e)$ comes. One of them comes, and not both, because $T$ is free of contradiction.
+
+  *Step 2.* If $\varphi_e(e)=0$, then $e\in D$. There is $n$ with $C(e,e,n)=1$, and $C(e,e,s)$ is never $2$. $\mathrm{PA}$ proves $C(\overline e,\overline e,\overline n)=\overline1$ and $C(\overline e,\overline e,\overline s)\ne\overline2$ for each of the finitely many $s<n$. By [[logic.self.small-numbers]] (a) it also proves that a number smaller than $\overline n$ is one of $\overline0,\ldots,\overline{n-1}$. So it proves $\rho(e)$.
+
+  *Step 3.* If $\varphi_e(e)=1$, then $e\notin D$. There is $n$ with $C(e,e,n)=2$, and $C(e,e,t)$ is never $1$. $\mathrm{PA}$ proves $C(\overline e,\overline e,\overline n)=\overline2$ and $C(\overline e,\overline e,\overline t)\ne\overline1$ for each $t\le n$. So it proves that a $t$ as in $\rho(e)$ is not one of $\overline0,\ldots,\overline n$. By [[logic.self.small-numbers]] it proves that every other $t$ satisfies $\overline n<t$. Such a $t$ is excluded by $s=\overline n$. So $\mathrm{PA}$ proves $\neg\rho(e)$, and $T$ does not prove $\rho(e)$.
+
+  *Step 4.* The decidable set $D$ contains all $e$ with $\varphi_e(e)=0$ and no $e$ with $\varphi_e(e)=1$. By [[logic.diagonal.inseparable]] there is no such set. $\blacksquare$
+
+  *Remarks*
+
+  The proof does not name the sentence that is left open. The sentences $\nu(e)$ of [[logic.self.case-by-case]] do not serve here. If the program $e$ never stops, a theory without contradiction can still prove the false sentence $\neg\nu(e)$. About $\rho(e)$ one asks only if the program answers $0$ or $1$, and there such a theory cannot be wrong.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.self.undecided
+requires:
+- atom: logic.diagonal.inseparable
+  capability: apply
+  reason: The programs with the answer 0 and those with the answer 1 cannot be separated.
+- atom: logic.diagonal.fixed-point
+  capability: apply
+  reason: True equations between terms without variables can be proved.
+- atom: logic.self.small-numbers
+  capability: apply
+  reason: What arithmetic proves about the numbers below and above a given one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The set $D$ of all $e$ for which $T$ proves $\rho(e)$ is decidable.
+  title: Then provability can be decided
+- id: s2
+  output: If $\varphi_e(e)=0$, then $e\in D$.
+  title: The answer 0
+- id: s3
+  output: If $\varphi_e(e)=1$, then $e\notin D$.
+  title: The answer 1
+- id: s4
+  output: The decidable set $D$ contains all $e$ with $\varphi_e(e)=0$ and no $e$ with $\varphi_e(e)=1$.
+  title: A separation
+lean:
+  path: lean/Arche/Lessons/Next/N8Self/Undecided.lean
+  declaration: Arche.Lessons.Next.N8Self.Undecided.undecided
+  scope: 'The whole statement: a sentence A such that T proves neither A nor ¬A, without the assumption that T proves
+    only true sentences. The four steps are those of the prose, with the same sentence ρ(e), the finite comparison
+    of logic.self.small-numbers and the inseparable sets of logic.diagonal.inseparable. Provability in PA is shown
+    by an argument in every model. The remarks are not formalised.'

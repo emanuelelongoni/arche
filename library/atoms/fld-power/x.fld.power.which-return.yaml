@@ -1,0 +1,32 @@
+id: x.fld.power.which-return
+kind: problem
+cluster: fld-power
+status: draft
+title: How many solutions in a field with 4096 elements?
+gist: Solutions of power equations are counted in one field, and the elements are counted that lie in no smaller
+  field.
+body: |-
+  Let $K$ be a field with $4096=2^{12}$ elements.
+
+  (a) How many $x\in K$ satisfy $x^{32}=x$? How many satisfy $x^{256}=x$, and how many $x^{512}=x$?
+
+  (b) How many elements of $K$ lie in the subfield with $4$ elements or in the one with $8$ elements? Which is the smallest subfield that contains both?
+
+  (c) How many elements of $K$ lie in no subfield of $K$ except $K$ itself?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.power.returning
+  capability: apply
+  reason: The number of elements that return.
+- atom: fld.finite.divisors
+  capability: apply
+  reason: The subfields correspond to the divisors.
+exercises:
+- atom: fld.power.returning
+  capability: select
+cue: unnamed
+difficulty:
+- idea

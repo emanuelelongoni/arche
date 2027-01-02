@@ -31,10 +31,28 @@ references:
 - grp.zoo.f20
 - tech.realise-inside-a-concrete-group
 - tech.take-an-outside-element-and-find-its-relations
+requires:
+- atom: grp.foundations.eg-conjugation-relation-and-a-congruence
+  capability: apply
+  reason: The solution starts from the criterion that $a b a^{-1} = b^k$ with $|a| = p$ and $|b| = q$ forces $q \mid k^p - 1$, and tests the three triples with it.
+- atom: grp.foundations.eg-bijections-of-a-set
+  capability: apply
+  reason: The witness in part (b) takes the bijections of the residues modulo $7$ given by $a(x) = 4x$ and $b(x) = x + 1$ under composition, which form the group used for the example.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The witness is verified by computing that $4 \not\equiv 1$, $4^2 = 16 \equiv 2 \not\equiv 1$, $4^3 = 64 \equiv 1$ gives $|a| = 3$ and that $|b| = 7$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The formulas $a^m(x) = 4^m x$ and $b^m(x) = x + m$ use powers of the bijections to determine their orders.
 annotations:
   technique_note:
   - '[[tech.realise-inside-a-concrete-group]].'
   related_uses:
-  - 'Maps $x \mapsto ux + v$ modulo a prime are the standard concrete home of groups with a relation $a
-    b a^{-1} = b^k$: see [[grp.zoo.f20]] and [[grp.zoo.c7-c3]]. The congruence is the first step in listing
-    such groups, in [[tech.take-an-outside-element-and-find-its-relations]] and [[grp.sylow.order-pq]].'
+  - 'Maps $x \mapsto ux + v$ modulo a prime are the standard concrete home of groups with a relation $a b a^{-1}
+    = b^k$: see [[grp.zoo.f20]] and [[grp.zoo.c7-c3]]. The congruence is the first step in listing such groups,
+    in [[tech.take-an-outside-element-and-find-its-relations]] and [[grp.sylow.order-pq]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B24.lean
+  declaration: Arche.Lessons.Sol.L1.B24.order_10
+  scope: No group has the elements asked for in (a) or (c), the maps 4x and x+1 mod 7 give a witness for (b), and
+    a reflection and the basic rotation in the dihedral group of order 10 satisfy the relation with b^4.

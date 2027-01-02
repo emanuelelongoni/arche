@@ -12,6 +12,10 @@ source:
   last: 521
 references:
 - grp.foundations.exponent-two-abelian
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The claim says that the identity $x^p = e$ for every $x$ forces the group to be abelian.
 relations:
 - relation: same-idea-as
   target: grp.zoo.false-exponent-p-implies-abelian

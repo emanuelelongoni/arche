@@ -14,3 +14,22 @@ source:
 references:
 - grp.linear.orders-of-unipotent-matrices
 - grp.linear.unipotent-matrix
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The group $U_n(F)$ in the entry is the group of upper unitriangular matrices, so this tells the reader which matrices are being tested.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The assertion that $I$ is the only element of finite order in $U_n(F)$ depends on the notion of the order of an element.
+- atom: grp.linear.unipotent-matrix
+  capability: recognise
+  reason: Every element of $U_n(F)$ must be recognised as unipotent before the theorem on orders can be applied.
+- atom: grp.linear.orders-of-unipotent-matrices
+  capability: apply
+  reason: Part 3 of this theorem gives that in characteristic $0$ the only unipotent matrix of finite order is $I$.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The phrase nilpotent group of class $n - 1$ in the entry uses the definition of the nilpotent class.
+- atom: grp.linear.unitriangular-group
+  capability: apply
+  reason: This theorem supplies the stated fact that $U_n(\mathbb{Q})$ is nilpotent of class $n - 1$.

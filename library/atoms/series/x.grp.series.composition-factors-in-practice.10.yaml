@@ -23,3 +23,16 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The coordinate computation $(a,b)^k=(a^k,b^k)$ and the subgroup $H_A\times H_B$ use the direct product $A\times B$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Line C quotes that $a^m=e$ and $b^n=e$ because $m$ and $n$ are the orders of $A$ and $B$.
+- atom: nt.division.linear-equation
+  capability: apply
+  reason: The simultaneous congruences $k\equiv1\pmod m$ and $k\equiv0\pmod n$ are turned into one integer linear equation, which that entry solves because $\gcd(m,n)=1$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The step $(a,b)^k=(a^k,b^k)=(a,e)$ uses the congruences for $k$ together with $a^m=e$ and $b^n=e$ to evaluate the powers.

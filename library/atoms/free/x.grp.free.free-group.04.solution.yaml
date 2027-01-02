@@ -23,6 +23,22 @@ references:
 - grp.free.model-gives-lower-bound
 - grp.free.reduced-words-form-a-group
 - tech.detect-in-a-concrete-model
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The elements $x^2$, $y$, $xyx^{-1}$ and $x^2y^2$ are compared as elements of the free group.
+- atom: grp.free.reduced-words-form-a-group
+  capability: apply
+  reason: Statement 2 of that theorem shows that $xxyy$ and $yyxx$ are reduced, while the reduced words $xx$, $y$ and $xyx^{-1}$ distinguish the elements.
+- atom: grp.free.universal-property
+  capability: apply
+  reason: The homomorphisms to $\mathbb{Z}$ and to $S_3$ are obtained by choosing the images of $x$ and $y$ through the universal property.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: In $S_3$ the image $xyx^{-1}$ is $(1\,3\,2)$, obtained by renaming the points of $y=(1\,2\,3)$ by $x$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations $(1\,2)$ and $(1\,2\,3)$ are read in cycle notation.
 annotations:
   technique_note:
   - '[[tech.detect-in-a-concrete-model]], in the second argument for (a) and (b): map to a concrete group

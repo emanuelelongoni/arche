@@ -5,7 +5,7 @@ status: draft
 body: |-
   The translation $t_{(1, 0)}$ preserves distance and sends $0$ to $(1, 0)$; a linear map sends $0$ to $0$.
 
-  *Where the argument fails.* Proof B of [[grp.linear.o2-rotations-and-reflections]] starts from $|s(x)| = d(s(x), s(0)) = d(x, 0)$, which needs $s(0) = 0$. Without it, distances are preserved but lengths, measured from $0$, are not, and nor are dot products. *What is true.* The linear isometries are exactly the elements of $O_2$: a linear map fixes $0$, so a linear isometry lies in $O_2$, and every element of $O_2$ is linear. Every isometry is a linear map followed by a translation ([[grp.linear.euclidean-group-decomposition]]).
+  *Where the argument fails.* The dot-product proof of [[grp.linear.o2-rotations-and-reflections]] starts from $|s(x)| = d(s(x), s(0)) = d(x, 0)$, which needs $s(0) = 0$. Without it, distances are preserved but lengths, measured from $0$, are not, and nor are dot products. *What is true.* The linear isometries are exactly the elements of $O_2$: a linear map fixes $0$, so a linear isometry lies in $O_2$, and every element of $O_2$ is linear. Every isometry is a linear map followed by a translation ([[grp.linear.euclidean-group-decomposition]]).
 source:
   path: lessons/groups/linear/13-plane-isometries.md
   first: 405
@@ -14,3 +14,16 @@ refutes: grp.linear.false-every-isometry-is-linear
 references:
 - grp.linear.euclidean-group-decomposition
 - grp.linear.o2-rotations-and-reflections
+requires:
+- atom: grp.linear.plane-isometry
+  capability: read
+  reason: The first counterexample is the translation $t_{(1,0)}$ of the plane, which preserves distance and moves the origin to $(1,0)$.
+- atom: lin.maps.linear
+  capability: apply
+  reason: The contradiction uses linearity, which forces a linear map to send the zero vector to the zero vector.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B8.lean
+  declaration: Arche.Lessons.Sol.L4.B8.isometryNotLinear
+  scope: 'The translation by (1,0) is an isometry of the plane sending 0 to (1,0) and is not linear, so the claim
+    is false; it preserves neither lengths from 0 nor inner products. Also: a matrix gives a linear isometry exactly
+    when it lies in O(2), and every isometry is an O(2) map followed by a translation.'

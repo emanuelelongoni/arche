@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-functor" of the inquiry "same-everywhere" in docs/proposals/levels, lane categories of docs/commissions/first-readings/README.md
 checks: dev.cat.natural.preserves.through-and-back/checks/
 mathematics: dev.cat.natural.preserves.through-and-back/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -19,7 +21,7 @@ Now every group has a [centre][^centre]. The centre of $C$ has two elements. The
 [^centre]: The elements that commute with all elements of the group.
 
 [^centres]: ![centres]
-  First row: the groups, one dot for each element, filled if it is in the centre. Second row: the centres. Is there a map for each dashed arrow?
+  First row: the groups, one dot for each element, filled if it is in the centre. Second row: the centres. Can one choose maps for the two dashed arrows so that in the end nothing has happened?
 
 :::write come-along line
 The groups went there and came back. Why can the centres not do the same? Write down your first idea.
@@ -110,7 +112,7 @@ Go from $G$ to $H$, and then to $H^{\mathrm{ab}}$. The end is commutative, so th
 
 ::drills commutative
 
-What becomes of $S_3$? All $x y x^{-1} y^{-1}$ have the sign $1$, so they lie in $A_3$, the group of the three rearrangements with sign $1$. And not all of them are the identity, since $S_3$ is not commutative. So the derived subgroup is $A_3$. So $S_3^{\mathrm{ab}}$ has two elements, and only the sign is left.
+What becomes of $S_3$? All $x y x^{-1} y^{-1}$ have the sign $1$, so they lie in $A_3$, the group of the three rearrangements with sign $1$. And not all of them are the identity, since $S_3$ is not commutative. If a subgroup of $A_3$ contains one of the two elements other than the identity, it contains the other too, which is its inverse. So the derived subgroup is $A_3$. So $S_3^{\mathrm{ab}}$ has two elements, and only the sign is left.
 
 :::atom cat.natural.false-monic | Does a functor keep what is one-to-one?
 *"Let $F$ be a functor from groups to groups. If $f$ is one-to-one, then so is $F(f)$."*
@@ -157,6 +159,8 @@ In the argument from above $s : C \to S_3$ reaches only two of six elements. It 
 There are other obstacles. Perhaps a single arrow has nowhere to go, whatever one chooses. Think of this too.
 
 ::drills impossible
+
+::live cat-natural/come-along
 
 ## What can be read back
 

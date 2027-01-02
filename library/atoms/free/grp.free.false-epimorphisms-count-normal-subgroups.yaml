@@ -11,3 +11,16 @@ source:
   first: 405
   last: 413
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The claim counts subgroups of the free group $F_n$, staged through $F_n/N$, so the definition of free groups is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The objects $N$ being counted are normal subgroups, whose definition is given there.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $F_n / N$ in the condition $F_n / N \cong Q$ is a quotient by a normal subgroup as defined there.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: The claim counts epimorphisms $F_n \to Q$, so the definition of this kind of homomorphism is needed.

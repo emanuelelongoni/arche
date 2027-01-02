@@ -1,0 +1,33 @@
+id: geo.shapes.feet
+kind: statement
+cluster: geo-shapes
+status: draft
+title: The sides of the triangle of the feet
+gist: The three feet of a point form a triangle whose sides are the distances to the corners with fixed weights,
+  and its shape is a cross ratio.
+body: |-
+  Let $A,B,C$ be the corners of a triangle with the circumradius $R$. Let $P$ be a point of the plane, and let $D,E,F$ be the feet of the perpendiculars from $P$ to the lines $BC$, $CA$, $AB$.
+
+  (a) $|EF|=\dfrac{|BC|\cdot|PA|}{2R}$, $\ |FD|=\dfrac{|CA|\cdot|PB|}{2R}$, $\ |DE|=\dfrac{|AB|\cdot|PC|}{2R}$.
+
+  (b) Of the three products $|BC|\cdot|PA|$, $|CA|\cdot|PB|$, $|AB|\cdot|PC|$ each is at most the sum of the two others. One of them is equal to the sum of the two others if and only if $P$ is on the circumcircle.
+
+  (c) Let the circumcentre be $0$, let $R=1$, and let small letters be the complex numbers of the points. If $P\ne B$, then $D\neq F$ and
+  $$\overline{\left(\frac{e-d}{f-d}\right)}=\frac{(a-b)(p-c)}{(a-c)(p-b)} .$$
+
+  (d) Let $P$ be inside the triangle or on its boundary, and let $x,y$ be its distances from the lines $BC$ and $CA$. Then $|AB|\cdot|PC|\ge|CA|\,x+|BC|\,y$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.triangles.pedal
+  capability: apply
+  reason: Its proof gives the feet as complex numbers, and its statement says when they are on one line.
+relations:
+- relation: illuminates
+  target: geo.plane.ptolemy
+  reason: The inequality for four points is the triangle inequality for the three feet.
+- relation: illuminates
+  target: geo.triangles.erdos-mordell
+  reason: Part (d) is the main step of that inequality.

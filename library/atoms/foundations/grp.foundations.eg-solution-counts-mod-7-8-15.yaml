@@ -17,3 +17,19 @@ source:
 references:
 - grp.foundations.cyclic-by-counting
 - grp.foundations.eg-orders-of-units-mod-15
+requires:
+- atom: grp.foundations.cyclic-by-counting
+  capability: apply
+  reason: Condition 4 decides cyclicity from the counts of solutions of $x^d=1$ in each of the three groups.
+- atom: grp.foundations.at-most-phi-elements-of-order-d
+  capability: apply
+  reason: Once the first group is cyclic, the dichotomy gives $N_d=\varphi(d)$ and hence the counts of elements of order $1,2,3,6$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: It supplies the groups $(\mathbb{Z}/7)^{\times}$, $(\mathbb{Z}/8)^{\times}$ and $(\mathbb{Z}/15)^{\times}$ whose root sets are counted.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The values $\varphi(d)$ in the cyclic case are read from Euler's function.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The account of elements of order $1$, of order $2$, of order $3$ and of order $6$, and of the orders $1$ once, $2$ three times and $4$ four times, uses the definition of order.

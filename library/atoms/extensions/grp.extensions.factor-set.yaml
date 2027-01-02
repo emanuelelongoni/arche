@@ -25,3 +25,16 @@ relations:
   target: grp.extensions.outer-action
   reason: The cocycle identity has an action term x.f(y, z), and the action is the one item 4 of the outer-action
     theorem attaches to an extension with abelian kernel.
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The factor set belongs to an extension.
+- atom: grp.extensions.section
+  capability: read
+  reason: The factor set is defined with a section.
+- atom: grp.extensions.two-cocycle
+  capability: read
+  reason: The factor set is a cocycle, and its class lies in the second cohomology group.
+- atom: grp.extensions.outer-action
+  capability: state
+  reason: It gives the action on the abelian kernel.

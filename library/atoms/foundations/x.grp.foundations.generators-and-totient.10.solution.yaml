@@ -7,7 +7,7 @@ body: |-
 
   *The witness at step (4).* For $m = n = 2$, $\rho(0) = (0, 0) = \rho(2)$: both $m$ and $n$ divide $0 - 2$, but $mn = 4$ does not, and $\rho$ is not injective.
 
-  *The other steps.* (1) is count 1 of [[grp.foundations.totient]]. (2) defines a map. (3) holds because $x$ and its remainder mod $m$ differ by a multiple of $m$. (6) holds for all $m$ and $n$: a prime divides $mn$ exactly when it divides $m$ or $n$, and $x$ and $x \bmod m$ have the same common divisors with $m$. (5) and (7) follow correctly from what precedes them. With the hypothesis $\gcd(m, n) = 1$ added, step (4) is right by Euclid's lemma, and the argument becomes Proof A of [[grp.foundations.totient-multiplicative]].
+  *The other steps.* (1) is count 1 of [[grp.foundations.totient]]. (2) defines a map. (3) holds because $x$ and its remainder mod $m$ differ by a multiple of $m$. (6) holds for all $m$ and $n$: a prime divides $mn$ exactly when it divides $m$ or $n$, and $x$ and $x \bmod m$ have the same common divisors with $m$. (5) and (7) follow correctly from what precedes them. With the hypothesis $\gcd(m, n) = 1$ added, step (4) is right by Euclid's lemma, and the argument becomes the residue-pair proof of [[grp.foundations.totient-multiplicative]].
 source:
   path: lessons/groups/foundations/12-generators-and-totient.md
   first: 665
@@ -19,11 +19,28 @@ references:
 - grp.foundations.totient
 - grp.foundations.totient-multiplicative
 - grp.products.crt
+requires:
+- atom: grp.foundations.totient
+  capability: apply
+  reason: It gives step (1) as count 1 and the values $\varphi(4) = 2$ and $\varphi(2)\varphi(2) = 1$ that show the claim is false.
+- atom: grp.foundations.lattice-of-z-gcd-and-lcm
+  capability: apply
+  reason: It gives that the least common multiple of $m$ and $n$ divides $x - y$ whenever both $m$ and $n$ do.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: Euclid's lemma makes step (4) correct once $\gcd(m, n) = 1$ is added.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: 'It is why (5) is correct: an injective map between the finite sets of $mn$ elements is a bijection.'
 annotations:
   technique_note:
-  - None from the registry. The solution tests each step on the smallest witness $m = n = 2$ to locate
-    the failure.
+  - None from the registry. The solution tests each step on the smallest witness $m = n = 2$ to locate the failure.
   related_uses:
-  - '[[grp.foundations.false-totient-multiplicative-always]]; [[grp.products.crt]], where the map $\rho$
-    is studied as a homomorphism and coprimality is again the condition for it to be a bijection; Exercise
-    15(a).'
+  - '[[grp.foundations.false-totient-multiplicative-always]]; [[grp.products.crt]], where the map $\rho$ is studied
+    as a homomorphism and coprimality is again the condition for it to be a bijection; Exercise 15(a).'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B20.lean
+  declaration: Arche.Lessons.Sol.L1.B20.flawed_multiplicativity
+  scope: Step 4 fails at m=n=2 and the claim is false there; steps 1, 3 and 6 hold for all m and n, steps 5 and
+    7 follow from injectivity, and coprimality gives injectivity. For m, n at least 1 the lcm is mn exactly when
+    gcd(m,n)=1.

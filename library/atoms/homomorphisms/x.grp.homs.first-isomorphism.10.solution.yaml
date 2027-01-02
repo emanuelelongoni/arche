@@ -23,6 +23,22 @@ references:
 - grp.order.finite-injective-iff-surjective
 - tech.compare-sizes-to-force-equality
 - tech.factor-through-the-quotient
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The missing step counts the elements of $G/N$ as $[G:N]=\lvert H\rvert$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: A surjective map between two finite sets of equal size is injective by this result.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: If $k\in\ker f$ were not in $N$, then the cosets $kN$ and $N$ would be distinct even though both have value $e$ under $g$.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: The universal property gives the value of the induced map on every coset, including the two distinct cosets used in the final sentence.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The element $k$ in $\ker f$ and the identity value are read through the definition of the kernel of a homomorphism.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]], after [[tech.factor-through-the-quotient]].'

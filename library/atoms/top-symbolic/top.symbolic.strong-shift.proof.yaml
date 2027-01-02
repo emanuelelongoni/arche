@@ -18,6 +18,19 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: top.symbolic.finite-type
+  capability: read
+  reason: The spaces $X_M$ and $X_N$ are edge shifts associated with the nonnegative integer matrices.
+- atom: top.symbolic.subshift
+  capability: apply
+  reason: Sequences of edges and their translate rule are treated as points of the corresponding subshifts.
+- atom: lin.pivot.product
+  capability: read
+  reason: The count of pairs of an $R$-edge and an $S$-edge uses the matrix product rule $M_{ii'}=\sum_jR_{ij}S_{ji'}$.
+- atom: lin.bilinear.trace
+  capability: apply
+  reason: Part (b) uses the trace and its invariance under cyclic rearrangement of a product in $\operatorname{tr}(RS)^n$.
 proves: top.symbolic.strong-shift
 parts:
 - id: idea

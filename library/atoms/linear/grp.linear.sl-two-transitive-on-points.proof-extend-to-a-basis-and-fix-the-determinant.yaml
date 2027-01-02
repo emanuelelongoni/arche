@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  **Proof A: extend to a basis and fix the determinant.**
+  **Proof: extend to a basis and fix the determinant.**
 
   *Idea.* Two distinct points are two independent vectors, and independent vectors can be completed to a basis. One matrix carries one basis to another; its determinant can be brought to $1$ by rescaling one basis vector, which does not change the point that vector spans.
 
@@ -39,8 +39,7 @@ references:
 - grp.linear.primitive-actions-and-blocks
 annotations:
   uses_note:
-  - '[[grp.linear.regular-action-on-bases]], [[grp.permutations.k-transitive]], [[grp.permutations.block]],
-    [[grp.permutations.primitive-group]].'
+  - '[[grp.linear.regular-action-on-bases]], [[grp.permutations.k-transitive]], [[grp.permutations.block]], [[grp.permutations.primitive-group]].'
   packaging:
   - Direct.
 requires:
@@ -52,8 +51,12 @@ requires:
   reason: Find the matrix carrying one ordered basis to the other.
 - atom: grp.linear.determinant-laws
   capability: apply
-  reason: Make the change-of-basis matrix determinant one by rescaling a single vector without changing its
-    point.
+  reason: Make the change-of-basis matrix determinant one by rescaling a single vector without changing its point.
 - atom: grp.linear.two-transitive-action-is-primitive
   capability: apply
   reason: Conclude primitivity from two-transitivity of the four actions.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearProjectiveSpace1/Extend.lean
+  declaration: Arche.Lessons.Astra.LinearProjectiveSpace1.Extend.basisRoute
+  scope: Double transitivity and primitivity for all four actions. Extends the span isomorphism by choosing complements
+    and corrects the determinant by rescaling one basis vector in an extended basis.

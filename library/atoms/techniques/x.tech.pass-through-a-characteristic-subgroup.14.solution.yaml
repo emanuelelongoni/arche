@@ -37,6 +37,43 @@ references:
 - tech.act-on-itself-by-translation
 - tech.pass-through-a-characteristic-subgroup
 - tech.squeeze-by-coprime-divisibility
+requires:
+- atom: grp.classification.twice-odd-index-two
+  capability: apply
+  reason: The theorem on groups of order twice an odd number produces a subgroup of index $2$ in the order-$2m$ group $H$.
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: The left multiplication map $\lambda$ sends the chosen element $g$ to a permutation of $G$.
+- atom: grp.permutations.cycle-type-of-a-translation
+  capability: apply
+  reason: The order-$4$ translation $\lambda(g)$ is a product of $m$ disjoint $4$-cycles.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: A $4$-cycle is odd, so a product of $m$ of them is odd when $m$ is odd.
+- atom: grp.permutations.sign-on-a-finite-set
+  capability: apply
+  reason: The sign homomorphism on the finite set $G$ is used to form the map whose kernel is $H$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The kernel $H$ of the onto sign map is a normal subgroup of index $2$ and order $2m$.
+- atom: grp.homs.normal-hall-characteristic
+  capability: apply
+  reason: Since $K$ has order $m$ coprime to its index $2$ in $H$, it consists of the elements whose order divides $m$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The comparison of the order of a coset with $m$ and $2$ takes place in the quotient group $H/K$ of order $2$.
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: If $x^m=e$, the coset $xK$ has order dividing both $m$ and $2$, so $xK$ is trivial.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Every element of $K$ has order dividing $m$ because $K$ itself has order $m$.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: An automorphism of $H$ preserves element orders and therefore maps $K$ onto itself.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: Thus $K$ is characteristic in $H$, and $H$ is normal in $G$, so $K$ is normal in $G$.
 annotations:
   technique_note:
   - '[[tech.act-on-itself-by-translation]] twice, then [[tech.pass-through-a-characteristic-subgroup]],

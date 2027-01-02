@@ -18,3 +18,16 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: The group $G$ is assumed to satisfy Max-n, an ascending chain condition on normal subgroups.
+- atom: grp.series.socle
+  capability: read
+  reason: The claim to be completed is that $\operatorname{Soc}(G)$ is an internal direct product of finitely many minimal normal subgroups.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: The construction repeatedly chooses minimal normal subgroups.
+- atom: grp.products.internal-product-of-many
+  capability: read
+  reason: The notation $P_j = M_1 \cdots M_j$ means that $P_j$ is their internal direct product.

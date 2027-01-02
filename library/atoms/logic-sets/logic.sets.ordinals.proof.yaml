@@ -22,6 +22,16 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: set.choice.well-order
+  capability: read
+  reason: It takes the smallest element of $\alpha\setminus\gamma$ and uses the first element of each nonempty part of a well-ordered set.
+- atom: logic.ordinals.recursion
+  capability: apply
+  reason: Step 4 defines $f$ on $W$ by the recursive rule $f(w)=\{f(v):v<w\}$.
+- atom: grp.order.well-founded-induction
+  capability: apply
+  reason: Uniqueness of $f$ and $g$ in Step 4 is proved by induction on the well-ordered set $W$.
 proves: logic.sets.ordinals
 parts:
 - id: idea

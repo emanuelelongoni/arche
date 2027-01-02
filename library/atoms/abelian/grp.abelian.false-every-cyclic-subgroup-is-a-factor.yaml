@@ -11,3 +11,13 @@ source:
   first: 412
   last: 420
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The claim quantifies over every cyclic subgroup of the group, so the reader needs to know what it means for a subgroup to be cyclic.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The hypothesis restricts the group to a finite abelian $p$-group, so the reader needs the definition of a $p$-group.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The assertion is that the cyclic subgroup is a direct factor, which is the direct-product decomposition named in the claim.

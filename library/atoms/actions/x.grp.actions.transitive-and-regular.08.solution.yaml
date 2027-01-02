@@ -27,9 +27,34 @@ references:
 - grp.actions.transitive-orbit-stabiliser
 - tech.compare-sizes-to-force-equality
 - x.grp.actions.orbit-stabiliser.03
+requires:
+- atom: grp.actions.free-action
+  capability: apply
+  reason: Part (a) turns freeness into $G_x$ being the trivial subgroup, and part (c) reads the fixing of $1$ by $(3\,4)$ as failure of freeness.
+- atom: grp.actions.transitive-action
+  capability: apply
+  reason: Part (a) identifies the orbit $G\cdot x$ with all of $X$ as transitivity, while part (c) rules transitivity out because there are two orbits.
+- atom: grp.actions.orbit
+  capability: apply
+  reason: Part (c) states that the orbits are the two pairs of points.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: Part (c) checks faithfulness by noting that the group elements are distinct permutations of the four points.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Part (a) computes the orbit of $x$ as having $|G|$ points because its stabiliser is trivial.
+- atom: grp.actions.transitive-orbit-stabiliser
+  capability: apply
+  reason: Part (b) uses $|X|$ times $|G_x|$ equal to $|G|$ together with $|X|=|G|$ to obtain $|G_x|=1$.
+- atom: grp.actions.regular-criteria
+  capability: apply
+  reason: Part (b) invokes part 2 to conclude regularity from transitivity and a trivial stabiliser.
+- atom: grp.actions.regular-action
+  capability: apply
+  reason: Part (b) passes from regularity to freeness, since a regular action is in particular free.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]].'
   related_uses:
   - The same squeeze, an orbit as large as the set, proves transitivity in [[x.grp.actions.orbit-stabiliser.03]]
-    and in Exercise 12. It also proves part 3 of [[grp.actions.regular-criteria]] in Proof B.
+    and in Exercise 12. It also proves part 3 of [[grp.actions.regular-criteria]] in the orbit-map proof.

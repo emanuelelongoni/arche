@@ -21,6 +21,31 @@ references:
 - grp.nilpotent.normal-meets-centre
 - grp.pgroups.minimal-normal-order-p
 - grp.pgroups.normal-of-order-p-central
+requires:
+- atom: grp.nilpotent.normal-meets-centre
+  capability: apply
+  reason: Parts (a) and (b) both use that a non-trivial normal subgroup of a nilpotent group meets the centre in more than the identity.
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: In part (a) the centre is normal, and every subgroup of it is normal in $G$, which makes $M\cap Z(G)$ and then subgroups of $M$ normal in $G$.
+- atom: grp.foundations.no-proper-subgroups
+  capability: apply
+  reason: Once $M$ has only the two obvious subgroups, this theorem identifies the order of $M$ as prime.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Part (b) begins with the kernel $K$ of $f$ being a normal subgroup of $G$.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Part (b) concludes that $f$ is injective after showing that its kernel is $\lbrace e\rbrace$.
+- atom: grp.zoo.z-subgroups
+  capability: apply
+  reason: Part (c) uses that every non-trivial subgroup of $\mathbb{Z}$ is some $n\mathbb{Z}$ and that it contains the smaller subgroup $2n\mathbb{Z}$.
+- atom: grp.cosets.eg-centres-of-small-groups
+  capability: read
+  reason: Part (d) needs that $Z(S_3)$ is trivial, so the sign map is injective on it.
+- atom: grp.homs.eg-sign-on-s3
+  capability: read
+  reason: Part (d) uses the sign homomorphism on $S_3$ and the fact that its kernel is $A_3$.
 annotations:
   technique_note:
   - 'None from the registry. Each part applies [[grp.nilpotent.normal-meets-centre]] to a normal subgroup

@@ -11,3 +11,19 @@ source:
   first: 408
   last: 412
 references: []
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The example opens by listing the units modulo $8$ and modulo $15$, so the definition of the unit group modulo $n$ is used.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The sentence that the unit group is abelian and so all its subgroups are normal is used to meet the normality condition for a direct product.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Once $H\cap K=\lbrace 1\rbrace$ and the products are shown to give all units, the conclusion that the unit group is $H\times K$ uses the recognition of an internal direct product.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: The subgroups $H=\langle 11 \rangle$ and $K=\langle 7 \rangle$ are formed as the powers of one element.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The conclusion that the unit group modulo $8$ is not cyclic and the display of factors $C_2$ and $C_4$ use the definition of a cyclic group.

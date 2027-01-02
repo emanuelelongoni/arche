@@ -22,3 +22,28 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The group is $G=\langle g\rangle$ and a subgroup is written $H=\langle h\rangle$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: read
+  reason: The order $n$ of the cyclic group $G$ is also the order of its generator $g$, which is the $n$ in $\gcd(d,n)$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The quoted proof writes $|h|=d$ and uses that $h^d=e$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: read
+  reason: The assertion that every subgroup of a cyclic group is cyclic is an application of this theorem.
+- atom: grp.cosets.lagrange
+  capability: state
+  reason: The assertion that $d$ divides $n$ by Lagrange's theorem is one of the statements supplied for examination.
+- atom: grp.foundations.roots-of-identity-among-powers
+  capability: state
+  reason: The count that exactly $\gcd(d,n)$ powers of $g$ satisfy $x^d=e$ comes from this theorem.
+- atom: grp.foundations.laws-of-exponents
+  capability: read
+  reason: The computation $(h^i)^d=(h^d)^i$ uses the laws of exponents.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The closure claim $(xy)^d=x^d y^d$ is made for an abelian group, so the meaning of commuting elements is needed.

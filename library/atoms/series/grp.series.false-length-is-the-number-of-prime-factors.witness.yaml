@@ -15,3 +15,16 @@ references:
 - grp.homs.simple-abelian
 - grp.series.order-from-factors
 - grp.sylow.no-simple-below-60
+requires:
+- atom: grp.permutations.an-simple
+  capability: apply
+  reason: The witness takes $A_5$ to be simple, which follows from the theorem on simplicity of alternating groups.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Simplicity of $A_5$ is used to see that $A_5$ over $1$ has no normal subgroup between its endpoints and so is a composition series.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The witness identifies $A_5$ over $1$ as the only composition series of $A_5$, so the definition of a composition series is used.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: Unique factorisation ensures that $60$ has four prime factors, against the composition length $1$.

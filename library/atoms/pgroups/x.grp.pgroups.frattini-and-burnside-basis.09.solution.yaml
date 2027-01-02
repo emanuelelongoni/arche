@@ -18,6 +18,19 @@ references:
 - grp.pgroups.frattini-of-p-group
 - grp.pgroups.omega-and-p-th-powers
 - grp.zoo.heisenberg-p
+requires:
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: All three parts use the description $\Phi(G)=G^pG'$ and the characterization of $G/\Phi(G)$ as elementary abelian.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Part (c) needs $G'=\{e\}$ for an abelian group, while parts (b) and (c) work with the factor $G'$ occurring in $\Phi(G)=G^pG'$.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: Part (c) uses $(xy)^p=x^py^p$ for commuting elements to show that the set of $p$-th powers is closed under products.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Part (c) applies the subgroup test after verifying that the set of $p$-th powers contains $e$ and is closed under products and inverses.
 annotations:
   technique_note:
   - None from the registry. Each part reads off one part of the theorem on $\Phi(G)$.

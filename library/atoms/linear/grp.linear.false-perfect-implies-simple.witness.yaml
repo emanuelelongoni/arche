@@ -13,3 +13,28 @@ source:
 refutes: grp.linear.false-perfect-implies-simple
 references:
 - grp.linear.sl-perfect
+requires:
+- atom: grp.solvable.perfect-group
+  capability: read
+  reason: The witness says $SL_2(\mathbb{F}_5)$ is perfect, so its derived subgroup equals the whole group.
+- atom: grp.linear.sl-perfect
+  capability: apply
+  reason: This theorem gives the perfectness of $SL_2(\mathbb{F}_5)$ used in the counterexample.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: It identifies the normal subgroup $\lbrace I, -I\rbrace$ as the centre of $SL_2(\mathbb{F}_5)$.
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: The centre is normal, so $\lbrace I, -I\rbrace$ is a normal subgroup of $SL_2(\mathbb{F}_5)$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: A normal subgroup $\lbrace I, -I\rbrace$ that is neither trivial nor the whole group shows $SL_2(\mathbb{F}_5)$ is not simple.
+- atom: grp.linear.order-of-sl
+  capability: apply
+  reason: The quoted order $120$ of $SL_2(\mathbb{F}_5)$ comes from this order formula.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B10.lean
+  declaration: Arche.Lessons.Sol.L4.B10.perfect_not_simple
+  scope: SL_2(F_5) has order 120, is perfect and has the proper nontrivial normal subgroup {I, -I}, which is its
+    centre, with quotient not abelian. A perfect nontrivial group that is not simple is infinite or has order at
+    least 120, and A_5 x A_5 is another witness, so the claim is false.

@@ -24,3 +24,7 @@ relations:
   target: grp.foundations.isomorphic-groups
   reason: Both define an isomorphism as a bijection f with f(ab) = f(a)f(b). The unit here adds isomorphism
     classes and the meaning of "unique up to isomorphism".
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: An isomorphism is a homomorphism that is a bijection.

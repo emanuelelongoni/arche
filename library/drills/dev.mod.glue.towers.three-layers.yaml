@@ -1,0 +1,207 @@
+owner: dev.mod.glue.towers.three-layers
+piles:
+- name: towers
+  title: Build three layers
+  show: 2
+  place: before "The relations have to climb"
+  note: '*Follow one element from the top.* Each joint that sticks sends it one layer down.'
+  items:
+  - id: dev.mod.glue.towers.three-layers/what-is-in-the-middle
+    marks:
+      purpose: read-the-joints
+      capability: apply
+      about:
+      - mod.glue.eg-tower
+      needs: []
+      world: abelian groups
+      load: 2
+      belief: If the layers are the same, the joints are the same.
+    form: choice
+    question: $E=\mathbb Z/4\oplus\mathbb Z/2$ has the lowest layer $A=\{(0,0),(0,1)\}$ and the lower two layers $X=\{(0,0),(2,0),(0,1),(2,1)\}$.
+      Which joints stick, so that two neighbours form $\mathbb Z/4$?
+    options:
+    - only the lower one
+    - only the upper one
+    - both
+    - none
+    notes:
+    - In $X$ each element gives $0$ if one doubles it.
+    - ''
+    - Then $E$ would be $\mathbb Z/8$.
+    - $E/A$ is $\mathbb Z/4$.
+    answer: 1
+    explanation: In $X$ every double is $0$. And $E/A\cong\mathbb Z/4$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.glue.towers.three-layers/smallest-rule
+    marks:
+      purpose: order-in-a-tower
+      capability: apply
+      about:
+      - mod.glue.towers
+      - mod.glue.eg-tower
+      needs: []
+      world: abelian groups
+      load: 2
+      belief: The rule that each joint obeys holds for the tower.
+    form: numbers
+    question: Layers with $p$ elements are stuck together, so that each two neighbours form $\mathbb Z/p^2$. Which is the
+      smallest positive whole number that kills the whole tower?
+    rows:
+    - $p=2$, three layers
+    - $p=3$, three layers
+    - $p=2$, five layers
+    answer:
+    - 8
+    - 27
+    - 32
+    explanation: An element over the top is sent one layer down by $p$, each time not to $0$. So with $n$ layers it has the
+      order $p^n$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.glue.towers.three-layers/each-joint-obeys
+    marks:
+      purpose: local-rules-global-failure
+      capability: explain
+      about:
+      - mod.glue.eg-tower
+      needs: []
+      world: abelian groups
+      load: 1
+      belief: If each part obeys the rule, the whole does.
+    form: yesno
+    question: The lower two layers of $E$ are killed by $4$, and so are the upper two. Is $E$ killed by $4$?
+    answer: false
+    explanation: In $\mathbb Z/8$ both hold, and $4\cdot1\ne0$.
+    lean:
+      scope: To be written.
+      status: open
+- name: relations
+  title: Do the relations climb?
+  show: 2
+  place: before "Relations between relations"
+  note: '*A map can be lifted if nothing is asked of it.* What do the relations have to satisfy?'
+  items:
+  - id: dev.mod.glue.towers.three-layers/where-towers-exist
+    marks:
+      purpose: relations-with-a-basis
+      capability: select
+      about:
+      - mod.glue.towers
+      needs: []
+      world: rings
+      load: 3
+      belief: Towers are missing over every ring.
+    form: choice
+    many: true
+    question: Let $k$ be a field. For which rings can every tower with a finitely generated top be built?
+    options:
+    - $\mathbb Z$
+    - $k[t]$
+    - $k[t]/(t^2)$
+    - the field $k$
+    notes:
+    - ''
+    - ''
+    - Take three layers $k$, with $X=Y=k[t]/(t^2)$. For $e$ over the top $te\ne0$ in the upper two layers, and then $t^2e\ne0$. But $t^2=0$.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: Over $\mathbb Z$ and over $k[t]$ the relations have a basis. Over a field every module has a basis. Over
+      $k[t]/(t^2)$ three layers with $t$ as the glue would need $t^2\ne0$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.glue.towers.three-layers/why-no-lift
+    marks:
+      purpose: relation-of-a-relation
+      capability: explain
+      about:
+      - mod.glue.towers
+      - mod.glue.eg-tower
+      needs: []
+      world: Z/4
+      load: 2
+      belief: The map $u$ is too large.
+    form: choice
+    question: Over $\mathbb Z/4$ let $K=\{0,2\}$ be the relations of $\mathbb Z/2$, and let $u:K\to\mathbb Z/2$ send $2$ to
+      $1$. Why can $u$ not be lifted to $X=\mathbb Z/4$?
+    options:
+    - Because $K$ has two elements and $X$ has four.
+    - Because $u$ is not injective.
+    - Because the relation $2$ is itself killed by $2$, and no odd element of $X$ is.
+    notes:
+    - A map need not be surjective.
+    - It is.
+    - ''
+    answer: 2
+    explanation: Twice the relation $2$ is $4=0$. So its image must give $0$ if one doubles it. The elements over $1$ are
+      $1$ and $3$, and their double is $2$.
+    lean:
+      scope: To be written.
+      status: open
+- name: resolution
+  title: Relations of relations
+  show: 2
+  place: after "One long sequence"
+  note: '*Write the next relations down until something repeats.*'
+  items:
+  - id: dev.mod.glue.towers.three-layers/repeat-of-relations
+    marks:
+      purpose: find-the-relations
+      capability: apply
+      about:
+      - mod.homological.false-finite
+      needs: []
+      world: Z/9
+      load: 2
+      belief: Relations between relations get smaller and smaller.
+    form: choice
+    question: Over $\mathbb Z/9$ the module $\mathbb Z/3$ has the relations $\{0,3,6\}$. What are the relations of this module,
+      generated by $3$?
+    options:
+    - $0$, for it is generated by one element
+    - $\{0,3,6\}$ again
+    - all of $\mathbb Z/9$
+    notes:
+    - One generator may have relations.
+    - ''
+    - $1\cdot3\ne0$.
+    answer: 1
+    explanation: $r\cdot3=0$ in $\mathbb Z/9$ exactly if $3$ divides $r$. So they are $\{0,3,6\}$ again.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.glue.towers.three-layers/size-of-ext-n
+    marks:
+      purpose: ext-from-a-resolution
+      capability: apply
+      about:
+      - mod.homological.resolution
+      needs: []
+      world: rings Z/m
+      load: 3
+      belief: Higher groups are always $0$.
+    form: numbers
+    question: How many elements has the group? The ring is named in the row.
+    rows:
+    - $\operatorname{Ext}^2(\mathbb Z/2,\mathbb Z/2)$ over $\mathbb Z$
+    - $\operatorname{Ext}^2(\mathbb Z/2,\mathbb Z/2)$ over $\mathbb Z/4$
+    - $\operatorname{Ext}^7(\mathbb Z/3,\mathbb Z/3)$ over $\mathbb Z/9$
+    - $\operatorname{Ext}^2(\mathbb Z/2,\mathbb Z/2)$ over $\mathbb Z/6$
+    answer:
+    - 1
+    - 2
+    - 3
+    - 1
+    explanation: Over $\mathbb Z$ the relations have a basis, so $\operatorname{Ext}^2=0$. Over $\mathbb Z/p^2$ there are
+      $p$ linear maps $f$ from the ring to $\mathbb Z/p$, and composed with the multiplication by $p$ each becomes $0$, for $f(px)=pf(x)=0$.
+      So nothing is divided out. The ring $R=\mathbb Z/6$ is $2R\oplus3R$, and $K=2R$ are the relations of $\mathbb Z/2$. Lift the projection
+      $R\to2R$ along a surjective map onto $2R$, and restrict the lift to $2R$. This is a section. So $\operatorname{Ext}(K,\mathbb Z/2)=0$.
+    lean:
+      scope: To be written.
+      status: open

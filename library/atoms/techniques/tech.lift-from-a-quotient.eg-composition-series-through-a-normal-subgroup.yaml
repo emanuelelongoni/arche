@@ -21,3 +21,16 @@ references:
 - grp.series.composition-series
 - grp.series.composition-series-exists
 - grp.series.composition-series-through-a-normal-subgroup
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The desired chain must be a composition series, so its terms need the defining relative normality and simple quotient factors.
+- atom: grp.series.composition-series-exists
+  capability: apply
+  reason: It supplies a composition series of the finite group $G/N$, whose terms are then pulled back to $G$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The preimages $X_i$ of the terms are subgroups containing $N$, and it transports relative normality down to $X_{i+1}$ in $X_i$.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: It gives an isomorphism between $X_i/X_{i+1}$ and the quotient factor of $G/N$ above it, so those factors stay simple.

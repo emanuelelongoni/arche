@@ -32,8 +32,13 @@ requires:
   reason: Read the vector and linear form defining the transvection and the elementary notation.
 - atom: grp.linear.transvection-properties
   capability: apply
-  reason: Use the uniqueness up to rescaling of the normalised vector and form to test conjugacy in dimension
-    two.
+  reason: Use the uniqueness up to rescaling of the normalised vector and form to test conjugacy in dimension two.
 - atom: grp.linear.determinant-laws
   capability: apply
   reason: Impose the determinant-one condition on the triangular conjugating matrix.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearTransvections1/Conjugate.lean
+  declaration: Arche.Lessons.Astra.LinearTransvections1.Conjugate.carry
+  scope: Conjugation transports the vector, form and fixed hyperplane, with all nonzero conditions. In SL₂ the intertwining
+    equations force a triangular matrix and the parameter ratio to be a square, and a determinant-one diagonal conjugator
+    suffices.

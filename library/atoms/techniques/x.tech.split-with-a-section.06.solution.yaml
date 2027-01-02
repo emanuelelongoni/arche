@@ -27,6 +27,25 @@ references:
 - grp.homs.first-isomorphism
 - tech.project-onto-a-factor
 - tech.split-with-a-section
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The map $(x,y)\mapsto (y-3x)\bmod 5$ is checked to be a homomorphism onto $\mathbb{Z}/5$.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Because $A$ is the kernel of this homomorphism, it is a subgroup of $\mathbb{Z}^2$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The surjection onto $\mathbb{Z}/5$ has kernel $A$, so the first isomorphism theorem gives the index $5$.
+- atom: grp.cosets.index
+  capability: apply
+  reason: The index of $A$ in $\mathbb{Z}^2$ is the number of its cosets, which is $5$ because $\mathbb{Z}^2/A\cong\mathbb{Z}/5$.
+- atom: grp.abelian.surjection-onto-free-splits
+  capability: apply
+  reason: The projection $p(x,y)=x$ on $A$ is onto the free abelian group $\mathbb{Z}$, so lifting $1$ to $(1,3)$ splits it and gives the direct decomposition.
+- atom: grp.abelian.free-abelian-group
+  capability: apply
+  reason: The explicit formula $(x,y)=x(1,3)+\tfrac{y-3x}{5}(0,5)$ shows that $(1,3)$ and $(0,5)$ form a basis of $A$.
 annotations:
   technique_note:
   - '[[tech.project-onto-a-factor]] for the surjection, [[tech.split-with-a-section]] to split it.'

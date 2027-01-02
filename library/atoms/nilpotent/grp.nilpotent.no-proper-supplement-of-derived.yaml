@@ -12,3 +12,13 @@ source:
   last: 184
 references:
 - grp.nilpotent.false-supplement-of-derived-without-nilpotent
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The hypothesis that $G$ is nilpotent is part of the assertion about $H G' = G$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The subgroup $G'$ in $H G' = G$ is the derived subgroup.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The product $H G'$ is the set product of the subgroup $H$ and the derived subgroup.

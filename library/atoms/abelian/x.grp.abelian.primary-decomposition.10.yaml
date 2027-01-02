@@ -17,3 +17,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map $f:A\to B$ is a homomorphism of abelian groups, so homomorphism and image notation must be understood.
+- atom: grp.abelian.primary-component
+  capability: read
+  reason: The sets $A_p$ and $B_p$ in all three parts are the primary components consisting of elements of $p$-power order.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (c) states $A\cong B$ and $A_p\cong B_p$, so the notion of isomorphic groups is used.

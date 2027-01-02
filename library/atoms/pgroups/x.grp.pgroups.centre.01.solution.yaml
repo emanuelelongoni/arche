@@ -19,6 +19,31 @@ references:
 - grp.pgroups.cyclic-maximal-subgroup
 - grp.zoo.dn
 - grp.zoo.q8
+requires:
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The products $ij=k=-ji$, $jk=i=-kj$, $ki=j=-ik$ and $j^{-1}=-j$ come from the multiplication table of $Q_8$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: For $i\in Q_8$ the proof computes its centraliser, the elements commuting with $i$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of the centraliser of $i$ divides $8$ and lies strictly between $4$ and $8$, so it is $4$.
+- atom: grp.actions.class-size-is-centraliser-index
+  capability: apply
+  reason: The class of $i$ has size $8/4=2$, and similarly for $j$ and $k$.
+- atom: grp.actions.conjugacy-class-properties
+  capability: read
+  reason: The proof identifies conjugacy classes as orbits under conjugation and singletons as central elements.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The answer states $Z(Q_8)=\lbrace1,-1\rbrace$ and $Z(D_8)=\lbrace e,r^4\rbrace$.
+- atom: grp.actions.class-equation
+  capability: read
+  reason: The answers $8=1+1+2+2+2$ and $16=1+1+2+2+2+4+4$ are the class equations of the two groups.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: In $D_8$ every element is a product $r^is^j$, and the conjugations use $s r^{-1}=r s$ and $s r^i s=r^{-i}$.
 annotations:
   technique_note:
   - None from the registry. The conjugates are computed from the defining relations; in (a) the class

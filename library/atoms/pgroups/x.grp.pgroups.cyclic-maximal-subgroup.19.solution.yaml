@@ -28,10 +28,20 @@ references:
 - grp.pgroups.non-abelian-order-p-cubed-odd
 - grp.pgroups.units-mod-prime-power.proof-solve-x-squared-equals-one
 - tech.expand-one-plus-nilpotent-binomially
+requires:
+- atom: grp.cosets.fermat-euler
+  capability: apply
+  reason: Fermat's theorem gives $r^p\equiv r\pmod p$, so $r\equiv1\pmod p$ from the hypothesis.
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: It expands $(1+p^j u)^p$ into the displayed sum with binomial coefficients.
+- atom: ring.characteristic.middle
+  capability: apply
+  reason: It makes $\binom{p}{i}$ divisible by $p$ for $2\le i\le p-1$, so those terms are divisible by $p^{1+2j}$.
 annotations:
   technique_note:
   - '[[tech.expand-one-plus-nilpotent-binomially]].'
   related_uses:
   - '[[grp.pgroups.units-mod-prime-power.proof-solve-x-squared-equals-one]], the companion argument for
-    $p = 2$; Proofs A and B of [[grp.pgroups.non-abelian-order-p-cubed-odd]], where the case $m = 2$ is
+    $p = 2$; the power-map and normal-subgroup proofs of [[grp.pgroups.non-abelian-order-p-cubed-odd]], where the case $m = 2$ is
     done with Fermat''s theorem alone; [[grp.extensions.coprime-automorphism-of-cyclic-p-group]].'

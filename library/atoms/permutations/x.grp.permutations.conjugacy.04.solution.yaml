@@ -33,6 +33,22 @@ references:
 - grp.permutations.normal-iff-union-of-classes
 - grp.permutations.number-of-classes-of-sn
 - grp.permutations.order-from-cycle-type
+requires:
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The table is organized by the cycle types in $S_5$.
+- atom: grp.permutations.number-of-classes-of-sn
+  capability: apply
+  reason: It gives one conjugacy class for each of the $7$ partitions of $5$.
+- atom: grp.permutations.centraliser-of-permutation
+  capability: apply
+  reason: The centraliser orders $2\cdot3!=12$, $2^2\cdot2!\cdot1=8$ and the other entries are read from its formula.
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: Each class size is $120$ divided by the centraliser order, as this result says.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The element orders in the table are the least common multiples of the cycle lengths.
 annotations:
   technique_note:
   - None from the registry. The table applies the conjugacy criterion and the centraliser formula to each

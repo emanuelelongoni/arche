@@ -20,3 +20,16 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The proof concerns $G^{(m+k)}=1$ and derived lengths $k$ and $m$, so the derived series notation must be understood.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The statement assumes $N \trianglelefteq G$, so normality is needed.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $G/N$ and its derived series appear in the lines, so quotient groups are needed.
+- atom: grp.homs.canonical-projection
+  capability: read
+  reason: 'Line C introduces $\pi : G \to G/N$ as the quotient map, so the canonical projection must be understood.'

@@ -26,6 +26,28 @@ references:
 - grp.abelian.power-and-torsion-subgroups
 - tech.pass-to-the-character-group
 - tech.study-the-nth-power-map
+requires:
+- atom: grp.abelian.character
+  capability: apply
+  reason: Part (a) uses part 3 of the definition of characters to identify the characters satisfying $\chi^n=1$ with $(G^n)^\perp$.
+- atom: grp.abelian.annihilator-correspondence
+  capability: apply
+  reason: Part (a) has $((G^n)^\perp)_\perp$ identified with $G^n$ by part 3 of the annihilator correspondence.
+- atom: grp.abelian.dual-of-cyclic
+  capability: apply
+  reason: The witness $G=C_2$ and part (c) use that $\widehat{C_2}$ has order $2$ and that characters of a cyclic group are determined by their value at a generator.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The witness uses $G^4=\lbrace e\rbrace$ for $G=C_2$, which is the fourth-power subgroup.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: No character of $C_2$ can have order $4$ because its order would divide the order $2$ of $\widehat{C_2}$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The list of powers shows that $2$ has order $12$, and part (c) uses characters of order dividing $2$.
+- atom: grp.zoo.units-mod-n
+  capability: read
+  reason: Part (c) works in $(\mathbb{Z}/13)^\times$ and lists its powers.
 annotations:
   technique_note:
   - '[[tech.pass-to-the-character-group]], [[tech.study-the-nth-power-map]].'

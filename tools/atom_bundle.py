@@ -190,7 +190,7 @@ def check(bundle: Path) -> int:
     own = re.findall(r"^@@ (\S+)", text, re.M)
     bad += [f"title ends with a full stop: {x}" for x in re.findall(r"^title: (.*\.)$", text, re.M)]
     cited = (set(re.findall(r"^need: (\S+)", text, re.M)) | set(re.findall(r"^rel: \S+ ; (\S+)", text, re.M))
-             | set(re.findall(r"\[\[([^\]]+)\]\]", text)))
+             | set(re.findall(r"\[\[([^\]|]+)(?:\|[^\]]+)?\]\]", text)))
     held = {p.stem for p in ATOMS.glob("*/*.yaml")}
     bad += [f"unknown ID {i}" for i in sorted(cited - held - set(own))]
     bad += [f"repeated ID {i}" for i in sorted({i for i in own if own.count(i) > 1})]

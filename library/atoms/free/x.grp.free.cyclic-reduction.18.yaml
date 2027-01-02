@@ -17,3 +17,16 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The elements $u,v$ lie in the free group $F$ and substitution takes values in it.
+- atom: grp.free.word
+  capability: read
+  reason: The question defines satisfaction by substituting $u$ for $s$ and $v$ for $t$ in a word in two new symbols, which is the value of a word.
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The conditions speak of the length $4$ or at most $4$ of the word $R$.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The word $R$ is required to be a reduced word in the two symbols $s,t$.

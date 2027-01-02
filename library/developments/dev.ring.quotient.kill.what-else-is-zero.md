@@ -4,6 +4,8 @@ title: What else becomes zero?
 status: draft
 commission: what-else-becomes-zero in docs/proposals/levels/designs/kill.yaml
 checks: dev.ring.quotient.kill.what-else-is-zero/checks/
+raised: 2026-12-27
+mathematics-changed: no
 purpose: >-
   For a reader who knows rings, ring maps and quotient groups: which elements of a ring become zero when some are set to
   zero, why this leads to the definition of an ideal, the ring in which nothing more has become zero, and how to compare
@@ -26,6 +28,8 @@ Since $2 \cdot 6 - 10 = 2$, the number $2$ has become zero as well, and with it 
 Now set $2$ equal to zero in the rational numbers. There $1 = \frac12 \cdot 2$, and this is $\frac12 \cdot 0 = 0$. So $1$ is zero, and every number $q = q \cdot 1$ is zero. Only $0$ is left.
 
 We have asked for a little, and we have received more. In the first case two numbers were left that are different, and in the second only one. What exactly becomes zero, when we set some elements of a ring equal to zero?
+
+::live ring-quotient/set-zero
 
 :::write guess short | A guess
 How would you find all the elements that become zero? And what do you think: can one always set just the elements named equal to zero, and nothing more?
@@ -191,7 +195,9 @@ Let $I$ and $J$ be ideals of $R$.
 The same holds for any number of ideals, also for infinitely many.
 :::
 
-For two ideals the second is easily described. It is $I + J$, the set of all sums $a + b$ with $a$ in $I$ and $b$ in $J$. For these sums form an ideal, since $r(a + b) = ra + rb$ and $(a + b)r = ar + br$. It contains $I$ and $J$, since $a = a + 0$ and $b = 0 + b$. And every ideal that contains both $I$ and $J$ contains these sums.
+For two ideals the second is easily described. It is $I + J$, the set of all sums $a + b$ with $a$ in $I$ and $b$ in $J$. For these sums form an ideal, since $(a + b) - (a' + b') = (a - a') + (b - b')$, $r(a + b) = ra + rb$ and $(a + b)r = ar + br$. It contains $I$ and $J$, since $a = a + 0$ and $b = 0 + b$. And every ideal that contains both $I$ and $J$ contains these sums.
+
+::live ring-quotient/set-zero show=both
 
 :::atom ring.ideals.principal-sum | One generator at a time
 For elements $x_1, \dots, x_n$ of a ring,

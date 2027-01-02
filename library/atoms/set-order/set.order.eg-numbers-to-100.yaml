@@ -1,0 +1,51 @@
+id: set.order.eg-numbers-to-100
+kind: example
+cluster: set-order
+status: draft
+title: Seven groups for the numbers up to a hundred
+gist: Seven groups are enough so that no number divides another one of its group, and six are not.
+body: |-
+  *The question*
+
+  The numbers from $1$ to $100$ are divided into groups, and no number may divide another one in its group. How few groups are enough?
+
+  *Seven are enough*
+
+  Take the groups $\{1\}$, $\{2,3\}$, $\{4,\ldots,7\}$, $\{8,\ldots,15\}$, $\{16,\ldots,31\}$, $\{32,\ldots,63\}$, $\{64,\ldots,100\}$. In each group the largest number is less than twice the smallest. A number and a proper multiple of it are never so close.
+
+  *Six are not enough*
+
+  Of the seven numbers $1,2,4,8,16,32,64$ each divides the next. So no two of them can be in one group.
+
+  *Another way*
+
+  Put numbers together that have the same number of prime factors, counted with repetition. A proper multiple has more. This number is at most $6$, since $2^7>100$. So this gives seven groups too. It is the division into levels of [[grp.order.height-and-levels]]. The numbers $4$ and $6$ are in one group in both divisions. The numbers $4$ and $5$ are together in the first and not in the second.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.order.height-and-levels
+  capability: apply
+  reason: The number of groups is the number of elements of a longest chain.
+relations:
+- relation: illuminates
+  target: grp.order.height-and-levels
+  reason: The order is divisibility among the numbers from 1 to 100.
+parts:
+- id: the-question
+  title: The question
+- id: seven-are-enough
+  title: Seven are enough
+- id: six-are-not-enough
+  title: Six are not enough
+- id: another-way
+  title: Another way
+lean:
+  path: lean/Arche/Lessons/Next/N8Order/SevenGroups.lean
+  declaration: Arche.Lessons.Next.N8Order.SevenGroups.seven_groups
+  scope: 'All parts. The seven groups of the prose are a division of 1, …, 100, and in each the largest number is
+    less than twice the smallest; no division has fewer than seven groups, by the powers of 2; the groups by the
+    number Ω of prime factors with repetition are a division into seven groups too. That these are the levels is
+    stated as: Ω(x) is the greatest length (elements less one) of a chain under divisibility with the greatest element
+    x. The remarks on 4, 5 and 6 are included.'

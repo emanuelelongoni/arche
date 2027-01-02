@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The exponent of $G$, $H$ and $G\times H$ is the quantity in part (a).
+- atom: grp.products.direct-product
+  capability: read
+  reason: The groups $G\times H$ and $\mathbb{Z}/m\times\mathbb{Z}/n$ are direct products.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (b) asks for the largest order of an element, so the order of an element must be understood.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The additive groups $\mathbb{Z}/m$ and $\mathbb{Z}/n$ are the residue-class groups under addition.

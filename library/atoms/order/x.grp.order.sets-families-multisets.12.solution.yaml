@@ -20,6 +20,16 @@ references:
 - grp.order.false-set-of-cycle-lengths
 - grp.permutations.conjugacy-is-cycle-type
 - grp.permutations.false-isomorphic-subgroups-of-sn-are-conjugate
+requires:
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The solution uses that two permutations of $S_n$ are conjugate exactly when they have the same cycle type, so different cycle types give the required non-conjugacy.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The answer distinguishes the cycle types $\{\!\{2,1,1,1\}\!\}$ and $\{\!\{2,2,1\}\!\}$ as multisets of cycle lengths, which is the cycle type defined there.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The pair $(1\,2)$ and $(1\,2)(3\,4)$ in $S_5$ is read in the cycle notation defined there.
 annotations:
   technique_note:
   - None from the registry. The search is a direct listing of partitions, after the question has been

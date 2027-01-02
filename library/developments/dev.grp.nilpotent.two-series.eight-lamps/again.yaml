@@ -1,0 +1,20 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Twice as far
+  ask: Why do eight lamps go dark after eight ticks, and why is there always at least one lamp on if one begins with exactly one lamp on among six?
+  say: After $2^k$ ticks each lamp has been compared with the one $2^k$ places further. For eight lamps and eight ticks this is the lamp itself. For six
+    lamps it never is, and two lamps are on after $2, 4, 8, \dots$ ticks.
+- part: The tick is a commutator
+  ask: Which commutator is a tick?
+  say: '$[f, t] = f \cdot tft^{-1}$ for a pattern $f$ and the turn $t$ by one place: the lamps at which $f$ and the turned $f$ differ.'
+- part: Counting from above
+  ask: What are the lower central series and the class?
+  say: $\gamma_1 = G$ and $\gamma_{i+1} = [\gamma_i, G]$. The class is the smallest $c$ with $\gamma_{c+1} = \{e\}$. If there is none, the group is not
+    nilpotent.
+- part: Counting from below
+  ask: Why does dividing by the centre need the same number of steps?
+  say: $Z_i$ consists of the elements that $i$ rounds always lead to $e$. If $Z_c = G$, then $\gamma_i \subseteq Z_{c+1-i}$ step by step, since the $Z_i$
+    are subgroups. If $\gamma_{c+1} = \{e\}$, every element is gone after $c$ rounds.
+- part: Which groups are nilpotent?
+  ask: Which groups are surely nilpotent, and which rule for solvable groups fails here?
+  say: All groups with $p^n$ elements, where $p$ is a prime, and subgroups, quotients and finite products of nilpotent groups. But $N$ and $G/N$ may be nilpotent and $G$ not,
+    as the symmetries of the triangle show.

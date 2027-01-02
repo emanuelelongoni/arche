@@ -12,3 +12,10 @@ source:
   last: 446
 references:
 - grp.solvable.hall-converse
+requires:
+- atom: grp.solvable.p-complement
+  capability: read
+  reason: The false claim turns on what a $p$-complement is for a prime $p$ dividing the group order, which that entry defines.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The asserted conclusion is solvability of the finite group, so the definition of a solvable group is required.

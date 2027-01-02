@@ -1,0 +1,23 @@
+id: top.orbits.doubling-separates
+kind: statement
+cluster: top-orbits
+status: draft
+title: Doubling pulls any two points apart
+gist: Under doubling modulo one, different points are sooner or later a quarter of the circle apart, and near every
+  point there is one that ends at zero.
+body: |-
+  Let $D(x)=2x$ on the circle $\mathbb R/\mathbb Z$, and let $d(x,y)$ be the distance from $x-y$ to the nearest integer. So $0\le d\le\frac12$.
+
+  (a) If $d(x,y)\le\frac14$, then $d(D(x),D(y))=2d(x,y)$.
+
+  (b) If $x\ne y$, there is $n\ge0$ with $d(D^n(x),D^n(y))\ge\frac14$. So $D$ depends sensitively on the start.
+
+  (c) For every $x$ and every $m\ge0$ there is a point $y$ with $d(x,y)\le2^{-(m+1)}$ and $D^m(y)=0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.orbits.sensitive
+  capability: read
+  reason: Know sensitive dependence.

@@ -14,3 +14,14 @@ refutes: grp.linear.false-iwasawa-with-any-normal-subgroup
 references:
 - grp.linear.false-iwasawa-without-generation
 - grp.linear.iwasawa-with-solvable-subgroup
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The argument checks that $A = D$ is normal in itself while $D$ is not normal in $G$ and $M$ is a normal subgroup.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B9.lean
+  declaration: Arche.Lessons.Sol.L4.B9.iwasawaAnyNormalSubgroup
+  scope: For A5 x A5 acting on A5 by (g,h)x = g x h^-1, the group is perfect, the action faithful and primitive,
+    A = D (the stabiliser of e) is normal in itself with normal closure the whole group, D is maximal and not normal,
+    and the group is not simple. Also proves G = ND, G/N and D/(D meet N) isomorphic to A5, G prime not inside N,
+    D not solvable, and the negation of the false claim.

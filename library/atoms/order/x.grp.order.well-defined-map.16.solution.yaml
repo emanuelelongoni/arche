@@ -21,6 +21,22 @@ references:
 - grp.order.false-well-defined-so-injective
 - grp.order.map-between-quotients
 - grp.order.well-defined-map
+requires:
+- atom: grp.order.map-between-quotients
+  capability: apply
+  reason: Part (a) uses that $f$ induces $\tilde f$ when $x\sim x'$ implies $f(x)\approx f(x')$, and similarly for $g$.
+- atom: grp.order.quotient-set
+  capability: read
+  reason: The induced map is described by $h([x])=[g(f(x))]$, so the classes of the three quotient sets are used.
+- atom: grp.order.well-defined-map
+  capability: apply
+  reason: 'Part (c) uses statement 3: $\bar f$ is injective exactly when $f(x)=f(y)$ implies $x\sim y$, that is when $\sim$ is the kernel of $f$.'
+- atom: grp.order.kernel-of-a-map
+  capability: read
+  reason: The true statement in part (c) compares $\sim$ with the kernel of $f$.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The counterexample uses $f=\pi:\mathbb{Z}\to\mathbb{Z}/2$ modulo $2$, where $\pi(0)=\pi(2)$ while the induced map on $\mathbb{Z}/2$ is injective.
 annotations:
   technique_note:
   - 'None from the registry. Each part applies the definition of an induced map: (a) and (b) directly,

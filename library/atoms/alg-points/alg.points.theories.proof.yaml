@@ -1,0 +1,59 @@
+id: alg.points.theories.proof
+kind: proof
+cluster: alg-points
+status: draft
+title: A filter around the premises
+gist: What follows from the premises and the denied formula is a filter, and an ultrafilter around it is the valuation.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $\Gamma\nvdash A$, and let $\Delta=\Gamma\cup\{\neg A\}$. Let $F$ be the set of the classes $[C]$ with $\Delta\vdash C$. It contains $1$. It is closed under $\wedge$, since $C,D\vdash C\wedge D$, and with $[C]$ it contains all larger classes. It does not contain $0$. For otherwise $\Delta\vdash C$ for every formula $C$, so in particular $\Delta\vdash A$. By the deduction theorem $\Gamma\vdash\neg A\to A$. As $\Gamma\vdash A\to A$, rule (d) of [[logic.models.deduction]] gives $\Gamma\vdash A$, a contradiction.
+
+  *Step 2.* So $F$ is a filter, and by [[logic.models.boolean-ultrafilter]] it is contained in an ultrafilter $F'$. By [[alg.points.sentences]] all formulas whose class belongs to $F'$ are true for the valuation $v_{F'}$. These include $\Gamma$ and $\neg A$. This is (a).
+
+  *Step 3.* If $\Gamma\models A$, then $\Gamma\vdash A$ by (a). Conversely let $\Gamma\vdash A$, and let $v$ be a valuation for which all formulas in $\Gamma$ are true. The axioms are true for $v$, as was shown for all Boolean algebras in the proof of [[alg.points.sentences]], and the rule leads from true formulas to true ones. So $A$ is true for $v$.
+
+  *Step 4.* Part (c) holds. Let $A$ be $\neg(p\to p)$, which is false for every valuation. If $\Gamma\vdash A$, the derivation uses only a finite part $\Gamma_0$ of $\Gamma$. Then $\Gamma_0\models A$, so there is no valuation for which all members of $\Gamma_0$ are true. This contradicts the hypothesis. So $\Gamma\nvdash A$, and (a) gives the valuation. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: alg.points.theories
+requires:
+- atom: logic.models.deduction
+  capability: apply
+  reason: The deduction theorem and rule (d).
+- atom: logic.models.boolean-ultrafilter
+  capability: apply
+  reason: Every filter lies in an ultrafilter.
+- atom: alg.points.sentences
+  capability: apply
+  reason: Values in a Boolean algebra, and ultrafilters as valuations.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\Gamma\nvdash A$, and let $\Delta=\Gamma\cup\{\neg A\}$.
+  title: A filter
+- id: s2
+  output: So $F$ is a filter, and by [[logic.models.boolean-ultrafilter]] it is contained in an ultrafilter $F'$.
+  title: A valuation
+  after:
+  - s1
+- id: s3
+  output: If $\Gamma\models A$, then $\Gamma\vdash A$ by (a).
+  title: True and derivable
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Finite parts
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N9Points/Sentences.lean
+  declaration: Arche.Lessons.Next.N9Points.Sentences.theories
+  scope: Parts (a), (b), (c) for any set of letters that is not empty and any set of premises, by the filter of
+    the classes that the premises and the negation of A derive. In (c) the finite set of premises that a derivation
+    uses is found by induction on the derivation.

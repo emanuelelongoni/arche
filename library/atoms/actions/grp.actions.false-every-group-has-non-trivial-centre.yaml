@@ -12,3 +12,10 @@ source:
   last: 539
 references:
 - grp.actions.eg-centre-of-a-p-group
+requires:
+- atom: grp.actions.class-equation
+  capability: read
+  reason: The statement claims something about what the class equation shows for a finite group, so the reader must understand the equation's terms, including the centre and the class sizes.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The conclusion is that the centre is non-trivial, so the reader must know which elements of the finite group belong to its centre.

@@ -1,0 +1,66 @@
+id: comb.degrees.chvatal.proof
+kind: proof
+cluster: comb-degrees
+status: draft
+title: The missing edge with the largest degrees
+gist: Add edges until one missing edge separates the graph from a round trip, choose the missing edge whose ends
+  have the largest degrees, and count those who are not neighbours of its ends.
+body: |-
+  *The argument*
+
+  *Step 1.* If the claim is false, there is a counterexample in which every additional edge gives a cycle through all vertices. Add edges to a counterexample as long as no such cycle arises. This makes no number in the ordered list smaller. So the condition stays true: if the new $d_i$ is at most $i$, the old one was too, and then the old $d_{n-i}$ was at least $n-i$, and so is the new one. The complete graph with $n\ge3$ vertices has such a cycle, so the process ends before it.
+
+  Choose two different vertices $x$ and $y$ that are not neighbours such that $d(x)+d(y)$ is as large as possible, and let $h=d(x)\le d(y)$.
+
+  *Step 2.* We have $d(x)+d(y)\le n-1$, so $h<\frac n2$. With the edge $xy$ there is a cycle through all vertices, so there is a path from $x$ to $y$ through all vertices. By the second step of [[comb.graphs.ore.proof]] it could be changed into a cycle if the sum were at least $n$.
+
+  *Step 3.* We have $h\ge1$. Suppose $h=0$. Then $d_1=0$, so by the condition for $i=1<\frac n2$ we have $d_{n-1}\ge n-1$. So two vertices are neighbours of all others. But $x$ has no neighbour.
+
+  *Step 4.* We have $d_h\le h$. There are $n-1-d(y)\ge h$ vertices that are different from $y$ and not neighbours of $y$. By the choice of $x$ and $y$ each of them has a degree of at most $d(x)=h$.
+
+  *Step 5.* We have $d_{n-h}<n-h$, which contradicts the condition for $i=h$. There are $n-1-h$ vertices that are different from $x$ and not neighbours of $x$. By the choice of $x$ and $y$ their degrees are at most $d(y)\le n-1-h$. The degree of $x$ is at most $d(y)$ too. So $n-h$ vertices have a degree of at most $n-1-h$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.degrees.chvatal
+requires:
+- atom: comb.graphs.ore.proof
+  capability: apply
+  reason: If one edge is missing, the degrees of its ends have a sum below n.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If the claim is false, there is a counterexample in which every additional edge gives a cycle through
+    all vertices.
+  title: A largest counterexample
+- id: s2
+  output: We have $d(x)+d(y)\le n-1$, so $h<\frac n2$.
+  title: The sum of two degrees
+  after:
+  - s1
+- id: s3
+  output: We have $h\ge1$.
+  title: No vertex without neighbours
+  after:
+  - s2
+- id: s4
+  output: We have $d_h\le h$.
+  title: Many small degrees
+  after:
+  - s2
+  - s3
+- id: s5
+  output: We have $d_{n-h}<n-h$, which contradicts the condition for $i=h$.
+  title: Too few large degrees
+  after:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Next/N7Degrees/Chvatal.lean
+  declaration: Arche.Lessons.Next.N7Degrees.Chvatal.chvatal
+  scope: The full theorem for the ordered degrees d_1<=...<=d_n, given by a numbering of the vertices, in the five
+    steps of the prose. Step 2 uses the lemmas on the missing edge and on closing the path from the certificate
+    of comb.graphs.ore.proof, which the prose cites. In step 3 one of the two vertices that are neighbours of all
+    others is enough.

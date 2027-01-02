@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  **Proof A: conjugate directly.**
+  **Proof: conjugate directly.**
 
   *Idea.* Compute the conjugate. For $n = 2$ the product can be multiplied out. For general $n$, a unitriangular matrix moves each vector of $V_j$ by a vector of $V_{j-1}$, and an element of $B_n(F)$ carries each $V_j$ and $V_{j-1}$ to itself, so conjugating does not disturb the property.
 
@@ -22,16 +22,13 @@ body: |-
   $$(gug^{-1})v - v = g\bigl(u(g^{-1}v) - g^{-1}v\bigr) \in gV_{j-1} = V_{j-1}.$$
 
   That holds for every $j$ and every $v \in V_j$, so $gug^{-1} \in U_n(F)$. Hence $U_n(F) \trianglelefteq B_n(F)$. $\blacksquare$
-
-
 source:
   path: lessons/groups/linear/01-gl-and-sl.md
   first: 283
   last: 308
 cited_uses:
 - atom: grp.linear.triangular-and-diagonal-groups
-  citation: '[[grp.linear.triangular-and-diagonal-groups]] (the flag description and that $B_n(F)$ is
-    a group).'
+  citation: '[[grp.linear.triangular-and-diagonal-groups]] (the flag description and that $B_n(F)$ is a group).'
 proves: grp.linear.unitriangular-normal-by-conjugation
 scope_review: reconciled
 references:
@@ -44,5 +41,10 @@ annotations:
 requires:
 - atom: grp.linear.triangular-and-diagonal-subgroups
   capability: apply
-  reason: Use the flag preserved by every invertible upper triangular matrix and the flag-lowering condition
-    for the unitriangular matrices.
+  reason: Use the flag preserved by every invertible upper triangular matrix and the flag-lowering condition for
+    the unitriangular matrices.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearGlAndSl1/Conjugation.lean
+  declaration: Arche.Lessons.Astra.LinearGlAndSl1.Conjugation.certificate
+  scope: Normality by conjugating the flag condition in all dimensions. Direct two by two multiplication and upper-right
+    additive equivalence with scaling by a divided by d, on the same unitriangular subgroup.

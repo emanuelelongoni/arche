@@ -20,6 +20,13 @@ references:
 - grp.actions.cauchy
 - grp.actions.solutions-of-x-to-the-p
 - tech.pair-off-with-an-involution
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The step identifying the solutions of $x^2=e$ as the identity and the elements of order $2$ uses the definition of the order of an element.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The text says that an element of order $2$ is equal to its own inverse, which is the equivalent description of an involution.
 annotations:
   technique_note:
   - '[[tech.pair-off-with-an-involution]].'

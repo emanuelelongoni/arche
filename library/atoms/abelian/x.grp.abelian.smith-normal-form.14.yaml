@@ -14,3 +14,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.abelian.finitely-generated-structure
+  capability: read
+  reason: It supplies the rank $s$ and the torsion subgroup $T$ of a finitely generated abelian group.
+- atom: grp.abelian.torsion-subgroup
+  capability: read
+  reason: The subset $T$ whose complements are counted is the torsion subgroup of $G$.

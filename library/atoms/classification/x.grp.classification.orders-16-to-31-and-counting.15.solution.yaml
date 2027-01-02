@@ -22,9 +22,49 @@ references:
 - grp.classification.eg-why-powers-of-two
 - grp.classification.order-27
 - tech.tabulate-and-guess
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The verification of associativity, identity and inverses shows that $G(\beta)$ is a group, so the defining laws of a group are used.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The computation $(0,w)(v,w')=(v,w+w')=(v,w')(0,w)$ shows that the elements $(0,w)$ are central.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The claim that $(v,w)^4=(0,0)$ gives every element order dividing $4$ uses the definition of the order of an element.
+- atom: grp.classification.order-8
+  capability: read
+  reason: The classification of the five groups of order $8$ is what lets the answer say that exactly four of them arise as $G(\beta)$.
+- atom: grp.classification.eg-order-8-invariant-table
+  capability: apply
+  reason: The invariant table for the groups of order $8$ identifies $Q_8$ as the non-cyclic group with only one involution and separates the five groups.
+- atom: grp.classification.dihedral-from-inverting-involution
+  capability: apply
+  reason: The lemma recognising a dihedral group is used to identify the case $\beta(v, v') = v_1 v'_2$ with $D_4$.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The phrase 'groups of exponent dividing $4$' uses the exponent of a group to describe the property proved in part (a).
+- atom: grp.pgroups.order-16-list
+  capability: read
+  reason: The classification of the groups of order $16$ is what allows the answer to identify the eight groups of exponent dividing $4$ that arise.
+- atom: grp.abelian.number-of-abelian-groups
+  capability: apply
+  reason: The values $1, 2, 3, 5, 7$ for the number of abelian groups of order $2^k$ come from the theorem counting abelian groups of a given order.
+- atom: grp.classification.eg-census-of-small-groups
+  capability: apply
+  reason: The values $1, 2, 5, 14, 51$ for $\operatorname{gnu}(2^k)$ are the census values for the groups of these small orders.
+- atom: lin.bases.free
+  capability: apply
+  reason: The count $2^{r^2 s}$ comes from choosing the $r^2$ values $\beta(e_i, e_j) \in W$ freely, which uses that a linear map is determined freely on a basis.
+- atom: grp.cosets.commutator-powers
+  capability: read
+  reason: The lower-bound argument where the commutators determine the strictly upper triangular coefficients uses the notion of the commutator of two group elements.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The final explanation describes the quotient $V$ as elementary abelian, so that term must be understood.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]].'
   related_uses:
   - The product rule of $H_3$ in [[grp.classification.order-27]] is of this shape, and so is the normal
-    form in Proof A of that theorem. The growth rate is discussed in [[grp.classification.eg-why-powers-of-two]].
+    form in the cube-map proof of that theorem. The growth rate is discussed in [[grp.classification.eg-why-powers-of-two]].

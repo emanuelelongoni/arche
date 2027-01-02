@@ -22,3 +22,19 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: It defines a Remak decomposition and indecomposable factors, which the claimed argument uses and the claim is about.
+- atom: grp.series.normal-endomorphism
+  capability: read
+  reason: It defines normal endomorphisms, which is the property claimed for the projections and their composites.
+- atom: grp.series.normal-endomorphism-properties
+  capability: read
+  reason: It supplies the fact that a composite of normal endomorphisms is again normal, which the claimed argument uses.
+- atom: grp.series.direct-factors-and-idempotents
+  capability: read
+  reason: It is the quoted theorem on normal idempotent endomorphisms that splits $G$ into the image and kernel of such a map.
+- atom: grp.cosets.dedekind-law
+  capability: read
+  reason: It is the modular law applied to split the two factors along an image and a kernel.

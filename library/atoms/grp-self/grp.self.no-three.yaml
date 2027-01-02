@@ -1,0 +1,23 @@
+id: grp.self.no-three
+kind: statement
+cluster: grp-self
+status: draft
+title: No group has exactly three automorphisms
+gist: A cyclic automorphism group that is not trivial is finite of even order, so no group has an odd prime number
+  of automorphisms and none has an infinite cyclic automorphism group.
+body: |-
+  Let $G$ be a group, finite or infinite. If $\operatorname{Aut}(G)$ is cyclic and not trivial, then it is finite and its order is even.
+
+  So no group has exactly $p$ automorphisms, if $p$ is an odd prime number, and no group has an automorphism group isomorphic to $\mathbb Z$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The automorphisms of a group form a group.
+relations:
+- relation: uses
+  target: grp.homs.inn-not-cyclic
+  reason: Conjugations never form a cyclic group other than the trivial one.

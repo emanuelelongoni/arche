@@ -1,0 +1,26 @@
+id: lin.plane.eg-bakery
+kind: example
+cluster: lin-plane
+status: draft
+title: A bakery with two tables
+gist: 'Tables that are not square are multiplied for the same reason: what comes out of one goes into the next.'
+body: |-
+  A bakery makes rolls, plaits and cakes from flour and butter. One roll takes $50$ grams of flour and $5$ of butter, one plait $300$ and $40$, one cake $200$ and $100$. Two shops order by the day: the first $100$ rolls, $10$ plaits and $5$ cakes, the second $60$ rolls, $20$ plaits and $10$ cakes.
+
+  $$A=\begin{pmatrix}50&300&200\\5&40&100\end{pmatrix},$$
+
+  $$B=\begin{pmatrix}100&60\\10&20\\5&10\end{pmatrix},$$
+
+  $$AB=\begin{pmatrix}9000&11000\\1400&2100\end{pmatrix}.$$
+
+  $B$ turns the numbers of days for which the two shops are supplied into numbers of rolls, plaits and cakes. $A$ turns these into grams of flour and butter. So $AB$ turns days into grams: the first shop needs $9000$ grams of flour and $1400$ of butter a day. One entry is the sum over all products of the bakery, for instance $5\cdot100+40\cdot10+100\cdot5=1400$.
+
+  $BA$ is a table too, with three rows and three columns. But it has no meaning here: its first entry $100\cdot50+60\cdot5$ pairs the first shop with the flour and the second shop with the butter.
+source:
+  path: docs/proposals/levels/designs/tables.yaml
+  original: true
+references: []
+requires:
+- atom: lin.plane.product
+  capability: apply
+  reason: Multiply tables of different sizes and read the entries.

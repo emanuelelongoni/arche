@@ -1,0 +1,27 @@
+id: geo.circles.one-centre
+kind: statement
+cluster: geo-circles
+status: draft
+title: Two circles get one centre
+gist: For a circle inside another one there are two points that are mirror images in both, and an inversion around
+  one of them gives the two circles the same centre.
+body: |-
+  Let $K$ be the circle with the centre $0$ and the radius $R$, and let $L$ be the circle with the centre $\delta>0$ and the radius $r>0$. Suppose that the closed disc of $L$ lies in the open disc of $K$, that is, $\delta+r<R$.
+
+  (a) There is exactly one pair of points of $\hat{\mathbb C}$ that are mirror images in $K$ and also in $L$. They are the two real solutions $z<z'$ of
+  $$x^2-\frac{R^2+\delta^2-r^2}{\delta}\,x+R^2=0 .$$
+  The point $z$ lies in the open disc of $L$, and $z'$ lies outside the closed disc of $K$.
+
+  (b) An inversion $I$ in a circle with the centre $z'$ carries $K$ and $L$ to two circles with the centre $I(z)$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.circles.mirror-pairs
+  capability: read
+  reason: It says what mirror images in a circle are.
+relations:
+- relation: illuminates
+  target: geo.inversion.coaxal
+  reason: The two points are the limiting points of the pencil, found here by a quadratic equation.

@@ -18,3 +18,13 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The argument concerns a subgroup $H$ of $G$ and concludes that $K$ is a subgroup.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The steps use $x^2$, $e^2 = e$ and $(xy)^2 = x^2 y^2$, so integer powers are needed.
+- atom: grp.foundations.subgroup-tests
+  capability: read
+  reason: Step 4 concludes $K \le G$ from the checks in steps 1 to 3, which is the subgroup test.

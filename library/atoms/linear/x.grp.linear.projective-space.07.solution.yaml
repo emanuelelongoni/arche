@@ -31,8 +31,8 @@ source:
 solves: x.grp.linear.projective-space.07
 techniques:
 - atom: tech.duality-by-transpose
-  citation: '[[tech.duality-by-transpose]]: the action on lines is computed as an action on forms, through
-    the inverse transpose.'
+  citation: '[[tech.duality-by-transpose]]: the action on lines is computed as an action on forms, through the inverse
+    transpose.'
 references:
 - grp.zoo.s4-cube
 - grp.linear.eg-fano-plane-and-a-point-stabiliser
@@ -41,11 +41,27 @@ references:
 - grp.permutations.transposition-and-n-cycle
 - tech.duality-by-transpose
 - x.grp.linear.gl-and-sl.14
+requires:
+- atom: grp.linear.fano-plane
+  capability: apply
+  reason: The incidence of the four listed lines and the unique common point of two different lines determine the images $010\\mapsto111$ and $001\\mapsto001$.
+- atom: grp.linear.ordered-bases-are-a-torsor
+  capability: apply
+  reason: Since $100,010,001$ is a basis, the images of these basis vectors determine the matrix; their columns give the matrix with rows $(1,1,0),(0,1,0),(0,1,1)$ in part (a).
+- atom: lin.pivot.product
+  capability: apply
+  reason: The checks such as $\\ell_1:010\\mapsto111$ use the row-by-column action to confirm the matrix on every point.
 annotations:
   technique_note:
-  - '[[tech.duality-by-transpose]]: the action on lines is computed as an action on forms, through the
-    inverse transpose.'
+  - '[[tech.duality-by-transpose]]: the action on lines is computed as an action on forms, through the inverse transpose.'
   related_uses:
-  - The automorphism $g \mapsto g^{-T}$ used here is studied in [[x.grp.linear.gl-and-sl.14]]; naming
-    a group by a faithful action on four objects is done for the rotations of a cube in [[grp.zoo.s4-cube]]
-    and for $PGL_2(\mathbb{F}_3)$ in [[grp.linear.pair-four-points-and-five-points]].
+  - The automorphism $g \mapsto g^{-T}$ used here is studied in [[x.grp.linear.gl-and-sl.14]]; naming a group by
+    a faithful action on four objects is done for the rotations of a cube in [[grp.zoo.s4-cube]] and for $PGL_2(\mathbb{F}_3)$
+    in [[grp.linear.pair-four-points-and-five-points]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B34.lean
+  declaration: Arche.Lessons.Sol.L4.B34.s07
+  scope: Both matrices are the only elements of GL_3(F_2) with the required action, the four lines are the zero
+    sets of the four stated rows, x lies on f exactly as gx lies on f g^-1, and the two matrices generate the stabiliser
+    of 100, which has 24 elements. The lists of images of single points are not stated separately, and the identification
+    of the stabiliser with S_4 is not stated.

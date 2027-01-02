@@ -1,0 +1,339 @@
+owner: dev.top.connected.components.people-who-never-meet
+piles:
+- name: pieces-of
+  title: Find the pieces
+  show: 2
+  place: after the pause on the curve with its wall
+  note: '*Colours first, then walkers.* The component is the largest part that colours cannot divide. The path component is
+    what one can reach. The second is never larger than the first.'
+  items:
+  - id: dev.top.connected.components.people-who-never-meet/components-of-the-fractions
+    marks:
+      purpose: components-need-not-be-open
+      capability: recognise
+      about:
+      - top.connected.components
+      needs: []
+      world: rational numbers
+      load: 2
+      belief: If the pieces are single points, every subset is open.
+    form: choice
+    many: true
+    question: Which statements are true for the space of all fractions, as a part of the line?
+    options:
+    - Every component has only one point.
+    - Every component is open.
+    - Every component is closed.
+    - The space has only countably many open sets.
+    notes:
+    - ''
+    - Is a single fraction an open set there?
+    - ''
+    - One may choose any set of whole numbers and take the fractions nearer to them than one third.
+    answer:
+    - 0
+    - 2
+    explanation: Between any two fractions a real number is missing, so no connected part has two points. Single points are
+      closed. But every neighbourhood of a fraction contains other fractions. So this is a space of single points in which
+      no point stands alone.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.components.people-who-never-meet/two-counts
+    marks:
+      purpose: colours-and-walkers
+      capability: apply
+      about:
+      - top.connected.components
+      needs: []
+      world: plane figure
+      load: 2
+      belief: Components and path components are the same.
+    form: numbers
+    question: How many components has the part of the plane, and how many path components? (The curve $y = \sin \frac1x$ is
+      meant for $0 < x \le 1$.)
+    rows:
+    - 'the curve $y = \sin \frac1x$ and the point $(0, 0)$: components'
+    - 'the same: path components'
+    - 'the curve $y = \sin \frac1x$ and the points $(0, 1)$ and $(0, 2)$: components'
+    - 'the same: path components'
+    answer:
+    - '1'
+    - '2'
+    - '2'
+    - '3'
+    explanation: The curve touches $(0, 0)$ and $(0, 1)$, but not $(0, 2)$. So the first two belong to the component of the
+      curve, and $(0, 2)$ is a component by itself. No path leads from any of these points to the curve, nor between the two
+      points.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.components.people-who-never-meet/pieces-go-forward
+    marks:
+      purpose: pieces-and-maps
+      capability: apply
+      about:
+      - top.connected.components
+      needs: []
+      world: any space
+      load: 1
+      belief: A continuous map can spread a piece over several pieces.
+    form: yesno
+    question: 'Let $f : X \to Y$ be continuous. Does $f$ carry each component of $X$ into one component of $Y$?'
+    answer: true
+    explanation: The image of a component is connected, so it lies in the component of each of its points. In the same way
+      a path component is carried into a path component. So a homeomorphism matches the components of the two spaces, and
+      their number is the same.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.components.people-who-never-meet/one-step-more
+    marks:
+      purpose: colours-and-walkers
+      capability: explain
+      about:
+      - top.connected.components
+      needs: []
+      world: any space
+      load: 1
+      belief: Longer walks lead out of the path component.
+    form: yesno
+    question: Take a point $x$ and all paths that start at $x$. Can one reach more points if one may put infinitely many paths
+      one after the other, and if this gives a continuous map from $[0, 1]$ again?
+    answer: false
+    explanation: If the result is a continuous map from $[0, 1]$ that starts at $x$, then it is itself a path from $x$. So
+      its points were reachable already.
+    lean:
+      status: open
+      scope: To be written.
+- name: open-pieces
+  title: Are the pieces open?
+  show: 2
+  place: after the method of spreading
+  note: '*What spreads?* If a proof says that something holds nearby, ask what it uses about the points near by. Open sets
+    of the plane give a disc. A general space gives nothing.'
+  items:
+  - id: dev.top.connected.components.people-who-never-meet/side-by-side
+    marks:
+      purpose: are-the-pieces-open
+      capability: recognise
+      about:
+      - top.connected.false-sum
+      - top.connected.components
+      needs: []
+      world: real line
+      load: 3
+      belief: Disjoint pieces can always be treated one by one.
+    form: choice
+    many: true
+    question: Which of these parts of the line are nothing but their components side by side, so that every function that
+      is constant on each component is continuous?
+    options:
+    - $[0, 1]$ together with $[2, 3]$
+    - the numbers $0, 1, \frac12, \frac13, \dots$
+    - the numbers $1, \frac12, \frac13, \dots$ without $0$
+    - all numbers that are not whole
+    - all numbers $x$ in $[0, 1]$ whose decimal expansion can be written with the digits $0$ and $9$ only
+    notes:
+    - ''
+    - Look at $0$.
+    - ''
+    - ''
+    - 'Look near $0$: which numbers of this kind are small?'
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'In these three each component is open. In the second and the last the components are single points, and
+      near $0$ there are always others: $\frac1n$, or $0.09$, $0.009$ and so on. For the last, take two different numbers
+      of the kind. Let their digits differ for the first time at the place $k$, and let $p$ be the value of the common beginning.
+      The smaller number is at most $p + 10^{-k}$ and the larger at least $p + 9 \cdot 10^{-k}$. No number of the kind lies
+      in between, so no connected part contains both.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.components.people-who-never-meet/spreading
+    marks:
+      purpose: spread-needs-neighbourhood
+      capability: reconstruct
+      about:
+      - top.connected.components
+      needs: []
+      world: any space
+      load: 2
+      belief: It is enough that every point lies in some set that one can walk across.
+    form: fault
+    question: Someone proves that in a connected space $X$ any two points are joined by a path, if every point has *some*
+      path connected set that contains it. Which is the first line that does not follow?
+    lines:
+    - Fix $x$. Call $y$ good if a path leads from $x$ to $y$.
+    - Let $y$ be good, and let $W$ be a path connected set that contains $y$. Then all points of $W$ are good.
+    - So all points near $y$ are good, and the good points form an open set.
+    - In the same way the bad points form an open set.
+    - Since $X$ is connected, all points are good.
+    answer: 2
+    explanation: The set $W$ need not be a neighbourhood of $y$. Every point lies in a path connected set, namely the set
+      that contains only this point. The statement is false for the curve with its wall. One needs a path connected *neighbourhood*.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.components.people-who-never-meet/finitely-many
+    marks:
+      purpose: finitely-many-pieces
+      capability: apply
+      about:
+      - top.connected.components
+      needs: []
+      world: any space
+      load: 2
+      belief: A component need not be open even if there are only finitely many.
+    form: numbers
+    question: A space has exactly $5$ components. How many subsets of it are open and closed at the same time?
+    rows:
+    - Their number
+    answer:
+    - '32'
+    explanation: A component is closed. The union of the other four is closed too, so each component is open. A set that is
+      open and closed contains each component wholly or not at all, for otherwise it would divide a connected set. And each
+      union of components is open and closed. So there are $2^5 = 32$. With infinitely many components this may fail.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.components.people-who-never-meet/open-in-space
+    marks:
+      purpose: are-the-pieces-open
+      capability: apply
+      about:
+      - top.connected.components
+      needs: []
+      world: plane figure
+      load: 1
+      belief: Functions on different pieces have to agree somewhere.
+    form: yesno
+    question: Let $U$ be a nonempty open part of the plane that is not connected. Can one always find a continuous function
+      on $U$ that has the value $1$ on one component and $0$ on all others?
+    answer: true
+    explanation: The components of an open part of the plane are open, so this function is constant near every point. For
+      the space of $0$ and all $\frac1n$ it is impossible if the component is $\lbrace 0 \rbrace$.
+    lean:
+      status: open
+      scope: To be written.
+- name: counting
+  title: Count by signs, then walk
+  show: 2
+  place: after the theorem on people who never meet
+  note: '*Both halves are needed.* If a continuous real function is never $0$, two points at which its signs differ lie in
+    different pieces. So signs show that there are at least so many pieces. Walks show that there are not more. It is easy
+    to forget the second.'
+  items:
+  - id: dev.top.connected.components.people-who-never-meet/count-the-pieces
+    marks:
+      purpose: count-by-signs
+      capability: apply
+      about:
+      - top.connected.components
+      needs: []
+      world: plane figure
+      load: 2
+      belief: The number of signs is the number of pieces.
+    form: numbers
+    question: How many components has the space?
+    rows:
+    - all pairs $(x, y)$ of real numbers with $x y \ne 0$
+    - all pairs $(x, y)$ of real numbers with $x y \ne 1$
+    - all pairs $(x, y)$ of real numbers with $x^2 + y^2 \ne 1$
+    - all complex numbers $z$ with $z^4 \ne 1$
+    answer:
+    - '4'
+    - '3'
+    - '2'
+    - '1'
+    explanation: The two axes leave four open quarters, and in each one can walk straight. In the second case the function
+      $xy - 1$ has two signs. Where $xy < 1$ one can walk straight to the origin, so this is one piece. Where $xy > 1$ the
+      sign of $x$ gives two parts. For $x > 0$ one climbs straight up, walks across at a great height, and comes straight
+      down. For $x < 0$ one does the same downwards. So these are two pieces, and there are three in all. Inside the circle
+      one can walk straight. Outside, one walks along a ray to the distance $2$ from the centre, then along the circle of
+      radius $2$, and then along a ray again. In the last case four points are missing, and the plane without four points
+      is in one piece.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.components.people-who-never-meet/on-tracks
+    marks:
+      purpose: people-on-tracks
+      capability: apply
+      about:
+      - top.connected.places
+      needs: []
+      world: circle
+      load: 2
+      belief: On a circle there are as many kinds as on a line.
+    form: numbers
+    question: Four people stand at four different places and may move, but never be two at one place. How many kinds of arrangements
+      are there?
+    rows:
+    - on a line
+    - on a circular track
+    - on two separate circular tracks, two people on each, where the names on each track are fixed
+    answer:
+    - '24'
+    - '6'
+    - '1'
+    explanation: On the line there are $4! = 24$ orders. On the circle there are $3! = 6$ cyclic orders. Two people on one
+      circle have only one cyclic order, and the two tracks do not disturb each other, so $1 \cdot 1 = 1$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.components.people-who-never-meet/letter-y
+    marks:
+      purpose: one-branching
+      capability: explain
+      about:
+      - top.connected.places
+      needs: []
+      world: plane figure
+      load: 3
+      belief: One needs a whole field to change the order.
+    form: choice
+    question: 'Three people stand at three different places on a track in the form of the letter Y: three segments with a
+      common end. Two people never stand at the same place. Ann and Bea want to change places, while Cy ends where he began.
+      Can it be done?'
+    options:
+    - Yes, always.
+    - No, never.
+    - Only if Cy stands at the end of a segment at the beginning.
+    notes:
+    - ''
+    - What can one do at the branching?
+    - Can Cy not move out of the way for a while?
+    answer: 0
+    explanation: First bring the three into three different arms. If somebody stands at the branching, they go into an empty
+      arm. As long as some arm holds at least two people, there is an empty arm. Then of the people in the full arm the one
+      who is nearest to the branching goes to the empty one. After each such move one arm more is occupied. Now let Ann be
+      in the first arm, Bea in the second and Cy in the third. Cy stays where he is. Ann goes into the third arm and waits
+      between the branching and Cy. Bea goes to the place that Ann has left, and Ann to the place that Bea has left. At last
+      undo the first movements in the opposite order, with Ann and Bea in each other's part. Then each of them stands where
+      the other began, and Cy where he began. One branching is enough.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.components.people-who-never-meet/matrices
+    marks:
+      purpose: count-by-signs
+      capability: recognise
+      about:
+      - top.connected.components
+      needs: []
+      world: matrices
+      load: 1
+      belief: A large open set in a space of high dimension is always in one piece.
+    form: yesno
+    question: The real matrices $\begin{pmatrix} a & b \\ c & d \end{pmatrix}$ with $ad - bc \ne 0$ form an open part of $\mathbb
+      R^4$. Is it connected?
+    answer: false
+    explanation: The function $ad - bc$ is continuous, takes the values $1$ and $-1$, and never the value $0$. So there are
+      at least two pieces. To prove that there are exactly two, one must also show that the matrices with $ad - bc > 0$ form
+      a connected set, and those with $ad - bc < 0$ too. One way is to find walks, which is another task.
+    lean:
+      status: open
+      scope: To be written.

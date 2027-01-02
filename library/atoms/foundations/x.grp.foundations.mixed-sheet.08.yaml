@@ -20,3 +20,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: Part (a) asks to prove that the given operation makes $\mathbb{Z}$ a group.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (b) asks whether this group is abelian.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (b) asks for the order of every element, and part (c) asks about elements of finite order.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Part (c) asks whether the elements of finite order form a subgroup.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Part (d) asks that $1$ and $3$ generate the group.

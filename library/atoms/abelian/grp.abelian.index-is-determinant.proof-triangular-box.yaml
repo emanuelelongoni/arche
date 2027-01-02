@@ -24,13 +24,13 @@ source:
   last: 437
 cited_uses:
 - atom: grp.abelian.relation-matrix
-  citation: '[[grp.abelian.relation-matrix]] (row operations), [[grp.homs.quotient-universal-property]],
-    and facts of linear algebra: the determinant of a triangular matrix, expansion along a column, and
-    that a square matrix with determinant $0$ has dependent columns.'
+  citation: '[[grp.abelian.relation-matrix]] (row operations), [[grp.homs.quotient-universal-property]], and facts
+    of linear algebra: the determinant of a triangular matrix, expansion along a column, and that a square matrix
+    with determinant $0$ has dependent columns.'
 - atom: grp.homs.quotient-universal-property
-  citation: '[[grp.abelian.relation-matrix]] (row operations), [[grp.homs.quotient-universal-property]],
-    and facts of linear algebra: the determinant of a triangular matrix, expansion along a column, and
-    that a square matrix with determinant $0$ has dependent columns.'
+  citation: '[[grp.abelian.relation-matrix]] (row operations), [[grp.homs.quotient-universal-property]], and facts
+    of linear algebra: the determinant of a triangular matrix, expansion along a column, and that a square matrix
+    with determinant $0$ has dependent columns.'
 proves: grp.abelian.square-row-subgroup-index
 scope_review: reconciled
 references:
@@ -38,17 +38,21 @@ references:
 - grp.homs.quotient-universal-property
 annotations:
   uses_note:
-  - '[[grp.abelian.relation-matrix]] (row operations), [[grp.homs.quotient-universal-property]], and facts
-    of linear algebra: the determinant of a triangular matrix, expansion along a column, and that a square
-    matrix with determinant $0$ has dependent columns.'
+  - '[[grp.abelian.relation-matrix]] (row operations), [[grp.homs.quotient-universal-property]], and facts of linear
+    algebra: the determinant of a triangular matrix, expansion along a column, and that a square matrix with determinant
+    $0$ has dependent columns.'
   packaging:
   - 'Direct: an explicit set of coset representatives. Part 3 is not reached by this proof.'
 requires:
 - atom: grp.abelian.relation-matrix
   capability: apply
-  reason: Unimodular operations preserve the integer row subgroup while changing the determinant at most
-    in sign.
+  reason: Unimodular operations preserve the integer row subgroup while changing the determinant at most in sign.
 - atom: grp.homs.quotient-universal-property
   capability: apply
-  reason: A nonzero integer linear functional vanishing on the rows factors through the quotient, proving
-    it infinite when the determinant vanishes.
+  reason: A nonzero integer linear functional vanishing on the rows factors through the quotient, proving it infinite
+    when the determinant vanishes.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianSmithNormalForm2/Box.lean
+  declaration: Arche.Lessons.Astra.AbelianSmithNormalForm2.Box.certificate
+  scope: Both square cases by Euclidean triangularisation and a bijective box of representatives, or an integral
+    null vector

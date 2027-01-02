@@ -509,7 +509,7 @@ Suppose now that $u$ is a fraction. Then $v = \sqrt2 - u$ is irrational, and it 
 
 *Two numbers that solve no equation have a sum that solves $x^2 = 2$.* In 1962 Paul Erdős proved that *every* real number is a sum of two numbers of this kind, which fractions approach faster than any power of the denominator allows.
 
-And $e$? One could hope that it is caught in the same way. It is not. No fraction $\frac pq$ comes as near to $e$ as $\frac1{4q^3}$.
+And $e$? One could hope that it is caught in the same way. It is not. [No fraction $\frac pq$ comes as near to $e$](A:nt.continued-fractions.e-distance) as $\frac1{4q^3}$.
 
 For a fraction that misses an irrational number by less than $\frac1{2q^2}$ is [one of its best fractions](A:nt.units.half-square). Their denominators are $q_0 = 1$, $q_1 = a_1$ and $q_{k+1} = a_{k+1}q_k + q_{k-1}$, with whole numbers $a_k \ge 1$ that depend on the number, and [the best fraction with the denominator $q_k$ misses](A:nt.approx.convergents) by more than $\frac1{q_k(q_{k+1} + q_k)}$, so by more than $\frac1{(a_{k+1} + 2)\,q_k^2}$. For $e$ [these numbers are known](A:nt.continued-fractions.e): $a_1, a_2, \dots$ are $1, 2, 1, 1, 4, 1, 1, 6, 1, 1, 8, \dots$ So $a_k \le k$, while $q_k \ge k$. Hence $a_{k+1} + 2 \le k + 3 \le 4q_k$, also for $k = 0$, and the best fractions miss by more than $\frac1{4q_k^3}$. All others miss by at least $\frac1{2q^2}$, which is more than $\frac1{4q^3}$.
 

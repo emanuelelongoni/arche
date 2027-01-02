@@ -1,0 +1,33 @@
+id: cat.looks.lemma
+kind: statement
+cluster: cat-looks
+status: draft
+title: Yoneda's lemma
+gist: The natural maps from the arrows into an object to any contravariant functor to sets are the elements of that
+  functor at the object.
+body: |-
+  Let $\mathcal C$ be a category in which the arrows between two objects form a set. A *presheaf* on $\mathcal C$ is a functor $P:\mathcal C^{\mathrm{op}}\to\mathbf{Set}$. For $h:S\to T$ and $x\in P(T)$ write $x\cdot h=P(h)(x)\in P(S)$. For an object $A$ let $y(A)$ be the presheaf with $y(A)(S)=\mathcal C(S,A)$ and $u\cdot h=u\circ h$.
+
+  (a) Let $P$ be a presheaf. For $x\in P(A)$ the maps $\mathcal C(S,A)\to P(S)$, $h\mapsto x\cdot h$, form a natural transformation $\hat x:y(A)\Rightarrow P$. Every natural transformation $\alpha:y(A)\Rightarrow P$ is $\hat x$ for exactly one $x\in P(A)$, namely $x=\alpha_A(1_A)$.
+
+  (b) For $k:B\to A$ and $x\in P(A)$ the transformation that belongs to $x\cdot k$ is $h\mapsto\hat x(k\circ h)$. For a natural transformation $\beta:P\Rightarrow Q$ the one that belongs to $\beta_A(x)$ is $\beta\circ\hat x$.
+
+  (c) For objects $A,B$ the map that sends $j:A\to B$ to the transformation $h\mapsto j\circ h$ is a bijection from $\mathcal C(A,B)$ to the natural transformations $y(A)\Rightarrow y(B)$. It respects composition and identities. So $y(A)$ and $y(B)$ are naturally isomorphic if and only if $A$ and $B$ are isomorphic.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.yoneda.contravariant
+  capability: read
+  reason: The arrows into an object form a contravariant functor to sets.
+- atom: cat.bidual.transformation
+  capability: read
+  reason: The lemma counts natural transformations.
+relations:
+- relation: illuminates
+  target: cat.maps.known-by-maps
+  reason: Part (c) contains that theorem as the case of natural isomorphisms.
+- relation: illuminates
+  target: cat.universal.represented
+  reason: Part (b) there is the lemma for the arrows out of an object.

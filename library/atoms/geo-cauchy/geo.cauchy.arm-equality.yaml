@@ -1,0 +1,21 @@
+id: geo.cauchy.arm-equality
+kind: statement
+cluster: geo-cauchy
+status: draft
+title: If the ends keep their distance, nothing has moved
+gist: >-
+  Equality in the arm lemma holds only if the new chain is a copy of the old polygon. A chain with the same angles alone could still be twisted.
+body: |-
+  Let $p_1,\ldots,p_n$ be a convex spherical polygon, $n\ge3$, with the angles $\alpha_i$. Let $p'_1,\ldots,p'_n$ be unit vectors in a Euclidean space $E$ with $|p'_ip'_{i+1}|=|p_ip_{i+1}|$ for $1\le i\le n-1$, and with angles $\alpha'_i\ge\alpha_i$ for $2\le i\le n-1$, as in [[geo.cauchy.arm-any-chain]].
+
+  If $|p'_1p'_n|=|p_1p_n|$, there is a linear map $T:\mathbb R^3\to E$ that preserves lengths, with $Tp_i=p'_i$ for all $i$.
+
+  So a closed chain in a sphere of any dimension that has the sides of a convex spherical polygon, and nowhere smaller angles except perhaps at two neighbouring corners, is congruent to the polygon.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-26-second-lane-two.md
+  original: true
+references: []
+requires:
+- atom: geo.cauchy.arm-any-chain
+  capability: read
+  reason: The inequality and its hypotheses.

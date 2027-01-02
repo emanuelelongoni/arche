@@ -34,3 +34,25 @@ source:
 references:
 - grp.pgroups.counting-normal-subgroups
 - grp.pgroups.counting-subgroups
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The elements $r^i$ and $r^i s$ and their multiplication rules are the ones used to list the subgroups of $D_4$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The elements $\pm1,\pm i,\pm j,\pm k$ and the relations of $Q_8$ are what the case for $Q_8$ computes with.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The count of subgroups of order $2$ uses that such a subgroup has the form $\{e,x\}$ for an element $x$ of order $2$.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: The classification says that a group of order $4$ is cyclic or has three elements of order $2$, which governs the subgroups of order $4$ in both cases.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroups of order $4$ in $D_4$ and $Q_8$ have index $2$, so this result makes them normal.
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: In $Q_8$ the subgroup $\langle -1\rangle$ is the centre, and every subgroup of the centre is normal in the whole group.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Deciding which subgroups of order $2$ are normal requires testing preservation under conjugation, as the text does with $r$.

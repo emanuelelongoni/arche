@@ -48,6 +48,31 @@ references:
 - tech.abelianise
 - tech.complete-the-table-from-the-regular-character
 - x.grp.extensions.representations-and-maschke.09
+requires:
+- atom: grp.extensions.character
+  capability: read
+  reason: The solution works with characters, their degrees, and irreducible characters of $D_4$ and $Q_8$.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: The conjugacy classes of $D_4$ used as the columns are $\lbrace e\rbrace$, $\lbrace r^2\rbrace$, $\lbrace r,r^3\rbrace$, $\lbrace s,r^2s\rbrace$ and $\lbrace rs,r^3s\rbrace$.
+- atom: grp.solvable.eg-derived-subgroup-of-dihedral-groups
+  capability: apply
+  reason: The derived subgroup of $D_4$ is $\langle r^2\rangle$, of index $4$, which gives four linear characters.
+- atom: grp.extensions.linear-characters
+  capability: apply
+  reason: It gives the four linear characters of $D_4$ and, for $Q_8$, the triviality on the derived subgroup $\lbrace\pm1\rbrace$.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: 'A character is determined by its values on the generators: by $r,s$ in $D_4$ and by $\pm i,\pm j,\pm k$ in $Q_8$, with $\lambda(k)=\lambda(i)\lambda(j)$.'
+- atom: grp.extensions.permutation-character
+  capability: apply
+  reason: Part 4 gives that the sum of the squares of the degrees is $8$ and that $\sum_i d_i\chi_i(g)=0$ for $g\ne e$.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The quaternion multiplication rules of $Q_8$ are used to obtain $\lambda(i)^2=\lambda(-1)$ and $\lambda(k)=\lambda(i)\lambda(j)$.
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: The classes of $Q_8$ and its derived subgroup $\lbrace\pm1\rbrace$ of index $4$ are read from this theorem.
 annotations:
   technique_note:
   - '[[tech.abelianise]], [[tech.complete-the-table-from-the-regular-character]].'

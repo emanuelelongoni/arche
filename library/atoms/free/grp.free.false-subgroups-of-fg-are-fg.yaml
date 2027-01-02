@@ -12,3 +12,16 @@ source:
   last: 463
 references:
 - grp.free.fg-quotients-and-extensions
+requires:
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The claim is about subgroups of a finitely generated group and about their being finitely generated.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The strengthened claim concerns a normal subgroup of the finitely generated group.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The phrase cyclic quotient of a normal subgroup uses the construction of the quotient group.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The quotient required by the strengthened claim is cyclic, so the definition of a cyclic group is needed.

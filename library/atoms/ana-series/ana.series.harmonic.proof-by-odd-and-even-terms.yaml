@@ -7,13 +7,13 @@ gist: If there were a sum, the even terms would be half of it, but the odd terms
 body: |-
   *The idea*
 
-  The even terms are $\frac12,\frac14,\frac16,\ldots$, that is, half of all terms. The odd terms $1,\frac13,\frac15,\ldots$ would have to be the other half. But each odd term is larger than the even term that follows it.
+  The even terms are $\frac12,\frac14,\frac16,\ldots$, that is, the halves of the terms $1,\frac12,\frac13,\ldots$ So they would have half of the sum. The odd terms $1,\frac13,\frac15,\ldots$ would have to be the other half. But each odd term is larger than the even term that follows it.
 
   *The argument*
 
   Suppose the series has the sum $S$.
 
-  *Step 1.* The even terms have the sum $\frac S2$, and so have the odd terms. Both series converge by [[ana.series.comparison-test]]. The even terms are $\frac1{2k}=\frac12\cdot\frac1k$, so their sum is $\frac S2$. The rest is $S-\frac S2$.
+  *Step 1.* The even terms have the sum $\frac S2$, and so have the odd terms. Both series converge by [[ana.series.comparison-test]]. The even terms are $\frac1{2k}=\frac12\cdot\frac1k$, so their sum is $\frac S2$. The first $n$ odd terms and the first $n$ even terms are together the first $2n$ terms of the series. So the odd terms have the sum $S-\frac S2$.
 
   *Step 2.* This is impossible. For every $k\ge1$ we have $\frac1{2k-1}>\frac1{2k}$, and for $k=1$ the difference is $\frac12$. So the sum of the odd terms is at least the sum of the even terms plus $\frac12$. $\blacksquare$
 source:
@@ -21,6 +21,12 @@ source:
   original: true
 references: []
 proves: ana.series.harmonic
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: If the series had a sum $S$, the odd terms would add up to $S-\frac S2=\frac S2$. Compared one by one
+    with the even terms, they add up to at least $\frac S2+\frac12$.
+  distance: 2
+  span: whole
 requires:
 - atom: ana.series.comparison-test
   capability: apply
@@ -47,5 +53,4 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Series/Harmonic.lean
   declaration: Arche.Lessons.Series.Harmonic.parity
-  scope: Comparison and splitting force equal odd and even sums under convergence, contradicting the gap of at least
-    one half from the first pair. Nonnegative partial sums therefore grow to infinity.
+  scope: Comparison and splitting force equal odd and even sums under convergence, contradicting the gap of at least one half from the first pair. Since the terms are not negative and there is no sum, the partial sums grow to infinity.

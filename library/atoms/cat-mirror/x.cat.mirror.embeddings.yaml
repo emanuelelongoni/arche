@@ -1,0 +1,28 @@
+id: x.cat.mirror.embeddings
+kind: problem
+cluster: cat-mirror
+status: draft
+title: Injective and surjective from behind
+gist: Read one monotone map backwards, and find out which maps of lower sets belong to surjective maps and which
+  to copies of one order inside another.
+body: |-
+  (a) Let $u$ send $1,2,3$ to $1,1,3$, as a map from $\{1<2<3\}$ to $\{1<2<3\}$. Write down $u^{-1}$ on the four lower sets.
+
+  Let $u:P\to Q$ be a monotone map of finite partially ordered sets and $u^{-1}:D(Q)\to D(P)$ the map of lower sets.
+
+  (b) Show that $u$ is surjective if and only if $u^{-1}$ is injective.
+
+  (c) Show that $u^{-1}$ is surjective if and only if $u(p)\le u(q)$ implies $p\le q$ for all $p,q\in P$.
+
+  (d) Give an injective monotone map $u$ for which $u^{-1}$ is not surjective.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.mirror.finite-orders
+  capability: apply
+  reason: A monotone map is read as a map of lower sets.
+cue: hinted
+difficulty:
+- coordination

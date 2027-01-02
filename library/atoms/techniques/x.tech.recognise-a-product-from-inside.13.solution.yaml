@@ -33,6 +33,31 @@ references:
 - tech.distinguish-by-an-invariant
 - tech.recognise-a-product-from-inside
 - tech.recognise-a-product-from-inside.eg-plane-isometries
+requires:
+- atom: grp.linear.euclidean-group-decomposition
+  capability: apply
+  reason: It writes every isometry as $f(x) = Ax + v$ with $A$ orthogonal and $v = f(0)$.
+- atom: grp.linear.origin-fixing-isometries-have-orthonormal-columns
+  capability: apply
+  reason: The orthogonal matrix $A$ has perpendicular unit columns, so the columns $Ae_1$ and $Ae_2$ must be among $\pm e_1,\pm e_2$.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: The eight signed permutation matrices form the symmetries of a square, so this group $D$ is isomorphic to $D_4$.
+- atom: grp.linear.translations-normal-in-euclidean-group
+  capability: apply
+  reason: Its conjugation formula gives $f t_a f^{-1} = t_{Aa}$, so $T$ is normal in $G$ and the quotient action is by the matrices.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: The normal translation subgroup $T$ and the complement $D$ with trivial intersection give $G = T \rtimes D \cong \mathbb{Z}^2 \rtimes D_4$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The comparison with the centre is used to show that the only central element of $G$ is the identity.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: In $\mathbb{Z}^2 \times D_4$ the subgroup $\mathbb{Z}^2 \times \lbrace e \rbrace$ is central and infinite, unlike the trivial centre of $G$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: An isomorphism preserves the centre, so trivial and infinite centres distinguish $G$ from $\mathbb{Z}^2 \times D_4$.
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]] for the splitting, with $NH = G$ shown by subtracting $f(0)$,

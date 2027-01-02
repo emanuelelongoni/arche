@@ -1,0 +1,129 @@
+owner: geo.projective.pascal
+piles:
+- name: hexagons
+  title: Which sides are opposite?
+  show: 2
+  note: '*Go around the hexagon.* The side after next but one is the opposite one: $1$ and $4$, $2$ and $5$, $3$ and $6$.'
+  items:
+  - id: geo.projective.pascal/name-the-sides
+    marks: {purpose: choose-the-order, capability: recognise, about: [geo.projective.pascal], needs: [], world: six points on an ellipse, load: 1}
+    form: choice
+    question: In the hexagon $P, Q, R, S, T, U$, which side is opposite to $RS$?
+    options:
+    - $UP$
+    - $ST$
+    - $TU$
+    - $PQ$
+    notes:
+    - ''
+    - This is a neighbour of $RS$.
+    - Write down all six sides in order.
+    - Write down all six sides in order.
+    answer: 0
+    explanation: The sides are $PQ, QR, RS, ST, TU, UP$. $RS$ is the third, and the sixth is $UP$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.projective.pascal/two-meet-far-away
+    marks: {purpose: a-line-at-infinity, capability: apply, about: [geo.projective.pascal], needs: [], world: a hexagon in an ellipse, load: 2}
+    form: choice
+    question: In a hexagon with its corners on an ellipse the first and the fourth side are parallel. The two other pairs of opposite sides meet in the
+      points $Y$ and $Z$. What can you say?
+    options:
+    - The line $YZ$ is parallel to the first side.
+    - $Y$ and $Z$ are at infinity, too.
+    - The line $YZ$ passes through the centre of the ellipse.
+    - Nothing, since the theorem does not hold for parallel sides.
+    notes:
+    - ''
+    - Only if one more pair is parallel.
+    - Move one corner. Does the centre move?
+    - Where do parallel lines meet in the projective plane?
+    answer: 0
+    explanation: The first common point is the point at infinity of the first side. The line through it and $Y$ is parallel to the first side, and it contains
+      $Z$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.projective.pascal/angles-parallel
+    marks: {purpose: add-the-angles, capability: apply, about: [geo.projective.pascal], needs: [], world: chords of a circle, load: 1}
+    form: numbers
+    question: Points of a circle have the angles $A = 10^\circ$, $B = 80^\circ$, $C = 130^\circ$, $D = 200^\circ$. A point $E$ is chosen such that $DE$
+      is parallel to $AB$, and $F$ such that $EF$ is parallel to $BC$. Give the angles between $0^\circ$ and $360^\circ$.
+    rows:
+    - the angle of $E$
+    - the angle of $F$
+    answer:
+    - 250
+    - 320
+    explanation: '$200 + e = 90 + 360$ gives $e = 250$. Then $250 + f = 210 + 360$ gives $f = 320$. Check: $F$ and $A$ have the sum $330$, and so have $C$
+      and $D$.'
+    lean:
+      status: open
+      scope: To be written.
+- name: proofs
+  title: Horizon or cubic
+  show: 2
+  note: '*Count the zeros.* A line and a conic have two common points, and three lines together six.'
+  items:
+  - id: geo.projective.pascal/photo-fails
+    marks: {purpose: where-the-method-ends, capability: explain, about: [geo.projective.pascal], needs: [], world: a line that meets the conic, load: 2,
+      belief: The proof with a photograph covers all cases.}
+    form: choice
+    question: The line through two of the common points of opposite sides cuts the ellipse in two points. Why does the proof with a photograph not work
+      directly?
+    options:
+    - If this line is at infinity, the ellipse becomes a hyperbola, which has two points at infinity, and no circle.
+    - This line cannot be sent to infinity.
+    - Then the theorem is false.
+    - Photographs do not keep parallels.
+    notes:
+    - ''
+    - Every line can be the horizon of some photograph.
+    - The second proof does not ask where the line is.
+    - In the photograph parallels are wanted, and not kept.
+    answer: 0
+    explanation: The claim on parallels was proved for a circle, and a circle has no real points at infinity.
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.projective.pascal/which-products
+    marks: {purpose: sort-into-two-products, capability: apply, about: [geo.projective.pascal.proof], needs: [], world: sides of a hexagon, load: 1}
+    form: choice
+    question: The proof with two products needs that each corner is on one line of each product. Which way of sorting the sides of the hexagon $1, 2, 3,
+      4, 5, 6$ is right?
+    options:
+    - $12, 34, 56$ and $23, 45, 61$
+    - $12, 23, 34$ and $45, 56, 61$
+    - $12, 45, 34$ and $23, 56, 61$
+    - $12, 23, 45$ and $34, 56, 61$
+    notes:
+    - ''
+    - How often does the corner $2$ occur in the first product?
+    - How often does the corner $4$ occur?
+    - How often does the corner $2$ occur?
+    answer: 0
+    explanation: Each of the numbers $1$ to $6$ occurs once in $12, 34, 56$ and once in $23, 45, 61$. So the sides are taken alternately.
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.projective.pascal/pappus-converse
+    marks: {purpose: check-the-hypothesis, capability: recognise, about: [geo.table.pascal-converse], needs: [], world: six points on two lines, load: 2}
+    form: choice
+    question: Six points lie in turn on two lines, three on each. Then opposite sides meet on one line. Why is this no counterexample to the statement that
+      the six points lie on a conic in such a case?
+    options:
+    - Two lines together have an equation of degree two.
+    - Six points on two lines also lie on an ellipse.
+    - The three common points are then equal.
+    - It is a counterexample, and the converse is false.
+    notes:
+    - ''
+    - How many points has an ellipse in common with a line?
+    - Draw it.
+    - What is the equation of two lines together?
+    answer: 0
+    explanation: The product of the two linear forms is a form of degree two that is zero at all six points.
+    lean:
+      status: open
+      scope: To be written.

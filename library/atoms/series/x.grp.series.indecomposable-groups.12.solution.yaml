@@ -35,9 +35,49 @@ references:
 - grp.zoo.a4-derived-subgroup-and-quotient
 - tech.abelianise
 - tech.read-invariants-of-a-product-factorwise
+requires:
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: Part 4 of the product theorem gives $G' = H' \times K'$ for $G = H \times K$.
+- atom: grp.products.internal-direct-product-multiplication-isomorphism
+  capability: apply
+  reason: The multiplication map identifies the internal direct product $G = H \times K$ with the external product, carrying the commutator calculation over to $G$.
+- atom: grp.products.quotient-of-internal-product
+  capability: apply
+  reason: The displayed isomorphism $G/G' \cong H/H' \times K/K'$ comes from quotienting an internal direct product factor by factor.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Since $H$ and $K$ are subgroups of a solvable group, both are solvable.
+- atom: grp.solvable.derived-series
+  capability: apply
+  reason: If $X' = X$ then every term of the derived series is $X$, so a non-trivial solvable group cannot have $X' = X$.
+- atom: grp.series.indecomposable-group
+  capability: apply
+  reason: Form (b) of the definition says that a group isomorphic to a direct product of two non-trivial groups is decomposable.
+- atom: grp.series.indecomposable-cyclic-groups
+  capability: apply
+  reason: A cyclic group of prime power order is indecomposable, contradicting the decomposability of $G/G'$.
+- atom: grp.solvable.eg-derived-subgroup-of-symmetric-groups
+  capability: apply
+  reason: It gives $S_4' = A_4$, so the abelianisation of $S_4$ has index $2$.
+- atom: grp.zoo.a4-derived-subgroup-and-quotient
+  capability: apply
+  reason: It supplies $A_4' = V$ and the quotient of order $3$, giving index $3$ for the abelianisation of $A_4$.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Because $G/C_7$ is abelian, the criterion yields $G' \le C_7$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A non-trivial subgroup of $C_7$ is all of $C_7$, and groups of orders $2$ and $3$ are cyclic.
+- atom: grp.solvable.perfect-group
+  capability: apply
+  reason: It gives $A_5' = A_5$, hence $G' = A_5 \times 1$ for the counterexample $G = A_5 \times C_2$.
+- atom: grp.products.semidirect-structure
+  capability: apply
+  reason: In $G=C_7\rtimes C_3$ it gives that the copy of $C_7$ is normal and that $G/C_7\cong C_3$ is abelian.
 annotations:
   technique_note:
   - '[[tech.abelianise]]; [[tech.read-invariants-of-a-product-factorwise]] (proposed).'
   related_uses:
-  - Proof B of [[grp.series.decomposition-of-dihedral-groups]], where the abelianisation of $D_n$ for
+  - The invariant proof of [[grp.series.decomposition-of-dihedral-groups]], where the abelianisation of $D_n$ for
     odd $n$ has order $2$; Exercise 5, with the centre in place of the abelianisation; [[grp.solvable.abelianisation]].

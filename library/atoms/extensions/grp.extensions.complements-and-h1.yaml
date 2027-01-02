@@ -19,6 +19,22 @@ source:
 references:
 - grp.extensions.false-h1-counts-complements
 - grp.extensions.split-extension
+requires:
+- atom: grp.extensions.split-extension
+  capability: read
+  reason: The theorem assumes that $E$ splits and fixes a homomorphic section $\sigma$.
+- atom: grp.extensions.outer-action
+  capability: read
+  reason: The abelian kernel $A$ is made a $Q$-module by the action of the extension $E$.
+- atom: grp.extensions.derivation
+  capability: read
+  reason: Complements are parametrised by derivations, and their conjugacy classes by $H^1(Q, A) = Z^1 / B^1$.
+- atom: grp.products.complement
+  capability: read
+  reason: The sets $K_d$ are asserted to be exactly the complements of $\iota(A)$ in $G$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Parts 4 and 5 sort the complements into classes of conjugate subgroups $g K_d g^{-1}$.
 relations:
 - relation: uses
   target: grp.extensions.split-iff-complement

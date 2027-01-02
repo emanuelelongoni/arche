@@ -17,3 +17,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The group $G=\langle a, b \mid a^m = b^n \rangle$ is given by a presentation, so its generators and relator must be understood.
+- atom: grp.solvable.abelianisation
+  capability: read
+  reason: Part (a) and part (c) concern the largest abelian quotient of $G$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The answer in part (a) is the direct product $C_d \times \mathbb{Z}$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (b) asks one to show that $G$ is not abelian and part (a) concerns an abelian quotient.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factor $C_d$ in $C_d \times \mathbb{Z}$ is a cyclic group.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Parts (a) and (c) state the isomorphisms of the largest abelian quotient with $C_d \times \mathbb{Z}$ or with an infinite cyclic group.

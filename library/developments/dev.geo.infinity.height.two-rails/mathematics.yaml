@@ -2,21 +2,23 @@
 - id: m1
   place: The opening and "Put the zero into the eye"
   claim: >-
-    In R^3 with coordinates (h, x, y), eye 0, ground h = 1, glass y = 1: for y > 0 the line through 0 and (1, x, y) meets the glass exactly in (1/y, x/y, 1). A line
-    through 0 spanned by (h, x, y), not 0, meets the ground in exactly one point, (1, x/h, y/h), if h is not 0, and in no point if h = 0. For the rails x = 1 and
-    x = -1 the points on the glass tend to (0, 0, 1) as y tends to infinity, and the line through (0,0,1) does not meet the ground. The points at depth y of both
-    rails and the drawn sleepers at y = 1, 2, 3, ... are at height 1/y on the glass.
+    In R^3 with coordinates (h, x, y), eye 0, ground h = 1, glass y = 1: for y > 0 the line through 0 and (1, x, y) meets the glass exactly in (1/y, x/y,
+    1). A line through 0 spanned by (h, x, y), not 0, meets the ground in exactly one point, (1, x/h, y/h), if h is not 0, and in no point if h = 0. For
+    the rails x = 1 and x = -1 the points on the glass tend to (0, 0, 1) as y tends to infinity, and the line through (0,0,1) does not meet the ground.
+    The points at depth y of both rails and the drawn sleepers at y = 1, 2, 3, ... are at height 1/y on the glass. A line through 0 spanned by (h, x, y),
+    not 0, meets the glass exactly if y is not 0, and then only in (h/y, x/y, 1). Of the lines with h = 0 only the one through (0, 1, 0) does not meet the
+    glass; the others meet it in the points (0, x, 1), the horizon, and in all of them.
   lean:
     path: lean/Arche/Developments/TwoRails/Claim1.lean
     declaration: Arche.Developments.TwoRails.Claim1.certificate
-    scope: All parts of the claim, in the real space with the coordinates (h, x, y). The line through 0 and a vector is the set of its multiples, and it is shown
-      that this set meets the glass or the ground in exactly the stated points. The sleeper at y = k is taken as the set of all points (1, x, k), for k = 1, 2, 3,
-      ...
+    scope: All parts of the claim, in the real space with the coordinates (h, x, y). The line through 0 and a vector is the set of its multiples, and it
+      is shown that this set meets the glass or the ground in exactly the stated points. The sleeper at y = k is taken as the set of all points (1, x, k),
+      for k = 1, 2, 3, ... The statements on the glass hold for every line through 0, also for those that go upwards or backwards from the eye.
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '"Lines through zero as points", the paragraph on averages and heights'
@@ -39,20 +41,26 @@
 - id: m3
   place: '"One end or two?", with the pause'
   claim: >-
-    Lines of R^2, each with the two half-directions (a vector up to a positive factor) added as new points: two different lines that cross have exactly one common
-    point, two different parallel lines exactly two. With one new point for each direction Kv (any field, K^2) any two different lines have exactly one common point.
-    The half-lines from 0 in R^3 correspond to the points of the unit sphere.
+    Lines of R^2, each with the two half-directions (a vector up to a positive factor) added as new points: two different lines that cross have exactly
+    one common point, two different parallel lines exactly two. With one new point for each direction Kv (any field, K^2) any two different lines have exactly
+    one common point. The half-lines from 0 in R^3 correspond to the points of the unit sphere. The ground is the lower half of the sphere: with h counted
+    downwards, the half-line through the point (1, x, y) of the ground meets the unit sphere in exactly one point, and in this way the points of the ground
+    correspond to the points of the sphere with h > 0. The ends of the lines are the rim h = 0: if one runs along the line P + tv (v not 0) in one way or
+    in the other, the point on the sphere tends to v/|v| or to -v/|v| (v taken as (0, v)). These are two different points, the two ends of the line, and
+    the ends of all lines are exactly the points of the sphere with h = 0. Two vectors have the same v/|v| exactly if they are the same half-direction.
   lean:
     path: lean/Arche/Developments/TwoRails/Claim3.lean
     declaration: Arche.Developments.TwoRails.Claim3.certificate
-    scope: All parts of the claim. The lines with two new points are lines of the real plane, and two different lines are called parallel if they have no common point.
-      With one new point for each direction the statement is proved over every field. The half-lines from 0 are taken without the point 0, and each contains exactly
-      one point of the unit sphere.
+    scope: All parts of the claim. The lines with two new points are lines of the real plane, and two different lines are called parallel if they have no
+      common point. With one new point for each direction the statement is proved over every field. The half-lines from 0 are taken without the point 0,
+      and each contains exactly one point of the unit sphere. An end of a line is a point of the sphere to which the points of the line, seen from 0, tend
+      if one runs along the line for ever; it is proved that every line has exactly the two ends v/|v| and -v/|v|, with the usual length of v, and that
+      all ends together are the whole rim h = 0.
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: '"Equations lose their constant"'

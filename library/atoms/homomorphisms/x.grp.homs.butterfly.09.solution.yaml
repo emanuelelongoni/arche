@@ -25,10 +25,26 @@ references:
 - grp.homs.false-intersection-distributes
 - grp.series.schreier-refinement
 - tech.apply-dedekind-modular-law
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: 'The counterexample is computed in $V_4 = \lbrace e, a, b, ab \rbrace$: the products of the elements of $Y = \lbrace e, a \rbrace$ and $Z = \lbrace e, b \rbrace$ fill the whole group.'
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: Since $A \cap B_0 \le C$, Dedekind's law gives $(A \cap B_0)(A_0 \cap C) = (A \cap B_0)A_0 \cap C$, which repairs the step.
+- atom: grp.homs.butterfly-normality
+  capability: apply
+  reason: Its part 2 identifies $(A \cap B_0)(A_0 \cap B)$ with $K$.
+- atom: grp.cosets.permutable-subgroups
+  capability: apply
+  reason: Because $A_0$ is normal in $A$ it permutes with the subgroup $A \cap B_0$ of $A$, so $(A \cap B_0)A_0 = A_0(A \cap B_0) = L_0$.
+- atom: grp.homs.butterfly-configuration
+  capability: read
+  reason: The facts that $A_0$ is normal in $A$ and that $A \cap B_0 \le C$ used in the repair come from the definition of a butterfly configuration.
 annotations:
   technique_note:
   - '[[tech.apply-dedekind-modular-law]]. The repair intersects the factorisation $L_0 = (A \cap B_0)A_0$
     with $C$, which contains the factor $A \cap B_0$.'
   related_uses:
-  - 'Dedekind''s law in the same role: Proof A of [[grp.homs.butterfly-body-meets-wings]], the case analysis
+  - 'Dedekind''s law in the same role: the Dedekind proof of [[grp.homs.butterfly-body-meets-wings]], the case analysis
     behind [[grp.cosets.modular-identity-for-permuting-subgroups]], and the refinement step of [[grp.series.schreier-refinement]].'

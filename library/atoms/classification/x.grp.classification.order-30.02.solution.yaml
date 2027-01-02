@@ -32,6 +32,40 @@ references:
 - grp.sylow.order-pq
 - tech.compute-order-as-lcm
 - tech.count-elements-by-order
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: It makes $C_5 \times C_{10}$ a group of order $50$ with powers taken coordinate by coordinate.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: An element killed by the tenth power cannot have order $25$, which would have to divide $10$.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The rotation-reflection normal form computes the conjugation of a rotation by a reflection in $D_{15}$.
+- atom: grp.zoo.dn-involutions
+  capability: apply
+  reason: It lists the reflections as the involutions and identifies the elements of order $5$ among the rotations of $D_{15}$.
+- atom: grp.classification.twice-odd-index-two
+  capability: apply
+  reason: It gives the subgroup $K$ of order $35$ in a group of order $70$ and identifies it as the set of odd-order elements.
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: Since $5$ does not divide $7-1$, it makes the subgroup of order $35$ cyclic.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: In a cyclic group of order $35$, the elements of order $35$ are the powers with exponent coprime to $35$.
+- atom: grp.foundations.totient
+  capability: read
+  reason: It defines Euler's function appearing as the count of generators of the cyclic group of order $35$.
+- atom: grp.foundations.totient-multiplicative
+  capability: apply
+  reason: It evaluates their number as $\varphi(35) = \varphi(5)\varphi(7) = 4 \cdot 6 = 24$.
+- atom: grp.classification.eg-four-groups-of-order-30
+  capability: apply
+  reason: The table gives the numbers of elements of order $10$ in the four groups of order $30$, deciding where a commuting involution and order-$5$ element occur.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: It explains why a commuting involution and element of order $5$ produce an element of order $10$, and conversely their fifth and second powers recover the pair.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]], [[tech.compute-order-as-lcm]] (the second route of (b)).'

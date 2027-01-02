@@ -20,3 +20,34 @@ references:
 - grp.extensions.cyclic-sylow-smallest-prime
 - grp.homs.aut-of-cyclic
 - grp.homs.n-over-c
+requires:
+- atom: grp.extensions.normal-p-complement
+  capability: read
+  reason: The claim concludes that $G$ has a normal $p$-complement, which is the object defined there.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The proof begins with a Sylow $p$-subgroup $P$ cyclic of order $p^a$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The step $P \le C_G(P)$ uses that $C_G(P)$ consists of the elements commuting with $P$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The inclusion $C_G(P) \le N_G(P)$ and the quotient $N_G(P)/C_G(P)$ need what the normaliser and conjugation into itself mean.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Because $P$ is cyclic, the step $P \le C_G(P)$ uses that cyclic groups are abelian.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: The quotient $N_G(P)/C_G(P)$ embeds in $\operatorname{Aut}(P)$ by the $N/C$ theorem.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The order $p^{a-1}(p-1)$ of $\operatorname{Aut}(P)$ is the automorphism count for a cyclic group of order $p^a$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The facts that $|N_G(P)/C_G(P)|$ divides $[N_G(P):P]$ and divides $|G|$ use the divisibility of indices and orders in finite groups.
+- atom: tech.use-the-smallest-prime-divisor
+  capability: apply
+  reason: The step that $|N_G(P)/C_G(P)|$ divides $p-1$ and $|G|$, hence is $1$, is the application of the smallest-prime move.
+- atom: grp.extensions.burnside-normal-complement
+  capability: apply
+  reason: Once $P$ lies in the centre of its normaliser, Burnside's theorem supplies the normal complement.

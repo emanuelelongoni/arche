@@ -26,3 +26,10 @@ references:
 - grp.abelian.free-abelian-universal-property
 - grp.abelian.rank-well-defined
 - grp.zoo.s3
+requires:
+- atom: grp.free.free-group
+  capability: apply
+  reason: The witness tests the defining property of a free group by trying to extend the prescribed map on $e_1$ and $e_2$ to a homomorphism into $S_3$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The values $(1\,2)$ and $(2\,3)$, their products and the composition order are those of the data sheet for $S_3$.

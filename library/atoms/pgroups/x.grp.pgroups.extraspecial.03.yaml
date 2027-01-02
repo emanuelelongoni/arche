@@ -15,3 +15,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.pgroups.central-product
+  capability: read
+  reason: The two groups $D_4\circ D_4$ and $D_4\circ Q_8$ and their displayed families are central products.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The generators $r_1,s_1$ in the $D_4$ factor have the dihedral relations used to determine their contribution to $q$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The generators $i,j$ in the $Q_8$ factor have the quaternion relations used to determine their contribution to $q$.
+- atom: grp.pgroups.extraspecial-power-form
+  capability: read
+  reason: The function $q$ whose polynomial and zeros are requested is defined by the $p$-th power map theorem on $V=G/Z$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The last task asks to deduce the number of elements of order $2$ from the zeros of $q$.

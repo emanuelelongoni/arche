@@ -27,6 +27,34 @@ references:
 - grp.sylow.no-simple-below-60
 - grp.sylow.simple-of-order-60
 - tech.count-elements-by-order
+requires:
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The proof starts from $|S_4|=24$ and $|S_5|=120$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem restricts a $p$-subgroup of these orders to order $1$ or $p$.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: The criterion that a subgroup of full $p$-power order is Sylow identifies the subgroups of order $p$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The proof compares the Sylow $p$-subgroups with the subgroups of order $p$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A group of order $p$ is cyclic and each nonidentity element generates it, so its $p-1$ nonidentity elements account for one Sylow subgroup.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: The assertion that two distinct subgroups of order $p$ meet only in $e$ uses that their intersection is a subgroup, hence a proper subgroup of a group of prime order.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The order being the least common multiple of the cycle lengths identifies the required $3$-cycles and $5$-cycles and excludes type $3+2$.
+- atom: comb.count.binomial
+  capability: apply
+  reason: The count of $3$-cycles uses the number of ways to choose three points from $S_5$.
+- atom: grp.sylow.counting
+  capability: read
+  reason: The desired quantities $n_3(S_4)$, $n_3(S_5)$ and $n_5(S_5)$ are numbers of Sylow subgroups.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

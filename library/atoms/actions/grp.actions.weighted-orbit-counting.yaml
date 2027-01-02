@@ -14,6 +14,19 @@ source:
   last: 165
 references:
 - grp.actions.orbit-counting
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: The formula sums $w(O)$ over the orbits and requires $w$ constant on each orbit, so orbits must be defined.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The inner sum runs over the points fixed by $g$, so fixed points of an action are needed.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The values of $w$ lie in an abelian group $A$, so the reader must know what an abelian group is.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The product $|G| \sum_{O} w(O)$ is a repeated sum in $A$, so integer multiples in a group must be available.
 relations:
 - relation: generalises
   target: grp.actions.orbit-counting

@@ -22,6 +22,19 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: logic.complexity.np
+  capability: apply
+  reason: The proof puts SAT in $\mathbf{NP}$ with the truth values as certificate and starts with $L\in\mathbf{NP}$ and a bound $m$ for the length of certificates.
+- atom: logic.complexity.machine
+  capability: apply
+  reason: The proof uses a machine running in time $q(n)$ and its computation table whose rows are $0,\ldots,N$ for $N=q(n)$.
+- atom: logic.machines.tape
+  capability: apply
+  reason: The computation table records the symbol in the cell $j$ at the time $i$ and the state when the head is there, so it uses the tape, its cells and its head.
+- atom: logic.sentences.values
+  capability: apply
+  reason: Writing the table conditions as clauses and requiring them to be true uses the truth values of literals, of their negations and of their disjunctions.
 proves: logic.complexity.cook-levin
 parts:
 - id: idea

@@ -13,3 +13,13 @@ source:
 refutes: grp.nilpotent.false-commuting-for-one-pair-of-primes
 references:
 - grp.nilpotent.finite-characterisation.proof-cycle-through-sylow-normalisers
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Elements of $S_3 \times C_5$ are multiplied componentwise, which makes the pairs $(e,c)$ central.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The two elements of $S_3$ that do not commute are written as cycles.
+- atom: grp.nilpotent.coprime-orders-commute
+  capability: apply
+  reason: In a nilpotent group elements of coprime orders commute, so the non-commuting elements of orders $2$ and $3$ show that the group is not nilpotent.

@@ -21,7 +21,7 @@ body: |-
 
   - (d) if a family of subgroups of $G$ commutes elementwise and every element of $G$ has exactly one reduced expression, then $G$ is the internal direct sum of the family.
 
-  For finite $I$ this is [[grp.products.internal-product-of-many]]. Statement (c) is the reason for the name: $G$ is a copy of the restricted product, not of the full product, because a reduced expression has only finitely many factors.
+  For finite $I$ this is [[grp.products.internal-product-of-many]]. Statement (c) is the reason for the name: $G$ is a copy of the restricted product. The map $\mu$ cannot be defined in this way on the full product, unless only finitely many $H_i$ are non-trivial and the two products are the same: a family with infinitely many entries other than $e$ gives no finite product.
 source:
   path: lessons/groups/products/06-infinite-products-and-direct-sums.md
   first: 210
@@ -29,6 +29,25 @@ source:
 references:
 - grp.products.independent-family
 - grp.products.internal-product-of-many
+requires:
+- atom: grp.products.independent-family
+  capability: read
+  reason: One of the three conditions is that the family is independent.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Every member of the family has to be normal.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The family has to generate the whole group.
+- atom: grp.products.direct-sum
+  capability: read
+  reason: The group is a copy of the direct sum of the family, by the map in part (c).
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (c) says that the map from the direct sum to the group is an isomorphism.
+- atom: grp.products.support
+  capability: read
+  reason: That map multiplies the entries of an element over its support.
 relations:
 - relation: generalises
   target: grp.products.internal-product-of-many
@@ -37,5 +56,5 @@ relations:
 - relation: generalises
   target: grp.products.internal-product-of-many
   reason: For a finite index set the internal direct sum is the internal direct product of finitely many
-    factors, and the restricted product is the full product; Proof A reduces the general case to this
+    factors, and the restricted product is the full product; the finite-reduction proof reduces the general case to this
     one.

@@ -20,6 +20,19 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The proof builds square matrices with integer entries and multiplies them, for instance the matrix with entries $M_{ik}N_{jl}$.
+- atom: lin.charpoly.polynomials
+  capability: read
+  reason: The first part uses that the characteristic polynomial of an integer matrix has integer coefficients and leading coefficient $1$.
+- atom: lin.turn.eigen
+  capability: read
+  reason: The proof uses the eigenvalue relations $Mv=\alpha v$ and $Nw=\beta w$ and then builds integer matrices whose eigenvectors give $\alpha\beta$ and $\alpha+\beta$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: The last step uses that a divisor of $a^n$ coprime to $a$ forces $b=1$ for the fraction $\frac ab$.
 proves: grp.chars.integers
 parts:
 - id: idea
@@ -38,6 +51,14 @@ steps:
 - id: s3
   output: Part (c) holds.
   title: Rational numbers
+techniques:
+- atom: tech.replace-a-thing-by-what-it-does
+  citation: The number $\alpha$ is replaced by an integer matrix that multiplies a vector by $\alpha$. From matrices
+    for $\alpha$ and $\beta$ one can write down matrices for $\alpha+\beta$ and $\alpha\beta$.
+  distance: 2
+  span:
+  - s1
+  - s2
 lean:
   path: lean/Arche/Lessons/Characters/Integers.lean
   declaration: Arche.Lessons.Characters.Integers.integers

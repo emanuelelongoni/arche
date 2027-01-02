@@ -25,6 +25,25 @@ references:
 - grp.homs.aut-of-cyclic
 - grp.homs.units-mod-n-decomposition
 - grp.homs.units-mod-power-of-two
+requires:
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The equation $\varphi(n)=8$ comes from the theorem identifying the automorphisms of $C_n$ with units.
+- atom: grp.foundations.totient-multiplicative
+  capability: apply
+  reason: The product formula $\varphi(n)=\prod p^{a_p-1}(p-1)$ and the subsequent case split use the multiplicativity and prime-power values of Euler's function.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The symbol $\varphi$ throughout, as in $\varphi(2^a)=8$, denotes Euler's function.
+- atom: grp.homs.units-mod-n-decomposition
+  capability: apply
+  reason: The final identification of unit groups modulo $15$, $30$, $20$ and $24$ uses the decomposition along coprime factors.
+- atom: grp.homs.units-mod-power-of-two
+  capability: apply
+  reason: The descriptions of $(\mathbb{Z}/16)^\times$, $(\mathbb{Z}/8)^\times$ and $(\mathbb{Z}/4)^\times$ use the theorem on units modulo powers of $2$.
+- atom: grp.homs.units-mod-odd-prime-power
+  capability: apply
+  reason: The factors modulo $3$ and modulo $5$ are read as cyclic groups of orders $2$ and $4$ by the theorem on units modulo odd prime powers.
 annotations:
   technique_note:
   - None from the registry. The solution bounds the primes through the formula for $\varphi$ and runs

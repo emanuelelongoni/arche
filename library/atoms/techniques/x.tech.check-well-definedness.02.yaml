@@ -15,3 +15,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The additive group of reals modulo integers and its cosets are an instance of a quotient group.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question asks whether the rules that are maps are homomorphisms, so the definition of homomorphism is needed.
+- atom: grp.foundations.eg-number-systems
+  capability: read
+  reason: Parts involving the symbol $i$ and complex numbers use the number systems with complex arithmetic.

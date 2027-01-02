@@ -1,0 +1,79 @@
+.adj__poly {
+  white-space: nowrap;
+}
+.adj__poly sup {
+  font-size: 0.72em;
+  line-height: 0;
+}
+.adj__cell {
+  fill: var(--canopy);
+}
+.adj__cell--1 {
+  fill: var(--moss);
+}
+.adj__cell--2 {
+  fill: var(--air);
+  stroke: var(--canopy);
+  stroke-width: 1.5;
+}
+.adj__cell--3 {
+  fill: var(--other);
+}
+.adj__cell--4 {
+  fill: color-mix(in srgb, var(--other) 28%, var(--air));
+}
+.adj__cell--5 {
+  fill: color-mix(in srgb, var(--canopy) 28%, var(--air));
+}
+.plate.plate .adj__no {
+  font-family: var(--font-body);
+  font-size: 17px;
+  text-anchor: middle;
+  fill: var(--ink);
+}
+.plate.plate :is(.adj__no--0, .adj__no--3) {
+  fill: var(--air);
+}
+.adj__root {
+  cursor: pointer;
+}
+.adj__disc {
+  fill: var(--canopy);
+}
+.adj__disc--held {
+  fill: var(--canopy-deep);
+  stroke: var(--other);
+  stroke-width: 4;
+}
+.adj__sea {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 16px;
+}
+.adj__isle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  max-width: 17em;
+  gap: 5px;
+  min-height: 16px;
+  padding: 7px 10px;
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--canopy) 8%, transparent);
+}
+.adj__isle--here {
+  background: var(--moss-soft);
+  box-shadow: 0 0 0 1.5px var(--moss);
+}
+.adj__isle i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sage);
+}
+.adj__isle .adj__me {
+  width: 14px;
+  height: 14px;
+  background: var(--canopy);
+}

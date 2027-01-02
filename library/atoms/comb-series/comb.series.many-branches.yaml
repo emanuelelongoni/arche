@@ -1,0 +1,26 @@
+id: comb.series.many-branches
+kind: statement
+cluster: comb-series
+status: draft
+title: An equation of degree r and its trees
+gist: The power series f with f = X + f to the power r has binomial coefficients divided by the number of ends,
+  and it counts trees in which every branching has r branches.
+body: |-
+  Let $r\ge2$. There is exactly one power series $f$ with rational coefficients and constant coefficient $0$ such that $f=X+f^r$, namely
+  $$f=\sum_{m\ge0}\frac1{(r-1)m+1}\binom{rm}m\,X^{(r-1)m+1}.$$
+
+  An *$r$-tree* is either a single end or a list of $r$ smaller $r$-trees, its branches. The coefficient of $X^n$ in $f$ is the number of $r$-trees with $n$ ends.
+
+  For $r=5$ the series begins with $X+X^5+5X^9+35X^{13}+285X^{17}$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.partitions.lagrange
+  capability: read
+  reason: The equation is brought to the form of this theorem.
+relations:
+- relation: generalises
+  target: comb.count.catalan
+  reason: For r equal to two the coefficients are the numbers of Catalan.

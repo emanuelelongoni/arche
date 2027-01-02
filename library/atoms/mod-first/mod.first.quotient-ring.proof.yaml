@@ -9,7 +9,7 @@ body: |-
 
   *Step 1.* An $R/I$-module structure with $(r+I)m=rm$ exists exactly if $I$ kills $M$, and each $R/I$-module comes from exactly one $R$-module. Let $\lambda:R\to\operatorname{End}(M)$ be the ring homomorphism of the action [[mod.first.action]]. By [[ring.forced.descent]] there is a ring homomorphism $\bar\lambda:R/I\to\operatorname{End}(M)$ with $\bar\lambda(r+I)=\lambda(r)$ exactly if $\lambda(a)=0$ for all $a\in I$. This says $am=0$ for all $a\in I$ and $m\in M$. Conversely an $R/I$-module becomes an $R$-module by $rm=(r+I)m$, since $r\mapsto r+I$ is a ring homomorphism. This is the only $R$-module structure with that property.
 
-  *Step 2.* For modules that $I$ kills, linear maps and submodules are the same over $R$ and over $R/I$. The conditions $f(rm)=rf(m)$ and $rm\in L$ for all $r\in R$ say the same as $f((r+I)m)=(r+I)f(m)$ and $(r+I)m\in L$ for all classes $r+I$, because $r$ and $r+I$ act by the same map and every class has the form $r+I$.
+  *Step 2.* For modules that $I$ kills, linear maps and submodules are the same over $R$ and over $R/I$. For an additive map $f$ the condition is $f(rm)=rf(m)$ for all $r\in R$ and $m\in M$, and for an additive subgroup $L$ it is $rm\in L$ for all $r\in R$ and $m\in L$. They say the same as $f((r+I)m)=(r+I)f(m)$ and $(r+I)m\in L$ for all classes $r+I$ and the same $m$, because $r$ and $r+I$ act by the same map and every class has the form $r+I$.
 
   *Step 3.* The module $M/IM$ is killed by $I$, and each linear map from $M$ to a module that $I$ kills factors through it in exactly one way. For $a\in I$ we have $a(m+IM)=am+IM=0$. So Step 1 applies. If $f:M\to N$ is linear and $I$ kills $N$, then $f(am)=af(m)=0$ for $a\in I$. So the kernel of $f$ contains the generators of $IM$, and hence $IM$. If $m-m'\in IM$, then $f(m)=f(m')$. Therefore $\bar f(m+IM)=f(m)$ is well defined, and it is linear because $f$ is. Its values are prescribed, so it is the only one. $\blacksquare$
 source:
@@ -17,6 +17,12 @@ source:
   original: true
 references: []
 proves: mod.first.quotient-ring
+techniques:
+- atom: tech.factor-through-the-quotient
+  citation: The action is a ring map from $R$ to the additive maps of $M$. It gives a map on $R/I$ exactly if it
+    sends $I$ to $0$. In the same way a linear map that kills $IM$ gives one on $M/IM$.
+  distance: 1
+  span: whole
 requires:
 - atom: mod.first.action
   capability: apply
@@ -36,7 +42,7 @@ steps:
     from exactly one $R$-module.
   title: The ring that acts can be made smaller
 - id: s2
-  output: For modules that $I$ kills, linear maps and submodules are the same over $R$ and over $R/I$.
+  output: For modules that $I$ kills, an additive map is linear, and an additive subgroup is a submodule, over $R$ exactly if it is so over $R/I$.
   title: Maps and submodules
   after:
   - s1

@@ -32,6 +32,43 @@ references:
 - grp.series.eg-projections-and-their-sum
 - grp.series.normal-endomorphism-properties
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.series.normal-endomorphism
+  capability: apply
+  reason: Parts (a)-(f) use the norm condition $f(g x g^{-1})=g f(x)g^{-1}$ to check normality of the maps.
+- atom: grp.series.normal-endomorphism-properties
+  capability: apply
+  reason: Part (a) uses part 3 and part (c) uses part 2 of this theorem on what normal endomorphisms preserve.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Part (b) shows $f(z)$ commutes with every $g$, which is membership in $Z(G)$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Part (e) computes products and inverses of cosets in the quotient group $G/N$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Part (e) uses $f(x)^{-1}f(y)=f(x^{-1}y)$ in the well-definedness check.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: In part (a), $f=c_t$ with $t=(1\,2)$ is an automorphism because conjugation is an automorphism.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: Part (a) works with $S_3$, $t=(1\,2)$ and $f((1\,2\,3))=(1\,3\,2)$.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: Part (a) uses $Z(S_3)=1$.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: Part (c) uses the multiplication of $V_4=\lbrace e, a, b, ab\rbrace$ and its abelian property.
+- atom: grp.zoo.v4-automorphisms
+  capability: apply
+  reason: In part (c), exchanging $a$ and $b$ while fixing $ab$ is an automorphism of $V_4$.
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: Part (f) uses $Z(S_3)\times Z(S_3)=1$ for the centre of $S_3\times S_3$.
+- atom: grp.series.eg-projections-and-their-sum
+  capability: apply
+  reason: Part (f) identifies the projection onto the first factor as a normal endomorphism that is neither $0$ nor the identity.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] for the three witnesses, which are $S_3$, $V_4$ and $S_3 \times

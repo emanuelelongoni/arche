@@ -1,0 +1,46 @@
+id: logic.compact.false-extend.witness
+kind: witness
+cluster: logic-compact
+status: draft
+title: Triples of integers
+gist: An element outside the subgroup takes a positive element to a negative one.
+body: |-
+  *The example*
+
+  *Step 1.* On the set of the triples of integers let
+  $$(i,j,k)(i',j',k')=(i+i',\ j+j',\ k+k'+ij').$$
+  This is a group with the neutral element $(0,0,0)$. Both $((i,j,k)(i',j',k'))(i'',j'',k'')$ and the product with the other brackets have the last entry $k+k'+k''+ij'+ij''+i'j''$, and $(i,j,k)$ has the inverse $(-i,-j,-k+ij)$. Order the triples by the first entry in which they differ. Multiplying two triples by the same third one, from the left or from the right, adds the same number to their first entries and the same number to their second ones. If the first two entries agree, it adds the same number to the last ones too. So the group is ordered as required.
+
+  *Step 2.* Let $x=(1,0,0)$, $y=(0,1,0)$ and $z=(0,0,1)$. The triples $(i,0,k)$ form a subgroup $H$ with $(i,0,k)(i',0,k')=(i+i',0,k+k')$. Order $H$ by the last entry, and if it is the same, by the first one. This is an order as required on $H$. In it $x>1$ and $xz^{-1}=(1,0,-1)<1$. But $yx=(1,1,0)$ and $xz^{-1}y=(1,1,0)$, so $yxy^{-1}=xz^{-1}$. In an order of the whole group $x>1$ would imply $yxy^{-1}>1$. So this order on $H$ does not come from one on $G$.
+
+  *What is true*
+
+  In [[logic.compact.signs]] the products contain conjugates by all elements of $G$. With this test the choice of $x$ and of the inverse of $xz^{-1}$ as positive fails at once. Here only the conjugates by elements of $H$ were looked at. In a commutative group conjugates play no role, and if only the neutral element has finite order, one may choose one after another, by [[logic.compact.commutative]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: logic.compact.false-extend
+requires:
+- atom: logic.compact.signs
+  capability: read
+  reason: Positive elements and their conjugates.
+parts:
+- id: the-example
+  title: The example
+- id: what-is-true
+  title: What is true
+steps:
+- id: s1
+  output: On the set of the triples of integers let $(i,j,k)(i',j',k')=(i+i',\ j+j',\ k+k'+ij')$.
+  title: A group that can be ordered
+- id: s2
+  output: Let $x=(1,0,0)$, $y=(0,1,0)$ and $z=(0,0,1)$.
+  title: An order that cannot be continued
+lean:
+  path: lean/Arche/Lessons/Next/N8Compact/Extend.lean
+  declaration: Arche.Lessons.Next.N8Compact.Extend.false_extend
+  scope: 'Both steps: the group of triples with its order by the first entry that differs, the subgroup H of the
+    triples (i,0,k) with its order by the last and then the first entry, both compatible with multiplication on
+    both sides, and yxy⁻¹ = xz⁻¹ with x > 1 > xz⁻¹ in H, so no such order on the group induces the one on H. The
+    paragraph "What is true" only refers to two other theorems and is not restated.'

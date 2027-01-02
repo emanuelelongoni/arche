@@ -17,6 +17,22 @@ source:
 references:
 - grp.permutations.complete-group
 - grp.series.eg-symmetric-group-as-a-normal-subgroup
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis is $N\trianglelefteq G$, and the theorem describes direct complements through normality.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The first hypothesis is that $Z(N)=1$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The second hypothesis says that every automorphism of $N$ is conjugation by some element of $N$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The subgroup $C_G(N)$ in the conclusion is the centraliser of $N$ in $G$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The conclusion $G=N\times C_G(N)$ and the uniqueness of a direct complement use the internal direct-product notion.
 relations:
 - relation: uses
   target: grp.homs.n-over-c

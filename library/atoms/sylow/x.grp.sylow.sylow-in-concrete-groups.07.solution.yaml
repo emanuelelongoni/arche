@@ -21,9 +21,13 @@ references:
 - grp.sylow.counting
 - grp.sylow.sylow-of-sp
 - tech.count-elements-by-order
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: It supplies $n_p \equiv 1 \pmod p$, which line E applies to the number of Sylow subgroups found in A.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'
   related_uses:
-  - This is Proof A of [[grp.sylow.sylow-of-sp]]. Another proof of Wilson's theorem pairs each unit modulo
+  - This is the cycle-counting proof of [[grp.sylow.sylow-of-sp]]. Another proof of Wilson's theorem pairs each unit modulo
     $p$ with its inverse ([[grp.foundations.wilson-theorem]]).

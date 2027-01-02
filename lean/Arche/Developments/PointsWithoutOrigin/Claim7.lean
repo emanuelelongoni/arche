@@ -39,13 +39,20 @@ theorem certificate (K V X : Type*) [Field K] [AddCommGroup V] [Module K V] [Add
         ∀ O S : X, S = average ![1 / 4, 1 / 4, 1 / 4, (1 / 4 : K)] ![A, B, C, D] O →
           S = mid K k m ∧ S = mid K l n ∧ S = mid K (mid K A C) (mid K B D)) ∧
     -- (2) let `F` be a non-empty set of points that contains all averages of its points
-    (∀ F : Set X, F.Nonempty →
+    ((∀ F : Set X, F.Nonempty →
       (∀ (n : ℕ) (l : Fin n → K) (P : Fin n → X), ∑ i, l i = 1 → (∀ i, P i ∈ F) →
         ∀ O : X, average l P O ∈ F) →
       -- then for every `O` in `F` the set `W` of the `P - O` with `P` in `F` is a subspace, and
       -- `F = O + W`
       ∀ O ∈ F, ∃ W : Submodule K V,
         (W : Set V) = {v | ∃ P ∈ F, v = P -ᵥ O} ∧ F = {P | ∃ w ∈ W, P = w +ᵥ O}) ∧
+      -- conversely, for every point `O` and every subspace `W` the set `O + W` is non-empty and
+      -- contains all averages of its points
+      ∀ (O : X) (W : Submodule K V),
+        {P : X | ∃ w ∈ W, P = w +ᵥ O}.Nonempty ∧
+        ∀ (n : ℕ) (l : Fin n → K) (P : Fin n → X), ∑ i, l i = 1 →
+          (∀ i, P i ∈ {P : X | ∃ w ∈ W, P = w +ᵥ O}) →
+          ∀ O' : X, average l P O' ∈ {P : X | ∃ w ∈ W, P = w +ᵥ O}) ∧
     -- (3) let `K` have three elements
     (Nat.card K = 3 →
       -- here 2 is not 0, so that there are midpoints
@@ -67,7 +74,7 @@ theorem certificate (K V X : Type*) [Field K] [AddCommGroup V] [Module K V] [Add
         line K A (mid K B C) ≠ line K B (mid K C A) ∧
         line K B (mid K C A) ≠ line K C (mid K A B) ∧
         line K A (mid K B C) ≠ line K C (mid K A B))) := by
-  refine ⟨?_, ?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ⟨?_, ?_⟩, ?_⟩
   · intro h2 P Q O
     obtain ⟨p, rfl⟩ := exists_shift (V := V) O P
     obtain ⟨q, rfl⟩ := exists_shift (V := V) O Q
@@ -111,6 +118,13 @@ theorem certificate (K V X : Type*) [Field K] [AddCommGroup V] [Module K V] [Add
       · exact fun hP => ⟨P -ᵥ O, ⟨P, hP, rfl⟩, (vsub_vadd P O).symm⟩
       · rintro ⟨_, ⟨Q, hQ, rfl⟩, rfl⟩
         rwa [vsub_vadd]
+  · intro O W
+    refine ⟨⟨O, 0, W.zero_mem, (zero_vadd V O).symm⟩, fun n l P hl hP O' => ?_⟩
+    choose w hw hPw using hP
+    -- the average of the points `O + w_i` is `O + l_1 w_1 + ... + l_n w_n`
+    refine ⟨∑ i, l i • w i, W.sum_mem fun i _ => W.smul_mem _ (hw i), ?_⟩
+    rw [average_indep hl P O' O]
+    simp only [average, hPw, vadd_vsub]
   · intro hK
     have : Finite K := Nat.finite_of_card_ne_zero (by omega)
     have : Fintype K := Fintype.ofFinite K

@@ -22,6 +22,22 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: grp.zoo.binary-words-hamming-weight
+  capability: read
+  reason: The proof works in $\mathbb F_2^7$ and $\mathbb F_2^8$ and uses the weight identity $\operatorname{wt}(x+y)=\operatorname{wt}(x)+\operatorname{wt}(y)-2|x\cap y|$.
+- atom: geo.projective.plane
+  capability: read
+  reason: Step 1 identifies the seven shifts as the lines of a projective plane with seven points, so the third line through the common point of two lines is the complement of their sum.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Step 2 sends $(a,b,x)$ to $(a+x,b+x,a+b+x)$ and shows that its kernel is zero, and rank-nullity then gives dimension $12$ for $G$.
+- atom: grp.pgroups.linear-code-distance-is-weight
+  capability: apply
+  reason: Since $G$ is a linear code, the distance between two different words is the weight of a nonzero codeword, so Step 3 gives distance at least $8$.
+- atom: comb.count.binomial
+  capability: apply
+  reason: The quoted ball sizes $253$ and $1771$ count the words at distance two and three from a fixed word, by choosing the differing places.
 proves: comb.designs.golay
 parts:
 - id: idea

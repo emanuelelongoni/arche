@@ -13,3 +13,10 @@ source:
 references:
 - grp.classification.eg-order-21
 - grp.classification.order-2p
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The claim speaks of a non-abelian group, so the definition of abelian group is needed.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The claim asks whether the centre of the group is trivial, which uses the definition of the centre.

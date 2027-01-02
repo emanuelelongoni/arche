@@ -14,3 +14,13 @@ refutes: grp.order.false-every-group-has-maximal-subgroup
 references:
 - grp.order.eg-groups-without-maximal-subgroups
 - grp.order.maximal-subgroup-exists
+requires:
+- atom: grp.abelian.prufer-group
+  capability: read
+  reason: The first witness is the Prüfer $2$-group $P$, whose definition identifies the group whose proper subgroups are at issue.
+- atom: grp.abelian.subgroups-of-prufer
+  capability: apply
+  reason: This theorem gives the exhaustive chain $P_0 \subsetneq P_1 \subsetneq \cdots$ of proper subgroups used to see that no proper subgroup is maximal.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The conclusion that none of the subgroups $P_n$ is maximal uses the definition of a maximal subgroup.

@@ -7,9 +7,17 @@ body: |-
 
   *The claim.* In a finite group $G$, among the abelian normal subgroups there is one that contains all the others.
 
-  *Why it is tempting.* The family contains $\lbrace e \rbrace$ and the group is finite, so it has maximal members. The analogous statements for normal $p$-subgroups (Problem 3) and for nilpotent normal subgroups (the Fitting subgroup) are true, and abelian looks like a stronger, so safer, condition.
+  *Why it is tempting.* The family contains $\lbrace e \rbrace$ and the group is finite, so it has maximal members. The analogous statements for normal $p$-subgroups ([[grp.sylow.p-core]]) and for nilpotent normal subgroups (the Fitting subgroup) are true, and abelian looks like a stronger, so safer, condition.
 source:
   path: lessons/techniques/define-the-smallest-such-object.md
   first: 193
   last: 203
-references: []
+references:
+- grp.sylow.p-core
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The claim selects the abelian normal subgroups of $G$, so the defining commutation condition is in use.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The family among which a largest member is claimed consists of normal subgroups.

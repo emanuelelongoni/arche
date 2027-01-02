@@ -1,0 +1,55 @@
+id: x.nt.good-fractions.golden-multiples.solution
+kind: solution
+cluster: nt-good-fractions
+status: draft
+title: The determinant is a multiple of n
+gist: A matrix that carries the golden number to its n-fold has a determinant that n divides.
+body: |-
+  *The answer*
+
+  Only for $n=1$.
+
+  *The argument*
+
+  *Step 1.* If the partial quotients of $n\varphi$ are $1$ from some place on, there are integers $a,b,c,d$ with $ad-bc=\pm1$ and $n\varphi=\frac{a\varphi+b}{c\varphi+d}$. The numbers $\varphi$ and $n\varphi$ then have the same digits from some place on, and this is [[nt.good-fractions.same-end]].
+
+  *Step 2.* The integer $n$ divides $ad-bc$, so $n=1$. We have $\varphi^2=\varphi+1$. So $a\varphi+b=n\varphi(c\varphi+d)=n(c+d)\varphi+nc$. As $\varphi$ is irrational, $a=n(c+d)$ and $b=nc$. Therefore
+  $$ad-bc=n\,(cd+d^2-c^2).$$
+  For $n=1$ all partial quotients are $1$. $\blacksquare$
+
+  *Remarks*
+
+  For example $2\varphi=1+\sqrt5=[3;4,4,4,\ldots]$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.nt.good-fractions.golden-multiples
+requires:
+- atom: nt.good-fractions.same-end
+  capability: apply
+  reason: Numbers with the same end are connected by a matrix with determinant one or minus one.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If the partial quotients of $n\varphi$ are $1$ from some place on, there are integers $a,b,c,d$ with $ad-bc=\pm1$
+    and $n\varphi=\frac{a\varphi+b}{c\varphi+d}$.
+  title: A matrix
+- id: s2
+  output: The integer $n$ divides $ad-bc$, so $n=1$.
+  title: Its determinant
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N5GoodFractions/GoldenMultiples.lean
+  declaration: Arche.Lessons.Next.N5GoodFractions.GoldenMultiples.golden_multiples
+  scope: 'The whole statement: all partial quotients of φ are 1, and for n ≥ 1 those of nφ are 1 from some place
+    on if and only if n = 1. The matrix comes from the certificate of nt.good-fractions.same-end, and the determinant
+    n(cd + d² - c²) from φ² = φ + 1 and the irrationality of φ, as in the prose. The remark 2φ = 1 + √5 = [3; 4,
+    4, …] is the separate theorem remark.'

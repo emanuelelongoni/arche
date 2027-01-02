@@ -34,6 +34,28 @@ references:
 - grp.zoo.d4
 - tech.identify-a-quotient-by-a-surjection
 - tech.map-into-a-product-by-components
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: It is used to compute $r^2=(1\,3)(2\,4)$ and $rs=(1\,2)(3\,4)$ and to read the action on corners.
+- atom: grp.products.maps-into-product
+  capability: apply
+  reason: Since $F(g)=(\delta(g),\mu(g))$ has homomorphic components, this theorem says $F$ is a homomorphism into the product.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: It supplies the definitions of homomorphism and kernel used when the values of $F$ determine $\ker F$.
+- atom: grp.homs.order-of-image-finite-domain
+  capability: apply
+  reason: From the four values taken by the surjective $F$, it gives $\lvert\ker F\rvert=8/4=2$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It yields $D_4/Z(D_4)\cong\lbrace 1,-1\rbrace\times\lbrace 1,-1\rbrace$ from the kernel and image of $F$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The order-$4$ group in which every square is the identity is the Klein four-group $V_4$.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: It states that $Z(D_4)$ consists of $e$ and $r^2$, which the solution identifies with the kernel of $F$.
 annotations:
   technique_note:
   - '[[tech.map-into-a-product-by-components]], [[tech.identify-a-quotient-by-a-surjection]].'

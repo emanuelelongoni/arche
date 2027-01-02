@@ -9,6 +9,7 @@ and the numbers. Reads the claims and records of Astra's reviews from GitHub.
 """
 import collections
 import datetime
+import hashlib
 import json
 import os
 import re
@@ -27,9 +28,12 @@ import astra  # noqa: E402
 import astra_work  # noqa: E402
 import release  # noqa: E402
 import release_tree  # noqa: E402
+import single  # noqa: E402
+import verify  # noqa: E402
 
 ONLINE = "origin/online"
 FIRST_DAY = datetime.date(2026, 12, 25)
+JUDGED = "This is not mathematics, so you judge it yourself."  # tools/desk/beyond.yaml
 KINDS = {"reading": "Reading", "page": "Page", "treatise": "Treatise", "subject": "Subject", "arc": "Arc", "atlas": "Atlas",
          "guide": "Guide", "story": "Story of the day", "inquiry": "Inquiry", "design": "Plan of an inquiry"}
 
@@ -112,10 +116,11 @@ def title_of(path, name):
     return (found[1] or found[2]).strip("\"'") if found else name
 
 
-here, online = astra.Tree(git("rev-parse", "HEAD").strip()), astra.Tree(ONLINE)
+here, online, ahead = astra.Tree(git("rev-parse", "HEAD").strip()), astra.Tree(ONLINE), astra.Tree(astra.AHEAD)
 claims, (read, _) = astra_work.board(), astra.records()
-done = {(r["unit"], r["text"]) for r in read}
+done = verify.reads(read)
 latest = {u: c for c in claims if c["kind"] == "review" for u in c["units"]}
+alone = {u: found for found in single.reviews(out.parent / "single.json").values() for u in found["marks"]}  # on pull requests of one text
 present = {u: here.fingerprint(u) for u in here.units()}
 before = {u: online.fingerprint(u) for u in online.units()}
 
@@ -133,22 +138,37 @@ renewed = written - in_chapters(online)
 before = {u: mark for u, mark in before.items() if u not in renewed}  # the old form was another text
 pulls = {}
 for p in astra_work.pulls_open():
-    if not p["head"]["ref"].startswith("codex/"):
+    if not p["head"]["ref"].startswith("codex/") and not p["base"]["ref"].startswith("claude/review-"):  # as in prepare.mjs
         pulls[p["number"]] = p
 drafts = {n for n, p in pulls.items() if p["draft"]}
-held = {}
+held, touched, unready, coded = {}, {}, set(), set()  # which open pull request adds a file, and which changes it last; files that a draft changes; those that change the site itself too
 refs = {p[end]["ref"] for p in pulls.values() for end in ("head", "base")}
 if refs:
     git("fetch", "-q", "origin", *[f"+refs/heads/{r}:refs/remotes/origin/{r}" for r in sorted(refs)])
-for n, p in pulls.items():
+gathered = set(git("rev-list", "HEAD", "--not", astra.AHEAD).split())
+for n, p in sorted(pulls.items(), key=lambda x: (not x[1]["draft"], x[0])):  # as in prepare.mjs
     head = f"origin/{p['head']['ref']}"
     base = git("merge-base", head, f"origin/{p['base']['ref']}").strip()
-    for f in git("diff", "--name-only", "--diff-filter=A", base, head).split("\n"):
-        held.setdefault(f, n)
+    if gathered.isdisjoint(git("rev-list", f"{base}..{head}").split()):
+        continue  # it was left out, so nothing of it is in the shown wording
+    for row in git("diff", "--no-renames", "--name-status", base, head).splitlines():
+        how, f = row.split("\t", 1)
+        if how == "A":
+            held[f] = n
+        touched[f] = n
+        if p["draft"]:
+            unready.add(f)
+    if git("diff", "--name-only", f"origin/main...{head}", "--", "web/").strip() and git("diff", "--name-only", f"{astra.AHEAD}...{head}", "--", "web/").strip():
+        coded.add(n)
 
 
 def review(unit):
     claim, fresh = latest.get(unit), (unit, present[unit]) in done
+    own = alone.get(unit)
+    if own and fresh and verify.when(done[unit, present[unit]]) > verify.when(own["url"]):
+        own = None  # the ledger has the last word on this wording
+    if own:
+        return "talk" if not own["settled"] else "read" if fresh or own["marks"][unit] == present[unit] else "changed"
     if claim is None:
         return "read" if fresh else "unread"
     if claim["state"] == "working":
@@ -156,6 +176,11 @@ def review(unit):
     if claim.get("turn") != astra_work.CLOSED:
         return "talk"
     return "read" if fresh else "changed"
+
+
+def spoken(unit):
+    """Where Astra's last review of a text stands."""
+    return alone[unit]["url"] if unit in alone else (latest.get(unit) or {}).get("said")
 
 
 # ---- what Lean has checked ----
@@ -193,6 +218,46 @@ for entry in yaml.safe_load(listed.read_text()) or [] if listed.exists() else []
         rests |= {u: entry["why"] for u in present if (u.startswith(name[:-1]) if name.endswith("*") else u == name)}
 
 
+# ---- what lies beyond mathematics ----
+
+def order_of(unit):
+    """Readings stand in the order of their inquiry."""
+    name = unit.partition(":")[2]
+    row = [r.get("exists") for r in designs.get(inquiry_of.get(name), {}).get("readings", [])]
+    return row.index(name) if name in row else len(row), name
+
+
+def named(pattern):
+    return sorted((u for u in present if (u.startswith(pattern[:-1]) if pattern.endswith("*") else u == pattern)), key=order_of)
+
+
+listed = Path("tools/desk/beyond.yaml")
+fields = yaml.safe_load(listed.read_text()) if listed.exists() else []
+beyond = {}  # text: its field
+for f in fields:
+    for part in f["parts"]:
+        part["texts"] = [u for pattern in part.pop("units", []) for u in named(pattern) if u not in before and u not in replaced]
+        beyond |= dict.fromkeys(part["texts"], f["field"])
+rests = {u: why for u, why in rests.items() if u not in beyond}
+
+
+# ---- what takes something on trust ----
+
+TRUST = re.compile(r"\btrust=\"[^\"]*\"|\{T\d*:[^}]*|\bon trust\b", re.I)
+listed = Path("tools/desk/on-trust.yaml")
+rule = yaml.safe_load(listed.read_text()) if listed.exists() else {}
+shown = {u for entry in rule.get("show") or [] for u in entry["texts"]}
+trusting = {}  # text: the places
+for u in present:
+    if u.split(":")[0] in KINDS.keys() - {"design"} and u not in before and u not in beyond and u not in shown and u not in planned_only | replaced:
+        said = [here.read(f) for f in here.parts(u) if f.endswith((".md", ".tsx", ".yaml"))]
+        if found := [" ".join(t[max(0, m.start() - 80):m.end() + 160].split()) for t in said for m in TRUST.finditer(t)]:
+            trusting[u] = found
+for entry in rule.get("wait") or []:
+    trusting |= {u: [*trusting.get(u, []), entry["why"]] for u in entry["texts"] if u in present and u not in before}
+rests |= {u: f"It takes something on trust, in {len(found)} {'place' if len(found) == 1 else 'places'}. That is proved first, in units of its own." for u, found in trusting.items() if u not in rests}
+
+
 def place_of(unit):
     """(title, address) of a text without a page of its own: exercises are called after the page where they stand."""
     kind, name = unit.split(":")
@@ -216,11 +281,11 @@ unproved = set(release_tree.held_atoms(online, here))  # they stay behind althou
 
 
 def needs(units):
-    """What a text links to that is not online: readings, families of the library with new entries, and single entries that
-    no release can take."""
+    """What a text needs that is not online: readings that it shows, families of the library with new entries, and single
+    entries that no release can take. A plain link to a reading waits for nothing (`wants` in tools/release_tree.py)."""
     said = "\n".join(here.read(p) for u in units for p in here.parts(u) if not p.endswith(".svg"))
     words = set(re.findall(r"[\w-]+(?:\.[\w-]+)+", said))
-    readings = {f"reading:{r}" for r in words & (here.beside.keys() - online.beside.keys())}
+    readings = {f"reading:{r}" for r in set(re.findall(r"[\w-]+(?:\.[\w-]+)+", release_tree.LINK.sub("]", said))) & (here.beside.keys() - online.beside.keys())}
     fresh = words & (here.atoms.keys() - online.atoms.keys())
     families = {f"atom:{a}" if a in unproved else f"entries:{here.atoms[a].split('/')[2]}" for a in fresh}
     drilled = {f"family:{f}" for f in re.findall(r"\bfamily: *([\w-]+)", said)} & present.keys() - before.keys()
@@ -249,7 +314,7 @@ def triage(unit, changed=None):
 
 def finished(text):
     """Nothing is missing any more: certificates, those of the library included, Astra's review, the reading for the house style."""
-    return text["review"] == "read" and text["house"] and not (text["lean"]["open"] or text["lean"]["bare"] or text["lean"].get("unlisted") or text["draft"] or text["rests"])
+    return not text.get("beyond") and text["review"] == "read" and text["house"] and not (text["lean"]["open"] or text["lean"]["bare"] or text["lean"].get("unlisted") or text["draft"] or text["rests"])
 
 
 texts, covered = [], set()
@@ -267,15 +332,37 @@ for unit in present:
     proved = lean(files_of([unit, *also]))
     if unit in written:
         proved["unlisted"] = f"library/inquiries/{name}/{CLAIMS}" not in here.files
-    claim = latest.get(unit)
     texts.append({
         "id": unit, "kind": kind, "subject": subject, "group": group, "path": path,
         "title": designs[name]["title"] if kind == "design" else title_of(file, name),
         "mark": "-".join(present[u][:10] for u in [unit, *also]),
         "review": state, "lean": proved, "rests": rests.get(unit),
-        "said": claim.get("said") if claim else None, "pull": held.get(file), "draft": held.get(file) in drafts, "needs": needs([unit, *also]), **triage(unit),
+        "said": spoken(unit), "pull": held.get(file), "draft": held.get(file) in drafts, "code": held.get(file) in coded, "needs": needs([unit, *also]), **triage(unit),
     })
+    if unit in trusting:
+        texts[-1]["trust"] = trusting[unit]
+    if unit in beyond:
+        texts[-1] |= {"beyond": beyond[unit], "draft": False, "needs": [], "route": "yours", "why": JUDGED, "batch": None, "asked": True, "look": []}
     covered |= {unit, *also}
+# The trees of tools/astra.py hold only what is checked, so the proposals are asked for by themselves.
+sheets = {path: blob.split()[2] for blob, path in (row.split("\t") for row in git("ls-tree", "-r", "-z", "HEAD", "docs/proposals/").split("\0") if row)}
+for f in fields:
+    for part in f["parts"]:
+        for page in part.pop("pages", []):
+            file = page["file"]
+            if file not in sheets:
+                continue
+            # A page with scripts, records or pictures beside it changes when one of them does.
+            parts = [file] if file.endswith(".md") else sorted(p for p in sheets if p.startswith(f"{file.rpartition('/')[0]}/"))
+            unit = f"beyond:{slug(re.sub(r'^docs/proposals/|/(build|index)[.]\w+$|[.]\w+$', '', file))}"
+            part["texts"].append(unit)
+            texts.append({
+                "id": unit, "kind": "beyond", "beyond": f["field"], "subject": f["field"], "group": part["name"], "path": f"/_desk/page/{file}", "file": file,
+                "title": page["title"], "says": page["says"], "mark": hashlib.sha256("".join(sheets[p] for p in parts).encode()).hexdigest()[:10],
+                "review": "unread", "lean": {"claims": 0, "open": 0, "used": 0, "bare": []}, "rests": None, "said": None, "pull": held.get(file), "draft": False,
+                "needs": [], "route": "yours", "why": JUDGED, "batch": None, "asked": True, "look": [], "house": False,
+            })
+KINDS["beyond"] = "Page"
 texts.sort(key=lambda t: (list(KINDS).index(t["kind"]), t["subject"], t["group"], t["id"]))
 
 
@@ -316,11 +403,12 @@ for (unit, path), what in zip(corrected, compared):
     subject, _, address = place(kind, name)
     also = [f"drills:{name}"] if f"drills:{name}" in present else []
     state, proved = review(unit), lean(files_of([unit, *also]))
+    pull = touched.get(path) if here.files[path] != ahead.files.get(path) else None  # None: it is in the working branch already
     size = release.share_changed(what, (prose if path.endswith(".tsx") else plain)(here.read(path)))
     texts.append({"id": unit, "kind": kind, "subject": "Corrections to what is online", "group": subject, "path": address, "title": title_of(path, name),
                   "mark": present[unit][:10], "review": state, "lean": proved, "rests": rests.get(unit),
-                  "said": (latest.get(unit) or {}).get("said"),
-                  "pull": None, "draft": False, "changes": what, "needs": needs([unit, *also]), **triage(unit, size)})
+                  "said": spoken(unit),
+                  "pull": pull, "draft": pull is not None and path in unready, "changes": what, "needs": needs([unit, *also]), **triage(unit, size)})
     covered.add(unit)
 
 for t in texts:
@@ -332,6 +420,16 @@ beside = [{"id": u, "mark": present[u][:10], **dict(zip(("title", "path"), place
           for u in present if u.split(":")[0] in ("drills", "family") and u not in covered and before.get(u) != present[u]]
 
 
+def made_of():
+    """The commits that everything here was made from, so that a hand-off can be made again later (again.mjs)."""
+    base = "origin/claude/inquiry-uniform-fibres"
+    rows = [row.split() for row in git("rev-list", "--first-parent", "--reverse", "--parents", "HEAD", f"^{base}").splitlines()]
+    root = rows[0][1] if rows else git("rev-parse", "HEAD").strip()
+    return {"online": online.sha, "main": git("rev-parse", "origin/main").strip(), "base": git("rev-parse", base).strip(),
+            "root": root, "heads": [r[2] for r in rows if len(r) == 3]}
+
+
+made = made_of()  # just before the groups, which are taken from the same main and working branch
 # What a release brings besides texts, in groups (tools/release_tree.py).
 try:
     groups = release_tree.groups(online, here)
@@ -346,7 +444,7 @@ except SystemExit as error:  # main and the working branch do not merge by thems
 
 # ---- every unit of the plan, on its level ----
 
-waits = {t["id"]: "ready" if t["ready"] and t["asked"] else "passing" if t["ready"] else "rework" if t["rests"] else "waiting" for t in texts if "changes" not in t}
+waits = {t["id"]: "ready" if t.get("beyond") or t["ready"] and t["asked"] else "passing" if t["ready"] else "rework" if t["rests"] else "waiting" for t in texts if "changes" not in t}
 
 
 def level(kind, planned):
@@ -405,8 +503,10 @@ out.write_text(json.dumps({
     "at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes"),
     "texts": texts,
     "rests": rests,
+    "beyond": [f for f in fields if any(part["texts"] for part in f["parts"])],
     "beside": beside,
     "groups": groups,
+    "made": made,
     "batches": [{**b, "day": str(b["day"])} for b in batches],
     "names": {u: place_of(u)[0] for u in present},
     "levels": by_level,

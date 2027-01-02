@@ -13,3 +13,14 @@ source:
 refutes: grp.foundations.false-never-union-of-three
 references:
 - grp.zoo.q8
+requires:
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: This theorem states that $V_4$ is the union of its three proper subgroups of order $2$, which supplies the counterexample.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B06.lean
+  declaration: Arche.Lessons.Sol.L1.B06.never_union_of_three_false
+  scope: The four-group, the quaternion group and the dihedral group of order 8 are unions of the named proper subgroups;
+    a cyclic group is a union of no proper subgroups; three proper subgroups covering a group all have index 2;
+    the only index-2 subgroup of S3 is the alternating group, so S3 is not such a union; the two-subgroup observation
+    is also proved.

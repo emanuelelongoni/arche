@@ -19,3 +19,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The question asks whether the displayed multiplication makes the two real pair sets groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (c) compares the group with the direct product of the nonzero reals and the additive reals.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (c) asks whether the group is, at least, isomorphic to that direct product.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: Part (d) asks whether the group of (b) is a semidirect product with a normal factor and an acting factor.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (d) asks whether $T$ is the normal factor, and part (e) whether $A$ is also normal.

@@ -21,3 +21,19 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.classification.order-8
+  capability: read
+  reason: It lists the five groups of order $8$ for which $c(G)$ is to be computed.
+- atom: grp.classification.order-12
+  capability: read
+  reason: It lists the five groups of order $12$ for which $c(G)$ is to be computed.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: Part (c) uses the number $k(G)$ of conjugacy classes of $G$.
+- atom: grp.classification.isomorphism-invariant
+  capability: read
+  reason: Part (a) asks whether $c$ is an isomorphism invariant.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (d) asks for the largest possible value of $c(G)/|G|^2$ when $G$ is not abelian.

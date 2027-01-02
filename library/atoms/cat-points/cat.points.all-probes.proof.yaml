@@ -21,6 +21,14 @@ proves: cat.points.all-probes
 annotations:
   provenance:
   - 'Written by Archē for #493.'
+techniques:
+- atom: tech.replace-a-thing-by-what-it-does
+  citation: An arrow $f$ out of $X$ is replaced by its composites with all arrows into $X$. One of these arrows
+    is the identity $1_X$, and $f \circ 1_X = f$, so nothing about $f$ is lost.
+  distance: 1
+  span:
+  - identity
+  - equal
 requires:
 - atom: cat.points.generalised
   capability: apply

@@ -1,0 +1,66 @@
+id: logic.finite.tell-apart.proof
+kind: proof
+cluster: logic-finite
+status: draft
+title: Divisions that become finer or stand still
+gist: Sort the states by what short words can see; as soon as one more letter brings nothing new, nothing new comes
+  later.
+body: |-
+  *The idea*
+
+  Words of length $0$ see only whether a state is accepting. Longer words see more. But if the words with one more letter see no more than before, then the next letter does not help either.
+
+  *The argument*
+
+  For $k\ge0$ write $q\sim_kq'$ if no word of length at most $k$ tells $q$ and $q'$ apart. This is an equivalence relation, and $q\sim_{k+1}q'$ implies $q\sim_kq'$.
+
+  *Step 1.* If $\sim_{k+1}$ is the same relation as $\sim_k$, then $\sim_j$ is the same relation as $\sim_k$ for all $j\ge k$. We have $q\sim_{k+1}q'$ if and only if $q\sim_0q'$ and $q\cdot a\sim_kq'\cdot a$ for all letters $a$, because a word of length at least $1$ begins with a letter $a$ and goes on with a word that is shorter by $1$. So $\sim_k$ determines $\sim_{k+1}$ by a rule that is the same for all $k$. If $\sim_{k+1}$ and $\sim_k$ are equal, then so are $\sim_{k+2}$ and $\sim_{k+1}$, and so on.
+
+  *Step 2.* Part (a) holds. If all states are accepting or none is, no word tells any two states apart. Otherwise $\sim_0$ has two classes. As long as $\sim_0,\sim_1,\ldots,\sim_k$ are all different, each has at least one class more than the one before, so $\sim_k$ has at least $k+2$ classes. There are at most $n$ classes, so this is possible only for $k\le n-2$. So two neighbours among $\sim_0,\ldots,\sim_{n-1}$ are equal, and by Step 1 $\sim_{n-2}$ is the same as $\sim_j$ for all $j\ge n-2$. If a word of any length $j$ tells $q$ and $q'$ apart, they are not related by $\sim_{n-2}$.
+
+  *Step 3.* Part (b) holds. Put the two automata side by side as one automaton with $m+n\ge2$ states, whose initial state does not matter here. The two languages are equal if and only if no word tells the two initial states apart. If a word does, then by (a) a word of length at most $m+n-2$ does. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: logic.finite.tell-apart
+requires:
+- atom: logic.automata.automaton
+  capability: apply
+  reason: Reading a word that begins with a means going to the next state and reading the rest.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\sim_{k+1}$ is the same relation as $\sim_k$, then $\sim_j$ is the same relation as $\sim_k$ for all
+    $j\ge k$.
+  title: One more letter
+- id: s2
+  output: Part (a) holds.
+  title: How long it can go on
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Two automata
+  after:
+  - s2
+hypotheses:
+- hypothesis: The automaton has n states with n at least 2
+  used_in:
+  - s2
+- hypothesis: The automata are deterministic
+  used_in:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N13Memory/TellApart.lean
+  declaration: Arche.Lessons.Next.N13Memory.TellApart.tell_apart
+  scope: 'Both parts, for Mathlib''s deterministic automata with finitely many states over any alphabet. The proof
+    follows the three steps: the relations ∼_k as equivalence relations, the rule that gives ∼_{k+1} from ∼_k and
+    the standstill (Step 1), the count of classes, at least k+2 as long as the relations differ (Step 2), and the
+    two automata side by side with m+n states (Step 3). Of the two classes of ∼_0 only "at least two" is proved,
+    which is what the count needs.'

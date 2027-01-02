@@ -3,7 +3,7 @@ kind: solution
 cluster: classification
 status: draft
 body: |-
-  Let $r$ be a prime dividing $n$ and $\varphi(n) = \prod_p p^{a_p - 1}(p - 1)$. Then $r$ divides one of the factors, so one of two cases holds.
+  Let $n = \prod_{p \mid n} p^{a_p}$ with $a_p \ge 1$, the product over the different primes dividing $n$, and let $r$ be a prime dividing $n$ and $\varphi(n) = \prod_{p \mid n} p^{a_p - 1}(p - 1)$. Then $r$ divides one of the factors, so one of two cases holds.
 
   *Case 1: $r$ divides some $p^{a_p - 1}$ with $a_p \ge 2$.* Then $p^2 \mid n$. Let $G = C_p \times C_{n/p}$, of order $n$ ([[grp.products.direct-product]]). Since $p \mid n/p$, every element $g$ of $G$ satisfies $g^{n/p} = e$: the first coordinate has order dividing $p$, which divides $n/p$, and the second has order dividing $n/p$. So no element has order $n$, and $G$ is not cyclic.
 
@@ -23,6 +23,31 @@ references:
 - grp.products.direct-product
 - grp.products.semidirect-product
 - tech.build-a-semidirect-product
+requires:
+- atom: grp.foundations.totient-multiplicative
+  capability: apply
+  reason: The opening step writes $\varphi(n) = \prod_p p^{a_p - 1}(p - 1)$, so the prime-power formula for Euler's function is used.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Case 1 uses $G = C_p \times C_{n/p}$, and the last step uses $S \times C_{n/(pr)}$, as direct products.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Cauchy's theorem is applied to the group of units modulo $p$, so it must be known that those units form a group of order $p - 1$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: It supplies the element $u$ of order $r$ in the units modulo $p$ when $r$ divides $p - 1$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The rule $b^j \mapsto (a^i \mapsto a^{i u^j})$ sends generators to power maps, whose being automorphisms of $C_p$ the theorem on automorphisms of a cyclic group identifies.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: The group $S = C_p \rtimes C_r$, its order $pr$ and its multiplication are supplied by the definition of the semidirect product.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: In Case 1, since no element has order $n$ while $G$ has order $n$, this theorem prevents $G$ from being cyclic.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The groups in Case 2 are shown to be non-abelian, so this theorem implies that they are not cyclic.
 annotations:
   technique_note:
   - '[[tech.build-a-semidirect-product]].'

@@ -14,3 +14,26 @@ refutes: tech.bezout-on-exponents.false-power-map-is-an-automorphism
 references:
 - grp.abelian.false-power-map-homomorphism-nonabelian
 - grp.classification.order-up-to-7
+requires:
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Since every element of $S_3$ has order dividing $6$, it supplies the divisibility that yields $x^5=x^{-1}$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: It converts the divisibility of the orders by $6$ into $x^5=x^{-1}$ for every $x\in S_3$.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: It computes $xy=(1 3 2)$ for $x=(1 2)$ and $y=(1 3)$ and identifies the cycles appearing in $(xy)^5$ and $x^5y^5$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It gives the orders of $x$, $y$ and $xy=(1 3 2)$ that reduce the fifth powers in $(xy)^5=(1 2 3)$ and $x^5y^5=xy=(1 3 2)$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: A homomorphism must send a product to the product of its values; the two different displayed values of $(xy)^5$ and $x^5y^5$ show that the power map is not a homomorphism.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B36.lean
+  declaration: Arche.Lessons.Sol.L8.B36.power_map_not_automorphism
+  scope: In S3 the fifth power map is inversion and not a homomorphism, so the claim is false; in every finite group
+    of order less than 6 the coprime power map is an automorphism, and on S3 every integer power coprime to 6 is
+    the identity or inversion. The classification remark that S3 is the only non-abelian group of order 6 and the
+    pointer about subgroups of squares and cubes are left out.

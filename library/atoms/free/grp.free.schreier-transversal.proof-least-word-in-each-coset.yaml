@@ -3,7 +3,7 @@ kind: proof
 cluster: free
 status: draft
 body: |-
-  **Proof A of the theorem on Schreier transversals (statements 1 and 3): the least word of each coset.**
+  **Proof of the theorem on Schreier transversals (statements 1 and 3): the least word of each coset.**
 
   *Idea.* Order all reduced words, shorter words first and words of equal length as in a dictionary. Take the least word of each coset. If a prefix of a chosen word were not the least word of its own coset, replacing the prefix by the least word would give a smaller word in the original coset.
 
@@ -20,11 +20,9 @@ source:
   last: 355
 cited_uses:
 - atom: grp.cosets.coset
-  citation: '[[grp.cosets.coset]]; [[grp.free.reduced-words]]; the well-ordering theorem for uncountable
-    alphabets.'
+  citation: '[[grp.cosets.coset]]; [[grp.free.reduced-words]]; the well-ordering theorem for uncountable alphabets.'
 - atom: grp.free.reduced-words
-  citation: '[[grp.cosets.coset]]; [[grp.free.reduced-words]]; the well-ordering theorem for uncountable
-    alphabets.'
+  citation: '[[grp.cosets.coset]]; [[grp.free.reduced-words]]; the well-ordering theorem for uncountable alphabets.'
 proves: grp.free.shortest-schreier-transversal
 scope_review: reconciled
 references:
@@ -45,3 +43,8 @@ requires:
 - atom: grp.free.reduced-words
   capability: apply
   reason: Compare word lengths and lexicographic order before and after the append-and-reduce step.
+lean:
+  path: lean/Arche/Lessons/Astra/FreeNielsenSchreier2/Least.lean
+  declaration: Arche.Lessons.Astra.FreeNielsenSchreier2.Least.shortest
+  scope: For any alphabet chooses the least reduced word of each right coset by length then lexicographic order.
+    Proves minimal length and prefix closure via comparison after appending and reducing the final letter.

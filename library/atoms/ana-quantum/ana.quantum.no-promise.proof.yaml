@@ -1,0 +1,83 @@
+id: ana.quantum.no-promise.proof
+kind: proof
+cluster: ana-quantum
+status: draft
+title: Ask for disjoint monomials of the highest degree
+gist: A few questions allow only a few disjoint sensitive sets. So a few monomials of the highest degree meet all
+  the others, and asking for their variables lowers the degree.
+body: |-
+  *The idea*
+
+  Combine two limits. The states for different answers must be far apart, and this limits the number of disjoint sets that change the value. The degree is small, and each round of questions lowers it.
+
+  *The argument*
+
+  *Step 1.* If $f(x)\ne f(y)$, then $|\psi_x-\psi_y|^2=2$ for the states at the end. Let $f(x)=1$ and $f(y)=0$. Then $\langle\psi_x,E_1\psi_x\rangle=1$ and $\langle\psi_y,E_1\psi_y\rangle=0$. As $0\le E_1\le1$, it follows that $E_1\psi_x=\psi_x$ and $E_1\psi_y=0$. So $\langle\psi_x,\psi_y\rangle=\langle E_1\psi_x,\psi_y\rangle=\langle\psi_x,E_1\psi_y\rangle=0$, and both vectors have the length $1$.
+
+  *Step 2.* Part (a) holds. Let $\varphi_1,\ldots,\varphi_T$ be the states just before the questions in the run for $z$, and let $z^l$ be $z$ with the bits in $B_l$ changed. Let $Q_l$ be the projection to the span of the $e_{i,j}$ with $i\in B_l$. The operators $O_{z^l}$ and $O_z$ differ only there, by the sign, so $|(O_{z^l}-O_z)\varphi_t|=2|Q_l\varphi_t|$. Replace in the run for $z^l$ the factors $O_{z^l}$ by $O_z$ one after the other, beginning with the one that is applied first. As the operators that follow keep lengths, $|\psi_{z^l}-\psi_z|\le2\sum_t|Q_l\varphi_t|$. By the first step and the inequality of Cauchy and Schwarz $2\le4T\sum_t|Q_l\varphi_t|^2$. The sets $B_l$ are disjoint, so $\sum_l|Q_l\varphi_t|^2\le1$. Add over $l$ to get $2k\le4T^2$.
+
+  *Step 3.* Suppose that some bits have been asked for, and let $g$ be the function of the other bits that remains, with the degree $d\ge1$. Let $S$ be a set of $d$ places such that $\prod_{i\in S}x_i$ occurs in the polynomial of $g$ with a coefficient $c_S\ne0$. The function $g$ depends only on the other places, so $S$ contains no place that has been asked for. Then some non-empty subset $B\subseteq S$ changes the value of $g$ at the input $0$. Put all variables outside $S$ equal to $0$. A polynomial in the variables of $S$ remains. It contains the product of all of them with the coefficient $c_S\ne0$, and $S$ is not empty. So it is not constant on $\{0,1\}^S$, and it takes at some input another value than at $0$. Let $B$ be the set of the ones of this input.
+
+  *Step 4.* At most $2T^2d$ further questions lower the degree. Choose as many disjoint sets $S$ as in the third step as possible, say $S_1,\ldots,S_k$. The sets $B_l\subseteq S_l$ of the third step are disjoint. At the input $z$ that has the answers so far and zeros at the other places each of them changes the value of $f$. So $k\le2T^2$ by part (a). Ask for all variables in $S_1,\ldots,S_k$. Every product with $d$ variables that occurs in $g$ has a variable in one of these sets, since $k$ was the largest possible number. So after the answers have been put in, no product with $d$ variables is left.
+
+  *Step 5.* Part (b) holds. By [[ana.quantum.polynomials]] the degree is at most $2T$ at the beginning. Repeat the fourth step until the degree is $0$. Then the function that remains is constant, and its value is $f(x)$. The number of questions is at most
+  $$\sum_{d=1}^{2T}2T^2d=2T^2\cdot T(2T+1)=4T^4+2T^3.$$
+  This is the bound in part (b). $\blacksquare$
+
+  *Remarks*
+
+  Let $n$ be even and let $f(x)=1$ exactly for the two constant tables. The polynomial of $f$ is $\prod x_i+\prod(1-x_i)$, and $x_1\cdots x_n$ has the coefficient $2$. So $\deg f=n$, and a quantum method that is always right for all tables needs at least $\frac n2$ questions. With the promise that the table is constant or balanced one question is enough.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.quantum.no-promise
+requires:
+- atom: ana.quantum.questions
+  capability: apply
+  reason: The operator $O_x$ and the state at the end.
+- atom: ana.quantum.polynomials
+  capability: apply
+  reason: The degree of $f$ is at most $2T$.
+- atom: logic.lower-bounds.query
+  capability: apply
+  reason: The polynomial of a function of bits, and that it is the only one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $f(x)\ne f(y)$, then $|\psi_x-\psi_y|^2=2$ for the states at the end.
+  title: Two different answers
+- id: s2
+  output: Part (a) holds.
+  title: Few disjoint sets
+  after:
+  - s1
+- id: s3
+  output: Suppose that some bits have been asked for, and let $g$ be the function of the other bits that remains,
+    with the degree $d\ge1$.
+  title: A monomial of the highest degree
+- id: s4
+  output: At most $2T^2d$ further questions lower the degree.
+  title: One round
+  after:
+  - s2
+  - s3
+- id: s5
+  output: Part (b) holds.
+  title: All rounds
+  after:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Next/N13QuantumA/NoPromise.lean
+  declaration: Arche.Lessons.Next.N13QuantumA.NoPromise.no_promise
+  scope: Parts (a) and (b), for methods whose outcomes contain the two bits, with the decision trees and the degree
+    of logic.lower-bounds.query. The proof follows the five steps, with a family of disjoint monomials of the highest
+    degree that has as many members as possible. In step 4 the sets B_l lose the places that have already been asked
+    for, because the coefficients at these places are not shown to be 0. The remark about the two constant tables
+    is not formalised.

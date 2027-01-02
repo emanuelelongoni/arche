@@ -1,0 +1,46 @@
+id: prob.martingales.no-system.proof
+kind: proof
+cluster: prob-martingales
+status: draft
+title: Stop now or one round later
+gist: Two rules that differ only in one case, and there only by one round, show that this round is fair in this
+  case.
+body: |-
+  *The argument*
+
+  *Step 1.* (a) implies (b). The stake $H_t$ is constant on each event $A$ of the form $X_1=x_1,\ldots,X_{t-1}=x_{t-1}$. By (a) the mean of $(M_t-M_{t-1})1_A$ is $0$. Multiply by the value of $H_t$ on $A$ and add over all these events. So $E(H_t(M_t-M_{t-1}))=0$ for each $t$.
+
+  *Step 2.* (b) implies (c). Let $H_t=1$ if $\tau\ge t$, and $H_t=0$ otherwise. This is a function of $X_1,\ldots,X_{t-1}$, because $\tau\ge t$ means that $\tau\le t-1$ does not hold. The total gain is $M_\tau-M_0$.
+
+  *Step 3.* (c) implies (a). Let $0\le t<n$, and let $A$ be an event of the form $X_1=x_1,\ldots,X_t=x_t$. Let $\tau=t$ on $A$ and $\tau=t+1$ elsewhere. At the time $t$ one knows whether $A$ has happened, so $\tau$ is a stopping time. By (c) $E(M_\tau)=E(M_0)=E(M_{t+1})$, since the constant time $t+1$ is a stopping time too. The two variables $M_\tau$ and $M_{t+1}$ differ only on $A$, so $E((M_{t+1}-M_t)1_A)=0$. This is the condition in [[prob.finite.martingale]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.martingales.no-system
+requires:
+- atom: prob.finite.martingale
+  capability: apply
+  reason: What it means that a game is fair, given the first observations.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (a) implies (b).
+  title: No stakes win
+- id: s2
+  output: (b) implies (c).
+  title: To stop is a system of stakes
+  after:
+  - s1
+- id: s3
+  output: (c) implies (a).
+  title: If no rule changes the mean, each round is fair
+lean:
+  path: lean/Arche/Lessons/Next/N12Fair/NoSystem.lean
+  declaration: Arche.Lessons.Next.N12Fair.NoSystem.no_system
+  scope: The equivalence of (a), (b) and (c) on any finite probability space, for observations with values in any
+    set, by the three steps of the prose. Points with the chance 0 are allowed, and "a function of the first t observations"
+    means equal values at points with equal observations. The stakes are numbered from 0, so the stake of round
+    t+1 is a function of the first t observations.

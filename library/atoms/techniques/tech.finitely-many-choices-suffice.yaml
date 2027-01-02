@@ -1,0 +1,116 @@
+id: tech.finitely-many-choices-suffice
+kind: technique
+cluster: techniques
+status: draft
+title: Let finitely many choices suffice
+gist: Choose at each point what works near it. By compactness finitely many choices suffice. Make one choice out of them,
+  such as the least.
+body: |-
+  *What one sees*
+
+  At each point $x$ something is good enough: a distance $\delta_x>0$, an index $N_x$, an open set. One would like to have a single one for all points. The least of infinitely many positive numbers need not exist: among $1,\frac12,\frac13,\ldots$ there is none. But among finitely many positive numbers there is always a least one, and it is positive.
+
+  *The move*
+
+  (a) For each point $x$ choose what works at $x$.
+
+  (b) Show that the choice for $x$ still works at all points of an open set $U_x$ around $x$.
+
+  (c) The sets $U_x$ cover the space. If the space is compact, finitely many of them, $U_{x_1},\ldots,U_{x_k}$, cover it too. For a closed bounded interval this is [[ana.line.heine-borel]].
+
+  (d) Make one choice out of the $k$ choices: the least number, the largest index, the intersection of the sets, the product.
+
+  Step (b) is the one to prepare. Often one asks a little more at $x$, so that something is left for the points near $x$: half of $\varepsilon$, or twice the distance. In (d) check that the combined choice is still allowed and that it works wherever one of the $k$ choices works. If only finitely many things ask for a choice, (b) and (c) are not needed.
+
+  *The same move in different places*
+
+  | | The choice at a place | Why finitely many suffice | One out of all |
+  |---|---|---|---|
+  | [[grp.foundations.q-not-finitely-generated.proof-common-denominator|No finite list generates all fractions]] | the denominator of a generator | there are only finitely many generators | the product |
+  | [[ana.cont.uniform.proof-by-coverings|One tolerance for a whole interval]] | a distance $\delta_x$ at the point $x$ | the interval is closed and bounded | the smallest |
+  | [[top.compact.dini.proof|Rising functions and their limit]] | an index with an error less than $\varepsilon$ at $x$ | the error stays small near $x$; the space is compact | the largest |
+  | [[top.sep.compact.proof|Room between a point and a compact set]] | disjoint open sets around $x$ and around a point $y$ of $K$ | those around the points $y$ cover $K$ | the intersection of those around $x$ |
+  | [[ring.points.continuous.proof|Functions without a common zero]] | a function that is not $0$ at $x$ | it is not $0$ near $x$ either | the sum of the squares |
+  | [[geo.integral.between.proof|A polyhedron around a convex body]] | for a border point $x$ of a larger copy, a half-space around the body without $x$ | it misses all points near $x$; the border is compact | the intersection |
+
+  The last column changes most. What fits is what each single choice needs: a tolerance may become smaller, an index larger, and a sum of squares is $0$ only where all the functions are $0$. Each of these operations can be bad for infinitely many choices. The intersection of all intervals $(-\frac1n,\frac1n)$ is $\{0\}$, which is not open in $\mathbb R$.
+
+  *Where it fails*
+
+  *Finitely many may not be enough.* The function $\frac1x$ is continuous on $(0,1]$, so each point has its tolerance for $\varepsilon=1$. But $\frac1n$ and $\frac1{n+1}$ are as close as one likes for large $n$, and their values differ by $1$. No tolerance serves all points. The interval lacks the point $0$, and (c) is false. See [[ana.cont.false-uniform-open.witness]].
+
+  *The choice may not work near by.* Let $f_n$ be the tent on $[0,1]$ with the height $1$ at $\frac1n$ that is $0$ at $0$ and from $\frac2n$ on. At each point the values are $0$ from some index on. At the point $0$ every index is good, but arbitrarily near to $0$ there are points $\frac1n$ with $f_n(\frac1n)=1$. So (b) fails at $0$, although the interval is compact. In Dini's theorem the functions rise, and this makes (b) true. See [[ana.exchange.false-continuous-limit.witness]].
+
+  *Finitely many choices may have nothing in common.* For $2$ there is a prime that divides it, and for $3$ there is one. No prime divides both. Only two choices were made, but (d) fails.
+
+  *Not the same*
+
+  Ask who needs the choice. If all points of a space need it, compactness has to help. If the claim speaks of finitely many elements only, use [[tech.reduce-to-finitely-many]]. If different places may keep different answers, use [[tech.agree-on-overlaps-and-glue]].
+
+  *Try it*
+
+  - [[ana.cont.extreme]]: a continuous function on $[a,b]$ has a largest value. Suppose that it has none. What can be chosen for each point, and what is wrong with the best of finitely many choices?
+  - [[lin.coords.gather]]: a chain of independent sets of vectors has an independent union. Who chooses here, and why is no topology needed?
+  - [[geo.manifolds.flow]], part (d): a solution that stays in a compact set goes on for ever. Which number belongs to each point of the compact set?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- ana.cont.extreme
+- ana.cont.false-uniform-open.witness
+- ana.cont.uniform.proof-by-coverings
+- ana.exchange.false-continuous-limit.witness
+- ana.line.heine-borel
+- geo.integral.between.proof
+- geo.manifolds.flow
+- grp.foundations.q-not-finitely-generated.proof-common-denominator
+- lin.coords.gather
+- ring.points.continuous.proof
+- tech.agree-on-overlaps-and-glue
+- tech.reduce-to-finitely-many
+- top.compact.dini.proof
+- top.sep.compact.proof
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.finitely-many-choices-suffice
+  name: Let finitely many choices suffice
+  cue: At each point there is a number, a set or a function that works, and one is wanted that works for all points.
+  move: Choose at each point what works near it. By compactness finitely many choices suffice. Make one choice out of
+    them, such as the least.
+  near:
+  - tech.reduce-to-finitely-many
+  - tech.agree-on-overlaps-and-glue
+  - tech.open-and-closed
+  - tech.split-into-few-and-small
+requires:
+- atom: top.family.compact
+  capability: read
+  reason: Compact means that among open sets that cover the space there are always finitely many that already cover it.
+relations:
+- relation: confusable-with
+  target: tech.reduce-to-finitely-many
+  reason: There the claim itself names only finitely many elements, and one forgets the rest. Here all points matter,
+    and compactness shows that finitely many of them can speak for the others.
+- relation: confusable-with
+  target: tech.agree-on-overlaps-and-glue
+  reason: There each piece keeps its own answer and the answers are put together. Here one answer has to serve everywhere.
+- relation: confusable-with
+  target: tech.open-and-closed
+  reason: There a claim spreads from one place to all. Here it is known near every place from the beginning, and only
+    a common size is missing.
+- relation: confusable-with
+  target: tech.split-into-few-and-small
+  reason: There infinitely many terms remain, but they are small together. Here the other choices are not used at all.

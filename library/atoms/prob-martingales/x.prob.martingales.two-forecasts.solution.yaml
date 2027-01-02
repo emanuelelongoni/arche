@@ -1,0 +1,48 @@
+id: x.prob.martingales.two-forecasts.solution
+kind: solution
+cluster: prob-martingales
+status: draft
+title: One of the two is mostly wrong
+gist: When the two contradict each other, one of them is wrong, and an honest forecaster is wrong only in a tenth
+  of such cases.
+body: |-
+  *The argument*
+
+  Let $F$ be the event that the first one says at least $\frac9{10}$, let $G$ be the event that the second one says at most $\frac1{10}$, and let $C$ be the event that both happen.
+
+  *Step 1.* An honest forecaster is rarely wrong. The event $F$ consists of whole cases of what the first one can know. In each of them $A$ fails with a chance of at most $\frac1{10}$. So $A$ fails and $F$ happens with a chance of at most $\frac1{10}P(F)$. In the same way $A$ and $G$ happen together with a chance of at most $\frac1{10}P(G)$.
+
+  *Step 2.* Part (a). If $C$ happens, then either $A$ fails and $F$ has happened, or $A$ and $G$ have happened. So $10\,P(C)\le P(F)+P(G)$. And $P(F)+P(G)=P(F\text{ or }G)+P(C)\le1+P(C)$. So $9\,P(C)\le1$.
+
+  *Step 3.* Part (b). Take $18$ equally likely points. The event $A$ consists of the points $1$ to $9$. The first forecaster only learns whether the point is one of $1$ to $10$, and the second whether it is one of $9$ to $18$. If the point is one of $1$ to $10$, the first one says $\frac9{10}$. If it is one of $9$ to $18$, the second one says $\frac1{10}$, since only $9$ belongs to $A$. Both happens for the points $9$ and $10$, so with the chance $\frac2{18}=\frac19$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.prob.martingales.two-forecasts
+requires:
+- atom: prob.independence.definition
+  capability: apply
+  reason: The chance of an event, given what is known.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: An honest forecaster is rarely wrong.
+  title: Two bounds
+- id: s2
+  output: Part (a).
+  title: The bound for the contradiction
+  after:
+  - s1
+- id: s3
+  output: Part (b).
+  title: An example
+lean:
+  path: lean/Arche/Lessons/Next/N12Fair/TwoForecasts.lean
+  declaration: Arche.Lessons.Next.N12Fair.TwoForecasts.two_forecasts
+  scope: 'Both parts, by the three steps of the prose. In (a) the forecasters know two functions on any finite probability
+    space, with values in any sets, so any two partitions are allowed; points may have the chance 0, and on a case
+    with the chance 0 a forecaster may say anything. In (b) the example with 18 equally likely points is computed,
+    numbered from 0 to 17: the forecasts are 9/10 and 1/10 where the prose says so, and the chance is exactly 1/9.'

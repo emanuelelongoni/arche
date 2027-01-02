@@ -1,0 +1,44 @@
+# Two proofs that minus times minus is plus among the integers. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two ways that rise to one goal, (-1)(-1) = 1. Left, by calculation: the class [0, 1] times itself is [1, 0]. Right, from the laws: in every commutative ring (-x)(-y) = xy, which rests on the law x(y + z) = xy + xz. This way also needs the room in the middle, the integers obey these laws. The left room and the middle one rest on the integers as classes of pairs, with the decreed rule for products.
+caption: 'The left stem calculates with the rule that we decreed. The right stem does not ask what $-1$ is: it holds wherever the laws hold, and so no other rule would have done. That the integers are such a place, says the room in the middle.'
+height: {wide: 556, narrow: 730}
+ground: {wide: 418, narrow: 580}
+rooms:
+  goal:
+    text: '$(-1) \cdot (-1) = 1$'
+    wide: [50, 50, 46, 82]
+    narrow: [50, 50, 80, 82]
+    tone: goal
+  left:
+    text: '$[0, 1] \cdot [0, 1]$<br>$= [1, 0]$'
+    wide: [17, 240, 29, 118]
+    narrow: [19, 232, 37, 128]
+  middle:
+    text: 'The integers<br>obey the laws'
+    wide: [50, 240, 29, 118]
+    narrow: [50, 408, 42, 124]
+  right:
+    text: 'Always<br>$(-x)(-y) = xy$'
+    wide: [83, 240, 29, 118]
+    narrow: [81, 232, 37, 128]
+  lower-left:
+    text: 'Pairs $[m, n]$<br>and their rule<br>for products'
+    wide: [30, 482, 40, 112]
+    narrow: [24, 656, 44, 124]
+    tone: ground
+  lower-right:
+    text: 'The laws, with<br>$x(y + z) = xy + xz$'
+    wide: [77, 482, 36, 112]
+    narrow: [77, 656, 42, 124]
+    tone: ground
+struts:
+  - [left, goal, 14, -20]
+  - [middle, goal, 14, 0]
+  - [right, goal, 14, 20]
+  - [lower-left, left, 14, [-10, -24]]
+  - [lower-left, middle, 14, 10]
+  - [lower-right, right, 14, [10, 24]]
+routes:
+  - {text: by the rule, wide: [14, 136], narrow: [14, 140]}
+  - {text: from the laws, wide: [86, 136], narrow: [86, 140]}

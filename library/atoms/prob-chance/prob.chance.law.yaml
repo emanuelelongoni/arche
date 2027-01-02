@@ -1,0 +1,25 @@
+id: prob.chance.law
+kind: definition
+cluster: prob-chance
+status: draft
+title: The law of a random variable
+gist: What remains of a random variable if one forgets the outcomes and keeps only how much chance lies on each
+  value.
+body: |-
+  Let $\Omega$ be a finite probability space, $S$ a set, and $X:\Omega\to S$ a random variable. For $B\subseteq S$ we write $X\in B$ for the event $X^{-1}(B)$, the set of all outcomes $\omega$ with $X(\omega)\in B$. The *law* of $X$, also called its *distribution*, is the function
+  $$P_X(B)=P(X\in B)\qquad(B\subseteq S).$$
+
+  In particular the value $s\in S$ gets the weight $P_X(\{s\})=P(X=s)$. This is the sum of the weights of all outcomes that $X$ sends to $s$, and it is $0$ if there are none. One can think of the weight of each outcome as sand that $X$ carries from $\omega$ to $X(\omega)$. The law says how much sand lies at each place afterwards.
+
+  Two random variables with values in $S$ *have the same law* if $P(X\in B)=P(Y\in B)$ for all $B\subseteq S$. It is enough that $P(X=s)=P(Y=s)$ for all $s\in S$. They may be defined on different probability spaces.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.space
+  capability: read
+  reason: Know outcomes, their weights, and random variables as functions of the outcome.
+- atom: set.maps.there-and-back
+  capability: recognise
+  reason: The event that the value lies in a given set is an inverse image.

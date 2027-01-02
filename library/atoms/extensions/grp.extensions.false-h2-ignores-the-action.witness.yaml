@@ -13,3 +13,23 @@ source:
 refutes: grp.extensions.false-h2-ignores-the-action
 references:
 - grp.extensions.two-cocycle
+requires:
+- atom: grp.extensions.two-cocycle
+  capability: read
+  reason: The witness compares two actions on $A$, so the definition of $H^2$ for a $Q$-module is needed.
+- atom: grp.extensions.h2-of-cyclic
+  capability: apply
+  reason: The computations $H^2\cong V_4$ and $H^2=0$ use the formula for $H^2$ of the cyclic group $C_2$ in terms of $A^Q$ and $N(A)$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The kernel is $A=V_4=(\mathbb{Z}/2)^2$, whose elements and addition are used for both actions.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The quotient is the cyclic group $C_2$ with generator $t$, which gives the action being varied.
+lean:
+  path: lean/Arche/Lessons/Sol/First/B05.lean
+  declaration: Arche.Lessons.Sol.First.B05.h2DependsOnAction
+  scope: 'For Q of order 2 and the four-group: H^2 has four elements with the trivial action and vanishes with the
+    swap, where every extension splits and its middle group is isomorphic to D4; for A = Z it has two elements with
+    the trivial action and one with negation; so the claim is false. The remark on where the argument fails is left
+    out.'

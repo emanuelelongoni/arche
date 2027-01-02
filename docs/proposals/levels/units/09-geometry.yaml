@@ -10,172 +10,19 @@ treatises:
       - id: affine
       - id: plane-motions
       - id: triangle
-        question: What does a triangle know?
-        readings:
-          - id: when-three-lines-meet-point
-            question: When do three lines meet in a point?
-            role: spine
-            atoms:
-              - geo.plane.ceva
-              - geo.plane.menelaus
-              - geo.plane.desargues
-              - geo.triangles.routh
-          - id: which-points-belong-triangle
-            question: Which points belong to a triangle?
-            role: spine
-            atoms:
-              - geo.plane.euler-line
-              - geo.plane.fermat
-              - geo.plane.heron
-              - geo.triangles.pedal
-              - geo.triangles.simson
-              - geo.triangles.square-roots
-          - id: how-circles-placed
-            question: How are its circles placed?
-            role: spine
-            atoms:
-              - geo.triangles.euler-distance
-              - geo.triangles.feuerbach
-              - geo.triangles.erdos-mordell
-          - id: why-strange-triangles-come-out
-            question: Why do strange triangles come out equilateral?
-            role: tangent
-            atoms:
-              - geo.plane.morley
-              - geo.plane.napoleon
-              - geo.triangles.steiner-lehmus
       - id: circles
-        question: What survives when circles may become lines?
-        readings:
-          - id: what-inversion-keep
-            question: What does inversion keep?
-            role: spine
-            atoms:
-              - geo.inversion.circles
-              - geo.inversion.ptolemy
-              - geo.inversion.stereographic
-              - geo.inversion.touching
-          - id: how-circles-fit-together
-            question: How do circles fit together?
-            role: spine
-            atoms:
-              - geo.inversion.apollonius
-              - geo.inversion.coaxal
-              - geo.inversion.descartes
-              - geo.inversion.miquel
-              - geo.inversion.steiner
-          - id: which-maps-sphere-these
-            question: Which maps of the sphere are these?
-            role: spine
-            atoms:
-              - geo.inversion.moebius
-              - geo.projective.mobius-circles
-              - grp.linear.fixed-points-of-mobius-maps
-              - grp.linear.mobius-fixed-points-from-eigenlines
       - id: incidence
-        question: What does a set of points force on its lines?
-        readings:
-          - id: there-line-through-exactly-two
-            question: Is there a line through exactly two points?
-            role: spine
-            atoms:
-              - geo.plane.sylvester-gallai
-              - comb.algebraic.lines
-              - comb.incidence.lines
-          - id: how-often-can-points-lines
-            question: How often can points and lines meet?
-            role: spine
-            atoms:
-              - comb.probabilistic.crossing
-              - comb.probabilistic.incidences
-              - comb.incidence.unit-distances
-              - comb.incidence.joints
-          - id: how-much-area-lattice-polygon
-            question: How much area does a lattice polygon have?
-            role: tangent
-            atoms:
-              - geo.plane.pick
-              - geo.lattice-polytopes.pick
-              - geo.lattice-polytopes.unimodular
   - id: projective-t
     title: Lines only
     about: Projective geometry and conics.
     inquiries:
       - id: projective
       - id: conics
-        question: What is a conic?
-        readings:
-          - id: why-distances-cones-equations-give
-            question: Why do distances, cones and equations give the same curves?
-            role: spine
-            atoms:
-              - geo.conics.dandelin
-              - geo.conics.dandelin-ellipse
-              - geo.conics.dandelin-hyperbola
-              - geo.conics.dandelin-parabola
-              - geo.conics.focal
-              - geo.conics.quadrics
-            nearby:
-              - geo.conics.ruled
-          - id: where-rays-light-go
-            question: Where do rays of light go?
-            role: spine
-            atoms:
-              - geo.conics.reflection
-              - geo.conics.reflection-parabola
-              - geo.conics.graves
-              - geo.conics.confocal
-          - id: how-many-points-fix-conic
-            question: How many points fix a conic?
-            role: spine
-            atoms:
-              - geo.projective.five-points
-              - geo.projective.pascal
-              - geo.projective.conic-parametrised
-              - geo.conics.brianchon
-              - geo.conics.normal-form
-              - geo.plane.pascal
-          - id: when-chain-tangents-close
-            question: When does a chain of tangents close?
-            role: spine
-            atoms:
-              - geo.conics.euler-triangle
-              - geo.conics.poncelet
-              - geo.conics.tangent-map
   - id: curves-surfaces
     title: Curves and surfaces
     about: Curvature, seen from outside and from inside.
     inquiries:
       - id: curves
-        question: What does bending say about a curve?
-        readings:
-          - id: curvature-determine-curve
-            question: Does curvature determine a curve?
-            role: spine
-            atoms:
-              - geo.curves.curvature
-              - geo.curves.frenet
-              - geo.curves.nested
-          - id: what-must-every-closed-curve
-            question: What must every closed curve do?
-            role: spine
-            atoms:
-              - geo.curves.rotation-index
-              - geo.curves.fenchel
-              - geo.curves.four-vertex
-              - geo.curves.convex
-              - top.intersections.self-intersection
-              - top.intersections.whitney-graustein
-          - id: which-curves-roll-swing-keep
-            question: Which curves roll, swing and keep their width?
-            role: tangent
-            atoms:
-              - geo.curves.barbier
-              - geo.curves.cycloid
-              - ana.variations.brachistochrone
-              - ana.variations.chain
-            nearby:
-              - geo.curves.crofton
       - id: inside-surface
         question: How can someone inside a surface know that it is curved?
         readings:
@@ -281,6 +128,8 @@ treatises:
           - id: which-triangles-tile-which-surface
             question: Which triangles tile which surface?
             role: tangent
+            note: >-
+              Show the triangle of geo.tilings.eg-smallest before the bound of top.surfaces.symmetries. Its area is $\frac\pi{42}$, and a surface of genus $g\ge2$ has the hyperbolic area $4\pi(g-1)$. So the bound $84(g-1)$ is half the number of such triangles that have this area together. Half, because symmetries that reflect are not counted.
             atoms:
               - grp.free.triangle-presentation-symmetry
               - grp.free.polyhedral-presentations
@@ -294,26 +143,6 @@ treatises:
     inquiries:
       - id: positive-weights
       - id: helly
-        question: When must many convex sets share a point?
-        readings:
-          - id: what-few-points-decide
-            question: What do few points decide?
-            role: spine
-            atoms:
-              - geo.convex.caratheodory
-              - geo.convex.radon
-              - geo.convex.helly
-              - geo.discrete.colourful-caratheodory
-              - geo.discrete.helly-variants
-              - geo.discrete.tverberg
-          - id: when-can-wall-put-between
-            question: When can a wall be put between?
-            role: spine
-            atoms:
-              - geo.convex.nearest-point
-              - geo.convex.separation
-              - geo.convex.extreme
-              - geo.convex.cone-closed
       - id: lattice-points
         question: When must a convex body contain a lattice point?
         readings:
@@ -377,27 +206,6 @@ treatises:
               - nt.ideals.small-elements
               - nt.ideals.class-finite
       - id: polytopes
-        question: How many faces can a polytope have?
-        readings:
-          - id: what-face
-            question: What is a face?
-            role: spine
-            atoms:
-              - geo.polytopes.faces
-              - geo.polytopes.two-descriptions
-              - geo.polytopes.euler
-          - id: which-counts-possible
-            question: Which counts are possible?
-            role: spine
-            atoms:
-              - geo.polytopes.cyclic
-              - geo.polytopes.dehn-sommerville
-              - geo.polytopes.balinski
-          - id: what-edges-alone-determine
-            question: What do the edges alone determine?
-            role: tangent
-            atoms:
-              - geo.polytopes.kalai
       - id: cut-and-paste
         question: When can one solid be cut up and made into another?
         readings:
@@ -687,3 +495,112 @@ treatises:
               - geo.tropical.bezout
               - geo.tropical.kapranov
               - geo.tropical.valuations
+  - id: forms-on-spaces
+    title: Spaces with a form, spaces over the complex numbers
+    about: Where mechanics, complex analysis and algebra give a manifold its structure.
+    inquiries:
+      - id: phase-space
+        question: What is left of mechanics when all coordinates are forgotten?
+        readings:
+          - id: no-local-shape
+            question: Why has a symplectic space no local shape?
+            role: spine
+            atoms:
+              - geo.mechanics.symplectic-determinant
+              - geo.mechanics.hamilton
+            missing:
+              - kind: statement
+                what: 'Darboux''s theorem: near every point a symplectic form has the standard form in suitable coordinates'
+                why: It is the contrast to curvature.
+          - id: divide-by-symmetry
+            question: What happens to a phase space when a symmetry is divided out?
+            role: spine
+            atoms:
+              - geo.mechanics.poisson
+            missing:
+              - kind: statement
+                what: The reduction of Marsden and Weinstein for a free and proper action at a regular value of the moment
+                  map
+                why: It explains why each symmetry removes two dimensions.
+      - id: harmonic-forms
+        question: Which form represents a hole best?
+        readings:
+          - id: one-harmonic-form
+            question: Why does every class contain exactly one harmonic form?
+            role: spine
+            atoms:
+              - geo.manifolds.de-rham
+            missing:
+              - kind: statement
+                what: 'Hodge''s theorem: on a closed oriented Riemannian manifold every class of closed forms contains one
+                  harmonic form'
+                why: The method of the nearest point, for cohomology.
+          - id: complex-splits
+            question: How do complex coordinates split the holes?
+            role: spine
+            atoms:
+              - geo.riemann-roch.dbar
+            missing:
+              - kind: statement
+                what: The Hodge decomposition of the cohomology of a compact Kähler manifold
+                why: May have to be quoted; Riemann surfaces are the case that the library proves.
+      - id: coherent
+        question: How many functions with given poles has a variety of any dimension?
+        readings:
+          - id: count-on-projective-space
+            question: What is the cohomology of projective space?
+            role: spine
+            atoms:
+              - top.sheaves.cech
+              - geo.schemes.structure-sheaf
+            missing:
+              - kind: statement
+                what: The cohomology of the line bundles on projective space over a field
+                why: The calculation on which all finiteness theorems rest.
+          - id: why-finite
+            question: Why is it always finite?
+            role: spine
+            atoms:
+              - ring.dimension.hilbert
+            missing:
+              - kind: statement
+                what: 'Serre''s theorem: the cohomology of a coherent sheaf on a projective scheme over a field has finite
+                  dimension and vanishes after enough twisting'
+                why: It gives the Hilbert polynomial its meaning.
+      - id: curves-on-surface
+        question: How can a curve meet itself a negative number of times?
+        readings:
+          - id: move-or-count
+            question: How does one count when nothing can be moved?
+            role: spine
+            atoms:
+              - geo.blow-ups.crossings
+              - geo.classical-varieties.twenty-seven
+            missing:
+              - kind: statement
+                what: There is one symmetric bilinear intersection number for divisors on a smooth projective surface that
+                  respects linear equivalence and counts the points of transversal curves
+                why: It makes sense of the self-intersection minus one.
+          - id: fans
+            question: What does a picture of cones know about a variety?
+            role: tangent
+            atoms:
+              - geo.lattice-polytopes.ehrhart
+            missing:
+              - kind: statement
+                what: A fan of rational cones determines a normal toric variety, complete exactly if the cones fill the space
+                why: The dictionary between polytopes and varieties.
+      - id: points-and-holes
+        question: What do solutions modulo $p$ know about the complex solutions?
+        readings:
+          - id: count-as-trace
+            question: How can one count points by a trace?
+            role: spine
+            atoms:
+              - nt.elliptic.hasse
+              - geo.riemann-surfaces.monodromy
+            missing:
+              - kind: statement
+                what: 'The Weil conjectures for curves: rationality, functional equation and the bound for the zeros of the
+                  zeta function'
+                why: Proved for elliptic curves here; the general case may have to be quoted.

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "make-it-zero" of the inquiry "adding-scaling" in docs/proposals/levels (issue 1297)
 checks: dev.lin.spaces.quotient.make-it-zero/checks/
 mathematics: dev.lin.spaces.quotient.make-it-zero/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -16,6 +18,8 @@ A cube has eight corners. You see seven: [six in a hexagon, and one in the middl
   The cube, seen along its diagonal. A corner is named by its three coordinates. Two corners have the same place in the middle.
 
 What has become of space? Every line in the direction of sight has shrunk to one point. The whole line through $(0, 0, 0)$ and $(1, 1, 1)$ is now the point in the middle, and we call it zero.
+
+::live lin-spaces/sight
 
 :::write guess line
 Somebody shows you two points of the picture, but not from which points of space they come. Can you still add them? Guess in one line.
@@ -39,6 +43,10 @@ Let $W$ be a subspace of a vector space $V$. The *coset* of $v$ is the set $v + 
 $$\begin{aligned} (v + W) + (v' + W) &= (v + v') + W, \\ r(v + W) &= rv + W . \end{aligned}$$
 
 Its zero is the coset $0 + W = W$.
+:::
+
+:::aloud
+$V/W$ | V modulo W, or: V mod W
 :::
 
 :::atom lin.spaces.quotient-operations | Cosets can be added and scaled
@@ -81,6 +89,8 @@ Read the statement from the right to the left too. If $S$ is any linear map on $
 ::drills maps-out
 
 *For the hikers.* A linear expression $ax + by + cz$ changes by $(a + b + c)\,t$ if the level moves by $t$. So it makes sense for them exactly when $a + b + c = 0$.
+
+::live lin-spaces/sight show=measure
 
 ## Making the kernel zero
 

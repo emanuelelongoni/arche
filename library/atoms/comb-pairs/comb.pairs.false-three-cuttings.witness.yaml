@@ -1,0 +1,36 @@
+id: comb.pairs.false-three-cuttings.witness
+kind: witness
+cluster: comb-pairs
+status: draft
+title: Four points and three directions
+gist: On four points with coordinates 0 and 1 any two points that differ in both coordinates have sums that are
+  both even or both odd.
+body: |-
+  *The example*
+
+  Let $X$ consist of the four points $(x,y)$ with $x,y\in\{0,1\}$. Divide it by the value of $x$, by the value of $y$, and by whether $x+y$ is even or odd. Each division has $n=2$ pieces with $m=2$ elements. Two points that represent the first two divisions differ in $x$ and in $y$. So they are $(0,0),(1,1)$ or $(0,1),(1,0)$. In both cases $x+y$ is even for both points or odd for both. So they do not represent the third division.
+
+  *Where the argument breaks*
+
+  For two divisions an element is a line with two ends. For three it joins three pieces at once, and for such triples it is not enough to count as in the theorem of Hall. Here every group of pieces has enough elements, and still there is no choice.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: comb.pairs.false-three-cuttings
+requires:
+- atom: comb.pairs.equal-pieces
+  capability: compare
+  reason: Any two of the three divisions have common representatives.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/Next/N7Pairs/Hall.lean
+  declaration: Arche.Lessons.Next.N7Pairs.Hall.threeCuttings
+  scope: The claim is refuted by the four points with n=m=2. The two choices for the first two divisions are found
+    by a finite check, and each lies in one piece of the third division. Of the closing remark it is formalised
+    that every group of pieces of one division has at least as many elements as pieces and still no choice exists;
+    the general comparison with Hall's theorem for triples is not formalised.

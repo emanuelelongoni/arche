@@ -3,7 +3,7 @@ kind: proof
 cluster: series
 status: draft
 body: |-
-  **Proof A of the theorem on products of cyclic groups: apply the general theorem.**
+  **Proof of the theorem on products of cyclic groups: apply the general theorem.**
 
   *Idea.* A cyclic group of prime power order is indecomposable, so each side is a Remak decomposition of the same finite group, and the general theorem matches the factors.
 
@@ -40,3 +40,8 @@ requires:
 - atom: grp.series.krull-remak-schmidt
   capability: apply
   reason: Match the coordinate subgroups of the two decompositions up to isomorphism.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesKrullRemakSchmidt1/Abelian.lean
+  declaration: Arche.Lessons.Astra.SeriesKrullRemakSchmidt1.Abelian.by_exchange
+  scope: Compares the coordinate decompositions using exchange, including empty products. Cyclic groups carry their
+    commutative structure explicitly. Both examples included.

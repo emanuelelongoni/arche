@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  **Proof A of the theorem on $PSL_2$: the determinant of the one map that works.**
+  **Proof of the theorem on $PSL_2$: the determinant of the one map that works.**
 
   *Idea.* By sharp $3$-transitivity, exactly one element of $PGL_2(F)$ carries one triple to another; the triples are in one $H$-orbit exactly when that element is in $H$, and membership of $H$ is read off the determinant modulo squares.
 
@@ -49,3 +49,15 @@ requires:
 - atom: grp.actions.orbit-stabiliser-finite-count
   capability: apply
   reason: Count the finite-field triples in each of the orbits with trivial stabiliser.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinIwasawa/Transitivity.lean
+  declaration: Arche.Lessons.CertFour.LinIwasawa.Transitivity.determinantOfTheNormalisingMap
+  scope: 'All four statements for any field F, with Mathlib''s PGL(2,F) acting on OnePoint F by its action on lines
+    in the coordinates z = ⟨(z,1)⟩ and ∞ = ⟨(1,0)⟩, H the image of SL(2,F), and triples of distinct points as embeddings
+    of Fin 3. 1: H is two-transitive. 2: there is a homomorphism to F* modulo squares that sends the class of A
+    to the class of det A, with kernel H. 3: for triples T, T'' the unique g with g·T = T'' has T'' in the H-orbit
+    of T iff its class is 1, and for fixed T the classes give a bijection from the H-orbits. 4: H is transitive
+    on triples iff every element of F is a square; for F finite of order q, H is everything and sharply three-transitive
+    if q is even, and has two orbits, each of (q+1)q(q-1)/2 triples, if q is odd. The proof is the one of the atom;
+    sharp three-transitivity of PGL(2,F), which the atom cites, is proved in Line.lean. Mathlib''s two-transitivity
+    theorems for the projective line are not used.'

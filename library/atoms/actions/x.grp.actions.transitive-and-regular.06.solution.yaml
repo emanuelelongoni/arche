@@ -20,6 +20,25 @@ references:
 - grp.actions.orbit-stabiliser.proof-coset-bijection
 - grp.actions.regular-criteria
 - grp.actions.transporter-is-coset
+requires:
+- atom: grp.actions.regular-criteria
+  capability: apply
+  reason: Part 1 identifies freedom with distinct elements sending every point to distinct points, which is the equivalence used in the last paragraph.
+- atom: grp.actions.free-action
+  capability: read
+  reason: The last paragraph calls the condition free and compares it with the distinct-image condition.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The answer says that transitivity is used only in H, so its meaning is needed.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Lines D, E and G work with $G_x$, and line G concludes $h^{-1}g \in G_x$.
+- atom: grp.actions.action
+  capability: read
+  reason: The status of lines C, G and A depends on action equations such as $g \cdot x = h \cdot x$ and $(h^{-1}g) \cdot x = x$.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The objection to line B is that counting elements needs $G$ finite, which is not assumed.
 annotations:
   technique_note:
   - None from the registry. The proof acts by an inverse to move from an equation between two images to

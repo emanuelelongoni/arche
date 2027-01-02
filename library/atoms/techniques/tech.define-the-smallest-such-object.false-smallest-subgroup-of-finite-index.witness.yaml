@@ -14,3 +14,15 @@ refutes: tech.define-the-smallest-such-object.false-smallest-subgroup-of-finite-
 references:
 - grp.order.false-finite-index-intersections
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.zoo.z-subgroups
+  capability: apply
+  reason: The subgroup theorem for $\mathbb{Z}$ identifies the subgroups as $m\mathbb{Z}$ and guarantees that each $2m\mathbb{Z}$ is again one.
+- atom: grp.cosets.index
+  capability: read
+  reason: The definition of index tells which subgroups have finite index and that $\lbrace 0\rbrace$ has infinite index.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B39.lean
+  declaration: Arche.Lessons.Sol.L8.B39.no_smallest_finite_index
+  scope: The finite-index subgroups of the integers are classified, none is smallest, their intersection is zero
+    of infinite index, the claim is false, and it holds in every finite group.

@@ -13,8 +13,15 @@ source:
   first: 184
   last: 190
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $C_p^n$ is the $n$-fold direct product in which the subgroups of order $p^k$ are counted.
+- atom: grp.zoo.cn
+  capability: read
+  reason: The factors $C_p$ in $C_p^n$ are cyclic groups of order $p$.
 relations:
 - relation: same-idea-as
   target: grp.linear.order-of-gl
-  reason: Proof B of the subgroup count counts ordered linearly independent k-tuples by successive choices,
+  reason: The basis-counting proof of the subgroup count counts ordered linearly independent k-tuples by successive choices,
     which for k = n is the count of ordered bases giving the order of GL_n(F_p).

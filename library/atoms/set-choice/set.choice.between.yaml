@@ -1,0 +1,20 @@
+id: set.choice.between
+kind: statement
+cluster: set-choice
+status: draft
+title: Two weaker axioms of choice
+gist: The axiom of choice gives dependent choice, and dependent choice gives countable choice.
+body: |-
+  The following is proved without the axiom of choice.
+
+  (a) Let $X$ and $R$ be as in the axiom of dependent choice, and suppose that there is a choice function on the non-empty subsets of $X$. Then there is a sequence as this axiom demands. So the axiom of choice implies the axiom of dependent choice.
+
+  (b) The axiom of dependent choice implies the axiom of countable choice.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.choice.dependent
+  capability: read
+  reason: The two weaker axioms.

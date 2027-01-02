@@ -1,0 +1,167 @@
+owner: dev.grp.series.jordan-holder.two-routes-down
+piles:
+- name: rule
+  title: Allowed or not?
+  show: 2
+  place: after the statement on finite groups
+  note: '*Only neighbours count.* Is each subgroup normal in the one directly before it, and is every quotient simple?'
+  items:
+  - id: dev.grp.series.jordan-holder.two-routes-down/s3-route
+    marks:
+      purpose: check-route
+      capability: apply
+      about:
+      - grp.series.composition-series
+      needs: []
+      world: S3
+      load: 1
+      belief: Any chain of subgroups into which no subgroup fits is a composition series.
+    form: yesno
+    question: Is $S_3 > \lbrace e, (1\,2) \rbrace > \lbrace e \rbrace$ a composition series?
+    answer: false
+    explanation: 'The subgroup $\lbrace e, (1\,2) \rbrace$ is not normal in $S_3$, for $(1\,3)$ carries $(1\,2)$ to $(2\,3)$. So one cannot divide by it, though it has no subgroup in between. The only composition series goes through $A_3$. That the numbers $6, 2, 1$ divide one another is not enough.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.series.jordan-holder.two-routes-down/which-complete
+    marks:
+      purpose: complete-routes
+      capability: apply
+      about:
+      - grp.series.composition-iff-unrefinable
+      needs: []
+      world: Z/12
+      load: 2
+      belief: A route is complete if its steps are small.
+    form: choice
+    many: true
+    question: Which chains are composition series of the hours of a clock, $\mathbb Z/12$? A subgroup is named by its number of elements.
+    options:
+    - $12, 4, 2, 1$
+    - $12, 6, 3, 1$
+    - $12, 4, 1$
+    - $12, 6, 4, 1$
+    answer:
+    - 0
+    - 1
+    notes:
+    - ''
+    - ''
+    - The subgroup with two elements can be inserted.
+    - The subgroup with four elements does not lie in the one with six.
+    explanation: 'All quotients are cyclic here, and a finite cyclic group is simple exactly if its number of elements is a prime. So every quotient must have a prime number of elements, and each number must divide the one before. In $12, 4, 1$ the last quotient has four elements, so a step is missing. In $12, 6, 4, 1$ the third is not contained in the second, since $4$ does not divide $6$.'
+    lean:
+      status: open
+      scope: To be written.
+- name: table
+  title: Fill in the table
+  show: 2
+  place: after the bench with two routes
+  note: '*Four neighbours.* For a finite group, divide the entry at the top left by the size of the product of the groups below and to the right. In any group the quotient is more than $\lbrace e \rbrace$ exactly if this product is not the whole group at the top left.'
+  items:
+  - id: dev.grp.series.jordan-holder.two-routes-down/v4-table
+    marks:
+      purpose: fill-table
+      capability: apply
+      about:
+      - grp.series.jordan-holder
+      needs: []
+      world: V4
+      load: 2
+      belief: Two routes through different subgroups have nothing in common.
+    form: numbers
+    question: The group $V = \lbrace e, a, b, c \rbrace$ of the rectangle has the routes $V > \lbrace e, a \rbrace > \lbrace e \rbrace$ and $V > \lbrace e, b \rbrace > \lbrace e \rbrace$. How many elements has the quotient
+    rows:
+    - in the first row and first column?
+    - in the first row and second column?
+    - in the second row and first column?
+    - in the second row and second column?
+    answer:
+    - 1
+    - 2
+    - 2
+    - 1
+    explanation: In the first place $V$ is divided by $\lbrace e, a \rbrace\lbrace e, b \rbrace = V$. So the two pieces change places.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.series.jordan-holder.two-routes-down/same-route-twice
+    marks:
+      purpose: table-of-equal-routes
+      capability: explain
+      about:
+      - grp.series.jordan-holder
+      needs: []
+      world: any
+      load: 3
+      belief: If the two routes are equal, all places of the table are filled.
+    form: choice
+    question: The same composition series with at least two steps is taken for both routes. In which places of the table does a quotient stand that is not trivial?
+    options:
+    - in those on the diagonal, and no others
+    - in all places
+    - in none
+    answer: 0
+    notes:
+    - ''
+    - Each row has only one.
+    - Each row has one such place.
+    explanation: 'On the diagonal $G_i$ is divided by $G_{i+1}$, and this piece is not trivial. For $i \ne j$ let $k$ be the larger of the two numbers. Then $G_i \cap G_j = G_k$, and one of the two steps, the one on the route with the smaller number, still leaves $G_k$. So $G_k$ is divided by itself.'
+    lean:
+      status: open
+      scope: To be written.
+- name: falls-once
+  title: Everything or nothing
+  show: 2
+  place: after the theorem
+  note: '*Look into one piece of a composition series.* Each image of the second route is normal in the one before it.'
+  items:
+  - id: dev.grp.series.jordan-holder.two-routes-down/where-simple-used
+    marks:
+      purpose: use-of-simplicity
+      capability: explain
+      about:
+      - grp.series.jordan-holder
+      needs: []
+      world: proof
+      load: 2
+      belief: That the pieces are simple is needed so that the quotients are groups.
+    form: choice
+    question: Where does the proof use that the pieces are simple?
+    options:
+    - so that $Q_{ij}$ is a group
+    - so that the images in a piece can fall only once
+    - so that the images in the end are trivial
+    answer: 1
+    notes:
+    - For this it is enough that both groups are normal in $G_i \cap H_j$.
+    - ''
+    - The last group of the second route is $\lbrace e \rbrace$ in any case.
+    explanation: If a piece is not simple, the images in it may fall in several steps. For the routes $4, 1$ and $4, 2, 1$ of the cyclic group with four elements the only row has two places with two elements each.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.series.jordan-holder.two-routes-down/steps-known
+    marks:
+      purpose: use-theorem
+      capability: apply
+      about:
+      - grp.series.jordan-holder
+      needs: []
+      world: order 48
+      load: 3
+      belief: The number of steps depends on how one goes down.
+    form: numbers
+    question: A group has a composition series with factors of the orders $2, 3, 2, 2, 2$.
+    rows:
+    - How many steps has any other composition series?
+    - How many of its factors have three elements?
+    - How many elements has the group?
+    answer:
+    - 5
+    - 1
+    - 48
+    explanation: By the theorem the factors are the same for every composition series, up to isomorphism and order. So there are always five, and one of them has three elements. The orders multiply to the number of elements.
+    lean:
+      status: open
+      scope: To be written.

@@ -17,3 +17,22 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.order.m3-n5-criterion
+  capability: read
+  reason: The target $M_3$ has five elements with three middle elements, and that is the pattern to locate in each lattice.
+- atom: grp.order.pentagon-criterion
+  capability: read
+  reason: The pentagon $N_5$ is the other five-element pattern whose copy the question asks for.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: read
+  reason: A sublattice is what the requested copies inside the four given lattices must be.
+- atom: grp.order.equivalence-and-partition
+  capability: read
+  reason: The notions of partition and equivalence relation are what the refinement order and the block-intersection meet use in parts (c) and (d).
+- atom: grp.order.generated-equivalence
+  capability: read
+  reason: The join of two partitions in parts (c) and (d) is described through the equivalence relation they generate.
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: The first two parts take the subgroup lattices of $C_3 \times C_3$ and $S_3$ as the lattices to inspect.

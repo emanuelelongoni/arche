@@ -20,3 +20,16 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.order.galois-connection
+  capability: read
+  reason: The lines to be ordered all concern the defining equivalence of the Galois connection between $P$ and $Q$.
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: Line C applies the order-reversing map $f$ to an inequality, so the meaning of reversing order is needed.
+- atom: grp.order.poset
+  capability: read
+  reason: Line D invokes antisymmetry in $Q$, which is part of the definition of a poset.
+- atom: cat.graphs.idempotent-set
+  capability: read
+  reason: Line E speaks of $g\circ f$ being idempotent, so the definition of an idempotent function is needed to examine that line.

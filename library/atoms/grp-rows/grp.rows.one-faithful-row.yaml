@@ -1,0 +1,23 @@
+id: grp.rows.one-faithful-row
+kind: statement
+cluster: grp-rows
+status: draft
+title: One faithful row gives all others
+gist: If a character belongs to a faithful representation and has r different values, then every irreducible character
+  occurs in one of its powers with an exponent less than r.
+body: |-
+  Let $G$ be a finite group, and let $\chi$ be the character of a faithful complex representation of $G$, which means that only $e$ acts as the identity. Let $\chi$ have exactly $r$ different values. Then for each irreducible character $\psi$ there is an $m$ with $0\le m<r$ and $\langle\chi^m,\psi\rangle\ne0$. Here $\chi^m$ is the character of the $m$-th tensor power, and $\chi^0$ is the trivial character. (Burnside, Brauer)
+
+  For the character $3,1,-1,0,-1$ of $S_4$ the square contains all irreducible characters except the sign, and the sign first occurs in the cube.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.extensions.character-determines-representation
+  capability: read
+  reason: How often an irreducible character occurs is an inner product.
+relations:
+- relation: uses
+  target: grp.extensions.permutation-character
+  reason: The regular representation is faithful with two values, so there the power with exponent one is enough.

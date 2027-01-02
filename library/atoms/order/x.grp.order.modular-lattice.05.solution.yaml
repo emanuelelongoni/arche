@@ -23,6 +23,19 @@ references:
 - grp.order.product-order
 - grp.order.sublattice-and-homomorphism
 - grp.products.direct-product
+requires:
+- atom: grp.order.modular-lattice
+  capability: apply
+  reason: Part (a) substitutes $x\wedge z$ in the modular identity and conversely reads the identity with $x\le z$.
+- atom: grp.order.product-order
+  capability: apply
+  reason: Part (b) computes meets and joins in the product order coordinate by coordinate.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: apply
+  reason: Part (b) applies the surjective homomorphism to the identity using preservation of meets and joins.
+- atom: grp.order.distributive-lattice
+  capability: apply
+  reason: Part (c) runs the same product and image arguments for the distributive law.
 annotations:
   technique_note:
   - None from the registry. Part (a) substitutes $x \wedge z$ for $x$; part (b) checks an identity coordinate

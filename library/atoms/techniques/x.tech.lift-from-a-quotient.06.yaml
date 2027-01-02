@@ -13,3 +13,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $N$ is assumed normal in the finite group $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The hypothesis concerns a normal Sylow subgroup of the quotient $G/N$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Both the hypothesis and the conclusion speak of Sylow $p$-subgroups.

@@ -16,3 +16,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: The additive groups $\mathbb{Z}/4$ in the definition of $A$ are cyclic groups of order $4$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $A=\mathbb{Z}/4\times\mathbb{Z}/4$ is a direct product of two groups.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (a) speaks of cyclic subgroups of $A$.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The questions concern subgroups of order $4$ and of order $2$.
+- atom: grp.products.complement
+  capability: read
+  reason: Both parts ask whether the given subgroups have a complement in $A$.

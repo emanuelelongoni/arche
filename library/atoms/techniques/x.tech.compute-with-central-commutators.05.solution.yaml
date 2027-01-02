@@ -26,6 +26,25 @@ references:
 - grp.nilpotent.coprime-orders-commute
 - grp.solvable.central-commutator-powers
 - tech.compute-with-central-commutators
+requires:
+- atom: grp.solvable.central-commutator-powers
+  capability: apply
+  reason: Since $[x,y]$ commutes with $x$ and $y$, the rule $[x^m,y^n] = [x,y]^{mn}$ gives $[x,y]^8 = [x^8,y] = e$ and $[x,y]^{12} = [x,y^{12}] = e$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Thus the order of $[x,y]$ divides $\gcd(8,12) = 4$, and the examples distinguish orders $4$, $2$ and $1$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The examples are taken in $G = U_3(\mathbb{Z}/4) \times C_{24}$ with componentwise multiplication.
+- atom: grp.linear.heisenberg-group
+  capability: apply
+  reason: In $U_3(\mathbb{Z}/4)$ the triple product $(a,b,z)(a',b',z') = (a+a',b+b',z+z'+ab')$ gives central commutators and the stated element orders.
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: read
+  reason: In the cyclic group $C_{24}$ written additively, $3$ has order $8$, $8$ has order $3$ and $2$ has order $12$.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The order of a pair $(g,h)$ is the least common multiple of the orders of its entries, which gives the required orders in the product.
 annotations:
   technique_note:
   - '[[tech.compute-with-central-commutators]].'

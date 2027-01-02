@@ -19,3 +19,10 @@ source:
 references:
 - grp.homs.quotient-universal-property
 - grp.homs.third-isomorphism
+requires:
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: The inclusion of the multiples of $12$ in the multiples of $4$ produces $g$ by the universal property, and part 2 gives its image and kernel.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Applying the first isomorphism theorem to $g$ produces the displayed quotient isomorphism with the multiples of $4$ modulo the multiples of $12$.

@@ -25,17 +25,14 @@ source:
 solves: x.grp.linear.borel-and-bruhat.20
 techniques:
 - atom: tech.act-on-lines
-  citation: '[[tech.look-at-the-smallest-case]]: $SL_2$ is worked out before the general statement is
-    guessed. [[tech.rewrite-to-a-normal-form]]: the normal form $u\,P_w\,b$ is adjusted by a diagonal
-    matrix to land in $H$. [[tech.act-on-lines]] in (c).'
+  citation: '[[tech.look-at-the-smallest-case]]: $SL_2$ is worked out before the general statement is guessed. [[tech.rewrite-to-a-normal-form]]:
+    the normal form $u\,P_w\,b$ is adjusted by a diagonal matrix to land in $H$. [[tech.act-on-lines]] in (c).'
 - atom: tech.look-at-the-smallest-case
-  citation: '[[tech.look-at-the-smallest-case]]: $SL_2$ is worked out before the general statement is
-    guessed. [[tech.rewrite-to-a-normal-form]]: the normal form $u\,P_w\,b$ is adjusted by a diagonal
-    matrix to land in $H$. [[tech.act-on-lines]] in (c).'
+  citation: '[[tech.look-at-the-smallest-case]]: $SL_2$ is worked out before the general statement is guessed. [[tech.rewrite-to-a-normal-form]]:
+    the normal form $u\,P_w\,b$ is adjusted by a diagonal matrix to land in $H$. [[tech.act-on-lines]] in (c).'
 - atom: tech.rewrite-to-a-normal-form
-  citation: '[[tech.look-at-the-smallest-case]]: $SL_2$ is worked out before the general statement is
-    guessed. [[tech.rewrite-to-a-normal-form]]: the normal form $u\,P_w\,b$ is adjusted by a diagonal
-    matrix to land in $H$. [[tech.act-on-lines]] in (c).'
+  citation: '[[tech.look-at-the-smallest-case]]: $SL_2$ is worked out before the general statement is guessed. [[tech.rewrite-to-a-normal-form]]:
+    the normal form $u\,P_w\,b$ is adjusted by a diagonal matrix to land in $H$. [[tech.act-on-lines]] in (c).'
 references:
 - grp.actions.orbit-stabiliser-index
 - grp.linear.bruhat
@@ -49,12 +46,70 @@ references:
 - tech.act-on-lines
 - tech.look-at-the-smallest-case
 - tech.rewrite-to-a-normal-form
+requires:
+- atom: grp.linear.bruhat-gl2
+  capability: apply
+  reason: Statement 3 gives $g=uwb$ for an element of $SL_2(F)$ with non-zero lower-left entry, and the Bruhat decomposition keeps $B_Sw'B_S$ inside $BwB$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The groups $B$, $U$ and the diagonal matrices used to pass from $w$ to $w'$ are the triangular and diagonal subgroups.
+- atom: grp.linear.special-linear-group
+  capability: apply
+  reason: Membership in $SL_2(F)$ is tested by determinant $1$, and $B_S=B\cap SL_2(F)$ is the subgroup used in (a) and (b).
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The calculation $\det b_1=\det g/(\det u\det w')=1$ and the determinant-one condition on $n_w$ use multiplicativity of the determinant.
+- atom: grp.linear.order-of-sl
+  capability: apply
+  reason: The total $q(q-1)(1+q)=q(q^2-1)$ is identified with $|SL_2(\mathbb F_q)|$ by the order formula for $SL_2$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The computed total $q(q-1)(1+q)$ and the subgroup order give the index $q+1$, and the same ratio is used for the image of $B$ in $PGL_2$.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: Part (b) writes $PGL_2(\mathbb F_q)=GL_2(\mathbb F_q)/Z$ and uses the quotient map $\pi$.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: The subgroup $Z$ consists of scalar matrices and has order $q-1$, so scalar matrices lie in $B$ and the projective counts divide by $q-1$.
+- atom: grp.cosets.cosets-same-size
+  capability: apply
+  reason: The orders $|\pi(B)|=q(q-1)$ and $|\pi(B)\pi(w)\pi(B)|=q^2(q-1)$ are obtained by dividing the orders of $B$ and $BwB$ by the common coset size.
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: Part (c) identifies the subgroups as stabilisers of the point $\langle e_1\rangle$ of the projective line.
+- atom: grp.linear.psl2-two-transitive
+  capability: apply
+  reason: For $SL_2$ the theorem gives transitivity on the $q+1$ points of the projective line.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: The index of a point stabiliser in a transitive action on the projective line is the number $q+1$ of points.
+- atom: grp.linear.bruhat-normal-form
+  capability: apply
+  reason: In part (d) every $g\in H\cap BP_wB$ is written uniquely as $uP_wb$ with $u\in U_w$ and $b\in B$.
+- atom: grp.linear.bruhat
+  capability: apply
+  reason: The sets $H\cap BP_wB$ are disjoint and cover $H$ by the Bruhat decomposition applied inside $GL_n(F)$.
+- atom: grp.linear.bruhat-cell-size
+  capability: apply
+  reason: The sizes $q^{\ell(w)}|B_H|$ of the double cosets use the cell-size formula.
+- atom: grp.linear.flag-action
+  capability: apply
+  reason: Since $H$ contains $SL_n(F)$, it is transitive on complete flags with stabiliser $B_H=B\cap H$, so $[H:B_H]$ is the number of complete flags.
+- atom: grp.linear.complete-flag-count-by-dimension
+  capability: apply
+  reason: The stated index $[H:B_H]=\prod_{i=1}^{n}[i]_q$ is exactly the number of complete flags.
 annotations:
   technique_note:
-  - '[[tech.look-at-the-smallest-case]]: $SL_2$ is worked out before the general statement is guessed.
-    [[tech.rewrite-to-a-normal-form]]: the normal form $u\,P_w\,b$ is adjusted by a diagonal matrix to
-    land in $H$. [[tech.act-on-lines]] in (c).'
+  - '[[tech.look-at-the-smallest-case]]: $SL_2$ is worked out before the general statement is guessed. [[tech.rewrite-to-a-normal-form]]:
+    the normal form $u\,P_w\,b$ is adjusted by a diagonal matrix to land in $H$. [[tech.act-on-lines]] in (c).'
   related_uses:
   - '[[grp.linear.psl-inside-pgl]] for the passage between $SL$, $PSL$ and $PGL$; [[grp.linear.stabilisers-on-the-line]]
-    for the stabiliser of a point in $PGL_2$; the adjustment of a determinant by rescaling one basis vector
-    is the step of [[grp.linear.sl-two-transitive-on-points.proof-extend-to-a-basis-and-fix-the-determinant]].'
+    for the stabiliser of a point in $PGL_2$; the adjustment of a determinant by rescaling one basis vector is the
+    step of [[grp.linear.sl-two-transitive-on-points.proof-extend-to-a-basis-and-fix-the-determinant]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B17.lean
+  declaration: Arche.Lessons.Sol.L4.B17.bruhat_in_SL_and_PGL
+  scope: 'Parts (a) to (d): the decomposition of SL_2 over every field, the unique form u w'' b and all orders and
+    indices over finite fields (also in PGL_2), the identification of the three coset spaces with the projective
+    line, and for every H between SL and GL the double coset decomposition, unique factorisation, cell sizes and
+    index. Left out: the closing remarks on the images of H in PGL_n (in particular PSL_n) and on the order of w''.'

@@ -7,3 +7,13 @@ body: '**False.** Every group of order $16$ other than the cyclic group is a sem
 source:
   path: migration/source/blueprint/grp.pgroups.yaml
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The claim restricts to groups of order $16$, so group order is part of its hypothesis.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The exception in the claim is the cyclic group, so that notion must be understood.
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: The claim says every such group is a semidirect product of two proper nontrivial subgroups, which uses the internal semidirect product notion.

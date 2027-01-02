@@ -20,6 +20,19 @@ references:
 - grp.extensions.commutator-pairing
 - grp.pgroups.class-two-commutator-pairing
 - grp.zoo.heisenberg-p
+requires:
+- atom: grp.solvable.commutator
+  capability: apply
+  reason: The calculation uses $[g,h]=gh\,(hg)^{-1}$ from the definition of the commutator.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The condition $ab'-a'b=0$ for all $a',b'$ means exactly that $g$ is central, so it identifies $Z(H)=K$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The map $(a,b,c)\mapsto(a,b)$ is surjective with kernel $K$, so the first isomorphism theorem gives $H/Z(H)\cong\mathbb{F}_p^2$.
+- atom: grp.extensions.commutator-pairing
+  capability: apply
+  reason: The final sentence checks that the formula $ab'-a'b$ has the bilinear alternating properties required of the commutator pairing.
 annotations:
   technique_note:
   - None from the registry. The solution multiplies two matrices in both orders and compares.

@@ -9,6 +9,8 @@ purpose: >-
   power of a prime p, every orbit of more than one point disappears modulo p, and only the fixed points
   remain. That can be read in three directions, and there is a fourth reading for groups of any
   finite order. What the congruence does not say is shown as well.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.actions.orbits-partition, capability: apply}
   - {atom: grp.actions.orbit-stabiliser-finite-count, capability: apply}
@@ -74,6 +76,8 @@ The modulus is $p$ and not the order of the group: the square turns under a grou
 
 ::drills which-modulus
 
+::live grp-actions/own-cycles
+
 ## Three ways to read it
 
 A congruence between two numbers tells us something when we know one of the two. Here it is worth asking each time which one that is.
@@ -126,7 +130,7 @@ For the congruence, $0$ and $2$ are the same number when $p = 2$. In fact here i
 
 Every element fixes equally many points in both actions. But the whole group fixes none in the first and two in the second.
 
-So the congruence proves that there is a fixed point, or a further one, when $p$ does not divide the size of the set, or when a first fixed point is in our hands. If it reads $0 \equiv 0$ and we have nothing else, we know only that the number of fixed points is a multiple of $p$, and it may be zero.
+So the congruence proves that there is a fixed point when $p$ does not divide the size of the set, and that there is a further one when $p$ divides the size and a first fixed point is in our hands. If it reads $0 \equiv 0$ and we have nothing else, we know only that the number of fixed points is a multiple of $p$, and it may be zero.
 
 ## A group whose order is not a power of $p$
 
@@ -143,6 +147,8 @@ Let a finite group $G$ act on a finite set $X$, and let $p^n$ be the largest pow
 The cube has $24 = 2^3 \cdot 3$ rotations. They permute the three lines that join the centres of opposite faces, and $2$ does not divide three. So for some line the number of rotations that keep it is a multiple of eight. The rotations also permute the four long diagonals, and $3$ does not divide four. So for some diagonal the number of rotations that keep it is a multiple of three.
 
 ::drills large-stabiliser
+
+::live grp-actions/own-cycles show=large
 
 With this statement one can show that large subgroups exist, knowing little about the group except its order. What one needs is an action on a set whose size $p$ does not divide. If no point is fixed by the whole group, the subgroup is not the whole group.
 

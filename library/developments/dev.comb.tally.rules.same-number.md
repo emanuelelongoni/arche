@@ -5,6 +5,8 @@ status: draft
 commission: the reading "when-same-number" of the inquiry "counting-means" in docs/proposals/levels
 checks: dev.comb.tally.rules.same-number/checks/
 mathematics: dev.comb.tally.rules.same-number/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -38,7 +40,7 @@ Let $n \ge 0$ be a whole number. A *count* of a set $X$ up to $n$ is a bijective
 A shelf can be counted [in many ways][^counts], from the left, from the right, or beginning in the middle. We say "the number of books" as if they all ended at the same $n$.
 
 [^counts]: ![counts]
-  Two counts of the same three things. No count is the right one, but any two differ by exactly one rearrangement of the numbers. The temperatures and the points of a plane are like this too: no zero is given, but [every difference is](/read/dev.grp.actions.torsor.points-without-origin).
+  Two counts of the same three things. No count is the right one, but any two differ by exactly one rearrangement of the numbers. The points of a plane are like this too: no zero is given, but [every difference is](/read/dev.grp.actions.torsor.points-without-origin).
 
 ::drills which-match
 
@@ -123,6 +125,8 @@ The third rule does most of the work in counting, and it has a [name](/atom/tech
 
 ::drills by-fibres
 
+::live comb-tally/fibres
+
 ## One half gives the other
 
 To match two sets one has to check two things: nothing is hit twice, and nothing is left out. If we know beforehand that the sets have the same number of elements, one half of the work can be saved.
@@ -132,6 +136,8 @@ Let $A$ and $B$ be finite sets with $|A| = |B|$. A map $f : A \to B$ is injectiv
 :::
 
 If $f$ is injective, then it has as many values as $A$ has elements, and so as many as $B$ has. The values form a part of $B$, and by the second rule this part is everything. Now let $f$ be surjective. Then none of the $|B|$ fibres is empty. Their sizes add up to $|A| = |B|$, so none of them has room for a second element.
+
+::live comb-tally/fibres show=half
 
 This looks like a small convenience. But of the two halves one is often easy and the other hard. Is there a number that leaves the remainder $3$ on division by $4$, and $5$ on division by $9$? Is there one for the remainders $2$ and $8$? For every pair of remainders? We could search, $36$ times.
 
@@ -147,6 +153,8 @@ So the numbers from $0$ to $35$ can stand for pairs, just as the numbers from $0
 :::
 
 ::drills one-half
+
+::live comb-tally/remainders
 
 ## A part as large as the whole
 

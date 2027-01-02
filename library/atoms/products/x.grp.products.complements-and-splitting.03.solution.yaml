@@ -20,6 +20,34 @@ references:
 - grp.extensions.extension
 - grp.products.false-nonsimple-groups-split
 - tech.rule-out-a-complement-by-element-orders
+requires:
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: The unique subgroup of order $2$ in $C_4$ and the subgroup $\{0,2,4\}$ of order $3$ in $C_6$ are read from the subgroup-divisor description of cyclic groups.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The solution uses that $C_6$ is abelian, and also that the cyclic factors of $C_3\times C_2$ and $C_4\times C_2$ make those products abelian.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: In the abelian group $C_6$ every subgroup is normal, which turns the complement $\{0,2,4\}$ into a direct factor.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: The $V_4$ and $\langle(1\,2\,3)\rangle$ in $A_4$ have coprime orders $4$ and $3$, so their intersection is trivial.
+- atom: grp.cosets.trivial-intersection-product-size
+  capability: apply
+  reason: With trivial intersection the product of those subgroups has $4\cdot3=12$ elements and therefore fills $A_4$.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The data for $S_3$ show that it is not abelian, unlike $C_3\times C_2$, which rules out $A_3$ being a direct factor.
+- atom: grp.zoo.a4
+  capability: apply
+  reason: The data for $A_4$ show that it is not abelian and contains the order-$4$ subgroup $V_4$ occurring in the splitting.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: Every non-trivial subgroup of $Q_8$ contains the unique involution $-1$, so no subgroup can avoid $\{\pm1\}$ or $\langle i\rangle$ as required by a complement.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: The data for $D_4$ give its non-abelian multiplication and the reflection $s$ of order $2$ that complements $\langle r\rangle$.
 annotations:
   technique_note:
   - '[[tech.rule-out-a-complement-by-element-orders]].'

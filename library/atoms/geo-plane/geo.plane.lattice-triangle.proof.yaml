@@ -20,6 +20,19 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: geo.motions.space
+  capability: read
+  reason: For $u=(a,b)$ the side length satisfies $s^2=a^2+b^2$ in the Euclidean plane, and the area is measured in that plane.
+- atom: lin.volume.plane
+  capability: read
+  reason: The area of a triangle with vertices $0,u=(a,b),v=(c,d)$ is $\frac12|ad-bc|$, a rational number.
+- atom: geo.plane.heron
+  capability: apply
+  reason: For an equilateral triangle of side $s$ it gives the area $\frac{\sqrt3}4s^2$.
+- atom: nt.approx.root-n
+  capability: apply
+  reason: It makes $\sqrt3$ irrational, contradicting the expression $\sqrt3=\frac{2|ad-bc|}{s^2}$ obtained from the two area formulas.
 proves: geo.plane.lattice-triangle
 parts:
 - id: idea
@@ -32,6 +45,12 @@ steps:
 - id: s1
   output: Such a triangle would make $\sqrt3$ rational.
   title: Two formulas for the area
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: The area of the triangle is computed twice. By the coordinates it is $\frac12|ad-bc|$, a rational number.
+    By the side it is $\frac{\sqrt3}4s^2$ with an integer $s^2$, which is irrational.
+  distance: 1
+  span: whole
 lean:
   path: lean/Arche/Lessons/PlaneGeometry/LatticeTriangle.lean
   declaration: Arche.Lessons.PlaneGeometry.LatticeTriangle.impossible

@@ -30,6 +30,20 @@ source:
   original: true
 references: []
 proves: ana.control.routh-hurwitz
+techniques:
+- atom: tech.deform-and-watch
+  citation: The polynomials $p_s$ join $p$ to $q$, and their zeros on the imaginary axis are the same for all $s$.
+    So no zero can cross the axis, and $p$ is stable exactly if $q$ is.
+  distance: 2
+  span:
+  - s2
+  - s4
+- atom: tech.open-and-closed
+  citation: The numbers $s$ in $[0,s_1)$ with $p_s$ stable form an open set, since zeros of nearby polynomials pile
+    up at zeros. It is closed too, since no zero reaches the axis. So it is empty or everything.
+  distance: 2
+  span:
+  - s3
 requires:
 - atom: ana.line.bolzano-weierstrass
   capability: apply

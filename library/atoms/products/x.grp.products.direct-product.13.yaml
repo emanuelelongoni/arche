@@ -20,3 +20,13 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: '$G\times H$ with its projections $p_1,p_2$ and pairs $(a,e),(e,b)$ is the direct product setting of the alleged proof.'
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim concerns a normal subgroup $N$ of $G\times H$, and the step uses $(g,e)x(g,e)^{-1}\in N$ through normality.
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: The sets $A=p_1(N)$ and $B=p_2(N)$ are images of $N$ under the coordinate projections.

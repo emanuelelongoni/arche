@@ -20,10 +20,26 @@ references:
 - grp.actions.inverse-of-class-is-class
 - grp.actions.self-inverse-classes
 - tech.pair-off-with-an-involution
+requires:
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The argument forms $K^{-1}$ from a class $K$ and decides when $K = K^{-1}$, so the definition of a conjugacy class is used.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The equality $(gxg^{-1})^{-1} = gx^{-1}g^{-1}$ uses the rule for the inverse of a product.
+- atom: grp.actions.odd-element-orders-no-nontrivial-self-inverse-class
+  capability: apply
+  reason: The step that $x$ can be conjugate to its inverse in odd order only when $x = e$ uses the theorem on elements of odd order.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: To apply that theorem, every element is known to have odd order because its order divides $|G|$ and $|G|$ is odd.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: Part (b) is answered by $S_3$, which has order $6$ and three classes.
 annotations:
   technique_note:
   - '[[tech.pair-off-with-an-involution]]: the classes are paired by inversion, and only $\lbrace e \rbrace$
     is paired with itself.'
   related_uses:
   - The same pairing of elements finds an element of order $2$ in a group of even order ([[grp.actions.eg-p-equals-two-by-inverses]]);
-    it is Proof A of [[grp.actions.self-inverse-classes]].
+    it is the pairing proof of [[grp.actions.self-inverse-classes]].

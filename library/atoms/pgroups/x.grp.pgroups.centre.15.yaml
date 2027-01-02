@@ -16,3 +16,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (a) counts central elements of order $p$, so the definition of centrality is needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Both parts count elements of order $p$, so the definition of element order is required.

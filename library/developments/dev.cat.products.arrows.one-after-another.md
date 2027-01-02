@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-maps-must-do" of the inquiry "through-maps" in docs/proposals/levels, lane categories of docs/commissions/first-readings/README.md
 checks: dev.cat.products.arrows.one-after-another/checks/
 mathematics: dev.cat.products.arrows.one-after-another/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -20,6 +22,8 @@ $$\begin{pmatrix} 3 & 1 \\ 2 & 4 \end{pmatrix}\begin{pmatrix} 2 & 1 \\ 1 & 3 \en
 The table in the middle says what a birthday and a picnic need, one in each column. It is used first and stands on the right of the product. The table on the left says the same of a cake and a loaf. Such tables are called *matrices*.
 
 If somebody had asked you to invent a multiplication of tables, you might have multiplied entry by entry. At the top left that gives $3 \cdot 2 = 6$. It counts the eggs in the cakes and forgets the loaf. What you did instead was to go along a row of the left table and down a column of the right one, to multiply in pairs, and to add. As a rule this looks like something that nobody would guess, and yet you did not have to be told it. It is the answer to a question: *which one table does the work of two, one after the other?*
+
+::live cat-products/recipes
 
 This question can be asked wherever one thing is done after another. How much can be said if one knows nothing else?
 
@@ -93,7 +97,7 @@ If an arrow $i : A \to A$ satisfies $i \circ f = f$ for every arrow $f$ that end
 
 Take $f = 1_A$. Then $i \circ 1_A = 1_A$. But $i \circ 1_A = i$, because $1_A$ changes nothing either. So $i = 1_A$. You may [have seen this before][^met].
 
-[^met]: *The same theorem.* This is how one shows that [a group has only one identity](/read/dev.grp.foundations.units-of-a-monoid.undo): let the two candidates meet in one product. The identity is called neutral element there. There every two elements can be multiplied. Here one needs that $i$ and $1_A$ begin and end at the same object.
+[^met]: *The same argument.* This is how one shows that [a group has only one identity](/read/dev.grp.foundations.units-of-a-monoid.undo): let the two candidates meet in one product. The identity of a group is also called its neutral element. There every two elements can be multiplied. Here one needs that $i$ and $1_A$ begin and end at the same object.
 
 ::drills laws
 
@@ -127,6 +131,7 @@ Take all sets, and as arrows the maps that are *not* one-to-one, or *injective*.
 The identity maps are missing, since they are one-to-one. Nothing else can stand in for them. A set with a single element has no arrow to itself at all, because its only map to itself is one-to-one.
 
 The maps that are one-to-one do form a category. So do the *bijective* ones, which are one-to-one and reach every element.
+:::
 
 ::drills checks
 
@@ -177,6 +182,8 @@ Take one object with the arrows $1$ and $a$. [Both $a \circ a = 1$ and $a \circ 
 :::
 
 [^tables]: ![tables]
+
+::live cat-products/own-table
 
 So how arrows are composed is part of the category, like the arrows themselves. The cooks show it too. Take only the tables with two rows and two columns, as arrows from one object to itself. Rows times columns gives one category, and entry by entry gives another. There even the identities differ.
 

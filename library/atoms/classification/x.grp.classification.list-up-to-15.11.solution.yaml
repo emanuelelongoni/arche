@@ -21,6 +21,19 @@ references:
 - grp.classification.eg-recognise-from-order-statistics
 - grp.classification.false-involutions-complete-on-order-8
 - tech.count-elements-by-order
+requires:
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: An element $(x,y)$ is an involution exactly when it is not the identity and both components have order dividing $2$.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: The correction includes $(0,1)$ because the zero component is allowed in a cyclic group of order six.
+- atom: grp.classification.order-12
+  capability: apply
+  reason: The counterexample $C_6 \times C_2$ is one of the five groups of order $12$ and is not $A_4$.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: The last sentence relies on $A_4$ having no element of order $6$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]]: the flaw is found by recounting the elements of order $2$ in a

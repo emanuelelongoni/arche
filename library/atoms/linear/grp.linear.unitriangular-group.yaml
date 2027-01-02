@@ -17,6 +17,31 @@ source:
   first: 172
   last: 182
 references: []
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The object $U = U_n(F)$ and its upper unitriangular matrices are the group to which the statements apply.
+- atom: grp.linear.superdiagonal-filtration
+  capability: read
+  reason: The subgroups $U_{n, i}$ and $U_{n, j}$, and the convention for $k \ge n$, come from the superdiagonal filtration.
+- atom: grp.solvable.commutator-of-subgroups
+  capability: read
+  reason: The subgroup commutators $[U_{n, i}, U_{n, j}]$ in statement 1 use this definition.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The terms $\gamma_k(U) = U_{n, k}$ and the class computation are expressed through the lower central series.
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: The equality $Z_k(U) = U_{n, n-k}$ uses the upper central series notation.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The conclusion that $U$ is nilpotent of class exactly $n - 1$ needs the notion of nilpotence and class.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The identification $U' = U_{n, 2}$ uses the derived subgroup.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The formula $Z(U_n(F)) = U_{n, n-1}$ is a statement about the centre.
 relations:
 - relation: specialises
   target: grp.nilpotent.nilpotent-group
@@ -24,6 +49,6 @@ relations:
     the matrices whose first k - 1 superdiagonals vanish.
 - relation: uses
   target: grp.nilpotent.three-subgroups-lemma
-  reason: Proof B treats U_n(F) as the group acting as the identity on the factors of the standard flag
+  reason: The flag proof treats U_n(F) as the group acting as the identity on the factors of the standard flag
     and bounds [U_(n,i), U_(n,j)] by the three subgroups lemma applied in U_(n+1)(F) to two levels and
     a group of translations.

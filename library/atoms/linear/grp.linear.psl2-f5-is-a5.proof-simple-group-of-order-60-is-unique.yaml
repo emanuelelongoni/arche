@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  **Proof B that $PSL_2(\mathbb{F}_5) \cong A_5$: there is only one simple group of order $60$.**
+  **Proof that $PSL_2(\mathbb{F}_5) \cong A_5$: there is only one simple group of order $60$.**
 
   *Idea.* Quote two theorems.
 
@@ -26,8 +26,8 @@ annotations:
   uses_note:
   - '[[grp.linear.psl-simple]], [[grp.sylow.simple-of-order-60]].'
   packaging:
-  - Direct. This proves only that an isomorphism $PSL_2(\mathbb{F}_5) \to A_5$ exists; it gives no formula
-    and says nothing about $PGL_2(\mathbb{F}_5)$.
+  - Direct. This proves only that an isomorphism $PSL_2(\mathbb{F}_5) \to A_5$ exists; it gives no formula and says
+    nothing about $PGL_2(\mathbb{F}_5)$.
 relations:
 - relation: specialises
   target: grp.sylow.simple-of-order-60
@@ -42,3 +42,8 @@ requires:
 - atom: grp.sylow.simple-of-order-60
   capability: apply
   reason: Identify it as the alternating group on five letters from order and simplicity.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearExceptionalIsomorphisms1/Simple.lean
+  declaration: Arche.Lessons.Astra.LinearExceptionalIsomorphisms1.Simple.five
+  scope: Identifies PSL₂ over the field of five elements with A₅ using its simplicity, the order formula and uniqueness
+    of the simple group of order sixty.

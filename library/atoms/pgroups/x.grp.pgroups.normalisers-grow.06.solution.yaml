@@ -24,6 +24,19 @@ references:
 - grp.cosets.index-two-normal
 - grp.pgroups.dihedral-quaternion-semidihedral
 - grp.pgroups.false-normaliser-grows-by-p
+requires:
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: It defines the normaliser operation whose iterates form the required chains.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: It gives $|r|=16$ in $D_{16}$, the forms $r^{di}$ and $r^{di}s$, and the conjugation rules yielding $N(\langle s,r^d\rangle)=\langle s,r^{d/2}\rangle$.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: It makes conjugation in $D_4\times C_2$ componentwise, so $(g,c)$ conjugates $(s,e)$ to $(gsg^{-1},e)$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: It makes the normaliser $\langle s,r^2\rangle\times C_2$ of index $2$ normal, so its own normaliser is $D_4\times C_2$.
 annotations:
   technique_note:
   - None from the registry. Each normaliser is computed from the definition.

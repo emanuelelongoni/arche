@@ -20,9 +20,16 @@ references:
 - grp.solvable.closure-properties
 - grp.solvable.solvable-residual
 - tech.work-in-a-quotient
+requires:
+- atom: grp.solvable.derived-series
+  capability: apply
+  reason: The statement that line E concerns only the case $m=1$ uses the derived length $m$ of $G/N$.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: To see that $m=1$ makes $G/N$ abelian, the criterion identifying abelian quotients through the derived subgroup is used.
 annotations:
   technique_note:
   - '[[tech.work-in-a-quotient]].'
   related_uses:
-  - This is Proof A of [[grp.solvable.closure-properties]], part 3. The same push-into-$N$ step shows
+  - This is the derived-series proof of [[grp.solvable.closure-properties]], part 3. The same push-into-$N$ step shows
     that $G/N$ solvable forces $G^{(\infty)} \le N$ in [[grp.solvable.solvable-residual]].

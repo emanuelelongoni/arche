@@ -24,6 +24,25 @@ references:
 - grp.sylow.eg-sylow-numbers-of-orders-12-and-30
 - grp.sylow.false-order-60-means-a5
 - grp.sylow.order-60-several-sylow-5
+requires:
+- atom: grp.sylow.order-60-several-sylow-5
+  capability: apply
+  reason: Part (a) uses that more than one Sylow $5$-subgroup forces simplicity, so a non-simple group of order $60$ has $n_5=1$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The step from $n_5=1$ to a normal Sylow $5$-subgroup, and from six subgroups of order $5$ to none being normal, uses the normal-iff-unique criterion.
+- atom: grp.sylow.eg-a5
+  capability: apply
+  reason: The counterexample in part (b) relies on $A_5$ having six subgroups of order $5$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Part (c) recognises that a normal subgroup of order $3$ is neither trivial nor the whole group, so the group is not simple.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The statements that in $D_{30}$ the reflections have order $2$ and that $srs^{-1}=r^{-1}$ come from the normal form and relations in the dihedral group.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The assertion that the cyclic rotation group of order $30$ has exactly one subgroup of order $5$ is the theorem on subgroups of a cyclic group.
 annotations:
   technique_note:
   - None from the registry. Parts (a) and (c) apply the theorem and its contrapositive; (b) and (d) are

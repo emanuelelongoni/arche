@@ -1,0 +1,27 @@
+id: grp.quiet.two-commutators
+kind: statement
+cluster: grp-quiet
+status: draft
+title: Two commutators
+gist: If a finite group has exactly two commutators, the index of its centre is a power of four, and the index determines
+  the share of commuting pairs.
+body: |-
+  Let $G$ be a finite group whose derived subgroup $G'$ has exactly two elements. Then there is an $s\ge1$ with
+  $$[G:Z(G)]=4^s ,$$
+  and the share of the pairs $(x,y)\in G\times G$ with $xy=yx$ is $\frac12\bigl(1+4^{-s}\bigr)$.
+
+  Each $s\ge1$ occurs. Let $E_s$ be the set of all triples $(a,b,c)$ with $a,b\in\mathbb F_2^s$ and $c\in\mathbb F_2$, with the product
+  $$(a,b,c)(a',b',c')=(a+a',\ b+b',\ c+c'+a\cdot b'),\qquad a\cdot b'=\sum_ia_ib'_i .$$
+  This is a group with $2^{2s+1}$ elements, its derived subgroup has two elements, and its centre has index $4^s$. For $s=2$ it has $32$ elements, and the share is $\frac{17}{32}$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.cosets.commuting-probability
+  capability: compare
+  reason: The bound five eighths is the case s = 1.
+relations:
+- relation: specialises
+  target: grp.nilpotent.class-two-square-central-quotient
+  reason: There the derived subgroup is cyclic, and here it has two elements, so a shorter proof is enough.

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "count-the-generators" of the inquiry "laws" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.alg.laws.rank.one-equals-two/checks/
 mathematics: dev.alg.laws.rank.one-equals-two/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -83,10 +85,12 @@ Read what we have just proved. The two elements $l(z)$ and $r(z)$ can be sent an
 :::atom alg.laws.false-rank | Too much to hope for
 *"Let a class be described by laws, and let it contain an algebra with at least two elements. Then free algebras on different finite numbers of generators are never isomorphic."*
 
-In the class of the algebras with $m$, $l$, $r$ and the three laws the free algebra on one generator is also free on two. This example is due to Jónsson and Tarski.
+In the class of the algebras with $m$, $l$, $r$ and the three laws the free algebra on one generator is also free on two. This example is due to [Jónsson and Tarski](https://doi.org/10.7146/math.scand.a-10627).
 :::
 
 And one can go on. Unpack $r(z)$, and $F$ is free on the three elements $l(z)$, $l(r(z))$ and $r(r(z))$. In the same way one generator among several can be replaced by two. So all free algebras on $1, 2, 3, \dots$ generators are isomorphic.
+
+::live alg-laws/parcels
 
 Where did the count go? It is not wrong. If an algebra $A$ of the class has $c$ elements, there are $c$ homomorphisms from $F$ if one counts with one generator, and $c^2$ if one counts with two. Both are right, because $c = c^2$. For a finite $c$ this holds only for $0$ and $1$.
 

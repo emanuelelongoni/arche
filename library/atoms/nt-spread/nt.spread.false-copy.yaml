@@ -1,0 +1,15 @@
+id: nt.spread.false-copy
+kind: refuted-claim
+cluster: nt-spread
+status: draft
+title: Does Euclid's proof work for every last digit?
+gist: It is claimed that a number that ends in three has a prime divisor that ends in three.
+body: Let $Q$ be a product of primes that end in $3$. Then $10Q+3$ has a prime divisor that ends in $3$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.primes.mod-four
+  capability: compare
+  reason: For the remainder three modulo four the corresponding claim is true.

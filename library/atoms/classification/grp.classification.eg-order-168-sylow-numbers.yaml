@@ -18,3 +18,34 @@ references:
 - grp.classification.simple-order-filters
 - grp.sylow.elements-of-order-p
 - x.grp.classification.simple-groups-up-to-200.10
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The example starts with a simple group of order $168$ and rules out normal Sylow subgroups, so the definition of simple is needed.
+- atom: grp.homs.simple-abelian-iff-cyclic-prime-order
+  capability: apply
+  reason: It justifies the assertion that a simple group of order $168$ is not abelian.
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: Sylow's theorems restrict the possible numbers $n_7$, $n_3$ and $n_2$ to divisors congruent to $1$ modulo the prime.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: It gives that distinct subgroups of order $7$ meet only in $e$, giving $8\cdot 6=48$ elements of order $7$.
+- atom: grp.classification.simple-order-filters
+  capability: apply
+  reason: Parts 3 and 5 of the filters exclude the values $1$ and $4$ for $n_3$ and $1$ and $3$ for $n_2$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It converts the index $8$ of the normaliser of a Sylow $7$-subgroup into its order $21$.
+- atom: grp.zoo.psl2-f7
+  capability: read
+  reason: The computation is made in $\mathrm{PSL}_2(\mathbb{F}_7)$, whose relation to $SL_2(\mathbb{F}_7)$ and its centre $\lbrace I,-I\rbrace$ is needed.
+- atom: grp.linear.projective-line-action
+  capability: apply
+  reason: The matrices act on $0,1,\dots,6,\infty$ by $x\mapsto(ax+b)/(cx+d)$, which is the projective line action.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The kernel $\lbrace I,-I\rbrace$ shows that $\mathrm{PSL}_2(\mathbb{F}_7)$ is isomorphic to the permutation group induced.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Saying that the three matrices generate $168$ permutations and hence the whole image uses the notion of a generating set.

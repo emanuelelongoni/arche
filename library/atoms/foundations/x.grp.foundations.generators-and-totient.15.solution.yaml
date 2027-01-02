@@ -25,21 +25,36 @@ source:
 solves: x.grp.foundations.generators-and-totient.15
 techniques:
 - atom: tech.drop-a-hypothesis
-  citation: '[[tech.drop-a-hypothesis]] in (a): the coprimality hypothesis of multiplicativity is removed,
-    and the identity $\varphi(m)\varphi(n)\gcd(m, n) = \varphi(mn)\varphi(\gcd(m, n))$ shows that the
-    conclusion fails for every pair that is not coprime.'
+  citation: '[[tech.drop-a-hypothesis]] in (a): the coprimality hypothesis of multiplicativity is removed, and the
+    identity $\varphi(m)\varphi(n)\gcd(m, n) = \varphi(mn)\varphi(\gcd(m, n))$ shows that the conclusion fails for
+    every pair that is not coprime.'
 references:
 - grp.cosets.product-formula
 - grp.foundations.false-totient-injective
 - grp.foundations.false-totient-multiplicative-always
 - grp.foundations.totient-multiplicative
 - tech.drop-a-hypothesis
+requires:
+- atom: grp.foundations.totient
+  capability: apply
+  reason: It gives the values $\varphi(3) = 2$, $\varphi(6) = 2$, $\varphi(9) = 6$ and $\varphi(1) = 1$, and that $\varphi(c) \le c - 1$ for $c \ge 2$.
+- atom: grp.foundations.totient-multiplicative
+  capability: apply
+  reason: Parts 1 and 3 give $\varphi(x) = x P(x)$ and the multiplicativity for coprime factors used in (b), (c) and (d).
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: It makes a prime divide $mn$ exactly when it divides $m$ or $n$, which is how $P(m)P(n)$ and $P(mn)P(c)$ are compared.
 annotations:
   technique_note:
-  - '[[tech.drop-a-hypothesis]] in (a): the coprimality hypothesis of multiplicativity is removed, and
-    the identity $\varphi(m)\varphi(n)\gcd(m, n) = \varphi(mn)\varphi(\gcd(m, n))$ shows that the conclusion
-    fails for every pair that is not coprime.'
+  - '[[tech.drop-a-hypothesis]] in (a): the coprimality hypothesis of multiplicativity is removed, and the identity
+    $\varphi(m)\varphi(n)\gcd(m, n) = \varphi(mn)\varphi(\gcd(m, n))$ shows that the conclusion fails for every
+    pair that is not coprime.'
   related_uses:
-  - '[[grp.foundations.false-totient-multiplicative-always]]; [[grp.foundations.false-totient-injective]],
-    whose collisions $\varphi(2n) = \varphi(n)$ are (b); [[grp.cosets.product-formula]], an identity of
-    the same shape, $|HK| \cdot |H \cap K| = |H| \cdot |K|$, with an intersection correcting a product.'
+  - '[[grp.foundations.false-totient-multiplicative-always]]; [[grp.foundations.false-totient-injective]], whose
+    collisions $\varphi(2n) = \varphi(n)$ are (b); [[grp.cosets.product-formula]], an identity of the same shape,
+    $|HK| \cdot |H \cap K| = |H| \cdot |K|$, with an intersection correcting a product.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B20.lean
+  declaration: Arche.Lessons.Sol.L1.B20.totient_products
+  scope: All four verdicts for all n, the identity relating phi(m)phi(n)gcd to phi(mn)phi(gcd), and that the formula
+    in (d) holds exactly when 3 does not divide n.

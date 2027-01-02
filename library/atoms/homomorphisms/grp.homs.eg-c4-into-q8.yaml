@@ -22,3 +22,19 @@ references:
 - grp.homs.counting-homs-from-cyclic
 - grp.zoo.q8
 - tech.realise-inside-a-concrete-group
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The example uses the model of $Q_8$ by the eight complex matrices $\pm I,\pm A,\pm B,\pm C$ and their multiplication relations.
+- atom: lin.turn.fields
+  capability: read
+  reason: The matrices involve the complex number $i$ with $i^2=-1$, so complex arithmetic is used.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The relations $AB=C$, $BC=A$ and $BA=-C$ are computed with $2\times 2$ matrix multiplication.
+- atom: grp.homs.counting-homs-from-cyclic
+  capability: apply
+  reason: The correspondence between homomorphisms $C_4\to Q_8$ and solutions of $X^4=I$, and similarly those of $X^2=I$, is applied here.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Identifying injective homomorphisms with the six elements of order $4$ uses the notion of the order of an element.

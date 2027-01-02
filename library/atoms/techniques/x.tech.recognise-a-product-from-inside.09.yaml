@@ -13,3 +13,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The groups $M$ and $N$ are assumed to be normal subgroups of $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The hypotheses speak of the quotient groups $G/M$ and $G/N$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Both quotients are required to be isomorphic to the cyclic group $C_4$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The question asks for all groups $G$ up to isomorphism satisfying the quotient conditions.

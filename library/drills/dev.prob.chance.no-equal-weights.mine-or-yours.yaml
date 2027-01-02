@@ -1,0 +1,132 @@
+owner: dev.prob.chance.no-equal-weights.mine-or-yours
+piles:
+- name: weights
+  title: Can these be weights?
+  show: 2
+  note: '*Add before you believe.* Numbers that grow small need not have a finite sum, but if numbers $\ge 0$ have a finite sum that is not $0$, one can divide by it.'
+  items:
+  - id: dev.prob.chance.no-equal-weights.mine-or-yours/which
+    marks: {purpose: test-the-sum, capability: recognise, about: [prob.chance.discrete], needs: [], world: the positive whole numbers, load: 2, belief: Weights that tend to zero can always be made into chances.}
+    form: choice
+    many: true
+    question: 'For which of these is there a number $c > 0$ such that the products with $c$ are the weights of a draw from all positive whole numbers $n$?'
+    options:
+    - '$\frac1{3^n}$'
+    - '$\frac1n$'
+    - '$\frac1{n^2}$'
+    - '$\frac n{n+1}$'
+    notes:
+    - 'The sum is $\frac12$, so $c = 2$.'
+    - 'The numbers tend to zero, but too slowly. The sum is infinite, and no $c > 0$ helps.'
+    - 'The sum is finite, and $c$ is one divided by it.'
+    - 'These do not even tend to zero.'
+    answer:
+    - 0
+    - 2
+    explanation: 'One needs $c$ times the sum to be $1$. So the sum must be finite, and then $c$ is one divided by it. That the numbers tend to zero is necessary, but the harmonic series $1 + \frac12 + \frac13 + \cdots$ shows that it is not enough. For $\frac1{n^2}$ one sees that the sum is finite from $\frac1{n^2} \le \frac1{(n-1)n} = \frac1{n-1} - \frac1n$ for $n \ge 2$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chance.no-equal-weights.mine-or-yours/even
+    marks: {purpose: add-the-weights, capability: apply, about: [prob.chance.discrete], needs: [], world: the first head, load: 2, belief: Half of all numbers are even, so the chance is one half.}
+    form: numbers
+    question: 'A fair coin is tossed, each time independently of the others, until heads comes for the first time. How likely is it that the number of tosses is even?'
+    rows:
+    - chance
+    answer:
+    - 1/3
+    explanation: 'The chance is $\frac14 + \frac1{16} + \frac1{64} + \cdots = \frac14 \cdot \frac1{1 - \frac14} = \frac13$. One can see it without a sum. The number $2$ has half the weight of $1$, the number $4$ half the weight of $3$, and so on. So the even numbers have half the weight of the odd ones, and that is one third of the whole. There are as many even numbers as odd ones. It is the weights that decide.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chance.no-equal-weights.mine-or-yours/mirror
+    marks: {purpose: look-at-the-orbits, capability: apply, about: [prob.chance.no-equal-weights], needs: [], world: the integers, load: 2, belief: No symmetry of an infinite set leaves a probability unchanged.}
+    form: choice
+    question: 'Is there a probability on all integers, additive for sequences, that the exchange of $x$ and $-x$ does not change?'
+    options:
+    - No, because the integers are infinitely many.
+    - Yes, but only the one that gives $0$ all the weight.
+    - Yes, infinitely many.
+    - Yes, exactly one, since symmetries determine the weights.
+    notes:
+    - The number of outcomes is no obstacle. The weights only have to have the sum $1$.
+    - Then nothing changes, indeed. But $-1$ and $1$ may each have the weight $\frac12$, too.
+    - ''
+    - Symmetries determine the weights if there is only one orbit and it is finite. Here there are infinitely many orbits.
+    answer: 2
+    explanation: 'The orbits are $\{0\}$ and $\{x, -x\}$ for $x > 0$. All of them are finite. Give them any chances with the sum $1$, and share each equally. With shifts all integers would form one infinite orbit, and this is what makes an unchanged probability impossible. So look at the size of the orbits and not at the size of the set.'
+    lean:
+      status: open
+      scope: To be written.
+- name: shares
+  title: Shares and chances
+  show: 2
+  note: '*Two different things carry the same word.* When somebody says "half of all numbers", ask which rule you are about to use, and whether it holds for shares.'
+  items:
+  - id: dev.prob.chance.no-equal-weights.mine-or-yours/singles
+    marks: {purpose: shares-are-not-chances, capability: recognise, about: [prob.chance.false-frequency], needs: [], world: a wrong proof, load: 2, belief: Shares may be added along a sequence.}
+    form: fault
+    question: 'The share of a set of positive whole numbers is the limit of its part among $1, \dots, n$ as $n$ grows, if this limit exists. Somebody argues as follows. Which is the first line that does not follow?'
+    lines:
+    - For $k = 0, 1, 2, \dots$ the set $A_k$ of all numbers with exactly $k + 1$ decimal digits is finite.
+    - So each $A_k$ has the share $0$.
+    - No two of the sets $A_0, A_1, A_2, \dots$ have an element in common, and their union is the set of all positive whole numbers.
+    - So the set of all positive whole numbers has the share $0 + 0 + 0 + \cdots = 0$.
+    answer: 3
+    explanation: 'A finite set with $m$ elements has at most the part $\frac mn$, and this tends to $0$. So the first three lines are right. In the last one the shares are added along a sequence, and this is not allowed. The share of all numbers is $1$, since the part is $1$ for each $n$. For finitely many of the sets the sum would be right.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chance.no-equal-weights.mine-or-yours/two-or-three
+    marks: {purpose: shares-are-not-chances, capability: apply, about: [prob.chance.false-frequency], needs: [], world: multiples, load: 1}
+    form: numbers
+    question: 'What is the share of the numbers that are divisible by $2$ or by $3$, or by both? What is the share of the powers of two, $1, 2, 4, 8, \dots$?'
+    rows:
+    - by 2 or by 3
+    - powers of two
+    answer:
+    - 2/3
+    - 0
+    explanation: 'Whether a number is divisible by $2$ or by $3$ repeats after every six numbers, and $2, 3, 4, 6$ are the ones among $1, \dots, 6$. So the share is $\frac46$. Up to $n$ there are at most $1 + \log_2 n$ powers of two, and divided by $n$ this tends to $0$. An infinite set can have the share $0$.'
+    lean:
+      status: open
+      scope: To be written.
+- name: cards
+  title: One card of two
+  show: 2
+  note: '*Ask where your own number falls.* Below both cards or above both, it does not help you. The whole advantage comes from one place, so look how much chance lies there.'
+  items:
+  - id: dev.prob.chance.no-equal-weights.mine-or-yours/three-and-five
+    marks: {purpose: use-positive-weights, capability: apply, about: [prob.chance.discrete], needs: [], world: two cards, load: 2, belief: Without knowledge of how two numbers were chosen one cannot do better than one half.}
+    form: numbers
+    question: 'The numbers $3$ and $5$ lie face down. You turn over one of them, chosen by a fair coin. You have also tossed another fair coin until heads came, $T$ times in all, and all tosses of both coins are independent of each other. If your card shows at most $T$, you say that the other number is larger, and otherwise that it is smaller. How likely is it that you are right?'
+    rows:
+    - chance
+    answer:
+    - 19/32
+    explanation: 'If $T$ is $3$ or $4$, you are right for both cards. This has the chance $\frac18 + \frac1{16} = \frac3{16}$. In the other cases, with the chance $\frac{13}{16}$, you are right for exactly one of the two cards. Together this is $\frac3{16} + \frac12 \cdot \frac{13}{16} = \frac{19}{32}$. For $T = 5$ you say "larger" to both cards, since $5$ is at most $5$. In such counts look at the ends of the interval first.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chance.no-equal-weights.mine-or-yours/which-threshold
+    marks: {purpose: use-positive-weights, capability: explain, about: [prob.chance.discrete], needs: [], world: two cards, load: 2, belief: A threshold works best if it is fixed or uniform.}
+    form: choice
+    many: true
+    question: 'Two different positive whole numbers lie face down, and a fair coin decides which one you see. You say that the other number is larger exactly if the one you see is at most $T$. Here $T$ is a positive whole number that you got without regard to the cards and independently of the coin. For which $T$ are you right with a chance above $\frac12$, *whatever* the two numbers are?'
+    options:
+    - 'You always take $T = 100$.'
+    - '$T$ is drawn from $1, 2, \dots, 1000$, all with the same chance.'
+    - '$T$ is $n$ with the chance $\frac2{3^n}$, for $n = 1, 2, 3, \dots$'
+    - '$T$ is $n$ with the chance $\frac1{n(n+1)}$, for $n = 1, 2, 3, \dots$'
+    notes:
+    - 'For the numbers $1$ and $2$ you say "larger" to both cards, and you are right half of the time.'
+    - 'For the numbers $2000$ and $3000$ you say "smaller" to both cards, and you are right half of the time.'
+    - 'Every positive whole number has a chance above zero, and the sum is $1$.'
+    - 'Every positive whole number has a chance above zero. The sum is $\left(1 - \frac12\right) + \left(\frac12 - \frac13\right) + \cdots = 1$.'
+    answer:
+    - 2
+    - 3
+    explanation: 'If the numbers are $a < b$, you win more than half of the time exactly if $T$ can fall on one of $a, a + 1, \dots, b - 1$. This must hold for $b = a + 1$ too, so $T = a$ needs a positive chance for every $a$. A fixed $T$ or a draw that ends somewhere leaves pairs for which $T$ never lies between. It is tempting to ask for equal chances, but here it only counts that no number is left out.'
+    lean:
+      status: open
+      scope: To be written.

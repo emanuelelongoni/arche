@@ -1,0 +1,46 @@
+id: comb.colours.order.proof
+kind: proof
+cluster: comb-colours
+status: draft
+title: Put the least crowded vertex last
+gist: Take away a vertex with the fewest neighbours, again and again, and colour in the opposite order.
+body: |-
+  *The argument*
+
+  *Step 1.* There is an order in which each vertex has at most $c$ neighbours before it. The set $U$ of all vertices contains a vertex with $\delta(U)\le c$ neighbours in $U$. Put it last. Then do the same with the set of the other vertices, as long as there are any.
+
+  *Step 2.* In every order some vertex has at least $c$ neighbours before it. Let $U$ be a set with $\delta(U)=c$. The last vertex of $U$ in the order has at least $c$ neighbours in $U$, and all of them come before it.
+
+  *Step 3.* Part (b) holds. Colour the vertices in the order of the first step, and give each one a colour that none of its neighbours before it has. At most $c$ of the $c+1$ colours are forbidden. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.colours.order
+requires:
+- atom: comb.graphs.graph
+  capability: apply
+  reason: Only neighbours that come earlier forbid a colour.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is an order in which each vertex has at most $c$ neighbours before it.
+  title: A good order
+- id: s2
+  output: In every order some vertex has at least $c$ neighbours before it.
+  title: No order is better
+- id: s3
+  output: Part (b) holds.
+  title: The colouring
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N7Colours/Order.lean
+  declaration: Arche.Lessons.Next.N7Colours.Order.order
+  scope: 'For every finite graph with at least one vertex, with c defined as the largest of the numbers delta(U)
+    over the nonempty sets U: both sentences of (a), where an order is a linear order of the vertices, and (b).
+    The three steps are those of the prose: the vertex with the fewest neighbours is put last, the last vertex of
+    a set with delta(U) = c has c neighbours before it, and the vertices are coloured one after another in the first
+    order.'

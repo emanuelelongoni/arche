@@ -19,6 +19,19 @@ references:
 - grp.linear.eg-gl2-f2
 - grp.linear.order-of-gl
 - grp.zoo.s3
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The example computes with $GL_2(\mathbb{F}_2)$ and uses that a matrix is determined by its columns when it passes from $g e_1=e_1$ and $g e_2=e_2$ to $g=I$.
+- atom: grp.actions.action
+  capability: apply
+  reason: The rule $g\cdot v=gv$ is recognised as an action, which is what makes $\rho(g)=(v_i\mapsto g v_i)$ a homomorphism.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The value $|GL_2(\mathbb{F}_2)|=(4-1)(4-2)=6$ is the order formula of this theorem.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: The step from injectivity and equal finite sizes to surjectivity uses the theorem that an injective map between finite sets of the same size is onto.
 relations:
 - relation: illuminates
   target: grp.zoo.s3

@@ -18,3 +18,13 @@ task:
   form: compute
 references:
 - grp.products.eg-isometries-of-the-line
+requires:
+- atom: grp.products.eg-isometries-of-the-line
+  capability: read
+  reason: The question begins by quoting the description of the isometries of the line as $t_b$ and $\rho_b$.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Part (a) asks for the fixed points of each isometry, and part (c) asks which isometries fix a point of $X$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (a) asks for the order of each isometry.

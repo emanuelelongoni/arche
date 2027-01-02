@@ -1,0 +1,43 @@
+id: comb.colours.tickets.proof
+kind: proof
+cluster: comb-colours
+status: draft
+title: The colours that begin at a station
+gist: The sets of colours of the tickets that begin at a station are all different, and conversely such sets give
+  a colouring.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Suppose that three tickets form a triangle. Two tickets are joined only if one begins where the other ends. Let $(i,j)$ be the one of the three that begins first, or one of those if there are several. Its two neighbours cannot end at $i$, because then they would begin earlier. So both begin at $j$. But two tickets with the same beginning are not joined.
+
+  *Step 2.* If there is a colouring with $q$ colours, then $n\le2^q$. For each station $i$ let $S_i$ be the set of the colours of all tickets that begin at $i$. For $i<j$ the colour of $(i,j)$ is in $S_i$. It is not in $S_j$, because a ticket $(j,k)$ is a neighbour of $(i,j)$ and has another colour. So $S_1,\ldots,S_n$ are different subsets of a set with $q$ elements.
+
+  *Step 3.* If $n\le2^q$, there is a colouring with $q$ colours. Choose $n$ different subsets of $\{1,\ldots,q\}$ and number them $S_1,\ldots,S_n$ such that their sizes never increase. For $i<j$ the set $S_i$ is not contained in $S_j$, because it is different from $S_j$ and has at least as many elements. Give $(i,j)$ a colour in $S_i$ that is not in $S_j$. The colour of $(j,k)$ is in $S_j$, so neighbours have different colours. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.colours.tickets
+requires:
+- atom: comb.graphs.graph
+  capability: apply
+  reason: Neighbours have different colours.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: No triangle
+- id: s2
+  output: If there is a colouring with $q$ colours, then $n\le2^q$.
+  title: Colours give sets
+- id: s3
+  output: If $n\le2^q$, there is a colouring with $q$ colours.
+  title: Sets give colours
+lean:
+  path: lean/Arche/Lessons/Next/N7Colours/Tickets.lean
+  declaration: Arche.Lessons.Next.N7Colours.Tickets.stations
+  scope: 'Both parts for n >= 2 stations and q >= 1 colours, by the three steps of the prose: the ticket that begins
+    first in a triangle, the sets of the colours at the stations, and n different subsets ordered by decreasing
+    size. The stations are counted from 0.'

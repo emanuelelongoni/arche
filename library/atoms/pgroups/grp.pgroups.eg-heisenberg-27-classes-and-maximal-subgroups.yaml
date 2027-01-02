@@ -15,3 +15,19 @@ source:
   first: 372
   last: 380
 references: []
+requires:
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: The elements $(a, b, c)$ and the centre $\lbrace (0, 0, c) \rbrace$ used throughout are those of the Heisenberg group in this definition.
+- atom: grp.pgroups.central-quotient-of-order-p-squared
+  capability: apply
+  reason: The description of the class of $(a, b, c)$ as its coset modulo $G'$ uses this theorem on a central quotient.
+- atom: grp.actions.class-equation
+  capability: apply
+  reason: Writing $27 = 1 + 1 + 1 + 8 \cdot 3$ and concluding that there are $11$ classes uses the class equation.
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: The four preimages of the lines of $H_3/Z \cong \mathbb{F}_3^2$ are maximal subgroups of order $9$ by the theorem on maximal subgroups of a $p$-group.
+- atom: grp.zoo.heisenberg-p-exponent
+  capability: apply
+  reason: The fact that every element of $H_3$ has order $1$ or $3$, and so each $M_L$ is $C_3 \times C_3$, uses the power formula in the Heisenberg group.

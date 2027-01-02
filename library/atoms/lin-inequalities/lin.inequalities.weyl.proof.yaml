@@ -20,6 +20,19 @@ source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
 references: []
+requires:
+- atom: lin.spectral.normal
+  capability: apply
+  reason: The Hermitian matrices $A$, $B$ and $A+B$ are expanded in orthonormal eigenbases, which gives the subspaces $U_A$, $U_B$ and $U$.
+- atom: lin.spectral.self-adjoint-real
+  capability: read
+  reason: The ordering of the eigenvalues used in the inequalities rests on self-adjoint operators having real eigenvalues.
+- atom: lin.dimension.grassmann
+  capability: apply
+  reason: The dimension sum $2n+1$ forces the three subspaces to have a common direction through the dimension formula for intersections.
+- atom: lin.rail.inner
+  capability: read
+  reason: The estimates on unit vectors rely on expanding the inner-product expression in a linear combination of eigenvectors.
 proves: lin.inequalities.weyl
 parts:
 - id: idea

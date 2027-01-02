@@ -1,0 +1,72 @@
+id: ana.recurrence.mean-wait.proof
+kind: proof
+cluster: ana-recurrence
+status: draft
+title: Look at those who have not come yet
+gist: The points outside the region at n moments in a row are counted twice, once from the present and once from
+  one step earlier, and the difference telescopes.
+body: |-
+  *The idea*
+
+  Count the points that stay outside $A$ for $n$ moments. It does not matter whether the $n$ moments begin now or one step later. In the second case the points are of two kinds, those that are in $A$ now and those that are not.
+
+  *The argument*
+
+  For $n\ge0$ let $b_n$ be the measure of the set of the $x$ with $T^i(x)\notin A$ for $0\le i<n$. So $b_0=\mu(X)$. Let $a_n$ be the measure of the set of the $x\in A$ with $r_A(x)>n$. So $a_0=\mu(A)$.
+
+  *Step 1.* We have $b_n=a_n+b_{n+1}$ for all $n\ge0$. Let $W$ be the set of the $x$ with $T^i(x)\notin A$ for $1\le i\le n$. It is the preimage under $T$ of the set that defines $b_n$. So $\mu(W)=b_n$. The points of $W$ that lie in $A$ are those with $r_A(x)>n$, and the others form the set that defines $b_{n+1}$.
+
+  *Step 2.* We have $\sum_{n\ge0}a_n=\mu\bigl(\bigcup_{n\ge0}T^{-n}(A)\bigr)$. By the first step $a_0+\cdots+a_{n-1}=b_0-b_n$. The sets that define $b_0,b_1,\ldots$ decrease, and their intersection consists of the points that never visit $A$. As $\mu(X)<\infty$, by [[ana.measure.continuity]] $b_n$ tends to the measure of this intersection.
+
+  *Step 3.* The sum $\sum_{n\ge0}a_n$ is $\int_Ar_A\,d\mu$. For each $x\in A$ the number $r_A(x)$ is the number of the integers $n\ge0$ with $n<r_A(x)$. So $r_A$ is the sum over $n\ge0$ of the indicator functions of the sets $\{x\in A:r_A(x)>n\}$, and the integral of a sum of functions that are not negative is the sum of the integrals. $\blacksquare$
+
+  *Remarks*
+
+  The sum is finite. So $a_n\to0$, and almost every point of $A$ returns to $A$. This is the first half of Poincaré's theorem once more, now by an equation. The equation says that the space is a building: over the point $x\in A$ stand $r_A(x)$ floors, and together the floors have the measure of all that ever visits $A$. If $T$ has an inverse that is measurable and also preserves $\mu$, one can put the point $T^i(x)$ on the $i$-th floor above $x$. Then the building consists of the points themselves, up to a set of measure $0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ana.recurrence.mean-wait
+requires:
+- atom: ana.recurrence.words
+  capability: apply
+  reason: A set and its preimage have the same measure, also if the set is described by several moments.
+- atom: ana.measure.continuity
+  capability: apply
+  reason: The measures of decreasing sets in a space of finite measure tend to the measure of the intersection.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $b_n=a_n+b_{n+1}$ for all $n\ge0$.
+  title: One equation for each n
+- id: s2
+  output: We have $\sum_{n\ge0}a_n=\mu\bigl(\bigcup_{n\ge0}T^{-n}(A)\bigr)$.
+  title: Add the equations
+  after:
+  - s1
+- id: s3
+  output: The sum $\sum_{n\ge0}a_n$ is $\int_Ar_A\,d\mu$.
+  title: The integral is the same sum
+  after:
+  - s2
+hypotheses:
+- hypothesis: $\mu(X)<\infty$
+  used_in:
+  - s1
+  - s2
+- hypothesis: $T$ preserves $\mu$
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N14Return/MeanWait.lean
+  declaration: Arche.Lessons.Next.N14Return.MeanWait.mean_wait
+  scope: Both formulas, as integrals in [0,∞], by b_n = a_n + b_{n+1}, the telescoping sum, and the sum of the measures
+    of {r_A > n}. That a_n tends to 0 and almost every point of A returns is the theorem first_half_of_poincare;
+    the picture of the building in the remarks is not formalised.

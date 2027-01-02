@@ -19,6 +19,22 @@ references:
 - grp.extensions.central-extensions-of-c2-by-v4
 - grp.zoo.heisenberg-p
 - tech.check-on-generators
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The kernel $Z$ is $Z(G)$, so every $w \in Z$ is central and commutes with $y$.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: Composing the quotient projection with $G/Z(G) \cong Q_8$ gives the surjective homomorphism $\varphi$ with kernel $Z$.
+- atom: grp.cosets.centraliser-is-subgroup
+  capability: apply
+  reason: The elements commuting with $x^2$ form a subgroup containing $x$, $y$ and $Z$, hence all of $G$, so $x^2 \in Z$.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: It gives $A^2=B^2=-I$ and $AB=C$ in $Q_8$, so in the abstract notation $i^2=j^2=-1$ and $i,j$ generate $Q_8$; it also gives $I\ne -I$.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: Elements have the same image under a homomorphism exactly when one is the other times a kernel element, so $\varphi(x^2)=\varphi(y^2)$ gives $x^2=y^2 w$ with $w\in Z$.
 annotations:
   technique_note:
   - '[[tech.check-on-generators]].'

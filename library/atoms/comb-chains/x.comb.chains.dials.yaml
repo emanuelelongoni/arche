@@ -1,0 +1,23 @@
+id: x.comb.chains.dials
+kind: problem
+cluster: comb-chains
+status: draft
+title: Generating a cyclic group with several elements
+gist: Find the chance that k random elements generate a cyclic group, and that two random elements generate S3.
+body: |-
+  (a) Let $n\ge1$ and $k\ge1$. How likely is it that $k$ elements of $\mathbb Z/n$, taken at random and independently, generate the group?
+
+  (b) A dial has the digits $0$ to $9$. Two digits are chosen at random. How likely is it that every digit is a sum of copies of the two, if only the last digit counts?
+
+  (c) How likely is it that two random elements of $S_3$ generate $S_3$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.chains.generating-tuples
+  capability: apply
+  reason: The number of generating lists is a sum over the subgroups.
+cue: named
+difficulty:
+- idea

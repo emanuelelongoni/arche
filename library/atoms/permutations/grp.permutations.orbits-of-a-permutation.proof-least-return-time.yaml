@@ -44,14 +44,30 @@ annotations:
   - '[[grp.foundations.group]], [[grp.order.equivalence-and-partition]], [[grp.permutations.cycle]].'
   packaging:
   - Direct; the least positive exponent, with division with remainder.
+techniques:
+- atom: tech.take-least-exponent-and-divide
+  citation: Let $m$ be the least positive number with $\sigma^m(x) = x$. Any exponent $k$ is divided by $m$, and
+    only the remainder matters, so the orbit is $x, \sigma(x), \dots, \sigma^{m-1}(x)$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.laws-of-exponents
   capability: apply
-  reason: Compose exponents, reverse orbit steps and reduce any exponent modulo the least positive return
-    time.
+  reason: Compose exponents, reverse orbit steps and reduce any exponent modulo the least positive return time.
 - atom: grp.order.equivalence-and-partition
   capability: apply
   reason: Identify the orbits as the classes of the proved equivalence relation.
 - atom: grp.permutations.cycle
   capability: apply
   reason: Read the cyclic action on a finite orbit from its ordered list of points.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermCycles/Orbits.lean
+  declaration: Arche.Lessons.CertFour.PermCycles.Orbits.orbitsOfAPermutation
+  scope: 'For a permutation σ of any type, with the orbit of x the set of σ^k(x), k an integer: (1) the relation
+    is an equivalence and the orbits partition X; (2) for the least m ≥ 1 with σ^m(x) = x the first m points are
+    distinct, form the orbit, which has m points, and σ^k(x) = x iff m divides k; without such m the points σ^k(x)
+    are pairwise distinct and the orbit is infinite; (3) σ maps each orbit onto itself, on a finite orbit with m
+    ≥ 2 points the permutation agreeing with σ there and fixing the rest is the m-cycle (x σ(x) … σ^{m-1}(x)) for
+    every x in it, and σ(x) = x iff the orbit has one point; (4) for finite X every orbit is finite and each point
+    lies in exactly one. The proof cancels equal iterates and divides exponents by the least return time, with lemmas
+    already in Archē (Permutations.Cycles).'

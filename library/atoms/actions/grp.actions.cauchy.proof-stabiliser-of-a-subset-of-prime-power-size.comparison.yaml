@@ -7,9 +7,9 @@ body: |-
 
   The three proofs rest on three different ideas.
 
-  - [[grp.actions.cauchy.proof-rotate-tuples-with-product-e]] builds a set for a group of order $p$ to act on. It uses only the fixed-point congruence, for the smallest nontrivial $p$-group, and no induction and no abelian case. It proves more than it states: the number of solutions of $x^p = e$ is a multiple of $p$, which gives the count of elements and of subgroups of order $p$ modulo $p$. It is the only one of the three that gives a count.
+  - [[grp.actions.cauchy.proof-rotate-tuples-with-product-e]] builds a set for a group of order $p$ to act on. It uses only the fixed-point congruence, for the smallest nontrivial $p$-group, and no induction and no abelian case. It proves more than it states: the number of solutions of $x^p = e$ is a multiple of $p$, which gives the count of elements and of subgroups of order $p$ modulo $p$. It is the only one of the three that, as written, gives a count.
   - [[grp.actions.cauchy.proof-induction-with-the-class-equation]] lets $G$ act on itself by conjugation and inducts on $|G|$. It needs the abelian case as a separate result, and it gives no count. Its pattern, "a proper centraliser, or else the centre", is the pattern of the class-equation proofs about $p$-groups ([[grp.pgroups.centre-nontrivial]]) and of one standard proof of [[grp.sylow.existence]]. [[x.grp.actions.cauchy.21]] shows that its second case occurs only when $G$ is abelian.
-  - [[grp.actions.cauchy.proof-stabiliser-of-a-subset-of-prime-power-size]] lets $G$ act on its subsets of size $p^k$. It finds more than an element of order $p$: the stabiliser $K$ is a subgroup of order $p^k$, the full power of $p$ in $|G|$, which is the existence half of Sylow's theorem ([[grp.sylow.existence]]). It is the proof that generalises in that direction, and it gives no count.
+  - [[grp.actions.cauchy.proof-stabiliser-of-a-subset-of-prime-power-size]] lets $G$ act on its subsets of size $p^k$. It finds more than an element of order $p$: the stabiliser $K$ is a subgroup of order $p^k$, the full power of $p$ in $|G|$, which is the existence half of Sylow's theorem ([[grp.sylow.existence]]). It is the proof that generalises in that direction. As written it stops at one orbit and gives no count. If one counts all orbits of subsets of size $p$ in the same way, one finds that the number of subgroups of order $p$ is $1$ modulo $p$ ([[grp.sylow.subgroups-of-prime-power-order-modulo-p]]).
 source:
   path: lessons/groups/actions/09-cauchy.md
   first: 242
@@ -24,6 +24,7 @@ references:
 - grp.actions.cauchy.proof-stabiliser-of-a-subset-of-prime-power-size
 - grp.pgroups.centre-nontrivial
 - grp.sylow.existence
+- grp.sylow.subgroups-of-prime-power-order-modulo-p
 - x.grp.actions.cauchy.21
 title: Three proofs of Cauchy's theorem compared
 gist: What each proof makes the group act on, what else it needs, and what it gives beyond one element of

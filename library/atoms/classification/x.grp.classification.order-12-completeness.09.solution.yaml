@@ -22,11 +22,36 @@ references:
 - grp.sylow.normal-iff-unique
 - grp.sylow.simple-of-order-60
 - tech.act-by-conjugation-on-subgroups
+requires:
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: Line D must come first because it sets up the action on the four subgroups of order $3$.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: Line G is justified because Sylow $3$-subgroups are conjugate, so this action has one orbit.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Line E uses the orbit–stabiliser theorem with an orbit of size $4$ to obtain a stabiliser of order $12/4 = 3$.
+- atom: grp.actions.kernel-is-intersection-of-stabilisers
+  capability: apply
+  reason: Line H uses that the kernel of the action is the intersection of all stabilisers.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Two different subgroups of order $3$ share only the identity because a group of prime order has no proper non-trivial subgroup.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Line F follows from line C because a homomorphism with trivial kernel is injective.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: Line F is the homomorphism into permutations of $X$ obtained from the action.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Line B is false because a normal Sylow $3$-subgroup would be the only subgroup of order $3$, while there are four.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-subgroups]]: the stabiliser of a subgroup is its normaliser, and the
     size of the orbit is its index.'
   related_uses:
-  - This is Step 3 of Proof A of the theorem on the normal Sylow subgroup. The same chain of lines, with
+  - This is Step 3 of the four-subgroups proof of the theorem on the normal Sylow subgroup. The same chain of lines, with
     the Sylow $p$-subgroups of any group, proves [[grp.sylow.counting]] and starts the study of a simple
     group of order $60$ ([[grp.sylow.simple-of-order-60]]).

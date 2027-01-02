@@ -36,6 +36,34 @@ references:
 - grp.homs.first-isomorphism
 - tech.pin-down-a-map-by-generator-images
 - x.grp.free.tietze.06
+requires:
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: It turns homomorphisms from $B$ into pairs $(\xi,\eta)$ in $S_3$ satisfying $\xi\eta\xi=\eta\xi\eta$.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The elements of $S_3$, their cycle types and their multiplication decide which of the three listed kinds of pairs work.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: From $\eta=(\xi\eta)\xi(\xi\eta)^{-1}$ it follows that $\eta$ is conjugate to $\xi$ and hence has the same cycle type.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The equalities $\xi\eta\xi=(\eta\xi\eta)^{-1}=\eta\xi\eta$ use the rule for the inverse of a product together with $\xi^{-1}=\xi$ and $\eta^{-1}=\eta$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: If two onto maps have the same kernel $N$, they induce isomorphisms $\bar f,\bar g \colon B/N \to Q$.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: The isomorphism $\alpha=\bar g\circ\bar f^{-1}$ is available because the inverse of an isomorphism is a homomorphism.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: Composites such as $\alpha\circ f$ and $\bar g\circ\bar f^{-1}$ are homomorphisms, so $\mathrm{Aut}(Q)$ acts as described.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It gives $\lvert \mathrm{Aut}(C_2)\rvert=1$ and $\lvert \mathrm{Aut}(C_3)\rvert=2$ when the onto maps to $C_2$ and $C_3$ are divided into kernels.
+- atom: grp.homs.aut-of-s3
+  capability: apply
+  reason: It gives $\lvert \mathrm{Aut}(S_3)\rvert=6$, so the six onto maps to $S_3$ give one kernel.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]]; in (b), counting the homomorphisms onto $Q$ up to the

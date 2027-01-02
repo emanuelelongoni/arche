@@ -52,5 +52,11 @@ requires:
   reason: The two-sided inverse of a bijection expresses order reflection as preservation by the inverse.
 - atom: grp.permutations.symmetric-group
   capability: apply
-  reason: The order-preserving permutations and their order-preserving inverses lie in the group of all
-    permutations.
+  reason: The order-preserving permutations and their order-preserving inverses lie in the group of all permutations.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/MapsQuotientsAndPentagon.lean
+  declaration: Arche.Lessons.GroupProofs.Order.MapsQuotientsAndPentagon.embedding_is_injective
+  scope: For arbitrary partial orders this proves the equivalence of (a), (b) and (c), both numbered statements,
+    the subgroup of automorphisms inside all permutations, and the description of anti-isomorphisms, by the steps
+    of the prose. The closing remark that a bijection which only preserves the order need not be an isomorphism
+    belongs to another atom and is left out.

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "laws-and-examples" of the inquiry "adding-scaling" in docs/proposals/levels (issue 1297)
 checks: dev.lin.spaces.laws.adding-and-scaling/checks/
 mathematics: dev.lin.spaces.laws.adding-and-scaling/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -12,7 +14,9 @@ Choose two whole numbers and write one under the other. Below them write their s
 
 Let me see only the seventh. I multiply it by $11$, and that is the sum of all ten.
 
+:::live lin-spaces/own-list-said
 Somebody who starts with $2$ and $1$ gets $2, 1, 3, 4, 7, 11, 18, 29, 47, 76$. The seventh is $18$, and the sum is $198 = 11 \cdot 18$. Try it with numbers of your own, negative ones if you like.
+:::
 
 It never fails. But there are infinitely many ways to start, and nobody has tried them all.
 
@@ -35,11 +39,13 @@ $$\begin{aligned} E &= 1, 0, 1, 1, 2, 3, 5, 8, 13, 21, \dots \\ F &= 0, 1, 1, 2,
 Let $x$ and $y$ be any numbers. The list $xE + yF$ is good, and it starts with $x, y$. But the first two terms of a good list decide all the others. So $xE + yF$ is *the* good list that starts with $x, y$, and [every good list is of this form][^stack].
 
 [^stack]: ![stack]
-  The good list that starts with $1, 2$. Dark: its part $1E$. Light: its part $2F$.
+  The good list that starts with $1, 2$. Each bar is its part $1E$, with its part $2F$ on top.
 
 Now the trick. The first ten terms of $E$ add up to $55$, and its seventh term is $5$. Those of $F$ add up to $88$, and its seventh term is $8$. So it works for $E$ and for $F$. For $xE + yF$ the sum of ten terms is $55x + 88y$, and the seventh term is $5x + 8y$. Since $55x + 88y = 11(5x + 8y)$, it works for all.
 
 We could have taken two other lists, for instance those that start with $1, 1$ and with $1, 2$. What matters is that all the others can be made of them.
+
+::live lin-spaces/own-list
 
 :::note
 *Two instead of infinitely many.* For $E$ and $F$ we only did sums. What made it a proof was that both sides of the claim go along with adding and with multiplying.
@@ -87,7 +93,10 @@ Must one check eight rules for each new example? Rarely. Look at $r(f + g) = rf 
 Let $X$ be any set and $V$ a vector space over $K$. Add and scale functions $X \to V$ place by place: $(f + g)(x) = f(x) + g(x)$ and $(rf)(x) = r\,f(x)$. Then the functions $X \to V$ form a vector space over $K$. Its zero is the function with the value $0$ everywhere.
 :::
 
-With this one sentence we have most of the examples. A column with $n$ entries is a function on $\{1, \dots, n\}$. These columns form the space $K^n$. An endless list is a function on the places $1, 2, 3, \dots$. The temperature of a day is a function on the hours. To read off the value at one place is a linear map.
+With this one sentence we have [most of the examples][^places]. A column with $n$ entries is a function on $\{1, \dots, n\}$. These columns form the space $K^n$. An endless list is a function on the places $1, 2, 3, \dots$. The temperature of a day is a function on the hours. To read off the value at one place is a linear map.
+
+[^places]: ![places]
+  A column, an endless list and a temperature. Each is a function: it has one value at every place.
 
 :::pause
 What if $X$ is empty?
@@ -163,7 +172,14 @@ Whatever the field is, it contains $1 + 1$, and we call this $2$. Then $v + v = 
 For every commutative group there are a field and a scaling that make it a vector space.
 :::
 
-So the addition alone can rule out scalars, and sometimes it rules out all of them.
+What is wrong with this clock? Let $r$ be a scalar of a vector space. If $r = 0$, it sends every vector to $0$. If $r \neq 0$, one can divide: each $w$ is $rv$ for $v = r^{-1}w$, and for no other $v$. So a scalar either sends everything to $0$, or it [hits every vector exactly once][^once].
+
+[^once]: ![once]
+  Doubling, read from left to right. With four hours two arrows end at $0$, and none at $1$. With three hours exactly one arrow ends at each.
+
+We do not know how the scalars of an unknown field would act. But twice $v$ is always $v + v$, and three times $v$ is always $v + v + v$. So we know enough to test a group: doubling must send everything to $0$, or hit every element exactly once, and the same holds for taking three times, four times, and so on. On the clock with four hours doubling does neither. It does not send $1$ to $0$, and it never hits the hour $1$.
+
+One such failure shows that no field scales the group. To show that a group *can* be scaled, name a field and say how it scales.
 
 ::drills groups
 
@@ -200,6 +216,8 @@ So the powers of $4$ and the powers of $8$ are good lists. And every good list h
 Now add ten terms of the second list: $s = 1 + 8 + 8^2 + \dots + 8^9$. Multiply by $8$. Every term moves up by one. The last becomes $8^{10}$, and [the picture shows][^round] that this is $1$, which was the first. So the ten terms are the same as before, and $8s = s$. Then $7s = 0$, and therefore $s = 0$. The same works with $4$, since $4^5 = 1024 = 11 \cdot 93 + 1$, and so $4^{10} = 1$ too. So both sums are $0$, and "the sum of the first ten" is a linear map. It is $0$ on every good list.
 
 That is where the eleven comes from. Among the eleven remainders all good lists are made of two lists of powers, and these run in circles. After ten steps both are home, the powers of $4$ even for the second time, and on the way each adds up to nothing. It works for *any* ten terms in a row, for they are the beginning of another good list.
+
+::live lin-spaces/own-list show=rounds
 
 This explains why $11$ divides the sum. It does not yet explain why the quotient stands in the seventh place. That is a question for the end of the page.
 

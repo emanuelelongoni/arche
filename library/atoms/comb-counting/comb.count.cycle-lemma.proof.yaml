@@ -20,6 +20,10 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: nt.division.congruence
+  capability: read
+  reason: The last visits are classified by their classes modulo $m$, and the implication from $\ell(c)=\ell(c')+tm$ to $c=c'+ts$ uses congruence modulo $m$.
 proves: comb.count.cycle-lemma
 parts:
 - id: idea
@@ -45,6 +49,12 @@ hypotheses:
   used_in:
   - s1
   - s2
+techniques:
+- atom: tech.enlarge-the-problem
+  citation: The finite sequence is repeated for ever in both directions. The endless walk leaves each height for
+    a last time, and exactly the $s$ last visits in one period are the good starting points.
+  distance: 2
+  span: whole
 lean:
   path: lean/Arche/Lessons/Counting/Cycle.lean
   declaration: Arche.Lessons.Counting.Cycle.rotations

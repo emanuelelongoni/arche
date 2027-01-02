@@ -1,0 +1,58 @@
+id: grp.pieces.no-copy.proof
+kind: proof
+cluster: grp-pieces
+status: draft
+title: Count the pieces
+gist: The number of pieces falls if one divides by a non-trivial normal subgroup or passes to a proper subnormal
+  one, and for the rationals one divides without end.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $l(G)$ be the number of composition factors. Only the trivial group has $l=0$. For a normal subgroup $N\ne1$ we have $l(G/N)=l(G)-l(N)<l(G)$ by [[grp.series.length-additive]], and isomorphic groups have the same $l$. This proves (a). If $H\ne G$ is subnormal, there are $G=H_0>H_1>\dots>H_r=H$ with $r\ge1$ and each group normal in the one before. By the same theorem each of them has a composition series, and $l(H_{i+1})=l(H_i)-l(H_i/H_{i+1})<l(H_i)$. So $l(H)<l(G)$. This proves (b).
+
+  *Step 2.* The group in (c) is simple by [[grp.permutations.finitary-alternating-group-simple]], so it has a composition series with one piece. The bijection $k\mapsto k+1$ from $\{1,2,3,\dots\}$ to $\{2,3,4,\dots\}$ carries it to the subgroup of the permutations that fix $1$. This subgroup is not the whole group, since a cycle of the points $1,2,3$ is even.
+
+  *Step 3.* The group $\mathbb Q$ is infinite and abelian, so it has no composition series by [[grp.series.abelian-composition-series]]. Let $N\ne0$ be a subgroup and $m\ne0$ in $N$. For each $x\in\mathbb Q$ some multiple $kx$ with $k\ge1$ is a multiple of $m$. So every element of $\mathbb Q/N$ has finite order, and $\mathbb Q/N\not\cong\mathbb Q$. Now let $H\cong\mathbb Q$ be a subgroup. Then for each $h\in H$ and each $b\ge1$ there is $h'\in H$ with $bh'=h$, that is, $\frac hb\in H$. Let $h\ne0$ be in $H$ and $q\in\mathbb Q$. Then $\frac qh=\frac ab$ with whole numbers $a$ and $b\ge1$, so $q=a\cdot\frac hb\in H$. So $H=\mathbb Q$. This proves (d). $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.pieces.no-copy
+requires:
+- atom: grp.series.length-additive
+  capability: apply
+  reason: The numbers of pieces of a normal subgroup and its quotient add up.
+- atom: grp.permutations.finitary-alternating-group-simple
+  capability: apply
+  reason: An infinite simple group.
+- atom: grp.series.abelian-composition-series
+  capability: apply
+  reason: An abelian group with a composition series is finite.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $l(G)$ be the number of composition factors.
+  title: The number falls
+- id: s2
+  output: The group in (c) is simple by [[grp.permutations.finitary-alternating-group-simple]], so it has a composition
+    series with one piece.
+  title: An infinite simple group
+- id: s3
+  output: The group $\mathbb Q$ is infinite and abelian, so it has no composition series by [[grp.series.abelian-composition-series]].
+  title: The rational numbers
+hypotheses:
+- hypothesis: G has a composition series
+  used_in:
+  - s1
+  note: So that its pieces can be counted.
+lean:
+  path: lean/Arche/Lessons/Next/N2Pieces/NoCopy.lean
+  declaration: Arche.Lessons.Next.N2Pieces.NoCopy.no_copy
+  scope: 'All four parts, for groups that may be infinite, and the two examples (the integers by (b), the complex
+    roots of unity of order a power of 2 by (a)). As in the prose, l is additive and strictly smaller for G/N and
+    for a subnormal H; the additivity is proved in Cut.lean by cutting a series with N, and Jordan-Hölder is TauCeti''s.
+    In (c) the group consists of the even finitary permutations of the positive integers, its simplicity is an imported
+    certificate, and the isomorphism is the shift by one; added: the subgroup that fixes 1 is not subnormal. That
+    an abelian group with a composition series is finite is proved from Mathlib''s theorem on simple abelian groups.'

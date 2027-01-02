@@ -17,3 +17,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The initial data are two normal subgroups $M$ and $N$ of $G$.
+- atom: grp.series.refinement
+  capability: read
+  reason: Parts (a) and (b) ask for equivalent refinements and matching of factors.
+- atom: grp.series.butterfly-grid
+  capability: read
+  reason: Part (b) asks whether the refinements obtained are the grid refinements.
+- atom: grp.homs.butterfly
+  capability: read
+  reason: Part (c) asks for a special instantiation of the butterfly lemma.

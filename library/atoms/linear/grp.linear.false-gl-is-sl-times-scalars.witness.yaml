@@ -19,3 +19,19 @@ references:
 - grp.linear.sl-normal-in-gl
 - grp.products.internal-direct-product
 - x.grp.linear.gl-and-sl.07
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The witness takes $n = 2$ over $\mathbb{F}_3$ and uses invertible matrices such as $2I$ and $\mathrm{diag}(2, 1)$.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The matrix $2I=-I$ is checked to have determinant $4=1$, so it lies in $SL_2(\mathbb{F}_3)$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The nontrivial intersection $SL_2(\mathbb{F}_3) \cap Z$ rules out an internal direct product.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B8.lean
+  declaration: Arche.Lessons.Sol.L4.B8.glNotSlTimesScalars
+  scope: The F3 witness with all its counts; for every finite field and n at least 1, the intersection has order
+    gcd(n,q-1) and the product is direct exactly when it is 1, with the listed examples. Over any field and n at
+    least 1 the matrices diag(d,1,...,1) form a complement of SL, normal exactly when n=1 or the field has two elements.

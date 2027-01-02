@@ -1,0 +1,131 @@
+owner: ana.asymptotics.laplace
+piles:
+- name: quick
+  title: Height, width, value
+  show: 2
+  place: after the three integrals
+  note: '*Find the top, and calculate two numbers there.*'
+  items:
+  - id: ana.asymptotics.laplace/sine-power
+    marks:
+      purpose: apply-laplace
+      capability: apply
+      about:
+      - ana.asymptotics.laplace
+      needs: []
+      world: real
+      load: 2
+      belief: The second derivative is taken of the function and not of its logarithm.
+    form: numbers
+    question: $\int_0^1\bigl(4t(1 - t)\bigr)^n\,dt \sim \sqrt{\frac\pi{xn}}$. What is $x$?
+    rows:
+    - $x$
+    answer:
+    - 4
+    explanation: The top is at $t = \frac12$ with the value $1$. With $t = \frac12 + h$ the bracket is $1 - 4h^2$, so $\ln$ of it is about $-4h^2$ and $\varphi''
+      = -8$. Then $\sqrt{\frac{2\pi}{8n}} = \sqrt{\frac\pi{4n}}$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.asymptotics.laplace/value-of-g
+    marks:
+      purpose: what-g-contributes
+      capability: apply
+      about:
+      - ana.asymptotics.laplace
+      needs: []
+      world: real
+      load: 1
+      belief: The factor is an average of g over the whole interval.
+    form: choice
+    question: By which factor does $\int_{-1}^1e^{-\lambda t^2}\cos(3t)\,dt$ differ from $\int_{-1}^1e^{-\lambda t^2}\,dt$, for very large $\lambda$?
+    options:
+    - by almost none
+    - by about $\frac{\sin3}3$
+    - by about $\cos3$
+    notes:
+    - ''
+    - That is the average of the cosine over $[-1, 1]$. Do all places count equally?
+    - That is the value at the end.
+    answer: 0
+    explanation: The quotient tends to $g(0) = \cos0 = 1$. What the cosine does elsewhere does not matter.
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.asymptotics.laplace/hundred
+    marks:
+      purpose: size-of-the-width
+      capability: apply
+      about:
+      - ana.asymptotics.laplace
+      needs: []
+      world: real
+      load: 1
+      belief: The width goes like one over lambda.
+    form: numbers
+    question: $\lambda$ grows from $100$ to $10\,000$. What becomes of the *width* of the hill $e^{-\lambda t^2}$?
+    rows:
+    - The new width, divided by the old one
+    answer:
+    - 1/10
+    explanation: The hill has the same height at $t$ for one $\lambda$ as at $\frac t{10}$ for $100\lambda$. So every width is multiplied by
+      $\frac1{10}$. In general the width goes like $\frac1{\sqrt\lambda}$.
+    lean:
+      status: open
+      scope: To be written.
+- name: limits
+  title: May one use it?
+  show: 2
+  place: after "What it does not say"
+  note: '*Closed interval, one top, inside, $\varphi'''' < 0$, and $g(c) \ne 0$ for a useful answer.*'
+  items:
+  - id: ana.asymptotics.laplace/which-apply
+    marks:
+      purpose: check-conditions
+      capability: recognise
+      about:
+      - ana.asymptotics.laplace
+      needs: []
+      world: real
+      load: 1
+      belief: It applies at every point where the slope is zero.
+    form: choice
+    question: For which exponents on $[-1, 1]$ does the theorem apply with $c = 0$?
+    many: true
+    options:
+    - $\cos t$
+    - $-|t|$
+    - $-t^4$
+    - $-t^2 + \frac{t^3}2$
+    - $1 - \cos t$
+    notes:
+    - ''
+    - Is it differentiable at $0$?
+    - What is the second derivative?
+    - ''
+    - Is $0$ the highest point?
+    answer:
+    - 0
+    - 3
+    explanation: $-|t|$ has no derivative at $0$, and $-t^4$ has $\varphi''(0) = 0$. For $1 - \cos t$ the point $0$ is the lowest one.
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.asymptotics.laplace/difference
+    marks:
+      purpose: quotient-not-difference
+      capability: explain
+      about:
+      - ana.asymptotics.laplace
+      needs: []
+      world: real
+      load: 1
+      belief: About equal means that the difference is small.
+    form: yesno
+    question: Let $\varphi(c) > 0$ and $g(c) = 1$. Must the difference between the integral and $e^{\lambda\varphi(c)}\sqrt{\frac{2\pi}{\lambda|\varphi''(c)|}}$
+      tend to $0$?
+    answer: false
+    explanation: Only the quotient tends to $1$. A relative error of the size $\frac1\lambda$ of a quantity that grows exponentially is itself very large.
+    lean:
+      status: open
+      scope: To be written.

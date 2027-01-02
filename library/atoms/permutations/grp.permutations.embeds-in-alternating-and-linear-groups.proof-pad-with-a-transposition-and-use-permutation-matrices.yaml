@@ -3,7 +3,7 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  **Proof A: pad with a transposition, and use permutation matrices.**
+  **Proof: pad with a transposition, and use permutation matrices.**
 
   *Idea.* An odd permutation of $\lbrace 1, \dots, n \rbrace$ becomes even if it also swaps two new points; a permutation of a basis is an invertible matrix.
 
@@ -48,5 +48,14 @@ requires:
   reason: Use multiplicativity to make the extended permutation even and check its homomorphism property.
 - atom: grp.linear.general-linear-group
   capability: apply
-  reason: Recognise the invertible matrices defined by permuting the basis as elements of the general
-    linear group.
+  reason: Recognise the invertible matrices defined by permuting the basis as elements of the general linear group.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSign/Embeddings.lean
+  declaration: Arche.Lessons.CertFour.PermSign.Embeddings.padAndPermutationMatrices
+  scope: 'Statement for a finite group G: G is isomorphic to a subgroup of some alternatingGroup (Fin N), and of
+    alternatingGroup (Fin (n+2)) if G has order n >= 2; for every field F, G is isomorphic to a subgroup of GL (Fin
+    n) F with n the order of G all of whose elements are permutation matrices (entry 1 in row s(i) of column i and
+    0 elsewhere). Proof: Cayley from the Archē certificate; theta(s) = s t^e(s) with t the transposition of two
+    new points, which commutes with s by disjointness, theta is a homomorphism by the parity of e, even and injective;
+    P_s on the standard basis, P_s P_s'' = P_ss'', inverse and injectivity. The points are Fin n plus Fin 2, renumbered
+    as Fin (n+2).'

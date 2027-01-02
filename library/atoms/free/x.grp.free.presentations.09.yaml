@@ -17,3 +17,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.multiplication-table-presentation
+  capability: read
+  reason: Parts (a) and (b) concern the multiplication-table presentation of $C_4$ and its symbols $x_0,x_1,x_2,x_3$.
+- atom: grp.free.presentation
+  capability: read
+  reason: The question speaks of relators of a presentation and of the group presented by them.
+- atom: grp.cosets.normal-closure
+  capability: read
+  reason: Part (c) compares the normal closures of two sets of relators in $F(x_0,x_1,x_2,x_3)$.

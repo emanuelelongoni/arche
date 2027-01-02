@@ -1,0 +1,91 @@
+id: comb.algorithms.long-multiplication.proof
+kind: proof
+cluster: comb-algorithms
+status: draft
+title: Differences of halves stay short
+gist: A sum of two halves may have one digit too many, but a difference never has, so that every product at the
+  end is a product of two digits.
+body: |-
+  *The idea*
+
+  Three products of halves are enough for polynomials, but the third one is a product of sums. For numbers a sum of two halves may have one digit more than the halves. With differences this does not happen.
+
+  *The argument*
+
+  *Step 1.* The method from school needs at most $3n^2-1$ steps, of which $n^2$ are multiplications. Let $b_j$ be the digits of $b$. The row $a\,b_j$ takes $n$ multiplications. The second digits of the products are added to the first ones, shifted by one place, and this takes $n$ steps. The row has at most $n+1$ digits, since $ab_j<B^{n+1}$. Adding the row of $b_j$ with $j\ge1$ to the sum of the earlier rows takes $n+1$ steps, beginning at the place $j$. Nothing is carried further, because the new sum is less than $B^{n+j+1}$. The sum is $2n^2+(n-1)(n+1)=3n^2-1$.
+
+  *Step 2.* For $n=2h$ three products of numbers with at most $h$ digits give $ab$. Let $a=a_0+a_1B^h$ and $b=b_0+b_1B^h$ with halves less than $B^h$. Let
+  $$P=a_0b_0,\qquad T=a_1b_1,\qquad D=|a_1-a_0|\cdot|b_1-b_0|,\qquad M=a_0b_1+a_1b_0.$$
+  Then $ab=P+MB^h+TB^{2h}$. Since $(a_1-a_0)(b_1-b_0)=P+T-M$, we have $M=P+T-D$ if the two differences are both $\ge0$ or both $\le0$, and $M=P+T+D$ otherwise. Both $|a_1-a_0|$ and $|b_1-b_0|$ are less than $B^h$.
+
+  *Step 3.* Besides the three products one round costs at most $11h+1$ steps.
+
+  - To compare $a_1$ with $a_0$ takes at most $h$ steps, and to subtract the smaller from the larger one takes $h$ steps. The same holds for $b$. Together this is $4h$.
+  - The sum $P+T$ takes $2h$ steps. It is less than $2B^{2h}$, so it has at most $2h+1$ digits, and the first of these is the last carry.
+  - To subtract or add $D$ takes $2h+1$ steps. Since $0\le M<2B^{2h}$, nothing is carried further.
+  - The digits of $P+TB^{2h}$ stand side by side and cost nothing. To add $M$ from the place $h$ on takes at most $3h$ steps, one for each of the places $h,\ldots,4h-1$. Nothing is carried further, because $ab<B^{4h}$.
+
+  The sum is $4h+2h+(2h+1)+3h=11h+1$.
+
+  *Step 4.* For $n=2^k$ the numbers in (b) are enough. For $k=0$ one multiplication is enough. By the second step the number of multiplications is at most multiplied by $3$ in each round. Let $s_k=\frac12(23\cdot3^k-22\cdot2^k-1)$. Then $s_0=0$, and by the third step it is enough that
+  $$3s_k+11\cdot2^k+1=\tfrac12\bigl(23\cdot3^{k+1}-66\cdot2^k-3+22\cdot2^k+2\bigr)=s_{k+1}.$$
+
+  *Step 5.* For every $n\ge1$ fewer than $38\,n^{\log_23}$ steps are enough. Choose $k\ge0$ with $n\le2^k<2n$ and fill up with zeros. By (b) all steps together are at most $3^k+\frac{23}2\cdot3^k=\frac{25}2\cdot3^k$. And $3^k=(2^k)^{\log_23}<(2n)^{\log_23}=3\,n^{\log_23}$. So there are fewer than $37.5\cdot n^{\log_23}$ steps. Finally $\log_23<1.59$, because $3^{100}<2^{159}$. $\blacksquare$
+
+  *Remarks*
+
+  For $1234\cdot5678$ the halves are $12,34$ and $56,78$. Then $P=34\cdot78=2652$, $T=12\cdot56=672$ and $D=22\cdot22=484$. Both differences have the same sign, so $M=2652+672-484=2840$. The result is $6720000+284000+2652=7006652$.
+
+  For $2^k$ digits the bound in (b) for all steps is larger than the bound in (a) for $2$, $4$, $8$ and $16$ digits, and smaller from $32$ digits on, with $2685$ against $3071$. These are two bounds in this way of counting, and they say nothing about the time on a real computer.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: comb.algorithms.long-multiplication
+requires:
+- atom: comb.algorithms.karatsuba
+  capability: compare
+  reason: There the third product is one of sums, and here one of differences.
+- atom: comb.algorithms.model
+  capability: apply
+  reason: Steps are counted in the worst case.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The method from school needs at most $3n^2-1$ steps, of which $n^2$ are multiplications.
+  title: The method from school
+- id: s2
+  output: For $n=2h$ three products of numbers with at most $h$ digits give $ab$.
+  title: Three products of halves
+- id: s3
+  output: Besides the three products one round costs at most $11h+1$ steps.
+  title: The other steps of one round
+- id: s4
+  output: For $n=2^k$ the numbers in (b) are enough.
+  title: All rounds together
+  after:
+  - s2
+  - s3
+- id: s5
+  output: For every $n\ge1$ fewer than $38\,n^{\log_23}$ steps are enough.
+  title: Numbers of any length
+  after:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Next/N13Multiplication/LongMultiplication.lean
+  declaration: Arche.Lessons.Next.N13Multiplication.LongMultiplication.long_multiplication
+  scope: 'Parts (a), (b) and (c) for every base B ≥ 2, together with log₂ 3 < 1.59. Digits are elements of Fin B,
+    numbers are lists of digits, and the methods are programs that look at digits only through a counted product,
+    sum, difference with carry, or comparison of two digits; multiplications are counted apart from the other steps.
+    As in the prose: the school method adds shifted rows (it takes exactly 3n²-1 steps here), the fast method uses
+    P, T and the product D of the differences of halves, no last carry is lost, one round costs at most 11h+1 other
+    steps, and for general n zeros are filled up to 2^k < 2n; the inequality 3^k < 3n^(log₂ 3) is imported from
+    the certificate on Karatsuba''s method. Each method returns all 2n digits of ab. The remarks are checked separately
+    in the same file: the product 1234·5678 found by the method (not its intermediate values), and in compare_bounds
+    that the bound in (b) is smaller than the one in (a) exactly for k = 0 and k ≥ 5.'

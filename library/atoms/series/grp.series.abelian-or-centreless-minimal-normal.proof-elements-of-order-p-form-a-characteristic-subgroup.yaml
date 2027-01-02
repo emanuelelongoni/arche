@@ -76,15 +76,14 @@ annotations:
 requires:
 - atom: grp.homs.centre-is-characteristic
   capability: apply
-  reason: Use characteristicity of the centre and minimality to separate the full-centre and trivial-centre
-    cases.
+  reason: Use characteristicity of the centre and minimality to separate the full-centre and trivial-centre cases.
 - atom: grp.homs.characteristic-in-normal
   capability: apply
   reason: Make the centre and the characteristic subgroup of p-torsion normal in the ambient group.
 - atom: grp.solvable.abelian-minimal-normal-prime-exponent
   capability: apply
-  reason: Identify the abelian minimal normal subgroup as elementary abelian by choosing a nontrivial element
-    of prime order.
+  reason: Identify the abelian minimal normal subgroup as elementary abelian by choosing a nontrivial element of
+    prime order.
 - atom: grp.solvable.minimal-normal-irreducible-action
   capability: apply
   reason: Translate invariant subspaces in the abelian case to normal subgroups of the ambient group.
@@ -97,5 +96,10 @@ requires:
     group.
 - atom: grp.series.normal-subgroups-of-products-of-simple-groups
   capability: apply
-  reason: Identify and uniquely recover the minimal factors and use their automorphism permutability to show
-    that the product of one ambient conjugacy orbit is normal.
+  reason: Identify and uniquely recover the minimal factors and use their automorphism permutability to show that
+    the product of one ambient conjugacy orbit is normal.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesMinimalNormalSubgroups1/Dichotomy.lean
+  declaration: Arche.Lessons.Astra.SeriesMinimalNormalSubgroups1.Dichotomy.dichotomy
+  scope: Both mutually exclusive cases. Includes the linear conjugation action and invariant subspaces, uniqueness
+    among simple decompositions, and transitivity by the orbit product. Excludes the remarks following the cases.

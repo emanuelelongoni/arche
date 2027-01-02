@@ -22,3 +22,22 @@ source:
   last: 535
 references:
 - grp.series.krull-remak-schmidt
+requires:
+- atom: grp.series.normal-endomorphism
+  capability: read
+  reason: The maps $\pi$, $z$ and $\varphi$ are normal endomorphisms, and the stable kernel and image are defined through powers of such an endomorphism.
+- atom: grp.series.sum-of-endomorphisms
+  capability: apply
+  reason: The map $\varphi$ is written as $\pi+z$, so the theorem on sums of endomorphisms is used to see that it is a homomorphism.
+- atom: grp.series.fitting-lemma
+  capability: apply
+  reason: The stable kernel and stable image found from $\varphi^3=\varphi^2$ are the ones supplied by Fitting's lemma.
+- atom: grp.permutations.sign
+  capability: state
+  reason: The parity function $\varepsilon$ on $S_3$ is additive modulo $2$ because it is the sign homomorphism.
+- atom: grp.products.centre-of-product
+  capability: state
+  reason: The centre of $S_3\times C_4$ is $1\times C_4$, so $z$ lands in the centre and $\varphi$ acts by a central correction.
+- atom: grp.zoo.s3-classes-and-trivial-centre
+  capability: state
+  reason: The trivial centre of $S_3$ is what makes the centre of $S_3\times C_4$ equal to $1\times C_4$.

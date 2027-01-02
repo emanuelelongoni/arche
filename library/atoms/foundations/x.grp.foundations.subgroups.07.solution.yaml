@@ -19,16 +19,36 @@ source:
 solves: x.grp.foundations.subgroups.07
 techniques:
 - atom: tech.bezout-on-exponents
-  citation: '[[tech.bezout-on-exponents]]: from $uj + vk = 1$, $a$ is a product of powers of $a^j$ and
-    $a^k$.'
+  citation: '[[tech.bezout-on-exponents]]: from $uj + vk = 1$, $a$ is a product of powers of $a^j$ and $a^k$.'
 references:
 - grp.foundations.powers-form-a-subgroup
 - grp.foundations.powers-of-a-power.proof-bezout
 - grp.foundations.units-mod-n-form-a-group.proof-bezout
 - tech.bezout-on-exponents
+requires:
+- atom: nt.division.euclid
+  capability: apply
+  reason: Since $\gcd(j,k)=1$, Bézout's identity supplies integers $u,v$ with $uj+vk=1$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The laws of exponents give the displayed equality $a^{uj+vk}=(a^j)^u(a^k)^v$.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: The theorem says that a subgroup contains every integer power of each of its elements, so $(a^j)^u\in H$ and $(a^k)^v\in H$; it also supplies $G=\langle a\rangle$ in the example.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: The product $(a^j)^u(a^k)^v$ lies in $H$ because $H$ is a subgroup, and in part (a) the identity $a^n=e$ lies in $H$ for the same reason.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Part (a) uses $a^n=e$ for an element of order $n$, and the example in (b) takes $a$ of order $2$.
 annotations:
   technique_note:
   - '[[tech.bezout-on-exponents]]: from $uj + vk = 1$, $a$ is a product of powers of $a^j$ and $a^k$.'
   related_uses:
   - The same identity shows that $a$ is a power of $a^k$ when $k$ is coprime to the order, [[grp.foundations.powers-of-a-power.proof-bezout]],
     and that a residue coprime to $n$ has an inverse modulo $n$, [[grp.foundations.units-mod-n-form-a-group.proof-bezout]].
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B28.lean
+  declaration: Arche.Lessons.Sol.L1.B28.coprime_powers
+  scope: 'All three parts are proved, with both examples for (b): an element a of order 2 generating its group,
+    the trivial subgroup and k = 2 with gcd 2, and a = 1 in Z/4 with H = {0, 2} and k = 2.'

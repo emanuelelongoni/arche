@@ -28,6 +28,19 @@ references:
 - tech.check-well-definedness
 - tech.check-well-definedness.eg-coset-product
 - tech.turn-coset-equality-into-membership
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The computations use the multiplication relations of $D_4$ and the fact that $r^2$ commutes with every element of $D_4$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The proof writes left cosets such as $aH$ and $rH$, and uses $sH=H$ and $H=eH$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Testing whether $a'b'H=abH$ and whether $r^2H$ equals $sH$ uses the criterion for equality of cosets.
+- atom: grp.cosets.coset-partitions
+  capability: apply
+  reason: The conclusion that the cosets form a group of order $4$ uses that the left cosets of $H$ partition $D_4$.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]], with [[tech.turn-coset-equality-into-membership]] to write the second

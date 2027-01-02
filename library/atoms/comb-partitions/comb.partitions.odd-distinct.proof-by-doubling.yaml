@@ -18,6 +18,13 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: nt.division.exponent
+  capability: apply
+  reason: The uniqueness of the form $2^am$ with $m$ odd uses the exponent of the prime $2$ in an integer.
+- atom: comb.partitions.series
+  capability: read
+  reason: The maps $\alpha$ and $\beta$ act on the parts of a partition and must give again a partition of the same number.
 proves: comb.partitions.odd-distinct
 parts:
 - id: idea
@@ -34,6 +41,12 @@ steps:
   title: The two maps are inverse to each other
   after:
   - s1
+techniques:
+- atom: tech.write-down-the-way-back
+  citation: Equal odd parts are merged along the binary digits of their number. The way back halves each part until
+    it is odd. The two rules undo each other, so both kinds of partitions are equally many.
+  distance: 1
+  span: whole
 lean:
   path: lean/Arche/Lessons/Partitions/OddDistinct.lean
   declaration: Arche.Lessons.Partitions.OddDistinct.doubling

@@ -1,0 +1,28 @@
+id: grp.obey.klein
+kind: statement
+cluster: grp-obey
+status: draft
+title: The product of two groups with two elements needs more relations than letters
+gist: A finite presentation of the product of two groups with two elements always has more relators than generators,
+  although linear equations alone would allow equality.
+body: |-
+  Let $\langle x_1,\dots,x_n\mid r_1,\dots,r_m\rangle$ be a presentation of $C_2\times C_2$. Then $m>n$.
+
+  With two letters three relators suffice, $C_2\times C_2=\langle a,b\mid a^2,\ b^2,\ (ab)^2\rangle$. So here the number $3$ is the smallest possible.
+
+  The quaternion group $Q_8$ has also two generators and is finite, but there two relators suffice.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: Letters, relators and the group that they give.
+relations:
+- relation: contrasts-with
+  target: grp.free.positive-deficiency-infinite
+  reason: That theorem excludes only fewer relators than generators.
+- relation: illuminates
+  target: grp.covers.hopf
+  reason: The proof shows a part of the relators that this formula measures.

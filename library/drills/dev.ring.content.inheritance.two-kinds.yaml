@@ -1,0 +1,191 @@
+owner: dev.ring.content.inheritance.two-kinds
+piles:
+- name: kinds
+  title: Factor in two rings
+  show: 3
+  place: before "Both kinds are prime"
+  note: '*First the number, then the polynomial.* Take out the greatest number that divides all coefficients, and look at
+    both parts. Always ask in which ring you are, and which elements have an inverse there.'
+  items:
+  - id: dev.ring.content.inheritance.two-kinds/count-the-factors
+    marks: {purpose: factor-in-both-rings, capability: apply, about: [ring.content.criterion], needs: [], world: polynomials,
+      load: 1, belief: A polynomial has as many factors over the integers as over the rational numbers.}
+    form: numbers
+    question: Write the polynomial as a product of irreducible factors, and count them. A factor that occurs twice counts
+      twice, and factors with an inverse in the ring do not count. An element is *irreducible* if it is not $0$, has no
+      inverse in the ring, and is not a product of two elements without inverse.
+    rows:
+    - $4X + 8$ with integer coefficients
+    - $4X + 8$ with rational coefficients
+    - $6X^2 - 6$ with integer coefficients
+    - $6X^2 - 6$ with rational coefficients
+    answer:
+    - 3
+    - 1
+    - 4
+    - 2
+    explanation: $4X + 8 = 2 \cdot 2 \cdot (X + 2)$. Over the rational numbers $2$ has an inverse, so only one factor counts.
+      $6X^2 - 6 = 2 \cdot 3 \cdot (X - 1)(X + 1)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoKinds.lean
+      declaration: Arche.Drills.Items.TwoKinds.count_the_factors
+      scope: 'The four numbers 3, 1, 4 and 2 are proved: such a factorisation exists, and every factorisation into irreducible
+        elements, up to a factor with an inverse, has this number of irreducible factors. The two factorisations of the
+        explanation are proved, with factors irreducible over the integers, and 2 and 3 have an inverse over the rational
+        numbers.'
+  - id: dev.ring.content.inheritance.two-kinds/irreducible-over-integers
+    marks: {purpose: recognise-irreducible, capability: recognise, about: [ring.content.criterion], needs: [], world: integer
+        polynomials, load: 1, belief: Polynomials of degree one are always irreducible.}
+    form: choice
+    many: true
+    question: Which are irreducible in the ring of polynomials with integer coefficients? An element is *irreducible* if
+      it is not $0$, has no inverse in the ring, and is not a product of two elements without inverse.
+    options:
+    - $2X + 4$
+    - $2X + 3$
+    - $7$
+    - $X^2 + 1$
+    - $3X^2 + 3$
+    - $X^2 - 9$
+    - $6$
+    answer:
+    - 1
+    - 2
+    - 3
+    explanation: $2X + 4 = 2(X + 2)$ and $3X^2 + 3 = 3(X^2 + 1)$ and $X^2 - 9 = (X - 3)(X + 3)$ and $6 = 2 \cdot 3$. The
+      number $7$ can only be split as $1 \cdot 7$ or $(-1)(-7)$. $2X + 3$ has degree $1$, so one of two factors would be
+      a number that divides $2$ and $3$, and this is $\pm1$. From $X^2 + 1$ no number except $\pm1$ can be taken out, and
+      two factors of degree $1$ would give a real zero, which does not exist.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoKinds.lean
+      declaration: Arche.Drills.Items.TwoKinds.irreducible_over_integers
+      scope: For each of the seven polynomials it is proved whether it is irreducible with integer coefficients. The four
+        factorisations of the explanation are proved, also that 7 splits only with a factor 1 or -1 and that X^2 + 1 has
+        no real zero.
+  - id: dev.ring.content.inheritance.two-kinds/only-over-rationals
+    marks: {purpose: factor-in-both-rings, capability: recognise, about: [ring.content.criterion], needs: [], world: polynomials,
+      load: 2, belief: What cannot be split with fractions cannot be split with integers.}
+    form: choice
+    many: true
+    question: Which are irreducible with rational coefficients, but not with integer coefficients? An element is *irreducible*
+      if it is not $0$, has no inverse in the ring, and is not a product of two elements without inverse.
+    options:
+    - $X + 2$
+    - $2X + 4$
+    - $5$
+    - $5X^2 - 10$
+    - $X^2 - 2$
+    - $4X^2 - 4$
+    answer:
+    - 1
+    - 3
+    explanation: With rational coefficients all numbers other than $0$ have an inverse. So $2X + 4 = 2(X + 2)$ and $5X^2
+      - 10 = 5(X^2 - 2)$ are irreducible there, while over the integers $2$ and $5$ are true factors. $X + 2$ and $X^2 -
+      2$ are irreducible in both rings, and $5$ only over the integers. $4X^2 - 4$ is irreducible in neither.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoKinds.lean
+      declaration: Arche.Drills.Items.TwoKinds.only_over_rationals
+      scope: For each of the six polynomials it is proved, with rational and with integer coefficients, whether it is irreducible.
+        It is also proved that all rational numbers other than 0 have an inverse there, and that 2 and 5 have none among
+        the integer polynomials.
+- name: letters
+  title: Without a combination, with more letters
+  show: 3
+  place: before "The second kind, from memory"
+  note: '*Put in a number.* If both polynomials become $0$ at some place, perhaps only modulo a prime, then $1$ is not a
+    combination. If there is no such place, calculate modulo a prime that makes one of them $0$, and compare degrees.'
+  items:
+  - id: dev.ring.content.inheritance.two-kinds/one-as-combination
+    marks: {purpose: make-a-one, capability: apply, about: [ring.poly.integer-failure], needs: [], world: integer polynomials,
+      load: 2, belief: Two polynomials without common divisor have a combination equal to one.}
+    form: choice
+    many: true
+    question: For which pairs $f$ and $g$ is $1$ a combination $fa + gb$, where $a$ and $b$ are polynomials with integer
+      coefficients?
+    options:
+    - $2$ and $X$
+    - $2$ and $2X + 1$
+    - $X$ and $X + 1$
+    - $3$ and $X^2 + 1$
+    - $5$ and $7$
+    - $X$ and $X + 2$
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: '$1 = (2X + 1) - X \cdot 2$, and $1 = (X + 1) - X$, and $1 = 3 \cdot 5 - 2 \cdot 7$. For $2$ and $X$ the
+      constant coefficient of a combination is even. For $X$ and $X + 2$ it is even, too: put in $X = 0$. For $3$ and $X^2
+      + 1$ calculate modulo $3$: then $1$ would be a multiple of $X^2 + 1$, which is impossible by the degrees.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoKinds.lean
+      declaration: Arche.Drills.Items.TwoKinds.one_as_combination
+      scope: For each of the six pairs it is proved whether 1 is a combination with integer polynomials. The three equations
+        of the explanation, the even constant coefficients for 2 and X and for X and X + 2, and that 1 is no multiple of
+        X^2 + 1 modulo 3 are proved, too.
+  - id: dev.ring.content.inheritance.two-kinds/irreducible-in-two-letters
+    marks: {purpose: recognise-irreducible, capability: apply, about: [ring.content.criterion, ring.content.inheritance],
+      needs: [], world: polynomials in two letters, load: 2, belief: With more letters more polynomials can be split.}
+    form: choice
+    many: true
+    question: Which are irreducible among the polynomials in $X$ and $Y$ with rational coefficients? An element is *irreducible*
+      if it is not $0$, has no inverse in the ring, and is not a product of two elements without inverse.
+    options:
+    - $X^2 - Y^2$
+    - $X^2 - Y$
+    - $X^2 + Y^2$
+    - $X^2 - Y^3$
+    - $XY + X$
+    - $XY + 1$
+    answer:
+    - 1
+    - 2
+    - 3
+    - 5
+    explanation: '$X^2 - Y^2 = (X - Y)(X + Y)$ and $XY + X = X(Y + 1)$. $X^2 - Y$ and $XY + 1$ have degree $1$ in $Y$, so
+      one factor would be a polynomial in $X$ alone that divides both coefficients: $X^2$ and $-1$, or $1$ and $X$. That
+      is a constant. $X^2 + Y^2$ would need a root $cY$ with $c^2 = -1$, and $X^2 - Y^3$ a fraction whose square is $Y^3$.
+      Neither exists.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoKinds.lean
+      declaration: Arche.Drills.Items.TwoKinds.irreducible_in_two_letters
+      scope: For each of the six polynomials in two letters over the rational numbers it is proved whether it is irreducible.
+        The two factorisations into factors without inverse are proved, also that no rational number has the square -1 and
+        that no fraction of polynomials in one letter has the square Y^3.
+  - id: dev.ring.content.inheritance.two-kinds/which-rings
+    marks: {purpose: pass-to-polynomials, capability: explain, about: [ring.content.inheritance], needs: [], world: any,
+      load: 2, belief: Unique factorisation needs division with remainder.}
+    form: choice
+    many: true
+    question: In which of these rings has every element that is not $0$ and has no inverse only one factorisation into irreducible
+      elements, up to order and factors with an inverse? An element is *irreducible* if it is not $0$, has no inverse in
+      the ring, and is not a product of two elements without inverse.
+    options:
+    - the polynomials in $X$ with integer coefficients
+    - the polynomials in $X$ and $Y$ with rational coefficients
+    - the polynomials in $X$, $Y$ and $Z$ with integer coefficients
+    - the polynomials in $X$ whose coefficients are numbers $a + b\sqrt{-5}$ with integers $a$ and $b$
+    - the integers
+    answer:
+    - 0
+    - 1
+    - 2
+    - 4
+    explanation: If this holds for a commutative ring without zero divisors, it holds for the polynomials with coefficients
+      in this ring, and then for polynomials in one more letter. It holds for the integers and for every field. It fails
+      for the numbers $a + b\sqrt{-5}$, because $2 \cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5})$. Here all four factors are
+      irreducible, and $2$ is not $1 \pm \sqrt{-5}$ times an element with an inverse. All this remains true among the polynomials
+      with such coefficients.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoKinds.lean
+      declaration: Arche.Drills.Items.TwoKinds.which_rings
+      scope: For each of the five rings it is proved whether every element that is not 0 and has no inverse has exactly
+        one factorisation into irreducible elements, up to order and factors with an inverse. It is proved that this passes
+        from a ring without zero divisors to polynomials in one and in finitely many letters, that it holds for every field,
+        and that 2 * 3 = (1 + w)(1 - w), with w the square root of -5, gives two different factorisations among the numbers
+        a + bw and among the polynomials with such coefficients.

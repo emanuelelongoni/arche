@@ -1,0 +1,31 @@
+id: x.geo.table.six-steps
+kind: problem
+cluster: geo-table
+status: draft
+title: Home after six steps
+gist: In which circle around an ellipse does the chain of tangents close after six steps?
+body: |-
+  Let $D$ be the ellipse with the half axes $a>b>0$, and let $S$ be the circle with the same centre and the radius $R>a$. Let $T$ be the map of [[geo.conics.poncelet]].
+
+  (a) Show that $T^6$ is the identity and $T^3$ is not, if and only if
+  $$4R^2(R^2-b^2)=(R^2+a^2-b^2)^2 .$$
+  Begin at the top of the circle and use that the figure is symmetric about the centre.
+
+  (b) Find $R$ for $a=4$ and $b=3$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.table.centred-circle
+  capability: read
+  reason: The cases of three and four steps are done there.
+- atom: geo.conics.poncelet
+  capability: apply
+  reason: One point that comes home is enough.
+exercises:
+- atom: geo.table.centred-circle
+  capability: apply
+cue: hinted
+difficulty:
+- length

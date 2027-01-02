@@ -50,7 +50,7 @@
   lean:
     path: lean/Arche/Developments/AtMostThree/Claim4.lean
     declaration: Arche.Developments.AtMostThree.Claim4.certificate
-    scope: 'The whole claim, for every n at least 1. The journey and the photograph of the problem are not modelled: the theorem speaks of the sums and
+    scope: 'The whole claim, for every n at least 1. The journey and the class with its groups and pupils are not modelled: the theorem speaks of the sums and
       quotients that the claim names.'
     status: certified
     axioms:
@@ -74,3 +74,13 @@
     - Classical.choice
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: >-
+    What the tool "own-rest" says under "What is left has a length too"
+  claim: >-
+    For v, w in the real plane with the usual product, <v,w>^2 + det(v,w)^2 = |v|^2 |w|^2. If w is not 0 and r = v - (<v,w>/<w,w>) w, then |r|^2 |w|^2 = det(v,w)^2.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNearestLengthAtMostThree1/Plane.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNearestLengthAtMostThree1.Plane.certificate
+    scope: "On the Euclidean real plane the squared inner product and squared determinant sum to the product of squared norms. For a nonzero second vector its orthogonal residual satisfies the stated determinant identity."

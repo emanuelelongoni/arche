@@ -33,6 +33,40 @@ references:
 - grp.permutations.sign-is-unique
 - grp.solvable.eg-counting-homomorphisms-to-abelian-groups
 - tech.list-the-possible-kernels
+requires:
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The opening reduction of a homomorphism $f$ out of a group $G$ to its kernel $K$ and its image as a subgroup of the target relies on this theorem.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: The case analysis runs through the normal subgroups of $S_4$ and $A_4$, namely the two lists given there.
+- atom: grp.permutations.s4-modulo-v4
+  capability: apply
+  reason: Parts (c) and (e) use that $A_4/V$ is cyclic of order $3$ and that $S_4/V \cong S_3$.
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: apply
+  reason: Part (d) excludes a kernel of index $2$ because $A_4$ has no subgroup of index $2$.
+- atom: grp.homs.homs-from-finite-cyclic
+  capability: apply
+  reason: In part (c), an injective homomorphism from $A_4/V$ to $C_3$ is determined by the image of a generator, and $C_3$ has $2$ possible generators as images.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Part (e) counts automorphisms of $S_3$, so the meaning of an automorphism and of its group is required.
+- atom: grp.homs.automorphisms-permute-classes
+  capability: apply
+  reason: The bound $3! = 6$ rests on an automorphism of $S_3$ permuting the three transpositions, the elements of order $2$.
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: The assertion that the three transpositions determine an automorphism uses that they generate $S_3$.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Being determined by what an automorphism does to the three transpositions uses that a homomorphism is fixed by its values on a generating set.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Part (e) obtains automorphisms because conjugation by each of the $6$ elements of $S_3$ is an automorphism.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: Showing that those $6$ conjugations are different uses that only $e$ is central in $S_3$, and that there are three transpositions.
 annotations:
   technique_note:
   - '[[tech.list-the-possible-kernels]].'

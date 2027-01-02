@@ -1,0 +1,45 @@
+id: fld.equation.symmetric.proof
+kind: proof
+cluster: fld-equation
+status: draft
+title: Remove the leading term again and again
+gist: One step removes the leading term, and there are only finitely many leading terms that can come later.
+body: |-
+  *The argument*
+
+  *Step 1.* There is such a $P$. For $n=0$ a polynomial is a constant, and $P=p$. Let $n\ge1$. For $p=0$ take $P=0$. Let $p\ne0$ have the leading exponent $a=(a_1,\ldots,a_n)$. By [[fld.symm.cancel-one-term]] one can subtract from $p$ a product $c\,s_1^{e_1}\cdots s_n^{e_n}$ with $c\in R$, so that the difference $q$ is symmetric, and is $0$ or has a leading exponent $b$ that precedes $a$. By [[fld.symm.symmetric-leading-is-decreasing]] $b_1\ge b_2\ge\cdots\ge b_n$, and $b_1\le a_1$ because $b$ precedes $a$. So all entries of $b$ are at most $a_1$. There are only finitely many exponents of this kind. Repeat the step with $q$ in the place of $p$. The leading exponents are all different, because each precedes the one before. So after finitely many steps the difference is $0$, and $p$ is the sum of all that was subtracted.
+
+  *Step 2.* There is only one such $P$. If $P(s_1,\ldots,s_n)=P'(s_1,\ldots,s_n)$ and $P\ne P'$, then $P-P'$ is not zero, but it vanishes at $s_1,\ldots,s_n$. This contradicts [[fld.symm.largest-marked-term]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.equation.symmetric
+requires:
+- atom: fld.symm.cancel-one-term
+  capability: apply
+  reason: One step of the calculation.
+- atom: fld.symm.symmetric-leading-is-decreasing
+  capability: apply
+  reason: The leading exponent of a symmetric polynomial does not increase from left to right.
+- atom: fld.symm.largest-marked-term
+  capability: apply
+  reason: The elementary symmetric polynomials satisfy no relation.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is such a $P$.
+  title: Existence
+- id: s2
+  output: There is only one such $P$.
+  title: Uniqueness
+lean:
+  path: lean/Arche/Lessons/Next/N3Equation/Symmetric.lean
+  declaration: Arche.Lessons.Next.N3Equation.Symmetric.main
+  scope: 'For every commutative ring R and every n, zero included: a symmetric polynomial is P(s_1,...,s_n) for
+    exactly one P with coefficients in R. As in the prose, the certified step fld.symm.cancel-one-term is repeated,
+    the leading exponents stay in a finite set that gets smaller, and uniqueness comes from fld.symm.largest-marked-term;
+    Mathlib''s version of the theorem is not used. The example of the statement is included as the sum of squares
+    = s_1^2 - 2s_2, for every n.'

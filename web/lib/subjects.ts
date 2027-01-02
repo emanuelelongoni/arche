@@ -24,6 +24,13 @@ export function familyTitle(cluster: string): string {
   return words[0].toUpperCase() + words.slice(1);
 }
 
+/** The subject of an atom, told from its id, for a server without the library beside it. */
+export function subjectOf(id: string): { key: string; title: string } {
+  const head = id.split(".")[0];
+  const key = under[head] ?? head;
+  return names.subjects.find((s) => s.key === key) ?? { key, title: familyTitle(key) };
+}
+
 let all: Subject[] | undefined;
 /** Read when the pages are made; a server without the library beside it does not call this. */
 export function subjects(): Subject[] {
@@ -40,6 +47,13 @@ export function subjects(): Subject[] {
     const families = found.get(s.key)?.sort((a, b) => a.title.localeCompare(b.title, "en"));
     return families ? [{ ...s, families }] : [];
   }));
+}
+
+let home: Map<string, Subject> | undefined;
+/** The subject a cluster belongs to. */
+export function subjectOfFamily(cluster: string): Subject {
+  home ??= new Map(subjects().flatMap((s) => s.families.map((f) => [f.name, s])));
+  return home.get(cluster)!;
 }
 
 const MAIN = new Set(["definition", "object", "construction", "representation", "statement", "technique"]);

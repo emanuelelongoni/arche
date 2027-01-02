@@ -1,0 +1,36 @@
+.sheet-shape {
+  fill: var(--air-2);
+  stroke: var(--canopy);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.sheet-shape--on {
+  stroke: var(--other);
+}
+.gridpts circle {
+  fill: var(--ink-5);
+}
+.kinds {
+  display: grid;
+  grid-template-columns: 11em 3em minmax(0, 1fr);
+  gap: 0 16px;
+  margin: 0;
+}
+.kinds > * {
+  margin: 0;
+  padding: 8px 0;
+  border-top: 1px solid var(--rule-strong);
+}
+.kinds > dt {
+  font-style: italic;
+}
+@media (max-width: 720px) {
+  .kinds {
+    grid-template-columns: 1fr 2.4em;
+  }
+  .kinds > :nth-child(3n) {
+    grid-column: 1 / -1;
+    padding-top: 0;
+    border-top: 0;
+  }
+}

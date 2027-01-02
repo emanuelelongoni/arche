@@ -1,0 +1,34 @@
+id: x.mod.lost.idempotent
+kind: problem
+cluster: mod-lost
+status: draft
+title: Lift without a basis
+gist: Lift a map from a module that has no basis with one multiplication, find all projective cyclic modules over
+  Z/12, and see why a projection of the ring is enough.
+body: |-
+  (a) Let $P=\{0,5\}\subset\mathbb Z/10$. Let $\mu:M\to N$ be a surjective linear map of $\mathbb Z/10$-modules, and let $u:P\to N$ be linear. Choose any $y\in M$ with $\mu(y)=u(5)$. Find an element of $M$, made from $y$ by one multiplication, to which $5$ may be sent.
+
+  (b) For which divisors $m$ of $12$ is $\mathbb Z/m$ projective over $\mathbb Z/12$?
+
+  (c) Let $R$ be a ring with $1$ and $e\in R$ with $e^2=e$. Show that the left ideal $Re$ is projective.
+
+  (d) Over $\mathbb Z/4$ try the same as in (a) with $P=\{0,2\}$, the map $\mathbb Z/4\to P$ with $1\mapsto2$ and the identity of $P$. Where does it fail?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.projective
+  capability: apply
+  reason: What it means to lift a map.
+- atom: mod.lost.residues-projective
+  capability: apply
+  reason: Which cyclic modules are projective.
+exercises:
+- atom: mod.exact.projective
+  capability: apply
+- atom: mod.lost.residues-projective
+  capability: apply
+cue: hinted
+difficulty:
+- idea

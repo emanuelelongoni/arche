@@ -1,0 +1,35 @@
+id: comb.pairs.false-each-and-all.witness
+kind: witness
+cluster: comb-pairs
+status: draft
+title: Three who know the same two
+gist: Three people with the same two candidates cannot all be served, however many candidates a fourth person has.
+body: |-
+  *The example*
+
+  Let $A=\{1,2,3,4\}$, let $N(1)=N(2)=N(3)=\{x,y\}$ and $N(4)=\{x,y,z,w\}$. Each set has at least two elements, and the union has four. But the persons $1$, $2$ and $3$ would need three different elements of $\{x,y\}$.
+
+  *Where the argument breaks*
+
+  One is tempted to serve one person after the other, since everybody has a choice at the beginning. But when the last person is to be served, all candidates of this person may be taken. The condition in [[comb.order.hall]] looks at every group. Here the group $\{1,2,3\}$ has only two candidates together.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: comb.pairs.false-each-and-all
+requires:
+- atom: comb.order.hall
+  capability: compare
+  reason: The three people form a group that violates its condition.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/Next/N7Pairs/Hall.lean
+  declaration: Arche.Lessons.Next.N7Pairs.Hall.eachAndAll
+  scope: 'The claim is refuted by the example, with x,y,z,w written as 0,1,2,3: the sizes of the sets and of the
+    union are checked, and the first three persons would need three different elements of a set with two. The remarks
+    are included: the group of three has two candidates together, and once the first two persons are served, the
+    third has none left.'

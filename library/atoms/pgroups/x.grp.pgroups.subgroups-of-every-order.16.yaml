@@ -18,3 +18,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group is given as $C_2 \times D_4$, so the external direct product and its elements are needed.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Parts (a) and (b) ask for $Z(G)$, the centre of the group.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Parts (b) to (d) count and exhibit normal subgroups of order $8$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The factor $D_4$ in the product must be known to compute its centre and squares.

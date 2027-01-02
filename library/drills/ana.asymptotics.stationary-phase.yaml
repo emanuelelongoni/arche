@@ -1,0 +1,117 @@
+owner: ana.asymptotics.stationary-phase
+piles:
+- name: groups
+  title: Where are the waves?
+  show: 2
+  place: after the stone in the pond
+  note: '*The group is where the phase stands still.*'
+  items:
+  - id: ana.asymptotics.stationary-phase/ripples
+    marks:
+      purpose: group-velocity
+      capability: apply
+      about:
+      - ana.asymptotics.stationary-phase
+      needs: []
+      world: physics
+      load: 2
+      belief: The group is always slower than the crests.
+    form: numbers
+    question: For very short ripples the frequency is $\omega = b\,k^{3/2}$. How many times as fast as a crest does the group move?
+    rows:
+    - 'group : crest'
+    answer:
+    - 3/2
+    explanation: The crest has the speed $\frac\omega k = b\sqrt k$, the group $\omega'(k) = \frac32b\sqrt k$. Here crests are born at the front and die
+      at the back.
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.asymptotics.stationary-phase/longer-later
+    marks:
+      purpose: read-the-standstill
+      capability: apply
+      about:
+      - ana.asymptotics.stationary-phase
+      needs: []
+      world: physics
+      load: 1
+      belief: All waves of one stone arrive together.
+    form: choice
+    question: You stand at a fixed place $x$ in deep water, and $x = \frac t2\sqrt{\frac\gamma k}$ says which $k$ arrives at the time $t$. What do you see
+      in the course of time?
+    options:
+    - The waves become longer.
+    - The waves become shorter.
+    - The waves keep their length.
+    notes:
+    - Solve for $k$. Large $k$ means short waves.
+    - ''
+    - Only if the frequency were in proportion to $k$.
+    answer: 1
+    explanation: $k = \frac{\gamma t^2}{4x^2}$ grows with $t$. So first the long waves arrive and later shorter and shorter ones.
+    lean:
+      status: open
+      scope: To be written.
+- name: conditions
+  title: Which power?
+  show: 2
+  place: after "What it does not say"
+  note: '*Smooth standstill: $\lambda^{-1/2}$. A sharp end: $\lambda^{-1}$. No standstill and no end: less than every power.*'
+  items:
+  - id: ana.asymptotics.stationary-phase/powers
+    marks:
+      purpose: size-of-contributions
+      capability: recognise
+      about:
+      - ana.asymptotics.stationary-phase
+      needs: []
+      world: real
+      load: 2
+      belief: Every integral of a wave falls like one over the root.
+    form: choice
+    question: Which of these integrals are of the size $\frac1{\sqrt\lambda}$ for large $\lambda$?
+    many: true
+    options:
+    - $\int_{-1}^1e^{i\lambda t^2}\,dt$
+    - $\int_0^1e^{i\lambda t}\,dt$
+    - $\int_0^1e^{i\lambda t^2}\,dt$
+    - $\int_1^2e^{i\lambda t^2}\,dt$
+    notes:
+    - ''
+    - Where does the phase $t$ stand still?
+    - ''
+    - Is $0$ in the interval?
+    answer:
+    - 0
+    - 2
+    explanation: In the first the phase stands still at $0$, inside the interval, and in the third at the end $0$, which leaves half of the contribution.
+      In the second, $\int_0^1e^{i\lambda t}dt$, there is no standstill, only two ends. In the last one the standstill at $0$ lies outside.
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.asymptotics.stationary-phase/sign
+    marks:
+      purpose: the-eighth-of-a-turn
+      capability: apply
+      about:
+      - ana.asymptotics.stationary-phase
+      needs: []
+      world: real
+      load: 1
+      belief: The turn is always to the left.
+    form: choice
+    question: 'For $\varphi(t) = \cos t$ and $c = 0$, with $g(0) = 1$: which direction has the leading part?'
+    options:
+    - $e^{i\lambda + i\pi/4}$
+    - $e^{i\lambda - i\pi/4}$
+    - $e^{-i\pi/4}$
+    notes:
+    - What is the sign of $\varphi''(0)$?
+    - ''
+    - What is $\varphi(0)$?
+    answer: 1
+    explanation: $\varphi(0) = 1$ gives $e^{i\lambda}$. As $\varphi''(0) = -1$, the turn is to the right, $e^{-i\pi/4}$.
+    lean:
+      status: open
+      scope: To be written.

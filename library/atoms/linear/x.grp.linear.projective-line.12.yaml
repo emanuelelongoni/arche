@@ -16,3 +16,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The points $z_1,z_2,z_3,z_4$ lie on $P^1(F)$, and part (a) asks for the element of $PGL_2(F)$ that swaps them in pairs.
+- atom: grp.linear.cross-ratio
+  capability: read
+  reason: Part (b) compares $\operatorname{cr}(z_2,z_1,z_4,z_3)$, $\operatorname{cr}(z_3,z_4,z_1,z_2)$ and $\operatorname{cr}(z_4,z_3,z_2,z_1)$ with $\operatorname{cr}(z_1,z_2,z_3,z_4)$.

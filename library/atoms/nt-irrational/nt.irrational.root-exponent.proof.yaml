@@ -1,0 +1,63 @@
+id: nt.irrational.root-exponent.proof
+kind: proof
+cluster: nt-irrational
+status: draft
+title: Take both roots of two at once
+gist: The values of the polynomial at one root of two are no integers, but the sum of the values at both roots is
+  an integer.
+body: |-
+  *The idea*
+
+  In the proof for $e$ the numbers $F(1),F(2),\ldots$ are integers. Here $F(\sqrt2)$ has the form $u+v\sqrt2$, and such a number can be very small without being $0$. But $F(\sqrt2)+F(-\sqrt2)=2u$ is an integer.
+
+  *The argument*
+
+  *Step 1.* If $e^{\sqrt2}$ is rational, then there are integers $a_0\ne0$ and $a_1\ge1$ with $a_0+a_1(e^{\sqrt2}+e^{-\sqrt2})=0$. The number $e^{\sqrt2}+e^{-\sqrt2}$ is then rational too, and it is positive.
+
+  *Step 2.* For a prime $p$ let $f(x)=\frac{x^{p-1}(x^2-2)^p}{(p-1)!}$ and $F=f+f'+f''+\cdots$. Then $F(\sqrt2)+F(-\sqrt2)$ is an integer that $p$ divides. In powers of $h$ the polynomial $(p-1)!\,f(\sqrt2+h)=(\sqrt2+h)^{p-1}h^p(2\sqrt2+h)^p$ has coefficients of the form $u+v\sqrt2$ with integers $u,v$, and it begins with $h^p$. So each $f^{(j)}(\sqrt2)$ is $0$ or $\frac{j!}{(p-1)!}$ times such a coefficient with $j\ge p$. So $F(\sqrt2)=p(u+v\sqrt2)$ with integers $u,v$. The polynomial $F$ has rational coefficients, so $F(-\sqrt2)=p(u-v\sqrt2)$, and the sum is $2pu$.
+
+  *Step 3.* If $p>2$ and $p>|a_0|$, then $J=a_0F(0)+a_1\bigl(F(\sqrt2)+F(-\sqrt2)\bigr)$ is an integer different from $0$. The numbers $f^{(j)}(0)$ are $0$ for $j<p-1$ and divisible by $p$ for $j\ge p$. The remaining one is $f^{(p-1)}(0)=(-2)^p$. So $J\equiv a_0(-2)^p\pmod p$ by the second step, and this is not $0$ modulo $p$.
+
+  *Step 4.* For large $p$ we have $|J|<1$, a contradiction. For real $t$ let $I(t)=\int_0^te^{t-u}f(u)\,du$. As in [[nt.transc.e.proof]] $I(t)=e^tF(0)-F(t)$. So by the first step
+  $$a_1\bigl(I(\sqrt2)+I(-\sqrt2)\bigr)=a_1(e^{\sqrt2}+e^{-\sqrt2})F(0)-a_1\bigl(F(\sqrt2)+F(-\sqrt2)\bigr)=-J.$$
+  For $|u|\le\sqrt2$ we have $|f(u)|\le\frac{2^{p-1}2^p}{(p-1)!}$. So $|J|\le2a_1\sqrt2\,e^{\sqrt2}\,\frac{4^p}{(p-1)!}$, and this tends to $0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.irrational.root-exponent
+requires:
+- atom: nt.transc.e.proof
+  capability: apply
+  reason: The integral and the sum of the derivatives are connected as there.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $e^{\sqrt2}$ is rational, then there are integers $a_0\ne0$ and $a_1\ge1$ with $a_0+a_1(e^{\sqrt2}+e^{-\sqrt2})=0$.
+  title: An equation with both roots
+- id: s2
+  output: For a prime $p$ let $f(x)=\frac{x^{p-1}(x^2-2)^p}{(p-1)!}$ and $F=f+f'+f''+\cdots$.
+  title: The values at both roots add up to a multiple of p
+- id: s3
+  output: If $p>2$ and $p>|a_0|$, then $J=a_0F(0)+a_1\bigl(F(\sqrt2)+F(-\sqrt2)\bigr)$ is an integer different from
+    $0$.
+  title: The combination is not zero
+  after:
+  - s1
+  - s2
+- id: s4
+  output: For large $p$ we have $|J|<1$, a contradiction.
+  title: The combination is too small
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N5Irrational/RootExponent.lean
+  declaration: Arche.Lessons.Next.N5Irrational.RootExponent.rootExponent
+  scope: The number e^√2 is irrational. The proof has the four steps of the prose, with the factor 1/(p-1)! kept
+    outside so that the polynomial has integer coefficients. The divisibility of the sum of the derivatives at a
+    root of multiplicity p, and its value at 0, come from general lemmas of Mathlib on sums of iterated derivatives;
+    the theorem of Lindemann and Weierstrass is not used. The paragraph "The idea" is not formalised.

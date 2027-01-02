@@ -22,3 +22,10 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.order.closure-operator
+  capability: read
+  reason: The displayed proof uses axiom (C1) and the definition of closed set for a closure operator $c$.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The claim and its first step concern a chain of closed sets, so the meaning of a chain in a partially ordered family is needed.

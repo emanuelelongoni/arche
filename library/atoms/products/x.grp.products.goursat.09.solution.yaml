@@ -22,9 +22,19 @@ references:
 - grp.products.subgroups-of-cp-squared
 - tech.count-by-successive-choices
 - x.grp.products.goursat.01
+requires:
+- atom: grp.products.goursat
+  capability: apply
+  reason: The correction uses that a Goursat quintuple includes an isomorphism between the two quotients, one for each choice of isomorphism.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It gives the two automorphisms $x \mapsto x$ and $x \mapsto -x$ of $\mathbb{Z}/3$, which produce the two subgroups.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The corrected count adds the four trivial-quotient subgroups and the two copies from the nontrivial quotient to obtain $6$.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]]: the third choice, of an isomorphism, is the one the faulty
     count leaves out.'
   related_uses:
-  - '[[grp.products.subgroups-of-cp-squared]], whose Proof B counts the $p - 1$ graphs; [[grp.products.false-subgroup-count-multiplies]].'
+  - '[[grp.products.subgroups-of-cp-squared]], whose the graph proof counts the $p - 1$ graphs; [[grp.products.false-subgroup-count-multiplies]].'

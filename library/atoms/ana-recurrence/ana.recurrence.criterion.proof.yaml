@@ -1,0 +1,65 @@
+id: ana.recurrence.criterion.proof
+kind: proof
+cluster: ana-recurrence
+status: draft
+title: Larger and larger windows
+gist: The points that need at most k steps to the region form a window of finite size, and these windows fill the
+  space.
+body: |-
+  *The argument*
+
+  For $k\ge0$ let $A_k=A\cup T^{-1}(A)\cup\cdots\cup T^{-k}(A)$. Then $\mu(A_k)\le(k+1)\mu(A)<\infty$. By the assumption the sets $A_0\subseteq A_1\subseteq\cdots$ fill $X$ up to a set of measure $0$.
+
+  *Step 1.* Almost every point of $X$ visits $A$, and so each $A_k$, infinitely often. The set $Z$ of the points that never visit $A$ has the measure $0$. If the last visit of $x$ to $A$ is at the time $n$, then $T^{n+1}(x)\in Z$. So these $x$ lie in the union of the sets $T^{-n-1}(Z)$, which have the measure $0$.
+
+  *Step 2.* Let $N$ be the set of the points of $B$ that never return to $B$. It is $B$ without the sets $T^{-m}(B)$ with $m\ge1$, so it is measurable. Then $\mu(N)=0$. It is enough to show that $\mu(N\cap A_k)=0$ for each $k$. By the first step and [[ana.recurrence.window]] the first return map $S$ of $A_k$ preserves $\mu$ on $A_k$. By [[ana.measure.recurrence]] for $S$, almost every point $x$ of $N\cap A_k$ satisfies $S^j(x)\in N\cap A_k$ for some $j\ge1$. For almost every $x$ the point $S^j(x)$ is $T^m(x)$ with some $m\ge1$. So $x$ returns to $N$, and so to $B$. But no point of $N$ returns to $B$. So $N\cap A_k$ has the measure $0$.
+
+  *Step 3.* Almost every point of $B$ returns to $B$ infinitely often. If the last visit of $x\in B$ to $B$ is at the time $n\ge0$, then $T^n(x)\in N$. So $x$ lies in a union of countably many sets $T^{-n}(N)$ of measure $0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ana.recurrence.criterion
+requires:
+- atom: ana.recurrence.window
+  capability: apply
+  reason: The motion seen through a window of finite measure keeps the measure.
+- atom: ana.measure.recurrence
+  capability: apply
+  reason: Poincaré's theorem for the motion seen through a window.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Almost every point of $X$ visits $A$, and so each $A_k$, infinitely often.
+  title: Every window is visited again and again
+- id: s2
+  output: Let $N$ be the set of the points of $B$ that never return to $B$.
+  title: What never returns has measure zero
+  after:
+  - s1
+- id: s3
+  output: Almost every point of $B$ returns to $B$ infinitely often.
+  title: Infinitely many returns
+  after:
+  - s2
+hypotheses:
+- hypothesis: $\mu(A)<\infty$
+  used_in:
+  - s2
+- hypothesis: Almost every point visits $A$
+  used_in:
+  - s1
+  - s2
+- hypothesis: $T$ preserves $\mu$
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N14Return/Criterion.lean
+  declaration: Arche.Lessons.Next.N14Return.Criterion.criterion
+  scope: 'The full statement for an arbitrary measure space. The proof follows the three steps of the text: the
+    windows A_k, the certified window theorem for A_k, Archē''s own certified form of Poincaré''s theorem for the
+    first return map of A_k, and the last visit to B. Mathlib''s theory of conservative maps is not used.'

@@ -12,3 +12,16 @@ source:
   last: 509
 refutes: grp.free.false-identity-and-inverses-suffice
 references: []
+requires:
+- atom: grp.foundations.group
+  capability: recognise
+  reason: The failure $(aa)b = eb = b$ against $a(ab) = aa = e$ shows associativity fails, so the group law it violates is used.
+- atom: grp.foundations.commutative-operation
+  capability: recognise
+  reason: The table is symmetric because $ab = ba = a$, and the other products are unaltered by swapping, so commutativity is checked using this definition.
+- atom: grp.foundations.neutral-element
+  capability: recognise
+  reason: The element $e$ is asserted to be the identity, so the definition of a two-sided neutral element is used to check the hypothesis.
+- atom: grp.foundations.invertible-element
+  capability: recognise
+  reason: The equations $aa = e$ and $bb = e$ make every element its own inverse, which is read from the definition of two-sided inverse.

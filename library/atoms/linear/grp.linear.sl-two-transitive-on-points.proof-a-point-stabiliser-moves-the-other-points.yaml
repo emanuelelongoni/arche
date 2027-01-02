@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  **Proof B of statement 1: clear a column, then work inside the stabiliser of a point.**
+  **Proof of statement 1: clear a column, then work inside the stabiliser of a point.**
 
   *Idea.* Elementary transvections clear the coordinates of a vector one at a time, as in row reduction, so they move any point to $\langle e_1 \rangle$. The matrices of determinant $1$ that fix $\langle e_1 \rangle$ still move every other point to $\langle e_2 \rangle$. A transitive action whose point stabiliser is transitive on the remaining points is $2$-transitive.
 
@@ -18,11 +18,11 @@ source:
   last: 262
 cited_uses:
 - atom: grp.linear.point-stabiliser-structure
-  citation: '[[grp.linear.point-stabiliser-structure]] (statement 1, for the shape of the matrices of
-    $S$), [[grp.permutations.k-transitive-by-stabilisers]] (Step 3 is its case $k = 2$, proved inline).'
+  citation: '[[grp.linear.point-stabiliser-structure]] (statement 1, for the shape of the matrices of $S$), [[grp.permutations.k-transitive-by-stabilisers]]
+    (Step 3 is its case $k = 2$, proved inline).'
 - atom: grp.permutations.k-transitive-by-stabilisers
-  citation: '[[grp.linear.point-stabiliser-structure]] (statement 1, for the shape of the matrices of
-    $S$), [[grp.permutations.k-transitive-by-stabilisers]] (Step 3 is its case $k = 2$, proved inline).'
+  citation: '[[grp.linear.point-stabiliser-structure]] (statement 1, for the shape of the matrices of $S$), [[grp.permutations.k-transitive-by-stabilisers]]
+    (Step 3 is its case $k = 2$, proved inline).'
 proves: grp.linear.sl-two-transitive-on-points
 scope_review: reconciled
 references:
@@ -41,8 +41,13 @@ requires:
   reason: Keep each elementary coordinate operation in the special linear group.
 - atom: grp.linear.point-stabiliser-structure
   capability: apply
-  reason: Use the lower-right block and the subgroup of row additions to move the remaining point inside the
-    stabiliser.
+  reason: Use the lower-right block and the subgroup of row additions to move the remaining point inside the stabiliser.
 - atom: grp.linear.two-transitive-action-is-primitive
   capability: apply
   reason: Conclude primitivity for the four groups once two-transitivity is established.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearProjectiveSpace1/Clear.lean
+  declaration: Arche.Lessons.Astra.LinearProjectiveSpace1.Clear.stabiliserRoute
+  scope: All four double transitivity and primitivity claims. Performs pivoting and row elimination by elementary
+    transvections, then repeats on the other coordinates while preserving the first axis, including the last clearing
+    of the first entry.

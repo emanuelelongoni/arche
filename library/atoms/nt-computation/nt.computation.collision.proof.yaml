@@ -26,6 +26,13 @@ source:
   original: true
 references: []
 proves: nt.computation.collision
+techniques:
+- atom: tech.compare-with-a-known-one
+  citation: Each factor $1-\frac in$ is at most $e^{-i/n}$, so the product is at most $e^{-k^2/2n}$. The sum of
+    these numbers over $k$ is at most the known area under a bell curve.
+  distance: 1
+  span:
+  - s4
 requires:
 - atom: nt.computation.collision
   capability: read

@@ -19,3 +19,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The claim uses powers such as $(ab)^2$, $a^2$ and $a^3$, which are integer powers.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: Part (a) uses the inverse elements $(ab)^{-1}$, $a^{-1}$ and $b^{-1}$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Each part asks whether all elements commute, which is the definition of an abelian group.

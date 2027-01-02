@@ -3,7 +3,7 @@ kind: proof
 cluster: solvable
 status: draft
 body: |-
-  **Proof B for orders below 60: a smallest counterexample would be simple.**
+  **Proof for orders below 60: a smallest counterexample would be simple.**
 
   *Idea.* Take a non-solvable group of least order below $60$. Splitting it along a normal subgroup would give two smaller solvable pieces, so it cannot be split: it is simple, which the Sylow cluster rules out.
 
@@ -24,17 +24,26 @@ annotations:
   uses_note:
   - '[[grp.solvable.closure-properties]], [[grp.sylow.no-simple-below-60]].'
   packaging:
-  - Minimal counterexample. It is the reduction lemma for $S = \lbrace 1, \dots, 59 \rbrace$, with the
-    induction written as a least counterexample.
+  - Minimal counterexample. It is the reduction lemma for $S = \lbrace 1, \dots, 59 \rbrace$, with the induction
+    written as a least counterexample.
 proves: grp.solvable.order-below-60-solvable
+techniques:
+- atom: tech.take-a-minimal-counterexample
+  citation: Among the non-solvable groups with fewer than $60$ elements one of least order is taken. A proper normal
+    subgroup and its quotient would be solvable, and then so would the group. So it is simple.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.cosets.lagrange
   capability: apply
-  reason: Verify that a proper nontrivial normal subgroup and its quotient both have smaller order than the
-    counterexample.
+  reason: Verify that a proper nontrivial normal subgroup and its quotient both have smaller order than the counterexample.
 - atom: grp.solvable.closure-properties
   capability: apply
   reason: Exclude any proper nontrivial normal subgroup using the extension property.
 - atom: grp.sylow.no-simple-below-60
   capability: apply
   reason: Exclude the remaining nonabelian simple counterexample.
+lean:
+  path: lean/Arche/Lessons/Astra/SolvableOrdersAndSymmetricGroups1/Orders.lean
+  declaration: Arche.Lessons.Astra.SolvableOrdersAndSymmetricGroups1.Orders.minimal
+  scope: A least nonsolvable finite order below 60 would give a nonabelian simple group

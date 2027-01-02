@@ -16,3 +16,13 @@ source:
 references:
 - grp.order.isomorphism-invariants
 - grp.order.subgroups-of-cyclic-as-divisors
+requires:
+- atom: grp.order.eg-divisors-as-exponent-vectors
+  capability: apply
+  reason: The previous example supplies the order isomorphism $D(12) \to D(18)$ obtained by exchanging the prime exponents $2$ and $1$.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: The theorem transfers the order isomorphism of divisor lattices to $\operatorname{Sub}(C_{12}) \cong \operatorname{Sub}(C_{18})$.
+- atom: grp.order.isomorphism-invariants
+  capability: apply
+  reason: Statement 6 says order-isomorphic subgroup lattices have the same number of elements, so the counts $8$ and $6$ separate $D(30)$ from $D(12)$.

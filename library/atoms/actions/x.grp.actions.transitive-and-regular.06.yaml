@@ -22,3 +22,19 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The displayed lines use the notation $g \cdot x$ and operations such as acting by $h^{-1}$.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The hypothesis says that $G$ acts transitively on $X$, and the proof is about regular versus the distinct-image condition.
+- atom: grp.actions.regular-action
+  capability: read
+  reason: The equivalence to be established is whether the action is regular.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Lines A, D, E and G mention the stabiliser $G_x$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: state
+  reason: Line B quotes orbit–stabiliser as $|X| = |G|$, so its statement must be examined.

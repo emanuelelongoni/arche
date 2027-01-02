@@ -19,3 +19,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The sets use $B$ and $U$, the triangular and unitriangular subgroups.
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: read
+  reason: The notation $P_w$ in $U P_w B$ and $B P_w B$ is that of permutation matrices.
+- atom: grp.cosets.double-coset
+  capability: read
+  reason: The products $B P_w B$ are double cosets.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Part (c) asks when $B P_w B$ is a subgroup of $GL_n(F)$.

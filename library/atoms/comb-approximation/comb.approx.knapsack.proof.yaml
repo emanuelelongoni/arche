@@ -1,0 +1,68 @@
+id: comb.approx.knapsack.proof
+kind: proof
+cluster: comb-approximation
+status: draft
+title: A table for the rounded values
+gist: Round the values down to multiples of a small unit, find the best bag for them with a table, and compare four
+  numbers.
+body: |-
+  *The idea*
+
+  A table over all possible values is too long, because the values may have many digits. If one forgets the last digits of all values, the table becomes short. The loss is small compared with the best value, because the bag can hold at least the most valuable thing alone.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let positive integers $a_1,\ldots,a_r$ and $s$ be given for SUBSET-SUM. Leave out the numbers with $a_i>s$, since they do not occur in a sum $s$. If none is left, the answer is no. Otherwise put $w_i=v_i=a_i$ and $W=s$. Then $v(I)=w(I)\le s$ for all sets that fit. So $\operatorname{opt}=s$ exactly if some of the numbers have the sum $s$. By [[logic.complexity.subset-sum]] an algorithm for $\operatorname{opt}$ in polynomial time gives $\mathbf P=\mathbf{NP}$.
+
+  *Step 2.* Let $V$ be the largest of the $v_i$, let $K=\frac{\varepsilon V}n$ and $v'_i=\bigl\lfloor\frac{v_i}K\bigr\rfloor$. Then $Kv'_i\le v_i<K(v'_i+1)$ and $v'_i\le\frac n\varepsilon$. The last claim holds because $\frac{v_i}K=\frac{nv_i}{\varepsilon V}\le\frac n\varepsilon$.
+
+  *Step 3.* A set $I$ with $w(I)\le W$ for which $v'(I)=\sum_{i\in I}v'_i$ is as large as possible is found with at most $C\frac{n^3}\varepsilon$ operations. Let $S=n\lfloor\frac n\varepsilon\rfloor$. Then $v'(I)\le S$ for all $I$. For $0\le j\le n$ and $0\le s\le S$ let $T(j,s)$ be the least weight of a set $I\subseteq\{1,\ldots,j\}$ with $v'(I)=s$, and $\infty$ if there is none. We have $T(0,0)=0$ and $T(0,s)=\infty$ for $s>0$. For $j\ge1$ the number $T(j,s)$ is the smaller one of $T(j-1,s)$ and $T(j-1,s-v'_j)+w_j$, where the second one is left out if $s<v'_j$. So each of the $(n+1)(S+1)$ entries needs a bounded number of operations. A finite entry is at most the sum of all weights, and $s\le S\le\frac{n^2}\varepsilon$, so the numbers do not become long. The largest $s$ with $T(n,s)\le W$ is the value wanted. Go back through the table to find the set.
+
+  *Step 4.* This set $I$ satisfies $v(I)\ge(1-\varepsilon)\operatorname{opt}$. Let $O$ be a set that fits with $v(O)=\operatorname{opt}$. By the second and the third step
+  $$v(I)\ge Kv'(I)\ge Kv'(O)\ge v(O)-nK=\operatorname{opt}-\varepsilon V.$$
+  The most valuable thing fits alone, so $V\le\operatorname{opt}$. This gives the claim. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: comb.approx.knapsack
+requires:
+- atom: logic.complexity.subset-sum
+  capability: apply
+  reason: SUBSET-SUM is NP-complete.
+- atom: logic.complexity.np-facts
+  capability: apply
+  reason: If an NP-complete problem is in $\mathbf P$, then $\mathbf P=\mathbf{NP}$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The best bag is hard to find
+- id: s2
+  output: Let $V$ be the largest of the $v_i$, let $K=\frac{\varepsilon V}n$ and $v'_i=\bigl\lfloor\frac{v_i}K\bigr\rfloor$.
+  title: The unit
+- id: s3
+  output: A set $I$ with $w(I)\le W$ for which $v'(I)=\sum_{i\in I}v'_i$ is as large as possible is found with at
+    most $C\frac{n^3}\varepsilon$ operations.
+  title: The table
+  after:
+  - s2
+- id: s4
+  output: This set $I$ satisfies $v(I)\ge(1-\varepsilon)\operatorname{opt}$.
+  title: The loss
+  after:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N13NearlyBest/Knapsack.lean
+  declaration: Arche.Lessons.Next.N13NearlyBest.Knapsack.knapsack
+  scope: '(a) If a finite stack machine computes opt in polynomial time for all inputs in binary form, then P =
+    NP, by the reduction from SUBSET-SUM of the prose. (b) An explicit procedure with the table T(j,s), the way
+    back through it and the four inequalities, for every rational ε with 0 < ε < 1; it makes at most 22·n³/ε additions,
+    subtractions, comparisons and roundings of a quotient of rationals, where the steps and tests of the loop counters
+    of the table are counted too. Not formalised: that all numbers have a length bounded by a polynomial in the
+    length of the input; reading and storing table entries is not counted.'

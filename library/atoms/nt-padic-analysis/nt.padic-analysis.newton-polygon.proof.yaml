@@ -24,6 +24,19 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: nt.padic.absolute-value
+  capability: read
+  reason: The equalities relating the values on products and the choice of the unique smallest term come from the multiplicative nonarchimedean absolute value behind the valuation.
+- atom: nt.padic.ultrametric
+  capability: apply
+  reason: The comparison of the coefficient value with the sum of root values uses that in a nonarchimedean sum the largest value decides the size unless a tie occurs.
+- atom: fld.symm.elementary
+  capability: read
+  reason: Up to sign, the coefficient is the elementary symmetric expression of the corresponding degree in the roots.
+- atom: ana.ineq.jensen
+  capability: read
+  reason: The final step bounds a convex function at an intermediate point by the convex combination of its endpoint values, so it uses the definition of convexity on an interval.
 proves: nt.padic-analysis.newton-polygon
 parts:
 - id: idea

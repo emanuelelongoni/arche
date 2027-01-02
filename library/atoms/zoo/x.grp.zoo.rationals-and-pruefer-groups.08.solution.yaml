@@ -17,11 +17,29 @@ techniques: []
 references:
 - grp.abelian.divisible-group
 - grp.zoo.q-no-minimal-or-maximal-subgroup
+requires:
+- atom: grp.zoo.q-subgroup-denominators
+  capability: read
+  reason: The discussion of $z/2$ as reduced and of the reduced denominator of $x/2$ needs the notion of reduced form and reduced denominator.
+- atom: grp.zoo.q-subgroup-exponent-sequence
+  capability: read
+  reason: The invariant formulation uses $m_2$, $D_M$ and the exponent data attached to the subgroup $S$.
+- atom: grp.zoo.q-subgroup-classification
+  capability: apply
+  reason: The identification of the arbitrary subgroup $S$ with its integers and denominator bound is what justifies reading $2S = S$ from $m_2$.
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: It defines $\mathbb{Z}[1/p]$, hence $\mathbb{Z}[1/2]$, as the subgroup of rationals $a/2^k$ used in the counterexample.
 annotations:
   technique_note:
-  - None from the registry. Each step is tested against the definitions; the false step is exposed by
-    a subgroup whose least positive integer is odd.
+  - None from the registry. Each step is tested against the definitions; the false step is exposed by a subgroup
+    whose least positive integer is odd.
   related_uses:
-  - The true statement, with $\langle 2x \rangle$ and $\langle x \rangle$ in place of $2S$ and $S$, is
-    Part 1 of [[grp.zoo.q-no-minimal-or-maximal-subgroup]]. The property $nS = S$ for all $n$ is the subject
-    of [[grp.abelian.divisible-group]].
+  - The true statement, with $\langle 2x \rangle$ and $\langle x \rangle$ in place of $2S$ and $S$, is Part 1 of
+    [[grp.zoo.q-no-minimal-or-maximal-subgroup]]. The property $nS = S$ for all $n$ is the subject of [[grp.abelian.divisible-group]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B28.lean
+  declaration: Arche.Lessons.Sol.L8.B28.doubling_argument
+  scope: The claim is false with S = Z[1/2], where step 4 fails; steps 1 to 3 hold for every subgroup, the argument
+    works when z is even, and for nonzero S one has 2S = S exactly when every power of 2 is a denominator of S.
+    That step 5 follows from step 4 is logic and is not stated separately.

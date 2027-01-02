@@ -1,0 +1,36 @@
+id: logic.machines.false-naming.witness
+kind: witness
+cluster: logic-machines
+status: draft
+title: Give the even numbers to the programs that stop
+gist: With a clever numbering, an undecidable question becomes a question about the last digit.
+body: |-
+  Let $K$ be the set of all $e$ for which $\varphi_e(e)$ is defined. It is not decidable by [[logic.diagonal.halting]]. Finite sets and sets with a finite complement are decidable. So $K$ and $\mathbb N\setminus K$ are both infinite. Let $X=\mathbb N$, let $\nu$ be the identity, and let $A$ be the set of the even numbers. Let $\mu$ be the bijection that sends the $i$-th element of $K$ to $2i$ and the $i$-th element of $\mathbb N\setminus K$ to $2i+1$, where one begins with $i=0$. Then $A$ is decidable for $\nu$, but $\mu^{-1}(A)=K$ is not decidable.
+
+  Seen from the other side, let the program $e$ get the new number $\mu(e)$. Then one can tell from the last digit of its new number whether $\varphi_e(e)$ is defined. The question has been answered while the numbers were given out, and no program can do this.
+
+  *What is true*
+
+  A numbering may be replaced by another one if there are programs that translate in both directions [[logic.machines.naming]].
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+refutes: logic.machines.false-naming
+requires:
+- atom: logic.diagonal.halting
+  capability: apply
+  reason: It gives a set that is not decidable.
+- atom: logic.machines.naming
+  capability: read
+  reason: Know what is meant by decidable for a numbering.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N13Machines/Naming.lean
+  declaration: Arche.Lessons.Next.N13Machines.Naming.witness
+  scope: K and its complement are infinite, the numbering with the values 2i and 2i+1 is bijective, the preimage
+    of the even numbers is K, and the even numbers are decidable for the identity but not for this numbering; also
+    the numbering is not computable. The undecidability of K is imported from the certificate of logic.diagonal.halting.
+    The theorem refuted in the same file states that the claim is false.

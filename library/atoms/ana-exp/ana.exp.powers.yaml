@@ -1,0 +1,28 @@
+id: ana.exp.powers
+kind: statement
+cluster: ana-exp
+status: draft
+title: There is one power function for each value at one
+gist: The rule that sums become products fixes a function completely, if it never changes its direction.
+body: |-
+  Let $a>0$ be a real number.
+
+  (a) There is exactly one monotone function $f\colon\mathbb R\to\mathbb R$ with $f(1)=a$ and
+  $$f(x+y)=f(x)\,f(y)\qquad\text{for all }x,y\in\mathbb R .$$
+  Its value at $x$ is written $a^x$. For integers $p$ and $q$ with $q\ge1$ it is $a^{p/q}=\bigl(\sqrt[q]a\bigr)^p$.
+
+  (b) All values are positive, and the function is continuous. For $a>1$ it is strictly increasing, for $a<1$ strictly decreasing, and for $a=1$ constant. For $a\ne1$ every positive number is a value.
+
+  (c) In (a) one may demand "continuous" instead of "monotone" and gets the same function.
+
+  (d) For $a,b>0$ and $x,y\in\mathbb R$ we have $(ab)^x=a^xb^x$ and $(a^x)^y=a^{xy}$.
+
+  Here *monotone* means that the function never falls or never rises.
+source:
+  path: docs/proposals/levels/designs/growing.yaml
+  original: true
+references: []
+requires:
+- atom: ana.line.supremum
+  capability: read
+  reason: The value at an irrational place is found as a least upper bound.

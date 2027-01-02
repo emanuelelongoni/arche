@@ -4,10 +4,10 @@ cluster: linear
 status: draft
 source:
   path: migration/source/groups/extensions/plan.yaml
-body: In coordinates in the given basis define ⟨v,w⟩ as the sum of vᵢ times the complex conjugate of wᵢ.
-  The formula is linear in v and conjugate symmetric. The value at (v,v) is the sum of squared absolute
-  values, positive when any coordinate is nonzero. On basis vectors it equals one for equal indices and
-  zero otherwise. The empty basis gives the empty sum on the zero space.
+body: In coordinates in the given basis define ⟨v,w⟩ as the sum of vᵢ times the complex conjugate of wᵢ. The formula
+  is linear in v and conjugate symmetric. The value at (v,v) is the sum of squared absolute values, positive when
+  any coordinate is nonzero. On basis vectors it equals one for equal indices and zero otherwise. The empty basis
+  gives the empty sum on the zero space.
 references: []
 proves: grp.linear.inner-product-from-basis
 requires:
@@ -18,3 +18,11 @@ requires:
   capability: apply
   reason: Check the defining properties on the coordinate sum.
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/CertFour/LinEuclidean/InnerProducts.lean
+  declaration: Arche.Lessons.CertFour.LinEuclidean.InnerProducts.innerFromBasis
+  scope: For a finite-dimensional vector space over 𝕜 = ℝ or ℂ (Mathlib's RCLike) and any basis b there is a function
+    ⟨v,w⟩ that is an inner product in the sense of the library's definition (linear in the first variable, conjugate
+    symmetric, ⟨v,v⟩ real and positive for v ≠ 0) and has ⟨b i, b j⟩ = 1 for i = j and 0 otherwise. The function
+    is the coordinate sum of the prose and each property is checked on it. The definition of inner product is written
+    out in the file (IsInner), because Mathlib's is linear in the second variable. The empty basis is included.

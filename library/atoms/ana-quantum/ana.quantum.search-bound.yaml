@@ -1,0 +1,23 @@
+id: ana.quantum.search-bound
+kind: statement
+cluster: ana-quantum
+status: draft
+title: No method searches faster than about the root
+gist: With T questions the N chances to find the one marked place add up to at most the square of 2T+1.
+body: |-
+  (Bennett, Bernstein, Brassard, Vazirani) Let $N\ge1$ and $T\ge0$. Take a method with $T$ questions for tables with $N$ places, whose outcomes include $1,\ldots,N$. For $1\le x\le N$ let $p_x$ be the probability of the outcome $x$ for the table that has a $1$ only at the place $x$. Then
+  $$\sum_{x=1}^Np_x\le(2T+1)^2.$$
+  So if the marked place is chosen by chance, each with probability $\frac1N$, the method finds it with probability at most $\frac{(2T+1)^2}N$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.quantum.questions
+  capability: read
+  reason: Methods with $T$ questions about a table of $N$ places.
+relations:
+- relation: illuminates
+  target: ana.quantum.grover
+  reason: The method there finds one marked place with the probability $\sin^2((2T+1)\theta)\le\frac{(2T+1)^2}N$,
+    and this is almost an equality as long as $(2T+1)\theta$ is small.

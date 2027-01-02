@@ -19,3 +19,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: Part (a) asks about $SL_2(\mathbb{F}_4)$.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: Parts (b) and (c) ask about $PSL_2(\mathbb{F}_8)$ and $PSL_2(\mathbb{F}_{11})$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The questions mention $A_5$, a subgroup of $A_9$, and the subgroup of index $11$ is to be found in the projective special linear group.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (c) asks whether $PSL_2(\mathbb{F}_{11})$ has a subgroup of index $11$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Parts (a) and (b) ask whether the named groups are isomorphic to $A_5$ or to a subgroup of $A_9$.

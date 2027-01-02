@@ -18,3 +18,22 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.pgroups.rank-of-p-group
+  capability: read
+  reason: The notation $d(G)$ and the statements about $d(G/N)$ and $d(G/G')$ use the rank of a finite $p$-group.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The expressions $G/N$ and $G/G'$ are quotient groups.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (b) concerns the centre $Z(G)$.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: Parts (b) and (d) ask about inclusion of the Frattini subgroup $\Phi(G)$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Part (c) uses the derived subgroup $G'$ in the quotient $G/G'$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (d) speaks of subgroups of index $p^2$.

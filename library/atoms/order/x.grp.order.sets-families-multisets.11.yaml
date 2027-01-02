@@ -15,3 +15,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.associativity
+  capability: read
+  reason: Part (a) explicitly assumes an associative operation, so its meaning is required when checking the group laws for $S$.
+- atom: grp.foundations.group
+  capability: read
+  reason: Part (a) asks one to prove that $S$ is a group, so the definition of a group must be understood; associativity is already assumed, and the identity and inverse laws are what remain to be shown.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part (b) speaks of a homomorphism from a finite group to itself, so the rule preserving products is needed to understand the question.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The conclusion in part (b) is that the injective homomorphism is an automorphism, which is the bijective self-homomorphism defined there.

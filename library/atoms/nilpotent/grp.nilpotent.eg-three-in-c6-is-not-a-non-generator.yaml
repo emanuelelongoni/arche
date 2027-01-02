@@ -11,3 +11,16 @@ source:
   first: 465
   last: 469
 references: []
+requires:
+- atom: grp.nilpotent.frattini-subgroup
+  capability: state
+  reason: It gives the meaning of non-generator and identifies it with membership in $\Phi(G)$.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The value $\Phi(\mathbb{Z}/6)=\lbrace0\rbrace$ is read from the definition of the Frattini subgroup.
+- atom: grp.nilpotent.eg-frattini-of-standard-groups
+  capability: apply
+  reason: Its cyclic-group case explains $\Phi(\mathbb{Z}/6)=\lbrace0\rbrace$ because $6$ is a product of distinct primes.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The comparisons of $\langle2,3\rangle$ and $\langle2\rangle$ with $\mathbb{Z}/6$ use the notion of a generating set.

@@ -25,32 +25,32 @@ source:
 cited_uses:
 - atom: grp.cosets.lagrange
   citation: '[[grp.products.semidirect-isomorphism-criterion]] (both parts), [[grp.products.semidirect-structure]],
-    [[grp.products.complement]], [[grp.products.complements-are-isomorphic]], [[grp.cosets.lagrange]],
-    [[grp.sylow.conjugacy]]; [[tech.show-normal-by-uniqueness]] for part 2.'
+    [[grp.products.complement]], [[grp.products.complements-are-isomorphic]], [[grp.cosets.lagrange]], [[grp.sylow.conjugacy]];
+    [[tech.show-normal-by-uniqueness]] for part 2.'
 - atom: grp.products.complement
   citation: '[[grp.products.semidirect-isomorphism-criterion]] (both parts), [[grp.products.semidirect-structure]],
-    [[grp.products.complement]], [[grp.products.complements-are-isomorphic]], [[grp.cosets.lagrange]],
-    [[grp.sylow.conjugacy]]; [[tech.show-normal-by-uniqueness]] for part 2.'
+    [[grp.products.complement]], [[grp.products.complements-are-isomorphic]], [[grp.cosets.lagrange]], [[grp.sylow.conjugacy]];
+    [[tech.show-normal-by-uniqueness]] for part 2.'
 - atom: grp.products.complements-are-isomorphic
   citation: '[[grp.products.semidirect-isomorphism-criterion]] (both parts), [[grp.products.semidirect-structure]],
-    [[grp.products.complement]], [[grp.products.complements-are-isomorphic]], [[grp.cosets.lagrange]],
-    [[grp.sylow.conjugacy]]; [[tech.show-normal-by-uniqueness]] for part 2.'
+    [[grp.products.complement]], [[grp.products.complements-are-isomorphic]], [[grp.cosets.lagrange]], [[grp.sylow.conjugacy]];
+    [[tech.show-normal-by-uniqueness]] for part 2.'
 - atom: grp.products.semidirect-isomorphism-criterion
   citation: '[[grp.products.semidirect-isomorphism-criterion]] (both parts), [[grp.products.semidirect-structure]],
-    [[grp.products.complement]], [[grp.products.complements-are-isomorphic]], [[grp.cosets.lagrange]],
-    [[grp.sylow.conjugacy]]; [[tech.show-normal-by-uniqueness]] for part 2.'
+    [[grp.products.complement]], [[grp.products.complements-are-isomorphic]], [[grp.cosets.lagrange]], [[grp.sylow.conjugacy]];
+    [[tech.show-normal-by-uniqueness]] for part 2.'
 - atom: grp.products.semidirect-structure
   citation: '[[grp.products.semidirect-isomorphism-criterion]] (both parts), [[grp.products.semidirect-structure]],
-    [[grp.products.complement]], [[grp.products.complements-are-isomorphic]], [[grp.cosets.lagrange]],
-    [[grp.sylow.conjugacy]]; [[tech.show-normal-by-uniqueness]] for part 2.'
+    [[grp.products.complement]], [[grp.products.complements-are-isomorphic]], [[grp.cosets.lagrange]], [[grp.sylow.conjugacy]];
+    [[tech.show-normal-by-uniqueness]] for part 2.'
 - atom: grp.sylow.conjugacy
   citation: '[[grp.products.semidirect-isomorphism-criterion]] (both parts), [[grp.products.semidirect-structure]],
-    [[grp.products.complement]], [[grp.products.complements-are-isomorphic]], [[grp.cosets.lagrange]],
-    [[grp.sylow.conjugacy]]; [[tech.show-normal-by-uniqueness]] for part 2.'
+    [[grp.products.complement]], [[grp.products.complements-are-isomorphic]], [[grp.cosets.lagrange]], [[grp.sylow.conjugacy]];
+    [[tech.show-normal-by-uniqueness]] for part 2.'
 - atom: tech.show-normal-by-uniqueness
   citation: '[[grp.products.semidirect-isomorphism-criterion]] (both parts), [[grp.products.semidirect-structure]],
-    [[grp.products.complement]], [[grp.products.complements-are-isomorphic]], [[grp.cosets.lagrange]],
-    [[grp.sylow.conjugacy]]; [[tech.show-normal-by-uniqueness]] for part 2.'
+    [[grp.products.complement]], [[grp.products.complements-are-isomorphic]], [[grp.cosets.lagrange]], [[grp.sylow.conjugacy]];
+    [[tech.show-normal-by-uniqueness]] for part 2.'
 proves: grp.products.semidirect-isomorphism-converse
 scope_review: reconciled
 references:
@@ -64,16 +64,27 @@ references:
 - tech.show-normal-by-uniqueness
 annotations:
   uses_note:
-  - '[[grp.products.semidirect-isomorphism-criterion]] (both parts), [[grp.products.semidirect-structure]],
-    [[grp.products.complement]], [[grp.products.complements-are-isomorphic]], [[grp.cosets.lagrange]],
-    [[grp.sylow.conjugacy]]; [[tech.show-normal-by-uniqueness]] for part 2.'
+  - '[[grp.products.semidirect-isomorphism-criterion]] (both parts), [[grp.products.semidirect-structure]], [[grp.products.complement]],
+    [[grp.products.complements-are-isomorphic]], [[grp.cosets.lagrange]], [[grp.sylow.conjugacy]]; [[tech.show-normal-by-uniqueness]]
+    for part 2.'
   packaging:
   - Direct.
+techniques:
+- atom: tech.frattini-argument
+  citation: An isomorphism $\theta$ may move the complement $\widehat H$ to another complement. When all complements
+    are conjugate, following $\theta$ by a conjugation brings $\widehat H$ back to its place.
+  distance: 3
+  span: whole
+- atom: tech.correct-it-by-a-known-element
+  citation: The isomorphism $\theta$ may send $\widehat H$ to a conjugate of $\widehat H$. Composing $\theta$ with
+    conjugation by a suitable $g$ puts $\widehat H$ back, and then $\theta$ splits into two automorphisms.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.products.semidirect-structure
   capability: apply
-  reason: Use normality, full product and trivial intersection of the coordinate factors and the projection
-    onto H.
+  reason: Use normality, full product and trivial intersection of the coordinate factors and the projection onto
+    H.
 - atom: grp.products.semidirect-isomorphism-criterion
   capability: apply
   reason: Recognise equivalence after conjugating the isomorphism to preserve both factors.
@@ -92,3 +103,8 @@ requires:
 - atom: grp.sylow.conjugacy
   capability: apply
   reason: Recognise the complements of prime-power order as conjugate Sylow subgroups.
+lean:
+  path: lean/Arche/Lessons/Astra/ProductsSemidirectIsomorphismCriterion1/Converse.lean
+  declaration: Arche.Lessons.Astra.ProductsSemidirectIsomorphismCriterion1.Converse.certificate
+  scope: Corrected coordinate formula for a specified conjugator without finiteness. For coprime orders prove both
+    power characterizations, preservation, converse with conjugate complements, and prime power sufficiency.

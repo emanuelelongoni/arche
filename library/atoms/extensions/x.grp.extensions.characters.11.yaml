@@ -19,3 +19,19 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The letter $P$ denotes a Sylow $p$-subgroup, so its defining property and its order must be understood.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The hypothesis says that $z$ is in the centre of $P$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The formula uses the centraliser $C_G(z)$.
+- atom: grp.actions.class-size-is-centraliser-index
+  capability: read
+  reason: The quoted argument begins by saying that the conjugacy class of $z$ has $[G:C_G(z)]$ elements.
+- atom: grp.cosets.index
+  capability: read
+  reason: Both $[G:C_G(z)]$ and $[G:P]$ are indices, whose meaning the argument uses.

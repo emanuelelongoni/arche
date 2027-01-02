@@ -1,0 +1,36 @@
+id: ring.over.bounded.proof
+kind: proof
+cluster: ring-over
+status: draft
+title: Roots are bounded by coefficients, and coefficients by roots
+gist: A monic equation bounds its roots, and bounded roots bound the quotients of the coefficients.
+body: '*Step 1.* (a) implies (b). Divide by the constant $a_0$.
+
+
+  *Step 2.* (b) implies (c). Let $y^m+b_1(x)y^{m-1}+\cdots+b_m(x)$ be a multiple of $f$. If $f(x,y)=0$ and $|y|>1$,
+  then $|y|\le|b_1(x)|+\cdots+|b_m(x)|$: divide by $y^{m-1}$. Polynomials are bounded for $|x|\le R$.
+
+
+  *Step 3.* (c) implies (a). Suppose that $a_0$ is not constant. Then $a_0(x_0)=0$ for some $x_0$, and $a_i(x_0)\ne0$
+  for some $i\ge1$. For $x\ne x_0$ near $x_0$ we have $a_0(x)\ne0$, and $\left|\frac{a_i(x)}{a_0(x)}\right|$ tends
+  to infinity for $x\to x_0$. But this quotient is, up to the sign, the sum of the products of $i$ of the $n$ roots
+  of $f(x,\cdot)$. If all roots satisfied $|y|\le M$, it would be at most $\binom niM^i$, a contradiction. $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/integral.yaml
+  original: true
+references: []
+proves: ring.over.bounded
+requires:
+- atom: ring.comm.integral
+  capability: apply
+  reason: Read (b) as a monic multiple of f.
+steps:
+- id: s1
+  output: (a) implies (b).
+  title: Divide
+- id: s2
+  output: (b) implies (c).
+  title: Coefficients bound roots
+- id: s3
+  output: (c) implies (a).
+  title: Roots bound coefficients

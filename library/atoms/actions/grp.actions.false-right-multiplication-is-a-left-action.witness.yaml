@@ -12,3 +12,10 @@ source:
   last: 284
 refutes: grp.actions.false-right-multiplication-is-a-left-action
 references: []
+requires:
+- atom: grp.actions.action
+  capability: state
+  reason: The witness tests axiom (A2), so its exact condition relating $(gh) \cdot x$ and $g \cdot (h \cdot x)$ must be known.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: It supplies the product order in $S_3$ that gives $gh = (1\,3\,2)$ and $hg = (1\,2\,3)$.

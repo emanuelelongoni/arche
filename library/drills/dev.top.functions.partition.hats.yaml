@@ -1,0 +1,185 @@
+owner: dev.top.functions.partition.hats
+piles:
+- name: weights-at-a-point
+  title: Weigh a point
+  show: 2
+  place: after the theorem on weights
+  note: '*Depth, greatest depth, what exceeds the half.* Compute the three depths, take away half of the greatest, and divide
+    by the sum of what is left.'
+  items:
+  - id: dev.top.functions.partition.hats/three-weights
+    marks:
+      purpose: compute-weights
+      capability: apply
+      about:
+      - top.functions.partition
+      needs: []
+      world: real line
+      load: 1
+      belief: Divide the depths by their sum.
+    form: numbers
+    question: The line is covered by the sets $x < 1$, $0 < x < 3$ and $x > 2$. The depth $a_i$ is the distance from the outside,
+      but at most $1$. Let $a$ be the greatest of the three depths and $b_i = \max(0, a_i - \frac12 a)$. The weights
+      are $\rho_i = \frac{b_i}{b_1 + b_2 + b_3}$. What are they at $x = 0.3$?
+    rows:
+    - $\rho_1$
+    - $\rho_2$
+    - $\rho_3$
+    answer:
+    - '1'
+    - '0'
+    - '0'
+    explanation: The depths are $0.7$, $0.3$ and $0$. Half of the greatest is $0.35$, so $b_1 = 0.35$, and $b_2 = \max(0,
+      0.3 - 0.35) = 0$. So the weights are $1$, $0$ and $0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.functions.partition.hats/where-it-ends
+    marks:
+      purpose: compute-weights
+      capability: apply
+      about:
+      - top.functions.partition
+      needs: []
+      world: real line
+      load: 2
+      belief: A weight ends at the border of its set.
+    form: numbers
+    question: The line is covered by the sets $x < 1$, $0 < x < 3$ and $x > 2$. The depth $a_i$ is the distance from the outside,
+      but at most $1$. Let $a$ be the greatest of the three depths and $b_i = \max(0, a_i - \frac12 a)$. The weights
+      are $\rho_i = \frac{b_i}{b_1 + b_2 + b_3}$.
+    rows:
+    - 'The least $t$ such that the weight of the first set is $0$ for all $x \ge t$'
+    - The greatest $t$ such that the weight of the second set is $0$ for all $x \le t$
+    - The weights of the second and the third set are equal and not $0$ at $x = {}$
+    answer:
+    - 2/3
+    - 1/3
+    - 5/2
+    explanation: For $0 < x < 1$ the depths of the first two sets are $1 - x$ and $x$. The first weight is $0$ when $1 - x
+      \le \frac12 x$, so for $x \ge \frac23$, and the second when $x \le \frac12 (1 - x)$, so for $x \le \frac13$. At $\frac52$
+      the depths of the second and third set are both $\frac12$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.functions.partition.hats/sum-of-depths
+    marks:
+      purpose: compute-weights
+      capability: explain
+      about:
+      - top.functions.partition
+      needs: []
+      world: any space
+      load: 2
+      belief: The first attempt fails because its weights are not continuous.
+    form: yesno
+    question: Open sets $U_1, \dots, U_n$ cover a space with a distance, and none is the whole space. Let $a_i$ be the distance
+      from the outside of $U_i$. Are the functions $\frac{a_i}{a_1 + \dots + a_n}$ continuous with the sum $1$?
+    answer: true
+    explanation: Each distance is continuous. At each point some $a_i$ is positive, because the sets are open and cover the space. So the sum is positive, and one may divide. Each quotient is positive exactly on $U_i$. So it need not end *before* the border, and a product with a function that grows near the border of $U_i$ may jump. This is why one takes away half of the greatest.
+    lean:
+      status: open
+      scope: To be written.
+- name: may-one-average
+  title: May one average?
+  show: 2
+  place: after the theorem on convex choices
+  note: '*Is every point between two allowed values allowed?* If it always is, and if there is a continuous choice near each point, then there is a continuous choice on the whole space, if it has a distance. If not, look closer: a choice may exist or not.'
+  items:
+  - id: dev.top.functions.partition.hats/which-convex
+    marks:
+      purpose: decide-averaging
+      capability: recognise
+      about:
+      - top.functions.convex-choice
+      - top.functions.false-local-choice
+      needs: []
+      world: choices
+      load: 2
+      belief: If a choice exists near each point, one can always average.
+    form: choice
+    many: true
+    question: In which tasks can local choices be averaged, whatever the space with a distance is?
+    options:
+    - choose a number $\ge g(x)$
+    - choose a vector of length $1$ that is perpendicular to a given direction in space
+    - choose a solution of a system of linear equations whose coefficients depend on $x$
+    - choose a root of a polynomial whose coefficients depend on $x$
+    - choose a real symmetric matrix of a given size with only positive eigenvalues
+    notes:
+    - ''
+    - Is the middle of two opposite vectors allowed?
+    - ''
+    - Think of $w^2 = z$.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The numbers $\ge g(x)$ form a half line, which is convex, and the solutions of a linear system form a convex set. A real symmetric matrix $A$ has only positive eigenvalues exactly if $v \cdot Av > 0$ for all $v \ne 0$, as one sees in a basis of perpendicular eigenvectors. Averages keep these inequalities. The vectors of length $1$ and the roots of a polynomial need not form convex sets. For $w^2 = 1$ the mean of the roots $1$ and $-1$ is $0$, and this is not a root. There the task may still be solvable
+      for some spaces.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.functions.partition.hats/roots-on-an-arc
+    marks:
+      purpose: decide-averaging
+      capability: recognise
+      about:
+      - top.functions.false-local-choice
+      needs: []
+      world: circle
+      load: 1
+      belief: Without convexity there is never a choice.
+    form: yesno
+    question: Take the part of the circle $|z| = 1$ with $z \ne 1$. Is there a continuous $w$ on it with $w^2 = z$?
+    answer: true
+    explanation: Let the angle $\varphi$ of $z$ run strictly between $0$ and $2 \pi$, and take the point with the angle $\frac\varphi2$.
+      The allowed values do not form convex sets, and still there is a choice. On a space with a distance, if there are continuous choices near each point, convexity is enough for a choice on the whole space. This arc shows that it is not necessary.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.functions.partition.hats/averaging-roots
+    marks:
+      purpose: average-choices
+      capability: reconstruct
+      about:
+      - top.functions.convex-choice
+      - top.functions.false-local-choice
+      needs: []
+      world: circle
+      load: 2
+      belief: Averages of solutions are solutions.
+    form: fault
+    question: Someone proves that there is a continuous square root on the whole circle. Which is the first line that does
+      not follow?
+    lines:
+    - The circle is covered by two open arcs with a continuous root on each, $w_1$ and $w_2$.
+    - There are continuous weights $\rho_1$ and $\rho_2$ with the sum $1$, each $0$ outside its arc.
+    - The function $w = \rho_1 w_1 + \rho_2 w_2$ is continuous on the circle, if the weights end before the borders.
+    - At each point $w$ is an average of roots of $z$, so $w^2 = z$.
+    answer: 3
+    explanation: Where $w_2 = -w_1$ the average is $(\rho_1 - \rho_2) w_1$, and its square is $(\rho_1 - \rho_2)^2 z$. This
+      is $z$ only if one of the weights is $0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.functions.partition.hats/strict-corridor
+    marks:
+      purpose: corridor
+      capability: recognise
+      about:
+      - top.functions.convex-choice
+      needs: []
+      world: real line
+      load: 2
+      belief: A corridor with steps can always be walked.
+    form: yesno
+    question: On the line let $g(x) = 0$ and $h(x) = 1$ for $x \le 0$, and $g(x) = 1$ and $h(x) = 2$ for $x > 0$. Is there
+      a continuous $f$ with $g(x) < f(x) < h(x)$ for all $x$?
+    answer: false
+    explanation: For $x \le 0$ we have $f(x) < 1$, and for $x > 0$ we have $f(x) > 1$. So $f(0) < 1$, but $f(0)$ would have
+      to be a limit of values greater than $1$. So on no open set around $0$ is there a *continuous* allowed choice, and the theorem does not apply. The points with $g(x) < \frac12$ are those with $x \le 0$, and they do not form an open set.
+    lean:
+      status: open
+      scope: To be written.

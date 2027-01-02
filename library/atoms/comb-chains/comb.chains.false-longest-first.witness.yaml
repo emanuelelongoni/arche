@@ -1,0 +1,43 @@
+id: comb.chains.false-longest-first.witness
+kind: witness
+cluster: comb-chains
+status: draft
+title: Six numbers
+gist: For 2, 3, 4, 8, 12, 36 under divisibility the only longest chain leaves two numbers that need a chain each,
+  although two chains cover everything.
+body: |-
+  *The example*
+
+  Order the numbers $2,3,4,8,12,36$ by divisibility. The only chain with four elements is $2,4,12,36$, and there is none with five. After it is removed, $3$ and $8$ are left. Neither divides the other, so two more chains are needed, three in all. But the two chains $2,4,8$ and $3,12,36$ cover everything. One chain is not enough, because $8$ and $12$ do not divide each other.
+
+  *Where the argument breaks*
+
+  The longest chain takes elements from both of the good chains. Whether a chain is a good choice depends on what it leaves behind, and not on its length. It should meet every largest antichain. Here the largest antichains have two elements, and $\{3,8\}$ does not meet the chain $2,4,12,36$.
+
+  *What is true*
+
+  With antichains in place of chains the same method works. If one takes the set of all maximal elements away again and again, the number of steps is the number of elements of a longest chain, and fewer antichains are never enough.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: comb.chains.false-longest-first
+requires:
+- atom: comb.order.dilworth
+  capability: apply
+  reason: Two incomparable elements show that one chain is not enough.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N7Chains/Dilworth.lean
+  declaration: Arche.Lessons.Next.N7Chains.Dilworth.falseLongestFirst
+  scope: 'The claim is refuted by the six numbers: 2,4,12,36 is the only chain with four elements (a finite check),
+    every run of the method takes exactly three steps, the two chains of the prose cover everything, and one chain
+    is not enough because of 8 and 12. The remark that every chain of a smallest covering meets every largest antichain
+    is proved for all finite orders with Dilworth''s theorem, and so is the last part: removing all maximal elements
+    empties the set after as many steps as a longest chain has elements, and fewer antichains never cover it.'

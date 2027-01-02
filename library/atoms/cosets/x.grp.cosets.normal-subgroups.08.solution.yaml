@@ -27,10 +27,10 @@ annotations:
   - '[[tech.build-normal-subgroups-from-classes]].'
   related_uses:
   - 'This is one proof that $A_5$ is simple, [[grp.permutations.a5-simple]]; that unit and [[grp.permutations.an-simple]]
-    also give proofs that do not count. For $S_4$ and $A_4$ the same count does not prove simplicity,
-    and rightly so: the sums that divide the order other than $1$ and the order itself are $4$ and $12$
-    for $S_4$, the orders of the normal subgroups $V_4$ and $A_4$ ([[grp.cosets.eg-normal-subgroups-of-s4]]),
-    and $4$ alone for $A_4$, the order of its normal subgroup $V_4$ (Exercise 7).'
+    also give proofs that do not count. For $S_4$ and $A_4$ the same count does not prove simplicity, and rightly
+    so: the sums that divide the order other than $1$ and the order itself are $4$ and $12$ for $S_4$, the orders
+    of the normal subgroups $V_4$ and $A_4$ ([[grp.cosets.eg-normal-subgroups-of-s4]]), and $4$ alone for $A_4$,
+    the order of its normal subgroup $V_4$ (Exercise 7).'
 requires:
 - atom: grp.cosets.normal-union-of-classes
   capability: apply
@@ -38,3 +38,8 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: The order of a subgroup divides 60.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B44.lean
+  declaration: Arche.Lessons.Sol.L1.B44.normal08
+  scope: The only normal subgroups of the alternating group of degree 5 are trivial and whole, with the list of
+    class sums and divisors of 60. Normality is settled by simplicity from Mathlib rather than by the class count.

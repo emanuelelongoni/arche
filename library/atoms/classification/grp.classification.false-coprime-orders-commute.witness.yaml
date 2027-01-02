@@ -13,3 +13,16 @@ source:
 refutes: grp.classification.false-coprime-orders-commute
 references:
 - grp.foundations.commuting-coprime-orders
+requires:
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The refutation compares the orders $2$, $3$ and $2$ of $x$, $y$ and $xy$ with the claimed order $6$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The witness works in $S_3$ on $\{1,2,3\}$ and composes the permutations $(1\,2)$ and $(1\,2\,3)$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The notation $(1\,2)$, $(1\,2\,3)$ and $(2\,3)$ names cycles in the symmetric group.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The transposition $(1\,2)$ has order $2$, the $3$-cycle $(1\,2\,3)$ has order $3$, and $xy = (2\,3)$ has order $2$ rather than $6$.

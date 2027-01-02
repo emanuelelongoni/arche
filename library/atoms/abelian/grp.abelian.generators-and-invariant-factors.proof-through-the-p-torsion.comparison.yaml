@@ -3,11 +3,11 @@ kind: comparison
 cluster: abelian
 status: draft
 body: '**Comparing the two proofs.** Both bound $d(G)$ below by $d(C_p^r) = r$, and both need a prime
-  dividing every invariant factor. Proof A finds $C_p^r$ as a quotient of $G$ (in fact $G / G^p$, the
-  kernel of $\varphi$ being $G^p$), and needs only that images of generators generate. Proof B finds $C_p^r$
+  dividing every invariant factor. The mapping proof finds $C_p^r$ as a quotient of $G$ (in fact $G / G^p$, the
+  kernel of $\varphi$ being $G^p$), and needs only that images of generators generate. The p-torsion proof finds $C_p^r$
   as a subgroup, $G[p]$, and needs the theorem of the lesson on generators that subgroups of abelian groups
-  need no more generators than the group, which is the harder fact. Proof A therefore generalises to all
-  groups: for any group, a quotient onto $C_p^r$ forces at least $r$ generators. Proof B does not: a non-abelian
+  need no more generators than the group, which is the harder fact. The mapping proof therefore generalises to all
+  groups: for any group, a quotient onto $C_p^r$ forces at least $r$ generators. The p-torsion proof does not: a non-abelian
   group can need fewer generators than a subgroup ([[grp.abelian.false-subgroups-of-n-generated-nonabelian]]).'
 source:
   path: lessons/groups/abelian/07-invariant-factors.md
@@ -18,3 +18,19 @@ source_proof_group:
 - grp.abelian.generators-and-invariant-factors.proof-through-the-p-torsion
 references:
 - grp.abelian.false-subgroups-of-n-generated-nonabelian
+requires:
+- atom: grp.abelian.generators-and-invariant-factors.proof-map-onto-an-elementary-group
+  capability: reconstruct
+  reason: The comparison uses this proof's quotient $G/G^p$ onto $C_p^r$ and its lower bound $d(G) \ge d(C_p^r) = r$.
+- atom: grp.abelian.generators-and-invariant-factors.proof-through-the-p-torsion
+  capability: reconstruct
+  reason: The comparison uses this proof's subgroup $G[p]$ and its reliance on the theorem that subgroups of an abelian group need no more generators.
+- atom: grp.abelian.subgroups-of-n-generated
+  capability: read
+  reason: The comparison says the $p$-torsion proof needs the harder fact that subgroups of an abelian group need no more generators than the group.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The two proofs use the quotient $G/G^p$ and the subgroup $G[p]$, whose definitions are given there.
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The lower bounds compare $d(G)$ with $d(C_p^r) = r$, so the meaning of $d(G)$ as the least number of generators is needed.

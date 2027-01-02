@@ -3,9 +3,9 @@ piles:
 - name: shifts
   title: Does it come from a length?
   show: 3
-  place: after "only whole multiples can be tested"
-  note: '*Two questions for a distance.* Does it change if both points are moved by the same shift? And if a shift is made
-    three times as large, does it carry a point three times as far?'
+  place: after "but its double is"
+  note: '*Two questions for a distance.* Does it change if both points are moved by the same shift? And if a shift is
+    multiplied by $t$, is the distance multiplied by $|t|$, for every real $t$? One $t$ that fails is enough to say no.'
   items:
   - id: dev.ana.near.unit-ball.no-dents/which-come-from-a-length
     marks: {purpose: two-demands, capability: recognise, about: [ana.near.norm-metric, ana.near.norm], needs: [], world: plane,
@@ -28,8 +28,9 @@ piles:
     - 0
     - 3
     explanation: All four depend only on the difference, so they are the same everywhere. If $(a, b)$ is multiplied by $4$,
-      the first and the last are multiplied by $4$ too. The second is only multiplied by $2$, and the third does not change.
-      The first and the last also obey the triangle inequality, because $|a|$, $|b|$ and $|a + b|$ do.
+      the second is only multiplied by $2$, and the third does not change. If it is multiplied by any real $t$, then $|a|$,
+      $|b|$ and $|a + b|$ are multiplied by $|t|$, and so are the first and the last distance. These two are $0$ only for $a
+      = b = 0$. They obey the triangle inequality, because $|a|$, $|b|$ and $|a + b|$ do.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/NoDents.lean
@@ -66,8 +67,8 @@ piles:
     question: A distance $d$ on the real line satisfies $d(x + z, y + z) = d(x, y)$ for all $x$, $y$ and $z$. Must $d(0,
       \tfrac12)$ be half of $d(0, 1)$?
     answer: false
-    explanation: Take $d(x, y) = \sqrt{|x - y|}$. This is a distance, because $\sqrt{a + b} \le \sqrt a + \sqrt b$, and
-      it does not change if both points are shifted. But $d(0, 1) = 1$ and $d(0, \tfrac12) = \tfrac1{\sqrt2}$, which is
+    explanation: Take $d(x, y) = \sqrt{|x - y|}$. This is a distance, because $\sqrt{a + b} \le \sqrt a + \sqrt b$ for all
+      $a, b \ge 0$, as one sees by squaring. And it does not change if both points are shifted. But $d(0, 1) = 1$ and $d(0, \tfrac12) = \tfrac1{\sqrt2}$, which is
       more than $\tfrac12$.
     lean:
       status: certified
@@ -80,8 +81,8 @@ piles:
   title: Read the shape
   show: 3
   place: after "We only quote this"
-  note: '*Blow it up.* To find the length of a vector, ask by which factor the ball must be enlarged or shrunk from $0$
-    until the tip of the vector lies on its edge.'
+  note: '*Blow it up.* Take one vector $v \ne 0$, and enlarge or shrink the ball from $0$. The smallest factor for which
+    it contains $v$ is the length of $v$.'
   items:
   - id: dev.ana.near.unit-ball.no-dents/read-the-length
     marks: {purpose: shape-gives-length, capability: apply, about: [ana.near.unit-ball], needs: [], world: plane, load: 1,
@@ -95,14 +96,15 @@ piles:
     answer:
     - 2
     - 3
-    explanation: In the diamond $\tfrac{|x|}2 + |y| \le 1$, and this is the norm. For $(2, 1)$ it is $1 + 1 = 2$. Indeed
-      the diamond of twice the size has the corners $(4, 0)$ and $(0, 2)$, and $(2, 1)$ is the middle between them.
+    explanation: The full diamond consists of exactly the $(x, y)$ with $\tfrac{|x|}2 + |y| \le 1$, for in each quarter of
+      the plane its side is a piece of the line on which this sum is $1$. The ball determines the norm, so $\tfrac{|x|}2 + |y|$
+      is the norm. For $(2, 1)$ it is $1 + 1 = 2$. Indeed the diamond stretched from $0$ by the factor $2$ has the corners $(4, 0)$ and $(0, 2)$, and $(2, 1)$ is the middle between them.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/NoDents.lean
       declaration: Arche.Drills.Items.NoDents.read_the_length
       scope: There is a norm whose unit ball is the full diamond with these corners. Every such norm is |x|/2 + |y|, so
-        the lengths are 2 and 3. The diamond of twice the size consists of the vectors of length at most 2, has the corners
+        the lengths are 2 and 3. The diamond stretched by the factor 2 consists of the vectors of length at most 2, has the corners
         (±4, 0) and (0, ±2), and (2, 1) is the middle between two of them.
   - id: dev.ana.near.unit-ball.no-dents/which-is-a-ball
     marks: {purpose: shape-of-a-length, capability: recognise, about: [ana.near.unit-ball], needs: [], world: plane, load: 2,
@@ -112,7 +114,7 @@ piles:
     question: Which of these sets of the plane are the unit ball of a norm, that is, all vectors with length at most $1$?
     options:
     - All $(x, y)$ with $x^2 + 4y^2 \le 4$
-    - The disc with the radius $1$ round $(\tfrac12, 0)$
+    - The disc with the radius $1$ round $(\tfrac12, 0)$, with its edge
     - The strip of all $(x, y)$ with $|y| \le 1$
     - All $(x, y)$ with $|x| \le 1$, $|y| \le 1$ and $|x - y| \le 1$
     notes:
@@ -142,8 +144,8 @@ piles:
       most $1$. Can there be a vector whose second length is greater than its first?
     answer: false
     explanation: Let $v \ne 0$ have the first length $a$. Then $\tfrac va$ has the first length $1$, so its second length
-      is at most $1$. So the second length of $v$ is at most $a$. For $v = 0$ both are $0$. The larger ball belongs to the
-      smaller length.
+      is at most $1$. So the second length of $v$ is at most $a$. For $v = 0$ both are $0$. If one ball contains the
+      other, its length is nowhere greater.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/NoDents.lean
@@ -187,8 +189,8 @@ piles:
       Can all $v_k$ have a second length of at least $1000$?
     answer: false
     explanation: There is a number $C$ such that the second length is at most $C$ times the first. So the second length
-      of $v_k$ is at most $\tfrac Ck$, and for $k > C$ it is less than $1$. But $C$ may be very large, so a great many of
-      the first $v_k$ may well be that long.
+      of $v_k$ is at most $\tfrac Ck$, and for $k > C$ it is less than $1$. The first ones may be that long. If the
+      second length is a million times the first, it is at least $1000$ for all $k \le 1000$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/NoDents.lean
@@ -213,7 +215,7 @@ piles:
     - The area under $x^n$ is $\tfrac1{n + 1}$.
     answer: 1
     explanation: The largest value is $f_n(1) = \sqrt n$. The area is $\frac{\sqrt n}{n + 1}$, which is less than $\frac1{\sqrt
-      n}$. So the areas go to $0$, while the largest values are not even bounded.
+      n}$. So the areas go to $0$. And the largest value is greater than any given $M > 0$ for all $n > M^2$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/NoDents.lean

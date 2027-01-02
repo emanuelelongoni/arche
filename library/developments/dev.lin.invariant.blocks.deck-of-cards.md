@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-kept-subspace-look-like" of the inquiry "invariant" in docs/proposals/levels (issue 1297)
 checks: dev.lin.invariant.blocks.deck-of-cards/checks/
 mathematics: dev.lin.invariant.blocks.deck-of-cards/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -13,7 +15,7 @@ Put a deck of cards on the table and look at it from the side. Now push it, so t
 In coordinates this is the map $T(x, y) = (x + y,\, y)$ of the plane. It is called a *shear*.
 
 [^cards]: ![cards]
-  The deck before the push (pale) and after it. The point $(x, y)$ goes to $(x + y, y)$.
+  The deck before the push (faint) and after it. The point $(x, y)$ goes to $(x + y, y)$.
 
 :::write guess line | Write your guess
 The horizontal line through $0$ is kept. Is there a second line through $0$ that the shear maps into itself?
@@ -110,6 +112,8 @@ This is false, and the shear shows it, over every field. A partner of the line $
 *A kept subspace gives zeros below. It does not always give zeros on the right.* [The same happens with groups][^groups].
 
 [^groups]: The group $\mathbb{Z}/4$ has a subgroup with two elements, and the quotient has two elements as well. The group $\mathbb{Z}/2 \times \mathbb{Z}/2$ has the same two parts. But in $\mathbb{Z}/4$ the subgroup has no partner.
+
+::live lin-invariant/own-partner
 
 ::drills partner
 

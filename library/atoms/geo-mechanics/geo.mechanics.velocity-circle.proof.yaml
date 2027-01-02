@@ -26,6 +26,16 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: ana.deriv.chain
+  capability: apply
+  reason: The identities $x'=r'u+r\theta'n$, $\frac d{dt}\Bigl(x'-\frac\mu\ell n(\theta)\Bigr)=\cdots$ and the polar equations use the product and chain rules.
+- atom: ana.linearise.antiderivatives
+  capability: apply
+  reason: A derivative that vanishes identically, as $\frac d{dt}(x'-\frac\mu\ell n(\theta))=0$ and the constancy of $x\times x'$ show, makes the function constant.
+- atom: geo.motions.space
+  capability: read
+  reason: The scalar products $c\cdot n(\theta)$ and the plane perpendicular to the constant vector use the Euclidean structure of $\mathbb R^3$.
 proves: geo.mechanics.velocity-circle
 parts:
 - id: idea

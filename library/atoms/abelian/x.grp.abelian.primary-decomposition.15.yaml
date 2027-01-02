@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis speaks of elements of $G$ having $p$-power order, so the order of an element must be understood.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: For every prime $p$ the hypothesis says that the set $G_p$ of elements of $p$-power order is a subgroup.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The required conclusion speaks of the direct product of the subgroups $G_p$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The conclusion is that $G$ is isomorphic to the direct product of the groups $G_p$.

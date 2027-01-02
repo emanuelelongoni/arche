@@ -1,0 +1,61 @@
+id: fld.between.eg-one-variable
+kind: example
+cluster: fld-between
+status: draft
+title: Rational functions, and one step that is as good as all
+gist: Among the groups of substitutions in one variable over an infinite field the closed ones are the finite ones
+  and the whole group.
+body: |-
+  *The group*
+
+  Let $k$ be an infinite field, $L=k(x)$, and let $G$ be the group of all automorphisms of $L$ over $k$. It contains all substitutions $x\mapsto x+a$ with $a\in k$, so it is infinite.
+
+  *A function that is not constant is fixed by finitely many*
+
+  Let $f=\frac{P(x)}{Q(x)}$ be in $L$ and not in $k$, with polynomials $P$ and $Q$. Then $x$ is a root of $P(T)-f\,Q(T)$, a polynomial in $T$ over $k(f)$. It is not the zero polynomial, because otherwise $f$ would be a quotient of two coefficients and lie in $k$. So $[L:k(f)]$ is finite, and by [[fld.embeddings.count]] only finitely many automorphisms fix $f$.
+
+  *Closed subgroups*
+
+  So an infinite subgroup $H$ of $G$ fixes only the constants, $L^H=k$, and its closure is the group of all elements of $G$ that fix $k$, which is $G$. By [[fld.between.closed-steps]] every finite subgroup is closed. So the closed subgroups are the finite ones and $G$.
+
+  *Closed fields*
+
+  The closed fields between $k$ and $L$ are $k=L^G$ and the fields $L^H$ for finite $H$.
+
+  *Two examples over the rational numbers*
+
+  Let $k=\mathbb Q$. The substitution $x\mapsto x+1$ generates an infinite group. A rational function with $f(x+1)=f(x)$ is fixed by it, so $f$ is constant. The field $\mathbb Q(x^2)$ is closed, since it is the fixed field of $x\mapsto-x$. The field $\mathbb Q(x^3)$ is not closed. An automorphism that fixes $x^3$ sends $x$ to $\omega x$ with $\omega\in\mathbb Q(x)$ and $\omega^3=1$. The only such $\omega$ is $1$: a solution of $\omega^2+\omega+1=0$ in $\mathbb Q(x)$ would give, by putting a rational number for $x$, a rational solution. So the group of $\mathbb Q(x^3)$ is trivial, and its closure is $\mathbb Q(x)$. This is a larger field, because every function in $\mathbb Q(x^3)$ takes the same value at $x$ and at $\omega_0x$ for a complex $\omega_0\ne1$ with $\omega_0^3=1$, and $x$ does not.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.between.closed-steps
+  capability: apply
+  reason: Finite groups are closed.
+- atom: fld.embeddings.count
+  capability: apply
+  reason: Over a field of finite degree below there are only finitely many automorphisms.
+relations:
+- relation: illuminates
+  target: fld.between.closed-steps
+  reason: The hypothesis on finitely many steps cannot be left out.
+parts:
+- id: the-group
+  title: The group
+- id: a-function-that-is-not-constant-is-fixed-by-finitely-many
+  title: A function that is not constant is fixed by finitely many
+- id: closed-subgroups
+  title: Closed subgroups
+- id: closed-fields
+  title: Closed fields
+- id: two-examples-over-the-rational-numbers
+  title: Two examples over the rational numbers
+lean:
+  path: lean/Arche/Lessons/Next/N3Between/OneVariable.lean
+  declaration: Arche.Lessons.Next.N3Between.OneVariable.eg_one_variable
+  scope: 'All claims of the example, for every infinite field k: the substitutions, the finite degree over k(f)
+    and the finitely many automorphisms that fix f, the closure of an infinite subgroup, the list of the closed
+    subgroups and of the closed fields; and over the rational numbers the substitution x+1, the closed field of
+    x^2, and the field of x^3 with the trivial group. The proof uses the polynomial P(T) - f Q(T) and the theorem
+    on closed steps, as in the text. That the field of x^3 is not all of Q(x) is taken from Mathlib''s degree formula.'

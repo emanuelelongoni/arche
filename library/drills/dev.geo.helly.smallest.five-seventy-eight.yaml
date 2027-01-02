@@ -1,0 +1,161 @@
+owner: dev.geo.helly.smallest.five-seventy-eight
+piles:
+- name: hold
+  title: Who holds the coin?
+  show: 3
+  note: '*Around the centre.* Ask whether the centre is an average of the points at the edge. If it is, you are done, and nobody can find a smaller coin.'
+  items:
+  - id: dev.geo.helly.smallest.five-seventy-eight/two-hold
+    marks: {purpose: centre-is-an-average, capability: recognise, about: [geo.helly.smallest-ball], needs: [], world: points of the plane, load: 1, belief: The
+        smallest circle around a triangle passes through its three corners.}
+    form: choice
+    many: true
+    question: For which three points do *two* of them already hold the smallest disc?
+    options:
+    - $(0,0), (8,0), (4,1)$
+    - $(0,0), (8,0), (4,6)$
+    - $(0,0), (6,0), (0,8)$
+    - $(0,0), (4,0), (2,3)$
+    notes:
+    - ''
+    - The disc with the diameter from $(0,0)$ to $(8,0)$ has the radius $4$.
+    - ''
+    - How far is $(2,3)$ from the middle of the other two?
+    answer:
+    - 0
+    - 2
+    explanation: Try the longest side as a diameter. In the first case $(4, 1)$ is $1$ away from the middle $(4, 0)$, and the radius is $4$. In the third
+      the longest side goes from $(6, 0)$ to $(0, 8)$, with the middle $(3, 4)$ and the radius $5$. The point $(0, 0)$ is $5$ away. It lies at the edge,
+      but the other two already hold the disc. In the second and the fourth case the third point lies outside of such a disc.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.helly.smallest.five-seventy-eight/weights-of-centre
+    marks: {purpose: centre-is-an-average, capability: apply, about: [geo.helly.smallest-ball], needs: [], world: points of the plane, load: 2}
+    form: numbers
+    question: The points $a = (-3, 4)$, $b = (3, 4)$ and $c = (0, -5)$ lie at the distance $5$ from $0$. Write $0 = t_a a + t_b b + t_c c$ with weights
+      that have the sum $1$.
+    rows:
+    - $t_a$, in eighteenths
+    - $t_b$, in eighteenths
+    - $t_c$, in eighteenths
+    answer:
+    - 5
+    - 5
+    - 8
+    explanation: The first coordinate says $t_a = t_b$. The second says $8t_a = 5t_c$. With $2t_a + t_c = 1$ we get $t_a = \frac5{18}$ and $t_c = \frac8{18}$.
+      All weights are positive, so the disc around $0$ with the radius $5$ is the smallest one.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.helly.smallest.five-seventy-eight/take-one-away
+    marks: {purpose: centre-is-an-average, capability: explain, about: [geo.helly.smallest-ball], needs: [], world: points of the plane, load: 2, belief: 'If
+        a point at the edge is taken away, the smallest disc becomes smaller.'}
+    form: choice
+    question: The four corners of a square lie at the edge of its smallest disc. You take away one of the corners. What happens to the smallest disc of
+      the other three?
+    options:
+    - It stays the same.
+    - It becomes smaller, because one of its supports is missing.
+    - It becomes larger.
+    - It depends on the corner.
+    notes:
+    - ''
+    - Which two corners already hold it?
+    - A disc that covered four covers three.
+    - All corners are alike.
+    answer: 0
+    explanation: 'Among the three corners that are left there are two opposite ones, and the centre is their middle. So these two hold the disc. If one
+      takes away one more, it depends on which one: two opposite corners still need the same disc, and two neighbours need a smaller one.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.helly.smallest.five-seventy-eight/identity-by-hand
+    marks: {purpose: use-the-identity, capability: apply, about: [geo.helly.smallest-ball.proof], needs: [], world: points of the plane, load: 2}
+    form: choice
+    question: Three points lie at the distance $5$ from $c$, and $c$ is their mean. A place $x$ has the distance $2$ from $c$. What is the mean of the squares
+      of the distances from $x$ to the three points?
+    options:
+    - $29$
+    - $25$
+    - $49$
+    - It depends on the direction.
+    notes:
+    - ''
+    - This is the value at $c$.
+    - This would be the square for a point exactly on the other side of $c$. There need not be one, and it would be only one of three.
+    - The single distances do. Does the mean of their squares?
+    answer: 0
+    explanation: $|x - c|^2 + R^2 = 4 + 25 = 29$. The mixed terms cancel in the mean, and so the direction does not matter.
+    lean:
+      status: open
+      scope: To be written.
+- name: jung
+  title: Distances and size
+  show: 2
+  note: '*Look from inside.* An identity for all places becomes a bound if one puts in the points themselves.'
+  items:
+  - id: dev.geo.helly.smallest.five-seventy-eight/which-clouds-fit
+    marks: {purpose: size-from-distances, capability: apply, about: [geo.helly.jung], needs: [], world: the plane and space, load: 1, belief: A cloud whose
+        points are at most $d$ apart fits in a ball with the diameter $d$.}
+    form: choice
+    many: true
+    question: Which statements are true for every finite set of points, no two of which are more than $2$ apart?
+    options:
+    - In the plane it lies in a disc with the radius $1.2$.
+    - In the plane it lies in a disc with the radius $1$.
+    - On a line it lies in a segment of the length $2$.
+    - In every space it lies in a ball with the radius $\frac32$.
+    notes:
+    - ''
+    - Try the corners of a triangle with sides $2$.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: In the plane the bound is $\frac2{\sqrt3} = 1.154\dots$, which is less than $1.2$ and more than $1$. In any dimension it is less than $\frac2{\sqrt2}
+      = 1.414\dots$ On a line a set that is not empty lies between its smallest and its largest point.
+      (The empty set fits everywhere.)
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.helly.smallest.five-seventy-eight/mean-instead
+    marks: {purpose: size-from-distances, capability: explain, about: [geo.helly.jung], needs: [], world: the plane, load: 2, belief: The mean of a cloud
+        is a good place for the coin.}
+    form: choice
+    question: No two of many crumbs are more than $10$ apart. Someone puts the centre of the coin at their mean. Which radius is always enough there, and
+      which smaller one is not?
+    options:
+    - $10$ is enough, and $9.9$ is not.
+    - $5.78$ is enough, and $5$ is not.
+    - $7.08$ is enough, and $5.78$ is not.
+    - No radius is always enough.
+    notes:
+    - ''
+    - This is for the best place. How far can the mean be from a single crumb?
+    - Try a heap of a thousand crumbs and a single one.
+    - The mean lies in the hull of the crumbs. How far is the hull from a crumb?
+    answer: 0
+    explanation: All crumbs lie in the ball with the radius $10$ around a given crumb. This ball is convex, so the mean lies in it, too. So $10$ is enough.
+      If $999$ crumbs lie on a heap and one is $10$ away, the mean is $9.99$ away from the single one. So $9.9$ is not enough.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.helly.smallest.five-seventy-eight/fault-in-jung
+    marks: {purpose: add-over-all-points, capability: explain, about: [geo.helly.jung.proof], needs: [], world: any dimension, load: 3}
+    form: fault
+    question: Points $s_1, \dots, s_k$ at the edge hold the smallest ball, with the radius $R$ and the centre $c = \sum t_is_i$, where $t_i > 0$ and
+      $\sum t_i = 1$. All distances between them are at most $d$, and $d > 0$. Which is the first line that does not follow?
+    lines:
+    - $\sum_i t_i|s_j - s_i|^2 = 2R^2$ for each $j$.
+    - So $2R^2 \le (1 - t_j)\,d^2$ for each $j$.
+    - Since the weights of the centre are all equal to $\frac1k$, we have $2R^2 \le \left(1 - \frac1k\right)d^2$.
+    - So $R < \frac d{\sqrt2}$.
+    answer: 2
+    explanation: 'The weights need not be equal. For $(-3, 4), (3, 4), (0, -5)$ they are $\frac5{18}, \frac5{18}, \frac8{18}$. The inequality is right nevertheless:
+      add the $k$ inequalities of the line before, or use the one with the largest $t_j$, which is at least $\frac1k$.'
+    lean:
+      status: open
+      scope: To be written.

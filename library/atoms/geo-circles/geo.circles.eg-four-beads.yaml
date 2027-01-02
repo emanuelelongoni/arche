@@ -1,0 +1,55 @@
+id: geo.circles.eg-four-beads
+kind: example
+cluster: geo-circles
+status: draft
+title: Four beads between two circles
+gist: Between a circle of radius six and a circle of radius one that is a little off its centre four beads fit exactly.
+body: |-
+  *The two circles*
+
+  Let $K$ be the circle with the centre $0$ and the radius $6$, and $L$ the circle with the centre $1$ and the radius $1$.
+
+  *The four beads*
+
+  The circles with the centres and the radii
+
+  - $4$ and $2$,
+  - $\frac65+\frac{12\sqrt2}5i$ and $\frac{12}5$,
+  - $-3$ and $3$,
+  - $\frac65-\frac{12\sqrt2}5i$ and $\frac{12}5$
+
+  touch $K$ from inside and $L$ from outside, and each touches the next one, the last one the first. For the second circle: its centre $b$ has $|b|^2=\frac{36+288}{25}=\left(\frac{18}5\right)^2$, and $\frac{18}5=6-\frac{12}5$. Next $|b-1|^2=\frac{1+288}{25}=\left(\frac{17}5\right)^2$, and $\frac{17}5=1+\frac{12}5$. The distance from the first centre is $\frac15\sqrt{14^2+288}=\frac{22}5=2+\frac{12}5$, and from the third $\frac15\sqrt{21^2+288}=\frac{27}5=3+\frac{12}5$.
+
+  *One centre*
+
+  The equation of [[geo.circles.one-centre]] is $x^2-36x+36=0$, with the solutions $18\pm12\sqrt2$. An inversion with the centre $18+12\sqrt2$ gives $K$ and $L$ one centre. The four beads become four equal circles whose centres form a square. For four equal beads between two circles with one centre the quotient of the radii is $3+2\sqrt2$, because $\frac{\rho-1}{\rho+1}=\sin45^\circ$ for $\rho=3+2\sqrt2$.
+
+  If $L$ is moved to the centre of $K$, the quotient is $6$, and no ring of four beads closes, since $\frac{6-1}{6+1}\ne\frac1{\sqrt2}$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.circles.one-centre
+  capability: apply
+  reason: It gives the point from which the figure becomes symmetric.
+relations:
+- relation: illuminates
+  target: geo.inversion.steiner
+  reason: A closed chain with four beads and small numbers.
+parts:
+- id: the-two-circles
+  title: The two circles
+- id: the-four-beads
+  title: The four beads
+- id: one-centre
+  title: One centre
+lean:
+  path: lean/Arche/Lessons/Next/N10Circles/FourBeads.lean
+  declaration: Arche.Lessons.Next.N10Circles.FourBeads.four_beads
+  scope: 'The four circles and their touching, the two solutions 18 ± 12√2 as the pair of geo.circles.one-centre,
+    and the images under every inversion with the centre 18 + 12√2: two circles with one centre and the quotient
+    3 + 2√2, and four equal circles whose centres form a square around this centre. The images are calculated from
+    the formula of geo.inversion.circles. That four beads between two circles with one centre close exactly for
+    the quotient 3 + 2√2, and so not for the quotient 6, is taken from the certified geo.inversion.steiner (c) with
+    n = 4.'

@@ -12,3 +12,13 @@ source:
   last: 407
 refutes: grp.nilpotent.false-lower-series-reaches-g-or-1
 references: []
+requires:
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The witness states $\gamma_2 = \gamma_3 = A_3$ and compares this with $G \ge 1 = 1$, so the lower central series must be defined.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The counterexample is the group $S_3$ with its subgroup $A_3$, so the description of $S_3$ is needed.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: The equality $\gamma_2 = \gamma_3 = A_3$ uses the fact that the derived subgroup of $S_3$ is $A_3$.

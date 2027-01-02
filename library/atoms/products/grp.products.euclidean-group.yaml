@@ -22,6 +22,19 @@ references:
 - grp.linear.euclidean-group-decomposition
 - grp.linear.orthogonal-group
 - grp.zoo.euclidean-plane
+requires:
+- atom: grp.linear.orthogonal-group
+  capability: read
+  reason: The matrices with $A^{\mathsf{T}} A=I$ that can serve as linear parts form the orthogonal group $O(n)$.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The isomorphism $E(n)\cong\mathbb{R}^n\rtimes O(n)$ uses the external semidirect product and the action $b\mapsto Ab$.
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: The equality $E(n)=T\rtimes O(n)$ is an internal semidirect decomposition with normal subgroup $T$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The assertion that $f\mapsto A$ is a surjective homomorphism with kernel $T$ uses homomorphisms and kernels.
 relations:
 - relation: generalises
   target: grp.linear.euclidean-group-decomposition

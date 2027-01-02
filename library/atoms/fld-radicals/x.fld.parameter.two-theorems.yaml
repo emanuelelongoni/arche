@@ -1,0 +1,32 @@
+id: x.fld.parameter.two-theorems
+kind: problem
+cluster: fld-radicals
+status: draft
+title: What the two theorems forbid
+gist: A continuous formula exists on part of the line, none on the whole set, and for a simpler equation the argument
+  with loops excludes nothing.
+body: |-
+  Let $f_t=x^5-5x+t$, and let $B$ be the plane without the four points $4,4i,-4,-4i$.
+
+  (a) Show that for real $t>4$ the polynomial $f_t$ has exactly one real root $s(t)$, and that $s$ is a continuous function on this half line.
+
+  (b) Show that no continuous function $h:B\to\mathbb C$ satisfies $f_t(h(t))=0$ for all $t\in B$. Why is this no contradiction to (a)?
+
+  (c) The roots of $x^5-t$ for $t\ne0$ are given by one root sign. At which place does the proof with commutators of loops fail for this family?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.parameter.star
+  capability: apply
+  reason: Loops that move the roots.
+- atom: fld.parameter.layers
+  capability: read
+  reason: What a formula with layers is.
+exercises:
+- atom: fld.parameter.layers.proof
+  capability: select
+cue: unnamed
+difficulty:
+- idea

@@ -21,8 +21,8 @@ source:
 solves: x.grp.zoo.dicyclic-groups.13
 techniques:
 - atom: tech.let-the-group-act
-  citation: '[[tech.let-the-group-act]]: the question about subgroups of $S_m$ is turned into one about
-    orbits and stabilisers.'
+  citation: '[[tech.let-the-group-act]]: the question about subgroups of $S_m$ is turned into one about orbits and
+    stabilisers.'
 references:
 - grp.actions.cauchy
 - grp.actions.coset-action
@@ -31,11 +31,47 @@ references:
 - grp.cosets.core
 - grp.zoo.q8
 - tech.let-the-group-act
+requires:
+- atom: grp.zoo.dicn-element-orders
+  capability: apply
+  reason: In $\mathrm{Dic}_3$ the only element of order $2$ is $a^3$, and the elements of order $3$ are $a^2$ and $a^4$.
+- atom: grp.zoo.dicn
+  capability: apply
+  reason: The final subgroup is dicyclic of order $12$ because it has standard generators $x,y$ with $|x|=6$, $|y|=4$, $x^3=y^2$ and $yxy^{-1}=x^{-1}$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Each orbit has size $12/|H|$, where $H$ is the stabiliser of one of its points.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: The stabilisers of the other points of an orbit are conjugates of $H$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: A normal subgroup contained in $H$ then fixes every point of the orbit.
+- atom: grp.cosets.unique-subgroup-of-its-order-normal
+  capability: apply
+  reason: The subgroups $\{e,a^3\}$ and $\langle a^2\rangle$ are the unique subgroups of their orders, hence normal.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: If $|H_1|$ or $|H_2|$ is divisible by $2$ or $3$, Cauchy's theorem supplies an element of that order.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The stabiliser orders divide $12$, which restricts $|H_1|$ to $1$ or $3$ and $|H_2|$ to $1,2,4$; it also makes $\langle x,y\rangle$ have order $12$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The orders $|x|=6$ and $|y|=4$ come from the cycle lengths of $x$ and $y$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Applying $y$ to the entries of the cycles of $x$ gives $yxy^{-1}=x^{-1}$.
 annotations:
   technique_note:
-  - '[[tech.let-the-group-act]]: the question about subgroups of $S_m$ is turned into one about orbits
-    and stabilisers.'
+  - '[[tech.let-the-group-act]]: the question about subgroups of $S_m$ is turned into one about orbits and stabilisers.'
   related_uses:
-  - 'The same argument shows that $Q_8$ is not a subgroup of $S_7$: every subgroup other than $\lbrace
-    e \rbrace$ contains $-1$, so a faithful action has an orbit of size $8$ ([[grp.zoo.q8]]). The kernel
-    of the action on the cosets of $H$ is the core of $H$ ([[grp.cosets.core]], [[grp.actions.coset-action]]).'
+  - 'The same argument shows that $Q_8$ is not a subgroup of $S_7$: every subgroup other than $\lbrace e \rbrace$
+    contains $-1$, so a faithful action has an orbit of size $8$ ([[grp.zoo.q8]]). The kernel of the action on the
+    cosets of $H$ is the core of $H$ ([[grp.cosets.core]], [[grp.actions.coset-action]]).'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B15.lean
+  declaration: Arche.Lessons.Sol.L8.B15.smallest_symmetric_group_with_dic3
+  scope: 7 is the least m such that Dic_3 embeds in S_m, with the given permutations x and y of 7 points, their
+    orders and relations, the subgroup they generate being the image, and its orbits of sizes 3 and 4. The orbit
+    lower bound uses the point stabilisers directly, not their conjugates.

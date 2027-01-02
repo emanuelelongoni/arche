@@ -11,6 +11,16 @@ source:
   first: 214
   last: 222
 references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The claim quantifies over every solvable group $G$, so the definition by a subnormal series with abelian factors is needed.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The subgroup sought must be non-trivial and cyclic, so the definition of a cyclic group is required.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Both the subgroup $N$ and the cyclic subgroup are required to be normal in $G$, whose definition is needed.
 relations:
 - relation: contrasts-with
   target: grp.solvable.supersolvable-group

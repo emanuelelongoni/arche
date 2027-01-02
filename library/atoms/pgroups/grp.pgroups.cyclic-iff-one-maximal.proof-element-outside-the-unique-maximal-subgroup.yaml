@@ -3,7 +3,7 @@ kind: proof
 cluster: pgroups
 status: draft
 body: |-
-  **Proof B that (a) and (d) are equivalent, without $\Phi(G)$.**
+  **Proof that (a) and (d) are equivalent, without $\Phi(G)$.**
 
   *Idea.* An element outside the only maximal subgroup cannot lie in any proper subgroup, so it generates $G$. Conversely, a cyclic $p$-group has one subgroup of each order, hence one of index $p$.
 
@@ -32,8 +32,14 @@ annotations:
 requires:
 - atom: grp.pgroups.maximal-subgroups
   capability: apply
-  reason: Every proper subgroup lies in a maximal subgroup, and the maximal subgroups in a p-group have
-    prime index.
+  reason: Every proper subgroup lies in a maximal subgroup, and the maximal subgroups in a p-group have prime index.
 - atom: grp.foundations.subgroups-of-cyclic
   capability: apply
   reason: A cyclic p-group has a unique subgroup of each possible order.
+lean:
+  path: lean/Arche/Lessons/PGroups/CyclicByMaximalSubgroups.lean
+  declaration: Arche.Lessons.PGroups.CyclicByMaximalSubgroups.element_outside
+  scope: 'For every finite p-group: it is cyclic if and only if it has at most one maximal subgroup, and a non-trivial
+    cyclic one has exactly one. Both directions follow the prose and do not use the Frattini subgroup; that a finite
+    cyclic group has at most one subgroup of each order is deduced from the bound m on the number of solutions of
+    x^m = 1.'

@@ -15,18 +15,39 @@ source:
 solves: x.grp.cosets.cosets.08
 techniques:
 - atom: tech.turn-coset-equality-into-membership
-  citation: '[[tech.turn-coset-equality-into-membership]]: the whole proof is the passage between $aH
-    = bH$ and $b^{-1} a \in H$.'
+  citation: '[[tech.turn-coset-equality-into-membership]]: the whole proof is the passage between $aH = bH$ and
+    $b^{-1} a \in H$.'
 references:
 - grp.cosets.coset-equality
 - grp.cosets.coset.proof-equivalence-relation
 - grp.homs.first-isomorphism
 - tech.turn-coset-equality-into-membership
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The lines work with the left cosets $aH$ and $bH$, and with $a=ae\in aH$.
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: Line F rewrites $(bh)H=b(hH)=bH$ using associativity and $hH=H$ for $h\in H$, which are product laws.
+- atom: grp.foundations.group
+  capability: apply
+  reason: Multiplying $h=b^{-1}a$ on the left by $b$ and $a=bk$ on the left by $b^{-1}$ uses the group laws for inverses and associativity.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The explanation that line D fails unless $a$ and $b$ commute uses what commuting elements are.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: Line C concludes that $\equiv$ is reflexive, symmetric and transitive from equality of sets, so the definition of an equivalence relation is needed.
 annotations:
   technique_note:
-  - '[[tech.turn-coset-equality-into-membership]]: the whole proof is the passage between $aH = bH$ and
-    $b^{-1} a \in H$.'
+  - '[[tech.turn-coset-equality-into-membership]]: the whole proof is the passage between $aH = bH$ and $b^{-1}
+    a \in H$.'
   related_uses:
-  - The same passage, with the kernel of a homomorphism in place of $H$, shows that $f(a) = f(b)$ exactly
-    when $a$ and $b$ lie in one coset of the kernel ([[grp.homs.first-isomorphism]]); for right cosets
-    see [[grp.cosets.coset-equality]].
+  - The same passage, with the kernel of a homomorphism in place of $H$, shows that $f(a) = f(b)$ exactly when $a$
+    and $b$ lie in one coset of the kernel ([[grp.homs.first-isomorphism]]); for right cosets see [[grp.cosets.coset-equality]].
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B37.lean
+  declaration: Arche.Lessons.Sol.L1.B37.cosets08
+  scope: For every group and subgroup, each mathematical step of lines E, B, F, A, G and C, the equivalence relation,
+    and that line D gives hb equal to the conjugate of a by b, which is a exactly when a and b commute, with a witness
+    in S3. The ordering of the lines and the comparison with another proof are not formalised.

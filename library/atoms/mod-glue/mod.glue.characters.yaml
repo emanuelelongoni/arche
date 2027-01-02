@@ -1,0 +1,29 @@
+id: mod.glue.characters
+kind: statement
+cluster: mod-glue
+status: draft
+title: Extensions by the integers are characters
+gist: For an abelian group C in which every element has finite order, the extensions of C by Z correspond to the
+  homomorphisms from C to Q/Z, and the elements of finite order in the middle group form the kernel.
+body: |-
+  Let $C$ be an abelian group in which every element has a finite order. For a homomorphism $\chi:C\to\mathbb Q/\mathbb Z$ let
+  $$E_\chi=\{(q,c)\in\mathbb Q\oplus C:q\text{ lies over }\chi(c)\},$$
+  with the inclusion $n\mapsto(n,0)$ of $\mathbb Z$ and the projection $(q,c)\mapsto c$.
+
+  (a) $\chi\mapsto E_\chi$ gives an isomorphism of groups $\operatorname{Hom}(C,\mathbb Q/\mathbb Z)\to\operatorname{Ext}(C,\mathbb Z)$.
+
+  (b) The elements of finite order in $E_\chi$ are the $(0,c)$ with $c\in\ker\chi$.
+
+  (c) If $C$ is finite, then $E_\chi\cong\mathbb Z\oplus\ker\chi$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.glue.six
+  capability: read
+  reason: What stops a map from being lifted is an extension.
+relations:
+- relation: illuminates
+  target: mod.glue.six
+  reason: The maps to Q/Z and the lifts to Q.

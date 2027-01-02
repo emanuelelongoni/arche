@@ -1,0 +1,32 @@
+id: ana.integrate.false-parameter.witness
+kind: witness
+cluster: ana-integrate
+status: draft
+title: A hill that spreads as the parameter goes to zero
+gist: The mass of a flat exponential function goes away to infinity just as the parameter becomes zero.
+body: |-
+  Let $f(t,x)=t^3e^{-t^2x}$. For $t\ne0$ we have $F(t)=t^3\cdot\frac1{t^2}=t$, and $F(0)=0$. So $F(t)=t$ for all $t$, and $F'(0)=1$. But $\frac{\partial f}{\partial t}(t,x)=(3t^2-2t^4x)e^{-t^2x}$ is $0$ for $t=0$ and every $x$. So $\int_0^\infty\frac{\partial f}{\partial t}(0,x)\,dx=0$. The other integrals exist too: for $t\ne0$ the value is $3-2=1$.
+
+  *What is true*
+
+  The claim holds with an integrable bound for the derivatives, by [[ana.integrate.parameter]]. Here there is none on any interval around $0$. For $x>0$ the derivative at $t=x^{-1/2}$ is $\frac1{ex}$, and $\frac1x$ is not integrable at infinity.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+refutes: ana.integrate.false-parameter
+requires:
+- atom: ana.integrate.false-parameter
+  capability: read
+  reason: Test the claim at the parameter zero.
+- atom: ana.integrate.parameter
+  capability: read
+  reason: See which assumption is missing.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Astra/AnaIntegrateAnalysis2/Parameter.lean
+  declaration: Arche.Lessons.Astra.AnaIntegrateAnalysis2.Parameter.witness
+  scope: Joint smoothness, both integrabilities, F(t)=t, the integral of the derivative at and away from zero, failure
+    of interchange, and no integrable uniform bound near zero.

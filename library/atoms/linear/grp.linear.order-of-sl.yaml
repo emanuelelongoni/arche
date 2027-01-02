@@ -13,7 +13,14 @@ source:
   first: 150
   last: 156
 references: []
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The theorem counts the matrices in $SL_n(\mathbb{F}_q)$, so you need to know that these are the invertible matrices of determinant $1$.
+- atom: fld.finite.context
+  capability: read
+  reason: The order is a formula in the size $q$ of the finite field $\mathbb{F}_q$ that the matrix entries come from.
 relations:
 - relation: uses
   target: grp.linear.sl-normal-in-gl
-  reason: Proof A divides by the index q - 1 of the kernel of the determinant.
+  reason: The determinant-kernel proof divides by the index q - 1 of the kernel of the determinant.

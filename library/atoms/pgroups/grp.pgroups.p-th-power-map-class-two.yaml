@@ -18,3 +18,16 @@ references:
 - grp.pgroups.false-p-th-power-map-homomorphism
 - grp.pgroups.false-p-th-power-map-without-central-commutators
 - grp.pgroups.false-p-th-power-map-without-exponent-p
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: 'The hypotheses are conditions on the derived subgroup $G''$: it is central and $c^p = e$ for $c \in G''$.'
+- atom: grp.cosets.centre
+  capability: read
+  reason: The theorem says that $G' \le Z(G)$ is assumed and that $x^p$ lies in the centre $Z(G)$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part 2 says that $x \mapsto x^p$ is a homomorphism and speaks of its kernel.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Parts 2 and 3 say that the elements with $x^p = e$ form a normal subgroup.

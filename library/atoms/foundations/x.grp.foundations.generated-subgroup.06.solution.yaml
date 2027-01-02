@@ -17,10 +17,29 @@ references:
 - grp.foundations.false-generated-by-products-only
 - grp.foundations.finite-subgroup-test
 - grp.foundations.inverse-of-product
+requires:
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The equation $(x_1\cdots x_n)^{-1}=x_n^{-1}\cdots x_1^{-1}$ is correct, but its factors $x_i^{-1}$ need not belong to $S$.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Step (4) applies the subgroup test to steps (1), (2) and (3), so its inference is valid even though step (3) is false.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Step (6) identifies $P$ with $\langle S\rangle$ because the generated subgroup is the smallest subgroup containing $S$.
+- atom: grp.foundations.false-generated-by-products-only.witness
+  capability: apply
+  reason: The witness $S=\lbrace 1\rbrace$ in $(\mathbb{Z},+)$ shows that sums of copies of $1$ are positive and never give $-1$, so $P\ne\langle S\rangle$.
 annotations:
   technique_note:
-  - None from the registry. Each step is tested against the definitions; the faulty one asserts membership
-    without a reason.
+  - None from the registry. Each step is tested against the definitions; the faulty one asserts membership without
+    a reason.
   related_uses:
   - The same gap, closure under the operation without closure under inverses, is the subject of [[grp.foundations.false-closed-subset-is-subgroup]];
     the finite case is [[grp.foundations.finite-subgroup-test]].
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B18.lean
+  declaration: Arche.Lessons.Sol.L1.B18.gen06
+  scope: The correct steps of the argument are proved, the set of products is shown not closed under inverses for
+    the generator 1 of the integers, and it equals the generated subgroup when all elements of S have finite order,
+    in particular in finite groups.

@@ -14,3 +14,16 @@ source:
   last: 238
 references:
 - grp.zoo.infinite-dihedral
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The group $G$ is compared with $D_n$ and its elements $\sigma$ and $\rho$.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The hypothesis is that the two elements $x$ and $y$ generate $G$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypotheses fix the orders of $x$, of $y$ and of the product $xy$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The conclusion is that there is exactly one isomorphism $D_n \to G$ with the stated values.

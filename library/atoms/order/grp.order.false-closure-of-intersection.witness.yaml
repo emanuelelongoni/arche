@@ -12,3 +12,13 @@ source:
   last: 508
 refutes: grp.order.false-closure-of-intersection
 references: []
+requires:
+- atom: grp.order.closure-operator
+  capability: recognise
+  reason: To refute the claim one must see that subgroup generation on the subsets of $C_3$ is a closure operator, so the defining conditions (C1)--(C3) have to be known.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The entries $\langle g\rangle$, $\langle g^2\rangle$ and $\langle A\rangle$ are generated subgroups, and the fact that $A\cap B=\varnothing$ gives the trivial subgroup comes from the definition for an empty generating set.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: To obtain $\langle g^2\rangle=C_3$ the reader uses the theorem that a power $g^2$ whose exponent is coprime to the order generates the same cyclic group as $g$.

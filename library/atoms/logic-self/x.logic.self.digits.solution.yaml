@@ -1,0 +1,65 @@
+id: x.logic.self.digits.solution
+kind: solution
+cluster: logic-self
+status: draft
+title: Solve for the crossing
+gist: The digit at the crossing solves an equation modulo ten, and everything follows from the number of its solutions.
+body: |-
+  *The answer*
+
+  (a) Exactly for $a\in\{0,2,4,8\}$, with any $b$.
+
+  (b) For $a=1$ if $b\ne0$. For $a\in\{3,5,7,9\}$ if $b$ is odd. For $a=6$ if $b$ is not divisible by $5$.
+
+  (c) It proves that the new number is not rational.
+
+  *The argument*
+
+  *Step 1.* The digit $x$ at the crossing satisfies $x\equiv ax+b$ modulo $10$, that is $(a-1)x\equiv-b$. Conversely, if a digit $x$ satisfies this, then the table with all entries $x$ is possible. So the digit can be named exactly if there is exactly one solution, and there is no table exactly if there is no solution.
+
+  *Step 2.* Part (a) holds. If $x$ is a solution, the others are $x+y$ with $(a-1)y\equiv0$. So there is at most one solution for some $b$, and then for each $b$, exactly if $a-1$ and $10$ have no common prime factor. Then there is exactly one. This is the case for $a-1\equiv1,3,7,9$, so for $a=2,4,8,0$.
+
+  *Step 3.* Part (b) holds. The numbers $(a-1)x$ are, modulo $10$, exactly the multiples of the greatest common divisor $d$ of $a-1$ and $10$. So there is a solution exactly if $d$ divides $b$. For $a=1$ we have $d=10$, for $a=3,5,7,9$ we have $d=2$, and for $a=6$ we have $d=5$.
+
+  *Step 4.* Part (c) holds. The new number has only the digits $1$ and $2$, so it has only one expansion as a decimal. It differs from the $n$-th number of the list at the $n$-th digit. So it is not in the list. This is a contradiction only if the new number is rational, and nobody has said that it is. As all rational numbers from $0$ to $1$ are in the list, the number is irrational. $\blacksquare$
+
+  *Remarks*
+
+  For the list of all real numbers from $0$ to $1$ the same change gives a real number. There the changed diagonal is of the kind that the rows are, and this is the contradiction.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.logic.self.digits
+requires:
+- atom: cat.transpose.diagonal-scheme
+  capability: apply
+  reason: The entry at the crossing does not change.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The digit $x$ at the crossing satisfies $x\equiv ax+b$ modulo $10$, that is $(a-1)x\equiv-b$.
+  title: The equation
+- id: s2
+  output: Part (a) holds.
+  title: One solution
+- id: s3
+  output: Part (b) holds.
+  title: No solution
+- id: s4
+  output: Part (c) holds.
+  title: The list of fractions
+lean:
+  path: lean/Arche/Lessons/Next/N8Self/Digits.lean
+  declaration: Arche.Lessons.Next.N8Self.Digits.digits
+  scope: 'All three parts, by the four steps of the prose: the congruence (a−1)x ≡ −b for the digit at the crossing,
+    the table with equal entries, and the greatest common divisor of a−1 and 10. (b) is proved as an equivalence.
+    In (c), for every list of the rational numbers from 0 to 1 as decimals, the new number is not in the list, because
+    a decimal with the digits 1 and 2 only has one expansion, and it is irrational; such lists exist. The remark
+    on the list of all real numbers is not formalised.'

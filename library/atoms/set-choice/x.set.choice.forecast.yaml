@@ -1,0 +1,28 @@
+id: x.set.choice.forecast
+kind: problem
+cluster: set-choice
+status: draft
+title: Hats in a line, and a look into the future
+gist: The theorem on forecasters gives the theorem on hats, and it lets the forecaster see a little ahead.
+body: |-
+  Assume the axiom of choice.
+
+  (a) The people $0,1,2,\ldots$ stand in a line, and each wears a hat with a colour from a set $C$. Person $n$ sees the hats of all persons $m>n$ and no others. Show that they can agree on a method by which only finitely many of them name a wrong colour for their own hat.
+
+  (b) Now let there be one person for each integer, and let person $n$ see the hats of all $m<n$. What do you get?
+
+  (c) A forecaster on the real line sees at the moment $t$ all of the past, and shall name not only the present but the colours at all moments $s$ with $t\le s<t+\varepsilon$, for some $\varepsilon>0$ which need not be named. Show that there is a forecaster who succeeds at all moments $t$ with at most countably many exceptions, whatever the history is.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.choice.prediction
+  capability: apply
+  reason: It is used for other orders and with a closer look at its proof.
+exercises:
+- atom: set.choice.prediction
+  capability: apply
+cue: named
+difficulty:
+- idea

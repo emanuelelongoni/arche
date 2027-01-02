@@ -17,3 +17,16 @@ task:
   form: compute
 references:
 - grp.permutations.eg-subgroups-of-s4-by-order
+requires:
+- atom: grp.permutations.eg-subgroups-of-s4-by-order
+  capability: read
+  reason: Sorting the thirty subgroups of $S_4$ uses the list of them given there.
+- atom: grp.permutations.subgroups-of-a4
+  capability: read
+  reason: Doing the same task for $A_4$ uses its ten subgroups and their descriptions.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Finding a normaliser for one representative of each class requires the definition of the normaliser.
+- atom: grp.cosets.index
+  capability: read
+  reason: Checking that the size of a class is the index of the normaliser requires the definition of the index.

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-subspace-become-among-measurements" of the inquiry "dual" in docs/proposals/levels (issue 1297)
 checks: dev.lin.dual.annihilator.equations-of-a-subspace/checks/
 mathematics: dev.lin.dual.annihilator.equations-of-a-subspace/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -34,6 +36,8 @@ The equations of a set of vectors can be added and scaled. So $X^0$ is always a 
 
 In the opening, two vectors span a plane $U$ in the space $\mathbb{R}^3$, and $U^0$ is a line in the dual space.
 
+::live lin-dual/own-equations
+
 ::drills equations
 
 ## One measurement finds out a stranger
@@ -59,6 +63,8 @@ So nothing is lost. From its equations a subspace comes back complete, and no st
 
 To prove that $v$ is *not* in a span one might fear that one has to try all combinations. One measurement is enough. For example $(1, 0, 0)$ is not a combination of $(1, 1, 0)$ and $(0, 1, 1)$, because $x - y + z$ is $0$ at both and $1$ at $(1, 0, 0)$. Anybody can check this in a moment.
 
+::live lin-dual/own-equations show=stranger
+
 ## A single equation
 
 How large is the space of solutions of *one* equation $f(v) = 0$, with $f \ne 0$? In finite dimension its dimension is one less than that of $V$. In general "one less" has to be said without counting.
@@ -77,7 +83,7 @@ One direction is one line. Since $f \ne 0$, there is a $v_0$ with $f(v_0) = 1$. 
 
 $$v = \bigl(v - f(v)\,v_0\bigr) + f(v)\,v_0 ,$$
 
-and the first part is in the kernel. So the kernel and one more vector give everything. So $V/H$ has dimension $1$, and there is no room for a subspace strictly between $H$ and $V$.
+and the first part is in the kernel. So the kernel and one more vector give everything. So $V/H$ has dimension $1$. And whenever $V/H$ has dimension $1$, then $H \ne V$, and $H$ together with any one vector outside of $H$ gives everything. So there is no room for a subspace strictly between $H$ and $V$.
 
 Conversely let $H \ne V$, with no subspace strictly between. Take $v$ outside of $H$, and a functional $f$ that is $0$ on $H$ and $1$ at $v$. Its kernel contains $H$ and is not $V$. So it is $H$.
 
@@ -101,6 +107,8 @@ Let $V$ be a vector space over a field $K$, of any dimension, and let $f_1, \dot
 We have met this in another dress. Collect the measurements into one map $T(v) = (f_1(v), \dots, f_k(v))$, from $V$ to $K^k$. The first condition says that $f$ is $0$ wherever $T$ is $0$. [So $f$ can be computed from $T$](/read/dev.lin.rank.factor.from-what-you-know): there is a linear $g : K^k \to K$ with $f(v) = g(f_1(v), \dots, f_k(v))$. And a linear map on $K^k$ has the form $g(t_1, \dots, t_k) = c_1t_1 + \dots + c_kt_k$.
 
 So "follows from" and "is a combination of" are the same for such equations. The first speaks of all solutions, perhaps infinitely many. The second is a short calculation.
+
+::live lin-dual/own-equations show=follows
 
 ::drills follows
 

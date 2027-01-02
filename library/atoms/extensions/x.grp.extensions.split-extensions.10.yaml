@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The statement concerns a finite $p$-group $P$ and a subgroup of order $p$.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The subgroup $\Phi(P)$ is defined as the intersection of all maximal subgroups of $P$.
+- atom: grp.products.complement
+  capability: read
+  reason: The question asks when $N$ has a complement in $P$, so the two defining conditions of a complement are needed.

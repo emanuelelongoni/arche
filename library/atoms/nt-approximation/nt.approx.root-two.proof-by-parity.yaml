@@ -3,7 +3,7 @@ kind: proof
 cluster: nt-approximation
 status: draft
 title: Both would be even
-gist: Numerator and denominator would have to be even, although the fraction was reduced.
+gist: Numerator and denominator would have to be even, although all common factors two have been removed.
 body: |-
   *The idea*
 
@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  Suppose that $p^2=2q^2$ with $q\ge1$. Divide $p$ and $q$ by $2$ as long as both are even. This ends, because $q\ne0$. So we may assume that $p$ and $q$ are not both even.
+  Suppose that $p^2=2q^2$ with $q\ge1$. Divide $p$ and $q$ by $2$ as long as both are even. The equation stays true, and this ends, because the positive integer $q$ becomes smaller each time. So we may assume that $p$ and $q$ are not both even.
 
   *Step 1.* The number $p$ is even. The square of an odd number is odd, since $(2k+1)^2=2(2k^2+2k)+1$, and $p^2=2q^2$ is even.
 
@@ -21,6 +21,12 @@ source:
   original: true
 references: []
 proves: nt.approx.root-two
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: The fraction $p/q$ is divided by $2$ above and below as long as this is possible. The equation $p^2=2q^2$
+    then makes $p$ and $q$ both even, so one could divide once more.
+  distance: 2
+  span: whole
 requires:
 - atom: nt.approx.root-two
   capability: read

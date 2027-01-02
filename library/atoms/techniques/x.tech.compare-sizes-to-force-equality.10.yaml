@@ -14,3 +14,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: ring.divisors.matrices
+  capability: read
+  reason: The problem works with $n \times n$ integer matrices and their products and powers $A^k$, together with the identity matrix $I$.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: It defines the determinant of the integer matrix $A$, whose being nonzero is one of the hypotheses.

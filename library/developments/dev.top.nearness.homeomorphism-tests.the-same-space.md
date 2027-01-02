@@ -5,6 +5,8 @@ status: draft
 commission: the reading "when-spaces-are-the-same" of the inquiry "without-distance" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.nearness.homeomorphism-tests.the-same-space/checks/
 mathematics: dev.top.nearness.homeomorphism-tests.the-same-space/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -98,7 +100,7 @@ Take any point $p$ of the line, and a walker who wants to go from the left of $p
 A *walk* in a space $X$ from $q$ to $r$ is a continuous map $w$ from the interval $[0, 1]$ to $X$ with $w(0) = q$ and $w(1) = r$. Let us call a point $p$ of $X$ [a *gate*][^gates] if there are two other points $q$ and $r$ such that every walk from $q$ to $r$ passes through $p$. (The word is ours, for this page. If no walk leads from $q$ to $r$ at all, this counts as true.)
 
 [^gates]: ![gates]
-  The line, and the interval together with its two ends. Black points are gates. The two white points belong to the interval too, but they are not gates.
+  The line, and the interval together with its two ends. Full points are gates. The two hollow points belong to the interval too, but they are not gates.
 
 A homeomorphism $f$ carries a walk $w$ to the walk $t \mapsto f(w(t))$, and its inverse carries it back. So it carries gates to gates, and points that are not gates to points that are not.
 
@@ -116,6 +118,8 @@ Are any two of these spaces homeomorphic: $[0, 1]$, $[0, 1)$, $(0, 1)$, the circ
 No. In this order, they have two points that are not gates, one such point, none, and infinitely many. For the circle: between two points there are two ways, one along each side, and a point $p$ blocks only one of them. So no point of the circle is a gate.
 :::
 
+::live top-nearness/own-figure
+
 ::drills gates
 
 Nobody promised that a property will be found. The circle and the plane both have no gates at all, and they are different nevertheless. One needs a finer question, and it is among the problems below. Large parts of topology are the search for such questions.
@@ -132,7 +136,7 @@ In $[0, 1]$ this is not so. No homeomorphism carries an end to a point that is n
   A homeomorphism of $[0, 1]$ that carries $p$ to $q$. Its graph consists of two straight pieces.
 
 :::note
-*Which points look alike?* A group answers such a question better than our eyes. Where we see "the ends", the group has an orbit with two elements. Felix Klein proposed in 1872 to understand every geometry in this way, by the group of the maps that it allows.
+*Which points look alike?* A group answers such a question better than our eyes. Where we see "the ends", the group has an orbit with two elements. Felix Klein [proposed in 1872](https://arxiv.org/abs/0807.3161) to understand every geometry in this way, by the group of the maps that it allows.
 :::
 
 :::write whole-proof proof | The plane does not fit into the line

@@ -24,6 +24,28 @@ references:
 - grp.extensions.pair-d4-and-q8-over-c4
 - grp.extensions.split-iff-complement
 - tech.split-with-a-section
+requires:
+- atom: grp.products.section-of-quotient-map
+  capability: apply
+  reason: The counting distinguishes sections, normalised sections and homomorphic sections, and uses that a homomorphic section is normalised.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: In each case the quotient has order $2$, with two cosets of $N$ and an identity coset.
+- atom: grp.cosets.cosets-same-size
+  capability: apply
+  reason: There are two cosets of $N$, each with $|N|$ elements, giving $|N|^2$ sections and $|N|$ normalised sections.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The condition $s(x)s(x) = s(x^2) = s(e) = e$ means choosing an element of order $2$ in the other coset.
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: Cases (a) and (c) require the orders of elements in the cyclic groups, for instance the elements $1$ and $3$ in the first coset.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: In case (b) the coset is the set of three transpositions, each of order $2$.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Case (c) computes in the product, where the coset is $\lbrace (0,1), (1,1), (2,1), (3,1) \rbrace$.
 annotations:
   technique_note:
   - '[[tech.split-with-a-section]]: a homomorphic section is found by lifting the generator of the quotient

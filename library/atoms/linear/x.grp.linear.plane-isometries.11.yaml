@@ -14,3 +14,10 @@ task:
   marking: judged
   form: example-hunt
 references: []
+requires:
+- atom: grp.linear.plane-isometry
+  capability: read
+  reason: It defines translations such as $t_{(1,0)}$ and isometries of the plane, within which the required composites of reflections are taken.
+- atom: grp.linear.eg-reflection-in-a-line-off-the-origin
+  capability: read
+  reason: It describes reflection in a line that need not pass through $0$, which is the operation used in both parts.

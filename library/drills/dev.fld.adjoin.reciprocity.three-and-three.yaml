@@ -1,0 +1,243 @@
+owner: dev.fld.adjoin.reciprocity.three-and-three
+piles:
+- name: degrees
+  title: From one side to the other
+  show: 2
+  place: after the tool with two polynomials
+  note: '*Which side is large?* Multiply the degree of a piece by the degree of the root that has been adjoined. Both ways to do this give the same number.
+    It is easily believed that the pieces themselves have equal degrees.'
+  items:
+  - id: dev.fld.adjoin.reciprocity.three-and-three/four-and-six
+    marks:
+      purpose: transfer-the-degrees
+      capability: apply
+      about: &id001
+      - fld.adjoin.reciprocity
+      needs: []
+      world: any fields
+      load: 2
+      belief: Matching pieces have the same degree.
+    form: numbers
+    question: Let $f$ and $g$ be irreducible over $\mathbb{Q}$, of degrees $4$ and $6$. Over the field of a root of $f$ the polynomial $g$ is a product
+      of two irreducible factors of degree $3$. Over the field of a root of $g$, into how many irreducible factors does $f$ fall, and which degree has each
+      of them?
+    rows:
+    - number of factors of $f$
+    - degree of each
+    answer:
+    - 2
+    - 2
+    explanation: There are as many factors on both sides, so two. For matching factors $4\cdot3=6\cdot\deg f_i$, so $\deg f_i=2$. It is tempting to expect
+      factors of degree $3$ here too. But only the number of factors agrees. The degrees of two matching factors stand in the ratio $4:6$, like the degrees
+      of $f$ and $g$.
+    lean:
+      status: open
+  - id: dev.fld.adjoin.reciprocity.three-and-three/sixth-root-of-two
+    marks:
+      purpose: factor-by-exchange
+      capability: apply
+      about: *id001
+      needs: []
+      world: real numbers
+      load: 2
+      belief: A field with one cube root of 2 contains all three.
+    form: numbers
+    question: Over the field $\mathbb{Q}(\sqrt[3]2)$ the polynomial $X^6-2$ is a product of two irreducible factors. Which degrees have they? It helps to
+      factor $X^3-2$ over $\mathbb{Q}(\sqrt[6]2)$ first.
+    rows:
+    - the smaller degree
+    - the larger degree
+    answer:
+    - 2
+    - 4
+    explanation: Both $X^6-2$ and $X^3-2$ are irreducible over $\mathbb{Q}$, by Eisenstein's criterion for the prime $2$. $\mathbb{Q}(\sqrt[6]2)$ is a field of real numbers. It contains the real cube root of $2$, which is $(\sqrt[6]2)^2$, and not the two others.
+      So $X^3-2$ has factors of degrees $1$ and $2$ there. The factors of $X^6-2$ over $\mathbb{Q}(\sqrt[3]2)$ have the degrees $\frac{6\cdot1}3=2$ and
+      $\frac{6\cdot2}3=4$. With $c=\sqrt[3]2$ they are $X^2-c$ and $X^4+cX^2+c^2$.
+    lean:
+      status: open
+- name: divisor
+  title: What the degrees allow
+  show: 2
+  place: after the statement on degrees without a common divisor
+  note: '*Look at two numbers before you calculate.* The greatest common divisor of the degrees is written as a sum. This tells what is impossible. It does
+    not promise that something happens.'
+  items:
+  - id: dev.fld.adjoin.reciprocity.three-and-three/nine-and-six
+    marks:
+      purpose: possible-degrees
+      capability: apply
+      about: *id001
+      needs: []
+      world: any fields
+      load: 2
+      belief: Any division of the degree into a sum can occur.
+    form: choice
+    many: true
+    question: Let $f$ and $g$ be irreducible over $\mathbb{Q}$, of degrees $9$ and $6$, and let $a$ be a root of $f$. Every irreducible factor of $g$ over
+      $\mathbb{Q}(a)$ has a degree that is a multiple of $\frac n{\gcd(m,n)}$, where $m=9$ and $n=6$. Which lists of degrees does this exclude?
+    options:
+    - $6$
+    - $3,3$
+    - $2,4$
+    - $1,5$
+    - $2,2,2$
+    - $1,1,4$
+    notes:
+    - $6$ is a multiple of every divisor of $6$.
+    - ''
+    - Two of three parts can stay together.
+    - ''
+    - The sum $1+1+1$.
+    - ''
+    answer:
+    - 1
+    - 3
+    - 5
+    explanation: The greatest common divisor is $3$, and each degree of a factor of $g$ is a multiple of $\frac63=2$. So $3,3$ and $1,5$ and $1,1,4$ are
+      impossible. The three others belong to the sums $3$, $1+2$ and $1+1+1$. The degrees do not exclude them, and do not say whether they occur.
+    lean:
+      status: open
+  - id: dev.fld.adjoin.reciprocity.three-and-three/common-divisor-two
+    marks:
+      purpose: divisor-is-not-help
+      capability: explain
+      about: *id001
+      needs: []
+      world: real numbers
+      load: 1
+      belief: A common divisor of the degrees means that there is help.
+    form: choice
+    question: 'The polynomials $X^2-2$ and $X^2-3$ are irreducible over $\mathbb{Q}$, and both have degree $2$. Someone says: “Two polynomials whose degrees
+      have the common divisor $2$ help each other.” What is right?'
+    options:
+    - 'Yes: $X^2-3$ has two factors over $\mathbb{Q}(\sqrt2)$.'
+    - $X^2-3$ stays irreducible over $\mathbb{Q}(\sqrt2)$, and $X^2-2$ over $\mathbb{Q}(\sqrt3)$.
+    - $X^2-3$ stays irreducible over $\mathbb{Q}(\sqrt2)$, but $X^2-2$ has two factors over $\mathbb{Q}(\sqrt3)$.
+    notes:
+    - Which $p+q\sqrt2$ with rational $p,q$ would have the square $3$?
+    - ''
+    - Can only one of the two sides fall apart?
+    answer: 1
+    explanation: If $(p+q\sqrt2)^2=3$ with rational $p$ and $q$, then $2pq=0$, so $p^2=3$ or $2q^2=3$. Neither has a rational solution. So $X^2-3$ has one
+      factor over $\mathbb{Q}(\sqrt2)$, and then $X^2-2$ has one factor over $\mathbb{Q}(\sqrt3)$. The common divisor does not promise help.
+    lean:
+      status: open
+- name: exchange
+  title: Exchange the roles
+  show: 2
+  place: after the factorisations of the example of degree four
+  note: '*Which of the two questions is easy?* Often the second polynomial has degree two. Then one only has to ask whether a certain field contains a certain
+    square root.'
+  items:
+  - id: dev.fld.adjoin.reciprocity.three-and-three/real-root-and-sqrt-minus-seven
+    marks:
+      purpose: factor-by-exchange
+      capability: select
+      about: *id001
+      needs: []
+      world: real numbers
+      load: 2
+      belief: One must look for the factors themselves.
+    form: choice
+    question: One wants to show that $X^4-6X+3$, which is irreducible over $\mathbb{Q}$, stays irreducible over $\mathbb{Q}(\sqrt{-7})$. Which fact does
+      it with the least work?
+    options:
+    - It has no root in $\mathbb{Q}(\sqrt{-7})$.
+    - It has a real root.
+    - $4$ and $2$ have the greatest common divisor $2$.
+    - It has a complex root that is not real.
+    notes:
+    - There could still be two factors of degree $2$.
+    - ''
+    - This would allow two factors.
+    - Then the field of this root might contain $\sqrt{-7}$.
+    answer: 1
+    explanation: The value at $0$ is $3$ and at $1$ it is $-2$, so there is a real root $a$. The field $\mathbb{Q}(a)$ consists of real numbers, so $X^2+7$
+      is irreducible over it. By exchange $X^4-6X+3$ has one factor over $\mathbb{Q}(\sqrt{-7})$.
+    lean:
+      status: open
+  - id: dev.fld.adjoin.reciprocity.three-and-three/what-is-mutual-fault
+    marks:
+      purpose: what-is-mutual
+      capability: explain
+      about:
+      - fld.adjoin.false-mutual
+      - fld.adjoin.reciprocity
+      needs: []
+      world: any fields
+      load: 2
+      belief: If one root brings the other, the other brings the one.
+    form: fault
+    question: 'Let $f$ and $g$ be irreducible over $\mathbb{Q}$, of degrees $m$ and $n$, with roots $a$ and $b$. Someone claims: *if $g$ has a root in $\mathbb{Q}(a)$,
+      then $f$ has a root in $\mathbb{Q}(b)$.* Which is the first line that does not follow?'
+    lines:
+    - $g$ has a root in $\mathbb{Q}(a)$, so over $\mathbb{Q}(a)$ it has a factor $g_1$ of degree $1$.
+    - $f$ has over $\mathbb{Q}(b)$ a factor $f_1$ with $m\deg g_1=n\deg f_1$.
+    - So $f_1$ has degree $\frac mn$, and $n$ divides $m$.
+    - So $f_1$ has degree $1$.
+    - So $f$ has a root in $\mathbb{Q}(b)$.
+    answer: 3
+    explanation: The degree $\frac mn$ is $1$ only if $m=n$. For $f=X^6+108$ and $g=X^3-2$ it is $2$. If the degrees are equal, the claim is true.
+    lean:
+      status: open
+- name: ring
+  title: In the ring of both roots
+  show: 2
+  place: after the statement over every field
+  note: '*Count dimensions, not roots.* The ring $K[X,Y]/(f(X),g(Y))$ always has the dimension $mn$ over $K$. The field $K(a,b)$ of two given roots may be smaller,
+    since the roots may satisfy more equations.'
+  items:
+  - id: dev.fld.adjoin.reciprocity.three-and-three/two-cube-roots
+    marks:
+      purpose: ring-of-two-roots
+      capability: apply
+      about: *id001
+      needs: []
+      world: rational polynomials
+      load: 2
+      belief: Two letters with the same equation are equal.
+    form: numbers
+    question: Let $R=\mathbb{Q}[X,Y]/(X^3-2,\,Y^3-2)$. Find its dimension over $\mathbb{Q}$, the number of its maximal ideals, and the dimensions of the
+      two fields $R/M$ that arise.
+    rows:
+    - dimension of $R$
+    - number of maximal ideals
+    - dimension of the smaller field
+    - dimension of the larger field
+    answer:
+    - 9
+    - 2
+    - 3
+    - 6
+    explanation: The products $X^iY^j$ with $0\le i,j\le2$ are a basis. Over $\mathbb{Q}(\sqrt[3]2)$ the polynomial $Y^3-2$ has irreducible factors of degrees
+      $1$ and $2$. So there are two maximal ideals, and the fields have dimensions $3\cdot1$ and $3\cdot2$. In the smaller one the classes of $X$ and $Y$
+      are equal.
+    lean:
+      status: open
+  - id: dev.fld.adjoin.reciprocity.three-and-three/one-factor-twice
+    marks:
+      purpose: multiple-factors
+      capability: apply
+      about: *id001
+      needs: []
+      world: characteristic p
+      load: 3
+      belief: An irreducible polynomial never gets a multiple factor.
+    form: choice
+    question: Let $K$ be a field of characteristic $3$, and let $u\in K$ have no cube root in $K$. Then $f=X^3-u$ is irreducible over $K$. Let $a$ be a
+      root of $f$. How does $Y^3-u$ factor over $K(a)$?
+    options:
+    - It stays irreducible.
+    - It has three different factors of degree $1$.
+    - It is the cube of one factor of degree $1$.
+    - It is the product of an irreducible factor of degree $1$ and an irreducible factor of degree $2$.
+    notes:
+    - It has the root $a$.
+    - Calculate $(Y-a)^3$ in characteristic $3$.
+    - ''
+    - Calculate $(Y-a)^3$. Every nonconstant divisor of it is divisible by $Y-a$.
+    answer: 2
+    explanation: In characteristic $3$ we have $(Y-a)^3=Y^3-a^3=Y^3-u$. So there is one factor, with exponent $3$. The greatest common divisor $3$ of the
+      degrees is here $e_1k_1=3\cdot1$.
+    lean:
+      status: open

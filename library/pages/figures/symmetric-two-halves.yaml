@@ -1,0 +1,36 @@
+# How the two halves of the theorem hang together (web/lib/proofmap.ts). A strut from below says that the statement above uses the one below.
+alt: >-
+  The theorem has two halves, that there is an expression and that there is only one. Both stand on the leading term of a product of elementary symmetric polynomials. The first half also needs that the leading exponents of a symmetric polynomial do not increase.
+caption: 'One fact carries both halves: the leading term tells the product from which it comes.'
+height: {wide: 540, narrow: 660}
+ground: {wide: 400, narrow: 504}
+rooms:
+  goal:
+    text: 'Exactly one expression<br>in $s_1,\dots,s_n$'
+    wide: [50, 62, 46, 90]
+    narrow: [50, 62, 84, 96]
+    tone: goal
+  exists:
+    text: '**There is one**<br>remove the leading<br>term, finitely often'
+    wide: [25, 244, 42, 120]
+    narrow: [24, 276, 46, 156]
+  unique:
+    text: '**There is only one**<br>the earliest leading<br>term is not cancelled'
+    wide: [76, 244, 42, 120]
+    narrow: [76, 276, 46, 156]
+  falling:
+    text: 'The leading exponents<br>of a symmetric<br>polynomial do not grow'
+    wide: [25, 468, 42, 110]
+    narrow: [24, 582, 46, 136]
+    tone: ground
+  product:
+    text: 'Different products of<br>the $s_k$ have different<br>leading terms'
+    wide: [76, 468, 42, 110]
+    narrow: [76, 582, 46, 136]
+    tone: ground
+struts:
+  - [exists, goal, 14, -20]
+  - [unique, goal, 14, 20]
+  - [falling, exists, 14, 0]
+  - [product, exists, 14, 0]
+  - [product, unique, 14, 0]

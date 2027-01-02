@@ -1,0 +1,21 @@
+id: ana.quantum.why-squares
+kind: statement
+cluster: ana-quantum
+status: draft
+title: Why the squares
+gist: Real matrices that keep the sum of the absolute values, or the sum of the fourth powers, only exchange places
+  and signs. For squares there are rotations.
+body: |-
+  Let $n\ge1$ and let $p=1$ or $p=4$. Let $B$ be a real $n\times n$ matrix with
+  $$\sum_i|(Bv)_i|^p=\sum_i|v_i|^p\qquad\text{for all }v\in\mathbb R^n.$$
+  Then each row and each column of $B$ has exactly one entry that is not $0$, and this entry is $1$ or $-1$.
+
+  For $p=2$ there are many others. The rotation $\begin{pmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{pmatrix}$ keeps $v_1^2+v_2^2$ for each $\alpha$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: lin.spectral.unitary
+  capability: read
+  reason: Orthogonal matrices keep the sum of the squares.

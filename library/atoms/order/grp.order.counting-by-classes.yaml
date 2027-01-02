@@ -13,6 +13,13 @@ source:
   first: 164
   last: 170
 references: []
+requires:
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The finite set $X$ is split by an equivalence relation into distinct classes $C_1,\dots,C_m$.
+- atom: grp.order.equivalence-partition-correspondence
+  capability: apply
+  reason: The equation $|X|=|C_1|+\cdots+|C_m|$ uses the fact that the classes of an equivalence relation form a partition of $X$.
 relations:
 - relation: illuminates
   target: grp.foundations.totient-sum

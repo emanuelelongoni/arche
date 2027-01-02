@@ -3,7 +3,7 @@ kind: example
 cluster: series
 status: draft
 body: |-
-  **Example (Proof A at work on $V_4$ in $A_4$).** Take $G = A_4$ and $N = V_4$. Step 1: a minimal normal subgroup of the group $V_4$ is any subgroup of order $2$; take $S = \langle a \rangle$. Its conjugates in $A_4$ are $\langle a \rangle$, $\langle b \rangle$ and $\langle c \rangle$, as computed in the pair. Step 2: start with the list $T_1 = \langle a \rangle$, with product $P = \langle a \rangle$. The conjugate $\langle b \rangle$ is not inside $P$, so it meets $P$ only in $e$, and the list grows to $\langle a \rangle, \langle b \rangle$ with product $\langle a \rangle \times \langle b \rangle = V_4$. Step 3: the remaining conjugate $\langle c \rangle$ lies in the product, since $c = ab$; the list cannot grow. Step 4: $P = V_4 = N$. So $k = 2$ and $N \cong C_2 \times C_2$.
+  **Example (the largest-product proof at work on $V_4$ in $A_4$).** Take $G = A_4$ and $N = V_4$. Step 1: a minimal normal subgroup of the group $V_4$ is any subgroup of order $2$; take $S = \langle a \rangle$. Its conjugates in $A_4$ are $\langle a \rangle$, $\langle b \rangle$ and $\langle c \rangle$, as computed in the pair. Step 2: start with the list $T_1 = \langle a \rangle$, with product $P = \langle a \rangle$. The conjugate $\langle b \rangle$ is not inside $P$, so it meets $P$ only in $e$, and the list grows to $\langle a \rangle, \langle b \rangle$ with product $\langle a \rangle \times \langle b \rangle = V_4$. Step 3: the remaining conjugate $\langle c \rangle$ lies in the product, since $c = ab$; the list cannot grow. Step 4: $P = V_4 = N$. So $k = 2$ and $N \cong C_2 \times C_2$.
 
   Had the second conjugate been $\langle c \rangle$, the result would have been the decomposition $\langle a \rangle \times \langle c \rangle$. The longest independent list is not unique, only its length is.
 source:
@@ -11,3 +11,16 @@ source:
   first: 503
   last: 507
 references: []
+requires:
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: The example works with the minimal normal subgroup $V_4$ and concludes that $N \cong C_2 \times C_2$ as a direct product of its conjugates, which is the structure theorem for minimal normal subgroups.
+- atom: grp.series.minimal-normal-subgroup.proof-largest-direct-product-of-conjugates
+  capability: apply
+  reason: The numbered steps describe the largest direct product of conjugates argument, starting from $T_1 = \langle a \rangle$ and enlarging the list until $P = N$.
+- atom: grp.products.internal-direct-product
+  capability: recognise
+  reason: When $\langle b \rangle$ is not inside $P$ and meets it only in $e$, the example recognises $\langle a \rangle \times \langle b \rangle = V_4$ as an internal direct product.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: read
+  reason: It states that the normal subgroups of $A_4$ are $1$, $V$ and $A_4$, which makes $V_4$ a minimal normal subgroup of $A_4$.

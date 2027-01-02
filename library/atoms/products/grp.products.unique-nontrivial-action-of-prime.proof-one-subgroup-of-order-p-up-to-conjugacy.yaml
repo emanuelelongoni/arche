@@ -57,9 +57,8 @@ references:
 - grp.sylow.containment
 annotations:
   uses_note:
-  - '[[grp.products.semidirect-cyclic-acting-group]], [[grp.products.semidirect-isomorphism-criterion]],
-    [[grp.homs.homs-from-cyclic]], [[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.lagrange]], [[grp.sylow.containment]],
-    [[grp.sylow.conjugacy]].'
+  - '[[grp.products.semidirect-cyclic-acting-group]], [[grp.products.semidirect-isomorphism-criterion]], [[grp.homs.homs-from-cyclic]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.lagrange]], [[grp.sylow.containment]], [[grp.sylow.conjugacy]].'
   packaging:
   - Direct.
 requires:
@@ -86,5 +85,10 @@ requires:
   reason: Embed each subgroup of order p into a Sylow subgroup.
 - atom: grp.sylow.conjugacy
   capability: apply
-  reason: Move any chosen Sylow subgroup by conjugation so that the two small subgroups lie in the same
-    cyclic Sylow subgroup.
+  reason: Move any chosen Sylow subgroup by conjugation so that the two small subgroups lie in the same cyclic Sylow
+    subgroup.
+lean:
+  path: lean/Arche/Lessons/Astra/ProductsSemidirectIsomorphismCriterion1/Prime.lean
+  declaration: Arche.Lessons.Astra.ProductsSemidirectIsomorphismCriterion1.Prime.certificate
+  scope: Arbitrary group of prime order acting on N. Includes bijection on quotients of nontrivial actions and image
+    subgroups, and all three conjugacy criteria.

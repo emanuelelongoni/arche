@@ -22,3 +22,16 @@ references:
 - grp.abelian.divisible-structure
 - grp.abelian.prufer-group
 - grp.abelian.torsion-primary-decomposition
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The elements such as $\overline{7/60}$ are classes in the quotient $\mathbb Q/\mathbb Z$, computed modulo $1$.
+- atom: grp.abelian.primary-component
+  capability: read
+  reason: The example identifies the $p$-primary component of $\mathbb Q/\mathbb Z$, the elements of $p$-power order.
+- atom: grp.abelian.prufer-group
+  capability: apply
+  reason: One of its forms shows that this component is $\mathbb Z(p^\infty)$.
+- atom: grp.abelian.torsion-primary-decomposition
+  capability: apply
+  reason: It turns the torsion group $\mathbb Q/\mathbb Z$ into the internal direct sum of its primary components, with unique components.

@@ -19,6 +19,19 @@ source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
 references: []
+requires:
+- atom: top.groups.definition
+  capability: read
+  reason: Continuity of multiplication in a topological group makes $F(s,t)=\alpha(s)\beta(t)$ continuous on the square.
+- atom: top.built.product-map
+  capability: apply
+  reason: Continuity of the pair map into the product is tested coordinate by coordinate before multiplication is applied.
+- atom: top.loops.group
+  capability: read
+  reason: Loops at $1$, their product and homotopy are the terms in which the claim is stated.
+- atom: geo.between.convex
+  capability: apply
+  reason: The square is convex, so two paths from $(0,0)$ to $(1,1)$ are joined by $(1-t)\rho(s)+t\rho'(s)$.
 proves: top.loops.topological-group
 parts:
 - id: idea

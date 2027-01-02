@@ -25,6 +25,16 @@ references:
 - grp.free.rotations-of-a-word
 - grp.free.word-monoid
 - tech.induct-on-word-length
+requires:
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The proof compares lengths, prefixes and first letters in $xz=zy$, all of which are the notions of this definition.
+- atom: grp.free.word-monoid
+  capability: apply
+  reason: It allows cancellation of $z$ and of $x$ on the left in equations between words, as in $zqz=zy$ giving $y=qz$.
+- atom: grp.free.cyclically-reduced-word
+  capability: read
+  reason: Since $x=pq$ and $y=qp$, the definition of rotation gives that $y$ is the rotation of $x$ by $\ell(p)$ places.
 annotations:
   technique_note:
   - '[[tech.induct-on-word-length]]: induction on the length of $z$, removing one copy of $x$ from its

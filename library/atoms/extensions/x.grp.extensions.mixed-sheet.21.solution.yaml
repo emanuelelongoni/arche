@@ -27,7 +27,7 @@ body: |-
 
   $$s' = \frac{1}{n} \sum_{y \in G} \rho(y)\, s\, \bar\rho(y)^{-1} :$$
 
-  the average of the conjugates of $s$. Proof A of Maschke's theorem ([[grp.extensions.maschke]]) starts from a linear projection $p$ of $V$ onto $W$ and averages its conjugates $\rho(y) p \rho(y)^{-1}$. The two are the same computation: $p = \mathrm{id}_V - s q$ is a projection onto $W$ with kernel $s(U)$, and since $q \rho(y)^{-1} = \bar\rho(y)^{-1} q$,
+  the average of the conjugates of $s$. The projection-averaging proof of Maschke's theorem ([[grp.extensions.maschke]]) starts from a linear projection $p$ of $V$ onto $W$ and averages its conjugates $\rho(y) p \rho(y)^{-1}$. The two are the same computation: $p = \mathrm{id}_V - s q$ is a projection onto $W$ with kernel $s(U)$, and since $q \rho(y)^{-1} = \bar\rho(y)^{-1} q$,
 
   $$\frac{1}{n} \sum_y \rho(y)\,(\mathrm{id}_V - s q)\,\rho(y)^{-1} = \mathrm{id}_V - s' q ,$$
 
@@ -58,6 +58,28 @@ references:
 - grp.extensions.schur-zassenhaus-abelian-kernel
 - tech.average-over-the-group
 - tech.choose-a-section-and-measure-its-failure
+requires:
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The proof uses homomorphisms of representations and their invariant images.
+- atom: lin.spaces.quotient
+  capability: apply
+  reason: The proof uses $\ker q=W$ and the quotient map to test when a map lands in $A$.
+- atom: grp.extensions.two-cocycle
+  capability: apply
+  reason: Part (a) verifies additivity, the identity and multiplicativity for the displayed action on $A$.
+- atom: grp.extensions.derivation
+  capability: apply
+  reason: The calculation $d(gh)=d(g)+g\cdot d(h)$ is exactly the derivation rule.
+- atom: grp.extensions.order-kills-cohomology
+  capability: apply
+  reason: Part 3 makes every derivation principal once its value is averaged over the finite group and $n$ is invertible.
+- atom: grp.extensions.kernel-and-image-invariant
+  capability: apply
+  reason: The image $U'=s'(U)$ of a homomorphism of representations is invariant.
+- atom: grp.extensions.maschke
+  capability: reconstruct
+  reason: Part (d) rewrites the averaged section as the projection-averaging computation of the proof of Maschke's theorem.
 annotations:
   technique_note:
   - '[[tech.choose-a-section-and-measure-its-failure]]: the section is linear, and its failure to commute

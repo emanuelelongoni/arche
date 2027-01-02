@@ -24,6 +24,16 @@ references:
 - grp.permutations.subgroup-half-even
 - grp.sylow.normal-iff-unique
 - tech.catch-elements-of-coprime-order
+requires:
+- atom: grp.permutations.orders-in-a-quotient
+  capability: apply
+  reason: The lemma on elements of order coprime to the index turns that coprimality into the membership of $h$ in $N$.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: It supplies that $A_n$ is a normal subgroup of $S_n$ of index $2$, which gives $H$ inside $A_n$ when $|H|$ is odd.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: It gives that $|h|$ divides $|H|$, so coprimality of $|H|$ with $d$ passes to the order of $h$.
 annotations:
   technique_note:
   - '[[tech.catch-elements-of-coprime-order]].'

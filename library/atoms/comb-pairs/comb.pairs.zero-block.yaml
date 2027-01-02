@@ -1,0 +1,25 @@
+id: comb.pairs.zero-block
+kind: statement
+cluster: comb-pairs
+status: draft
+title: A block that stops the rooks
+gist: In a square table one cannot choose n marked squares in different rows and columns exactly if r rows and s
+  columns with r + s = n + 1 meet in no marked square.
+body: |-
+  (Frobenius, König) Let $n\ge1$, and let some squares of a table with $n$ rows and $n$ columns be marked. The following are equivalent.
+
+  (a) There are no $n$ marked squares in $n$ different rows and $n$ different columns.
+
+  (b) There are $r$ rows and $s$ columns with $r+s=n+1$ such that no square in one of these rows and one of these columns is marked.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.order.konig
+  capability: compare
+  reason: The rows and columns that contain all marked squares form a cover.
+relations:
+- relation: same-idea-as
+  target: comb.order.hall
+  reason: The rows of the block are a group with too few columns.

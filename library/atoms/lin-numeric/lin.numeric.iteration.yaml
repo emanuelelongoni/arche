@@ -1,0 +1,24 @@
+id: lin.numeric.iteration
+kind: statement
+cluster: lin-numeric
+status: draft
+title: When does a linear repetition settle?
+gist: Repeating a matrix and a shift leads from every start to one and the same point exactly if all eigenvalues
+  of the matrix are less than one in absolute value.
+body: |-
+  Let $G$ be a complex $n$ by $n$ matrix and $c\in\mathbb C^n$. From $x_0\in\mathbb C^n$ let
+  $$x_{k+1}=Gx_k+c\qquad(k\ge0).$$
+
+  (a) The sequences $x_k$ from all starts $x_0$ converge to one and the same limit if and only if $|\lambda|<1$ for every eigenvalue $\lambda$ of $G$. Then $I-G$ is invertible, and the limit is $(I-G)^{-1}c$.
+
+  (b) Let $A=M-H$ be matrices of the same size, $M$ invertible, and $b\in\mathbb C^n$. Let $x_{k+1}$ be the solution of $Mx_{k+1}=Hx_k+b$. This is a repetition of the form in (a) with $G=M^{-1}H$ and $c=M^{-1}b$, and a point $x$ stays where it is if and only if $Ax=b$. If all eigenvalues of $M^{-1}H$ have absolute values less than $1$, then $A$ is invertible, and $x_k$ converges to the solution of $Ax=b$ from every start.
+
+  If $G$ and $c$ are real, then in (a) it is enough that all real starts lead to the same limit.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: lin.positive.powers-vanish
+  capability: read
+  reason: The powers of the matrix decide.

@@ -1,0 +1,31 @@
+.moved {
+  display: grid;
+  grid-template-columns: auto repeat(var(--n), minmax(0, 1fr));
+  gap: 4px;
+  align-items: center;
+}
+.moved i {
+  padding: 0 4px;
+  font-style: normal;
+  font-size: 14px;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--ink-3);
+}
+.moved b {
+  height: 22px;
+  background: var(--air-2);
+  border-radius: 5px;
+}
+.moved [data-in] {
+  background: var(--canopy);
+}
+@media (max-width: 720px) {
+  .moved {
+    gap: 3px;
+  }
+  .moved i {
+    padding: 0 2px;
+    font-size: 12px;
+  }
+}

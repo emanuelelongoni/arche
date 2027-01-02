@@ -3,9 +3,9 @@ kind: example
 cluster: ana-near
 status: draft
 title: A space of functions with a missing point
-gist: Steeper and steeper ramps form a Cauchy sequence for the integral, and no continuous function is their limit.
+gist: Ramps that rise from 0 to 1, all beginning at the same point, steeper and steeper, form a Cauchy sequence for the integral, and no continuous function is their limit.
 body: |-
-  Let $V$ be the space of the continuous functions $f:[0,1]\to\mathbb R$ with the norm $\|f\|=\int_0^1|f(x)|\,dx$.
+  Let $V$ be the space of the continuous functions $f:[0,1]\to\mathbb R$ with the norm $\|f\|=\int_0^1|f(x)|\,dx$. This is a norm: $\|\lambda f\|=|\lambda|\,\|f\|$, the triangle inequality follows from $|f(x)+g(x)|\le|f(x)|+|g(x)|$, and $\|f\|=0$ only for $f=0$. For if $|f(p)|>0$, then by continuity $|f|\ge\frac12|f(p)|$ on an interval of positive length around or beside $p$, and the integral is positive. In the same way, if $\int_a^b|f(x)|\,dx=0$ for some $a<b$, then $f=0$ on $[a,b]$.
 
   *The ramps*
 
@@ -17,7 +17,7 @@ body: |-
 
   *What is missing*
 
-  The sequence describes a function with a jump. To give all such sequences a limit one needs more functions, and a wider notion of the integral. This leads to the space of the integrable functions, in which two functions count as equal if they differ only on a set of measure $0$, a set too small to matter for the integral ([[ana.measure.lp]]).
+  The sequence describes a function with a jump. The function with this jump still has a Riemann integral. But for other Cauchy sequences no function with a Riemann integral is a limit. Let $g_n(x)=\min(n,\frac1{\sqrt x})$ for $x>0$ and $g_n(0)=n$. These functions are continuous. The integral of $g_n$ is $\frac1n$ over $[0,\frac1{n^2}]$ and $2-\frac2n$ over the rest, so together $2-\frac1n$. For $m\ge n$ we have $g_m\ge g_n$, and so $\int_0^1|g_m-g_n|\,dx=\frac1n-\frac1m$. Now let $g$ have a Riemann integral. Then $|g|\le B$ for some $B\ge1$, so $g_n-g\ge1$ on $(0,\frac1{(B+1)^2})$ for all $n\ge B+1$, so $\int_0^1|g_n-g|\,dx$ does not tend to $0$. To give all such sequences a limit one needs more functions, and a wider notion of the integral. This leads to the space of the integrable functions, in which two functions count as equal if they differ only on a set of measure $0$, a set too small to matter for the integral ([[ana.measure.lp]]).
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -29,6 +29,9 @@ requires:
 - atom: ana.integral.rules
   capability: apply
   reason: Compare integrals of continuous functions.
+- atom: ana.integral.continuous
+  capability: apply
+  reason: Continuous functions on a closed interval have an integral.
 relations:
 - relation: contrasts-with
   target: ana.measure.lp
@@ -48,5 +51,5 @@ lean:
   declaration: Arche.Lessons.First.W5Near.MissingFunction.missing_function
   scope: The integral of |f| makes C([0,1]) a normed space. The ramps with their three pieces, the distance at most
     1/n, the Cauchy property, the absence of a limit by the route of the prose, and so that the space is not complete.
-    Also that the ramps approach the function with the jump for the integral. The closing remark on the space of
-    the integrable functions is not formalised.
+    Also that the ramps approach the function with the jump for the integral. The closing remarks, on the functions
+    min(n, 1/√x) without a bounded limit and on the space of the integrable functions, are not formalised.

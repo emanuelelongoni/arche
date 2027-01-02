@@ -12,3 +12,13 @@ source:
   last: 562
 references:
 - x.grp.order.lattice.16
+requires:
+- atom: grp.foundations.lattice
+  capability: read
+  reason: The object being shown to exist is a finite lattice, so the definition of a lattice is required.
+- atom: grp.foundations.hasse-diagram
+  capability: read
+  reason: The claim compares a finite lattice with the subgroup lattice of a group, so that lattice of subgroups must be defined.
+- atom: grp.foundations.order-isomorphism
+  capability: read
+  reason: The assertion that a lattice is isomorphic to a subgroup lattice uses the definition of an order isomorphism between the underlying posets.

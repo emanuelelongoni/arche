@@ -1,0 +1,60 @@
+id: x.fld.equation.patterns.solution
+kind: solution
+cluster: fld-equation
+status: draft
+title: Even permutations leave few patterns
+gist: An element of a group of even permutations of three or four roots has only a few cycle patterns, and an element
+  of order 4 with one of order 3 leaves only the full group.
+body: |-
+  *The answer*
+
+  (b) $1,3$ or $2,2$ or $1,1,1,1$. (c) $S_4$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The polynomial has no rational root, since only $\pm1$ and $\pm7$ are possible, so it is irreducible. Its discriminant is $49$. So its group is cyclic of order $3$ [[fld.galois.cubic]]. Modulo a prime $p\ne7$ the discriminant is not $0$, so there is no multiple root. By [[fld.equation.prime-shows-element]] the degrees of the factors are the lengths of the cycles of an element of the group. The identity gives $1,1,1$, and the two others give $3$.
+
+  *Step 2.* Part (b) holds. The group is $A_4$ [[fld.inverse-galois.eg-quartics]]. It consists of the identity, three products of two disjoint exchanges, and eight cycles of length $3$. So the degrees are $1,1,1,1$ or $2,2$ or $1,3$. All three occur. Modulo $5$ the polynomial is $(x+1)(x^3+4x^2+x+2)$, where the last factor has no root. Modulo $17$ it is $(x^2+4x+7)(x^2+13x+9)$, and neither factor has a root. Modulo $71$ it is $(x+23)(x+38)(x+40)(x+41)$.
+
+  *Step 3.* The group in (c) is $S_4$. Modulo $2$ the polynomial has no root, and it is not $(x^2+x+1)^2=x^4+x^2+1$. So it is irreducible, and the group contains a cycle of length $4$. Modulo $3$ it is $(x+2)(x^3+x^2+x+2)$. The last factor takes the values $2,2,1$ at $0,1,2$, so it is irreducible. So the group contains a cycle of length $3$. So $12$ divides its order, and it contains an odd permutation, the cycle of length $4$. A subgroup of $S_4$ with $12$ elements consists of even permutations, because it has index $2$ and contains all squares, and so all cycles of length $3$, and these generate $A_4$. So the group has $24$ elements. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.fld.equation.patterns
+requires:
+- atom: fld.equation.prime-shows-element
+  capability: apply
+  reason: Degrees modulo p are lengths of cycles.
+- atom: fld.galois.cubic
+  capability: apply
+  reason: The group of a cubic with a square discriminant.
+- atom: fld.inverse-galois.eg-quartics
+  capability: read
+  reason: The group of the quartic in (b).
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The cubic
+- id: s2
+  output: Part (b) holds.
+  title: The quartic with even permutations
+- id: s3
+  output: The group in (c) is $S_4$.
+  title: The quartic with all permutations
+lean:
+  path: lean/Arche/Lessons/Next/N3Equation/Patterns.lean
+  declaration: Arche.Lessons.Next.N3Equation.Patterns.main
+  scope: 'All three parts: for each prime p other than 7 the cubic has 0 or 3 roots modulo p, because its discriminant
+    is 49 and its group is A_3; for each prime p without multiple roots the degrees for x^4 + 8x + 12 are 1,1,1,1
+    or 2,2 or 1,3, and its group is A_4 with 1, 3 and 8 elements of these patterns; the group of x^4 + x + 1 is
+    S_4. The prose cites fld.inverse-galois.eg-quartics for the group A_4; here it is proved from the discriminant
+    576^2, irreducibility over Q (positive values, and the factors modulo 5) and the cycle of length 3. The patterns
+    of A_3 and A_4 are checked over all permutations. That all three patterns occur is part of the theorem: the
+    factorisations modulo 5, 17 and 71, with the irreducibility of the factors and, modulo 17 and 71, the absence
+    of multiple roots.'

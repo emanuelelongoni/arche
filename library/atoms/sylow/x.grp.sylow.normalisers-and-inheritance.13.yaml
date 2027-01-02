@@ -15,3 +15,16 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The proof writes $M=N_G(P)$, takes $g \in N_G(M)$ and uses $gMg^{-1}=M$.
+- atom: grp.cosets.normaliser-universal-property
+  capability: read
+  reason: It supplies $P \le M$ from $M=N_G(P)$ and the general inequality $M \le N_G(M)$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The assumption says $P$ is a Sylow $p$-subgroup of $G$, and the missing sentence concerns Sylow subgroups contained in $M$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The proof treats $gPg^{-1}$ as a Sylow $p$-subgroup of $G$ because conjugation carries $P$ to a subgroup of the same order.

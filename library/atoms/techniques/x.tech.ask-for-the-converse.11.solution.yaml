@@ -38,6 +38,28 @@ references:
 - grp.zoo.c7-c3
 - tech.ask-for-the-converse
 - tech.build-a-semidirect-product
+requires:
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: The criterion uses the quoted theorem as the direction saying that $q \not\equiv 1 \pmod p$ gives a cyclic, hence abelian, group.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: It makes $(\mathbb{Z}/q)^\times$ cyclic of order $q - 1$, which provides an element $t$ of order $p$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The subgroups of a cyclic group give an element of order $p$ when $p$ divides $q - 1$.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: The semidirect product constructs the group of order $pq$ from the action $y \mapsto (x \mapsto t^y x)$ on $\mathbb{Z}/q$.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: For a prime $q$, the residues modulo $q$ form a field, so $(\mathbb{Z}/q)^\times$ is its multiplicative group.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: The product calculation $(0, 1)(1, 0) = (t, 1)$ differs from $(1, 0)(0, 1) = (1, 1)$, so the constructed group is not abelian.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: It supplies the additive groups $\mathbb{Z}/q$ and $\mathbb{Z}/p$ whose elements and orders enter the semidirect product.
 annotations:
   technique_note:
   - '[[tech.ask-for-the-converse]] to see what is being asked, and [[tech.build-a-semidirect-product]]

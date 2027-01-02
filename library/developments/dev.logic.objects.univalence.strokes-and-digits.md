@@ -5,6 +5,8 @@ status: draft
 commission: the reading "univalence" of the inquiry "proof-objects" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.logic.objects.univalence.strokes-and-digits/checks/
 mathematics: dev.logic.objects.univalence.strokes-and-digits/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -15,6 +17,8 @@ A friend writes numbers with noughts and ones, as a computer does, and adds them
 $$\begin{aligned} (101 + 11) + 110 &= 1000 + 110 = 1110 , \\ 101 + (11 + 110) &= 101 + 1001 = 1110 . \end{aligned}$$
 
 The result is the same. But on the way everything was different, the numbers between and what had to be carried. Why should it always come out right?
+
+::live log-objects/strokes
 
 "But I have proved it," you say.
 
@@ -40,7 +44,7 @@ $$\operatorname{eqv} : (A = B) \to (A \simeq B)$$
 is itself an equivalence.
 :::
 
-Let us take this one piece at a time. The first piece is the dictionary. (Why two functions $g$ and $h$? They agree anyhow, for $g \, b = g(f(h \, b)) = h \, b$. But if one asks for one function with both properties, there can be several proofs that the same $f$ is an equivalence, and the third piece would go wrong. With two there is essentially one. We only quote this.)
+Let us take this one piece at a time. The first piece is the dictionary. (Why two functions $g$ and $h$? They agree anyhow, for $g \, b = g(f(h \, b)) = h \, b$. But if one asks for one function with both properties, there can be several proofs that the same $f$ is an equivalence, and the third piece would go wrong. With two there is essentially one, if functions with the same values are equal. We only quote this.)
 
 The second piece is new. In [a universe](/read/dev.logic.objects.universes.bound-into-itself) types are elements, and so one can write $A = B$ and ask for proofs. Whoever has such a proof has a dictionary for nothing. If $A$ is equal to $B$, one can carry each element of $A$ over to $B$, and back.
 
@@ -85,11 +89,13 @@ Prove the second part for every $p : A = B$, with $p_*$ in the place of $f$, fir
 By the rule J it is enough to look at $\operatorname{refl}_A$. There $B$ is $A$, nothing is carried anywhere, $p_*$ does nothing, and $m'$ is $m$. So the formula says $m(a, a') = m(a, a')$. And the law for $m'$ is the law for $m$.
 :::
 
-Compare this with what we did by hand. There we translated, step by step, and each law needed its own calculation. Here *there is nothing to translate*, since one only has to look at the case in which both types are the same. And we have not used which law it was! In the place of "the brackets do not matter" there could stand *anything* that can be said about a type with an operation:
+Compare this with what we did by hand. There we translated, step by step, and each law needed its own calculation. Here *there is nothing to translate*, since one only has to look at $\operatorname{refl}_A$, where both types are the same and nothing moves. And we have not used which law it was! In the place of "the brackets do not matter" there could stand *anything* that can be said about a type with an operation:
 
 > **Theorem.** Let $\mathsf{U}$ be univalent, and let $C(X, m)$ be a type for each $X : \mathsf{U}$ and each operation $m$ on $X$. If $f : A \to B$ is an equivalence, $p$ the equation that belongs to it, and $m$ is carried to $m'$ along $p$, then from an element of $C(A, m)$ one gets one of $C(B, m')$.
 
 The proof is the same line again: look at $\operatorname{refl}_A$. This is the theorem that we asked for at the start. *All* the translating has moved into one place, into the assumption that $\mathsf{U}$ is univalent.
+
+::proofs by-hand-once
 
 :::pause
 And your friend? They do not add by translating into strokes and back. They add in columns. What is left for them to prove?
@@ -102,6 +108,8 @@ After this one proof every theorem on strokes that speaks only of the type and i
 :::
 
 ::drills carry
+
+::live log-objects/carry-over
 
 ## Two ways from two to two
 
@@ -144,7 +152,7 @@ Is it *true* that universes are univalent? One has to be careful to keep three t
 
 - *What "univalent" means* is a definition. It costs nothing.
 - *That the universes are univalent* is an axiom, due to Vladimir Voevodsky. It does not follow from the rules that we have. Here one has to add it.
-- *That one may add it* without getting a contradiction is a theorem of Voevodsky. (We only quote it. It assumes that set theory with certain very large sets is free of contradiction.)
+- *That one may add it* without getting a contradiction is [a theorem of Voevodsky](https://arxiv.org/abs/1211.2851). (We only quote it. It assumes that set theory with certain very large sets is free of contradiction.)
 
 Why does the axiom not follow? Because there is a reading of the rules in which it is false, and it is the most usual one.
 

@@ -1,0 +1,32 @@
+id: x.top.circle.who-commutes
+kind: problem
+cluster: top-circle
+status: draft
+title: Who can work beside this map?
+gist: For a circle map without periodic points whose lift has two continuous derivatives, the first one positive,
+  the orientation-preserving homeomorphisms that commute with it form a group isomorphic to the circle.
+body: |-
+  Let $F$ be a lift of a homeomorphism $f$ of the circle $\mathbb R/\mathbb Z$, with two continuous derivatives and $F'>0$, and let $f$ have no periodic point. Let $Z$ be the set of all orientation-preserving homeomorphisms $g$ of the circle with $f\circ g=g\circ f$.
+
+  (a) Show that for any two points $x,y$ of the circle there is exactly one $g\in Z$ with $g(x)=y$.
+
+  (b) Show that $Z$ is a group isomorphic to $\mathbb R/\mathbb Z$.
+
+  (c) Show that both can fail if $f$ has periodic points. Take $f(x)=x+\frac12$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.circle-maps.denjoy
+  capability: apply
+  reason: The map is a rotation in other names.
+- atom: top.circle-maps.commuting
+  capability: apply
+  reason: The same names turn every commuting homeomorphism into a rotation.
+exercises:
+- atom: top.circle-maps.commuting
+  capability: apply
+cue: named
+difficulty:
+- coordination

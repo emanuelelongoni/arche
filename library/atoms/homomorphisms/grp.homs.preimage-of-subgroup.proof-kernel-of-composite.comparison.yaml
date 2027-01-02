@@ -17,6 +17,13 @@ references:
 - grp.homs.kernel-normal
 - grp.homs.preimage-of-subgroup.proof-kernel-of-composite
 - grp.homs.preimage-of-subgroup.proof-subgroup-test-and-conjugate
+requires:
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The comparison says the kernel proof reuses this theorem by making the preimage into a kernel.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The comparison says the extra homomorphism with kernel $f^{-1}(L)$ is turned by the first isomorphism theorem into an embedding of $G/f^{-1}(L)$ in $H/L$.
 title: Two proofs that preimages of normal subgroups are normal
 gist: One proof conjugates and checks; the other makes the preimage a kernel and so also produces a homomorphism into $H/L$.
 compares:

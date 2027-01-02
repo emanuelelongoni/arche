@@ -185,7 +185,7 @@ def size (f : Five → ZMod 2) : ℕ := (Finset.univ.filter fun x => f x = 1).ca
 
 /-- Drill `dev.lin.spaces.laws.adding-and-scaling/sets-as-functions`. With `A = {1, 2, 3}`,
 `B = {2, 3, 4}` and `C = {1, 4, 5}` the sums `A + B`, `A + A` and `A + B + C` have `2`, `0` and `1`
-elements: they are `{1, 4}`, the empty set and `{5}`. For subsets of any set: a sum of finitely many has
+elements: they are `{1, 4}`, the empty set and `{5}`. For finite subsets of any set: a sum of finitely many has
 the value `1` exactly at the places that lie in an odd number of them, the sum of two consists of the
 elements in exactly one of them, every subset is its own negative, and every function with values in this
 field on a finite set comes from exactly one subset. -/

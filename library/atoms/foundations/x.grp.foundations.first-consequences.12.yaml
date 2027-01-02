@@ -21,3 +21,10 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The hypothesis $ab^ma=b^n$ and the required exponent $b^N=e$ use powers of elements with arbitrary integer exponents, including negative ones.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (d) asks about a bound on the order of $b$, so the notion of the order of an element is needed.

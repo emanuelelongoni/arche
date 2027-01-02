@@ -38,8 +38,13 @@ proves: grp.nilpotent.frattini-subgroup-definition-characteristic
 requires:
 - atom: grp.foundations.maximal-subgroup
   capability: apply
-  reason: Apply the absence of an intermediate proper subgroup after pulling back
-    by the inverse automorphism.
+  reason: Apply the absence of an intermediate proper subgroup after pulling back by the inverse automorphism.
 - atom: grp.homs.characteristic-subgroup
   capability: apply
   reason: Translate invariance of the intersection under every automorphism into characteristicity.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/FrattiniSubgroup.lean
+  declaration: Arche.Lessons.Nilpotent.FrattiniSubgroup.automorphismsPermuteMaximalSubgroups
+  scope: For an arbitrary group and any automorphism alpha, M -> alpha(M) is a bijection of the set of maximal subgroups
+    onto itself and alpha(Phi(G)) = Phi(G); so Phi(G) is characteristic, and it is normal. The steps are those of
+    the prose; the case without maximal subgroups is covered by the same argument.

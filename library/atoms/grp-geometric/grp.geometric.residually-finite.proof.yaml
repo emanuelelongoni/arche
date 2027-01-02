@@ -18,6 +18,22 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: grp.free.residually-finite
+  capability: read
+  reason: The proof separates an element from $e$ in a finite quotient, which is exactly the defining condition of residual finiteness.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The steps restrict, project and reduce modulo $m$, and each of these maps is used as a homomorphism.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: A homomorphism into a finite group has finite image, so its kernel gives a finite quotient in which the element is still visible.
+- atom: grp.products.infinite-direct-product
+  capability: read
+  reason: The product step takes an element with a coordinate different from $e$ and projects onto that factor.
+- atom: grp.linear.general-linear-group-over-a-commutative-ring
+  capability: read
+  reason: Both $GL_n(\mathbb{Z})$ and $GL_n(\mathbb{Z}/m)$ are the invertible matrix groups over a commutative ring that the proof reduces between.
 proves: grp.geometric.residually-finite
 parts:
 - id: idea
@@ -33,6 +49,12 @@ steps:
   title: Matrices
   after:
   - s1
+techniques:
+- atom: tech.look-through-every-map
+  citation: The maps reduce the entries of an integer matrix modulo $m$. For a matrix $M\ne I$ some entry $c$ of
+    $M-I$ is not $0$, and it is still not $0$ modulo $m$ if $m>|c|$.
+  distance: 1
+  span: whole
 lean:
   path: lean/Arche/Lessons/Geometric/ResiduallyFinite.lean
   declaration: Arche.Lessons.Geometric.ResiduallyFinite.closure

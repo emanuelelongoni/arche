@@ -1,0 +1,17 @@
+id: comb.series.false-pieces
+kind: refuted-claim
+cluster: comb-series
+status: draft
+title: Has every kind of structure pieces?
+gist: It is claimed that the logarithm of the series of a counting problem always counts something.
+body: For each $n\ge0$ let $a_n$ be the number of structures of some kind on the set $\{1,\ldots,n\}$, with $a_0=1$.
+  Define $c_1,c_2,\ldots$ by $\sum_{n\ge1}c_n\frac{X^n}{n!}=\log\bigl(\sum_{n\ge0}a_n\frac{X^n}{n!}\bigr)$. Then
+  all $c_n$ are integers with $c_n\ge0$, the numbers of the pieces from which the structures are put together.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.partitions.exp-log
+  capability: read
+  reason: The logarithm of a series is defined there.

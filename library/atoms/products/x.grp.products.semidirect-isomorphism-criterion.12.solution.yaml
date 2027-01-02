@@ -43,6 +43,31 @@ references:
 - grp.zoo.z-automorphisms
 - tech.classify-actions-up-to-equivalence
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.zoo.z-automorphisms
+  capability: apply
+  reason: The opening value $\operatorname{Aut}(\mathbb{Z})=\{\pm1\}$ is the target of every action on $\mathbb{Z}$ in (a) and (b), so only the images $1$ and $-1$ are available.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: A homomorphism from $\mathbb{Z}$ or from $C_n$ is fixed by the image of a generator, which gives the two possible actions on $\mathbb{Z}$.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: The multiplication $(x,j)(y,k)=(x+(-1)^j y,j+k)$ and the formulas for $(v,1)^2$ and conjugates use the semidirect product law.
+- atom: grp.products.semidirect-abelian-iff
+  capability: apply
+  reason: The trivial action gives an abelian product while the action by $-1$ gives a non-abelian one, distinguishing the groups in (a) and (b).
+- atom: grp.foundations.involution
+  capability: read
+  reason: Part (c) counts involutions, so an involution must be understood as an element of order $2$.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The invariant used in (c) is the number of conjugacy classes of involutions, obtained by conjugating $(v,1)$.
+- atom: grp.cosets.index
+  capability: apply
+  reason: The number of classes of involutions is read as the index of $(I-A)\mathbb{Z}^2$ in $\ker(I+A)$.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: An isomorphism preserves orders and sends conjugates to conjugates, so it maps the conjugacy classes of involutions bijectively; hence the counts $2$, $1$ and $4$ distinguish the groups.
 annotations:
   technique_note:
   - '[[tech.classify-actions-up-to-equivalence]] in (a) and (b); [[tech.distinguish-by-an-invariant]]

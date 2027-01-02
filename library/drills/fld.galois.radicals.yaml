@@ -1,0 +1,154 @@
+owner: fld.galois.radicals
+piles:
+- name: read
+  title: Read the chain
+  show: 2
+  note: '*Sizes first.* Each quotient is a layer, and a layer of prime order is one root sign.'
+  items:
+  - id: fld.galois.radicals/two-chains
+    marks:
+      purpose: read-root-signs-from-a-chain
+      capability: apply
+      about:
+      - fld.galois.radicals
+      needs: []
+      world: number fields
+      load: 2
+      belief: The order of the root signs is always free.
+    form: choice
+    question: The group of $x^3-2$ over $\mathbb Q$ has six elements. In which order can the two root signs come, if every
+      step is to be Galois and only roots of $1$ in the field so far are used?
+    options:
+    - first the square root, then the cube root
+    - first the cube root, then the square root
+    - either way
+    notes:
+    - ''
+    - $\mathbb Q(\sqrt[3]2)$ is not Galois over $\mathbb Q$.
+    - The two subgroups are not both normal.
+    answer: 0
+    explanation: Apart from the whole group and the identity only the subgroup with three elements is normal. So the quadratic
+      step comes first. The field of one cube root is not Galois over $\mathbb Q$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: fld.galois.radicals/smallest-tower
+    marks:
+      purpose: count-prime-layers
+      capability: apply
+      about:
+      - fld.galois.radicals
+      needs: []
+      world: finite groups
+      load: 2
+      belief: One root sign is needed for each root.
+    form: numbers
+    question: The roots of $1$ that one needs are in the base. How many layers of prime order has a group with this number
+      of elements, if it is solvable?
+    rows:
+    - $24$
+    - $20$
+    - $21$
+    - $32$
+    answer:
+    - 4
+    - 3
+    - 2
+    - 5
+    explanation: The orders of the layers multiply to the order of the group. So one counts prime factors with repetition.
+    lean:
+      scope: To be written.
+      status: open
+- name: use
+  title: What follows?
+  show: 2
+  note: '*The group, and nothing else.* Neither the degree nor the size alone.'
+  items:
+  - id: fld.galois.radicals/surely-solvable
+    marks:
+      purpose: use-galois-theorem
+      capability: select
+      about:
+      - fld.galois.radicals
+      needs: []
+      world: number fields
+      load: 2
+      belief: Large groups are not solvable.
+    form: choice
+    many: true
+    question: $f$ is a polynomial over $\mathbb Q$. When is it surely solvable by radicals?
+    options:
+    - Its group has $1024$ elements.
+    - It has degree $5$.
+    - It is a product of factors of degree at most $4$.
+    - One of its roots can be reached.
+    notes:
+    - ''
+    - $x^5-x-1$ is not.
+    - ''
+    - If $f$ is not irreducible, other roots may be out of reach.
+    answer:
+    - 0
+    - 2
+    explanation: A group whose order is a power of a prime is solvable. For degree five the group can be that of all permutations.
+      If $f$ splits into factors of degree at most four, one solves them one after the other.
+    lean:
+      scope: To be written.
+      status: open
+  - id: fld.galois.radicals/what-is-claimed
+    marks:
+      purpose: exact-statement
+      capability: state
+      about:
+      - fld.galois.radicals
+      needs: []
+      world: number fields
+      load: 3
+      belief: If the group is not solvable, no root can be reached.
+    form: choice
+    question: The group of $f$ over $\mathbb Q$ is not solvable. What follows?
+    options:
+    - No tower contains all roots of $f$.
+    - No tower contains any root of $f$.
+    - The degree of $f$ is five.
+    notes:
+    - ''
+    - This needs that $f$ is irreducible.
+    - It is at least five.
+    answer: 0
+    explanation: For $(x-1)(x^5-x-1)$ the root $1$ is rational. Only for irreducible $f$ is a formula for one root a formula
+      for all.
+    lean:
+      scope: To be written.
+      status: open
+- name: conditions
+  title: What is it needed for?
+  show: 1
+  note: '*Roots of $1$.* Of which order are there none?'
+  items:
+  - id: fld.galois.radicals/why-characteristic
+    marks:
+      purpose: use-of-hypotheses
+      capability: explain
+      about:
+      - fld.galois.radicals
+      needs: []
+      world: fields of characteristic p
+      load: 3
+      belief: In characteristic $p$ no equation is solvable by radicals.
+    form: choice
+    question: Why does the theorem ask for characteristic $0$?
+    options:
+    - In characteristic $p$ there is no root of $1$ of order $p$.
+    - In characteristic $p$ groups are not solvable.
+    - In characteristic $p$ no $n$th roots exist.
+    notes:
+    - ''
+    - The groups are the same finite groups.
+    - They exist in a larger field.
+    answer: 0
+    explanation: To make a layer of order $p$ by one root sign one needs a root of $1$ of order $p$. In characteristic $p$
+      there is none, since $x^p-1=(x-1)^p$.
+    lean:
+      scope: To be written.
+      status: open

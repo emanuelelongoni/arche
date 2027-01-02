@@ -1,0 +1,50 @@
+id: fld.between.eg-three-quartics
+kind: example
+cluster: fld-between
+status: draft
+title: Four equals four times one, two times two, one times four
+gist: Three extensions of degree 4 have four, two and one symmetries, and one, two and four copies.
+body: |-
+  *Four symmetries, one copy*
+
+  Let $\zeta=e^{2\pi i/5}$. The field $\mathbb Q(\zeta)$ has degree $4$, since $1+X+X^2+X^3+X^4$ is irreducible over $\mathbb Q$. All roots of this polynomial are powers of $\zeta$. So $\mathbb Q(\zeta)$ is Galois, with four automorphisms.
+
+  *Two symmetries, two copies*
+
+  Let $c=\sqrt[4]2$. The complex roots of $X^4-2$ are $\pm c$ and $\pm ic$. Two of them are real and lie in $\mathbb Q(c)$, and the others do not. So $\mathbb Q(c)$ has two automorphisms. The copies among the complex numbers are $\mathbb Q(c)$ and $\mathbb Q(ic)$.
+
+  *One symmetry, four copies*
+
+  Let $a$ be a root of $X^4-2X-2$, and let $M=\mathbb Q(a)$. By [[fld.between.false-middle-step.witness]] $M$ has degree $4$ and contains no field of degree $2$ over $\mathbb Q$. The order of $A=\operatorname{Aut}(M/\mathbb Q)$ divides $4$ by [[fld.between.middle-symmetries]]. If $A$ were not trivial, it would have a subgroup of order $2$, and the field that this subgroup fixes would have degree $2$ over $\mathbb Q$ by [[fld.galois.artin]]. So $A$ is trivial, and there are four different copies of $M$ among the complex numbers, one for each root.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.between.middle-symmetries
+  capability: apply
+  reason: The degree is the number of symmetries times the number of copies.
+- atom: fld.between.false-middle-step.witness
+  capability: apply
+  reason: One quartic field contains no field of degree 2.
+- atom: fld.galois.artin
+  capability: apply
+  reason: The degree over the fixed field of a subgroup is its order.
+relations:
+- relation: illuminates
+  target: fld.between.middle-symmetries
+  reason: Every way to write 4 as a product of two numbers occurs.
+parts:
+- id: four-symmetries-one-copy
+  title: Four symmetries, one copy
+- id: two-symmetries-two-copies
+  title: Two symmetries, two copies
+- id: one-symmetry-four-copies
+  title: One symmetry, four copies
+lean:
+  path: lean/Arche/Lessons/Next/N3Between/ThreeQuartics.lean
+  declaration: Arche.Lessons.Next.N3Between.ThreeQuartics.three_quartics
+  scope: 'For the three fields: the degree 4, the numbers 4, 2, 1 of automorphisms and 1, 2, 4 of copies (images
+    of embeddings into C), the roots in the first two cases, and for X^4-2X-2 that different roots give different
+    copies. Irreducibility of the fifth cyclotomic polynomial is taken from Mathlib. That the order of Aut divides
+    4 is proved here from Artin''s theorem instead of being cited from fld.between.middle-symmetries.'

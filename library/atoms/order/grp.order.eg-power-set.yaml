@@ -13,3 +13,16 @@ source:
   first: 354
   last: 360
 references: []
+requires:
+- atom: grp.order.poset
+  capability: recognise
+  reason: You must see that inclusion is a partial order on the subsets of $S$ and that it need not be total.
+- atom: grp.order.supremum
+  capability: apply
+  reason: The example states that the supremum of two subsets is their union and the infimum their intersection.
+- atom: grp.order.chains-and-antichains
+  capability: recognise
+  reason: One family of subsets of $\lbrace 1, 2, 3, 5 \rbrace$ is shown to be a chain and a larger one not.
+- atom: grp.order.extremal-elements
+  capability: apply
+  reason: The family of subsets with at most two elements has maximal elements and a least element but no greatest one.

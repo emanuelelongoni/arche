@@ -1,0 +1,35 @@
+id: alg.points.eg-circuits
+kind: example
+cluster: alg-points
+status: draft
+title: Eighteen circuits
+gist: With three switches and gates for "and" and "or" one can build eighteen different circuits, and six of them
+  are irreducible.
+body: |-
+  By [[alg.laws.boolean-operations]] the circuits that can be built from $n\ge1$ switches with "and" and "or" are the maps $f:\{0,1\}^n\to\{0,1\}$ that preserve the order and are not constant.
+
+  *Counting.* With the two constants there are for $n=2$ six such maps: $0$, $x\wedge y$, $x$, $y$, $x\vee y$ and $1$. A map $f$ with three switches is a pair of maps with two switches, $g=f(\cdot,\cdot,0)$ and $h=f(\cdot,\cdot,1)$, and it preserves the order exactly if $g$ and $h$ do and $g\le h$. For the six maps $g$ above there are $6$, $5$, $3$, $3$, $2$ and $1$ possible $h$. The sum is $20$. Without the constants $18$ circuits are left. In the same way one gets $1$ circuit for $n=1$ and $4$ for $n=2$.
+
+  *The irreducible ones.* The least circuit is $x\wedge y\wedge z$. Every circuit is a join of products of letters. So the irreducible elements are $x\wedge y$, $x\wedge z$, $y\wedge z$, $x$, $y$ and $z$. Each of the six is irreducible, because the join of all circuits below it is smaller. Below $x\wedge y$ there is only $x\wedge y\wedge z$, and all circuits below $x$ lie below $x\wedge(y\vee z)$. In their order each letter is above the two products that contain it. A lower set with all three products may contain any of the $8$ sets of letters. One with exactly two products may contain the letter that they share or not, which gives $3\cdot2$. One with exactly one product contains no letter, which gives $3$, and there is the empty set. The sum is $8+6+3+1=18$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: alg.laws.boolean-operations
+  capability: apply
+  reason: Which maps the gates "and" and "or" produce.
+- atom: comb.order.birkhoff
+  capability: apply
+  reason: The irreducible elements.
+relations:
+- relation: illuminates
+  target: comb.order.birkhoff
+  reason: A lattice with eighteen elements from an order with six.
+lean:
+  path: lean/Arche/Lessons/Next/N9Points/Counts.lean
+  declaration: Arche.Lessons.Next.N9Points.Counts.circuits
+  scope: The counts 1, 4 and 18 by pairs g <= h with the numbers 6, 5, 3, 3, 2, 1, the least circuit, every circuit
+    as a join of products, the six irreducible circuits with their order, and the lower sets counted by the number
+    of products. Circuits are the term operations of the lattice {0,1}; the finite tables for two switches and for
+    the 64 sets of the six are checked by evaluation.

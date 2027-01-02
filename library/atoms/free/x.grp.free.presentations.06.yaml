@@ -16,3 +16,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The group $G = \langle a, b \mid a^2 b^3,\ a^3 b^2 \rangle$ is given by generators and relators.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question asks whether there is a homomorphism from $G$ onto $\mathbb{Z}$ or onto a cyclic group of order $5$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The target in part (a) includes a cyclic group of order $5$.

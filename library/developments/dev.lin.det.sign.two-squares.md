@@ -5,6 +5,8 @@ status: draft
 commission: the reading "why-has-area-sign" of the inquiry "determinant" in docs/proposals/levels (issue 1297)
 checks: dev.lin.det.sign.two-squares/checks/
 mathematics: dev.lin.det.sign.two-squares/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -28,6 +30,8 @@ For $v, w \in \mathbb{R}^2$ let $A(v, w) \ge 0$ be the area of the parallelogram
 This is false. Take $v = (1, 0)$, $w = (0, 1)$ and $w' = (0, -1)$ again. The vectors $w$ and $w'$ give two unit squares, one above the line of $v$ and one below. The sum of the areas is $2$. But $w + w' = 0$, and the parallelogram over $v$ and $0$ has no area at all.
 
 There are two ways out. One can give up the rule, or one can give one of the squares the area $-1$. We take the second. *The price for the addition of areas is that they may be negative.* What do we get for it?
+
+::live lin-det/own-area show=add
 
 ## Stretch and slide
 
@@ -73,6 +77,8 @@ $$\begin{aligned} D(e_2, e_1 + e_2) &= D(-e_1, e_1 + e_2) \\ &= D(-e_1, e_2) = -
 
 So the exchange costs a sign. With this the formula holds for $a = 0$ too: $bc\,D(e_2, e_1) = -bc\,D(e_1, e_2)$.
 :::
+
+::live lin-det/own-area show=slide
 
 Look at what has happened. We put in slides, and stretching by every factor. Addition was not mentioned. It *came out*, because $ad - bc$ is linear in $(c, d)$ and in $(a, b)$. It also came out that an exchange of the two sides costs a sign. So the sign that would save the addition, and the sign for a side that is turned round, are the same sign.
 
@@ -158,7 +164,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 :::write triangle proof | A triangle on squared paper
 On squared paper the corners of the squares are the points with whole coordinates. Can one draw a triangle with three equal sides whose corners are three such points?
 
-For $v = (a, b)$ and $w = (c, d)$ in $\mathbb{R}^2$ let $D(v, w) = ad - bc$. The size of $D(v, w)$, without the sign, is the usual area of the parallelogram, because the usual area also stays the same in a slide, and a stretch by $c$ gives it the factor $|c|$.
+For $v = (a, b)$ and $w = (c, d)$ in $\mathbb{R}^2$ let $D(v, w) = ad - bc$. The size of $D(v, w)$, without the sign, is the usual area of the parallelogram, because the usual area also stays the same in a slide, a stretch by $c$ gives it the factor $|c|$, and the unit square has the area $1$.
 
 (a) Let $P, Q, R$ be points of the plane. Show that $\frac12 D(Q - P, R - P) = \frac12\big(D(P, Q) + D(Q, R) + D(R, P)\big)$. What do the three summands on the right mean in a picture?
 
@@ -192,7 +198,7 @@ Where did the proof of the formula use the rule of stretching? How often does a 
 +++
 Let $e_1 = (1, 0)$ and $e_2 = (0, 1)$.
 
-(a) They are the functions $D(v, w) = |ad - bc| \cdot D(e_1, e_2)$, for $v = (a, b)$ and $w = (c, d)$. This is (b) with $\chi(c) = |c|$. If $D(e_1, e_2) \ne 0$, they are not linear: for $v = (1, 0)$ the vectors $w = (0, 1)$ and $w' = (0, -1)$ both have the value $D(e_1, e_2)$, and their sum has the value $0$. These are the usual areas, without a sign.
+(a) They are the functions $D(v, w) = |ad - bc| \cdot D(e_1, e_2)$, for $v = (a, b)$ and $w = (c, d)$. This is (b) with $\chi(c) = |c|$. If $D(e_1, e_2) \ne 0$, they are not linear: for $v = (1, 0)$ the vectors $w = (0, 1)$ and $w' = (0, -1)$ both have the value $D(e_1, e_2)$, and their sum has the value $0$. For $D(e_1, e_2) = 1$ this is the usual area, without a sign.
 
 (b) If $D$ is such a function, one follows the old proof. For $a \ne 0$ the same slides give $\chi(h)\,\chi(a)\,D(e_1, e_2) = \chi(ha)\,D(e_1, e_2) = \chi(ad - bc)\,D(e_1, e_2)$. For $a = 0$ one gets $\chi(b)\chi(c)\,D(e_2, e_1)$, and the slides give $D(e_2, e_1) = D(-e_1, e_2) = \chi(-1)\,D(e_1, e_2)$. Together this is $\chi(-bc)\,D(e_1, e_2)$. So $D(v, w) = \chi(ad - bc)\,D(e_1, e_2)$ in every case.
 

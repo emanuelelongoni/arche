@@ -5,9 +5,22 @@ status: draft
 body: |-
   **False: "if $H$ is a subgroup of a $p$-group that is not normal, then $[N_G(H) : H] = p$."**
 
-  *Why it is tempting.* In both cases of the pair each normaliser was exactly $p = 2$ times the subgroup, and Proof A of the theorem on chains climbs one factor $p$ at a time.
+  *Why it is tempting.* In both cases of the pair each normaliser was exactly $p = 2$ times the subgroup, and the climbing proof of the theorem on chains climbs one factor $p$ at a time.
 source:
   path: lessons/groups/pgroups/05-normalisers-grow.md
   first: 436
   last: 444
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The hypothesis places $H$ inside a $p$-group, so you need the definition of a $p$-group.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: 'The expression $[N_G(H) : H]$ requires the definition of the normaliser of $H$.'
+- atom: grp.cosets.index
+  capability: read
+  reason: 'The equation $[N_G(H) : H] = p$ requires the definition of the index of a subgroup.'
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis says $H$ is not normal, so you need the definition of normality.

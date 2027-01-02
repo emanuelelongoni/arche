@@ -1,0 +1,64 @@
+id: grp.invertible.commuting-matrices.proof
+kind: proof
+cluster: grp-invertible
+status: draft
+title: Follow one vector
+gist: Every vector is a polynomial in the matrix applied to the cyclic vector, and that polynomial in the matrix
+  is the commuting matrix that one looks for.
+body: |-
+  *Step 1.* Let $v$ be cyclic and $w$ any vector. There is at most one $h$ with $hg=gh$ and $hv=w$, because $hg^iv=g^ihv=g^iw$ for all $i\ge0$, and the vectors $g^iv$ span the space. There is one. As the vectors $g^iv$ span, $w$ is a finite sum $w=\sum_ia_ig^iv$ with $a_i\in F$. The matrix $h=\sum_ia_ig^i$ commutes with $g$ and sends $v$ to $w$. This is (a).
+
+  *Step 2.* Let $v$ be cyclic and $h\in C(g)$. The vectors $g^ihv=hg^iv$ span the image of $h$, and this is $F^n$. So $hv$ is cyclic.
+
+  *Step 3.* Let $v$ and $w$ be cyclic, and let $h$ be the matrix from Step 1. Its image contains the vectors $hg^iv=g^iw$, and these span $F^n$. So $h$ is onto and therefore invertible, and $h\in C(g)$. By Step 1 there is no other. With Step 2 this is (b).
+
+  *Step 4.* Let $n=2$, and let $g$ not be scalar. If $v\ne0$ and $gv$ is no multiple of $v$, then $v,gv$ is a basis and $v$ is cyclic. If $gv$ is a multiple of $v$, then so are all $g^iv$, and $v$ is not cyclic. So the vectors that are not cyclic are exactly those on the lines that $g$ maps into themselves, together with $0$. There are at most two such lines. Suppose there were three. Choose $u,u'$ on two of them so that $u+u'$ lies on the third. This is possible, since a non-zero vector of the third line is the sum of a vector from each of the first two, and neither summand is $0$. With $gu=\lambda u$, $gu'=\lambda'u'$ and $g(u+u')=\mu(u+u')$ we get $\lambda=\mu=\lambda'$, and $g$ would be scalar. The plane has $q+1\ge3$ lines through $0$, so not every line is mapped into itself, and there is a cyclic vector.
+
+  *Step 5.* Let $r$ be the number of the lines that $g$ maps into themselves. Two different lines have only $0$ in common, and each has $q-1$ other vectors. So by Step 4 there are $q^2-1-r(q-1)$ cyclic vectors. Fix one of them, $v$. By Steps 2 and 3 the map $h\mapsto hv$ is a bijection from $C(g)$ to the cyclic vectors. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.invertible.commuting-matrices
+requires:
+- atom: grp.linear.general-linear-group
+  capability: apply
+  reason: An $n\times n$ matrix whose image is the whole space is invertible.
+steps:
+- id: s1
+  output: Let $v$ be cyclic and $w$ any vector.
+  title: The one matrix that sends $v$ to $w$
+- id: s2
+  output: Let $v$ be cyclic and $h\in C(g)$.
+  title: Cyclic vectors go to cyclic vectors
+- id: s3
+  output: Let $v$ and $w$ be cyclic, and let $h$ be the matrix from Step 1.
+  title: From one cyclic vector to another
+  after:
+  - s1
+- id: s4
+  output: Let $n=2$, and let $g$ not be scalar.
+  title: The vectors that are not cyclic
+- id: s5
+  output: Let $r$ be the number of the lines that $g$ maps into themselves.
+  title: The count
+  after:
+  - s2
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $g$ has a cyclic vector
+  used_in:
+  - s1
+  - s3
+- hypothesis: $g$ is not scalar
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Next/N11Invertible/Commuting.lean
+  declaration: Arche.Lessons.Next.N11Invertible.Commuting.commutingMatrices
+  scope: 'The whole theorem: (a) and (b) for matrices of any size over any field, (c) for a non-scalar matrix of
+    size two over any finite field, and the remark that C(g) has as many elements as g has cyclic vectors. The steps
+    are those of the prose, with the matrix ∑ aᵢgⁱ, the sum u + u'' on a third line, and the count of the vectors
+    on the kept lines. One detail differs: that some vector is cyclic is read off from the count of Step 5 together
+    with r ≤ 2, and not from the number q + 1 of all lines.'

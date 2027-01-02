@@ -1,0 +1,107 @@
+id: grp.permutations.cycles-of-equal-length.proof
+kind: proof
+cluster: permutations
+status: draft
+title: Count the pairs of a cycle and a permutation that contains it
+gist: >-
+  Take one cycle out of the permutation. How many ways are there to put the other cycles back? The two classes are equally large if this number is k.
+body: |-
+  *The idea*
+
+  Write down all pairs of an $m$-cycle $c$ and an element $g$ of $C_k$ in which $c$ is one of the cycles. Each $g$ contains $k$ cycles. Each $c$ can be completed to an element of $C_k$ in $N$ ways, by $k-1$ cycles on the other $n-m$ points. So the sizes are equal exactly if $N=k$. This is a rare event, because $N$ grows much faster than $k$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Each $g\in C_k$ has exactly $k$ cycles of length $m$, so there are $k|C_k|$ pairs. Let $c\in C_1$. The elements $g\in C_k$ with the cycle $c$ are the products $ch$, where $h$ is a product of $k-1$ disjoint $m$-cycles on the $n-m$ points that $c$ fixes. There are $N$ of them, so there are $N|C_1|$ pairs. Hence $k|C_k|=N|C_1|$. Since $n\ge m$, the set $C_1$ is not empty, and the second sentence of (a) follows.
+
+  *Step 2.* If $n>mk$, then $N>k$. Put $j=k-1$. There are $n-m\ge mj+1$ points. Choose $mj+1$ of them. For each of the chosen points there is a product of $j$ disjoint $m$-cycles that moves exactly the other $mj$ chosen points. These products are different, so $N\ge mj+1\ge2j+1=k+j>k$.
+
+  *Step 3.* Let $n=mk$, and let $N_j$ be the number of products of $j$ disjoint $m$-cycles on $mj$ points; then $N=N_{k-1}$, $N_0=1$ and
+  $$N_j=(mj-1)(mj-2)\cdots(mj-m+1)\,N_{j-1}\qquad(j\ge1).$$
+  Fix one of the $mj$ points. All points are moved, so it lies in a cycle, and the $m-1$ points that follow it in this cycle can be chosen one after the other in $(mj-1)\cdots(mj-m+1)$ ways. The other $j-1$ cycles are on the remaining $m(j-1)$ points.
+
+  *Step 4.* For $n=mk$ and $j=k-1\ge1$ we have $N_j=j+1$ exactly for $(m,j)=(2,2)$ and $(3,1)$, we have $N_j<j+1$ only for $(m,j)=(2,1)$, and $N_j>j+1$ in all other cases.
+
+  For $m=2$ the formula gives $N_j=1\cdot3\cdot5\cdots(2j-1)$. So $N_1=1<2$ and $N_2=3$. For $j\ge3$ we get $N_j\ge3(2j-1)>j+1$.
+
+  For $m\ge3$ the product in Step 3 contains the factors $mj-1$ and $mj-2$, and all other factors are at least $1$. So $N_j\ge(mj-1)(mj-2)$. For $j\ge2$ this is at least $(3j-1)(3j-2)>j+1$. For $j=1$ we have $N_1=(m-1)!$, which is $2$ for $m=3$ and larger than $2$ for $m\ge4$.
+
+  *Step 5.* Parts (b) and (c) hold. By (a) we compare $N$ with $k=j+1$. If $n>mk$, then $|C_k|>|C_1|$ by Step 2. If $n=mk$, Step 4 gives equality for $(m,k)=(2,3)$ and $(3,2)$, where $n=6$, and $|C_k|<|C_1|$ only for $(m,k)=(2,2)$, where $n=4$. $\blacksquare$
+
+  *Remarks*
+
+  In degree $6$ one sees both equalities at once. The four points outside a transposition can be divided into two pairs in $3$ ways, and a product of three transpositions contains $3$ of them. The three points outside a $3$-cycle carry $2$ cycles, and a product of two $3$-cycles contains $2$ of them.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-second-lane.md
+  original: true
+references: []
+proves: grp.permutations.cycles-of-equal-length
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: The pairs of an $m$-cycle and a product of $k$ of them that contains it are counted twice. Each product
+    contains $k$ cycles, and each cycle can be completed in $N$ ways. So the two classes are equally large exactly
+    if $N=k$.
+  distance: 1
+  span: whole
+requires:
+- atom: grp.permutations.cycle-type
+  capability: apply
+  reason: A permutation has a unique set of cycles.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: >-
+    Part (a) holds.
+  title: Count the pairs
+- id: s2
+  output: >-
+    If $n>mk$, then $N>k$.
+  title: Points left over
+- id: s3
+  output: >-
+    Let $n=mk$, and let $N_j$ be the number of products of $j$ disjoint $m$-cycles on $mj$ points; then $N=N_{k-1}$, $N_0=1$ and $$N_j=(mj-1)(mj-2)\cdots(mj-m+1)\,N_{j-1}\qquad(j\ge1).$$
+  title: No points left over
+- id: s4
+  output: >-
+    For $n=mk$ and $j=k-1\ge1$ we have $N_j=j+1$ exactly for $(m,j)=(2,2)$ and $(3,1)$, we have $N_j<j+1$ only for $(m,j)=(2,1)$, and $N_j>j+1$ in all other cases.
+  title: Two equalities
+  after:
+  - s3
+- id: s5
+  output: >-
+    Parts (b) and (c) hold.
+  title: The conclusion
+  after:
+  - s1
+  - s2
+  - s4
+hypotheses:
+- hypothesis: >-
+    $m\ge2$
+  used_in:
+  - s2
+  - s3
+  - s4
+- hypothesis: >-
+    $k\ge2$
+  used_in:
+  - s2
+  - s4
+  - s5
+- hypothesis: >-
+    $n\ge mk$
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Illuminations/EqualCycles.lean
+  declaration: Arche.Lessons.Illuminations.EqualCycles.cycles_of_equal_length
+  scope: >-
+    Parts (a) to (c) for Perm (Fin n), m and k at least 2, mk at most n. Part (a) is the count of the pairs. The recursion of Step 3 is derived from it and Mathlib's number of m-cycles, not by following one point round its cycle. The remarks are not covered.

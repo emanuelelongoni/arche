@@ -16,6 +16,13 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: logic.automata.automaton
+  capability: apply
+  reason: The proof uses the states $i\cdot u_j$ of the automaton and the equality $q\cdot y=q$ coming from a repeated state.
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: Among the $n+1$ states $i\cdot u_0,\ldots,i\cdot u_n$ two are equal, which is the pigeonhole principle.
 proves: logic.automata.pumping
 parts:
 - id: idea
@@ -30,6 +37,12 @@ hypotheses:
 - hypothesis: The word has at least $n$ letters.
   used_in:
   - s1
+techniques:
+- atom: tech.more-things-than-places
+  citation: While $n$ letters are read, the automaton passes through $n+1$ states, but it has only $n$. So one state
+    comes twice, and the letters read in between can be repeated or left out.
+  distance: 1
+  span: whole
 lean:
   path: lean/Arche/Lessons/Automata/Pumping.lean
   declaration: Arche.Lessons.Automata.Pumping.cert

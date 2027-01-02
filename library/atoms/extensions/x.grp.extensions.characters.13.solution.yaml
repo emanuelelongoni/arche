@@ -39,6 +39,34 @@ references:
 - grp.solvable.perfect-group
 - tech.abelianise
 - tech.complete-the-table-from-the-regular-character
+requires:
+- atom: grp.extensions.permutation-character
+  capability: apply
+  reason: The degree-square identity makes the sum of the squares in each proposed list equal to $|G|$.
+- atom: grp.extensions.linear-characters
+  capability: apply
+  reason: It says that the number of characters of degree $1$ is $[G:G']$.
+- atom: grp.solvable.eg-derived-subgroup-of-dihedral-groups
+  capability: apply
+  reason: It gives the index $2$ derived subgroup of $D_5$, hence exactly two linear characters.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: It makes a group of order $7$ cyclic and makes a quotient of order $2$ abelian.
+- atom: grp.extensions.irreducibles-of-abelian-groups
+  capability: apply
+  reason: It forces every irreducible character of the cyclic group of order $7$ to have degree $1$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It makes the index $6$ divide the order $10$, and gives the index $2$ of the subgroup of order $7$ in order $14$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: It supplies an element of order $7$ in a group of order $14$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: It makes the subgroup $N$ of index $2$ normal.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: Since $G/N$ is abelian, it places $G'$ inside $N$, contradicting $G'=G$.
 annotations:
   technique_note:
   - '[[tech.abelianise]], [[tech.complete-the-table-from-the-regular-character]].'

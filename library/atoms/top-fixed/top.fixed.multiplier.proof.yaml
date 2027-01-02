@@ -1,0 +1,56 @@
+id: top.fixed.multiplier.proof
+kind: proof
+cluster: top-fixed
+status: draft
+title: The quotient is near the derivative
+gist: Near the fixed point each step multiplies the distance by nearly the same number.
+body: |-
+  *The argument*
+
+  For $x\ne p$ let $q(x)=\frac{f(x)-p}{x-p}=\frac{f(x)-f(p)}{x-p}$. By the definition of the derivative $q(x)\to\lambda$ for $x\to p$.
+
+  *Step 1.* If $|\lambda|<s<1$, there is $r>0$ with $|f^n(x)-p|\le s^n|x-p|$ for $|x-p|<r$ and $n\ge0$. There is $r>0$ with $|q(x)|\le s$ for $0<|x-p|<r$. So $|f(x)-p|\le s|x-p|$ for $|x-p|<r$, and in particular $|f(x)-p|<r$ again. One repeats this $n$ times. As $s^n\le1$, the point $p$ is stable, with $\delta$ the smaller one of $\varepsilon$ and $r$. As $s^n\to0$, it is attracting.
+
+  *Step 2.* If $|\lambda|>s>1$, there is $r>0$ with $|f(x)-p|\ge s|x-p|$ for $|x-p|<r$, and $p$ is repelling and not stable. There is $r>0$ with $|q(x)|\ge s$ for $0<|x-p|<r$. Let $0<|x-p|<r$. As long as $x,f(x),\ldots,f^n(x)$ have a distance less than $r$ from $p$, we have $|f^{n+1}(x)-p|\ge s^{n+1}|x-p|$. The right side is larger than $r$ for large $n$. So some point $f^n(x)$ has at least the distance $r$. As $x$ can be as close to $p$ as one likes, $p$ is not stable.
+
+  *Step 3.* If $f^n(x)\to p$ and $f^n(x)\ne p$ for all $n$, the quotients tend to $\lambda$. They are the numbers $q(f^n(x))$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.fixed.multiplier
+requires:
+- atom: ana.deriv.derivative
+  capability: apply
+  reason: The quotient of differences tends to the derivative.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $|\lambda|<s<1$, there is $r>0$ with $|f^n(x)-p|\le s^n|x-p|$ for $|x-p|<r$ and $n\ge0$.
+  title: Smaller than one
+- id: s2
+  output: If $|\lambda|>s>1$, there is $r>0$ with $|f(x)-p|\ge s|x-p|$ for $|x-p|<r$, and $p$ is repelling and not
+    stable.
+  title: Larger than one
+- id: s3
+  output: If $f^n(x)\to p$ and $f^n(x)\ne p$ for all $n$, the quotients tend to $\lambda$.
+  title: The rate
+hypotheses:
+- hypothesis: $f$ is differentiable at $p$
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $|\lambda|\ne1$
+  used_in:
+  - s1
+  - s2
+  note: There has to be room for $s$ between $|\lambda|$ and $1$.
+lean:
+  path: lean/Arche/Lessons/Next/N14Fixed/Multiplier.lean
+  declaration: Arche.Lessons.Next.N14Fixed.Multiplier.multiplier
+  scope: Parts (a), (b) and (c) for a real function with a fixed point p and a derivative at p, with nothing asked
+    at other points; asymptotically stable is stated as stable and attracting. The lemmas follow Steps 1 to 3 with
+    the same quotient q(x), which tends to the multiplier by the definition of the derivative.

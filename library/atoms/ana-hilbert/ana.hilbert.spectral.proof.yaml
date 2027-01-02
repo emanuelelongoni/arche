@@ -22,6 +22,25 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: ana.measure.hilbert
+  capability: read
+  reason: The proof uses the inner product, norm and completeness of a Hilbert space in forming the limits and the orthogonal decomposition of a vector.
+- atom: ana.operators.bounded
+  capability: read
+  reason: The operator norm $m$ bounds the size of $T$ on vectors of length $1$ and controls the estimates for $T^2x_n$.
+- atom: ana.line.supremum
+  capability: apply
+  reason: The value $m$ is approached by the values of the norm of $Tx_n$ on vectors $x_n$ of norm $1$, which uses the least-upper-bound property.
+- atom: ana.hilbert.compact
+  capability: apply
+  reason: Compactness of $T$ supplies a convergent subsequence of $Tx_n$ on which the construction of the eigenvector rests.
+- atom: ana.hilbert.orthonormal
+  capability: apply
+  reason: The final decomposition writes $x$ as the sum of its components along the $e_n$ plus a vector in the orthogonal complement of their closed span.
+- atom: lin.turn.eigen
+  capability: read
+  reason: The proof speaks of eigenvalues and eigenvectors of $T$, so the reader needs the definition of those notions.
 proves: ana.hilbert.spectral
 parts:
 - id: idea
@@ -52,6 +71,13 @@ hypotheses:
   - s1
   - s2
   - s3
+techniques:
+- atom: tech.approach-and-take-the-limit
+  citation: Unit vectors $x_n$ are taken for which $\|Tx_n\|$ comes near $\|T\|$. As $T$ is compact, some of them
+    converge, and the limit $x$ satisfies $T^2x=\|T\|^2x$.
+  distance: 2
+  span:
+  - s1
 lean:
   path: lean/Arche/Lessons/HilbertSpaces/Spectral.lean
   declaration: Arche.Lessons.HilbertSpaces.Spectral.spectral

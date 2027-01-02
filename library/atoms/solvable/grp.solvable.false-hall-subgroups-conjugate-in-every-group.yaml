@@ -11,3 +11,10 @@ source:
   first: 406
   last: 419
 references: []
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The assertion is about all Hall $\pi$-subgroups of a finite group, so the defining order condition for Hall subgroups is used.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Saying that the Hall subgroups are all conjugate uses the notion of conjugate subgroups, which the reader must know.

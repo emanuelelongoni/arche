@@ -3,7 +3,7 @@ kind: example
 cluster: classification
 status: draft
 body: |-
-  **Example (the tree of cases).** Proof A is a tree with four forks, and every path from the top to a leaf meets three of them. At each fork one quantity is read off the group.
+  **Example (the tree of cases).** The sign proof is a tree with four forks, and every path from the top to a leaf meets three of them. At each fork one quantity is read off the group.
 
   - **How many subgroups of order $3$?**
     - Four. Then $G \cong A_4$.
@@ -31,3 +31,25 @@ source:
   first: 453
   last: 477
 references: []
+requires:
+- atom: grp.classification.order-12.proof-normal-sylow-3
+  capability: read
+  reason: The tree is the case tree of this sign proof, with the same forks $n_3=1$ or $4$ and the same five outcomes.
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: The number $n_3$ and the added number $n_2$ of subgroups of order $3$ and $4$ come from the Sylow counting theorem.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: The count determines a homomorphism from $C_4$ or $V_4$ by the images of generators, which is what the last paragraph checks.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $V_4$ is treated through $x^j y^k$ and exponents modulo $2$, that is as a direct product of two copies of $C_2$.
+- atom: grp.zoo.a4
+  capability: read
+  reason: The branch $n_3=4$ ends at $A_4$.
+- atom: grp.zoo.dic3
+  capability: read
+  reason: The branch where $b$ inverts $a$ with $P$ cyclic ends at $\mathrm{Dic}_3$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The branch where two elements of $P$ fix $a$ ends at $D_6$.

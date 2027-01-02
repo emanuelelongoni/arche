@@ -9,7 +9,7 @@ body: |-
 
   Why there are $8$ pairs: in $D_4 = \langle x \rangle \cup \langle x \rangle y$ the elements of order $4$ are $x$ and $x^{-1}$, and the involutions other than the central one, $x^2$, are the four elements $x^j y$. Each $x^j y$ inverts $x$ and $x^{-1}$ and lies outside $\langle x \rangle$, so it generates the group with either of them; the central involution $x^2$ commutes with $x$, so it does not invert it. That gives $2 \cdot 4 = 8$ pairs.
 
-  A subgroup isomorphic to $Q_8$ would have order $8$, so it would be the whole group $D_4$; but $D_4$ has five elements of order $2$ ($x^2$, $y$, $xy$, $x^2 y$, $x^3 y$) and $Q_8$ has one. For $C_8$: every element is $1 + a$ with $a^3 = 0$, and $(1 + a)^4 = 1 + a^4 = 1$, so no element has order $8$. (Every group of order $8$ does embed in some unitriangular group over $\mathbb{F}_2$, by Proof C, in $U_8(\mathbb{F}_2)$.)
+  A subgroup isomorphic to $Q_8$ would have order $8$, so it would be the whole group $D_4$; but $D_4$ has five elements of order $2$ ($x^2$, $y$, $xy$, $x^2 y$, $x^3 y$) and $Q_8$ has one. For $C_8$: every element is $1 + a$ with $a^3 = 0$, and $(1 + a)^4 = 1 + a^4 = 1$, so no element has order $8$. (Every group of order $8$ does embed in some unitriangular group over $\mathbb{F}_2$, by the matrix proof, in $U_8(\mathbb{F}_2)$.)
 source:
   path: lessons/groups/nilpotent/03-p-groups-nilpotent.md
   first: 707
@@ -23,6 +23,28 @@ references:
 - grp.zoo.heisenberg-p
 - tech.realise-inside-a-concrete-group
 - x.grp.nilpotent.p-groups-nilpotent.16
+requires:
+- atom: grp.zoo.heisenberg-p
+  capability: apply
+  reason: The calculation writes $x=1+e_{12}+e_{23}$ and $y=1+e_{12}$ and multiplies these matrices in $U_3(\mathbb{F}_2)$, so it uses the matrix description of the Heisenberg group.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The solution gets $x^4=1$ and $y^2=1$ and uses that an exponent of an element is divisible by its order.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The listed four powers of $x$ show that $\langle x\rangle$ has order $4$, which is the statement on the order of a cyclic subgroup.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The subgroup $\langle x,y\rangle$ is shown to have eight elements and so to equal $U_3(\mathbb{F}_2)$.
+- atom: grp.zoo.d4-recognition
+  capability: apply
+  reason: Once $\langle x,y\rangle$ satisfies $yxy=x^{-1}$ and has order $8$, the recognition lemma identifies it as $D_4$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A subgroup of the group $D_4$ of order $8$ with order $8$ must be the whole group, by Lagrange's theorem.
+- atom: grp.zoo.q8-versus-d4
+  capability: apply
+  reason: The final count compares the five elements of order $2$ in $D_4$ with the single one in $Q_8$.
 annotations:
   technique_note:
   - '[[tech.realise-inside-a-concrete-group]].'

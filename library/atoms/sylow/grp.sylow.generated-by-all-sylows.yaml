@@ -9,6 +9,13 @@ source:
   first: 224
   last: 230
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The term Sylow $p$-subgroup in the claim is the maximal $p$-subgroup notion defined there.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The claim says that the union of the Sylow subgroups generates $G$, so the reader needs the definition of a generating set.
 relations:
 - relation: specialises
   target: grp.sylow.generated-by-sylow

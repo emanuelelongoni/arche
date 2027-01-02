@@ -20,6 +20,25 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: ring.seq.series
+  capability: apply
+  reason: The coefficient of $X^n$ in $QA$ is $a_n-c_1a_{n-1}-\cdots-c_ra_{n-r}$, computed by formal series multiplication.
+- atom: comb.genfun.invertible
+  capability: apply
+  reason: The series $Q$ is invertible because its constant coefficient is $1$, which turns $P=QA$ into $A=P/Q$.
+- atom: comb.count.binomial
+  capability: read
+  reason: The coefficient of $X^n$ in $\frac1{(1-\lambda X)^m}$ is written with $\binom{n+m-1}{m-1}\lambda^n$.
+- atom: comb.count.pascal
+  capability: apply
+  reason: The sum $\sum_{j=0}^n\binom{j+m-1}{m-1}=\binom{n+m}m$ is obtained by repeating Pascal's rule.
+- atom: lin.bases.staircase
+  capability: apply
+  reason: The fractions $\frac PQ$ with $\deg P<\deg Q$ form a space of dimension $\deg Q$ by the usual basis of polynomials below that degree.
+- atom: lin.exchange.steinitz
+  capability: apply
+  reason: The $m_1+\cdots+m_k$ independent fractions fill the space of dimension $\deg Q=m_1+\cdots+m_k$, so they span it.
 proves: comb.partitions.recurrence
 parts:
 - id: idea
@@ -43,6 +62,12 @@ hypotheses:
 - hypothesis: The characteristic is $0$, in part (b).
   used_in:
   - s2
+techniques:
+- atom: tech.keep-a-sequence-in-one-function
+  citation: The sequence $a_n$ becomes the series $A=\sum a_nX^n$. The recurrence says that $QA$ is a polynomial,
+    so $A$ is a fraction, and partial fractions give a formula for $a_n$.
+  distance: 1
+  span: whole
 lean:
   path: lean/Arche/Lessons/Partitions/Recurrence.lean
   declaration: Arche.Lessons.Partitions.Recurrence.certificate

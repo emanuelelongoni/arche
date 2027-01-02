@@ -19,10 +19,17 @@ references:
 - grp.solvable.commutator-identities
 - grp.solvable.power-of-product-with-central-commutator
 - tech.compute-with-central-commutators
+requires:
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: The first equality replaces $hg$ by $[h,g]gh$ using item 2, the exchange rule for commutators.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Moving $[h,g]$ past $g$ uses the hypothesis that the two elements commute.
 annotations:
   technique_note:
   - '[[tech.compute-with-central-commutators]].'
   related_uses:
-  - Proof A of [[grp.extensions.central-extensions-of-c2-by-v4]] turns this identity into the polar form
+  - The quadratic-form proof of [[grp.extensions.central-extensions-of-c2-by-v4]] turns this identity into the polar form
     of the squares of lifts. The general power, $(gh)^n = g^n h^n [h, g]^{n(n-1)/2}$, is [[grp.solvable.power-of-product-with-central-commutator]],
     used in Exercise 15.

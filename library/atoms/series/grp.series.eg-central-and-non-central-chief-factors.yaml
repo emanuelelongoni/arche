@@ -17,3 +17,25 @@ source:
 references:
 - grp.nilpotent.chief-factors-central
 - grp.series.chief-factor-centraliser-properties
+requires:
+- atom: grp.series.chief-series
+  capability: read
+  reason: The examples concern chief factors in chief series of $S_3$, $A_4$, $D_4$ and $Q_8$.
+- atom: grp.series.centraliser-of-a-chief-factor
+  capability: read
+  reason: The question whether a factor is central is framed by the definition of a central chief factor.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: read
+  reason: The element $a$ moved by $t=(1\,2\,3)$ is one of the non-identity elements of $V_4$ in $A_4$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The computations of $C_{S_3}(A_3)$ and of $C_{A_4}(V_4)$ use centralisers of subgroups.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The claim that a subgroup of $A_4$ containing $V_4$ has order $4$ or $12$ comes from Lagrange's theorem.
+- atom: grp.zoo.q8-versus-d4
+  capability: read
+  reason: For $D_4$ and $Q_8$ their order, centre and central quotient show that every chief factor has order $2$.
+- atom: grp.zoo.a4-derived-subgroup-and-quotient
+  capability: read
+  reason: The abelianity of the top factor $A_4/V_4$ is read from the quotient theorem for $A_4$.

@@ -14,3 +14,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The hypothesis says that $S$ is a simple group and then uses the absence of proper non-trivial normal subgroups.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The group $S$ is required to be non-abelian, and the counterexample uses an abelian group.
+- atom: grp.products.factors-in-product
+  capability: read
+  reason: The conclusion refers to the two factors $G\times 1$ and $1\times H$ inside $G\times H$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map $\pi$ is assumed to be a surjective homomorphism and is said to be trivial on a factor.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The example that shows failure for $S=C_2$ uses the cyclic group $C_2$.

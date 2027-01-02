@@ -17,3 +17,13 @@ source:
   last: 349
 references:
 - grp.order.product-empty-cases
+requires:
+- atom: grp.order.family
+  capability: read
+  reason: It distinguishes an indexed family $(g,g)$ with two entries from the set $\lbrace g\rbrace$ with one member.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The statement that $(g,g)$ and $g$ generate the same order-$2$ subgroup, and that a need counts entries, uses the notion of a generating set.
+- atom: grp.order.product-empty-cases
+  capability: apply
+  reason: It gives the empty product of sets one element, the empty family, which is the basis for the empty product $1$ and the trivial direct product.

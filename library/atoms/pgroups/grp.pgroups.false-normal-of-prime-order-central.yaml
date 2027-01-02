@@ -11,3 +11,10 @@ source:
   first: 389
   last: 397
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim is about a normal subgroup of prime order, so you need the definition of normality.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The conclusion says the subgroup is central, so you need the definition of the centre.

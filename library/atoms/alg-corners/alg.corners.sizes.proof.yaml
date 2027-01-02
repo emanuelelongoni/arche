@@ -1,0 +1,40 @@
+id: alg.corners.sizes.proof
+kind: proof
+cluster: alg-corners
+status: draft
+title: Two, three and six
+gist: The product of two members is a member, and there is no field with six elements.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. The product of the empty family has one element, and every identity holds in it. If $A$ and $B$ are members with $m$ and $n$ elements, then the identities of $\mathcal V$ hold in $A\times B$ by [[alg.laws.preserved]], and $A\times B$ has $mn$ elements.
+
+  *Step 2.* Part (b) holds. There are fields with $2$ and with $3$ elements. Suppose that $K$ is a field with $6$ elements. In the additive group of $K$ the sixfold of each element is $0$. So $2\cdot3=6\cdot1=0$ in $K$, where $2=1+1$ and $3=1+1+1$. A field has no zero divisors, so $2=0$ or $3=0$. If $2=0$, then all elements other than $0$ have the order $2$ in the additive group. The number of elements of such a finite group is a power of $2$. If $3=0$, it is a power of $3$ in the same way. But $6$ is neither. So $2$ and $3$ belong to the set in (b) and $6$ does not, while $S$ contains with $2$ and $3$ also $6$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: alg.corners.sizes
+requires:
+- atom: alg.laws.preserved
+  capability: apply
+  reason: Identities pass to products.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Products
+- id: s2
+  output: Part (b) holds.
+  title: No field with six elements
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N9Corners/Sizes.lean
+  declaration: Arche.Lessons.Next.N9Corners.Sizes.sizes_multiply
+  scope: 'Both parts for a variety of any signature, with the empty product, the binary product and the argument
+    that no field has six elements. The second sentence of (b) is included: for every signature and every choice
+    of operations on all fields, the algebras isomorphic to one of these or to an algebra with one element are no
+    variety. Signature, algebras and fields lie in one universe.'

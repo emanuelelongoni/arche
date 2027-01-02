@@ -3,7 +3,7 @@ kind: proof
 cluster: series
 status: draft
 body: |-
-  **Proof A of the coprime-index theorem: $H$ is the only subgroup of its order one step up.**
+  **Proof of the coprime-index theorem: $H$ is the only subgroup of its order one step up.**
 
   *Idea.* If $H \trianglelefteq L$ and $[L:H]$ is coprime to $|H|$, then no other subgroup of $L$ has the order of $H$. So $H$ is characteristic in $L$, and therefore normal in the term above $L$. Repeat up the chain.
 
@@ -22,20 +22,20 @@ source:
   last: 242
 cited_uses:
 - atom: grp.cosets.index-multiplicative
-  citation: '[[grp.cosets.quotient-group]], [[grp.homs.second-isomorphism]], [[grp.cosets.lagrange]],
-    [[grp.cosets.index-multiplicative]], [[grp.homs.characteristic-subgroup]].'
+  citation: '[[grp.cosets.quotient-group]], [[grp.homs.second-isomorphism]], [[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]],
+    [[grp.homs.characteristic-subgroup]].'
 - atom: grp.cosets.lagrange
-  citation: '[[grp.cosets.quotient-group]], [[grp.homs.second-isomorphism]], [[grp.cosets.lagrange]],
-    [[grp.cosets.index-multiplicative]], [[grp.homs.characteristic-subgroup]].'
+  citation: '[[grp.cosets.quotient-group]], [[grp.homs.second-isomorphism]], [[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]],
+    [[grp.homs.characteristic-subgroup]].'
 - atom: grp.cosets.quotient-group
-  citation: '[[grp.cosets.quotient-group]], [[grp.homs.second-isomorphism]], [[grp.cosets.lagrange]],
-    [[grp.cosets.index-multiplicative]], [[grp.homs.characteristic-subgroup]].'
+  citation: '[[grp.cosets.quotient-group]], [[grp.homs.second-isomorphism]], [[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]],
+    [[grp.homs.characteristic-subgroup]].'
 - atom: grp.homs.characteristic-subgroup
-  citation: '[[grp.cosets.quotient-group]], [[grp.homs.second-isomorphism]], [[grp.cosets.lagrange]],
-    [[grp.cosets.index-multiplicative]], [[grp.homs.characteristic-subgroup]].'
+  citation: '[[grp.cosets.quotient-group]], [[grp.homs.second-isomorphism]], [[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]],
+    [[grp.homs.characteristic-subgroup]].'
 - atom: grp.homs.second-isomorphism
-  citation: '[[grp.cosets.quotient-group]], [[grp.homs.second-isomorphism]], [[grp.cosets.lagrange]],
-    [[grp.cosets.index-multiplicative]], [[grp.homs.characteristic-subgroup]].'
+  citation: '[[grp.cosets.quotient-group]], [[grp.homs.second-isomorphism]], [[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]],
+    [[grp.homs.characteristic-subgroup]].'
 proves: grp.series.subnormal-coprime-index-normal
 scope_review: reconciled
 references:
@@ -56,16 +56,21 @@ requires:
   reason: Shorten the witnessing chain by one term after establishing normality in the next term up.
 - atom: grp.cosets.index-multiplicative
   capability: apply
-  reason: Deduce that the index in the penultimate subgroup divides the original index, so remains coprime
-    to the order.
+  reason: Deduce that the index in the penultimate subgroup divides the original index, so remains coprime to the
+    order.
 - atom: grp.homs.second-isomorphism
   capability: apply
-  reason: Express the image of another subgroup of the same order in the penultimate quotient as a quotient
-    of that subgroup.
+  reason: Express the image of another subgroup of the same order in the penultimate quotient as a quotient of that
+    subgroup.
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Bound the order of the image by divisibility into both coprime orders.
 - atom: grp.homs.characteristic-in-normal
   capability: apply
-  reason: Use uniqueness at a fixed order to make H characteristic in the penultimate subgroup, then carry
-    its normality up one step.
+  reason: Use uniqueness at a fixed order to make H characteristic in the penultimate subgroup, then carry its normality
+    up one step.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesSubnormalSeries1/Unique.lean
+  declaration: Arche.Lessons.Astra.SeriesSubnormalSeries1.Unique.certificate
+  scope: Coprime subnormal subgroup is unique of its order, characteristic and normal by quotient image divisibility
+    and climbing the normal steps. Includes normality for subnormal Sylow subgroups.

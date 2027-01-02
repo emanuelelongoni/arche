@@ -11,7 +11,7 @@ body: |-
 
   *Witness (a stated fact from another cluster, not proved here).* By the Schreier index formula ([[grp.free.schreier-index-formula]]), a subgroup of index $k$ in a free group of rank $n$ is free of rank $k(n - 1) + 1$. In the free group on two letters, the kernel of the homomorphism onto $C_2$ that sends both letters to the generator has index $2$, so it is free of rank $2 \cdot 1 + 1 = 3 > 2$. Subgroups of larger finite index have larger rank still, and the commutator subgroup of the free group on two letters, which has infinite index, is free on infinitely many elements.
 
-  *Where the argument fails.* Proof A of the subgroup theorem projects onto the last coordinate and uses that the kernel of the projection, $\mathbb{Z}^{n-1} \times \lbrace 0 \rbrace$, is free of smaller rank, so that the induction hypothesis applies to it. In the free group on letters $a$ and $b$ the analogous homomorphism onto $\mathbb{Z}$, sending $a$ to $1$ and $b$ to $0$, has a kernel containing the infinitely many elements $a^k b a^{-k}$, $k \in \mathbb{Z}$; by the theory of free groups (stated, not proved here) they are free generators of that kernel. So the kernel is not free on fewer letters, and the induction has nothing to apply to. In $\mathbb{Z}^2$ the same elements are $k e_1 + e_2 - k e_1 = e_2$, all equal, which is commutativity at work.
+  *Where the argument fails.* The last-coordinate proof of the subgroup theorem projects onto the last coordinate and uses that the kernel of the projection, $\mathbb{Z}^{n-1} \times \lbrace 0 \rbrace$, is free of smaller rank, so that the induction hypothesis applies to it. In the free group on letters $a$ and $b$ the analogous homomorphism onto $\mathbb{Z}$, sending $a$ to $1$ and $b$ to $0$, has a kernel containing the infinitely many elements $a^k b a^{-k}$, $k \in \mathbb{Z}$; by the theory of free groups (stated, not proved here) they are free generators of that kernel. So the kernel is not free on fewer letters, and the induction has nothing to apply to. In $\mathbb{Z}^2$ the same elements are $k e_1 + e_2 - k e_1 = e_2$, all equal, which is commutativity at work.
 source:
   path: lessons/groups/abelian/09-free-abelian.md
   first: 412
@@ -21,3 +21,13 @@ references:
 - grp.free.free-group
 - grp.free.nielsen-schreier
 - grp.free.schreier-index-formula
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The statement and witness concern a group free on two generators and the free group on $n$ elements, so the definition of a free group is needed.
+- atom: grp.free.schreier-index-formula
+  capability: apply
+  reason: The witness obtains a free subgroup of rank $3>2$ from the rank formula for a subgroup of index $2$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The witness identifies the kernel as a subgroup of index $2$ in the free group on two letters, so the definition of index is needed.

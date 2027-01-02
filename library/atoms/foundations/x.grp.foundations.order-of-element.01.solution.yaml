@@ -16,11 +16,20 @@ solves: x.grp.foundations.order-of-element.01
 techniques: []
 references:
 - grp.foundations.order-of-power
+requires:
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Both parts use $|g^k| = 30/\gcd(30, k)$ and $|h^k| = 18/\gcd(18, k)$ to read off the requested orders.
 annotations:
   technique_note:
-  - None from the registry. The solution applies the formula for the order of a power and computes greatest
-    common divisors.
+  - None from the registry. The solution applies the formula for the order of a power and computes greatest common
+    divisors.
   related_uses:
-  - The count in (b), six exponents giving order $18$, is $\varphi(18)$, the number of integers between
-    $1$ and $18$ coprime to $18$; it is also the number of generators of a cyclic group of order $18$
-    (`grp.foundations.generators-of-finite-cyclic` in lesson 9).
+  - The count in (b), six exponents giving order $18$, is $\varphi(18)$, the number of integers between $1$ and
+    $18$ coprime to $18$; it is also the number of generators of a cyclic group of order $18$ (`grp.foundations.generators-of-finite-cyclic`
+    in lesson 9).
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B24.lean
+  declaration: Arche.Lessons.Sol.L1.B24.order_01
+  scope: In any group, the five orders in (a) for an element of order 30, and for an element of order 18 exactly
+    which k from 0 to 17 give order 6 and order 18.

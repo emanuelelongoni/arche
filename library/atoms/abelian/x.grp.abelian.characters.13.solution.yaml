@@ -25,6 +25,43 @@ references:
 - grp.abelian.subgroups-and-quotients-match
 - grp.classification.order-up-to-7
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.abelian.subgroups-and-quotients-match
+  capability: apply
+  reason: The opening exclusion of abelian groups uses consequence 1, that each subgroup of a finite abelian group is isomorphic to a quotient.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Groups of orders $2$, $3$ and $5$ are cyclic by the theorem on groups of prime order.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: For order $4$, every element order divides $4$, so absent an element of order $4$ every $x$ satisfies $x^2=e$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element of order $4$ generates the whole group of order $4$, so the group is cyclic.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The identity $xy=(xy)^{-1}=y^{-1}x^{-1}$ uses the rule for the inverse of a product.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The $S_3$ example uses its subgroup $A_3$ of order $3$, its transpositions and their conjugation from the data sheet for $S_3$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotients $S_3/N$ of orders $3$ and $2$, and the list of quotients of $S_3$, require quotient groups.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The argument rules out a quotient isomorphic to $A_3$ by showing that no subgroup of order $2$ is normal.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A quotient $S_3/N$ with $N$ of order $2$ has order $3$ by the order formula of Lagrange.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugating $(1\,2)$ by $(1\,3)$ giving $(3\,2)$ is justified by the relabelling rule for conjugates of permutations.
+- atom: grp.abelian.false-quotient-is-a-subgroup-nonabelian.witness
+  capability: apply
+  reason: The quotient $Q_8/\lbrace 1,-1\rbrace\cong V_4$ and the absence of a subgroup isomorphic to $V_4$ are supplied by this witness.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: For orders at most $7$, $S_3$ is the only non-abelian group, so only the quotients of $S_3$ need checking.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

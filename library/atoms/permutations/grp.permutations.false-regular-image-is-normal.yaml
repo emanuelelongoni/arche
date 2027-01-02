@@ -11,3 +11,10 @@ source:
   first: 479
   last: 487
 references: []
+requires:
+- atom: grp.permutations.regular-representation
+  capability: read
+  reason: 'The map $\lambda : G \to \mathrm{Sym}(G)$ whose image $\lambda(G)$ the claim calls normal is the left regular representation defined there.'
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The assertion that $\lambda(G)$ is a normal subgroup of $\mathrm{Sym}(G)$ uses the definition of a normal subgroup given there.

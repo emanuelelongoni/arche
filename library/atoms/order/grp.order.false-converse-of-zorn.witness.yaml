@@ -12,3 +12,21 @@ source:
   last: 576
 refutes: grp.order.false-converse-of-zorn
 references: []
+requires:
+- atom: grp.order.poset
+  capability: apply
+  reason: The witness verifies reflexivity, antisymmetry and transitivity of the stated order to show that $P$ is a poset.
+- atom: grp.order.extremal-elements
+  capability: apply
+  reason: The assertion that each $m_n$ is maximal uses the definition of a maximal element.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The natural numbers are considered as the chain $\mathbb{N}$ of $P$, so the definition of chain is needed.
+- atom: grp.order.supremum
+  capability: apply
+  reason: Showing that neither a natural number nor $m_n$ is an upper bound of $\mathbb{N}$ uses the definition of an upper bound.
+lean:
+  path: lean/Arche/Lessons/Sol/First/B01.lean
+  declaration: Arche.Lessons.Sol.First.B01.converse_of_zorn_false
+  scope: The poset is built, shown to have every element below a maximal element and a chain without upper bound,
+    so the false statement fails. The remark on where the tempting argument fails is left out.

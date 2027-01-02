@@ -17,3 +17,38 @@ references:
 - grp.zoo.false-exponent-p-implies-abelian
 - grp.zoo.heisenberg-p
 - grp.zoo.heisenberg-p-exponent
+requires:
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: The definition gives the multiplication of the Heisenberg group $H$ and lets one see from $(1,0,0)(0,1,0)=(1,1,1)$ that it is not abelian.
+- atom: grp.zoo.heisenberg-p-exponent
+  capability: apply
+  reason: The power formula shows that every cube in $H$ is the identity, so $H$ satisfies the hypothesis with $p=3$.
+- atom: grp.pgroups.elementary-abelian
+  capability: read
+  reason: The comparison group $C_3^3$ is elementary abelian, and hence abelian, unlike $H$.
+- atom: grp.pgroups.elementary-abelian-subgroup-count
+  capability: apply
+  reason: The subgroup count gives $13$ subgroups of order $3$ and $13$ of order $9$ in $C_3^3$.
+- atom: grp.pgroups.non-abelian-order-p-cubed-shape
+  capability: apply
+  reason: The shape theorem for a non-abelian group of order $27$ shows that $H$ has $4$ subgroups of order $9$.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The count turns the $26$ elements of order $3$ into $13$ subgroups, since each subgroup contains two non-identity elements.
+- atom: grp.pgroups.eg-aut-of-heisenberg
+  capability: apply
+  reason: The automorphism count for the Heisenberg group gives $|\operatorname{Aut}(H)|=432$.
+- atom: grp.linear.aut-of-elementary-abelian
+  capability: apply
+  reason: The automorphism theorem identifies the automorphisms of $C_3^3$ with $GL_3(\mathbb{F}_3)$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The order formula gives $|GL_3(\mathbb{F}_3)|=26\cdot24\cdot18=11232$, which differs from the automorphism count of $H$.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B40.lean
+  declaration: Arche.Lessons.Sol.L8.B40.exponent_p_not_enough
+  scope: The order 27 Heisenberg group with its matrix form, exponent 3, non-commutativity, subgroup counts 13 and
+    4 against 13 for C3 cubed, automorphism group of order 432 against order 11232 of GL_3, Frattini subgroup equal
+    to the centre with quotient C3 x C3, minimality among groups of prime-power order, and that the claim is false.
+    Groups of other orders are not considered.

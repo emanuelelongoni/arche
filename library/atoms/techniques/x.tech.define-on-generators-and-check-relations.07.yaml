@@ -22,3 +22,25 @@ task:
 references:
 - grp.actions.cauchy
 - grp.cosets.index-two-normal
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: The argument begins with elements of orders $3$ and $2$ in a group of order $6$, which is what Cauchy's theorem supplies.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The conclusion that $\langle a, b \rangle$ is $G$ uses that its order divides $6$ and is divisible by $2$ and $3$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroup $\langle a \rangle$ is asserted to be normal because it has index $2$.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: The claim that $b a b^{-1}$ has order $3$ uses conjugation by $b$ as an automorphism preserving order.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The hypothesis that $G$ is non-abelian and the deduction that commuting generators make $G$ abelian use the definition of an abelian group.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The conclusion concerns an isomorphism with $S_3$, so the symmetric group of degree three must be known.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The final assertion is that $\varphi$ is an isomorphism between $S_3$ and $G$, so the definition of an isomorphism is needed.

@@ -16,3 +16,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The group $GL_n(F)$, its matrices and the scalar matrices occur in the two statements.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The group $T_n(F)$ with which the matrix is required to commute is defined there.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The letter $c$ is the $n$-cycle $(1\,2\,\cdots\,n)$ in the notation defined there.

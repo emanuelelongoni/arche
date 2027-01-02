@@ -5,10 +5,26 @@ status: draft
 body: |-
   $A = C_4 \times C_2 = \langle x \rangle \times \langle y \rangle$ with $u = x$. Outside $\langle x \rangle$ the largest order is $4$, attained by $xy$ and $x^3 y$. But $\langle x \rangle \cap \langle xy \rangle = \lbrace e, x^2 \rbrace$.
 
-  *Where the argument fails.* What Proof A needs from the next element is not that its order is large in $A$, but that its order equals the order of its coset in $A / \langle u \rangle$. The coset of $xy$ is $y \langle x \rangle$, of order $2$, while $xy$ has order $4$. The right choices are the elements of order $2$ in that coset, $y$ and $x^2 y$, which part 2 of the lemma supplies.
+  *Where the argument fails.* What the lifting proof needs from the next element is not that its order is large in $A$, but that its order equals the order of its coset in $A / \langle u \rangle$. The coset of $xy$ is $y \langle x \rangle$, of order $2$, while $xy$ has order $4$. The right choices are the elements of order $2$ in that coset, $y$ and $x^2 y$, which part 2 of the lemma supplies.
 source:
   path: lessons/groups/abelian/05-p-groups.md
   first: 435
   last: 443
 refutes: grp.abelian.false-greedy-largest-orders
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The witness works in $C_4 \times C_2 = \langle x \rangle \times \langle y \rangle$ and writes elements such as $xy$ in the product, so the construction of the direct product is needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The comparison of the largest order outside $\langle x \rangle$ with the order of $xy$ uses the order of an element.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The factors $\langle x \rangle$ and $\langle y \rangle$ have orders $4$ and $2$ from $C_4 \times C_2$, which fixes the powers of $x$ and $y$ used.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The orders of $xy$ and $x^3 y$ and the claim that no element outside $\langle x \rangle$ has order larger than $4$ are read from the order of elements in a product.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: The intersection $\langle x \rangle \cap \langle xy \rangle = \lbrace e, x^2 \rbrace$ is computed from the powers forming the cyclic subgroups.

@@ -3,9 +3,9 @@ kind: statement
 cluster: sylow
 status: draft
 title: Subgroups of every prime power order
-gist: Each power of a prime that divides the order of a finite group is the order of a subgroup.
+gist: If $p$ is a prime and $p^k$ divides the order of a finite group, the group has a subgroup of order $p^k$.
 body: |-
-  Let $G$ be a finite group and $p^k$ a power of a prime $p$ that divides $|G|$. Then $G$ has a subgroup of order $p^k$. Moreover, every subgroup of $G$ of order $p^n$, the full power of $p$, contains a subgroup of order $p^k$ for each $k \le n$.
+  Let $G$ be a finite group, $p$ a prime and $k \ge 0$ a whole number such that $p^k$ divides $|G|$. Then $G$ has a subgroup of order $p^k$. Moreover, every subgroup of $G$ of order $p^n$, the full power of $p$, contains a subgroup of order $p^k$ for each $k \le n$.
 
   For $k = 1$ this gives an element of order $p$: Cauchy's theorem ([[grp.actions.cauchy]]). A divisor of $|G|$ that is not a prime power need not be the order of a subgroup ([[grp.cosets.false-converse-of-lagrange]]), and a subgroup of order $p^k$ need not be normal ([[grp.sylow.false-normal-subgroup-of-each-p-power-order]]).
 source:
@@ -16,6 +16,13 @@ references:
 - grp.actions.cauchy
 - grp.cosets.false-converse-of-lagrange
 - grp.sylow.false-normal-subgroup-of-each-p-power-order
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The claim is that subgroups of each order $p^k$ exist inside $G$ and inside its subgroups of order $p^n$.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Both the hypothesis $p^k$ divides $|G|$ and the conclusion are about the order of a group.
 relations:
 - relation: generalises
   target: grp.actions.cauchy

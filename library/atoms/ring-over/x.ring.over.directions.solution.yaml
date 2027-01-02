@@ -1,0 +1,54 @@
+id: x.ring.over.directions.solution
+kind: solution
+cluster: ring-over
+status: draft
+title: Insert x = u + cy
+gist: For a curve of degree n the coefficient of y^n is the value of the top form in the direction of projection.
+body: '*The answer*
+
+
+  (b) The numbers $c$ with $c^3=-1$. For each of them exactly one $u$ is missed, namely $u=0$.
+
+
+  *The argument*
+
+
+  *Step 1.* Part (a) holds. Insert $x=u+cy$. A term $x^iy^j$ becomes $(u+cy)^iy^j$, in which $y^{i+j}$ has the coefficient $c^i$, possibly $0$, and no higher power of $y$ occurs. So the coefficient of $y^n$ in
+  $f(u+cy,y)$ is $F(c,1)$, and no higher power occurs. The degree in $y$ is $n$ exactly if $F(c,1)\ne0$. If it is not $0$,
+  divide by it. This is a monic equation of degree $n$ for $y$ over $K[u]$. For a fixed $u\in K$ it is a polynomial
+  of degree $n$ in $y$. It has at least one and at most $n$ roots, and each root $y$ gives the point $(u+cy,y)$.
+
+
+  *Step 2.* Part (b) holds. $F(X,1)$ is not the zero polynomial, because different terms of degree $n$ give different
+  powers of $X$. It has degree at most $n$, so at most $n$ roots.
+
+
+  *Step 3.* The example holds. $F(c,1)=c^3+1$. Let $c^3=-1$. Then $(u+cy)^3+y^3-1=3cu\,y(u+cy)+u^3-1=3c^2u\,y^2+3cu^2\,y+u^3-1$.
+  For $u=0$ this is $-1$, and there is no solution. For $u\ne0$ it has degree $2$ in $y$ and has a root. $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/integral.yaml
+  original: true
+references: []
+solves: x.ring.over.directions
+requires:
+- atom: ring.comm.integral
+  capability: apply
+  reason: Read a monic equation.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A change of variables
+- id: s2
+  output: Part (b) holds. $F(X,1)$ is not the zero polynomial, because different terms of degree $n$ give different
+    powers of $X$.
+  title: Few bad directions
+- id: s3
+  output: The example holds. $F(c,1)=c^3+1$.
+  title: Three directions
+  after:
+  - s1

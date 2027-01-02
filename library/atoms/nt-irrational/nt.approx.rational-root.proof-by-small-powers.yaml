@@ -1,0 +1,75 @@
+id: nt.approx.rational-root.proof-by-small-powers
+kind: proof
+cluster: nt-irrational
+status: draft
+title: Powers of a number between zero and one
+gist: If a root were a fraction but no integer, the powers of its distance to the integer below would have a common
+  denominator and tend to zero.
+body: |-
+  *The idea*
+
+  Let $r$ be a root and $m$ the integer below it. If $r$ is no integer, the powers $(r-m)^k$ are positive and tend to $0$. But by the equation they are all built from $1,r,\ldots,r^{n-1}$ with integer coefficients, and these have one common denominator.
+
+  *The argument*
+
+  Let $r=\frac ab$ with integers $a$ and $b\ge1$, and let $f(r)=0$.
+
+  *Step 1.* For every $k\ge0$ the power $r^k$ is a combination of $1,r,\ldots,r^{n-1}$ with integer coefficients. For $k<n$ this is clear. For $k\ge n$ use $r^k=-(c_{n-1}r^{k-1}+\cdots+c_0r^{k-n})$ and induction. Here it matters that the leading coefficient of $f$ is $1$.
+
+  *Step 2.* For every integer $m$ and every $k\ge0$ the number $b^{n-1}(r-m)^k$ is an integer. Expand $(r-m)^k$ in powers of $r$ and use the first step. It is a combination of $1,r,\ldots,r^{n-1}$ with integer coefficients, and $b^{n-1}r^j=a^jb^{n-1-j}$ is an integer for $j\le n-1$.
+
+  *Step 3.* The number $r$ is an integer. Otherwise take the integer $m$ with $m<r<m+1$. Then $0<r-m<1$, so $b^{n-1}(r-m)^k$ is positive for every $k$ and less than $1$ for large $k$. This contradicts the second step.
+
+  *Step 4.* The integer $r$ divides $c_0$. We have $c_0=-r(r^{n-1}+c_{n-1}r^{n-2}+\cdots+c_1)$. $\blacksquare$
+
+  *Remarks*
+
+  The proof uses no prime numbers and no factoring. For $2X-1$ it breaks at the first step. The powers of $\frac12$ need new denominators.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.approx.rational-root
+requires:
+- atom: nt.irrational.test
+  capability: compare
+  reason: The number is excluded in the same way, by small numbers with one denominator.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For every $k\ge0$ the power $r^k$ is a combination of $1,r,\ldots,r^{n-1}$ with integer coefficients.
+  title: All powers are combinations of the first ones
+- id: s2
+  output: For every integer $m$ and every $k\ge0$ the number $b^{n-1}(r-m)^k$ is an integer.
+  title: The powers of the fractional part have one denominator
+  after:
+  - s1
+- id: s3
+  output: The number $r$ is an integer.
+  title: The root is an integer
+  after:
+  - s2
+- id: s4
+  output: The integer $r$ divides $c_0$.
+  title: The root divides the constant coefficient
+  after:
+  - s3
+hypotheses:
+- hypothesis: the leading coefficient is one
+  used_in:
+  - s1
+  - s4
+lean:
+  path: lean/Arche/Lessons/Next/N5Irrational/RationalRoot.lean
+  declaration: Arche.Lessons.Next.N5Irrational.RationalRoot.rationalRoot
+  scope: 'For n ≥ 1, integers c_0, …, c_(n-1) and a rational root r of the monic polynomial: for every r = a/b with
+    b ≥ 1, every integer m and every k the number b^(n-1)(r-m)^k is an integer; and r is an integer that divides
+    c_0. The four steps of the prose (all powers of r are integer combinations of the first n; the binomial expansion;
+    the powers of r - ⌊r⌋ tend to 0; c_0 is r times an integer), without primes or a reduced fraction. That the
+    powers of 1/2 have no common denominator is proved separately as RationalRoot.remark.'

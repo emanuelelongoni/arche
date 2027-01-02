@@ -54,12 +54,19 @@ requires:
   reason: Extend the map of symbol sets and choose the map onto the vector space of finite-support functions.
 - atom: grp.free.homs-from-a-free-group
   capability: apply
-  reason: Use that images of generators generate the image and make extension of a surjective assignment
-    surjective.
+  reason: Use that images of generators generate the image and make extension of a surjective assignment surjective.
 - atom: grp.homs.determined-on-generators
   capability: apply
-  reason: Use agreement on the generators to get identity when composing the proposed injection and left
-    inverse.
+  reason: Use agreement on the generators to get identity when composing the proposed injection and left inverse.
 - atom: grp.free.cardinality-of-free-group
   capability: apply
   reason: Compare infinite ranks using the cardinalities of the two groups.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeUniversal2/MapsBetween.lean
+  declaration: Arche.Lessons.GroupProofs.FreeUniversal2.MapsBetween.maps_between_free_groups
+  scope: 'The three statements, for sets of any cardinality in statements 1 and 2, with the retraction in statement
+    2, and the remarks on the converses, among them that F₃ is isomorphic to a subgroup of F₂. The proof follows
+    the text: a surjection or injection of symbols is extended, and a surjection of free groups is composed with
+    the map onto the finitely supported functions from Y to ℤ/2, which are counted when X is finite; for infinite
+    sets the cardinalities of the free groups are compared. The remark on F₃, which the text leaves to an exercise,
+    is proved by a graph with two vertices and four edges.'

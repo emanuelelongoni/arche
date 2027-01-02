@@ -19,6 +19,25 @@ references:
 - grp.actions.false-class-equation-determines-group
 - grp.classification.order-8
 - grp.zoo.q8
+requires:
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: It gives $|\mathrm{cl}(i)| = 8 / 4 = 2$ from the centraliser order $4$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: It defines $C_{Q_8}(i)$ as the elements commuting with $i$, which the quaternion relations decide.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It makes the order of a subgroup containing the four elements $\pm 1, \pm i$ divide $8$ and be a multiple of $4$.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: It defines $\mathrm{cl}(i)$ and the classes whose sizes account for the $8$ elements.
+- atom: grp.cosets.centre
+  capability: read
+  reason: It supplies the notion of $Z(Q_8)$ used to decide that the centre is $\lbrace 1, -1 \rbrace$.
+- atom: grp.actions.class-equation
+  capability: apply
+  reason: It is the equation $8 = 2 + 2 + 2 + 2$, or $8 = 1 + 1 + 2 + 2 + 2$, requested in the question.
 annotations:
   technique_note:
   - None from the registry. The statement asks for the classes and a centraliser; the solution finds the

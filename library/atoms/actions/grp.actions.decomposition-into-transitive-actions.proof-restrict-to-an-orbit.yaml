@@ -45,5 +45,11 @@ requires:
   reason: Use that each point belongs to exactly one orbit.
 - atom: grp.actions.transitive-action
   capability: apply
-  reason: Recognise the restricted actions as transitive because any two points in one orbit are connected
-    by a group element.
+  reason: Recognise the restricted actions as transitive because any two points in one orbit are connected by a
+    group element.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/ActionsSplitIntoOrbits.lean
+  declaration: Arche.Lessons.Catalogue.Actions.ActionsSplitIntoOrbits.disjoint_union_of_transitive
+  scope: All four statements, for arbitrary groups and sets, with the argument of the prose. Statement 3 is expressed
+    by saying that each point lies in exactly one orbit and that each group element keeps every orbit. In statement
+    4 the sets of the family are assumed to be non-empty, which is part of the definition of a transitive action.

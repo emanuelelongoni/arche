@@ -31,11 +31,15 @@ annotations:
 requires:
 - atom: grp.cosets.quotient-group
   capability: apply
-  reason: If a positive multiple of a coset vanishes, that multiple of its representative lies in the
-    torsion subgroup.
+  reason: If a positive multiple of a coset vanishes, that multiple of its representative lies in the torsion subgroup.
 - atom: grp.homs.hom-preserves-structure
   capability: apply
   reason: A positive integer annihilating an element also annihilates its image under a homomorphism.
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: An isomorphism carrying torsion onto torsion induces an isomorphism of the quotients.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianSmithNormalForm1/Torsion.lean
+  declaration: Arche.Lessons.Astra.AbelianSmithNormalForm1.Torsion.properties
+  scope: Positive annihilators define a subgroup. Its quotient has no nonzero torsion. Homomorphisms preserve it
+    and isomorphisms carry it onto torsion and induce the specified quotient isomorphism.

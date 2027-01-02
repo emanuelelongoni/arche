@@ -11,3 +11,13 @@ source:
   first: 493
   last: 501
 references: []
+requires:
+- atom: grp.foundations.hasse-diagram
+  capability: read
+  reason: The comparison of subgroup lattices in the claim uses the subgroup lattice ordered by inclusion.
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: The claim compares the two subgroup lattices through an order isomorphism, so the condition on that bijection must be understood.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The conclusion of the claim is that the two groups are isomorphic, which is the notion of a bijective product-preserving map.

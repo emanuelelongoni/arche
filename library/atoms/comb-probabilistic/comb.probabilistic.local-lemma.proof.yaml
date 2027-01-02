@@ -24,6 +24,13 @@ source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
 references: []
+requires:
+- atom: prob.finite.space
+  capability: read
+  reason: The events $A_i$ and $B_S$ have probabilities such as $P(A_i\mid B_S)$ in a finite probability space.
+- atom: prob.independence.definition
+  capability: read
+  reason: Conditional probabilities and independence are used to replace the numerator $P(A_i\mid B_{S_2})$ by $P(A_i)$.
 proves: comb.probabilistic.local-lemma
 parts:
 - id: idea
@@ -44,6 +51,13 @@ steps:
   title: The example
   after:
   - s2
+techniques:
+- atom: tech.strengthen-the-statement-to-induct
+  citation: The bound $x_i$ is proved for the probability of $A_i$ after any set of other events has been avoided.
+    In this form the bound for smaller sets gives the bound for the larger one.
+  distance: 1
+  span:
+  - s1
 lean:
   path: lean/Arche/Lessons/Probabilistic/LocalLemma.lean
   declaration: Arche.Lessons.Probabilistic.LocalLemma.localLemma

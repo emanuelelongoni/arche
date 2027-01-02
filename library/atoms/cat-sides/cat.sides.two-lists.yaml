@@ -1,0 +1,27 @@
+id: cat.sides.two-lists
+kind: statement
+cluster: cat-sides
+status: draft
+title: Two lists that share out all numbers
+gist: Every division of the positive integers into two endless lists is one staircase, read once by its steps to
+  the right and once by its steps up.
+body: |-
+  Let $\mathbb N=\{0,1,2,\dots\}$. Let $f:\mathbb N\to\mathbb N$ satisfy $f(0)=0$, let $f(m)\le f(m+1)$ for all $m$, and let $f$ take arbitrarily large values. For $y\in\mathbb N$ let $g(y)$ be the greatest $m$ with $f(m)\le y$. So
+  $$f(m)\le y\iff m\le g(y)\qquad(m,y\in\mathbb N).$$
+
+  (a) Every positive integer occurs exactly once in exactly one of the two lists
+  $$m+f(m)\quad(m=1,2,3,\dots)\qquad\text{and}\qquad n+g(n-1)\quad(n=1,2,3,\dots).$$
+
+  (b) Let the set of positive integers be divided into two infinite sets $A$ and $B$. There is exactly one such $f$ for which the first list runs through $A$ in increasing order. The second list then runs through $B$ in increasing order.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.adjunction.posets
+  capability: read
+  reason: The two maps answer each other in the sense defined there.
+relations:
+- relation: illuminates
+  target: nt.approx.beatty
+  reason: That theorem is the case of a staircase that follows a straight line.

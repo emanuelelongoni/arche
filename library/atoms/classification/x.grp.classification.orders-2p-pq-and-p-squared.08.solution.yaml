@@ -19,6 +19,22 @@ references:
 - grp.classification.false-each-twist-a-new-group
 - grp.classification.twist-up-to-generator-change
 - grp.products.semidirect-isomorphism-criterion
+requires:
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: The order-of-a-power statement explains why $b^2$ has order $3$ here.
+- atom: grp.classification.twist-congruence
+  capability: apply
+  reason: It supplies the twist notion used when the twist of $b^2$ is computed as $4^2=16 \equiv 2$.
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: The identity map is an isomorphism because $G_2$ and $G_4$ are the same set of maps.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: Since $a$ has order $7$, the equality $a^{si}=a^{2i}$ forces the exponents to be congruent modulo $7$.
+- atom: nt.division.cancel
+  capability: apply
+  reason: Because $i$ is invertible modulo $7$, cancellation gives $s \equiv 2$.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against what the twist depends on; the flaw is treating

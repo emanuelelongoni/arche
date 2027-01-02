@@ -3,10 +3,10 @@ kind: comparison
 cluster: actions
 status: draft
 body: '**Comparing the two proofs.** Both rest on the same fact, that only the identity fixes an injective
-  colouring; they differ only in how they turn it into a count, by orbit sizes in Proof A and by averaging
-  in Proof B. By the standard of this library they are one idea in two packagings. Proof A says more:
+  colouring; they differ only in how they turn it into a count, by orbit sizes in the free-action proof and by averaging
+  in the averaging proof. By the standard of this library they are one idea in two packagings. The free-action proof says more:
   it names the structure (a free action, all orbits of size $|G|$), which is what makes $|I|/|G|$ a whole
-  number. Proof B shows the theorem as the extreme case of the averaging formula, in which every term
+  number. The averaging proof shows the theorem as the extreme case of the averaging formula, in which every term
   but one vanishes.'
 source:
   path: lessons/groups/actions/12-colourings.md
@@ -16,3 +16,19 @@ source_proof_group:
 - grp.actions.distinct-colourings.proof-the-action-on-bijections-is-free
 - grp.actions.distinct-colourings.proof-only-the-identity-fixes-one
 references: []
+requires:
+- atom: grp.actions.distinct-colourings.proof-the-action-on-bijections-is-free
+  capability: read
+  reason: This is the free-action proof being compared, the one that packages the count as orbits of size $|G|$.
+- atom: grp.actions.distinct-colourings.proof-only-the-identity-fixes-one
+  capability: read
+  reason: This is the averaging proof whose formula the comparison contrasts with the free-orbit count.
+- atom: grp.actions.free-action
+  capability: read
+  reason: The comparison speaks of a free action when it says all orbits have size $|G|$ and makes $|I|/|G|$ a whole number.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: recognise
+  reason: It lets the reader see why a free action has all orbits of size $|G|$, as the comparison asserts.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: The averaging formula used by the second proof is the orbit-counting average of fixed points.

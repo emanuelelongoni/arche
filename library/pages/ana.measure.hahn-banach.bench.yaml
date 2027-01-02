@@ -1,0 +1,48 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: '$p(x + y) \le p(x) + p(y)$ for all $x$ and $y$'
+- id: B
+  says: '$p(tx) = t\,p(x)$ for all real $t \ge 0$'
+- id: C
+  says: '$U$ is a subspace, and $f$ is linear on it'
+- id: D
+  says: '$f \le p$ on $U$'
+lines:
+- says: 'Let $v$ be a vector outside $U$. For $x, y \in U$ we have $f(x) + f(y) = f(x + y) \le p(x - v) + p(y + v)$.'
+  uses: [A, C, D]
+- says: 'So there is a number $c$ with $f(x) - p(x - v) \le c \le p(y + v) - f(y)$ for all $x, y \in U$.'
+  uses: [1]
+- says: 'For every number $c$ the rule $x + tv \mapsto f(x) + tc$ is well defined and linear on $U + \mathbb Rv$, and it extends $f$.'
+  uses: [C]
+- says: 'With the $c$ of line 2 this extension is at most $p$ on $U + \mathbb Rv$. For $t \ne 0$ divide by $|t|$.'
+  uses: [2, 3, B, D]
+- says: 'Among all linear extensions of $f$ to subspaces that stay at most $p$, there is one that cannot be extended further in this way.'
+  uses: [C, D]
+- says: 'It is defined on the whole of $V$. Otherwise line 4, applied to it, would extend it.'
+  uses: [4, 5]
+without:
+  A:
+    instead: '$p(x + y)$ may be larger than $p(x) + p(y)$'
+    stands: [3, 5]
+    why: 'Line 1 falls. A lower bound may then lie above an upper one.'
+    still: 'Line 5 speaks of extensions that exist. Perhaps $f$ itself is the last one.'
+    example: 'In the plane let $p(a, b) = |a|$ for $b = 0$ and $p(a, b) = 0$ for $b \ne 0$. On the line $b = 0$ let $f(a, 0) = a$. A linear $F \le p$ would be at most $0$ outside this line. So it would be at most $0$ everywhere, and then it is $0$.'
+  B:
+    instead: '$p(tx) = t\,p(x)$ may hold for fractions $t \ge 0$ only'
+    stands: [1, 2, 3, 5]
+    why: 'Line 4 falls. One may divide by $|t|$ only if $|t|$ is a fraction.'
+    still: 'Lines 1 and 2 use no factor in front of a vector except $-1$, and this one stands in front of $v$ and not in front of $p$.'
+    example: 'Take a basis of the real numbers over the fractions that contains $1$ and $\sqrt2$, and an additive $p : \mathbb R \to \mathbb R$ with $p(1) = 1$ and $p(\sqrt2) = 0$. Let $U = \{0\}$. If $F(x) = cx \le p(x)$ for all $x$, then $x = \pm1$ gives $c = 1$, and $x = \sqrt2$ gives $\sqrt2 \le 0$.'
+  C:
+    instead: '$U$ may contain only sums and positive multiples of its vectors, and $f$ respects these'
+    stands: [1, 2]
+    why: 'Line 3 falls. A vector may be $x + tv$ in several ways, with different values.'
+    still: 'Lines 1 and 2 use only sums of vectors of $U$.'
+    example: 'On the line let $p(x) = |x|$, let $U$ be the numbers $x \ge 0$, and let $f(x) = -2x$. Then $f \le p$ on $U$. The only linear extension is $F(x) = -2x$, and $F(-1) = 2$ is more than $p(-1) = 1$.'
+  D:
+    instead: '$f$ may be larger than $p$ at some vector of $U$'
+    stands: [3]
+    why: 'Lines 1 and 5 fall. Not even $f$ itself stays below $p$.'
+    still: 'Line 3 does not speak of $p$.'
+    example: 'Every extension has the values of $f$ on $U$. So there is nothing to hope for.'

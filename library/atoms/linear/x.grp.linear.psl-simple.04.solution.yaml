@@ -15,8 +15,8 @@ source:
 solves: x.grp.linear.psl-simple.04
 techniques:
 - atom: tech.catch-one-generator-and-conjugate
-  citation: '[[tech.catch-one-generator-and-conjugate]]: one subgroup $Q$ is caught, and transitivity
-    spreads it to all its conjugates.'
+  citation: '[[tech.catch-one-generator-and-conjugate]]: one subgroup $Q$ is caught, and transitivity spreads it
+    to all its conjugates.'
 references:
 - grp.linear.a5-by-iwasawa
 - grp.linear.false-transvections-conjugate-in-sl2
@@ -24,11 +24,33 @@ references:
 - grp.linear.psl-simple.proof-iwasawa-on-projective-space
 - grp.linear.sl-two-transitive-on-points
 - tech.catch-one-generator-and-conjugate
+requires:
+- atom: grp.linear.sl-two-transitive-on-points
+  capability: apply
+  reason: The missing step is precisely the transitivity of $SL_n(F)$ on the points of $P^{n-1}(F)$, giving $g \cdot \langle e_1 \rangle = \langle u \rangle$.
+- atom: grp.linear.point-stabiliser-structure
+  capability: apply
+  reason: Statement 5 describes $gQg^{-1}$ as the group of $I$ and the transvections with direction $g \cdot \langle e_1 \rangle$, which verifies step 3.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: With $d = \mathrm{diag}((\det g_0)^{-1}, 1, \dots, 1)$ one computes $\det(g_0d) = 1$.
+- atom: grp.linear.special-linear-group
+  capability: apply
+  reason: The condition $g_0d \in SL_n(F)$ is exactly determinant $1$.
+- atom: grp.linear.iwasawa
+  capability: read
+  reason: Hypothesis (iii) is about conjugates by elements of $S = SL_n(F)$, which explains why a conjugate in $GL_n(F)$ alone is not enough.
 annotations:
   technique_note:
-  - '[[tech.catch-one-generator-and-conjugate]]: one subgroup $Q$ is caught, and transitivity spreads
-    it to all its conjugates.'
+  - '[[tech.catch-one-generator-and-conjugate]]: one subgroup $Q$ is caught, and transitivity spreads it to all
+    its conjugates.'
   related_uses:
-  - Step (d) of [[grp.linear.psl-simple.proof-iwasawa-on-projective-space]]; the same care about which
-    group does the conjugating is the point of [[grp.linear.false-transvections-conjugate-in-sl2]]; for
-    $A_5$ the analogous step is statement 3 of [[grp.linear.a5-by-iwasawa]].
+  - Step (d) of [[grp.linear.psl-simple.proof-iwasawa-on-projective-space]]; the same care about which group does
+    the conjugating is the point of [[grp.linear.false-transvections-conjugate-in-sl2]]; for $A_5$ the analogous
+    step is statement 3 of [[grp.linear.a5-by-iwasawa]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B36.lean
+  declaration: Arche.Lessons.Sol.L4.B36.ex04
+  scope: 'For every field and every n at least 2: a g in SL exists, gQg^-1 is exactly I and the transvections with
+    direction u and contains the given transvection, and a g0 in GL can be replaced by g0 d in SL with the same
+    conjugate of Q.'

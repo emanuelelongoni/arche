@@ -34,3 +34,22 @@ source:
 references:
 - grp.homs.aut-of-cyclic
 - grp.homs.determined-on-generators
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Both cases start from a cyclic group of order $n$ written additively and ask whether its automorphism group is cyclic.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The assertion that the group of order $4$ is not cyclic because no element has order $4$ uses the link between the order of a cyclic group and the order of its generator.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Both cases describe every automorphism of a cyclic group, so the reader needs the definition of an automorphism and of the automorphism group.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Each power map is called a homomorphism because multiplication by $k$ respects addition, so the reader needs the homomorphism definition.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The conclusion that the group of order $4$ is not cyclic rests on the list of element orders, since no element has order $4$.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: The text concludes that $f=\mu_k$ with $k=f(1)$ because an automorphism is fixed by the image of the generator $1$.

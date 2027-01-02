@@ -1,0 +1,29 @@
+id: x.grp.portrait.left-and-right
+kind: problem
+cluster: grp-portraits
+status: draft
+title: Can a tetrahedron be told from its mirror image?
+gist: The turns of a regular tetrahedron form a group of permutations of its corners, and one asks which relabellings
+  a reader of the group would not notice.
+body: |-
+  The twelve turns of a regular tetrahedron give the twelve even permutations of its four corners. Someone gets a list of these twelve permutations, with the corners called $1,2,3,4$, but does not see the tetrahedron.
+
+  (a) Which permutations of the four names leave the list as a whole unchanged?
+
+  (b) Which automorphisms of the group are visible on the corners?
+
+  (c) Look at the solid from outside with the corner $4$ away from you. Then $1,2,3$ stand either clockwise or anticlockwise. Can this be found from the list? What is lost, compared with the group $S_3$ of an equilateral triangle, where nothing is lost?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.zoo.a4-automorphisms
+  capability: apply
+  reason: The automorphisms of $A_4$ are the conjugations by elements of $S_4$.
+exercises:
+- atom: grp.portrait.relabelling
+  capability: apply
+cue: hinted
+difficulty:
+- idea

@@ -65,7 +65,7 @@ theorem pointwise_limit_not_continuous :
     powerLimit_jumps (claim _ _ (fun n _ => c n) power_tendsto).continuousAt⟩
 
 /-- Two limits in two orders. For `x → 1` from below and then `n → ∞` the result is `1`; for
-`n → ∞` and then `x → 1` it is `0`. -/
+`n → ∞` and then `x → 1` from below it is `0`. -/
 theorem two_orders :
     (∀ n : ℕ, Tendsto (fun x : ℝ => x ^ n) (𝓝[<] 1) (𝓝 1)) ∧
     Tendsto (fun _ : ℕ => (1 : ℝ)) atTop (𝓝 1) ∧
@@ -77,7 +77,7 @@ theorem two_orders :
   simpa using h.tendsto.mono_left nhdsWithin_le_nhds
 
 /-- Where the argument breaks. (1) Near `1` a small value of `xⁿ` needs a large `n`: every `N` has
-an `x < 1` with `xⁿ ≥ 1/2` for all `n ≤ N`. (2) `xⁿ` falls just below `1` with slope `n`.
+an `x < 1` with `xⁿ ≥ 1/2` for all `n ≤ N`. (2) At `1` the function `xⁿ` has the slope `n`.
 (3) For every `n` the points closer to `1` than some `δ` do have `xⁿ` near `1`. (4) But the two
 steps are never short together: `xⁿ` and `1 - xⁿ` are not both less than `1/2`. -/
 theorem pointwise_break :

@@ -13,3 +13,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The claim concerns a faithful irreducible representation over $\mathbb{C}$, both notions defined there.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The condition is on the centre of a finite group, which is defined there.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The question asks whether the centre being cyclic guarantees such a representation, and cyclic is defined there.

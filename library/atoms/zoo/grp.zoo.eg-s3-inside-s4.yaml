@@ -12,3 +12,22 @@ source:
   first: 419
   last: 421
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The example concerns subgroups of $S_4$ acting on its four points, with permutations of the remaining points.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The subgroups fixing one point are identified as point stabilisers in the natural action.
+- atom: grp.actions.stabiliser-is-subgroup
+  capability: recognise
+  reason: The permutations fixing one point form a subgroup of $S_4$, as the text requires before calling them stabilisers.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: The orbit of one of the four points has size $4$, so the orbit-stabiliser index formula gives index $4$.
+- atom: grp.actions.stabilisers-conjugate
+  capability: recognise
+  reason: The four point stabilisers are all conjugate because they are stabilisers of points in the same orbit.
+- atom: grp.zoo.s4-subgroups-of-order-6
+  capability: read
+  reason: The statement that these four copies are the only subgroups of $S_4$ isomorphic to $S_3$ is the classification of subgroups of order $6$.

@@ -24,3 +24,19 @@ references:
 - grp.homs.aut-of-s3
 - grp.products.goursat
 - grp.zoo.s3
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The subgroups and normal subgroups of $S_3$ used to form the sections come from its data sheet.
+- atom: grp.products.goursat
+  capability: apply
+  reason: The count of subgroups of $S_3\times S_3$ chooses a section on each side with isomorphic quotients and an isomorphism between them.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $S_3\times S_3$ and the products $A\times B$ are direct products.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The factors $1$ and $2$ for quotients of orders $2$ and $3$ use the number of automorphisms of the corresponding cyclic groups.
+- atom: grp.homs.aut-of-s3
+  capability: apply
+  reason: The factor $6$ in the count is the order of the automorphism group of $S_3$.

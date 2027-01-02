@@ -18,3 +18,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The question concerns cosets $t+\mathbb{Z}$ and the group structure of $\mathbb{R}/\mathbb{Z}$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: It asks whether each induced map from $\mathbb{R}/\mathbb{Z}$ to itself is an isomorphism.

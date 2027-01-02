@@ -15,3 +15,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The question is set in $D_4$ and uses its rotation $r$, reflection $s$ and half turn $r^2$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The rule is stated on left cosets $aH$ and $bH$ of a subgroup $H$, so the definition of cosets is needed.

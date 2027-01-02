@@ -1,0 +1,41 @@
+id: x.prob.martingales.double-or-less
+kind: problem
+cluster: prob-martingales
+status: draft
+title: Half as much again, or half
+gist: A fair game in which the fortune is multiplied at each round, and in which almost everybody is ruined in the
+  end.
+body: |-
+  You begin with $M_0=1$. In each round a fair coin is tossed. For heads your fortune is multiplied by $\frac32$, and for tails by $\frac12$.
+
+  (a) Show that this is a fair game and that your mean fortune after $n$ rounds is $1$.
+
+  (b) Show that almost surely your fortune tends to $0$. You need no theorem about averages.
+
+  (c) Is $M_n$ for each $n$ the mean of the limit, given the first $n$ tosses?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.chance.endless
+  capability: read
+  reason: The statements about almost sure convergence of the fortune as the fair coin is tossed for ever need the probability on infinite sequences of tosses.
+- atom: prob.finite.martingale
+  capability: read
+  reason: Part (a) asks to show that the game is fair, which means that the expected next fortune given the past equals the present fortune.
+- atom: prob.finite.expectation
+  capability: apply
+  reason: The mean fortune after $n$ rounds is computed from the independent factors by the rule $E(XY)=E(X)E(Y)$.
+- atom: prob.martingales.conditional
+  capability: read
+  reason: Part (c) asks whether $M_n$ is the mean of the limit given the first $n$ tosses, which is the conditional expectation of the limit.
+- atom: ana.line.supremum
+  capability: read
+  reason: Parts (b) and (c) speak of a fortune tending to $0$ and of its limit, so the notion of convergence of real numbers is needed.
+exercises:
+- atom: prob.martingales.no-debts
+  capability: recognise
+cue: unnamed
+difficulty:
+- idea

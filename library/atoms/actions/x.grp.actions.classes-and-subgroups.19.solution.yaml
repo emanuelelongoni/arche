@@ -21,6 +21,16 @@ techniques: []
 references:
 - grp.actions.commuting-pairs
 - grp.products.direct-product
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Products and inverses are coordinatewise, so $(g,h)(x,y)(g,h)^{-1}=(g x g^{-1},\ h y h^{-1})$.
+- atom: grp.actions.conjugacy-class
+  capability: apply
+  reason: The class of $(x,y)$ is $\mathrm{cl}_G(x)\times\mathrm{cl}_H(y)$, so the classes correspond to pairs of classes.
+- atom: grp.actions.commuting-pairs
+  capability: apply
+  reason: It gives that the probability is $k(G\times H)/|G\times H|=(k(G)/|G|)(k(H)/|H|)$.
 annotations:
   technique_note:
   - None from the registry. Conjugation in a direct product is computed coordinate by coordinate.

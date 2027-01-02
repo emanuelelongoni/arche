@@ -28,6 +28,19 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: ana.measure.space
+  capability: read
+  reason: It works with Borel measures $\mu_i$ of total weight $1$ and sets $S\subseteq[0,1]$ of prescribed measure.
+- atom: ana.measure.continuity
+  capability: apply
+  reason: Continuity of $t\mapsto\mu_i(S\cap[0,t])$ follows because $\mu_i(S\cap(s,t])\to0$ when $s$ and $t$ approach each other.
+- atom: ana.cont.continuous
+  capability: read
+  reason: The proof establishes that $t\mapsto\mu_i(S\cap[0,t])$ is continuous from the convergence of its values, so it uses the definition of continuity for real functions.
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: The intermediate value theorem gives a Borel set $S'\subseteq S$ with $\mu_i(S')=c$ between the endpoint values $0$ and $\mu_i(S)$.
 proves: comb.cooperation.envy-free
 parts:
 - id: idea

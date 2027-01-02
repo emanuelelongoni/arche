@@ -1,0 +1,60 @@
+id: ring.near.rank-idempotents.proof
+kind: proof
+cluster: ring-near
+status: draft
+title: The determinant is multiplicative
+gist: Two matrices of this form have a product of the same form, and comparing the coefficients of the product of
+  their determinants gives the equations.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $S$ and $T$ be two variables. Since $E^2=E$, we have
+  $$\bigl(1+(T-1)E\bigr)\bigl(1+(S-1)E\bigr)=1+\bigl((T-1)+(S-1)+(T-1)(S-1)\bigr)E=1+(TS-1)E .$$
+
+  *Step 2.* Let $\varphi(T)=\det(1+(T-1)E)$. By Step 1 and [[lin.exterior.multiplicative]] $\varphi(T)\varphi(S)=\varphi(TS)$. So $\sum_{r,s}e_re_sT^rS^s=\sum_re_rT^rS^r$. Comparing coefficients gives $e_r^2=e_r$ and $e_re_s=0$ for $r\ne s$. Moreover $\sum_re_r=\varphi(1)=\det1=1$. This proves (a).
+
+  *Step 3.* Over the field $k(P)$ the matrix $E$ is similar to a diagonal matrix with $r$ entries $1$ and the others $0$, by [[lin.annihilate.eg-projection]]. So over $k(P)$ we have $\varphi(T)=T^r$. This proves (b).
+
+  *Step 4.* In (c) each $e_r$ is $0$ or $1$. Their sum is $1\ne0$, so some $e_r$ is $1$. For $s\ne r$ we get $e_s=e_re_s=0$. By (b) the rank is $r$ at every prime ideal. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.near.rank-idempotents
+requires:
+- atom: lin.exterior.multiplicative
+  capability: apply
+  reason: The determinant of a product is the product of the determinants.
+- atom: lin.annihilate.eg-projection
+  capability: apply
+  reason: Over a field an idempotent matrix is diagonal in a suitable basis.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $S$ and $T$ be two variables.
+  title: A product
+- id: s2
+  output: Let $\varphi(T)=\det(1+(T-1)E)$.
+  title: Coefficients
+  after:
+  - s1
+- id: s3
+  output: Over the field $k(P)$ the matrix $E$ is similar to a diagonal matrix with $r$ entries $1$ and the others
+    $0$, by [[lin.annihilate.eg-projection]].
+  title: The value at a point
+- id: s4
+  output: In (c) each $e_r$ is $0$ or $1$.
+  title: Only two idempotents
+  after:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N1Near/RankIdempotents.lean
+  declaration: Arche.Lessons.Next.N1Near.RankIdempotents.rank_idempotents
+  scope: 'Parts (a), (b), (c) for every commutative ring, the existence and uniqueness of the coefficients e_0,
+    ..., e_n, and the example E = (3) over Z/6 with 4 + 3T, the rank 0 at (3) and 1 at (2), and 4 and 3 as the only
+    idempotents other than 0 and 1. The four steps are followed: the product of the two matrices, the multiplicative
+    determinant with comparison of coefficients in R[T][S], similarity to a diagonal matrix over k(P), and the sum
+    of the e_r for (c). That the determinant is multiplicative is taken from Mathlib.'

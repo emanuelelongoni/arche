@@ -5,6 +5,8 @@ status: draft
 commission: the reading "when-factors-are-ideals" of the inquiry "whole-numbers" in docs/proposals/levels (lane numbers of docs/commissions/first-readings)
 checks: dev.nt.whole.splitting.no-number-to-divide/checks/
 mathematics: dev.nt.whole.splitting.no-number-to-divide/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: nt.whole.gaussian-table, capability: read}
   - {atom: nt.whole.index, capability: apply}
@@ -75,7 +77,7 @@ $$(21) = P\,\bar P\,Q\,\bar Q .$$
 
 [The missing factor does exist][^elsewhere], but not among our numbers.
 
-[^elsewhere]: *In a larger field.* One calculates $P^2 = (2 + s)$. So if there were a number for $P$, its square would be $2 + s$, up to the sign. Let $\rho$ be a complex number with $\rho^2 = 2 + s$. Then $\rho$ is whole, and one can show that $P$ consists of those $a + bs$ for which $\frac{a + bs}\rho$ is whole. The small world had its missing $3$ in the same way: outside.
+[^elsewhere]: *In a larger field.* One calculates $P^2 = (2 + s)$. So if there were a number for $P$, its square would be $2 + s$, up to the sign. Let $\rho$ be a complex number with $\rho^2 = 2 + s$. Then $\rho$ is whole, and $P$ consists of those $x = a + bs$ for which $\frac x\rho$ is whole. For $\frac x\rho$ is whole exactly if its square $\frac{x^2}{2 + s}$ is, that is, if $x^2$ lies in $(2 + s) = P^2$. And this holds exactly if $x$ lies in $P$. For if $x$ does not lie in $P$, then $x - 1$ or $x + 1$ does, so $x^2 - 1$ does, and $x^2$ does not. The small world had its missing $3$ in the same way: outside.
 
 [^ways]: ![ways]
   Four ideals can be joined in pairs in three ways. Each pair gives the ideal of a number.
@@ -99,6 +101,10 @@ For ideals $I, J \ne 0$ we have $N(IJ) = N(I)N(J)$, and $N((\alpha)) = |N(\alpha
 We [use this without its proof][^conjugate]. It shows once more why $P$ does not consist of the multiples of one number. This number would have the norm $3$ or $-3$.
 
 [^conjugate]: [The whole argument](/atom/nt.ideals.norm). For $P$ we have just checked the first formula by hand.
+
+:::note
+*What $s$ does to $P$.* Each element of $P$ is $3x + (-1 + s)y$ with exactly one pair of integers $x, y$. Multiplication by $s$ sends $3$ to $1 \cdot 3 + 3(-1 + s)$, and it sends $-1 + s$ to $-2 \cdot 3 - (-1 + s)$. So it is the integer matrix $\begin{pmatrix}1&-2\\3&-1\end{pmatrix}$, and the square of this matrix is $-5$. If $P$ consisted of the multiples of one number $\alpha$, then in the basis $\alpha$, $s\alpha$ the matrix would be $\begin{pmatrix}0&-5\\1&0\end{pmatrix}$. Up to an integer change of basis there are [exactly two integer matrices of size two with the square $-5$](/atom/mod.grid.minus-five). As $P$ does not consist of the multiples of one number, ours is not the second one in another basis. So it belongs to the other class.
+:::
 
 When can an ideal not be split any more? For numbers there were two answers, and the strong one was called *prime*. We take the same word: an ideal $J$ other than $0$ and $\mathcal O$ is [a prime ideal][^prime] if it contains a product only if it contains one of the factors.
 
@@ -144,7 +150,7 @@ So one sees three kinds again. With $r$ also $-r$ is a value, and $(p, s - r)(p,
 
 [^adjoin]: One takes the polynomials over the integers modulo $p$, and puts $X^2 + 5$ equal to zero. This is a field exactly if the polynomial cannot be split. [How does one adjoin a root?](/read/dev.ring.quotient.kill.adjoin-root)
 
-In every quadratic field the same thing happens. [We state it without proof][^quadratic]:
+In every quadratic field the same thing happens, and [for the same reason][^quadratic]:
 
 [^quadratic]: [The proof](/atom/nt.ideals.split) is the calculation that we have just done, with a generator of all whole numbers in the place of $s$.
 
@@ -172,6 +178,8 @@ Only $29 = 3^2 + 5 \cdot 2^2$. So a prime can split without being a norm. Whethe
 
 ::drills sorts
 
+::live nt-whole/values
+
 ## Read it off a polynomial
 
 For fields of higher degree the same idea works. Let $\theta$ be a whole number with $K = \mathbb Q(\theta)$, and let $m$ be its minimal polynomial. Let $\mathbb Z[\theta]$ be the ring of all integer combinations of powers of $\theta$. A value for $\theta$ modulo $p$ is a root of $m$ modulo $p$. But now there may be values in larger fields, and these belong to irreducible factors of higher degree.
@@ -184,9 +192,9 @@ $$m \equiv m_1^{e_1} \cdots m_g^{e_g} \pmod p$$
 with integer polynomials $m_i$ of the degrees $d_i$ and the leading coefficient $1$ that are different and irreducible modulo $p$. Then $p\mathcal O = Q_1^{e_1} \cdots Q_g^{e_g}$ with the different prime ideals $Q_i = (p, m_i(\theta))$, and $\mathcal O/Q_i$ has $p^{d_i}$ elements.
 :::
 
-This was found by Kummer and Dedekind. [We use it without proof][^kummer].
+This was found by Kummer and Dedekind. [The reason is one that we have seen][^kummer].
 
-[^kummer]: [The statement and its proof](/atom/nt.frobenius.factorisation). The reason is the one that we have seen: modulo $p$ the ring $\mathbb Z[\theta]$ is the ring of polynomials with $m$ put equal to zero. If $p$ does not divide the index, $\mathcal O$ is the same modulo $p$.
+[^kummer]: [The statement and its proof](/atom/nt.frobenius.factorisation). Modulo $p$ the ring $\mathbb Z[\theta]$ is the ring of polynomials with $m$ put equal to zero. If $p$ does not divide the index, $\mathcal O$ is the same modulo $p$.
 
 :::pause
 The words about the index are easily forgotten. Take $K = \mathbb Q(\sqrt5)$ and $p = 2$. What does the polynomial $X^2 - 5$ suggest? What does $X^2 - X - 1$ say, the polynomial of $\frac{1 + \sqrt5}2$?
@@ -208,6 +216,8 @@ So [four different things happen][^types]. The prime $2$ is inert, and $\mathcal
   Each prime number fills the length $3$, the degree of the field. A block is a prime ideal $Q_i$, and its length is $f_i$. For $23$ one of the ideals occurs twice.
 
 ::drills cubic
+
+::live nt-whole/blocks
 
 :::write whole-proof proof | From memory: the factor that is missing
 Let $s = \sqrt{-5}$, and let $P$ be the set of all $a + bs$ with integers $a, b$ for which $a + b$ is divisible by $3$. Let $\bar P$ be the set of all $a - bs$ with $a + bs$ in $P$. Prove:
@@ -236,7 +246,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Two factorisations that do not agree may be two ways to join smaller pieces.
 - To find prime ideals, look for values: what can stand for $\theta$ modulo $p$?
 - Before you use a theorem, check every condition, also the one that is easily overlooked. Here it was the index.
-- That a prime splits does not mean that there is a number which divides it.
+- That a prime splits does not mean that some number other than $1$, $-1$, the prime and its negative divides it.
 :::
 
 ## Problems

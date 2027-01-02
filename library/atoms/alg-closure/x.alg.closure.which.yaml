@@ -23,6 +23,22 @@ source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
+requires:
+- atom: grp.order.closure-operator
+  capability: read
+  reason: The question asks which families are the closed sets of a closure operator under the defining intersection and closure properties.
+- atom: grp.order.algebraic-closure-operator
+  capability: read
+  reason: For each family that gives a closure operator one must decide whether it is algebraic.
+- atom: geo.between.convex
+  capability: read
+  reason: Part (a) concerns the family of convex subsets of the plane.
+- atom: grp.order.binary-relation
+  capability: read
+  reason: Parts (e) and (f) view relations, and thus partial orders and transitive relations, as subsets of $S\times S$.
+- atom: grp.order.poset
+  capability: read
+  reason: Part (e) asks whether the partial orders on a set with at least two elements form a closed family.
 exercises:
 - atom: grp.order.closure-operator
   capability: apply

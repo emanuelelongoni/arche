@@ -18,3 +18,28 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The last part uses $A_4$ and its intersection with $H$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The first part names a concrete double transposition in cycle notation.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Each part asks for a subgroup of $S_4$.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The requested subgroups have stated orders in several parts.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: One part asks for a subgroup isomorphic to the Klein four-group.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The Klein four-group named in that part must be known.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: One part asks for a Klein four subgroup that is not normal.
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: The subgroup $V$ in the last part is the normal four-group of $S_4$.

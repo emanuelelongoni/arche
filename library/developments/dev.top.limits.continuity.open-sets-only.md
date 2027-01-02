@@ -5,10 +5,12 @@ status: draft
 commission: the reading "what-open-sets-keep" of the inquiry "opens" in docs/proposals/levels, written as one of four sample readings (docs/proposals/courses/README.md)
 checks: dev.top.limits.continuity.open-sets-only/checks/
 mathematics: dev.top.limits.continuity.open-sets-only/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
-How far is it from $(0,0)$ to $(3,4)$? [Three travellers answer][^three]. A crow says $5$. A taxi, which must follow the streets, says $7$. The king of a chessboard, who may step diagonally, says $4$.
+How far is it from $(0,0)$ to $(3,4)$? [Three travellers answer][^three]. A crow says $5$. A taxi, which must follow the streets, says $7$. The king of a chessboard, who may step diagonally, says $4$. The streets run along the two axes, so the taxi adds the two changes of the coordinates. The king's number is the larger of the two changes. Let these two rules hold for all points of the plane, also between the squares.
 
 [^three]: ![three]
   One pair of points, three distances.
@@ -53,6 +55,8 @@ Yes, and [the triangle inequality shows it][^inner]. Let $q$ be in $B(p, r)$, an
 [^inner]: ![inner]
   The nearer $q$ is to the rim, the smaller the ball. There is always one.
 
+::live top-limits/ball-in-ball
+
 Now the distance can leave the sentence.
 
 > A sequence converges to $p$ exactly when every open set that contains $p$ contains all its terms from some place on.
@@ -73,6 +77,8 @@ Suppose this holds at every point, and let $V$ be an open set in $Y$. [Where doe
 Conversely, suppose that $f^{-1}(V)$ is open for each open $V$. Given $p$ and $\varepsilon$, let $V$ be the ball $B(f(p), \varepsilon)$. A ball is open, so $f^{-1}(V)$ is open, and it contains $p$, so it contains a ball around $p$. Its radius is the $\delta$ we were asked for.
 
 > $f$ is continuous exactly when $f^{-1}(V)$ is open for every open $V$.
+
+::live top-limits/own-curve
 
 The new sentence is shorter, and it is easier to use. Suppose $f : X \to Y$ and $g : Y \to Z$ are continuous, and $W$ is open in $Z$. Then $(g \circ f)^{-1}(W) = f^{-1}(g^{-1}(W))$ is open. So $g \circ f$ is continuous, and nobody had to choose a $\delta$.
 
@@ -132,7 +138,7 @@ Can this happen on one and the same set? Find a second distance on the real numb
 Measure in the interval: let $d_h(x, y) = |h(x) - h(y)|$. Since $h$ matches the open sets, nothing changes for them. But the distance of $m$ and $n$ is now $\left|\frac1{1+m} - \frac1{1+n}\right|$, which is small when both are large. The terms crowd together, and as before they converge to nothing.
 :::
 
-*Whether* a sequence converges can be seen from the open sets. That it *ought* to converge cannot. This is worth remembering when a theorem asks for a complete space, as [the theorem on contractions](/atom/ana.contract.banach) does. Its conclusion is that a certain sequence converges. Its hypotheses speak of a distance, and must.
+*Whether* a sequence converges can be seen from the open sets. That it *ought* to converge cannot. This is worth remembering when a theorem asks for a complete space, as [the theorem on contractions](/atom/ana.contract.banach) does. It says, among other things, that certain sequences converge. Its hypotheses speak of a distance, and must.
 
 ::drills lost
 
@@ -188,7 +194,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - When several descriptions disagree and still give the same answers, ask what the answers depend on. That is the thing to define.
 - A good definition is often an old theorem, used where the theorem could not be stated before.
-- Maps carry points forwards and properties backwards. Test a map by pulling open sets back.
+- A map carries points forwards, and it pulls sets back. Test a map by pulling open sets back.
 - After forgetting something, ask twice: which words have lost their meaning, and what can now exist that could not before.
 - The smallest strange example may be the one that explains the definition.
 :::
@@ -214,7 +220,7 @@ Only the triangle inequality needs work. Let $a = d(x,y)$, $b = d(x,z)$, $c = d(
 
 $$\begin{aligned} \frac{a}{1+a} &\le \frac{b+c}{1+b+c} \\ &= \frac{b}{1+b+c} + \frac{c}{1+b+c} \\ &\le \frac{b}{1+b} + \frac{c}{1+c} . \end{aligned}$$
 
-For $0 < r < 1$ we have $\frac{t}{1+t} < r$ exactly when $t < \frac{r}{1-r}$. So the ball of radius $r$ for $d'$ is the ball of radius $\frac{r}{1-r}$ for $d$. Conversely the ball of radius $s$ for $d$ is the ball of radius $\frac{s}{1+s}$ for $d'$. So a set surrounds a point for $d$ exactly when it does for $d'$.
+For $0 < r < 1$ we have $\frac{t}{1+t} < r$ exactly when $t < \frac{r}{1-r}$. So the ball of radius $r$ for $d'$ is the ball of radius $\frac{r}{1-r}$ for $d$. Conversely the ball of radius $s$ for $d$ is the ball of radius $\frac{s}{1+s}$ for $d'$. A ball of radius $1$ or more for $d'$ contains the ball of radius $\frac12$, so radii below $1$ are enough. So a set surrounds a point for $d$ exactly when it does for $d'$.
 :::
 
 :::write limits proof | How many limits?

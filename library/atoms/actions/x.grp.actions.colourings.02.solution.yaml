@@ -26,6 +26,16 @@ references:
 - grp.actions.eg-six-bead-inventory
 - grp.actions.orbit-counting
 - tech.count-orbits-by-averaging
+requires:
+- atom: grp.actions.bracelet-count
+  capability: apply
+  reason: It gives the even-$n$ bracelet formula, so parts (a) and (c) use $B(6,k)=\frac12 N(6,k)+\frac14(k^3+k^4)$.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: Part (b) averages the fixed colourings over the $12$ symmetries, giving $(15+3+9+9)/12=3$.
+- atom: grp.actions.colouring-action
+  capability: read
+  reason: It defines a colouring and the cycles of a symmetry, which part (b) uses when it tests which colourings a rotation or reflection can fix.
 annotations:
   technique_note:
   - '[[tech.count-orbits-by-averaging]].'

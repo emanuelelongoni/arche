@@ -25,6 +25,19 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: comb.tally.maps
+  capability: apply
+  reason: The counts $(n-1)!$ and $k!\,(n-k)!$ come from arranging the remaining elements after fixing one position, which uses the formulas for arrangements.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The inequality multiplies $|\mathcal F|$ by $k!\,(n-k)!$ and compares it with the total of at most $k$ intervals in each of the $(n-1)!$ arrangements.
+- atom: comb.tally.double-count
+  capability: apply
+  reason: The pairs of an arrangement and a member of $\mathcal F$ that is an interval are counted once from the family and once over the arrangements.
+- atom: comb.count.binomial
+  capability: read
+  reason: The final quotient $\frac{(n-1)!}{(k-1)!\,(n-k)!}$ is the binomial coefficient $\binom{n-1}{k-1}$.
 proves: comb.order.erdos-ko-rado
 parts:
 - id: idea

@@ -20,3 +20,16 @@ source:
   first: 487
   last: 500
 references: []
+requires:
+- atom: grp.series.normal-endomorphism
+  capability: read
+  reason: The table and its explanation classify which endomorphisms of $V_4$, $S_3$, $D_4$ and $Q_8$ are normal, and in $D_4$ and $Q_8$ which are nilpotent.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The counts speak of endomorphisms and automorphisms of the groups and identify the maps $x \mapsto x\, z(x)$ that are automorphisms.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: 'For $D_4$ and $Q_8$ the example counts the four homomorphisms $z : G \to Z$ and uses their values to define endomorphisms.'
+- atom: grp.cosets.centre
+  capability: read
+  reason: The subgroup $Z$ in the discussion of $D_4$ and $Q_8$ is the centre of order $2$, and the four maps into it are determined by that centre.

@@ -6,6 +6,8 @@ commission: doing-and-undoing in docs/proposals/levels/designs/group-laws.yaml
 purpose: >-
   For a reader who begins with groups: what the three laws of a group say and where they come from, why the things that
   can be undone form a group, and how to find them among maps, matrices and residues.
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -49,8 +51,10 @@ Let $a$ exchange the cards in the places $1$ and $2$, and let $b$ exchange those
 First $b$ gives $A, C, B$, and then $a$ gives $C, A, B$. In the other order, $a$ gives $B, A, C$, and then $b$ gives [$B, C, A$][^cards].
 :::
 
+::live grp-foundations/own-steps
+
 [^cards]: ![cards]
-  Read from top to bottom. At the left $b$ is done first, at the right $a$. The dark line follows the card $A$.
+  Read from top to bottom. At the left $b$ is done first, at the right $a$. The thick line follows the card $A$.
 
 Which maps can be undone? To undo $f$ is to find a map $g$ with $gf = \mathrm{id}$ and $fg = \mathrm{id}$.
 
@@ -60,10 +64,12 @@ Let $X$ be a set. A map from $X$ to $X$ can be undone exactly when it is a *bije
 The bijections of $\lbrace 1, \ldots, n \rbrace$ are called *permutations*. There are $n! = n(n-1) \cdots 1$ of them.
 :::
 
-If two elements have [the same image][^three], nobody can tell from the image where it came from. And if an element is not an image, the way back does not know where to send it. Otherwise send every element to the one it came from.
+If two elements have [the same image][^three], nobody can tell from the image where it came from. And if an element $y$ is not an image, then wherever the way back $g$ sends it, $f(g(y))$ is an image, and so it is not $y$. Otherwise send every element to the one it came from.
 
 [^three]: ![three]
   Two maps from $\lbrace 1, 2, 3 \rbrace$ to itself. The first can be undone by turning the arrows round. The second cannot.
+
+::live grp-foundations/own-steps show=undo
 
 ::drills undo-a-map
 
@@ -138,6 +144,8 @@ For $(ab)(b^{-1}a^{-1}) = a(bb^{-1})a^{-1} = aa^{-1} = e$, and in the same way i
 Take the exchanges $a$ and $b$ of the cards. Each is its own inverse. So $a^{-1}b^{-1} = ab$. But $(ab)^{-1} = b^{-1}a^{-1} = ba$, and we have seen that $ab \neq ba$. The rule holds for $a$ and $b$ exactly when $ab = ba$, for $a^{-1}b^{-1}$ is the inverse of $ba$.
 :::
 
+::live grp-foundations/own-steps show=back
+
 With numbers one does not notice this, since for them $ab = ba$.
 
 ::drills in-the-other-order
@@ -188,7 +196,7 @@ For larger $n$ put them into the upper left corner of the identity matrix.
 
 ## The clock again
 
-On a clock $9 + 5 = 2$. In general let $n \ge 1$, and say that two integers have the same *residue* modulo $n$ if their difference is a multiple of $n$. There are $n$ residues, those of $0, 1, \ldots, n - 1$: every integer has the residue of its remainder on division by $n$. We often write $a$ also for the residue of $a$. So $25 = 1$ modulo $12$.
+On a clock $9 + 5 = 2$. In general let $n \ge 1$, and say that two integers have the same *residue* modulo $n$ if their difference is a multiple of $n$. There are $n$ residues, those of $0, 1, \ldots, n - 1$. For every integer has the residue of its remainder on division by $n$, and two different numbers from $0$ to $n - 1$ differ by less than $n$, so their residues are different. We often write $a$ also for the residue of $a$. So $25 = 1$ modulo $12$.
 
 :::atom grp.foundations.eg-residues-under-addition | Computing with residues
 Residues are added and multiplied by adding and multiplying numbers that have them. The result does not depend on the numbers chosen. With addition, the residues modulo $n$ form an abelian group with $n$ elements.
@@ -222,6 +230,8 @@ Conversely, let $ab$ have the residue $1$. Then $ab - 1 = qn$ for some integer $
 
 That the residues with an inverse form a group is true in every monoid. It is abelian, since $ab = ba$ for integers.
 :::
+
+::live grp-foundations/inverses
 
 :::pause
 Find the inverse of $7$ modulo $30$.

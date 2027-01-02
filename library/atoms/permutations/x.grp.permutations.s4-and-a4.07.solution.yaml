@@ -21,11 +21,18 @@ references:
 - grp.permutations.subgroups-of-a4
 - grp.zoo.s4-sylow-subgroups
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The missing step computes the order of $P$ from the orbit size $3$ by the finite orbit-stabiliser formula.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The value $24$ inserted for the order of the acting group is the number of elements of $S_4$.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]].'
   related_uses:
-  - The same squeeze, an inclusion of finite sets of equal size, gives Proof B of [[grp.permutations.s4-modulo-v4]]
+  - The same squeeze, an inclusion of finite sets of equal size, gives the complement proof of [[grp.permutations.s4-modulo-v4]]
     ($VS = S_4$) and [[grp.permutations.subgroups-of-a4]] (a subgroup of order $4$ inside $V$ is $V$).
     That $P$ is a copy of $D_4$, the symmetries of a square with its corners labelled $1, 3, 2, 4$ in
     order round the square, is [[grp.zoo.s4-sylow-subgroups]].

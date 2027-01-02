@@ -27,6 +27,25 @@ references:
 - grp.products.crt
 - grp.products.goursat
 - tech.map-into-a-product-by-components
+requires:
+- atom: grp.homs.butterfly-normality
+  capability: apply
+  reason: It gives $L_0 \trianglelefteq L$ and $R_0 \trianglelefteq R$, so the two projections to the quotients exist.
+- atom: grp.homs.butterfly-body-meets-wings
+  capability: apply
+  reason: Its part 1 makes the projections onto $L/L_0$ and onto $R/R_0$ onto, and its part 2 gives $C \cap L_0 = K = C \cap R_0$, which makes $\ker\delta = K$.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: The maps $x \mapsto xL_0$ and $x \mapsto xR_0$ are the projections onto $L/L_0$ and $R/R_0$, restricted to $C$, and these are homomorphisms.
+- atom: grp.products.maps-into-product
+  capability: apply
+  reason: A map into a direct product whose two components are homomorphisms is a homomorphism, since the product is computed componentwise, so $\delta$ is one.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The image $\Gamma = \delta(C)$ of the subgroup $C$ under the homomorphism $\delta$ is a subgroup of the product.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Reading $xL_0 = x'L_0$ as $x^{-1}x' \in L_0$ and $x^{-1}x' \in R_0$ back as $xR_0 = x'R_0$ is what makes $\theta$ well defined and injective.
 annotations:
   technique_note:
   - '[[tech.map-into-a-product-by-components]]. The two wing projections are combined into one homomorphism

@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Answer.** $n \in \lbrace 1, 3, 4, 6, 12 \rbrace$, with exactly one transitive action for each, up to equivalence. In particular there is none on 2 points.
 
-  A transitive action of $G$ on $n$ points is equivalent to the action by left multiplication on the left cosets of a point stabiliser $H$, which has index $n$; and the actions on the cosets of $H$ and of $H'$ are equivalent exactly when $H$ and $H'$ are conjugate ([[grp.actions.transitive-is-coset-action]], [[grp.actions.equivariant-map]]). So transitive actions up to equivalence correspond to conjugacy classes of subgroups, with $n$ the index. By Exercise 11 the classes are: $\lbrace 1 \rbrace$ (index 12), the subgroups of order 2 (index 6), the subgroups of order 3 (index 4), $\lbrace V \rbrace$ (index 3), $\lbrace A_4 \rbrace$ (index 1). The five indices are distinct, so each $n$ has one action. The action on 4 points is the natural one on $1, 2, 3, 4$ (the stabiliser of a point is a $P_i$), the action on 3 points is through $A_4 / V \cong C_3$ (or, equivalently, conjugation on the three elements $a, b, c$), and the action on 12 points is the regular action.
+  A transitive action of $G$ on $n$ points is equivalent to the action by left multiplication on the left cosets of a point stabiliser $H$, which has index $n$; and the actions on the cosets of $H$ and of $H'$ are equivalent exactly when $H$ and $H'$ are conjugate ([[grp.actions.transitive-is-coset-action]], [[grp.actions.coset-actions-isomorphic-iff-conjugate]]). So transitive actions up to equivalence correspond to conjugacy classes of subgroups, with $n$ the index. By [[grp.zoo.a4-subgroup-lattice]] the subgroups are $1$, three of order 2, four of order 3, $V$ and $A_4$. The subgroups of order 2 are conjugate to each other, because conjugation by $(1\,2\,3)$ permutes the three double transpositions in a cycle. The subgroups of order 3 are conjugate to each other, because each fixes exactly one letter and $A_4$ is transitive on the letters. So the classes are: $\lbrace 1 \rbrace$ (index 12), the subgroups of order 2 (index 6), the subgroups of order 3 (index 4), $\lbrace V \rbrace$ (index 3), $\lbrace A_4 \rbrace$ (index 1). The five indices are distinct, so each $n$ has one action. The action on 4 points is the natural one on $1, 2, 3, 4$ (the stabiliser of a point is a $P_i$), the action on 3 points is through $A_4 / V \cong C_3$ (or, equivalently, conjugation on the three elements $a, b, c$), and the action on 12 points is the regular action.
 source:
   path: lessons/groups/zoo/09-alternating-group-a4.md
   first: 818
@@ -15,14 +15,46 @@ techniques:
 - atom: tech.act-on-cosets
   citation: '[[tech.act-on-cosets]]: every transitive action is the action on the cosets of a point stabiliser.'
 references:
-- grp.actions.equivariant-map
+- grp.actions.coset-actions-isomorphic-iff-conjugate
 - grp.actions.transitive-is-coset-action
+- grp.zoo.a4-subgroup-lattice
 - grp.zoo.a5
 - grp.zoo.s3
 - tech.act-on-cosets
+requires:
+- atom: grp.actions.transitive-is-coset-action
+  capability: apply
+  reason: The reduction of a transitive action on $n$ points to the action on cosets of a point stabiliser of index $n$ is the content of the coset-action theorem.
+- atom: grp.actions.coset-actions-isomorphic-iff-conjugate
+  capability: apply
+  reason: The statement that the coset actions of $H$ and $H'$ are equivalent exactly when the subgroups are conjugate is used to pass to subgroup conjugacy classes.
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: Listing $1$, three subgroups of order $2$, four of order $3$, $V$ and $A_4$ uses the ten-subgroup list.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: The phrase 'classes' of subgroups and the conjugacy of the subgroups of order $2$ and order $3$ use conjugacy of subgroups as an equivalence relation.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The fact that $(1\,2\,3)$ cycles the three double transpositions, hence the three order-$2$ subgroups, comes from conjugating permutations by relabelling.
+- atom: grp.permutations.alternating-exact-transitivity
+  capability: apply
+  reason: Conjugacy of the four order-$3$ subgroups uses that $A_4$ moves the four letters transitively while each $P_i$ fixes exactly one.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The indices $12$, $6$, $4$, $3$ and $1$ are computed from subgroup orders in a group of order $12$ by Lagrange's theorem.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The order $12$ of $A_4$ and its identification as the even permutations on the four letters underpin these index counts.
 annotations:
   technique_note:
   - '[[tech.act-on-cosets]]: every transitive action is the action on the cosets of a point stabiliser.'
   related_uses:
-  - The same correspondence lists the transitive actions of $S_3$ ([[grp.zoo.s3]]) and shows that $A_5$
-    has no transitive action on fewer than 5 points other than the trivial one ([[grp.zoo.a5]]).
+  - The same correspondence lists the transitive actions of $S_3$ ([[grp.zoo.s3]]) and shows that $A_5$ has no transitive
+    action on fewer than 5 points other than the trivial one ([[grp.zoo.a5]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B11.lean
+  declaration: Arche.Lessons.Sol.L8.B11.sol14
+  scope: Every transitive action of A4 has 1, 3, 4, 6 or 12 points, each occurs, and two with the same number of
+    points are equivalent; also the natural action on 4 points, V acting trivially on 3 points, conjugation on a,
+    b, c and the free action on 12. The general correspondence with conjugacy classes of subgroups is not restated.

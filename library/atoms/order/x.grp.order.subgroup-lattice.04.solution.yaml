@@ -24,6 +24,34 @@ references:
 - grp.order.product-of-coprime-lattices
 - grp.products.goursat
 - tech.project-onto-a-factor
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The coordinatewise law of $C_2\times C_4$ and of $S_3\times C_2$ gives the elements $a^ib^j$, the two projections and the subgroup $W=\langle a\rangle\times\langle b^2\rangle$.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: It makes the order of $a^ib^j$ the least common multiple of the orders of $a^i$ and $b^j$, which sorts out the elements of order $2$ and of order $4$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It gives the orders of the powers $a^i$ and $b^j$ from the orders of $a$ and $b$, namely which of them have order $2$ and which order $4$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Element orders divide the order of the finite group, and an index $2$ kernel leaves $A$ of even order, which excludes $\lbrace e\rbrace$ and $A_3$.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: The count of products uses that $C_2$ has $2$ subgroups and $C_4$ has $3$, one for each divisor of the order.
+- atom: grp.homs.order-of-image-index
+  capability: apply
+  reason: For a homomorphism the index of the kernel equals the number of values, so an onto $f\colon A\to C_2$ has kernel of index $2$ in $A$.
+- atom: grp.homs.image-of-normal-subgroup
+  capability: apply
+  reason: The projection of the subgroup $L$ to $S_3$ is again a subgroup, which is why $A$ can be treated as a subgroup.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: The six subgroups of $S_3$ give the six possible projections $A$ and single out $A_3$ as the only one of index $2$.
+- atom: grp.foundations.hasse-diagram
+  capability: read
+  reason: The covers listed for $G$ and for the subgroups of order $2$ and $4$ are the covering relation of the Hasse diagram.
 annotations:
   technique_note:
   - '[[tech.project-onto-a-factor]]: each subgroup is described by its projection to one factor and its

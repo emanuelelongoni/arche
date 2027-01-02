@@ -14,3 +14,16 @@ source:
   first: 406
   last: 408
 references: []
+requires:
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: It lists the subgroups of $D_4$, so that $\langle r\rangle$, $\langle r^2,s\rangle$ and $\langle r^2,rs\rangle$ are the three maximal abelian normal ones.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: It supplies the three order-$4$ subgroups $\langle i\rangle$, $\langle j\rangle$ and $\langle k\rangle$ of $Q_8$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The assertion that each maximal subgroup is its own centraliser uses the notion of centraliser.
+- atom: grp.nilpotent.abelian-normal-self-centralising
+  capability: apply
+  reason: It identifies each maximal abelian normal subgroup as self-centralising in these nilpotent groups.

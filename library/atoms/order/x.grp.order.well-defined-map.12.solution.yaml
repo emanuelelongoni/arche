@@ -25,6 +25,31 @@ references:
 - grp.order.false-well-defined-so-injective
 - tech.check-well-definedness
 - tech.turn-coset-equality-into-membership
+requires:
+- atom: grp.order.well-defined-map
+  capability: apply
+  reason: The solution checks that $[x]_4\mapsto[x^2]_4$ is well defined and uses that $gH\mapsto gK$ is well defined exactly when $H\subseteq K$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Injectivity is rewritten through $gK=g'K$ and $gH=g'H$, that is through $g^{-1}g'\in K$ and $g^{-1}g'\in H$.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The rule on $[x]_4$ is shown not to be a homomorphism because $[1]_4+[1]_4=[2]_4$ goes to $[4]_4=[0]_4$ while $[1^2]_4+[1^2]_4=[2]_4$.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The counterexample uses the residue classes $[x]_4$, so that $[4]_4=[0]_4$ and the sum is taken modulo $4$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The example with the trivial subgroup uses the definition of a coset to see that each coset has one element.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The example takes $K=A_3$, so the two cosets of the alternating group in $S_3$ make $g\mapsto gA_3$ non-injective.
+- atom: grp.foundations.subgroups-of-z
+  capability: recognise
+  reason: The example uses $4\mathbb{Z}$ as a subgroup of the additive group $\mathbb{Z}$.
+- atom: grp.cosets.abelian-all-normal
+  capability: recognise
+  reason: The example takes $N=4\mathbb{Z}$ to be normal in the abelian group $\mathbb{Z}$.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]], [[tech.turn-coset-equality-into-membership]].'

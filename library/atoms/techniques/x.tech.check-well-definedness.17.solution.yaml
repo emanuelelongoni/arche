@@ -32,6 +32,19 @@ references:
 - grp.pgroups.order-p-squared
 - tech.rule-out-cyclic-central-quotient
 - tech.work-in-a-quotient
+requires:
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Because $z$ and $w$ lie in $Z=Z(G)$, they commute with every element, so $g^a z g^b w$ may be rearranged.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient $G/Z$ has cosets whose powers are $(gZ)^a=g^aZ$, and $xZ=g^aZ$ means $x=g^az$ for some $z\in Z$.
+- atom: grp.foundations.cyclic-group
+  capability: apply
+  reason: The generating hypothesis says every coset $xZ\in G/Z$ is a power $(gZ)^a$ of the chosen generator.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: After the computation shows $xy=yx$ for arbitrary $x,y$, the definition of abelian gives that $G$ is abelian.
 annotations:
   technique_note:
   - '[[tech.work-in-a-quotient]], read upwards: the equation $xZ = (gZ)^a$, which holds in the small group

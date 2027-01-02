@@ -5,7 +5,7 @@ piles:
   show: 2
   place: after the direction of the rails has been found
   note: '*Follow the line through the eye.* Nothing happens on the glass that does not happen on this line. For a point,
-    ask which multiple of a vector has the right last coordinate. For the horizon, only the direction of a line counts.'
+    ask which multiple of a vector has the right last coordinate. For the horizon, ask what happens to this line when the point runs away.'
   items:
   - id: dev.geo.infinity.height.two-rails/draw-a-point
     marks: {purpose: lines-through-the-eye, capability: apply, about: [geo.infinity.height], needs: [], world: drawing,
@@ -33,8 +33,8 @@ piles:
       load: 1, belief: 'Only lines on the ground have a point on the horizon, or all lines run to the same point.'}
     form: choice
     many: true
-    question: You draw a landscape on an upright pane of glass, as you see it with one eye. A straight railway line runs
-      away from you over flat ground. Its two rails are drawn as lines that meet in a point $H$ of the horizon. Follow each
+    question: You stand between the two rails of a straight railway line, which runs away from you over flat ground.
+      You draw what you see with one eye on an upright pane of glass. The rails are drawn as lines that meet in a point $H$ of the horizon. Follow each
       of these other straight lines without end. For which of them does the drawing come as near as we like to $H$?
     options:
     - A fence on the ground, parallel to the rails and far to the left
@@ -49,10 +49,11 @@ piles:
     answer:
     - 0
     - 1
-    explanation: If one follows a line without end, its drawing comes as near as we like to $H$ exactly when the line has
-      the direction of the rails and does not go through the eye. Where it lies does not matter, on the ground or above
+    explanation: Follow a line away from you without end. In the end its drawing comes as near as we like to $H$, and stays there,
+      exactly when the line has the direction of the rails. Where it lies does not matter, on the ground or above
       it. The lane across the rails has another direction, and so another point of the horizon. The post has a direction
-      that is not on the horizon at all.
+      that is not on the horizon at all. On its way a drawing could pass through $H$ only if the line meets the line through
+      the eye in the direction of the rails. The lane stays on the ground and the post stands to the side, so they do not.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/TwoRails.lean
@@ -218,8 +219,7 @@ piles:
   title: Hosts and tables
   show: 3
   place: after the pause on sending home one table
-  note: '*Count what each line gains or loses.* Going to infinity adds one point to each old line. Taking a line away removes
-    one point from each other line. What happens to the number of lines?'
+  note: '*Count what each line gains or loses.* Follow one old line. What does it gain when the new points come, and what does it lose when another line is taken away? What happens to the number of lines?'
   items:
   - id: dev.geo.infinity.height.two-rails/add-the-hosts
     marks: {purpose: closing-a-plane, capability: apply, about: [geo.projective.completion], needs: [], world: timetable,

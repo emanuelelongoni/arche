@@ -1,0 +1,45 @@
+# How the two proofs hang together. Grown by web/lib/proofmap.ts.
+# Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two ways to the dimension of the join, with one thing in common. In the middle, used by the last step of both: the dimension of a sum of two subspaces. Left: the join has the directions U, W and Q - P; so if the flats do not meet, Q - P is one new direction. Right: the space is put at the height 1; so if the flats do not meet, the common part of the two subspaces lies at the height 0 and is one dimension smaller. At the top: if two flats do not meet, their join has one dimension more.
+caption: 'Read it from the bottom: what stands lower is used by what stands higher.'
+height: {wide: 500, narrow: 548}
+ground: {wide: 352, narrow: 386}
+rooms:
+  goal:
+    text: 'If they do not meet, the join<br>has one dimension more'
+    wide: [50, 52, 46, 84]
+    narrow: [50, 52, 80, 84]
+    tone: goal
+  new:
+    text: 'No common point:<br>$Q - P$ is new'
+    wide: [19, 235, 34, 94]
+    narrow: [23, 244, 43, 122]
+  flat:
+    text: 'No common point:<br>what is shared<br>has the height $0$'
+    wide: [81, 235, 34, 94]
+    narrow: [77, 244, 43, 122]
+  join:
+    text: 'The join has<br>$U$, $W$ and<br>$Q - P$'
+    wide: [16, 424, 26, 108]
+    narrow: [14, 470, 27, 124]
+    tone: ground
+  sum:
+    text: 'How large<br>a sum of<br>spaces is'
+    wide: [50, 424, 20, 108]
+    narrow: [50, 470, 23, 124]
+    tone: ground
+  lift:
+    text: 'Heights: $1$<br>for points,<br>$0$ for shifts'
+    wide: [84, 424, 26, 108]
+    narrow: [86, 470, 27, 124]
+    tone: ground
+struts:
+  - [new, goal, 14, -20]
+  - [flat, goal, 14, 20]
+  - [sum, goal, 14, 0]
+  - [join, new, 14, 0]
+  - [lift, flat, 14, 0]
+routes:
+  - {text: add a vector, wide: [14, 130], narrow: [11, 140]}
+  - {text: add a height, wide: [86, 130], narrow: [89, 140]}

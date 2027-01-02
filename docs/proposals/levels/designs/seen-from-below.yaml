@@ -28,7 +28,7 @@ readings:
       basis/when-family-give-every-vector: What a basis is.
       dimension/how-one-basis-exchanged-for: All bases have the same size.
     helps:
-      kill/what-else-becomes-zero: Rings that are not fields, for comparison.
+      kill/what-else-becomes-zero: In a commutative ring, setting $a$ equal to zero makes everything zero exactly if some multiple of $a$ is $1$. So a commutative ring with $1 \ne 0$ is a field exactly if this happens for every $a \ne 0$.
     atoms: [fld.extensions.finite-domain, fld.extensions.product-basis, fld.extensions.quadratic]
     shows:
       terms: [ring.witt.field, ring.forced.domain, fld.tower.extension, fld.tower.degree-notation]
@@ -40,9 +40,9 @@ readings:
       fld.tower.degree: The same rule with a proof that counts positions in a grid. Here it follows from the product of two bases.
       lin.rank.extension-field: That a rank does not change over a larger field belongs where the base changes.
     leads:
-      split-ring/which-remainders-occur: $K\times K$ is a finite-dimensional ring with zero divisors. There such rings are taken apart.
+      split-ring/which-remainders-occur: 'The ring $K \times K$ has zero divisors, since $(1,0)(0,1) = (0,0)$. One meets it in polynomials: if $a \ne b$ in $K$, the values at $a$ and at $b$ identify $K[X]/((X-a)(X-b))$ with $K \times K$.'
       seen-from-below/one-equation-or-none: The second proof for inverses uses one equation. Which elements have one?
-      dimension/what-equal-dimension-buy: The theorem on injective and surjective maps, used here for one multiplication, is proved and explored there. It is the theorem itself that is carried over.
+      dimension/what-equal-dimension-buy: Let a commutative ring contain a field $K$ and have finite dimension over it. Multiplication by $a$ is a linear map of the ring to itself. If it is injective, it is surjective, so it reaches $1$, and $a$ has an inverse.
     note: >-
       The picture is multiplication by $1+i$ on the plane $\mathbb C$ over $\mathbb R$: the grid is turned and stretched, nothing is folded together, and so every point is reached. Order the page so that the product of two bases comes before the four numbers. The facts from elsewhere are the notion of a basis, that all bases have the same size, that in a space of dimension 2 two independent vectors are a basis, and that an injective linear map of
       a finite-dimensional space to itself is surjective. Basis and dimension are defined in the inquiries *basis* and *dimension*, which the page links. The field with four elements is given by its two tables. That it is a quotient of a polynomial ring is explained in the next reading.
@@ -66,10 +66,10 @@ readings:
       - explain why two roots of one irreducible polynomial cannot be told apart over the small field, though they may generate different fields
     needs:
       seen-from-below/a-space-with-a-product: The degree, and why finite dimension gives inverses.
-      kill/polynomial-ring: Substituting an element in polynomials is a ring map, and it is free to send the variable anywhere.
-      kill/adjoin-root: The quotient by an irreducible polynomial is a field. Here one asks which subfields of a given field look like this.
+      kill/polynomial-ring: Let $R$ be a commutative ring inside a commutative ring $S$. Putting an element $s$ of $S$ in the place of $X$ is a ring map from $R[X]$ to $S$, and every $s$ is allowed.
+      kill/adjoin-root: If $f$ is irreducible over $K$, then $K[X]/(f)$ is a field in which $f$ has a root. If a larger field of $K$ already contains a root $a$ of $f$, then the ring $K[a]$ in it is a copy of this quotient.
     helps:
-      kill/maps-out: The kernel of a map and the ring that remains.
+      kill/maps-out: Let $a$ lie in a field that contains $K$. Then $f \mapsto f(a)$ is a ring map from $K[X]$ whose kernel consists of the polynomials that vanish at $a$. So the ring $K[a]$ of its values is $K[X]$ modulo this kernel.
     atoms: [fld.extensions.one-element, fld.extensions.minimal-polynomial, fld.extensions.larger-base, fld.extensions.rings-between]
     shows:
       terms: [fld.indets.algebraic, ring.content.criteria]
@@ -81,7 +81,7 @@ readings:
     leads:
       places-for-a-field/what-do-we-choose: Two roots of one irreducible polynomial give two embeddings of one field.
       transcendence/what-algebraic-independence: The same alternative for several elements at once.
-      annihilate/when-one-vector-carry-whole: A vector and an operator have a shortest equation too. The theorem is the same one, for modules over $K[X]$.
+      annihilate/when-one-vector-carry-whole: In finite dimension the polynomials $f$ with $f(T)v = 0$ are the multiples of one, like those that vanish at an algebraic number. If its degree is $n$, then $v, Tv, \ldots, T^{n-1}v$ are independent. But here the polynomial may be reducible.
     note: >-
       The minimal polynomial is defined inside the first statement (the older definition is fld.choices.generator). The picture is a table for $a^3=2$: the rows $1,a,a^2$, and below them $a^3=2$, $a^4=2a$, which fall back on the first rows. Division with remainder does this for every polynomial. For a transcendental element
       the table never folds back. The statement calls a polynomial irreducible: for polynomials over a field say that it is not constant and not a product of two polynomials of smaller degree. Give (a) and (b) of the first statement as two results on the page, the algebraic case first. The kernel of a ring map, the theorem that its classes are the image, and the fact that every ideal of $K[X]$ has one generator (ring.ideals.polynomial-pid) are used from elsewhere
@@ -116,7 +116,7 @@ readings:
     leads:
       adjoin/how-degrees-multiply: The degree used as an obstruction.
       constructible/which-lengths-out-reach: The first famous use. A length that ruler and compass reach has a power of 2 as its degree.
-      annihilate/why-operator-satisfy-own-polynomial: An operator satisfies its characteristic polynomial. Here this gives the equation of a number, and the theorem itself is used.
+      annihilate/why-operator-satisfy-own-polynomial: Let a field have finite dimension over a smaller field $K$. Multiplication by an element $c$ is a linear map, and it satisfies its characteristic polynomial. Applied to $1$, this says that $c$ is a root of this polynomial over $K$.
     note: >-
       The passage from the finite degree to an infinite extension is where a closure is met: inside a fixed larger field, the elements that are algebraic over the algebraic elements are algebraic, so taking them twice gives nothing new. Name the idea of a closure operator here. Lane w2 defines the word.
       The picture is the grid of the products $a^ib^j$ with an arrow for multiplication by $a$ to the right and one for $b$ upwards, and with the last column and the last row folded back by the two equations. For $\sqrt2$ and $\sqrt[3]3$ it has six points.

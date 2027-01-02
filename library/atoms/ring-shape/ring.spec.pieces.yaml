@@ -1,0 +1,32 @@
+id: ring.spec.pieces
+kind: statement
+cluster: ring-shape
+status: draft
+title: When is the space of primes in one piece?
+gist: The space of prime ideals falls into two pieces exactly if the ring is a product of two nonzero rings, and
+  exactly if it has an idempotent other than zero and one.
+body: |-
+  Let $R$ be a commutative ring with $1\ne0$. The following are equivalent.
+
+  (a) $\operatorname{Spec}R$ is not the union of two disjoint nonempty closed sets.
+
+  (b) The only elements $e\in R$ with $e^2=e$ are $0$ and $1$.
+
+  (c) $R$ is not isomorphic to a product of two rings that are both different from the zero ring.
+
+  For example, $\operatorname{Spec}R$ is in one piece if $R$ is a domain or has exactly one maximal ideal.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.open
+  capability: read
+  reason: The topology on the prime ideals is meant.
+relations:
+- relation: illuminates
+  target: ring.crt.values-at-one-and-minus-one
+  reason: Over the integers this ring has only the trivial idempotents, so its space is in one piece.
+- relation: illuminates
+  target: ring.spec.factors
+  reason: The integers modulo 15 have two points, and each is a piece.

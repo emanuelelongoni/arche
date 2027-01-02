@@ -17,3 +17,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: Elements of $PGL_2(\mathbb{F}_q)$ are being considered as permutations of the $q+1$ points of $P^1(\mathbb{F}_q)$.
+- atom: grp.linear.psl2-two-transitive
+  capability: read
+  reason: The subgroup $PSL_2(\mathbb{F}_q)$ in part (b) is its copy inside $PGL_2(\mathbb{F}_q)$ acting on the same projective line.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The three parts ask whether each permutation of the projective line is even or odd.

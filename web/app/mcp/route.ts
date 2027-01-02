@@ -6,6 +6,7 @@ import { loadSkills } from "@modelcontextprotocol/server/ext/skills/node";
 import path from "node:path";
 import { door, PRIVATE, whose } from "../../lib/account/assistants";
 import { studyOf } from "../../lib/account/study";
+import { begin, failure } from "../../lib/diagnostics/probe";
 import { archeServer, type Desk } from "../../lib/mcp/server";
 
 export const maxDuration = 30;
@@ -48,7 +49,22 @@ function asksForReader(body: string): boolean {
   }
 }
 
-async function answer(request: Request): Promise<Response> {
+function answer(request: Request): Promise<Response> {
+  const end = begin("request");
+  const pending = handle(request);
+  // Return the original promise and leave the stream alone. The tool times its own completion.
+  if (end) void pending.then((response) => {
+    try {
+      const status = response.status;
+      if (request.signal.aborted) end("cancelled");
+      else if (status === 408 || status === 504) end("timeout");
+      else end(response.ok ? "ok" : status < 500 ? "refused" : "failed");
+    } catch { end("unknown"); }
+  }, (e) => end(failure(e)));
+  return pending;
+}
+
+async function handle(request: Request): Promise<Response> {
   if (tooMany(request)) return new Response("Too many requests. Try again in a minute.", { status: 429, headers: { "retry-after": "60" } });
   const at = door();
   if (!at || request.method !== "POST" || Number(request.headers.get("content-length")) > LONGEST) return handler.fetch(request);

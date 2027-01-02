@@ -1,5 +1,6 @@
 // What this browser knows about the reader for the page `/next`, and what follows from it. The answers are in the
 // log of the drills (drilled.ts), so that everything a reader answers anywhere counts; here is only what they said.
+import { begin } from "../diagnostics/probe.ts";
 import { drilled, saidAt, toldKept, type Logged } from "./drilled.ts";
 import { believe, DAY, FEWEST, proposals, restOf, still, type Answer, type Asking, type Belief, type Evidence, type Rest } from "./known.ts";
 import { below, HAVE, legs, READ, wayOf, wayTo, type Stop, type Way } from "./way.ts";
@@ -127,10 +128,13 @@ export function say(change: (s: Said) => void): Said {
   const before = said();
   change(s);
   for (const f of Object.keys(s) as (keyof Said)[]) if (f !== "v" && f !== "set" && JSON.stringify(s[f]) !== JSON.stringify(before[f])) s.set[f] = Date.now();
+  const end = begin("progress");
   try {
     localStorage.setItem(saidAt(), JSON.stringify(s));
+    end?.("ok");
     toldKept();
   } catch {
+    end?.("failed");
     // Nothing can be kept here; the page works until it is closed.
   }
   return s;

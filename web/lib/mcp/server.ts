@@ -2,8 +2,10 @@
 // nothing of how it is reached or who asks; `desk` stands for the reader, if one is known.
 // app/mcp/route.ts serves it on the site, scripts/mcp.mjs on one computer.
 // About it: docs/proposals/connector/README.md.
-import { McpServer, type ServerExtension } from "@modelcontextprotocol/server";
+import { McpServer, type ServerContext, type ServerExtension } from "@modelcontextprotocol/server";
 import * as z from "zod/v4";
+import type { Tool } from "../diagnostics/aggregate";
+import { begin, failure } from "../diagnostics/probe";
 import { KIND } from "../repo";
 import { connections, find, key, open } from "./tell";
 
@@ -19,6 +21,24 @@ const fail = (text: string) => ({ ...say(text), isError: true });
 const NOT_THERE = "The library has nothing by that id. Use find to look for it; ids are never guessed.";
 const id = z.string().describe("The id as find or another tool gave it, such as grp.cosets.lagrange");
 const READ = { readOnlyHint: true, openWorldHint: false };
+
+// Time the complete callback, including construction of the answer. Names come from the
+// registration below. Neither protocol arguments nor the result go to the observer.
+async function respond(tool: Tool, ctx: ServerContext, run: () => string | null | Promise<string>) {
+  const end = begin(tool);
+  try {
+    const text = await run();
+    const result = text === null ? fail(NOT_THERE) : say(text);
+    if (end) {
+      try { end(ctx.mcpReq?.signal?.aborted ? "cancelled" : text === null ? "failed" : "ok"); }
+      catch { end("unknown"); }
+    }
+    return result;
+  } catch (e) {
+    end?.(failure(e));
+    throw e;
+  }
+}
 
 export function archeServer(desk: Desk | null, extensions: ServerExtension[] = []): McpServer {
   const server = new McpServer(
@@ -42,7 +62,7 @@ export function archeServer(desk: Desk | null, extensions: ServerExtension[] = [
       }),
       annotations: READ,
     },
-    async ({ query, kind, most }) => say(await find(query, kind, most)),
+    ({ query, kind, most }, ctx) => respond("find", ctx, () => find(query, kind, most)),
   );
   server.registerTool(
     "read",
@@ -52,10 +72,7 @@ export function archeServer(desk: Desk | null, extensions: ServerExtension[] = [
       inputSchema: z.object({ id }),
       annotations: READ,
     },
-    async (a) => {
-      const text = open(a.id);
-      return text === null ? fail(NOT_THERE) : say(text);
-    },
+    (a, ctx) => respond("read", ctx, () => open(a.id)),
   );
   server.registerTool(
     "connections",
@@ -65,10 +82,7 @@ export function archeServer(desk: Desk | null, extensions: ServerExtension[] = [
       inputSchema: z.object({ id }),
       annotations: READ,
     },
-    async (a) => {
-      const text = connections(a.id);
-      return text === null ? fail(NOT_THERE) : say(text);
-    },
+    (a, ctx) => respond("connections", ctx, () => connections(a.id)),
   );
   server.registerTool(
     "answer_key",
@@ -78,10 +92,7 @@ export function archeServer(desk: Desk | null, extensions: ServerExtension[] = [
       inputSchema: z.object({ exercise: z.string().describe("The id of a problem, or <reading>/<name> as read gives it, such as grp.cosets.lagrange/below-six") }),
       annotations: READ,
     },
-    async ({ exercise }) => {
-      const text = key(exercise);
-      return text === null ? fail(NOT_THERE) : say(text);
-    },
+    ({ exercise }, ctx) => respond("answer_key", ctx, () => key(exercise)),
   );
   if (!desk) return server;
 
@@ -94,7 +105,7 @@ export function archeServer(desk: Desk | null, extensions: ServerExtension[] = [
       inputSchema: z.object({}),
       annotations: READ,
     },
-    async () => say(await desk.study()),
+    (_, ctx) => respond("my_study", ctx, () => desk.study()),
   );
   const { keep } = desk;
   if (!keep) return server;
@@ -106,7 +117,7 @@ export function archeServer(desk: Desk | null, extensions: ServerExtension[] = [
       inputSchema: z.object({ title: z.string().min(1).max(120), text: z.string().min(1).max(20_000).describe("Markdown, with LaTeX between dollar signs") }),
       annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
     },
-    async ({ title, text }) => say(await keep(title, text)),
+    ({ title, text }, ctx) => respond("keep_note", ctx, () => keep(title, text)),
   );
   return server;
 }

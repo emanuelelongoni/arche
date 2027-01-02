@@ -1,6 +1,7 @@
 // The search of the site and of the connector: from what somebody typed to the pages that answer it, the best first.
 // It asks no service. First every page gets a score from its words and formulas; then the best few hundred are
 // compared with the question name by name and formula by formula.
+import { begin, failure } from "../diagnostics/probe";
 import other from "../../data/names.json";
 import { partsOf, pieces, shortNames, signs } from "./formula";
 import { index, type Doc, type Index } from "./index";
@@ -207,7 +208,16 @@ function written(rows: string, asked: { parts: Map<string, number>; all: number;
 export async function answer(asked: string, options: Options = {}): Promise<Answer> {
   // One unfinished word has no meaning yet.
   const enough = asked.trim().length > 3 && (/\s\S/.test(asked.trim()) || !options.typing);
-  return search(asked, { ...options, near: enough ? await nearness(asked.slice(0, 300), index().docs) : null });
+  const end = begin("search");
+  try {
+    const near = enough ? await nearness(asked.slice(0, 300), index().docs) : null;
+    const result = search(asked, { ...options, near });
+    end?.(!enough ? "skipped" : near ? "ok" : "fallback");
+    return result;
+  } catch (e) {
+    end?.(failure(e));
+    throw e;
+  }
 }
 
 /** The places of the greatest numbers. */

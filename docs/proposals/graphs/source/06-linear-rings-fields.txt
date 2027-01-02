@@ -1,0 +1,58 @@
+@ linear/by-machine | Matrices at work | Large matrices, and order between them.
+# loewner | B | - | When is one symmetric matrix larger than another? | Loewner order, Schur complement, semidefinite programming
+< spectral.5 quadratic.2
+- order-on-matrices | Which rules of numbers survive for this order? | If 0 ≤ A ≤ B then √A ≤ √B, but A² ≤ B² may fail ;; A block matrix is positive exactly when a corner and its Schur complement are, if the corner is invertible
+- optimise-over-matrices | What does linear programming become over positive matrices? | Semidefinite programs have a dual, which agrees in value under a condition of Slater ;; Goemans and Williamson: a relaxation cuts at least 0.878 of the largest cut | inequalities.2 nearly-best.1
+# tensor-rank | M | - | How few simple products are needed? | tensor rank, matrix multiplication exponent, border rank
+< tensors.2 grassmann.1
+- limits-of-rank | Why is a limit of simple tensors sometimes not simple? | The set of tensors of rank at most two is not closed ;; Kruskal: under a condition on its factors a decomposition of a tensor is unique
+# schubert | M | - | How many subspaces meet given ones? | Schubert calculus, Grassmannian
+< grassmann.4 cohomology.1 tableaux.3
+- cells | Into which pieces does the space of subspaces fall? | The Schubert cells of a Grassmannian are labelled by partitions in a box ;; Over a field with q elements their number of points is a Gaussian binomial | partitions.2
+- products-count | Why does a product in cohomology count lines? | The product of two Schubert classes is given by the Littlewood–Richardson rule ;; Exactly two complex lines meet four general lines in space | bezout.1
+# total-positivity | M | - | What if all minors are positive? | total positivity, networks
+< determinant.5 tilings.2 positive-matrices.1
+- networks | How does a network draw such a matrix? | Lindström's lemma: the minors of the path matrix of a planar network count disjoint paths ;; Every totally positive matrix is a product of simple ones
+- simple-spectrum | What are its eigenvalues? | Gantmacher and Krein: the eigenvalues of a totally positive matrix are positive and distinct
+@ rings/geometry-of-rings | Rings seen geometrically | Smoothness, singularity and arithmetic in the language of rings.
+# smooth-maps | M | c | What is a family without singular members, said with rings? | flat, étale, smooth, Kähler differentials
+< dimension-ring.4 schemes.3 modules-first.3
+- flatness | What does it mean that the fibres vary evenly? | A finitely generated module over a Noetherian local ring is flat exactly when it is free ;; For a projective family over a reduced connected base, flat means that the Hilbert polynomial does not change | fibres.2
+- etale-maps | What is a covering in algebra? | A finite separable extension of fields is an étale algebra ;; A map is étale exactly when it is flat and unramified, if it is of finite presentation ;; Infinitesimal liftings along an étale map exist and are unique | separable.1 coverings.1
+- smoothness | When does every small motion extend? | Smooth maps are étale over affine space near each point ;; Jacobi's criterion | implicit.1
+# regular-rings | M | c | Which rings count as well as regular ones? | Cohen–Macaulay ring, face ring, Stanley
+< depth.2 resolutions.2
+- cohen-macaulay | Which rings are as good as regular ones for counting? | The face ring of a triangulated sphere is Cohen–Macaulay, which bounds its numbers of faces (Stanley) | polytopes.3
+# witt-vectors | M | - | How can one calculate with digits of a prime p without carrying? | Witt vectors, Teichmüller representative, λ-ring
+< approximations.3 completion.5 symmetric-extension.4
+- carry-polynomials | Which polynomials govern the carry? | There is one functor on rings whose ghost components are ring maps, and W(F_p) is the p-adic integers ;; Addition of Witt vectors is given by polynomials with integer coefficients
+- lambda | What do exterior powers give to a ring? | The representation ring of a group is a λ-ring ;; A ring without torsion is a λ-ring exactly when it has commuting lifts of all Frobenius maps (Wilkerson)
+# git-quotients | D | - | What is a quotient if orbits are not closed? | geometric invariant theory, stability
+< invariants.2 varieties-dict.2 group-schemes.2
+- closed-orbits | Which orbits can invariants tell apart? | For a reductive group two points have the same invariants exactly when the closures of their orbits meet ;; Nullcone and Hilbert–Mumford: one-parameter subgroups decide stability
+- balanced | What has length to do with stability? | Kempf and Ness: an orbit is closed exactly when it contains a vector of least length | phase-space.2
+@ fields/galois-everywhere | Galois theory everywhere | The same theorem for spaces, for differential equations and for schemes.
+# galois-categories | M | c | What does a field look like as a set on which a group acts? | étale algebra, Grothendieck's Galois theory
+< infinite-galois.3 descent.2 ~coverings.9
+- sets-with-action | Why are étale algebras the same as finite sets with a symmetry? | Grothendieck: finite étale algebras over a field are dual to finite sets with a continuous action of its absolute Galois group ;; Fields correspond to transitive sets
+- one-theorem | Which axioms contain both coverings and fields? | A Galois category with a fibre functor is the category of finite continuous G-sets for one profinite group G ;; A change of fibre functor is a path | tannaka.1 torsors.2
+# differential-galois | M | - | Which differential equations can be solved in formulas? | differential Galois group, Picard–Vessiot, Liouville
+< transcendence.5 galois.2 polynomial-groups.1
+- symmetries-of-solutions | What replaces the permutations of the roots? | The symmetries of the solutions of a linear differential equation form an algebraic group of matrices ;; The fields in between correspond to its closed subgroups
+- airy | Why has Airy's equation no solution in formulas? | The equation is solvable by integrals, exponentials and algebraic functions exactly when the connected part of the group is solvable ;; For y″ = xy the group is SL₂
+# galois-cohomology | M | c | How much does the absolute Galois group know of its field? | Galois cohomology, Milnor K-theory, Hilbert 90
+< brauer.3 kummer.2 higher-cohomology.1
+- kummer-classes | What are the first cohomology groups of a field? | H¹ with coefficients in the n-th roots of unity is K*/K*ⁿ, by Hilbert's theorem 90 ;; H² with coefficients in the units of the separable closure is the Brauer group
+- symbols-suffice | Are all classes made of symbols? | Merkurjev and Suslin: every class of degree two killed by n is a sum of symbols, if the field contains the n-th roots of unity ;; Voevodsky and Rost: the same in every degree | k-one.2
+- forms-and-classes | What do its quadratic forms know about a field? | The Witt ring is filtered by powers of an ideal, and the quotients are the cohomology modulo two (Milnor's conjecture, proved by Orlov, Vishik and Voevodsky) | ^ galois-cohomology.1 witt.1 quadratic.1
+# anabelian | D | - | Can a field be recovered from its group? | anabelian geometry, dessins d'enfants
+< galois-categories.2 riemann-surfaces.2 inverse-galois.1
+- neukirch-uchida | Do number fields with the same group agree? | Neukirch and Uchida: isomorphic absolute Galois groups come from isomorphic number fields
+- drawings | How does a drawing become an algebraic curve? | Belyi: a curve can be defined over the algebraic numbers exactly when it has a map to the sphere ramified over three points ;; Such maps are drawings with two colours on a surface, and the Galois group acts on them | ^ riemann-surfaces.2 galois-categories.1
+# groups-over-t | M | - | Why is every finite group a Galois group over ℂ(t)? | Riemann existence, rigidity, Hilbert irreducibility
+< riemann-surfaces.2 van-kampen.1 inverse-galois.1
+- paste-sheets | How does one paste a covering with any group? | Every finite group is a quotient of the fundamental group of a sphere with enough points taken out ;; Riemann's existence theorem makes each finite covering algebraic
+- down-to-q | When does the group come down to the rationals? | Hilbert: a polynomial over ℚ(t) keeps its group for infinitely many rational values ;; A rigid rational triple of classes realises a group with trivial centre over ℚ(t) | ^ inverse-galois.1 characters.9
+# many-variables | M | - | In how many variables must a form have a zero? | Chevalley–Warning, Tsen, quasi-algebraic closure
+< remainders.6 finite-fields.1
+- finite-and-function | Which fields need few variables? | Chevalley: over a finite field a form in more variables than its degree has a nontrivial zero ;; Tsen: so it is over the functions on a complex curve, and there every central division algebra is trivial | brauer.1

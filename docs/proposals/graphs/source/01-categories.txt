@@ -1,0 +1,102 @@
+@ categories/no-origin | Things without an origin | What is left when a group acts and nobody has said where zero is. One small count of products leads from here to bundles, descent and stacks.
+# torsors | B | c | What is a group that has forgotten its unit? | torsor, principal homogeneous space, heap
+< fibres.6 fibres.4
+- differences-without-zero | What can be said when only differences make sense? | A nonempty set with a free and transitive action of G is, once a point is chosen, a copy of G ;; The automorphisms of a torsor that respect the action form a group isomorphic to G ;; The solutions of a linear system are empty or a torsor under the kernel | adding-scaling.3
+- pairs-decide | How does one recognise a torsor without choosing a point? | A nonempty G-set X is a torsor exactly when (g,x) ↦ (gx,x) is a bijection from G×X to X×X ;; The ways to write an element of HK as hk form a torsor under H∩K ;; A heap is a set with an operation x−y+z, and every nonempty heap is a torsor of a group | matching.2
+- family-of-torsors | What if every point of a space has its own torsor? | A covering is normal and connected exactly when it is connected and its deck group acts on each fibre as on a torsor ;; A principal bundle is a family of torsors that is trivial near every point ;; A principal bundle with a global section is trivial | ^ torsors.1 ~coverings.7 gluing-spaces.4
+- classes-of-torsors | How many torsors are there, and where do they live? | Isomorphism classes of torsors under a sheaf of groups on a space are the pointed set H¹ ;; A torsor is trivial exactly when it has a global section ;; The torsors under an abelian group of sheaves can be added | sheaves.3 cocycle.3
+- torsors-over-field | What is a torsor over a field? | The torsors of a finite group G over a field K are the Galois algebras with group G ;; Hilbert's theorem 90: every torsor under GL_n over a field is trivial ;; A curve of genus one is a torsor under its Jacobian, trivial exactly when it has a rational point | ^ torsors.2 symmetric-extension.3 descent.1
+# stacks | D | c | What is a space whose points have symmetries? | stack, groupoid, quotient stack, gerbe
+< ~torsors.4 ~sites.2
+- groupoids | What does a quotient forget that a groupoid keeps? | A groupoid is a category in which every arrow is invertible, and it is equivalent to a disjoint union of groups ;; For a finite group acting on a finite set the mass of the action groupoid is |X|/|G| ;; The orbit set forgets the stabilisers, the action groupoid keeps them | same-everywhere.3 orbit-counting.1
+- gluing-objects | When can objects, and not only functions, be glued? | Vector bundles on an open cover with gluing maps that satisfy the cocycle condition come from one bundle ;; A stack is a family of groupoids for which objects and arrows glue ;; Every prestack has an associated stack | sites.2 ~bundles.1
+- quotient-stack | What is the quotient by a group that does not act freely? | A map from T to the stack X/G is a G-torsor over T with an equivariant map to X ;; The maps to the classifying stack BG are the G-torsors ;; If the action is free and the quotient exists, the stack X/G is that quotient | torsors.3
+- gerbes | What does a class of degree two draw? | Gerbes banded by an abelian sheaf A are classified by H²(A) ;; The Brauer class of a central simple algebra is the class of its gerbe of splittings | brauer.2
+@ categories/gluing-t | Gluing and descent | Local pieces, the rules that join them, and the worlds in which every set of rules is obeyed.
+# fibred | M | c | How is a whole family of categories one category? | Grothendieck construction, fibration, pseudofunctor
+< best-solution.3 same-everywhere.3
+- category-of-elements | How is a functor to sets drawn as one category? | The category of elements of a presheaf is discretely fibred over the base, and every discrete fibration arises so ;; A presheaf is representable exactly when its category of elements has a terminal object
+- change-of-base | What must a family of categories do when the base changes? | The Grothendieck construction is an equivalence between pseudofunctors to categories and fibrations with chosen liftings ;; Modules over varying rings form a fibration over the category of rings | tensors.5
+- descent-data | When does an object come from below? | For a faithfully flat map of rings, modules below are modules above with descent data ;; Beck's theorem compares descent data with the coalgebras of a comonad | monads.3 descent.1
+# sites | M | c | What is a covering when there are no points? | Grothendieck topology, site, sheafification
+< sheaves.1 ~yoneda-density.1
+- coverings-as-data | Which families of arrows deserve to be called coverings? | A Grothendieck topology is a choice of covering sieves, stable under pullback and local in character ;; The open covers of a space form a site, and its sheaves are the usual ones
+- sheaves-on-site | How is a presheaf made into a sheaf? | Sheafification is left adjoint to the inclusion and keeps finite limits ;; Applying the plus construction twice gives the associated sheaf ;; The representable presheaves are sheaves exactly for the subcanonical topologies | yoneda-density.3
+- same-sheaves | When do two sites have the same sheaves? | A full subcategory from which every object can be covered has the same sheaves, by the comparison lemma ;; The sheaves for the canonical topology on a Grothendieck topos are its own objects | free-forget.4
+@ categories/toposes-t | Worlds of varying sets | A topos is a space, a theory and a universe of sets, all at once.
+# topos-as-space | M | c | When is a topos a space, and when is it a theory? | geometric morphism, point of a topos, classifying topos
+< sites.2 toposes.4
+- maps-of-toposes | What is a continuous map between worlds of sets? | A geometric morphism is an adjoint pair whose left adjoint keeps finite limits ;; For sober spaces, geometric morphisms between the toposes of sheaves are the continuous maps
+- points-of-topos | What is a point of a topos? | A point is a geometric morphism from sets ;; The points of the topos of G-sets, for a discrete group G, form one class with automorphism group G ;; There is a topos that is not trivial and has no points | locales.1
+- classifying | Which topos holds the general model of a theory? | Models of a geometric theory in a Grothendieck topos are the geometric morphisms into its classifying topos ;; The classifying topos of commutative rings is the category of set-valued functors on finitely presented commutative rings ;; Deligne: a coherent topos has enough points, which is the completeness theorem in another form | truth.3 syntax-algebra.2
+- bridges | What can two theories share if they share a topos? | Two geometric theories are Morita equivalent when their classifying toposes are equivalent ;; A property of the topos may mean different things in the two theories
+# inner-logic | M | c | How does one reason inside another universe? | Kripke–Joyal semantics, internal language
+< toposes.4 sentences.3
+- truth-here-and-there | What does it mean to be true on a part? | In sheaves on a space a disjunction holds on an open set exactly when it is covered by parts on which one side holds ;; Every theorem with an intuitionistic proof holds inside every topos
+- continuity-for-nothing | In which universe is every function continuous? | In the topos of sheaves on a space the real numbers of Dedekind are the continuous real functions ;; There is a topos in which every map from the reals to the reals is continuous | locales.3
+- choice-implies-middle | Why does choice decide every question? | Diaconescu: in a topos the axiom of choice implies the law of excluded middle | ^ inner-logic.1 choice.4
+- independence-by-sheaves | How do sheaves refute the continuum hypothesis? | The sheaves for the double negation topology form a Boolean topos ;; Cohen's forcing can be read as the passage to such a topos | ^ inner-logic.1 forcing.3
+# smooth-infinitesimals | M | - | What if there were numbers whose square is zero? | synthetic differential geometry, Kock–Lawvere axiom
+< inner-logic.1 derivative-first.1
+- every-curve-straight | How is calculus done when small curves are straight? | In the presence of the axiom of Kock and Lawvere every function has a unique slope on the numbers of square zero ;; The axiom contradicts the law of excluded middle
+- where-it-lives | Is there a world in which this is true? | There is a topos that contains the smooth manifolds fully and satisfies the axiom ;; A tangent vector is a map from the numbers of square zero | manifolds.2
+# computable-world | D | - | What is mathematics if every function must be computable? | realizability, effective topos
+< inner-logic.1 one-argument.2
+- realisers | What is a proof if it is a program? | In Kleene's realizability a number realises an implication when it turns realisers into realisers ;; Every theorem of intuitionistic arithmetic has a realiser
+- effective-topos | Which universe has only computable functions? | In the effective topos every function from numbers to numbers is computable ;; In it every function on the reals is continuous
+@ categories/theories-t | Theories as categories | Syntax becomes a category, models become functors, and theorems about languages become theorems about arrows.
+# lawvere | M | c | What is an algebraic theory, if it is a category? | Lawvere theory, functorial semantics
+< laws.4 uniqueness.1
+- theory-as-category | How can a list of laws be a category? | A Lawvere theory is a category with finite products whose objects are the powers of one object ;; Its models are the functors to sets that keep finite products ;; The theory of groups is the opposite of the category of finitely generated free groups
+- theories-and-monads | How are theories and monads the same thing? | Lawvere theories correspond to the monads on sets that keep filtered colimits ;; Compact Hausdorff spaces are the algebras of a monad that comes from no finitary theory | monads.2 compact.6
+- combining | What does it mean that two structures commute? | Two unital operations that commute agree, and are commutative and associative ;; Groups in the category of groups are abelian groups | internal.2
+# ends | M | - | What is the most general way to match a variable with itself? | ends and coends
+< yoneda-density.2
+- natural-maps-as-limit | How are all natural transformations one limit? | The set of natural transformations between two functors is an end ;; The tensor product of a right and a left module is a coend
+- calculus-of-coends | How does one calculate with them? | The co-Yoneda lemma writes a presheaf as a coend of representables ;; Kan extensions are given by coends when the needed colimits exist ;; Ends over two variables may be exchanged
+# presentable | M | c | How can a small set of objects generate a large category? | locally presentable category, accessible category
+< yoneda-density.3 size.1
+- finitely-presented | What does it mean that an object is finite, said with arrows? | A group is finitely presented exactly when maps out of it commute with filtered colimits ;; Every group is a filtered colimit of finitely presented groups | presentations.1
+- generated-by-small | Which categories are generated so? | Gabriel and Ulmer: locally finitely presentable categories correspond to small categories with finite limits ;; In a locally presentable category a functor to another one has a right adjoint exactly when it keeps colimits
+- small-objects | How does one build a factorisation by going on for ever? | Quillen's small object argument gives a factorisation for every set of maps in a locally presentable category | ordinals.1
+# two-dimensional | M | c | What changes when two arrows can themselves be compared? | 2-category, string diagram, mate
+< free-forget.1 monoidal.1
+- arrows-between-arrows | What is an adjunction in a world with two kinds of arrow? | Adjunctions, equivalences and monads make sense in every 2-category ;; Every equivalence can be improved to an adjoint equivalence
+- pictures-as-proofs | Can a drawing be a proof? | String diagrams in the plane are invariant under deformation, by the theorem of Joyal and Street ;; The triangle identities say that a bent string may be pulled straight
+- up-to-isomorphism | Must every law hold exactly? | Every bicategory is equivalent to a 2-category ;; There are tricategories that are not equivalent to a strict 3-category
+# enriched | M | c | What if the arrows form a space, a complex or a number? | enriched category, metric space as category
+< monoidal.3 ~ends.1
+- hom-in-another-world | What must a world have so that arrows may live in it? | A category enriched in truth values is a preorder ;; A category enriched in the numbers from 0 to ∞ is a metric space without symmetry, and its completion is Cauchy's
+- weights | What is a limit when arrows are no longer a set? | Weighted limits replace limits in enriched categories ;; Completing a one-object category enriched in abelian groups under finite sums and summands gives the finitely generated projective modules | morita.1
+# tannaka | D | c | Can a group be recovered from its representations? | Tannaka–Krein duality, tensor category
+< monoidal.2 characters.5
+- symmetries-of-forgetting | Who are the symmetries of the functor that forgets? | A finite group is the group of tensor automorphisms of the functor that forgets its action ;; The character table alone does not determine the group | compact-groups.2
+- tensor-categories | Which categories are categories of representations? | A neutral Tannakian category over a field is the category of representations of an affine group scheme ;; Deligne: in characteristic zero a tensor category whose objects have bounded growth comes from a supergroup | group-schemes.1
+- without-symmetry | What replaces the group when the order of factors matters? | A finite tensor category with a fibre functor comes from a Hopf algebra ;; A fusion category over the complex numbers cannot be deformed, by Ocneanu rigidity | hopf-algebras.3
+@ categories/higher | More than arrows | (existing)
+# invert-weak | M | c | What survives when some arrows are declared invertible? | localisation, model category, derived functor
+< complexes.3 simplicial-cats.3
+- fractions-of-arrows | What does it cost to invert arrows? | Every class of arrows can be inverted universally, though the result may be large ;; With a calculus of fractions every arrow of the localisation is one fraction | local.1
+- model-structure | How does one control the inverted arrows? | In a model category the maps in the homotopy category from a cofibrant to a fibrant object are homotopy classes ;; Quillen's theorem: a Quillen adjunction gives an adjunction of homotopy categories
+- derived-as-best | In what sense is a derived functor the best approximation? | The total derived functor is a Kan extension along the localisation ;; Homotopy colimits are derived colimits, and the gluing along two points shows that plain colimits are not invariant | yoneda-density.2
+# infinity | D | c | Can all laws hold only up to coherent choice? | quasi-category, ∞-category
+< ~invert-weak.2 simplicial-cats.1
+- inner-horns | How can composition be there without being chosen? | A simplicial set is the nerve of a category exactly when every inner horn has a unique filler ;; In a quasi-category the space of composites of two arrows is contractible
+- groupoids-are-spaces | Why are spaces the same as groupoids with all higher arrows? | The quasi-categories in which every arrow is invertible are the Kan complexes, by Joyal ;; The homotopy theory of Kan complexes is that of spaces
+- universal-again | What becomes of limits and adjoints? | Limits in an ∞-category are unique up to a contractible choice ;; The Yoneda embedding of an ∞-category is fully faithful, with spaces in the place of sets | ^ infinity.1 arrows-first.1
+- straightening | How is a family of spaces a map to one space? | Lurie's straightening: left fibrations over C are the functors from C to spaces | ^ infinity.1 fibred.2
+# infinity-topos | D | c | In which world do quotients remember everything? | ∞-topos, object classifier, descent
+< infinity.4 sites.2
+- descent-for-all | What is special about spaces among all worlds? | In an ∞-topos colimits are universal and every groupoid object is effective ;; A group object G has a classifying object BG, and the maps to it are the G-torsors | ~torsors.4
+- cohomology-as-maps | Why is all cohomology a set of maps? | Sheaf cohomology is the set of homotopy classes of maps into an Eilenberg–MacLane object ;; Nonabelian cohomology in degree one is the case BG | represented.1
+# higher-algebra | D | c | What is algebra when equations are replaced by paths? | ring spectrum, stable ∞-category, E_n-algebra
+< infinity.3 generalised.1
+- stable | What replaces an abelian category? | In a stable ∞-category a square is a pullback exactly when it is a pushout ;; Its homotopy category is triangulated, and the cone is functorial before one passes to it | triangulated.1
+- sphere-as-ring | Over what do the integers live? | Spectra have a symmetric monoidal product whose unit is the sphere spectrum ;; Modules over the ring spectrum HZ are the derived category of abelian groups
+- little-discs | How commutative can a product be? | The little discs of dimension n act on n-fold loop spaces ;; Dunn: an algebra for one direction inside algebras for n directions is an algebra for n+1 | recognition.2
+# applied-cats | M | - | Can one compose things that are not functions? | applied category theory, open systems, Markov category
+< monoidal.1 best-solution.3
+- databases-as-functors | In what sense is a table of data a functor? | A schema is a category and its data a functor to sets ;; Changing the schema gives three ways to move data, by adjunction | yoneda-density.2
+- circuits-with-open-ends | How are two circuits plugged together? | Cospans with a pushout as composition form a bicategory ;; The behaviour of a resistor network is a Lagrangian subspace, and plugging together is composition of relations | ^ monoidal.1 symplectic.1 gluing-cats.4
+- chance-as-arrows | What is probability, said with arrows? | Finite sets with stochastic matrices form a Markov category ;; Conditional independence can be defined and its rules proved from the diagrams | ^ monoidal.1 monads.1 independence.2
+- learning-as-lenses | How do corrections travel backwards? | Lenses compose, and gradient descent with the chain rule is a functor to a category of learners | ^ monoidal.1 best-linear.4

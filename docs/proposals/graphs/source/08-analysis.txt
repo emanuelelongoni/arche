@@ -1,0 +1,70 @@
+@ analysis/space-and-dual | Spaces of functions and their duals | What can be measured on a space of functions, and which objects are made that way.
+# weak | M | c | What are functions whose only values are averages against others? | locally convex space, weak topology, nuclear space
+< banach.6 distributions.1
+- many-norms | What if one norm is not enough? | The topology of smooth functions comes from countably many seminorms and from no single norm ;; The theorem of Hahn and Banach holds in every locally convex space
+- kernels | When is every operator an integral? | Schwartz's kernel theorem: continuous bilinear forms on test functions are distributions in two variables | tensors.1
+# harmonic-groups | M | c | On which groups can one do Fourier analysis? | Pontryagin duality, Haar measure, Plancherel
+< fourier-transform.3 compact-groups.2 duality-ab.2
+- haar | Is there always a fair way to measure a group? | Haar: every locally compact group carries a left-invariant measure, unique up to scale
+- pontryagin | When does the double dual give the group back? | Pontryagin: for every locally compact abelian group ;; Compact groups are dual to discrete ones, and the line is its own dual
+- plancherel | What does a function weigh after the transform? | Plancherel: the transform keeps the square integral, with the measures chosen to fit ;; Poisson's sum formula belongs to every cocompact lattice | fourier-transform.2
+# factors | D | c | Which algebras of operators cannot be cut? | von Neumann algebra, factor, type, trace, modular theory
+< operator-algebras.4 spectral-ana.2
+- dimensions-in-between | Can a subspace have dimension one third? | In a factor of type II₁ projections have every dimension from 0 to 1 ;; The group algebra of a group with infinite conjugacy classes is such a factor | characters.3
+- types | How are factors sorted? | Murray and von Neumann: the values of dimension sort factors into types I, II and III ;; Connes: there is one injective factor of type II₁ with separable predual | amenable.2
+- time-from-state | How does an algebra make its own time? | Tomita and Takesaki: a faithful state gives a one-parameter group of automorphisms ;; Connes: up to inner automorphisms this group does not depend on the state | ^ operator-algebras.4 ergodic.1
+# geometry-of-norms | M | - | What does a norm know about its space? | type and cotype, Dvoretzky, Grothendieck's inequality
+< banach.5 high-dim.1
+- grothendieck-inequality | How much does one gain from vectors instead of signs? | Grothendieck: a bilinear form bounded on signs is bounded on unit vectors with one constant for all sizes
+- bases-missing | Has every space a basis? | Enflo: there is a separable Banach space without a basis ;; Gowers and Maurey: there is one in which no infinite-dimensional subspace splits | ^ banach.1
+# condensed | D | c | How can topology and algebra live in one category? | condensed set, solid module, Clausen–Scholze
+< sites.3 derived-world.1 function-spaces.3 choice.4
+- bad-quotient | Why are topological abelian groups a poor place for algebra? | The identity from the discrete to the usual real line has no kernel and no cokernel, yet it is not an isomorphism ;; So topological abelian groups form no abelian category | factorise.3
+- sets-that-know-limits | What is a space, tested by profinite sets? | A condensed set is a sheaf on the profinite sets ;; Compactly generated spaces embed fully, and condensed abelian groups form an abelian category with enough projectives | ^ sites.3 compact.8 functions-objects.3
+- solid | What replaces completeness? | Solid abelian groups form an abelian category closed under limits, colimits and extensions ;; In it the tensor product of two power series rings is the power series ring in two variables | completion.1
+@ analysis/algebraic-analysis | Solutions as algebra | Where a solution is singular, in which direction, and what that has to do with boundaries of holomorphic functions.
+# hyperfunctions | D | c | What is the boundary value of a holomorphic function? | hyperfunction, Sato, microfunction
+< distributions.1 residues.1 sheaves.5
+- jump | How is a jump of holomorphic functions a function? | A hyperfunction on the line is a class of holomorphic functions off the line, modulo those that extend ;; Every distribution is a hyperfunction, and 1/(x−i0) − 1/(x+i0) is 2πi times the point mass
+- flabby | Why can every hyperfunction be extended? | Hyperfunctions on open sets of n-space form a flabby sheaf ;; They are a local cohomology of the sheaf of holomorphic functions | sheaves.4
+# pseudodiff | D | c | In which direction is a function singular? | wave front set, pseudodifferential operator, microlocal analysis
+< distributions.4 multipliers.4 oscillation.1
+- wavefront | How does one see the direction of an edge? | The wave front set of the jump across a smooth curve consists of its normals ;; Two distributions can be multiplied if their singular directions never cancel
+- symbols | How are operators calculated through functions? | Pseudodifferential operators compose, with symbols multiplied up to lower order ;; An elliptic operator has an inverse up to smoothing operators
+- travelling | How do singularities move? | Hörmander: singularities of solutions run along the curves of the principal symbol ;; For the wave equation these are the rays of light | rays.1 phase-space.1
+@ analysis/modern-equations | Equations at the edge of what is known | Regularity, waves that do not disperse, and noise that is rougher than a function.
+# regularity | D | - | Why are weak solutions smooth? | De Giorgi, Nash, Moser, viscosity solution
+< distributions.5 inequalities-ana.3
+- rough-coefficients | How much can be proved if the material is arbitrary? | De Giorgi and Nash: weak solutions of elliptic equations with bounded measurable coefficients are Hölder continuous ;; For systems this fails
+- viscosity | What is a solution that touches only from outside? | Crandall and Lions: first-order equations of Hamilton and Jacobi have one viscosity solution under mild conditions ;; The value of an optimal control problem is one | control.2
+# dispersive | D | - | Does a nonlinear wave spread or gather? | Strichartz estimate, nonlinear Schrödinger equation, blow-up
+< oscillation.2 evolution.3
+- strichartz | What does spreading buy? | The free Schrödinger equation satisfies estimates of Strichartz, which follow from decay and duality
+- gather | When does a wave collapse? | For the focusing cubic equation in the plane, mass below that of the ground state gives a global solution (Weinstein) ;; Above it there are solutions that blow up
+# fluids-math | D | - | Do smooth flows stay smooth? | Navier–Stokes, Euler, weak solution
+< evolution.1 distributions.4 flux.3
+- leray-solutions | What did Leray prove? | Weak solutions of finite energy exist for all time in three dimensions ;; In two dimensions they are unique and smooth
+- energy-lost | Can a flow without friction lose energy? | Onsager's threshold: with Hölder exponent above one third energy is kept, below it there are flows that lose it (Isett) | flexible.2
+# rough-paths | D | - | How can one multiply by noise? | rough path, regularity structures, stochastic PDE
+< driven-by-noise.1 distributions.1
+- area | Which extra number makes the integral continuous? | Lyons: the solution of an equation driven by a path depends continuously on the path together with its area
+- renormalise | What if the product is infinite? | Hairer: the equation of Kardar, Parisi and Zhang has solutions after an infinite constant is subtracted
+# averaged-media | M | - | What does a fine mixture look like from afar? | homogenisation, Γ-convergence
+< distributions.4 banach.6
+- effective | Why is the mean of the conductivities the wrong number? | In one dimension the effective coefficient is the harmonic mean ;; For periodic media in all dimensions the solutions converge to those of a constant matrix
+# inverse-problems | M | - | Can one see the inside from the edge? | Radon transform, tomography, regularisation
+< fourier-transform.1 compact-operators.1
+- radon | How does a scanner see? | The Fourier transform of the projections is the transform of the picture along lines through the origin ;; So a picture is determined by its integrals over all lines
+- unstable | Why must one not believe every digit? | A compact operator on an infinite-dimensional space has no bounded inverse ;; Tikhonov's penalty restores stability at the price of a bias | svd.3
+# riemann-hilbert-problems | M | - | Can an equation be rebuilt from its jumps? | monodromy, Riemann–Hilbert problem, Painlevé
+< continuation.5 two-ends.4
+- round-singular | What happens to the solutions on a walk round a singular point? | Near a regular singular point the solutions are powers and logarithms ;; Three singular points determine the equation by its exponents (Riemann) | coverings.2
+- jumps | What solves a problem that is given by jumps? | Birkhoff factorisation of a loop of matrices ;; The asymptotics of orthogonal polynomials can be found so | orthogonal-polys.1
+# value-distribution | M | - | How often does a function take a value? | Nevanlinna theory, quasiconformal map
+< conformal.3 zeros.4
+- nevanlinna | What is the theorem of Picard with numbers? | Nevanlinna: for a meromorphic function on the plane the defects add up to at most two
+- quasiconformal | What if angles may change a little? | Morrey, Ahlfors and Bers: every bounded measurable field of ellipses with bounded ratio is straightened by a homeomorphism | ~surface-symmetries.3
+# geometric-measure | M | - | How large is the shadow of a set? | Hausdorff dimension, projections, rectifiability, Kakeya
+< measure.6 averages.1
+- projections | What does almost every shadow show? | Marstrand: a plane set of dimension s ≤ 1 has projections of dimension s in almost every direction
+- kakeya | In how little room can a needle be turned? | Besicovitch: there are plane sets of measure zero with a unit segment in every direction ;; In the plane such a set has dimension two (Davies)

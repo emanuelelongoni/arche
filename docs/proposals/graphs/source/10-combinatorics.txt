@@ -1,0 +1,44 @@
+@ combinatorics/algebraic-c | Counting with algebra | Symmetric functions, species and polynomials that know a graph.
+# symmetric-functions | M | - | What do all symmetric polynomials share when the variables never end? | symmetric function, Schur function, plethysm
+< tableaux.3 symmetric-reps.2
+- one-ring | How are four bases one ring? | Symmetric functions are a polynomial ring in the elementary ones ;; Frobenius: characters of all symmetric groups together are this ring, with induction as product
+- positivity | Why are some coefficients never negative? | The Littlewood–Richardson coefficients count skew tableaux whose reading word is a lattice word ;; Knutson and Tao: they are nonzero exactly when certain inequalities for eigenvalues hold | perturb.2
+# tutte | B | - | What is the most general polynomial that deletes and contracts? | Tutte polynomial, matroid invariant
+< colouring.4 matroids.1 spectra.3
+- universal | Why do so many counts obey one recursion? | Every graph invariant that obeys deletion and contraction is a value of Tutte's polynomial ;; It counts spanning trees at (1,1) and, up to sign and a power, proper colourings on a line
+- jones-and-potts | Where else does it appear? | The Jones polynomial of an alternating knot is a specialisation (Thistlethwaite) ;; The Potts model's partition function is one as well | knots.2 spins.1
+# log-concave | D | - | Why do these sequences rise once and fall once? | matroid Hodge theory, log-concavity, Lorentzian polynomial
+< tutte.1 harmonic-forms.2 polytopes.3
+- chromatic | What did Huh prove of chromatic polynomials? | The absolute values of the coefficients of a chromatic polynomial form a log-concave sequence
+- hodge-without-space | How can there be Hodge theory without a space? | Adiprasito, Huh and Katz: the Chow ring of every matroid satisfies hard Lefschetz and the relations of Hodge and Riemann
+# chips | B | - | What game do chips on a graph play? | sandpile, chip-firing, Riemann–Roch for graphs
+< spectra.3 fg-abelian.6
+- sandpile | Why does the order of toppling not matter? | A sandpile with a sink always settles, in the same state for every order ;; The recurrent states form an abelian group of the size of the number of spanning trees
+- graphs-as-curves | In what sense is a graph a curve? | Baker and Norine: a theorem of Riemann–Roch holds for divisors on graphs | ~riemann-surfaces.3
+@ combinatorics/large-structures | What large objects must look like | Limits, regularity and randomness in graphs.
+# graph-limits | M | - | To what does a sequence of graphs converge? | graphon, property testing
+< turan.3 limit-integral.4
+- graphons | What is a graph with a continuum of vertices? | Lovász and Szegedy: a sequence of dense graphs whose subgraph densities converge has a symmetric measurable function as limit ;; The space of graphons is compact, which contains Szemerédi's lemma
+- testing | What can one learn from a few vertices? | Every property closed under taking induced parts can be tested by looking at a number of vertices that does not depend on the size (Alon and Shapira)
+# expanders-c | M | - | How can a sparse network hold together well? | expander graph, Ramanujan graph
+< spectra.2 chains.5
+- many-faces | In how many ways can one say that it holds together? | Cheeger's inequality compares the second eigenvalue with the narrowest cut ;; A random regular graph of degree at least three is an expander with high probability
+- best-possible | How good can one be? | Alon and Boppana: the second eigenvalue is asymptotically at least 2√(d−1) ;; Lubotzky, Phillips and Sarnak reach it with quaternions | ~modular-forms.4
+# thresholds-sharp | D | - | When does a random structure suddenly have a property? | sharp threshold, containers, Kahn–Kalai
+< thresholds.1 chance-exists.1
+- containers | How can one count sets with no given pattern? | The independent sets of many hypergraphs lie in few containers of small size (Balogh, Morris and Samotij; Saxton and Thomason)
+- expectation-threshold | How far is the guess from the truth? | Park and Pham: the threshold is at most a logarithmic factor above the expectation threshold
+# words | B | - | What must appear in every long word? | combinatorics on words, Thue–Morse, Sturmian
+< finite-memory.1 symbols.1
+- no-squares | Can a word avoid repeating itself? | Thue: there are infinite words on three letters without a square ;; On two letters no long word avoids squares
+@ combinatorics/games-t | Players | Mathematics of more than one will.
+# equilibrium | B | c | What is a solution when several people decide? | game theory, Nash equilibrium, correlated equilibrium
+< inequalities.2 fixed-hex.1
+- nash | When does nobody want to change alone? | Nash: every finite game has an equilibrium in mixed strategies ;; In the prisoners' game it is worse for both than another outcome
+- finding-it | Can one find it? | Finding an equilibrium is complete for a class of problems whose solutions always exist (PPAD) ;; Correlated equilibria are found by linear programming | hard.1
+# evolution-games | M | - | How do strategies spread without anyone thinking? | evolutionary game theory, replicator equation
+< equilibrium.1 plane-flow.1
+- replicator | What does selection do to frequencies? | Evolutionarily stable strategies are attracting rest points of the replicator equation ;; The converse fails
+# auctions | B | - | How does one sell to people who know more? | mechanism design, auction, revenue equivalence
+< together-c.3 equilibrium.1
+- second-price | Why should the winner pay the second price? | In it truthful bidding is a dominant strategy ;; Revenue equivalence for independent private values ;; Myerson's reserve price

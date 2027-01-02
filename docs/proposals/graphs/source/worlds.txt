@@ -1,0 +1,109 @@
+% * world | its objects and arrows | inquiry where it is at home
+* sets | sets and maps | through-maps
+* groups | groups and homomorphisms | homs
+* abelian | abelian groups | fg-abelian
+* actions | sets with an action of G | coset-actions
+* rings | commutative rings | kill
+* modules | modules over a ring | modules-first
+* vector | vector spaces over a field | dimension
+* algebras-nc | associative algebras | semisimple
+* fields | extensions of a field | galois
+* orders | ordered sets | adjoint-order
+* boolean | Boolean algebras | lattices
+* heyting | Heyting algebras | syntax-algebra
+* frames | frames, with arrows turned round: locales | locales
+* spaces | topological spaces and continuous maps | opens
+* cells | cell complexes up to homotopy | fibrations
+* simplicial | simplicial sets | simplicial-cats
+* coverings | coverings of a space | coverings
+* bundles | vector bundles over a space | bundles
+* sheaves | sheaves on a space | sheaves
+* toposes | toposes and geometric morphisms | topos-as-space
+* schemes | schemes | schemes
+* etale | étale algebras over a field | galois-categories
+* complexes | chain complexes | complexes
+* derived | the derived category | derived-world
+* categories | categories and functors | arrows-first
+* groupoids | groupoids | stacks
+* quasi | quasi-categories | infinity
+* manifolds | smooth manifolds | manifolds
+* liegroups | Lie groups | smooth-groups
+* liealgebras | Lie algebras | bracket
+* hopf | Hopf algebras | hopf-algebras
+* cstar | C*-algebras | operator-algebras
+* hilbert | Hilbert spaces | nearest
+* banach | Banach spaces | banach
+* measures | measure spaces | measure
+* motions | measure-preserving motions | ergodic
+* riemann-surf | compact Riemann surfaces | riemann-surfaces
+* theories | logical theories | syntax-algebra
+* types | types and terms | proof-objects
+* metric | metric spaces | nearness
+* condensed | condensed sets | condensed
+* dmodules | D-modules | d-modules
+* motives | motives | motives
+* markov | finite sets with stochastic matrices | applied-cats
+* galgebras | representations of a group | characters
+* local-systems | local systems on a space | d-modules
+* spectra | spectra | generalised
+% from > to | what is done | kind: forget, free, dual, same, invariant, build | reading where it stands
+groups > sets | forget the product | forget | free-forget.1
+sets > groups | free group | free | free-forget.1
+groups > abelian | divide by commutators | free | free-forget.4
+groups > groupoids | a group is a groupoid with one object | build | stacks.1
+actions > groupoids | the action groupoid | build | stacks.1
+sets > modules | free module | free | modules-first.1
+rings > frames | the radical ideals as opens | dual | locales.1
+rings > schemes | the spectrum | dual | schemes.1
+spaces > frames | the lattice of open sets | dual | locales.1
+frames > spaces | the points of a locale | dual | locales.1
+boolean > spaces | Stone's space of ultrafilters | dual | syntax-algebra.2
+theories > boolean | sentences up to provable equivalence | build | syntax-algebra.1
+theories > heyting | the same without excluded middle | build | syntax-algebra.4
+theories > toposes | the classifying topos | build | topos-as-space.3
+types > heyting | keep only whether there is a proof | forget | proof-objects.1
+types > quasi | types as spaces | build | univalent.2
+spaces > groups | the group of loops | invariant | loops-first.4
+spaces > abelian | homology | invariant | homology.6
+spaces > simplicial | all simplices of a space | build | simplicial-cats.3
+simplicial > spaces | realisation | build | simplicial-cats.3
+simplicial > complexes | the normalised complex, an equivalence for abelian groups | same | simplicial-cats.2
+categories > simplicial | the nerve | build | simplicial-cats.1
+categories > quasi | a category is a quasi-category | build | infinity.1
+groupoids > cells | the classifying space | build | represented.3
+coverings > actions | the fibre over a point | same | coverings.9
+etale > actions | the points over a separable closure | same | galois-categories.1
+fields > groups | the Galois group, turning inclusions round | dual | galois.2
+complexes > derived | invert the quasi-isomorphisms | build | derived-world.1
+modules > derived | a module as a complex in one degree | build | derived-world.1
+bundles > modules | the module of sections, an equivalence on compact spaces | same | k0.2
+bundles > abelian | K-theory | invariant | k-theory.1
+sheaves > complexes | resolve and take sections | build | sheaves.5
+spaces > toposes | the sheaves on a space | build | topos-as-space.1
+schemes > toposes | the étale sheaves | build | etale.1
+schemes > motives | the motive of a variety | build | motives.2
+motives > vector | each cohomology theory is a realisation | invariant | motives.1
+spaces > condensed | maps from profinite sets | build | condensed.2
+liegroups > liealgebras | the tangent space at the unit | invariant | smooth-groups.1
+liealgebras > algebras-nc | the enveloping algebra | free | bracket.2
+liegroups > manifolds | forget the product | forget | smooth-groups.1
+groups > hopf | the group algebra | build | hopf-algebras.1
+galgebras > groups | the symmetries of the functor that forgets | dual | tannaka.1
+hopf > algebras-nc | forget the coproduct | forget | hopf-algebras.1
+spaces > cstar | continuous functions, on compact spaces an equivalence with arrows turned | dual | operator-algebras.1
+cstar > abelian | K-theory of operators | invariant | noncommutative-space.2
+hilbert > banach | forget the scalar product | forget | nearest.3
+metric > spaces | keep only the open sets | forget | without-distance.1
+metric > metric | completion | free | nearness.3
+measures > hilbert | square-integrable functions | build | limit-integral.4
+motions > hilbert | the unitary operator of a motion | build | ergodic.1
+riemann-surf > fields | the field of functions, turning maps round | dual | riemann-surfaces.3
+riemann-surf > schemes | every compact surface is an algebraic curve | same | riemann-surfaces.3
+dmodules > local-systems | the solutions, an equivalence for regular connections | same | d-modules.3
+orders > categories | an order is a category with at most one arrow | build | adjoint-order.1
+sets > markov | a map is a choice without chance | build | applied-cats.3
+spaces > spectra | suspend for ever | free | generalised.2
+abelian > spectra | the spectrum of ordinary cohomology | build | higher-algebra.2
+banach > spaces | keep only the open sets | forget | weak.1
+local-systems > galgebras | the action of the loops on the fibre over a point | same | coverings.2
+dmodules > derived | complexes of D-modules | build | six-operations.1

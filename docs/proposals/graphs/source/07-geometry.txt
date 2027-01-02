@@ -1,0 +1,109 @@
+@ geometry/what-is-geometry | What is a geometry? | From Klein's groups to Cartan's moving frames and to gauge fields.
+# erlangen | B | c | What makes two theorems belong to the same geometry? | Erlangen programme, Klein geometry, homogeneous space
+< coset-actions.1 projective.2 plane-motions.1
+- geometry-is-a-group | How does a group decide what may be said? | A property belongs to a geometry when its group keeps it ;; A larger group leaves fewer notions: lengths, then ratios on a line, then cross ratios ;; A transitive geometry is a group with a subgroup | affine.7
+- same-group-same-geometry | When are two geometries one? | The lines of space and the points of a quadric in five-space have the same geometry ;; The hyperbolic plane has the same geometry in the models of Klein and Poincaré | hyperbolic.1 grassmann.3
+- between | What lies between Euclid and projective geometry? | Hyperbolic, Euclidean and spherical geometry are the projective ones that keep a conic, in Cayley's sense | conics.5
+# connections | M | c | How can directions at different points be compared? | connection, holonomy, principal bundle, gauge field
+< bundles.1 ~riemannian.1 ~torsors.3
+- carry-along | What does one choose when one chooses a connection? | A connection on a bundle is a rule for carrying fibres along curves, and two of them differ by a form with values in matrices ;; So the connections form an affine space
+- curvature | What does a small loop do? | Curvature is the failure of two directions to commute ;; Ambrose and Singer: curvature generates the holonomy ;; Flat connections correspond to representations of the fundamental group | coverings.2
+- yang-mills | Which connection is the best? | The equations of Yang and Mills are those of stationary energy of curvature ;; On a closed four-manifold self-dual connections are minima, and the minimum is a topological number | best-function.1 gauge.1
+# moving-frames | M | c | How does one decide whether two curved things are the same? | moving frame, Cartan connection, equivalence problem
+< erlangen.1 inside-surface.2 cohomology.3
+- frame-fits | How is a frame chosen that fits the thing? | The equations of structure of a Lie group; a map into the group is determined by the pullback of its form up to one motion ;; So a curve in space is determined by curvature and torsion, up to a motion | curves.1
+- curved-klein | What is a space that looks only infinitely near like Klein's? | A Cartan geometry is modelled on G/H, and it is locally G/H exactly when its curvature vanishes ;; Riemannian, projective and conformal geometry are cases | connections.2
+@ geometry/metric-t | Curved and metric spaces | What survives of curvature without calculus.
+# comparison | M | c | What can curvature mean without calculus? | Alexandrov geometry, Gromov–Hausdorff distance, compactness
+< riemannian.3 negative.1
+- triangles-decide | How do triangles know the curvature? | Toponogov: in a space of curvature at least k triangles are at least as thick as in the model space
+- distance-between-spaces | When are two spaces close to each other? | Gromov and Hausdorff define a distance between compact metric spaces ;; Gromov: manifolds with Ricci curvature and diameter bounded form a precompact family | function-spaces.5
+- finitely-many | How many shapes does a bound allow? | Cheeger: bounds on curvature, diameter and volume leave finitely many diffeomorphism types
+# ricci-flow | D | - | What happens to a shape that is allowed to smooth itself? | Ricci flow, mean curvature flow, entropy
+< heat-wave.2 riemannian.4
+- curves-become-round | What becomes of a closed curve that moves by its curvature? | Gage, Hamilton and Grayson: an embedded closed plane curve becomes convex and shrinks to a round point
+- ricci | How does a metric flow? | Hamilton: a closed three-manifold with positive Ricci curvature flows to constant curvature
+- surgery | What is done at a singularity? | Perelman's entropy rises along the flow and excludes collapse ;; With surgery the flow proves Poincaré's conjecture
+# soap | M | - | Which surface spans a wire? | minimal surface, Plateau problem, geometric measure theory
+< inside-surface.1 best-function.2
+- mean-zero | What does a soap film satisfy? | A surface is stationary for area exactly when its mean curvature vanishes ;; Bernstein: a minimal graph over the whole plane is a plane | conformal.2
+- existence | In which space does the best surface exist? | Douglas and Radó solve Plateau's problem for discs ;; Integral currents have a compactness theorem, and minimisers are smooth up to a set of codimension seven (quoted)
+# discrete-geometry | B | - | What can one compute with points in the plane? | Voronoi, Delaunay, discrete curvature
+< triangle.9 graph-means.3 helly.4
+- nearest-regions | Which point is nearest? | Delaunay's triangulation has an empty circle for each triangle ;; It is the lower side of a convex hull one dimension higher | polytopes.1
+- polyhedral-curvature | Where is the curvature of a polyhedron? | Descartes: the angles missing at the corners add up to 4π ;; Springborn and others: a triangulated surface can be uniformised discretely | ^ plane-motions.4 ~inside-surface.4
+# aperiodic | B | - | Which tiles fill the plane but never repeat? | Penrose tiling, hat, undecidable tiling
+< rotations.4 one-argument.2
+- never-repeat | How can local rules forbid repetition? | Berger: no procedure decides whether a finite set of square tiles with colours fills the plane ;; Penrose's two tiles fill it, but never periodically
+- one-tile | Is one tile enough? | Smith, Myers, Kaplan and Goodman-Strauss (2023): one polygon, used with its mirror image, fills the plane only without periods
+@ geometry/symplectic-t | Areas that must be kept | Phase spaces, holomorphic discs and mirrors.
+# holomorphic-curves | D | c | What is rigid when only areas are measured? | symplectic topology, pseudoholomorphic curve, nonsqueezing
+< phase-space.1 riemann-surfaces.1 compact-operators.3
+- camel | Can a ball pass through a hole that is too narrow? | Gromov: a ball embeds into a cylinder over a disc, keeping the symplectic form, only if the radius is not larger
+- curves-in-families | Which curves are still there when the structure is only almost complex? | The pseudoholomorphic curves of one class form a compact space once bubbles are added ;; Through every point of a sphere times an aspherical symplectic manifold passes a holomorphic sphere | ~index-theorem.1
+- floer | Why must a motion have many periodic points? | Floer: for a generic Hamiltonian the fixed points are at least as many as the sum of the Betti numbers ;; Floer homology is Morse theory on a space of loops | morse.2
+# contact | M | - | What does a skating blade know? | contact geometry, Legendrian knot
+< phase-space.1 ~foliations.1
+- never-integrable | What is the opposite of a foliation? | Darboux: all contact structures look alike near a point ;; Any two points are joined by a curve tangent to the planes
+- tight | Which contact structures are rigid? | Eliashberg: overtwisted structures are classified by homotopy, and the standard structure on the three-sphere is not overtwisted | flexible.2
+# mirror-symmetry | D | c | How can two different geometries have the same counts? | homological mirror symmetry, Fukaya category, Calabi–Yau
+< holomorphic-curves.2 homotopy-algebra.1 triangulated.2 complex-manifolds.3
+- curves-from-periods | How did physicists count curves on a quintic? | There are 2875 lines on a general quintic threefold ;; All numbers of rational curves come from the periods of another family (proved by Givental and by Lian, Liu and Yau)
+- two-categories | What did Kontsevich conjecture? | The derived category of coherent sheaves on one space should be the Fukaya category of its mirror ;; For elliptic curves it is proved (Polishchuk and Zaslow) | abelian-varieties.1
+- torus-fibres | Where does the mirror come from? | Strominger, Yau and Zaslow: the mirror should be the dual fibration by tori ;; For toric surfaces the counts are those of tropical curves (Mikhalkin) | ^ mirror-symmetry.1 tropical.2
+# moment | M | - | What picture does a symmetry of a phase space draw? | moment map, convexity, Delzant, equivariant localisation
+< phase-space.2 polytopes.2
+- convex-image | Why is the picture a polytope? | Atiyah, Guillemin and Sternberg: the image of a torus action is the convex hull of the images of its fixed points ;; For the orbits of Hermitian matrices this is the theorem of Schur and Horn | perturb.2
+- integrals-from-fixed-points | How can an integral be exact after one term? | Duistermaat and Heckman: stationary phase is exact for the moment map of a circle ;; Equivariant cohomology localises at fixed points | large-parameter.6 ~represented.3
+@ geometry/algebraic-t | Algebraic geometry | Equations, their families, and the numbers that count them.
+# line-bundles | M | c | What decides how a space sits in projective space? | divisor, line bundle, ample, linear system
+< coherent.1 riemann-surfaces.4 k0.2
+- divisors | How do zeros and poles become bundles? | On a smooth variety divisors modulo functions are the line bundles
+- ample | Which bundles give an embedding? | Serre: a line bundle is ample exactly when high powers kill higher cohomology of every coherent sheaf ;; On a surface ample means positive on itself and on every curve (Nakai and Moishezon) | curves-on-surface.1
+- duality | What is dual to the functions? | Serre duality pairs the cohomology of a bundle with that of its dual twisted by the canonical bundle | ^ line-bundles.1
+# riemann-roch | D | c | How are all theorems of Riemann–Roch one? | Grothendieck–Riemann–Roch, Chow ring, intersection theory
+< line-bundles.3 k-theory.1 curves-on-surface.1
+- chow | How are subvarieties multiplied? | On a smooth quasi-projective variety cycles modulo rational equivalence form a ring ;; For projective space it is ℤ[h]/(h^{n+1}) | bezout.1
+- grothendieck | Why is it a statement about maps? | The Chern character commutes with pushing forward after correction by the Todd class ;; For the map to a point this is Hirzebruch's theorem
+# moduli | D | c | What is the space of all objects of one kind? | moduli space, functor of points, deformation theory, stack of curves
+< stacks.3 riemann-surfaces.1 line-bundles.2 smooth-maps.3
+- functor-first | How is a space defined by the families over it? | The functor of subschemes with given Hilbert polynomial is represented by a projective scheme (Grothendieck) ;; Objects with symmetries have no fine moduli space | arrows-first.1
+- first-order | How many parameters does an object have? | First-order deformations of a smooth variety are H¹ of its tangent sheaf, obstructions lie in H² ;; A curve of genus g ≥ 2 has 3g−3 parameters | riemann-surfaces.3
+- curves | What is missing from the space of curves? | Deligne and Mumford: with nodal curves with finitely many symmetries added, the moduli stack of curves is smooth and proper ;; Its intersection numbers satisfy the equations of Korteweg–de Vries (Kontsevich) | ^ moduli.1 solitons.2
+# surfaces-alg | D | - | How are varieties sorted? | Kodaira dimension, birational geometry, minimal model
+< line-bundles.3 curves-on-surface.1
+- blow-down | Which curves may be contracted? | Castelnuovo: a curve that is a line with self-intersection −1 comes from blowing up a smooth point
+- kodaira | Into which classes do surfaces fall? | Enriques and Kodaira sort surfaces by the growth of the sections of powers of the canonical bundle ;; Mori: if the canonical bundle is not nef there is a rational curve
+# resolution-sing | M | - | Can every sharp point be made smooth? | resolution of singularities, blow-up, Milnor fibre
+< bezout.3 integral.2
+- curves-and-surfaces | How is a cusp untied? | Repeated blowing up makes every plane curve smooth ;; Hironaka: in characteristic zero every variety has a resolution (quoted)
+- link | What does a singularity look like from a small sphere? | The link of x² = y³ is the trefoil knot ;; Milnor: the complement of the link of an isolated hypersurface singularity fibres over the circle | knots.4
+# etale | D | c | How can a topology see solutions over a finite field? | étale cohomology, ℓ-adic sheaf, Weil conjectures
+< sites.3 smooth-maps.2 points-and-holes.1 galois-categories.2
+- why-not-zariski | Why do ordinary open sets not suffice? | For a constant sheaf on an irreducible variety Zariski cohomology vanishes in positive degrees ;; Étale maps make enough small neighbourhoods
+- same-as-topology | When does it agree with the cohomology of a space? | Artin: for finite coefficients étale cohomology of a complex variety is its ordinary cohomology ;; The étale cohomology of a field is its Galois cohomology | galois-cohomology.1
+- weil-conjectures | How does one count points by traces? | Grothendieck: the number of points is an alternating sum of traces of Frobenius ;; Deligne: the eigenvalues on the i-th group have size q^{i/2}, for smooth projective varieties | euler.3
+# motives | D | c | What do all cohomology theories have in common? | motive, algebraic cycle, motivic homotopy
+< etale.3 riemann-roch.1 tannaka.2 complex-manifolds.2
+- why-one-more | Why should there be one theory behind all? | The ℓ-adic, de Rham and singular cohomologies have equal dimensions and comparison maps ;; The Künneth projectors should be algebraic (standard conjecture, open)
+- pure | How would motives form a category? | Jannsen: motives modulo numerical equivalence form a semisimple abelian category ;; For curves motives are the theory of Jacobians | semisimple.1
+- motivic-homotopy | What is homotopy when the line is the interval? | Morel and Voevodsky make the affine line contractible and invert Nisnevich-local equivalences ;; Motivic cohomology in the diagonal degree is Milnor K-theory | infinity-topos.1 galois-cohomology.2
+# complex-manifolds | M | c | What do complex coordinates force on the shape of a space? | Kähler manifold, Hodge theory, period, Calabi–Yau
+< harmonic-forms.2 several-complex.1 ~line-bundles.1
+- kahler | Which manifolds cannot be Kähler? | On a compact Kähler manifold odd Betti numbers are even ;; So the surface S¹×S³ of Hopf is not Kähler
+- hodge-classes | Which classes are drawn by equations? | Lefschetz: an integral class of degree two is algebraic exactly when it has type (1,1) ;; The same for higher degrees with rational coefficients is Hodge's conjecture (open) | line-bundles.1
+- periods | How do integrals vary in a family? | The periods of a family of varieties satisfy a linear differential equation of Gauss and Manin ;; Yau: a compact Kähler manifold with vanishing first Chern class has one Ricci-flat metric in each Kähler class | ^ complex-manifolds.1 ~d-modules.3
+# abelian-varieties | D | - | Which complex tori are given by equations? | abelian variety, theta function, Jacobian
+< cubic-group.2 line-bundles.2
+- riemann-condition | When does a torus have enough functions? | A complex torus is projective exactly when it carries a positive form that is integral on the lattice
+- jacobian | What does a curve look like inside its torus? | Abel and Jacobi: divisor classes of degree zero form a torus of dimension g ;; Torelli: a curve is determined by its Jacobian with its polarisation | riemann-surfaces.4
+# derived-geometry | D | c | How does one intersect a thing with itself? | derived scheme, virtual class, cotangent complex
+< riemann-roch.1 higher-algebra.2 moduli.2
+- serre-formula | Why are higher Tor groups needed to count a meeting point? | Serre: the multiplicity of an intersection is the alternating sum of the lengths of Tor ;; The first term alone is wrong in general | extensions-modules.4
+- spaces-that-remember | What is the fibre product of two equal points? | The derived self-intersection of a point on a line has functions in negative degree, the exterior algebra on one class ;; The cotangent complex governs deformations also where the space is not smooth
+@ geometry/noncommutative-t | Spaces without coordinates that commute | Algebras as spaces, when the algebra of functions is no longer commutative.
+# noncommutative-space | D | c | What is a space if its functions do not commute? | noncommutative geometry, spectral triple, noncommutative torus
+< operator-algebras.1 factors.1 hochschild.2
+- bad-quotients | What is the quotient by a flow that is dense? | The leaves of an irrational flow on a torus have a quotient with only two open sets ;; Its algebra, generated by two unitaries with UV = e^{2πiθ}VU, is simple and has one trace | foliations.2 stacks.1
+- k-theory-of-operators | What replaces vector bundles? | Projections in matrices over an algebra form its K-group ;; For the irrational torus the traces of projections are the numbers of ℤ+θℤ in the interval from 0 to 1 | k-theory.1
+- spectral-triple | How can one hear distances? | On a compact spin manifold the Dirac operator and the functions determine the distance ;; Connes: a commutative spectral triple that satisfies his axioms is a manifold | index-theorem.2 riemannian.5

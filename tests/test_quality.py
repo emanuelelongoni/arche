@@ -30,7 +30,7 @@ def library(tmp_path):
     (None, "lift"),
     (record("draft"), "lift"),
     (record("draft", "lift"), "spark"),
-    (record("draft", "lift", "spark"), "compare"),
+    (record("draft", "lift", "spark"), "check"),
     (record("draft", "lift", "spark", "lift"), "spark"),
     (record("draft", "lift", "spark", "check"), "note what other texts can learn from it (learned)"),
     (record("draft", "lift", "spark", "check", learned=[4]), "nothing"),
@@ -71,15 +71,28 @@ def test_a_verdict_needs_a_place_and_a_remedy():
     assert quality.wrong_verdicts({"checklist": 2, "verdicts": {"pull": good["pull"]}}, floor) == ["no verdict on tool"]
 
 
-@pytest.mark.parametrize("rounds, won, sure, after", [
-    (1, "new", 84, "check"), (1, "new", 66, "a second round"), (1, "old", 90, "a second round"),
-    (2, "tie", 50, "set it aside"), (2, "new", 75, "check"),
+@pytest.mark.parametrize("answers, after", [
+    (["again"], "a second round"), (["again", "again"], "set it aside"), (["again", "yes"], "note what"), (["yes"], "note what"),
 ])
-def test_the_gate_before_the_check(rounds, won, sure, after):
-    done = record(*["lift", "spark", "compare"] * rounds)
-    for entry in done["passes"][2::3]:
-        entry |= {"won": won, "sure": sure}
+def test_a_page_that_does_not_stand_goes_back(answers, after):
+    done = record(*["lift", "spark", "check"] * len(answers))
+    for entry, stands in zip(done["passes"][2::3], answers):
+        entry |= {"stands": stands}
     assert quality.situation(done, "now", ITEMS)[1].startswith(after)
+
+
+@pytest.mark.parametrize("won, sure, after", [("new", 84, "check"), ("new", 66, "another round"), ("old", 90, "another round")])
+def test_a_comparison_is_not_asked_for_but_counts(won, sure, after):
+    done = record("lift", "spark", "compare")
+    done["passes"][2] |= {"won": won, "sure": sure}
+    assert quality.situation(done, "now", ITEMS)[1].startswith(after)
+
+
+def test_the_questions_come_without_hints_and_answers(tmp_path):
+    (tmp_path / "library/developments").mkdir(parents=True)
+    (tmp_path / "library/developments/dev.a.md").write_text(
+        "---\nid: dev.a\n---\n:::write one proof | Title\nShow it.\n+++ hint\nHINT\n+++\nANSWER\n:::\n")
+    assert quality.questions("dev.a", tmp_path) == ["## Title\nShow it."]
 
 
 def test_a_note_says_what_it_is_about_and_who_saw_it():

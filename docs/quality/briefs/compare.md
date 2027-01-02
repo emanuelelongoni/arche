@@ -1,5 +1,7 @@
 # Brief: the comparison
 
+*For the leader: use this only where the answer is open, as [loops.md](../loops.md#when-to-compare) says. Old against new is not such a case.*
+
 You get two texts in two folders, and nobody tells you where they come from. They are two versions of one text, or two texts on different questions. Read both completely, the one named first first: text, drills, YAML, figures, tools. Open nothing else, change nothing.
 
 Decide as a reader and as a teacher, and not with a checklist.

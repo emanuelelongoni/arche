@@ -6,7 +6,7 @@
 # trial:   like the floor, but only for the texts of the tests in loops.md, until the owner has ruled.
 # `since` is the version in which an item came in or last changed its meaning. The id never changes.
 
-version: 4
+version: 5
 date: 2027-01-02
 
 floor:
@@ -163,11 +163,10 @@ floor:
     The usual proof finds one sequence that is missing from the list. The coin finds that nearly everything is missing,
     but it has to know that endless tossing has chances at all (dev.prob.chance.endless.whatever-comes).
 
-trial:
 - id: ladder
-  since: 4
-  asks: Do the exercises at the end rise from "again" to "on your own", each leaving the solver more to decide, and none with a hint?
-  see: Write beside each one its job (questions.md, section 2) and what the solver has to decide without being told. In the last one this is at least one thing, and the question does not name it.
+  since: 5
+  asks: Does the text end with exercises that rise from "again" to "on your own", without hints, and has a problem been picked or made for it?
+  see: Solve the exercises first, from `python3 tools/quality.py questions <id>`. Write beside each one its job (questions.md, section 2) and what you had to decide without being told. In the last one this is at least one thing. `library/problems/candidates/<id>.yaml` names the problem, or the report says where somebody looked and why nothing fits.
   seen: >-
     On 1 January 2027, 1,466 of the 1,486 written questions at the end of our readings had a hint, and nearly two thirds
     of the problems there were cut into parts that give the route away.

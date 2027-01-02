@@ -6,7 +6,9 @@
     python3 tools/quality.py files <id>               the files of a text, and the mark of their state
     python3 tools/quality.py note <id> <pass> --by "Opus 5.6" --says "…"
                                                       enter a pass: draft, lift, spark, compare, check or audit.
-                                                      A comparison with the old version adds --won new|old|tie --sure 84
+                                                      A check adds --stands yes|again: is this the page to give, or does it need
+                                                      another round? A comparison adds --won new|old|tie --sure 84
+    python3 tools/quality.py questions <id>           the exercises and problems of a text without their answers, to solve first
     python3 tools/quality.py learned <id> worked|failed|nothing --about <item, brief or new> --seen-by writer|reader|owner
                                     --by "Opus 5.6" --says "…"
                                                       note what other texts can learn from this one
@@ -31,6 +33,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 PASSES = ("draft", "lift", "spark", "compare", "check", "audit")
 KINDS = ("worked", "failed", "nothing")
 SEEN_BY = ("writer", "reader", "owner")
+STANDS = ("yes", "again")
 VERDICTS = ("meets", "slip", "short", "none")
 LIVE = re.compile(r"^:{2,3}live\s+([a-z0-9-]+/[a-z0-9-]+)", re.M)
 
@@ -53,6 +56,18 @@ def files(text, root=ROOT):
     found += [root / f"web/components/study/hands/{name}.tsx"
               for name in sorted(set(LIVE.findall(source.read_text(encoding="utf-8"))))]
     return [p for p in found if p.exists()]
+
+
+def questions(text, root=ROOT):
+    """The questions to answer in writing and the problems, without hints and answers, so that one can solve them first."""
+    source, found = files(text, root)[0].read_text(encoding="utf-8"), []
+    for m in re.finditer(r"^:::write \S+ \w+[ \t]*\|?[ \t]*(.*)\n([\s\S]*?)^(?:\+\+\+|:::)|^::problem (\S+)", source, re.M):
+        if m[3]:
+            atom = next((root / "library/atoms").glob(f"*/{m[3]}.yaml"), None)
+            found.append(f"## {m[3]}\n{read(atom)['body'].strip() if atom else 'this problem does not exist'}")
+        else:
+            found.append(f"## {m[1]}\n{m[2].strip()}")
+    return found
 
 
 def without_certificates(x):
@@ -111,14 +126,14 @@ def situation(record, now, items):
         return done, "lift" + (f" ({', '.join(short)})" if short else "")
     if last.get("spark", -1) < last["lift"]:
         return done, "spark"
-    if last.get("compare", -1) < last["spark"] and last.get("check", -1) < last["spark"]:
-        return done, "compare"
     if last.get("compare", -1) > last["spark"] and not preferred(passes[last["compare"]]):
-        rounds = sum(p["pass"] == "compare" for p in passes)
-        return done, "set it aside: the old version stays" if rounds > 1 else "a second round, since the old version was not beaten"
+        return done, "another round, since this version was not clearly preferred"
     if last.get("check", -1) < last["spark"]:
         return done, "check"
     check = passes[last["check"]]
+    if check.get("stands") == "again":
+        rounds = sum(p.get("stands") == "again" for p in passes)
+        return done, "set it aside: the old version stays" if rounds > 1 else "a second round, since it does not stand yet"
     if check["state"] != now:
         return done, "check (the text has changed since)"
     if late := newer(check["checklist"], items):
@@ -195,6 +210,8 @@ def problems(root=ROOT):
                 bad.append(f"{where}: there is no version {entry.get('checklist')} of the checklist")
             if entry.get("pass") == "compare" and not fair(entry):
                 bad.append(f"{where}: a comparison says `won` (new, old or tie) and `sure` (50 to 100)")
+            if entry.get("pass") == "check" and entry.get("checklist", 0) >= 5 and entry.get("stands") not in STANDS:
+                bad.append(f"{where}: a check says whether the page `stands`: yes or again")
             if entry.get("pass") == "audit":
                 bad += [f"{where}: {b}" for b in wrong_verdicts(entry, floor)]
         for n, entry in enumerate(record.get("learned") or [], 1):
@@ -231,6 +248,10 @@ def note(args, root=ROOT):
         entry |= {"won": args.won, "sure": args.sure}
         if not fair(entry):
             raise SystemExit("a comparison needs --won new|old|tie and --sure from 50 to 100")
+    if args.kind == "check":
+        entry["stands"] = args.stands
+        if args.stands not in STANDS:
+            raise SystemExit("a check needs --stands yes, or --stands again if the page needs another round")
     if args.kind == "audit":
         if not args.verdicts:
             raise SystemExit("an audit needs --verdicts")
@@ -284,12 +305,14 @@ def main():
     sub = ap.add_subparsers(dest="command")
     sub.add_parser("status").add_argument("names", nargs="*")
     sub.add_parser("files").add_argument("text")
+    sub.add_parser("questions").add_argument("text")
     n = sub.add_parser("note")
     n.add_argument("text")
     n.add_argument("kind", choices=PASSES)
     n.add_argument("--by", required=True)
     n.add_argument("--says", required=True)
     n.add_argument("--verdicts")
+    n.add_argument("--stands", choices=STANDS)
     n.add_argument("--won", choices=("new", "old", "tie"))
     n.add_argument("--sure", type=int)
     w = sub.add_parser("learned")
@@ -307,6 +330,8 @@ def main():
     if args.command == "files":
         print(*(p.relative_to(ROOT) for p in files(args.text)), sep="\n")
         print("state", state(args.text))
+    elif args.command == "questions":
+        print(*questions(args.text), sep="\n\n")
     elif args.command == "note":
         note(args)
     elif args.command == "learned":

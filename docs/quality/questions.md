@@ -1,6 +1,6 @@
 # Questions, exercises, problems
 
-*Version 4, 2 January 2027, Opus 5.6. Section 1 explains what the floor already asks. **No hints**, just below, is a decision of the owner and holds for every text. **Sections 2 and 3 are on trial in the three tests of [loops.md](loops.md) only**, until the owner has judged them on the pages of the tests. They do not bind any other text.*
+*Version 5, 2 January 2027, Opus 5.6. Two things on this page are decisions of the owner of that day: **no hints**, and that **whoever makes a text also picks or makes its exercises and problems**. The five jobs and the form of a candidate are our proposal, which the tests of [loops.md](loops.md) try out.*
 
 **No hints.** Exercises do not need them, and problems never have them, least of all the hard ones (the owner, 2 January 2027, as a rule of thumb). So write no `+++ hint`, no "Hint:" in a question, and no first step on request. This also holds for the questions to be answered in writing inside a text.
 
@@ -38,17 +38,24 @@ The heading stays `## Problems`, because the site looks for it. Under it stand f
 4. **The idea, moved.** The proof has to be adapted, and the theorem alone is not enough.
 5. **On your own.** The last one says only what is wanted. The question names no method, and it is not cut into (a), (b), (c) that give the route away.
 
-Fewer good ones are better than a job filled with a weak one. Say in the report which job is missing and why. Keep the exercises that are there, and put them into this order.
+Fewer good ones are better than a job filled with a weak one. Say in the report which job is missing and why. Begin with what exists: keep the good exercises that are there and put them into this order. Then look through the problems of the cluster (`grep -l 'kind: problem' library/atoms/<cluster>/x.*.yaml`, and `tools/show_atom.py`). Make a new one only where nothing fits. Show an atom that fits as it is with `::problem`; do not change it.
 
 **What makes an exercise harder** is what the question leaves open, and not how much help is taken away. On 1 January 2027, 1,466 of the 1,486 written questions at the end of our readings had a hint, and nearly two thirds of our problems there were cut into parts. So the reader seldom had to begin alone.
 
 **Solutions show the choice.** The good answer to the last exercise begins with how one could come to the idea, and what one would try first in vain. Then comes the proof.
 
-## 3. Hard problems: collect, do not write
+## 3. A hard problem: pick one, or make one
 
-Nobody writes hard problems in this run. They get pages of their own later, and are attached to a reading by a file. So no reading has to be changed for them, and no place has to be kept free.
+For each text look for **one problem** that is worth an evening or several days. Picking comes first. The library holds nearly 6,000 problems, and some hard ones stand where nobody looks for them. Two are enough, and none is a good answer if you have looked: a problem that is only long is worse.
 
-But nobody knows a reading better than the session that has just raised it. After the check it writes zero to three candidates into `library/problems/candidates/<id of the reading>.yaml`. Nothing found is a good answer, and then there is no file.
+It gets a page of its own, and a file attaches it to the reading. So no place has to be kept free in the text. The form of these pages is being made in pull request 3838. Until it is merged, write what you found into `library/problems/candidates/<id of the reading>.yaml`. A problem that exists already is named by its ID, with the reason and the cleaner question, if it needs one:
+
+```yaml
+- pick: x.grp.free.tietze.17
+  why: The question does not name the idea, and the reading gives all that it needs.
+```
+
+One that you made is written out with its whole solution:
 
 ```yaml
 reading: dev.nt.squares.circle.three-hundred-and-sixteen
@@ -69,6 +76,6 @@ candidates:
   by: Opus 5.6
 ```
 
-**Nobody has checked a candidate.** It is a note and not a text, no page shows it, and the check of the reading does not look at it. Whoever later writes the problem derives the solution anew, and another session reads it before it goes anywhere.
+**Somebody else solves it first.** The one who checks the text gets the question without the solution, works on it, and then says where they began, what they tried in vain, and whether the question gives a decision away. A language model that solves it says nothing about how hard it is for a student. Until students have tried it, the size is a guess.
 
 **When is it hard?** A student who has mastered the reading does not see in ten minutes how to begin, and still needs nothing that they do not have. Long calculations, heavy notation and obscure facts do not make a problem hard. Ask of each `decision` whether the question gives it away.

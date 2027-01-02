@@ -1,0 +1,169 @@
+# What the text states in its own words and no atom was found to hold. No certificate yet.
+- id: whatever-order
+  place: 'The law "In whatever order"'
+  claim: 'Let $\vee$ be a commutative, associative and idempotent operation on a set. For two finite nonempty lists in which the same elements occur (in any order, any number of times each) the results of joining all members of the list are equal.'
+  lean:
+    status: open
+    scope: To be written.
+- id: gossip
+  place: 'Try gossip'
+  claim: 'Four persons each know one piece of news of their own. In a call between two of them both learn everything that either knows. After any three calls at most two persons know all four pieces, and there are four calls after which all four know everything.'
+  lean:
+    status: open
+    scope: To be written.
+- id: settle-once
+  place: 'The law "What settles"'
+  claim: 'Let $I$ be a nonempty set with a reflexive transitive relation such that any two elements have a common upper bound, and $a : I \to \mathbb{R}$. Say that $a$ settles at $L$ if for each $\varepsilon>0$ there is $i_0$ with $|a_i-L|<\varepsilon$ for all $i \ge i_0$. If $a$ settles at $L$ and at $M$ then $L=M$. If $a$ is monotone and bounded above, it settles at its supremum.'
+  lean:
+    status: open
+    scope: To be written.
+- id: first-digit-swings
+  place: 'Try bounds'
+  claim: 'Let $c(n)$ be the number of whole numbers $k$ with $1\le k\le n$ whose decimal notation begins with $1$. For $k \ge 1$ we have $9\,c(10^k-1)=10^k-1$. For $k\to\infty$ the quotient $c(2\cdot10^k-1)/(2\cdot10^k-1)$ tends to $5/9$. So $c(n)/n$ does not converge.'
+  lean:
+    status: open
+    scope: To be written.
+- id: averages-swing
+  place: 'Try again'
+  claim: 'With $s_n=c(n)/n$ as before, the averages $m_n=\frac1n(s_1+\dots+s_n)$ do not converge.'
+  lean:
+    status: open
+    scope: To be written.
+- id: log-weights
+  place: 'The law "With the weights one over k"'
+  claim: 'The sum of $1/k$ over all $k\le n$ whose decimal notation begins with $1$, divided by the sum of $1/k$ over all $1 \le k\le n$, tends to $\log_{10}2$ for $n\to\infty$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: log-digits
+  place: 'Try digits'
+  claim: 'For each digit $d$ from $1$ to $9$ the sum of $1/k$ over all $k\le n$ whose decimal notation begins with $d$, divided by the sum of $1/k$ over all $1 \le k\le n$, tends to $\log_{10}(1+1/d)$. These nine numbers add up to $1$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: log-agrees
+  place: 'Try agree'
+  claim: 'Let $A$ be a set of positive whole numbers and let $|A\cap\{1,\dots,n\}|/n$ tend to $c$. Then the sum of $1/k$ over $k\in A$, $k\le n$, divided by the sum of $1/k$ over $1 \le k\le n$, tends to $c$ too.'
+  lean:
+    status: open
+    scope: To be written.
+- id: log-fails
+  place: 'Try none'
+  claim: 'Let $A$ be the set of positive whole numbers whose number of decimal digits itself begins with $1$ in decimal notation. The sum of $1/k$ over $k\in A$, $k\le n$, divided by the sum of $1/k$ over $1 \le k\le n$, does not converge for $n\to\infty$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: rule-gives-vote
+  place: 'Try bits'
+  claim: 'Let LIM be a function from the bounded real sequences to $\mathbb{R}$ that gives the usual limit to each convergent sequence and respects termwise sums and products. Then the sets $A\subseteq\mathbb{N}$ whose indicator sequence has the value $1$ form an ultrafilter on $\mathbb{N}$ that contains no finite set, and each indicator sequence has the value $0$ or $1$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: vote-gives-rule
+  place: 'The law "A value for everybody"'
+  claim: 'Let $p$ be an ultrafilter on $\mathbb{N}$ that contains no finite set. For each bounded real sequence $a$ there is exactly one $L$ with $\{n : |a_n-L|<\varepsilon\}\in p$ for all $\varepsilon>0$. The function $a\mapsto L$ gives the usual limit to each convergent sequence and respects termwise sums and products.'
+  lean:
+    status: open
+    scope: To be written.
+- id: no-shift
+  place: 'Try price'
+  claim: 'There is no function from the bounded real sequences to $\mathbb{R}$ that gives the usual limit to each convergent sequence, respects termwise sums and products, and gives the same value to $(a_n)$ and to $(a_{n+1})$ for each bounded sequence.'
+  lean:
+    status: open
+    scope: To be written.
+- id: mean-shift
+  place: 'Try mean'
+  claim: 'Let $p$ be an ultrafilter on the positive whole numbers that contains no finite set, and let $M(a)$ be the limit along $p$ of $\frac1n(a_1+\dots+a_n)$, for bounded real sequences $a$. Then $M(a+b)=M(a)+M(b)$, $M$ gives the same value to $(a_n)$ and $(a_{n+1})$, and $M(0,1,0,1,\dots)=\frac12$. So for $a=(0,1,0,1,\dots)$ and the product term by term $M(a\cdot a)\ne M(a)\cdot M(a)$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: order-of-limits
+  place: 'Try fair'
+  claim: 'Let $f(m,n)=1$ if $m<n$ and $0$ otherwise. Then $\lim_m\lim_n f(m,n)=1$ and $\lim_n\lim_m f(m,n)=0$, where all inner limits exist.'
+  lean:
+    status: open
+    scope: To be written.
+- id: sum-of-votes
+  place: 'Try plus'
+  claim: 'For ultrafilters $p,q$ on the positive whole numbers that contain no finite set let $p+q$ be the family of all $A$ with $\{m : \{n : m+n\in A\}\in q\}\in p$. Then $p+q$ is an ultrafilter that contains no finite set, and $(p+q)+r=p+(q+r)$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: votes-do-not-commute
+  place: 'Try swap'
+  claim: 'With this addition let $p$ contain the set $\{4^k : k\ge0\}$ and $q$ the set $\{2\cdot4^k : k\ge0\}$, both ultrafilters without finite sets. Then $p+q\neq q+p$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: double-gives-sums
+  place: 'Try build'
+  claim: 'Let $p$ be an ultrafilter on the positive whole numbers that contains no finite set and satisfies $p+p=p$ for the addition above, and let $A\in p$. Then there are $x_1<x_2<\dots$ in $A$ such that every sum of finitely many, at least one, different members of the sequence lies in $A$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: own-double
+  place: 'Try itself'
+  claim: 'There is an ultrafilter $p$ on the positive whole numbers that contains no finite set and satisfies $p+p=p$ for the addition above.'
+  lean:
+    status: open
+    scope: To be written.
+- id: multiples-strong
+  place: 'Try thousand'
+  claim: 'Let $p$ be an ultrafilter on the positive whole numbers that contains no finite set and satisfies $p+p=p$ for the addition above. For each $k\ge1$ the set of the positive multiples of $k$ belongs to $p$. So for each colouring of the positive whole numbers with finitely many colours there are $x_1<x_2<\dots$, all divisible by $k$, such that all sums of finitely many, at least one, different members have one colour.'
+  lean:
+    status: open
+    scope: To be written.
+- id: light-touches
+  place: 'Try touch'
+  claim: 'Let $X=\{\ast\}\cup(\mathbb{N}\times\mathbb{N})$. Call $U\subseteq X$ open if $\ast\notin U$, or if for all but finitely many $i$ the set $\{j : (i,j)\notin U\}$ is finite. This is a topology, and every open set that contains $\ast$ contains some $(i,j)$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: no-walker-arrives
+  place: 'Try walker'
+  claim: 'In this space $X$ no sequence of points of $\mathbb{N}\times\mathbb{N}$ converges to $\ast$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: no-list-of-regions
+  place: 'Try grow'
+  claim: 'For functions $f_1,f_2,\dots$ from $\mathbb{N}$ to $\mathbb{N}$ there is $g:\mathbb{N}\to\mathbb{N}$ such that for each $k$ we have $g(i)>f_k(i)$ for all but finitely many $i$. In the space $X$ above the point $\ast$ has no countable base of neighbourhoods.'
+  lean:
+    status: open
+    scope: To be written.
+- id: two-limits-arrive
+  place: 'Try two'
+  claim: 'Let $p$ be an ultrafilter on $\mathbb{N}$ that contains no finite set, and let $f:X\to\mathbb{R}$ be bounded, and continuous at $\ast$, for the space $X$ above. Then the limit along $p$ over $i$ of the limits along $p$ over $j$ of $f(i,j)$ is $f(\ast)$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: other-order-elsewhere
+  place: 'Try two'
+  claim: 'With $p$ as before the set of all $(i,j)$ for which $j<i$ satisfies: for $p$-most $j$, for $p$-most $i$, the pair $(i,j)$ lies in it. Its complement in $X$ is an open set that contains $\ast$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: joining-is-order
+  place: 'Try order'
+  claim: 'Let $\vee$ be a commutative, associative and idempotent operation on a set. Then $a\vee b=b$ defines a partial order $a\le b$, and $a\vee b$ is the least upper bound of $a$ and $b$. Conversely, in a partial order in which any two elements have a least upper bound, this bound is a commutative, associative and idempotent operation, and $a\le b$ holds exactly if the bound of $a$ and $b$ is $b$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: cluster-values
+  place: 'Try cluster'
+  claim: 'Let $a$ be a bounded real sequence. A number $L$ is the limit of a subsequence of $a$ if and only if $L$ is the limit of $a$ along some ultrafilter on $\mathbb{N}$ that contains no finite set. For $a_n=c(n)/n$, the share of the numbers up to $n$ that begin with the digit $1$, these $L$ are exactly the numbers from $1/9$ to $5/9$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: products-one-colour
+  place: 'Try times'
+  claim: 'For each colouring of the whole numbers $\ge2$ with finitely many colours there is an infinite sequence of different numbers such that all products of finitely many, at least one, different members have one colour.'
+  lean:
+    status: open
+    scope: To be written.
+- id: double-other-colour
+  place: 'Try repeat'
+  claim: 'Colour a positive whole number by the parity of the number of its digits in base two. Then $x$ and $2x$ have different colours for each $x$. For each colouring of the positive whole numbers with two colours there are $x_1<x_2<\dots$ such that all $x_i+x_j$ with $i<j$ have one colour.'
+  lean:
+    status: open
+    scope: To be written.

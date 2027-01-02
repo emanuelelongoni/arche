@@ -14,6 +14,7 @@ Opened on 2 January 2027. Of the preprints only the abstracts were read, and of 
 | Ackermann 1937, Erdős and Rényi 1963 | [Rado graph](https://en.wikipedia.org/wiki/Rado_graph) |
 | 4, 9, and from 24 to 28 | Byrne, Byrne and Cioabă, [arXiv 2609.10330](https://arxiv.org/abs/2609.10330) |
 | Networks without triangles, a construction for every k | Daniel Carter, [arXiv 2611.38718](https://arxiv.org/abs/2611.38718); the question is Cherlin's, of 1993 |
+| The same for 28 points | found again by calculation on 2 January 2027: the numbers 1 to 28, joined if their difference is a square modulo 29, fulfil all wishes about three points |
 | More rows, whatever the lists are | Konstantinidis, Li and Mogavero, [arXiv 2612.33121](https://arxiv.org/abs/2612.33121) |
 
 **The credit:** the abstract of 2611.38718 says that the construction was first found by GPT-6.2 Sol and that the paper gives a slightly simpler variant. The page says so, with the owner's yes of 2 January 2027.

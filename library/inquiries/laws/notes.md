@@ -4,7 +4,7 @@ Written by Opus 5.6, 28 December 2026.
 
 ## Sources
 
-Opened on 28 December 2026. Encyclopaedia articles and blogs are not original sources. The papers of Evans, Knuth, Austin, Kisielewicz, Laver, Dougherty, Hu and Wilkie were not opened.
+Opened on 28 December 2026. Encyclopaedia articles and blogs are not original sources. The papers of Evans, Knuth, Austin, Kisielewicz, Laver, Dougherty and Wilkie were not opened. Hu's preprint was opened on 2 January 2027, the abstract and Theorems A and B.
 
 | Sentence | Source |
 |---|---|
@@ -18,6 +18,7 @@ Opened on 28 December 2026. Encyclopaedia articles and blogs are not original so
 | Reidemeister 1926, Alexander and Briggs 1927 | [Reidemeister move](https://en.wikipedia.org/wiki/Reidemeister_move) |
 | Laver tables, powers of 2, periods | [Laver table](https://en.wikipedia.org/wiki/Laver_table) |
 | Growth from a very large set, Dougherty's bound, Hu's announcement | [Baez, 20 December 2026](https://johncarlosbaez.wordpress.com/2026/12/20/shelves-and-the-infinite-2/) |
+| Hu: not provable from the usual axioms, if these are consistent | [hexagon 2612.03816](https://hexagonmath.org/pdf/2612.03816v1), Theorem A: unboundedness implies, in Peano arithmetic, the consistency of a theory that contains ZFC. So if ZFC proved it, ZFC would prove its own consistency. The abstract says more: not even ZFC with an n-huge cardinal for each n proves it, if that theory is consistent |
 | Wilkie 1981 | [Tarski's high school algebra problem](https://en.wikipedia.org/wiki/Tarski%27s_high_school_algebra_problem) |
 | 59 elements in 1985, twelve elements, no finite list (1990) | Burris and Yeats, "The saga of the high school identities" |
 | None with eleven or fewer | [arXiv 2608.08421](https://arxiv.org/abs/2608.08421) |

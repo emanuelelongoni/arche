@@ -18,9 +18,9 @@ Opened on 2 January 2027. The papers of Lambek and Moser, Post, Lebesgue, Blasch
 | The remainder 106 modulo 210 | [arXiv 2611.13887](https://arxiv.org/abs/2611.13887), abstract. Not reviewed as far as was seen |
 | The bound 0.41275 | [arXiv 2610.13964](https://arxiv.org/abs/2610.13964), abstract. Not reviewed as far as was seen |
 
-The volume 0.4199 of the two guessed bodies for the width 1 was written from memory (0.41986) and not found in a source that was opened.
+The two bodies, their volume $\frac{\pi}{12}(8 - 3\sqrt3 \arccos\frac13) \approx 0.41986$ for the width 1, and the announced proof: Mingchang Liu, [hexagon 2612.01390](https://hexagonmath.org/pdf/2612.01390v1), 12 December 2026. Opened up to page 3 on 2 January 2027. [A registry](https://clopen.solutions/submissions/hexagon-2612-01390/v1/) says that no run of a verification is on record.
 
-**Look again before this goes online:** both paragraphs of "Still open". Several preprints of 2026 on bodies of constant width in space were announced in the same weeks.
+**Look again before this goes online:** Liu's announcement and both paragraphs of "Still open". Several preprints of 2026 on bodies of constant width in space were announced in the same weeks.
 
 The calculator with the keys 3x and 4x + 1 was found by a search for this text.
 

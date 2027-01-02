@@ -90,7 +90,7 @@ const KINDS = new Set(["definition", "example", "construction"]);
 /** Titles that mislead, or say nothing, where nothing stands beside them. */
 const ALONE = new Set(["logic.compact.eg-characteristics", "ring.gcd.ipd", "cat.partners.eg-all-sets", "mod.lost.eg-clock"]);
 
-/** The signs in the formulas of a text, each with how often it stands there. Words within a formula are no signs, a sign that is struck out is another one, and a small circle above is a degree. */
+/** The signs in the formulas of a text, each with how often it stands there. Words within a formula are no signs, a sign that is struck out is another one, and a small circle above is no composition. */
 export function signsIn(text: string) {
   const of = new Map<string, number>();
   const maths = (text.match(/\$\$[\s\S]+?\$\$|\$[^$]+\$/g) ?? []).join(" ").replace(/\\(?:text|operatorname|mathrm|tag|label|begin|end)\*?\s*\{[^}]*\}/g, " ").replace(/\\not\s*(?:\\[a-zA-Z]+|[^\sA-Za-z\\])|\^\s*(?:\\circ(?![a-zA-Z])|\{\s*\\circ\s*\})/g, " ");

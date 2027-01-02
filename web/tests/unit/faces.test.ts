@@ -123,6 +123,6 @@ test("signs are counted as they stand in the formulas, and lead to entries that 
   for (const s of signs) assert.ok(s.many >= s.of.length && s.of.length > 1 && s.of.every(([id, title]) => hasAtom(id) && !/[$\\*_]/.test(title)), s.name);
   for (const s of signs) {
     const tex = SIGNS.find(([, , , name]) => name === s.name)![2];
-    for (const [id] of s.of) assert.ok(tex.some((t) => loadAtom(id)!.body.replace(/(\\mathbb)\s*\{?\s*/g, "$1 ").includes(t)), `${s.name}: ${id}`);
+    for (const [id] of s.of) assert.ok(tex.some((t) => signsIn(loadAtom(id)!.body).has(t)), `${s.name}: ${id}`);
   }
 });

@@ -24,6 +24,8 @@ const FURTHER = 4;
 /** The sign that is open at first, and its place: near the top on every screen. */
 const FIRST = "∞";
 const PLACE = 7;
+/** The bar at the top of the page, which lies over what is scrolled. */
+const BAR_OF_PAGE = 72;
 /** Without the bar above what follows, a root looks like a tick. */
 const ROOT = "√";
 const BAR = 55;
@@ -130,11 +132,11 @@ export default function Signs() {
     go(i);
     turn(open === i ? null : i);
     if (open === i) return;
-    // If the box will reach below the screen, the page follows it, but never so far that its sign is hidden.
+    // Where the box comes to lie, the page follows it: its sign stays below the bar of the page, and as much of the rest as has room is above the edge of the screen.
     const box = lay(all, i, room, phone).boxes[i];
     const top = sheet.current!.getBoundingClientRect().top + box.y;
-    const below = top + box.h + 8 - innerHeight;
-    if (below > 0 && top > 80) scrollBy({ top: Math.min(below, top - 80), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    const by = Math.min(Math.max(0, top + box.h + 8 - innerHeight), top - BAR_OF_PAGE);
+    if (by) scrollBy({ top: by, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   };
   /** The arrows go from box to box as one sees them. */
   const key = (e: KeyboardEvent, i: number) => {

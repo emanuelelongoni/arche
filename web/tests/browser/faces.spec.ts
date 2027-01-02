@@ -403,19 +403,30 @@ test("on a phone two quick taps leave a sign open and in sight, and leaving by a
   const context = await browser.newContext({ viewport: { width: 390, height: 664 }, isMobile: true, hasTouch: true, timezoneId: "Europe/Rome", reducedMotion: "reduce" });
   const page = await context.newPage();
   const errors: string[] = [];
+  // Not of this face: the folding cards of the page of the day, as in the first test.
   page.on("pageerror", (e) => e.message.includes("reading 'getBoundingClientRect'") || errors.push(e.message));
   const face = await open(page, "signs");
   const norm = face.getByRole("button", { name: "norm", exact: true });
   await norm.evaluate((e) => e.scrollIntoView({ block: "center" }));
   const at = (await norm.boundingBox())!;
-  await norm.dblclick();
+  const [x, y] = [at.x + at.width / 2, at.y + at.height / 2];
+  await page.touchscreen.tap(x, y);
+  await page.touchscreen.tap(x, y);
   await expect(norm).toHaveAttribute("aria-expanded", "true");
   await expect(page).toHaveURL(/\/$/);
   await expect(async () => {
     const box = (await norm.locator("..").boundingBox())!;
-    expect(box.y).toBeLessThan(at.y);
+    expect(box.y).toBeGreaterThanOrEqual(64);
     expect(box.y + box.height).toBeLessThanOrEqual(664);
   }).toPass();
+  // The open row above closes, and the sign that was pressed would leave at the top.
+  await face.getByRole("button", { name: "infinity", exact: true }).tap();
+  const last = face.getByRole("button", { name: "vee", exact: true });
+  await last.evaluate((e) => scrollBy(0, e.getBoundingClientRect().top - 100));
+  await last.tap();
+  await expect(async () => expect((await last.boundingBox())!.y).toBeGreaterThanOrEqual(64)).toPass();
+  await last.tap();
+  await norm.tap();
   await norm.locator("..").getByRole("link").first().click();
   await expect(page).toHaveURL(/\/atom\//);
   await page.waitForTimeout(300);

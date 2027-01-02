@@ -158,16 +158,9 @@ Reading needs no account. Someone who signs in, with a code sent to their email,
 
 Neon's free plan can go back only 6 hours. So every night at 02:17 UTC Vercel asks for `/api/nightly` (`schedules` in `vercel.json`), and `app/api/nightly/route.ts` puts one file, `nightly/<date>.jsonl.gz`, into a private Vercel Blob store: the addresses, the records and the reviews of all accounts. Files older than 30 days are thrown away once the new one is there. It needs the store and `CRON_SECRET` (SETUP.md, part 2); until then it answers 401 or 501 and nothing is copied. The files are private but not encrypted by us: whoever can open the Vercel project can read them, as they can the database.
 
-To bring a copy back, download the file from the store, on the Vercel dashboard under **Storage**, and run
+For the offline check and a disposable recovery exercise, see the [recovery runbook](RECOVERY.md). The command previews counts only. Without independent evidence of account continuity and erasures it refuses writes. A new registration at the same address has no claim on the earlier work. Never reset every reader’s `life` to bring a copy back.
 
-```sh
-DATABASE_URL=… node scripts/bring-back.mjs 2026-12-31.jsonl.gz            # says what is in it and changes nothing
-DATABASE_URL=… node scripts/bring-back.mjs 2026-12-31.jsonl.gz --write
-```
-
-It adds what is missing and changes no row that is there. The tables must exist: open `/api/account` once before. A reader who has signed up again in the meantime gets their work under the new account. Each restored account also gets a new number for its `life`; a browser that remembers another then offers everything it holds, and both are put together, so what was written after the copy and is still in a browser is not lost. After going back in time by Neon's own means, do the same by hand: `update study_readers set life = extract(epoch from now())::bigint`.
-
-Do not keep a copy in this repository or on a page: it is public, and the file holds what people wrote.
+Keep copies and recovery evidence out of this repository, pages, logs and support threads.
 
 ## Online
 

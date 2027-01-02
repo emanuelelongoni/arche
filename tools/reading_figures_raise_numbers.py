@@ -51,3 +51,18 @@ with Fig("mirror", 262, 480) as f:
         f.text(at(x, 0)[0], 13, str(x), size=12)
     f.text(X0 - 8, 13, "_x_", size=12)
     f.text(10, at(0, 1)[1] + 5, "_y_", size=12)
+
+with Fig("bills", 222, 256) as f:          # two friends divide a bill: full means that the part can be paid
+    def paid(n, coins):
+        return n == 0 or any(c <= n and paid(n - c, coins) for c in coins)
+    for left, coins, m in ((20, (3, 5), 7), (160, (3, 4, 5), 2)):
+        assert not paid(m, coins) and all(paid(n, coins) for n in range(m + 1, m + 20))
+        f.text(left + 38, 14, "coins " + ", ".join(map(str, coins)), size=12)
+        for n in range(m + 1):
+            y = 40 + 24 * n
+            assert not (paid(n, coins) and paid(m - n, coins))
+            f.line(left + 18, y, left + 58, y, "l")
+            for x, part in ((left + 18, n), (left + 58, m - n)):
+                f.raw(f'<circle class="{"a" if paid(part, coins) else "c"}" cx="{x}" cy="{y}" r="6"/>')
+            f.text(left, y + 4, str(n), size=12)
+            f.text(left + 76, y + 4, str(m - n), size=12)

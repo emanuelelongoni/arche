@@ -227,6 +227,8 @@ The half turn takes each $n$ to $7 - n$, and it exchanges the two sides of the l
 The amounts from $0$ to $7$ in the table. Each line goes through the centre and joins two amounts with the sum $7$. One of them lies above the line between $y = 0$ and $y = -1$, and one below.
 :::
 
+Two friends can try it. They share a bill of $7$, each has coins of $3$ and $5$ only, and nobody gives change, not even the friend. *However they divide the bill into two whole amounts, one of them can pay and the other cannot.*
+
 Now we can also read off the last one. The amount $0$ can be paid, with no coin at all, so $7$ cannot. Negative amounts cannot be paid, so everything above $7$ can. And the eight amounts from $0$ to $7$ form four pairs, with one of each pair on either side.
 
 With coins of any coprime values $a$ and $b$, one exchanges $b$ coins of $a$ for $a$ coins of $b$. So the numbers $x$ run from $0$ to $b - 1$, and the sum of two partners is $a(b - 1) - b = ab - a - b$. If this is not negative, the integers from $0$ to $ab - a - b$ are $(a - 1)(b - 1)$ in number, and they form pairs. No number is its own partner, since exactly one of two partners can be paid.
@@ -255,9 +257,20 @@ No. The number $63$ lies between $0$ and $100$, so this is the way with the fewe
 
 ### A third kind of coin
 
-Add a coin of $4$ to those of $3$ and $5$. Now only $1$ and $2$ are missing. In the row $0, 1, 2$ one amount can be paid and two cannot, so the mirror is gone. With $4$, $5$ and $6$ it is there again: $1, 2, 3, 7$ are missing up to $7$. So with three kinds it may be there or not.
+Add a coin of $4$ to those of $3$ and $5$. Now only $1$ and $2$ are missing. In the row $0, 1, 2$ one amount can be paid and two cannot, so the mirror is gone. If two friends divide a bill of $2$ into $1$ and $1$, neither of them can pay. With $4$, $5$ and $6$ the mirror is there again: $1, 2, 3, 7$ are missing up to $7$. So with three kinds it may be there or not.
 
-What did our proof need? For two kinds of coins all ways back to $0$ are multiples of one, and so there was a single exchange that we could carry on to the end. For $3$, $4$ and $5$ one may exchange four threes for three fours, or five threes for three fives, and these two are not multiples of one exchange. So nothing tells us which way to go to the end, and for three kinds [no formula like $ab - a - b$][^frobenius] gives the last amount.
+:::pause
+With $3$, $4$ and $5$ more than half of the row is missing. Are there coins, of any number of kinds, with which fewer than half are missing, from $0$ to the last amount that cannot be paid? Find some, or a reason why there are none.
++++
+There are none. Let $m$ be the last amount that cannot be paid. If $n$ can be paid, then $m - n$ cannot, for otherwise both together would pay $m$. So each amount in the row that can be paid has a partner that cannot, and different amounts have different partners.
+:::
+
+So one half of the theorem holds for all coins: *when two friends share a bill that cannot be paid, [they can never both pay][^bills].* Together they would have paid the bill. So at least half of the row is always missing. What is special about two kinds of coins is the other half: for the last amount, it never happens that neither can pay.
+
+[^bills]: ![bills]
+  Each line is one way to divide the bill, on the left a bill of $7$ and on the right a bill of $2$. A full point is a part that can be paid. No line has two full points, and only on the right is there a line with none.
+
+What did our proof of this need? For two kinds of coins all ways back to $0$ are multiples of one, and so there was a single exchange that we could carry on to the end. For $3$, $4$ and $5$ one may exchange four threes for three fours, or five threes for three fives, and these two are not multiples of one exchange. So nothing tells us which way to go to the end, and for three kinds [no formula like $ab - a - b$][^frobenius] gives the last amount.
 
 [^frobenius]: *Names, and how far one gets.* The last amount that cannot be paid is called the *Frobenius number* of the coins. J. J. Sylvester put the count for two kinds as a question to the readers of the *Educational Times* in 1884. For three kinds no finite list of polynomials like $ab - a - b$ can give the last amount in all cases. F. Curtis proved this in 1990 (*Mathematica Scandinavica* 67).
 
@@ -331,6 +344,22 @@ Two coins of $15$ are worth five coins of $6$. So at most one coin of $15$ is ne
 - *Odd amounts.* The amount $n$ can be paid exactly when $n - 15$ can be paid with $6$ and $10$. This fails when $n$ is below $15$, and when $n - 15$ is $2$, $4$, $8$ or $14$, so for $17$, $19$, $23$ and $29$.
 
 So there is a last one, and it is $29$.
+:::
+
+:::write hundred-missing proof | Exactly a hundred
+Somebody has coins of several kinds, and nobody gives change. Exactly $100$ whole amounts greater than $0$ cannot be paid with them. Which numbers can the largest of these amounts be?
++++
+Let $m$ be the largest amount that cannot be paid.
+
+*What is impossible.* There are $100$ different whole amounts from $1$ to $m$ that cannot be paid, so $m \ge 100$. And if $n$ can be paid, $m - n$ cannot. So of the $m + 1$ amounts from $0$ to $m$ at least half cannot be paid. This gives $m + 1 \le 200$, and $m \le 199$.
+
+*What is possible.* Two kinds of coins are not enough. They leave $\frac{(a - 1)(b - 1)}{2} = 100$ amounts, and then the last one is $ab - a - b = (a - 1)(b - 1) - 1$, which is always $199$. So allow many kinds, and choose first which amounts shall be missing. Let $m$ be any number from $100$ to $199$. Besides $m$, the numbers from $1$ to $99$ shall be missing. Take as coins all values from $100$ to $2m + 1$ except $m$.
+
+- No amount from $1$ to $99$ can be paid, because each coin is worth at least $100$.
+- The amount $m$ cannot be paid. There is no coin of this value, and two coins are worth at least $200$.
+- The other amounts from $100$ to $2m + 1$ are paid with one coin. Every larger amount becomes one of $m + 1, \dots, 2m + 1$ if one takes away coins of $m + 1$, and so it can be paid too.
+
+So exactly $100$ amounts are missing, and $m$ is the last of them. All numbers from $100$ to $199$ occur, and no others.
 :::
 
 :::write one-floor-up proof | Two very long numbers

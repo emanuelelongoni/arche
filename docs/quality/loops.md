@@ -36,7 +36,7 @@ The owner's division, with a limit for "high load" that we propose:
 ## Training: one page, as good as we can
 
 1. **Look.** One session finds the best expositions elsewhere ([design.md](briefs/design.md), part 1).
-2. **Design.** Five sessions design the page from nothing: the three angles of the brief, one from another subject, and one that may use no device of our references. The leading session tests the central argument of each. A reader who knows none of the designers puts the designs in order.
+2. **Design.** Five sessions design the page from nothing: the three angles of the brief, one from another subject, and one that begins with the strongest objection to the other four. The leading session tests the central argument of each. A reader who knows none of the designers puts the designs in order.
 3. **Write two pages.** Two sessions write a whole page each, from the two best designs. A plan can look better than its page. Three blind readers choose, in different orders of reading.
 4. **Spark**, by a fresh session, on the page that won. What the other page does better is offered to it as well.
    The exercises and a problem are picked or made in steps 3 and 4 ([questions.md](questions.md), sections 2 and 3). Three sessions solve the problem without its solution, and say where they began.
@@ -56,7 +56,7 @@ A session that took no part in the training gets the repository and one ID, and 
 
 | Test | Texts | Method | Asks |
 |---|---|---|---|
-| **1** | 3, one of each kind | may change afterwards | Do the documents suffice? The owner reads all three, and may make them the first references. |
+| **1** | 3, one of each kind | may change afterwards | Do the documents suffice? The owner reads all three, and may make them the first references. *On 2 January 2027 the owner would have put each of the three online.* |
 | **2** | 8, from eight other areas, some with a low load | **frozen** before it begins | Does it work on texts that it has not seen? |
 | **3** | the first text of each lane of the large run, then all lanes wait | frozen, and the same for the whole run | Does it work side by side: letters, servers, merges, cost? |
 
@@ -65,7 +65,7 @@ Nobody uses a text for two tests, and nobody replaces one because it turns out t
 Test 2 is passed if all of this holds:
 
 - Further readers, who were not in the loop, find no false sentence in any of the eight.
-- **One reader gets all eight pages at once** and is asked only what they have in common. If more than two share a device, a kind of opening or a turn of phrase, the method copies and does not teach.
+- **One reader gets all eight pages at once** and is asked only what they have in common. Each page that shares something with another is put to the test of [README.md](README.md#each-text-finds-its-narrative-in-its-own-mathematics). None wears a form that it does not need.
 - The owner reads three pages, chosen as the last section says, and would put each of them online.
 
 **Three measurements go with the tests.** They ask questions to which nobody knows the answer, and the session that makes the next version does them, not the lanes:
@@ -119,7 +119,7 @@ Two texts are compared blind **only if nobody knows the answer beforehand**:
 - **An inquiry never goes to two threads.** Neighbours share letters, pictures and running examples, and most of what must agree lies inside one inquiry.
 - **One sheet of letters for each subject**, at most one page: which letter stands for what, the word for each idea where there are two, which way maps and products go, the running examples, and what up, right and dark mean in the pictures. They are in [letters](letters/README.md), made from the existing readings on 2 January 2027, and one session corrects them from the finished pages before the run begins. Writers follow it, and a wish to change it is a note.
 - **No commit touches two pages.** The shared files that conflict are named in [AGENTS.md](../../AGENTS.md).
-- **Devices are counted.** Each leading session looks at the neighbours in the inquiry before it chooses a design. Two pages in a row do not open in the same way, and a game stands where there are two sides. In test 1 all three pages were carried by two players or two friends. So nobody takes this way again before looking for another one.
+- **Each page finds its own form** ([README.md](README.md#each-text-finds-its-narrative-in-its-own-mathematics)). The leading session looks at the neighbours in the inquiry only when a design stands. If two of them turn out alike, it asks which one needs the form, and the other goes back to its mathematics. Nobody counts forms, and nobody hands a count to a writer.
 
 **Cost.** A run of 400 pages takes between 400 and 600 million tokens at these prices, without the leading sessions. Test 3 measures the real price. Then each lane gets a limit, and a run begins with the pages of the highest load, so that it can stop at any time and the best part is done.
 

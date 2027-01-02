@@ -1,16 +1,17 @@
 {
 const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
-const KEY = 'arche-problems-prototype';
+const KEY = 'arche-problems-sums-squares';
 // What the reader has done here: words by field, the help opened, the paper.
-let S = { words: {}, help: 0, solved: false, paper: 'idle', end: 0, fast: false, marks: {} };
+let S = { words: {}, help: {}, solved: {}, anyway: {}, paper: 'idle', end: 0, fast: false, marks: {} };
 try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch {}
 const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 
 /* The four pages */
-const views = ['reading', 'problem', 'moves', 'paper'];
+const views = $$('main > div').map(v => v.id.slice(2));
 const show = () => {
   const at = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'reading';
-  views.forEach(v => { $('#v-' + v).hidden = v !== at; const a = $(`nav a[href="#${v}"]`); v === at ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+  views.forEach(v => { $('#v-' + v).hidden = v !== at; });
+  $$('nav a').forEach(a => { const v = a.hash.slice(1); v === at || (v === 'problems' && $('#v-' + at).matches('.prob')) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
   scrollTo(0, 0);
 };
 addEventListener('hashchange', show);
@@ -21,19 +22,20 @@ addEventListener('input', e => {
   if (e.target.matches('textarea')) { S.words[e.target.id] = e.target.value; keep(); help(); moves(); }
 });
 
-/* The problem: help opens one step at a time, once something has been tried */
-const help = () => {
-  const tried = (S.words.tried || '').trim().length >= 15;
-  $$('.way').forEach((w, i) => {
-    $('button', w).hidden = S.help > i; $('.said', w).hidden = S.help <= i;
-    $('button', w).disabled = i > S.help || !(tried || S.anyway);
-  });
-  $('#anyway').hidden = tried || S.anyway || S.help > 0;
-  $('#solution').hidden = !S.solved; $('#finish').hidden = S.solved;
-};
-$$('.way button').forEach((b, i) => b.onclick = () => { S.help = i + 1; keep(); help(); });
-$('#anyway').onclick = () => { S.anyway = true; keep(); help(); };
-$('#finish').onclick = () => { S.solved = true; keep(); help(); };
+/* The problems: help opens one step at a time, once something has been tried */
+const help = () => $$('.prob').forEach(p => {
+  const k = p.dataset.k, open = S.help[k] || 0, tried = $('.tried', p).value.trim().length >= 12, may = tried || S.anyway[k] || open > 0;
+  $$('.way', p).forEach((w, i) => { $('button', w).hidden = open > i; $('.said', w).hidden = open <= i; $('button', w).disabled = i > open || !may; });
+  if ($('.lab', p)) $('.lab', p).hidden = !open;
+  $('.anyway', p).hidden = may;
+  $('.solution', p).hidden = !S.solved[k]; $('.finish', p).hidden = !!S.solved[k];
+});
+$$('.prob').forEach(p => {
+  const k = p.dataset.k, put = (o, v) => { S[o][k] = v; keep(); help(); };
+  $$('.way button', p).forEach((b, i) => b.onclick = () => put('help', i + 1));
+  $('.anyway', p).onclick = () => put('anyway', true);
+  $('.finish', p).onclick = () => put('solved', true);
+});
 
 /* Squared paper */
 const W = 20, H = 12, lab = $('#lab'), NS = 'http://www.w3.org/2000/svg';

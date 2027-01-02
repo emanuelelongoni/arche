@@ -1,8 +1,10 @@
 # Exercises, problems and papers
 
-Written by Opus 5.6 on 1 January 2027, after questions from the owner. **Nothing here is decided.** The owner has seen neither this page nor the prototype. Two fresh Opus 5.6 subagents read the mathematics of the examples, one after the other, and their corrections are in; the last small corrections have been read by nobody else. There is no Lean certificate and no review by Astra.
+Written by Opus 5.6 on 1 January 2027, after questions from the owner. On the same evening the owner chose to **build it on one path, sums of squares, and nothing else yet**. This is done, as a draft, and nothing is online. Whether the design holds, and everything else on this page, is not decided.
 
-To try: open [prototype/index.html](prototype/index.html) in a browser. It has the end of a reading, a hard problem, five first moves and a paper of 90 minutes. The words are in [examples.yaml](examples.yaml), and [check.py](check.py) works out their numbers again.
+What was built: new exercises at the end of eight readings, five hard problems with pages of their own, ten first moves, six review questions and a paper of 90 minutes, in [library/problems](../../../library/problems/README.md), with the pages `/practice/sums-squares` and `/practice/sums-squares/paper`. The ninth reading, on gaps, is being rewritten elsewhere; its exercises wait in [examples.yaml](examples.yaml). Fresh Opus 5.6 subagents solved everything before they saw the answers, another one read the corrections, and its own six findings are worked in but not read again. There is no Lean certificate and no review by Astra.
+
+To try: make `prototype/index.html` with [build.mjs](prototype/build.mjs) and open it in a browser. It holds the whole path, made from the library; only the site has the handwriting, the reviews and the links between the pages. [check.py](check.py) works out the numbers of the first examples again.
 
 ## The proposal in short
 
@@ -61,8 +63,8 @@ This ladder is on trial in the first tests of the large run, by [docs/quality](.
 
 ## The page of a problem
 
-- **At first only the question**, with a place to work, and a thing to try things out on where one helps. What the reader writes stays for days.
-- **Help in steps, each opened by the reader:** a question back, a smaller question, the idea, the solution. Before the first step the reader says in one sentence what they tried. They can also just open it: a locked door teaches nothing.
+- **At first only the question**, with a place to work. What the reader writes stays for days.
+- **Help in steps, each opened by the reader:** a question back, a smaller question, the idea, the solution. Before the first step the reader says in one sentence what they tried. They can also just open it: a locked door teaches nothing. Something to try things out on comes with the first help, because it can show what may be varied.
 - **After the solution:** how one could have found it, a further question, other solutions, and only now our guess of its size: minutes, an evening, days.
 - **On the desk:** the problems you carry, so that coming back is normal. A solved problem comes back once, a month later, as a question about its idea and not as a repetition.
 
@@ -116,7 +118,7 @@ What no source told me: how many problems a reader needs, whether the first move
 ## Where the problems come from
 
 1. **Ours first.** Look through the 211 of level 4 and the 666 that do not name their idea, take those that pass the test above, and give them a clean question without parts.
-2. **From the raising of older readings.** Whoever raises a reading knows it best, and may note candidates in `library/problems/candidates/<reading>.yaml`, without writing them out. [One example](../../../library/problems/candidates/dev.nt.squares.circle.three-hundred-and-sixteen.yaml) is there.
+2. **From the raising of older readings.** Whoever raises a reading knows it best, and may note candidates in `library/problems/candidates/<reading>.yaml`, without writing them out. The first candidate has become [a problem](../../../library/problems/x.nt.counting-squares.exactly-2027.yaml).
 3. **New ones**, and classical ones in our own words with their source. No text of a contest or a book is copied.
 
 Whoever writes a problem does not check it. A second session solves it before it sees the solution, notes where it began and what it tried, and looks for a shorter way.
@@ -133,7 +135,7 @@ Only after this a batch of some ten paths, and then the rest.
 
 ## What the owner decides
 
-1. Does the first step begin as described, on sums of squares?
+1. Does the first step begin as described, on sums of squares? *Yes (1 January 2027).*
 2. Is the size of a problem shown only after the solution?
 3. Is it right that a paper gives no score?
 4. Are *exercise*, *problem*, *challenge*, *first move* and *paper* the right names?

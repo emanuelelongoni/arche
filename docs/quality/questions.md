@@ -1,6 +1,13 @@
 # Questions, exercises, problems
 
-*Version 3, 1 January 2027, Opus 5.6. Section 1 explains what the floor already asks. **Sections 2 and 3 are on trial in the three tests of [loops.md](loops.md) only**, until the owner has judged them on the pages of the tests. They do not bind any other text.*
+*Version 4, 2 January 2027, Opus 5.6. Section 1 explains what the floor already asks. **No hints**, just below, is a decision of the owner and holds for every text. **Sections 2 and 3 are on trial in the three tests of [loops.md](loops.md) only**, until the owner has judged them on the pages of the tests. They do not bind any other text.*
+
+**No hints.** Exercises do not need them, and problems never have them, least of all the hard ones (the owner, 2 January 2027, as a rule of thumb). So write no `+++ hint`, no "Hint:" in a question, and no first step on request. This also holds for the questions to be answered in writing inside a text.
+
+- *If you raise a text that has hints, take them out.* Read each one first. What the question needs in order to be clear or solvable, such as a definition, a condition or a fact that the reader cannot know, goes into the question. What shows the way goes, or moves into the answer, where it can say how one comes to the idea.
+- *Then solve the question anew without the hint.* If it cannot be done with what the page and the readings before it give, the question is wrong for this place: change it, or take another. Do not hide a hint in the wording instead.
+- *An answer is no hint.* The good answer stays behind its fold, and a drill still explains after the reader has chosen.
+- *If you think that one exercise really needs a hint*, leave it out all the same and say so in your report.
 
 ## 1. Which kind of question stands where
 
@@ -23,17 +30,17 @@ Keep the names of all `:::write` blocks.
 
 ## 2. What stands at the end
 
-The heading stays `## Problems`, because the site looks for it. Under it stand four to six exercises. Each has a job of its own, and help fades from the first to the last:
+The heading stays `## Problems`, because the site looks for it. Under it stand four to six exercises. Each has a job of its own, and the solver has to decide more from the first to the last:
 
-1. **Again, with one thing changed.** The method is clear, the case is new. One step may be given.
+1. **Again, with one thing changed.** The method is clear, the case is new.
 2. **Does it apply?** The reader has to see whether the theorem can be used, and it may be that it cannot.
 3. **With something older.** It needs an earlier reading too, and the text does not say which. Skip this only if nothing comes before.
 4. **The idea, moved.** The proof has to be adapted, and the theorem alone is not enough.
-5. **On your own.** The last one says only what is wanted. It names no method, and it is not cut into (a), (b), (c) that give the route away.
+5. **On your own.** The last one says only what is wanted. The question names no method, and it is not cut into (a), (b), (c) that give the route away.
 
 Fewer good ones are better than a job filled with a weak one. Say in the report which job is missing and why. Keep the exercises that are there, and put them into this order.
 
-**Hints fade too.** In the first exercises a hint may give a step. In the last one it asks a question back ("What would be true if the claim failed?") and names no theorem. At present 1,466 of 1,486 written questions at the end of our readings have a hint, and nearly two thirds of our problems there are cut into parts.
+**What makes an exercise harder** is what the question leaves open, and not how much help is taken away. On 1 January 2027, 1,466 of the 1,486 written questions at the end of our readings had a hint, and nearly two thirds of our problems there were cut into parts. So the reader seldom had to begin alone.
 
 **Solutions show the choice.** The good answer to the last exercise begins with how one could come to the idea, and what one would try first in vain. Then comes the proof.
 

@@ -44,7 +44,7 @@ The owner asked on 22 December 2026 for a new way of writing these, to be refine
 | `:::pause yes` or `:::pause no` | The same for a question of yes or no. The reader presses Yes, No or Not sure, and then the answer opens. The word names the right answer. |
 | `::drills <pile>` | The pile of that name from `library/drills/<id>.yaml`, with its note in the margin |
 | `:::note` text `:::` | A note in the margin that hangs on no phrase. It stands beside what comes next. Words in italics at its beginning are its heading. |
-| `:::write <name> <size> \| <title>` question `+++ hint` … `+++` one good answer `:::` | A question to answer in writing. The size is `line`, `short` or `proof`; hints and answer may be left out. The name never changes, for the reader's answer is kept under it. |
+| `:::write <name> <size> \| <title>` question `+++` one good answer `:::` | A question to answer in writing. The size is `line`, `short` or `proof`; the answer may be left out. Write no hints ([why](../../docs/quality/questions.md)): the `+++ hint` of older texts goes when they are raised. The name never changes, for the reader's answer is kept under it. |
 | `:::recall <name>` words `:::` | What the reader wrote under that name, shown again |
 | `::proofs <name>` | The map of proofs described in `<id>/figures/<name>.yaml`. Every reading that gives more than one proof of a statement has one (the owner, 27 December 2026) |
 | `::live <name> key=value …` | Something that computes in the page, from `web/components/study/objects.tsx`: `pairs` (all products of two subsets), `translates` (a subset of $\mathbb{Z}/n$, moved about), `counts` (the numbers of Sylow subgroups that an order allows) |

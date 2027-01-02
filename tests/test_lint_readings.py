@@ -37,3 +37,8 @@ def test_yes_and_no_need_a_question_of_yes_or_no():
     assert asks("Test this with $X^9 - t$.")
     assert asks("Is $9$ prime?") == asks("Is $9$ prime? Why?") == asks("Which rule holds? And does it hold for $0$?") == []
     assert lint_readings.yes_no(":::pause\nWhich ones?\n+++\nAll.\n:::\n") == []
+
+
+def test_a_hint_is_found_and_an_answer_is_not():
+    assert lint_readings.hints(":::write a short | A\nWhy?\n+++ hint\nLook.\n+++ another hint\nAgain.\n+++\nSo.\n:::\n") == [3, 5]
+    assert lint_readings.hints(":::write a short | A\nWhy?\n+++\nSo.\n:::\n") == []

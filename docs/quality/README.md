@@ -130,6 +130,8 @@ A change of meaning raises `version` by one, and the item gets this number as it
 
 ## Versions
 
+**4, 2 January 2027.** The floor is unchanged. The owner decided that exercises need no hints and that problems never have them. So [questions.md](questions.md) no longer asks for help that fades, and `ladder`, still on trial, asks that each exercise leaves more to decide. Whoever raises a text takes its hints out, and `tools/lint_readings.py` names those that are left.
+
 **3, 1 January 2027.** The floor is unchanged. The owner had asked what each kind of question is for, and had said that nothing can replace hard problems. [questions.md](questions.md), designed by another session, answers the first. `why` now says how to look: with all folds closed. The page on the sums of two squares had passed its check although the proof of one theorem and the bound of the last column stood only in folds. `ladder`, exercises with less and less help, is **on trial**: it holds for the texts of the three tests only, and the owner judges it there. New are also the two loops ([loops.md](loops.md)) and the recorded comparison.
 
 **2, 1 January 2027.** The floor is unchanged, so nothing that was checked with version 1 has to be checked again. New are the design, the comparison with the best that exists elsewhere, the severe question at its end, and five ideas in the palette. It comes from a second round on `dev.nt.squares.next.fifteen-steps`, after the owner had called its first lift superior but not ne plus ultra.

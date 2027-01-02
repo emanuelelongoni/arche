@@ -112,13 +112,13 @@ What happens when the end comes near? In the old net the path bends over a road 
 
 Which one? Not the road on which the path first comes in. If it were the road from $w$, everything outside would be as before, and inside there is only one way: we should be back in a room where we have been, and a walk through a corridor never comes back. So it is the third road, the same one that falls out in the old net. The end comes out where it came out before. Only the door has become longer.
 
-And if the path of the old net ends at the town itself? Then in the new net it ends somewhere in the piece, and the end stays inside for some doors before it goes on as before.
+And if the path of the old net ends at the town itself? Then in the new net it ends somewhere in the piece, and the end stays inside for some doors. If the old walk goes on from there, so does the new one.
 
 :::atom comb.corridors.insert | A piece in the place of a vertex
 Replace a vertex $k\ne u$ by a piece with exactly one way through between any two of its three roads. Then the round trips stay the same outside the piece, and so does each walk whose first and last room do not end at $k$. Each door over a road $wk$ is replaced by $t_p$ doors, and each room with the end $k$ by a stay of $s_p$ doors in the piece. The numbers $t_p \ge 1$ and $s_p \ge 0$ depend only on the piece and on the road $p$ on which the path comes to it.
 :::
 
-For the piece with seven towns and a path that comes to it at $A$ you have paid the price already. Put this piece in the place of one of four towns, and take [its ways through][^crossings]. This gives the net with $10$ towns. One door has become ten.
+For the piece with seven towns and a path that comes to it at $A$ you have paid the price already. Put this piece, with [its three ways through][^crossings], in the place of one of four towns. This gives the net with $10$ towns. One door has become ten.
 
 ::drills price
 
@@ -140,7 +140,7 @@ In the figure the middle is shaded at these places. The end jumps to $k$ twice, 
 
 So put a copy of the piece in the place of $k$, turned so that $D$ is joined to its $A$. The doors $5$ and $9$ become two passages through the inner piece, ten doors each. Eight doors remain. After door $2$ the end stands at $k$, and there it now stays for $6$ doors. Together this is $8 + 2 \cdot 10 + 6 = 34$, the number for the net with $16$ towns.
 
-The new piece has $13$ towns, and again exactly one way through between any two roads. For only three roads lead to its inner piece. So a path that comes from outside and goes out again passes the inner piece in one go, as it would pass a town. That was all we needed of the old one. So we can do it again, and again. Each time six towns are added, and each time the walk of a path that comes in at $A$ is at least twice as long.
+The new piece has $13$ towns, and again exactly one way through between any two roads. For only three roads lead to its inner piece. So a path that comes from outside and goes out again passes the inner piece in one go, as it would pass a town. That was all we needed of the old one. So we can do it again, and again. Each time six towns are added, and each time a path that comes in at $A$ needs at least twice as many doors to pass the piece.
 
 ::live comb-corridors/walk show=depth
 
@@ -170,7 +170,7 @@ Is this walk as long as the other one? Walk to the end, turn the trip that you h
 
 ::live comb-corridors/walk show=turn
 
-With $16$ towns the first walk has $34$ doors, and the walk from its end, backwards, has $7$. With $22$ towns there are $99$ and $10$, with $28$ towns $275$ and $13$. One way each new piece more than doubles the walk. The other way it costs three doors. Backwards is not always short: turn the third trip as well, and the walk is long again.
+With $16$ towns the first walk has $34$ doors, and the walk from its end, backwards, has $7$. With $22$ towns there are $99$ and $10$, with $28$ towns $275$ and $13$. One way each new piece more than doubles the walk. The other way it costs three doors. Backwards is not always short: turn the trip at the end of this walk as well, and with $16$ towns the next walk has $24$ doors.
 
 :::pause
 In the net with $10$ towns the trip that was found is $u, A, D, C, F, k, E, B, w, z$. The figure of the ten doors begins with it, for it shows the same corridor from its other end. Backwards it is $u, z, w, B, E, k, F, C, D, A$. Here the roads that lead out at $A$, $B$ and $C$ go to $u$, $w$ and $z$. Write down the four doors. What does the end of the path do at $k$?
@@ -178,7 +178,7 @@ In the net with $10$ towns the trip that was found is $u, A, D, C, F, k, E, B, w
 In the piece the path is first $BEkFCDA$, then $BADCFkE$, then $BADCFEk$, then $BADkEFC$. With the fourth door the end leaves the piece over the road from $C$ to $z$. The end never jumps over a road to $k$. It only stands there once, after the second door.
 :::
 
-On this way the walk meets the middle only once. Put a piece in the place of $k$. After two doors the end is in the inner piece. There the path has come in at the same corner, $B$, and there is the same work to do, only from its end to its beginning. Then follows one more door, and the end stands at $C$. So each layer adds three doors to those of the layers inside it, and at last one door leads out. With $n$ pieces these are $3n + 1$ doors. On the long walk the end stays in the middle once as well. But there the path comes in at $C$, and the stay itself grows from layer to layer: $6$, $23$, $69$ doors. *What a middle costs depends on the side from which one comes to it.*
+On this way the walk meets the middle only once. Put a piece in the place of $k$. After two doors the end is in the inner piece. There the path has come in at the same corner, $B$, and there is the same work to do, only from its end to its beginning. Then follows one more door, and the end stands at $C$. So each layer adds three doors to those of the layers inside it, and at last one door leads out. With $n$ pieces these are $3n + 1$ doors. On the long walk the end stays in the middle once as well. But there the path comes in at $C$, and the stay itself grows from layer to layer: $6$, $23$, $69$ doors. *What a middle costs depends on whether the end passes it or only stays there, and on the side from which the path comes.*
 
 In the net with $604$ towns the walk over the one road has more than $10^{30}$ doors. Turn round the trip that it finds, and the walk over the other road has $301$.
 

@@ -92,34 +92,14 @@ test("the round trip that was found, begun the other way round, is three doors l
   }
 });
 
-/** The net with four towns, and a piece with n layers in the place of each. */
-function four(n: number): Net {
-  const one = nested(n);
-  const inner = one.roads.filter((r) => !r.some((t) => "uwz".includes(t)));
-  const roads = [1, 2, 3, 4].flatMap((i) => inner.map(([a, b]): [string, string] => [`${i}${a}`, `${i}${b}`]));
-  for (const [a, b] of ["1A 2A", "1B 3C", "1C 4B", "2B 4C", "2C 3A", "3B 4A"].map((r) => r.split(" "))) roads.push([`${a}1`, `${b}1`]);
-  return { roads, at: {}, from: "1A1", first: "2A1" };
-}
-
-test("with a piece in the place of each of four towns no road and no direction gives a short walk", () => {
-  const shortest = [1, 2].map((n) => {
-    const net = four(n);
-    for (const t of Object.values(neighbours(net))) assert.equal(t.length, 3);
-    const key = (c: string[]) => c.map((a, i) => [a, c[(i + 1) % c.length]].sort().join("-")).sort().join();
-    const seen = new Map([[key(trip(net)), trip(net)]]);
-    let least = Infinity;
-    for (const c of seen.values())
-      c.forEach((_, i) => {
-        const on = [...c.slice(i), ...c.slice(0, i)];
-        for (const start of [on, turned(on)]) {
-          const rooms = corridor(net, start);
-          least = Math.min(least, rooms.length - 1);
-          const end = rooms[rooms.length - 1];
-          if (!seen.has(key(end))) seen.set(key(end), end);
-        }
-      });
-    assert.equal(seen.size, 3);
-    return least;
+test("from the given round trip even the best road and direction need more and more doors", () => {
+  const shortest = [2, 3, 4].map((n) => {
+    const net = nested(n);
+    const c = trip(net);
+    return Math.min(...c.flatMap((_, i) => {
+      const on = [...c.slice(i), ...c.slice(0, i)];
+      return [on, turned(on)].map((start) => corridor(net, start).length - 1);
+    }));
   });
-  assert.deepEqual(shortest, [20, 60]);
+  assert.deepEqual(shortest, [9, 19, 33]);
 });

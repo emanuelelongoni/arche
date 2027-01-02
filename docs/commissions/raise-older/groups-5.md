@@ -20,9 +20,14 @@ This lane holds the tool folders `grp-actions`, where they exist.
 
 ## Third
 
-- `dev.grp.actions.orbit-counting.conjugates` (8) How many conjugates has a subgroup or an element?
+These belong to the core of a first degree, so they are counted as 9.
+
+- `dev.grp.actions.orbit-counting.conjugates` (9) How many conjugates has a subgroup or an element? *Now 8.*
+- `dev.grp.actions.maps-between-coset-spaces.which-maps` (9) Which maps respect the action? *Now 2.*
+- `dev.grp.actions.orbit-counting.classes-in-a-normal-subgroup` (9) What becomes of a conjugacy class that lies in a normal subgroup? *Now 1.*
+- `dev.grp.actions.orbit-counting.colourings` (9) How many necklaces, bracelets and coloured cubes are there? *Now 1.*
+
+## Fourth
+
 - `dev.grp.actions.decomposition-into-orbits.pieces` (2) What is an arbitrary action made of?
-- `dev.grp.actions.maps-between-coset-spaces.which-maps` (2) Which maps respect the action?
-- `dev.grp.actions.orbit-counting.classes-in-a-normal-subgroup` (1) What becomes of a conjugacy class that lies in a normal subgroup?
-- `dev.grp.actions.orbit-counting.colourings` (1) How many necklaces, bracelets and coloured cubes are there?
 - `dev.grp.actions.orbit-counting.commuting` (1) How likely is it that two elements commute?

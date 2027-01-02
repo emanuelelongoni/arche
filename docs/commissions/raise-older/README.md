@@ -26,7 +26,7 @@ Twenty-one lanes, one session each. Together they hold the 427 mathematical read
 | 3 | [rings-2](rings-2.md) | 26 | 0 | 6 | `dev.ring.factors.associates.forgetting-units` |
 | 3 | [rings-3](rings-3.md) | 18 | 0 | 12 | `dev.ring.points.first.what-is-a-value` |
 
-The number beside a reading is its **load**: how many written readings rest on it, directly or through others. So the lanes raise by load. **First** are the 61 readings with a load of at least 100, where students begin. **Second** are the 171 with a load of at least 10. Twenty of them carry fewer than ten today and at least 36 when the whole plan is written, so they are counted as 10. **Last** are the 65 on which no other reading rests, now or later. This says nothing about their worth.
+The number beside a reading is its **load**: how many written readings rest on it, directly or through others. So the lanes raise by load. **First** are the 61 readings with a load of at least 100, where students begin. **Second** are the 171 with a load of at least 10. Twenty of them carry fewer than ten today and at least 36 when the whole plan is written, so they are counted as 10. **Third** are 75 that carry less but belong to the core of a first degree, often as its goals, which load cannot see; they are counted as 9. **Fourth** are the others with a load below 10. **Last** are the 49 outside the core on which no other reading rests, now or later. This says nothing about their worth. Which readings are core is a proposal.
 
 ## Tests before the large run
 

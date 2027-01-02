@@ -24,16 +24,21 @@ This lane holds the tool folders `lin-spectral`, `lin-nearest`, `lin-svd`, `geo-
 
 ## Third
 
+These belong to the core of a first degree, so they are counted as 9.
+
+- `dev.lin.spectral.normal.row-and-column` (9) Which complex operators have an orthonormal basis of eigenvectors? *Now 2.*
+- `dev.lin.spectral.root.the-preferred-root` (9) What is the square root of a positive operator? *Now 1.*
+- `dev.lin.nearest.best.three-points` (9) Which solution is best when none exists? *Now 4.*
+
+## Fourth
+
 - `dev.geo.affine.lines.where-did-it-go` (6) Must a map that keeps straight lines be linear?
-- `dev.lin.nearest.best.three-points` (4) Which solution is best when none exists?
-- `dev.lin.spectral.normal.row-and-column` (2) Which complex operators have an orthonormal basis of eigenvectors?
 - `dev.geo.affine.coordinates.nine-players` (1) Where do the numbers of a plane come from?
-- `dev.lin.spectral.root.the-preferred-root` (1) What is the square root of a positive operator?
 - `dev.lin.svd.compress.fifty-terms` (1) How well can a matrix be compressed?
 
 ## Last
 
-No other reading of the plan rests on these, now or later.
+No other reading of the plan rests on these, now or later, and they are not in the core.
 
 - `dev.geo.affine.ceva.masses-and-water` (0) When do three lines meet, and what if they are parallel?
 - `dev.lin.svd.polar.hidden-turn` (0) How can turning and stretching be told apart?

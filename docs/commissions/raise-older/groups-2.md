@@ -23,6 +23,12 @@ This lane holds the tool folders `grp-homs`, `grp-order`, `grp-permutations`, wh
 
 ## Third
 
+These belong to the core of a first degree, so they are counted as 9.
+
+- `dev.grp.permutations.average-number-of-cycles.hundred-boxes` (9) How many cycles has a permutation on average? *Now 0.*
+
+## Fourth
+
 - `dev.grp.order.closure-operator.rubber-band` (8) When is there a smallest closed set around every set?
 - `dev.alg.closure.from-relation.who-speaks-what` (6) What happens if one asks for everything that fits, and then asks back?
 - `dev.alg.closure.models-laws.two-lists` (2) Which laws hold in all models of given laws, and which models have all laws of given ones?
@@ -30,8 +36,7 @@ This lane holds the tool folders `grp-homs`, `grp-order`, `grp-permutations`, wh
 
 ## Last
 
-No other reading of the plan rests on these, now or later.
+No other reading of the plan rests on these, now or later, and they are not in the core.
 
 - `dev.alg.closure.pol-inv.a-reason-for-every-no` (0) Is there always a reason why an operation cannot be built?
 - `dev.grp.order.algebraic-closure-operator.who-is-responsible` (0) Which closures come from operations?
-- `dev.grp.permutations.average-number-of-cycles.hundred-boxes` (0) How many cycles has a permutation on average?

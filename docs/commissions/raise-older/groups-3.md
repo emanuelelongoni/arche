@@ -25,16 +25,21 @@ This lane holds the tool folders `grp-cosets`, `grp-extensions`, where they exis
 
 ## Third
 
+These belong to the core of a first degree, so they are counted as 9.
+
+- `dev.grp.cosets.index.multiply-and-meet` (9) How do indices multiply and intersect? *Now 1.*
+- `dev.grp.actions.smallest-prime-index.image-or-orbits` (9) Why is a subgroup of smallest prime index normal? *Now 1.*
+- `dev.grp.cosets.double-cosets.count` (9) In how many ways can an element of a double coset be written? *Now 0.*
+
+## Fourth
+
 - `dev.grp.sections.cocycle.square-roots` (8) What does a section fail by?
 - `dev.grp.extensions.group-from-cocycle.one-equation-is-enough` (7) Which tables of errors come from a group?
-- `dev.grp.actions.smallest-prime-index.image-or-orbits` (1) Why is a subgroup of smallest prime index normal?
-- `dev.grp.cosets.index.multiply-and-meet` (1) How do indices multiply and intersect?
 - `dev.grp.cosets.product-formula.permute` (1) When do two subgroups permute?
 
 ## Last
 
-No other reading of the plan rests on these, now or later.
+No other reading of the plan rests on these, now or later, and they are not in the core.
 
-- `dev.grp.cosets.double-cosets.count` (0) In how many ways can an element of a double coset be written?
 - `dev.grp.cosets.one-way-monoid.into-itself` (0) Can a subgroup be conjugated into itself without filling itself?
 - `dev.grp.cosets.transversals.coordinates` (0) What does one gain by choosing a point in every coset?

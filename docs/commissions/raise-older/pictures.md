@@ -23,10 +23,15 @@ This lane holds the tool folders `geo-motions`, `geo-infinity`, `geo-between`, `
 
 ## Third
 
-- `dev.comb.graphs.trees.hold-together` (7) How few lines hold everything together?
+These belong to the core of a first degree, so they are counted as 9.
+
+- `dev.comb.graphs.colouring.how-few-colours` (9) How few colours keep neighbours apart? *Now 2.*
+- `dev.comb.graphs.trees.hold-together` (9) How few lines hold everything together? *Now 7.*
+- `dev.comb.heights.loops.which-sign-is-wrong` (9) When do differences come from heights? *Now 5.*
+
+## Fourth
+
 - `dev.geo.infinity.duality.off-the-paper` (6) What if points and equations change places?
-- `dev.comb.heights.loops.which-sign-is-wrong` (5) When do differences come from heights?
-- `dev.comb.graphs.colouring.how-few-colours` (2) How few colours keep neighbours apart?
 - `dev.geo.infinity.frames.boat-in-the-painting` (2) How much of a projective map must one know to know all of it?
 - `dev.geo.projective.moulton.half-of-glass` (1) What do Pappus and Desargues know about numbers?
 - `dev.comb.genfun.labelled.names-change` (0) What changes when the objects have names?
@@ -36,7 +41,7 @@ This lane holds the tool folders `geo-motions`, `geo-infinity`, `geo-between`, `
 
 ## Last
 
-No other reading of the plan rests on these, now or later.
+No other reading of the plan rests on these, now or later, and they are not in the core.
 
 - `dev.geo.motions.solids.three-pentagons` (0) Which regular solids are there, and why no others?
 - `dev.geo.projective.order.one-picture-in-common` (0) When does a plane made only of points and lines have coordinates?

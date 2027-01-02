@@ -25,5 +25,7 @@ This lane holds the tool folders `lin-spaces`, `lin-bases`, `lin-dimension`, `li
 
 ## Third
 
-- `dev.lin.pivot.lu.factorisation` (0) When is elimination a factorisation?
-- `dev.lin.systems.obstruction.no-solution` (0) What prevents a system from being solvable?
+These belong to the core of a first degree, so they are counted as 9.
+
+- `dev.lin.pivot.lu.factorisation` (9) When is elimination a factorisation? *Now 0.*
+- `dev.lin.systems.obstruction.no-solution` (9) What prevents a system from being solvable? *Now 0.*

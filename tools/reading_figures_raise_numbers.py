@@ -19,8 +19,8 @@ def payable(n, a, b):
 # ------------------------------------------------- which numbers can be reached from two?
 into("dev.nt.division.linear-equation.reached-from-two")
 
-with Fig("mirror", 262, 480) as f:
-    W, H, X0, Y0 = 76, 56, 58, 20
+with Fig("mirror", 372, 384) as f:
+    W, H, X0, Y0 = 64, 84, 54, 26
     at = lambda x, y: (X0 + (x + .5) * W, Y0 + (1 - y + .5) * H)
     inside = {}
     for y in (1, 0, -1, -2):
@@ -37,25 +37,25 @@ with Fig("mirror", 262, 480) as f:
         assert abs(x + u - 2 * cx) < 1e-9 and abs(y + v - 2 * cy) < 1e-9
         f.line(x, y, u, v, "l")
     for n, (u, v) in inside.items():
-        f.raw(f'<circle class="{"a" if payable(n, 3, 5) else "c"}" cx="{df.n1(u)}" cy="{df.n1(v)}" r="13"/>')
+        f.raw(f'<circle class="{"a" if payable(n, 3, 5) else "c"}" cx="{df.n1(u)}" cy="{df.n1(v)}" r="14"/>')
     for y in (1, 0, -1, -2):
-        f.text(28, at(0, y)[1] + 5, f"{y}".replace("-", "−"), size=12)
+        f.text(30, at(0, y)[1] + 5, f"{y}".replace("-", "−"), size=15)
         for x in range(5):
             n, (u, v) = 3 * x + 5 * y, at(x, y)
             if n in inside:
-                f.raw(f'<text x="{df.n1(u)}" y="{df.n1(v + 5)}" text-anchor="middle"{" style=" + chr(34) + "fill:var(--air)" + chr(34) if payable(n, 3, 5) else ""}>{n}</text>')
+                f.raw(f'<text x="{df.n1(u)}" y="{df.n1(v + 5)}" text-anchor="middle" style="font-size:17px{";fill:var(--air)" if payable(n, 3, 5) else ""}">{n}</text>')
             else:
-                f.text(u, v + 5, f"{n}".replace("-", "−"))
+                f.text(u, v + 5, f"{n}".replace("-", "−"), size=17)
     f.line(X0 - 40, cy, X0 + 5 * W + 4, cy, "l")
     for x in range(5):
-        f.text(at(x, 0)[0], 13, str(x), size=12)
-    f.text(X0 - 8, 13, "_x_", size=12)
-    f.text(10, at(0, 1)[1] + 5, "_y_", size=12)
+        f.text(at(x, 0)[0], 16, str(x), size=15)
+    f.text(X0 - 6, 16, "_x_", size=15)
+    f.text(10, at(0, 1)[1] + 5, "_y_", size=15)
 
 with Fig("bills", 222, 256) as f:          # two friends divide a bill: full means that the part can be paid
     def paid(n, coins):
         return n == 0 or any(c <= n and paid(n - c, coins) for c in coins)
-    for left, coins, m in ((20, (3, 5), 7), (160, (3, 4, 5), 2)):
+    for left, coins, m in ((20, (3, 5), 7), (160, (3, 5, 7), 4)):
         assert not paid(m, coins) and all(paid(n, coins) for n in range(m + 1, m + 20))
         f.text(left + 38, 14, "coins " + ", ".join(map(str, coins)), size=12)
         for n in range(m + 1):

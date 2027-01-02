@@ -65,7 +65,7 @@ export default function OwnPair({ show = "steps" }: { show?: "steps" | "books" }
                   {signed(c)} = {sum(s.x, a, s.y, b)}.
                 </p>
                 <p>
-                  The marked line reaches {d}, so take it {signed(c / d)} times. Then add the way back ({signed(back.x)}, {signed(back.y)}) <Scrub value={k} min={-160} max={160} px={6} label="How often the way back is added" on={(v) => own.set({ k: v })} /> times.
+                  The marked line reaches {d}, so take it {c === d ? "once" : `${signed(c / d)} times`}. Then add the way back ({signed(back.x)}, {signed(back.y)}) <Scrub value={k} min={-160} max={160} px={6} label="How often the way back is added" on={(v) => own.set({ k: v })} /> {k === 1 ? "time" : "times"}.
                 </p>
                 <p>{s.x >= 0 && s.y >= 0 ? "Neither number is negative: no change is needed." : s.x < 0 && s.y < 0 ? "Both numbers are negative." : "One number is negative: in this way change is needed."}</p>
               </>
@@ -109,7 +109,7 @@ export default function OwnPair({ show = "steps" }: { show?: "steps" | "books" }
             {!b
               ? "One number is 0 already, and there is nothing to divide."
               : a < b
-                ? `The first division only exchanges the two numbers. ${count(steps.length, "division")} in all.`
+                ? `The first division only exchanges the two numbers. The last squares have the side ${d}. Along the sides of the rectangle there is room for exactly ${a / d} and ${b / d} of them.`
                 : steps.length === 1
                   ? `${b} fits into ${a} exactly ${count(steps[0].q, "time")}, so one division is enough.`
                   : d === 1

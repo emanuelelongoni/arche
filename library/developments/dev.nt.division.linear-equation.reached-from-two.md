@@ -15,7 +15,7 @@ You have as many coins of value $3$ and of value $5$ as you like, and nobody giv
 :::pause
 Which other whole amounts can you not pay?
 +++
-Only $4$ and $7$. You can pay $8 = 3 + 5$, $9 = 3 + 3 + 3$ and $10 = 5 + 5$, and from there on it is enough to add threes. So there is [a last amount that cannot be paid][^first], and it is $7$.
+Only $4$ and $7$. You can pay $8 = 3 + 5$, $9 = 3 + 3 + 3$ and $10 = 5 + 5$, and from there on it is enough to add threes. So there is a last amount that cannot be paid, and it is $7$.
 :::
 
 So $1$, $2$, $4$ and $7$ are missing, and $7$ is the last of them.
@@ -81,7 +81,7 @@ The number $21$ came out of a calculation. Can one also see it in $1071$ and $46
 
 ::live nt-division/own-pair
 
-An integer $t$ *divides* $a$ if $a = tk$ for some integer $k$. In all your rectangles the last square divides both sides. For $1071$ and $462$ there is a short reason: *both of them are reached*. One step of $1071$ and none of $462$ leads to $1071$. So $1071$ is a multiple of $21$, like everything that is reached, and so is $462$.
+An integer $t$ *divides* $a$ if $a = tk$ for some integer $k$. In all your rectangles the side of the last square divides both sides. For $1071$ and $462$ there is a short reason: *both of them are reached*. One step of $1071$ and none of $462$ leads to $1071$. So $1071$ is a multiple of $21$, like everything that is reached, and so is $462$.
 
 A number that divides two others is called a *common divisor* of them. If it is positive, and the two are the sides of a rectangle, then squares with this side pave the rectangle in straight rows.
 
@@ -91,7 +91,7 @@ Can one pave the rectangle of $1071$ by $462$ in straight rows with equal square
 Let $t$ be the side. Then $t$ divides $1071$ and $462$. So it divides each step, and also $21$, which is a sum of such steps. But no number greater than $21$ divides $21$.
 :::
 
-*A common divisor of two numbers divides everything that is reached from them.* If $t$ divides $a$ and $b$, it divides $ax + by$. Now $21$ itself is reached. So every common divisor of $1071$ and $462$ divides $21$, and none is greater. What is reached lies above $21$, and what divides both lies below, and [they meet in this one number][^waist].
+*A common divisor of two numbers divides everything that is reached from them.* If $t$ divides $a$ and $b$, it divides $ax + by$. Now $21$ itself is reached. So every common divisor of $1071$ and $462$ divides $21$, and none is greater. What is reached lies above $21$, and what divides both lies below, and [among the positive numbers they meet in this one][^waist].
 
 [^waist]: ![waist]
   An upward line means "divides". The number $21$ and the hollow points below it are the positive common divisors. The points above it are some of the numbers that are reached, and $21$ is one of these too.
@@ -161,7 +161,7 @@ Let $c$, $a$ and $b$ be integers, with $c$ and $a$ coprime. If $c$ divides $ab$,
 
 $$b = c(xb) + (ab)y .$$
 
-Both terms on the right are multiples of $c$, so $b$ is one too. On this one line rests also one of the reasons why [a number cannot be factored into primes in two ways](/read/dev.nt.division.exponents.one-factorisation).
+Both terms on the right are multiples of $c$, so $b$ is one too. The same line also helps to prove that [a number cannot be factored into primes in two ways](/read/dev.nt.division.exponents.one-factorisation).
 
 So from $3u + 5v = 0$ it follows that $u = 5k$ for some integer $k$, and then $v = -3k$. The ways back are the multiples of $(5, -3)$. With $6$ and $10$ in place of $3$ and $5$ they are the same, for one can divide $6u + 10v = 0$ by $2$. This is all that happens in general.
 
@@ -189,7 +189,7 @@ But the solutions for $0$ act on the others as *shifts*, which can be done one a
 :::pause no
 Between the solutions $(1, 1)$ and $(6, -2)$ of $3x + 5y = 8$ lies the midpoint. Is it a solution in integers too?
 +++
-The midpoint is $(\tfrac72, -\tfrac12)$. It lies on the line, but not on the grid. In the plane, [means of points are points again](/read/dev.grp.actions.torsor.points-without-origin). On the grid only whole weights are safe. If $A$, $B$ and $C$ are solutions, then $A + B - C$ is always one, because it reaches $c + c - c$.
+The midpoint is $(\tfrac72, -\tfrac12)$. It lies on the line, but not on the grid. In the plane, [means of points are points again](/read/dev.grp.actions.torsor.points-without-origin). On the grid the weights must be whole numbers too. If $A$, $B$ and $C$ are solutions, then $A + B - C$ is always one, because it reaches $c + c - c$.
 :::
 
 ::drills solutions
@@ -202,7 +202,7 @@ Take your two numbers again. Look for a positive number that is reached, but onl
 
 ::live nt-division/own-pair show=books
 
-There are infinitely many ways to a number, but a single one decides. Take coins of $3$ and $5$. To exchange five threes for three fives does not change the amount: $x$ falls by $5$, and $y$ rises by $3$. Begin with any way in which $x$ is not negative, and exchange as long as this remains so. In the end $x$ is one of $0, 1, 2, 3, 4$. All ways differ by such exchanges, so wherever one begins, one ends at the same way. It is the one with the fewest threes, and so with the most fives. *If even here the number of fives is negative, nobody can pay the amount.* And if it is not negative, we have just paid.
+There are infinitely many ways to a number, and among them none was special. But now that nothing may be negative, a single one decides. Take coins of $3$ and $5$. Somebody pays $23$ with six threes and one five. They can exchange five of the threes for three fives, and pay with one three and four fives. Such an exchange does not change the amount: $x$ falls by $5$, and $y$ rises by $3$. Begin with any way in which $x$ is not negative. There is one, since the opposite exchange makes $x$ larger. Then exchange as long as $x$ does not become negative. In the end $x$ is one of $0, 1, 2, 3, 4$. All ways differ by such exchanges, so wherever one begins, one ends at the same way. It is the one with the fewest threes, and so with the most fives. *If even here the number of fives is negative, nobody can pay the amount.* And if it is not negative, we have just paid.
 
 So we need only look at $x$ from $0$ to $4$. Write the numbers $3x + 5y$ into [a table][^table]. The integer $y$ may be anything.
 
@@ -221,7 +221,7 @@ It is always $7$. The half turn takes the place $(x, y)$ to $(4 - x, -1 - y)$, a
 $$3(4 - x) + 5(-1 - y) = 7 - (3x + 5y) .$$
 :::
 
-The half turn takes each $n$ to $7 - n$, and it exchanges the two sides of the line. So of the two numbers $n$ and $7 - n$ *exactly one can be paid*. This is the mirror. In the row one could only see that it works. In the table it is a half turn.
+The half turn takes each $n$ to $7 - n$. For one place to the right adds $3$, and then the partner moves one place to the left and loses $3$. It is the same with $5$ for up and down. So the sum never changes. And the half turn puts the line on itself and exchanges its two sides. So of the two numbers $n$ and $7 - n$ *exactly one can be paid*. This is the mirror. In the row the amounts of both kinds are mixed. In the table a single line separates them, and one can see that they change places.
 
 :::figure mirror
 The amounts from $0$ to $7$ in the table. Each line goes through the centre and joins two amounts with the sum $7$. One of them lies above the line between $y = 0$ and $y = -1$, and one below.
@@ -257,20 +257,20 @@ No. The number $63$ lies between $0$ and $100$, so this is the way with the fewe
 
 ### A third kind of coin
 
-Add a coin of $4$ to those of $3$ and $5$. Now only $1$ and $2$ are missing. In the row $0, 1, 2$ one amount can be paid and two cannot, so the mirror is gone. If two friends divide a bill of $2$ into $1$ and $1$, neither of them can pay. With $4$, $5$ and $6$ the mirror is there again: $1, 2, 3, 7$ are missing up to $7$. So with three kinds it may be there or not.
+Add a coin of $7$ to those of $3$ and $5$. Now only $1$, $2$ and $4$ are missing. In the row from $0$ to $4$ two amounts can be paid and three cannot, so the mirror is gone. If two friends divide a bill of $4$ into $2$ and $2$, neither of them can pay. With coins of $4$, $6$ and $7$ the mirror is there again: $1, 2, 3, 5, 9$ are missing, and their partners $8, 7, 6, 4, 0$ can be paid. So with three kinds it may be there or not.
 
 :::pause
-With $3$, $4$ and $5$ more than half of the row is missing. Are there coins, of any number of kinds, with which fewer than half are missing, from $0$ to the last amount that cannot be paid? Find some, or a reason why there are none.
+With $3$, $5$ and $7$ more than half of the row is missing. Are there coins, of any number of kinds, with which there is a last amount that cannot be paid, but fewer than half of the amounts from $0$ to this one are missing? Find some, or a reason why there are none.
 +++
 There are none. Let $m$ be the last amount that cannot be paid. If $n$ can be paid, then $m - n$ cannot, for otherwise both together would pay $m$. So each amount in the row that can be paid has a partner that cannot, and different amounts have different partners.
 :::
 
-So one half of the theorem holds for all coins: *when two friends share a bill that cannot be paid, [they can never both pay][^bills].* Together they would have paid the bill. So at least half of the row is always missing. What is special about two kinds of coins is the other half: for the last amount, it never happens that neither can pay.
+So one half of the theorem holds for all coins: *when two friends share a bill that cannot be paid, [they can never both pay][^bills].* Together they would have paid the bill. So if there is a last amount that cannot be paid, at least half of the row up to it is missing. For two kinds of coins with coprime values the other half of the theorem is always true as well: if the bill is the last amount that cannot be paid, it never happens that neither can pay.
 
 [^bills]: ![bills]
-  Each line is one way to divide the bill, on the left a bill of $7$ and on the right a bill of $2$. A full point is a part that can be paid. No line has two full points, and only on the right is there a line with none.
+  Each line is one way to divide the bill, on the left a bill of $7$ and on the right a bill of $4$. A full point is a part that can be paid. No line has two full points, and only on the right is there a line with none.
 
-What did our proof of this need? For two kinds of coins all ways back to $0$ are multiples of one, and so there was a single exchange that we could carry on to the end. For $3$, $4$ and $5$ one may exchange four threes for three fours, or five threes for three fives, and these two are not multiples of one exchange. So nothing tells us which way to go to the end, and for three kinds [no formula like $ab - a - b$][^frobenius] gives the last amount.
+What did our proof of this need? For two kinds of coins all ways back to $0$ are multiples of one, and so there was a single exchange that we could carry on to the end. For $3$, $5$ and $7$ one may exchange five threes for three fives, or seven threes for three sevens, and these two are not multiples of one exchange. So this proof does not carry over. Whether the mirror is there has to be found out in another way, and for three kinds [no formula like $ab - a - b$][^frobenius] gives the last amount in all cases.
 
 [^frobenius]: *Names, and how far one gets.* The last amount that cannot be paid is called the *Frobenius number* of the coins. J. J. Sylvester put the count for two kinds as a question to the readers of the *Educational Times* in 1884. For three kinds no finite list of polynomials like $ab - a - b$ can give the last amount in all cases. F. Curtis proved this in 1990 (*Mathematica Scandinavica* 67).
 
@@ -365,7 +365,7 @@ So exactly $100$ amounts are missing, and $m$ is the last of them. All numbers f
 :::write one-floor-up proof | Two very long numbers
 The number $2^{1000} - 1$ has $302$ digits, and $2^{360} - 1$ has $109$. Find their greatest common divisor, and prove that your answer is right.
 +++
-*How one may come to it.* To look for prime factors is hopeless, and a division with remainder in decimal digits takes long and shows nothing. So try small exponents: $2^6 - 1 = 63$ and $2^4 - 1 = 15$ have the greatest common divisor $3 = 2^2 - 1$, and $2^6 - 1 = 63$ and $2^3 - 1 = 7$ have $7 = 2^3 - 1$. It looks as if the same thing happened one floor higher, in the exponents. Then a division of the exponents must also be a division of the numbers.
+*How one may come to it.* To look for prime factors is hopeless, and a division with remainder in decimal digits takes long and shows no pattern. So try small exponents: $2^6 - 1 = 63$ and $2^4 - 1 = 15$ have the greatest common divisor $3 = 2^2 - 1$, and $2^6 - 1 = 63$ and $2^3 - 1 = 7$ have $7 = 2^3 - 1$. It looks as if the same thing happened one floor higher, in the exponents. Then a division of the exponents must also be a division of the numbers.
 
 *The step.* Let $m, n \ge 1$ and $m = qn + r$ with $0 \le r < n$. Then
 

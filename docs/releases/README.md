@@ -122,7 +122,7 @@ The command stops if an approved text shows or links to something that is held b
 
 1. Check out the commit in a worktree, `npm ci`, `npm run build`, `npm start`, and `npm run check:pages`. It must end with 0 faults. The mixture is tested, not its two sources.
 2. Try the log: `python3 tools/release.py log --release <commit> --yes <file> --dry-run`.
-3. At 22:00, move `online` to the commit, once for the whole release. When the site is up, write the log and merge it into `main`.
+3. Verify the [signed release receipt](gate.md) in the trusted publishing checkout. At 22:00, move `online` to the commit, once for the whole release. When the site is up, write the log and merge it into `main`.
 
 ## What comes besides texts
 

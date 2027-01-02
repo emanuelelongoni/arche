@@ -15,7 +15,7 @@ Look also at the two or three best expositions of this mathematics that you can 
 5. What the reader can do with it at the end that they could not do before.
 6. Two conceptions of the whole page that differ in more than the opening, and why you take the one. [design.md](design.md) has the questions to ask. It costs least to change a conception before the first line is written.
 
-Then write the text with its drills, figures, tool, `again.yaml` and `mathematics.yaml`, as the README says. Which kind of question stands where is in [questions.md](../questions.md), and none has a hint. Try every sentence between the theorems on the example of the page and on the trivial case. Look at the built page at 1440 and 390 px.
+Then write the text with its drills, figures, tool, `again.yaml` and `mathematics.yaml`, as the README says. Which kind of question stands where is in [questions.md](../questions.md), and none has a hint. Pick or make the exercises and a problem while you write, and not at the end: an exercise that you cannot find shows that the text has no idea which can be moved. Try every sentence between the theorems on the example of the page and on the trivial case. Look at the built page at 1440 and 390 px.
 
 **Ready** when every item of the floor has an answer that you could defend with a quotation, and the linters find nothing.
 

@@ -1,6 +1,6 @@
 # How a text becomes as good as we can make it
 
-*Version 3 of the checklist, 1 January 2027. Opus 5.6 wrote it from the work of the night before, and tried it on a few readings. The owner has not yet ruled on the names used here.*
+*Version 5 of the checklist, 2 January 2027. Opus 5.6 wrote it from the work of the night before, and tried it on a few readings. The owner has not yet ruled on the names used here.*
 
 Three sessions make a text, and only then is it verified. It would be odd to read a lesson five times for mistakes and only once to make it excellent.
 
@@ -16,6 +16,43 @@ Before a lift there can be a **design** ([design.md](briefs/design.md)): several
 All of them are Opus 5.6. Each pass is usually shorter than the one before. The check comes last, because each pass brings new sentences and some of these are false. **Astra reads a text only after all three passes** (the owner, 1 January 2027). Lean certificates and the release follow, as [AGENTS.md](../../AGENTS.md) and [docs/releases](../releases/README.md) say.
 
 This page says what the passes are. [Two loops](loops.md) says how often they are repeated: many times for the few pages from which we learn, once for the many that follow, and with a test between the two.
+
+## The way of a text
+
+```mermaid
+flowchart TD
+  P["Question and place in the plan"] --> G{"Would this be the best page<br/>if every sentence were perfect?"}
+  G -- "no, or load 100 and more" --> D["Design: best expositions,<br/>three plans from nothing"]
+  G -- yes --> L
+  D --> L["Lift, or draft if the text is new:<br/>page, exercises, a problem"]
+  L --> S["Spark: what only this text can have"]
+  S --> C["Check: solve first, then read.<br/>Is it true? Does it stand?"]
+  C -- "stands: again (once)" --> G
+  C -- "again, a second time" --> X["Set aside, into training"]
+  C -- "stands: yes" --> M["Corrections, read by<br/>somebody else"]
+  M --> N["Record and notes"]
+  N --> A["Astra: independent review<br/>and Lean certificates"]
+  N -. "notes" .-> V["Next version of the checklist,<br/>between two runs"]
+  V -.-> L
+  A -- "settled" --> K["Desk: the owner reads<br/>and says yes or no"]
+  A -- "findings" --> M
+  K -- yes --> O["Online"]
+  K -- "no, with a reason" --> G
+```
+
+**How they tell each other things.** Nobody passes on an opinion, only files. So each reader is fresh, and a session that ends loses nothing.
+
+| From | To | Through | Not told |
+|---|---|---|---|
+| the one who leads | each pass | the brief, the ID, the working tree | what the leader thinks of the text |
+| the designers | the lift | one chosen design, as a recommendation | the reference pages, which the designers have not seen either |
+| lift and spark | the check | the changed files, and the questions without their answers | the reasons for a change |
+| the check | the writer | numbered findings, and `STANDS` | |
+| every pass | the next session | `library/quality/<id>.yaml` | |
+| a finished text | the next version | notes in the same file | |
+| Opus | Astra | the record: without a lift and a later spark a text is not offered | that we think it is right |
+| Astra | the writer | a review on the pull request, answered there | |
+| Opus and Astra | the owner | the Desk | which page our readers put lowest, until the owner has judged |
 
 ## Words
 
@@ -33,9 +70,9 @@ This page says what the passes are. [Two loops](loops.md) says how often they ar
 
 **1. The floor**, in [checklist.yaml](checklist.yaml). It finds what is missing and says what to do. It does not say how good a text is, and the number of its gaps is not a mark. In the trial a draft and its lifted version had nearly the same number of gaps, while blind readers preferred the lifted one every time.
 
-**2. The blind comparison**, by [compare.md](briefs/compare.md). A reader gets two texts and does not know where they come from. Whoever prepares the two takes out the front matter, the IDs, the dates and the comments, and gives the folders names that say nothing. The same reader then says what keeps the better one from being the best there is. Use it in three ways:
+**2. The blind comparison**, by [compare.md](briefs/compare.md). A reader gets two texts and does not know where they come from. Whoever prepares the two takes out the front matter, the IDs, the dates and the comments, and gives the folders names that say nothing. The same reader then says what keeps the better one from being the best there is. Use it only where the answer is open ([when to compare](loops.md#when-to-compare)), and so not for old against new:
 
-- *old against new*, to see whether a lift was worth it. If the old version wins or ties, the lift goes back.
+- *two new versions*, of two rounds or two designs.
 - *text against reference*, to see where a text stands. For now the reference is `dev.prob.chance.one-coin.three-friends`. This choice is the writer's, and the owner has not judged it. Better than the old version is not yet good enough.
 - *text against the best exposition that one can find elsewhere*. Copy it for this purpose only, and never into the repository.
 
@@ -57,11 +94,11 @@ python3 tools/quality.py                              # checks the checklist and
 One session leads, and gives each pass to a fresh subagent. It hands over the brief, the ID and the working tree, and nothing of its own opinion.
 
 1. Ask the last question of the lift: would this be the best page on its question if every sentence were perfect? A fresh reader answers it. If not, or if many other texts rest on it, begin with the design.
-2. Lift, then look at the page yourself. Commit.
+2. Lift, with the exercises and a problem picked or made ([questions.md](questions.md)). Then look at the page yourself. Commit.
 3. Spark. Commit.
-4. Comparison with the old version, and with the reference or the best exposition elsewhere. Work in what the severe reader says at the end, where you agree. What comes in has to earn its place, and what it makes needless goes. Changes of this kind belong to the lift and the spark, so they come before the check. If one of them changes the argument, the opening or the end, compare again. Then `note … compare --won new --sure 84`.
-5. Check. Work its findings in, or let the one who did the spark do it. Somebody else reads the corrections. Then `note … check`, and commit.
-6. Note what other texts can learn from this one, as the next section but one says. In a test, note candidates for hard problems too ([questions.md](questions.md), section 3). Commit.
+4. Check. The fresh reader solves first, then reads, then says whether the page stands. If it says `again`, go back to step 1 once, with what it named. If it says `yes`, work in its findings, and the things that it says keep the page from being the best, where you agree. What comes in has to earn its place, and what it makes needless goes.
+5. Somebody else reads the corrections. If one of them changed the argument, the opening or the end, let the page be checked again. Then `note … check --stands yes`, and commit.
+6. Note what other texts can learn from this one, as the next section but one says. Commit.
 7. Open the pull request as [library/developments/README.md](../../library/developments/README.md) says, with the claims that are new. New mathematics means `mathematics-changed: yes`.
 
 Texts that share no file can go side by side. Two agents that use one server for the site must start it again after changes, because it reads the texts when it starts.
@@ -74,7 +111,7 @@ In the trial an older reading of 2,000 to 2,500 words took:
 | Lift | about 200,000 | 7 to 12 |
 | Spark | 135,000 to 160,000 | 4 to 6 |
 | Check | about 190,000 | 4 |
-| Blind comparison | 90,000 to 130,000 | 1 to 2 |
+| Blind comparison, only where the answer is open | 90,000 to 130,000 | 1 to 2 |
 | Design: expositions and three designs | about 560,000 in all | 5, side by side |
 | Lift from a new design, with new tools | about 315,000 | 16 |
 
@@ -129,6 +166,8 @@ Every text moves something along a line from the particular to the universal:
 A change of meaning raises `version` by one, and the item gets this number as its `since`. Its `id` stays. A text that was checked with an older version needs only the items that are newer, and `status` names them. Better wording alone raises nothing. Each version gets an entry below, with the evidence for it.
 
 ## Versions
+
+**5, 2 January 2027.** The owner decided that whoever makes a text also picks or makes its exercises and problems, so `ladder` left the trial and is the twentieth item of the floor. The owner also doubted that comparing old and new is worth its price. The record agreed: the new version had won every time. So the comparison is gone from inference, and the check asks its one useful question. The check begins by solving the exercises without seeing the answers.
 
 **4, 2 January 2027.** The floor is unchanged. The owner decided that exercises need no hints and that problems never have them. So [questions.md](questions.md) no longer asks for help that fades, and `ladder`, still on trial, asks that each exercise leaves more to decide. Whoever raises a text takes its hints out, and `tools/lint_readings.py` names those that are left.
 

@@ -1,0 +1,85 @@
+# What the text states in its own words and no entry was found to hold. Each claim can be read without the page.
+- id: finite-crowd
+  place: 'Try steps, and the law "What a finite crowd looks like"'
+  claim: 'Let $X$ be a finite set with $n \ge 1$ elements and $f : X \to X$ a map. Let $S_k = f^k(X)$. Then $S_{k+1} \subseteq S_k$ for all $k \ge 0$, and if $S_{k+1} = S_k$ then $S_j = S_k$ for all $j \ge k$. Moreover $S_{n-1}$ is the set of the $x$ with $f^m(x) = x$ for some $m \ge 1$. Let $x \sim y$ if $f^i(x) = f^j(y)$ for some $i, j \ge 0$. This is an equivalence relation with $x \sim f(x)$. Each class contains some $x$ with $f^m(x) = x$ for an $m \ge 1$, and any two such elements $x, y$ of one class satisfy $y = f^i(x)$ for some $i \ge 0$.'
+  lean: { status: open }
+- id: two-bookmarks
+  place: 'Try meet'
+  claim: 'Let $f : X \to X$ be a map, $x_0 \in X$, $x_{t+1} = f(x_t)$. Let $a \ge 1$ and $r \ge 1$ be such that $x_0, \dots, x_{a+r-1}$ are different and $x_{a+r} = x_a$. Then (1) for $s < t$ one has $x_s = x_t$ exactly if $s \ge a$ and $r$ divides $t - s$. (2) There is a $t$ with $1 \le t \le a + r - 1$ and $x_t = x_{2t}$. (3) If $t \ge 1$ and $x_t = x_{2t}$, then the smallest $s \ge 0$ with $x_s = x_{t+s}$ is $s = a$, and $x_{a-1} \ne x_{t+a-1}$.'
+  lean: { status: open }
+- id: shadow-divisor
+  place: 'Try curtain'
+  claim: 'Let $x_0 = 2$ and let $x_{t+1}$ be the remainder of $x_t^2 + 1$ on division by $6557$. Then $x_4 = 5897$, $x_8 = 1315$, $\gcd(x_8 - x_4, 6557) = 79$ up to sign, and $\gcd(x_{2t} - x_t, 6557) = 1$ for $t = 1, 2, 3$. Also $6557 = 79 \cdot 83$.'
+  lean: { status: open }
+- id: houses-core
+  place: 'The law "The rings decide"'
+  claim: 'Let $X$ be a finite set, and for each $x \in X$ let $<_x$ be a strict total order on $X$ (the houses, named by their owners; $a <_x b$ means that $x$ likes $b$ better). Call a bijection $p : X \to X$ spoiled by a nonempty $T \subseteq X$ if there is a bijection $q : T \to T$ with $p(x) \le_x q(x)$ for all $x \in T$ and $p(x) <_x q(x)$ for some $x \in T$. Then there is exactly one bijection $p : X \to X$ that is not spoiled by any nonempty $T$.'
+  lean: { status: open }
+- id: houses-rings
+  place: 'Tries nobetter and onlyone'
+  claim: 'With the notation of the claim houses-core: for a nonempty $L \subseteq X$ let $t_L : L \to L$ send $x$ to the element of $L$ that $x$ likes best. A procedure begins with $L = X$. While $L$ is not empty, it chooses a cycle $C$ of $t_L$, puts $p(x) = t_L(x)$ for $x \in C$, and replaces $L$ by $L \setminus C$. Whatever cycles are chosen, the result $p$ is the bijection that no nonempty $T$ spoils.'
+  lean: { status: open }
+- id: houses-truth
+  place: 'The law "Lying does not help"'
+  claim: 'With the notation of the claim houses-core let $p$ be the unspoiled bijection for the orders $(<_y)_{y \in X}$. Let $x \in X$, replace $<_x$ by any strict total order, keep the others, and let $p''$ be the unspoiled bijection for the new orders. Then $p''(x) \le_x p(x)$ in the old order of $x$.'
+  lean: { status: open }
+- id: shapes
+  place: 'Try shapes'
+  claim: 'Let $f : X \to X$ be injective, and let $x \sim y$ if $f^i(x) = f^j(y)$ for some $i, j \ge 0$. For each class $K$ exactly one of these holds: there is an $r \ge 1$ and a bijection $K \to \mathbb Z/r$ that turns $f$ into $n \mapsto n + 1$; there is a bijection $K \to \mathbb N$ that does; there is a bijection $K \to \mathbb Z$ that does. The map $f$ is surjective exactly if no class is of the second kind.'
+  lean: { status: open }
+- id: halving-interval
+  place: 'Try interval'
+  claim: 'The map $[0,1] \to [0,1)$ that sends $2^{-k}$ to $2^{-k-1}$ for each whole number $k \ge 0$ and every other $x$ to itself is a bijection.'
+  lean: { status: open }
+- id: odd-ring-half
+  place: 'Try rings'
+  claim: 'Let $r \ge 1$ be odd. Then $g(n) = n + \frac{r+1}2$ on $\mathbb Z/r$ satisfies $g(g(n)) = n + 1$.'
+  lean: { status: open }
+- id: even-rings
+  place: 'The law "Even rings come in pairs"'
+  claim: 'Let $f : X \to X$ be a bijection and $g : X \to X$ a map with $g \circ g = f$. Let $r \ge 2$ be even, and suppose that $f$ has only finitely many cycles of length exactly $r$. Then the number of these cycles is even.'
+  lean: { status: open }
+- id: no-half
+  place: 'The law "No half of $x^2 - 2$"'
+  claim: 'There is no map $g : \mathbb R \to \mathbb R$ with $g(g(x)) = x^2 - 2$ for all real $x$.'
+  lean: { status: open }
+- id: no-half-family
+  place: 'Try square'
+  claim: '(1) For real $c < -\frac34$ there is no map $g : \mathbb R \to \mathbb R$ with $g(g(x)) = x^2 + c$ for all $x$. (2) For complex $c \ne -\frac34$ there is no map $g : \mathbb C \to \mathbb C$ with $g(g(z)) = z^2 + c$ for all $z$. (3) The map $g(x) = |x|^{\sqrt2}$ on $\mathbb R$ satisfies $g(g(x)) = x^2$.'
+  lean: { status: open }
+- id: add-k
+  place: 'Tries addition and thirds'
+  claim: 'Let $N \ge 1$ and $k \ge 1$ be whole numbers. There is a map $g : \mathbb N \to \mathbb N$ (with $0 \in \mathbb N$) whose $N$-th iterate is $n \mapsto n + k$ exactly if $N$ divides $k$.'
+  lean: { status: open }
+- id: two-colours
+  place: 'Try two'
+  claim: 'Let $f : X \to X$ be a map on a finite set. There is a map $c : X \to \{0, 1\}$ with $c(f(x)) \ne c(x)$ for all $x$ exactly if every cycle of $f$ has even length (a fixed point is a cycle of length $1$).'
+  lean: { status: open }
+- id: three-colours
+  place: 'The law "Three colours for every crowd"'
+  claim: 'Let $X$ be any set and $f : X \to X$ a map with $f(x) \ne x$ for all $x$. Then there is $c : X \to \{0, 1, 2\}$ with $c(f(x)) \ne c(x)$ for all $x$.'
+  lean: { status: open }
+- id: a-third
+  place: 'Try third'
+  claim: 'Let $X$ be a finite set with $n$ elements and $f : X \to X$ without a fixed point. Then there is $S \subseteq X$ with $3\,|S| \ge n$ and $f(x) \notin S$ for all $x \in S$. For every $n$ divisible by $3$ there is such an $f$ for which every such $S$ has $3\,|S| \le n$.'
+  lean: { status: open }
+- id: many-hands
+  place: 'Try hands'
+  claim: 'Let $k \ge 1$, let $X$ be finite, and for each $x \in X$ let $F(x) \subseteq X \setminus \{x\}$ have at most $k$ elements. Then there is $c : X \to \{0, \dots, 2k\}$ with $c(y) \ne c(x)$ for all $x$ and all $y \in F(x)$. For $X = \mathbb Z/(2k+1)$ and $F(x) = \{x + 1, \dots, x + k\}$ every such $c$, with values in any set, is injective.'
+  lean: { status: open }
+- id: orders-are-numbers
+  place: 'The law "Every order is a number"'
+  claim: 'Suppose that for every set $X$ (in a fixed universe) and every map $f : X \to X$ a map $\Phi_f : X \to X$ is given, so that for all $f : X \to X$, $g : Y \to Y$ and $h : X \to Y$ with $h \circ f = g \circ h$ also $h \circ \Phi_f = \Phi_g \circ h$. Then there is exactly one $k \in \mathbb N$ with $\Phi_f = f^k$ for all $f$.'
+  lean: { status: open }
+- id: orders-are-words
+  place: 'Try twohands'
+  claim: 'Suppose that for every set $X$ (in a fixed universe) and every two maps $l, r : X \to X$ a map $\Phi_{l,r} : X \to X$ is given, so that for every $h : X \to Y$ with $h l = l'' h$ and $h r = r'' h$ also $h \Phi_{l,r} = \Phi_{l'',r''} h$. Then there is exactly one finite word $w$ in two letters $L$, $R$ such that always $\Phi_{l,r}(x)$ is the result of applying to $x$, letter by letter from the left, $l$ for $L$ and $r$ for $R$.'
+  lean: { status: open }
+- id: at-rest
+  place: 'Try rest'
+  claim: 'The number of maps $f$ from a set with $4$ elements to itself with $f \circ f = f$ is $41$. For a set with $n \ge 1$ elements it is $\sum_{k=1}^n \binom nk k^{n-k}$.'
+  lean: { status: open }
+- id: commuting-rings
+  place: 'Try commuting'
+  claim: 'Let $l, r : X \to X$ be maps with $l \circ r = r \circ l$. If $l^m(x) = x$ for some $m \ge 1$, then $l^m(r(x)) = r(x)$. If exactly one $p \in X$ has $l^m(p) = p$ for some $m \ge 1$, then $r(p) = p$.'
+  lean: { status: open }

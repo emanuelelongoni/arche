@@ -1,0 +1,80 @@
+# What the text states in its own words and no entry was found to hold. Each claim can be read without the page.
+# Common words. A SUM FOR n without order is a multiset of positive whole numbers with the sum n; p(n) is their number, p(0) = 1. An ORDERED sum
+# is a list. A WORD is a list of 0s and 1s, and its DISORDER d(w) is the number of pairs of places i < j with w_i = 1 and w_j = 0.
+# W(n, k; x) is the sum of x^d(w) over all words of length n with exactly k ones.
+- id: odd-different
+  place: 'Tries order and tens, and the law "As many odd as different"'
+  claim: 'Let $b \ge 2$. For $n \ge 0$ the sums for $n$ without order in which no number is divisible by $b$ are as many as those in which no number occurs $b$ times or more. For $b = 2$, moreover: in a sum with odd numbers only, in which each odd $u$ occurs $m_u$ times, replacing two equal numbers by their double as long as possible always ends with the sum of the different numbers $u \cdot 2^i$, where $2^i$ runs through the binary digits $1$ of $m_u$.'
+  lean: { status: open }
+- id: subtraction
+  place: 'The law "Subtraction without numbers", with try walk'
+  claim: 'Let $f : X \to Y$ be a bijection of sets, $B \subseteq X$ and $C \subseteq Y$ finite, and $g : C \to B$ a bijection. For $x \in X \setminus B$ let $x_0 = x$, and $x_{i+1} = g(f(x_i))$ as long as $f(x_i) \in C$. Then there is an $r$ with $f(x_r) \notin C$, and $x \mapsto f(x_r)$ is a bijection $X \setminus B \to Y \setminus C$.'
+  lean: { status: open }
+- id: no-infinite-subtraction
+  place: 'Try hotel'
+  claim: 'There are a bijection $f : X \to Y$ and a bijection between $B \subseteq X$ and $C \subseteq Y$ such that there is no bijection between $X \setminus B$ and $Y \setminus C$.'
+  lean: { status: open }
+- id: signs
+  place: 'The law "Only those left over count", with tries ada and cuts'
+  claim: '(1) Let $X$ be finite, $s : X \to \{1, -1\}$, and $t : X \to X$ with $t(t(x)) = x$ and $s(t(x)) = -s(x)$ whenever $t(x) \ne x$. Then $\sum_X s(x) = \sum_{t(x) = x} s(x)$. (2) A finite non-empty set has as many subsets of even as of odd size. (3) For $n \ge 2$ as many ordered sums for $n$ have an even as have an odd number of terms.'
+  lean: { status: open }
+- id: in-no-club
+  place: 'Try clubs'
+  claim: 'For finite sets $A_i \subseteq X$, $i \in I$, with $X$ and $I$ finite: $|X \setminus \bigcup A_i| = \sum_{S \subseteq I} (-1)^{|S|} |\{x \in X : x \in A_i \text{ for all } i \in S\}|$.'
+  lean: { status: open }
+- id: staircase
+  place: 'Tries move and exceptions'
+  claim: 'For $n \ge 1$ let $e(n)$ and $o(n)$ be the numbers of finite sets of positive whole numbers with the sum $n$ that have an even and an odd number of elements. If $n = k(3k-1)/2$ or $n = k(3k+1)/2$ with $k \ge 1$, then $e(n) - o(n) = (-1)^k$. Otherwise $e(n) = o(n)$. The numbers $k(3k \pm 1)/2$ with $k \ge 1$ are all different.'
+  lean: { status: open }
+- id: few-before
+  place: 'The law "Each number from a few before", with try smallest'
+  claim: 'For $n \ge 1$: (1) $\sum_\mu (-1)^{|\mu|} p(n - s(\mu)) = 0$, over all finite sets $\mu$ of positive whole numbers with the sum $s(\mu) \le n$. (2) $p(n) = \sum_{k \ge 1} (-1)^{k+1} \big(p(n - k(3k-1)/2) + p(n - k(3k+1)/2)\big)$ with $p(m) = 0$ for $m < 0$. And $p(100) = 190569292$.'
+  lean: { status: open }
+- id: minus-one
+  place: 'The law "Put in minus one", with tries minusone and mirror'
+  claim: 'For $0 \le k \le n$: $W(n, k; -1)$ is $0$ if $n$ is even and $k$ odd, and otherwise $\binom{\lfloor n/2 \rfloor}{\lfloor k/2 \rfloor}$. It is the number of words of length $n$ with $k$ ones that are equal to their reversal.'
+  lean: { status: open }
+- id: closed-sets
+  place: 'The law "Put in two", with try tidy'
+  claim: 'For $0 \le k \le n$ the number of subgroups of $(\mathbb Z/2)^n$ with $2^k$ elements is $W(n, k; 2)$.'
+  lean: { status: open }
+- id: backwards
+  place: 'Try backwards'
+  claim: '$W(n, k; x) = W(n, n - k; x)$ for $0 \le k \le n$, as polynomials in $x$.'
+  lean: { status: open }
+- id: dive
+  place: 'The law "One dive is right on average"'
+  claim: 'Let trees be given inductively: a tree is an end, good or not, or a fork with a non-empty finite list of trees. Let $E$ of a good end be $1$, of another end $0$, and of a fork with the trees $t_1, \dots, t_b$ the mean of $b$ times the value below: the random value $V$ is $b \cdot V(t_i)$ with chance $1/b$ for each $i$. Then the mean of $V$ is the number of good ends.'
+  lean: { status: open }
+- id: bad-tree
+  place: 'Try badtree'
+  claim: 'Let $t_0$ be a good end and $t_{j+1}$ a fork with a good end and $t_j$. Then $t_{20}$ has $21$ good ends, and with $V$ as in the claim dive, $V(t_{20}) = 2^i$ with chance $2^{-i}$ for $1 \le i \le 19$, and $2^{20}$ with chance $2^{-19}$.'
+  lean: { status: open }
+- id: fingers
+  place: 'The law "Right on average again", with try spread'
+  claim: 'Let $q_0$ be the distribution on $\mathbb N$ with $q_0(0) = 1$, and $q_{n+1}(c) = q_n(c)(1 - 2^{-c}) + q_n(c-1) 2^{-(c-1)}$, the last term only for $c \ge 1$. Then $\sum_c q_n(c)(2^c - 1) = n$ and $\sum_c q_n(c)(2^c - 1 - n)^2 = n(n-1)/2$.'
+  lean: { status: open }
+- id: not-fair
+  place: 'The law "As many, and no fair matching", with try fair'
+  claim: 'Let $X$ be a finite set with at least two elements. There is no bijection $\Phi$ from the linear orders on $X$ to the permutations of $X$ with $\Phi(r(o)) = r \circ \Phi(o) \circ r^{-1}$ for all permutations $r$ of $X$ and all orders $o$, where $x < y$ in $o$ means $r(x) < r(y)$ in $r(o)$. Both sets have $|X|!$ elements.'
+  lean: { status: open }
+- id: fair-ada
+  place: 'Try fairada'
+  claim: 'For a finite set $X$ with $n \ge 1$ elements there is a bijection from the subsets of even size to those of odd size that commutes with all permutations of $X$ if and only if $n$ is odd.'
+  lean: { status: open }
+- id: three-kinds
+  place: 'Try threekinds'
+  claim: 'For $n \ge 1$ the following are equally many: ordered sums for $n$ with terms in $\{1, 2\}$, ordered sums for $n + 1$ with odd terms, and ordered sums for $n + 2$ with terms $\ge 2$.'
+  lean: { status: open }
+- id: join-or-break
+  place: 'Try joinorbreak'
+  claim: 'For $n \ge 0$ the sum of $(-1)^{\text{number of terms}}$ over all sums for $n$ without order is $(-1)^n$ times the number of finite sets of odd positive numbers with the sum $n$.'
+  lean: { status: open }
+- id: visitors
+  place: 'Try visitors'
+  claim: 'The mean of the smallest of $n \ge 1$ independent numbers, each uniform in $[0, 1]$, is $\frac1{n+1}$. That is, $\int_0^1 (1 - t)^n \, dt = \frac1{n+1}$.'
+  lean: { status: open }
+- id: all-closed
+  place: 'Try lampgame'
+  claim: 'Let $G_n$ be the number of subgroups of $(\mathbb Z/2)^n$. Then $G_0 = 1$, $G_1 = 2$ and $G_{n+1} = 2 G_n + (2^n - 1) G_{n-1}$ for $n \ge 1$. So $G_4 = 67$.'
+  lean: { status: open }

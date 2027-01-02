@@ -1,0 +1,73 @@
+# What the text states in its own words and no entry was found to hold. Each claim can be read without the page.
+# Common words. TYPES are made of letters and bot with ->, x (and), + (or); not A is A -> bot. A PROOF of A is a closed term of the
+# simply typed lambda calculus with pairs, sums and bot-elimination. Equality of proofs is beta-eta equality; where only -> occurs, each
+# class has one beta-normal eta-long term, and one may count these. Counting over sets: A is read in finite sets, and proofs as families of maps.
+# A MOVE ON COINS: a position is a map a : N -> N with finite support; for k >= 1 a coin on k becomes one on k-1 and one on k+1, or back.
+- id: small-counts
+  place: 'Tries counting and places'
+  claim: 'For a set $S$ let natural families be families of maps, one for each set $S$, that commute with all maps $S \to S''$. For $m, n \ge 1$ the number of natural families $S^m \to S^n$ is $m^n$, of $\{1,\dots,m\} \times S \to \{1,\dots,n\} \times S$ it is $n^m$, of $S^m \to \{1,\dots,n\} \times S$ it is $m \cdot n$, and of $\{1,\dots,m\} \times S \to S^n$ it is $1$. There is no family of maps $S \to T$ for all pairs of sets $S, T$.'
+  lean: { status: open }
+- id: numerals
+  place: 'Tries numbers and nproofs'
+  claim: 'The closed beta-normal eta-long simply typed terms of type $(p \to p) \to (p \to p)$ are exactly $\lambda f. \lambda x. f^n x$ with $n \ge 0$, and different $n$ give different terms. For $n \ge 0$ the type $p \to (p \to \cdots \to p)$ with $n + 1$ letters has exactly $n$ closed beta-normal eta-long terms.'
+  lean: { status: open }
+- id: words-and-trees
+  place: 'Try shapes'
+  claim: 'The closed beta-normal eta-long terms of type $(p \to p) \to ((p \to p) \to (p \to p))$ are in bijection with the finite words in two letters, and those of type $(p \to (p \to p)) \to (p \to p)$ with the finite binary trees (empty, or a pair of trees).'
+  lean: { status: open }
+- id: one-question
+  place: 'The law "The machine betrays itself"'
+  claim: '(1) $n \mapsto (m \mapsto m + 1)^n(0)$ is injective on $\mathbb N$. (2) Let $f(m) = 2m + 1$ and $g(m) = 2m + 2$ on $\mathbb N$. Sending a word in $f, g$ to the value at $0$ of the composed map is injective. (3) Let $v(\text{empty}) = 0$ and $v(a, b) = 2^{v(a)}(2 v(b) + 1)$. Then $v$ is injective on finite binary trees.'
+  lean: { status: open }
+- id: calculating
+  place: 'Try arithmetic'
+  claim: 'For a set $X$ and $n \ge 0$ let $c_n : (X \to X) \to (X \to X)$ be $f \mapsto f^n$. Then $c_m(f) \circ c_n(f) = c_{m+n}(f)$ and $c_m(c_n(f)) = c_{m \cdot n}(f)$.'
+  lean: { status: open }
+- id: twice
+  place: 'The laws "One word more" and "Short with detours, long without"'
+  claim: 'For a set $X$ let $D_X : (X \to X) \to (X \to X)$ be $f \mapsto f \circ f$. Put $X_0 = X$ and $X_{j+1} = (X_j \to X_j)$. Let $w_1 = D_{X}$ and, in general, $w_k = D_{X_{k-1}}(D_{X_{k-2}}) \cdots (D_{X_0})$, applied from the left, so that $w_k : (X \to X) \to (X \to X)$. Then $w_k(f) = f^{t_k}$ with $t_1 = 2$, $t_{k+1} = 2^{t_k}$. The number $2^{65536}$ has $19729$ decimal digits.'
+  lean: { status: open }
+- id: unprovable
+  place: 'Tries noproof, nomiddle, states and triple'
+  claim: 'In Kripke models (a partial order of states, each letter known in an upward closed set, $w \Vdash A \to B$ if for all $v \ge w$, $v \Vdash A$ implies $v \Vdash B$, and $\bot$ known nowhere): for each of $p$, $(p \to q) \to (q \to p)$, $p \lor \neg p$, $\neg\neg p \to p$, $((p \to q) \to p) \to p$ there is a model with at most two states and a state in which it is not known. On the five states $0 < 1 < 3$, $0 < 2 < 4$ the same holds, at the state $0$, for $(p \to q) \lor (q \to p)$ and $\neg p \lor \neg\neg p$.'
+  lean: { status: open }
+- id: sound
+  place: 'Try states'
+  claim: 'If $A$ has a proof in intuitionistic propositional logic, then $A$ is known in every state of every Kripke model.'
+  lean: { status: open }
+- id: not-not
+  place: 'Tries notnot and triple'
+  claim: 'Without the law of the excluded middle and without other axioms: $\neg\neg(p \lor \neg p)$, and $\neg\neg\neg p \leftrightarrow \neg p$, for all propositions $p$.'
+  lean: { status: open }
+- id: pub
+  place: 'Try drinker'
+  claim: 'For every non-empty type $G$ and every predicate $D$ on $G$ there is $x$ such that $D(x)$ implies $D(y)$ for all $y$. Moreover, for $a, b \in G$: if $D(a)$ and not $D(b)$, then $b$ is such an $x$.'
+  lean: { status: open }
+- id: least
+  place: 'Try least'
+  claim: 'Let $f : \mathbb N \to \mathbb N$. If $m_0 = 0$ and $f(m_0) > f(m_1) > \dots > f(m_r)$, then $r \le f(0)$. There are no finite set $S \subseteq \mathbb N$ and $m \in \mathbb N$ such that for all $f$ with $f(i) = 1$ for all $i \in S$ one has $f(m) \le f(k)$ for all $k$.'
+  lean: { status: open }
+- id: exchange
+  place: 'Try exchange'
+  claim: 'For sets $A, B, C$ the maps $h \mapsto (x \mapsto (y \mapsto h(x, y)))$ and $g \mapsto ((x, y) \mapsto g(x)(y))$ between $C^{A \times B}$ and $(C^B)^A$ are inverse to each other, and $h \mapsto (h \circ \mathrm{inl}, h \circ \mathrm{inr})$ is a bijection from $C^{A \sqcup B}$ to $C^A \times C^B$. Further $A \times (B \sqcup C) \cong (A \times B) \sqcup (A \times C)$ and $(B \times C)^A \cong B^A \times C^A$.'
+  lean: { status: open }
+- id: coins
+  place: 'Try sevens'
+  claim: 'With moves on coins as above: from one coin on $1$ one can reach one coin on $7$, in eighteen moves, using only the squares $0$ to $8$. From one coin on $1$ one cannot reach one coin on any of the squares $0, 2, 3, 4, 5, 6$.'
+  lean: { status: open }
+- id: seven-trees
+  place: 'The law "Seven trees are one tree"'
+  claim: 'Let $T$ be the type of finite binary trees (empty, or a pair of trees). For $k \ge 1$ the map that looks at the last tree of a row is a bijection $T^k \to T^{k-1} \sqcup T^{k+1}$. If one coin on $j$ can be reached from one coin on $i$ by moves, there is a bijection $T^i \to T^j$ composed of such bijections and their inverses. So there is one $T \to T^7$.'
+  lean: { status: open }
+- id: linear
+  place: 'The law "When all letters are different"'
+  claim: 'Let $P$ and $Q$ be products of the same $n$ different letters, each once, with any order and brackets. Read letters as sets $S_1, \dots, S_n$. There is exactly one family of maps $P(S) \to Q(S)$, natural in all $S_i$. In the same sense: for finite $n$ the only family $\prod_i S_i \to \prod_i S_i$ that commutes with all maps $S_i \to S_i''$ is the identity.'
+  lean: { status: open }
+- id: uses
+  place: 'Try kays'
+  claim: 'For $n \ge 0$ there are exactly $n$ closed beta-normal eta-long terms of type $((p \to p) \to p) \to p$ in which the outermost bound variable occurs exactly $n$ times.'
+  lean: { status: open }
+- id: coins-three
+  place: 'Try fives'
+  claim: 'Now a move replaces, for $k \ge 1$, a coin on $k$ by three, on $k-1$, $k$, $k+1$, or back. From one coin on $1$ one can reach one coin on $5$, in twelve moves. If one can reach one coin on $j$, then $j \equiv 1 \pmod 4$.'
+  lean: { status: open }

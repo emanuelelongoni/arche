@@ -459,6 +459,20 @@
   --k: #3A1FC9;
   --ff: Atkinson,sans-serif;
 }
+.treatise[data-style=cubes] {
+  --b: #651427;
+  --c: #FBEFE0;
+  --k: #FFC857;
+  --ff: Vollkorn,serif;
+  font-feature-settings: "kern", "liga", "lnum";
+}
+.treatise[data-style=undo] {
+  --b: #43B8AD;
+  --c: #0C1C20;
+  --k: #6A0F2C;
+  --ff: Bricolage,sans-serif;
+  font-feature-settings: "kern", "liga", "lnum";
+}
 .treatise[data-style=planes] {
   --b: #F5F1E6;
   --c: #1a1a1a;
@@ -493,7 +507,7 @@
   color: var(--c);
   background: none;
 }
-.treatise:is([data-style="waves"], [data-style="primes"], [data-style="bells"], [data-style="squares"], [data-style="roots"], [data-style="lists"], [data-style="linear"]) .top {
+.treatise:is([data-style="waves"], [data-style="primes"], [data-style="bells"], [data-style="squares"], [data-style="cubes"], [data-style="roots"], [data-style="lists"], [data-style="linear"]) .top {
   --sign: var(--c);
 }
 .treatise .pin {

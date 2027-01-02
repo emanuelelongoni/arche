@@ -20,6 +20,8 @@ An arc, which crosses subjects, has its own folder too, [`library/arcs`](../arcs
 | [horizon](horizon.md) | geometry | a tiled floor in a picture frame that one can pull at a corner and walk on | If the line at infinity is a line like any other, two lines always meet and three curves are one. |
 | [grids](grids.md) | rings | grids of numbers, discs that cover them or leave holes | Ideals are missing numbers, and discs show that there are only two kinds of them. |
 | [halves](halves.md) | topology | a small planet, a ring and a double ring, to turn and to raise mountains on | Peaks, angles, countries and winds count the same number, because a triangle has one half to share out. |
+| [cubes](cubes.md) | combinatorics | a corner full of cubes, to press on, and the walks, tables and trees that count them | One counts too much, with signs, and lets the wrong ones destroy each other in pairs. |
+| [undo](undo.md) | category theory | a painted board, and what is best above and below it | "Some" and "every", rounding, concepts, hulls, words and powers are best answers to steps that cannot be undone. |
 | [zero](zero.md) | rings | a printed square that can be read although one has rubbed out parts of it | Clocks, complex numbers, remainders, curves, two squares and a code that mends itself are one act: to say of a thing that it is zero. |
 
 ## What we propose as the rule for a treatise
@@ -52,4 +54,12 @@ This is about the first five. The state of the others is in the pull request tha
 - **A critical reading** by a fresh Opus 5.6 agent found one false sentence, one invalid inference and 23 missing steps. All are mended, but nobody has read the mended sentences again.
 - **A simulated beginner** read the pages on a screen. The pictures now follow the sentences where it was lost.
 - **The scenes** were tried in Chromium at 1280 and 390 pixels. Nobody has heard the sound.
+- **No independent review** has taken place.
+
+### `cubes` and `undo`, 28 December 2026
+
+- **Lean.** No claim has a certificate yet. The entries in `certificates/` say what is to be proved.
+- **Two readings** by fresh Opus 5.6 subagents found about seventy points, twenty-four of them sentences that were false or claimed too much. All are mended. A third subagent read the mended sentences and found eight more, which are mended too but not read again.
+- **The scenes' own code** was used to test the counting: MacMahon's product, the determinants and the exchange on small rooms, the trees of a small net, the closure of the animals.
+- **On trust**: the circle in a large hexagon (Cohn, Larsen, Propp).
 - **No independent review** has taken place.

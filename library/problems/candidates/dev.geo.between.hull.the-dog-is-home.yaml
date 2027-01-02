@@ -1,0 +1,47 @@
+reading: dev.geo.between.hull.the-dog-is-home
+candidates:
+- title: One part and two parts
+  asks: >-
+    Three lamps have the colours A, B and C, and these are not on one line. A box takes two lights, or twice the same light, and mixes one part of the first with two parts of the second.
+    What comes out can be used again, as often as one likes. Which mixtures of A, B and C can one make in this way?
+  decisions:
+  - write all weights with one denominator 3^n, and bring a light that was made early to the later denominator
+  - look at which numerators are even and which are odd, although the box works with thirds
+  - expect an answer with exceptions, and not only the condition that the denominators are powers of 3
+  - for the other direction, repair a bad choice by moving 2 from one numerator to another, instead of looking for a formula
+  solution: >-
+    *The answer.* Exactly the lights (aA + bB + cC)/3^n with n ≥ 0 and whole numbers a, b, c ≥ 0 of sum 3^n that are not all three odd. In particular the equal mixture (A + B + C)/3 cannot be made.
+
+
+    *Notation.* The weights of a light with respect to A, B, C are determined. Call (a, b, c) a list of level n if a, b, c are whole numbers that are not negative, with the sum 3^n. It stands for the light with the
+    weights a/3^n, b/3^n, c/3^n. The list (3a, 3b, 3c) of level n + 1 stands for the same light, and its numbers are odd at the same places. So it does not depend on the level whether all three are odd. Call a list
+    *good* if its numbers are not all odd. Since the sum 3^n is odd, a good list has exactly one odd number.
+
+
+    *Nothing else can be made.* The lamps have the lists (1,0,0), (0,1,0), (0,0,1) of level 0, and these are good. Let two lights be given that have good lists. Bring them to the same level n, with the lists x and y. The box makes
+    the light with the weights (x/3^n + 2y/3^n)/3, so it has the list x + 2y of level n + 1. At each place x + 2y is odd exactly if x is odd. So x + 2y is good. Hence only lights with good lists are ever made.
+
+
+    *All of these can be made.* We use induction on the level. At level 0 the good lists are the three lamps. Let v be a good list of level n + 1, and let its odd number stand at the first place; the other cases differ only in the names.
+    We look for a good list x of level n with its odd number at the first place, with x ≤ v at each place, such that y = (v − x)/2 is good. At each place v − x is even and not negative, and the sum of y is (3^(n+1) − 3^n)/2 = 3^n. So
+    y is a list of level n, and v = x + 2y. By induction x and y can be made, and then so can v.
+
+
+    To find x, begin with (1, 0, 0) and add 2 at one place after the other, never going beyond v, until the sum is 3^n. This works, because v − (1, 0, 0) has even numbers with the sum 3^(n+1) − 1 ≥ 3^n − 1. If y is good, we are done. If all three
+    numbers of y are odd, they are at least 1, so v is greater than x by at least 2 at every place. If n ≥ 1, the sum of x is at least 3 and only its first number is odd, so some number of x is at least 2. Take 2 away there, and add 2 at another place. The
+    new x is still at most v at each place, and is odd at the same place as before. In y one number has grown by 1 and another has fallen by 1, so these two are now even, and y is good. If n = 0, the sum of y is 1, and its numbers cannot all be odd.
+  needs: [dev.geo.between.hull.the-dog-is-home]
+  uses_subjects: [pictures, numbers]
+  for: reading
+  origin: ours
+  found: >-
+    One first tries to make the equal mixture (A + B + C)/3, since its weights look so suitable. Joining B and C equally would be enough, but the box cannot do this, and every detour ends near the goal and not at it. If one writes down all lights after one,
+    two and three steps, all denominators are powers of 3, and it is tempting to believe that every list of thirds, ninths and so on is reached. Of the 10 lists of level 1 only (1,1,1) is missing. At level 2 there are 55 lists,
+    and 10 of them are missing, among them (1,1,7) and (3,3,3). What these have in common is not visible in thirds. Looking at the rule x + 2y once more, one sees that the second light leaves no trace in what is even and odd.
+  next:
+    ask: Can a box with another fixed ratio p to q of positive whole numbers make the equal mixture of the three lamps?
+    answer: >-
+      No. Let p and q have no common factor, and let N = p + q. Every light that is made has weights with the denominator N^n. If 3 does not divide N, then 1/3 is no such weight. Let 3 divide N. Then p and q are different, so one of them, say q, has a prime factor l, and l does not
+      divide N, because it does not divide p. (If only p has a prime factor, exchange the two.) The box sends lists x and y of level n to px + qy. Modulo l this is px. So by induction two of the three numbers in every list are divisible by l, and the third is not, since the sum N^n is not
+      divisible by l. The equal mixture would have the list (N^n/3, N^n/3, N^n/3), and l divides none of its numbers.
+  by: Opus 5.6

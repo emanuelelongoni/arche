@@ -1,0 +1,149 @@
+"""Draw the new figures of the readings raised in the lane "pictures". Positions are computed from the mathematics.
+
+    python3 tools/reading_figures_raise_pictures.py
+"""
+import math
+from fractions import Fraction as Q
+
+import drill_figures as df
+
+DEVELOPMENTS = df.HERE.parents[2] / "library/developments"
+Fig, n1 = df.Fig, df.n1
+
+
+def page(reading):
+    """The figures that follow belong to this reading."""
+    df.HERE = DEVELOPMENTS / reading / "figures"
+    df.HERE.mkdir(parents=True, exist_ok=True)
+
+
+def mix(*pairs):
+    """The average of points with the given weights."""
+    return tuple(sum(w * p[i] for w, p in pairs) for i in range(len(pairs[0][1])))
+
+
+def poly(f, pts, k):
+    f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in pts) + "Z", k)
+
+
+def label(f, p, s, dx=0, dy=-11, anchor="middle", size=None):
+    f.text(p[0] + dx, p[1] + dy, s, anchor, size)
+
+
+def beyond(f, p, q, back, on, k="h"):
+    """The line through p and q, longer on both sides by the given parts of pq."""
+    f.line(*mix((1 + back, p), (-back, q)), *mix((-on, p), (1 + on, q)), k)
+
+
+# ---------------------------------------------------------------- what lies between two points, and between many?
+page("dev.geo.between.hull.the-dog-is-home")
+
+A, B, C, E = (6, 2, 2), (2, 6, 2), (2, 2, 6), (0, 7, 3)
+START, END, T = (4, 3, 3), (1, 5, 4), (1, 4, 5)
+needed = lambda d: tuple(Q(x - 2, 4) for x in d)          # the weights of A, B, C
+for d in (START, END, T):
+    assert mix(*zip(needed(d), (A, B, C))) == d
+
+
+def on_map(unit, left, foot):
+    """Shares to places: red at the left, green at the top, blue at the right."""
+    return lambda s: (left + unit * (s[1] / 2 + s[2]), foot - unit * s[1] * math.sqrt(3) / 2)
+
+
+# Four parts of D and one of A face three parts of B and two of C.
+with Fig("across", 104) as f:
+    assert [4 * d + a for d, a in zip(END, A)] == [3 * b + 2 * c for b, c in zip(B, C)]
+    f.line(128, 6, 128, 98, "h")
+    for x0, row in ((16, "DDDDA"), (144, "BBBCC")):
+        for i, s in enumerate(row):
+            x = x0 + 9 + 20 * i
+            f.raw(f'<circle class="{"wash" if s in "DB" else "c"}" cx="{x}" cy="46" r="9"/>')
+            f.text(x, 51, f"_{s}_", size=14)
+    f.text(65, 88, "left", size=13); f.text(193, 88, "right", size=13)
+
+# The three weights while D drifts.
+with Fig("drift", 190) as f:
+    at = lambda t, w: (40 + 176 * float(t), 128 - 132 * float(w))
+    f.line(*at(0, 0), *at(1.06, 0), "h"); f.line(*at(0, -.34), *at(0, .86), "h")
+    for w, s in ((Q(1, 2), "½"), (Q(0), "0")):
+        label(f, at(0, w), s, -12, 5, size=14)
+    for i, s in enumerate("ABC"):
+        f.line(*at(0, needed(START)[i]), *at(1, needed(END)[i]))
+        label(f, at(1, needed(END)[i]), f"_{s}_", 13, 5)
+    off = Q(2, 3)
+    assert (1 - off) * needed(START)[0] + off * needed(END)[0] == 0
+    f.dot(*at(off, 0), "c"); label(f, at(off, 0), "off", 4, -11, size=13)
+
+# The same drift on the map.
+with Fig("map", 176) as f:
+    at = on_map(36, -34, 208)
+    a, b, c = map(at, (A, B, C))
+    poly(f, (a, b, c), "wash"); beyond(f, b, c, .3, .12); beyond(f, a, b, .1, .1); beyond(f, a, c, .12, .12)
+    p, q = at(START), at(END)
+    f.arrow(*p, *q)
+    z = mix((1 / 3, p), (2 / 3, q)); w = mix((7 / 12, b), (5 / 12, c)); assert math.dist(z, w) < 1e-9
+    f.dot(*z, "b", 3.8); f.dot(*p, "c")
+    for v, s, o in ((a, "_A_", (-3, 20)), (b, "_B_", (-15, 2)), (c, "_C_", (-8, 20))):
+        f.dot(*v); label(f, v, s, *o)
+    label(f, q, "_D_", 14, 4)
+
+# Seven countries and the signs of the weights of A, B, C.
+with Fig("countries", 214) as f:
+    a, b, c = (86, 150), (128, 77), (170, 150)
+    beyond(f, a, b, .75, .7); beyond(f, b, c, .7, .75); beyond(f, a, c, .9, .9)
+    for v, s, o in ((a, "_A_", (-4, -11)), (b, "_B_", (15, 5)), (c, "_C_", (4, -11))):
+        f.dot(*v); label(f, v, s, *o)
+    for w, s in (((.34, .33, .33), "+++"), ((-.62, .81, .81), "−++"), ((.79, -.5, .71), "+−+"), ((.81, .81, -.62), "++−"), ((1.7, -.35, -.35), "+−−"), ((-.34, 1.68, -.34), "−+−"), ((-.35, -.35, 1.7), "−−+")):
+        assert abs(sum(w) - 1) < 1e-9 and "".join("+" if x > 0 else "−" for x in w) == s
+        x, y = mix(*zip(w, (a, b, c)))
+        f.text(x, y + 5, " ".join(s), size=17)
+
+# Five lamps, switched on one after the other, with their amounts.
+with Fig("one-by-one", 190) as f:
+    lamps = [((30, 150), 2), ((66, 34), 2), ((176, 22), 2), ((228, 96), 3), ((150, 166), 3)]
+    m, total = lamps[0]
+    poly(f, [p for p, _ in lamps], "wash")
+    names = ["_M_₂", "_M_₃", "_M_₄", "_M_₅"]
+    off = [(-14, 2), (-2, -10), (12, -6), (14, 10)]
+    for (p, n), s, o in zip(lamps[1:], names, off):
+        new = mix((total / (total + n), m), (n / (total + n), p)); total += n
+        f.line(*new, *p, "h"); f.line(*m, *new)
+        f.dot(*new, "b", 3.8); label(f, new, s, *o, size=14)
+        m = new
+    whole = mix(*((n / total, p) for p, n in lamps)); assert math.dist(m, whole) < 1e-9
+    for i, ((p, _), o) in enumerate(zip(lamps, ((-12, 18), (-10, -10), (6, -9), (12, -8), (12, 18)))):
+        f.dot(*p); label(f, p, "_P_" + "₁₂₃₄₅"[i], *o, size=14)
+
+# A line through C and E, and T beyond it.
+with Fig("meter", 186) as f:
+    reading = lambda s: 2 * s[2] - 3 * s[0]
+    assert [reading(s) for s in (A, B, C, E, T)] == [-14, -2, 6, 6, 7]
+    at = on_map(28, -14, 214)
+    a, b, c, e, t = map(at, (A, B, C, E, T))
+    poly(f, (a, b, e, c), "wash"); beyond(f, e, c, .15, .1)
+    for v, s, o in ((a, "_A_", (-4, 20)), (b, "_B_", (-13, 2)), (c, "_C_", (-14, 19)), (e, "_E_", (-12, 0))):
+        f.dot(*v); label(f, v, s, *o)
+    f.dot(*t, "c"); label(f, t, "_T_", 13, 0)
+
+# A point Z of the circle, and lamps that all read less.
+with Fig("border", 180) as f:
+    O, r = (122, 100), 72
+    Z = (O[0], O[1] - r)
+    f.raw(f'<circle class="wash" cx="{O[0]}" cy="{O[1]}" r="{r}"/>'); f.raw(f'<circle class="l" fill="none" cx="{O[0]}" cy="{O[1]}" r="{r}"/>')
+    f.line(30, Z[1], 214, Z[1], "h")
+    lamps = [(math.cos(w) * r, math.sin(w) * r) for w in map(math.radians, (62, 118, 200, 250, 335))]
+    pts = [(O[0] + x, O[1] - y) for x, y in lamps]
+    poly(f, pts, "l")
+    for p in pts:
+        f.dot(*p)
+    f.dot(*Z, "c"); label(f, Z, "_Z_", 0, -10)
+
+# Seven lamps evenly on the circle, and the disc that they surely show.
+with Fig("seven-lamps", 172) as f:
+    O, r, n = (128, 86), 76, 7
+    pts = [(O[0] + r * math.sin(2 * math.pi * k / n), O[1] - r * math.cos(2 * math.pi * k / n)) for k in range(n)]
+    inner = r * math.cos(math.pi / n); assert abs(math.dist(O, mix((.5, pts[0]), (.5, pts[1]))) - inner) < 1e-9
+    f.raw(f'<circle class="h" fill="none" cx="{O[0]}" cy="{O[1]}" r="{r}"/>'); f.raw(f'<circle class="wash" cx="{O[0]}" cy="{O[1]}" r="{n1(inner)}"/>')
+    poly(f, pts, "l")
+    for p in pts:
+        f.dot(*p)

@@ -1,0 +1,227 @@
+# Questions of the first shelf. `drills`: what the reader tries. `asks`: what the reader writes, with the criteria for the review.
+# type choice: options [text, right (true/false), reason]. type sort: groups, items [text, group number from 0, reason].
+# type number: answer, within, hint, why. type tap: parts [text, right], say what to tap; reason in why.
+drills:
+- id: hyp-senses
+  page: hypostasis
+  type: sort
+  ask: Which depth of the jar is this?
+  groups: [mud and dregs, something to stand on, "courage, confidence", what is really there]
+  items:
+  - ["“I am stuck fast in the mud of the deep, and there is no <i>hypostasis</i>.” Psalm 68 (69), Greek", 1, "He finds no footing. The mud is there, but it is not the <i>hypostasis</i>, although the dictionary has that meaning too."]
+  - ["In a dream: “to have the look of wealth, but not its <i>hypostasis</i>.” Artemidorus", 3, "The look on one side, the thing itself on the other."]
+  - ["The <i>hypostasis</i> in a sick man’s urine. The school of Hippocrates", 0, "Doctors looked at what settled in the glass."]
+  - ["The <i>hypostasis</i> of soldiers. Polybius", 2, "They stand their ground. The dictionary gives confidence, courage, steadiness."]
+  - ["The <i>hypostasis</i> of a temple. The Greek Nahum", 1, "The foundation, the part below on which the rest stands."]
+  - ["Some things seen in the air are mere appearance, others are there in <i>hypostasis</i>. A work <i>On the World</i> under Aristotle’s name", 3, "A rainbow and a real thing. The word marks the real one."]
+- id: hyp-jerome
+  page: hypostasis
+  type: choice
+  ask: "“In the whole range of secular learning <i>hypostasis</i> never means anything but essence.” What does the jar say to that?"
+  options:
+  - ["He is right. The word means essence.", false, "That is one layer, near the top of the jar. “Never” is too much."]
+  - ["He made it up. The word never means essence.", false, "The dictionary does have “real nature, essence”, and the historian Socrates says that the later philosophers used it in place of <i>ousia</i>."]
+  - ["He names a real use, and calls it the only one.", true, "Philosophers did use it so. But the word also meant dregs, footing and courage. Perhaps he speaks of the schools only, and exaggerates."]
+- id: p52-roll
+  page: p52
+  type: choice
+  ask: The front has John 18.31 to 33. The back has John 18.37 to 38. What was it a piece of?
+  options:
+  - ["A roll. The writer ran out of room and went on behind.", false, "Then the back would go on from the end of the roll, and not from a few verses further down."]
+  - ["A book with pages. The text goes on overleaf.", true, "Front and back are a few verses apart, as the two sides of one leaf are. Such a book is called a codex."]
+  - ["Two different works. The papyrus was used twice.", false, "That did happen often. But here both sides are John, and nearly the same place."]
+- id: p52-leaves
+  page: p52
+  type: number
+  ask: The article says about 130 pages. How many leaves of papyrus is that?
+  answer: 65
+  within: 0
+  hint: Our scrap is one leaf. How many pages has it?
+  why: Each leaf has a front and a back, so 130 pages are 65 leaves. A sheet folded once makes two leaves.
+- id: p52-overline
+  page: p52
+  type: choice
+  ask: "In the third line of the front, ΠΕΝϹΗΜΑΙΝΩ survives. Other copies have ΕΙ<b>ΠΕΝ ϹΗΜΑΙΝΩ</b>Ν ΠΟΙΩ ΘΑΝΑΤΩ, “he said, showing by what death”. Which letters come next in the gap?"
+  options:
+  - ["ΝΠΟΙΩ", true, "The Ν ends the word for “showing”, and the word for “what” follows without a space. The editor puts them in from other copies, so nobody has seen them on the scrap."]
+  - ["ΠΟΙΩ", false, "The word for “showing” still wants its last letter, Ν."]
+  - ["ΕΙΠΕΝ", false, "That word is already at the start of the line, cut in two at the line’s end."]
+- id: p52-claim
+  page: p52
+  type: choice
+  ask: "A museum label reads: “Dated about 125.” What would you change?"
+  options:
+  - ["Nothing. Experts dated it.", false, "The experts gave ranges. The single year is the middle of one range."]
+  - ["Write “2nd or early 3rd century, from the handwriting”.", true, "It gives the stretch, and says what it rests on."]
+  - ["Write “date unknown”.", false, "Too little. Handwriting does shut out most centuries."]
+- id: app-star
+  page: apparatus
+  type: choice
+  ask: In the strip, ℵ* reads one thing and ℵᵃ another. How can one manuscript stand on both sides?
+  options:
+  - ["There are two manuscripts called ℵ.", false, "It is one book, the Codex Sinaiticus."]
+  - ["The star is the first writer, the small a is somebody who corrected the page.", true, "So the book is a witness twice. The first hand did not have the words, and an early corrector put them in."]
+  - ["The star marks a doubtful reading.", false, "A star after a letter always means the first hand."]
+- id: app-pler
+  page: apparatus
+  type: choice
+  ask: "Tischendorf ends one list with “al pler”, short for <i>alii plerique</i>, “most others”. Do they decide the matter?"
+  options:
+  - ["Yes, the majority wins.", false, "Copies are children of copies. If a thousand of them go back to one, they are one voice."]
+  - ["No. One has to ask how many of them are independent.", true, "That is why old witnesses, translations and quotations are listed one by one."]
+  - ["No, late copies are worthless.", false, "A late copy can have an old and good parent. It has to be shown."]
+- id: app-version
+  page: apparatus
+  type: choice
+  ask: "“it vg cop syr arm aeth” are old translations: Latin, Coptic, Syriac, Armenian, Ethiopic. Can they tell us whether the Greek had “son of God” or “son of <i>the</i> God”?"
+  options:
+  - ["Yes, they are very old.", false, "Age does not help here. Look at what the languages can express."]
+  - ["Latin cannot, for it has no article. For the others one must know the language.", true, "<i>Filii dei</i> stands for both. A translation is a witness only for what its language can show."]
+  - ["No, translations are never witnesses.", false, "They are, and early ones. They show that the words themselves were there."]
+- id: app-tap
+  page: apparatus
+  type: tap
+  ask: Tap every witness that is not a Greek manuscript.
+  parts: [["ℵ*", false], ["B", false], ["Irenaeus", true], ["the Latin Vulgate", true], ["D", false], ["Origen", true], ["the Coptic", true], ["28", false]]
+  why: Irenaeus and Origen are writers who quote the verse. The Vulgate and the Coptic are translations. Letters and numbers stand for Greek manuscripts.
+- id: year-indiction
+  page: year
+  type: number
+  ask: Dionysius writes in 525, in the third indiction. In which year did the next third indiction end?
+  answer: 540
+  within: 0
+  hint: The round has fifteen years.
+  why: 525 and 15 make 540. If the year began in September, it ran from September 539 to August 540. A letter with nothing but “third indiction” fits this round, and the one before, and many others.
+- id: year-diocletian
+  page: year
+  type: number
+  ask: A tombstone in Egypt has “year 101 of Diocletian”, in the month of May. Which year is that for us?
+  answer: 385
+  within: 0
+  hint: In May, year 1 of Diocletian is 285, since it had begun in August 284.
+  why: Year 1 in May is 285, so year 101 is a hundred years later, 385. In November the same number would be 384.
+- id: year-seleucid
+  page: year
+  type: number
+  ask: A Syriac manuscript was finished in May of the year 850 “of the Greeks”, counted from the autumn of 312 BC. Which year is that for us?
+  answer: 539
+  within: 0
+  hint: Nicaea met in May 325, and that was the year 636.
+  why: From 636 to 850 is 214 years. 325 and 214 make 539.
+- id: year-bede
+  page: year
+  type: number
+  ask: "Bede puts the 60th year <i>before</i> Christ at 693 from the founding of Rome. By his count, which year from the founding is the first year <i>of</i> Christ?"
+  answer: 753
+  within: 0
+  hint: There is no year nought. The first year before Christ is 59 years after the 60th.
+  why: The 60th year before is 693, so the 1st before is 752, and the next year, 753, is the first of Christ. Our own tables say 754. He is off by one, or his source is.
+- id: did-door
+  page: didache
+  type: sort
+  ask: You are at the door with the Didache in your hand. What do you do?
+  groups: [take him in, be on your guard, the rules do not say]
+  items:
+  - ["An apostle has slept here one night, and asks for bread for the road.", 0, "One day is allowed, two if need be. Bread until the next lodging is what he may take."]
+  - ["An apostle has been here three days.", 1, "“If he remain three days, he is a false prophet.”"]
+  - ["A prophet, speaking in the Spirit, has a table laid for the poor, and does not touch the food.", 0, "He does not eat from it, so he passes this test. The book adds that his way of life must be right too."]
+  - ["A prophet, speaking in the Spirit, says: Give me money.", 1, "“You shall not listen to him.”"]
+  - ["A prophet, speaking in the Spirit, says: Give to the widow next door.", 0, "He asks for somebody else. “Let no one judge him.”"]
+  - ["A carpenter, a Christian, wants to settle here.", 0, "“Let him work and eat.”"]
+  - ["A woman comes who prophesies.", 2, "The Greek speaks of prophets in the masculine, as Greek does for mixed groups. It does not raise the question."]
+- id: did-part
+  page: didache
+  type: choice
+  ask: "The two leaves from Oxyrhynchus have an extra sentence before “abstain from fleshly lusts”: “hear what you must do to save your spirit: first of all”. What can one conclude?"
+  options:
+  - ["The manuscript of 1056 is worthless.", false, "It has the whole book, and the leaves agree with it in most places."]
+  - ["The sentence is original, since the leaves are older.", false, "Older copies can have additions too. The first editors thought that it does not look like one, but they said “perhaps”."]
+  - ["The text was not quite fixed in the fourth century.", true, "Two copies differed by a sentence. That much is certain, whichever came first."]
+- id: did-silence
+  page: didache
+  type: choice
+  ask: The Didache gives prayers for the cup and the bread. In chapters 9 and 10 it does not mention the last supper of Jesus or his death. What follows?
+  options:
+  - ["Its author did not know of them.", false, "Silence is not ignorance. A set of prayers need not tell a story."]
+  - ["Nothing certain. One can ask why, and compare other early prayers.", true, "An argument from silence is strong only where the writer would have had to speak."]
+  - ["The chapters are forged.", false, "Nothing points to that."]
+- id: pliny-voice
+  page: pliny
+  type: sort
+  ask: Whose claim is it?
+  groups: [Pliny saw or did it, people who had left told him, he heard it said]
+  items:
+  - ["They sang to Christ as to a god.", 1, "“They declared that…” He was never there."]
+  - ["Real Christians cannot be forced to curse Christ.", 2, "“It is said”, he writes. He does not say by whom."]
+  - ["They held to it three times, and were led away.", 0, "He asked, and he gave the order."]
+  - ["Their food was ordinary and harmless.", 1, "Still the same speakers, and they had a reason to say so."]
+  - ["Two women called <i>ministrae</i> were tortured.", 0, "He ordered it."]
+- id: pliny-knot
+  page: pliny
+  type: choice
+  ask: Which defence of Trajan fits his own words best?
+  options:
+  - ["The name was no crime. He punished people only for refusing an order.", false, "Pliny has a thought of this kind, about obstinacy. Trajan’s words speak of being convicted and of denying that one is a Christian, and of no order."]
+  - ["The state steps in when somebody is accused, and does not spend its soldiers on a search.", true, "Roman courts usually waited for an accuser. Tertullian answers that bandits and traitors are hunted. So the question becomes which kind of offence this is, and the letter does not tell."]
+  - ["He wanted to spare them, and hoped that nobody would report them.", false, "It may be so. But he does not say it. His words are that they are to be punished, if they are reported and convicted."]
+- id: pliny-chain
+  page: pliny
+  type: choice
+  ask: "A textbook says: “Pliny, Tertullian and Eusebius all report that the Christians swore not to commit murder.” What is wrong?"
+  options:
+  - ["Nothing, there are three witnesses.", false, "Look again at what Pliny has."]
+  - ["Pliny does not mention murder, and Eusebius only repeats Tertullian.", true, "Pliny has theft, robbery, adultery, broken words and withheld deposits. Murder comes in with Tertullian."]
+  - ["Tertullian lies.", false, "We do not know that. He may have written from memory, or summed up."]
+- id: canon-muratori
+  page: canon
+  type: choice
+  ask: The list says that the Shepherd was written “very recently, in our times”. How strong is this as evidence for the date?
+  options:
+  - ["Decisive. The author tells us when he lived.", false, "Only if he is honest. A forger would write the same."]
+  - ["Strong only if the text is honest, and if “our times” means the writer’s own lifetime.", true, "Both have been doubted. So the date needs support from outside, for example from somebody who knew the list. That is where Guignard points to Chromatius."]
+  - ["Worthless. Ancient authors do not know dates.", false, "He gives a date by a bishop of Rome, as people did."]
+- id: canon-count
+  page: canon
+  type: choice
+  ask: "Eusebius counts fourteen letters of Paul. The Muratorian fragment names thirteen. Which one makes the difference?"
+  options:
+  - ["Philemon", false, "The fragment has it, with a word about why a private letter is read."]
+  - ["Hebrews", true, "The fragment does not name it. Eusebius counts it as Paul’s, and says that some reject it."]
+  - ["Romans", false, "Both have it."]
+- id: canon-silence
+  page: canon
+  type: choice
+  ask: Cyril ends his list without Revelation, and does not say why. A friend concludes that nobody in Jerusalem read it. Well?
+  options:
+  - ["Right. He was the bishop.", false, "He tells people about to be baptised what to read. That is not a census."]
+  - ["It shows what he taught them to count. What people read is another question.", true, "He says himself that they should not read privately what is not read in church. One forbids what somebody does."]
+  - ["Wrong. He simply forgot.", false, "He calls Paul’s letters “a seal upon them all”. The list is meant to be closed."]
+asks:
+  hypostasis:
+    ask: Two people believe in one God. One says “three <i>hypostaseis</i>”, the other says “one <i>hypostasis</i>”. Explain to a friend how each could think that the other had lost the faith.
+    criteria: [It says what the word meant to each of the two., "It says what each one heard when the other spoke, and why that was frightening.", It does not decide who used the word rightly.]
+    shown: "Greek hypostasis had many senses (sediment, foundation, courage, reality, essence). At Alexandria in 362 one side used hypostasis = ousia (essence), so one God is one hypostasis and three would be three gods. The other side used it for each one who really exists, so Father, Son and Spirit are three hypostaseis and 'one hypostasis' sounded as if the three were mere names. Jerome in the 370s refused the term; Basil distinguished ousia (common) from hypostasis (particular)."
+  p52:
+    ask: "A newspaper writes: “This scrap proves that the Gospel of John was written before the year 125.” Write it a short letter."
+    criteria: ["It says what the date rests on, the handwriting.", "It gives a range of years instead of one, with at least one name behind it.", It says what the scrap does show.]
+    shown: "P52: seven lines each side of John 18, from a codex of about 18 lines a page, bought in Egypt 1920, published 1935. Date rests on handwriting only. Roberts: first half of 2nd century most probable. Orsini and Clarysse: 125 to 175. Nongbri: possible dates reach into the third century; handwriting cannot give a precise year. It shows that somebody copied John in book form in that stretch of time."
+  apparatus:
+    ask: Which opening of Mark would you print, and what is the strongest thing that can be said against you?
+    criteria: [It names witnesses on both sides., It gives a reason of the second kind (how the other reading came about)., It states the best objection fairly.]
+    shown: "Mark 1:1 in Tischendorf 1869: without 'son of God': first hand of Sinaiticus, 28, 255, Irenaeus in one place, Origen. With 'son of God': corrector of Sinaiticus, B, D, L. With 'son of the God': A, E, F and most others; Latin, Coptic, Syriac, Armenian, Ethiopic have the words. Accidental skip is possible because four abbreviated holy names end in the same letter (Deppe, Wasserman defend the long text). Tischendorf thought pious addition likelier. SBL edition prints the short text."
+  year:
+    ask: An old letter ends with the words “on the 1st of May, in the thirteenth indiction”, and nothing else. What can you say about its year, and what would you look for?
+    criteria: ["It says that the thirteenth indiction comes back every fifteen years, so the year is not fixed.", "It names something in the letter, or on the page, that would narrow it down.", It names one thing that could mislead.]
+    shown: "The indiction is a number 1 to 15 in rounds of tax years that nobody numbered. 325 (May) was a thirteenth indiction, and so were 340, 355, and so on. Other ways of dating: consuls, years of Diocletian from 284, years of the Greeks from 312 BC, years from Christ after Dionysius in 525. Years begin on different days: indiction 1 or 23 September, Diocletian 29 August, Seleucid 1 October."
+  didache:
+    ask: The Didache does not say when it was written. Name two things in it that could help to place it, and say how each could mislead.
+    criteria: [It names two definite things in the book., "It says, for each, what it might point to.", "It says, for each, how the conclusion could be wrong."]
+    shown: "Didache: two ways of life and death; baptism in running water or poured; fasting on Wednesday and Friday; prayers over cup and bread; travelling apostles and prophets with rules against abuse; bishops and deacons to be chosen, 'despise them not'; the end is near. Whole Greek text only in a manuscript of 1056; fragments of the 4th century; rewritten in the Apostolic Constitutions about 380. Dates proposed: first century, early second, mid second. A book of rules in use is altered, so parts may have different ages."
+  pliny:
+    ask: "What was the crime? Give your own answer in about a hundred words, so that somebody who disagrees would still call it fair."
+    criteria: [It keeps apart the name and the deeds thought to go with it., "It uses at least one definite detail from the letter, for example the pardon for those who deny.", "It says what speaks against its own answer, or what one letter cannot show."]
+    shown: "Pliny about 112 had those who confessed three times led away to death, sure at least that stubbornness and obstinacy deserved punishment; sent citizens to Rome; released those who denied, called on the gods, offered incense and wine to the image and cursed Christ; heard from former members of a song to Christ, an oath not to steal, rob, commit adultery or break their word, and a harmless meal; had two slave women tortured and found only superstition. Tacitus says people hated the Christians for shameful deeds. Pliny also was unsure about those who had left long ago; asked whether the name itself or the shameful deeds that go with it is punished. Trajan: not to be sought out, punished if reported and convicted, pardoned if they deny and offer; no anonymous lists; no general rule. Tertullian: contradiction. De Ste Croix: normal charge was being a Christian. Sherwin-White: the name points to a man who may be punished. Corke-Webster: the name is a red flag, many charges were used."
+  canon:
+    ask: "A friend says: “The council of Nicaea decided which books are in the Bible.” Answer with what you found in the cupboard."
+    criteria: ["It uses at least two of the lists, with their dates.", "It shows that lists still differed after 325.", "It says what the lists on this page cannot prove."]
+    shown: "Lists on the page: Muratorian fragment (date disputed), Eusebius early 4th century (disputed books named), Cyril of Jerusalem about 350 (26, no Revelation), Athanasius 367 (first surviving list of exactly the 27), Carthage 419 (27), Sinaiticus (27 plus Barnabas and the Shepherd), Alexandrinus (27 plus two letters of Clement), old Syriac Bible (22). None of these lists is from the council of 325. The page shows no evidence about a decision at Nicaea; that silence alone is not a proof."

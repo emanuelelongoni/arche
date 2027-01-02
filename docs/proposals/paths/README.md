@@ -68,6 +68,20 @@ A unit closes when the last reading of its spine is done. If the path only borro
 
 Each day begins with what is due: an old question, or an open problem. Then the path goes on. If a paper shows that something is missing, its reading comes back before the next one that needs it. The order of the others does not change.
 
+## Where each kind of question stands
+
+| Kind | Place |
+|---|---|
+| Questions inside a reading | Every few paragraphs |
+| Exercises | Foot of the reading, without hints |
+| Hard problem | Linked under the reading that prepares it |
+| Review questions | End of each inquiry, after the reader has answered its opening question |
+| First moves, list of hard problems | End of each treatise, and end of the path |
+| Paper | A week after a treatise or a subject |
+| Old questions and open problems | First thing each day |
+
+Only sums of squares has its review questions, first moves and paper so far.
+
 ## *Groups*, as the algorithm gives it
 
 The beginning:

@@ -1,6 +1,6 @@
 # How a text becomes as good as we can make it
 
-*Version 6 of the checklist, 2 January 2027. Opus 5.6 wrote it from the work of the night before, and tried it on a few readings. The owner has not yet ruled on the names used here.*
+*Version 7 of the checklist, 2 January 2027. Opus 5.6 wrote it from the work of the night before, and tried it on a few readings. The owner has not yet ruled on the names used here.*
 
 Three sessions make a text, and only then is it verified. It would be odd to read a lesson five times for mistakes and only once to make it excellent.
 
@@ -66,6 +66,20 @@ flowchart TD
 - **Reference**: a text against which others are held.
 - **Gate**: a question that must be answered with yes before the next step.
 - **Training**, **validation**, **inference**: making the method, testing it on texts that it has not seen, using it.
+
+## Each text finds its narrative in its own mathematics
+
+Nobody tells a writer which form a page should have, how often a form may be used, or which forms others have used (the owner, 2 January 2027: each reading picks its narrative "in its own terms"). A number of that kind is soon met exactly, and then it is a rule of taste with nothing behind it. So begin with the mathematics:
+
+1. What has to become obvious, so that the theorem is no surprise any more? Say it in one sentence, without a story.
+2. What could a reader see, do or try so that exactly this happens to them? Often it is a picture, a calculation, an object, a mistake or a plain question, with no story at all.
+3. Only now choose the form, and write down **in one sentence why this idea needs it**.
+
+**The test.** Take the frame away: the people, the scene, the contest, the machine. If no step of the argument gets harder to find or to believe, the frame goes. Then put another theorem in its place. If the frame fits that one as well, it is decoration, and it goes too.
+
+The pages that we call references, and the places under `seen` in the checklist, show how good a thing can be. They do not show what it should look like.
+
+Whether pages have grown alike can only be seen from outside. A reader who gets a whole batch says so afterwards ([loops.md](loops.md#validation-does-the-method-work-without-its-makers)), and then each of the pages is put to the test above. What this reader found is not passed on to writers.
 
 ## Two tests, because one is not enough
 
@@ -170,6 +184,8 @@ A change of meaning raises `version` by one, and the item gets this number as it
 
 ## Versions
 
+**7, 2 January 2027.** The floor is unchanged. Version 6 had met a repetition among our pages with a quota for one form. The owner feared that the quota would be met exactly, while each reading should find its narrative on its own terms. They are right: a quota also puts the form into the head of everybody who reads it. So it is gone, with every other sentence that steered towards a form or away from it. Instead a writer says why the idea needs its form, and the check tries to take the form away. Two ideas of the palette that had kept the clothes of their first page now say only what they do. The owner has read the three pages of test 1 and would put all three online, so nothing else changes.
+
 **6, 2 January 2027.** It comes from test 1: three pages, made by three sessions that had only the documents. No item of the floor is new, and no page has to be checked again.
 
 - *Place.* The owner asked whether the path of a reader informs how texts and exercises are made. It hardly did. `quality.py place <id>` now says what every reader has read before a page and what later readings take from it, and the briefs ask for it. Use what came, deliver what follows.
@@ -177,7 +193,7 @@ A change of meaning raises `version` by one, and the item gets this number as it
 - *Astra* makes small repairs itself, and Opus reads each of them (the owner, 2 January 2027). Whether our check goes on looking for false sentences is decided when its list and Astra's, for the same three pages, lie side by side.
 - *Gaps in our documents*, each found by a session that had to guess: who reads the reference pages and when, what "stands" means while single places block, who works in the corrections, what the lift is told. They are closed above, in the briefs and in [questions.md](questions.md).
 - *Something deleted that something else still used.* A figure, a margin note and an example shared by two tools went in this way, in two of the three texts. The brief for the lift names the three places to look. `quality.py note` refuses a page with a mark whose note is gone.
-- *What to watch.* All three pages let two players or two friends carry the thought, and so does the page on the sums of two squares. Each does it well. Forty would be a manner. So at most one of three designs may use players, and the reader of all eight pages of test 2 looks for it.
+- *What to watch.* The three pages resemble each other in their form, which nobody had asked for. Version 7 says what follows.
 
 **5, 2 January 2027.** The owner decided that whoever makes a text also picks or makes its exercises and problems, so `ladder` left the trial and is the twentieth item of the floor. The owner also doubted that comparing old and new is worth its price. The record agreed: the new version had won every time. So the comparison is gone from inference, and the check asks its one useful question. The check begins by solving the exercises without seeing the answers.
 

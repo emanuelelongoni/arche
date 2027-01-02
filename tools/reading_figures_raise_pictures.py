@@ -72,7 +72,7 @@ with Fig("drift", 190) as f:
         label(f, at(1, needed(END)[i]), f"_{s}_", 13, 5)
     off = Q(2, 3)
     assert (1 - off) * needed(START)[0] + off * needed(END)[0] == 0
-    f.dot(*at(off, 0), "c"); label(f, at(off, 0), "⅔", 4, -11, size=14)
+    f.dot(*at(off, 0), "b", 3.8); label(f, at(off, 0), "⅔", 4, -11, size=14)
 
 # The same drift on the map.
 with Fig("map", 176) as f:
@@ -82,7 +82,7 @@ with Fig("map", 176) as f:
     p, q = at(START), at(END)
     f.arrow(*p, *q)
     z = mix((1 / 3, p), (2 / 3, q)); w = mix((7 / 12, b), (5 / 12, c)); assert math.dist(z, w) < 1e-9
-    f.dot(*z, "b", 3.8); f.dot(*p, "c")
+    f.dot(*z, "b", 3.8); f.dot(*p, "c"); f.dot(*q, "c")
     for v, s, o in ((a, "_A_", (-3, 20)), (b, "_B_", (-15, 2)), (c, "_C_", (-8, 20))):
         f.dot(*v); label(f, v, s, *o)
     label(f, q, "_Q_", 14, 4); label(f, p, "_P_", -14, 5)

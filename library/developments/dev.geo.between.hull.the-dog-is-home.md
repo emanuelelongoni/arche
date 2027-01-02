@@ -100,12 +100,12 @@ The weight of $A$ is $\frac12$ at the beginning and $-\frac14$ at the end, and a
 The weight of $A$ is an affine function, so it falls evenly from $\frac12$ to $-\frac14$. It is $0$ exactly once, after two thirds of the way. *The lamp changes sides at the moment when it is off.* At this moment [the light lies on the line $BC$][^map], for it is mixed from $B$ and $C$ alone.
 
 [^drift]: ![drift]
-  The weights of the three lamps on the way from $P$ to $Q$.
+  The weights of the three lamps on the way from $P$ to $Q$. The time $t$ runs from $0$ at the left to $1$ at the right.
 
 [^map]: ![map]
   The same way in the plane of the colours.
 
-So it is [with the weights of the other lamps][^drift], except that they never reach $0$ on this way, and with every affine function $f \colon X \to K$ on an affine space $X$. If $f$ is not constant, its zeros form [a hyperplane](/read/dev.geo.affine.meet.when-flats-meet). The points with $f > 0$ and the points with $f < 0$ are the two *open sides* of this hyperplane.
+[The weights of the other two lamps][^drift] change evenly, too. They rise, and on this way they are never $0$. Every affine function $f \colon X \to K$ on an affine space $X$ changes evenly along a segment, or it stays constant there. If $f$ is not constant, its zeros form [a hyperplane](/read/dev.geo.affine.meet.when-flats-meet). The points with $f > 0$ and the points with $f < 0$ are the two *open sides* of this hyperplane.
 
 :::atom geo.between.crossing | To change sides one must cross
 Let $f$ be an affine function on $X$ that is not constant, and let $H$ be the hyperplane $\{f = 0\}$. Let $P$ and $Q$ be points that do not lie on $H$.

@@ -96,7 +96,7 @@ export default function Walk({ show }: { show?: string }) {
         <div>
           <div className="duo__say" aria-live="polite" style={{ "--say": "13em" } as CSSProperties}>
             <p className="big">
-              {i === 0 ? (start ? "A round trip, begun the other way round." : "This is the round trip that is given.") : i === last ? `This is ${turns ? "another" : "a second"} round trip, after ${count(last, "door")}.` : `You have gone through ${count(i, "door")}.`}
+              {i === 0 ? (start ? "This is that round trip, begun the other way round." : "This is the round trip that is given.") : i === last ? `This is ${turns ? "another" : "a second"} round trip, after ${count(last, "door")}.` : `You have gone through ${count(i, "door")}.`}
             </p>
             <p>
               {closed

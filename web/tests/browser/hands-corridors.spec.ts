@@ -62,7 +62,7 @@ test("a round trip that is turned round begins a much shorter walk", async ({ pa
     await plate.getByRole("button", { name: "Walk to the end" }).click();
     await expect(plate.locator(".big")).toHaveText(`This is another round trip, after ${doors} doors.`);
     await turn.click();
-    await expect(plate.locator(".big")).toHaveText("A round trip, begun the other way round.");
+    await expect(plate.locator(".big")).toHaveText("This is that round trip, begun the other way round.");
   }
   await expect(plate).toContainText("Doors of the walks before: 34, 7, 24.");
 });

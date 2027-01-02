@@ -9,7 +9,7 @@ mathematics-changed: yes
 assumes: []
 ---
 
-In a country exactly three roads meet in every town, and no two roads join the same two towns. A traveller has found a round trip that visits every town once and comes home. Finding it was hard work. Whether one can go along every *road* exactly once can be [seen at a glance](/read/dev.comb.graphs.eulerian.every-line-once). For the towns [no rule is known](/atom/logic.complexity.hamilton-cycle) that decides it quickly on every map, and for some maps there is no round trip at all.
+In a country exactly three roads meet in every town, and no two roads join the same two towns. A traveller has found a round trip that visits every town once and comes home. Finding it was hard work. Whether one can go along every *road* exactly once can be [seen at a glance](/read/dev.comb.graphs.eulerian.every-line-once). For the towns, if any number of roads may meet, [no rule is known](/atom/logic.complexity.hamilton-cycle) that decides it quickly on every map. And for some maps there is no round trip at all.
 
 Now the traveller is bored with the trip and asks for another one. It may begin with the same road, but it must use some road that the old trip does not use. So the old trip backwards does not count.
 
@@ -103,7 +103,7 @@ A path enters the piece with seven towns at $A$ and leaves it from $B$. In betwe
 From $A$ it cannot go to $B$, for then it would be out too early. So it goes to $D$, and in the same way it must come to $B$ from $E$. The road that leads out at $C$ is not used, so the path passes $C$ on the two other roads, from $D$ to $F$. Now it stands at $F$ and has to come to $E$, and only $k$ is missing. The way is $A, D, C, F, k, E, B$.
 :::
 
-From $A$ to $B$ there is only the way $ADCFkEB$. Between $A$ and $C$, and between $B$ and $C$, there is exactly one as well. So the round trips of the large net are those of the small one, with [the way through the piece][^crossings] filled in. The walk through the rooms is the old walk, as long as the end of the path is far from the piece.
+There is only one way from $A$ to $B$, and in the same manner one finds that there is only one from $A$ to $C$, and only one from $B$ to $C$. Hence the round trips of the large net are those of the small one, with the way through the piece filled in. The walk through the rooms is the old walk, as long as the end of the path is far from the piece.
 
 [^crossings]: ![crossings]
   The only ways from $A$ to $B$, from $A$ to $C$ and from $B$ to $C$ through all seven towns.
@@ -112,11 +112,13 @@ What happens when the end comes near? In the old net the path bends over a road 
 
 Which one? Not the road on which the path first comes in. If it were the road from $w$, everything outside would be as before, and inside there is only one way: we should be back in a room where we have been, and a walk through a corridor never comes back. So it is the third road, the same one that falls out in the old net. The end comes out where it came out before. Only the door has become longer.
 
+And if the path of the old net ends at the town itself? Then in the new net it ends somewhere in the piece, and the end stays inside for some doors before it goes on as before.
+
 :::atom comb.corridors.insert | A piece in the place of a vertex
-Replace a vertex $k$ by a piece with exactly one way through between any two of its three roads. Then the round trips stay the same outside the piece, and so does the walk. Each door over a road $wk$ is replaced by $t_p$ doors, and each room with the end $k$ by a stay of $s_p$ doors in the piece. The numbers $t_p \ge 1$ and $s_p \ge 0$ depend only on the piece and on the road $p$ on which the path comes to it.
+Replace a vertex $k\ne u$ by a piece with exactly one way through between any two of its three roads. Then the round trips stay the same outside the piece, and so does each walk whose first and last room do not end at $k$. Each door over a road $wk$ is replaced by $t_p$ doors, and each room with the end $k$ by a stay of $s_p$ doors in the piece. The numbers $t_p \ge 1$ and $s_p \ge 0$ depend only on the piece and on the road $p$ on which the path comes to it.
 :::
 
-For the piece with seven towns and a path that comes to it at $A$ you have paid the price already. Put this piece in the place of one of four towns. This gives the net with $10$ towns. One door has become ten.
+For the piece with seven towns and a path that comes to it at $A$ you have paid the price already. Put this piece in the place of one of four towns, and take [its ways through][^crossings]. This gives the net with $10$ towns. One door has become ten.
 
 ::drills price
 
@@ -124,21 +126,21 @@ For the piece with seven towns and a path that comes to it at $A$ you have paid 
 
 Ten for one is a fixed price, and a fixed price does not make a walk very long. But the piece has a town $k$ in its middle. Nothing forbids us to put a piece there as well.
 
+:::figure ten
+The ten doors, seen at the piece, with $A$ at the top, $B$ on the right and $C$ on the left. The road that has just come in is red, and the large dot is the end of the path, if it lies in the piece.
+:::
+
 :::pause
 Then some of the ten doors become longer. What must one look for in the ten doors, if one wants to know how many there are now?
 +++
 The doors over a road to $k$, for each of these is replaced by a passage through the inner piece. Its price depends on the road on which the path comes to $k$. And the rooms in which the path ends at $k$, for there the end stays in the inner piece for some doors. All other doors remain as they are.
 :::
 
-:::figure ten
-The ten doors, seen at the piece, with $A$ at the top, $B$ on the right and $C$ on the left. The road that has just come in is red, and the large dot is the end of the path, if it lies in the piece. The middle is shaded when the end has just jumped to $k$, and when it stands there.
-:::
-
-The end jumps to $k$ twice, at the doors $5$ and $9$. Both times the path comes to $k$ from the same side, from $D$. ([The proof](/atom/comb.corridors.long.proof) lists all the rooms.) This is the whole secret of the piece: *on its way through, the walk pays for the middle twice.*
+In the figure the middle is shaded at these places. The end jumps to $k$ twice, at the doors $5$ and $9$. Both times the path comes to $k$ from the same side, from $D$. ([The proof](/atom/comb.corridors.long.proof) lists all the rooms.) This is the whole secret of the piece: *on its way through, the walk pays for the middle twice.*
 
 So put a copy of the piece in the place of $k$, turned so that $D$ is joined to its $A$. The doors $5$ and $9$ become two passages through the inner piece, ten doors each. Eight doors remain. After door $2$ the end stands at $k$, and there it now stays for $6$ doors. Together this is $8 + 2 \cdot 10 + 6 = 34$, the number for the net with $16$ towns.
 
-The new piece has $13$ towns, and again exactly one way through between any two roads. That was all we knew of the old one. So we can do it again, and again. Each time six towns are added, and each time the way through is at least twice as long.
+The new piece has $13$ towns, and again exactly one way through between any two roads. For only three roads lead to its inner piece. So a path that comes from outside and goes out again passes the inner piece in one go, as it would pass a town. That was all we needed of the old one. So we can do it again, and again. Each time six towns are added, and each time the walk of a path that comes in at $A$ is at least twice as long.
 
 ::live comb-corridors/walk show=depth
 
@@ -158,7 +160,7 @@ This was your guess. Even if you wrote a million, $124$ towns are enough to exce
 
 No fixed power of the number of towns bounds the walk. Whether one takes $N^2$, $N^3$ or $N^{10}$ doors for $N$ towns, $2^n$ exceeds it as soon as $n$ is large, since $N$ is only $6n + 4$.
 
-The first nets with such a long walk were found by Adam Krawczyk in 1999, twenty-one years after the walk itself. They look different from the ones here.
+The first nets with such a long walk are due to Adam Krawczyk, in 1999, twenty-one years after the walk itself. Kathie Cameron mended small mistakes in them in 2001.
 
 ## The same trip, backwards
 
@@ -168,21 +170,19 @@ Is this walk as long as the other one? Walk to the end, turn the trip that you h
 
 ::live comb-corridors/walk show=turn
 
-With $16$ towns the first walk has $34$ doors, and the walk from its end, backwards, has $7$. With $22$ towns there are $99$ and $10$, with $28$ towns $275$ and $13$. One way each new piece more than doubles the walk. The other way it costs three doors.
+With $16$ towns the first walk has $34$ doors, and the walk from its end, backwards, has $7$. With $22$ towns there are $99$ and $10$, with $28$ towns $275$ and $13$. One way each new piece more than doubles the walk. The other way it costs three doors. Backwards is not always short: turn the third trip as well, and the walk is long again.
 
 :::pause
-In the net with $10$ towns the trip that was found, backwards, is $u, z, w, B, E, k, F, C, D, A$. Here the roads that lead out at $A$, $B$ and $C$ go to $u$, $w$ and $z$. Write down the four doors. What does the end of the path do at $k$?
+In the net with $10$ towns the trip that was found is $u, A, D, C, F, k, E, B, w, z$. The figure of the ten doors begins with it, for it shows the same corridor from its other end. Backwards it is $u, z, w, B, E, k, F, C, D, A$. Here the roads that lead out at $A$, $B$ and $C$ go to $u$, $w$ and $z$. Write down the four doors. What does the end of the path do at $k$?
 +++
 In the piece the path is first $BEkFCDA$, then $BADCFkE$, then $BADCFEk$, then $BADkEFC$. With the fourth door the end leaves the piece over the road from $C$ to $z$. The end never jumps over a road to $k$. It only stands there once, after the second door.
 :::
 
-On this way the walk meets the middle only once. Put a piece in the place of $k$. After two doors the end is in the inner piece. There the path has come in at the same corner, $B$, and there is the same work to do, only from its end to its beginning. Then follows one more door, and the end stands at $C$. So each layer adds three doors to those of the layers inside it, and at last one door leads out. With $n$ pieces these are $3n + 1$ doors. *To pass the middle twice doubles the walk. To stay there once adds three doors.*
+On this way the walk meets the middle only once. Put a piece in the place of $k$. After two doors the end is in the inner piece. There the path has come in at the same corner, $B$, and there is the same work to do, only from its end to its beginning. Then follows one more door, and the end stands at $C$. So each layer adds three doors to those of the layers inside it, and at last one door leads out. With $n$ pieces these are $3n + 1$ doors. On the long walk the end stays in the middle once as well. But there the path comes in at $C$, and the stay itself grows from layer to layer: $6$, $23$, $69$ doors. *What a middle costs depends on the side from which one comes to it.*
 
-In the net with $604$ towns the walk over the one road has more than $10^{30}$ doors. Turn the trip round, and the walk over the other road has $301$.
+In the net with $604$ towns the walk over the one road has more than $10^{30}$ doors. Turn round the trip that it finds, and the walk over the other road has $301$.
 
-So should one begin with every road at once, in both directions, and see who arrives first? In these nets that is a good plan. But one can spoil it. [Put a piece in the place of each of the four towns][^four], each turned in its own way. Then the shortest of all walks, whatever trip, road and direction one begins with, has $20$ doors. With two layers in each piece it has $60$, and with three layers $158$. Whether it goes on growing like this, three numbers do not say.
-
-[^four]: The corners $A$, $B$, $C$ of the first piece are joined to $A$ of the second, $C$ of the third and $B$ of the fourth. The other three roads join $B$ of the second to $C$ of the fourth, $C$ of the second to $A$ of the third, and $B$ of the third to $A$ of the fourth. These nets have $28$, $52$ and $76$ towns. The numbers come from trying all walks by computer.
+So should one begin with every road at once, in both directions, and see who arrives first? From the trip that was found this is a good plan, since one of the walks has only $3n + 1$ doors. From the trip that was given at the beginning it helps much less. The shortest of all its walks has $9$ doors with $16$ towns, $19$ with $22$, $33$ with $28$, and $2101$ with $76$. These numbers come from trying all walks by computer. Whether they go on growing like this, they do not say.
 
 ## Certain, and out of reach
 
@@ -190,11 +190,11 @@ So should one begin with every road at once, in both directions, and see who arr
 
 It is the walk that is long. The trip need not be hidden. In the nets $G_n$ one can write it down at once: leave the outermost piece on the third of its roads in place of the second, and in each piece, from outside to inside, take the only way through. The walk does not know that the net was built of pieces.
 
-For an arbitrary net nobody has published a method that is always fast, in the sense that its number of steps stays below a fixed power of the number of towns. In 2020 Argyrios Deligkas, George Mertzios, Paul Spirakis and Viktor Zamaraev described [one][^source] that needs at most a constant times $1.2311^N$ steps for $N$ towns. That is much better than trying everything, and still far too much for a large map. It has not been shown that a fast method is impossible.
-
-There are more searches of this kind, in which something must exist only because ends come in pairs. In 1994 Christos Papadimitriou gathered them in a class of their own, called PPA. Whether all of them can be done fast is not known.
+For an arbitrary net nobody has published a method that is always fast, in the sense that its number of steps stays below a fixed power of the number of towns. In 2020 Argyrios Deligkas, George Mertzios, Paul Spirakis and Viktor Zamaraev described [one][^source] that needs at most a constant times $1.2311^N$ steps for $N$ towns. That is much better than trying everything, and still far too much for a large map. It has not been shown that a [fast method][^ppa] is impossible.
 
 [^source]: "Exact and Approximate Algorithms for Computing a Second Hamiltonian Cycle", MFCS 2020.
+
+[^ppa]: There are more searches in which something must exist because ends come in pairs. In 1994 Christos Papadimitriou gathered them in a class called *PPA*. Whether all of them can be done fast is not known.
 
 ## And with four roads?
 

@@ -296,6 +296,36 @@ In $S_3$ set $(1\,2\,3)$ equal to $e$. Its conjugates are $(1\,2\,3)$ and $(1\,3
 
 In both cases it is enough to know what has become zero, or $e$. For $a$ and $b$ become equal exactly if $a - b$ becomes zero, or $ab^{-1}$ becomes $e$. Where one cannot take differences, this can fail. Add the numbers $0, 1, 2, \dots$, and send $0$ to $0$ and every other number to one new symbol $\infty$, with $\infty + 0 = 0 + \infty = \infty + \infty = \infty$. This map respects sums. Nothing except $0$ has become zero, and yet $1$ and $2$ have become equal. [There one has to list what becomes equal](/read/dev.alg.structures.quotient.what-one-may-forget), and not only what becomes zero.
 
+In a group this cannot happen, so there one may also begin with equalities. Here is a game for a long journey. Each of the 26 letters is to be an element of a group, and a word is the product of its letters. You may choose the group and the elements as you like. But two English words that sound alike must be the same element. How many letters can you keep different from the identity?
+
+*Knight* sounds like *night*. So $\mathtt{knight} = \mathtt{night}$, and if one cancels $\mathtt{night}$ on the right, $\mathtt{k}$ is the identity. *Sea* sounds like *see*, so $\mathtt{a} = \mathtt{e}$. To cancel letters on the left is to conjugate:
+
+$$\mathtt{sea} \cdot \mathtt{see}^{-1} = (\mathtt{se})\,\mathtt{a}\mathtt{e}^{-1}\,(\mathtt{se})^{-1} .$$
+
+:::pause
+Suppose that these two pairs are the only ones. Must $\mathtt{a}$ be the identity?
++++
+No. Take the integers with addition. Let $\mathtt{a}$ and $\mathtt{e}$ be $1$, and let all other letters be $0$. Then *sea* and *see* are both $2$, and *knight* and *night* are both $0$. One map spares $\mathtt{a}$.
+:::
+
+With two pairs $\mathtt{a}$ can be saved, by a map to the integers. But *be* sounds like *bee*. So $\mathtt{e}$ is the identity, and now $\mathtt{a}$ is too. A letter that has gone helps to remove others: without $\mathtt{a}$ and $\mathtt{e}$, *maid* and *made* are $\mathtt{mid}$ and $\mathtt{md}$, and $\mathtt{i}$ goes.
+
+:::pause
+Go on with pairs of your own. Does any letter resist for ever?
++++
+None does. In this order each pair removes one more letter, if one leaves out those that have gone:
+
+- $\mathtt{e}$ be, bee; $\mathtt{a}$ see, sea; $\mathtt{k}$ knight, night; $\mathtt{u}$ by, buy; $\mathtt{o}$ to, too; $\mathtt{w}$ to, two;
+- $\mathtt{n}$ in, inn; $\mathtt{d}$ ad, add; $\mathtt{r}$ bur, burr; $\mathtt{t}$ but, butt; $\mathtt{b}$ climb, clime; $\mathtt{h}$ hour, our;
+- $\mathtt{i}$ maid, made; $\mathtt{s}$ base, bass; $\mathtt{c}$ cent, sent; $\mathtt{y}$ die, dye; $\mathtt{l}$ all, awl; $\mathtt{g}$ rein, reign;
+- $\mathtt{m}$ gram, gramme; $\mathtt{q}$ key, quay; $\mathtt{x}$ tax, tacks; $\mathtt{f}$ draft, draught; $\mathtt{p}$ coup, coo; $\mathtt{z}$ phase, faze;
+- $\mathtt{j}$ gene, jean; $\mathtt{v}$ chivvy, chivy.
+:::
+
+You cannot keep a single one. Twenty-six pairs of words, each of them a short calculation, make all 26 letters the identity, whichever group you choose. English spelling has the fate of $\mathbb{Z}[i]$ when $i$ is $0$. [In Turkish one map saves most of the alphabet.][^letters]
+
+[^letters]: Jean-François Mestre, René Schoof, Lawrence Washington and Don Zagier showed in 1993 that nothing is left [in English and in French](https://geodesic.mathdoc.fr/item/EXMA_1993__2_3_233741). For Turkish, Herbert Gangl, Gizem Karaali and Woohyung Lee find [22 letters with no equation between them](https://arxiv.org/abs/1808.04254). Both results are quoted here. Which words sound alike depends a little on who speaks.
+
 ## What to take with you
 
 - To show that an element must become zero, calculate it from the chosen elements, so that the same calculation gives $0$ from zeros. To show that it need not, find one ring map that sends the chosen elements to zero, and not this one. Exactly one of the two is possible.

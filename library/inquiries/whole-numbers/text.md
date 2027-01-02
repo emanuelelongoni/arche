@@ -665,7 +665,7 @@ The product of the $|\alpha_i|^2$ is at least $1$. So their average is at least 
 - **Without an equation.** Is there a number $\alpha > 1$ that solves no equation with whole coefficients and whose powers still come nearer and nearer to whole numbers? Hardy asked a question of this kind [about a century ago](https://arxiv.org/abs/1904.00590). It is known that all such numbers, if they exist, fit in a single list. Nobody knows one.
 - **Three halves.** Does Mahler's number $\xi$ exist? [Nobody knows](https://en.wikipedia.org/wiki/Mahler%27s_3/2_problem).
 - **Just outside the circle.** Let $\alpha \neq 0$ be whole, and not a solution of any $x^k = 1$. Multiply all members of the family that lie outside the circle. By Kronecker's theorem the result is larger than $1$. Can it come as near to $1$ as one likes? Derrick Henry Lehmer asked this in 1933. The smallest value that is known is $1.17628\dots$, and it is still his. It belongs to an equation of degree ten with one solution outside the circle and eight on it. [In October 2026 the question was open](https://arxiv.org/abs/2610.30277).
-- **Small on the average.** Where between $1.80203$ and $1.8984$ lies the border below which there are only finitely many families of positive numbers?
+- **Small on the average.** Where exactly lies the border below which there are only finitely many families of positive numbers? Calculations of 2026 place it between [$1.8022$](https://arxiv.org/abs/2609.29298) and [$1.8055$](https://teorth.github.io/optimizationproblems/constants/86a.html).
 
 :::answer 3
 Without looking at what you wrote before: **Which numbers are whole in a larger field?** And what does one learn from the companions?

@@ -10,7 +10,7 @@ Read first: the text as a reader does, from the first line to the last, on the b
 
 **Then work in this order.** The large things first, because they make many small ones needless.
 
-1. The opening, and the one idea. If a better question leads to the same theorem, change the opening. If a better example carries the thought, change the example, and make a drill of the old one if it still teaches something.
+1. The opening, and the one idea. If a better question leads to the same theorem, change the opening. Put its frame to the test of [README.md](../README.md#each-text-finds-its-narrative-in-its-own-mathematics), and yours as well. If a better example carries the thought, change the example, and make a drill of the old one if it still teaches something.
 2. The turning points. Turn what is told into something that the reader finds. Make the reason visible. Look for a shorter or more transparent proof.
 3. What the text stops short of: the edge, the next surprise, the question that it raises and leaves.
 4. Questions, tools and pictures. Use them as a stranger. Each kind of question has one job ([questions.md](../questions.md), section 1). Take every hint out, as that page says. Then the exercises at the end and a hard problem: pick from what the library has, and make what is missing (sections 2 and 3). Then read the page with all folds closed: the theorems and their reasons must still stand there.

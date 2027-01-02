@@ -9,10 +9,12 @@ export interface Curve {
 }
 const E = 1 / 64;
 export const CURVES: Curve[] = [
+  { name: "one graph", d: Math.abs, slope: null },
+  { name: "another", d: (h) => (h * h) / (Math.hypot(h, E) + E), slope: 0 },
   { name: "x² at ½", d: (h) => h + h * h, slope: 1 },
   { name: "1/x at 1", d: (h) => -h / (1 + h), slope: -1 },
-  { name: "|x| at 0", d: Math.abs, slope: null },
-  { name: "a sharp bend", d: (h) => (h * h) / (Math.hypot(h, E) + E), slope: 0 },
 ];
+/** From this magnification on the page says what it sees. */
+export const ENOUGH = 7;
 /** By which part of the step h the line with the slope c misses the curve. */
 export const part = ({ d }: Curve, c: number, h: number) => Math.abs(d(h) - c * h) / Math.abs(h);

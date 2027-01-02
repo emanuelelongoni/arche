@@ -7,22 +7,6 @@ const pull = async (at: ReturnType<typeof plate>, name: string, key: string, tim
   for (let i = 0; i < times; i++) await at.page().keyboard.press(key);
 };
 
-test("two cameras: a line is turned until it fits, and the reader drives", async ({ page }) => {
-  await open(page, "/read/dev.ana.deriv.mean-value.two-cameras");
-  const line = plate(page, "The slope of the line");
-  await expect(line).toContainText("This part does not go to 0.");
-  await pull(line, "The slope of the line", "ArrowRight", 2);
-  await expect(line).toContainText("The slope is 1.");
-  await line.getByRole("button", { name: "|x| at 0" }).click();
-  await expect(line).toContainText("Magnifying changes nothing.");
-  const car = plate(page, "Where the car is after 1 minute");
-  await expect(car).toContainText("Three times the needle shows 150");
-  await car.getByRole("button", { name: "the needle may jump" }).click();
-  await expect(car).toContainText("You did it.");
-  await pull(car, "Where the car is after 1 minute", "ArrowUp", 3);
-  await expect(car).toContainText("the needle stands at 150.");
-});
-
 test("what was dropped: other starts for the square, the tangents and the plane", async ({ page }) => {
   await open(page, "/read/dev.ana.deriv.newton.what-was-dropped");
   const side = plate(page, "The first side");

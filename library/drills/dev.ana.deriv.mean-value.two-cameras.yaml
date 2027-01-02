@@ -1,9 +1,40 @@
 owner: dev.ana.deriv.mean-value.two-cameras
 piles:
+- name: halves
+  title: Halves of what?
+  show: 2
+  place: at the end of "Halve the time"
+  note: '*Average* speed here always means the whole way divided by the whole time.'
+  items:
+  - id: dev.ana.deriv.mean-value.two-cameras/half-the-way
+    marks: {purpose: average-over-time, capability: apply, about: [ana.deriv.derivative], needs: [], world: motions, load: 2,
+      belief: The average speed is the mean of the speeds on the two halves of the way.}
+    form: numbers
+    question: A car drives ten kilometres. On the first five its average speed is $120$ kilometres an hour, and on the last five it is $240$. Over all ten kilometres, what is its average speed
+      in kilometres an hour?
+    rows:
+    - average speed
+    answer:
+    - 160
+    explanation: The first five kilometres take $2\tfrac12$ minutes, and the last five $1\tfrac14$. Together these are $3\tfrac34$ minutes for ten kilometres, and this makes $160$ kilometres an hour. The
+      tempting $180$ would be right if the car had driven at the two speeds for the same *time*. Here it drove longer at the smaller one.
+    lean:
+      status: open
+  - id: dev.ana.deriv.mean-value.two-cameras/both-halves-slower
+    marks: {purpose: an-excess-cannot-hide, capability: explain, about: [ana.deriv.mean-value], needs: [], world: motions, load: 2,
+      belief: 'If one halves the way and not the time, both halves can be slower than the whole.'}
+    form: yesno
+    question: A car makes ten kilometres in four minutes, and drives forwards all the time. Somebody cuts not the time but the way into two halves, of five kilometres each. Can the car be slower
+      than $150$ kilometres an hour on average in both?
+    answer: false
+    explanation: On average slower than $150$ means that five kilometres take more than two minutes. Two such halves would take more than four. So it does not matter how one cuts. A whole cannot be
+      faster than each of its parts. What needs halves of the *time* is only that the average of the whole is the mean of the two averages.
+    lean:
+      status: open
 - name: rules
   title: At one point
   show: 4
-  place: after "are zeros more than once"
+  place: after the slope of the inverse
   note: '*Go back to the definition.* A slope belongs to a function and to a point, so ask each time: which function, and
     at which point? And a small error is not enough. Ask what it is compared with, and look at steps to both sides.'
   items:
@@ -109,8 +140,8 @@ piles:
         and comes back to its value there as near to the point as one likes, this slope is 0.
 - name: road
   title: On a whole interval
-  show: 4
-  place: after "wherever the point may be"
+  show: 5
+  place: after the mean value theorem for two functions
   note: '*Which function shall come back?* The theorems speak about one function on one interval, so choose both. Then go
     through the conditions, one after the other. If a condition fails, look for a function that uses the freedom.'
   items:
@@ -184,6 +215,22 @@ piles:
         third the function x with the value 0 at both ends. Continuous on the whole interval with a slope at every point
         inside is enough. The second case occurs, by sqrt(1 - x^2), and there is a function with equal values at the ends
         and a slope everywhere whose slope is not continuous.
+  - id: dev.ana.deriv.mean-value.two-cameras/divide-two-theorems
+    marks: {purpose: one-moment-for-two, capability: explain, about: [ana.deriv.mean-value], needs: [], world: numbers,
+      load: 2, belief: A point that one theorem gives for $f$ is also the point that it gives for $g$.}
+    form: fault
+    question: Let $a < b$, and let $f$ and $g$ be continuous for $a \le x \le b$, with slopes at every point between $a$ and $b$, and let $g'$ be $0$ nowhere there. Somebody proves that there is a $t$ between $a$ and
+      $b$ with $\frac{f(b) - f(a)}{g(b) - g(a)} = \frac{f'(t)}{g'(t)}$. Which is the first line that does not follow?
+    lines:
+    - There is a $t$ between $a$ and $b$ with $f(b) - f(a) = f'(t)(b - a)$.
+    - For $g$ there is such a point too. So $g(b) - g(a) = g'(t)(b - a)$.
+    - The right side is not $0$, so $g(b) - g(a)$ is not $0$.
+    - Divide the first equation by the second.
+    answer: 1
+    explanation: 'For $g$ there is a point, but it may be another one. Take $f(x) = x^3$ and $g(x) = x^2$ from $0$ to $1$. For $f$ the point is $\frac1{\sqrt3}$, and for $g$ it is $\frac12$. The claim
+      itself is true, with $t = \frac23$ here. To prove it, look for one function that carries both: $(f(b) - f(a))\,g - (g(b) - g(a))\,f$.'
+    lean:
+      status: open
   - id: dev.ana.deriv.mean-value.two-cameras/how-far-in-five
     marks: {purpose: bound-the-change, capability: apply, about: [ana.deriv.mean-value], needs: [], world: numbers, load: 1,
       belief: To know a change one must know the slope at every point.}

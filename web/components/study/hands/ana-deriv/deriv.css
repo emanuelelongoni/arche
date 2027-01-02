@@ -46,3 +46,44 @@
   stroke: var(--fruit);
   stroke-width: 5;
 }
+/* The hunt through halves, and a needle that jumps. */
+.art .dashed {
+  stroke-dasharray: 7 6;
+}
+.art .end-open {
+  fill: var(--field);
+  stroke: var(--canopy);
+  stroke-width: 2;
+}
+.plate .chase-half {
+  min-height: 42px;
+  padding: 6px 18px;
+  font: inherit;
+  color: var(--canopy-deep);
+  background: var(--air-2);
+  border: 1px solid var(--canopy);
+  border-radius: 21px;
+  cursor: pointer;
+}
+.plate .chase-back {
+  min-height: 42px;
+  padding: 6px 4px;
+  font: inherit;
+  color: var(--ink-3);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.plate :is(.chase-half, .chase-back):disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.plate .chase-row {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+.page .plate .chase-cap {
+  margin-top: 18px;
+}

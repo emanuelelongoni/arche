@@ -1,24 +1,36 @@
 # For somebody who comes back: one question for each part, under its heading, and what to compare with.
-- part: 'The best line'
+- part: 'Halve the time'
   ask: >-
-    What does it mean that $f$ has the slope $c$ at $x$, and why can there be only one such number?
+    Why must a car that makes ten kilometres in four minutes be at least as fast as $150$ kilometres an hour, on average, in spans as short as you like?
   say: >-
-    That $f(x + h) = f(x) + c\,h + r(h)$ with an error for which $\frac{r(h)}h$ goes to $0$ with $h$. If $c$ and
-    $d$ both do it, then $(c - d)h$ is small compared with $h$, and so $c = d$. A function with a slope at $x$ is
-    continuous at $x$. $|x|$ has no slope at $0$.
-- part: 'Calculating with errors'
+    Because two halves of a span cannot both be slower than the whole. So one can halve again and again and always keep a half that is not slower. What
+    happens when only a moment is left is another question. If the needle jumps there, the averages need not settle at all.
+- part: 'What is left at a moment'
   ask: >-
-    What are the slopes of $fg$, of $f(g(x))$ and of $f^{-1}$, and how does one prove them without dividing by a
-    step that may be $0$?
+    What does it mean that $f$ has the slope $c$ at $x$, why can there be only one such number, and which averages go to it?
   say: >-
-    $f'g + fg'$, then $f'(g(x))\,g'(x)$, and for the inverse $\frac1{f'(x)}$ at the point $f(x)$, if $f$ is
-    continuous on an interval, takes no value twice, and $f'(x) \ne 0$. Write $f(x + h)$ as value, slope times $h$
-    and error, put one into the other, and see that what is left over is small compared with $h$.
-- part: 'From a point to a road'
+    That $f(x + h) = f(x) + c\,h + r(h)$ with an error for which $\frac{r(h)}h$ goes to $0$ with $h$. If $c$ and $d$ both do it, then $(c - d)h$ is small
+    compared with $h$, and so $c = d$. If spans contain $x$ and their lengths go to $0$, their averages go to $c$. For spans beside $x$ this can fail.
+    $|x|$ has no slope at $0$.
+- part: 'Caught'
   ask: >-
-    What does the mean value theorem say, and how do two cars prove it?
+    How does a bound for all the slopes give a bound for the change, and what would be wrong on a line with gaps?
   say: >-
-    If $f$ is continuous for $a \le x \le b$, with $a < b$, and has a slope at every point between them, then at
-    some point between them the slope is the average slope $\frac{f(b) - f(a)}{b - a}$. Subtract the straight line
-    with the same two ends. The difference is $0$ at both ends, so a highest or a lowest point lies inside, or the
-    difference is constant. There its slope is $0$.
+    Let $f$ be continuous for $a \le x \le b$, with $a < b$, and with a slope at every point between $a$ and $b$, none larger than $M$. Then
+    $f(b) - f(a) \le M(b - a)$. For if the average were larger than $M$, one could halve, beginning strictly inside, and the spans would close on a point
+    with a slope larger than $M$. On a line with gaps they could close on nothing.
+- part: 'Exactly 150'
+  ask: >-
+    What does the mean value theorem say, and how does a steady car prove it?
+  say: >-
+    If $f$ is continuous for $a \le x \le b$, with $a < b$, and has a slope at every point between them, then at some point between them the slope is the
+    average slope $\frac{f(b) - f(a)}{b - a}$. Subtract the straight line with the same two ends. The difference is $0$ at both ends, so a highest or a
+    lowest point lies inside, or the difference is $0$ everywhere. There its slope is $0$. Two functions that meet these conditions have such a point in common, with
+    $(f(b) - f(a))\,g'(t) = (g(b) - g(a))\,f'(t)$.
+- part: 'From the needle to the road'
+  ask: >-
+    What are the slopes of $fg$, of $f(g(x))$ and of $f^{-1}$, and where does the short proof of the chain rule divide by $0$?
+  say: >-
+    $f'g + fg'$, then $f'(g(x))\,g'(x)$, and for the inverse $\frac1{f'(x)}$ at the point $f(x)$, if $f$ is continuous on an interval, takes no value
+    twice, and $f'(x) \ne 0$ at a point $x$ inside. Say what is exactly true for a span, and let the span close. The short proof divides by the step that $g$ makes. This step
+    may be $0$ as close to $x$ as one likes, so write the step of $f$ as slope times step and error, and divide only by $h$.

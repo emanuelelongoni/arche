@@ -1,6 +1,7 @@
 # The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
 - id: m1
-  place: '''The best line'''
+  place: >-
+    "What is left at a moment"
   claim: >
     If f(x+h) = f(x) + c h + r(h) and f(x+h) = f(x) + d h + s(h) with r(h)/h and s(h)/h tending to 0, then c = d. The average
     speeds (f(x+h) - f(x))/h tend to c. The function |x| has no such c at 0. For every function f continuous at x and every
@@ -19,7 +20,8 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
-  place: '''The best line'', the pause'
+  place: >-
+    "What is left at a moment", the first pause
   claim: >
     (x+h)^2 = x^2 + 2xh + h^2; for x != 0 and x + h != 0: 1/(x+h) - 1/x = -h/(x(x+h)), and 1/(x+h) - 1/x + h/x^2 = h^2/(x^2
     (x+h)); both errors are small compared with h. So the slopes are 2x and -1/x^2.
@@ -35,33 +37,9 @@
     - Classical.choice
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
-- id: m3
-  place: '''The best line'', continuity, and ''Calculating with errors'', sums, products, the chain, and the formula for
-    powers'
-  claim: >
-    With f(x+h) = f + f'h + r(h), g(x+h) = g + g'h + s(h), r and s small compared with h, the product is fg + (f'g + f g')h
-    + rest with rest = f'g'h^2 + (f + f'h)s + (g + g'h)r + r s, and rest is small compared with h. If k(h) = g'h + s(h)
-    and rho(k) is small compared with k (rho(0) = 0), then f'(y) s(h) + rho(k(h)) is small compared with h, without any
-    division by k. If f and g have slopes at x, then f + g has the slope f' + g', c f has c f', and f is continuous at x.
-    For every whole n >= 1, x^n has the slope n x^(n-1), and so every polynomial has its slope term by term.
-  lean:
-    path: lean/Arche/Developments/TwoCameras/Claim3.lean
-    declaration: Arche.Developments.TwoCameras.Claim3.certificate
-    scope: All parts of the claim, for real functions and any set of allowed steps, so for steps to one side as well. It
-      includes that 'r(h)/h goes to 0' means the same as '|r(h)| <= e|h| near 0' if r(0) = 0, that the slope is the number
-      whose error is small, and the bound |k| <= (|g'| + 1)|h| by which the chain is proved, without a division by k. The
-      sum of two small errors and a multiple of one are small. The rules for sums and multiples and the continuity are proved
-      at a point of any set of real numbers, so at the end of an interval as well. That x^n has the slope n x^(n-1) is proved
-      for every whole n >= 1 and every real x; x^0 is constant with the slope 0, and every polynomial has its slope term
-      by term. Other fields are not part of it.
-    status: certified
-    axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
-    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
-  place: '''Calculating with errors'', the function that comes back'
+  place: >-
+    "What is left at a moment", the function that swings, and "From the needle to the road", the false claim
   claim: >
     g(h) = h^2 sin(pi/h), g(0) = 0, lies between -h^2 and h^2, has the slope 0 at 0, is 0 at 1/n for all n >= 1, and is
     not constant on any interval around 0.
@@ -77,7 +55,8 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
-  place: '''Calculating with errors'', the root'
+  place: >-
+    "From the needle to the road", the root
   claim: >
     For x > 0 the square root has the slope 1/(2x) at x^2.
   lean:
@@ -91,25 +70,9 @@
     - Classical.choice
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
-- id: m6
-  place: Exercise 'More than once'
-  claim: >
-    (fg)'' = f''g + 2f'g' + fg'', (fg)''' = f'''g + 3f''g' + 3f'g'' + fg''', for functions with enough derivatives; the
-    hundredth derivative of x^2 e^x is (x^2 + 200x + 9900) e^x.
-  lean:
-    path: lean/Arche/Developments/TwoCameras/Claim6.lean
-    declaration: Arche.Developments.TwoCameras.Claim6.certificate
-    scope: All parts of the claim. The two formulas are proved at every point of any set of real numbers on which the functions
-      have two, or three, slopes, so on every interval. The hundredth slope comes from a formula for the m-th slope of x^2
-      e^x, proved by induction. The general rule with binomial coefficients is not part of it; it is the atom ana.deriv.leibniz.
-    status: certified
-    axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
-    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
-  place: '''From a point to a road'', the second car'
+  place: >-
+    "Exactly 150", the steady car, and "Caught"
   claim: >
     If s is continuous on [a, b] and has a slope at every inner point, and l is the straight line with the same values at
     a and b, then s - l is 0 at both ends, and at some inner point the slope of s is that of l. In particular from 0 to
@@ -127,7 +90,8 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m8
-  place: Exercise 'A walk in the plane'
+  place: >-
+    "Exactly 150", the exercise "A walk in the plane"
   claim: >
     For f, g continuous on [a, b] with slopes inside there is t inside with (f(b) - f(a)) g'(t) = (g(b) - g(a)) f'(t); if
     (f, g) has different end points, then (g'(t), f'(t)) is a real multiple of (g(b) - g(a), f(b) - f(a)). The walk (cos
@@ -145,7 +109,8 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m9
-  place: Problem 'Which moment?'
+  place: >-
+    Exercise "Which moment?"
   claim: >
     For 0 < a < b the only x > 0 with f'(x) = (f(b) - f(a))/(b - a) is (a + b)/2 for x^2, sqrt(ab) for 1/x, sqrt((a^2 +
     ab + b^2)/3) for x^3, ((sqrt a + sqrt b)/2)^2 for sqrt x. The first two lie between a and b. For a = 1, b = 4 they are
@@ -163,7 +128,8 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m10
-  place: Problem 'How often do they meet?'
+  place: >-
+    Exercise "How often do they meet?"
   claim: >-
     If a differentiable function on the line has m + 1 different zeros, its derivative has at least m. For a real polynomial p of degree at most n, e^x
     = p(x) has at most n + 1 real solutions. e^x = 1 has exactly 1 solution and e^x = 1 + 2x exactly 2. For every n there is a real polynomial of degree
@@ -204,3 +170,114 @@
     path: lean/Arche/Lessons/Astra/ClaimsDevAnaDerivMeanValueTwoCameras1/Corner.lean
     declaration: Arche.Lessons.Astra.ClaimsDevAnaDerivMeanValueTwoCameras1.Corner.certificate
     scope: "For every real slope and positive step, at least one of the two stated relative errors at the corner of the absolute value is at least one."
+- id: m13
+  place: >-
+    "Halve the time", and the tool web/components/study/hands/ana-deriv/halves.ts
+  claim: >-
+    If a span is cut into two halves, its average is the mean of their averages, so the average of one half is at least
+    that of the whole. Let W(t) = 2t for 0 <= t <= 4/3 and W(t) = 8/3 + (11/4)(t - 4/3) for 4/3 <= t <= 4 (kilometres
+    after t minutes, that is 120 and then 165 kilometres an hour). Then W(4) = 10. Halve [0, 4] again and again and
+    always keep the half that contains 4/3. The averages are in turn 150 and 135 kilometres an hour, beginning with 150
+    for the whole. W has no slope at 4/3, and its slope is 150 kilometres an hour at no moment.
+  lean:
+    scope: To be written.
+    status: open
+- id: m14
+  place: >-
+    "What is left at a moment", spans that contain the moment
+  claim: >-
+    Let f have the slope c at x. For every eps > 0 there is a delta > 0 such that for all u <= x <= v in the interval
+    with 0 < v - u < delta the average slope from u to v differs from c by at most eps. This fails for spans beside x:
+    for g(0) = 0, g(h) = h^2 sin(pi/h) the average slope from 1/(n + 1/2) to 1/n has the size 2n/(n + 1/2), which goes
+    to 2, with alternating signs, while g has the slope 0 at 0.
+  lean:
+    scope: To be written.
+    status: open
+- id: m15
+  place: >-
+    "Caught"
+  claim: >-
+    Let a < b, let f be continuous on [a, b] with a slope at every point strictly between. If all these slopes are at
+    most M, then f(b) - f(a) <= M(b - a). If all are at least L, then f(b) - f(a) >= L(b - a). If all lie between -M and
+    M, then |f(b) - f(a)| <= M|b - a|. The proof follows the text: for an average larger than M there are a < u < v < b
+    with an average m > M from u to v, halving gives closed spans inside each other with averages at least m, and at
+    their common point the slope is at least m. The same bound holds if f is continuous on [a, b] and has no slope at
+    finitely many points between a and b.
+  lean:
+    scope: To be written.
+    status: open
+- id: m16
+  place: >-
+    "Exactly 150", only the moment is missing, and the exercise "As short as you like"
+  claim: >-
+    For f(x) = x^3 - x and a != b we have f(a) = f(b) if and only if a^2 + ab + b^2 = 1. This holds for (3/7, 5/7),
+    (7/13, 8/13) and (104/181, 105/181), and each of these intervals contains the next. No rational x has 3x^2 = 1. For
+    rational u put a = (1 - u^2)/(u^2 - u + 1) and b = (2u - 1)/(u^2 - u + 1). Then a and b are rational and different,
+    a^2 + ab + b^2 = 1, and a - b = (3 - (u + 1)^2)/(u^2 - u + 1). So for every eps > 0 there are rational a != b with
+    f(a) = f(b) and |a - b| < eps.
+  lean:
+    scope: To be written.
+    status: open
+- id: m17
+  place: >-
+    "Exactly 150", the remark on the plane
+  claim: >-
+    Let P be a map from [a, b] to the plane, let m = (a + b)/2, and let |P(b) - P(a)| = d. Then |P(m) - P(a)| >= d/2 or
+    |P(b) - P(m)| >= d/2.
+  lean:
+    scope: To be written.
+    status: open
+- id: m18
+  place: >-
+    "From the needle to the road", the rules
+  claim: >-
+    Let f and g have slopes at x. Write Df for f(x + h) - f(x). Then D(fg) = f(x + h) Dg + g(x) Df. f + g has the slope
+    f' + g', cf has cf', x^n has the slope n x^(n-1) for every whole n >= 1, and every polynomial has its slope term by
+    term. If g is nowhere 0, then 1/g has the slope -g'/g^2 and f/g has (f'g - fg')/g^2. If k(h) = g(x + h) - g(x), y =
+    g(x) and f(y + k) - f(y) = f'(y)k + r(k) with r(0) = 0 and r(k) small compared with k, then r(k(h))/h goes to 0 with
+    h. The cube root on the line has no slope at 0, and its average slopes from 0 to k grow beyond every bound for k to
+    0.
+  lean:
+    scope: To be written.
+    status: open
+- id: m19
+  place: >-
+    "From the needle to the road", without solving it
+  claim: >-
+    f(x) = x^5 + x is strictly increasing for x >= 0, f(2) = 34, and the only x >= 0 with f(x) = 35 satisfies 2 +
+    1/83.01 <= x <= 2 + 1/81, so 2.01204 < x < 2.01235. The inverse g of f has the slope 1/(5x^4 + 1) at f(x) for x > 0.
+  lean:
+    scope: To be written.
+    status: open
+- id: m20
+  place: >-
+    Exercise "Promised, or there by luck"
+  claim: >-
+    The square root on [0, 1] has the average slope 1, and its slope is 1 exactly at 1/4. The cube root on [-1, 1] has
+    the average slope 1, no slope at 0, and the slope 1 exactly at 1/(3 sqrt 3) and -1/(3 sqrt 3). The cube root of x^2
+    on [-1, 1] has the average slope 0, no slope at 0, and a slope different from 0 at every other point. x^2 sin(pi/x),
+    with the value 0 at 0, is continuous on [0, 1] with a slope at every point, has the average slope 0, and its slope
+    is 0 at infinitely many points between 0 and 1.
+  lean:
+    scope: To be written.
+    status: open
+- id: m21
+  place: >-
+    Exercise "From rest to rest"
+  claim: >-
+    Let T > 0 and v > 0, let f have a slope at every point of [0, T], with f(0) = 0, f(T) = vT and f'(0) = f'(T) = 0.
+    Then f' = v at two different points at least. For f(x) = vT(3s^2 - 2s^3) with s = x/T the conditions hold, and f' =
+    v at exactly two points.
+  lean:
+    scope: To be written.
+    status: open
+- id: m22
+  place: >-
+    The lead (web/components/study/hands/ana-deriv/lead.tsx)
+  claim: >-
+    If a car needs four minutes for ten kilometres, drives at a constant speed in each of the four minutes, and in none
+    of them at 150 kilometres an hour, then it is slower than 150 in some minute and faster in another, and at some
+    whole minute between them its speed jumps from one side of 150 to the other.
+  lean:
+    scope: To be written.
+    status: open

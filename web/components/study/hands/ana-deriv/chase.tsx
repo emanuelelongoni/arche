@@ -12,7 +12,7 @@ const clock = (t: number) => {
   const m = Math.floor(s / 60 + 1e-12);
   const rest = s - 60 * m;
   const whole = Math.abs(rest - Math.round(rest)) < 1e-9;
-  return `${whole ? "" : "about "}12:${String(m).padStart(2, "0")}:${(whole ? String(Math.round(rest)) : rest.toFixed(2)).padStart(whole ? 2 : 5, "0")}`;
+  return `${Math.abs(rest - Number(rest.toFixed(2))) < 1e-9 ? "" : "about "}12:${String(m).padStart(2, "0")}:${(whole ? String(Math.round(rest)) : rest.toFixed(2)).padStart(whole ? 2 : 5, "0")}`;
 };
 
 /** Which half do you keep? The reader hunts for the speeding through shorter and shorter spans. */

@@ -172,7 +172,7 @@ Let $a < b$, and let $f$ be continuous for $a \le x \le b$, with a slope at ever
 $$f'(t) = \frac{f(b) - f(a)}{b - a} .$$
 :::
 
-*If there is a slope everywhere on the way, the average is one of them.*
+*If there is a slope everywhere on the way, the average slope is one of these slopes.*
 
 :::recall guess
 Yes, if the car has a speed at every moment between the cameras. If you let the needle jump over $150$, you have found what is needed to avoid it: a moment without a speed. The car that went from $120$ to $165$ has such a moment, and it was never at $150$.
@@ -314,7 +314,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - If one halves a span, one of the halves has an average that is at least that of the whole. So an excess can be followed into a single moment, and if $f$ has a slope there, the excess is in the slope.
 - The slope of a function at a point is the number $c$ for which $f(x) + c\,h$ differs from $f(x + h)$ only by something small compared with $h$. The averages of short spans that contain the point go to it.
 - If a function is continuous on a closed interval, has a slope at every point inside, and none of them is larger than $M$, then it grows at most by $M$ times the length.
-- At a highest or lowest point inside an interval the slope is $0$, if there is a slope. To find a moment with the average slope, subtract the straight line and go to the highest or the lowest point, whichever lies inside.
+- At a highest or lowest point inside an interval the slope is $0$, if there is a slope. To find a moment with the average slope, subtract the straight line with the same two ends, and go to a highest or a lowest point that lies inside.
 - Rules for slopes: say what is exactly true for a span, then let the span close. Do not divide by a step that may be $0$.
 :::
 
@@ -367,7 +367,7 @@ Try small cases first. For $n = 0$ one meets a level line, at most once. For $n 
 
 So in general there are at most $n + 1$ solutions. Let $f(x) = e^x - p(x)$. If $f$ has $m + 1$ different zeros, then between each two neighbours there is a zero of $f'$, so $f'$ has at least $m$. If $f$ had $n + 2$ zeros, then the slope taken $n + 1$ times would have at least one. But this is $e^x$, because nothing is left of $p$.
 
-The bound is reached. $e^x = 1$ has $1$ solution and $e^x = 1 + 2x$ has $2$. And for every $n$ there is a polynomial of degree at most $n$ through $n + 1$ points of the graph of $e^x$. For each of the points take the product of the $n$ factors $x - c$, where $c$ runs through the other places. It is $0$ at all places but one. So with the right multiples of these products the sum has the right value at every place.
+The bound is reached. $e^x = 1$ has $1$ solution and $e^x = 1 + 2x$ has $2$. And for every $n$ there is a polynomial of degree at most $n$ through $n + 1$ points of the graph of $e^x$. Let $x_0, \dots, x_n$ be the places of these points. For each of them take the product of the $n$ factors $x - c$, where $c$ runs through the others. Among $x_0, \dots, x_n$ it is $0$ at all but this one. So a sum of multiples of these products has the right value at each of them.
 :::
 
 :::write from-rest proof | From rest to rest

@@ -1,6 +1,6 @@
 # The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
 - id: m1
-  place: '"Nothing left over": the postulates, the figure with three towns, and the town with one more house'
+  place: '"Nothing left over": the postulates, the figure with three towns, the town with one more house, and the example of a proof by induction'
   claim: >-
     A town is a set with an element 0 and a map s to itself. The three postulates: 0 is not a value of s; s is injective; every subset that contains 0 and with each
     n also s(n) is everything. The circle 0->1->2->0 violates only the first, 0->1->2->3->4->2 only the second, the natural numbers with one more element that is
@@ -9,7 +9,7 @@
     path: lean/Arche/Developments/Postman/Claim1.lean
     declaration: Arche.Developments.Postman.Claim1.certificate
     scope: All parts of the claim, for towns on sets of any universe. For each of the three examples it is proved that the named postulate fails and the two others
-      hold. Also proved, though the page no longer says it, is that the first two postulates imply that the set is infinite, and all three imply s(n) != n for all n.
+      hold. Also proved, though the page does not say it, is that the first two postulates imply that the set is infinite.
     status: certified
     axioms:
     - propext
@@ -34,7 +34,7 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
-  place: '"One, two, many"'
+  place: '"One, two, many", and the last part in "There is only one such town"'
   claim: >-
     For every set Y, c in Y and g : Y -> Y there is exactly one map r from the natural numbers with r(0) = c, r(n+1) = g(r(n)). If r(m) = r(n) then r(m+k) = r(n+k)
     for all k. If Y is finite, two values are equal. If nothing is left over in (Y, c, g), then r is surjective. If the three postulates hold for (N, 0, s) and (M,
@@ -117,7 +117,7 @@
 - id: m10
   place: '"One instruction stands for all": houses that are left over, and the recall'
   claim: >-
-    Let A contain 0 and with each n also s(n). The rule: yes at 0; at s(n) yes if s(n) is in A, otherwise the value at n. Yes everywhere is a solution, and so is the map that is yes on A and no outside A. Hence a town in which every instruction (Y, c, g : N x Y -> Y) has exactly one solution satisfies the three postulates, and conversely.
+    Let A contain 0 and with each n also s(n). The rule: yes at 0; at s(n) yes if s(n) is in A, otherwise the value at n. Yes everywhere is a solution, and so is the map that is yes on A and no outside A. If A is not N, the two are different. In two copies of the natural numbers, with the first element of the first copy as 0, a solution may have any value at the first element of the second copy. Hence a town in which every instruction (Y, c, g : N x Y -> Y) has exactly one solution satisfies the three postulates, and conversely.
   lean:
     scope: To be written.
     status: open

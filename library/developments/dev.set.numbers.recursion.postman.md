@@ -94,7 +94,7 @@ A positive whole number that is its own double. There is none. (If $0$ were allo
 
 Nothing clashes at $\infty$, and still nothing can stand there. The walk from $0$ never comes to this house, so what stands at $0$ does not settle what stands at $\infty$.
 
-Another time one has too much choice. Take all the numbers, begin at $0$, and let the sign at $n$ lead to $n + 2$. The walk never comes to $1, 3, 5, \dots$, and one may begin at $1$ with any value one likes. But an instruction should say exactly what stands at each house. So we forbid houses that are left over.
+Another time one has too much choice. Beside the road $0 \to 1 \to 2 \to \cdots$ build a second one, $0' \to 1' \to 2' \to \cdots$. The walk never comes to the second road, and one may begin at $0'$ with any value one likes. But an instruction should say exactly what stands at each house. So we forbid houses that are left over.
 
 :::pause
 We should like to demand: "every house is reached from $0$ after some number of steps". Why may we not say this here? And how can one say it otherwise?
@@ -263,13 +263,13 @@ Now the second of them can be reached from the first, and from itself. So it bec
 
 *Remembering adds exactly one house.* For each old house $y$ there is one new house $(g(y), y)$, all these are different because of their second entries, and $(c, \text{nobody})$ comes on top. None of them can be left out. So a town with $k$ houses becomes one with $k + 1$, and in a finite town there is always something left to remember.
 
-One can also see *where* the house is added. By the recursion theorem there is exactly one walk through the old town, a map $r : \mathbb{N} \to Y$ with $r(0) = c$ and $r(n + 1) = g(r(n))$, where $Y$ is the set of its houses. In the new town one stands after $n + 1$ steps at $(r(n + 1), r(n))$. When has one been there before? Exactly when one had already been at $r(n)$ in the old town, for $r(n)$ decides $r(n + 1)$. So everything happens [as before, one step later][^lasso]: one more house stands before the circle, and the circle is as long as it was.
+One can also see *where* the house is added. By the recursion theorem there is exactly one walk through the old town, a map $r : \mathbb{N} \to Y$ with $r(0) = c$ and $r(n + 1) = g(r(n))$, where $Y$ is the set of its houses. In the new town one stands after $n + 1$ steps at $(r(n + 1), r(n))$. When has one been there before? Exactly when one had been at $r(n)$ in the old town before step $n$, for $r(n)$ decides $r(n + 1)$. So everything happens [as before, one step later][^lasso]: one more house stands before the circle, and the circle is as long as it was.
 
 [^lasso]: If a walk comes to a house where it has been before, it repeats from there on for ever, since each house decides the next. So a town with nothing left over is $\mathbb{N}$ with other names, or it is finite: a circle, perhaps with a road that leads to it. A circle without a road violates only "no way back". A circle with a road violates only "no meeting".
 
-Is there a town to which remembering gives nothing new? Forgetting leads back, from $(x, y)$ to $x$. Every house is found in this way, and it is found only once exactly if it has a single origin: it is the first house and no next one, or it is the next one of exactly one house. These are the towns that satisfy the postulates. In $\mathbb{N}$ the new house $(n + 1, n)$ says nothing that $n + 1$ did not say already.
+Is there a town to which remembering gives nothing new? Forgetting leads back, from $(x, y)$ to $x$. Every house is found in this way, and it is found only once exactly if it has a single origin: it is the first house and no next one, or it is not the first and is the next one of exactly one house. These are the towns that satisfy the postulates. In $\mathbb{N}$ the new house $(n + 1, n)$ says nothing that $n + 1$ did not say already.
 
-*Among the towns in which nothing is left over, the natural numbers are the one that has nothing to remember: each number is the first and no next one, or the next one of exactly one number.* [They too get one house more][^lambek], and they do not notice it: $n \mapsto n + 1$ matches all numbers with the numbers without $0$.
+*Among the towns in which nothing is left over, the natural numbers are the one that has nothing to remember: the first number is no next one, and every other number is the next one of exactly one.* [They too get one house more][^lambek], and they do not notice it: $n \mapsto n + 1$ matches all numbers with the numbers without $0$.
 
 [^lambek]: In the language of categories: $\mathbb{N}$ matches $1 + \mathbb{N}$, "one thing more than $\mathbb{N}$", and it has exactly one walk into every town. With this last property as definition it is called a *natural numbers object*. That each element is made in one of two ways, as $0$ or as a next one, [is also how one introduces it as a type](/read/dev.logic.objects.constructors.a-world-of-points).
 
@@ -285,23 +285,23 @@ Without meetings a walk in a finite town comes back to its beginning before it s
 
 ## Two who remember nothing
 
-You walk in an unknown town and can remember nothing. Will you ever notice that the way has come back to where it was? Not if you are alone. You may go round a circle for ever, and every house looks new. But [two together][^two] can find out.
+You walk in an unknown town and can remember none of its houses. Will you ever notice that the way has come back to where it was? Not if you are alone. You may go round a circle for ever, and every house looks new. But [two together][^two] can find out.
 
 [^two]: Computer programs find out in this way whether a calculation has begun to repeat itself, without storing what they have seen. Donald Knuth ascribes the idea to Robert Floyd (*The Art of Computer Programming*, volume 2).
 
-They know the way back to the first house, and they see whether they stand together. They need nothing else. They begin together at the first house. At each move the slow one takes one step and the quick one takes two, and after each move they look whether they stand at the same house. As soon as they do, the slow one goes back to the beginning. From now on both take one step at each move, until they stand together again. (If they have met at the first house, this is so at once.)
+They know the way back to the first house, they see whether they stand together, and they know whether they have met already. They need nothing else. They begin together at the first house. At each move the slow one takes one step and the quick one takes two, and after each move they look whether they stand at the same house. As soon as they do, the slow one goes back to the beginning. From now on both take one step at each move, until they stand together again. (If they have met at the first house, this is so at once.)
 
 ::live set-numbers/arrivals show=two
 
 :::pause
 What is special about the house at which they stand together the second time? Ask where they came from.
 +++
-One can reach it in two ways. One move earlier they stood at two different houses, for otherwise they would have been together before.
+One can reach it in two ways. If a move was needed after the slow one went back, they stood at two different houses one move earlier, for otherwise they would have been together before.
 
 If no move was needed, they had met at the first house itself. Then a sign leads back to it.
 :::
 
-*The second meeting is at the fault itself.* A moment before, the two still stood apart. So the signs of two houses lead to the place where they meet, or it is the first house and a sign leads back to it.
+*The second meeting is at the fault itself.* If they had to move again after the slow one went back, they stood at two different houses one move before, and the signs of both lead to the place where they meet. If not, they had met at the first house, and a sign leads back to it.
 
 Do they come together at all? In a finite town each of them gets into the circle at some time. Once both are in it, the quick one is some number of houses behind the slow one, and with each move one house less. So they meet, say after $n$ moves. The slow one has made $n$ steps and the quick one $2n$, so $n$ more steps have led from the meeting place back to it. Now the slow one begins again. After $n$ moves it is at the meeting place once more, and so is the other. They meet again then, if they have not met before.
 
@@ -315,11 +315,11 @@ And in $\mathbb{N}$? After $n$ moves the quick one is $n$ houses ahead, and they
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - "And so on" is a definition by recursion: a first value, and a rule for the next one. It is safe where nothing is left over and no place can be reached in two ways.
-- To define a map, show that there is a value, and that there is only one. Induction alone gives only the first half. For the second, no house may have two origins.
+- To define a map, show that there is a value, and that there is only one. Induction alone gives only the first half. The second is sure for every instruction only if no house has two origins.
 - If a second value troubles you, ask where it came from.
 - If you have no numbers to count steps with, take what lies in every set that contains the beginning and with each thing the next. In it each thing is the beginning, or comes from another one in it.
 - If the way comes back to where it was, this shows itself when one goes on long enough. That it never comes back shows itself at no time, and so one has to demand it.
-- It does not matter what the numbers are made of. Each is the first and no next one, or the next one of exactly one, and nothing is left over.
+- It does not matter what the numbers are made of. The first is no next one, every other is the next one of exactly one, and nothing is left over.
 :::
 
 ## Problems

@@ -60,6 +60,12 @@ def files(text, root=ROOT):
     return [p for p in found if p.exists()]
 
 
+def missing_notes(text, root=ROOT):
+    """Marks of margin notes whose note is gone. Inside a fold nobody sees them: the page then prints "Missing note"."""
+    source = files(text, root)[0].read_text(encoding="utf-8")
+    return sorted(set(re.findall(r"\[\^([^\]\s]+)\](?!:)", source)) - set(re.findall(r"^\[\^([^\]\s]+)\]:", source, re.M)))
+
+
 def questions(text, root=ROOT):
     """The questions to answer in writing and the problems, without hints and answers, so that one can solve them first."""
     source, found = files(text, root)[0].read_text(encoding="utf-8"), []
@@ -288,6 +294,8 @@ def note(args, root=ROOT):
     items, path = checklist(root), root / f"library/quality/{args.text}.yaml"
     entry = {"pass": args.kind, "by": args.by, "date": datetime.date.today(), "checklist": items["version"],
              "state": state(args.text, root), "says": args.says}
+    if gone := missing_notes(args.text, root):
+        raise SystemExit(f"these margin notes are gone, and their marks are still in the text: {', '.join(gone)}")
     if args.kind == "compare":
         entry |= {"won": args.won, "sure": args.sure}
         if not fair(entry):

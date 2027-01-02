@@ -1,6 +1,6 @@
 # Questions, exercises, problems
 
-*Version 5, 2 January 2027, Opus 5.6. Two things on this page are decisions of the owner of that day: **no hints**, and that **whoever makes a text also picks or makes its exercises and problems**. The five jobs and the form of a candidate are our proposal, which the tests of [loops.md](loops.md) try out.*
+*Version 6, 2 January 2027, Opus 5.6. Two things on this page are decisions of the owner of that day: **no hints**, and that **whoever makes a text also picks or makes its exercises and problems**. The five jobs and the form of a candidate are our proposal, which the tests of [loops.md](loops.md) try out.*
 
 **No hints.** Exercises do not need them, and problems never have them, least of all the hard ones (the owner, 2 January 2027, as a rule of thumb). So write no `+++ hint`, no "Hint:" in a question, and no first step on request. This also holds for the questions to be answered in writing inside a text.
 
@@ -48,7 +48,7 @@ Fewer good ones are better than a job filled with a weak one. Say in the report 
 
 For each text look for **one problem** that is worth an evening or several days. Picking comes first. The library holds nearly 6,000 problems, and some hard ones stand where nobody looks for them. Two are enough, and none is a good answer if you have looked: a problem that is only long is worse.
 
-It will get a page of its own, and a file will attach it to the reading. So no place has to be kept free in the text. The form of these pages is being made in pull request 3838. Until it is merged, write what you found into `library/problems/candidates/<id of the reading>.yaml`, in the form below. A problem that exists is named with `pick`, and with a cleaner question if it needs one. One that you made is written out with its whole solution. **A candidate has no hints.**
+It will get a page of its own, and a file will attach it to the reading. So no place has to be kept free in the text. The form of these pages is being made in pull request 3838. Until it is merged, write what you found into `library/problems/candidates/<id of the reading>.yaml`, in the form below. A problem that exists is named with `pick`, and with a cleaner question if it needs one. One that you made is written out with its whole solution. **A candidate has no hints.** The claims of its solution stay in this file and do not go into `mathematics.yaml`, unless the text uses them.
 
 ```yaml
 reading: dev.nt.squares.circle.three-hundred-and-sixteen

@@ -132,3 +132,9 @@ def test_place_says_what_all_readers_know_and_what_later_ones_take(library):
     assert "every path\n- before: Aside? (one/aside, not written)" in said
     assert said.endswith("take from it\n- Late? (two/late, not written): The theorem.")
     assert "its place is not known" in quality.place("dev.a.c", library)[0]
+
+
+def test_a_margin_note_that_is_gone_is_found_by_its_mark(library):
+    path = library / "library/developments/dev.a.b.md"
+    path.write_text("A [word][^kept] and [another][^gone].\n\n[^kept]: Here.\n[^unused]: There.\n")
+    assert quality.missing_notes("dev.a.b", library) == ["gone"]

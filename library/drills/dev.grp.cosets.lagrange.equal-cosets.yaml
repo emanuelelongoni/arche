@@ -3,7 +3,7 @@ piles:
 - name: cosets
   title: Cosets by hand
   show: 4
-  place: after the statement "The sets we are looking at"
+  place: after the three copies in S_3
   note: '*By hand, once.* The three sets above were given without the work. Do one yourself, now: the order of composition
     is better met here than three pages on. The second question is about the commonest wrong picture, that cosets
     are smaller subgroups.'
@@ -88,7 +88,7 @@ piles:
 - name: any-subset
   title: What needs a subgroup
   show: 2
-  place: after the question "And what about H?"
+  place: after "the copies of the rectangle have the same size too"
   note: '*On which side?* That $h \mapsto gh$ can be undone is easy to follow, and easy to misplace. In the second
     question neither coset need be $H$ itself, and then the side on which one multiplies begins to matter.'
   items:
@@ -134,7 +134,7 @@ piles:
 - name: tiles
   title: Make one yourself
   show: 3
-  place: after the live translates
+  place: after "To fill the ring is less than to promise it"
   note: '*Now with a purpose.* A set chosen at random shows little. A task gives a reason to choose, and this one
     also corrects a hasty conclusion: that a set which is no subgroup can never tile.'
   items:
@@ -226,7 +226,7 @@ piles:
 - name: criterion
   title: One product decides
   show: 5
-  place: after "Until now all we had asked of H"
+  place: after the statement "The criterion for equal cosets"
   note: '*This one has to become quick.* Every later page uses the criterion, and the inverse should land on the
     right side without thought. It is the one place in this reading where repetition is the point. Where the test
     on the other side would have misled you, the answer says so.'
@@ -242,10 +242,10 @@ piles:
 - name: share
   title: What do the elements of a coset share?
   show: 4
-  place: after the pile "criterion" and the passage on circles
+  place: after the passage on circles
   note: '*With less help each time.* The circles were done for you. Here the group changes and the work is the same:
     turn “$a^{-1}b \in H$” into a question that $a$ and $b$ answer separately. A question with answers is a map,
-    and its fibres are the cosets. That is where the next section begins.'
+    and its fibres are the cosets.'
   items:
   - id: dev.grp.cosets.lagrange.equal-cosets/share-determinant
     marks:
@@ -393,8 +393,8 @@ piles:
 - name: fault
   title: Find the line that fails
   show: 2
-  place: after "The short proof is a good one"
-  note: '*Try a proof where its conclusion is false.* You have just seen this done once. Both proofs here look sound,
+  place: after the question "Why the criterion is still needed"
+  note: '*Try a proof where its conclusion is false.* The rectangle did this for the sizes. Both proofs here look sound,
     and both faults are ones that people really make.'
   items:
   - id: dev.grp.cosets.lagrange.equal-cosets/fault-closed-is-not-enough
@@ -459,7 +459,7 @@ piles:
 - name: conditions
   title: Three properties, three conditions
   show: 3
-  place: after "The work has not gone away"
+  place: after the three properties of the relation
   note: '*Which pays for which?* One broken example does not show it. Several do, when each breaks a different property.'
   items:
   - check: dev.grp.cosets.lagrange.equal-cosets.check-03
@@ -552,21 +552,6 @@ piles:
         g^2H different from gH gives g^2H = H; for index 3 this fails in S3 with H = {e, (1 2)} and g = (1 2 3),
         and in Z with H = 3Z and g = 1, where H, 1 + H and 2 + H are all different. That this is the step where
         the argument breaks, and the remark on the word so, are left to judgement.
-- name: place
-  title: Which coset, and where in it
-  show: 3
-  place: after "this is division with remainder"
-  note: '*Any choice will do.* Most of us expect $T$ to be the remainders. The sets here are odd ones on purpose,
-    so that only the definition helps.'
-  items:
-  - check: dev.grp.cosets.lagrange.equal-cosets.check-07
-    marks:
-      purpose: coordinates
-      needs:
-      - permutations
-      world: S3
-      load: 2
-  - family: place
 - name: infinite
   title: Without finiteness
   show: 1

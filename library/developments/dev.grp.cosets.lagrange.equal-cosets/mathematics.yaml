@@ -1,22 +1,6 @@
 # The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
-- id: m1
-  place: 'The opening, and the note on choices in "When the group is infinite"'
-  claim: >-
-    The translates of 3Z in Z are exactly 3Z, 1 + 3Z and 2 + 3Z. They are different, no two of them overlap, and
-    together they are Z. Translation by 3 leaves each of them as it is. Both {0, 1, 2} and {0, 1, -1} contain
-    exactly one element of each.
-  lean:
-    path: lean/Arche/Developments/LagrangeEqualCosets/Claim1.lean
-    declaration: Arche.Developments.LagrangeEqualCosets.Claim1.certificate
-    scope: >-
-      Proves that the set of all translates of 3Z consists of the three sets, that these are different and disjoint in
-      pairs with union Z, that adding 3 leaves each as it is, and that {0, 1, 2} and {0, 1, -1} contain exactly one
-      element of each.
-    status: certified
-    axioms: [propext, Classical.choice, Quot.sound]
-    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
-  place: 'The opening, the example of S_3, with the note on right cosets'
+  place: 'The sizes are the easy half, the example of S_3, with the note on right cosets'
   claim: >-
     In S_3, with products taken from right to left, let H = {e, (1 2)}. Then eH = (1 2)H = {e, (1 2)}, (1 3)H =
     (1 2 3)H = {(1 3), (1 2 3)} and (2 3)H = (1 3 2)H = {(2 3), (1 3 2)}. The set of the right cosets of H is
@@ -31,23 +15,8 @@
     status: certified
     axioms: [propext, Classical.choice, Quot.sound]
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
-- id: m3
-  place: 'The sizes are the easy half, and the question to think about in "From a relation"'
-  claim: >-
-    In Z/4 let S = {0, 1, 2}. The four translates a + S are pairwise different and have three elements each. The
-    sets S and 1 + S share exactly 1 and 2. In the relation a ~ b when a + S = b + S, which is an equivalence
-    relation, each class is a single point.
-  lean:
-    path: lean/Arche/Developments/LagrangeEqualCosets/Claim3.lean
-    declaration: Arche.Developments.LagrangeEqualCosets.Claim3.certificate
-    scope: >-
-      Proves that different a give different translates with three elements each, that S and 1 + S share exactly 1 and
-      2, that a + S = b + S is an equivalence relation, and that each of its classes is a single point.
-    status: certified
-    axioms: [propext, Classical.choice, Quot.sound]
-    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
-  place: 'When are two cosets the same?, the question to think about'
+  place: 'Who can promise it?'
   claim: >-
     Let S be a subset of a group G that contains e. Then S is a subgroup exactly when any two translates gS and
     g'S that have a common element are equal.
@@ -60,7 +29,7 @@
     axioms: [propext, Quot.sound]
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
-  place: 'The relation you will usually meet'
+  place: 'Who can promise it?, the relation'
   claim: >-
     Let H be a subset of a group and let a ~ b mean that a^(-1)b is in H. The set of all b with a ~ b is aH. If
     e is in H, the relation is reflexive. If H contains the inverses of its elements, it is symmetric. If H is
@@ -75,7 +44,7 @@
     axioms: [propext, Quot.sound]
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
-  place: 'The relation you will usually meet, at the end'
+  place: 'Who can promise it?, the numbers from 0 on'
   claim: >-
     In Z let N be the set of the non-negative integers. For all a < b the translate b + N is strictly contained
     in a + N. If H is a subgroup of a group and aH is contained in bH, then aH = bH.
@@ -89,7 +58,7 @@
     axioms: [propext, Classical.choice, Quot.sound]
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
-  place: 'When the group is infinite, at the end, and Problems'
+  place: 'When the group is infinite, and the beginning of Problems'
   claim: >-
     There are bijections from 2Z to 3Z and from Z to 2Z, but 2Z has index 2 in Z and 3Z has index 3. For a
     subgroup H of a group and elements a, b one has Ha = Hb exactly when a b^(-1) is in H.
@@ -117,7 +86,7 @@
     axioms: [propext, Classical.choice, Quot.sound]
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m9
-  place: 'When are two cosets the same?, the circle of numbers with |z| = 1'
+  place: 'One question for all elements'
   claim: >-
     Among the non-zero complex numbers under multiplication let H be those with |z| = 1. Then zH = wH exactly when
     |z| = |w|, and zH is the set of all numbers with the absolute value of z.
@@ -131,7 +100,7 @@
     axioms: [propext, Classical.choice, Quot.sound]
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m10
-  place: 'Counting, after "A divisor without a subgroup"'
+  place: 'Six out of twelve'
   claim: >-
     If H has index 2 in a group G and g is not in H, then g^2 H is not gH, so it is H, and g^2 is in H. Every
     3-cycle c is the square of c^2.
@@ -143,3 +112,119 @@
     status: certified
     axioms: [propext, Classical.choice, Quot.sound]
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m11
+  place: 'The opening, the figure and the words of the tool (show=game)'
+  claim: >-
+    In Z/12 let Q = {0, 3, 6, 9} and R = {0, 1, 6, 7}. Different translates of Q have no common element, and Q, 1 + Q,
+    2 + Q fill Z/12. The sets R, 2 + R, 4 + R fill Z/12 without overlap. But 5 is not in R, and 5 + R meets R. Also
+    g + R = R only for g = 0 and g = 6.
+  lean:
+    scope: To be written.
+    status: open
+- id: m12
+  place: 'Room for one, room for all'
+  claim: >-
+    Let H be a subgroup of a group G. If gH and aH have a common element, then g is in aH and a is in gH. So if some left
+    cosets are given and g lies in none of them, gH has no element in common with any of them. If g is in aH, then gH = aH.
+  lean:
+    scope: To be written.
+    status: open
+- id: m13
+  place: 'Who can promise it?, and the tool (show=own)'
+  claim: >-
+    Let S be a subset of a group G that contains e. Then S is a subgroup if and only if gS and S have no common element for
+    every g that is not in S. For a given S the set gS meets S exactly if g = s t^(-1) with s and t in S.
+  lean:
+    scope: To be written.
+    status: open
+- id: m14
+  place: 'Who can promise it?, on mending, and the tool (show=own)'
+  claim: >-
+    Let S be a finite subset with e in a finite group G. As long as there is a g outside S for which gS meets S, add such a
+    g to S. This ends, whichever g are chosen, and it ends with the subgroup generated by S. For {0, 3} in Z/12 it ends
+    with {0, 3, 6, 9}.
+  lean:
+    scope: To be written.
+    status: open
+- id: m15
+  place: 'Who can promise it?, the piece {-1, 0, 1}'
+  claim: >-
+    In Z the set {-1, 0, 1} contains 0 and the inverses of its elements, and its translate by 2 meets it exactly in 1. A
+    subgroup of Z/12 with d elements consists of the multiples of 12/d.
+  lean:
+    scope: To be written.
+    status: open
+- id: m16
+  place: 'A piece that clashes, and the tool (show=stuck)'
+  claim: >-
+    Let S be a non-empty subset of a finite group G, and let T be a set of elements such that the sets tS with t in T are
+    pairwise disjoint and every gS with g in G meets one of them. Then the sets t S S^(-1) with t in T cover G, and
+    |G| / |S S^(-1)| <= |T| <= |G| / |S|. For a subgroup S both bounds are the index.
+  lean:
+    scope: To be written.
+    status: open
+- id: m17
+  place: 'A piece that clashes, the note on blocking more'
+  claim: >-
+    Let S be a subset of a group that contains e. Then S is contained in S S^(-1), and the two are equal if and only if S
+    is a subgroup.
+  lean:
+    scope: To be written.
+    status: open
+- id: m18
+  place: 'A piece that clashes, the rectangle, with its figure'
+  claim: >-
+    In Z/12 let R = {0, 1, 6, 7}. The set of its differences is {0, 1, 5, 6, 7, 11}. The translates by 0 and 3 are
+    disjoint and every translate meets one of them, and only 2, 5, 8 and 11 are left free. So two copies can be the end,
+    and so can three.
+  lean:
+    scope: To be written.
+    status: open
+- id: m19
+  place: 'A piece that clashes, the calendar'
+  claim: >-
+    For every subset S of Z/365 with 37 elements there are nine elements t_1, ..., t_9 such that every element is t_i + s - s'
+    for some i and some s, s' in S.
+  lean:
+    scope: To be written.
+    status: open
+- id: m20
+  place: 'A piece that clashes, the table'
+  claim: >-
+    If finitely many pairwise disjoint translates of a subset S fill a finite group G, then |S| divides |G|. In Z/6 the set
+    {0, 1, 3} has 3 elements, but each of its translates meets it, so that no translates of it fill Z/6 without overlap.
+  lean:
+    scope: To be written.
+    status: open
+- id: m21
+  place: 'Six out of twelve, the six pairs'
+  claim: >-
+    Let g be an element of order 2 in a finite group G, and let S contain exactly one element of each pair {x, gx}. Then gS
+    is the complement of S. So in A_4 there are sets with six elements of which two translates fill A_4 without overlap.
+  lean:
+    scope: To be written.
+    status: open
+- id: m22
+  place: 'Six out of twelve, the number 84'
+  claim: >-
+    Among the 462 subsets of A_4 with six elements that contain e there are exactly 84 that fill A_4 without overlap with two
+    of their left translates. (Counted by computer.)
+  lean:
+    scope: To be written.
+    status: open
+- id: m23
+  place: 'Counting, the note on Lagrange'
+  claim: >-
+    Let the 24 permutations of four letters act on x1 x2 + x3 x4. This expression takes three values, and each of them comes
+    from eight permutations, which form a left coset of the subgroup of the permutations that leave x1 x2 + x3 x4 as it is.
+  lean:
+    scope: To be written.
+    status: open
+- id: m24
+  place: 'Problems, Five out of twelve'
+  claim: >-
+    Let G be a group with 12 elements and S a subset with 5 elements. Then the sets gS with g in G are 12 different sets.
+    For every subset S of a group the elements x with xS = S form a subgroup N, and S is a union of right cosets of N.
+  lean:
+    scope: To be written.
+    status: open

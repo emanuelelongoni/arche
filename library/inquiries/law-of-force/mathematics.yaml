@@ -1,0 +1,131 @@
+# What the text states in its own words and no atom was found to hold, with its certificates.
+- id: falling-sphere
+  place: 'Try ball and try apple'
+  claim: 'Let $O, g \in \mathbb R^3$, $u > 0$. (a) For $t \ge 0$ the set $\{O + tue + \frac12t^2g : e \in \mathbb R^3, |e| = 1\}$ is the set of all $x$ with $\left|x - O - \frac12t^2g\right| = ut$. (b) Let $A \in \mathbb R^3$, $A \ne O$, and $e = \frac{A - O}{|A - O|}$. Then $O + tue + \frac12t^2g = A + \frac12t^2g$ for $t = \frac{|A - O|}u$.'
+  lean:
+    status: open
+- id: bell
+  place: 'Try ceiling and the law "The bell"'
+  claim: 'Let $u, g > 0$, $r \ge 0$ and $z \in \mathbb R$. There is a $t \ge 0$ with $r^2 + \left(z + \frac12gt^2\right)^2 = u^2t^2$ if and only if $z \le \frac{u^2}{2g} - \frac{gr^2}{2u^2}$. With $H = \frac{u^2}{2g}$ the right side is $H - \frac{r^2}{4H}$, and the points $(r, z)$ of the plane with $z = H - \frac{r^2}{4H}$ are exactly those whose distance to $(0, 0)$ equals their distance to the line $z = 2H$.'
+  lean:
+    status: open
+- id: threads-gather
+  place: 'Try gather'
+  claim: 'Let $\omega, u > 0$, $p \in \mathbb R^3$ and $|e| = 1$. The function $x(t) = p\cos\omega t + \frac{u\sin\omega t}\omega e$ satisfies $x'''' = -\omega^2x$, $x(0) = p$, $x''(0) = ue$. For each $t$ the set of these points for all unit vectors $e$ is $\{x : |x - p\cos\omega t| = \frac u\omega|\sin\omega t|\}$. For $t = \frac\pi\omega$ it is $\{-p\}$, and for $t = \frac{2\pi}\omega$ it is $\{p\}$.'
+  lean:
+    status: open
+- id: threads-ellipse
+  place: 'Try shape'
+  claim: 'Let $p, q \in \mathbb R^2$ be linearly independent. There are orthogonal vectors $a, b \in \mathbb R^2$, both not $0$, such that $\{p\cos\varphi + q\sin\varphi : \varphi \in \mathbb R\} = \{a\cos\varphi + b\sin\varphi : \varphi \in \mathbb R\}$. If $p, q \in \mathbb R^2$ are linearly dependent, $\{p\cos\varphi + q\sin\varphi : \varphi \in \mathbb R\}$ is a segment $\{sa : -1 \le s \le 1\}$ for some $a \in \mathbb R^2$.'
+  lean:
+    status: open
+- id: pushed-away
+  place: 'Try away'
+  claim: 'Let $\omega, u > 0$, $p, e \in \mathbb R^3$, $p \ne 0$, $|e| = 1$, $C(t) = \frac{e^{\omega t} + e^{-\omega t}}2$, $S(t) = \frac{e^{\omega t} - e^{-\omega t}}2$ and $x(t) = C(t)p + \frac{uS(t)}\omega e$. Then $x'''' = \omega^2x$, $x(0) = p$, $x''(0) = ue$. If $ue = -\omega p$, then $x(t) = e^{-\omega t}p$, which tends to $0$ for $t \to \infty$. Otherwise $|x(t)| \to \infty$ for $t \to \infty$.'
+  lean:
+    status: open
+- id: velocity-steps
+  place: 'Try wheel'
+  claim: 'Let $\mu > 0$, $\ell \ne 0$, and let $r, \theta : I \to \mathbb R$ be differentiable on an open interval $I$ with $r > 0$ and $r^2\theta'' = \ell$. Let $v : I \to \mathbb R^2$ be differentiable with $v'' = -\frac\mu{r^2}(\cos\theta, \sin\theta)$. Then there is a $c \in \mathbb R^2$ with $v = c + \frac\mu\ell(-\sin\theta, \cos\theta)$ on $I$.'
+  lean:
+    status: open
+- id: same-energy-same-period
+  place: 'Try return'
+  claim: 'Let $\mu, r, u > 0$ with $\frac{u^2}2 < \frac\mu r$, and $E = \frac{u^2}2 - \frac\mu r$, $a = \frac\mu{2|E|}$. Then $2a > r$, and $a$ depends on $\mu$, $r$, $u$ alone: $\frac1a = \frac2r - \frac{u^2}\mu$.'
+  lean:
+    status: open
+- id: ellipse-of-safety
+  place: 'Try bell, the lines after it and the law "Sparks under gravity"'
+  claim: 'Let $S \ne P$ be points of $\mathbb R^2$ and $a > \frac12|SP|$. (a) If $F$ and $X$ are points with $|SP| + |PF| = 2a$ and $|XS| + |XF| = 2a$, then $|XS| + |XP| \le 4a - |SP|$. (b) If $X$ is a point with $|XS| + |XP| \le 4a - |SP|$, then there is a point $F$ with $|PF| = 2a - |SP|$ and $|XF| = 2a - |XS|$.'
+  lean:
+    status: open
+- id: tunnels
+  place: 'Try tunnel'
+  claim: 'Let $g, R > 0$, $\omega = \sqrt{g/R}$, $s_0 > 0$. The function $s(t) = s_0\cos\omega t$ satisfies $s'''' = -\frac gRs$, $s(0) = s_0$, $s''(0) = 0$. Its smallest $t > 0$ with $s(t) = -s_0$ is $\pi\sqrt{\frac Rg}$. For $g = 9.8$ and $R = 6370000$ this number lies between $2532$ and $2534$.'
+  lean:
+    status: open
+- id: two-springs
+  place: 'Try twosprings'
+  claim: 'Let $\alpha, \beta > 0$ and $v > 0$. Let $x(t) = \frac v\alpha\sin\alpha t$ for $0 \le t \le \frac\pi\alpha$ and $x(t) = -\frac v\beta\sin\beta\left(t - \frac\pi\alpha\right)$ for $\frac\pi\alpha \le t \le \frac\pi\alpha + \frac\pi\beta$. Then $x$ is continuously differentiable on $\left[0, \frac\pi\alpha + \frac\pi\beta\right]$ with one-sided derivatives at the ends, $x$ and $x''$ take the same values at both ends, $x'''' = -\alpha^2x$ inside the first interval and $x'''' = -\beta^2x$ inside the second. Moreover $x > 0$ inside the first and $x < 0$ inside the second interval.'
+  lean:
+    status: open
+- id: tilted-valley
+  place: 'Try tilted'
+  claim: 'Let $k \ge 0$, $A > 0$, $kA < 1$. (a) The map $\varphi \mapsto \varphi + kA(1 - \cos\varphi)$ is a strictly increasing bijection of $\mathbb R$; let $\varphi(t)$ be its inverse. Then $\varphi(t + 2\pi) = \varphi(t) + 2\pi$. (b) Let $s(t) = A\sin\varphi(t)$ and $x(t) = s(t) + \frac k2s(t)^2$. Then $x''(t) = A\cos\varphi(t)$, so $\frac12x''^2 + \frac12s^2 = \frac12A^2$, and $x'''' = -\frac s{1 + ks}$. Here $-\frac s{1+ks}$ is $-U''(x)$ for the function $U$ on $\left[-A + \frac k2A^2, A + \frac k2A^2\right]$ with $U\left(s + \frac k2s^2\right) = \frac12s^2$ for $|s| \le A$.'
+  lean:
+    status: open
+- id: time-from-width
+  place: 'Try widths'
+  claim: 'Let $E > 0$ and let $x : [0, E] \to \mathbb R$ be continuous with $x(0) = 0$, and continuously differentiable with $x'' > 0$ on $(0, E]$. Let $U : [0, x(E)] \to [0, E]$ be the inverse function. Then $\int_0^{x(E)}\frac{2\,dx}{\sqrt{2(E - U(x))}} = \sqrt2\int_0^E\frac{x''(h)}{\sqrt{E - h}}\,dh$, where both sides may be $\infty$.'
+  lean:
+    status: open
+- id: width-from-time
+  place: 'Try unroll and the law "What the periods know"'
+  claim: 'Let $W : [0, \infty) \to [0, \infty)$ be continuous with $W(0) = 0$, and continuously differentiable with $W'' > 0$ on $(0, \infty)$. Let $T(E) = \sqrt2\int_0^E\frac{W''(h)}{\sqrt{E - h}}\,dh \in [0, \infty]$ for $E > 0$. (a) For all $H > 0$ we have $W(H) = \frac1{\sqrt2\,\pi}\int_0^H\frac{T(E)}{\sqrt{H - E}}\,dE$. (b) If $W_1$ and $W_2$ are two such functions with the same $T$, then $W_1 = W_2$.'
+  lean:
+    status: open
+- id: magnetic-circles
+  place: 'Try nowork and try circles'
+  claim: 'Let $\omega > 0$, $w \in \mathbb C$ and $v(t) = we^{i\omega t}$, $x(t) = \int_0^tv$. Then $v'' = i\omega v$, $|v(t)| = |w|$, $\left|x(t) - \frac{iw}\omega\right| = \frac{|w|}\omega$ and $|x(t)| = \frac{2|w|}\omega\left|\sin\frac{\omega t}2\right|$ for all $t$. In particular $x\left(\frac{2\pi}\omega\right) = 0$ for every $w$.'
+  lean:
+    status: open
+- id: sideways-drift
+  place: 'Try drift and try sideways'
+  claim: 'Let $\omega > 0$, $f \in \mathbb C$, and let $v : \mathbb R \to \mathbb C$ be differentiable with $v'' = i\omega v + f$. Put $d = \frac{if}\omega$. (a) $v(t) = d + (v(0) - d)e^{i\omega t}$. (b) $\int_0^{2\pi/\omega}v = \frac{2\pi}\omega d$. (c) If $f > 0$ is real, $v(0) = 0$ and $x(t) = \int_0^tv$, then $0 \le \operatorname{Re}x(t) \le \frac{2f}{\omega^2}$ for all $t$, both bounds are attained, and $x\left(\frac{2\pi}\omega\right) = \frac{2\pi f}{\omega^2}i$.'
+  lean:
+    status: open
+- id: kicks-keep-area
+  place: 'Try shear, try kick and the law "The patch keeps its area"'
+  claim: 'Let $F_1, \dots, F_n : \mathbb R \to \mathbb R$ be measurable and $\tau > 0$. Let $K_i(x, v) = (x, v + \tau F_i(x))$ and $D(x, v) = (x + \tau v, v)$ on $\mathbb R^2$. Then $D \circ K_n \circ \dots \circ D \circ K_1$ is a bijection of $\mathbb R^2$ that maps every measurable set to a measurable set with the same area. The map $(x, v) \mapsto \left(x + tv + \frac12gt^2, v + gt\right)$ also keeps the area, for all real $t$ and $g$.'
+  lean:
+    status: open
+- id: squeezed-crowd
+  place: 'Try squeeze'
+  claim: 'Let $M \subseteq \mathbb R^2$ be measurable with area $1$ and $M \subseteq [b, b + 0.01] \times \mathbb R$ for some $b$. Then there is an $x$ for which $\{v : (x, v) \in M\}$ is measurable with a length of at least $100$.'
+  lean:
+    status: open
+- id: friction-shrinks
+  place: 'Try friction'
+  claim: 'Let $F : \mathbb R \to \mathbb R$ be measurable, $c, \tau > 0$, $c\tau < 1$. The map $(x, v) \mapsto (x, v + \tau F(x) - \tau cv)$ multiplies the area of every measurable subset of $\mathbb R^2$ by $1 - c\tau$. For $t > 0$ we have $\left(1 - \frac{ct}n\right)^n \to e^{-ct}$ for $n \to \infty$.'
+  lean:
+    status: open
+- id: coming-back
+  place: 'Try back'
+  claim: 'Let $\Omega \subseteq \mathbb R^2$ be measurable with finite area $A$, and $\Phi : \Omega \to \Omega$ an injective map such that for every measurable $M \subseteq \Omega$ the set $\Phi(M)$ is measurable with the same area. Let $M \subseteq \Omega$ be measurable with area $a > 0$. Then there are an integer $k$ with $1 \le k \le \frac Aa$ and a point $z \in M$ with $\Phi^k(z) \in M$.'
+  lean:
+    status: open
+- id: sets-off
+  place: 'Try dome'
+  claim: 'For every $s \ge 0$ the function $x(t) = 0$ for $t \le s$, $x(t) = \frac{(t - s)^4}{144}$ for $t > s$ is twice differentiable on $\mathbb R$ with $x'''' = \sqrt{|x|}$, and $x(0) = x''(0) = 0$. The function $x = 0$ satisfies the same.'
+  lean:
+    status: open
+- id: no-hollow
+  place: 'Try hollow'
+  claim: 'Let $b_1, \dots, b_n \in \mathbb R^3$, $q_1, \dots, q_n \in \mathbb R$ and $U(x) = \sum_i\frac{q_i}{|x - b_i|}$ for $x \notin \{b_1, \dots, b_n\}$. Let $x_0 \notin \{b_1, \dots, b_n\}$. There is no $\varrho > 0$ such that $U(x) > U(x_0)$ for all $x \notin \{b_1, \dots, b_n\}$ with $0 < |x - x_0| < \varrho$.'
+  lean:
+    status: open
+- id: lagrange-triangle
+  place: 'Try triangle'
+  claim: 'Let $G, d, m_1, m_2, m_3 > 0$, $M = m_1 + m_2 + m_3$, and $x_1, x_2, x_3 \in \mathbb R^3$ with $|x_i - x_j| = d$ for $i \ne j$. Let $c = \frac1M\sum m_ix_i$. (a) For each $i$ we have $\sum_{j \ne i}\frac{Gm_j}{d^3}(x_j - x_i) = \frac{GM}{d^3}(c - x_i)$. (b) Let $\omega^2 = \frac{GM}{d^3}$, and let $R(t)$ be the rotation by the angle $\omega t$ about the axis through $c$ perpendicular to the plane of the three points. Then $y_i(t) = R(t)x_i$ satisfies $y_i'''' = \sum_{j \ne i}\frac{Gm_j}{|y_j - y_i|^3}(y_j - y_i)$ for each $i$ and all $t$.'
+  lean:
+    status: open
+- id: quickest-chute
+  place: 'Try wires'
+  claim: 'Let $g > 0$. (a) For $|\alpha| < \frac\pi2$ and $t \ge 0$ the point $\frac12gt^2\cos\alpha\,(\sin\alpha, -\cos\alpha)$ of the plane lies on the circle with the centre $\left(0, -\frac14gt^2\right)$ and the radius $\frac14gt^2$. (b) Let $|\beta| < \frac\pi2$, $h > 0$, and let the line $\{x : x \cdot (\sin\beta, -\cos\beta) = h\}$ be given. For $|\alpha| < \frac\pi2$ with $|\alpha - \beta| < \frac\pi2$ the ray from $0$ in the direction $(\sin\alpha, -\cos\alpha)$ meets it at the distance $L(\alpha) = \frac h{\cos(\alpha - \beta)}$. The time $\sqrt{\frac{2L(\alpha)}{g\cos\alpha}}$ has its smallest value exactly for $\alpha = \frac\beta2$.'
+  lean:
+    status: open
+- id: late-spanner
+  place: 'Try tool'
+  claim: 'Let $\mu, r > 0$, $v = \sqrt{\mu/r}$, and for $w$ near $v$ let $a(w) = \left(\frac2r - \frac{w^2}\mu\right)^{-1}$ and $T(w) = 2\pi\sqrt{\frac{a(w)^3}\mu}$. Then $a(v) = r$ and $T''(v) = \frac{3T(v)}v$.'
+  lean:
+    status: open
+- id: scaling
+  place: 'Try scale'
+  claim: 'Let $k, c \in \mathbb R$, $\lambda > 0$, $\tau = \lambda^{(1-k)/2}$, and let $x : \mathbb R \to \mathbb R^3 \setminus \{0\}$ be twice differentiable with $x'''' = -c|x|^{k-1}x$. Then $y(t) = \lambda x(t/\tau)$ satisfies $y'''' = -c|y|^{k-1}y$.'
+  lean:
+    status: open
+- id: inventor
+  place: 'Try tray'
+  claim: 'Let $\Phi : \mathbb R^2 \to \mathbb R^2$ be injective, and let it map measurable sets to measurable sets with the same area. Let $Q = [0, 1]^2$ and $Z = [b - 0.01, b + 0.01] \times [-0.01, 0.01]$ for some $b \in \mathbb R$. Then the area of $\{z \in Q : \Phi(z) \in Z\}$ is at most $\frac1{2500}$.'
+  lean:
+    status: open

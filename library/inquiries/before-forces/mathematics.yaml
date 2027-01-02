@@ -1,0 +1,121 @@
+# What the text states in its own words and no atom was found to hold, with its certificates.
+- id: wet-crossing
+  place: 'Try rain and try wind'
+  claim: 'Let $A, B, D, w > 0$, $u \ge 0$ and $g(v) = \frac{D\,(A\,|v - u| + Bw)}v$ for $v > 0$. (a) For $u = 0$, $g(v) = AD + \frac{BwD}v$. (b) If $Au > Bw$, then $g(v) > g(u)$ for all $v > 0$ with $v \ne u$. (c) If $Bw > Au$, then $g$ is strictly decreasing on $(0, \infty)$.'
+  lean:
+    status: open
+- id: four-walkers
+  place: 'Try fourwalkers, the law "Four walkers", try upwards'
+  claim: 'For $i = 1, \dots, 4$ let $p_i, v_i \in \mathbb R^2$, $v_i \ne 0$, and $P_i(t) = p_i + tv_i$. Let no two of the $v_i$ be parallel, and let no point of the plane lie on three of the lines $p_i + \mathbb Rv_i$. Say that $i$ and $j$ meet if $P_i(t) = P_j(t)$ for some $t \in \mathbb R$. If $1$ meets $2$, and each of $3$ and $4$ meets both $1$ and $2$, then $3$ meets $4$.'
+  lean:
+    status: open
+- id: seventeen-checks
+  place: 'Try crowd'
+  claim: 'Let $n \ge 3$, and let $\ell_i = \{a_i + sd_i : s \in \mathbb R\}$ with $d_i \ne 0$, $i = 1, \dots, n$, be lines in $\mathbb R^2$, no two parallel, no three through one point. For $i \ne j$ let $s_{ij}$ be the number with $a_i + s_{ij}d_i \in \ell_j$. Let $M$ be a set of fewer than $2n - 3$ unordered pairs. There are real numbers $\alpha_i$ and $\beta_i \ne 0$, $i = 1, \dots, n$, such that $\alpha_i + \beta_is_{ij} = \alpha_j + \beta_js_{ji}$ for all pairs $\{i, j\} \in M$, but not for all pairs $i \ne j$.'
+  lean:
+    status: open
+- id: ants-fall
+  place: 'Try fall and try which'
+  claim: 'Let $0 \le a_1 < \dots < a_n \le L$ and $d_i \in \{1, -1\}$. For $t \ge 0$ let $x_1(t) \le \dots \le x_n(t)$ be the numbers $a_i + d_it$ in increasing order. (a) For $t > L$ no $x_i(t)$ lies in $[0, L]$. (b) If $r$ of the $d_i$ are $-1$, then for $t > L$ we have $x_i(t) < 0$ for $i \le r$ and $x_i(t) > L$ for $i > r$. (c) If $i < j$, $d_i = 1$ and $d_j = -1$, then $a_i + d_it = a_j + d_jt$ for exactly one $t$; this $t$ is positive and the common value lies in $(a_i, a_j)$. For all other pairs $i < j$ there is no such $t > 0$.'
+  lean:
+    status: open
+- id: ants-ring
+  place: 'Try ring and the law "Ants on a ring"'
+  claim: 'Let $L > 0$, $a_1 < a_2 < \dots < a_n < a_1 + L$ and $d_i \in \{1, -1\}$, and extend by $a_{i+n} = a_i + L$, $d_{i+n} = d_i$ to all $i \in \mathbb Z$. Let $x_i : [0, L] \to \mathbb R$, $i \in \mathbb Z$, be continuous with $x_i(0) = a_i$, $x_i(t) \le x_{i+1}(t)$ and $x_{i+n}(t) = x_i(t) + L$, such that for each $t$ and each $y \in \mathbb R$ the number of $i$ with $x_i(t) = y$ equals the number of $i$ with $a_i + d_it = y$. Then $x_i(L) = a_{i+k}$ for all $i$, where $k = d_1 + \dots + d_n$.'
+  lean:
+    status: open
+- id: ways-of-points
+  place: 'Try rowofballs'
+  claim: 'Let $n \ge 1$, $a_1 < \dots < a_n$ and $v_1, \dots, v_n$ be real. There are at most $\frac{n(n-1)}2$ pairs $i < j$ for which $a_i + v_it = a_j + v_jt$ for some $t > 0$; for each pair there is at most one such $t$, and all pairs occur if $v_1 > \dots > v_n$. If $T > 0$ is larger than all these $t$, and $\sigma$ is the permutation with $a_{\sigma(1)} + v_{\sigma(1)}T < \dots < a_{\sigma(n)} + v_{\sigma(n)}T$, then $v_{\sigma(1)} \le \dots \le v_{\sigma(n)}$.'
+  lean:
+    status: open
+- id: cradle
+  place: 'Try cradle'
+  claim: 'The set of all $(x, y, z) \in \mathbb R^3$ with $x + y + z = 1$, $x^2 + y^2 + z^2 = 1$ and $x \le y \le z$ is infinite. It contains $(0, 0, 1)$ and $\left(-\frac13, \frac23, \frac23\right)$, and all its elements satisfy $-\frac13 \le x \le 0$ and $\frac23 \le z \le 1$.'
+  lean:
+    status: open
+- id: energy-gives-momentum
+  place: 'The beginning of the chapter "Three balls"'
+  claim: 'Let $m_i, v_i, v''_i$, $i = 1, \dots, n$, be real numbers. If $\sum_i\frac12m_i(v_i - u)^2 - \sum_i\frac12m_i(v''_i - u)^2$ is the same number for all $u \in \mathbb R$, then $\sum_im_iv_i = \sum_im_iv''_i$.'
+  lean:
+    status: open
+- id: collision-is-mirror
+  place: 'Try mirror'
+  claim: 'Let $m_1, m_2 > 0$, $v, v'' \in \mathbb R^2$ with $m_1v_1 + m_2v_2 = m_1v''_1 + m_2v''_2$ and $m_1v_1^2 + m_2v_2^2 = m_1v_1''^2 + m_2v_2''^2$, and $v'' \ne v$. Then $(\sqrt{m_1}\,v''_1, \sqrt{m_2}\,v''_2)$ is the image of $(\sqrt{m_1}\,v_1, \sqrt{m_2}\,v_2)$ under the orthogonal reflection of $\mathbb R^2$ in the line spanned by $(\sqrt{m_1}, \sqrt{m_2})$.'
+  lean:
+    status: open
+- id: walls-in-half-turn
+  place: 'Try unfold'
+  claim: 'Let $0 < \alpha < \pi$ and $\varphi \in \mathbb R$. The number of $k \in \mathbb Z$ with $\varphi < k\alpha < \varphi + \pi$ is at most $\left\lceil\frac\pi\alpha\right\rceil$, and there is a $\varphi$ for which it is $\left\lceil\frac\pi\alpha\right\rceil$.'
+  lean:
+    status: open
+- id: corner-angle
+  place: 'Try angle'
+  claim: 'Let $m_1, m_2, m_3 > 0$, $a = \left(-\frac1{\sqrt{m_1}}, \frac1{\sqrt{m_2}}, 0\right)$ and $b = \left(0, -\frac1{\sqrt{m_2}}, \frac1{\sqrt{m_3}}\right)$. Then $-\frac{a\cdot b}{|a|\,|b|} = \sqrt{\frac{m_1m_3}{(m_1 + m_2)(m_2 + m_3)}}$, and this number lies strictly between $0$ and $1$. For $m_1 = m_2 = m_3$ it is $\frac12$.'
+  lean:
+    status: open
+- id: three-balls
+  place: 'The law "Three balls on a line"'
+  claim: 'Let $m_1, m_2, m_3 > 0$ and $\alpha \in (0, \frac\pi2)$ with $\cos\alpha = \sqrt{\frac{m_1m_3}{(m_1+m_2)(m_2+m_3)}}$. A run is a finite list of moments $t_1 < \dots < t_N$ and a continuous $x : \mathbb R \to \mathbb R^3$, affine on each of the $N + 1$ intervals between and outside these moments, with $x_1 \le x_2 \le x_3$ everywhere, such that at each $t_k$ exactly one of the equations $x_1 = x_2$, $x_2 = x_3$ holds, the velocities of the two balls concerned before and after $t_k$ are different, the third velocity does not change, and $\sum m_iv_i$ and $\sum m_iv_i^2$ are the same before and after. Then $N \le \left\lceil\frac\pi\alpha\right\rceil$ for each run, and there is a run with $N = \left\lceil\frac\pi\alpha\right\rceil$.'
+  lean:
+    status: open
+- id: many-collisions
+  place: 'The numbers after the law on three balls'
+  claim: 'If $0 < \alpha < \frac\pi2$ and $\cos\alpha = \frac{100}{101}$, then $\left\lceil\frac\pi\alpha\right\rceil = 23$.'
+  lean:
+    status: open
+- id: lever-row
+  place: 'Try lever'
+  claim: 'Let $p, q \ge 1$ be integers. The $2p$ numbers $-p + \frac12 + i$, $0 \le i < 2p$, and the $2q$ numbers $p + \frac12 + j$, $0 \le j < 2q$, form together the arithmetic progression $-p + \frac12 + k$, $0 \le k < 2(p+q)$. The first group has the mean $0$, the second the mean $p + q$, and all together the mean $q$.'
+  lean:
+    status: open
+- id: midpoint-rule
+  place: 'Try hidden'
+  claim: 'Let $f : \mathbb R \to \mathbb R$ be continuous with $f(0) = 0$ and $f(x - d) + f(x + d) = 2f(x)$ for all $x, d \in \mathbb R$. Then $f(x) = f(1)\,x$ for all $x$.'
+  lean:
+    status: open
+- id: only-cosine
+  place: 'Try onlycosine'
+  claim: 'Let $f : \mathbb R \to \mathbb R$ be continuous with $f(x + y) + f(x - y) = 2f(x)f(y)$ for all $x, y$, $f(0) = 1$, $f(\frac\pi2) = 0$ and $f(x) \ne 0$ for $0 \le x < \frac\pi2$. Then $f(x) = \cos x$ for all $x$ with $0 \le x \le \frac\pi2$.'
+  lean:
+    status: open
+- id: pushes-are-arrows
+  place: 'Try fourhands, the law "Why pushes add like arrows", try parallelogram'
+  claim: 'Let $\oplus$ be a commutative group law on the set $\mathbb R^2$ with neutral element $0$ such that (1) $S(a \oplus b) = Sa \oplus Sb$ for each linear isometry $S$ of $\mathbb R^2$, and $k(a \oplus b) = ka \oplus kb$ for all $k > 0$, (2) $sa \oplus ta = (s+t)a$ for all $a$ and $s, t \ge 0$, and $a \oplus (-a) = 0$, (3) if $|a| = |b| = 1$ and $a \oplus b = 0$, then $b = -a$, (4) for unit vectors $a, b$ the vector $a \oplus b$ depends continuously on $(a, b)$. Then $a \oplus b = a + b$ for all $a, b$.'
+  lean:
+    status: open
+- id: ninth-root
+  place: 'Try rowers'
+  claim: 'Let $k_1, k_2 > 0$. If $v(n) > 0$ and $k_1\,n^{2/3}\,v(n)^3 = k_2\,n$ for all integers $n \ge 1$, then $v(n) = v(1)\,n^{1/9}$ for all $n \ge 1$.'
+  lean:
+    status: open
+- id: speed-from-leg
+  place: 'Try legs'
+  claim: 'Let $F : (0, \infty)^2 \to (0, \infty)$ satisfy $F(\lambda l, \lambda\tau^{-2}g) = \lambda\tau^{-1}F(l, g)$ for all $l, g, \lambda, \tau > 0$. Then $F(l, g) = F(1, 1)\sqrt{gl}$.'
+  lean:
+    status: open
+- id: one-number
+  place: 'Try gamma, try oneconstant and the law "One number is left"'
+  claim: 'Let $V \subseteq \mathbb R$ be a set with $V = -V$, and let $\gamma : V \to (0, \infty)$ with $\gamma(-v) = \gamma(v)$. For $v \in V$ let $\Lambda_v$ be a real $2 \times 2$ matrix with first row $\gamma(v)\,(1, -v)$ and $\Lambda_{-v}\Lambda_v = I$. (a) For $v \ne 0$ the second row of $\Lambda_v$ is $\gamma(v)\,(-\kappa(v)v, 1)$ with $\kappa(v) = \frac{\gamma(v)^2 - 1}{\gamma(v)^2v^2}$. (b) Let $v, w \in V$ be different from $0$ and $\Lambda_w\Lambda_v = \Lambda_u$ for some $u \in V$ with $u \ne 0$. Then $\kappa(v) = \kappa(w)$, and with $K = \kappa(v)$ we have $1 + Kvw \ne 0$, $u = \frac{v + w}{1 + Kvw}$, $1 - Kv^2 > 0$ and $\gamma(v) = \frac1{\sqrt{1 - Kv^2}}$.'
+  lean:
+    status: open
+- id: greatest-speed
+  place: 'Try threeworlds'
+  claim: 'Let $c > 0$, $K = \frac1{c^2}$. If $|v| < c$ and $|w| < c$, then $1 + Kvw > 0$ and $\left|\frac{v+w}{1+Kvw}\right| < c$. If $w > -c$, then $\frac{c + w}{1 + Kcw} = c$. If $0 < s < c$, $v_0 = 0$ and $v_{n+1} = \frac{v_n + s}{1 + Kv_ns}$, then $v_n < v_{n+1} < c$ for all $n$ and $v_n \to c$.'
+  lean:
+    status: open
+- id: part-of-the-stream
+  place: 'Try fizeau'
+  claim: 'For real $K, v, w$ with $1 + Kvw \ne 0$ we have $\frac{w + v}{1 + Kvw} - w = \frac{v\,(1 - Kw^2)}{1 + Kvw}$, and for fixed $K, w$ the quotient of the left side and $v$ tends to $1 - Kw^2$ as $v \to 0$, $v \ne 0$.'
+  lean:
+    status: open
+- id: messenger
+  place: 'Try rider'
+  claim: 'The only $r > 1$ with $\frac1{r-1} + \frac1{r+1} = 1$ is $1 + \sqrt2$.'
+  lean:
+    status: open
+- id: balls-and-wall
+  place: 'Try wall'
+  claim: 'Let $n \ge 1$, $0 < a_1 < \dots < a_n$ and $v_1, \dots, v_n \in \mathbb R$. Let $W$ be the number of $i$ with $a_i + v_it = 0$ for some $t > 0$, and let $C$ be the number of triples $(i, j, t)$ with $i < j$, $t > 0$ and $|a_i + v_it| = |a_j + v_jt|$. Then $C$ is finite and $W + C \le n^2$. If $0 > v_1 > v_2 > \dots > v_n$ and the $n$ numbers $\frac{a_i}{v_i}$ are different, then $W + C = n^2$, where for each pair $i < j$ the two moments are $\frac{a_j - a_i}{v_i - v_j}$ and $\frac{a_j + a_i}{-v_i - v_j}$.'
+  lean:
+    status: open

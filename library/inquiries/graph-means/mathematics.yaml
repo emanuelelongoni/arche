@@ -1,0 +1,131 @@
+# What the text states in its own words and no atom was found to hold, with its certificates.
+- id: cube-lines
+  place: 'Try condition'
+  claim: 'Let $(a_1, b_1), \dots, (a_4, b_4)$ be pairs of elements of $\{1, 2, 3, 4\}$, where $a_i = b_i$ is allowed. Suppose that for each $c \in \{1, 2, 3, 4\}$ we have $|\{i : a_i = c\}| + |\{i : b_i = c\}| = 2$. Then one can choose $(f_i, g_i) \in \{(a_i, b_i), (b_i, a_i)\}$ for each $i$ such that $i \mapsto f_i$ and $i \mapsto g_i$ are bijections of $\{1, 2, 3, 4\}$. Conversely, if such a choice exists, the condition holds.'
+  lean:
+    status: open
+- id: cube-solution
+  place: 'Try solve'
+  claim: 'Let the colours be $0, 1, 2, 3$ (red, blue, green, white), and let the four cubes be the lists $C_1 = (12, 33, 03)$, $C_2 = (12, 03, 00)$, $C_3 = (13, 12, 03)$, $C_4 = (00, 13, 02)$ of pairs. For $s \in \{1, 2, 3\}^4$ say that $s$ is good if in the four pairs $C_i(s_i)$ together each colour occurs exactly twice (a pair $cc$ counts twice). Exactly three $s$ are good: $(1, 2, 1, 3)$, $(2, 1, 2, 1)$ and $(3, 1, 1, 3)$. Only the first two differ in all four places.'
+  lean:
+    status: open
+- id: first-to-leave
+  place: 'Try fourring and try seats'
+  claim: 'Let $V$ be a finite nonempty set, and for $v \in V$ let $I_v = [a_v, b_v]$ with $a_v \le b_v$ be a real interval. Let $x \in V$ with $b_x$ minimal. (a) If $I_u \cap I_x \ne \emptyset$ and $I_w \cap I_x \ne \emptyset$, then $b_x \in I_u \cap I_w$. (b) For $n \ge 4$ there are no intervals $I_1, \dots, I_n$ such that for $i \ne j$ we have $I_i \cap I_j \ne \emptyset$ if and only if $i - j \equiv \pm1 \pmod n$. (c) If $I_u \cap I_w \ne \emptyset$ for all $u, w \in V$, then $\bigcap_vI_v \ne \emptyset$. (d) If no point lies in more than $k$ of the intervals, there is a map $c : V \to \{1, \dots, k\}$ with $c(u) \ne c(w)$ whenever $u \ne w$ and $I_u \cap I_w \ne \emptyset$.'
+  lean:
+    status: open
+- id: came-twice
+  place: 'The list of the seven people and try who'
+  claim: 'Let $G$ be the graph on $\{A, B, C, D, E, F, G''\}$ with the edges $AC, AD, AE, AF, BD, BF, BG'', CF, CG'', DE, DG'', EF, FG''$. (a) For $x \in \{A, B, C, E, F, G''\}$ there are no intervals $I_v = [a_v, b_v]$ for the vertices $v \ne x$ of $G$ such that two different vertices $v, w \ne x$ are joined exactly if $I_v \cap I_w \ne \emptyset$. (b) There are intervals $I_v$ for $v \ne D$ and two disjoint intervals $J_1, J_2$ such that, with $I_D = J_1 \cup J_2$, two different vertices $v, w$ are joined exactly if $I_v \cap I_w \ne \emptyset$.'
+  lean:
+    status: open
+- id: three-arms
+  place: 'Try star'
+  claim: 'There are no seven real intervals $I_a, I_b, I_c, I_d, I_e, I_f, I_g$ such that among the pairs of different letters exactly the pairs $ab, ac, ad, be, cf, dg$ have intervals with a common point.'
+  lean:
+    status: open
+- id: tower-moves
+  place: 'Try positions'
+  claim: 'Let $n \ge 1$. A position is a map $p : \{1, \dots, n\} \to \{1, 2, 3\}$ (disc $k$ lies on the peg $p(k)$; disc $1$ is the smallest). Two positions $p, q$ are neighbours if they differ for exactly one disc $k$ and $p(j) \notin \{p(k), q(k)\}$ for all $j < k$. There are $3^n$ positions. The three constant positions have exactly $2$ neighbours, and every other position has exactly $3$.'
+  lean:
+    status: open
+- id: tower-shortest
+  place: 'Try build and try shortest'
+  claim: 'With the positions and neighbours for $n \ge 1$ discs as in the claim `tower-moves`, the shortest walk from the constant position $i$ to the constant position $j \ne i$ has the length $2^n - 1$.'
+  lean:
+    status: open
+- id: tower-everywhere
+  place: 'Try everywhere'
+  claim: 'With the positions and neighbours for $n \ge 1$ discs as in the claim `tower-moves`, for any two different constant positions there is a walk from one to the other that visits each of the $3^n$ positions exactly once.'
+  lean:
+    status: open
+- id: tower-strict
+  place: 'Try neighbours'
+  claim: 'With the positions for $n \ge 1$ discs as in the claim `tower-moves`, join two positions only if they are neighbours and the disc $k$ in which they differ satisfies $|p(k) - q(k)| = 1$. The graph is a path through all $3^n$ positions, whose ends are the constant positions $1$ and $3$.'
+  lean:
+    status: open
+- id: two-with-equal-number
+  place: 'Try equal'
+  claim: 'In every graph with a finite set of at least two vertices there are two different vertices with the same number of neighbours.'
+  lean:
+    status: open
+- id: couples
+  place: 'Try couples'
+  claim: 'Let $n \ge 1$, and let $G$ be a graph on the $2n$ vertices $a_1, b_1, \dots, a_n, b_n$ in which $a_i$ and $b_i$ are not joined for any $i$. Suppose that the $2n - 1$ vertices different from $a_1$ have different numbers of neighbours. Then $b_1$ and $a_1$ both have exactly $n - 1$ neighbours.'
+  lean:
+    status: open
+- id: friends-of-friends
+  place: 'Try paradox'
+  claim: 'Let $G$ be a graph with a finite nonempty vertex set $V$ and no vertex without neighbours, and $d(x)$ the number of neighbours of $x$. Then $\frac1{|V|}\sum_x\frac1{d(x)}\sum_{y \sim x}d(y) \ge \frac1{|V|}\sum_xd(x)$, with equality if and only if $d(x) = d(y)$ for all neighbours $x, y$.'
+  lean:
+    status: open
+- id: lists
+  place: 'Try greedy and the law "Lists of friends"'
+  claim: 'Let $n \ge 2$ and $d_1 \ge d_2 \ge \dots \ge d_n \ge 0$ be integers with $d_1 \le n - 1$. There is a graph on $\{1, \dots, n\}$ in which each $i$ has $d_i$ neighbours if and only if $d_i \ge 1$ for $2 \le i \le d_1 + 1$ and there is a graph on $\{2, \dots, n\}$ in which $i$ has $d_i - 1$ neighbours for $2 \le i \le d_1 + 1$ and $d_i$ neighbours for $i > d_1 + 1$. There is no graph on six vertices with the numbers $5, 5, 4, 3, 2, 1$.'
+  lean:
+    status: open
+- id: common-neighbour
+  place: 'Try common'
+  claim: 'For $n \ge 2$ choose each of the $\frac{n(n-1)}2$ possible edges on $n$ vertices independently with probability $\frac12$. The probability that there are two different vertices without a common neighbour is at most $\frac{n(n-1)}2\left(\frac34\right)^{n-2}$, and this tends to $0$ for $n \to \infty$. For $n = 100$ it is less than $10^{-8}$.'
+  lean:
+    status: open
+- id: small-groups
+  place: 'The lines after try common'
+  claim: 'Let $k \ge 0$ be fixed. For $n \ge k$ choose each of the $\frac{n(n-1)}2$ possible edges on $n$ vertices independently with probability $\frac12$. The probability that for all disjoint sets $A$, $B$ of vertices with $|A| + |B| = k$ there is a vertex outside $A \cup B$ that is joined to all vertices in $A$ and to none in $B$ tends to $1$ for $n \to \infty$.'
+  lean:
+    status: open
+- id: digits
+  place: 'Try binary'
+  claim: 'For $x < y$ in $\mathbb N = \{0, 1, 2, \dots\}$ let $x$ and $y$ be joined if the binary digit of $y$ at the place $2^x$ is $1$. For any two disjoint finite sets $A, B \subseteq \mathbb N$ there is a $y \in \mathbb N \setminus (A \cup B)$ that is joined to all elements of $A$ and to no element of $B$.'
+  lean:
+    status: open
+- id: cards-count
+  place: 'Try lines, try regular and the law "What cards tell"'
+  claim: 'Let $G$ and $G''$ be graphs with the same finite vertex set $V$, $|V| = n \ge 3$, and suppose that for a bijection $\sigma$ of $V$ the graphs $G - v$ and $G'' - \sigma(v)$ are isomorphic for all $v \in V$. (a) $(n - 2)|E(G)| = \sum_v|E(G - v)|$, and the number of neighbours of $v$ in $G$ is $|E(G)| - |E(G - v)|$. So $v$ has as many neighbours in $G$ as $\sigma(v)$ in $G''$. (b) For a graph $H$ with $1 \le k < n$ vertices let $s(H, G)$ be the number of subgraphs of $G$ isomorphic to $H$. Then $(n - k)s(H, G) = \sum_vs(H, G - v)$, so $s(H, G) = s(H, G'')$. (c) If all vertices of $G$ have the same number of neighbours, then $G$ and $G''$ are isomorphic.'
+  lean:
+    status: open
+- id: cards-connected
+  place: 'Try whole and the law "What cards tell"'
+  claim: 'Let $G$ be a graph with $n \ge 3$ vertices, $n$ finite. If $G$ is connected, then $G - v$ is connected for at least two vertices $v$. If $G$ is not connected, then $G - v$ is connected for at most one vertex $v$.'
+  lean:
+    status: open
+- id: nothing-to-tell
+  place: 'Try inside and try talk'
+  claim: 'Let $G$ and $H$ be finite graphs in which every vertex has exactly $d$ neighbours. Let $c_0$ be constant on the vertices of both, and let $c_{k+1}(v)$ be the pair of $c_k(v)$ and the multiset of all $c_k(w)$ with $w$ a neighbour of $v$. Then for each $k$ the map $c_k$ takes only one value on the vertices of $G$ and $H$ together. If $G$ and $H$ are any finite graphs and $f$ is an isomorphism from $G$ to $H$, then $c_k(f(v)) = c_k(v)$ for all $v$ and $k$.'
+  lean:
+    status: open
+- id: no-chief
+  place: 'Try chief'
+  claim: 'Let $n \ge 2$, $Q$ and $M$ be sets, $q_0 \in Q$, $l, r : Q \to M$ and $\delta : Q \times M \times M \to Q$ maps. For $i \in \mathbb Z/n$ let $q_i(0) = q_0$ and $q_i(t + 1) = \delta\bigl(q_i(t), r(q_{i-1}(t)), l(q_{i+1}(t))\bigr)$. Then $q_i(t) = q_j(t)$ for all $i, j$ and $t \ge 0$. So for no $C \subseteq Q$ and no $t$ there is exactly one $i$ with $q_i(t) \in C$.'
+  lean:
+    status: open
+- id: no-symmetry
+  place: 'Try asymmetric'
+  claim: 'The graph on $\{a, b, c, d, e, f\}$ with the edges $ab, bc, cd, de, cf, df$ has no automorphism except the identity. Every graph with $2$, $3$, $4$ or $5$ vertices has an automorphism that is not the identity.'
+  lean:
+    status: open
+- id: exchange-two
+  place: 'The lines after try asymmetric'
+  claim: 'Let $R$ be a countable graph with the extension property: for any two disjoint finite sets $A$, $B$ of vertices there is a vertex outside $A \cup B$ that is joined to all vertices in $A$ and to none in $B$. For any two vertices $x$, $y$ there is an automorphism of $R$ that exchanges $x$ and $y$.'
+  lean:
+    status: open
+- id: dominoes
+  place: 'Try dominoes'
+  claim: 'The complete graph on $7$ vertices has a closed walk that uses each of its $21$ edges exactly once. If one takes $r$ edges from the complete graph on $6$ vertices and all degrees of the rest are even, then $r \ge 3$. Without three edges that have no common ends, the complete graph on $6$ vertices has a closed walk that uses each remaining edge exactly once.'
+  lean:
+    status: open
+- id: one-way-streets
+  place: 'Try oneway'
+  claim: 'Let $G$ be a finite connected graph. One can choose a direction for each edge such that for any two vertices $x$, $y$ there is a walk from $x$ to $y$ along the directions if and only if $G$ stays connected whenever one edge is taken away.'
+  lean:
+    status: open
+- id: tournament
+  place: 'Try ranking'
+  claim: 'Let $V$ be a finite set with $n \ge 1$ elements and $\to$ a relation on $V$ such that for $x \ne y$ exactly one of $x \to y$ and $y \to x$ holds. Then the elements can be numbered $x_1, \dots, x_n$ with $x_i \to x_{i+1}$ for $1 \le i < n$.'
+  lean:
+    status: open
+- id: among-any-four
+  place: 'Try four'
+  claim: 'Let $G$ be a finite graph with at least four vertices such that among any four different vertices there is one that is joined to the other three. Then all vertices, with at most three exceptions, are joined to all other vertices.'
+  lean:
+    status: open

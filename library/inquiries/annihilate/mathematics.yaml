@@ -1,0 +1,105 @@
+# What the text states in its own words and no atom was found to hold.
+- id: knight-rule
+  place: 'Try whyknight'
+  claim: 'Let $G$ be the graph on $\{0, 1, \dots, 9\}$ with the edges $\{1,6\},\{1,8\},\{2,7\},\{2,9\},\{3,4\},\{3,8\},\{4,9\},\{4,0\},\{6,7\},\{6,0\}$ (the vertex $5$ has none). Let $a_m$ be the number of sequences $(x_1, \dots, x_m)$ of vertices in which $\{x_i, x_{i+1}\}$ is an edge for $1 \le i < m$. Then $(a_1, \dots, a_8) = (10, 20, 46, 104, 240, 544, 1256, 2848)$, and $a_m = 6a_{m-2} - 4a_{m-4}$ for all $m \ge 6$.'
+  lean: {status: open}
+- id: rule-for-a-vector
+  place: 'Try eleven'
+  claim: 'Let $T$ be an operator on a vector space $V$ of dimension $n \ge 1$ over a field $K$ and $v \in V$. There are $k$ with $1 \le k \le n$ and $c_1, \dots, c_k \in K$ with $T^{m+k}v = c_1T^{m+k-1}v + \dots + c_kT^mv$ for all $m \ge 0$.'
+  lean: {status: open}
+- id: rules-are-multiples
+  place: 'The law "The shortest rule knows the others"'
+  claim: 'Let $K$ be a field and $S$ the operator $(Sa)_m = a_{m+1}$ on $K^{\mathbb N}$. Let $a \in K^{\mathbb N}$, and let $f \in K[t]$ be a monic polynomial of least degree among the monic $f$ with $f(S)a = 0$ (suppose that there is one). Then for every $h \in K[t]$: $h(S)a = 0$ if and only if $f$ divides $h$.'
+  lean: {status: open}
+- id: twice-the-length
+  place: 'The law "Twice as long as the rule"'
+  claim: 'Let $K$ be a field, $S$ the shift $(Sa)_m = a_{m+1}$ on $K^{\mathbb N}$, $n \ge 0$, and $a, b \in K^{\mathbb N}$ with $f(S)a = 0$ and $g(S)b = 0$ for monic $f, g \in K[t]$ of degree at most $n$. If $a_m = b_m$ for $0 \le m < 2n$, then $a = b$. For each $n \ge 1$ there are $a \ne b$ and monic $f, g$ of degree $n$ with $f(S)a = 0$, $g(S)b = 0$ and $a_m = b_m$ for $0 \le m < 2n - 1$.'
+  lean: {status: open}
+- id: periodic-fibonacci
+  place: 'Try sixandfour'
+  claim: 'Let $a : \mathbb N \to \mathbb R$ with $a_{m+2} = a_{m+1} + a_m$ for all $m$, and let $p \ge 1$ with $a_{m+p} = a_m$ for all $m$. Then $a_m = 0$ for all $m$.'
+  lean: {status: open}
+- id: eight-signs
+  place: 'Try longest'
+  claim: 'Calculate in $\mathbb F_2$. Say that $(a_0, \dots, a_7) \in \mathbb F_2^8$ has a rule of length $k$, $0 \le k \le 8$, if there are $c_1, \dots, c_k \in \mathbb F_2$ with $a_m = c_1a_{m-1} + \dots + c_ka_{m-k}$ for all $m$ with $k \le m \le 7$. The list $(0,0,0,0,0,0,0,1)$ is the only one without a rule of length at most $7$.'
+  lean: {status: open}
+- id: twenty-boxes
+  place: 'The section "Twenty boxes"'
+  claim: 'Let $a : \mathbb N \to \mathbb F_2$ with $a_{m+20} = a_{m+3} + a_m$ for all $m \ge 0$, and not all $a_m = 0$. Then the least $p \ge 1$ with $a_{m+p} = a_m$ for all $m \ge 0$ is $2^{20} - 1 = 1048575$.'
+  lean: {status: open}
+- id: solve-by-powers
+  place: 'Try solve'
+  claim: 'Let $T$ be an injective operator on a vector space $V$ of finite dimension over a field $K$ and $b \in V$, $b \ne 0$. Then there are $k \ge 1$ and $c_0, \dots, c_k \in K$ with $c_0 \ne 0$ and $c_0b + c_1Tb + \dots + c_kT^kb = 0$, and for $x = -\frac1{c_0}(c_1b + c_2Tb + \dots + c_kT^{k-1}b)$ one has $Tx = b$.'
+  lean: {status: open}
+- id: loops-and-determinant
+  place: 'Try sameasdet'
+  claim: 'Let $A = (a_{ij})$ be an $n$ by $n$ matrix over a commutative ring. For $0 \le k \le n$ let $c_k = \sum_{(U, \sigma)} (-1)^{z(\sigma)}\prod_{i \in U}a_{i\sigma(i)}$, where $U$ runs over the subsets of $\{1, \dots, n\}$ with $k$ elements, $\sigma$ over the permutations of $U$, and $z(\sigma)$ is the number of cycles of $\sigma$ on $U$, fixed points included. Then $\det(tI - A) = \sum_{k=0}^n c_kt^{n-k}$.'
+  lean: {status: open}
+- id: walks-and-loops
+  place: 'The law "Walks and loops"'
+  claim: 'With $A$, $n$ and $c_k$ as in the claim loops-and-determinant, $\sum_{k=0}^n c_kA^{n-k} = 0$.'
+  lean: {status: open}
+- id: newton-formulas
+  place: 'The law "Newton''s formulas"'
+  claim: 'Let $A$ be an $n$ by $n$ matrix over a commutative ring, $\det(tI - A) = \sum_{k=0}^n c_kt^{n-k}$, and $c_k = 0$ for $k > n$. For every $m \ge 1$ one has $\sum_{k=0}^{m-1}c_k\operatorname{tr}(A^{m-k}) + m\,c_m = 0$. If every integer from $1$ to $n$ is invertible in the ring and $\operatorname{tr}(A^m) = 0$ for $1 \le m \le n$, then $A^n = 0$.'
+  lean: {status: open}
+- id: knight-polynomial
+  place: 'Try nineteen'
+  claim: 'The adjacency matrix of the graph on the nine vertices $0, 1, 2, 3, 4, 6, 7, 8, 9$ with the edges $\{1,6\},\{1,8\},\{2,7\},\{2,9\},\{3,4\},\{3,8\},\{4,9\},\{4,0\},\{6,7\},\{6,0\}$ has the characteristic polynomial $(t^4 - 6t^2 + 4)(t^5 - 4t^3 + 4t)$.'
+  lean: {status: open}
+- id: cube-means
+  place: 'Try third'
+  claim: 'Let $x = (x_1, \dots, x_6) \in \mathbb Q^6$, let $\bar 1 = 6, \bar 2 = 4, \bar 3 = 5, \bar 4 = 2, \bar 5 = 3, \bar 6 = 1$, and $(Tx)_i = \frac14\sum_{j \ne i, \bar i}x_j$. Then $T^3 = \frac12(T^2 + T)$, and each coordinate of $\frac13(T + 2T^2)x$ is $\frac16(x_1 + \dots + x_6)$.'
+  lean: {status: open}
+- id: different-roots
+  place: 'The law "Different roots take the space apart"'
+  claim: 'Let $T$ be an operator on a vector space $V$ over a field $K$ (of any dimension), $k \ge 1$, and $\lambda_1, \dots, \lambda_k \in K$ pairwise different with $(T - \lambda_1)\cdots(T - \lambda_k) = 0$. Put $P_i = \prod_{j \ne i}\frac{T - \lambda_j}{\lambda_i - \lambda_j}$. Then $\sum_iP_i = 1$, $TP_i = \lambda_iP_i$, and $T^m = \sum_i\lambda_i^mP_i$ for all $m \ge 0$. If $v = v_1 + \dots + v_k$ with $Tv_i = \lambda_iv_i$ for all $i$, then $v_i = P_iv$ for all $i$.'
+  lean: {status: open}
+- id: function-of-order-three
+  place: 'Try swap'
+  claim: 'For $x \in \mathbb R \setminus \{0, 1\}$ let $s(x) = 1 - \frac1x$. Then $s(x) \in \mathbb R \setminus \{0, 1\}$, $s(s(x)) = \frac1{1-x}$ and $s(s(s(x))) = x$.'
+  lean: {status: open}
+- id: hall-identity
+  place: 'Try hall'
+  claim: 'Let $A, B, C$ be $2$ by $2$ matrices over a field (or a commutative ring). Then $(AB - BA)^2C = C(AB - BA)^2$.'
+  lean: {status: open}
+- id: amitsur-levitzki
+  place: 'The law "The sum over all orders"'
+  claim: 'Let $n \ge 1$ and let $A_1, \dots, A_{2n}$ be $n$ by $n$ matrices over a commutative ring. Then $\sum_{\sigma \in S_{2n}}\operatorname{sgn}(\sigma)A_{\sigma(1)}A_{\sigma(2)}\cdots A_{\sigma(2n)} = 0$.'
+  lean: {status: open}
+- id: staircase
+  place: 'Try staircase'
+  claim: 'Let $n \ge 1$, and let $(A_1, \dots, A_{2n-1}) = (E_{11}, E_{12}, E_{22}, E_{23}, \dots, E_{n-1,n}, E_{nn})$ be matrix units of size $n$ over a commutative ring with $1 \ne 0$. Then $\sum_{\sigma \in S_{2n-1}}\operatorname{sgn}(\sigma)A_{\sigma(1)}\cdots A_{\sigma(2n-1)} = E_{1n} \ne 0$.'
+  lean: {status: open}
+- id: commuting-commutator
+  place: 'Try jacobson'
+  claim: 'Let $K$ be a field of characteristic $0$, $A, B$ matrices of size $n$ over $K$, $C = AB - BA$ and $AC = CA$. Then $C^n = 0$.'
+  lean: {status: open}
+- id: bounded-degree
+  place: 'The law "A bound is enough"'
+  claim: 'Let $T$ be an operator on a vector space $V$ over a field $K$ (of any dimension) and $d \ge 1$. Suppose that for every $v \in V$ there is $f \in K[t]$, $f \ne 0$, $\deg f \le d$ with $f(T)v = 0$. Then there is $f \in K[t]$, $f \ne 0$, $\deg f \le d$ with $f(T) = 0$.'
+  lean: {status: open}
+- id: lists-with-zeros
+  place: 'Try discrete'
+  claim: 'For $a : \mathbb N \to \mathbb Z$ let $(\Delta a)_m = a_{m+1} - a_m$. For every $b : \mathbb N \to \mathbb Z$ there is exactly one $a : \mathbb N \to \mathbb Z$ with $a_{2k} = b_k$ and $(\Delta^{k+1}a)_k = 0$ for all $k \ge 0$. There is such an $a$ for which no real polynomial $p$ has $p(m) = a_m$ for all $m \in \mathbb N$.'
+  lean: {status: open}
+- id: some-derivative-zero
+  place: 'The law "Some derivative is zero everywhere"'
+  claim: 'Let $f : \mathbb R \to \mathbb R$ have derivatives of every order, and suppose that for every $x \in \mathbb R$ there is $n \ge 0$ with $f^{(n)}(x) = 0$. Then there is a polynomial $p \in \mathbb R[t]$ with $f(x) = p(x)$ for all $x \in \mathbb R$.'
+  lean: {status: open}
+- id: golden-even
+  place: 'Try golden'
+  claim: 'Let $V$ be a vector space of finite dimension over $\mathbb Q$ and $T$ an operator on $V$ with $T^2 = T + 1$. Then $\dim V$ is even.'
+  lean: {status: open}
+- id: rank-one
+  place: 'Try onechange'
+  claim: 'Let $K$ be a field, $u, v \in K^n$ both not $0$, $A = uv^{\mathsf T}$ and $s = v^{\mathsf T}u$. Then $A^2 = sA$. If $s \ne -1$, then $(I + A)(I - \frac1{1+s}A) = I$. If $s = -1$, then $I + A$ is not invertible. If $n \ge 2$, then $A \ne \lambda I$ for all $\lambda \in K$.'
+  lean: {status: open}
+- id: domino-floors
+  place: 'Try dominoes'
+  claim: 'Let $t(w, m)$ be the number of tilings of a $w$ by $m$ rectangle by dominoes ($1$ by $2$ rectangles in either direction), with $t(w, 0) = 1$. Then $t(3, m) = 0$ for odd $m$, $t(3, 2) = 3$, and $t(3, m) = 4t(3, m-2) - t(3, m-4)$ for even $m \ge 4$. For every $w \ge 1$ there are integers $c_1, \dots, c_k$ with $k = 2^w$ and $t(w, m + k) = c_1t(w, m + k - 1) + \dots + c_kt(w, m)$ for all $m \ge 0$.'
+  lean: {status: open}
+- id: ab-and-ba
+  place: 'Try swapped'
+  claim: 'Let $K$ be a field, $A$ an $m$ by $n$ matrix and $B$ an $n$ by $m$ matrix over $K$, $m, n \ge 1$, and $f \in K[t]$ with $f(AB) = 0$. Then $BA\,f(BA) = 0$. The minimal polynomials of $AB$ and $BA$ are equal, or one of them is $t$ times the other.'
+  lean: {status: open}

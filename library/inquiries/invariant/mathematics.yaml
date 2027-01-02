@@ -1,0 +1,105 @@
+# What the text states in its own words and no atom was found to hold.
+- id: sheets
+  place: 'Try squares'
+  claim: 'Let $\varphi = \frac{1+\sqrt5}2$, $r_0 > 0$ real and $r_{k+1} = 1 + \frac1{r_k}$. Then $r_k \to \varphi$. For $C(x,y) = (y, x-y)$ on $\mathbb R^2$ and real $x, y > 0$ with $x \ne \varphi y$ there is a $k \ge 1$ for which the two coordinates of $C^k(x,y)$ are not both positive, and for $x = \varphi y > 0$ there is none.'
+  lean: {status: open}
+- id: turn-and-mirror
+  place: 'The law "Turn against mirror"'
+  claim: 'Let $s, p, q, w \in \mathbb R$, $m = \sqrt{p^2+q^2}$ and $T = \begin{pmatrix} s+p & q-w\\ q+w & s-p\end{pmatrix}$, acting on $\mathbb R^2$. $T$ has a real eigenvector if and only if $|w| \le m$. If $|w| < m$, exactly two lines through $0$ are invariant, and the eigenvalues are $s \pm \sqrt{m^2-w^2}$. If $|w| = m \ne 0$, exactly one line is invariant. If $w = m = 0$, all are.'
+  lean: {status: open}
+- id: chance-bell
+  place: 'Try oneoversqrt'
+  claim: 'Let $a, b, c, d$ be independent standard normal random variables. The matrix $\begin{pmatrix} a & b\\ c & d\end{pmatrix}$ has a real eigenvalue with probability $\frac1{\sqrt2}$. Equivalently $P\bigl((a-d)^2 + 4bc \ge 0\bigr) = \frac1{\sqrt2}$.'
+  lean: {status: open}
+- id: axis
+  place: 'Try axis'
+  claim: 'Let $n$ be odd and $T$ a real $n$ by $n$ matrix with $T^{\mathsf T}T = 1$ and $\det T = 1$. Then there is $v \in \mathbb R^n$, $v \ne 0$, with $Tv = v$.'
+  lean: {status: open}
+- id: common-line
+  place: 'The law "One line for all"'
+  claim: 'Let $K$ be a field and $d \ge 2$ an integer. Suppose that every linear operator on every $K$-vector space of finite dimension not divisible by $d$ has an eigenvector. Then for every $K$-vector space $V$ of finite dimension not divisible by $d$, every $r \ge 1$ and pairwise commuting operators $T_1, \dots, T_r$ on $V$ there is $v \ne 0$ that is an eigenvector of each $T_i$.'
+  lean: {status: open}
+- id: no-common-line
+  place: 'Try twocommute'
+  claim: 'The quarter turn $\begin{pmatrix} 0 & -1\\ 1 & 0\end{pmatrix}$ of $\mathbb R^2$ has no real eigenvector. The matrices $\begin{pmatrix} 0 & -1 & 0\\ 1 & 0 & 0\\ 0 & 0 & 1\end{pmatrix}$ and $\begin{pmatrix} 1 & 0 & 0\\ 0 & 0 & -1\\ 0 & 1 & 0\end{pmatrix}$ have no common eigenvector in $\mathbb R^3$.'
+  lean: {status: open}
+- id: hermitian-pair
+  place: 'Try hermitian'
+  claim: 'Let $n \ge 1$, $A$ a complex $n$ by $n$ matrix and $H$ the real vector space of the matrices $B \in M_n(\mathbb C)$ with $B^* = B$. Then $\dim_{\mathbb R}H = n^2$, the maps $L_1(B) = \frac12(AB + BA^*)$ and $L_2(B) = \frac1{2i}(AB - BA^*)$ take $H$ to $H$, are real linear and commute, and $L_1(B) + iL_2(B) = AB$.'
+  lean: {status: open}
+- id: antisymmetric-pair
+  place: 'Try evencomplex'
+  claim: 'Let $A \in M_n(\mathbb C)$ and $E = \{B \in M_n(\mathbb C) : B^{\mathsf T} = -B\}$. The maps $L_1(B) = AB + BA^{\mathsf T}$ and $L_2(B) = ABA^{\mathsf T}$ take $E$ to $E$ and commute, $\dim_{\mathbb C}E = \frac{n(n-1)}2$, and if $B \in E$, $L_1(B) = \lambda B$ and $L_2(B) = \mu B$ with $\lambda, \mu \in \mathbb C$, then $(A^2 - \lambda A + \mu)B = 0$.'
+  lean: {status: open}
+- id: what-may-be-forgotten
+  place: 'The law "What may be forgotten"'
+  claim: 'Let $X$ be a finite set, $p : X \times X \to \mathbb R_{\ge 0}$ with $\sum_y p(x,y) = 1$ for all $x$, $\sim$ an equivalence relation on $X$ and $(Tf)(x) = \sum_y p(x,y)f(y)$ for $f : X \to \mathbb R$. The following are equivalent: (1) for every class $D$ and all $x \sim x''$ one has $\sum_{y \in D}p(x,y) = \sum_{y \in D}p(x'',y)$. (2) If $f$ is constant on every class, then so is $Tf$.'
+  lean: {status: open}
+- id: balls-all-lines
+  place: 'Try allfunctions'
+  claim: 'Let $n \ge 1$, $X = \{1,-1\}^n$ and, for $f : X \to \mathbb R$, $(Tf)(x) = \frac1n\sum_{i=1}^nf(x^{(i)})$, where $x^{(i)}$ is $x$ with the sign of the coordinate $i$ changed. For $M \subseteq \{1,\dots,n\}$ let $x_M(x) = \prod_{i \in M}x_i$. Then $Tx_M = \bigl(1 - \frac{2|M|}n\bigr)x_M$, and the $2^n$ functions $x_M$ form a basis of the space of all functions $X \to \mathbb R$.'
+  lean: {status: open}
+- id: different-parents
+  place: 'The law "Different parents"'
+  claim: 'Let $N \ge 1$, and for $f : \{0,\dots,N\} \to \mathbb R$ let $(Tf)(x) = \sum_{j=0}^N\binom Nj\bigl(\frac xN\bigr)^j\bigl(1 - \frac xN\bigr)^{N-j}f(j)$ (with $0^0 = 1$). For $0 \le k \le N$ and $f(j) = j(j-1)\cdots(j-k+1)$ one has $(Tf)(x) = \Lambda_kx^k$ with $\Lambda_k = \prod_{i=1}^{k-1}\bigl(1 - \frac iN\bigr)$ (so $\Lambda_0 = \Lambda_1 = 1$).'
+  lean: {status: open}
+- id: fish-pairs
+  place: 'Try redmean'
+  claim: 'With $N$ and $T$ as in the claim different-parents and $f(x) = x(N-x)$ one has $Tf = \bigl(1 - \frac1N\bigr)f$.'
+  lean: {status: open}
+- id: fish-end
+  place: 'Try endcolour'
+  claim: 'With $N$ and $T$ as in the claim different-parents let $f(N) = 1$ and $f(j) = 0$ for $0 \le j < N$. Then $(T^mf)(x) \to \frac xN$ for $m \to \infty$ and every $x \in \{0,\dots,N\}$.'
+  lean: {status: open}
+- id: as-many
+  place: 'The law "As many from below as from above"'
+  claim: 'Let $V$ be a vector space of finite dimension $n$ over a finite field and $T$ an operator on $V$. For $0 \le k \le n$ the number of subspaces $U$ of dimension $k$ with $TU \subseteq U$ is equal to the number of subspaces $W$ of dimension $n-k$ with $TW \subseteq W$.'
+  lean: {status: open}
+- id: by-equations
+  place: 'Try equations'
+  claim: 'Let $K$ be a field, $T \in M_n(K)$, $U$ a subspace of $K^n$ (columns) of dimension $k$ and $U^\circ$ the space of the rows $a$ with $au = 0$ for all $u \in U$. Then $\dim U^\circ = n-k$, and $TU \subseteq U$ if and only if $aT \in U^\circ$ for all $a \in U^\circ$.'
+  lean: {status: open}
+- id: line-and-hyperplane
+  place: 'Try lineplane'
+  claim: 'Let $K$ be a field, $n \ge 1$ and $T \in M_n(K)$. $T$ has an invariant subspace of dimension $1$ in $K^n$ if and only if it has one of dimension $n-1$. For every $\lambda \in K$ the spaces $\{v : Tv = \lambda v\}$ of columns and $\{a : aT = \lambda a\}$ of rows have the same dimension.'
+  lean: {status: open}
+- id: two-to-the-n
+  place: 'Try economical, part (a)'
+  claim: 'Let $V$ be a vector space of dimension $n$ over a field and $T$ an operator on $V$ with $n$ pairwise different eigenvalues in the field. Then $T$ has exactly $2^n$ invariant subspaces.'
+  lean: {status: open}
+- id: one-ladder
+  place: 'Try economical, part (b)'
+  claim: 'Let $n \ge 1$. The derivative on the real polynomials of degree less than $n$ has exactly $n+1$ invariant subspaces: $0$ and, for $0 \le k < n$, the space of the polynomials of degree at most $k$.'
+  lean: {status: open}
+- id: kept-partner
+  place: 'Try averaging'
+  claim: 'Let $V$ be a real vector space of finite dimension, $m \ge 1$ and $T$ an operator on $V$ with $T^m = 1$. For every subspace $U$ with $TU \subseteq U$ there is a subspace $W$ with $TW \subseteq W$ and $V = U \oplus W$.'
+  lean: {status: open}
+- id: pushes
+  place: 'Try right'
+  claim: 'Let $K$ be a field and on $K^{\mathbb N}$ let $R(a_0, a_1, \dots) = (0, a_0, a_1, \dots)$ and $S(a_0, a_1, \dots) = (a_1, a_2, \dots)$. $R$ has no eigenvector. For every $\lambda \in K$ the space $\{a : Sa = \lambda a\}$ has the basis $(1, \lambda, \lambda^2, \dots)$ (with $0^0 = 1$).'
+  lean: {status: open}
+- id: one-contains-all
+  place: 'The law "One contains all"'
+  claim: 'Let $T$ be an operator on a vector space $V$, $S$ the left shift on $V^{\mathbb N}$ and $L(v) = (v, Tv, T^2v, \dots)$. $L$ is linear and injective, $S(L(v)) = L(Tv)$, and $U \mapsto L(U)$ is a bijection between the subspaces $U$ of $V$ with $TU \subseteq U$ and the subspaces $W$ of $L(V)$ with $SW \subseteq W$.'
+  lean: {status: open}
+- id: rota
+  place: 'Try rota'
+  claim: 'Let $V$ be a Hilbert space, $0 \le q < 1$ and $T$ a linear operator on $V$ with $\|Tv\| \le q\|v\|$ for all $v$. Then $\sum_{k \ge 0}\|T^kv\|^2$ converges for every $v$ and lies between $\|v\|^2$ and $\frac{\|v\|^2}{1-q^2}$. The set of all $(T^kv)_{k \ge 0}$, $v \in V$, is a closed subspace of the Hilbert space $\ell^2(\mathbb N, V)$.'
+  lean: {status: open}
+- id: every-line
+  place: 'Try everyone'
+  claim: 'Let $K$ be a field, $V$ a $K$-vector space of finite dimension $n$ and $T$ an operator on $V$. If $n \ge 2$ and $Tv \in Kv$ for all $v \in V$, or if $n \ge 3$ and $TE \subseteq E$ for every subspace $E$ of dimension $2$, then there is $\lambda \in K$ with $Tv = \lambda v$ for all $v$.'
+  lean: {status: open}
+- id: ant
+  place: 'Try ant'
+  claim: 'A walk on $\{0,1\}^3$ begins at $(0,0,0)$ and in each step changes one coordinate, chosen uniformly and independently of the past. The expected number of steps until it first reaches $(1,1,1)$ is $10$.'
+  lean: {status: open}
+- id: chance-even
+  place: 'Try evenchance'
+  claim: 'Let $a, b, c, d$ be independent and uniformly distributed on $[-1,1]$. Then $P\bigl((a-d)^2 + 4bc \ge 0\bigr) = \frac{49}{72}$.'
+  lean: {status: open}
+- id: kept-polynomials
+  place: 'Try polynomialspaces'
+  claim: 'Let $U$ be a subspace of $\mathbb R[x]$. (1) $f'' \in U$ for all $f \in U$ if and only if $U = 0$, $U = \mathbb R[x]$ or $U$ is the space of all polynomials of degree at most $k$ for some $k \ge 0$. (2) $xf \in U$ for all $f \in U$ if and only if there is $g \in \mathbb R[x]$ with $U = \{qg : q \in \mathbb R[x]\}$.'
+  lean: {status: open}

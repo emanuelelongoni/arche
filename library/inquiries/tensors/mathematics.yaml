@@ -1,0 +1,141 @@
+# What the text states in its own words and no atom was found to hold.
+- id: coins-silent
+  place: 'Try tellsnothing'
+  claim: 'Let $p_{hh}, p_{ht}, p_{th}, p_{tt} \ge 0$ have the sum $1$. Then $p_{hh}p_{tt} = p_{ht}p_{th}$ if and only if there are $u, v \in \mathbb R^2$ with entries $\ge 0$ and the sum $1$ each such that $p_{ij} = u_iv_j$ for all $i, j \in \{h, t\}$. If both rows have a sum different from $0$, this is also equivalent to $\frac{p_{hh}}{p_{hh} + p_{ht}} = \frac{p_{th}}{p_{th} + p_{tt}}$.'
+  lean: {status: open}
+- id: coins-mixture
+  place: 'Try mixtures'
+  claim: 'Let $p$ be a $2$ by $2$ matrix of real numbers $\ge 0$ with the sum $1$. There are $a \in [0, 1]$ and vectors $u, u'', v, v'' \in \mathbb R^2$, each with entries $\ge 0$ and the sum $1$, such that $p_{ij} = a\,u_iv_j + (1 - a)\,u''_iv''_j$ for all $i, j$.'
+  lean: {status: open}
+- id: forgets
+  place: 'The law "What a product forgets"'
+  claim: 'Let $U$ and $V$ be vector spaces over a field $K$, and let $u, u'' \in U$ and $v, v'' \in V$ with $u \otimes v = u'' \otimes v'' \ne 0$ in $U \otimes V$. Then there is a $c \in K$, $c \ne 0$, with $u'' = cu$ and $v'' = c^{-1}v$.'
+  lean: {status: open}
+- id: copied
+  place: 'The law "What can be copied"'
+  claim: 'Let $V$ be a vector space over a field $K$ and $D \colon V \to V \otimes V$ linear. The set $\{v \in V : v \ne 0,\ D(v) = v \otimes v\}$ is linearly independent. Conversely, for each linearly independent set $S \subseteq V$ there is a linear $D \colon V \to V \otimes V$ with $D(v) = v \otimes v$ for all $v \in S$.'
+  lean: {status: open}
+- id: one-toss
+  place: 'Try onetoss'
+  claim: 'Let $0 \le p < q \le 1$ be real. Let $D \colon \mathbb R^2 \to \mathbb R^2 \otimes \mathbb R^2$ be linear, such that $D(e_1)$ and $D(e_2)$ have only coordinates $\ge 0$ in the basis $e_i \otimes e_j$, and let $D(w) = w \otimes w$ for $w = (p, 1 - p)$ and for $w = (q, 1 - q)$. Then $p = 0$ and $q = 1$.'
+  lean: {status: open}
+- id: more-tosses
+  place: 'Try moretosses'
+  claim: 'Let $k \ge 0$. There are no real numbers $r_w$, one for each $w \in \{0, 1\}^k$, such that $\sum_w r_w\,p^{|w|}(1 - p)^{k - |w|} = p^{k+1}$ for all $p \in [0, 1]$, where $|w|$ is the sum of the entries of $w$.'
+  lean: {status: open}
+- id: two-tests
+  place: 'Try twotests'
+  claim: 'Let $M$ be the matrix with the rows $(250, 250)$ and $(100, 400)$. There are infinitely many ways to write $M = x_1\,a_1b_1^{\mathsf T} + x_2\,a_2b_2^{\mathsf T}$ with real $x_1, x_2 > 0$ and $a_1, a_2, b_1, b_2 \in \mathbb R^2$ whose entries are $\ge 0$ and have the sum $1$, even if ways that differ only by exchanging the indices $1$ and $2$ are counted as one. Two of them are $500 \cdot (1, 0)(\frac12, \frac12)^{\mathsf T} + 500 \cdot (0, 1)(\frac15, \frac45)^{\mathsf T}$ and $500 \cdot (\frac45, \frac15)(\frac35, \frac25)^{\mathsf T} + 500 \cdot (\frac15, \frac45)(\frac1{10}, \frac9{10})^{\mathsf T}$.'
+  lean: {status: open}
+- id: three-enough
+  place: 'The law "Three are enough"'
+  claim: 'Let $U, V, W$ be real vector spaces of finite dimension and $r \ge 1$. Let $a_1, \dots, a_r \in U$ be linearly independent, $b_1, \dots, b_r \in V$ linearly independent, and $c_1, \dots, c_r \in W$ all different from $0$, with $c_i \notin \mathbb Rc_j$ for $i \ne j$. Let $a''_i \in U$, $b''_i \in V$, $c''_i \in W$ with $\sum_{i=1}^r a_i \otimes b_i \otimes c_i = \sum_{i=1}^r a''_i \otimes b''_i \otimes c''_i$. Then there is a permutation $\pi$ of $\{1, \dots, r\}$ with $a''_i \otimes b''_i \otimes c''_i = a_{\pi(i)} \otimes b_{\pi(i)} \otimes c_{\pi(i)}$ for all $i$.'
+  lean: {status: open}
+- id: two-groups
+  place: 'The section "Three tests"'
+  claim: 'Let $x_1, x_2 > 0$ be real and let $s_{ik} \in [0, 1]$ for $i = 1, 2$ and $k = 1, 2, 3$ with $s_{1k} \ne s_{2k}$ for each $k$. Put $v_{ik} = (s_{ik}, 1 - s_{ik}) \in \mathbb R^2$. Let $x''_i > 0$ and $s''_{ik} \in [0, 1]$ be further numbers and $v''_{ik} = (s''_{ik}, 1 - s''_{ik})$. If $\sum_{i=1}^2 x_i\,v_{i1} \otimes v_{i2} \otimes v_{i3} = \sum_{i=1}^2 x''_i\,v''_{i1} \otimes v''_{i2} \otimes v''_{i3}$, then there is a permutation $\pi$ of $\{1, 2\}$ with $x''_i = x_{\pi(i)}$ and $s''_{ik} = s_{\pi(i)k}$ for all $i$ and $k$.'
+  lean: {status: open}
+- id: read-off
+  place: 'Try readoff'
+  claim: 'Let $x_1, x_2 > 0$ and $s_{ik} \in [0, 1]$ ($i = 1, 2$, $k = 1, 2, 3$) be real with $v_{ik} = (s_{ik}, 1 - s_{ik})$, and let $x_1\,v_{11}v_{12}^{\mathsf T} + x_2\,v_{21}v_{22}^{\mathsf T}$ have the rows $(250, 250)$, $(100, 400)$ and $x_1s_{13}\,v_{11}v_{12}^{\mathsf T} + x_2s_{23}\,v_{21}v_{22}^{\mathsf T}$ the rows $(170, 130)$, $(50, 100)$. Then, perhaps after exchanging the indices $1$ and $2$, $x_1 = x_2 = 500$, $(s_{11}, s_{12}, s_{13}) = (0.8, 0.6, 0.7)$ and $(s_{21}, s_{22}, s_{23}) = (0.2, 0.1, 0.2)$.'
+  lean: {status: open}
+- id: straighten
+  place: 'Try sendalong'
+  claim: 'Let $K$ be a field, $x \in K^n$ and $M = (m_{ij})$ an $n$ by $n$ matrix over $K$. Let $\beta \colon K^n \otimes K^n \to K$ be the linear map with $\beta(y \otimes z) = \sum_{i,j}m_{ij}y_iz_j$. The linear map $K^n \otimes K^n \otimes K^n \to K^n$ with $y \otimes z \otimes w \mapsto \beta(y \otimes z)\,w$ sends $\sum_k x \otimes e_k \otimes e_k$ to $M^{\mathsf T}x$. In particular it sends it to $x$ if $M$ is the identity matrix.'
+  lean: {status: open}
+- id: loops-count
+  place: 'The law "Each loop counts n"'
+  claim: 'Let $K$ be a field, $n, m \ge 1$, and $\sigma$ a permutation of $\{1, \dots, m\}$. Let $P_\sigma$ be the linear map of $(K^n)^{\otimes m}$ that permutes the basis by $e_{i_1} \otimes \dots \otimes e_{i_m} \mapsto e_{i_{\sigma(1)}} \otimes \dots \otimes e_{i_{\sigma(m)}}$. Its trace is $n^{c(\sigma)}$ in $K$, where $c(\sigma)$ is the number of cycles of $\sigma$, fixed points included.'
+  lean: {status: open}
+- id: all-permutations
+  place: 'Try allpermutations'
+  claim: 'For all natural numbers $m \ge 1$ and $n \ge 0$, $\sum_{\sigma \in S_m}n^{c(\sigma)} = n(n + 1)\cdots(n + m - 1)$ and $\sum_{\sigma \in S_m}(-1)^{m - c(\sigma)}n^{c(\sigma)} = n(n - 1)\cdots(n - m + 1)$, where $c(\sigma)$ is the number of cycles of $\sigma$, fixed points included, and $(-1)^{m - c(\sigma)}$ is the sign of $\sigma$.'
+  lean: {status: open}
+- id: symmetric-dimension
+  place: 'The section "Strings"'
+  claim: 'Let $K$ be a field of characteristic $0$ and $n, m \ge 1$. The tensors in $(K^n)^{\otimes m}$ that are fixed by all permutations of the factors form a subspace of dimension $\binom{n + m - 1}m$.'
+  lean: {status: open}
+- id: even-crossings
+  place: 'Try evencrossings'
+  claim: 'Let $A$ and $B$ be closed polygons in $\mathbb R^2$ (finite cyclic sequences of points, each joined to the next by a segment). Suppose that no corner of $A$ lies on $B$, no corner of $B$ lies on $A$, and a segment of $A$ and a segment of $B$ have at most one point in common. Then the number of pairs (segment of $A$, segment of $B$) that have a common point is even.'
+  lean: {status: open}
+- id: touch-or-cross
+  place: 'Try touchorcross'
+  claim: 'For three different colours let $s(x, y, z) = 1$ if $(x, y, z)$ is a cyclic rotation of $(1, 2, 3)$ and $s(x, y, z) = -1$ otherwise. For $\{x, y\} = \{1, 2\}$ and $\{z, w\} = \{1, 2\}$ the product $\bigl(i\,s(3, x, y)\bigr)\bigl(i\,s(3, z, w)\bigr)$ is $1$ if $(z, w) = (y, x)$ and $-1$ if $(z, w) = (x, y)$.'
+  lean: {status: open}
+- id: penrose-number
+  place: 'The law "Penrose''s number"'
+  claim: 'Let a finite graph, in which several edges may join the same two vertices and each vertex is an end of exactly three edges, be drawn in the plane, the edges as broken lines that meet only at common vertices. Give a colouring of the edges with the colours $1, 2, 3$, with three different colours at each vertex, the number $\prod_v i\,s_v$, where $s_v = 1$ if the colours $1, 2, 3$ follow each other anticlockwise at $v$ and $s_v = -1$ otherwise. This number is $1$ for each such colouring.'
+  lean: {status: open}
+- id: side-or-cross
+  place: 'Try sideorcross'
+  claim: 'For $x, y, z \in \{1, 2, 3\}$ let $\varepsilon(x, y, z)$ be $1$ if $(x, y, z)$ is an even permutation of $(1, 2, 3)$, $-1$ if it is an odd one, and $0$ if two of them are equal. For all $a, b, c, d \in \{1, 2, 3\}$, $\sum_{k=1}^3\bigl(i\,\varepsilon(k, a, b)\bigr)\bigl(i\,\varepsilon(k, c, d)\bigr) = \delta_{ad}\delta_{bc} - \delta_{ac}\delta_{bd}$.'
+  lean: {status: open}
+- id: loops-not-colours
+  place: 'The law "Count loops and not colours"'
+  claim: 'Let $G$ be a finite cubic graph (several edges between two vertices allowed, no edge from a vertex to itself) with a cyclic order of the three edges at each vertex, and let $M$ be a perfect matching of $G$. For $S \subseteq M$ remove all edges of $M$ and their ends, and join the loose ends of the other edges: if $e \in M$ has the ends $p$ and $q$ with the cyclic orders $(e, a, b)$ at $p$ and $(e, c, d)$ at $q$, join $a$ with $d$ and $b$ with $c$ if $e \notin S$, and $a$ with $c$ and $b$ with $d$ if $e \in S$. Let $l(S)$ be the number of closed curves that arise. Then $\sum_{S \subseteq M}(-1)^{|S|}3^{l(S)} = \sum_\varphi\prod_v i\,\varepsilon_v(\varphi)$, where $\varphi$ runs through all maps from the edges to $\{1, 2, 3\}$ and $\varepsilon_v(\varphi)$ is the sign of the colours at $v$ in the cyclic order ($0$ if two are equal).'
+  lean: {status: open}
+- id: tetrahedron-and-houses
+  place: 'Try tetrahedron'
+  claim: 'The complete graph with $4$ vertices has exactly $6$ colourings of its edges with $3$ colours such that edges with a common vertex have different colours, and the graph that joins each of three vertices to each of three others has exactly $12$.'
+  lean: {status: open}
+- id: lines-and-countries
+  place: 'Try fourcolours'
+  claim: 'Let a finite graph in which each vertex is an end of exactly three edges be drawn in the plane, the edges as broken lines that meet only at common vertices, and let each edge have two different regions at its two sides. The edges can be coloured with $3$ colours such that edges with a common vertex have different colours if and only if the regions can be coloured with $4$ colours such that the two regions at each edge have different colours.'
+  lean: {status: open}
+- id: five-words
+  place: 'Try fivewords'
+  claim: 'Let $a, b \in \mathbb Z/5$ be called close if $a - b \in \{0, 1, -1\}$. The largest number of pairs in $(\mathbb Z/5)^2$ such that for any two different ones $(a, b)$ and $(a'', b'')$ not both $a, a''$ and $b, b''$ are close is $5$. One such set is $\{(0,0), (1,2), (2,4), (3,1), (4,3)\}$.'
+  lean: {status: open}
+- id: five-halves
+  place: 'Try upperhalf'
+  claim: 'For $n \ge 4$ call $a, b \in \mathbb Z/n$ close if $a - b \in \{0, 1, -1\}$, and let $N_k(n)$ be the largest size of a set $S \subseteq (\mathbb Z/n)^k$ such that any two different elements of $S$ have a place at which their entries are not close. Then $2N_{k+1}(n) \le n\,N_k(n)$ for $k \ge 0$ with $N_0(n) = 1$. So $N_k(5) \le \left(\frac52\right)^k$, and $N_k(6) = 3^k$.'
+  lean: {status: open}
+- id: handle
+  place: 'Try handle'
+  claim: 'Let $\alpha \in [0, \frac{\pi}2]$ and $u_k = (\sin\alpha\cos\frac{2\pi k}5, \sin\alpha\sin\frac{2\pi k}5, \cos\alpha)$ for $k \in \mathbb Z/5$. If $u_0 \cdot u_2 = 0$, then $\cos^2\alpha = \frac1{\sqrt5}$, and then $u_k \cdot u_{k+2} = 0$ for all $k$. Such an $\alpha$ exists.'
+  lean: {status: open}
+- id: umbrella
+  place: 'The law "The umbrella"'
+  claim: 'Call $a, b \in \mathbb Z/5$ close if $a - b \in \{0, 1, -1\}$. Let $k \ge 1$ and $S \subseteq (\mathbb Z/5)^k$ be such that any two different elements of $S$ have a place at which their entries are not close. Then $|S| \le \sqrt5^{\,k}$. For even $k$ there is such a set with $|S| = \sqrt5^{\,k}$.'
+  lean: {status: open}
+- id: pascal-by-digits
+  place: 'The law "Pascal''s triangle by digits"'
+  claim: 'Let $p$ be a prime, $k \ge 1$, and $P = \left(\binom rc \bmod p\right)_{0 \le r, c < p}$, a matrix over $\mathbb Z/p$. Number the rows and columns of the Kronecker product $P^{\otimes k} = P \otimes \dots \otimes P$ by $r = \sum_i r_ip^i$ with the digits $0 \le r_i < p$, so that its entry at $(r, c)$ is $\prod_i P_{r_i c_i}$. Then this entry is the class of $\binom rc$ modulo $p$ for all $0 \le r, c < p^k$.'
+  lean: {status: open}
+- id: not-divisible
+  place: 'Try oddnumbers'
+  claim: 'Let $p$ be a prime and $k \ge 1$. Among the pairs $(r, c)$ with $0 \le c \le r < p^k$ there are exactly $\left(\frac{p(p + 1)}2\right)^k$ for which $p$ does not divide $\binom rc$. Their share $\left(\frac{p(p + 1)}2\right)^k\Big/\frac{p^k(p^k + 1)}2$ is less than $2\left(\frac{p + 1}{2p}\right)^k$ and tends to $0$ for $k \to \infty$.'
+  lean: {status: open}
+- id: subset-sums
+  place: 'Try dishes'
+  claim: 'Let $n \ge 1$, let $X$ be a set with $n$ elements $x_1, \dots, x_n$, and let $f$ be a map from the subsets of $X$ to an abelian group. Put $f_0 = f$ and, for $1 \le i \le n$, $f_i(S) = f_{i-1}(S) + f_{i-1}(S \setminus \{x_i\})$ if $x_i \in S$ and $f_i(S) = f_{i-1}(S)$ otherwise. Then $f_n(S) = \sum_{T \subseteq S}f(T)$ for all $S \subseteq X$. There are $3^n$ pairs $(S, T)$ with $T \subseteq S \subseteq X$, and the steps above use $n\,2^{n-1}$ additions.'
+  lean: {status: open}
+- id: subset-sums-back
+  place: 'Try backagain'
+  claim: 'Let $X$ be a finite set, and let $f$ and $g$ be maps from the subsets of $X$ to an abelian group with $g(S) = \sum_{T \subseteq S}f(T)$ for all $S \subseteq X$. Then $f(S) = \sum_{T \subseteq S}(-1)^{|S| - |T|}g(T)$ for all $S \subseteq X$.'
+  lean: {status: open}
+- id: pascal-own-inverse
+  place: 'Try backagain'
+  claim: 'Let $k \ge 1$ and let $Q = \left(\binom rc \bmod 2\right)_{0 \le r, c < 2^k}$, a matrix over $\mathbb Z/2$. Then $Q^2$ is the identity matrix.'
+  lean: {status: open}
+- id: clocks
+  place: 'Try clocks'
+  claim: 'For $m, n, k \ge 1$ there are exactly $\gcd(m, n, k)$ maps $f \colon \mathbb Z/m \times \mathbb Z/n \to \mathbb Z/k$ that are additive in each of the two arguments.'
+  lean: {status: open}
+- id: bad-constant
+  place: 'Try hundred'
+  claim: 'Let $C > 0$ be a real number such that $|u \cdot v| \le C\,|u|\,|v|$ for all $n \ge 1$ and all $u, v \in \mathbb R^n$. Then for $u, v \in \mathbb R^n$ and the vectors $u^{\otimes k}, v^{\otimes k} \in \mathbb R^{n^k}$ one has $u^{\otimes k} \cdot v^{\otimes k} = (u \cdot v)^k$ and $|u^{\otimes k}| = |u|^k$, and $|u \cdot v| \le C^{1/k}\,|u|\,|v|$ for every $k \ge 1$.'
+  lean: {status: open}
+- id: powers
+  place: 'Try cubes'
+  claim: 'Let $m \ge 1$ and let $x_1, \dots, x_m$ be elements of a commutative ring. Then $\sum_{s \in \{1, -1\}^m}s_1\cdots s_m\,(s_1x_1 + \dots + s_mx_m)^m = 2^m\,m!\,x_1\cdots x_m$. In particular $24\,xyz = (x + y + z)^3 - (x + y - z)^3 - (x - y + z)^3 - (-x + y + z)^3$.'
+  lean: {status: open}
+- id: powers-span
+  place: 'Try cubes'
+  claim: 'Let $n, m \ge 1$. Every tensor in $(\mathbb R^n)^{\otimes m}$ that is fixed by all permutations of the factors is a linear combination of tensors $u \otimes \dots \otimes u$ with $u \in \mathbb R^n$.'
+  lean: {status: open}
+- id: seven-letters
+  place: 'Try sevenletters'
+  claim: 'Let $a, b \in \mathbb Z/7$ be called close if $a - b \in \{0, 1, -1\}$. The largest number of pairs in $(\mathbb Z/7)^2$ such that any two different ones have a place at which their entries are not close is $10$.'
+  lean: {status: open}

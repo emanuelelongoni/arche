@@ -212,7 +212,7 @@ function Even() {
           ) : (
             <>
               <p className="big">Every switch changes an even number of marked lamps.</p>
-              <p>On this board no other choice does it. Is that so on every finished board?</p>
+              <p>On this board no other marking does it, except to mark nothing. Is that so on every finished board?</p>
             </>
           )}
         </div>

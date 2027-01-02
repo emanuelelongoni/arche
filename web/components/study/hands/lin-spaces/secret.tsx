@@ -13,7 +13,7 @@ const COLUMNS = Array.from({ length: N }, (_, i) => i);
 const ALL = Array.from({ length: 1 << N }, (_, m) => m);
 const word = (odd: number) => (odd ? "odd" : "even");
 
-/** The page has marked some of four circles. The reader asks for even or odd, and sees which sets still fit the answers. */
+/** The page has marked some of four circles, or none. The reader asks for even or odd, and sees which sets still fit the answers. */
 export default function Secret() {
   const [secret, setSecret] = useState(0b0110);
   const [asked, setAsked] = useState<number[]>([]);
@@ -40,7 +40,7 @@ export default function Secret() {
   return (
     <div className="duo">
       <div className="switchboard" style={{ "--n": N, "--rows": N + 2 } as React.CSSProperties}>
-        <div className="switchboard__row switchboard__row--lamps" role="img" aria-label="Four circles. Some of them are marked, and you do not see which.">
+        <div className="switchboard__row switchboard__row--lamps" role="img" aria-label="Four circles. Any of them may be marked, perhaps none, and you do not see which.">
           <span />
           {COLUMNS.map((i) => (
             <span key={i} className="switchboard__lamp" data-goal={i === 0 || undefined}>
@@ -108,7 +108,7 @@ export default function Secret() {
           ) : sure ? (
             <>
               <p className="big">Now you know: circle 1 is {secret & 1 ? "" : "not "}marked.</p>
-              <p>{settled(asked.slice(0, -1)) ? "You knew this before your last question." : "Before your last question it was open, and as many sets spoke for it as against it."}</p>
+              <p>{settled(asked.slice(0, -1)) ? "The answers before your last question told you this already." : "The answers before it left this open: as many of the sets that fitted them contained circle 1 as did not."}</p>
             </>
           ) : (
             <>
@@ -122,7 +122,7 @@ export default function Secret() {
                 Take the last question back
               </button>
             )}
-            <button type="button" className="drill__link" onClick={() => begin((secret + 1 + Math.floor(Math.random() * 15)) % 16, [])}>
+            <button type="button" className="drill__link" onClick={() => begin(Math.floor(Math.random() * 16), [])}>
               Another secret
             </button>
           </p>

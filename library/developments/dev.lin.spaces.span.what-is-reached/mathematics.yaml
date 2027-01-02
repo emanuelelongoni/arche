@@ -152,8 +152,7 @@
   claim: >-
     Let R be a subspace of a vector space over a field K and t a vector outside R. If e is a vector such that t lies in the span of R and e, then e lies
     in R + Kt. If V is spanned by e_1, ..., e_n and the e_i are added to R one after another, each unless this would make t a member of the span, then the
-    last span R' does not contain t, every vector of V is r + lambda t with r in R' and lambda in K in exactly one way, and the map r + lambda t -> lambda
-    is linear.
+    last span R' does not contain t, every vector of V is r + lambda t with r in R' and lambda in K in exactly one way, and the map r + lambda t -> lambda is linear. It is zero on R' and has the value 1 at t.
   lean:
     status: open
     scope: To be written.
@@ -180,8 +179,7 @@
     "Where one cannot divide"
   claim: >-
     If w is a whole number that is not a multiple of 4, then 2 is a sum of a multiple of 4 and a multiple of w. The number 1 is neither a multiple of 4
-    nor 2 plus such a multiple. A map from the integers to the integers that respects sums and is 0 at 4 is 0 everywhere. The remainder on division by 4
-    respects sums, is 0 at all multiples of 4 and not at 2.
+    nor 2 plus such a multiple. A map from the integers to the integers that respects sums and is 0 at 4 is 0 everywhere. The map from the integers to Z/4 that sends a number to its residue class respects sums, is 0 at all multiples of 4 and not at 2.
   lean:
     status: open
     scope: To be written.
@@ -219,8 +217,7 @@
   place: >-
     The problem "Can smaller spaces fill a large one?"
   claim: >-
-    Let V be a vector space over a field K that is the union of n subspaces, none of which is V. Then K is finite and n is at least |K| + 1. Over the
-    field with two elements the plane is the union of the three subspaces {0, a}, {0, b}, {0, a + b}.
+    Let V be a vector space over a field K that is the union of n subspaces, none of which is V. Then K is finite and n is at least |K| + 1. Over the field with two elements let a and b be two different vectors of the plane K^2, neither of them 0. Then the plane is the union of the three subspaces {0, a}, {0, b}, {0, a + b}.
   lean:
     status: open
     scope: To be written.
@@ -248,6 +245,13 @@
   place: '"There is no third case", the pause after the proof'
   claim: In K^3 over the rational numbers let a = (1,1,0), b = (0,1,1), t = e_1 = (1,0,0). Then a - e_2 = t, t is not in the span of a and e_3, and e_3 = (b - a) + t. The map
     x - y is zero on a and e_3, 1 at e_1 and -1 at e_2. The map x - y + z is zero on a and b, 1 at e_1, -1 at e_2 and 1 at e_3.
+  lean:
+    status: open
+    scope: To be written.
+- id: m23
+  place: '"A tempting mistake", the note on three lines'
+  claim: Let K be a field and let (a, b) and (c, d) be vectors of K^2 that are not 0 and lie on two different lines through 0. Then D = ad - bc is not 0, and every (x, y) in K^2 is
+    (dx - cy)/D times (a, b) plus (ay - bx)/D times (c, d).
   lean:
     status: open
     scope: To be written.

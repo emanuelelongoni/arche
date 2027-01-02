@@ -173,8 +173,7 @@ piles:
       path: lean/Arche/Drills/Items/WhatIsReached.lean
       declaration: Arche.Drills.Items.WhatIsReached.how_many_ways
       scope: Over every field with three elements there are 3 ways for (1, 1, 1) and 3 for (0, 0, 0), with the parts that
-        the explanation names. For any two subspaces U and W of any vector space it is proved that every vector of U + W
-        can be written in as many ways as the common part has elements, and that one gets each other way from a given one
+        the explanation names. For any two subspaces U and W of any vector space it is proved that every vector of U + W can be written in as many ways as the common part has elements (the numbers are compared with Nat.card, which is 0 for every infinite set; the one-to-one correspondence itself, for infinite sets too, is the definition move in the same file), and that one gets each other way from a given one
         by moving exactly one common vector across.
   - id: dev.lin.spaces.span.what-is-reached/three-lines
     marks: {purpose: ways-to-split, capability: explain, about: [lin.spaces.sum], needs: [], world: plane, load: 2, belief: It
@@ -185,8 +184,7 @@ piles:
       way?
     answer: false
     explanation: Take three different lines through $0$ in the plane, for instance the multiples of $(1, 0)$, of $(0, 1)$
-      and of $(1, 1)$. Then $(1, 0) + (0, 1) + (0, 0) = (0, 0) + (0, 0) + (1, 1)$. What is needed is that each of the three
-      has only $0$ in common with the *sum* of the other two.
+      and of $(1, 1)$. Then $(1, 0) + (0, 1) + (0, 0) = (0, 0) + (0, 0) + (1, 1)$. What is needed is that each of the three has only $0$ in common with the *sum* of the other two. For if a vector can be written in two ways, subtract them. Then $(u - u') + (w - w') + (x - x') = 0$. So $u - u'$ lies in $U$ and in $W + X$, and the same goes for the other two. Conversely, a vector $u = w + x$ that is not $0$ can be written as $u + 0 + 0$ and as $0 + w + x$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/WhatIsReached.lean

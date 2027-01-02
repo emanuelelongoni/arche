@@ -61,10 +61,10 @@ The losing switches are the vectors $t + r$: take a state that is possible, and 
 
 $$\begin{array}{c|ccc} \text{built} & \text{useless} & \text{losing} & \text{safe} \\ \hline 0 & 1 & 1 & 6 \\ 1 & 2 & 2 & 4 \\ 2 & 4 & 4 & 0 \end{array}$$
 
-After two safe switches [there are two halves and nothing between them][^halves]. Let us call such a board *finished*: every new switch loses. Whoever began has to build the third one.
+(The switch without any lamp is counted among the useless ones.) After two safe switches [there are two halves and nothing between them][^halves]. Let us call such a board *finished*: every new switch loses. Whoever began has to build the third one.
 
 [^halves]: ![halves]
-  The eight states as corners of a cube, with $a$ and $b$ built. Dark: possible, and useless as a switch. Hollow: losing. Along the heavy edges lamp $1$ changes.
+  The eight states as corners of a cube, with $a$ and $b$ built. Dark: possible, and useless as a switch. Hollow: losing. Along the edge from $0$ to $t$, and along the three edges that are parallel to it, lamp $1$ changes.
 
 With $n$ lamps there are $2^n$ states. After $k$ safe switches $2^k$ are useless, $2^k$ are losing, and together these are $2^{k+1}$. So there is a safe switch as long as $k < n - 1$, and none when $k = n - 1$. *A careful game with $n$ lamps has exactly $n - 1$ safe switches, whatever they are, and the next one loses.*
 
@@ -92,7 +92,7 @@ Take two states and add them. In which half is the sum, if both lie in the same 
 In the same half: $r + r'$ lies in $R$, and so does $(t + r) + (t + r') = r + r'$, because $t + t = 0$. In different halves: $(t + r) + r'$ lies in $t + R$.
 :::
 
-So the halves are added like even and odd numbers. Let $T(x) = 0$ for the states $x$ in $R$, and $T(x) = 1$ for those in $t + R$. Then always $T(x + y) = T(x) + T(y)$, where $1 + 1 = 0$: the map $T$ is [linear][^linear]. Now a state is the sum of its lit lamps, each lit alone. So $T$ counts, up to even numbers, how many lit lamps are among those with the value $1$. *These are the marked lamps.* Lamp $1$ is one of them, since $T(t) = 1$.
+So the halves are added like even and odd numbers: if both states come from $t + R$, the two $t$ cancel, since $t + t = 0$. Let $T(x) = 0$ for the states $x$ in $R$, and $T(x) = 1$ for those in $t + R$. Then always $T(x + y) = T(x) + T(y)$, where $1 + 1 = 0$: the map $T$ is [linear][^linear]. Now a state is the sum of its lit lamps, each lit alone. So $T$ counts, up to even numbers, how many lit lamps are among those with the value $1$. *These are the marked lamps.* Lamp $1$ is one of them, since $T(t) = 1$.
 
 And there is no other choice, except to mark nothing. For if a linear map is $0$ on $R$ and not everywhere, it has the value $1$ somewhere in $t + R$, and then on all of it.
 
@@ -123,7 +123,7 @@ He has lost, for $\tfrac12(a + c - b) = (1, 0, 0)$. Where does the half come fro
 $$c = (b - a) + 2t .$$
 
 [^levels]: ![levels]
-  A slice through the space of three dials. The numbers on the right are the values of $T$. What $a$ and $b$ make possible lies on level $0$, and $t$ on level $1$.
+  A slice through the space of the states of three lamps with dials. The numbers on the right are the values of $T$. What $a$ and $b$ make possible lies on level $0$, and $t$ on level $1$.
 
 This one line holds for switches and for dials. With switches $2 = 0$. Then $c = b - a$ lies among the states that are possible already, and it is useless. With dials one can divide by $2$. Then $t = \tfrac12(c - (b - a))$, and $c$ loses.
 
@@ -137,7 +137,7 @@ With dials, once $a$, $b$ and $c$ are built, each lamp can be lit alone, by symm
 
 ## There is no third case
 
-With dials a board has infinitely many states, and counting halves doesn't help. Could there be a board on which nobody can reach $t$, and yet no witness says why?
+With dials a board has infinitely many states as soon as one dial is built, and counting halves doesn't help. Could there be a board on which nobody can reach $t$, and yet no witness says why?
 
 No. The careful player finds the witness, by playing on.
 
@@ -147,11 +147,11 @@ Let $R$ be a subspace that does not contain $t$. You would like to add the vecto
 Here $\lambda \neq 0$, since $t$ is not in $R$. So one can divide, and $e = \lambda^{-1}(t - r)$. Up to something in $R$, the vector $e$ is a multiple of $t$.
 :::
 
-*A vector that must not be added is a multiple of $t$, up to something that is possible already.*
+*A vector that must not be added is a multiple of $t$, up to something that is possible already.* For if $t = r + \lambda e$ with $r$ in $R$, then $\lambda \neq 0$, since $t$ is not in $R$, and so $e = \lambda^{-1}t - \lambda^{-1}r$.
 
 > Let $S$ be a set of vectors in a vector space $V$ over $K$, and let $t$ be a vector that is not in the span of $S$. Then there is a linear map $T : V \to K$ that is zero on $S$ and has the value $1$ at $t$.
 
-*Proof, if $V$ is spanned by finitely many vectors $e_1, \dots, e_n$.* Begin with $R = \langle S \rangle$. Go through $e_1, \dots, e_n$. Add each of them to the board, and let $R$ grow to the new span, unless this would make $t$ possible. At the end $t$ is still not in $R$. Each $e_i$ that was added lies in $R$, and each one that was refused is $r + \mu t$ with $r$ in $R$ and a scalar $\mu$, as we have just seen. So every vector of $V$ is of the form
+*Proof, if $V$ is spanned by finitely many vectors $e_1, \dots, e_n$.* Begin with $R = \langle S \rangle$. Go through $e_1, \dots, e_n$. If one of them lies in $R$ already, pass over it. Refuse it if it would make $t$ possible. Otherwise add it to the board, and let $R$ grow to the new span. At the end $t$ is still not in $R$. Each $e_i$ that was not refused lies in $R$, and each one that was refused is $r + \mu t$ with $r$ in $R$ and a scalar $\mu$, as we have just seen. So every vector of $V$ is of the form
 
 $$r + \lambda t \qquad \text{with } r \text{ in } R \text{ and } \lambda \text{ in } K ,$$
 
@@ -165,13 +165,13 @@ Play it once, with dials on three lamps. Only $a = (1, 1, 0)$ is built, and $t =
 The first is $t$ itself and is refused. The second is refused too, for $a - e_2 = t$. So $e_2 = a - t$, and $T(e_2) = -1$. The third is harmless: with $a$ and $e_3$ the lamps $1$ and $2$ stay equally bright. So $T(e_3) = 0$, and the witness is $T(x, y, z) = x - y$. If somebody builds $b = (0, 1, 1)$ first, $e_3$ is refused as well, for $e_3 = b - e_2 = (b - a) + t$. Then $x - y + z$ comes out, the witness that we found before.
 :::
 
-If no finite list spans $V$, one never gets to a last vector in this way. [One can still finish the board](/read/dev.lin.bases.existence.always-a-basis), with a principle from set theory, and the statement is true for every vector space.
+If no finite list spans $V$, one never gets to a last vector in this way. [One can still finish the board](/read/dev.lin.bases.existence.always-a-basis), with a principle from set theory, and [the statement is true for every vector space](/read/dev.lin.dual.annihilator.equations-of-a-subspace). One says that the map *separates* $t$ from the subspace $\langle S \rangle$.
 
 *What cannot be reached is forbidden by one equation.* With finitely many lamps, if a state is possible, somebody can name the combination, and if it is not, somebody can name a witness. Either answer fits on one line.
 
 ::live lin-spaces/lamps show=network
 
-This also works the other way round. If no witness speaks against a state, it can be reached, even if nobody has said how. [So one proves that all the lamps of a hall can be lit](/read/dev.lin.dual.transpose.all-lamps-on).
+This also works the other way round. If no witness speaks against a state, it can be reached, even if nobody has said how. So one proves that [all the lamps of a hall can be lit](/read/dev.lin.dual.transpose.all-lamps-on) if each button changes its own lamp and the neighbours of this lamp.
 
 ## You know it, or you know nothing
 
@@ -183,11 +183,11 @@ You ask about circles $1$ and $2$, and then about $2$ and $3$. Both times the an
 Either only $2$ is marked, or exactly $1$ and $3$ are. So you know nothing about circle $1$. But you know without asking that the number among $1$ and $3$ is even.
 :::
 
-On the board below there are four circles, and the page has marked some of them. At first half of all sets contain circle $1$. Try to get a hunch: ask until circle $1$ is not certain yet, but more sets speak for one answer than for the other.
+On the board below there are four circles, and the page has marked some of them, or perhaps none. At first half of all sets contain circle $1$. Try to get a hunch: ask until circle $1$ is not certain yet, but more sets speak for one answer than for the other.
 
 ::live lin-spaces/secret
 
-You will not succeed. Write a question as a vector again, with $1$ at the circles to which you point. Your friend's answer is then the value of a linear map, which counts the marked ones up to even numbers. So the answers to two questions, added, are the answer to their sum. *What lies in the span of your questions you know without asking.*
+Nobody succeeds. Write a question as a vector again, with $1$ at the circles to which you point. Your friend's answer is then the value of a linear map, which counts the marked ones up to even numbers. So the answers to two questions, added, are the answer to their sum. *What lies in the span of your questions you know without asking.*
 
 And if $t = (1, 0, 0, 0)$ is not in the span, there is a witness. It is zero on all your questions, and $1$ at $t$. Suppose that your friend changes the marks at exactly the circles that this witness counts: what was marked no longer is, and the others now are. Then every answer that you were given stays as it was, and the answer about circle $1$ is the other one. So the sets that fit your answers come in pairs, one with circle $1$ and one without. Exactly half of them contain it, as at the beginning.
 
@@ -262,16 +262,16 @@ When can one tell from $u + w$ what $u$ and $w$ were? Two ways lead to the same 
 
 $$u - u' = w' - w .$$
 
-The left side lies in $U$ and the right side in $W$. So this vector lies in both. Conversely, whatever vector $x$ they can both make can be moved across: $u + w = (u + x) + (w - x)$. In the room they can both make lamp $3$ alone, and nothing else except $0$. So there each state of $U + W$ can come about in exactly two ways.
+The left side lies in $U$ and the right side in $W$. So this vector lies in both. Conversely, whatever vector $x$ they can both make can be moved across: $u + w = (u + x) + (w - x)$. With these buttons they can both light lamp $3$ alone, and nothing else except $0$. So here each state of $U + W$ can come about in exactly two ways.
 
 :::atom lin.spaces.sum | When the parts can be told
 Every vector of $U + W$ is $u + w$ in only one way, with $u$ in $U$ and $w$ in $W$, if and only if $U \cap W = \{0\}$. Then the sum is called *direct*, and one writes $U \oplus W$.
 :::
 
-If moreover $U \oplus W$ is the whole space $V$, then $U$ and $W$ are called *complements* of each other. We have met this before. Let $Kt$ be the line of all multiples of $t$. On a finished board every vector is $r + \lambda t$ in only one way, so $V = R \oplus Kt$, and the witness reads off the second part. A line has in general many complements. On three lamps the line of $t$ has four, one for each set of marked lamps that contains lamp $1$, and a game can end with any of them.
+If moreover $U \oplus W$ is the whole space $V$, then $U$ and $W$ are called *complements* of each other. We have met this before. Let $Kt$ be the line of all multiples of $t$. On a finished board every vector is $r + \lambda t$ in only one way, so $V = R \oplus Kt$, and the witness reads off the second part. A line has in general many complements. On three lamps the line of $t$ has four, one for each set of marked lamps that contains lamp $1$, and a game can end with any of them: build for each lamp except lamp $1$ a switch that changes this lamp alone, if it is not marked, and this lamp together with lamp $1$, if it is.
 
 :::note
-*If you know groups.* For subgroups $H$ and $K$, every element of $HK$ is $hk$ in exactly as many ways as $H \cap K$ has elements. It is [the same argument](/atom/grp.cosets.product-fibres), written with a dot instead of a plus.
+*If you know groups.* For subgroups $H$ and $K$, every element of $HK$ is $hk$ in exactly as many ways as $H \cap K$ has elements. It is [the same argument](/atom/grp.cosets.product-fibres), if one keeps the order: for $x$ in both, $hk = (hx)(x^{-1}k)$.
 :::
 
 ::drills parts
@@ -294,7 +294,7 @@ Can one light lamp $1$ alone now?
 Let $W$ and $X$ be what the two boards reach. Each is half of the eight states, and they are different. So $X$ contains a state that is not in $W$. For the first board this is a new switch, and on a finished board every new switch loses.
 :::
 
-On a finished board every new switch loses, and the other board has one that is new. So together they light lamp $1$ always, although neither can. Now compare this with a rule that looks quite natural. For sets, what $U$ has in common with $W \cup X$ is made of what it has in common with $W$ and with $X$. For subspaces the sum has taken the place of the union.
+On a finished board every new switch loses, and the other board has one that is new. So together they can always light lamp $1$ alone, although neither board can do it by itself. Now compare this with a rule that looks quite natural. For sets, what $U$ has in common with $W \cup X$ is made of what it has in common with $W$ and with $X$. For subspaces the sum has taken the place of the union.
 
 :::atom lin.spaces.false-distributive | Meeting a sum
 For all subspaces $U$, $W$, $X$ of a vector space, $U \cap (W + X) = (U \cap W) + (U \cap X)$.
@@ -303,13 +303,13 @@ For all subspaces $U$, $W$, $X$ of a vector space, $U \cap (W + X) = (U \cap W) 
 Take for $U$ the two states $0$ and $t$, and for $W$ and $X$ the two boards. On the left $W + X$ contains $t$, so the left side is $U$. On the right $U$ has only $0$ in common with each of the boards, so the right side is $\{0\}$. [Three different lines through $0$ in a plane][^trap] do the same over every field.
 
 [^trap]: ![trap]
-  $W + X$ is the whole plane. A vector on the line $U$, with its two parts.
+  $W + X$ is the whole plane. A vector on the line $U$, with its two parts. In coordinates: if $(a, b)$ and $(c, d)$ lie on two different lines through $0$, then $D = ad - bc$ is not $0$, and $(x, y) = \frac{dx - cy}{D}(a, b) + \frac{ay - bx}{D}(c, d)$.
 
 Where does the argument for sets break? A point of $W \cup X$ lies in $W$ or in $X$. A vector of $W + X$ is $w + x$, and it may lie in neither.
 
-The right side always lies in the left side. And one useful case is safe. If $W$ is contained in $U$, the two sides are equal: if $u = w + x$ is in $U$, then so is $x = u - w$. [The same rule holds for subgroups][^dedekind].
+The right side always lies in the left side. And one useful case is safe. If $W$ is contained in $U$, the two sides are equal: if $u = w + x$ is in $U$, then so is $x = u - w$. [Subgroups obey a rule of the same kind][^dedekind].
 
-[^dedekind]: There it is called [Dedekind's law](/atom/grp.cosets.dedekind-law).
+[^dedekind]: There the set $WX$ of all products $wx$ stands in place of the sum, and it need not be a subgroup: if $W \subseteq U$, then $U \cap WX = W(U \cap X)$. This is called [Dedekind's law](/atom/grp.cosets.dedekind-law).
 
 ::drills trap
 
@@ -323,7 +323,7 @@ Ben must build a dial that makes something new possible. Is there one that doesn
 No. With step $4$ one reaches the multiples of $4$, so Ben's step $w$ is not one of them. If $w$ leaves the remainder $2$ on division by $4$, he reaches $w - 4k = 2$ at once. If $w$ is odd, then $2w$ leaves the remainder $2$, and he reaches $2$ in the same way.
 :::
 
-The board is finished: every new dial loses. But there are no two halves any more. The multiples of $4$ are possible, and $2$ plus a multiple of $4$ is losing, but the odd steps lie in neither set. The step $1$ loses because twice $1$ is $2$, and nobody can turn this round and get $1$ from $2$.
+The board is finished: every new dial loses. But there are no two halves any more. The multiples of $4$ are possible, and $2$ plus a multiple of $4$ is losing. But the odd steps lose too, and they lie in neither of the two sets. The step $1$ loses because twice $1$ is $2$, and nobody can turn this round and get $1$ from $2$.
 
 And there is no witness, at least not among the whole numbers. If a map $T$ from the whole numbers to themselves respects sums and $T(4) = 0$, then $4\,T(1) = 0$. So $T(1) = 0$, and $T$ is zero everywhere. What forbids the brightness $2$ is the remainder on division by $4$. Its values lie in another world, in which four times $1$ is $0$.
 
@@ -337,7 +337,7 @@ Go back to dials that can be turned by any rational amount. There one can divide
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - To show that something can be reached, build it. To show that it cannot, find a linear map that is zero on all you may use and not zero on it. In a vector space one of the two is always there.
-- If you are told the values of a secret linear map on $S$, you know its value at $v$ exactly if $v$ is in the span of $S$. Otherwise every value is still possible.
+- If you are told the values of a secret linear map $V \to K$ on $S$, and nothing else about it, you know its value at $v$ exactly if $v$ is in the span of $S$. Otherwise every value is still possible.
 - If two ways lead to the same place, subtract one from the other, and ask where the difference lies.
 - The same vectors, written with $0$ and $1$, may reach everything over one field and less over another. Look at the numbers by which you divide. In the field they must not be $0$.
 - In a proof, use that the span is the *smallest* subspace, and leave the sums alone.
@@ -361,7 +361,7 @@ There is one lamp, and its brightness is a whole number, at first $0$. Each dial
 +++
 He is not right. His count needs a field, and whole numbers cannot be divided. If Ann builds the step $4$, she has not lost, for $6$ is not a multiple of $4$.
 
-What is possible at any time? If the multiples of $d$ are possible and a dial with step $w$ is added, one reaches exactly [the multiples of the greatest common divisor](/read/dev.nt.division.linear-equation.reached-from-two) of $d$ and $w$. It divides both numbers, so it divides everything that is reached, and it is itself a sum of a multiple of $d$ and a multiple of $w$. So the state of the game is one number $d$. A new dial replaces it by a divisor of $d$ that is smaller than $d$, and every such divisor can be had: take it as the step. Whoever arrives at a divisor of $6$ loses.
+What is possible at any time? If exactly the multiples of $d$ are possible, with $d$ positive, and a dial with step $w$ is added, one reaches exactly [the multiples of the greatest common divisor](/read/dev.nt.division.linear-equation.reached-from-two) of $d$ and $w$. It divides both numbers, so it divides everything that is reached, and it is itself a sum of a multiple of $d$ and a multiple of $w$. So after the first move the state of the game is one number $d$. A new dial replaces it by a divisor of $d$ that is smaller than $d$, and every such divisor can be had: take it as the step. Whoever arrives at a divisor of $6$ loses.
 
 So a step $d$ that does not divide $6$ is safe for Ann. Ben then needs a divisor of $d$, smaller than $d$, that does not divide $6$ either. If there is none, he loses. If there is one, he takes the smallest of them, and now Ann finds none and loses. So Ann wins exactly with those $d$ that do not divide $6$, while all smaller divisors of $d$ do.
 

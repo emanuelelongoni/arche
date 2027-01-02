@@ -33,19 +33,23 @@ candidates:
     Ours as a game. The set R is the code that Richard Hamming published in 1950: if one sends a state of R and one lamp is changed on the way, the three
     marks say which.
   found: >-
-    One first plays as in the reading and builds switches for two lamps each. Then only an even number of lamps can be lit, and the game lasts six moves. The
-    reading knows only boards that one witness describes, and each of these leaves 64 states. The step is to ask how many states a board can spoil: each
+    One first plays as in the reading and builds switches for two lamps each. Then only an even number of lamps can be lit, and there are six safe moves. In the game of the reading, with one forbidden state, every finished board on seven lamps is described by one witness, and 64 states are possible on it. The step is to ask how many states a board can spoil: each
     possible state spoils itself and its seven neighbours. So 16 states are the least, and to reach this the neighbourhoods must not overlap. For three
-    lamps this is easy to see: the single switch for all three ends the game. There are two witnesses there, and they have the numbers 1, 2, 3 in
-    binary form in them.
+    lamps this is easy to see: after the single switch for all three there is no safe one. Its board is described by two witnesses, and the values that they give to the lamps can be chosen as the numbers 1, 2, 3 in binary form.
   next:
     ask: >-
-      How long can this game with seven lamps last, and which lengths are possible? And who wins with three lamps, and who with seven, if both play as well
+      Suppose that nobody builds a losing switch as long as there is a safe one. How many safe switches can a game with seven lamps have? And who wins with three lamps, and who with seven, if both play as well
       as they can?
     answer: >-
-      When every further switch loses, the possible states R are the common zeros of m independent witnesses. Mark each lamp by its values under them. The marks
-      are never 0, and every other mark must occur, since a switch with a missing mark would be safe. So 2^m - 1 ≤ 7, and m is 1, 2 or 3. All three occur,
-      and the game lasts 6, 5 or 4 safe moves. With three lamps whoever begins wins, by building the switch for all three. With seven lamps whoever begins wins
-      too. We know this only from a program that looked at all boards. For 1 to 8 lamps whoever begins loses, wins, wins, wins, wins, loses, wins,
-      loses. We know no rule for these, and have not searched the literature for one.
+      Let R be the possible states when no safe switch is left. Call two states alike if their difference lies in R. The classes of alike states form a vector
+      space too, with 2^m elements, where 7 - m is the number of safe switches. Mark each lamp by the class of the state in which it alone is lit. No mark is 0, since
+      no forbidden state lies in R. And every class that is not 0 is a mark: a switch from a class without a lamp would be safe. So 2^m - 1 ≤ 7, and m is 1, 2 or 3.
+      (For m = 0 all states would be possible.) All three occur. Give the seven lamps as marks the triples, pairs or single digits of zeros and ones that are not all
+      0, each at least once. Send each state to the sum of the marks of its lit lamps, let R be the states that are sent to 0, and build seven minus m switches
+      that span R. So there are 6, 5 or 4 safe switches, and the next one loses.
+
+      With three lamps whoever begins wins, by building the switch for all three. With seven lamps whoever begins wins too, with a switch for five of the lamps. For in
+      the end the marks of these five add up to 0. If m = 1, all marks are 1, and five of them add up to 1. If m = 3, the seven marks are the seven triples,
+      whose sum is 0. So the marks of the other two lamps would add up to 0 as well, but they are different. So m = 2, there are five safe switches, and the
+      other player has to build the sixth. For 1 to 8 lamps whoever begins loses, wins, wins, wins, wins, loses, wins, loses, if both play as well as they can. Three programs that looked at all boards, written independently, agree on this. We know no rule for these, and have not searched the literature for one.
   by: Opus 5.6

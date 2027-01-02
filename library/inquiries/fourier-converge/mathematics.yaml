@@ -1,0 +1,117 @@
+# What the text states in its own words and no atom was found to hold.
+- id: sines-positive
+  place: 'Never below zero, law Never below zero'
+  claim: 'For each whole number $n \ge 1$ and each real $x$ with $0 < x < \pi$ we have $\sum_{k=1}^n\frac{\sin kx}k > 0$.'
+  lean: { status: open }
+- id: sines-bounded
+  place: 'Never below zero, try bound'
+  claim: 'For each whole number $n \ge 1$ and each real $x$ we have $\left|\sum_{k=1}^n\frac{\sin kx}k\right| \le 1 + \pi$.'
+  lean: { status: open }
+- id: equal-steps
+  place: 'A few points, try alias and law What the points see'
+  claim: 'Let $f: \mathbb R \to \mathbb C$ be continuous with the period $2\pi$, let $c_n = \frac1{2\pi}\int_0^{2\pi}f(x)e^{-inx}\,dx$ for $n \in \mathbb Z$, and let $\sum_{n \in \mathbb Z}|c_n|$ be finite. Then for each whole $n \ge 1$ we have $\frac1n\sum_{j=0}^{n-1}f\left(\frac{2\pi j}n\right) = \sum_{l \in \mathbb Z}c_{ln}$.'
+  lean: { status: open }
+- id: ellipse-shares
+  place: 'A few points, try tiny'
+  claim: 'Let $0 < b \le 1$, $q = \frac{1-b}{1+b}$ and $v(t) = \sqrt{\sin^2t + b^2\cos^2t}$. Then $v(t) = \frac{1+b}2\left|1 - qe^{2it}\right|$ for all real $t$. For each whole $m \ge 1$ the number $\frac1{2\pi}\int_0^{2\pi}v(t)e^{-2imt}\,dt$ has absolute value at most $\frac{1+b}2q^m$, and $\frac1{2\pi}\int_0^{2\pi}v(t)e^{-int}\,dt = 0$ for each odd $n$.'
+  lean: { status: open }
+- id: ellipse-points
+  place: 'A few points, after try tiny'
+  claim: 'With the same $b < 1$, $q$ and $v$, and each whole $k \ge 1$, we have $\left|\frac{2\pi}{2k}\sum_{j=0}^{2k-1}v\left(\frac{2\pi j}{2k}\right) - \int_0^{2\pi}v(t)\,dt\right| \le 2\pi(1 + b)\frac{q^k}{1 - q^k}$.'
+  lean: { status: open }
+- id: corner-shares
+  place: 'A few points, try corner'
+  claim: 'The number $\frac1{2\pi}\int_0^{2\pi}|\sin t|e^{-int}\,dt$ is $\frac2{\pi(1 - n^2)}$ for even $n \in \mathbb Z$ and $0$ for odd $n$.'
+  lean: { status: open }
+- id: late-averages
+  place: 'Late averages, try late'
+  claim: 'Let $(S_n)_{n \ge 0}$ be bounded functions from a set to $\mathbb C$, and let $A_N = \frac{S_0 + \dots + S_{N-1}}N$ tend uniformly to a function $f$. Let $\delta > 0$ and let $M_N \ge \delta N$ be positive whole numbers for $N \ge 1$. Then $\frac1{M_N}\sum_{j=N}^{N+M_N-1}S_j$ tends uniformly to $f$ for $N \to \infty$.'
+  lean: { status: open }
+- id: one-over-n
+  place: 'Late averages, law Shares like one over n'
+  claim: 'Let $f: \mathbb R \to \mathbb C$ be continuous with the period $2\pi$ and $c_n = \frac1{2\pi}\int_0^{2\pi}f(x)e^{-inx}\,dx$. Let $|c_n| \le \frac C{|n|}$ for all $n \ne 0$, with a number $C$. Then $\sum_{n=-N}^Nc_ne^{inx}$ tends to $f(x)$ uniformly in $x$ for $N \to \infty$.'
+  lean: { status: open }
+- id: hills-shares
+  place: 'Late averages, try hills'
+  claim: 'Let $f: \mathbb R \to \mathbb C$ be continuous with the period $2\pi$, and let its variation on $[0, 2\pi]$ be at most $V$. Then $\left|\frac1{2\pi}\int_0^{2\pi}f(x)e^{-inx}\,dx\right| \le \frac V{4|n|}$ for each whole $n \ne 0$.'
+  lean: { status: open }
+- id: hills-converge
+  place: 'Late averages, law Finitely many hills'
+  claim: 'Let $f: \mathbb R \to \mathbb C$ be continuous with the period $2\pi$ and of bounded variation on $[0, 2\pi]$. Then its Fourier sums $\sum_{n=-N}^Nc_ne^{inx}$ tend to $f$ uniformly.'
+  lean: { status: open }
+- id: signs-least
+  place: 'As flat as possible, try least; Your turn, try perfect'
+  claim: 'Let $N \ge 1$, let $\varepsilon_0, \dots, \varepsilon_{N-1} \in \{1, -1\}$ and $P(x) = \sum_{k=0}^{N-1}\varepsilon_ke^{ikx}$. Then the mean of $|P|^2$ over $[0, 2\pi]$ is $N$, so $|P(x)| \ge \sqrt N$ for some $x$. If $N \ge 2$, then $|P|$ is not constant.'
+  lean: { status: open }
+- id: signs-flat
+  place: 'As flat as possible, try shapiro'
+  claim: 'Let $P_0 = Q_0 = 1$, $P_{m+1}(x) = P_m(x) + e^{i2^mx}Q_m(x)$ and $Q_{m+1}(x) = P_m(x) - e^{i2^mx}Q_m(x)$. Then $P_m(x) = \sum_{k=0}^{2^m-1}\varepsilon_ke^{ikx}$ with $\varepsilon_k = (-1)^{r(k)}$, where $r(k)$ is the number of pairs of neighbouring ones among the binary digits of $k$, and $|P_m(x)| \le \sqrt{2^{m+1}}$ for all real $x$.'
+  lean: { status: open }
+- id: signs-partial
+  place: 'The loudest first, try inorder'
+  claim: 'With these $P_m$ and $\varepsilon_k$ we have $\left|\sum_{k=0}^{j-1}\varepsilon_ke^{ikx}\right| \le (2 + \sqrt2)\,2^{m/2}$ for all $0 \le j \le 2^m$ and all real $x$.'
+  lean: { status: open }
+- id: calm-not-absolute
+  place: 'As flat as possible, try calm'
+  claim: 'With these $P_m$ let $g(x) = \sum_{m \ge 1}2^{-m}e^{i2^mx}P_m(x)$. The series converges uniformly, $g$ is continuous, its Fourier sums tend to $g$ uniformly, and the sum of the absolute values of its Fourier coefficients is infinite.'
+  lean: { status: open }
+- id: calm-half
+  place: 'As flat as possible, try rough'
+  claim: 'For this $g$ there is a number $L$ with $|g(x) - g(y)| \le L\sqrt{|x - y|}$ for all real $x, y$.'
+  lean: { status: open }
+- id: loudest-first
+  place: 'The loudest first, law The loudest first can explode'
+  claim: 'There is a continuous function $F: \mathbb R \to \mathbb C$ with the period $2\pi$ and the Fourier coefficients $c_n$ such that $\sum_{|n| \le N}c_ne^{inx}$ tends to $F$ uniformly, and a list $n_1, n_2, \dots$ of all $n$ with $c_n \ne 0$, each exactly once, with $|c_{n_1}| \ge |c_{n_2}| \ge \dots$, such that the sums $\sum_{j=1}^Jc_{n_j}$ are not bounded.'
+  lean: { status: open }
+- id: any-order
+  place: 'The loudest first, try any'
+  claim: 'Let $(c_n)_{n \in \mathbb Z}$ be complex numbers for which $\sum|c_n|$ is infinite. Then there is a bijection $\sigma: \mathbb N \to \mathbb Z$ for which the sums $\sum_{j=0}^Jc_{\sigma(j)}$ are not bounded.'
+  lean: { status: open }
+- id: weight-mean
+  place: 'Never much worse than the best, try lebesgue'
+  claim: 'For $N \ge 1$ and $D_N(t) = 1 + 2\sum_{k=1}^N\cos kt$ we have $\frac1{2\pi}\int_0^{2\pi}|D_N(t)|\,dt \le 1 + \ln(2N + 1)$.'
+  lean: { status: open }
+- id: near-best
+  place: 'Never much worse than the best, law of the same name'
+  claim: 'Let $f: \mathbb R \to \mathbb C$ be continuous with the period $2\pi$, let $S_N$ be its Fourier sum up to $N \ge 1$, and let $T(x) = \sum_{|n| \le N}a_ne^{inx}$ with any complex $a_n$. Then $\max|S_N - f| \le (2 + \ln(2N + 1))\max|f - T|$.'
+  lean: { status: open }
+- id: small-demand
+  place: 'Never much worse than the best, law A small demand'
+  claim: 'Let $f: \mathbb R \to \mathbb C$ have the period $2\pi$, and let $|f(x) - f(y)| \le L|x - y|^\alpha$ for all real $x, y$, with numbers $L$ and $\alpha > 0$. Then the Fourier sums of $f$ tend to $f$ uniformly.'
+  lean: { status: open }
+- id: twins-converge
+  place: 'Twins, try both'
+  claim: 'For each real $x$ with $0 < x < 2\pi$ the series $\sum_{n \ge 2}\frac{\cos nx}{\ln n}$ and $\sum_{n \ge 2}\frac{\sin nx}{\ln n}$ converge.'
+  lean: { status: open }
+- id: sines-obey
+  place: 'Twins, law What sines must obey'
+  claim: 'Let $f: [0, 2\pi] \to \mathbb R$ be integrable (Lebesgue), and let $b_n = \frac1\pi\int_0^{2\pi}f(x)\sin nx\,dx \ge 0$ for all $n \ge 1$. Then $\sum_{n \ge 1}\frac{b_n}n$ is finite.'
+  lean: { status: open }
+- id: no-function
+  place: 'Twins, try nofunction'
+  claim: 'There is no integrable (Lebesgue) function $f: [0, 2\pi] \to \mathbb R$ with $\frac1\pi\int_0^{2\pi}f(x)\sin nx\,dx = \frac1{\ln n}$ for all $n \ge 2$.'
+  lean: { status: open }
+- id: hollow-cosines
+  place: 'Twins, law Falling and hollow'
+  claim: 'Let $(a_n)_{n \ge 0}$ be real numbers that tend to $0$, with $a_n - a_{n+1} \ge a_{n+1} - a_{n+2} \ge 0$ for all $n$. Then $f(x) = \frac{a_0}2 + \sum_{n \ge 1}a_n\cos nx$ converges for $0 < x < 2\pi$, $f(x) \ge 0$ there, $f$ is integrable on $(0, 2\pi)$, $\frac1\pi\int_0^{2\pi}f(x)\cos mx\,dx = a_m$ for all $m \ge 0$, and $\int_0^{2\pi}f(x)\sin mx\,dx = 0$ for all $m \ge 1$.'
+  lean: { status: open }
+- id: falling-sines
+  place: 'Your turn, try falling'
+  claim: 'Let $n \ge 1$ and $a_1 \ge a_2 \ge \dots \ge a_n \ge 0$ with $a_1 > 0$. Then $\sum_{k=1}^n\frac{a_k\sin kx}k > 0$ for $0 < x < \pi$.'
+  lean: { status: open }
+- id: positive-shares
+  place: 'Your turn, try positive'
+  claim: 'Let $f: \mathbb R \to \mathbb C$ be continuous with the period $2\pi$, and let all its Fourier coefficients $c_n$, $n \in \mathbb Z$, be real and $\ge 0$. Then $\sum_{n \in \mathbb Z}c_n$ is finite.'
+  lean: { status: open }
+- id: integrate-waves
+  place: 'Your turn, try integrate'
+  claim: 'Let $f: \mathbb R \to \mathbb C$ have the period $2\pi$ and be integrable over $[0, 2\pi]$ (Lebesgue) with $c_0 = \frac1{2\pi}\int_0^{2\pi}f = 0$. Then for all real $a < b$ we have $\int_a^bf = \lim_{N \to \infty}\sum_{0 < |n| \le N}c_n\int_a^be^{inx}\,dx$, where $c_n = \frac1{2\pi}\int_0^{2\pi}f(x)e^{-inx}\,dx$.'
+  lean: { status: open }
+- id: keep-loudest
+  place: 'The loudest first, try square'
+  claim: 'Let $f: \mathbb R \to \mathbb C$ be continuous with the period $2\pi$ and the Fourier coefficients $c_n$. Let $A, B \subset \mathbb Z$ be finite sets with equally many elements, and let $|c_a| \ge |c_n|$ for all $a \in A$ and $n \notin A$. Then the mean over $[0, 2\pi]$ of $\left|f(x) - \sum_{n \in A}c_ne^{inx}\right|^2$ is at most that of $\left|f(x) - \sum_{n \in B}c_ne^{inx}\right|^2$.'
+  lean: { status: open }
+- id: mountain-range
+  place: 'Never much worse than the best, try fractal'
+  claim: 'Let $0 < \alpha < 1$ and $w(x) = \sum_{k \ge 0}2^{-\alpha k}\cos(2^kx)$. Then there is a number $L$ with $|w(x) - w(y)| \le L|x - y|^\alpha$ for all real $x, y$.'
+  lean: { status: open }

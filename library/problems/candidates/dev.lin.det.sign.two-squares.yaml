@@ -1,0 +1,62 @@
+reading: dev.lin.det.sign.two-squares
+candidates:
+- title: Five triangles of a pentagon
+  asks: >-
+    Somebody has measured a convex pentagon, but badly. They wrote down only the areas of five triangles: for each corner the
+    triangle that it forms with its two neighbours. The pentagon itself is gone. Can one find its area from these five numbers?
+  decisions:
+  - give up looking for the shape, which the five numbers cannot fix, since every map that keeps areas carries the pentagon to others
+  - put the post at one corner, so that the pentagon becomes four vectors in the plane and every triangle a sum of determinants
+  - notice that four vectors in the plane are never free, and find the equation between their six determinants
+  - decide between the two roots, which needs an argument about how the five triangles overlap
+  solution: >-
+    Yes. Let the corners be $P_1, \dots, P_5$, in the order of a walk to the left, let $a_i$ be the area of the triangle at $P_i$, that is,
+    of $P_{i-1}P_iP_{i+1}$, and let $F$ be the area of the pentagon. Put $s = a_1 + a_2 + a_3 + a_4 + a_5$ and
+    $q = a_1a_2 + a_2a_3 + a_3a_4 + a_4a_5 + a_5a_1$. Then
+
+    $$F^2 - sF + q = 0 \quad\text{and}\quad F = \frac{s + \sqrt{s^2 - 4q}}2 .$$
+
+
+    *The six numbers.* Let $p_i = P_i - P_1$ for $i = 2, 3, 4, 5$, and write $[ij]$ for $\frac12D(p_i, p_j)$ with $D((a, b), (c, d)) = ad - bc$.
+    Then $[23] = a_2$, $[45] = a_5$ and $[25] = a_1$. The pentagon is made of three triangles with a corner at $P_1$, so
+    $F = [23] + [34] + [45]$, and $[34] = F - a_2 - a_5$. The triangle $P_2P_3P_4$, seen from the post $P_1$, has the area
+    $a_3 = [23] + [34] + [42]$. So $[24] = [23] + [34] - a_3 = F - a_5 - a_3$. In the same way $a_4 = [34] + [45] + [53]$
+    gives $[35] = F - a_2 - a_4$.
+
+
+    *One equation.* For any three vectors $x, y, z$ of the plane $D(x, y)z + D(y, z)x + D(z, x)y = 0$. For the left side changes only its
+    sign if one exchanges two of the vectors, and it is linear in each of them. So it is enough to look at $x, y, z$ from $e_1, e_2$.
+    There two of them are equal, and the left side is $0$: for $x = y$ it is $0 + D(x, z)x + D(z, x)x$. Apply $D(\,\cdot\,, u)$ to this. For $x = p_2$, $y = p_3$,
+    $z = p_4$, $u = p_5$ one gets $[23][45] + [34][25] + [42][35] = 0$, and so $[23][45] - [24][35] + [25][34] = 0$. Put in the six numbers:
+
+    $$a_2a_5 - (F - a_3 - a_5)(F - a_2 - a_4) + a_1(F - a_2 - a_5) = 0 .$$
+
+    Multiplied out this is $F^2 - sF + q = 0$.
+
+
+    *Which root?* The sum of the two roots is $s$, so it is enough to show that $F > \frac s2$. The triangles at two corners that are not neighbours have
+    only one corner of the pentagon in common. For example, the triangles at $P_2$ and $P_4$ lie on different sides of two diagonals that
+    meet only at $P_3$. Of any three corners of a pentagon two are not neighbours. So apart from the corners no point of the pentagon lies in
+    three of the triangles, and $s \le 2F$. And the five diagonals enclose a small pentagon in the middle that lies in none of the five
+    triangles. So $s < 2F$, and $F$ is the larger root.
+
+
+    If all five triangles have the area $1$, the pentagon has the area $\frac{5 + \sqrt5}2$.
+  needs: [dev.lin.det.sign.two-squares]
+  uses_subjects: [linear algebra, geometry]
+  for: reading
+  origin: a formula that is ascribed to Gauss, in our words
+  found: >-
+    One would first try to draw the pentagon from the five numbers. This fails, since there are many of them: if one slides the plane along itself,
+    no area changes, but the shape does. So one asks for the area alone. Counting helps. Five corners have ten coordinates. The maps that keep areas,
+    with the shifts, take away five of them, so five are left, and there are five numbers. Something like an equation for the area can be expected. With
+    a post at one corner all areas become sums of six determinants. Three of these are given, and the other three differ from $F$ by given numbers. What is missing
+    is one equation between the six, and it must come from the fact that the plane has only two dimensions.
+  next:
+    ask: Let all five triangles have the area 1. Must the pentagon be regular? What can one say about it?
+    answer: >-
+      No. A slide of the plane changes a regular pentagon into one that is not regular, and keeps all areas. But it is always the image of a regular one
+      under a linear map and a shift. For put the post at $P_1$ and take $p_2$ and $p_5$ as a basis. By the solution above all $[ij]$ are known, and by the formula
+      for $D$ the coordinates of $p_3$ and $p_4$ in this basis are quotients of them. So they are the same for every such pentagon, also for a
+      regular one.
+  by: Opus 5.6

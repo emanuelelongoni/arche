@@ -1,9 +1,108 @@
 owner: dev.lin.det.sign.two-squares
 piles:
+- name: worth
+  title: Two kinds, two worths
+  show: 2
+  place: before "The other order"
+  note: '*What is asked of an area?* A rule may be odd and still obey slides and positive stretching. Look for the box before
+    you judge it. And before you add two areas, look on which side of the line of the first vector the others lie.'
+  items:
+  - id: dev.lin.det.sign.two-squares/three-areas
+    marks: {purpose: sign-of-an-area, capability: apply, about: [lin.volume.false-unsigned], needs: [], world: the plane,
+      load: 1, belief: The areas over $w$ and $w^\prime$ add up to the area over their sum.}
+    form: numbers
+    question: Let $v = (2, 0)$, $w = (1, 3)$ and $w^\prime = (4, -1)$ in the real plane. Look at the usual areas of parallelograms,
+      without a sign.
+    rows:
+    - What is the area for the sides $v$ and $w$?
+    - What is the area for the sides $v$ and $w^\prime$?
+    - What is the area for the sides $v$ and $w + w^\prime$?
+    answer:
+    - 6
+    - 2
+    - 4
+    explanation: The base is $2$ each time. The heights are $3$, $1$ and, for $w + w^\prime = (5, 2)$, it is $2$. The vectors
+      $w$ and $w^\prime$ lie on different sides of the line of $v$. So with signs the sum is $6 - 2 = 4$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoSquares.lean
+      declaration: Arche.Drills.Items.TwoSquares.three_areas
+      scope: The area is the Lebesgue measure of the parallelogram, the set of all sv + tw with s and t from 0 to 1. The
+        three areas are 6, 2 and 4. It is proved too that over a base (b,0) the area is base times height, with the base
+        2 and the heights 3, 1 and 2 here, that w and w' lie on different sides of the line of v, and that with signs the
+        areas are 6, -2 and their sum 4.
+  - id: dev.lin.det.sign.two-squares/which-obey
+    marks: {purpose: two-worths, capability: explain, about: [lin.volume.plane], needs: [], world: the plane, load: 2,
+      belief: 'Only the area without a sign and the area with its sign can obey sliding and stretching.'}
+    form: choice
+    many: true
+    question: For $v = (a, b)$ and $w = (c, d)$ in the real plane let $D(v, w)$ be one of the following numbers. Which of these
+      rules satisfy $D(v, w + tv) = D(v, w) = D(v + tw, w)$ for all real $t$ and $D(tv, w) = t\,D(v, w) = D(v, tw)$ for all
+      $t > 0$?
+    options:
+    - $3\,|ad - bc|$
+    - $|ad - bc| + (ad - bc)$
+    - $(ad - bc)^2$
+    - $|ad| + |bc|$
+    answer:
+    - 0
+    - 1
+    explanation: These rules are fixed by two numbers, the worth of the upper unit square, with $ad - bc = 1$, and the worth of
+      the lower one, with $ad - bc = -1$. In the first rule they are $3$ and $3$, in the second $2$ and $0$. Both are allowed, and
+      neither of them adds up. The square of $ad - bc$ survives slides, but a factor $t$ comes out as $t^2$. The last rule obeys
+      stretching, but not sliding. For $(1, 0)$ and $(0, 1)$ it gives $1$, and for $(1, 1)$ and $(0, 1)$ too, but for $(1, 1)$ and
+      $(1, 2)$ it gives $3$. That $ad - bc$ occurs in a rule, or that all its terms are products of one number from each side,
+      is not enough. Try one slide and one stretch.
+    lean:
+      status: open
+      scope: To be written.
+- name: walk
+  title: Round a meadow
+  show: 2
+  place: before "Over every field"
+  note: '*Walk the corners in their order.* Choose the post so that there is little to calculate. A side whose line passes through
+    the post gives $0$. And keep the signs, also where you stand inside.'
+  items:
+  - id: dev.lin.det.sign.two-squares/hollow-meadow
+    marks: {purpose: area-from-corners, capability: apply, about: [lin.volume.plane], needs: [], world: the plane, load: 2,
+      belief: The formula for the area from the corners is only right for convex polygons.}
+    form: numbers
+    question: A meadow has the corners $(0, 0)$, $(4, 1)$, $(2, 2)$ and $(1, 5)$, in the order of a walk round it. Its border does
+      not cross itself. At $(2, 2)$ the meadow is hollow, and the corner points inwards. For $v = (a, b)$ and $w = (c, d)$ let
+      $D(v, w) = ad - bc$.
+    rows:
+    - What is $D$ for the corners $(4, 1)$ and $(2, 2)$, in this order?
+    - What is $D$ for the corners $(2, 2)$ and $(1, 5)$, in this order?
+    - What is the area of the meadow?
+    answer:
+    - 6
+    - 8
+    - 7
+    explanation: The first two are $4 \cdot 2 - 1 \cdot 2 = 6$ and $2 \cdot 5 - 2 \cdot 1 = 8$. The two sides that end at $(0,
+      0)$ give $0$. The sum is $14$, and this is twice the area, since each side gives a triangle, half a parallelogram. The hollow
+      corner does not matter. The diagonal from $(0, 0)$ to $(2, 2)$ cuts the meadow into the two triangles, $3$ and $4$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.lin.det.sign.two-squares/post-inside
+    marks: {purpose: area-from-corners, capability: explain, about: [lin.volume.plane], needs: [], world: the plane, load: 2,
+      belief: Whoever stands inside a meadow sees all its sides run in the same sense.}
+    form: yesno
+    question: Somebody stands inside a meadow whose border is a closed path of straight sides that does not cross itself. For each
+      side they measure the triangle between themselves and the side, and they add up the usual areas of these triangles, without
+      a sign. Is the sum the area of the meadow, whatever the meadow looks like?
+    answer: false
+    explanation: It is so if the meadow is convex. But take the corners $(0, 0)$, $(4, 1)$, $(2, 2)$, $(1, 5)$, and stand at $(1,
+      3)$, which is inside. From there the side from $(4, 1)$ to $(2, 2)$ runs to the right. With signs the triangles have the
+      areas $\frac{11}2$, $-\frac12$, $1$ and $1$, together $7$. Without signs one gets $8$. What counts is not whether one stands inside
+      but on which side of each line one stands.
+    lean:
+      status: open
+      scope: To be written.
 - name: slide
   title: Slide and stretch
   show: 2
-  place: before "One area up to a factor"
+  place: after the theorem in "Over every field"
   note: '*Only two moves.* Add a multiple of one vector to the other, or take a factor out of one vector. Which moves bring
     the pair to a form that you know?'
   items:
@@ -61,7 +160,7 @@ piles:
 - name: unit
   title: Another unit
   show: 1
-  place: before "Which rule for more vectors?"
+  place: before "Where one sign is not enough"
   note: '*Compare two parallelograms.* Different units give different numbers for the same parallelogram, but the quotient
     of two areas stays the same, if the second is not $0$. So measure both with the unit that you know.'
   items:
@@ -90,36 +189,12 @@ piles:
         area is then determined, and that linearity alone, without the value 0 for equal vectors, does not give the first
         number.
 - name: sign
-  title: With and without sign
-  show: 2
+  title: Zero for equal vectors
+  show: 1
   place: before the proof from memory
-  note: '*Which side of the line?* The first vector gives a line. Look on which side of it the other vectors lie, before
-    you add anything. And over a field with two elements be careful with the sign.'
+  note: '*What is left of the sign?* Before you use a rule about signs over another field, say in words what it demands
+    there. It may demand much less than over the real numbers.'
   items:
-  - id: dev.lin.det.sign.two-squares/three-areas
-    marks: {purpose: sign-of-an-area, capability: apply, about: [lin.volume.false-unsigned], needs: [], world: the plane,
-      load: 1, belief: The areas over $w$ and $w^\prime$ add up to the area over their sum.}
-    form: numbers
-    question: Let $v = (2, 0)$, $w = (1, 3)$ and $w^\prime = (4, -1)$ in the real plane. Look at the usual areas of parallelograms,
-      without a sign.
-    rows:
-    - What is the area for the sides $v$ and $w$?
-    - What is the area for the sides $v$ and $w^\prime$?
-    - What is the area for the sides $v$ and $w + w^\prime$?
-    answer:
-    - 6
-    - 2
-    - 4
-    explanation: The base is $2$ each time. The heights are $3$, $1$ and, for $w + w^\prime = (5, 2)$, it is $2$. The vectors
-      $w$ and $w^\prime$ lie on different sides of the line of $v$. So with signs the sum is $6 - 2 = 4$.
-    lean:
-      status: certified
-      path: lean/Arche/Drills/Items/TwoSquares.lean
-      declaration: Arche.Drills.Items.TwoSquares.three_areas
-      scope: The area is the Lebesgue measure of the parallelogram, the set of all sv + tw with s and t from 0 to 1. The
-        three areas are 6, 2 and 4. It is proved too that over a base (b,0) the area is base times height, with the base
-        2 and the heights 3, 1 and 2 here, that w and w' lie on different sides of the line of v, and that with signs the
-        areas are 6, -2 and their sum 4.
   - id: dev.lin.det.sign.two-squares/zero-for-equal
     marks: {purpose: which-rule, capability: explain, about: [lin.volume.false-exchange], needs: [], world: the field with
         two elements, load: 2, belief: 'If an exchange changes the sign, equal vectors give 0, over every field.'}

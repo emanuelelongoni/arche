@@ -6,27 +6,6 @@ const plate = (page: Page, n = 0) => page.locator(".plate").nth(n);
 const slider = (p: Locator, name: string | RegExp) => p.getByRole("slider", { name });
 const take = (p: Locator, name: string) => p.getByRole("button", { name, exact: true }).click();
 
-test("own areas: sizes add up or not, and the vectors are pulled by hand and by key", async ({ page }) => {
-  await open(page, at("det.sign.two-squares"));
-  const p = plate(page);
-  await take(p, "two on one side");
-  await expect(p.locator(".big")).toContainText("The sizes add up");
-  await take(p, "the two squares");
-  await expect(p.locator(".big")).toContainText("The sizes do not add up");
-  const tip = slider(p, "The vector w′");
-  await tip.focus();
-  await tip.press("ArrowUp");
-  await tip.press("ArrowUp");
-  await expect(p.locator(".big")).toContainText("The sizes add up");
-  await tip.scrollIntoViewIfNeeded();
-  const b = (await tip.boundingBox())!;
-  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
-  await page.mouse.down();
-  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2 + 120, { steps: 6 });
-  await page.mouse.up();
-  await expect(p.locator(".big")).toContainText("The sizes do not add up");
-});
-
 test("a form is made diagonal from the reader's vector, and the vector with the value 0 is refused", async ({ page }) => {
   await open(page, at("forms.diagonal.table-of-squares"));
   const p = plate(page);

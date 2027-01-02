@@ -1,19 +1,37 @@
 # For somebody who comes back: one question for each part, under its heading, and what to compare with.
 - part: Two squares on one line
-  ask: 'Two parallelograms stand on a common side. When do their areas, taken without a sign, not add up?'
-  say: 'If $w$ and $w''$ lie on different sides of the line of $v$, their heights work against each other in $w + w''$. For $w'' = -w$ the sum is $0$ and
-    has no area, while both parallelograms may have one. To save the addition, one of the two areas must be negative.'
-- part: Stretch and slide
-  ask: 'Which two rules force the formula $ad - bc$, up to one factor? And what comes out although nobody put it in?'
-  say: 'Stretching by every factor, also by $0$ and by a negative one, and sliding a side along the direction of the other. With them one can turn every
-    pair of sides into a multiple of the pair $e_1, e_2$. Out come the linearity in each side, the value $0$ for equal sides, and the change of sign when
-    the sides are exchanged.'
-- part: One area up to a factor
-  ask: 'What has a meaning for areas in a plane before anybody has chosen a unit, and what has not?'
-  say: 'The area itself needs a choice: somebody must say which parallelogram has the area $1$. Without a choice one knows whether two sides are dependent.
-    One also knows the quotient of two areas, if the second is not $0$: it is the same for all area functions other than the zero function.'
+  ask: 'Why can numbers for parallelograms not add up and all be at least $0$, unless all of them are $0$?'
+  say: 'Let the numbers over a common side $v$ add up. Then $v$ and $0$ have the number $0$, since $0 + 0 = 0$. So the numbers for $w$ and $-w$ together
+    give $0$, and one is the negative of the other. In the plane these are, for example, two equal squares on the two sides of one line.'
+- part: Where slides lead
+  ask: 'Slides bring two sides that are not on one line to a box on the base $(1, 0)$. Where does this box end, and why can no other slides bring it
+    elsewhere?'
+  say: 'For $v = (a, b)$ and $w = (c, d)$ it ends at the height $ad - bc$, above the line or below it. No slide changes this number. One also sees it
+    without a formula: a slide moves one side parallel to the other, so it never crosses the other''s line, and the area stays.'
+- part: The worth of a lower box
+  ask: 'A rule obeys sliding, and stretching by positive factors. What is still free, and what does the addition demand of it?'
+  say: 'Two numbers are free: $\alpha$, the worth of the unit square above the line, and $\beta$, the worth of the one below. If $w$ and $w''$ lie on
+    different sides of the line of $v$, the values over $w$ and $w''$ together exceed the value over $w + w''$ by $(\alpha + \beta)$ times the smaller
+    height. So the values always add up exactly if $\beta = -\alpha$.'
+- part: The other order
+  ask: 'What do slides say about the exchange of the two sides?'
+  say: 'Three slides lead from $(v, w)$ to $(-w, v)$. So to name the sides in the other order is the same as to turn one of them round, and this leads to
+    the other side of the line. If the values add up, the exchange changes the sign. For the area without a sign it changes nothing.'
+- part: Walk round a meadow
+  ask: 'Why may the post stand anywhere when one measures a meadow by triangles? What goes wrong without signs?'
+  say: 'In the sum over a closed path everything that contains the post cancels, because each corner is the end of one side and the beginning of another.
+    Triangles whose side runs round the post to the right take away what the others have too much. Without signs they are added, and for a triangle the
+    sum is too large as soon as the post stands outside.'
+- part: Over every field
+  ask: 'Which two rules force the formula $ad - bc$ over every field, up to one factor? What has a meaning before this factor is chosen?'
+  say: 'Sliding, and stretching by every factor, also by $0$ and by negative ones. Without a unit one knows whether two sides are dependent: exactly then
+    the value is $0$, for every rule of this kind that is not the zero function. One also knows the quotient of two areas, if the second is not $0$.'
+- part: Where one sign is not enough
+  ask: 'Why is one sign enough for areas in a plane, and not for areas in space?'
+  say: 'In a plane a line has two sides. In space there is a whole circle of directions round it. Two unit squares over $v$ at a right angle have the areas
+    $1$ and $1$, and the one over the sum has $\sqrt2$, which is none of the numbers $\pm1 \pm 1$.'
 - part: Which rule for more vectors?
   ask: 'Let a map of two vectors be linear in each. It can be $0$ for equal vectors, or change its sign when they are exchanged. Which of the two says more,
     and why?'
-  say: 'The rule for equal vectors. Put $v + w$ into both places, and the change of sign follows, over every field. The other way round one gets only $2f(v,
-    v) = 0$. Where $2 = 0$ this says nothing: over the field with two elements $f(x, y) = xy$ satisfies $f(x, y) = -f(y, x)$, and $f(1, 1) = 1$.'
+  say: 'The rule for equal vectors. With it slides change nothing, and the change of sign follows, over every field. The other way round one gets only
+    $2f(v, v) = 0$. Where $2 = 0$ this says nothing: over the field with two elements $f(x, y) = xy$ satisfies $f(x, y) = -f(y, x)$, and $f(1, 1) = 1$.'

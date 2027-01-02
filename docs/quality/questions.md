@@ -48,14 +48,7 @@ Fewer good ones are better than a job filled with a weak one. Say in the report 
 
 For each text look for **one problem** that is worth an evening or several days. Picking comes first. The library holds nearly 6,000 problems, and some hard ones stand where nobody looks for them. Two are enough, and none is a good answer if you have looked: a problem that is only long is worse.
 
-It gets a page of its own, and a file attaches it to the reading. So no place has to be kept free in the text. The form of these pages is being made in pull request 3838. Until it is merged, write what you found into `library/problems/candidates/<id of the reading>.yaml`. A problem that exists already is named by its ID, with the reason and the cleaner question, if it needs one:
-
-```yaml
-- pick: x.grp.free.tietze.17
-  why: The question does not name the idea, and the reading gives all that it needs.
-```
-
-One that you made is written out with its whole solution:
+It will get a page of its own, and a file will attach it to the reading. So no place has to be kept free in the text. The form of these pages is being made in pull request 3838. Until it is merged, write what you found into `library/problems/candidates/<id of the reading>.yaml`, in the form below. A problem that exists is named with `pick`, and with a cleaner question if it needs one. One that you made is written out with its whole solution. **A candidate has no hints.**
 
 ```yaml
 reading: dev.nt.squares.circle.three-hundred-and-sixteen
@@ -73,7 +66,13 @@ candidates:
   uses_subjects: [numbers]
   for: reading          # reading, path, or assessment
   origin: a question of Steinhaus, in our words     # or "ours". Never copy the words of a book or a competition.
+  found: How one could come to the solution, and what one would try first in vain.
+  next:                 # a further question, for those who have solved it
+    ask: …
+    answer: …
   by: Opus 5.6
+- pick: x.grp.free.tietze.17     # another example: a problem that the library has
+  why: The question does not name the idea, and the reading gives all that it needs.
 ```
 
 **Somebody else solves it first.** The one who checks the text gets the question without the solution, works on it, and then says where they began, what they tried in vain, and whether the question gives a decision away. A language model that solves it says nothing about how hard it is for a student. Until students have tried it, the size is a guess.

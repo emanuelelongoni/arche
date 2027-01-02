@@ -1,0 +1,50 @@
+# Two proofs of one bound: the hunt through halves, and the top of the lead. Every strut is a true dependence.
+alt: >-
+  At the top the bound: if no slope is larger than M, the average is not larger than M. Two ways lead to it. On the left the hunt, which keeps
+  the better half again and again. It uses that closed spans, one inside the other, have a common point. On the right the mean value theorem, which
+  rests on the slope 0 at a highest point, and on the theorem that there is a highest and a lowest point. Both ways use that a slope is the limit of averages,
+  and both use a line without gaps.
+caption: 'Both ways need a line without gaps, each for its own purpose. The hunt needs a point on which the spans close, and the other way needs a top. And both use the slope only as the number to which averages go.'
+height: {wide: 690, narrow: 780}
+ground: {wide: 530, narrow: 640}
+rooms:
+  bound:
+    text: 'No slope above $M$,<br>no average above $M$'
+    wide: [50, 60, 40, 92]
+    narrow: [50, 60, 62, 104]
+    tone: goal
+  hunt:
+    text: '**The hunt**<br>keep a half that is<br>not slower'
+    wide: [20, 290, 30, 116]
+    narrow: [22, 300, 41, 130]
+  exact:
+    text: '**The mean value theorem**<br>the average is a slope'
+    wide: [76, 210, 38, 96]
+    narrow: [75, 220, 48, 130]
+  level:
+    text: 'At the top of the<br>lead the slope is $0$'
+    wide: [76, 380, 34, 96]
+    narrow: [76, 410, 46, 110]
+  nested:
+    text: 'Spans inside each<br>other have a<br>common point'
+    wide: [15, 480, 26, 112]
+    narrow: [19, 470, 37, 122]
+  slope:
+    text: 'A slope is where<br>averages go'
+    wide: [47, 440, 27, 80]
+    narrow: [52, 575, 39, 74]
+    tone: shared
+  gaps:
+    text: 'A line without gaps'
+    wide: [50, 630, 36, 70]
+    narrow: [50, 735, 90, 62]
+    tone: ground
+struts:
+  - [hunt, bound, 14, 0]
+  - [exact, bound, 14, 0]
+  - [level, exact, 14, 0]
+  - [nested, hunt, 14, 0]
+  - [slope, hunt, 12, [0, 50]]
+  - [slope, level, 12, 0]
+  - [gaps, nested, 14, [0, -130]]
+  - [gaps, level, 12, [130, 175]]

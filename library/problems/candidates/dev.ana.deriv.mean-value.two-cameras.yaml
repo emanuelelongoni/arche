@@ -1,0 +1,68 @@
+reading: dev.ana.deriv.mean-value.two-cameras
+candidates:
+- title: Two numbers on the dashboard
+  asks: >-
+    A dashboard shows two numbers: the speed at this moment, and the average speed since the start of the trip. (At the start itself the second number is
+    still empty.) The car has a speed at every moment of the trip, the first and the last included, and at the end it is exactly as fast as it was at the start. Must there be a
+    moment, after the start and before the end, at which the two numbers agree?
+  decisions:
+  - take the average since the start as a function of its own, and ask where it is greatest or least
+  - see that the two numbers agree where the slope of this average is 0, and not where the speed is greatest
+  - give the average a value at the start, the speed there, so that it is continuous on a closed interval
+  - exclude that its highest and lowest points both lie at the ends, and use for this that the speeds at the two ends are equal
+  solution: >-
+    Yes. Let the trip last from the time a to the time b, and let f(x) be the way made up to the time x, so f(a) = 0. Nothing changes in the question if one
+    subtracts from f the way of a car with the constant speed f'(a): both numbers on the dashboard become smaller by f'(a). So let f'(a) = f'(b) = 0.
+    Let A(x) = f(x)/(x - a) for a < x <= b, and A(a) = 0. This is the average since the start. It is continuous for x > a, and also at a, because f'(a) = 0 is
+    the limit of these averages. For x > a the quotient rule gives A'(x) = (f'(x) - A(x))/(x - a). So the two numbers agree at x exactly if A'(x) = 0. Look for a highest or
+    a lowest point of A between a and b. If A(b) = 0, then A is 0 at both ends, and by Rolle's theorem there is a point between them with A' = 0. If A(b) > 0, then
+    A'(b) = -A(b)/(b - a) < 0. So just before b the average is greater than A(b). Hence the highest value of A is not taken at b, and not at a either, because A(a) = 0 < A(b).
+    It is taken at a point between them, and there A' = 0. If A(b) < 0, look at -f.
+  needs: [dev.ana.deriv.mean-value.two-cameras]
+  uses_subjects: [analysis]
+  for: reading
+  origin: a theorem of T. M. Flett (A mean value theorem, Mathematical Gazette 42, 1958), in our words
+  found: >-
+    One first looks at the moment when the needle is highest, or applies the mean value theorem to f. Both speak about the average of the whole trip, and not about the average
+    so far. Drawing helps: the average since the start is the slope of the line from the first point of the graph, and the two numbers agree where this line is a tangent.
+    Turn a line about the first point until it only just touches the graph. Then the slope of the line is greatest or least, and this is the function to look at.
+  next:
+    ask: Is the condition that the speeds at the two ends are equal needed?
+    answer: >-
+      Without it the answer can be no. With f(x) = x^2 from 0 to 1 the needle shows 2x, and the average since the start is x. They agree at no moment after the start.
+  by: Opus 5.6
+- title: Exactly, with photographs only
+  asks: >-
+    The hunt through halves finds a moment at which the car was too fast. Change the hunt so that it proves the mean value theorem: there is a moment strictly between a and b
+    at which the slope is exactly the average. You may use that a continuous function on an interval skips no value, and that closed intervals, each inside the one before, have a common
+    point. But nobody may speak of a highest or a lowest point.
+  decisions:
+  - demand of each span that it has exactly the same average as the one before, and not one that is at least as large
+  - see that the spans may run into an end if one halves carelessly, and prevent it, for example with three parts
+  - slide a span of fixed length between two parts with averages on different sides
+  - see to it that the new span keeps away from both ends of the old one
+  solution: >-
+    Subtract the straight line with the same values at a and b. So let f(a) = f(b) = 0, and look for a slope 0. Let a span from p to q with f(p) = f(q) be given, and let d = (q - p)/3.
+    Let D(s) = f(s + d) - f(s) for p <= s <= q - d. This is continuous, and D(p) + D(p + d) + D(p + 2d) = f(q) - f(p) = 0. If D(p + d) = 0, take the span from p + d to p + 2d. If not, then
+    one of D(p) and D(p + 2d) has the other sign, for otherwise the sum would not be 0. So between p + d and the place with the other sign there is an s with D(s) = 0, and s is neither p nor p + 2d.
+    Take the span from s to s + d. In both cases the new span has equal values at its ends, a third of the length, and it lies strictly between p and q. Begin with p = a and q = b, and go on for
+    ever. The spans have a common point t, and it lies strictly between a and b. There f has a slope. All these spans contain t, their lengths go to 0, and their averages are 0. So f'(t) = 0.
+  needs: [dev.ana.deriv.mean-value.two-cameras, dev.ana.cont.universal-chord.kilometre-nobody-ran]
+  uses_subjects: [analysis]
+  for: path
+  origin: a proof in the manner of D. Pompeiu, in our words
+  found: >-
+    One tries halves first. If the two halves have different averages, a span of half the length can be slid from one to the other, and on the way it has the right average. But if both halves have
+    the right average, only the first or the second half is at hand, and the spans may close on a or on b, where f need not have a slope. With three parts there is one in the middle.
+    Halves work too, with care. If both halves of the whole have the right average, keep the first, which does not contain b. In the next step one can slide, and then the new span contains neither end,
+    or both halves are right again, and the second of them does not contain a.
+  next:
+    ask: >-
+      Send this hunt after the second car of the reading, which drives at $120$ for the first $80$ seconds and at $165$ for the rest of the four minutes. Its needle never stands at
+      $150$. Where does the hunt end, and what are the averages on the way?
+    answer: >-
+      It ends at the jump, and the average is $150$ every time. For if a span has the average $150$, one third of its time lies before the jump and two thirds after it, because
+      $\frac13 \cdot 120 + \frac23 \cdot 165 = 150$. So its thirds have the averages $120$, $165$ and $165$, and sliding from the first to the second gives a span a third as long that
+      is again cut one to two by the jump. Everything begins anew. The averages are $150, 150, 150, \dots$, and still there is no speed at the moment on which the spans close. So it is
+      not enough that the averages of the chosen spans settle. The last step of the proof needs the slope at $t$. Halving around the same moment gives $150, 135, 150, 135, \dots$
+  by: Opus 5.6

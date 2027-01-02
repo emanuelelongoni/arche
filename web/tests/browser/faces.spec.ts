@@ -336,3 +336,75 @@ test("where the library has no titles for the hinge, the page is whole", async (
   await expect(page.locator(".face footer").getByRole("link", { name: "Reference" })).toBeVisible();
   await expect(page.locator(".hinge")).toHaveCount(0);
 });
+
+test("a sign opens by hand and by keyboard, nothing is cut off, and the sheet keeps its height", async ({ page }) => {
+  // The places are compared, so the boxes must not be on their way.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const face = await open(page, "signs");
+  const boxes = face.locator(".signs button");
+  const opened = face.locator('.signs button[aria-expanded="true"]');
+  await expect(opened).toHaveAccessibleName("infinity");
+  const height = (await face.locator(".signs").boundingBox())!.height;
+  const all = face.getByRole("button", { name: "for all", exact: true });
+  await all.click();
+  await expect(opened).toHaveCount(1);
+  await expect(opened).toHaveAccessibleName("for all");
+  expect((await face.locator(".signs").boundingBox())!.height).toBe(height);
+  const link = face.locator(".signs li a").first();
+  expect((await page.request.get((await link.getAttribute("href"))!)).status()).toBe(200);
+  // Closed by a second press, and by Escape from one of its entries.
+  await all.click();
+  await expect(opened).toHaveCount(0);
+  await page.keyboard.press("Enter");
+  await expect(opened).toHaveAccessibleName("for all");
+  await page.keyboard.press("Tab");
+  await expect(link).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(opened).toHaveCount(0);
+  await expect(all).toBeFocused();
+  // The arrows go to the neighbour, and down to the box below.
+  const at = (await all.boundingBox())!;
+  await page.keyboard.press("ArrowDown");
+  const below = (await page.locator(":focus").boundingBox())!;
+  expect(below.y).toBeGreaterThan(at.y);
+  expect(below.x).toBeLessThanOrEqual(at.x + at.width / 2);
+  expect(below.x + below.width).toBeGreaterThan(at.x + at.width / 2);
+  await page.keyboard.press("ArrowRight");
+  expect((await page.locator(":focus").boundingBox())!.x).toBeGreaterThan(below.x);
+  expect(await boxes.count()).toBeGreaterThan(60);
+});
+
+test("every sign that opens has room for its entries, on each width", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const face = await open(page, "signs");
+  for (const width of [320, 390, 699, 700, 999, 1000, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 800 });
+    await expect(async () => expect((await face.locator(".signs").boundingBox())!.width).toBeLessThanOrEqual(width)).toPass();
+    const short = await face.locator(".signs").evaluate(async (sheet) => {
+      const out: string[] = [];
+      for (const b of sheet.querySelectorAll("button")) {
+        if (b.getAttribute("aria-expanded") === "false") b.click();
+        await new Promise((r) => requestAnimationFrame(r));
+        const box = b.parentElement!.getBoundingClientRect();
+        for (const a of b.parentElement!.querySelectorAll("a")) {
+          const r = a.getBoundingClientRect();
+          if (r.top < box.top || r.bottom > box.bottom || r.right > box.right + 1) out.push(`${b.ariaLabel}: ${a.textContent}`);
+        }
+        if (!b.parentElement!.querySelector("a")) out.push(`${b.ariaLabel}: nothing`);
+      }
+      return out;
+    });
+    expect(short, String(width)).toEqual([]);
+  }
+});
+
+test("where the library has no signs, the page is whole", async ({ page }) => {
+  await page.route("**/faces/signs.json", (r) => r.fulfill({ json: [] }));
+  await page.clock.setSystemTime(new Date(`${plus(FIRST_FACE, FACE_PLAN.indexOf("signs"))}T12:00:00+01:00`));
+  const answer = page.waitForResponse("**/faces/signs.json");
+  await page.goto("/");
+  await page.locator(".face").scrollIntoViewIfNeeded();
+  await answer;
+  await expect(page.locator(".face footer").getByRole("link", { name: "Reference" })).toBeVisible();
+  await expect(page.locator(".signs")).toHaveCount(0);
+});

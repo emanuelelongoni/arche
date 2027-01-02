@@ -1,7 +1,7 @@
 // Reference, the catalogue, has another face each day under the page of the day: components/faces. Chosen in advance, like the days.
 import { plus, short } from "../days/days";
 
-export type FaceId = "film" | "descent" | "quilt" | "formulas" | "struck" | "numbers" | "overprint" | "line" | "spiral" | "stripes" | "hinge";
+export type FaceId = "film" | "descent" | "quilt" | "formulas" | "struck" | "numbers" | "overprint" | "line" | "spiral" | "stripes" | "hinge" | "signs";
 
 export interface Face {
   id: FaceId;
@@ -20,12 +20,13 @@ export const FACES: Record<FaceId, Face> = {
   spiral: { id: "spiral", look: "Crimson on pink. All questions of the catalogue in one spiral that winds inwards without end." },
   stripes: { id: "stripes", look: "Upright stripes in nine soft colours, a row for each subject. Each stripe is a family, as wide as it has entries." },
   hinge: { id: "hinge", look: "Black typewriter letters on vermilion. Titles that share one word, which stands on a strip of white, and turn to another when it is pressed." },
+  signs: { id: "signs", look: "Aubergine on mint. Signs of mathematics, each stretched to fill a box of a printer's case, the larger the more entries use it; one that is pressed swells, and the others make room." },
 };
 
 /** The first day that has a face. At a release it is set to the day of the release, as long as no reader has seen one. */
 export const FIRST_FACE = "2026-12-31";
 /** One for each day, in advance. A day that is over is never changed; new faces go to the end. */
-export const FACE_PLAN: FaceId[] = ["film", "descent", "quilt", "formulas", "struck", "numbers", "overprint", "line", "spiral", "stripes", "hinge"];
+export const FACE_PLAN: FaceId[] = ["film", "descent", "quilt", "formulas", "struck", "numbers", "overprint", "line", "spiral", "stripes", "hinge", "signs"];
 
 /** The face of a day. After the last one that was planned they come round again, and so they do before the first. */
 export function faceOn(date: string): Face {

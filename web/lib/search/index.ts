@@ -1,5 +1,6 @@
 // What the search looks through: every page of the site that somebody could want to go to, with its names, its
 // words and its formulas. `npm run build` makes it and puts it into the pack; where the library has changed since, it is made again at the first question.
+import { begin, failure } from "../diagnostics/probe";
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
@@ -256,13 +257,26 @@ export function packed(x: Index): Record<keyof typeof FILES, string | Buffer> {
 const g = globalThis as typeof globalThis & { __archeSearch?: Index };
 export function index(): Index {
   if (g.__archeSearch) return g.__archeSearch;
-  if (!existsSync(/*turbopackIgnore: true*/ FILES.words)) return (g.__archeSearch = make());
+  const end = begin("index");
+  try {
+    const saved = fromPack();
+    g.__archeSearch = saved ?? make();
+    end?.(saved ? "packed" : "rebuilt");
+    return g.__archeSearch;
+  } catch (e) {
+    end?.(failure(e));
+    throw e;
+  }
+}
+
+function fromPack(): Index | null {
+  if (!existsSync(/*turbopackIgnore: true*/ FILES.words)) return null;
   const { docs, terms, written, n, stamp: of } = JSON.parse(readFileSync(/*turbopackIgnore: true*/ FILES.words, "utf8")) as Pick<Index, "docs" | "terms" | "written"> & { n: number; stamp: string };
   // Where the library itself is, an index of an older library is not used.
-  if (existsSync(path.join(/*turbopackIgnore: true*/ ROOT, "library", "atoms")) && of !== stamp()) return (g.__archeSearch = make());
+  if (existsSync(path.join(/*turbopackIgnore: true*/ ROOT, "library", "atoms")) && of !== stamp()) return null;
   const file = readFileSync(/*turbopackIgnore: true*/ FILES.numbers);
   const all = file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength);
   const mid = 4 * (terms.length + 1);
   let rows: string[] | undefined;
-  return (g.__archeSearch = { docs, terms, written, rows: () => (rows ??= readFileSync(/*turbopackIgnore: true*/ FILES.rows, "utf8").split("\f")), first: new Uint32Array(all, 0, terms.length + 1), at: new Uint32Array(all, mid, n), weight: new Uint8Array(all, mid + 4 * n, n) });
+  return { docs, terms, written, rows: () => (rows ??= readFileSync(/*turbopackIgnore: true*/ FILES.rows, "utf8").split("\f")), first: new Uint32Array(all, 0, terms.length + 1), at: new Uint32Array(all, mid, n), weight: new Uint8Array(all, mid + 4 * n, n) };
 }

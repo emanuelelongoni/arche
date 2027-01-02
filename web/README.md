@@ -65,6 +65,8 @@ npm run check:pages -- http://localhost:3100
 
 ## How fast it is
 
+[Local reader and MCP diagnostics](OBSERVABILITY.md) covers opt-in measurements, the kill switch, synthetic faults and the limits of each signal. Leave it off for ordinary use.
+
 Readers come with weak phones and slow or costly lines. `node scripts/speed.mjs <site> phone` (or `weak`) says how a page does there; run it before and after a change that adds something to every page. What keeps the site light, and is easily lost:
 
 - **Letters.** `scripts/fonts.py` cuts Newsreader into one small file for each weight and part of the alphabet (`public/fonts/`). A page asks ahead for the upright letters only (`lib/letters.ts`). On the slow line, asking for four more files made the first text of a reading come at 8.1 seconds instead of 5.2. After a change of the weights in use, run the script again.
@@ -152,22 +154,15 @@ Reading needs no account. Someone who signs in, with a code sent to their email,
 
 ### Without a connection
 
-`public/sw.js`, a service worker, keeps the last 120 pages opened, with their files, and shows them when the network gives no answer. It is set up after six seconds, so as not to take the line from the page, and not at all where the browser is told to save data. A page counts as opened after the same time (`components/offline/Keeper.tsx`), since a link brings only part of it and the whole has to be asked for once more. An inquiry has a button that keeps all its readings. `/offline` lists what is kept and is shown for a page that is not. Whiteboards are only in the reader's browser, so one page stands in for all of them. Nothing under `/api` is ever kept. If it must be taken back, do not delete the file, since browsers would go on with the one they have: deploy one that does `self.registration.unregister()` and deletes the caches whose names begin with `arche-`. The tests run without it, except `offline.spec.ts`.
+`public/sw.js`, a service worker, keeps the last 120 pages opened, with their files, and shows them when the network gives no answer. It is set up after six seconds, so as not to take the line from the page, and not at all where the browser is told to save data. A page counts as opened after the same time (`components/offline/Keeper.tsx`), since a link brings only part of it and the whole has to be asked for once more. An inquiry has a button that keeps all its readings. `/offline` lists what is kept and is shown for a page that is not. Whiteboards are only in the reader's browser, so one page stands in for all of them. Nothing under `/api` is ever kept. If it must be taken back, do not delete the file, since browsers would go on with the one they have: deploy one that does `self.registration.unregister()` and deletes the caches whose names begin with `arche-`. The tests run without it, except `offline.spec.ts` and the cached-reading test in `diagnostics.spec.ts`.
 
 ### The nightly copy
 
 Neon's free plan can go back only 6 hours. So every night at 02:17 UTC Vercel asks for `/api/nightly` (`schedules` in `vercel.json`), and `app/api/nightly/route.ts` puts one file, `nightly/<date>.jsonl.gz`, into a private Vercel Blob store: the addresses, the records and the reviews of all accounts. Files older than 30 days are thrown away once the new one is there. It needs the store and `CRON_SECRET` (SETUP.md, part 2); until then it answers 401 or 501 and nothing is copied. The files are private but not encrypted by us: whoever can open the Vercel project can read them, as they can the database.
 
-To bring a copy back, download the file from the store, on the Vercel dashboard under **Storage**, and run
+For the offline check and a disposable recovery exercise, see the [recovery runbook](RECOVERY.md). The command previews counts only. Without independent evidence of account continuity and erasures it refuses writes. A new registration at the same address has no claim on the earlier work. Never reset every reader’s `life` to bring a copy back.
 
-```sh
-DATABASE_URL=… node scripts/bring-back.mjs 2026-12-31.jsonl.gz            # says what is in it and changes nothing
-DATABASE_URL=… node scripts/bring-back.mjs 2026-12-31.jsonl.gz --write
-```
-
-It adds what is missing and changes no row that is there. The tables must exist: open `/api/account` once before. A reader who has signed up again in the meantime gets their work under the new account. Each restored account also gets a new number for its `life`; a browser that remembers another then offers everything it holds, and both are put together, so what was written after the copy and is still in a browser is not lost. After going back in time by Neon's own means, do the same by hand: `update study_readers set life = extract(epoch from now())::bigint`.
-
-Do not keep a copy in this repository or on a page: it is public, and the file holds what people wrote.
+Keep copies and recovery evidence out of this repository, pages, logs and support threads.
 
 ## Online
 
@@ -179,5 +174,5 @@ The site is the Vercel project `arche`, at <https://www.arche.academy>; <https:/
 - **What it costs.** A deployment is billed for 3 to 5 minutes of building (about $0.05) and leaves about 1.2 GB of pages, which are billed for as long as Vercel keeps the deployment. At one for each merge, 77 on 25 December 2026, that is more than the plan includes; at three to five a day it is not. `npm run check:pages` against the live site asks for every page: run it after a deployment that needs checking, not after each merge.
 - **How it finds the library.** The pages made at build read the library as they do here. The server that makes atom pages has no `library/atoms`: `npm run build` first writes all atoms into two files in `web/.pack` (`writePack` in `lib/repo.ts`) and the plan into a third, and `outputFileTracingIncludes` in `next.config.ts` names these and the few other files read at run time. A page that needs another file at run time needs it named there. Where `library/atoms` exists, the pack is never read.
 - **Atom pages** are kept by Vercel's cache from the first visit until the next deployment.
-- **Visits and speed** are counted by Vercel without cookies ([`components/Counted.tsx`](components/Counted.tsx)). The address is sent without its query, so what somebody searched for is not. Vercel bills visits at $0.03 for a thousand.
+- **Visits and speed** on the hosted site are counted by Vercel without cookies ([`components/Counted.tsx`](components/Counted.tsx)). The address is sent without its query, so what somebody searched for is not. Vercel bills visits at $0.03 for a thousand.
 - **Search engines** are asked not to list the site. One value decides this, `SEARCH_ENGINES_MAY_LIST` in [`lib/site.ts`](lib/site.ts): set it to `true` and deploy to undo it. There is deliberately no `robots.txt` that keeps crawlers out; the file says why.

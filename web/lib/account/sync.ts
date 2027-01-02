@@ -3,6 +3,7 @@
 // is written it is sent; when a window comes back into view, and now and then while it is in use, it
 // asks what other devices have written. Without a connection everything waits here.
 import { useSyncExternalStore } from "react";
+import { begin, count, failure } from "../diagnostics/probe";
 import { VERSION } from "../study/backup";
 import { anew, onOwed, owed, owes, reader, settle } from "../study/store";
 import type { Question, Reply } from "./papers";
@@ -24,16 +25,40 @@ export const useSync = () => useSyncExternalStore((f) => (users.add(f), () => vo
 const packed = async (q: Question) => new Response(new Blob([JSON.stringify(q)]).stream().pipeThrough(new CompressionStream("gzip"))).blob();
 const unpacked = async (r: Response) => (await new Response(r.body!.pipeThrough(new DecompressionStream("gzip"))).json()) as Reply;
 
+function problem(e: unknown) {
+  const why = failure(e);
+  try { if (why === "failed" && !navigator.onLine) return "offline"; } catch {}
+  return why;
+}
+
 async function round(): Promise<State> {
   const refused = new Set<string>();
   let again = false;
   for (;;) {
     const { since, life, send } = await owed(refused);
-    const r = await fetch("/api/papers", { method: "POST", body: await packed({ reader: reader!.id, form: VERSION, since, life, send }), headers: { "content-type": "application/octet-stream" }, signal: AbortSignal.timeout(60_000) });
+    // A poll sends no edits and cannot be an acknowledgement. There is no enqueue timestamp:
+    // measure the oldest last edit in this batch, excluding tombstones, only when observing.
+    const ack = send.length ? begin("ack") : undefined;
+    if (ack) {
+      try {
+        const oldest = Math.min(...send.map((s) => s.paper?.changed ?? Infinity));
+        const age = Date.now() - oldest;
+        count("age", age >= 0 ? "ok" : "unknown", age);
+      } catch { count("age", "unknown"); }
+    }
+    let r: Response;
+    try {
+      r = await fetch("/api/papers", { method: "POST", body: await packed({ reader: reader!.id, form: VERSION, since, life, send }), headers: { "content-type": "application/octet-stream" }, signal: AbortSignal.timeout(60_000) });
+    } catch (e) {
+      ack?.(problem(e));
+      throw e;
+    }
     if (!r.ok) {
+      ack?.(r.status === 408 || r.status === 504 ? "timeout" : r.status >= 500 ? "failed" : "refused");
       const { why, life } = (await r.json().catch(() => ({}))) as { why?: string; life?: number };
       if (why === "life" && !again) {
         again = true;
+        count("sync", "retry");
         await anew(life!);
         continue;
       }
@@ -44,9 +69,24 @@ async function round(): Promise<State> {
       }
       return why === "signin" || why === "reader" ? "signin" : why === "full" || why === "old" ? why : "away";
     }
-    const reply = await unpacked(r);
+    let reply: Reply;
+    try {
+      reply = await unpacked(r);
+    } catch (e) {
+      ack?.(problem(e));
+      throw e;
+    }
+    if (ack) {
+      try {
+        const accepted = reply.taken.length;
+        ack(accepted ? "ok" : reply.bad.length ? "refused" : "unknown", accepted);
+      } catch { ack("unknown"); }
+    }
     await settle(send, reply);
-    reply.bad.forEach((id) => refused.add(id));
+    reply.bad.forEach((id) => {
+      refused.add(id);
+      count("settle", "refused");
+    });
     if (!send.length && !reply.more) return refused.size ? "bad" : (await owes()) ? "ahead" : "same";
   }
 }
@@ -61,7 +101,16 @@ export function sync(): Promise<void> {
     try {
       do {
         again = false;
-        const once = () => round().catch((): State => "away");
+        const once = () => {
+          const end = begin("sync");
+          if (!end) return round().catch((): State => "away");
+          const retry = state !== "start" && state !== "same" && state !== "ahead";
+          if (retry) count("sync", "retry");
+          return round().then((next) => {
+            end(next === "same" ? (retry ? "recovered" : "ok") : next === "ahead" ? "unknown" : next === "away" ? "failed" : "refused");
+            return next;
+          }, (e): State => { end(problem(e)); return "away"; });
+        };
         say(navigator.locks ? await navigator.locks.request("arche-sync", once) : await once());
       } while (again && (state === "ahead" || state === "same"));
     } finally {

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { visitRecorded } from "./reading";
 import { signIn } from "./account";
 
 const READING = "/read/dev.grp.cosets.lagrange.equal-cosets";
@@ -41,4 +42,28 @@ test("a flood is stopped, and what is not a report is refused", async ({ request
   expect(await send({ page: "/", said: "x" })).toBe(429);
   expect(await send({ page: "/", said: "x" }, "192.0.2.8")).toBe(200);
   expect((await request.get("/api/report")).status()).toBe(403);
+});
+
+test("a passage selected before the scripts arrive can still be reported", async ({ page }) => {
+  let resume!: () => void;
+  const scripts = new Promise<void>((resolve) => (resume = resolve));
+  await page.route("**/_next/static/**/*.js*", async (route) => {
+    await scripts;
+    await route.continue();
+  });
+  let quote: string;
+  try {
+    await page.goto(READING, { waitUntil: "commit" });
+    quote = await page.locator("main p").first().evaluate((paragraph) => new Promise<string>((resolve) => {
+      const selection = getSelection()!;
+      document.addEventListener("selectionchange", () => resolve(selection.toString().replace(/\s+/g, " ").trim().slice(0, 30)), { once: true });
+      selection.selectAllChildren(paragraph);
+    }));
+  } finally {
+    resume();
+  }
+  expect(quote).not.toBe("");
+  await visitRecorded(page);
+  await page.getByRole("button", { name: "Report a mistake" }).click();
+  await expect(page.locator(".mistake q")).toContainText(quote);
 });

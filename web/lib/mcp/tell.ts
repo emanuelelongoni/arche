@@ -1,4 +1,5 @@
 // The library in plain text, for an assistant and not for a page: Markdown with LaTeX, and names with their ids.
+import { begin, failure } from "../diagnostics/probe";
 import { developments, shownIn } from "../developments";
 import { gathered } from "../inquiries";
 import { exercise } from "../review/exercise";
@@ -27,13 +28,25 @@ const ALL = new Set([...READINGS, ...Object.keys(KIND).filter((k) => k !== "solu
 
 export async function find(asked: string, kind: string | undefined, most: number): Promise<string> {
   const { hits } = await answer(asked, { most, kinds: !kind ? ALL : new Set(kind === "reading" ? READINGS : [kind]) });
-  if (!hits.length) return `Nothing in the library answers to "${asked}". That may mean that Archē does not have it yet.`;
-  return hits
-    .map(({ doc: { id } }) => {
-      const d = developments().get(id) ?? gathered().get(id);
-      return d ? `- Reading: ${plain(d.title)} (${id}) ${addressOf(id)}` : `${line(id)} ${addressOf(id)}`;
-    })
-    .join("\n");
+  // Resolving the hits can itself load the library. Keep this separate from search.
+  const end = begin("lookup");
+  try {
+    if (!hits.length) {
+      end?.("empty");
+      return `Nothing in the library answers to "${asked}". That may mean that Archē does not have it yet.`;
+    }
+    const text = hits
+      .map(({ doc: { id } }) => {
+        const d = developments().get(id) ?? gathered().get(id);
+        return d ? `- Reading: ${plain(d.title)} (${id}) ${addressOf(id)}` : `${line(id)} ${addressOf(id)}`;
+      })
+      .join("\n");
+    end?.("ok");
+    return text;
+  } catch (e) {
+    end?.(failure(e));
+    throw e;
+  }
 }
 
 const leanOf = (a: Atom) =>

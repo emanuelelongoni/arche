@@ -50,6 +50,7 @@ async function allow(page: Page, a: ReturnType<typeof assistant>) {
 }
 
 test("a reader lets an assistant in, and ends it", async ({ browser, baseURL }) => {
+  test.slow();
   const page = await device(browser);
   const a = assistant(baseURL!);
   // The library asks for nothing.

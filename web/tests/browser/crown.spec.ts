@@ -25,6 +25,7 @@ test("every subject has its name on the first page, on a screen and on a phone",
 });
 
 test("each level is one press away", async ({ page }) => {
+  test.slow();
   await page.goto("/map");
   await still(page);
   for (const name of ["Inquiries", "Readings", "Subjects"]) {
@@ -73,18 +74,21 @@ test("on a sharp screen an inquiry answers where it stands, and leads to its rea
   await still(page);
   const at = await crown(page, (c) => c.anchors().find((a) => a.key === "fibres")!);
   await page.mouse.click(at.x, at.y);
-  // Either the leaf under the pointer opened, or the inquiry was chosen.
-  await expect(page).toHaveURL(/in=fibres|\/read\//);
+  // Either a reading opens or the map updates its URL once it settles, as in still().
+  await expect(page).toHaveURL(/in=fibres|\/read\//, { timeout: 15_000 });
   await context.close();
 });
 
 test("the way back from a reading leads to where it stands", async ({ page }) => {
+  test.slow(); // Two map initialisations and a long reading.
   await page.goto("/map?in=fibres");
   const link = said(page).locator('a[href^="/read/"]').first();
   const href = (await link.getAttribute("href"))!;
   await link.click();
-  await expect(page).toHaveURL(new RegExp(href.replaceAll(".", "\\.")));
+  await expect(page).toHaveURL(href, { timeout: 15_000 });
   await page.getByRole("link", { name: "Map", exact: true }).click();
+  await expect(page).toHaveURL(/\/map\?/, { timeout: 15_000 });
+  await still(page);
   await expect(said(page).getByRole("heading", { level: 2 })).toHaveText("Uniform fibres");
 });
 

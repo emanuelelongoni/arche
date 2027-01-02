@@ -33,7 +33,7 @@ A list would be long. So look at smaller coins first.
 :::pause
 Take several pairs of coins, and turn the row round each time. What do you notice? And for which coins is there no last amount?
 +++
-Below each amount that cannot be paid stands one that can, and below each amount that can be paid stands one that cannot. So exactly half of the row is missing. There is no last amount if the two values have a common divisor greater than $1$, because then only its multiples can be paid.
+Below each amount that cannot be paid stands one that can, and below each amount that can be paid stands one that cannot. So exactly half of the row is missing. There is no last amount if the two values have a common divisor greater than $1$, because then only its multiples can be paid. And with a coin of $1$ there is none, because nothing is missing.
 :::
 
 Coins of $4$ and $6$ pay only even amounts, so there is no last one. But if the two values have no common divisor greater than $1$, and neither of them is $1$, the same thing happens each time: *an amount that cannot be paid is one that can be paid, seen in a mirror.* So exactly half of the row is missing.
@@ -189,7 +189,7 @@ But the solutions for $0$ act on the others as *shifts*, which can be done one a
 :::pause no
 Between the solutions $(1, 1)$ and $(6, -2)$ of $3x + 5y = 8$ lies the midpoint. Is it a solution in integers too?
 +++
-The midpoint is $(\tfrac72, -\tfrac12)$. It lies on the line, but not on the grid. In the plane, [means of points are points again](/read/dev.grp.actions.torsor.points-without-origin). On the grid the weights must be whole numbers too. If $A$, $B$ and $C$ are solutions, then $A + B - C$ is always one, because it reaches $c + c - c$.
+The midpoint is $(\tfrac72, -\tfrac12)$. It lies on the line, but not on the grid. In the plane, [means of points are points again](/read/dev.grp.actions.torsor.points-without-origin). On the grid one can be sure of a solution only if the weights, whose sum is $1$, are also whole numbers. If $A$, $B$ and $C$ are solutions, then $A + B - C$ is always one, because it reaches $c + c - c$.
 :::
 
 ::drills solutions
@@ -202,7 +202,7 @@ Take your two numbers again. Look for a positive number that is reached, but onl
 
 ::live nt-division/own-pair show=books
 
-There are infinitely many ways to a number, and among them none was special. But now that nothing may be negative, a single one decides. Take coins of $3$ and $5$. Somebody pays $23$ with six threes and one five. They can exchange five of the threes for three fives, and pay with one three and four fives. Such an exchange does not change the amount: $x$ falls by $5$, and $y$ rises by $3$. Begin with any way in which $x$ is not negative. There is one, since the opposite exchange makes $x$ larger. Then exchange as long as $x$ does not become negative. In the end $x$ is one of $0, 1, 2, 3, 4$. All ways differ by such exchanges, so wherever one begins, one ends at the same way. It is the one with the fewest threes, and so with the most fives. *If even here the number of fives is negative, nobody can pay the amount.* And if it is not negative, we have just paid.
+There are infinitely many ways to a number, and unless it is $0$, none of them was special. But now that nothing may be negative, a single one decides. Take coins of $3$ and $5$. Somebody pays $23$ with six threes and one five. They can exchange five of the threes for three fives, and pay with one three and four fives. Such an exchange does not change the amount: $x$ falls by $5$, and $y$ rises by $3$. Begin with any way in which $x$ is not negative. There is one, since the opposite exchange makes $x$ larger. Then exchange as long as $x$ does not become negative. In the end $x$ is one of $0, 1, 2, 3, 4$. All ways differ by such exchanges, so wherever one begins, one ends at the same way. It is the one with the fewest threes, and so with the most fives. *If even here the number of fives is negative, nobody can pay the amount.* And if it is not negative, we have just paid.
 
 So we need only look at $x$ from $0$ to $4$. Write the numbers $3x + 5y$ into [a table][^table]. The integer $y$ may be anything.
 
@@ -221,10 +221,10 @@ It is always $7$. The half turn takes the place $(x, y)$ to $(4 - x, -1 - y)$, a
 $$3(4 - x) + 5(-1 - y) = 7 - (3x + 5y) .$$
 :::
 
-The half turn takes each $n$ to $7 - n$. For one place to the right adds $3$, and then the partner moves one place to the left and loses $3$. It is the same with $5$ for up and down. So the sum never changes. And the half turn puts the line on itself and exchanges its two sides. So of the two numbers $n$ and $7 - n$ *exactly one can be paid*. This is the mirror. In the row the amounts of both kinds are mixed. In the table a single line separates them, and one can see that they change places.
+The half turn takes each $n$ to $7 - n$. For one place to the right adds $3$, and then the partner moves one place to the left and loses $3$. It is the same with $5$ for up and down. So the sum is the same for all pairs, and $0$ and $7$ are one of them. And the half turn puts the line on itself and exchanges its two sides. So of the two numbers $n$ and $7 - n$ *exactly one can be paid*. This is the mirror. In the row the amounts of both kinds are mixed. In the table a single line separates them, and one can see that they change places.
 
 :::figure mirror
-The amounts from $0$ to $7$ in the table. Each line goes through the centre and joins two amounts with the sum $7$. One of them lies above the line between $y = 0$ and $y = -1$, and one below.
+The amounts from $0$ to $7$ in the table. Each line between two circles goes through the centre and joins two amounts with the sum $7$. One of the two lies above the horizontal line between $y = 0$ and $y = -1$, and one below.
 :::
 
 Two friends can try it. They share a bill of $7$, each has coins of $3$ and $5$ only, and nobody gives change, not even the friend. *However they divide the bill into two whole amounts, one of them can pay and the other cannot.*

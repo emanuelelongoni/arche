@@ -1,0 +1,20 @@
+follows: [dev.nt.squares.descent.times-one-hundred-and-thirty]
+size: days
+helps:
+- |-
+  - Which pairs do you find? Write them in a row, the smallest first. Do neighbours in the row have something to do with each other?
+  - Of the three things, $x$, $y$ and the quotient, which one would you hold fast?
+  - In the reading large solutions led to small ones. What would a step down be here?
+- |-
+  Hold $y = 5$ fast. For which $x$ does $5x$ divide $x^2 + 26$? You find $2$ and $13$, with the same quotient. Calculate $2 + 13$ and $2 \cdot 13$. Why just these values?
+- |-
+  If the quotient $k$ and $y$ are fixed, $x$ solves the quadratic equation $X^2 - kyX + (y^2 + 1) = 0$. This equation has a *second* solution. Is it an integer? Is it positive? Which of the two is smaller than $y$?
+found: |-
+  The pairs $(1, 1), (2, 1), (5, 2), (13, 5), (34, 13)$ hang together like a chain, since each shares a number with the next. So one holds the shared number fast and asks what the two partners have in common. They are the two solutions of one quadratic equation. Once one knows this, the old idea of the descent does the rest: take the smallest pair, and see why it cannot be made smaller.
+next:
+  ask: Put $3$ in place of $1$. So let $xy$ divide $x^2 + y^2 + 3$. Is there again only one quotient?
+  answer: |-
+    No, there are exactly two, $4$ and $5$. The step down is the same, with $x' = \frac{y^2 + 3}x$ and the same quotient. Let $(x, y)$ with $x \ge y$ be a pair with the smallest sum for its quotient.
+
+    If $x = y$, then $x^2$ divides $3$, so $x = 1$, and the quotient is $5$. If $x > y$ and $y \ge 3$, then $x' \le \frac{y^2 + 3}{y + 1} \le y < x$, and the pair was not the smallest. For $y = 2$ the number $x > 2$ has to divide $7$, so $x = 7$ and $x' = 1$, and it was not the smallest either. For $y = 1$ the number $x > 1$ divides $4$. Then $x = 2$ gives the quotient $4$, and $x = 4$ gives $5$.
+origin: A classical question. The words are ours.

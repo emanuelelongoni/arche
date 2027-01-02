@@ -82,18 +82,18 @@ function partsOf(blocks: Block[]): { heading: string; blocks: Block[] }[] {
 }
 
 /** A reading, or with `page` the page of an atom, which is written in the same form. `again`: its questions for coming back. */
-export function Reading({ blocks, id, page, again, sections = [] }: { blocks: Block[]; id?: string; page?: PageView; again?: Map<string, Again>; sections?: { html: string }[] }) {
+export function Reading({ blocks, id, page, again, sections = [], exercises = false }: { blocks: Block[]; id?: string; page?: PageView; again?: Map<string, Again>; sections?: { html: string }[]; /** What stands under "Problems" are exercises here: the problems of its path have pages of their own. */ exercises?: boolean }) {
   if (!again?.size)
     return (
       <article>
-        <Blocks blocks={blocks} all={blocks} id={id} page={page} />
+        <Blocks blocks={blocks} all={blocks} id={id} page={page} exercises={exercises} />
       </article>
     );
   return (
     <article>
       <ComeBack>
         {partsOf(blocks).map((p, i) => {
-          const inside = <Blocks blocks={p.blocks} all={blocks} id={id} page={page} under={underProblems(p.heading, false)} />;
+          const inside = <Blocks blocks={p.blocks} all={blocks} id={id} page={page} under={underProblems(p.heading, false)} exercises={exercises} />;
           const a = again.get(sections[i - 1]?.html ?? "");
           return a ? (
             <Part key={i} heading={p.heading} ask={a.ask} say={a.say}>
@@ -113,7 +113,7 @@ export function Reading({ blocks, id, page, again, sections = [] }: { blocks: Bl
 
 /** `all`: every block of the page, since one part may ask about what was written in another.
  *  `under`: these blocks stand under the heading "Problems", which is not among them. */
-function Blocks({ blocks, all, id, page, under = false }: { blocks: Block[]; all: Block[]; id?: string; page?: PageView; under?: boolean }) {
+function Blocks({ blocks, all, id, page, under = false, exercises = false }: { blocks: Block[]; all: Block[]; id?: string; page?: PageView; under?: boolean; exercises?: boolean }) {
   let problems = under;
   return (
     <>
@@ -167,7 +167,7 @@ function Blocks({ blocks, all, id, page, under = false }: { blocks: Block[]; all
               <section key={i} className={problems ? "write atom" : "write"} id={b.name} data-kind={problems ? "problem" : undefined}>
                 {problems ? (
                   <div className="atom__head">
-                    <span className="atom__kind">{kindName("problem")}</span>
+                    <span className="atom__kind">{exercises ? "Exercise" : kindName("problem")}</span>
                     {b.title && <h3 className="atom__title" dangerouslySetInnerHTML={{ __html: b.title }} />}
                   </div>
                 ) : (

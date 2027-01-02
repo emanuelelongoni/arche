@@ -1,0 +1,20 @@
+follows: [dev.nt.squares.three.a-line-through-a-sphere, dev.nt.squares.four.the-bad-case]
+size: evening
+helps:
+- |-
+  - Which numbers do you find? Make a list, and go on for longer than you think is necessary.
+  - Which numbers can be excluded at once?
+  - If $x$, $y$ and $z$ are known, $t$ is known too. How many numbers are really free?
+- |-
+  The list begins with $0, 2, 4, 6, 8, \dots$ Try to get $28$. Where have you met $28$ before?
+- |-
+  $28$ is the first even number that is not a sum of *three* squares. So look for three numbers $a, b, c$ with $a^2 + b^2 + c^2 = x^2 + y^2 + z^2 + t^2$. Add $x$ to each of the other three.
+found: |-
+  The list of even numbers looks complete up to $26$, and who stops there proves something false. At $28$ one has to remember the numbers $4^a(8b + 7)$. So four numbers with the sum $0$ should be three numbers in disguise. It does not help to put $t = -x - y - z$, because then mixed terms appear. One looks for three combinations in which the four play the same part. $x + y$, $x + z$ and $x + t$ are such: the other three sums of two are the same numbers with the opposite sign.
+next:
+  ask: Now let the four integers add up to $1$. Which numbers can the sum of their squares be?
+  answer: |-
+    All odd positive integers, without an exception. That $n$ is odd one sees as before. Conversely let $n$ be odd and positive. Then $4n - 1$ is $3$ modulo $8$, so [it is a sum of three odd squares](/read/dev.nt.squares.three.a-line-through-a-sphere), $4n - 1 = a^2 + b^2 + c^2$. The number $1 + a + b + c$ is even, and if one changes the sign of $a$, it changes by $2a$, which is $2$ modulo $4$. So one may suppose that it is divisible by $4$. Put
+    $$\begin{aligned}x &= \tfrac{1 + a + b + c}4, & y &= \tfrac{1 + a - b - c}4,\\ z &= \tfrac{1 - a + b - c}4, & t &= \tfrac{1 - a - b + c}4 .\end{aligned}$$
+    $x$ is an integer, and so are the others, since for example $x - y = \frac{b + c}2$. The sum is $1$. And the sum of the squares is $\frac4{16}(1 + a^2 + b^2 + c^2) = n$, because all mixed terms cancel.
+origin: Ours, as far as we know, in this form. That four such numbers hide three is well known.

@@ -1,0 +1,47 @@
+id: x.nt.counting-squares.exactly-2027.solution
+kind: solution
+cluster: nt-counting-squares
+status: draft
+title: A centre without ties
+gist: From a well-chosen centre no two crossings are equally far away, so they enter a growing circle one at a time.
+body: |-
+  *The answer*
+
+  Yes, and there is one for each of the numbers $0, 1, 2, 3, \dots$
+
+  *The argument*
+
+  Let the lines of the paper be one unit apart, so that the crossings are the points with integer coordinates.
+
+  *Step 1.* No two crossings are equally far from $M = \left(\sqrt2, \frac13\right)$. Suppose that $(a, b)$ and $(c, d)$ are equally far from $M$:
+  $$(a - \sqrt2)^2 + \left(b - \tfrac13\right)^2 = (c - \sqrt2)^2 + \left(d - \tfrac13\right)^2 .$$
+  Multiply out and sort:
+  $$2\sqrt2\,(c - a) = c^2 + d^2 - a^2 - b^2 - \tfrac23(d - b) .$$
+  The right side is a fraction. If $a \ne c$, then $\sqrt2$ would be a fraction too. So $a = c$, and what is left is $(d - b)\left(d + b - \frac23\right) = 0$. Since $b + d$ is an integer, it is not $\frac23$. So $b = d$, and the two crossings are the same.
+
+  *Step 2.* For each integer $k \ge 0$ there is a circle around $M$ with exactly $k$ crossings inside it. In each disc there are only finitely many crossings. So one can put all crossings in a row by their distance from $M$, and by the first step no two have the same place. For $k \ge 1$ choose a radius between the distances of number $k$ and number $k + 1$. Then exactly $k$ crossings lie inside. For $k = 0$ take a radius smaller than the first distance, which is not $0$ because $M$ is not a crossing. $\blacksquare$
+source:
+  path: docs/proposals/problems/README.md
+  original: true
+references: []
+solves: x.nt.counting-squares.exactly-2027
+requires: []
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: No ties
+  output: No two crossings are equally far from $M = \left(\sqrt2, \frac13\right)$.
+- id: s2
+  title: One after the other
+  output: For each integer $k \ge 0$ there is a circle around $M$ with exactly $k$ crossings inside it.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The crossings are the points with integer coordinates.
+  used_in:
+  - s1
+  - s2

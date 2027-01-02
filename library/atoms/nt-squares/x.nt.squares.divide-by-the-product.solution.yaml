@@ -1,0 +1,64 @@
+id: x.nt.squares.divide-by-the-product.solution
+kind: solution
+cluster: nt-squares
+status: draft
+title: The other solution
+gist: Fix the quotient and one of the two numbers. The quadratic equation for the other number has a second solution,
+  and it is smaller.
+body: |-
+  *The answer*
+
+  The quotient is always $3$, and there are infinitely many pairs: $(1, 1)$, $(2, 1)$, $(5, 2)$, $(13, 5)$ and so on.
+
+  *The argument*
+
+  *Step 1.* Let $x^2 + y^2 + 1 = kxy$ with positive integers, and $x' = ky - x$. Then $x'$ is a positive integer, $xx' = y^2 + 1$, and $x'^2 + y^2 + 1 = kx'y$. For a fixed $y$ the number $x$ is a solution of $X^2 - kyX + (y^2 + 1) = 0$. The two solutions have the sum $ky$ and the product $y^2 + 1$. So the other one is $x'$. It is an integer because of the sum, and positive because of the product.
+
+  *Step 2.* If $x > y$, then $x' < x$. For $x \ge y + 1$ gives
+  $$x' = \frac{y^2 + 1}x \le \frac{y^2 + 1}{y + 1} \le y < x .$$
+
+  *Step 3.* The quotient is $3$. Suppose that $k$ is the quotient of some pair. Among all pairs with this quotient take one for which $x + y$ is smallest, and let $x \ge y$, since one may exchange the two numbers. If $x > y$, then $(x', y)$ would be a pair with the same quotient and a smaller sum. So $x = y$. Then $x^2$ divides $2x^2 + 1$, so it divides $1$. So $x = y = 1$ and $k = 3$.
+
+  *Step 4.* There are infinitely many pairs. Begin with $(1, 1)$. If $(x, y)$ is a pair with $x \ge y$, then $(3x - y, x)$ is one too, by the first step with the two numbers exchanged. And $3x - y \ge 2x > x$. So the larger number grows each time. $\blacksquare$
+source:
+  path: docs/proposals/problems/README.md
+  original: true
+references: []
+solves: x.nt.squares.divide-by-the-product
+requires: []
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The second solution
+  output: Let $x^2 + y^2 + 1 = kxy$ with positive integers, and $x' = ky - x$. Then $x'$ is a positive integer, $xx'
+    = y^2 + 1$, and $x'^2 + y^2 + 1 = kx'y$.
+- id: s2
+  title: It is smaller
+  output: If $x > y$, then $x' < x$.
+  after:
+  - s1
+- id: s3
+  title: The quotient
+  output: The quotient is $3$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: The pairs
+  output: There are infinitely many pairs.
+  after:
+  - s1
+hypotheses:
+- hypothesis: $x$ and $y$ are positive integers.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $xy$ divides $x^2 + y^2 + 1$.
+  used_in:
+  - s1
+  - s3

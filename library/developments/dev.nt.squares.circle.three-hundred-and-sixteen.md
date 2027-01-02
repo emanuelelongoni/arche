@@ -146,6 +146,26 @@ What would you take with you? Say it to yourself in a few words, and then compar
 
 ## Problems
 
+:::write root-twenty proof | The radius $\sqrt{20}$
+How many crossings lie in the disc with the radius $\sqrt{20}$ around a crossing, the centre included? Find the number with the odd numbers, and then by counting the columns of the picture.
++++ hint
+Divide $20$ by $1, 3, 5, \dots, 19$.
++++
+$20 - 6 + 4 - 2 + 2 - 1 + 1 - 1 + 1 - 1 = 17$, for the divisors $1, 3, \dots, 19$. Four times this is $68$, and with the centre $69$.
+
+Column by column: for $x = 0$ we have $|y| \le 4$, so $9$ crossings. For $x = \pm1$, $\pm2$ it is $|y| \le 4$ too, for $x = \pm3$ it is $|y| \le 3$, and for $x = \pm4$ it is $|y| \le 2$. Together $9 + 18 + 18 + 14 + 10 = 69$.
+:::
+
+:::write another-centre proof | Another centre
+Now let the centre of the circle be any point of the paper, and not a crossing. Two things were said about the number of crossings in the disc: it is close to the area, and it is $1$ more than four times an alternating sum. Which of them is still true, and why?
++++ hint
+Go through both proofs. Where does the centre come in?
++++
+The first one stays true, with the same bound. The proof put a square around each *crossing* of the disc and compared the figure with two discs around the centre. It never used that the centre is a crossing.
+
+The second one does not stay true. It sorted the crossings by $n = x^2 + y^2$, the square of the distance from the centre, and this is an integer only because the centre is a crossing. For example, in the disc with the radius $\frac12$ around the middle between two neighbouring crossings there are exactly $2$ crossings. This is not $1$ more than a multiple of $4$.
+:::
+
 :::write quarter proof | The number of divisors on average
 Let $\tau(n)$ be the number of all positive divisors of $n$. Show that $\tau(1) + \dots + \tau(N)$ differs from $N\left(1 + \frac12 + \frac13 + \dots + \frac1N\right)$ by at most $N$. Why does the cut at $\sqrt N$ not make the rest small here, as it did above?
 +++ hint
@@ -159,3 +179,15 @@ The rest is even at least a quarter of the whole sum. For this sum counts the pa
 :::
 
 ::problem x.nt.counting-squares.hexagons
+
+:::write forty-per-cent proof | Forty per cent
+Show that from some $N$ on fewer than $40$ per cent of the numbers $1, \dots, N$ are sums of two squares.
++++
+The text says something about the *average* of $r(n)$: it goes to $\pi$. If many numbers were sums of two squares, and each of them had many ways, the average would be too large. So one needs a lower bound for $r(n)$. At first one sees $r(n) \ge 4$, because with $(x, y)$ also $(-y, x)$, $(-x, -y)$ and $(y, -x)$ are ways. This gives the share $\frac\pi4$, which is about $79$ per cent. It is not enough. But mostly there are *eight*.
+
+*A proof.* Let $n = x^2 + y^2 \ge 1$. If $x \ne 0$, $y \ne 0$ and $|x| \ne |y|$, then order and signs give $8$ different ways. Otherwise $n$ is a square or twice a square. Up to $N$ there are at most $\sqrt N$ squares and at most $\sqrt N$ doubles of squares. Let $B$ be the number of the sums of two squares from $1$ to $N$. At least $B - 2\sqrt N$ of them have $8$ ways or more. So
+$$8\left(B - 2\sqrt N\right) \le \sum_{n=1}^N r(n), \quad\text{that is,}\quad \frac BN \le \frac18 \cdot \frac1N\sum_{n=1}^N r(n) + \frac2{\sqrt N} .$$
+For $N \to \infty$ the right side goes to $\frac\pi8 = 0.3926\dots$ So from some $N$ on it is below $0.4$.
+
+(In truth the share goes to $0$. But for this one has to look at the prime factors.)
+:::

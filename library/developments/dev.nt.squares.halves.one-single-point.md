@@ -151,16 +151,6 @@ What would you take with you? Say it to yourself in a few words, and then compar
 
 ## Problems
 
-:::write eisenstein proof | The same with a triangle
-Let $\Lambda'$ be the set of the complex numbers $a + b\sqrt{-3}$ with integers $a, b$. (a) How far is the middle of a cell from the corners? (b) Add the middles. Show that each complex number is closer than $1$ to a point of the larger set.
-+++ hint
-For (b) use the first set. When is the nearest point at the distance $1$?
-+++
-(a) The cells are rectangles with the sides $1$ and $\sqrt3$. The middle is at the distance $\sqrt{\frac14 + \frac34} = 1$ from the corners.
-
-(b) Let $z = x + y\sqrt{-3}$. Choose integers $a, b$ with $|x - a| \le \frac12$ and $|y - b| \le \frac12$. Then $|z - (a + b\sqrt{-3})|^2 = (x - a)^2 + 3(y - b)^2 \le \frac14 + \frac34 = 1$. It is $1$ only if both differences are $\pm\frac12$, and then $z$ itself is a middle.
-:::
-
 :::write five-factors proof | A factorisation of five
 Write $5 = \delta\bar\delta$ with a $\delta \in \mathcal H$ whose coordinates are halves of odd numbers. Then find an $\varepsilon$ of the norm $1$ for which $\delta\bar\varepsilon$ has integer coordinates, and calculate this product.
 +++ hint
@@ -171,4 +161,40 @@ $20 = 9 + 9 + 1 + 1$, so take $\delta = \frac12(3 + 3i + j + k)$. For $\varepsil
 $\delta\bar\varepsilon = \beta \cdot 2\bar\varepsilon + 1 = (1 + i)(-1 + i - j - k) + 1$. Here $(1 + i)(-1 + i - j - k) = -1 + i - j - k - i - 1 - k + j = -2 - 2k$. So $\delta\bar\varepsilon = -1 - 2k$, with the norm $1 + 4 = 5$.
 :::
 
+:::write middles-plane proof | Middles in the plane
+Somebody wants to improve the numbers $x + yi$ as well and admits the middle $h = \frac12(1 + i)$ and all $h + x + yi$ with integers $x, y$. Every point of the plane is now much closer to one of the numbers. Why is this still a bad idea?
++++ hint
+Which two things did we check for the middles in four dimensions?
++++
+The products lead out of the set: $h^2 = \frac14(1 + 2i - 1) = \frac i2$. This is neither a number with integer coordinates nor a middle.
+
+Could one admit the products too? Then $h^4 = -\frac14$ and $h^8 = \frac1{16}$ come in, and the powers of $h^8$ become as small as one likes. So there are numbers other than $0$ as close to $0$ as one likes. The norm is no longer an integer, and "take an element of the smallest norm" has lost its meaning. In four dimensions the middles are good numbers because their norm is an integer and their products stay in the set. That they fill the holes is not enough.
+:::
+
 ::problem x.nt.counting-squares.hurwitz-count
+
+:::write eisenstein proof | The same with a triangle
+Let $\Lambda'$ be the set of the complex numbers $a + b\sqrt{-3}$ with integers $a, b$. (a) How far is the middle of a cell from the corners? (b) Add the middles. Show that each complex number is closer than $1$ to a point of the larger set.
++++ hint
+For (b) use the first set. When is the nearest point at the distance $1$?
++++
+(a) The cells are rectangles with the sides $1$ and $\sqrt3$. The middle is at the distance $\sqrt{\frac14 + \frac34} = 1$ from the corners.
+
+(b) Let $z = x + y\sqrt{-3}$. Choose integers $a, b$ with $|x - a| \le \frac12$ and $|y - b| \le \frac12$. Then $|z - (a + b\sqrt{-3})|^2 = (x - a)^2 + 3(y - b)^2 \le \frac14 + \frac34 = 1$. It is $1$ only if both differences are $\pm\frac12$, and then $z$ itself is a middle.
+:::
+
+:::write how-far-help proof | How far do middles help?
+In $n$ dimensions take all points with integer coordinates and also all middles, the points whose coordinates are all halves of odd numbers. For which $n$ is every point of the space closer than $1$ to one of these points?
++++ hint
+Where are the points now that are far from everything?
++++
+One could think of the middles of the cells, as in the text. But these points belong to the set now. So one has to look for new holes, and they are where neither kind of point is near.
+
+*The answer:* exactly for $n \le 7$.
+
+*For $n \le 7$.* Let $t_j$ be the distance of the $j$-th coordinate to the nearest integer. So $0 \le t_j \le \frac12$, and the distance to the nearest half of an odd number is $\frac12 - t_j$. The squares of the distances to the nearest integer point and to the nearest middle are $A = \sum t_j^2$ and $B = \sum\left(\frac12 - t_j\right)^2$. For $0 \le t \le \frac12$ we have $t^2 + \left(\frac12 - t\right)^2 = \frac14 - 2t\left(\frac12 - t\right) \le \frac14$. So $A + B \le \frac n4$, and the smaller one of the two is at most $\frac n8 < 1$.
+
+*For $n \ge 8$.* Take a point with four coordinates $\frac12$ and all others $0$. Each integer point differs from it by at least $\frac12$ in four places, and each middle does so in the other $n - 4 \ge 4$ places. So all distances are at least $1$.
+
+So in eight dimensions the same thing happens again that made the middles necessary in four: one single distance is exactly $1$.
+:::

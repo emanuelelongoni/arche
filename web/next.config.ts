@@ -27,7 +27,7 @@ const config: NextConfig = {
   // What the server reads at run time, for a deployment that has only the files it is given.
   // The atoms and the plan come from the pack that `npm run build` writes.
   outputFileTracingIncludes: {
-    "/**": [".pack/{atoms.bin,index.json,plan.json,welcome.json,readings.json,drills.json}", "../library/developments/*.md", "../library/developments/*/figures/*", "../library/developments/*/checks/*", "../library/pages/*", "../library/pages/figures/*", "../library/placement/*", "../library/paths/*", "../library/inquiries/*.yaml", "../library/inquiries/*/text.md", "../library/rubrics/*.yaml", "../library/drills/background.yaml", "../library/mistakes/*.yaml", "../library/drills/families/*", "../library/drills/figures/*", "../library/techniques/*.yaml", "../library/false-claims.yaml", "../library/index/**/*.json"],
+    "/**": [".pack/{atoms.bin,index.json,plan.json,welcome.json,readings.json,drills.json}", "../library/developments/*.md", "../library/developments/*/figures/*", "../library/developments/*/checks/*", "../library/pages/*", "../library/pages/figures/*", "../library/placement/*", "../library/paths/*", "../library/inquiries/*.yaml", "../library/problems/*.yaml", "../library/problems/paths/*.yaml", "../library/inquiries/*/text.md", "../library/rubrics/*.yaml", "../library/drills/background.yaml", "../library/mistakes/*.yaml", "../library/drills/families/*", "../library/drills/figures/*", "../library/techniques/*.yaml", "../library/false-claims.yaml", "../library/index/**/*.json"],
     "/mcp": ["lib/mcp/skills/**/*", ...SEARCH],
     "/api/find": SEARCH,
     "/api/lean": [".pack/lean.br"],

@@ -11,6 +11,7 @@ import { Answer } from "../../../components/study/Answer";
 import { assignments } from "../../../lib/assignments";
 import { written, type Written } from "../../../lib/written";
 import { inOrder, inquiry, inquiries, plan, type Member } from "../../../lib/inquiries";
+import { practiceOf } from "../../../lib/problems";
 import { inline, md, plainText } from "../../../lib/render";
 import { signsIn } from "../../../lib/study/words";
 import "../inquiry.css";
@@ -96,6 +97,14 @@ export default async function InquiryPage({ params }: Props) {
           <section className="links">
             <h2>{text ? "And to the side" : "Off the spine"}</h2>
             <Rows members={side} built={!q.designed && !text} />
+          </section>
+        )}
+        {practiceOf(q.name) && (
+          <section className="links" id="together">
+            <h2>All of it together</h2>
+            <p className="prose">
+              <Link href={`/practice/${q.name}`}>First moves, review, problems and a paper</Link>, when you have read the path.
+            </p>
           </section>
         )}
         {work.length > 0 && (

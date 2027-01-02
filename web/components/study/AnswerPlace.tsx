@@ -32,9 +32,11 @@ export interface PlaceProps {
   change: (f: (p: Paper) => Paper) => void;
   /** How often it was opened. */
   times: number;
+  /** Whether a review can be asked for here. */
+  review?: boolean;
 }
 /** What is inside an answer: the field, the handwriting and the review. It is fetched when somebody opens one (Answer.tsx). */
-export default function AnswerPlace({ id, title, size, signs, question, name, paper, change, times }: PlaceProps) {
+export default function AnswerPlace({ id, title, size, signs, question, name, paper, change, times, review: reviewed = true }: PlaceProps) {
   const page = usePathname();
   const [told, setTold] = useState("");
   const [asked, setAsked] = useState(false);
@@ -45,7 +47,7 @@ export default function AnswerPlace({ id, title, size, signs, question, name, pa
   const [open, setOpen] = useState(false);
   const [review, setReview] = useState<Told | null>(null);
   const look = () => {
-    if (reader && !open) void lastReview(id).then((r) => (setOpen(r.open), setReview((now) => now ?? r.review)), () => {});
+    if (reviewed && reader && !open) void lastReview(id).then((r) => (setOpen(r.open), setReview((now) => now ?? r.review)), () => {});
   };
   useEffect(look, [times]);
   const words = inWords(answer);
@@ -89,9 +91,11 @@ export default function AnswerPlace({ id, title, size, signs, question, name, pa
             Read my handwriting
           </button>
         )}
-        <button type="button" className="btn" disabled={!some || asked} onClick={() => void send()}>
-          Ask for a review
-        </button>
+        {reviewed && (
+          <button type="button" className="btn" disabled={!some || asked} onClick={() => void send()}>
+            Ask for a review
+          </button>
+        )}
         <span role="status">{told || (some ? "Kept as you write." : "")}</span>
       </p>
       {open && <p className="answer__note">For a review, your words are sent to Anthropic, whose model reads them. To have your handwriting read, a picture of it is sent there too. Your name is not sent.</p>}

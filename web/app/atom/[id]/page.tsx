@@ -15,6 +15,9 @@ import { NoIdea } from "../../../components/NoIdea";
 import { Sheet } from "../../../components/Sheet";
 import { Turns } from "../../../components/Turns";
 import { Answer } from "../../../components/study/Answer";
+import { Live } from "../../../components/study/Live";
+import "../../../components/study/practice.css";
+import { Stuck } from "../../../components/study/Stuck";
 import { Ready, Routes } from "../../../components/study/Routes";
 import { Way } from "../../../components/Way";
 import { entriesOf } from "../../../lib/chapters";
@@ -22,6 +25,7 @@ import { developments, shownIn } from "../../../lib/developments";
 import { cameFrom, turnName, turnsOf } from "../../../lib/false";
 import { againOf, STATEMENT } from "../../../lib/hands";
 import { gathered } from "../../../lib/inquiries";
+import { hardOf } from "../../../lib/problems";
 import { restsOn } from "../../../lib/next";
 import { pageOf } from "../../../lib/pages";
 import { REACH, splitReach } from "../../../lib/reach";
@@ -177,6 +181,7 @@ export default async function AtomPage({ params, searchParams }: Props) {
   const uses = usesOf(id);
   const back = reading ? `/read/${reading.id}#${id}` : crown;
   const title = labelHtml(id);
+  const hard = a.kind === "problem" ? hardOf(id) : null;
   // Without a title of its own it is not given its first words twice.
   const bare = isUntitled(id);
 
@@ -299,14 +304,50 @@ export default async function AtomPage({ params, searchParams }: Props) {
             How one comes to this, step by step: <Link href={`/read/${page.reading.id}`} dangerouslySetInnerHTML={{ __html: page.reading.title }} />
           </p>
         )}
-        {a.kind === "problem" && <Answer id={id} title={plainTitle(id)} signs={signsIn(a.body)} />}
-        {a.kind === "problem" && <NoIdea helps={helps} />}
+        {hard?.lab && (
+          <section className="work">
+            <h2>Try it</h2>
+            <Live name={hard.lab} state={{}} />
+          </section>
+        )}
+        {hard && (
+          <section className="work">
+            <h2>Your work</h2>
+            <p>It stays here until you come back.</p>
+            <Answer id={id} title={plainTitle(id)} signs={signsIn(a.body)} unfolded />
+          </section>
+        )}
+        {hard && <Stuck id={id} title={plainTitle(id)} helps={hard.helps} />}
+        {a.kind === "problem" && !hard && <Answer id={id} title={plainTitle(id)} signs={signsIn(a.body)} />}
+        {a.kind === "problem" && !hard && <NoIdea helps={helps} />}
         {near.solutions.length > 0 && (
           <details className="solution">
             <summary>Show a solution</summary>
             {near.solutions.map((s) => (
               <Html key={s} className="atom__body" html={atomBody(loadAtom(s)?.body ?? "")} />
             ))}
+            {hard && (
+              <>
+                <h4>How one could find it</h4>
+                <Html className="atom__body" html={hard.found} />
+                <h4>And now?</h4>
+                <Html className="atom__body" html={hard.next.ask} />
+                <details className="more">
+                  <summary>The answer to this one</summary>
+                  <Html className="atom__body" html={hard.next.answer} />
+                </details>
+                <p className="practice__from">
+                  It follows{" "}
+                  {hard.follows.map((f, i) => (
+                    <Fragment key={f.href}>
+                      {i > 0 && " and "}
+                      <Link href={f.href} prefetch={false} dangerouslySetInnerHTML={{ __html: f.title }} />
+                    </Fragment>
+                  ))}{" "}
+                  We guess that it takes {hard.size}. <span dangerouslySetInnerHTML={{ __html: hard.origin }} />
+                </p>
+              </>
+            )}
             {trains.length > 0 && (
               <>
                 <h4>This practises</h4>

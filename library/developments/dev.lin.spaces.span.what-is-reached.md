@@ -167,9 +167,31 @@ If no finite list spans $V$, the game may never end. [One can still get to the e
 
 This also works the other way round. If no witness speaks against a state, it can be reached, even if nobody has said how. [So one proves that all the lamps of a hall can be lit](/read/dev.lin.dual.transpose.all-lamps-on).
 
+## You know it, or you know nothing
+
+Take a sheet of paper and a friend, and no lamps at all. Your friend draws three circles, numbers them, and secretly marks some of them, perhaps none. You may point at some of the circles and ask: *is the number of marked ones among these even or odd?* You would like to know whether circle $1$ is marked.
+
+:::pause
+You ask about circles $1$ and $2$, and then about $2$ and $3$. Both times the answer is "odd". Which sets can your friend have marked? What do you know about circle $1$?
++++
+Either only $2$ is marked, or exactly $1$ and $3$ are. So you know nothing about circle $1$. But you know without asking that the number among $1$ and $3$ is even.
+:::
+
+On the board below there are four circles, and the page has marked some of them. At first half of all sets contain circle $1$. Try to get a hunch: ask until circle $1$ is not certain yet, but more sets speak for one answer than for the other.
+
+::live lin-spaces/secret
+
+You will not succeed. Write a question as a vector again, with $1$ at the circles to which you point. Your friend's answer is then the value of a linear map, which counts the marked ones up to even numbers. So the answers to two questions, added, are the answer to their sum. *What lies in the span of your questions you know without asking.*
+
+And if $t = (1, 0, 0, 0)$ is not in the span, there is a witness. It is zero on all your questions, and $1$ at $t$. Suppose that your friend changes the marks at exactly the circles that this witness counts: what was marked no longer is, and the others now are. Then every answer that you were given stays as it was, and the answer about circle $1$ is the other one. So the sets that fit your answers come in pairs, one with circle $1$ and one without. Exactly half of them contain it, as at the beginning.
+
+This is the game with the lamps, move for move. Let two players ask in turn. Each must ask something to which the answer is not known yet, and whoever makes it known whether circle $1$ is marked loses. What was possible is now what is known.
+
+The same holds over every field $K$. Let the secret be a linear map $V \to K$, and let its values on $S$ be told to you. If $v$ is in the span of $S$, you can calculate the value at $v$. If it is not, add multiples of a witness to the secret: the values on $S$ stay, and at $v$ every element of $K$ can occur. *In a vector space you know exactly what you can reach.* [More can be asked in this way](/read/dev.lin.rank.factor.from-what-you-know).
+
 ## The smallest subspace
 
-In all this we never looked at how the vectors of $R$ were put together. We used only that $R$ contains the switches and that sums and multiples do not lead out of it. In other words, $R$ is a subspace. There is a description of the span that says just this.
+On the boards we never looked at how the vectors of $R$ were put together. We used only that $R$ contains the switches and that sums and multiples do not lead out of it. In other words, $R$ is a subspace. There is a description of the span that says just this.
 
 The span is a subspace: a combination plus a multiple of a combination is again a combination. It contains every $s$ in $S$, since $s = 1s$. And if any subspace $U$ contains $S$, it contains all multiples and all sums of these, and so the whole span.
 
@@ -291,6 +313,8 @@ The board is finished: every new dial loses. But there are no two halves any mor
 
 And there is no witness, at least not among the whole numbers. If a map $T$ from the whole numbers to themselves respects sums and $T(4) = 0$, then $4\,T(1) = 0$. So $T(1) = 0$, and $T$ is zero everywhere. What forbids the brightness $2$ is the remainder on division by $4$. Its values lie in another world, in which four times $1$ is $0$.
 
+So here you can know more than you can reach. A shop sells eggs only in boxes of four, all eggs at the same price, and a box costs $12$. You cannot buy two eggs. But you know what two eggs cost.
+
 One more thing was lost when we left the switches: the count. Does every careful game with dials and $n$ lamps also have $n - 1$ safe moves? It does, but one cannot see it by doubling, for a board with a dial has infinitely many states from the first move on. One has to [exchange one vector for another](/read/dev.lin.dimension.size.changing-places), and what one finds is called the dimension.
 
 :::write whole-proof proof | One way or many, with nothing in front of you
@@ -307,6 +331,7 @@ Conversely let the writing be unique, and let $x$ be in $U \cap W$. Then $0 = 0 
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - To show that something can be reached, build it. To show that it cannot, find a linear map that is zero on all you may use and not zero on it. In a vector space one of the two is always there.
+- If you are told the values of a secret linear map on $S$, you know its value at $v$ exactly if $v$ is in the span of $S$. Otherwise every value is still possible.
 - If two ways lead to the same place, subtract one from the other, and ask where the difference lies.
 - The same vectors, written with $0$ and $1$, may reach everything over one field and less over another. Look at the numbers by which you divide. In the field they must not be $0$.
 - In a proof, use that the span is the *smallest* subspace, and leave the sums alone.

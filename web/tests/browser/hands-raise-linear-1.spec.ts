@@ -38,3 +38,23 @@ test("the game: a mistake is named, and Ben can begin", async ({ page }) => {
   await game.getByRole("button", { name: "Ben begins" }).click();
   await expect(game).toContainText("Ben built a");
 });
+
+test("the secret: known without asking, never a hunch, and then certain", async ({ page }) => {
+  await open(page, SPAN);
+  const plate = page.locator(".plate", { has: page.getByRole("button", { name: "Another secret" }) });
+  const ask = async (circles: number[]) => {
+    for (const i of circles) await plate.getByRole("button", { name: `Ask about circle ${i}` }).click();
+    await plate.getByRole("button", { name: "Ask", exact: true }).click();
+  };
+  await ask([]);
+  await expect(plate).toContainText("Ask about at least one circle.");
+  await ask([1, 2]);
+  await expect(plate).toContainText("4 of them contain circle 1, and 4 do not.");
+  await ask([2, 3]);
+  await ask([1, 3]);
+  await expect(plate).toContainText("You know this already: odd.");
+  await ask([1, 3, 1]);
+  await expect(plate).toContainText("Now you know: circle 1 is not marked.");
+  await plate.getByRole("button", { name: "Take the last question back" }).click();
+  await expect(plate).toContainText("2 of them contain circle 1, and 2 do not.");
+});

@@ -1,0 +1,21 @@
+id: ana.potential.shrink
+kind: statement
+cluster: ana-potential
+status: draft
+title: A map that shortens distances does not make a set larger
+gist: If the points of a set come closer together, its capacity does not grow, and so a set of capacity zero has very
+  small shadows.
+body: |-
+  Let $K\subset\mathbb R^2$ be compact and not empty, and let $\operatorname{cap}$ be the logarithmic capacity.
+
+  (a) Let $\varphi:K\to\mathbb R^2$ satisfy $|\varphi(x)-\varphi(y)|\le|x-y|$ for all $x,y\in K$. Then $\operatorname{cap}\varphi(K)\le\operatorname{cap}K$.
+
+  (b) Let $\operatorname{cap}K=0$. For each $a\in\mathbb R^2$ the set of the $r\ge0$ for which the circle $|x-a|=r$ meets $K$ has length $0$. In particular $K$ has area $0$.
+source:
+  path: docs/commissions/trust-2026-12/13-heat-and-grids.md
+  original: true
+references: []
+requires:
+- atom: ana.potential.capacity
+  capability: read
+  reason: Know the capacity and the equilibrium measure.

@@ -1,0 +1,22 @@
+id: ana.measure.weak-limit
+kind: statement
+cluster: ana-measure
+status: draft
+title: A limit for every sequence of distributions
+gist: However a total mass of one is spread over a compact space again and again, some of these ways approach one way.
+body: |-
+  Let $X$ be a compact metric space that is not empty, and let $\mu_1,\mu_2,\ldots$ be probability measures on its Borel sets.
+
+  (a) There are a subsequence $(\mu_{k_i})$ and a probability measure $\mu$ on the Borel sets of $X$ with
+  $$\int f\,d\mu_{k_i}\to\int f\,d\mu\qquad\text{for all continuous }f:X\to\mathbb R.$$
+  One says that $\mu_{k_i}$ converges *weakly* to $\mu$.
+
+  (b) If $\mu_{k_i}\to\mu$ weakly and $F\subseteq X$ is closed, then $\limsup_i\mu_{k_i}(F)\le\mu(F)$. So if $\mu_{k_i}(F)=1$ for all $i$, then $\mu(F)=1$.
+source:
+  path: docs/commissions/trust-2026-12/13-heat-and-grids.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.space
+  capability: read
+  reason: Know measures on Borel sets.

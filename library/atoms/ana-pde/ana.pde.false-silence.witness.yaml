@@ -1,0 +1,26 @@
+id: ana.pde.false-silence.witness
+kind: witness
+cluster: ana-pde
+status: draft
+title: A push in four dimensions
+gist: After a push in four dimensions the listener at the centre feels a suction that becomes weaker and never ends.
+body: |-
+  Let $n=4$, and let $g\ge0$ be smooth, $0$ for $|y|\ge1$ and positive for $|y|<1$. Such functions exist, for example $e^{-1/(1-|y|^2)}$ for $|y|<1$. Let $x=0$. For $t>1$ the formula of [[ana.pde.wave-dimensions]] with $N=1$ and $c=1$ is
+  $$u(0,t)=\frac12\cdot\frac1t\frac d{dt}\int_0^1\frac{\varrho^3m(\varrho)}{\sqrt{t^2-\varrho^2}}\,d\varrho=-\frac12\int_0^1\frac{\varrho^3m(\varrho)}{(t^2-\varrho^2)^{3/2}}\,d\varrho,$$
+  where $m(\varrho)$ is the mean of $g$ over the sphere with the radius $\varrho$ around $0$. As $m(\varrho)>0$ for $\varrho<1$, we have $u(0,t)<0$ for all $t>1$.
+
+  *What is true*
+
+  By [[ana.pde.wave-dimensions]] the claim is right for all odd $n\ge3$, and for no even $n$.
+source:
+  path: docs/commissions/trust-2026-12/13-heat-and-grids.md
+  original: true
+references: []
+refutes: ana.pde.false-silence
+requires:
+- atom: ana.pde.wave-dimensions
+  capability: apply
+  reason: Compute the solution at the centre.
+parts:
+- id: what-is-true
+  title: What is true

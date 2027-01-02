@@ -50,7 +50,7 @@ function Network() {
   const { x, witness } = reach(net, wish, dials === 1);
   const same = (o: Net) => o.n === net.n && o.edges.length === net.edges.length && o.edges.every(([a, b]) => net.edges.some(([c, d]) => a === c && b === d));
   const ties = net.edges.map(([a, b]) => `${a + 1}–${b + 1}`);
-  // The answer belongs to one question. Whoever changes anything is asked again.
+  // The answer is shown as long as the question is the one that was asked.
   const question = JSON.stringify([net, wish, dials]);
   const [told, tell] = useState("");
   const asked = wish.some(Boolean) && told !== question;
@@ -69,7 +69,7 @@ function Network() {
           {asked ? (
             <>
               <p className="big">Can this be reached?</p>
-              <p>{dials ? "Look for a way to turn the dials, or for signs + and − beside some lamps, such that every dial leaves the signed sum as it is." : "Look for switches to press, or for some lamps of which every switch changes an even number."}</p>
+              <p>{dials ? "Look for a way to turn the dials, or for signs + and − beside some lamps, such that every dial leaves the signed sum as it is, and at your state this sum is not 0." : "Look for switches to press, or for some lamps of which every switch changes an even number, while an odd number of them is lit in your state."}</p>
               <button type="button" className="drill__link" onClick={() => tell(question)}>
                 Show the answer
               </button>

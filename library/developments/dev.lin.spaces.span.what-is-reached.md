@@ -69,7 +69,7 @@ After two safe switches [there are two halves and nothing between them][^halves]
 With $n$ lamps there are $2^n$ states. After $k$ safe switches $2^k$ are useless, $2^k$ are losing, and together these are $2^{k+1}$. So there is a safe switch as long as $k < n - 1$, and none when $k = n - 1$. *A careful game with $n$ lamps has exactly $n - 1$ safe switches, whatever they are, and the next one loses.*
 
 :::recall mistake
-No move decided it. Whoever builds a losing switch too early only ends the game sooner. Each careful game has the same length, so the number of lamps alone decides who has to build the losing switch. You wrote:
+No move decided it. With three lamps, whoever begins and builds a losing switch early only loses sooner. Each careful game has the same length, so the number of lamps alone decides who has to build the losing switch. You wrote:
 :::
 
 :::note
@@ -131,7 +131,7 @@ This one line holds for switches and for dials. With switches $2 = 0$. Then $c =
 It is the number $2$ that matters. Dials can halve, and for switches $2$ is zero. You wrote:
 :::
 
-Now that $a$, $b$ and $c$ are all built, each lamp can be lit alone, by symmetry, and so every state is possible. In every field in which $1 + 1$ is not $0$, the vectors $a, b, c$ span everything. Over the field with two elements they span only $\{0, a, b, c\}$, four of the eight states.
+With dials, once $a$, $b$ and $c$ are built, each lamp can be lit alone, by symmetry, and so every state is possible. In every field in which $1 + 1$ is not $0$, the vectors $a, b, c$ span everything. Over the field with two elements they span only $\{0, a, b, c\}$, four of the eight states.
 
 ::drills fields
 
@@ -160,7 +160,7 @@ since sums and multiples of such vectors have this form too. And it is so in onl
 Let $T(r + \lambda t) = \lambda$. If one adds two vectors, their $\lambda$ are added, and the same goes for multiples. So $T$ is linear. It is zero on $R$, which contains $S$, and $T(t) = 1$.
 
 :::pause
-Play it once, with dials on three lamps. Only $a = (1, 1, 0)$ is built, and $t = (1, 0, 0)$. Go through $e_1 = (1, 0, 0)$, $e_2 = (0, 1, 0)$ and $e_3 = (0, 0, 1)$. Which of them are refused, and which witness comes out?
+Play it once, with dials on three lamps. Only $a = (1, 1, 0)$ is built, and $t = (1, 0, 0)$ is forbidden. Go through $e_1 = (1, 0, 0)$, $e_2 = (0, 1, 0)$ and $e_3 = (0, 0, 1)$. Which of them are refused, and which witness comes out?
 +++
 The first is $t$ itself and is refused. The second is refused too, for $a - e_2 = t$. So $e_2 = a - t$, and $T(e_2) = -1$. The third is harmless: with $a$ and $e_3$ the lamps $1$ and $2$ stay equally bright. So $T(e_3) = 0$, and the witness is $T(x, y, z) = x - y$. If somebody builds $b = (0, 1, 1)$ first, $e_3$ is refused as well, for $e_3 = b - e_2 = (b - a) + t$. Then $x - y + z$ comes out, the witness that we found before.
 :::
@@ -197,7 +197,7 @@ The same holds over every field $K$. Let the secret be a linear map $V \to K$, a
 
 ## The smallest subspace
 
-When we counted halves and when we looked for a witness, it did not matter how a vector of $R$ was put together. Three things mattered: $R$ contains the switches, sums and multiples do not lead out of it, and it contains nothing that is not forced by this. These three things describe the span completely.
+When we counted halves and when we looked for a witness, it did not matter how a vector of $R$ was put together. Three things mattered: $R$ contains $0$ and the switches, sums and multiples do not lead out of it, and it contains nothing that is not forced by this. In other words, $R$ is a subspace that contains the switches, and the smallest one. This describes the span completely.
 
 The span is a subspace: a combination plus a multiple of a combination is again a combination. It contains every $s$ in $S$, since $s = 1s$. And if any subspace $U$ contains $S$, it contains all multiples and all sums of these, and so the whole span.
 
@@ -250,7 +250,7 @@ And what can they do together? In a combination of Ann's and Ben's vectors colle
 Let $U$ and $W$ be subspaces of $V$. The set $U + W$ of all vectors $u + w$ with $u$ in $U$ and $w$ in $W$ is the smallest subspace that contains both.
 :::
 
-You know this row of five lamps already: each has a button, which changes the lamp and its neighbours. Ann holds the buttons of lamps $1$ and $2$, and Ben those of $4$ and $5$. At first all lamps were dark, and now lamp $3$ alone is lit.
+Five lamps stand in a row, as in one of the exercises above. Each has a button, which changes the lamp and its neighbours. Ann holds the buttons of lamps $1$ and $2$, and Ben those of $4$ and $5$. At first all lamps were dark, and now lamp $3$ alone is lit.
 
 :::pause
 Who was it?
@@ -275,6 +275,14 @@ If moreover $U \oplus W$ is the whole space $V$, then $U$ and $W$ are called *co
 :::
 
 ::drills parts
+
+:::write whole-proof proof | One way or many, with nothing in front of you
+Let $U$ and $W$ be subspaces of a vector space. Prove that every vector of $U + W$ can be written as $u + w$, with $u$ in $U$ and $w$ in $W$, in only one way, if and only if $U \cap W = \{0\}$.
++++
+Let $U \cap W = \{0\}$ and $u + w = u' + w'$. Then $u - u' = w' - w$. This vector lies in $U$ and in $W$, so it is $0$. Hence $u = u'$ and $w = w'$.
+
+Conversely let the writing be unique, and let $x$ be in $U \cap W$. Then $0 = 0 + 0 = x + (-x)$, where $x$ is in $U$ and $-x$ is in $W$. By uniqueness $x = 0$.
+:::
 
 ## A tempting mistake
 
@@ -304,14 +312,6 @@ The right side always lies in the left side. And one useful case is safe. If $W$
 [^dedekind]: There it is called [Dedekind's law](/atom/grp.cosets.dedekind-law).
 
 ::drills trap
-
-:::write whole-proof proof | One way or many, with nothing in front of you
-Let $U$ and $W$ be subspaces of a vector space. Prove that every vector of $U + W$ can be written as $u + w$, with $u$ in $U$ and $w$ in $W$, in only one way, if and only if $U \cap W = \{0\}$.
-+++
-Let $U \cap W = \{0\}$ and $u + w = u' + w'$. Then $u - u' = w' - w$. This vector lies in $U$ and in $W$, so it is $0$. Hence $u = u'$ and $w = w'$.
-
-Conversely let the writing be unique, and let $x$ be in $U \cap W$. Then $0 = 0 + 0 = x + (-x)$, where $x$ is in $U$ and $-x$ is in $W$. By uniqueness $x = 0$.
-:::
 
 ## Where one cannot divide
 
@@ -353,7 +353,7 @@ Each of the three switches was new, so $2^3 = 8$ states are possible. A board on
 
 Every switch has to change an even number of the marked lamps. Because of the first two, either all of the lamps $1, 2, 3$ are marked or none. Because of the third, none or two of the lamps $4, 5, 6$ are marked. And if all six are lit, the number of lit lamps among the marked ones must be odd. So $1, 2, 3$ are marked, and there are four sets: $\{1, 2, 3\}$, $\{1, 2, 3, 4, 5\}$, $\{1, 2, 3, 4, 6\}$ and $\{1, 2, 3, 5, 6\}$.
 
-For $\{1, 2, 3\}$ build a switch for lamp $4$ alone and one for lamp $5$ alone. Both are new, neither changes a marked lamp, and now $32$ states are possible. Each careful game that goes on from here ends with one of the four sets.
+For $\{1, 2, 3\}$ build a switch for lamp $4$ alone and one for lamp $5$ alone. Both are new, neither changes a marked lamp, and now $32$ states are possible. Every careful game that goes on from the three given switches ends with exactly one of the four sets.
 :::
 
 :::write whole-steps proof | Brightness six

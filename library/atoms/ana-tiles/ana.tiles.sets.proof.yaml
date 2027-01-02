@@ -1,0 +1,99 @@
+id: ana.tiles.sets.proof
+kind: proof
+cluster: ana-tiles
+status: draft
+title: Leaving out the places where the smaller set is dense
+gist: After the points near which the first set is dense have been taken out of the second one, the size is small. What
+  was taken out is at most half and is treated again.
+body: |-
+  *The idea*
+
+  Let $F$ be much smaller than $E$. The bound in the mean square gives $|E|^{1/2}|F|^{1/2}$, and we want nearly $|F|$. The loss comes from places where $F$ is dense. These places fill at most half of $E$. On the other half the size is as small as the quotient $|F|/|E|$, and the sum over the levels is much better. With the first half begin again.
+
+  *The argument*
+
+  Numbers $C$ depend only on $\varphi$. Let $A=|E|$ and $B=|F|$. We may assume that both are positive.
+
+  *Step 1.* If $A\le B$, the claim holds. By [[ana.tiles.square]] $\Lambda_S(f,h)\le CA^{1/2}B^{1/2}$, and this is at most $CA(\frac BA)^{1/q}$, since $\frac1q\ge\frac12$.
+
+  From now on let $B<A$, let $\alpha=\frac{6B}A$ and $\Omega=\{M1_F>\alpha\}$ with the maximal function of [[ana.lebesgue.maximal]]. This set is open, and by the maximal inequality $|\Omega|\le\frac{3B}\alpha=\frac A2$. Let $E'=E\setminus\Omega$, and $h'=h$ on $E'$ and $0$ elsewhere.
+
+  *Step 2.* Let $S_1$ be the set of the $s\in S$ with $I_s\not\subseteq\Omega$. Then $\Lambda_{S_1}(f,h')\le CB\bigl(1+\ln\frac AB\bigr)$. If $\|f\|_2=0$ or $|E'|=0$, there is nothing to prove. Each $I_s$ with $s\in S_1$ contains a point at which $M1_F\le\alpha$. So by [[ana.tiles.small-size]] the size of $S_1$ is at most $C\alpha$. Sort $S_1$ by [[ana.tiles.sorting]] with the set $E'$. We have $\|f\|_2\le B^{1/2}$ and $|E'|\le A$. So the level $n$ has at most the size $C\min(2^nB^{1/2},\frac BA)$ and the mass $\min(1,4^nA)$, and its trees have tops of the total length $C4^{-n}$ at most. By [[ana.tiles.tree]] it contributes at most
+  $$C\,4^{-n}\min(1,4^nA)\min\bigl(2^nB^{1/2},\tfrac BA\bigr).$$
+  For $2^n\le\frac{B^{1/2}}A$ this is at most $CA\,2^nB^{1/2}$, and these terms have at most the sum $CB$. For $\frac{B^{1/2}}A<2^n\le A^{-1/2}$ it is at most $CB$, and there are at most $C(1+\ln\frac AB)$ such $n$. For $2^n>A^{-1/2}$ it is at most $C4^{-n}\frac BA$, and these terms have at most the sum $CB$.
+
+  *Step 3.* Let $S_2$ be the set of the $s\in S$ with $I_s\subseteq\Omega$. Then $\Lambda_{S_2}(f,h')\le CB$. Consider all tiles in $S_2$ with the same $I$, and let $d=\frac{\operatorname{dist}(I,\mathbb R\setminus\Omega)}{|I|}$. For each $x$ at most one of their intervals $\omega_{s2}$ contains $\xi(x)$. So their sum is at most
+  $$\max_s|\langle f,\varphi_s\rangle|\int_{\mathbb R\setminus\Omega}\max_s|\varphi_s(x)|\,dx.$$
+  Let $p\notin\Omega$ be a point with the distance $d|I|$ from $I$. As $M1_F(p)\le\alpha$, for $k\ge0$ the points of $F$ at a distance less than $2^k|I|$ from $c(I)$ have at most the measure $2\alpha(2^k+d+1)|I|$. So $\int_Fw_I\le C\alpha(1+d)$, and by part (b) of [[ana.tiles.packets]] $|\langle f,\varphi_s\rangle|\le C\alpha(1+d)|I|^{1/2}$. By the same part the integral is at most $C|I|^{1/2}(1+d)^{-9}$, because all points outside of $\Omega$ have at least the distance $d|I|$ from $I$. So the tiles with the interval $I$ contribute at most $C\alpha|I|(1+d)^{-8}$.
+
+  The open set $\Omega$ of finite measure is the disjoint union of open intervals $J$ of finite length. Let $I\subseteq J$ and $|I|=\ell$. If $n$ dyadic intervals of the length $\ell$ in $J$ lie between $I$ and the nearer end of $J$, then $d\ge n$, and each $n$ occurs at most twice. So the $I\subseteq J$ of the length $\ell$ contribute at most $C\alpha\ell$. The sum over the powers $\ell\le|J|$ of $2$ is at most $C\alpha|J|$, and the sum over $J$ at most $C\alpha|\Omega|\le CB$.
+
+  *Step 4.* If $B<A$, then $\Lambda_S(f,h)\le CB\bigl(1+\ln\frac AB\bigr)^2$. By the second and third step the part $h'$ of $h$ contributes at most $CB(1+\ln\frac AB)$. The rest of $h$ lives on $E\cap\Omega$, which has at most the measure $\frac A2$. Repeat the argument with this set in place of $E$, as long as its measure is larger than $B$. This happens at most $1+\log_2\frac AB$ times. If the measure is at most $B$, the first step for $q=2$ gives at most $CB$.
+
+  *Step 5.* The claim holds for $B<A$. The function $r^{-1+1/q}(1+\ln r)^2$ is bounded for $r\ge1$. With $r=\frac AB$ we get $B(1+\ln\frac AB)^2\le C_qB\bigl(\frac AB\bigr)^{1-1/q}=C_qA^{1-1/q}B^{1/q}$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+proves: ana.tiles.sets
+requires:
+- atom: ana.tiles.square
+  capability: apply
+  reason: Treat the case that the set on which the function lives is the larger one.
+- atom: ana.tiles.small-size
+  capability: apply
+  reason: Bound the size on the tiles that reach outside of the exceptional set.
+- atom: ana.tiles.sorting
+  capability: apply
+  reason: Sort these tiles into levels.
+- atom: ana.tiles.tree
+  capability: apply
+  reason: Bound the contribution of one tree.
+- atom: ana.tiles.packets
+  capability: apply
+  reason: Bound the tiles inside of the exceptional set by the decay of the packets.
+- atom: ana.lebesgue.maximal
+  capability: apply
+  reason: The exceptional set has at most half of the measure.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The second set is the smaller one
+  output: If $A\le B$, then $\Lambda_S(f,h)\le CA^{1-1/q}B^{1/q}$.
+- id: s2
+  title: Tiles that reach outside
+  output: $\Lambda_{S_1}(f,h')\le CB(1+\ln\frac AB)$.
+- id: s3
+  title: Tiles inside of the exceptional set
+  output: $\Lambda_{S_2}(f,h')\le CB$.
+- id: s4
+  title: Again and again
+  output: If $B<A$, then $\Lambda_S(f,h)\le CB(1+\ln\frac AB)^2$.
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  title: The exponent
+  output: If $B<A$, then $\Lambda_S(f,h)\le C_qA^{1-1/q}B^{1/q}$.
+  after:
+  - s4
+hypotheses:
+- hypothesis: $1<q\le2$
+  used_in:
+  - s1
+  - s5
+- hypothesis: $|f|\le1$ on $F$ and $f=0$ outside
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $|h|\le1$ on $E$ and $h=0$ outside
+  used_in:
+  - s1
+  - s2
+  - s3

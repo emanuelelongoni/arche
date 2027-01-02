@@ -1,0 +1,19 @@
+id: ana.tiles.square
+kind: statement
+cluster: ana-tiles
+status: draft
+title: The bound for model sums in the mean square
+gist: A model sum is at most the norm of the function times the square root of the measure of the set, no matter how the
+  frequencies are chosen.
+body: |-
+  There is a number $C$ that depends only on $\varphi$ such that for all $f\in L^2(\mathbb R)$, all measurable $E\subseteq\mathbb R$ of finite measure, all measurable $\xi:\mathbb R\to\mathbb R$, all measurable $h$ with $|h|\le1$ on $E$ and $h=0$ outside of $E$, and all finite sets $S$ of tiles
+  $$\Lambda_S(f,h)\le C\,|E|^{1/2}\,\|f\|_2,$$
+  where $\Lambda_S$ is the model sum of [[ana.tiles.tile]].
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+requires:
+- atom: ana.tiles.tile
+  capability: read
+  reason: Know the model sums.

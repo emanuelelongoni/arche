@@ -3,24 +3,24 @@ kind: statement
 cluster: ana-fourier-mean
 status: draft
 title: Carleson's theorem
-gist: The Fourier series of a square integrable function converges to it at almost every point; the library quotes
-  this and does not prove it.
+gist: If a power of a function with an exponent above one is integrable, its Fourier series converges to it at almost
+  every point.
 body: |-
   For a periodic function $f:\mathbb R\to\mathbb C$ with the period $1$ that is integrable over $[0,1]$ let $\hat f(n)=\int_0^1f(x)e^{-2\pi inx}dx$ and $S_Nf(x)=\sum_{|n|\le N}\hat f(n)e^{2\pi inx}$.
 
   (Carleson 1966 for $p=2$, Hunt 1968 for the other $p$) Let $1<p\le\infty$ and $f\in L^p([0,1])$. Then for almost every $x$
   $$S_Nf(x)\to f(x)\qquad(N\to\infty).$$
 
-  This theorem is quoted here without proof. All known proofs are long. In particular the Fourier series of a continuous function converges almost everywhere, although it may diverge at some points.
+  In particular the Fourier series of a continuous function converges almost everywhere, although it may diverge at some points.
 
-  *What is proved in the library*
+  *What is hard and what is not*
 
   - For $1<p<\infty$ the partial sums converge in the mean: $\int_0^1|S_Nf-f|^p\to0$. This is the theorem of M. Riesz, part (b) of [[ana.hardy.conjugate]]. It gives convergence almost everywhere for a subsequence of the partial sums that depends on $f$.
-  - Carleson's theorem follows from a bound for the largest partial sum, by [[ana.fourier-mean.maximal]]. The proof of this bound is the difficult part.
+  - Carleson's theorem follows from a bound for the largest partial sum, by [[ana.fourier-mean.maximal]]. The difficult part is the bound itself, [[ana.fourier-mean.largest]].
 
-  *The exponent one*
+  *Where it ends*
 
-  For $p=1$ both statements fail. There are integrable functions whose partial sums do not converge in the mean: see [[ana.fourier-mean.false-integrable]]. Kolmogorov found an integrable function whose Fourier series diverges almost everywhere (1923), and one for which it diverges at every point (1926). These two results are quoted without proof too.
+  For $p=1$ both statements fail. There are integrable functions whose partial sums do not converge in the mean: see [[ana.fourier-mean.false-integrable]]. There is even an integrable function whose Fourier series diverges at every point: see [[ana.fourier-mean.kolmogorov]]. And "almost every" cannot be replaced by more, not even for continuous functions: every set of measure zero lies in the set of divergence of some continuous function, by [[ana.fourier-mean.null-sets]].
 source:
   path: docs/commissions/atoms-2026-12/l-missing-analysis.md
   original: true
@@ -45,8 +45,17 @@ relations:
 - relation: contrasts-with
   target: ana.fourier-mean.false-integrable
   reason: For the exponent one even convergence in the mean fails.
+- relation: contrasts-with
+  target: ana.fourier-mean.kolmogorov
+  reason: For the exponent one a Fourier series can diverge at every point.
+- relation: illuminates
+  target: ana.fourier-mean.null-sets
+  reason: That theorem shows that the exceptional set can be any set of measure zero.
+- relation: illuminates
+  target: ana.fourier-mean.largest
+  reason: This is the bound from which the theorem follows.
 parts:
-- id: what-is-proved-in-the-library
-  title: What is proved in the library
+- id: what-is-hard
+  title: What is hard and what is not
 - id: the-exponent-one
-  title: The exponent one
+  title: Where it ends

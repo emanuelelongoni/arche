@@ -1,0 +1,74 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'The section "Every number writes its own cut" and its pause'
+  claim: >-
+    A dyadic interval is [j 2^k, (j+1) 2^k) with integers j and k. For every real xi > 0 the interval [0, xi) is the disjoint union of the lower halves of those
+    dyadic intervals J for which xi lies in the upper half of J, and among these J there is at most one of each length.
+    For 0 <= y < xi there is a shortest dyadic interval that contains both, y lies in its lower half and xi in its upper half, and it is the only dyadic interval
+    in which they lie in different halves.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierTilesCutsThatMove1/Tiles.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierTilesCutsThatMove1.Tiles.dyadic_cut
+    scope: "For every positive real cut the specified lower halves partition the interval from zero to the cut, with at most one interval per scale. The interval separating any two indicated points is the unique separating interval and has minimum scale among intervals containing both."
+- id: m2
+  place: 'The pause in the section "Tops"'
+  claim: >-
+    Let s = I_s x omega_s and u = I_u x omega_u be tiles, that is, rectangles of two dyadic intervals with |I||omega| = 1. They have a common point if and only if
+    I_s is contained in I_u and omega_u in omega_s, or I_u is contained in I_s and omega_s in omega_u.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierTilesCutsThatMove1/Tiles.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierTilesCutsThatMove1.Tiles.tile_overlap
+    scope: "Two dyadic area-one tiles intersect exactly when the time intervals are nested and the frequency intervals are nested in the opposite direction."
+- id: m3
+  place: 'The pause in the section "Heavy and loud tiles are few"'
+  claim: >-
+    Let E be a measurable set of real numbers of finite measure, xi a measurable real function, m > 0, and t_1, ..., t_r pairwise disjoint tiles such that
+    for each i the set of x in E and I_{t_i} with xi(x) in omega_{t_i} has at least the measure m |I_{t_i}|. Then the sum of the |I_{t_i}| is at most |E|/m.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierTilesCutsThatMove1/Tiles.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierTilesCutsThatMove1.Tiles.disjoint_measure
+    scope: "The summed time lengths of disjoint tiles with the stated individual measurable hit bounds are at most the finite measure of the original set divided by m."
+- id: m4
+  place: 'The section "Adding up", with the question on the sum of the layers'
+  claim: >-
+    For every real a > 0 the sum over all integers n of min(2^n a, 2^(-n)) is less than 4 sqrt(a).
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierTilesCutsThatMove1/Layers.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierTilesCutsThatMove1.Layers.layer_sum
+    scope: "The stated bilateral series converges and its sum is strictly below four times the square root of the positive parameter."
+- id: m5
+  place: 'The section "Back to the points"'
+  claim: >-
+    Let xi be a real function with finitely many values, measurable, f square integrable on the line, and T f(x) the value at x of f with all frequencies from xi(x) on removed.
+    Suppose that |integral of (T f) conj(h)| <= C sqrt(|E|) ||f|| for every E of finite measure and every measurable h with |h| <= 1 on E and h = 0 outside of E.
+    Then for every lambda > 0 the set where |T f| > lambda has at most the measure C^2 ||f||^2 / lambda^2.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierTilesCutsThatMove1/Moving.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierTilesCutsThatMove1.Moving.weak_cut
+    scope: "For complex L² on the line and every measurable selector of finite range, a cut is the inverse Fourier transform of the transform restricted to frequencies strictly below the chosen height. The stated test bound on measurable finite sets yields the full strict superlevel measure bound for every positive threshold. Includes finiteness of the set, the supported phase test and the zero-measure case."
+- id: m6
+  place: 'The problem "Few places to cut"'
+  claim: >-
+    Let g_0, ..., g_{M-1} be pairwise orthogonal square integrable functions with the sum f, s_N the sum of the g_n with n < N, k >= 0, r = 2^k and 0 < N_1 < ... < N_r = M.
+    Then the integral of the maximum of |s_{N_i}|^2 over 1 <= i <= r is at most (k+1)^2 times the integral of |f|^2.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierTilesCutsThatMove1/FewPlaces.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierTilesCutsThatMove1.FewPlaces.few_places
+    scope: "For arbitrary measure and complex square-integrable orthogonal g₀,…,g_{M−1}, the maximum over the given 2^k positive stops ending at M is integrable after squaring, with integral at most (k+1)^2 times the integrated square of the full sum. Groups by consecutive stops and uses the certified dyadic all-cuts proof. Includes k=0."
+- id: m7
+  place: 'The tool in the section "Tops"'
+  claim: >-
+    Let the times be 0, ..., 7 and h a function from the times to {0, ..., 7}. Consider the tiles of 2^k frequencies and 8/2^k times for k = 1, 2, 3 in the dyadic position,
+    and among them those with a time x at which h(x) lies in the upper half of the frequencies. If h is constant and not 0, those that lie under no other one
+    have the total length 8 in time, and all have the same length.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierTilesCutsThatMove1/Score.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierTilesCutsThatMove1.Score.constant_cut
+    scope: "For any constant nonzero selector on the eight time slots, the serving maximal tiles have the same time length and their time lengths sum to eight."

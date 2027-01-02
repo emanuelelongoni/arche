@@ -1,0 +1,60 @@
+id: ana.tiles.square.proof
+kind: proof
+cluster: ana-tiles
+status: draft
+title: Adding up the levels
+gist: The bound for one tree is summed over the trees of each level, and the levels form two geometric series.
+body: |-
+  *The idea*
+
+  Sort the tiles by size and mass. One tree contributes at most size times mass times the length of its top. For low levels size and mass are small, for high levels the tops are short.
+
+  *The argument*
+
+  *Step 1.* It is enough to consider $\|f\|_2>0$ and $|E|>0$, and to bound the sums over the sets $S_n$ of [[ana.tiles.sorting]]. If one of the numbers is $0$, all terms vanish. Tiles with $\langle f,\varphi_s\rangle=0$ contribute nothing.
+
+  *Step 2.* We have $\Lambda_{S_n}(f,h)\le C\|f\|_2\min(2^{-n},2^n|E|)$. The size of $S_n$ is at most $2^n\|f\|_2$. Its mass is at most $4^n|E|$, and always at most $1$. By [[ana.tiles.tree]] a tree in $S_n$ with the top $t$ contributes at most $C\,2^n\|f\|_2\min(1,4^n|E|)\,|I_t|$. The sum of the $|I_t|$ is at most $C4^{-n}$.
+
+  *Step 3.* The claim holds. Let $2^{-n_0}\le|E|^{1/2}<2^{-n_0+1}$. Then
+  $$\sum_{n\in\mathbb Z}\min(2^{-n},2^n|E|)\le\sum_{n\ge n_0}2^{-n}+\sum_{n<n_0}2^n|E|\le2\cdot2^{-n_0}+2^{n_0}|E|\le4|E|^{1/2},$$
+  because $2^{n_0}|E|^{1/2}<2$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+proves: ana.tiles.square
+requires:
+- atom: ana.tiles.sorting
+  capability: apply
+  reason: Sort the tiles into levels.
+- atom: ana.tiles.tree
+  capability: apply
+  reason: Bound the contribution of one tree.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Levels
+  output: It is enough to sum over the levels $S_n$.
+- id: s2
+  title: One level
+  output: $\Lambda_{S_n}(f,h)\le C\|f\|_2\min(2^{-n},2^n|E|)$.
+  after:
+  - s1
+- id: s3
+  title: The sum
+  output: $\Lambda_S(f,h)\le C|E|^{1/2}\|f\|_2$.
+  after:
+  - s2
+hypotheses:
+- hypothesis: $f\in L^2(\mathbb R)$
+  used_in:
+  - s1
+  - s2
+- hypothesis: $|h|\le1$ on $E$ and $h=0$ outside
+  used_in:
+  - s1
+  - s2

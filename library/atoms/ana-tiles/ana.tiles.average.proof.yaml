@@ -1,0 +1,108 @@
+id: ana.tiles.average.proof
+kind: proof
+cluster: ana-tiles
+status: draft
+title: Averaging the grid away
+gist: For one scale the average over positions in time gives a multiplier, the average over positions in frequency smooths
+  it, and the average over all scales makes it constant on each side of the cut.
+body: |-
+  *The idea*
+
+  Fix the cut $a$. At each scale only one interval of frequencies has $a$ in its right half, and its packets have frequencies in the left half, so below $a$. Their sum is a rough operator that keeps some of the frequencies below $a$ and depends on the grid. The average over all grids of this scale depends only on the quotient of the distance to $a$ and the scale. Averaging over the scales too gives something that does not depend on the distance at all. That is a constant times the cut $P_a$.
+
+  *The argument*
+
+  Let $\langle\,,\rangle$ be the product of $L^2(\mathbb R)$. For a natural number $K$ let $D_K$ be the set of the tiles with $2^{-K}\le|I_s|\le2^K$.
+
+  *Step 1.* It is enough to consider constant $\xi$ in the following sense. Let
+  $$B_K^\theta(f,h)=\sum_{s\in D_K}\langle U_\theta f,\varphi_s\rangle\int_{\{\xi_\theta(x)\in\omega_{s2}\}}\varphi_s\,\overline{U_\theta h}.$$
+  The series converges absolutely, and for a number $c>0$ that depends only on $\varphi$ the mean of $B^\theta_K(f,h)$ over all $\kappa\in[0,1)$, $y\in[0,2^{K-\kappa})$, $\eta\in[0,2^{K+\kappa})$ tends to $c\int(T_\xi f)\bar h$ for $K\to\infty$, if this is true for constant $\xi$. If $a_1,\ldots,a_m$ are the values of $\xi$ and $h_j$ is $h$ on $\{\xi=a_j\}$ and $0$ elsewhere, then both sides are the sums over $j$ of the expressions for $h_j$ and the constant $a_j$.
+
+  The theorem follows from this limit: each $|B_K^\theta(f,h)|$ is at most $\sup_S\Lambda_S^\theta(f,h)$, and so is its mean at most the supremum over $\theta$. So let $\xi=a$ from now on.
+
+  *Step 2.* For fixed $\theta$ and $K$ the series $B_K^\theta(f,h)$ converges absolutely, with a sum that is bounded independently of $\theta$. Let $|k|\le K$. There is at most one dyadic interval $\omega$ of length $2^k$ with $2^{-\kappa}(a-\eta)\in\omega_2$, the right half of $\omega$. The tiles that contribute at this scale are the $I\times\omega$ with $|I|=2^{-k}$. By part (d) of [[ana.tiles.packets]], used for finitely many of them at a time, and by the inequality of Cauchy and Schwarz, $\sum_I|\langle U_\theta f,\varphi_{I\times\omega}\rangle\langle\varphi_{I\times\omega},U_\theta h\rangle|\le C\|f\|_2\|h\|_2$.
+
+  *Step 3.* Let $\kappa$ and $\eta$ be fixed, let $\omega$ be the interval of the second step for the scale $k$, and $\nu=c(\omega_1)$ the centre of its left half. The mean over $y\in[0,2^{K-\kappa})$ of the part of $B_K^\theta(f,h)$ with $|I|=2^{-k}$ is
+  $$\int\hat f(\zeta)\,\overline{\hat h(\zeta)}\;\Bigl|\hat\varphi\Bigl(\frac{\zeta-\lambda}{2^{k+\kappa}}\Bigr)\Bigr|^2d\zeta,\qquad\lambda=2^\kappa\nu+\eta.$$
+  The substitution $x=2^{-\kappa}X+y$ gives $\langle U_\theta f,\varphi_{I\times\omega}\rangle=\langle f,\psi\rangle$, where, up to a constant factor of absolute value $1$,
+  $$\psi(x)=e^{2\pi i\lambda x}g\bigl(x-y-2^{-\kappa}c(I)\bigr),\qquad g(x)=2^{(k+\kappa)/2}\varphi\bigl(2^{k+\kappa}x\bigr).$$
+  The same holds for $h$, and the constant factor cancels in the product. Let $G(z)$ be the product $\langle f,\psi\rangle\langle\psi,h\rangle$ for $\psi(x)=e^{2\pi i\lambda x}g(x-z)$. The points $2^{-\kappa}c(I)$ have the distance $2^{-k-\kappa}$ from each other, and $2^{K-\kappa}$ is a whole multiple of it. So the mean of $\sum_IG(y+2^{-\kappa}c(I))$ over $y$ is $2^{k+\kappa}\int_{\mathbb R}G(z)\,dz$. As a function of $z$, $\langle f,\psi\rangle=\int f(x)e^{-2\pi i\lambda x}\,\overline{g(x-z)}\,dx$ is square integrable and has the transform $\hat f(\zeta+\lambda)\,\overline{\hat g(\zeta)}$. By Plancherel's theorem $\int G=\int\hat f(\zeta+\lambda)\overline{\hat h(\zeta+\lambda)}\,|\hat g(\zeta)|^2d\zeta$. Finally $|\hat g(\zeta)|^2=2^{-k-\kappa}|\hat\varphi(2^{-k-\kappa}\zeta)|^2$.
+
+  *Step 4.* The mean of this over $\eta\in[0,2^{K+\kappa})$ is $\int\hat f\,\overline{\hat h}\;\mu\bigl(2^{-k-\kappa}(\zeta-a)\bigr)d\zeta$ with
+  $$\mu(\tau)=\int_{1/4}^{3/4}|\hat\varphi(\tau+v)|^2dv.$$
+  Let $\eta'=2^{-\kappa}\eta\in[0,2^K)$. If $[b,b+2^k)$ is the interval $\omega$ of the second step, then $2^{-\kappa}a-\eta'=b+(v+\frac14)2^k$ with a number $v\in[\frac14,\frac34)$. As $\eta'$ runs through $[0,2^K)$, which is a whole number of intervals of the length $2^k$, the point $2^{-\kappa}a-\eta'$ runs uniformly through its places in the grid. So with the probability $\frac12$ it lies in a right half, and then $v$ is uniformly distributed in $[\frac14,\frac34)$. Integrals over $\eta'$ become integrals over $v$ with the weight $dv$. Also $\nu=b+\frac142^k$, so
+  $$\lambda=2^\kappa(\nu+\eta')=a-2^{k+\kappa}v,\qquad\frac{\zeta-\lambda}{2^{k+\kappa}}=\frac{\zeta-a}{2^{k+\kappa}}+v.$$
+
+  *Step 5.* The limit in the first step holds with $c=\int_{\mathbb R}\mu(-2^{-r})\,dr$, and $0<c<\infty$. The function $\mu$ is continuous, not negative and not identically $0$. It vanishes outside $[-\frac{17}{20},-\frac3{20}]$. So $c$ is finite and positive. For $\zeta\ge a$ all terms $\mu(2^{-k-\kappa}(\zeta-a))$ vanish. For $\zeta<a$ let $\zeta-a=-2^{q}$. The sum over $|k|\le K$ and the mean over $\kappa\in[0,1)$ give
+  $$\sum_{|k|\le K}\int_0^1\mu(-2^{q-k-\kappa})\,d\kappa=\int_{-K}^{K+1}\mu(-2^{q-r})\,dr,$$
+  which is at most $c$ and tends to $c$ for $K\to\infty$. The product $\hat f\,\overline{\hat h}$ is integrable. By [[ana.measure.dominated]] the mean of $B_K^\theta(f,h)$ tends to
+  $$c\int_{-\infty}^a\hat f\,\overline{\hat h}=c\,\langle P_af,h\rangle.$$
+  The exchanges of sums and means are allowed by the bound in the second step and [[ana.measure.fubini]]. $\blacksquare$
+
+  *Remarks*
+
+  No single grid would do. For a fixed grid the sum of the model operators has gaps and overlaps at the dyadic points, and only the average is exactly the cut.
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+proves: ana.tiles.average
+requires:
+- atom: ana.tiles.packets
+  capability: apply
+  reason: Bound the products of a function with all packets of one frequency interval.
+- atom: ana.transform.plancherel
+  capability: apply
+  reason: Turn the integral over positions in time into an integral over frequencies.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Pass to the limit of all scales.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Exchange the averages with the sum over the tiles.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: One cut is enough
+  output: The theorem follows if for constant $\xi=a$ the mean of $B_K^\theta(f,h)$ tends to $c\int(P_af)\bar h$ with a
+    number $c>0$.
+- id: s2
+  title: Convergence
+  output: $B_K^\theta(f,h)$ converges absolutely, with a bound independent of $\theta$.
+- id: s3
+  title: Mean over time
+  output: At one scale the mean over $y$ is $\int\hat f\,\overline{\hat h}\,|\hat\varphi(2^{-k-\kappa}(\zeta-\lambda))|^2d\zeta$.
+  after:
+  - s2
+- id: s4
+  title: Mean over frequency
+  output: At one scale the mean over $y$ and $\eta$ is $\int\hat f\,\overline{\hat h}\,\mu(2^{-k-\kappa}(\zeta-a))d\zeta$.
+  after:
+  - s3
+- id: s5
+  title: Mean over the scales
+  output: The mean over all grids tends to $c\langle P_af,h\rangle$ with $0<c<\infty$.
+  after:
+  - s2
+  - s4
+hypotheses:
+- hypothesis: $f,h\in L^2(\mathbb R)$
+  used_in:
+  - s2
+  - s3
+  - s5
+- hypothesis: $\xi$ has only finitely many values
+  used_in:
+  - s1
+techniques:
+- atom: tech.average-over-the-group
+  citation: A sum over one dyadic grid depends on where the borders lie. Its mean over all shifts in time and frequency
+    and over all scales has no preferred place left, and so it must be a multiple of the cut.
+  distance: 2
+  span: whole

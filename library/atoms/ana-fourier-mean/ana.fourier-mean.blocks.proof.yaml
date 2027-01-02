@@ -1,0 +1,61 @@
+id: ana.fourier-mean.blocks.proof
+kind: proof
+cluster: ana-fourier-mean
+status: draft
+title: Reading off one block
+gist: The difference of two partial sums of the whole function is a partial sum of one block, taken from one side only.
+body: |-
+  *The idea*
+
+  Multiplication by a wave moves the frequencies and does not change any absolute value. So the blocks can be put side by side. While $N$ runs through one block, only this block changes.
+
+  *The argument*
+
+  Let $e_n(x)=e^{2\pi inx}$, and let $u_k=\sum_{|n|\le d_k}c_{k,n}e_n$.
+
+  *Step 1.* Choose $N_1=d_1+1$ and $N_{k+1}=N_k+d_k+d_{k+1}+1$. The frequencies of $e_{N_k}u_k$ lie in $B_k=\{N_k-d_k,\ldots,N_k+d_k\}$. These blocks are disjoint, consist of positive integers and follow each other. The series for $f$ converges in the mean of order one, because $\sum a_k\int|u_k|<\infty$. So the coefficient $\hat f(n)$ is $a_kc_{k,n-N_k}$ for $n\in B_k$. All other coefficients are $0$. If $\sum a_k\max|u_k|<\infty$, the series converges uniformly, and $f$ is continuous.
+
+  *Step 2.* For $-d_k\le m\le d_k$ and $L_k=N_k-d_k-1$
+  $$S_{N_k+m}f-S_{L_k}f=a_ke_{N_k}\sum_{n=-d_k}^mc_{k,n}e_n.$$
+  This is the sum of $\hat f(n)e_n$ over the frequencies from $N_k-d_k$ to $N_k+m$. There are no negative frequencies.
+
+  *Step 3.* For each $x$ there is $m$ with $\bigl|\sum_{n=-d_k}^mc_{k,n}e_n(x)\bigr|\ge\frac12S^*u_k(x)$, or $S^*u_k(x)=0$. Let $r_m$ be this sum, with $r_{-d_k-1}=0$. Then $S_Mu_k(x)=r_M-r_{-M-1}$ for $0\le M\le d_k$. So $S^*u_k(x)\le2\max_m|r_m|$.
+
+  *Step 4.* If $\limsup_ka_kS^*u_k(x)=\infty$, the numbers $S_Nf(x)$ are not bounded. If $|S_Nf(x)|\le K$ for all $N$, then the second and third step give $\frac12a_kS^*u_k(x)\le2K$ for all $k$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+proves: ana.fourier-mean.blocks
+requires:
+- atom: ana.fourier.coefficients
+  capability: apply
+  reason: Read off the coefficients of the sum of the blocks.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Blocks side by side
+  output: With $N_1=d_1+1$, $N_{k+1}=N_k+d_k+d_{k+1}+1$ the blocks of frequencies are disjoint and positive, and $\hat f$
+    is known on each of them.
+- id: s2
+  title: One block at a time
+  output: $S_{N_k+m}f-S_{L_k}f=a_ke_{N_k}\sum_{n=-d_k}^mc_{k,n}e_n$.
+  after:
+  - s1
+- id: s3
+  title: From one side
+  output: Some partial sum from the left has at least half the absolute value of the largest symmetric one.
+- id: s4
+  title: No bound
+  output: If $\limsup a_kS^*u_k(x)=\infty$, then $S_Nf(x)$ is not bounded.
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $\sum a_k\int|u_k|<\infty$
+  used_in:
+  - s1

@@ -1,0 +1,18 @@
+id: ana.tiles.size
+kind: statement
+cluster: ana-tiles
+status: draft
+title: Large trees have few tops
+gist: The trees on which a function has nearly the largest size can be chosen so that they are almost orthogonal, and then
+  the square of the norm of the function bounds the length of their tops.
+body: |-
+  There is a number $C$ that depends only on $\varphi$ with the following property. Let $f\in L^2(\mathbb R)$, and let $S$ be a finite set of tiles with a size of at most $\sigma>0$, in the sense of [[ana.tiles.tile]]. Then $S=S'\cup S''$, where the size of $S'$ is at most $\frac\sigma2$, and $S''$ is the union of finitely many trees whose tops $t$ satisfy
+  $$\sum_t|I_t|\le\frac C{\sigma^2}\|f\|_2^2.$$
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+requires:
+- atom: ana.tiles.tile
+  capability: read
+  reason: Know upper trees and the size.

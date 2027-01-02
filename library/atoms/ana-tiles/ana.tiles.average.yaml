@@ -1,0 +1,30 @@
+id: ana.tiles.average
+kind: statement
+cluster: ana-tiles
+status: draft
+title: The cut at a frequency is an average of model sums
+gist: Dyadic intervals have borders in arbitrary places. If one averages over all positions and scales of the grid, the
+  borders disappear, and exactly the sharp cut at a frequency remains.
+body: |-
+  For $a\in\mathbb R$ let $P_a:L^2(\mathbb R)\to L^2(\mathbb R)$ keep the frequencies below $a$: the transform of $P_af$ is $\hat f$ on $(-\infty,a)$ and $0$ on $[a,\infty)$. Let $\xi:\mathbb R\to\mathbb R$ be measurable with only finitely many values, and let
+  $$(T_\xi f)(x)=(P_{\xi(x)}f)(x).$$
+  So at each point $x$ another cut may be used.
+
+  For $\theta=(\kappa,y,\eta)\in\mathbb R^3$ and $f\in L^2(\mathbb R)$ let
+  $$(U_\theta f)(x)=2^{-\kappa/2}e^{-2\pi i\,2^{-\kappa}\eta x}f(2^{-\kappa}x+y),\qquad\xi_\theta(x)=2^{-\kappa}\bigl(\xi(2^{-\kappa}x+y)-\eta\bigr).$$
+  The map $U_\theta$ preserves the norm of $L^2(\mathbb R)$. Write $\Lambda_S^\theta(f,h)$ for the model sum $\Lambda_S(U_\theta f,U_\theta h)$ of [[ana.tiles.tile]], formed with $\xi_\theta$ in place of $\xi$.
+
+  There is a number $C$ that depends only on $\varphi$ such that for all $f,h\in L^2(\mathbb R)$ and all such $\xi$
+  $$\Bigl|\int(T_\xi f)\,\bar h\Bigr|\le C\sup_{\theta,S}\Lambda_S^\theta(f,h),$$
+  where $\theta$ runs through $\mathbb R^3$ and $S$ through the finite sets of tiles.
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+requires:
+- atom: ana.tiles.tile
+  capability: read
+  reason: Know tiles, packets and model sums.
+- atom: ana.transform.plancherel
+  capability: read
+  reason: Know the transform of square integrable functions, by which the cut is defined.

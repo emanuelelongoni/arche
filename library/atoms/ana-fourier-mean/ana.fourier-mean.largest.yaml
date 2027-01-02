@@ -1,0 +1,27 @@
+id: ana.fourier-mean.largest
+kind: statement
+cluster: ana-fourier-mean
+status: draft
+title: The largest partial sum is rarely large
+gist: For every exponent above one the supremum of all partial sums of a Fourier series satisfies a weak bound by the norm
+  of the function.
+body: |-
+  For a periodic function $f$ with the period $1$ that is integrable over $[0,1]$ let $S_Nf(x)=\sum_{|n|\le N}\hat f(n)e^{2\pi inx}$ and
+  $$S^*f(x)=\sup_{N\ge0}|S_Nf(x)|\in[0,\infty].$$
+  Let $\lambda$ be the length on $[0,1]$, and let $1<p\le2$. There is a number $C_p$ such that for all $f\in L^p([0,1])$ and all $t>0$
+  $$\lambda(S^*f>t)\le\Bigl(\frac{C_p\|f\|_p}t\Bigr)^p.$$
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.coefficients
+  capability: read
+  reason: Know the partial sums of a Fourier series.
+- atom: ana.measure.lp
+  capability: read
+  reason: Know the norm with exponent p.
+relations:
+- relation: illuminates
+  target: ana.hardy.conjugate
+  reason: That theorem bounds each partial sum with one constant. Here all of them are bounded at the same time.

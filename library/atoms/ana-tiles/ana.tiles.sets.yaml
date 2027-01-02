@@ -1,0 +1,22 @@
+id: ana.tiles.sets
+kind: statement
+cluster: ana-tiles
+status: draft
+title: The bound for model sums on two sets
+gist: For functions that are bounded by one on a set the model sums obey the bound for every exponent between one and two.
+body: |-
+  Let $1<q\le2$. There is a number $C_q$ that depends only on $q$ and $\varphi$ with the following property. Let $E,F\subseteq\mathbb R$ be measurable sets of finite measure, let $f,h$ be measurable with $|f|\le1$ on $F$, $|h|\le1$ on $E$, $f=0$ outside of $F$ and $h=0$ outside of $E$, and let $\xi:\mathbb R\to\mathbb R$ be measurable. Then for all finite sets $S$ of tiles
+  $$\Lambda_S(f,h)\le C_q\,|E|^{1-\frac1q}\,|F|^{\frac1q},$$
+  where $\Lambda_S$ is the model sum of [[ana.tiles.tile]].
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+requires:
+- atom: ana.tiles.tile
+  capability: read
+  reason: Know the model sums.
+relations:
+- relation: illuminates
+  target: ana.tiles.square
+  reason: For the exponent two this is a special case of that bound.

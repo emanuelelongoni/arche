@@ -1,0 +1,71 @@
+id: ana.tiles.line.proof
+kind: proof
+cluster: ana-tiles
+status: draft
+title: Letting each point choose its worst cut
+gist: A supremum of finitely many cuts is one operator whose cut depends on the point. It is an average of model sums, and
+  level sets of the function reduce every exponent to the bound on sets.
+body: |-
+  *The idea*
+
+  Let every point $x$ choose the cut $\xi(x)$ that is worst for it. For this one linear operator all is prepared: it is an average of model sums, whose bounds do not depend on $\xi$.
+
+  *The argument*
+
+  Let $T_\xi f(x)=(P_{\xi(x)}f)(x)$ for measurable $\xi$ with finitely many values.
+
+  *Step 1.* It is enough to find $C_p$ such that for all such $\xi$, all measurable $E$ of finite measure and all $f\in L^2(\mathbb R)$ with $\|f\|_p<\infty$
+  $$\int_E|T_\xi f|\le C_p|E|^{1-\frac1p}\|f\|_p.$$
+  Let $Q$ be a finite set of rational numbers and $E=\{x:\max_{a\in Q}|P_af(x)|>t\}$. As $P_af\in L^2(\mathbb R)$, this set has finite measure. Let $\xi(x)$ be the first $a\in Q$, in some fixed order, for which $|P_af(x)|$ is largest. Then $t|E|\le\int_E|T_\xi f|\le C_p|E|^{1-1/p}\|f\|_p$. So $|E|\le(C_p\|f\|_p/t)^p$. Let the finite sets $Q$ grow to $\mathbb Q$. The sets $E$ grow to the set in the claim.
+
+  *Step 2.* We have $\int_E|T_\xi f|\le C|E|^{1/2}\|f\|_2$ for all $f\in L^2(\mathbb R)$. If $f$ satisfies $|f|\le c$ on a set $F$ of finite measure and $f=0$ outside of $F$, then $\int_E|T_\xi f|\le C_q\,c\,|E|^{1-1/q}|F|^{1/q}$ for $1<q\le2$. Choose $h$ with $|h|=1$ on $E$, $h=0$ outside and $\int_E|T_\xi f|=\int(T_\xi f)\bar h$. By [[ana.tiles.average]] this is at most $C\sup_{\theta,S}\Lambda_S^\theta(f,h)$. For $\theta=(\kappa,y,\eta)$ the function $2^{\kappa/2}U_\theta h$ has absolute value $1$ on a set of the measure $2^\kappa|E|$ and is $0$ elsewhere. As $\|U_\theta f\|_2=\|f\|_2$, [[ana.tiles.square]] gives
+  $$\Lambda_S^\theta(f,h)\le C\,2^{-\kappa/2}(2^\kappa|E|)^{1/2}\|f\|_2=C|E|^{1/2}\|f\|_2.$$
+  In the second case $2^{\kappa/2}|U_\theta f|\le c$ on a set of the measure $2^\kappa|F|$, and it is $0$ elsewhere. So [[ana.tiles.sets]] gives
+  $$\Lambda_S^\theta(f,h)\le2^{-\kappa}C_q\,c\,(2^\kappa|E|)^{1-\frac1q}(2^\kappa|F|)^{\frac1q}=C_q\,c\,|E|^{1-\frac1q}|F|^{\frac1q}.$$
+
+  *Step 3.* The bound in the first step holds. For $p=2$ it is the first claim of the second step. Let $1<p<2$ and $0<|E|<\infty$. We may assume $\|f\|_p=1$. For an integer $k$ let $F_k=\{2^k<|f|\le2^{k+1}\}$, and $f_k=f$ on $F_k$ and $0$ elsewhere. Then $|F_k|\le2^{-kp}$, and $f=\sum_kf_k$ converges in $L^2(\mathbb R)$. The map $T_\xi$ is linear and continuous on $L^2(\mathbb R)$, because $\|T_\xi f\|_2^2\le\sum_a\|P_af\|_2^2$ with a finite sum over the values of $\xi$. So for each choice of exponents $1<q(k)\le2$
+  $$\int_E|T_\xi f|\le\sum_k\int_E|T_\xi f_k|\le\sum_kC_{q(k)}\,2^{k+1}|E|^{1-\frac1{q(k)}}2^{-\frac{kp}{q(k)}}.$$
+  Let $L=|E|^{-1/p}$. The term with $k$ is $2C_{q(k)}|E|^{1-1/p}\bigl(\frac{2^k}L\bigr)^{1-p/q(k)}$. For $2^k\le L$ take $q(k)=2>p$, and for $2^k>L$ take $q(k)=\frac{1+p}2<p$. Then the exponent $1-\frac p{q(k)}$ is positive in the first case and negative in the second. So the terms form two geometric series, and the sum is at most $C_p|E|^{1-1/p}$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+proves: ana.tiles.line
+requires:
+- atom: ana.tiles.average
+  capability: apply
+  reason: Write the operator with a variable cut as an average of model sums.
+- atom: ana.tiles.square
+  capability: apply
+  reason: Bound the model sums in the mean square.
+- atom: ana.tiles.sets
+  capability: apply
+  reason: Bound the model sums for functions that live on a set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: One operator for the worst cuts
+  output: It is enough to show $\int_E|T_\xi f|\le C_p|E|^{1-1/p}\|f\|_p$ for all $\xi$ with finitely many values and all
+    $E$ of finite measure.
+- id: s2
+  title: From the model sums
+  output: $\int_E|T_\xi f|\le C|E|^{1/2}\|f\|_2$, and $\int_E|T_\xi f|\le C_qc|E|^{1-1/q}|F|^{1/q}$ if $|f|\le c$ on $F$
+    and $f=0$ outside.
+- id: s3
+  title: All exponents
+  output: $\int_E|T_\xi f|\le C_p|E|^{1-1/p}\|f\|_p$.
+  after:
+  - s2
+hypotheses:
+- hypothesis: $f\in L^2(\mathbb R)$
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $1<p\le2$
+  used_in:
+  - s3

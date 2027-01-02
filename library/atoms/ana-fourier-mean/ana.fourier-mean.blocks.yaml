@@ -1,0 +1,23 @@
+id: ana.fourier-mean.blocks
+kind: statement
+cluster: ana-fourier-mean
+status: draft
+title: Divergence from separated blocks
+gist: If trigonometric polynomials with large partial sums are moved to separate blocks of frequencies and added, the sum
+  has a divergent Fourier series wherever infinitely many of them were loud.
+body: |-
+  For a periodic function $f$ with the period $1$ that is integrable over $[0,1]$ let $S_Nf(x)=\sum_{|n|\le N}\hat f(n)e^{2\pi inx}$. For a trigonometric polynomial $u$ let $S^*u(x)=\max_N|S_Nu(x)|$.
+
+  Let $u_1,u_2,\ldots$ be trigonometric polynomials and $a_1,a_2,\ldots$ positive numbers with $\sum_ka_k\int_0^1|u_k|<\infty$. Then there are natural numbers $N_1<N_2<\cdots$ such that
+  $$f(x)=\sum_{k\ge1}a_k\,e^{2\pi iN_kx}u_k(x)$$
+  converges in the mean of order one, and for every $x$ with $\limsup_ka_kS^*u_k(x)=\infty$ the numbers $S_Nf(x)$, $N\ge0$, are not bounded. The numbers $N_k$ depend only on the degrees of the $u_k$.
+
+  If moreover $\sum_ka_k\max|u_k|<\infty$, then $f$ is continuous.
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.coefficients
+  capability: read
+  reason: Know partial sums and trigonometric polynomials.

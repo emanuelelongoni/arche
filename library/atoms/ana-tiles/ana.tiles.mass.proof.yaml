@@ -1,0 +1,79 @@
+id: ana.tiles.mass.proof
+kind: proof
+cluster: ana-tiles
+status: draft
+title: Heavy tops hold disjoint pieces of the set
+gist: Each heavy tile lies under a tile that contains much of the set. After a choice by length these parts of the set are
+  disjoint.
+body: |-
+  *The idea*
+
+  A tile is heavy because some tile above it catches a good part of $E$. Take the highest of these. If their rectangles were disjoint, the caught parts of $E$ would be disjoint too, and their lengths could be added. The weight has tails, so one has to enlarge the rectangles, and then choose among them the long ones first, as in a covering lemma.
+
+  *The argument*
+
+  Write $E_\omega=\{x\in E:\xi(x)\in\omega\}$.
+
+  *Step 1.* Let $S''$ be the set of all $s\in S$ with $m(s)>\frac m4$, and $S'$ the rest. Then $S''$ is the union of trees whose tops form a finite set $U$ of tiles, of which no two are comparable, with $\int_{E_{\omega_u}}w_{I_u}>\frac m4$ for $u\in U$. For $s\in S''$ there is by definition a tile $u(s)\ge s$ with $\int_{E_{\omega_{u(s)}}}w_{I_{u(s)}}>\frac m4$. Let $U$ be the set of the maximal elements among these finitely many tiles. For $u\in U$ the $s\in S''$ with $s\le u$ form a tree with the top $u$.
+
+  *Step 2.* There is an absolute number $c>0$ such that for each $u\in U$ there is an integer $k\ge0$ with
+  $$|E_{\omega_u}\cap2^kI_u|\ge c\,m\,4^k|I_u|.$$
+  Outside of $2^{k-1}I_u$ we have $w_{I_u}\le|I_u|^{-1}2^{-10(k-2)}$, and this holds also for $k=0$ on the whole line. If the claim were false for all $k$, we would get
+  $$\int_{E_{\omega_u}}w_{I_u}\le\sum_{k\ge0}\frac{2^{-10(k-2)}}{|I_u|}\,c\,m\,4^k|I_u|=c\,m\,2^{20}\sum_{k\ge0}2^{-8k},$$
+  which is less than $\frac m4$ if $c$ is small.
+
+  *Step 3.* Let $U_k$ be the set of all $u\in U$ for which the second step holds with $k$. Then $\sum_{u\in U_k}|I_u|\le\frac{C}{2^k\,m}|E|$. Choose from $U_k$ a tile $v_1$ with the greatest length $|I_{v_1}|$, and remove all $u$ for which the rectangle $2^kI_u\times\omega_u$ meets $2^kI_{v_1}\times\omega_{v_1}$. From the rest choose again one with the greatest length, and so on. The rectangles of the chosen tiles are disjoint. So the sets $E_{\omega_v}\cap2^kI_v$ are disjoint, because a common point $x$ would give the common point $(x,\xi(x))$ of the rectangles. Therefore
+  $$\sum_v|I_v|\le\frac1{c\,m\,4^k}\sum_v|E_{\omega_v}\cap2^kI_v|\le\frac{|E|}{c\,m\,4^k}.$$
+  Let $u$ be removed with $v$, or $u=v$. Then $|I_u|\le|I_v|$ and $\omega_u\cap\omega_v\ne\varnothing$, so $\omega_v\subseteq\omega_u$. Moreover $2^kI_u$ meets $2^kI_v$, so $I_u\subseteq2^{k+2}I_v$. Any two of the tiles $u$ removed with the same $v$ have intervals $\omega_u$ that both contain $\omega_v$. As they are not comparable, their $I_u$ are disjoint. So the $|I_u|$ of these $u$ have at most the sum $2^{k+2}|I_v|$. Now sum over $v$.
+
+  *Step 4.* The claim holds. The sum of the bounds in the third step over $k\ge0$ is at most $\frac Cm|E|$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+proves: ana.tiles.mass
+requires:
+- atom: ana.tiles.tile
+  capability: apply
+  reason: Use the definition of the mass by the tiles that lie above.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The tops
+  output: The tiles with $m(s)>\frac m4$ form a union of trees with pairwise incomparable tops $u\in U$, and $\int_{E_{\omega_u}}w_{I_u}>\frac
+    m4$.
+- id: s2
+  title: A good part of the set
+  output: For each $u\in U$ there is $k\ge0$ with $|E_{\omega_u}\cap2^kI_u|\ge c\,m\,4^k|I_u|$.
+  after:
+  - s1
+- id: s3
+  title: Tops with the same enlargement
+  output: The $u\in U$ that belong to $k$ satisfy $\sum|I_u|\le\frac C{2^km}|E|$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: All tops
+  output: $\sum_{u\in U}|I_u|\le\frac Cm|E|$.
+  after:
+  - s3
+hypotheses:
+- hypothesis: $S$ is finite
+  used_in:
+  - s1
+  - s3
+- hypothesis: The mass of $S$ is at most $m$
+  used_in: []
+  note: It is not needed. The statement is of use only if it holds, since then the mass falls by the factor four.
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: Among the enlarged rectangles that are left the longest is always chosen. Every rectangle that it excludes is
+    shorter and has the larger interval of frequencies, so all excluded ones are stacked side by side near it.
+  distance: 1
+  span:
+  - s3

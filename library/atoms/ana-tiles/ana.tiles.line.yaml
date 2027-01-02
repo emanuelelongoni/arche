@@ -1,0 +1,21 @@
+id: ana.tiles.line
+kind: statement
+cluster: ana-tiles
+status: draft
+title: The largest cut of a function on the line
+gist: The supremum over all cuts at a frequency satisfies a weak bound, for every exponent above one and at most two.
+body: |-
+  For $a\in\mathbb R$ let $P_a:L^2(\mathbb R)\to L^2(\mathbb R)$ keep the frequencies below $a$: the transform of $P_af$ is $\hat f$ on $(-\infty,a)$ and $0$ on $[a,\infty)$. Let $1<p\le2$. There is a number $C_p$ such that for every $f\in L^2(\mathbb R)$ with $\|f\|_p<\infty$ and every $t>0$
+  $$\Bigl|\Bigl\{x:\sup_{a\in\mathbb Q}|P_af(x)|>t\Bigr\}\Bigr|\le\Bigl(\frac{C_p\|f\|_p}t\Bigr)^p.$$
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+requires:
+- atom: ana.transform.plancherel
+  capability: read
+  reason: Know the transform of square integrable functions, by which the cut is defined.
+relations:
+- relation: illuminates
+  target: ana.sobolev.hilbert-transform
+  reason: One single cut is the Hilbert transform in another form. Here the cut may be another one at each point.

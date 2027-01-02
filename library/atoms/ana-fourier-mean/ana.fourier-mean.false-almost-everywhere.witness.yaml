@@ -1,0 +1,30 @@
+id: ana.fourier-mean.false-almost-everywhere.witness
+kind: witness
+cluster: ana-fourier-mean
+status: draft
+title: Kolmogorov's function
+gist: There is an integrable function whose partial sums are unbounded at every point.
+body: |-
+  By [[ana.fourier-mean.kolmogorov]] there is a function $f$ with the period $1$, integrable over $[0,1]$, for which the numbers $S_Nf(x)$ are not bounded for any $x$. A convergent sequence is bounded. So $S_Nf(x)$ converges for no $x$, and certainly not for almost every $x$.
+
+  *What is true*
+
+  If $\int_0^1|f|^p$ is finite for some $p>1$, the claim holds by [[ana.fourier-mean.carleson]]. For every integrable $f$ the averages $\sigma_Nf=\frac1N(S_0f+\cdots+S_{N-1}f)$ converge to $f$ almost everywhere, by [[ana.fourier-pointwise.fejer-lebesgue]]. So the partial sums of Kolmogorov's function are unbounded and still have the right averages at almost every point.
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+refutes: ana.fourier-mean.false-almost-everywhere
+requires:
+- atom: ana.fourier-mean.kolmogorov
+  capability: apply
+  reason: Take the function from this theorem.
+- atom: ana.fourier-mean.carleson
+  capability: read
+  reason: Compare with the exponents above one.
+- atom: ana.fourier-pointwise.fejer-lebesgue
+  capability: read
+  reason: Compare with the averages.
+parts:
+- id: what-is-true
+  title: What is true

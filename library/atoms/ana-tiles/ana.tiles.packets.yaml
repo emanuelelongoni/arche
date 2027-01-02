@@ -1,0 +1,26 @@
+id: ana.tiles.packets
+kind: statement
+cluster: ana-tiles
+status: draft
+title: Packets of different tiles hardly meet
+gist: Packets with disjoint frequencies are orthogonal, and packets far apart in time are nearly so; therefore whole families
+  behave like orthonormal ones.
+body: |-
+  There is a number $C$ that depends only on the function $\varphi$ in [[ana.tiles.tile]] such that the following holds for all tiles.
+
+  (a) $\hat\varphi_s$ vanishes outside $\omega_{s1}$. If $\omega_{s1}\cap\omega_{u1}=\varnothing$, then $\langle\varphi_s,\varphi_u\rangle=0$. In an upper tree this is so for all $s,u$ with $\omega_s\ne\omega_u$.
+
+  (b) $|\varphi_s(x)|\le C|I_s|^{1/2}\,w_{I_s}(x)\Bigl(1+\dfrac{|x-c(I_s)|}{|I_s|}\Bigr)^{-10}$ for all $x$.
+
+  (c) If $|I_u|\le|I_s|$, then $\displaystyle|\langle\varphi_s,\varphi_u\rangle|\le C\Bigl(\frac{|I_s|}{|I_u|}\Bigr)^{1/2}\int_{I_u}w_{I_s}(x)\,dx$.
+
+  (d) Let $S$ be a finite set of tiles that all have the same interval $\omega_s$, or an upper tree. Then for all numbers $a_s$ and all $f\in L^2(\mathbb R)$
+  $$\Bigl\|\sum_{s\in S}a_s\varphi_s\Bigr\|_2^2\le C\sum_{s\in S}|a_s|^2,\qquad\sum_{s\in S}|\langle f,\varphi_s\rangle|^2\le C\|f\|_2^2.$$
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+requires:
+- atom: ana.tiles.tile
+  capability: read
+  reason: Know the packets, the halves of a tile and upper trees.

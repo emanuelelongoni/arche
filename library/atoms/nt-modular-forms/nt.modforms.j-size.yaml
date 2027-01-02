@@ -1,0 +1,23 @@
+id: nt.modforms.j-size
+kind: statement
+cluster: nt-modular-forms
+status: draft
+title: How large j is high up
+gist: Far up in the half-plane the function j is one over q plus 744, and the values at i alone bound the rest.
+body: |-
+  For $z\in\mathbb H$ let $q=e^{2\pi iz}$ and $j(z)=\frac1q+744+\sum_{n\ge1}c_nq^n$ [[nt.modforms.j]].
+
+  (a) All $c_n$ are integers with $c_n\ge0$, and $c_1\ge1$. Moreover $j(i)=1728$.
+
+  (b) If $\operatorname{Im}z\ge1$, then
+  $$\Bigl|\,j(z)-\frac1q-744\,\Bigr|\le492^2\,|q| .$$
+
+  For $z=\frac{1+\sqrt{-11}}2$ we have $q=-e^{-\pi\sqrt{11}}$, and $j(z)$ differs from $744-e^{\pi\sqrt{11}}$ by less than $8$.
+source:
+  path: docs/commissions/trust-2026-12/20-the-last-one.md
+  original: true
+references: []
+requires:
+- atom: nt.modforms.j
+  capability: read
+  reason: Know the function $j$ and how it begins.

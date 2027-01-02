@@ -1,0 +1,35 @@
+id: x.nt.class-one.rounding.solution
+kind: solution
+cluster: nt-class-one
+status: draft
+title: The only cube nearby
+gist: The estimate leaves an interval of length two, and one cube lies in it.
+body: |-
+  *The answer*
+
+  (b) $j(\mathcal O)=-884736=-96^3$. (c) Two integers remain, $-884735$ and $-884736$.
+
+  *The argument*
+
+  (a) We have $\mathcal O=\mathbb Z+\mathbb Zz$ with $z=\frac{1+\sqrt{-19}}2$ and $q=e^{2\pi iz}=-e^{-\pi\sqrt{19}}$. As $\operatorname{Im}z>1$, [[nt.modforms.j-size]] (b) says that $j(\mathcal O)$ differs from $\frac1q+744$ by at most $492^2|q|$. Now $\frac1q+744=-885479.78+744=-884735.78$ up to an error of $0.005$, and $492^2|q|=\frac{242064}{885479.78}<0.274$. So the distance is less than $0.28$.
+
+  (b) By (a) $j(\mathcal O)$ lies between $-884736.06$ and $-884735.50$. By [[nt.class-one.cube]] it is the cube of an integer. We have $96^3=884736$, and the neighbours $95^3=857375$ and $97^3=912673$ are far away. So $j(\mathcal O)=-884736$.
+
+  (c) If one uses only the distance $1$ of (a), the integers $-884735$ and $-884736$ remain. The better estimate $0.28$ from the solution of (a) leaves only $-884736$ also without the theorem on cubes. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/20-the-last-one.md
+  original: true
+references: []
+solves: x.nt.class-one.rounding
+requires:
+- atom: nt.modforms.j-size
+  capability: apply
+  reason: Bound the error of the first two terms.
+- atom: nt.class-one.cube
+  capability: apply
+  reason: Select the cube.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument

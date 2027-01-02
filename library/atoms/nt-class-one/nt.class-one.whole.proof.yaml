@@ -1,0 +1,68 @@
+id: nt.class-one.whole.proof
+kind: proof
+cluster: nt-class-one
+status: draft
+title: A product over all sublattices of index ℓ
+gist: The product of the differences between j of a lattice and j of its sublattices is a polynomial in j with a
+  leading coefficient minus one.
+body: |-
+  *The idea*
+
+  The lattice $\alpha\Lambda$ is a sublattice of index $\ell$ with the same $j$. So among the differences $j(\Lambda)-j(\Lambda')$, where $\Lambda'$ runs through all sublattices of index $\ell$, one is $0$. Their product is a polynomial in $j(\Lambda)$, and its coefficients can be controlled.
+
+  *The argument*
+
+  For $z\in\mathbb H$ let $\Lambda_z=\mathbb Z+\mathbb Zz$ and
+  $$F(z)=\prod_{\Lambda'}\bigl(j(\Lambda_z)-j(\Lambda')\bigr),$$
+  the product over all subgroups $\Lambda'$ of index $\ell$ in $\Lambda_z$.
+
+  *Step 1.* We have $F(z)=\bigl(j(z)-j(\ell z)\bigr)\prod_{b=0}^{\ell-1}\bigl(j(z)-j(\tfrac{z+b}\ell)\bigr)$. A subgroup of index $\ell$ contains $\ell\Lambda_z$, and it corresponds to a line in the plane $\Lambda_z/\ell\Lambda_z$ over the field with $\ell$ elements. There are $\ell+1$ lines. They are spanned by the class of $1$ and by the classes of $z+b$ with $0\le b<\ell$. The subgroups are $\mathbb Z+\mathbb Z\ell z=\Lambda_{\ell z}$ and $\mathbb Z\ell+\mathbb Z(z+b)=\ell\Lambda_{(z+b)/\ell}$.
+
+  *Step 2.* There is a polynomial $P$ of degree $2\ell$ with $F=P(j)$. Its coefficients lie in $\mathbb Z[\zeta]$ with $\zeta=e^{2\pi i/\ell}$, and its leading coefficient is $-1$. By Step 1 $F$ is holomorphic on $\mathbb H$. If $w=\frac{az+b}{cz+d}$ with integers and $ad-bc=1$, then $\Lambda_z=(cz+d)\Lambda_w$. Multiplication by $cz+d$ maps the subgroups of index $\ell$ in $\Lambda_w$ to those in $\Lambda_z$ and does not change $j$. So $F(w)=F(z)$.
+
+  Let $t=e^{2\pi iz/\ell}$, so $q=t^\ell$. The series $j=\frac1q+744+\sum c_nq^n$ has integer coefficients [[nt.modforms.j-size]]. So
+  $$j(z)=t^{-\ell}+\cdots,\qquad j(\ell z)=t^{-\ell^2}+\cdots,\qquad j\bigl(\tfrac{z+b}\ell\bigr)=\zeta^{-b}t^{-1}+744+\sum_{n\ge1}c_n\zeta^{bn}t^n$$
+  are Laurent series in $t$ with coefficients in $\mathbb Z[\zeta]$. As $\ell^2>\ell>1$, the first factor of $F$ begins with $-t^{-\ell^2}$, and each of the other $\ell$ factors with $t^{-\ell}$. So $F=-t^{-2\ell^2}+\cdots$. As $F(z+1)=F(z)$, only powers of $q=t^\ell$ occur, and $F=-q^{-2\ell}+\cdots$ with coefficients in $\mathbb Z[\zeta]$. By [[nt.modforms.j]] (b) $F$ is a polynomial in $j$. We find it step by step: if $aq^{-N}$ is the first term of a function of this kind with $N\geq 1$, subtract $a\,j^N$. The difference has coefficients in $\mathbb Z[\zeta]$ again and begins later. At the end a constant in $\mathbb Z[\zeta]$ remains. In the first step $N=2\ell$ and $a=-1$.
+
+  *Step 3.* The number $j(\Lambda)$ is an algebraic integer. We may replace $\Lambda$ by a multiple and assume $\Lambda=\Lambda_z$. Then $\alpha\Lambda_z$ is one of the subgroups $\Lambda'$, and $j(\alpha\Lambda_z)=j(\Lambda_z)$. So $P(j(z))=F(z)=0$. For each automorphism $\tau$ of the field $\mathbb Q(\zeta)$ let $P^\tau$ arise from $P$ by applying $\tau$ to the coefficients. The product of all $P^\tau$ is not changed by the automorphisms of $\mathbb Q(\zeta)$, so its coefficients are rational. They are algebraic integers, so they are integers [[grp.chars.integers]]. The leading coefficient is $1$ or $-1$, and $j(z)$ is a root. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/20-the-last-one.md
+  original: true
+references: []
+proves: nt.class-one.whole
+requires:
+- atom: nt.modforms.j
+  capability: apply
+  reason: A holomorphic function that is invariant under the modular group and has a pole at infinity is a polynomial
+    in $j$.
+- atom: nt.modforms.j-size
+  capability: apply
+  reason: The expansion of $j$ has integer coefficients.
+- atom: nt.class-one.lattices
+  capability: apply
+  reason: A lattice and its multiples have the same $j$.
+- atom: grp.chars.integers
+  capability: apply
+  reason: Sums and products of algebraic integers are algebraic integers, and the rational ones are integers.
+- atom: fld.galois.cyclotomic
+  capability: read
+  reason: The field $\mathbb Q(\zeta)$ is Galois over $\mathbb Q$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The sublattices
+  output: $F$ is a product of $\ell+1$ explicit differences of values of $j$.
+- id: s2
+  title: A polynomial in j
+  output: $F=P(j)$ with a polynomial $P$ over $\mathbb Z[\zeta]$ whose leading coefficient is $-1$.
+  after:
+  - s1
+- id: s3
+  title: A root
+  output: The number $j(\Lambda)$ is an algebraic integer.
+  after:
+  - s2

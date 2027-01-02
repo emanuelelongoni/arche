@@ -1,0 +1,44 @@
+id: nt.class-one.conjugate.proof
+kind: proof
+cluster: nt-class-one
+status: draft
+title: Apply the automorphism to an identity
+gist: The inclusion is the same as an identity between polynomials, and an automorphism carries identities to identities.
+body: |-
+  *The idea*
+
+  An inclusion of lattices is a statement about infinitely many points, and $\sigma$ cannot be applied to it. But it is equivalent to one identity with algebraic coefficients.
+
+  *The argument*
+
+  *Step 1.* The lattice $\Lambda^\sigma$ exists, and (a) holds. From $g_2^3\ne27g_3^2$ follows $\sigma(g_2)^3\ne27\sigma(g_3)^2$. So [[nt.class-one.lattices]] (c) gives the lattice, and the formula for $j$ has rational coefficients.
+
+  *Step 2.* Part (b) holds. By [[nt.class-one.multiplication]] (a) there is a rational function $R$ with coefficients in $\mathbb Q(g_2,g_3,\alpha)\subseteq\overline{\mathbb Q}$ and
+  $$R'(X)^2(4X^3-g_2X-g_3)=\alpha^2\bigl(4R(X)^3-g_2R(X)-g_3\bigr).$$
+  It is not constant, since $\wp(\alpha z)$ is not. Let $R^\sigma$ arise from $R$ by applying $\sigma$ to the coefficients. Then the same identity holds for $R^\sigma$, $\sigma(g_2)$, $\sigma(g_3)$ and $\sigma(\alpha)$, and $R^\sigma$ is not constant. By [[nt.class-one.multiplication]] (b) $\sigma(\alpha)\Lambda^\sigma\subseteq\Lambda^\sigma$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/20-the-last-one.md
+  original: true
+references: []
+proves: nt.class-one.conjugate
+requires:
+- atom: nt.class-one.multiplication
+  capability: apply
+  reason: Replace the inclusion by an identity between rational functions, and go back.
+- atom: nt.class-one.lattices
+  capability: apply
+  reason: Find the lattice with the conjugate numbers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The new lattice
+  output: The lattice $\Lambda^\sigma$ exists, and (a) holds.
+- id: s2
+  title: The new multiplication
+  output: Part (b) holds.
+  after:
+  - s1

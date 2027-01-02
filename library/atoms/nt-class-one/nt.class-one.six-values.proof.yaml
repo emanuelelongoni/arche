@@ -1,0 +1,65 @@
+id: nt.class-one.six-values.proof
+kind: proof
+cluster: nt-class-one
+status: draft
+title: Square the roots twice
+gist: The coefficients of the cubic for the fourth powers are polynomials in a, b and c, and one of them being zero
+  is the equation of a curve.
+body: |-
+  *The argument*
+
+  *Step 1.* If $x_1,x_2,x_3$ are the roots of $X^3-aX^2+bX-c$, then $x_1^2,x_2^2,x_3^2$ are those of $X^3-a'X^2+b'X-c^2$ with $a'=a^2-2b$ and $b'=b^2-2ac$. For
+  $$x_1^2+x_2^2+x_3^2=(x_1+x_2+x_3)^2-2(x_1x_2+x_1x_3+x_2x_3),$$
+  and in the same way $x_1^2x_2^2+x_1^2x_3^2+x_2^2x_3^2=b^2-2\,x_1x_2x_3\,(x_1+x_2+x_3)$.
+
+  *Step 2.* The condition says $c=\pm2$, $a'^2=2b'$ and $\gamma=2a'c^2-b'^2$. Apply Step 1 to the squares. The fourth powers are the roots of
+  $$X^3-(a'^2-2b')X^2+(b'^2-2a'c^2)X-c^4 .$$
+  Compare with $X^3-\gamma X-16$.
+
+  *Step 3.* If $c=2$, there are integers $u,y$ with $y^2=2u(u^3+1)$, $a=-2u$ and $b=4u^2+2y$. The condition $a'^2=2b'$ is $(a^2-2b)^2=2b^2-8a$. This is the same as
+  $$2(b-a^2)^2=a^4-8a .$$
+  So $a$ is even. Let $a=-2u$. Then $(b-a^2)^2=8u^4+8u=8u(u^3+1)$. So $b-a^2$ is even. With $b-a^2=2y$ we get $y^2=2u(u^3+1)$ and $b=4u^2+2y$.
+
+  *Step 4.* The values of $\gamma$ are the six numbers. The change of $X$ to $-X$ replaces $(a,b,c)$ by $(-a,b,-c)$ and does not change the fourth powers of the roots. So we may assume $c=2$. By [[nt.class-one.quartic]] there are six points $(u,y)$. They give
+
+  | $(u,y)$ | $(0,0)$ | $(1,-2)$ | $(-1,0)$ | $(2,-6)$ | $(1,2)$ | $(2,6)$ |
+  |---|---|---|---|---|---|---|
+  | $a=-2u$ | $0$ | $-2$ | $2$ | $-4$ | $-2$ | $-4$ |
+  | $b=4u^2+2y$ | $0$ | $0$ | $4$ | $4$ | $8$ | $28$ |
+  | $a'=a^2-2b$ | $0$ | $4$ | $-4$ | $8$ | $-12$ | $-40$ |
+  | $b'=b^2-4a$ | $0$ | $8$ | $8$ | $32$ | $72$ | $800$ |
+  | $\gamma=8a'-b'^2$ | $0$ | $-32$ | $-96$ | $-960$ | $-5280$ | $-640320$ |
+
+  In each column $a'^2=2b'$. So by Step 2 all six values occur. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/20-the-last-one.md
+  original: true
+references: []
+proves: nt.class-one.six-values
+requires:
+- atom: nt.class-one.quartic
+  capability: apply
+  reason: Find all integer points of the curve.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Squares of the roots
+  output: The coefficients for the squares are $a'=a^2-2b$ and $b'=b^2-2ac$.
+- id: s2
+  title: Three conditions
+  output: $c=\pm2$, $a'^2=2b'$ and $\gamma=2a'c^2-b'^2$.
+  after:
+  - s1
+- id: s3
+  title: A curve
+  output: $a$ and $b$ come from an integer point of $y^2=2u(u^3+1)$.
+  after:
+  - s2
+- id: s4
+  title: The table
+  output: The values of $\gamma$ are the six numbers.
+  after:
+  - s2
+  - s3

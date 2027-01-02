@@ -1,0 +1,28 @@
+id: nt.class-one.multiplication
+kind: statement
+cluster: nt-class-one
+status: draft
+title: A multiplication is a rational function
+gist: That a complex number maps a lattice into itself can be read off from an identity between polynomials.
+body: |-
+  Let $\Lambda$ be a lattice with $\wp$, $g_2$, $g_3$, and let $\alpha\ne0$ be a complex number.
+
+  (a) If $\alpha\Lambda\subseteq\Lambda$, there is exactly one rational function $R$ with
+  $$\wp(\alpha z)=R(\wp(z)).$$
+  It is a quotient of two polynomials with coefficients in the field $\mathbb Q(g_2,g_3,\alpha)$. Moreover $\wp'(\alpha z)=\alpha^{-1}R'(\wp(z))\,\wp'(z)$, and
+  $$R'(X)^2\,(4X^3-g_2X-g_3)=\alpha^2\bigl(4R(X)^3-g_2R(X)-g_3\bigr).\tag{1}$$
+
+  (b) Conversely, if some rational function $R$ that is not constant satisfies (1), then $\alpha\Lambda\subseteq\Lambda$.
+
+  For $\alpha=2$ the function is $R=\dfrac{16X^4+8g_2X^2+32g_3X+g_2^2}{16(4X^3-g_2X-g_3)}$. For every integer $\alpha\neq0$ the condition holds. If it holds for some $\alpha$ that is not real, one says that $\Lambda$ has *complex multiplication*.
+source:
+  path: docs/commissions/trust-2026-12/20-the-last-one.md
+  original: true
+references: []
+requires:
+- atom: ana.elliptic.field
+  capability: read
+  reason: Know that every even elliptic function is a rational function of $\wp$.
+- atom: nt.class-one.lattices
+  capability: read
+  reason: Know the numbers $g_2$ and $g_3$ of a lattice.

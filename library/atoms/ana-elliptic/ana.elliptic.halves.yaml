@@ -1,0 +1,24 @@
+id: ana.elliptic.halves
+kind: statement
+cluster: ana-elliptic
+status: draft
+title: A square root that is elliptic, and its signs
+gist: At twice the argument, Weierstrass's function minus one of its three special values is a square, and the root
+  changes its sign by a simple rule.
+body: |-
+  Let $\Lambda$ be a lattice with the function $\wp$, let $h_1,h_2,h_3$ be representatives of the three classes of half periods, and let $e_i=\wp(h_i)$ [[ana.elliptic.equation]]. For $\{i,k,l\}=\{1,2,3\}$ let
+  $$F_i(z)=\frac{(\wp(z)-e_i)^2-(e_i-e_k)(e_i-e_l)}{\wp'(z)} .$$
+
+  (a) $\wp(2z)-e_i=F_i(z)^2$, and $F_i(-z)=-F_i(z)$.
+
+  (b) $F_i(z+h_i)=F_i(z)$, and $F_i(z+h_k)=-F_i(z)$ for $k\ne i$.
+
+  So $\wp(2z)-e_i$, which does not change if a half period is added to $z$, has a square root that notices two of the three half periods.
+source:
+  path: docs/commissions/trust-2026-12/20-the-last-one.md
+  original: true
+references: []
+requires:
+- atom: ana.elliptic.equation
+  capability: read
+  reason: Know the three numbers $e_1,e_2,e_3$.

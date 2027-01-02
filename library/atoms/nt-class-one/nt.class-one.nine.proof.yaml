@@ -1,0 +1,96 @@
+id: nt.class-one.nine.proof
+kind: proof
+cluster: nt-class-one
+status: draft
+title: Five places and five guests
+gist: Each remaining field takes one of five values, different fields take different values, and five fields are
+  known.
+body: |-
+  *The idea*
+
+  (After Heegner) To a field of this kind belongs the integer $j(\mathcal O)$, and it determines the field. The integer is a cube $\gamma^3$, and an equation in integers leaves only five possible $\gamma$, apart from a few small fields. Five fields are known. So all places are taken.
+
+  *The argument*
+
+  Let $\mathcal O$ be the ring of integers of $\mathbb Q(\sqrt d)$, and $D$ the discriminant.
+
+  *Step 1.* For the nine numbers every ideal is principal. For $d=-1,-2,-3,-7$ this is [[nt.diophantine.factor]] (a), and for $d=-11,-19,-43,-67,-163$ it is [[nt.ideals.rabinowitsch]].
+
+  From now on let every ideal of $\mathcal O$ be principal.
+
+  *Step 2.* We have $d\in\{-1,-2,-3,-7\}$, or $d=-p$ with a prime number $p>3$ and $p\equiv3\pmod8$. By [[nt.class-one.integer]] (a) $D$ is $-4$, $-8$ or $-p$ with a prime number $p\equiv3\pmod4$. In the first two cases $d$ is $-1$ or $-2$. In the third case $d=-p$. Let $p\equiv7\pmod8$. Then $D\equiv1\pmod8$, and by [[nt.ideals.split]] there is an ideal of norm $2$. A generator $\frac{x+y\sqrt{-p}}2$ with integers $x,y$ has the norm $2$, so $x^2+py^2=8$. Here $y\ne0$, since $8$ is not a square. So $p\le8$ and $p=7$.
+
+  *Step 3.* Let $d=-p$ with a prime $p>3$, $p\equiv3\pmod8$. Then $j(\mathcal O)=\gamma^3$ with $\gamma\in\{-32,-96,-960,-5280,-640320\}$. By [[nt.class-one.cube]] $j(\mathcal O)=\gamma^3$ with an integer $\gamma\ne0$. Let $t$, $L$ and $w$ be as in [[nt.class-one.fourth-power]], so $(t-16)^3=\gamma^3t$, $w\in L$ and $w^4=t$. Let
+  $$s=\frac{t-16}\gamma\in L .$$
+  Then $s^3=t$, and $s$ is a root of $X^3-\gamma X-16$, because $\gamma s=t-16=s^3-16$. The number $t$ is a third power and a fourth power in $L$. So it is a twelfth power: for $x=\frac{w^3}{s^2}\in L$ we have
+  $$x^3=\frac{w^9}{s^6}=\frac{w^9}{w^8}=w,\qquad x^4=x\,w=\frac{w^4}{s^2}=\frac t{s^2}=s .$$
+  So $L=\mathbb Q(t)\subseteq\mathbb Q(s)\subseteq\mathbb Q(x)\subseteq L$, and $s$ and $x$ have the degree $3$. As $t$ is an algebraic integer and $x^{12}=t$, $x$ is one too. By [[nt.whole.minimal]] its minimal polynomial $X^3-aX^2+bX-c$ has integer coefficients. Let $x_1,x_2,x_3$ be its roots. They are the images of $x$ under the three homomorphisms $L\to\mathbb C$. So $x_1^4,x_2^4,x_3^4$ are the images of $s$, and these are the roots of the minimal polynomial $X^3-\gamma X-16$ of $s$. By [[nt.class-one.six-values]] $\gamma$ is one of six numbers, and it is not $0$.
+
+  *Step 4.* Different $p$ in Step 3 have different $\gamma$. Let $j(\mathcal O)=j(\mathcal O')$ for the rings of integers of two imaginary quadratic fields. By [[nt.class-one.lattices]] (a) $\mathcal O'=\mu\,\mathcal O$ with some $\mu\ne0$. The numbers $\alpha$ with $\alpha\mathcal O\subseteq\mathcal O$ are the elements of $\mathcal O$, since $1\in\mathcal O$. They are the same as those with $\alpha\mu\,\mathcal O\subseteq\mu\,\mathcal O$. So $\mathcal O=\mathcal O'$.
+
+  *Step 5.* The theorem holds. By Steps 3 and 4 there are at most five primes as in Step 3. The primes $11,19,43,67,163$ are $3$ modulo $8$, and by Step 1 they belong to fields with principal ideals. So there are no others. With Step 2 this gives the nine numbers. $\blacksquare$
+
+  *Remarks*
+
+  The proof never computes which $\gamma$ belongs to which $p$. It needs only that there are as many values as known fields.
+source:
+  path: docs/commissions/trust-2026-12/20-the-last-one.md
+  original: true
+references: []
+proves: nt.class-one.nine
+requires:
+- atom: nt.diophantine.factor
+  capability: apply
+  reason: Four of the nine rings have only principal ideals.
+- atom: nt.ideals.rabinowitsch
+  capability: apply
+  reason: The other five rings have only principal ideals.
+- atom: nt.class-one.integer
+  capability: apply
+  reason: Only one prime divides the discriminant.
+- atom: nt.ideals.split
+  capability: apply
+  reason: See when there is an ideal of norm two.
+- atom: nt.class-one.cube
+  capability: apply
+  reason: Write $j(\mathcal O)$ as a cube.
+- atom: nt.class-one.fourth-power
+  capability: apply
+  reason: Write the real solution $t$ as a fourth power in its field.
+- atom: nt.class-one.six-values
+  capability: apply
+  reason: Only six integers $\gamma$ are possible.
+- atom: nt.class-one.lattices
+  capability: apply
+  reason: A ring of integers is determined by its $j$.
+- atom: nt.whole.minimal
+  capability: apply
+  reason: The minimal polynomial of an algebraic integer has integer coefficients.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: The nine fields
+  output: For the nine numbers every ideal is principal.
+- id: s2
+  title: Remainders modulo eight
+  output: $d\in\{-1,-2,-3,-7\}$, or $d=-p$ with a prime $p>3$, $p\equiv3$ modulo $8$.
+- id: s3
+  title: Five possible cubes
+  output: $j(\mathcal O)=\gamma^3$ with one of five numbers $\gamma$.
+- id: s4
+  title: Different fields, different values
+  output: Different $p$ have different $\gamma$.
+- id: s5
+  title: Counting
+  output: The theorem holds.
+  after:
+  - s1
+  - s2
+  - s3
+  - s4

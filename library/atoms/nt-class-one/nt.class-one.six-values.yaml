@@ -1,0 +1,26 @@
+id: nt.class-one.six-values
+kind: statement
+cluster: nt-class-one
+status: draft
+title: Six values and no more
+gist: If the fourth powers of the roots of an integer cubic satisfy a cubic of a special form, only six numbers
+  can occur in it.
+body: |-
+  Let $a,b,c$ and $\gamma$ be integers, and let $x_1,x_2,x_3$ be the complex roots of $X^3-aX^2+bX-c$. If
+  $$(X-x_1^4)(X-x_2^4)(X-x_3^4)=X^3-\gamma X-16,$$
+  then
+  $$\gamma\in\{0,\,-32,\,-96,\,-960,\,-5280,\,-640320\}.$$
+  All six values occur, for $c=2$ and these $a$ and $b$:
+
+  | $\gamma$ | $0$ | $-32$ | $-96$ | $-960$ | $-5280$ | $-640320$ |
+  |---|---|---|---|---|---|---|
+  | $a$ | $0$ | $-2$ | $2$ | $-4$ | $-2$ | $-4$ |
+  | $b$ | $0$ | $0$ | $4$ | $4$ | $8$ | $28$ |
+source:
+  path: docs/commissions/trust-2026-12/20-the-last-one.md
+  original: true
+references: []
+requires:
+- atom: nt.class-one.quartic
+  capability: read
+  reason: Know the six points of the curve $y^2=2u(u^3+1)$.

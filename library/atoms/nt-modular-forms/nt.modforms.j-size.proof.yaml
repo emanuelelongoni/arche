@@ -1,0 +1,55 @@
+id: nt.modforms.j-size.proof
+kind: proof
+cluster: nt-modular-forms
+status: draft
+title: Let the value at i pay for the tail
+gist: No coefficient is negative, so the sum at one point of the imaginary axis bounds the sum everywhere above
+  it.
+body: |-
+  *The idea*
+
+  A power series whose coefficients are not negative is largest on the positive axis. There its value at one point is known, because $j(i)=1728$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[nt.modforms.delta]] $\Delta=q\prod_{n\ge1}(1-q^n)^{24}$. So
+  $$q\,j=E_4^3\cdot\prod_{n\ge1}\frac1{(1-q^n)^{24}},\qquad E_4=1+240\sum_{n\ge1}\sigma_3(n)q^n .$$
+  Both factors are power series whose coefficients are integers and not negative, by the geometric series for $\frac1{1-q^n}$. So the same holds for the product, and $c_n$ is its coefficient at $q^{n+1}$. The coefficient of $E_4$ at $q^2$ is $240\,\sigma_3(2)>0$, so the coefficient of $qj$ at $q^2$ is positive, and $c_1\ge1$. For $z=i$ we have $-\frac1z=z$, and $E_6(-\frac1z)=z^6E_6(z)$ gives $E_6(i)=-E_6(i)$. So $E_6(i)=0$, and $\Delta=\frac{E_4^3-E_6^2}{1728}$ from [[nt.modforms.structure]] gives $j(i)=1728$.
+
+  *Step 2.* Part (b) holds. Let $r=e^{-2\pi}$, the value of $q$ at $i$. By Step 1
+  $$\sum_{n\ge1}c_nr^n=1728-744-\frac1r=984-\frac1r .$$
+  If $\operatorname{Im}z\ge1$, then $|q|\le r$, and $|q|^n\le\frac{|q|}r\,r^n$ for $n\ge1$. So
+  $$\Bigl|\sum_{n\ge1}c_nq^n\Bigr|\le\frac{|q|}r\sum_{n\ge1}c_nr^n=|q|\cdot\frac1r\Bigl(984-\frac1r\Bigr)\le492^2\,|q| ,$$
+  because $x(984-x)=492^2-(x-492)^2$ for every real $x$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/20-the-last-one.md
+  original: true
+references: []
+proves: nt.modforms.j-size
+requires:
+- atom: nt.modforms.j
+  capability: read
+  reason: Know how $j$ is made from $E_4$ and $\Delta$.
+- atom: nt.modforms.delta
+  capability: apply
+  reason: Write $\Delta$ as a product, so that its inverse has no negative coefficient.
+- atom: nt.modforms.eisenstein
+  capability: apply
+  reason: Know the coefficients of $E_4$.
+- atom: nt.modforms.structure
+  capability: apply
+  reason: Express $\Delta$ by $E_4$ and $E_6$ at the point $i$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Signs of the coefficients
+  output: Part (a) holds.
+- id: s2
+  title: The tail
+  output: Part (b) holds.
+  after:
+  - s1

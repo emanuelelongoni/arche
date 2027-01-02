@@ -1,0 +1,61 @@
+id: nt.class-one.quartic.proof
+kind: proof
+cluster: nt-class-one
+status: draft
+title: Coprime factors, three times
+gist: Each equation is a product of coprime factors that is a power, and each factor leads to a simpler equation.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. In $\mathbb Z[\sqrt{-2}]$ we have $x^3=(1+y\sqrt{-2})(1-y\sqrt{-2})$. A common divisor of the two factors divides their sum $2$. So its norm divides $4$. Its norm also divides the norm $x^3$ of the first factor, which is odd. So the norm is $1$, and the divisor is a unit. By [[nt.diophantine.factor]] $1+y\sqrt{-2}=\pm(a+b\sqrt{-2})^3$ with integers $a,b$. The sign can be drawn into the cube. Comparison of the rational parts gives $1=a^3-6ab^2=a(a^2-6b^2)$. So $a=\pm1$ and $1-6b^2=a$. This leaves only $a=1$, $b=0$. So $y=0$.
+
+  *Step 2.* Part (b) holds. The number $m$ is odd, and $m^6+1=(m^2+1)(m^4-m^2+1)$. The second factor is odd. As $m^4-m^2+1=(m^2+1)(m^2-2)+3$, a common divisor of the factors divides $3$. But $3$ does not divide $m^2+1$. So $\frac{m^2+1}2$ and $m^4-m^2+1$ are coprime and positive, and their product is $s^2$. So $m^4-m^2+1$ is a square. If $m^2>1$, then
+  $$(m^2-1)^2<m^4-m^2+1<(m^2)^2,$$
+  and there is no square between the squares of two consecutive integers. So $m^2=1$.
+
+  *Step 3.* Part (c) holds. The number $s$ is odd. By a change of its sign we get $s=4b+1$ with an integer $b$, and the equation becomes $b(2b+1)=m^6$. The factors are coprime. So up to the sign they are sixth powers. If $b\ge0$, then $b=k^6$ and $2b+1=l^6$, so $(l^2)^3=2(k^3)^2+1$. By Step 1 $k=0$, and $m=0$. If $b<0$, then $b=-k^6$ and $2b+1=-l^6$, so $l^6+1=2(k^3)^2$. By Step 2 $l^2=1$. So $b=-1$ and $m^6=1$.
+
+  *Step 4.* Only $u\in\{-1,0,1,2\}$ is possible. The number $y$ is even. Let $y=2k$, so $2k^2=u(u^3+1)$. The numbers $u$ and $u^3+1$ are coprime.
+
+  Let $u=2b$ be even. Then $k^2=b(8b^3+1)$. If $b\ge0$, both factors are squares, $b=m^2$ and $8m^6+1=s^2$. By Step 3 $b$ is $0$ or $1$. If $b<0$, then $8b^3+1=-s^2$. But $-s^2$ is never $1$ modulo $8$.
+
+  Let $u$ be odd, and let $u^3+1=2v$. Then $k^2=uv$, and $u$ and $v$ are coprime. If $u>0$, both are squares, $u=m^2$ and $m^6+1=2s^2$. By Step 2 $u=1$. If $u<0$ and $v=0$, then $u=-1$. If $u<0$ and $v<0$, then $u=-m^2$ and $v=-s^2$, so $(m^2)^3=2s^2+1$. By Step 1 $s=0$, against $v<0$.
+
+  *Step 5.* The solutions are the six pairs. For $u=-1,0,1,2$ the value of $2u(u^3+1)$ is $0,0,4,36$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/20-the-last-one.md
+  original: true
+references: []
+proves: nt.class-one.quartic
+requires:
+- atom: nt.diophantine.factor
+  capability: apply
+  reason: In $\mathbb Z[\sqrt{-2}]$ coprime factors of a cube are cubes up to sign.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: A cube and twice a square
+  output: Part (a) holds.
+- id: s2
+  title: Between two squares
+  output: Part (b) holds.
+- id: s3
+  title: A sixth power as a product
+  output: Part (c) holds.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Even and odd u
+  output: Only $u\in\{-1,0,1,2\}$ is possible.
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  title: The six pairs
+  output: The solutions are the six pairs.
+  after:
+  - s4

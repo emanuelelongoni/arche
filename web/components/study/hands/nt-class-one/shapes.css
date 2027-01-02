@@ -1,0 +1,42 @@
+.art .no-region {
+  fill: var(--air-2);
+  stroke: var(--ink-5);
+  stroke-width: 1.4;
+}
+.art .no-side {
+  fill: none;
+  stroke: var(--canopy);
+  stroke-width: 2.6;
+  pointer-events: none;
+}
+.art :is(.no-point, .no-place) {
+  fill: var(--ink-5);
+  pointer-events: none;
+}
+.art .no-point--here,
+.art .no-place--hit {
+  fill: var(--other);
+}
+.art .no-curve {
+  fill: none;
+  stroke: var(--canopy);
+  stroke-width: 2;
+  pointer-events: none;
+}
+.art .no-axis {
+  stroke: var(--ink-5);
+  stroke-width: 1.2;
+}
+.art text.no-num {
+  font-size: 19px;
+  fill: var(--ink-3);
+  text-anchor: middle;
+  pointer-events: none;
+}
+.page .plate .no-j {
+  overflow-wrap: anywhere;
+  font-feature-settings: "lnum";
+}
+.no-j span {
+  color: var(--other);
+}

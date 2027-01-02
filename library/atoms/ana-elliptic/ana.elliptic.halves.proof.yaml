@@ -1,0 +1,65 @@
+id: ana.elliptic.halves.proof
+kind: proof
+cluster: ana-elliptic
+status: draft
+title: Compare zeros, then look for a function with one pole
+gist: Two functions with the same zeros and poles are proportional, and a root without any change of sign would
+  have a single simple pole.
+body: |-
+  *The idea*
+
+  Both sides of (a) have the same zeros and poles. For (b) the sign can only be $1$ or $-1$. If it were always $1$, there would be an elliptic function with one simple pole.
+
+  *The argument*
+
+  Let $x=\wp(z)$ and $k_i=(e_i-e_k)(e_i-e_l)$. This number is not $0$.
+
+  *Step 1.* We have $(\wp(z+h_i)-e_i)(\wp(z)-e_i)=k_i$. The function $\wp-e_i$ has a double zero at $h_i$, no other zero up to $\Lambda$, and a double pole at $0$. So in the product on the left the zeros and poles cancel, and it is constant by [[ana.elliptic.liouville]] (a). For $z=h_k$ the class of $z+h_i$ is that of $h_l$, and the value is $(e_l-e_i)(e_k-e_i)=k_i$.
+
+  *Step 2.* Part (a) holds. The function $\wp'$ is odd and $\wp$ is even, so $F_i$ is odd. At $0$ the numerator behaves like $z^{-4}$ and $\wp'$ like $-2z^{-3}$, so $F_i$ has a simple pole with $zF_i(z)\to-\frac12$. At $h_i$ the numerator is $-k_i\ne0$. At $h_k$ it is $(e_k-e_i)^2-(e_i-e_k)(e_i-e_l)=(e_i-e_k)(e_l-e_k)\ne0$, and in the same way at $h_l$. As $\wp'$ has a simple zero at each half period, $F_i$ has a simple pole there. There are no other poles. So $F_i$ has the order $4$. The four classes $z$ with $2z\equiv h_i$ are zeros of $F_i$: for them $z+h_i\equiv-z+2h_i\equiv-z$, so $\wp(z+h_i)=\wp(z)$, and Step 1 gives $(\wp(z)-e_i)^2=k_i$. They are not half periods, so $\wp'(z)\ne0$. By [[ana.elliptic.liouville]] (c) they are all zeros, and each is simple.
+
+  The function $\wp(2z)-e_i$ has double zeros exactly at these four classes and double poles exactly at the four classes with $2z\in\Lambda$. So its quotient by $F_i^2$ is constant. At $0$ both functions behave like $\frac1{4z^2}$. So the constant is $1$.
+
+  *Step 3.* For each half period $h$ there is a sign $s_i(h)$ with $F_i(z+h)=s_i(h)F_i(z)$, and the signs of $h_1,h_2,h_3$ are not all $1$. By Step 2 $F_i(z+h)^2=\wp(2z+2h)-e_i=F_i(z)^2$. So the quotient $\frac{F_i(z+h)}{F_i(z)}$ takes only the values $1$ and $-1$, and it is constant. If all signs were $1$, then $F_i$ would have all elements of $\frac12\Lambda$ as periods, and $H(w)=F_i(\frac w2)$ would be elliptic for $\Lambda$. Its poles would be simple and lie at the points $w\in\Lambda$ only. So its order would be $1$, against [[ana.elliptic.liouville]] (b).
+
+  *Step 4.* Part (b) holds. By Step 1 $\wp(z+h_i)-e_i=\frac{k_i}{x-e_i}$, and by differentiation $\wp'(z+h_i)=-\frac{k_i\wp'(z)}{(x-e_i)^2}$. So
+  $$F_i(z+h_i)=\frac{\dfrac{k_i^2}{(x-e_i)^2}-k_i}{-\dfrac{k_i\wp'(z)}{(x-e_i)^2}}=\frac{(x-e_i)^2-k_i}{\wp'(z)}=F_i(z) .$$
+  So $s_i(h_i)=1$. As $h_l\equiv h_i+h_k$, we get $s_i(h_l)=s_i(h_i)s_i(h_k)=s_i(h_k)$. By Step 3 not all signs are $1$. So both are $-1$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/20-the-last-one.md
+  original: true
+references: []
+proves: ana.elliptic.halves
+requires:
+- atom: ana.elliptic.equation
+  capability: apply
+  reason: The three values $e_i$ are different, and $\wp'$ vanishes at the half periods.
+- atom: ana.elliptic.liouville
+  capability: apply
+  reason: A function without poles is constant, none has a single simple pole, and zeros are counted by poles.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Adding the half period
+  output: $(\wp(z+h_i)-e_i)(\wp(z)-e_i)=k_i$.
+- id: s2
+  title: The square
+  output: Part (a) holds.
+  after:
+  - s1
+- id: s3
+  title: Signs
+  output: For each half period $h$ there is a sign $s_i(h)$ with $F_i(z+h)=s_i(h)F_i(z)$, and not all signs are
+    $1$.
+  after:
+  - s2
+- id: s4
+  title: Which sign
+  output: Part (b) holds.
+  after:
+  - s1
+  - s3

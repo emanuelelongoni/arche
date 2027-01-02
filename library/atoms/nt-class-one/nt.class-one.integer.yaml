@@ -1,0 +1,26 @@
+id: nt.class-one.integer
+kind: statement
+cluster: nt-class-one
+status: draft
+title: Class number one makes j an integer
+gist: If all ideals of an imaginary quadratic field are principal, then j of its ring of integers is an ordinary
+  integer.
+body: |-
+  Let $K$ be an imaginary quadratic field with the ring of integers $\mathcal O$ and the discriminant $D$, and suppose that every ideal of $\mathcal O$ is principal.
+
+  (a) $D=-4$, or $D=-8$, or $D=-p$ with a prime number $p\equiv3\pmod4$.
+
+  (b) The ring $\mathcal O$ is a lattice in $\mathbb C$, and $j(\mathcal O)\in\mathbb Z$.
+
+  (c) If $D\ne-3$ and $D\ne-4$, there is $c\ne0$ such that the lattice $\Lambda=c\,\mathcal O$ has rational numbers $g_2=g_3\ne0$.
+source:
+  path: docs/commissions/trust-2026-12/20-the-last-one.md
+  original: true
+references: []
+requires:
+- atom: nt.ideals.integers
+  capability: read
+  reason: Know the ring of integers of a quadratic field and its discriminant.
+- atom: nt.class-one.lattices
+  capability: read
+  reason: Know the number $j$ of a lattice.

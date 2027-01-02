@@ -1,0 +1,24 @@
+id: nt.class-one.cube
+kind: statement
+cluster: nt-class-one
+status: draft
+title: Class number one makes j a cube
+gist: The four pairs of points of order three fall into two couples, and this gives a cube root of the discriminant.
+body: |-
+  (a) For every lattice $\Lambda$ the four values $x_1,x_2,x_3,x_4$ of $\wp$ at the points $z\notin\Lambda$ with $3z\in\Lambda$ are different, and
+  $$g_2^3-27g_3^2=\Bigl(-3(x_1x_2+x_3x_4)-\frac{g_2}2\Bigr)^3 .$$
+
+  (b) Let $p>3$ be a prime number with $p\equiv3\pmod4$ such that every ideal in the ring of integers $\mathcal O$ of $\mathbb Q(\sqrt{-p})$ is principal. Then $j(\mathcal O)$ is the cube of an integer other than $0$.
+
+  The three ways to divide $x_1,\ldots,x_4$ into two couples give the three cube roots of $g_2^3-27g_3^2$. In (b) one of the three ways is singled out by the multiplication with $\sqrt{-p}$.
+source:
+  path: docs/commissions/trust-2026-12/20-the-last-one.md
+  original: true
+references: []
+requires:
+- atom: nt.class-one.integer
+  capability: read
+  reason: Know that $j(\mathcal O)$ is an integer.
+- atom: fld.inverse-galois.resolvent
+  capability: read
+  reason: Know the three numbers that belong to the three ways of pairing four numbers.

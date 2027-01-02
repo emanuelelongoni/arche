@@ -1,0 +1,26 @@
+id: nt.class-one.near-integer
+kind: statement
+cluster: nt-class-one
+status: draft
+title: A power of e that is almost an integer
+gist: The number e to the power π√163 misses an integer by less than a millionth of a millionth.
+body: |-
+  (a) For a prime number $p$ let $\mathcal O_p$ be the ring of integers of $\mathbb Q(\sqrt{-p})$. Then
+
+  | $p$ | $11$ | $19$ | $43$ | $67$ | $163$ |
+  |---|---|---|---|---|---|
+  | $j(\mathcal O_p)$ | $-32^3$ | $-96^3$ | $-960^3$ | $-5280^3$ | $-640320^3$ |
+
+  (b) (Hermite) We have
+  $$e^{\pi\sqrt{163}}=640320^3+744-\varepsilon=262537412640768744-\varepsilon\qquad\text{with}\qquad0<\varepsilon<10^{-12}.$$
+source:
+  path: docs/commissions/trust-2026-12/20-the-last-one.md
+  original: true
+references: []
+requires:
+- atom: nt.class-one.nine
+  capability: read
+  reason: Know the fields with class number one.
+- atom: nt.modforms.j-size
+  capability: read
+  reason: Know how near $j$ is to the first two terms of its expansion.

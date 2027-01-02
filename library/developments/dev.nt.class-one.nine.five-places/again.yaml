@@ -1,0 +1,53 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'One shape'
+  ask: >-
+    Why is "every ideal consists of the multiples of one element" a statement about shapes of lattices?
+  say: >-
+    The ring $\mathcal O$ of integers of an imaginary quadratic field is a lattice in the plane. The multiples of $\alpha \ne 0$ are $\alpha\mathcal O$, which is $\mathcal O$ turned and
+    stretched. Conversely, if an ideal is $\alpha\mathcal O$ with a complex number $\alpha$, then $\alpha = \alpha \cdot 1$ lies in it. So every ideal other than $0$ has
+    the shape of $\mathcal O$ exactly if each consists of the multiples of one element.
+- part: 'A number for every shape'
+  ask: >-
+    What has $e^{\pi\sqrt{163}}$ to do with a lattice?
+  say: >-
+    Each lattice has a number $j$ that depends only on its shape. For the ring $\mathcal O$ that belongs to $163$ it is $-e^{\pi\sqrt{163}} + 744$, with an
+    error of less than $10^{-12}$. All ideals of $\mathcal O$ have one shape, and this makes $j(\mathcal O)$ an integer. So $e^{\pi\sqrt{163}}$ is nearly one.
+- part: 'A symmetry that tears the plane'
+  ask: >-
+    A symmetry of the algebraic numbers cannot be applied to a lattice. How does one use it all the same?
+  say: >-
+    One applies it to the two numbers $g_2$ and $g_3$, if they are algebraic, and takes the lattice that belongs to the new numbers. A multiplication
+    $\alpha\Lambda \subseteq \Lambda$ is the same as an equation between rational functions with algebraic coefficients, so it travels along. If the ideals of
+    $\mathcal O$ have only one shape, the new lattice has the same $j$. So no symmetry moves $j(\mathcal O)$, and it is rational.
+- part: 'Points of order three'
+  ask: >-
+    There are three ways to divide the four values of $\wp$ at the points of order three into two couples. Who chooses one of them, and why does it stay chosen?
+  say: >-
+    The multiplication by $\sqrt{-p}$, for a prime $p > 3$ with the remainder $3$ on division by $4$. On the four values it is an exchange that is its own inverse, so it divides them into two couples. The symmetries
+    that fix $\sqrt{-p}$ act on these points as multiplications too, if $g_2$ and $g_3$ are rational, and multiplications can be exchanged with each other. So they respect the
+    couples, and if there is only one shape, $j(\mathcal O)$ is a cube.
+- part: 'Points of order eight'
+  ask: >-
+    What is the second fact about $j(\mathcal O)$, and what does it have in common with the first?
+  say: >-
+    If $p > 3$ leaves the remainder $3$ on division by $8$ and there is only one shape, the real solution $t$ of $(X - 16)^3 = j(\mathcal O)X$ is a fourth power in the field
+    $\mathbb Q(t)$. Again a symmetry acts on all points of order eight as the multiplication by one number, so it cannot choose the signs of several square roots freely.
+- part: 'Two integers'
+  ask: >-
+    How do infinitely many primes $p$ become integer points on one curve?
+  say: >-
+    With $j(\mathcal O) = \gamma^3$ the number $t$ is a third power and a fourth power in $\mathbb Q(t)$, so it is a twelfth power $x^{12}$. The number $x$ satisfies a cubic
+    equation with integer coefficients $a$, $b$ and $c = \pm2$, and $x^4$ satisfies $X^3 - \gamma X - 16 = 0$. That there is no term with $X^2$ is one equation for $a$ and $b$, the same for
+    all $p$. It has six solutions.
+- part: 'Five places, five guests'
+  ask: >-
+    Why does one not have to calculate which $p$ belongs to which point?
+  say: >-
+    The six points give six values of $\gamma$, and $\gamma = 0$ is not possible. Different $p$ have different $\gamma$, because $j(\mathcal O)$ determines $\mathcal O$. So there are at
+    most five primes $p > 3$ with the remainder $3$ on division by $8$ and only one shape, and five are known: $11$, $19$, $43$, $67$, $163$.
+- part: 'The calculator again'
+  ask: >-
+    Why does no polynomial $n^2 + n + q$ give a longer run of primes from $n = 0$ up to $n = q - 2$ than Euler's with $q = 41$?
+  say: >-
+    For $q \ge 2$ these numbers are all prime exactly if no square greater than $1$ divides $4q - 1$ and the ring that belongs to $4q - 1$ has only one shape of ideals. The largest number
+    with this property is $163 = 4 \cdot 41 - 1$. For $n = q - 1$ the value is $q^2$, so the run cannot go on.

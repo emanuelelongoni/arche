@@ -1,0 +1,74 @@
+id: nt.class-one.cube.proof
+kind: proof
+cluster: nt-class-one
+status: draft
+title: Pair the points of order three by the square root of minus p
+gist: Multiplication by the square root of minus p is an exchange of the four values that every symmetry over the
+  field must respect.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. There are $8$ classes $z\ne0$ with $3z\in\Lambda$. They form $4$ pairs $\{z,-z\}$, because $2z\notin\Lambda$. So by [[ana.elliptic.curve]] $\wp$ has $4$ different values at them. In [[ana.elliptic.addition]] let $v$ tend to $u=z$. This gives
+  $$\wp(2z)=\frac14\Bigl(\frac{\wp''(z)}{\wp'(z)}\Bigr)^2-2\wp(z)$$
+  for $2z\notin\Lambda$. As $2z\equiv-z$, the left side is $\wp(z)$ here. We insert $\wp''=6\wp^2-\frac{g_2}2$ and the equation for $\wp'^2$. So $x=\wp(z)$ satisfies
+  $$12x(4x^3-g_2x-g_3)=\Bigl(6x^2-\frac{g_2}2\Bigr)^2,\qquad\text{that is,}\qquad x^4-\frac{g_2}2x^2-g_3x-\frac{g_2^2}{48}=0 .$$
+  So $x_1,\ldots,x_4$ are the roots of this polynomial. For four numbers with the polynomial $x^4+bx^2+cx+d$ the number $\beta=x_1x_2+x_3x_4$ is a root of $y^3-by^2-4dy+4bd-c^2$. This is the identity in [[fld.inverse-galois.resolvent]] (a), which holds for any four numbers. Here
+  $$\beta^3+\frac{g_2}2\beta^2+\frac{g_2^2}{12}\beta+\frac{g_2^3}{24}-g_3^2=0 .$$
+  The first three terms are $\bigl(\beta+\frac{g_2}6\bigr)^3-\frac{g_2^3}{216}$. So
+  $$\Bigl(\beta+\frac{g_2}6\Bigr)^3=\frac{g_2^3}{216}-\frac{g_2^3}{24}+g_3^2=-\frac{g_2^3-27g_3^2}{27} .$$
+  Multiply by $(-3)^3=-27$.
+
+  *Step 2.* In (b) let $K=\mathbb Q(\sqrt{-p})$ and let $\Lambda=c\,\mathcal O$ be a lattice with rational $g_2=g_3\neq0$, as in [[nt.class-one.integer]] (c). The multiplication by $\delta=\sqrt{-p}$ gives a map $\iota$ of the set $X=\{x_1,x_2,x_3,x_4\}$ to itself with $\iota\circ\iota=\mathrm{id}$ and $\iota\ne\mathrm{id}$. Let $T$ be the group of the classes $z$ with $3z\in\Lambda$. We have $\delta^2=-p$, and $3\nmid p$. So $z\mapsto\delta z$ is a bijection of $T$, and $\iota(\wp(z))=\wp(\delta z)$ is well defined. As $-p$ is $1$ or $-1$ modulo $3$, $\iota(\iota(\wp(z)))=\wp(-pz)=\wp(z)$. Suppose $\iota=\mathrm{id}$. For $z=\frac c3$ this means $\delta z\equiv z$ or $\delta z\equiv-z$, so $\frac{\delta-1}3$ or $\frac{\delta+1}3$ is in $\mathcal O$. But the sums of these numbers with their conjugates are $-\frac23$ and $\frac23$, and not integers.
+
+  *Step 3.* The map $\iota$ determines a division of $X$ into two couples that all $\sigma\in G$ respect, where $G$ is the group of the automorphisms of $\overline{\mathbb Q}$ over $K$. By Step 2 $\iota$ either exchanges the members of two couples, or it exchanges two elements and fixes the other two. In both cases it divides $X$ into two couples. By [[nt.class-one.torsion]] with $n=3$ each $\sigma\in G$ permutes $X$ by $\wp(z)\mapsto\wp(uz)$ with some $u\in\mathcal O$. As $u\delta=\delta u$, this permutation commutes with $\iota$. So it maps the two couples to themselves or to each other.
+
+  *Step 4.* Part (b) holds. Number the elements of $X$ such that the couples are $\{x_1,x_2\}$ and $\{x_3,x_4\}$. By Step 3 every $\sigma\in G$ fixes $\beta=x_1x_2+x_3x_4$. So $\beta\in K$ by [[fld.infinite-galois.krull]] (b), and by Step 1 there is $\kappa\in K$ with
+  $$\kappa^3=g_2^3-27g_3^2\in\mathbb Q,\qquad\kappa\ne0 .$$
+  Then $\bar\kappa^3=\kappa^3$, so $\frac{\bar\kappa}\kappa$ is a third root of unity in $K$. As $p\ne3$, $K$ contains no third root of unity other than $1$. So $\bar\kappa=\kappa$ is rational, and
+  $$j(\mathcal O)=\frac{1728\,g_2^3}{\kappa^3}=\Bigl(\frac{12\,g_2}\kappa\Bigr)^3 .$$
+  By [[nt.class-one.integer]] this is an integer. A rational number whose cube is an integer is an integer. It is not $0$, because $g_2\ne0$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/20-the-last-one.md
+  original: true
+references: []
+proves: nt.class-one.cube
+requires:
+- atom: ana.elliptic.addition
+  capability: apply
+  reason: Compute $\wp(2z)$ and set it equal to $\wp(z)$.
+- atom: ana.elliptic.curve
+  capability: apply
+  reason: Count the values of $\wp$ at the points of order three.
+- atom: fld.inverse-galois.resolvent
+  capability: apply
+  reason: Write down the equation for $x_1x_2+x_3x_4$.
+- atom: nt.class-one.integer
+  capability: apply
+  reason: Take a multiple of $\mathcal O$ with rational coefficients, and know that $j$ is an integer.
+- atom: nt.class-one.torsion
+  capability: apply
+  reason: The symmetries over $K$ act on the points of order three as multiplications.
+- atom: fld.infinite-galois.krull
+  capability: apply
+  reason: What all symmetries over $K$ fix lies in $K$.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: A cube root in general
+  output: Part (a) holds.
+- id: s2
+  title: An exchange
+  output: Multiplication by $\sqrt{-p}$ gives a map $\iota\ne\mathrm{id}$ of $X$ with $\iota\circ\iota=\mathrm{id}$.
+- id: s3
+  title: Couples that stay together
+  output: The map $\iota$ divides $X$ into two couples that all symmetries over $K$ respect.
+  after:
+  - s2
+- id: s4
+  title: A rational cube root
+  output: Part (b) holds.
+  after:
+  - s1
+  - s3

@@ -210,3 +210,30 @@ readings:
     note: >-
       The wrong turn is "find a modulus that excludes the rest". First one shows that for odd $m>1$ the value $1$ does not occur. The odd places with the value $-1$ then lie in the classes of $3$, $5$ and $13$ modulo $42$. For an odd modulus the sequence is periodic from the start. So beside the true solutions $3,5,13$ infinitely many other places have the value $-1$, and no odd modulus excludes them. Do not claim this for even moduli. A search by computer found an even number of $15$ digits that does exclude the rest. The step that helps compares two solutions in one class. If their places differ by $d\ne0$, then a higher power of $7$ divides $d$ than divides $d$. This is the fifth step of the proof of Nagell's theorem, and it teaches most.
       Begin with nt.equations.seven-sequence, because then the reader can calculate places and guess. The picture is the strip of $u_1,\dots,u_{14}$ with the five places marked, over a wheel of $42$ places with the three classes. Problem: for which $m$ from $1$ to $14$ is $u_m$ divisible by $7$, and why is $2^{m+2}$ then a square modulo $343$? The answer is $m=7$ and $m=14$, with $13^2=2^9-343$ in the first case.
+  - id: why-does-list-end
+    question: Why does the list end at 163?
+    role: tangent
+    answer: >-
+      Because each further ring would leave an integer point on one curve, and the curve has too few of them. If all ideals in the ring of integers of $\mathbb Q(\sqrt{-p})$ have one shape, the number $j$ of this shape is the cube of an integer $\gamma$, and a certain twelfth root lies in a cubic field. Its equation gives integers $u,y$ with $y^2=2u(u^3+1)$. There are six such points, five of them with $\gamma\ne0$, and five rings are known.
+    opening: >-
+      A calculator says that $e^{\pi\sqrt{163}}$ is an integer up to $10^{-12}$. The numbers $n^2+n+41$ are prime for $n=0,\ldots,39$, and $4\cdot41-1=163$. Both come from a ring in which every number has only one factorisation. Nine such rings are known among those with the square root of a negative number. One can look for a tenth as long as one likes. How can one know that there is none?
+    able:
+      - say why all ideals of such a ring are principal exactly if they have one shape as lattices
+      - apply a symmetry of the algebraic numbers to a lattice, by applying it to an equation
+      - explain why symmetries that are multiplications cannot choose couples and signs freely
+      - finish a proof by comparing a bound with a list
+    needs:
+      diophantine/how-factors-decide-equation: Coprime factors whose product is a square or a cube, also in $\mathbb Z[\sqrt{-2}]$.
+      whole-numbers/when-factors-are-ideals: Ideals of a quadratic ring, their norm, and what becomes of the prime 2.
+    atoms: [nt.class-one.nine, nt.class-one.integer, nt.class-one.cube, nt.class-one.fourth-power, nt.class-one.quartic, nt.class-one.near-integer]
+    shows:
+      examples: [nt.class-one.eg-cubics]
+    leaves:
+      nt.class-one.whole: The proof that $j$ is an algebraic integer, by a product over all sublattices of prime index. The page says what is compared and links to it.
+      nt.class-one.prime-runs: The runs of primes. The page gives the count and leaves to the atom why no square divides $4q-1$.
+    leads:
+      ideals/how-many-classes-ideals-there: The number of shapes for other fields.
+      elliptic-curves/what-points-finite-order: The points of order three and eight are points of a curve, and the symmetries act on them.
+    note: >-
+      The steps that teach most are three. A symmetry cannot be applied to a lattice, but it can be applied to the equation that a multiplication satisfies. Multiplications can be exchanged with each other, so symmetries that are multiplications respect whatever another multiplication has divided. And the end is a count. Do not hide that the proof would fail if the curve had one more point. The calculation with the signs at the points of order eight stays in the atom.
+    exists: dev.nt.class-one.nine.five-places

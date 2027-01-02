@@ -86,6 +86,15 @@ How you divide a piece is up to you. If others work for you on parts of it, you 
 3. Write the report to `build/astra/<name>.md`. Its first line is `## GPT-6.3 Astra review of <name>`. For each finding give the file, the sentence, a counterexample or the failing step, and a replacement; first what is false, then what misleads, what is missing, and what could be better. End with what you derived again and found sound, and what you did not check.
 4. `python3 tools/astra_work.py post <name> --report build/astra/<name>.md`. Do not hand in a piece you did not read to its end. If you have no finding at all, add `--settled`.
 
+#### Repairs that Astra makes itself
+
+Since 2 January 2027 (the owner), for texts that have a pull request of their own, when the prompt allows you to push. A review without repairs is complete too.
+
+- **Repair** what a few words mend at their place: a missing condition, a wrong number, sign or link, an answer key, a copy of a theorem that lost a hypothesis. Change every copy of the sentence: takeaways, `again.yaml`, drills, tools, `mathematics.yaml`.
+- **Only report** what would change an argument, the order, an example, the opening or the end, or a sentence whose rhythm the page rests on. Give the replacement as before.
+- Push to `codex/revise-pr-<number>`, never to the writer's branch. One commit for each finding, with the finding's number first in its message. The review says for each finding "repaired" with the commit, or "reported".
+- The writer's side reads each commit as strictly as a review: is the finding right, is the new sentence true, do the copies agree, does it sound like the page? It takes over the good ones, puts others into the voice of the page, and answers on the pull request as usual. A repair that Opus has changed goes back to Astra. One that it took over unchanged is settled, since two models have read it.
+
 #### Certificates
 
 The files are in the worktree `build/work`, which `next` prepares, Mathlib included. Read each atom there and the statement that it proves, `python3 tools/show_atom.py <id>`. `python3 tools/lean_search.py --scout <ids>` lists what Archē and the libraries already hold; the libraries and their rules are in [lean-libraries.md](lean-libraries.md).

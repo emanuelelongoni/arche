@@ -10,8 +10,8 @@ Opened on 1 and 2 January 2027.
 |---|---|---|
 | Bertrand 1873: only two pulls close all bounded orbits | [Bertrand's theorem](https://en.wikipedia.org/wiki/Bertrand%27s_theorem) | page |
 | A ball that sets off without a cause | [Norton's dome](https://en.wikipedia.org/wiki/Norton%27s_dome) | page. The force on the line in the text is the one-dimensional form of it |
-| Earnshaw, around 1840 | [Earnshaw's theorem](https://en.wikipedia.org/wiki/Earnshaw%27s_theorem) | page. It gives 1842 for the publication, other places 1839, so the text says "around 1840" |
-| Xia 1992, five bodies; Saari on four bodies | [Painlevé conjecture](https://en.wikipedia.org/wiki/Painlev%C3%A9_conjecture), [arXiv 1307.2645](https://arxiv.org/abs/1307.2645) | page; introduction as a search gave it. There the zero volume for more than four bodies is stated as a conjecture |
+| Earnshaw 1839 | [Earnshaw's theorem](https://en.wikipedia.org/wiki/Earnshaw%27s_theorem) | page: proved 1839, printed 1842 |
+| Xia 1988 (printed 1992), five bodies; Saari 1977 on four bodies | [Painlevé conjecture](https://en.wikipedia.org/wiki/Painlev%C3%A9_conjecture), [arXiv 1307.2645](https://arxiv.org/abs/1307.2645) | page; introduction as a search gave it. There the zero volume for more than four bodies is stated as a conjecture |
 | Xue, four bodies | [arXiv 1409.0048](https://arxiv.org/abs/1409.0048), Acta Mathematica 224 (2020) | abstract |
 | Smale's sixth problem | [Smale's problems](https://en.wikipedia.org/wiki/Smale%27s_problems) | page |
 | Five and six bodies, October 2026 | [arXiv 2610.16107](https://arxiv.org/abs/2610.16107), [arXiv 2610.23329](https://arxiv.org/abs/2610.23329) | abstracts. Preprints. [2610.13100](https://arxiv.org/abs/2610.13100) claims the same for five |

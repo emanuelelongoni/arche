@@ -1,0 +1,126 @@
+# What the text states in its own words and no atom was found to hold, with its certificates.
+- id: lost-ruler
+  place: 'Try ruler'
+  claim: 'Let $A \subseteq \mathbb R$ be a finite set with $\min A = 0$ such that the multiset of all $a - b$ with $a, b \in A$, $a > b$, is $\{2, 3, 5, 7, 8, 10\}$. Then $A = \{0, 2, 7, 10\}$ or $A = \{0, 3, 8, 10\}$.'
+  lean:
+    status: open
+- id: twin-rulers
+  place: 'Try twins'
+  claim: 'For $A = \{0, 1, 4, 10, 12, 17\}$ and for $B = \{0, 1, 8, 11, 13, 17\}$ the multiset of all $a - b$ with $a > b$ in the set is $\{1, 2, \dots, 13, 16, 17\}$, each once. There is no $s \in \mathbb R$ with $B = A + s$ or $B = s - A$.'
+  lean:
+    status: open
+- id: distances-and-strengths
+  place: 'Try strength, try listen and the law "Distances and strengths"'
+  claim: 'For a finite $A \subseteq \mathbb R$ let $D_A$ be the multiset of all $a - b$ with $a > b$ in $A$, and $F_A(\xi) = \sum_{a \in A}e^{-2\pi ia\xi}$. (a) $|F_A(\xi)|^2 = |A| + \sum_{d \in D_A}2\cos2\pi d\xi$ for all $\xi \in \mathbb R$, and $F_{A + s}(\xi) = e^{-2\pi is\xi}F_A(\xi)$. (b) For $d > 0$ the limit of $\frac1X\int_0^X|F_A(\xi)|^2\cos(2\pi d\xi)\,d\xi$ for $X \to \infty$ is the multiplicity of $d$ in $D_A$. (c) For finite $A, B \subseteq \mathbb R$ we have $D_A = D_B$ and $|A| = |B|$ if and only if $|F_A(\xi)| = |F_B(\xi)|$ for all $\xi \in \mathbb R$.'
+  lean:
+    status: open
+- id: sums-and-differences
+  place: 'Try sumdiff'
+  claim: 'Let $U, V \subseteq \mathbb R$ be finite such that $(u, v) \mapsto u + v$ and $(u, v) \mapsto u - v$ are injective on $U \times V$. Then the multisets of all positive differences of two elements of $\{u + v\}$ and of $\{u - v\}$ are equal. For $U = \{6, 7, 9\}$ and $V = \{-6, 2, 6\}$ the two sets are $\{0, 1, 3, 8, 9, 11, 12, 13, 15\}$ and $\{0, 1, 3, 4, 5, 7, 12, 13, 15\}$.'
+  lean:
+    status: open
+- id: transform-of-slit
+  place: 'Try slit'
+  claim: 'Let $w > 0$. Then $\int_{-w/2}^{w/2}e^{-2\pi ix\xi}\,dx = \frac{\sin\pi w\xi}{\pi\xi}$ for $\xi \ne 0$, and the integral is $w$ for $\xi = 0$. It is $0$ exactly for $\xi = \frac kw$ with $k \in \mathbb Z \setminus \{0\}$.'
+  lean:
+    status: open
+- id: rules
+  place: 'Try rules'
+  claim: 'Let $f \in L^1(\mathbb R)$, $\hat f(\xi) = \int f(x)e^{-2\pi ix\xi}dx$, $s, c \in \mathbb R$, $r > 0$. The transforms of $f(x - s)$, $f(x/r)$ and $e^{2\pi icx}f(x)$ are $e^{-2\pi is\xi}\hat f(\xi)$, $r\hat f(r\xi)$ and $\hat f(\xi - c)$. The transform $g$ of $f(x) + f(x - s)$ satisfies $|g(\xi)|^2 = 4\cos^2(\pi s\xi)|\hat f(\xi)|^2$.'
+  lean:
+    status: open
+- id: many-slits
+  place: 'Try disc'
+  claim: 'Let $N \ge 2$ and $s > 0$, and $G(\xi) = \sum_{k=0}^{N-1}e^{-2\pi iks\xi}$. If $s\xi \in \mathbb Z$, then $|G(\xi)| = N$; otherwise $|G(\xi)|^2 = \left(\frac{\sin\pi Ns\xi}{\sin\pi s\xi}\right)^2 < N^2$. For $k \in \mathbb Z$ we have $G\left(\frac ks \pm \frac1{Ns}\right) = 0$, and $G$ has no zero strictly between $\frac ks - \frac1{Ns}$ and $\frac ks + \frac1{Ns}$.'
+  lean:
+    status: open
+- id: marks-from-waves
+  place: 'Try back'
+  claim: 'Let $A \subseteq \mathbb R$ be finite, $F_A(\xi) = \sum_{a \in A}e^{-2\pi ia\xi}$ and $x \in \mathbb R$. For $X \to \infty$ the number $\frac1X\int_0^XF_A(\xi)e^{2\pi ix\xi}\,d\xi$ tends to $1$ if $x \in A$ and to $0$ if $x \notin A$.'
+  lean:
+    status: open
+- id: way-back
+  place: 'Try damp and the law "The way back"'
+  claim: 'Let $f : \mathbb R \to \mathbb C$ be continuous and bounded with $\int|f| < \infty$, $\hat f(\xi) = \int f(x)e^{-2\pi ix\xi}dx$, and $\int|\hat f| < \infty$. (a) For $\varepsilon > 0$ and $x \in \mathbb R$ we have $\int\hat f(\xi)e^{2\pi ix\xi}e^{-\pi\varepsilon^2\xi^2}d\xi = \int f(y)\frac1\varepsilon e^{-\pi(y - x)^2/\varepsilon^2}dy$. (b) $f(x) = \int\hat f(\xi)e^{2\pi ix\xi}d\xi$ for all $x \in \mathbb R$.'
+  lean:
+    status: open
+- id: one-more-mark
+  place: 'Try extra'
+  claim: 'Let $L > 0$, $A \subseteq [0, L]$ finite and $M > 2L$. Let $D$ be the multiset of all $a - b$ with $a > b$ in $A \cup \{M\}$. Then $A = \{M - d : d \in D, d > L\}$.'
+  lean:
+    status: open
+- id: points-from-shadows
+  place: 'Try npoints'
+  claim: 'Let $X, Y \subseteq \mathbb R^2$ with $|X| = |Y| = n$, and let $v_0, \dots, v_n \in \mathbb R^2$ be pairwise linearly independent. If for each $i$ every line with the direction $v_i$ contains as many points of $X$ as of $Y$, then $X = Y$.'
+  lean:
+    status: open
+- id: polygon-shadows
+  place: 'Try ngon'
+  claim: 'Let $n \ge 2$ and $P_k = \left(\cos\frac{\pi k}n, \sin\frac{\pi k}n\right)$ for $k \in \mathbb Z$. Let $X = \{P_k : k \text{ even}\}$ and $Y = \{P_k : k \text{ odd}\}$. Then $|X| = |Y| = n$ and $X \cap Y = \emptyset$. The vectors $P_{k+1} - P_k$ with $0 \le k < n$ are pairwise linearly independent, and every line with one of these directions contains as many points of $X$ as of $Y$.'
+  lean:
+    status: open
+- id: slices
+  place: 'Try slice and the law "Figures and their shadows"'
+  claim: 'Let $f : \mathbb R^2 \to \mathbb R$ be continuous with compact support. For a unit vector $e$ and a unit vector $e^\perp$ perpendicular to it let $p_e(s) = \int f(se + te^\perp)\,dt$, and $\hat f(\zeta) = \int_{\mathbb R^2}f(z)e^{-2\pi iz\cdot\zeta}dz$. (a) $\int p_e(s)e^{-2\pi is\xi}ds = \hat f(\xi e)$ for all $\xi \in \mathbb R$. (b) If $p_e = 0$ for all unit vectors $e$, then $f = 0$.'
+  lean:
+    status: open
+- id: ghosts
+  place: 'Try ghost'
+  claim: 'Let $v_1, v_2, v_3 \in \mathbb R^2$ be pairwise linearly independent, and suppose that the eight sums $s_I = \sum_{i \in I}v_i$, $I \subseteq \{1, 2, 3\}$, are different. Let $s_I$ have the weight $(-1)^{|I|}$. Then on every line with one of the directions $v_1, v_2, v_3$ the weights of the points $s_I$ on it add up to $0$.'
+  lean:
+    status: open
+- id: carried-voices
+  place: 'Try carry, try apart and try quarter'
+  claim: 'Let $f, g \in L^1(\mathbb R)$, $B > 0$, $c > B$, and $\hat f(\xi) = \hat g(\xi) = 0$ for $|\xi| > B$. Let $h(x) = f(x)\cos2\pi cx + g(x)\sin2\pi cx$. (a) $\hat h(\xi) = 0$ unless $\bigl||\xi| - c\bigr| \le B$. (b) For the transform $k$ of $2h(x)\cos2\pi cx$ we have $k(\xi) = \hat f(\xi)$ for $|\xi| \le B$, and for that of $2h(x)\sin2\pi cx$ we have $k(\xi) = \hat g(\xi)$ for $|\xi| \le B$.'
+  lean:
+    status: open
+- id: pulses
+  place: 'Try pulses'
+  claim: 'Let $S(x) = \frac{\sin\pi x}{\pi x}$ for $x \ne 0$ and $S(0) = 1$. Then $S(x) = \int_{-1/2}^{1/2}e^{2\pi ix\xi}d\xi$ for all real $x$. If $c_n$, $n \in \mathbb Z$, are complex numbers, only finitely many of them not $0$, then $f(x) = \sum_nc_nS(x - n)$ satisfies $f(m) = c_m$ for all $m \in \mathbb Z$.'
+  lean:
+    status: open
+- id: regular-and-dice
+  place: 'Try regular'
+  claim: '(a) For $\xi \in \mathbb R \setminus \mathbb Z$ we have $\left|\sum_{n=1}^Ne^{-2\pi in\xi}\right| \le \frac2{|1 - e^{-2\pi i\xi}|}$ for all $N$; for $\xi \in \mathbb Z$ the sum is $N$. (b) Let $s_1, s_2, \dots$ be independent random variables with the values $1$ and $2$, each with the probability $\frac12$, and $x_n = s_1 + \dots + s_n$. Let $\xi \in \mathbb R$. Then almost surely $\frac1N\sum_{n=1}^Ne^{-2\pi ix_n\xi} \to 1$ if $\xi \in \mathbb Z$, and $\to 0$ otherwise.'
+  lean:
+    status: open
+- id: trembling-row
+  place: 'Try tremble'
+  claim: 'Let $\delta > 0$, and let $\varrho_1, \varrho_2, \dots$ be independent random variables, uniformly distributed on $[-\delta, \delta]$. Let $\xi \in \mathbb R$. Then almost surely $\frac1N\sum_{n=1}^Ne^{-2\pi i(n + \varrho_n)\xi}$ tends to $\frac{\sin2\pi\delta\xi}{2\pi\delta\xi}$ if $\xi \in \mathbb Z \setminus \{0\}$, to $1$ if $\xi = 0$, and to $0$ if $\xi \notin \mathbb Z$.'
+  lean:
+    status: open
+- id: never-periodic
+  place: 'Try norep'
+  claim: 'Let $\alpha = \frac{\sqrt5 - 1}2$ and $x_n = n + \alpha\lfloor n\alpha\rfloor$ for $n \ge 0$. Then $x_{n+1} - x_n \in \{1, 1 + \alpha\}$ for all $n$, and there are no $p \ge 1$ and $n_0$ with $x_{n+p+1} - x_{n+p} = x_{n+1} - x_n$ for all $n \ge n_0$.'
+  lean:
+    status: open
+- id: golden-row
+  place: 'Try golden and the law "The golden row"'
+  claim: 'Let $\alpha = \frac{\sqrt5 - 1}2$, $x_n = n + \alpha\lfloor n\alpha\rfloor$, $S(x) = \frac{\sin\pi x}{\pi x}$, $S(0) = 1$, and $m_N(\xi) = \frac1N\sum_{n=1}^Ne^{-2\pi ix_n\xi}$. (a) If $\xi = \frac{a + b\alpha}{1 + \alpha^2}$ with $a, b \in \mathbb Z$, then $|m_N(\xi)|^2 \to S\left(\frac{a\alpha - b}{1 + \alpha^2}\right)^2$ for $N \to \infty$, and this limit is not $0$. (b) If $\xi$ is a real number not of this form, then $m_N(\xi) \to 0$.'
+  lean:
+    status: open
+- id: nothing-ends-twice
+  place: 'Try twoends and the law "Nothing ends twice"'
+  claim: 'Let $f : \mathbb R \to \mathbb C$ be continuous with compact support, $\hat f(\xi) = \int f(x)e^{-2\pi ix\xi}dx$, and suppose that there is a $B$ with $\hat f(\xi) = 0$ for all $|\xi| > B$. Then $f = 0$.'
+  lean:
+    status: open
+- id: darts
+  place: 'Try eight'
+  claim: 'Let $S(x) = \frac{\sin\pi x}{\pi x}$, $S(0) = 1$, let $m_1, \dots, m_k$ be positive numbers, $k \ge 1$, and let $T_1, \dots, T_k$ be independent, $T_j$ uniformly distributed on $\left[-\frac1{2m_j}, \frac1{2m_j}\right]$, and $T = T_1 + \dots + T_k$. (a) $\int_{\mathbb R}S(x)\prod_jS\left(\frac x{m_j}\right)dx$ is the probability that $|T| < \frac12$. (b) It is $1$ if $\sum\frac1{m_j} \le 1$, and this holds for $(3, 5, 7, 9, 11, 13)$. (c) For $(3, 5, 7, 9, 11, 13, 15)$ it is $1 - \frac{2e^7}{7!}\cdot3\cdot5\cdot7\cdot9\cdot11\cdot13\cdot15$ with $e = \frac12\left(\frac13 + \frac15 + \dots + \frac1{15} - 1\right)$, and this lies between $0.99999999998529$ and $0.9999999999853$. (d) $\lim_{R \to \infty}\int_{-R}^RS = 1$.'
+  lean:
+    status: open
+- id: no-five-antennas
+  place: 'Try antennas'
+  claim: 'The positive differences of $\{0, 1, 4, 6\}$ are $1, 2, 3, 4, 5, 6$, each once. For $n \ge 5$ there is no set $A \subseteq \mathbb Z$ with $n$ elements for which each of the numbers $1, 2, \dots, \frac{n(n-1)}2$ occurs exactly once among the differences $a - b$ with $a > b$ in $A$.'
+  lean:
+    status: open
+- id: backwards
+  place: 'Try reverse'
+  claim: 'Let $f \in L^1(\mathbb R)$ have real values, and $g(x) = f(-x)$. Then $\hat g(\xi) = \hat f(-\xi) = \overline{\hat f(\xi)}$ for all real $\xi$.'
+  lean:
+    status: open
+- id: two-houses
+  place: 'Try spectrum'
+  claim: 'Let $\Omega = [0, 1] \cup [2, 3]$ and $\Lambda = \mathbb Z \cup \left(\mathbb Z + \frac14\right)$. For $\lambda \ne \mu$ in $\Lambda$ we have $\int_\Omega e^{2\pi i(\lambda - \mu)x}dx = 0$. The sets $\Omega + 4k$ and $\Omega + 4k + 1$, $k \in \mathbb Z$, cover $\mathbb R$, and any two of them have at most finitely many points in common.'
+  lean:
+    status: open

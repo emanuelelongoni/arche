@@ -419,7 +419,7 @@ The function $\frac1{|x-b|}$ satisfies $f_{xx} + f_{yy} + f_{zz} = 0$ away from 
 For functions with $f_{xx} + f_{yy} + f_{zz} = 0$ [the mean over each sphere is the value in its centre](A:ana.pde.mean-value), as long as the ball lies where the function is defined. This holds for each term, and so for the sum $U$. If $U$ were smaller at the point $x$ than everywhere else on a small sphere around $x$, the mean would be larger than $U(x)$. That contradicts the theorem.
 :::
 
-Samuel Earnshaw published this [around 1840](https://en.wikipedia.org/wiki/Earnshaw%27s_theorem). A charge in empty space never lies in a hollow of the energy. If one wants to hold it fast, one needs something else: friction, forces that change in time, or a magnetic field, which bends the way of the charge into circles.
+Samuel Earnshaw proved this [in 1839](https://en.wikipedia.org/wiki/Earnshaw%27s_theorem). A charge in empty space never lies in a hollow of the energy. If one wants to hold it fast, one needs something else: friction, forces that change in time, or a magnetic field, which bends the way of the charge into circles.
 
 And what about more than two bodies in the sky, each attracting all others? Already for three nobody has a simple formula, and some of the motions are very wild. But there are also islands of order.
 
@@ -437,7 +437,7 @@ and for the others it is the same with their places. So each one is pulled towar
 
 Joseph-Louis Lagrange found this triangle. It can be seen in the sky. Two swarms of small planets, the Trojans, run on the orbit of Jupiter, sixty degrees before it and sixty degrees behind, near the third corners of the two triangles with the Sun and Jupiter.
 
-With more bodies even the time for which the law decides can come to an end. In 1992 Zhihong Xia showed that five bodies can be started in such a way that they are [thrown out to infinity in a finite time](https://en.wikipedia.org/wiki/Painlev%C3%A9_conjecture), without any two of them having collided. Jinxin Xue [did the same with four](https://arxiv.org/abs/1409.0048). Afterwards the law says nothing, since some of the bodies are no longer anywhere.
+With more bodies even the time for which the law decides can come to an end. Zhihong Xia showed in his doctoral thesis of 1988 that five bodies can be started in such a way that they are [thrown out to infinity in a finite time](https://en.wikipedia.org/wiki/Painlev%C3%A9_conjecture), without any two of them having collided. Jinxin Xue [did the same with four](https://arxiv.org/abs/1409.0048). Afterwards the law says nothing, since some of the bodies are no longer anywhere.
 
 # Your turn
 @ What do all beginnings share?
@@ -493,7 +493,7 @@ No. The beginnings fill a square with the area $1$ in the plane of place and vel
 
 **Resting figures of bodies.** The triangle of Lagrange turns like a rigid body. For five masses or more, how many figures are there in the plane that can turn like this, if one counts turned and enlarged figures as the same? Are there always only finitely many? Stephen Smale put this among his [problems for the next century](https://en.wikipedia.org/wiki/Smale%27s_problems) in 1998. For four masses the number is known to be finite, and for five Alain Albouy and Vadim Kaloshin proved it in 2012 for almost all masses. In October 2026 [a preprint](https://arxiv.org/abs/2610.16107) claimed it for any five positive masses. For six masses a [first part of a proof](https://arxiv.org/abs/2610.23329) has appeared since, and the rest is announced.
 
-**How rare are the wild escapes?** For four bodies Donald Saari showed that the beginnings that end in an escape to infinity in a finite time without a collision fill no volume among all beginnings. One would not meet them by chance. For five and more bodies this is [a conjecture](https://arxiv.org/abs/1307.2645).
+**How rare are the wild escapes?** For four bodies Donald Saari [showed in 1977](https://en.wikipedia.org/wiki/Painlev%C3%A9_conjecture) that the beginnings that end in an escape to infinity in a finite time without a collision fill no volume among all beginnings. One would not meet them by chance. For five and more bodies this is [a conjecture](https://arxiv.org/abs/1307.2645).
 
 :::answer 3
 **What does a law of force decide, and what does it leave to the beginning?** Answer for the last time. Distinguish what one body does, what all bodies with the same law share, and what every law must respect.

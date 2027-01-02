@@ -13,10 +13,11 @@ Opened on 2 January 2027. "In a search result" means that only the extract was r
 | Cartier and Foata 1969; machines that do several things at once | [Trace monoid](https://en.wikipedia.org/wiki/Trace_monoid) |
 | André, nineteenth century; the triangle (Seidel 1877) | [Alternating permutation](https://en.wikipedia.org/wiki/Alternating_permutation) |
 | Christol | [Automatic sequence](https://en.wikipedia.org/wiki/Automatic_sequence). "Around 1980" is from memory: papers of 1979 and 1980 |
-| At least about N^(3/4) of each kind, 2026 | [arXiv 2611.10899](https://arxiv.org/abs/2611.10899), the abstract. Exactly: N^(3/4) divided by log N and by log log N |
-| The pattern 1324: between 10.27 and 13.5 | [arXiv 1711.10325](https://arxiv.org/abs/1711.10325), in a search result. Better upper bounds were announced in 2026 |
+| At least c N^(4/5) / log N of each kind, announced 21 December 2026 | [arXiv 2612.35520](https://arxiv.org/abs/2612.35520), the abstract, for k = 1. It improves [arXiv 2611.10899](https://arxiv.org/abs/2611.10899) of November 2026: N^(3/4) divided by log N and by log log N |
+| The pattern 1324: between 10.27 and 13.5 | [arXiv 1711.10325](https://arxiv.org/abs/1711.10325), in a search result. Announced in 2026, abstracts only: at least 10.412263 ([arXiv 2608.20292](https://arxiv.org/abs/2608.20292), third version) and at most 13.167248 ([arXiv 2610.02535](https://arxiv.org/abs/2610.02535)). The text keeps the wider interval, which stays true |
+| The numbers for 1324 satisfy no linear recurrence of fixed length with coefficients that are polynomials in n, announced 28 December 2026 | [arXiv 2612.45201](https://arxiv.org/abs/2612.45201), the abstract. The proof was not checked here. The rule for the brackets was calculated from the formula for them |
 
-Look again before the page goes online: both open questions, and the bound of 2026.
+Look again before the page goes online: both open questions, and the two preprints of December 2026.
 
 ## Theorems
 

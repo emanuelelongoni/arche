@@ -20,32 +20,6 @@ export function journey(t: Town) {
     way.push(x);
   }
 }
-/** What stands in the way of the three postulates. */
-export function faults(t: Town) {
-  const { way, back } = journey(t);
-  return {
-    home: upTo(HOUSES).filter((x) => t.next[x] === 0),
-    meet: upTo(HOUSES + 1).flatMap((y) => {
-      const from = upTo(HOUSES).filter((x) => t.next[x] === y);
-      return from.length > 1 ? [{ to: y, from }] : [];
-    }),
-    left: upTo(HOUSES).filter((x) => !way.includes(x)),
-    /** The endless road is there, and nobody comes to it. */
-    lost: t.road && back >= 0,
-  };
-}
-export const ORDERS = [
-  { name: "always twice as much", g: (y: number) => 2 * y },
-  { name: "always the opposite", g: (y: number) => -y },
-  { name: "always the same", g: (y: number) => y },
-];
-/** What is written on the doors, each number once, and the first door with a quarrel. */
-export function carried(t: Town, g: (y: number) => number) {
-  const { way, back } = journey(t);
-  const written = way.slice(1).reduce((o, _, i) => [...o, g(o[i])], [1]);
-  const now = g(written.at(-1)!);
-  return { way, written, quarrel: back >= 0 && now !== written[back] ? { house: way[back], old: written[back], now } : null };
-}
 
 /* ── Shuffles: a list p sends i to p[i] ──────────────────────────────────────────────────────────────── */
 export type Shuffle = number[];

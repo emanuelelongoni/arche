@@ -1,0 +1,136 @@
+# What the text states in its own words, for a certificate.
+- id: squares-only
+  place: 'The law "The word in the middle", try arrows, try three'
+  claim: 'Let $S$ be a finite nonempty set with a map $S \times S \to S$, $(x, y) \mapsto xy$, such that $(xy)(yz) = y$ for all $x, y, z \in S$. Write $x \to y$ if $y = xt$ for some $t \in S$. Then $x \to y$ if and only if $x = sy$ for some $s \in S$; for all $x, z$ the only $m$ with $x \to m$ and $m \to z$ is $m = xz$; there is a number $r$ such that every $x$ has exactly $r$ elements $y$ with $x \to y$ and exactly $r$ elements $y$ with $y \to x$; and $|S| = r^2$.'
+  lean:
+    status: open
+- id: two-letter-words
+  place: 'Try letters'
+  claim: 'Let $K$ be a set. On $K \times K$ let $(a, b)(c, d) = (b, c)$. Then $(xy)(yz) = y$ for all $x, y, z \in K \times K$.'
+  lean:
+    status: open
+- id: middle-of-four
+  place: 'The passage after try small, try letters'
+  claim: 'Among the $4^{16}$ maps $S \times S \to S$ on a set with four elements exactly $12$ satisfy $(xy)(yz) = y$ for all $x, y, z$. Among the maps $S \times S \to S$ on a set $S$ with three elements the largest number of triples $(x, y, z)$ with $(xy)(yz) = y$ is $24$.'
+  lean:
+    status: open
+- id: still-ones
+  place: 'Try still'
+  claim: 'Let $S$ be a finite set with an operation such that $(xy)(yz) = y$ for all $x, y, z$, and let $|S| = r^2$ with $r \ge 1$. Then exactly $r$ elements $x$ satisfy $xx = x$.'
+  lean:
+    status: open
+- id: company-sizes
+  place: 'Try sizes'
+  claim: 'Let $S$ be a finite nonempty set with an operation such that $aa = a$, $ab = ba$ and $a(ab) = b$ for all $a, b$. Then $|S|$ leaves the remainder $1$ or $3$ on division by $6$.'
+  lean:
+    status: open
+- id: company-parts
+  place: 'Try parts'
+  claim: 'Let $S$ be as in company-sizes, and let $H \subsetneq S$ be a nonempty subset with $ab \in H$ for all $a, b \in H$. Then $|S| \ge 2|H| + 1$.'
+  lean:
+    status: open
+- id: doubling-sizes
+  place: 'Try doubling'
+  claim: 'Let $S$ be a finite nonempty set with an operation such that $xy = yx$, $(xy)z = x(yz)$ and $x(xy) = y$ for all $x, y, z$. Then $|S|$ is a power of $2$. For every $k \ge 0$ there is such a set with $2^k$ elements.'
+  lean:
+    status: open
+- id: mirror-image
+  place: 'Try mirror, the passage after it'
+  claim: 'Let $S$ be a set with an operation. Then $x(yx) = y$ holds for all $x, y$ if and only if $(xy)x = y$ holds for all $x, y$.'
+  lean:
+    status: open
+- id: tetrahedron
+  place: 'Try corner'
+  claim: 'The operation on $\{0, 1, 2, 3\}$ whose rows are $(0,2,3,1)$, $(3,1,0,2)$, $(1,3,2,0)$, $(2,0,1,3)$ satisfies $x(yx) = y$ for all $x, y$, and it is not commutative. Every operation with $x(yx) = y$ on a set with at most three elements is commutative.'
+  lean:
+    status: open
+- id: both-commute
+  place: 'Try commute'
+  claim: 'If an operation on a set satisfies $x(yx) = y$ and $x(xy) = y$ for all $x, y$, then $xy = yx$ for all $x, y$.'
+  lean:
+    status: open
+- id: coat
+  place: 'Try coat'
+  claim: 'Let $f, g : S \to S$ with $g(f(x)) = x$ for all $x$. If $S$ is finite, then $f(g(x)) = x$ for all $x$. For $S = \mathbb N$, $f(x) = x + 1$, $g(x) = x - 1$ for $x \ge 1$ and $g(0) = 0$ one has $g(f(x)) = x$ for all $x$ and $f(g(0)) = 1$.'
+  lean:
+    status: open
+- id: needs-infinity
+  place: 'The law "A law that needs infinity", try injective, try constant, try infinite'
+  claim: 'Consider the law $x = \big(((yy)y)x\big)\big((yy)z\big)$ for all $x, y, z$. Every finite set with an operation that satisfies it has at most one element. The operation on the integers $\ge 1$ defined by $x * y = 2^y$ if $x = y$; $x * y = 3^y$ if $x = 1 \neq y$; $x * y = z$ if $x = 3^z$ with $z \ge 1$ and $y \neq x$; and $x * y = 1$ in all other cases, satisfies it.'
+  lean:
+    status: open
+- id: what-moves-demand
+  place: 'Try demand, the law "Colourings are kept"'
+  claim: 'Let $S$ be a set with an operation such that $aa = a$, $a(ab) = b$ and $a(bc) = (ab)(ac)$ for all $a, b, c$. For fixed $a$ and $b$ the map $c \mapsto a(bc)$ is a bijection of $S$, and it is equal to the map $c \mapsto (ab)(ac)$.'
+  lean:
+    status: open
+- id: remainders-colour
+  place: 'Try thirdcolour'
+  claim: 'For every $n \ge 1$ the operation $ab = 2a - b$ on $\mathbb Z/n$ satisfies $aa = a$, $a(ab) = b$ and $a(bc) = (ab)(ac)$. For $n = 3$, $a + b + ab = 0$ for all $a, b$, and three elements $a, b, c$ of $\mathbb Z/3$ have the sum $0$ if and only if they are all equal or all different.'
+  lean:
+    status: open
+- id: clover-nine
+  place: 'Try clover'
+  claim: 'There are exactly $9$ triples $(a, b, c)$ in $\mathbb Z/3$ with $2a - b = c$, $2b - c = a$ and $2c - a = b$.'
+  lean:
+    status: open
+- id: twisted-ropes
+  place: 'Try many'
+  claim: 'Let $n$ and $p$ be primes, both odd. The number of maps $c : \mathbb Z/n \to \mathbb Z/p$ with $c_{i+1} = 2c_i - c_{i-1}$ for all $i \in \mathbb Z/n$ is $p^2$ if $n = p$, and $p$ if $n \neq p$.'
+  lean:
+    status: open
+- id: hooked-ropes
+  place: 'Try hook'
+  claim: 'There are exactly $3$ pairs $(a, b)$ in $\mathbb Z/3$ with $2b - a = a$ and $2a - b = b$.'
+  lean:
+    status: open
+- id: upwards
+  place: 'The law "From the last row upwards", try upwards'
+  claim: 'For every $N \ge 1$ there is exactly one operation on $\{1, \dots, N\}$ with $a \cdot 1 = a + 1$ for $a < N$, $N \cdot 1 = 1$, and $a \cdot (b + 1) = (a \cdot b) \cdot (a \cdot 1)$ for all $a$ and all $b < N$. It has $N \cdot b = b$ for all $b$. For each $a < N$ there is $\ell \ge 1$ with $a \cdot 1 < a \cdot 2 < \dots < a \cdot \ell = N$ if $\ell \leq N$, all values $a \cdot b$ are larger than $a$, and $a \cdot (b + 1) = a \cdot 1$ whenever $b < N$ and $a \cdot b = N$, while $a \cdot b < a \cdot (b + 1)$ whenever $b < N$ and $a \cdot b < N$.'
+  lean:
+    status: open
+- id: which-n
+  place: 'Try fill, try which'
+  claim: 'For $1 \le N \le 32$ the operation of upwards satisfies $a(bc) = (ab)(ac)$ for all $a, b, c$ if and only if $N$ is $1, 2, 4, 8, 16$ or $32$. For these $N$ the smallest $\ell$ with $1 \cdot \ell = N$ is $1, 1, 2, 4, 4, 8$.'
+  lean:
+    status: open
+- id: school-without-powers
+  place: 'Try expand'
+  claim: 'Let $s$ and $t$ be expressions built from finitely many variables, $1$, $+$ and $\cdot$. If $s$ and $t$ have the same value for all insertions of positive integers, then $s = t$ holds for all insertions in every set with an element $1$ and operations $+$ and $\cdot$ such that $x + y = y + x$, $(x + y) + z = x + (y + z)$, $xy = yx$, $(xy)z = x(yz)$, $1x = x$ and $x(y + z) = xy + xz$.'
+  lean:
+    status: open
+- id: wilkie-true
+  place: 'Try wilkie'
+  claim: 'For all integers $x, y \ge 1$ put $P = 1 + x$, $Q = 1 + x + x^2$, $R = 1 + x^3$, $S = 1 + x^2 + x^4$. Then $(P^y + Q^y)^x (R^x + S^x)^y = (P^x + Q^x)^y (R^y + S^y)^x$.'
+  lean:
+    status: open
+- id: twelve-things
+  place: 'Try find'
+  claim: 'On the twelve things $1, 2, 3, 4, a, b, c, d, e, f, g, h$ the three operations given by the lists PLUS, TIMES and POWER in library/inquiries/laws/math.js (rows and columns in this order) satisfy the eleven laws: $x + y = y + x$, $(x + y) + z = x + (y + z)$, $xy = yx$, $(xy)z = x(yz)$, $1x = x$, $x(y + z) = xy + xz$, $x^1 = x$, $1^x = 1$, $x^{y+z} = x^yx^z$, $(xy)^z = x^zy^z$, $(x^y)^z = x^{yz}$. The equation of wilkie-true, with $x^2$, $x^3$, $x^4$ read as powers with the exponents $2 = 1 + 1$, $3 = 2 + 1$, $4 = 3 + 1$, fails for $x = a$, $y = e$, where the left side is $h$ and the right side is $4$, and holds for all other pairs.'
+  lean:
+    status: open
+- id: no-laws-for-fields
+  place: 'Try limits'
+  claim: 'There is no set of equations between expressions in variables, $0$, $1$, $+$, $\cdot$ such that the sets with two elements $0, 1$ and two operations $+$, $\cdot$ in which all these equations hold are exactly the fields.'
+  lean:
+    status: open
+- id: middle-chain
+  place: 'Try derive'
+  claim: 'If an operation on a set satisfies $(xy)(yz) = y$ for all $x, y, z$, then $y((yz)w) = yz$ for all $y, z, w$.'
+  lean:
+    status: open
+- id: rows-and-columns
+  place: 'Try rows'
+  claim: 'Let $S$ be a nonempty set with an operation such that $xx = x$, $(xy)z = x(yz)$ and $(xy)x = x$ for all $x, y, z$. Then there are sets $I$ and $J$ and a bijection $S \to I \times J$ that carries the operation to $(i, j)(i'', j'') = (i, j'')$. For $n \ge 1$ the number of such operations on a set with $n$ elements, up to renaming of the elements, is the number of positive divisors of $n$.'
+  lean:
+    status: open
+- id: law-on-a-clock
+  place: 'Try clock'
+  claim: 'Let $n \ge 1$ and $\alpha, \beta \in \mathbb Z/n$, and let $x * y = \alpha x + \beta y$ on $\mathbb Z/n$. Then $x * (y * x) = y$ for all $x, y$ if and only if $\alpha = -\beta^2$ and $\beta^3 = -1$. For $\alpha = \beta = -1$ this holds for every $n$. If $n$ is a prime, there are $\alpha, \beta$ with this property for which $*$ is not commutative if and only if $n$ leaves the remainder $1$ on division by $3$. For $n = 7$, $\alpha = 5$ and $\beta = 3$ are such.'
+  lean:
+    status: open
+- id: independent-demands
+  place: 'Try onlythird'
+  claim: 'The operation $ab = 2a - b$ is not associative on $\mathbb Z/3$, commutative on $\mathbb Z/3$ and not commutative on $\mathbb Z/5$. None of the laws $aa = a$, $a(ab) = b$, $a(bc) = (ab)(ac)$ follows from the other two: on $\{0, 1\}$ the operation $ab = 1 - b$ violates only the first and $ab = a$ only the second, and the operation on $\{1, \dots, 7\}$ with $aa = a$ and $ab$ the third element of the one among $123, 145, 167, 246, 257, 347, 356$ that contains $a \neq b$ violates only the third.'
+  lean:
+    status: open

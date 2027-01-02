@@ -38,7 +38,7 @@ candidates:
     point. But nobody may speak of a highest or a lowest point.
   decisions:
   - demand of each span that it has exactly the same average as the one before, and not one that is at least as large
-  - see that two halves do not suffice, because then the moment may run into an end, and cut into three parts
+  - see that the spans may run into an end if one halves carelessly, and prevent it, for example with three parts
   - slide a span of fixed length between two parts with averages on different sides
   - see to it that the new span keeps away from both ends of the old one
   solution: >-
@@ -50,10 +50,12 @@ candidates:
   needs: [dev.ana.deriv.mean-value.two-cameras, dev.ana.cont.universal-chord.kilometre-nobody-ran]
   uses_subjects: [analysis]
   for: path
-  origin: the proof goes back to D. Pompeiu (1906), in our words
+  origin: a proof in the manner of D. Pompeiu, in our words
   found: >-
     One tries halves first. If the two halves have different averages, a span of half the length can be slid from one to the other, and on the way it has the right average. But if both halves have
     the right average, only the first or the second half is at hand, and the spans may close on a or on b, where f need not have a slope. With three parts there is one in the middle.
+    Halves work too, with care. If both halves of the whole have the right average, keep the first, which does not contain b. In the next step one can slide, and then the new span contains neither end,
+    or both halves are right again, and the second of them does not contain a.
   next:
     ask: >-
       Send this hunt after the second car of the reading, which drives at $120$ for the first $80$ seconds and at $165$ for the rest of the four minutes. Its needle never stands at

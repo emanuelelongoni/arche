@@ -46,7 +46,7 @@ export function verdict(i: number, path: number[]): string {
   const now = all.at(-1)!;
   if (!path.length) return "The dot shows where the car was in the middle of the time. Which half will you keep?";
   if (i === 1 && path.length > 1 && u < KINK && KINK < v) return "The needle jumps inside this span, at 12:01:20. As long as you keep this moment, the averages go to and fro between 135 and 150, and they never settle.";
-  if (now < least) return all.at(-2)! < least ? "Still slower than 150. At an earlier step you left a half that was faster than 150." : "Slower than 150. So the other half was faster than 150. Go back and take that one.";
+  if (now < least) return all.at(-2)! < least ? "Still slower than 150. At an earlier step you left a half that was faster than 150." : `Slower than 150. So the other half was faster than 150. ${i === 1 && path.length === 1 ? "Go back and take that one, or stay with the jump, at 12:01:20, and see what the averages do." : "Go back and take that one."}`;
   if (i === 1 && path.length > 1) return "The needle does not move in this span. Each shorter span inside it has the same average.";
   const last = all.slice(-3);
   if (path.length > 5 && Math.max(...last) - Math.min(...last) < 2) return "The averages hardly change any more, and this piece of the graph looks straight.";

@@ -78,7 +78,11 @@ test("the lead is greatest and least where the needle shows 150", () => {
         for (const end of [Math.max(...all), Math.min(...all)])
           if (Math.abs(end) > 1e-9) assert.ok(at.some((t) => Math.abs(lead(w, t) - end) < 0.01), `${w}`);
         near(way(w, 4), 10);
-        assert.ok(!most(w).includes("0.00"), most(w));
+        const says = most(w);
+        assert.ok(!says.includes("0.00"), says);
+        const fine = Array.from({ length: 4001 }, (_, i) => lead(w, i / 1000));
+        if (says.includes("never ahead")) assert.ok(Math.max(...fine) < 1e-9, `${w}`);
+        if (says.includes("never behind")) assert.ok(Math.min(...fine) > -1e-9, `${w}`);
       }
 });
 

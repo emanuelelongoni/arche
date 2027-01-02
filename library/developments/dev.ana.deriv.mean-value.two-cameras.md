@@ -35,9 +35,9 @@ No. In two minutes at less than $150$ the car makes less than five kilometres. T
 
 What do we meet at the end of the hunt? If the needle moves smoothly, the averages settle. From some step on they hardly change, and the number to which they go should be what the needle shows.
 
-But a second car drives at $120$ for the first $80$ seconds, and at $165$ for the rest. This also makes ten kilometres in four minutes. Now hunt for the moment 12:01:20, when its needle jumps. This moment cuts the four minutes one to two. In the half that contains it, it cuts two to one, in the next one again one to two, and so on. So the averages are $150, 135, 150, 135, \dots$, and they do so for ever. At this moment there is nothing that the needle could show.
+But a second car drives at $120$ for the first $80$ seconds, and at $165$ for the rest. This also makes ten kilometres in four minutes. The hunt catches it at once, for in the second half it drives at $165$ all the time. But leave the rule for a moment, and follow 12:01:20, when the needle jumps. This moment cuts the four minutes one to two. In the half that contains it, it cuts two to one, in the next one again one to two, and so on. So the averages are $150, 135, 150, 135, \dots$, and they do so for ever. At this moment there is nothing that the needle could show.
 
-So before we can catch anybody, we have to say what it means that a car has a speed *at a moment*.
+So before we can say that somebody was too fast *at a moment*, we have to say what it means that a car has a speed there.
 
 ::drills halves
 
@@ -79,7 +79,7 @@ Seen through a magnifying glass, the graph near $x$ comes closer and closer to t
 
 A corner is not a matter of looking. The graph of $|x|$ goes up by $|h|$ on both sides of $0$. No line $c\,h$ follows both, however much one magnifies. So $|x|$ has no slope at $0$. A bend may look like a corner for a long time, and have a slope all the same.
 
-One thing is missing before we can go back to the hunt. In the hunt the moment was not an end of the span. It was [somewhere inside][^around]. Let the span go from $u$ to $v$, with $u \le x \le v$ and $u < v$. Then
+One thing is missing before we can go back to the hunt. In the hunt the moment need not be an end of the span. It may lie [anywhere in it][^around]. Let the span go from $u$ to $v$, with $u \le x \le v$ and $u < v$. Then
 
 $$\begin{aligned}f(v) - f(u) = {}&c\,(v - u) \\ &+ r(v - x) - r(u - x) .\end{aligned}$$
 
@@ -96,7 +96,7 @@ Must the moment lie in the span? Let $g(0) = 0$ and $g(h) = h^2\sin\frac\pi h$ f
 The size of $g(h)$ is at most $h^2$, so the slope at $0$ is $0$. At $\frac1n$ the value is $0$, and at $\frac1{n + \frac12}$ it is $\frac1{(n + \frac12)^2}$ or the same with a minus sign, in turn. The span has the length $\frac1n - \frac1{n + \frac12} = \frac{1}{2n(n + \frac12)}$. So the size of the average slope is $\frac{2n}{n + \frac12}$. It goes to $2$, and the signs alternate.
 :::
 
-So it must. Spans *beside* $0$ can come as close to it as one likes, and their averages still do not [go to the slope][^wiggle] at $0$.
+So we cannot do without this condition. Here spans *beside* $0$ come as close to it as one likes, and their averages still do not [go to the slope][^wiggle] at $0$.
 
 [^wiggle]: ![wiggle]
   Between $h^2$ and $-h^2$ the function swings to and fro, faster and faster.
@@ -123,11 +123,11 @@ Now halve, and always keep a half whose average is at least that of the whole. W
 
 *Halving cannot lose an excess. If the last moment has a slope, the excess is in it.*
 
-If no slope is smaller than $L$, then in the same way $f(b) - f(a) \ge L\,(b - a)$, for this is the theorem for $-f$ and $-L$. And if all slopes lie between $-M$ and $M$, then $|f(b) - f(a)| \le M\,|b - a|$. Nobody has to know more about the slopes than a bound, and nobody has to find the moment.
+If no slope is smaller than $K$, then in the same way $f(b) - f(a) \ge K\,(b - a)$, for this is the theorem for $-f$ and $-K$. And if all slopes lie between $-M$ and $M$, then $|f(b) - f(a)| \le M\,|b - a|$. Nobody has to know more about the slopes than a bound, and nobody has to find the moment.
 
 What did we use? That the spans close on *something*. If only the fractions were points, they could close on a hole. [What a car could do on such a road](/read/dev.ana.deriv.sign.under-your-feet) is hard to believe.
 
-And we used a slope at every point between $a$ and $b$. Where one is missing, cut. If $f$ is continuous, the bound holds on both sides of the cut, and so for both together. So a needle that jumps once, like that of the second car, is no excuse. But one cannot cut without end. There is a continuous function that is constant on each of infinitely many pieces of the way from $0$ to $1$. [Together they have the length $1$][^stairs], and still it climbs from $0$ to $1$.
+And we used a slope at every point between $a$ and $b$. Where one is missing, cut. If $f$ is continuous, the bound holds on both sides of the cut, and so for both together. So a needle that jumps once, like that of the second car, is no excuse. But there is a limit to this. There is a continuous function that is constant on each of infinitely many pieces of the way from $0$ to $1$. [Together they have the length $1$][^stairs], and still it climbs from $0$ to $1$.
 
 [^stairs]: [The staircase of Cantor](/atom/ana.lebesgue.false-staircase.witness). It climbs at points that form a dust of the length $0$, and there are more of them than one could count.
 
@@ -172,7 +172,7 @@ Let $a < b$, and let $f$ be continuous for $a \le x \le b$, with a slope at ever
 $$f'(t) = \frac{f(b) - f(a)}{b - a} .$$
 :::
 
-*An average slope is a slope somewhere on the way.*
+*If there is a slope everywhere on the way, the average is one of them.*
 
 :::recall guess
 Yes, if the car has a speed at every moment between the cameras. If you let the needle jump over $150$, you have found what is needed to avoid it: a moment without a speed. The car that went from $120$ to $165$ has such a moment, and it was never at $150$.
@@ -203,7 +203,7 @@ This is $0$ for $t = a$ and for $t = b$. So at some $t$ between them its slope i
 Round the lake the average velocity is zero. And no, there need not be such a moment. Whoever walks round a circular lake with a constant speed that is not zero never stands still.
 :::
 
-When the walker is [farthest from the straight line][^walk] through $A$ and $B$, they walk along it or stand still. In numbers, this is the mean value theorem for two functions:
+If $A \ne B$, then at a moment between $a$ and $b$ at which the walker is [farthest from the straight line][^walk] through $A$ and $B$, they walk parallel to it or stand still. In numbers, and also for $A = B$, this is the mean value theorem for two functions:
 
 > **Two functions, one moment.** Let $a < b$, and let $f$ and $g$ be continuous for $a \le x \le b$, with slopes at every point between $a$ and $b$. Then there is a point $t$ between $a$ and $b$ with
 >
@@ -224,13 +224,13 @@ and $L$ is $0$ at both ends. With $g(x) = x$ it is the theorem from before. It i
 
 ::proofs two-ways
 
-The top finds the average exactly, and it says where to look: where the lead is greatest or least. For this it needs a *greatest* and a *least*. The hunt finds only some moment at which the bound is broken. But it uses only that two halves cannot both fall short of the whole, and this is true even where nothing is highest. If a walker in the plane gets $d$ away from the start, then in one of the two halves of the time they got at least $\frac d2$ away from where they were. So round the lake, as everywhere in the plane, [a bound for the speed remains a bound for the way](/read/dev.ana.deriv.sign.under-your-feet).
+The top finds the average exactly, and it says where to look: where the lead is greatest or least. For this it needs a *greatest* and a *least*. The hunt finds only some moment at which the bound is broken. But in place of a top it uses that two halves cannot both fall short of the whole, and this is true even where nothing is highest. If a walker in the plane gets $d$ away from the start, then in one of the two halves of the time they got at least $\frac d2$ away from where they were. So round the lake, as everywhere in the plane, [a bound for the speed remains a bound for the way](/read/dev.ana.deriv.sign.under-your-feet).
 
 ## From the needle to the road
 
 So far the road has told us something about the needle. It is at least as useful the other way round. Whoever has a bound for all the slopes knows how far a value can move.
 
-For example, which $x > 0$ has $x^5 + x = 35$? For $x = 2$ the left side is $34$, so the solution is a little larger than $2$. But how much? To say this, one needs slopes, and not at one point. One needs them at *all* points of an interval, and nobody takes infinitely many limits one after the other. We need rules.
+For example, which $x > 0$ has $x^5 + x = 35$? For $x = 2$ the left side is $34$, and for $x = 3$ it is $246$. It [skips no value](/read/dev.ana.cont.universal-chord.kilometre-nobody-ran) in between, so there is a solution, and it should be a little larger than $2$. But how much? One could try one number after the other. Slopes can say it without trying, if one knows them at *all* points of an interval. But nobody takes infinitely many limits one after the other. We need rules.
 
 We find them as we found everything here: *say what is exactly true for a span, and then let the span close.* Let $f$ and $g$ have slopes at $x$. Take a span with the ends $x$ and $x + h$, and write $\Delta f = f(x + h) - f(x)$ for the change of $f$ over it.
 
@@ -243,27 +243,27 @@ $$\Delta(fg) = f(x + h)\,\Delta g + g(x)\,\Delta f .$$
 Divide by $h$, and let $h$ go to $0$. As $f$ is continuous at $x$, $f(x + h)$ goes to $f(x)$. So $(fg)' = f\,g' + g\,f'$.
 
 [^growth]: ![growth]
-  The change from $x$ to $x + h$. The strip above is $f(x + h)$ long, and the strip on the right is $g(x)$ high. If one cuts out the corner between them, its area is $\Delta f \cdot \Delta g$, which is small compared with $h$. In [Newton's method](/read/dev.ana.deriv.newton.what-was-dropped) such a corner is what is dropped.
+  The change from $x$ to $x + h$, drawn for positive sides that grow. The equation holds for all numbers: multiply out. The strip above is $f(x + h)$ long, and the strip on the right is $g(x)$ high. If one cuts out the corner between them, its area is $\Delta f \cdot \Delta g$, which is small compared with $h$. In [Newton's method](/read/dev.ana.deriv.newton.what-was-dropped) such a corner is what is dropped.
 
-The function $x$ has the slope $1$. So $x \cdot x$ has the slope $x + x = 2x$, and $x \cdot x^2$ has $2x^2 + x^2 = 3x^2$. If $x^n$ has the slope $nx^{n - 1}$, then $x \cdot x^n$ has $n x^n + x^n = (n + 1)x^n$. So $x^n$ has the slope $nx^{n - 1}$ for every $n = 1, 2, 3, \dots$, and with sums and multiples we get the slope of every polynomial.
+A constant has the slope $0$, and the function $x$ has the slope $1$. So $x \cdot x$ has the slope $x + x = 2x$, and $x \cdot x^2$ has $2x^2 + x^2 = 3x^2$. If $x^n$ has the slope $nx^{n - 1}$, then $x \cdot x^n$ has $n x^n + x^n = (n + 1)x^n$. So $x^n$ has the slope $nx^{n - 1}$ for every $n = 1, 2, 3, \dots$, and with sums and multiples we get the slope of every polynomial.
 
 **One after the other.** Now put $g(x)$ into $f$. First $g$ makes from the step $h$ the step $k = \Delta g$. Then $f$ makes from $k$ the change of $f(g(x))$. For a span this is exact:
 
 $$\begin{aligned}&\frac{f(g(x + h)) - f(g(x))}h \\ &\qquad = \frac{f(g(x) + k) - f(g(x))}k \cdot \frac kh .\end{aligned}$$
 
-Let the span close. Then the last factor goes to $g'(x)$. The one before it goes to the slope of $f$, taken at the point $g(x)$. *One after the other, the factors multiply.* So it stands in many books. But one divides here by $k$. If $g$ is constant near $x$, this is never allowed, but then the change of $f(g(x))$ is $0$ as well, and the rule is right. For every other $g$ one might rely on this:
+Let the span close. Then the last factor goes to $g'(x)$. The one before it goes to the slope of $f$, taken at the point $g(x)$. This is what one expects. A slope is the factor by which a short step is multiplied, up to an error that is small compared with the step. *One after the other, the factors multiply.* So it stands in many books. But one divides here by $k$. If $g$ is constant near $x$, this is never allowed, but then the change of $f(g(x))$ is $0$ as well, and the rule is right. For every other $g$ one might rely on this:
 
 :::atom ana.deriv.false-no-return | Does a function leave its value at once?
 If $g$ has a slope at $x$ and is not constant on any interval around $x$, then $g(x + h) \ne g(x)$ for all $h \ne 0$ that are close enough to $0$.
 :::
 
-:::pause no
-Is this true? You have met a function on which you can try it.
+:::pause
+This is false. You have met a function that shows it. Which one, and at which point?
 +++
-No. The function with $g(0) = 0$ and $g(h) = h^2\sin\frac\pi h$ has the slope $0$ at $0$. And $g\left(\frac1n\right) = 0$ for $n = 1, 2, 3, \dots$ It comes back to its value again and again, as close to $0$ as you like.
+The function with $g(0) = 0$ and $g(h) = h^2\sin\frac\pi h$ has the slope $0$ at $0$. And $g\left(\frac1n\right) = 0$ for $n = 1, 2, 3, \dots$ It comes back to its value again and again, as close to $0$ as you like.
 :::
 
-The claim is false, as the swinging function shows. So $k$ may be $0$ for steps $h$ as small as you like, and then the product has no meaning. The cure is not to divide by $k$. Write $y = g(x)$. That $f$ has a slope at $y$ means
+The swinging function comes back to its value at $0$ again and again. So $k$ may be $0$ for steps $h$ as small as you like, and then the product has no meaning. The cure is not to divide by $k$. Write $y = g(x)$. That $f$ has a slope at $y$ means
 
 $$f(y + k) - f(y) = f'(y)\,k + r(k) ,$$
 
@@ -292,17 +292,17 @@ For example, for $x > 0$ the square has the slope $2x$ at $x$. So the root has t
 
 ::drills rules
 
-**Without solving it.** Back to $x^5 + x = 35$. For $x \ge 0$ the function $f(x) = x^5 + x$ grows with $x$, so it takes no value twice. Let $g$ be its inverse. We know $g(34) = 2$, and we want $g(35)$. At $y = x^5 + x$ the inverse has the slope $\frac1{5x^4 + 1}$, if $x > 0$.
+**Without solving it.** Back to $x^5 + x = 35$. For $x \ge 0$ the function $f(x) = x^5 + x$ grows with $x$, so it takes no value twice. Let $q$ be its inverse. We know $q(34) = 2$, and we want $q(35)$. At $y = x^5 + x$ the inverse has the slope $\frac1{5x^4 + 1}$, if $x > 0$.
 
 :::pause
-For $y \ge 34$ we have $x \ge 2$. What does this say about $g(35)$? And what do you then know about the slopes between $34$ and $35$?
+For $y \ge 34$ we have $x \ge 2$. What does this say about $q(35)$? And what do you then know about the slopes between $34$ and $35$?
 +++
-The slopes are at most $\frac1{5 \cdot 16 + 1} = \frac1{81}$. So $g(35) \le 2 + \frac1{81}$, and this is less than $2.0124$. So between $34$ and $35$ the $x$ are less than $2.0124$. Then $5x^4 + 1$ is less than $83.01$, and the slopes are larger than $\frac1{83.01}$.
+The slopes are at most $\frac1{5 \cdot 16 + 1} = \frac1{81}$. So $q(35) \le 2 + \frac1{81}$, and this is less than $2.0124$. So between $34$ and $35$ the $x$ are less than $2.0124$. Then $5x^4 + 1$ is less than $83.01$, and the slopes are larger than $\frac1{83.01}$.
 :::
 
 So all the slopes between $34$ and $35$ lie between $\frac1{83.01}$ and $\frac1{81}$, and
 
-$$2 + \frac1{83.01} \le g(35) \le 2 + \frac1{81} .$$
+$$2 + \frac1{83.01} \le q(35) \le 2 + \frac1{81} .$$
 
 So the solution lies between $2.01204$ and $2.01235$. It begins with $2.012$, and nobody has solved the equation.
 
@@ -313,8 +313,8 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - If one halves a span, one of the halves has an average that is at least that of the whole. So an excess can be followed into a single moment, and if $f$ has a slope there, the excess is in the slope.
 - The slope of a function at a point is the number $c$ for which $f(x) + c\,h$ differs from $f(x + h)$ only by something small compared with $h$. The averages of short spans that contain the point go to it.
-- If a function is continuous on a closed interval and its slopes inside are at most $M$, then it grows at most by $M$ times the length. Nobody has to know where.
-- At a highest or lowest point inside an interval the slope is $0$, if there is a slope. To find a moment with the average slope, subtract the straight line and go to the top.
+- If a function is continuous on a closed interval, has a slope at every point inside, and none of them is larger than $M$, then it grows at most by $M$ times the length.
+- At a highest or lowest point inside an interval the slope is $0$, if there is a slope. To find a moment with the average slope, subtract the straight line and go to the highest or the lowest point, whichever lies inside.
 - Rules for slopes: say what is exactly true for a span, then let the span close. Do not divide by a step that may be $0$.
 :::
 
@@ -331,7 +331,7 @@ For $1$ and $4$ we get $2$ from $\frac1x$, then $2.25$ from $\sqrt x$, $2.5$ fro
 :::
 
 :::write promised short | Promised, or there by luck
-Here are four functions, each with an interval. For which of them does the mean value theorem promise a point inside at which the slope is the average slope? And for which is there such a point?
+Here are four functions, each with an interval. For which of them does the mean value theorem promise a point inside at which the slope is the average slope? And for which is there such a point? (You may use that the sine has a slope everywhere.)
 
 1. $\sqrt x$ from $0$ to $1$
 2. $\sqrt[3]x$ from $-1$ to $1$
@@ -367,7 +367,7 @@ Try small cases first. For $n = 0$ one meets a level line, at most once. For $n 
 
 So in general there are at most $n + 1$ solutions. Let $f(x) = e^x - p(x)$. If $f$ has $m + 1$ different zeros, then between each two neighbours there is a zero of $f'$, so $f'$ has at least $m$. If $f$ had $n + 2$ zeros, then the slope taken $n + 1$ times would have at least one. But this is $e^x$, because nothing is left of $p$.
 
-The bound is reached. $e^x = 1$ has $1$ solution and $e^x = 1 + 2x$ has $2$. And for every $n$ there is a polynomial of degree at most $n$ through $n + 1$ points of the graph of $e^x$.
+The bound is reached. $e^x = 1$ has $1$ solution and $e^x = 1 + 2x$ has $2$. And for every $n$ there is a polynomial of degree at most $n$ through $n + 1$ points of the graph of $e^x$. For each of the points take the product of the $n$ factors $x - c$, where $c$ runs through the other places. It is $0$ at all places but one. So with the right multiples of these products the sum has the right value at every place.
 :::
 
 :::write from-rest proof | From rest to rest

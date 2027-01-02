@@ -75,7 +75,7 @@ export default function Lead() {
           ) : (
             <>
               <p className="big">
-                {["", "Once", "Twice", "Three times", "Four times"][hits.length] ?? `${hits.length} times`} the needle shows 150: at {list.length > 1 ? `${list.slice(0, -1).join(", ")} and ${list.at(-1)}` : list[0]}.
+                {["", "Once", "Twice", "Three times", "Four times"][hits.length] ?? `${hits.length} times`} the needle shows 150: at about {list.length > 1 ? `${list.slice(0, -1).join(", ")} and ${list.at(-1)}` : list[0]}.
               </p>
               <p>{most(w)}</p>
             </>

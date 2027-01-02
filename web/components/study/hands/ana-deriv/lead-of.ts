@@ -9,8 +9,8 @@ export const lead = (w: Way, t: number) => way(w, t) - AVERAGE * t;
 export function most(w: Way): string {
   const all = Array.from({ length: 4001 }, (_, i) => lead(w, i / 1000));
   const [up, down] = [Math.max(...all), -Math.min(...all)];
-  const km = (v: number) => `about ${v.toFixed(2)} kilometres`;
-  if (up < 0.005) return `You are never ahead. At most you are ${km(down)} behind.`;
-  if (down < 0.005) return `You are never behind. At most you are ${km(up)} ahead.`;
+  const km = (v: number) => (v < 0.005 ? "less than 0.01 kilometres" : `about ${v.toFixed(2)} kilometres`);
+  if (up < 1e-9) return `You are never ahead. At most you are ${km(down)} behind.`;
+  if (down < 1e-9) return `You are never behind. At most you are ${km(up)} ahead.`;
   return `At most you are ${km(up)} ahead, and ${km(down)} behind.`;
 }

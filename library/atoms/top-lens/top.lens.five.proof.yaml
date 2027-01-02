@@ -1,0 +1,20 @@
+id: top.lens.five.proof
+kind: proof
+cluster: top-lens
+status: draft
+title: Two is no square modulo five
+gist: The squares modulo 5 are 0, 1 and −1.
+body: |-
+  The groups are cyclic of order $5$ by [[top.lens.group]]. Suppose that the spaces are homotopy equivalent. By [[top.lens.square]], with $q=2$ and $q'=1$, there is an integer $k$ with $2\equiv\pm k^2$ modulo $5$. But $k^2$ is $0$, $1$ or $4\equiv-1$ modulo $5$, so $\pm k^2$ is one of $0,1,4$. This is a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/o-nets-and-lens-spaces.md
+  original: true
+references: []
+proves: top.lens.five
+requires:
+- atom: top.lens.group
+  capability: apply
+  reason: Know the fundamental group.
+- atom: top.lens.square
+  capability: apply
+  reason: Pass from the spaces to a congruence.

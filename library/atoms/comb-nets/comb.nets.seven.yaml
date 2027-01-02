@@ -1,0 +1,35 @@
+id: comb.nets.seven
+kind: statement
+cluster: comb-nets
+status: draft
+title: The exceptional graph is a line with six points
+gist: On the graph where sliding fails, the six other places form a projective line over the field with five elements,
+  and sliding respects it.
+body: |-
+  In $\Theta(1,2,2)$ let the ways from $x$ to $y$ be $x,a,y$ and $x,b_1,b_2,y$ and $x,c_1,c_2,y$, and let the hole be at $x$. Number the other six places by the elements of $\mathbb F_5\cup\{\infty\}$:
+  $$a=\infty,\quad b_1=0,\quad b_2=1,\quad y=2,\quad c_2=3,\quad c_1=4.$$
+
+  (a) The group $W_x(\Theta(1,2,2))$ consists exactly of the maps
+  $$z\longmapsto\frac{\alpha z+\beta}{\gamma z+\delta}\qquad\text{with }\alpha,\beta,\gamma,\delta\in\mathbb F_5,\ \alpha\delta\ne\beta\gamma.$$
+  So it is isomorphic to $\operatorname{PGL}_2(\mathbb F_5)$ and has $120$ elements.
+
+  (b) The $7!=5040$ positions fall into $6$ classes with $840$ positions each.
+
+  (c) If one exchanges two tiles, or moves three tiles round and leaves the others, one never gets back by sliding.
+
+  (d) Let four tiles be given. If the hole leaves $x$ and returns, the cross-ratio of the numbers of their places is the same as before.
+source:
+  path: docs/commissions/atoms-2026-12/o-nets-and-lens-spaces.md
+  original: true
+references: []
+requires:
+- atom: comb.nets.group
+  capability: read
+  reason: Know that the order of the puzzle group gives the number of classes.
+- atom: grp.linear.cross-ratio
+  capability: read
+  reason: Know the cross-ratio of four points of a projective line.
+relations:
+- relation: contrasts-with
+  target: comb.nets.wilson
+  reason: This is the one graph that the theorem leaves out.

@@ -1,0 +1,86 @@
+id: top.lens.square.proof
+kind: proof
+cluster: top-lens
+status: draft
+title: Lift the map and compare it with powers
+gist: On the sphere the map respects the two turns, and for such maps one knows an example with a degree that can be
+  read off.
+body: |-
+  *The idea*
+
+  A homotopy equivalence of the lens spaces comes from a map of $S^3$ with the degree $\pm1$ that carries the turn of $L(p,q)$ into a power of the turn of $L(p,q')$. A map of the same kind is $(z^k,w^m)$, divided by its length. Its degree is $km$, and modulo $p$ all such degrees agree.
+
+  *The argument*
+
+  Let $g(z,w)=(\zeta z,\zeta^qw)$ and $g'(z,w)=(\zeta z,\zeta^{q'}w)$, with the projections $\pi:S^3\to L(p,q)$ and $\pi':S^3\to L(p,q')$. Let $f:L(p,q)\to L(p,q')$ and $f':L(p,q')\to L(p,q)$ be continuous such that $f'f$ and $ff'$ are homotopic to the identity.
+
+  *Step 1.* There are a continuous $F:S^3\to S^3$ with $\pi'F=f\pi$ and an integer $k\ge1$ with $Fg=g'^kF$. The sphere is simply connected by [[top.loops.sphere]], so by [[top.coverings.criterion]] the map $f\pi$ has a lift $F$. The map $Fg$ is a lift of $f\pi g=f\pi$ as well. At one point $x$ the values $F(gx)$ and $F(x)$ lie over the same point, so $F(gx)=g'^kF(x)$ for some $k\ge1$. Then $Fg$ and $g'^kF$ are lifts of the same map that agree at $x$. By [[top.coverings.criterion]] they are equal.
+
+  *Step 2.* The degree of $F$ is $1$ or $-1$. As in the first step there is a lift $F'$ of $f'\pi'$. Then $F'F$ is a lift of $f'f\pi$. A homotopy from $f'f$ to the identity gives a homotopy from $f'f\pi$ to $\pi$, and by [[top.coverings.homotopy-lifting]] it lifts to a homotopy from $F'F$ to a map $G$ with $\pi G=\pi$. Such a $G$ is a power of $g$, by the uniqueness of lifts. The map $g$ is linear, preserves lengths and has the real determinant $1$. So $\deg F'\cdot\deg F=\deg G=1$ by [[top.degree.sphere]].
+
+  *Step 3.* Let $m\ge1$ with $mq\equiv kq'$ modulo $p$, and let
+  $$E(z,w)=\frac{(z^k,w^m)}{|(z^k,w^m)|}.$$
+  Then $Eg=g'^kE$ and $\deg E=km$. Such an $m$ exists since $q$ has no common divisor with $p$. We have $(\zeta z)^k=\zeta^kz^k$ and $(\zeta^qw)^m=\zeta^{qm}w^m=\zeta^{kq'}w^m$, which is the first claim. By (a) of [[top.degree.sphere]] the degree of $E$ is $\deg(e,B,0)$ for $e(z,w)=(z^k,w^m)$, with the open unit ball $B$. By (b) of [[top.degree.degree]] one may replace $0$ by $(\varepsilon,\varepsilon)$ with a small $\varepsilon>0$, since $|e|$ has a positive minimum on $S^3$. The solutions of $z^k=\varepsilon$, $w^m=\varepsilon$ are $km$ points, and for small $\varepsilon$ all lie in $B$. The real determinant of the derivative there is $|kz^{k-1}|^2\,|mw^{m-1}|^2>0$. So each counts $1$.
+
+  *Step 4.* The congruence holds. The real determinant of $g'^k$ is $1$. By [[top.lens.equivariant]], with $h=g'^k$, the second and the third step give $\pm1\equiv km$ modulo $p$. Multiply by $q$. Then $\pm q\equiv k\cdot mq\equiv k^2q'$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/o-nets-and-lens-spaces.md
+  original: true
+references: []
+proves: top.lens.square
+requires:
+- atom: top.lens.equivariant
+  capability: apply
+  reason: Compare the degrees of two maps that respect the turns.
+- atom: top.degree.sphere
+  capability: apply
+  reason: Compute degrees of composed maps.
+- atom: top.degree.degree
+  capability: apply
+  reason: Count the solutions for a map with powers.
+- atom: top.coverings.criterion
+  capability: apply
+  reason: Lift the map to the sphere.
+- atom: top.coverings.homotopy-lifting
+  capability: apply
+  reason: Lift the homotopy to the sphere.
+- atom: top.loops.sphere
+  capability: apply
+  reason: Know that the sphere is simply connected.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Lift the map
+  output: There are a continuous $F:S^3\to S^3$ with $\pi'F=f\pi$ and an integer $k\ge1$ with $Fg=g'^kF$.
+- id: s2
+  title: Its degree
+  output: The degree of $F$ is $1$ or $-1$.
+  after:
+  - s1
+- id: s3
+  title: A map with powers
+  output: The map $E$ satisfies $Eg=g'^kE$, and its degree is $km$.
+  after:
+  - s1
+- id: s4
+  title: The congruence
+  output: The congruence holds.
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: q has no common divisor with p greater than 1
+  used_in:
+  - s1
+  - s3
+- hypothesis: q' has no common divisor with p greater than 1
+  used_in:
+  - s1
+- hypothesis: The spaces are homotopy equivalent
+  used_in:
+  - s1
+  - s2

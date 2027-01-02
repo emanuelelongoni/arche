@@ -1,0 +1,53 @@
+id: x.comb.nets.ring.solution
+kind: solution
+cluster: comb-nets
+status: draft
+title: From almost nothing to almost everything
+gist: The ring alone allows only turning, and with one line only the parity of the two small rings matters.
+body: |-
+  *The answer*
+
+  (a) There are $(n-1)!$ classes.
+
+  (b) Every position can be reached from every other one exactly if at least one of $k$ and $l$ is odd. If both are even, there are exactly two classes, and two positions with the same hole are in one class exactly if they differ by an even permutation of the tiles.
+
+  *The argument*
+
+  *Step 1.* On the ring alone the puzzle group is cyclic of order $n$. If one leaves out steps of the hole that are undone at once, a closed walk goes a number of times round the ring in one direction. One round gives a cycle of length $n$ by [[comb.nets.puzzle]]. So by [[comb.nets.group]] there are $\frac{n!}n=(n-1)!$ classes.
+
+  *Step 2.* With the new line [[comb.nets.wilson]] applies. The graph consists of the two ends of the line and three ways between them, with $0$, $k-2$ and $l-2$ inner vertices. It is $2$-connected and not a cycle, and it is not $\Theta(1,2,2)$, because no two of the seven vertices of $\Theta(1,2,2)$ are joined by three ways of which one is an edge. So every position can be reached exactly if the graph is not bipartite.
+
+  *Step 3.* The graph is bipartite exactly if $k$ and $l$ are even. Its cycles have $k$, $l$ and $k+l-2$ vertices. If $k$ and $l$ are even, all three numbers are, and by [[comb.graphs.bipartite]] the graph is bipartite. If one is odd, it is not. In the bipartite case the puzzle group is the alternating group, which has $\frac{n!}2$ elements, so there are two classes. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/o-nets-and-lens-spaces.md
+  original: true
+references: []
+solves: x.comb.nets.ring
+requires:
+- atom: comb.nets.puzzle
+  capability: apply
+  reason: Compute one round on the ring.
+- atom: comb.nets.group
+  capability: apply
+  reason: Count classes.
+- atom: comb.nets.wilson
+  capability: apply
+  reason: Decide what can be reached.
+- atom: comb.graphs.bipartite
+  capability: apply
+  reason: Test whether the graph is bipartite.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The ring alone
+  output: On the ring alone the puzzle group is cyclic of order $n$.
+- id: s2
+  title: With the new line
+  output: With the new line Wilson's theorem applies.
+- id: s3
+  title: Parity
+  output: The graph is bipartite exactly if $k$ and $l$ are even.

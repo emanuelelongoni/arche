@@ -1,0 +1,117 @@
+id: comb.nets.theta.proof
+kind: proof
+cluster: comb-nets
+status: draft
+title: Compare two ways round
+gist: Going round two of the cycles and back in the other order moves only a few tiles, and what it moves can be turned
+  until a cycle of three tiles is left.
+body: |-
+  *The idea*
+
+  Two cycles through $x$ and $y$ have one of the three ways in common. The commutator of their permutations moves only four places. If one turns it and multiplies, one gets a $3$-cycle and two transpositions, and the square is a $3$-cycle. This needs some room. The few small cases without room are calculated.
+
+  *The argument*
+
+  Let the places on the three ways, from $x$ to $y$, be $a_1,\ldots,a_a$ and $b_1,\ldots,b_b$ and $c_1,\ldots,c_c$. Products of permutations are read from the right: $\sigma\tau$ means first $\tau$, then $\sigma$. By the calculation in [[comb.nets.puzzle]] the following permutations are in $W=W_x(\Theta(a,b,c))$:
+  $$\begin{aligned}p&=(b_1\ \ldots\ b_b\ y\ a_a\ \ldots\ a_1),\\ q&=(b_1\ \ldots\ b_b\ y\ c_c\ \ldots\ c_1),\\ r&=(c_1\ \ldots\ c_c\ y\ a_a\ \ldots\ a_1).\end{aligned}$$
+  For $p$ the hole goes to $y$ on the first way and returns on the second one, for $q$ it goes on the third and returns on the second, and for $r$ it goes on the first and returns on the third. Each of them moves exactly the places on the two ways used, and $y$.
+
+  *Step 1.* The group $W$ is primitive. Each place is in one cycle with $y$ in $p$ or in $q$, so $W$ is transitive. Consider a partition of the places that $W$ preserves, and let $K$ be the part with $y$. Suppose that $K$ contains another place $z$. It lies inside one of the three ways. Of $p,q,r$ let $\tau$ be the one that belongs to the two other ways. It fixes $z$, so $\tau K=K$, and it moves $y$. As $K$ contains $y$, it contains all places that $\tau$ moves, so all places on the two other ways. At most one of the three ways has no inner vertex. So one of the two other ways has an inner vertex $z'$, and $z'\in K$. The same argument with $z'$ in place of $z$ shows that $K$ contains the places on the way of $z$ too. So $K$ is everything. Otherwise $K=\{y\}$, and as $W$ is transitive, all parts have one element.
+
+  *Step 2.* If $a=0$, then $W$ contains a $3$-cycle. The permutation $qpq^{-1}$ arises from $p$ if one replaces each place in the bracket by its image under $q$. So $qpq^{-1}=(b_2\ \ldots\ b_b\ y\ c_c)$, where for $b=1$ the bracket is $(y\ c_c)$. Write $b_2$ for $y$ if $b=1$. The commutator $d=qpq^{-1}p^{-1}$ sends
+  $$b_1\overset{p^{-1}}{\longmapsto}y\longmapsto c_c,\qquad c_c\longmapsto c_c\longmapsto b_2,\qquad b_2\longmapsto b_1\longmapsto b_1,$$
+  and it fixes all other places, because $qpq^{-1}$ takes each of them back to where it was. So $d=(b_1\ c_c\ b_2)$.
+
+  *Step 3.* If $a\ge1$, then $d=qpq^{-1}p^{-1}=(a_a\ c_c)(b_1\ b_2)$, where $b_2$ again stands for $y$ if $b=1$. Now $qpq^{-1}=(b_2\ \ldots\ b_b\ y\ c_c\ a_a\ \ldots\ a_1)$, and $d$ sends
+  $$b_1\mapsto a_1\mapsto b_2,\qquad b_2\mapsto b_1\mapsto b_1,\qquad a_a\mapsto y\mapsto c_c,\qquad c_c\mapsto c_c\mapsto a_a,$$
+  and it fixes all other places.
+
+  *Step 4.* Let $a\ge1$. If there is an integer $j$ with
+  $$2\le j\le b+c-1,\qquad j\notin\{b,\ b+1,\ c,\ c+1\},$$
+  then $W$ contains a $3$-cycle. Let $m=b+c+1$, and write $q=(e_1\ e_2\ \ldots\ e_m)$ with $e_1=b_1$. Then $y=e_{b+1}$ and $c_c=e_{b+2}$. We count the indices modulo $m$. With $z=a_a$ the third step says $d=(z\ e_{b+2})(e_1\ e_2)$. Since $q$ fixes $z$,
+  $$d_j=q^jdq^{-j}=(z\ e_{j+b+2})(e_{j+1}\ e_{j+2}).$$
+  The pairs $\{e_1,e_2\}$ and $\{e_{j+1},e_{j+2}\}$ are disjoint, because $j$ is none of $0,1,-1$ modulo $m$. The place $e_{j+b+2}$ is in the first pair only if $j$ is $-b-1$ or $-b$ modulo $m$, which is $c$ or $c+1$. The place $e_{b+2}$ is in the second pair only if $j$ is $b+1$ or $b$. It is not in the first pair, and $e_{j+b+2}$ is not in the second one, because $3\le b+2\le m$. All this is excluded. So in $dd_j$ the two transpositions of the pairs commute with everything else. The product of $(z\ e_{b+2})$ and $(z\ e_{j+b+2})$ is a $3$-cycle, since $e_{b+2}\ne e_{j+b+2}$. Hence $(dd_j)^2$ is the square of a $3$-cycle, and that is a $3$-cycle.
+
+  In this argument the order $a\le b\le c$ was not used. So it holds for any two of the three ways, with their lengths in the places of $b$ and $c$, if the remaining way has an inner vertex.
+
+  *Step 5.* If $a\ge1$ and $(a,b,c)\ne(1,2,2)$, then $W$ contains a $3$-cycle. The fourth step can be used for two ways with $s\le t$ inner vertices in three situations:
+
+  - if $s+t\ge7$, because the $s+t-2\ge5$ numbers from $2$ to $s+t-1$ are more than the four excluded ones,
+  - if $s=1$ and $t\ge4$, with $j=3$,
+  - if $s=t=3$, with $j=2$.
+
+  For $a=b=1$ the permutation $p=(b_1\ y\ a_1)$ is itself a $3$-cycle. For $a=1$ and $b\ge2$ use the ways with $a$ and $c$ inner vertices if $c\ge4$, and those with $b$ and $c$ if $b=c=3$. This leaves $(1,2,3)$. For $a\ge2$ use the ways with $b$ and $c$ inner vertices if $b+c\ge7$ or $b=c=3$. This leaves $(2,2,2)$, $(2,2,3)$ and $(2,2,4)$. In these four cases
+
+  - $r^{-1}p^{-1}=(a_1\ c_3\ c_2\ c_1)(b_1\ y\ b_2)$ for $(1,2,3)$, and the fourth power is a $3$-cycle,
+  - $q^2p=(a_1\ y\ a_2)(b_1\ c_2)(b_2\ c_1)$ for $(2,2,2)$, and the square is a $3$-cycle,
+  - $q^2p=(a_1\ y\ a_2)(b_1\ c_3\ c_1\ b_2\ c_2)$ for $(2,2,3)$, and the fifth power is a $3$-cycle,
+  - $rq^{-1}r^{-1}qp=(a_1\ b_1\ a_2)(b_2\ y)(c_1\ c_2)$ for $(2,2,4)$, and the square is a $3$-cycle.
+
+  *Step 6.* Both parts of the statement hold. The first step is (a). If $(a,b,c)\ne(1,2,2)$, then $W$ is primitive and contains a $3$-cycle by the second and the fifth step. By [[grp.permutation-groups.jordan]] it contains all even permutations. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/o-nets-and-lens-spaces.md
+  original: true
+references: []
+proves: comb.nets.theta
+requires:
+- atom: comb.nets.puzzle
+  capability: apply
+  reason: Write down the permutation for one round on a cycle.
+- atom: grp.permutation-groups.jordan
+  capability: apply
+  reason: Pass from one 3-cycle in a primitive group to all even permutations.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugate a cycle by relabelling its entries.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: No partition is preserved
+  output: The group $W$ is primitive.
+- id: s2
+  title: One way without inner vertices
+  output: If $a=0$, then $W$ contains a $3$-cycle.
+- id: s3
+  title: The commutator
+  output: If $a\ge1$, then $d=qpq^{-1}p^{-1}=(a_a\ c_c)(b_1\ b_2)$, where $b_2$ stands for $y$ if $b=1$.
+- id: s4
+  title: Turn and multiply
+  output: For $a\ge1$ the group contains a $3$-cycle if some $j$ with $2\le j\le b+c-1$ is none of $b,b+1,c,c+1$.
+  after:
+  - s3
+- id: s5
+  title: All cases
+  output: If $a\ge1$ and $(a,b,c)\ne(1,2,2)$, then $W$ contains a $3$-cycle.
+  after:
+  - s4
+- id: s6
+  title: The end
+  output: Both parts of the statement hold.
+  after:
+  - s1
+  - s2
+  - s5
+hypotheses:
+- hypothesis: At most one of the three ways has no inner vertex
+  used_in:
+  - s1
+  - s2
+  - s4
+- hypothesis: (a, b, c) is not (1, 2, 2)
+  used_in:
+  - s5
+techniques:
+- atom: tech.commutate-to-shrink-support
+  citation: Steps 2 and 3
+  span:
+  - s2
+  - s3
+- atom: tech.conjugate-by-relabelling
+  citation: Steps 2 to 4
+  span:
+  - s2
+  - s4

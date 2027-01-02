@@ -1,0 +1,31 @@
+id: x.comb.nets.ring
+kind: problem
+cluster: comb-nets
+status: draft
+title: One more line in a ring
+gist: Tiles in a ring can only follow one another. What does a single new line change?
+body: |-
+  Let $n\ge3$, and let $n+1$ places be joined in a ring. On all but one lie $n$ different tiles.
+
+  (a) Into how many classes do the positions fall, if one can only slide along the ring?
+
+  (b) Now join two places by one more line that divides the ring into two smaller rings with $k$ and $l$ places, where both ends of the line count in both. For which $k$ and $l$ can every position be reached from every other one? What happens for the other $k$ and $l$?
+source:
+  path: docs/commissions/atoms-2026-12/o-nets-and-lens-spaces.md
+  original: true
+references: []
+requires:
+- atom: comb.nets.group
+  capability: read
+  reason: Count the classes with the puzzle group.
+- atom: comb.nets.wilson
+  capability: read
+  reason: Know what can be reached on a 2-connected graph.
+exercises:
+- atom: comb.nets.group
+  capability: apply
+- atom: comb.nets.wilson
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

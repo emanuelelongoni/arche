@@ -1,0 +1,20 @@
+id: top.lens.false-group.witness
+kind: witness
+cluster: top-lens
+status: draft
+title: The lens spaces 5,1 and 5,2
+gist: Both have five kinds of loops, but a number that counts zeros modulo 5 tells them apart.
+body: |-
+  Take $X=L(5,1)$ and $Y=L(5,2)$. By [[top.lens.group]] both are spaces of this kind, and both fundamental groups are cyclic of order $5$. By [[top.lens.five]] they are not homeomorphic. They are not even homotopy equivalent.
+source:
+  path: docs/commissions/atoms-2026-12/o-nets-and-lens-spaces.md
+  original: true
+references: []
+refutes: top.lens.false-group
+requires:
+- atom: top.lens.group
+  capability: apply
+  reason: Check the hypotheses.
+- atom: top.lens.five
+  capability: apply
+  reason: Know that the two spaces differ.

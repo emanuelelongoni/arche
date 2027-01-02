@@ -1,0 +1,24 @@
+id: top.lens.two-rings
+kind: statement
+cluster: top-lens
+status: draft
+title: A lens space is glued from two filled rings
+gist: Glue two filled rings along their skins so that the rim of a disc in one goes p times along the other and q times
+  round it.
+body: |-
+  Let $D$ be the closed unit disc in $\mathbb C$ and $S^1$ its border. In the filled ring $D\times S^1$ the first coordinate goes round the tyre and the second one along the ring. Its skin is $S^1\times S^1$, and the rim of a disc across it is $S^1\times\{1\}$.
+
+  Let $p\ge1$ and $q$ have no common divisor greater than $1$, and let $\varphi$ be a homeomorphism from the skin of a second filled ring to the skin of the first one that sends the rim $S^1\times\{1\}$ onto the line
+  $$\{(e^{iq\theta},e^{ip\theta}):0\le\theta\le2\pi\},$$
+  which goes $p$ times along and $q$ times round. If each point of the second skin is glued to its image, the space obtained is homeomorphic to $L(p,q)$.
+source:
+  path: docs/commissions/atoms-2026-12/o-nets-and-lens-spaces.md
+  original: true
+references: []
+requires:
+- atom: top.lens.space
+  capability: read
+  reason: Know the space of orbits.
+- atom: top.lens.same
+  capability: read
+  reason: Know which numbers give the same space.

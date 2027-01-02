@@ -1,0 +1,31 @@
+id: comb.nets.wilson
+kind: statement
+cluster: comb-nets
+status: draft
+title: What can be reached by sliding (Wilson's theorem)
+gist: On almost every graph that hangs together firmly, sliding reaches all orders, or all even ones.
+body: |-
+  (R. M. Wilson, 1974) Let $G$ be a finite $2$-connected graph that is not a cycle and not $\Theta(1,2,2)$, and let $v$ be a vertex. Then
+  $$W_v(G)=\begin{cases}\operatorname{Alt}(V\setminus\{v\})&\text{if }G\text{ is bipartite},\\ \operatorname{Sym}(V\setminus\{v\})&\text{otherwise}.\end{cases}$$
+
+  So let two positions with the hole at $v$ be given. If $G$ is not bipartite, each can be reached from the other. If $G$ is bipartite, this holds exactly if they differ by an even permutation of the tiles.
+
+  Here $\Theta(1,2,2)$ is the graph with seven vertices in which two vertices are joined by three ways with $1$, $2$ and $2$ inner vertices.
+source:
+  path: docs/commissions/atoms-2026-12/o-nets-and-lens-spaces.md
+  original: true
+references: []
+requires:
+- atom: comb.nets.group
+  capability: read
+  reason: Know that the puzzle group decides what can be reached.
+- atom: comb.nets.theta
+  capability: read
+  reason: Know the graphs with two hubs and three ways.
+- atom: comb.minors.ears
+  capability: read
+  reason: Know 2-connected graphs.
+relations:
+- relation: generalises
+  target: comb.games.fifteen
+  reason: The frame with sixteen cells is a bipartite 2-connected graph.

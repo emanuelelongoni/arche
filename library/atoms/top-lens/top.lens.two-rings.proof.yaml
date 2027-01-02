@@ -1,0 +1,57 @@
+id: top.lens.two-rings.proof
+kind: proof
+cluster: top-lens
+status: draft
+title: Divide the sphere into its two rings
+gist: The turn respects the two filled rings of the sphere, and each is a filled ring again after dividing.
+body: |-
+  *The idea*
+
+  The sphere consists of the parts $|z|\le|w|$ and $|z|\ge|w|$, and $g$ preserves both. One finds coordinates on the two quotients and follows the rim of one disc.
+
+  *The argument*
+
+  *Step 1.* The space depends only on the line. Let $\varphi$ and $\psi$ be two homeomorphisms of the skins that send the rim onto this line. Then $\chi=\psi^{-1}\varphi$ is a homeomorphism of the second skin that maps the rim $S^1\times\{1\}$ onto itself. It is enough to extend it to a homeomorphism of $D\times S^1$, for then this map on the second ring and the identity on the first one fit together to a homeomorphism from the space glued by $\varphi$ to the one glued by $\psi$. On the disc $D\times\{1\}$ extend it by $\chi(ru,1)=r\chi(u,1)$ for $0\le r\le1$ and $u\in S^1$, with the multiplication by $r$ in the disc. Cut the ring open along this disc. This gives $D\times[0,1]$, which is homeomorphic to a ball. Its border consists of the skin that was cut open and two copies of the disc, and $\chi$ gives a homeomorphism of this border, which acts on both copies of the disc in the same way. A homeomorphism of the border of a ball extends to the ball, by $x\mapsto|x|\chi(x/|x|)$. As it agrees on the two copies, one can glue again.
+
+  *Step 2.* Let $s$ and $q'$ be integers with $sq'\equiv1$ modulo $p$. Then $L(p,q')$ is glued from two filled rings along the line $(e^{-is\theta},e^{ip\theta})$. Let $g(z,w)=(\zeta z,\zeta^{q'}w)$. On the part $|z|\le|w|$ take the coordinates $u=\frac z{|w|}\in D$ and $v=\frac w{|w|}\in S^1$. They make it a filled ring, on which $g$ is $(u,v)\mapsto(\zeta u,\zeta^{q'}v)$. The map
+  $$(u,v)\longmapsto(uv^{-s},\,v^p)$$
+  to $D\times S^1$ is continuous and onto. It takes the same value at two points exactly if a power of $g$ carries one to the other: $g$ does not change the value because $\zeta\cdot\zeta^{-sq'}=1$, and if $v'^p=v^p$, then $v'=\zeta^{q'j}v$ for some $j$, since $q'$ has no common divisor with $p$, and then $u'v'^{-s}=uv^{-s}$ gives $u'=\zeta^ju$. As the spaces are compact and Hausdorff, the quotient of this part is homeomorphic to $D\times S^1$ by this map.
+
+  On the part $|z|\ge|w|$ take $u_1=\frac w{|z|}$ and $v_1=\frac z{|z|}$. In the same way $(u_1,v_1)\mapsto(u_1v_1^{-q'},v_1^p)$ makes the quotient a filled ring, and this is the second one. The points with $v_1=1$ form a disc across it whose second coordinate is $1$. Its rim consists of the points with $u_1=e^{i\theta}$ and $v_1=1$, that is $z=\frac1{\sqrt2}$ and $w=\frac{e^{i\theta}}{\sqrt2}$. In the first ring they have $u=1$ and $v=e^{i\theta}$, so the coordinates $(e^{-is\theta},e^{ip\theta})$.
+
+  *Step 3.* The statement holds. Let $s=-q$ and choose $q'$ with $sq'\equiv1$ modulo $p$. By the first two steps the space glued along the line $(e^{iq\theta},e^{ip\theta})$ is $L(p,q')$. Since $qq'\equiv-1$, it is homeomorphic to $L(p,q)$ by [[top.lens.same]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/o-nets-and-lens-spaces.md
+  original: true
+references: []
+proves: top.lens.two-rings
+requires:
+- atom: top.lens.same
+  capability: apply
+  reason: Replace the number q' by q.
+- atom: top.lens.space
+  capability: apply
+  reason: Compute with the turn g.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Only the line matters
+  output: The space depends only on the line.
+- id: s2
+  title: The two parts of the sphere
+  output: If $sq'\equiv1$ modulo $p$, then $L(p,q')$ is glued from two filled rings along the line $(e^{-is\theta},e^{ip\theta})$.
+- id: s3
+  title: The numbers
+  output: The statement holds.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: p and q have no common divisor greater than 1
+  used_in:
+  - s2
+  - s3

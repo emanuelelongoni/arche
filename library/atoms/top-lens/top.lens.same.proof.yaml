@@ -1,0 +1,45 @@
+id: top.lens.same.proof
+kind: proof
+cluster: top-lens
+status: draft
+title: Reflect one circle, exchange both
+gist: A homeomorphism of the sphere that carries one group to the other carries orbits to orbits.
+body: |-
+  *The idea*
+
+  If a homeomorphism $h$ of $S^3$ satisfies $h\Gamma h^{-1}=\Gamma'$ for two groups $\Gamma,\Gamma'$, then it sends the orbits of $\Gamma$ to those of $\Gamma'$, and so it gives a homeomorphism of the spaces of orbits.
+
+  *The argument*
+
+  *Step 1.* The spaces $L(p,q)$ and $L(p,-q)$ are homeomorphic. Take $h(z,w)=(z,\overline w)$. It turns $(\zeta z,\zeta^qw)$ into $(\zeta z,\zeta^{-q}\overline w)$, so $hgh^{-1}$ is the map for $-q$.
+
+  *Step 2.* If $qq'\equiv1$ modulo $p$, then $L(p,q)$ and $L(p,q')$ are homeomorphic. Take $h(z,w)=(w,z)$. The map $g^{q'}$ is $(z,w)\mapsto(\zeta^{q'}z,\zeta w)$, so $hg^{q'}h^{-1}(z,w)=(\zeta z,\zeta^{q'}w)$ is the map for $q'$. Since $q'$ has no common divisor with $p$, the powers of $g^{q'}$ are all powers of $g$.
+
+  *Step 3.* The other cases follow. The space depends only on $q$ modulo $p$. If $qq'\equiv-1$, then $L(p,q)\cong L(p,-q')\cong L(p,q')$. For the examples, $2\equiv-3$ modulo $5$, and modulo $7$ we have $2\equiv-5$, $3\equiv-4$ and $2\cdot4\equiv1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/o-nets-and-lens-spaces.md
+  original: true
+references: []
+proves: top.lens.same
+requires:
+- atom: top.lens.space
+  capability: apply
+  reason: Compute with the turn g.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Reflect
+  output: The spaces $L(p,q)$ and $L(p,-q)$ are homeomorphic.
+- id: s2
+  title: Exchange
+  output: If $qq'\equiv1$ modulo $p$, then $L(p,q)$ and $L(p,q')$ are homeomorphic.
+- id: s3
+  title: Both together
+  output: The other cases follow.
+  after:
+  - s1
+  - s2

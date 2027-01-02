@@ -1,0 +1,20 @@
+id: top.lens.space
+kind: definition
+cluster: top-lens
+status: draft
+title: Lens spaces
+gist: Turn the sphere of three dimensions about two circles at once, and regard points that come to each other as one.
+body: |-
+  Let $p\ge1$ and $q$ be integers without a common divisor greater than $1$, and let $\zeta=e^{2\pi i/p}$. On the sphere
+  $$S^3=\{(z,w)\in\mathbb C^2:|z|^2+|w|^2=1\}$$
+  let $g(z,w)=(\zeta z,\zeta^qw)$. The powers of $g$ form a cyclic group of order $p$. Its space of orbits is the *lens space* $L(p,q)$: two points of $S^3$ are the same point of $L(p,q)$ if a power of $g$ carries one to the other, and a subset is open if its inverse image in $S^3$ is open.
+
+  The space depends only on the remainder of $q$ modulo $p$. For $p=1$ it is $S^3$. For $p=2$ the map $g$ sends each point to its opposite.
+source:
+  path: docs/commissions/atoms-2026-12/o-nets-and-lens-spaces.md
+  original: true
+references: []
+requires:
+- atom: top.coverings.free-quotient
+  capability: read
+  reason: Know spaces of orbits.

@@ -1,0 +1,64 @@
+id: top.degree.sphere.proof
+kind: proof
+cluster: top-degree
+status: draft
+title: Count the solutions in two stages
+gist: A solution for the composed map is a solution for the first map at a solution for the second one.
+body: |-
+  *The idea*
+
+  Near a value that is not critical one can count solutions with signs. For $F(G(x))=p$ one first solves $F(y)=p$ and then $G(x)=y$, and the signs multiply by the chain rule.
+
+  *The argument*
+
+  *Step 1.* Statement (a) holds. For $x\in S$ and $0\le t\le1$ the vector $(1-t)\widehat F(x)+tf(x)$ is a positive multiple of $F(x)$, so it is not $0$. Hence the two degrees agree by (b) of [[top.degree.degree]]. If $F_t$ is a homotopy of maps $S\to S$, then $\widehat{F_t}$ is a homotopy that is never $0$ on $S$.
+
+  *Step 2.* Statement (b) holds. Write $f=\widehat F$ and $g=\widehat G$ on all of $\mathbb R^n$. Then $|f(x)|=|x|$, $|g(x)|=|x|$, and $f\circ g=\widehat{F\circ G}$. There are maps $f_1$ and $g_1$ with polynomials as coordinates such that $|f_1-f|<\frac18$ on $\{|x|\le2\}$ and $|g_1-g|<\frac18$ on $\overline B$. By [[top.morse.sard]] there is $p$ with $|p|<\frac18$ that is no critical value of $f_1$ and none of $f_1\circ g_1$. Let $f_t=(1-t)f+tf_1$ and $g_t=(1-t)g+tg_1$. For $x\in S$ we have $\frac78<|g_t(x)|<\frac98$ if $t>0$, and $|g_0(x)|=1$, so
+  $$|f_t(g_t(x))|\ge|g_t(x)|-\tfrac18\ge\tfrac34>|tp|.$$
+  Hence $\deg(F\circ G)=\deg(f_1\circ g_1,B,p)$. This is the sum of the signs of $\det D(f_1\circ g_1)(x)$ over the finitely many $x\in B$ with $f_1(g_1(x))=p$.
+
+  Let $y_1,\ldots,y_k$ be the solutions of $f_1(y)=p$ with $|y|<2$. Each has $|y_i|=|f(y_i)|<\frac18+\frac18=\frac14$. For $x\in B$ we have $|g_1(x)|<\frac98$, so $f_1(g_1(x))=p$ exactly if $g_1(x)$ is one of the $y_i$. By the chain rule the sum is
+  $$\sum_{i=1}^k\operatorname{sign}\det Df_1(y_i)\sum_{x\in B,\ g_1(x)=y_i}\operatorname{sign}\det Dg_1(x).$$
+  Since $p$ is no critical value of $f_1\circ g_1$, all determinants $\det Dg_1(x)$ that occur are different from $0$. So the inner sum is $\deg(g_1,B,y_i)$. It equals $\deg(g,B,0)=\deg G$, because $|g_t(x)|>\frac14>|ty_i|$ for $x\in S$. The outer sum is $\deg(f_1,\{|y|<2\},p)$. On $|y|=2$ we have $|f_t(y)|>2-\frac18>|tp|$, so it equals $\deg(f,\{|y|<2\},0)$. As $f$ has no zero besides $0$, this is $\deg(f,B,0)=\deg F$ by (c) of [[top.degree.degree]].
+
+  *Step 3.* Statement (c) holds. If $F$ is the restriction of $A$, then $\widehat F=A$, whose only zero is $0$, so the degree is the sign of $\det A=\pm1$. In particular the identity has the degree $1$. If $G$ is a homotopy inverse of $F$, then $\deg F\cdot\deg G=1$ by (a) and (b), and both are whole numbers. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/o-nets-and-lens-spaces.md
+  original: true
+references: []
+proves: top.degree.sphere
+requires:
+- atom: top.degree.degree
+  capability: apply
+  reason: Deform maps, cut out domains and count solutions with signs.
+- atom: top.morse.sard
+  capability: apply
+  reason: Find a value near 0 that is not critical.
+- atom: top.compact.stone-weierstrass
+  capability: apply
+  reason: Approximate continuous maps by polynomials.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Only the sphere matters
+  output: Statement (a) holds.
+- id: s2
+  title: Two stages
+  output: Statement (b) holds.
+  after:
+  - s1
+- id: s3
+  title: Linear maps and equivalences
+  output: Statement (c) holds.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: F and G are continuous
+  used_in:
+  - s1
+  - s2

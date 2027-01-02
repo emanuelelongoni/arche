@@ -1,0 +1,23 @@
+id: top.lens.equivariant
+kind: statement
+cluster: top-lens
+status: draft
+title: Maps that respect a turn have degrees that agree modulo p
+gist: If two maps of the sphere carry one turn into another, the difference of their degrees is divisible by the order
+  of the turn.
+body: |-
+  Let $p\ge1$, let $q$ have no common divisor with $p$ greater than $1$, let $\zeta=e^{2\pi i/p}$ and $g(z,w)=(\zeta z,\zeta^qw)$ on $\mathbb C^2$. Let $h$ be a linear map of $\mathbb C^2=\mathbb R^4$ that preserves lengths and has $\det h=1$ as a real map, and $h^p=1$.
+
+  If $F_0,F_1:S^3\to S^3$ are continuous with $F_0g=hF_0$ and $F_1g=hF_1$, then
+  $$\deg F_0\equiv\deg F_1\pmod p.$$
+source:
+  path: docs/commissions/atoms-2026-12/o-nets-and-lens-spaces.md
+  original: true
+references: []
+requires:
+- atom: top.degree.sphere
+  capability: read
+  reason: Know the degree of a map of a sphere.
+- atom: top.lens.space
+  capability: read
+  reason: Know the turn g.

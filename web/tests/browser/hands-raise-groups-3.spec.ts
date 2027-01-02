@@ -37,3 +37,18 @@ test("six elements with which two copies fill", async ({ page }) => {
   await plate.getByRole("button", { name: "(1 2)(3 4), chosen" }).click();
   await expect(plate).toContainText("1 element to choose.");
 });
+
+test("the square gives three chords, the major chord twelve", async ({ page }) => {
+  await open(page, COSETS);
+  const plate = page.locator(".plate").filter({ has: page.getByRole("group", { name: "Begin the chord on a note" }) });
+  await plate.getByRole("button", { name: "Begin on C" }).click();
+  await expect(plate).toContainText("Begun on C: C, E and G.");
+  await plate.getByRole("button", { name: "Try all the others, silently" }).click();
+  await expect(plate).toContainText("12 different chords.");
+  await plate.getByRole("button", { name: "the square" }).click();
+  await plate.getByRole("button", { name: "0, C", exact: true }).click();
+  await plate.getByRole("button", { name: /^3, D♯/ }).click();
+  await expect(plate).toContainText("The same chord as on C.");
+  await plate.getByRole("button", { name: "Try all the others, silently" }).click();
+  await expect(plate).toContainText("3 different chords.");
+});

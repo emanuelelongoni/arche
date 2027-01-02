@@ -31,3 +31,5 @@ export function grown(g: Group, s: number[]): number[] {
 export const known = (found: number[][], s: number[]) => found.some((f) => same(f, s));
 /** Elements in a sentence: "2, 5 and 8", or "2, 5, 8 and 4 more". */
 export const named = (g: Group, s: number[], most = 12) => (s.length > most ? `${list(g, s.slice(0, most - 1), most)} and ${s.length - most + 1} more` : s.length < 2 ? list(g, s) : `${list(g, s.slice(0, -1), most)} and ${g.names[s.at(-1)!]}`);
+/** How many different copies a piece has, if it is laid at each of these places. */
+export const different = (g: Group, s: number[], places = all(g)) => new Set(places.map((x) => copy(g, x, s).join())).size;

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { blocked, clashes, copy, covered, grown, known, lay, named, open } from "../../components/study/hands/grp-cosets/berths.ts";
+import { blocked, clashes, copy, covered, different, grown, known, lay, named, open } from "../../components/study/hands/grp-cosets/berths.ts";
 import { A4, D4, Q8, S3, all, clock, generated, inverse, isSubgroup, meet, same, size, sorted, type Group } from "../../components/study/hands/grp-cosets/groups.ts";
 
 const RING = clock(12);
@@ -60,6 +60,16 @@ test("the game: the square can always be laid, the rectangle clashes at 5", () =
   }
 });
 
+test("a piece has at least |G| / |S| different copies, and only a subgroup has so few", () => {
+  for (const g of [clock(7), RING, S3, D4, Q8, A4])
+    for (const s of withE(g)) {
+      assert.ok(different(g, s) * s.length >= size(g));
+      assert.equal(different(g, s) * s.length === size(g), isSubgroup(g, s));
+    }
+  assert.deepEqual([[0, 4, 7], [0, 1, 6, 7], [0, 3, 6, 9], [0, 4, 8]].map((s) => different(RING, s)), [12, 6, 3, 4]);
+  assert.equal(withE(RING).filter((s) => isSubgroup(RING, s)).length, 6);
+});
+
 test("84 of the 462 sets of six with e fill A₄ with two copies", () => {
   const six = withE(A4).filter((s) => s.length === 6);
   assert.equal(six.length, 462);
@@ -69,8 +79,8 @@ test("84 of the 462 sets of six with e fill A₄ with two copies", () => {
   for (const s of good) for (const g of open(A4, [0], s)) assert.ok(A4.t[g][g] === 0 && all(A4).every((x) => s.includes(x) !== s.includes(A4.t[g][x])));
 });
 
-test("five of twelve have twelve different copies, in each group at hand with twelve elements", () => {
-  for (const g of [RING, A4]) for (const s of withE(g).filter((s) => s.length === 5)) assert.equal(new Set(all(g).map((a) => copy(g, a, s).join())).size, 12);
+test("five or seven of twelve have twelve different copies, in each group at hand with twelve elements", () => {
+  for (const g of [RING, A4]) for (const s of withE(g).filter((s) => s.length === 5 || s.length === 7)) assert.equal(new Set(all(g).map((a) => copy(g, a, s).join())).size, 12);
 });
 
 test("if S has fewer than one and a half times as many quotients, they are a subgroup", () => {

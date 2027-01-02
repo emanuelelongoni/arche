@@ -220,6 +220,28 @@ Lagrange's theorem knows something about groups that one has never seen. Let $G$
 
 ::drills squeeze
 
+## Twelve notes
+
+Lagrange's theorem can be heard. Let the twelve places be the twelve notes of an octave, with C at $0$, and count a note and its octave as the same. Then a piece is a chord, and to lay a copy at a place is to begin the same chord on another note. There are twelve notes on which to begin. For the square the theorem promises only three different chords. What do others give?
+
+::live grp-cosets/room show=chords
+
+:::pause
+Every chord of four notes gives at least three different ones. Why? And when does it give no more than three?
+:::
+
+Each note lies in some copy, namely in the one that begins on it. So the different copies together contain all twelve notes, and with four notes in each one needs at least three. Three are enough only if no two of them share a note, and only a subgroup can promise this. In the same way for every finite group $G$ and every subset $S$ that contains $e$: there are at least $|G| / |S|$ different copies of $S$, and *only a subgroup has so few.*
+
+The ring has six subgroups, and musicians have a name for every one of them:
+
+- $0$ is a single note, and $0, 6$ a tritone;
+- $0, 4, 8$ is an augmented triad, and $0, 3, 6, 9$, our square, a diminished seventh chord;
+- $0, 2, 4, 6, 8, 10$ is the whole-tone scale, and all twelve are the chromatic scale.
+
+A major chord has twelve different copies. So its notes tell on which of them it was begun. The notes of our square cannot tell this. It is a coset, and [each of its four notes names it equally well][^dim].
+
+[^dim]: *A door with four exits.* Composers use just this. They reach a diminished seventh chord in one key, take another of its notes for the first, and go on in a distant key. (*Open Music Theory*, [Reinterpreting diminished seventh chords](https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_2e_%28Gotham_et_al.%29/05%3A_Chromaticism/5.07%3A_Reinterpreting_Diminished_Seventh_Chords).)
+
 ## When the group is infinite
 
 Before the count, nothing asked whether $G$ is finite. In $\mathbb{Z}$ the cosets of $3\mathbb{Z}$ are three infinite sets. They have the same size, and they are apart. [Each integer lies in exactly one of them][^transversal].
@@ -384,4 +406,6 @@ Let $N$ be the set of all $x$ in $G$ with $xS = S$. It contains $e$. If $xS = S$
 If $s$ lies in $S$, then so does $xs$ for each $x$ in $N$. So $S$ contains with $s$ the whole right coset $Ns$. So $S$ is made up of right cosets of $N$. They do not meet, and each has $|N|$ elements. So $|N|$ divides $5$ as well.
 
 No number but $1$ divides both $12$ and $5$. So $N = \lbrace e \rbrace$, and $gS = g'S$ only if $g = g'$. There are $12$ different copies, whatever the group and whatever the five elements are.
+
+No number but $1$ divides both $12$ and $7$ either. So the major scale, with seven of the twelve notes, has twelve different copies, one for each key.
 :::

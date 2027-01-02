@@ -1,9 +1,10 @@
 "use client";
 
 import type { CSSProperties, ReactNode } from "react";
+import { pluck } from "../../../days/tones";
 import { Choose, kept } from "../kit";
 import { A4, S3, all, at, clock, meet, same, size, sorted, type Group } from "./groups";
-import { blocked, clashes, copy, covered, known, lay, named, open } from "./berths";
+import { blocked, clashes, copy, covered, different, known, lay, named, open } from "./berths";
 import { count, tight } from "./said";
 import "./room.css";
 
@@ -227,7 +228,59 @@ function Six() {
   );
 }
 
-/** Pieces laid in a group: the game with two pieces (`game`), a piece of one's own (`own`), laying until nothing fits (`stuck`), and six elements of A₄ (`six`). */
-export default function Room({ show = "game" }: { show?: "game" | "own" | "stuck" | "six" }) {
-  return show === "own" ? <Own /> : show === "stuck" ? <Stuck /> : show === "six" ? <Six /> : <Game />;
+// ── The twelve places as the twelve notes of an octave ──────────────────────────────────────
+
+/** The same ring, with the names of the notes. */
+const NOTES: Group = { ...RING, names: ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"] };
+const CHORDS = [[0, 4, 7], RECTANGLE, SQUARE, [0, 4, 8]];
+const chords = kept<{ which: number; from: number | null; begun: number[] }>({ which: 0, from: null, begun: [] });
+function Chords() {
+  const { which, from, begun } = chords.use();
+  const mine = own.use();
+  // Each note has one height, so the same set of notes is the same sound.
+  const s = CHORDS[which] ?? (mine.which ? [0, 3] : mine.s);
+  const now = from === null ? [] : copy(RING, from, s);
+  const before = from === null ? [] : begun.filter((x) => x !== from && same(copy(RING, x, s), now));
+  const n = different(RING, s, begun);
+  const all12 = begun.length === 12;
+  const play = (x: number) => {
+    pluck(copy(RING, x, s).map((k) => 261.63 * 2 ** (k / 12)));
+    chords.set({ from: x, begun: begun.includes(x) ? begun : sorted([...begun, x]) });
+  };
+  return (
+    <>
+      <Choose names={["major chord", "the rectangle", "the square", "0, 4, 8", "your piece"]} at={which} on={(i) => chords.set({ which: i, from: null, begun: [] })} label="Which chord" />
+      <div className="duo">
+        <div>
+          <Places
+            g={RING}
+            label="Begin the chord on a note"
+            of={(x) => ({ look: now.includes(x) ? 0 : undefined, mark: x === from ? "reached" : undefined, says: `${NOTES.names[x]}${now.includes(x) ? ", sounds" : ""}${begun.includes(x) ? ", begun here" : ""}` })}
+            on={play}
+          />
+          <p className="lab ckey">Touch a note to begin the chord there. 0 is C. You can hear it if your sound is on.</p>
+        </div>
+        <div className="duo__say" aria-live="polite" style={say("17em")}>
+          <p className="big">{from === null ? "Begin it somewhere." : all12 ? `${count(n, "different chord")}.` : `${count(n, "chord")} so far.`}</p>
+          <p>{from === null ? `On C the chord is ${named(NOTES, s)}.` : `Begun on ${NOTES.names[from]}: ${named(NOTES, now)}. ${before.length ? `The same chord as on ${named(NOTES, before)}.` : begun.length > 1 ? "No other note that you have tried gives this chord." : ""}`}</p>
+          <p>
+            {all12
+              ? `You have begun it on all twelve notes. ${n * s.length === 12 ? `And ${n} · ${s.length} = 12: no two different ones share a note.` : `But ${n} · ${s.length} = ${n * s.length}, and there are only 12 notes: different ones share notes.`}`
+              : `Tried: ${begun.length} of 12 notes.`}
+          </p>
+          <p className="hands__acts">
+            <Act on={() => play(from === null ? 0 : (from + 1) % 12)}>{from === null ? "Begin on C" : "One note higher"}</Act>
+            <Act off={all12} on={() => chords.set({ from: from ?? 0, begun: all(RING) })}>
+              Try all the others, silently
+            </Act>
+          </p>
+        </div>
+      </div>
+    </>
+  );
+}
+
+/** Pieces laid in a group: the game with two pieces (`game`), a piece of one's own (`own`), chords on the twelve notes (`chords`), laying until nothing fits (`stuck`), and six elements of A₄ (`six`). */
+export default function Room({ show = "game" }: { show?: "game" | "own" | "chords" | "stuck" | "six" }) {
+  return show === "own" ? <Own /> : show === "chords" ? <Chords /> : show === "stuck" ? <Stuck /> : show === "six" ? <Six /> : <Game />;
 }

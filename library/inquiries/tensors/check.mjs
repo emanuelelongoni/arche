@@ -32,6 +32,13 @@ for (const [name, want, number, take] of [["tetra", 6, 6, [1, 3]], ["prism", 6, 
   assert.equal(sum, number); const sorted = [...list].sort((a, b) => a - b); if (name === "tetra") assert.deepEqual(sorted, [-3, -3, 3, 9]); if (name === "houses") assert.deepEqual(sorted, [-27, -3, -3, -3, 9, 9, 9, 9]);
 }
 
+// Pascal's triangle and the dishes
+for (const [p, k] of [[2, 1], [2, 2], [2, 3], [2, 4], [2, 5], [3, 1], [3, 2], [3, 3], [5, 2]]) { const t = X.pascal(p ** k, p), at = (r, c) => t[r]?.[c] ?? 0; assert.equal(t.flat().filter((x) => x).length, ((p * (p + 1)) / 2) ** k); for (let r = 0; r < p ** k; r++) for (let c = 0; c < p ** k; c++) { let v = 1; for (let i = 0, R = r, C = c; i < k; i++, R = Math.floor(R / p), C = Math.floor(C / p)) v = (v * at(R % p, C % p)) % p; assert.equal(v, at(r, c)); } }
+assert.equal(3 ** 20, 3486784401); assert.equal(20 * 2 ** 19, 10485760); assert.equal(2 ** 20, 1048576);
+{ const n = 6, N = 1 << n, f = Array.from({ length: N }, () => Math.floor(10 * Math.random())), g = [...f]; let adds = 0; for (let i = 0; i < n; i++) for (let S = 0; S < N; S++) if ((S >> i) & 1) (g[S] += g[S ^ (1 << i)]), adds++; assert.equal(adds, n * 2 ** (n - 1));
+  const bits = (x) => x.toString(2).replaceAll("0", "").length; for (let S = 0; S < N; S++) { let a = 0, b = 0; for (let T = 0; T < N; T++) if ((S & T) === T) (a += f[T]), (b += (-1) ** bits(S ^ T) * g[T]); assert.equal(a, g[S]); assert.equal(b, f[S]); } }
+{ const t = X.pascal(16, 2), at = (r, c) => t[r][c] ?? 0; for (let r = 0; r < 16; r++) for (let c = 0; c < 16; c++) { let s = 0; for (let j = 0; j < 16; j++) s += at(r, j) * at(j, c); assert.equal(s % 2, +(r === c)); } }
+
 // Letters
 const most = (n) => { const V = []; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) V.push([i, j]); let best = 0; const go = (k, c) => { best = Math.max(best, k); if (k + c.length <= best) return; c.forEach((v, i) => go(k + 1, c.slice(i + 1).filter((w) => !X.near(n, v, w)))); }; go(0, V); return best; };
 assert.equal(most(5), 5); assert.equal(most(6), 9);

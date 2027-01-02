@@ -32,6 +32,13 @@ export const around = ({ at, lines }) => at.map(([x, y], i) => lines.map(([a, b]
 /** 1 for the colours 1, 2, 3 against the clock, -1 for with the clock, 0 if two are equal or one is missing. */
 export const sign = ([a, b, c]) => (a && b && c && a !== b && b !== c && a !== c ? ((b - a + 3) % 3 === 1 ? 1 : -1) : 0);
 
+/** The first rows of Pascal's triangle, modulo p. */
+export function pascal(rows, p) {
+  const t = [[1]];
+  while (t.length < rows) { const a = t.at(-1); t.push([1, ...a.slice(1).map((x, i) => (x + a[i]) % p), 1]); }
+  return t;
+}
+
 /** Can the words v and w be mistaken for each other, with n letters in a ring? */
 export const near = (n, v, w) => v.every((a, i) => [0, 1, n - 1].includes((a - w[i] + n) % n));
 

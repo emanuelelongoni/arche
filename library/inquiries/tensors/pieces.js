@@ -100,6 +100,20 @@ export const pieces = {
     show();
   },
 
+  pascal(box) {
+    let p = 2, rows = 5;
+    const svg = picture(box, "0 0 560 500", "Pascal's triangle with marked fields"), says = line(), layer = group(svg);
+    const draw = () => {
+      layer.replaceChildren();
+      const a = Math.min(60, 540 / rows), h = Math.min(54, 490 / rows);
+      let n = 0;
+      X.pascal(rows, p).forEach((row, r) => row.forEach((v, c) => { if (v) n++; S("rect", { x: 280 + a * (c - r / 2 - 0.5), y: 5 + h * r, width: a * 0.92, height: h * 0.92, class: v ? "te-on" : "te-none" }, layer); }));
+      says.innerHTML = inline(`With $${rows}$ ${rows === 1 ? "row" : "rows"} there are $${n}$ marked fields among $${(rows * (rows + 1)) / 2}$.`);
+    };
+    box.append(says, choice([[2, "Odd numbers"], [3, "Not divisible by 3"]], p, (v) => ((p = v), draw())), slider("Rows", 1, 32, 1, rows, (v) => ((rows = v), draw())));
+    draw();
+  },
+
   letters(box) {
     let n = 5, words = [];
     const svg = picture(box, "0 0 560 560", "A board of words with two letters"), says = line(), layer = group(svg);
@@ -133,7 +147,7 @@ export const pieces = {
       S("path", { d: `M${P.join("L")}Z`, class: "te-cloth" }, layer);
       S("path", { d: `M${at([0, 0, 0])}L${at([0, 0, 1])}`, class: "te-handle" }, layer);
       r.forEach((u, k) => S("path", { d: `M${at([0, 0, 0])}L${P[k]}`, class: k === 1 || k === 3 ? "te-rib te-two" : "te-rib" }, layer));
-      P.forEach(([x, y], k) => word(layer, x + (x < 270 ? -16 : x > 290 ? 16 : 0), y + 30, k, "te-big"));
+      P.forEach(([x, y], k) => { const back = r[k][1] < -0.02; word(layer, x + (x < 280 ? -1 : 1) * (back ? 26 : 16), y + (back ? -6 : 30), k, "te-big"); });
       const g = (u, v) => ((Math.acos(Math.max(-1, Math.min(1, X.dot(u, v)))) * 180) / Math.PI).toFixed(1);
       says.innerHTML = inline(`Neighbours form the angle $${g(r[0], r[1])}°$. Ribs $1$ and $3$, like all that are two apart, form the angle $${g(r[1], r[3])}°$. Between a rib and the handle it is $${a.toFixed(1)}°$.`);
     };

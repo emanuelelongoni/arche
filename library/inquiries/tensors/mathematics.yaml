@@ -99,21 +99,25 @@
   place: 'The law "The umbrella"'
   claim: 'Call $a, b \in \mathbb Z/5$ close if $a - b \in \{0, 1, -1\}$. Let $k \ge 1$ and $S \subseteq (\mathbb Z/5)^k$ be such that any two different elements of $S$ have a place at which their entries are not close. Then $|S| \le \sqrt5^{\,k}$. For even $k$ there is such a set with $|S| = \sqrt5^{\,k}$.'
   lean: {status: open}
-- id: same-or-not
-  place: 'Try sameornot'
-  claim: 'In the ring $\mathbb C \otimes_{\mathbb R} \mathbb C$ let $e = i \otimes i$, $p = \frac12(1 - e)$ and $q = \frac12(1 + e)$. Then $e^2 = 1$, $e \ne 1$, $e \ne -1$, $p^2 = p$, $q^2 = q$, $pq = 0$, $p + q = 1$, $(i \otimes 1)p = (1 \otimes i)p$ and $(i \otimes 1)q = -(1 \otimes i)q$.'
+- id: pascal-by-digits
+  place: 'The law "Pascal''s triangle by digits"'
+  claim: 'Let $p$ be a prime, $k \ge 1$, and $P = \left(\binom rc \bmod p\right)_{0 \le r, c < p}$, a matrix over $\mathbb Z/p$. Number the rows and columns of the Kronecker product $P^{\otimes k} = P \otimes \dots \otimes P$ by $r = \sum_i r_ip^i$ with the digits $0 \le r_i < p$, so that its entry at $(r, c)$ is $\prod_i P_{r_i c_i}$. Then this entry is the class of $\binom rc$ modulo $p$ for all $0 \le r, c < p^k$.'
   lean: {status: open}
-- id: two-rooms
-  place: 'The law "Two rooms"'
-  claim: 'There is an isomorphism of rings $\mathbb C \otimes_{\mathbb R} \mathbb C \to \mathbb C \times \mathbb C$ that sends $z \otimes w$ to $(zw, z\bar w)$ for all $z, w \in \mathbb C$.'
+- id: not-divisible
+  place: 'Try oddnumbers'
+  claim: 'Let $p$ be a prime and $k \ge 1$. Among the pairs $(r, c)$ with $0 \le c \le r < p^k$ there are exactly $\left(\frac{p(p + 1)}2\right)^k$ for which $p$ does not divide $\binom rc$. Their share $\left(\frac{p(p + 1)}2\right)^k\Big/\frac{p^k(p^k + 1)}2$ is less than $2\left(\frac{p + 1}{2p}\right)^k$ and tends to $0$ for $k \to \infty$.'
   lean: {status: open}
-- id: cube-roots
-  place: 'Try cuberoots'
-  claim: 'Let $a$ be the real number with $a^3 = 2$ and $K = \mathbb Q(a) \subset \mathbb R$. The polynomial $X^2 + aX + a^2$ is irreducible over $K$, and with $L = K[X]/(X^2 + aX + a^2)$ the ring $K \otimes_{\mathbb Q} K$ is isomorphic to $K \times L$. Here $[K : \mathbb Q] = 3$ and $[L : \mathbb Q] = 6$.'
+- id: subset-sums
+  place: 'Try dishes'
+  claim: 'Let $n \ge 1$, let $X$ be a set with $n$ elements $x_1, \dots, x_n$, and let $f$ be a map from the subsets of $X$ to an abelian group. Put $f_0 = f$ and, for $1 \le i \le n$, $f_i(S) = f_{i-1}(S) + f_{i-1}(S \setminus \{x_i\})$ if $x_i \in S$ and $f_i(S) = f_{i-1}(S)$ otherwise. Then $f_n(S) = \sum_{T \subseteq S}f(T)$ for all $S \subseteq X$. There are $3^n$ pairs $(S, T)$ with $T \subseteq S \subseteq X$, and the steps above use $n\,2^{n-1}$ additions.'
   lean: {status: open}
-- id: different-roots
-  place: 'Try differentroots'
-  claim: 'The ring $\mathbb Q(\sqrt2) \otimes_{\mathbb Q} \mathbb Q(\sqrt3)$ is a field, of dimension $4$ over $\mathbb Q$.'
+- id: subset-sums-back
+  place: 'Try backagain'
+  claim: 'Let $X$ be a finite set, and let $f$ and $g$ be maps from the subsets of $X$ to an abelian group with $g(S) = \sum_{T \subseteq S}f(T)$ for all $S \subseteq X$. Then $f(S) = \sum_{T \subseteq S}(-1)^{|S| - |T|}g(T)$ for all $S \subseteq X$.'
+  lean: {status: open}
+- id: pascal-own-inverse
+  place: 'Try backagain'
+  claim: 'Let $k \ge 1$ and let $Q = \left(\binom rc \bmod 2\right)_{0 \le r, c < 2^k}$, a matrix over $\mathbb Z/2$. Then $Q^2$ is the identity matrix.'
   lean: {status: open}
 - id: clocks
   place: 'Try clocks'

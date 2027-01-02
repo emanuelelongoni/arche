@@ -1,7 +1,7 @@
 title: A place for two
 question: What does a bilinear map become when it is made linear?
 design: tensors
-needs: matrices, linear maps, bases and dimension, independent vectors, eigenvalues, dot product, permutations, polynomials, complex numbers
+needs: matrices, linear maps, bases and dimension, independent vectors, eigenvalues, dot product, permutations, polynomials, complex numbers, calculating modulo a prime
 colour: #51306f
 form: chapters
 
@@ -454,60 +454,82 @@ Together with the five words this is the answer: $\sqrt5$ for each letter, and n
 - An umbrella whose ribs two apart are perpendicular shows that $\sqrt5$ for each letter cannot be passed
 :::
 
-# Which of the two roots?
-@ Can two people find out whether they mean the same number?
+# One digit at a time
+@ Why does a picture contain itself?
 
-Ada and Ben have both learned that there is a number $i$ with $i^2 = -1$. But $-i$ has the same property, and with real numbers alone nobody can say which of the two is called $i$. Ada has chosen one of them, and Ben has too. They have never met. Do they mean the same?
+Write down Pascal's triangle, where each number is the sum of two numbers above it, and mark the odd numbers. Then mark in the same way the numbers that cannot be divided by $3$.
 
-Ada's numbers are $\mathbb C$, and Ben's numbers are $\mathbb C$. They agree about the real numbers. So their numbers together are $\mathbb C \otimes \mathbb C$, where real numbers may pass from one side to the other. This place has four dimensions over $\mathbb R$, and one can also multiply there, [each in the own half](A:fld.symmetry.base-change):
-$$(z \otimes w)(z^\prime \otimes w^\prime) = zz^\prime \otimes ww^\prime .$$
-
-:::try sameornot
-Let $a = i \otimes 1$ be Ada's $i$ and $b = 1 \otimes i$ Ben's. Calculate $(ab)^2$. What would $ab$ be if both meant the same number? What if they meant opposite ones? Show that $p = \frac12(1 - ab)$ and $q = \frac12(1 + ab)$ satisfy $p^2 = p$, $q^2 = q$, $pq = 0$ and $p + q = 1$.
-+++ Ours
-$ab = i \otimes i$, and $(ab)^2 = (-1) \otimes (-1) = 1$. If both meant the same, $ab$ would be $i \cdot i = -1$. If they meant opposite ones, it would be $i \cdot (-i) = 1$. But in $\mathbb C \otimes \mathbb C$ it is neither, because $1 \otimes 1$ and $i \otimes i$ are independent.
-
-$p^2 = \frac14(1 - 2ab + (ab)^2) = \frac14(2 - 2ab) = p$, and in the same way $q^2 = q$. Further $pq = \frac14(1 - (ab)^2) = 0$, and $p + q = 1$.
+:::piece pascal
 :::
 
-So $p$ and $q$ are like two rooms. Each element $x$ is $xp + xq$, and the two parts are never mixed, since $pq = 0$. In the first room $ab\,p = -p$, and there $a\,p = b\,p$: both mean the same number. In the second they mean opposite ones. *The place for two does not decide the question. It keeps both answers, side by side.*
+*Move the number of rows.* *How many marked fields are there after $2, 4, 8, 16$ rows? What is the rule?*
 
-:::law Two rooms
-The map $z \otimes w \mapsto (zw,\; z\bar w)$ is an isomorphism from $\mathbb C \otimes_{\mathbb R} \mathbb C$ to the pairs of complex numbers, and it respects sums and products.
+The picture with $16$ rows consists of three copies of the one with $8$ rows, and of a field with nothing. That one consists of three copies of a still smaller one. This is exactly what the sign $\otimes$ does with tables. If $A$ and $B$ are tables, one gets the table of $A \otimes B$ when one replaces each number $a$ in $A$ by the whole table $a\,B$. Its rows are numbered by pairs, a row of $A$ and a row of $B$, just as two digits make a number. In this numbering it does to products [what it should](A:lin.bilinear.maps): $(A \otimes B)(u \otimes v) = Au \otimes Bv$.
+
+:::law Pascal's triangle by digits
+Let $p$ be a prime number, and let $P$ be the table of the $\binom rc$ with $r, c = 0, \dots, p - 1$. The table of the $\binom rc$ with $r, c = 0, \dots, p^k - 1$ is $P \otimes P \otimes \dots \otimes P$ modulo $p$, with $k$ factors.
 :::
 
-:::try tworooms
-Prove it. And find two elements that are not $0$ and whose product is $0$.
-+++ Ours
-Both coordinates are bilinear in $z$ and $w$ over the real numbers, so there is such a linear map. It respects products of tensors $z \otimes w$, because $\overline{ww^\prime} = \bar w\,\bar w^\prime$, and so it respects all products.
-
-Both sides have the dimension $4$ over $\mathbb R$. So it is enough that every pair is reached. $p$ goes to $\frac12(1 - i \cdot i,\; 1 - i \cdot \bar\imath) = (1, 0)$, and $q$ goes to $(0, 1)$. Then $(z \otimes 1)p + (z^\prime \otimes 1)q$ goes to $(z, z^\prime)$.
-
-$pq = 0$ is an example.
-:::
-
-The same thing happens with every number that is given only by an equation. Let $f$ be a polynomial over a field $K$ that cannot be factored there, and let $a$ be one of its roots, which has been added to $K$. Two people who have each added a root have $K(a) \otimes K(a)$ together, and the rooms of this place are the cases that they cannot exclude. One finds them if one [factors $f$ again](A:fld.symmetry.base-change), now with the help of $a$.
-
-:::try cuberoots
-Ada and Ben both have a number with $x^3 = 2$, over the fractions. How many rooms are there, and how large are they? Compare with a third person who only says "either it is the same, or it is not".
+:::try bydigits
+What does the law say about a single number $\binom rc$, if $r$ and $c$ are written with digits in the base $p$? Prove it.
 +++ A hint
-Divide $x^3 - 2$ by $x - a$, where $a^3 = 2$. Can one factor the rest in $\mathbb Q(a)$? You may take $a$ as a real number.
+Calculate $(1 + x)^p$ modulo $p$.
++++ Another hint
+Write $r = r_0 + p\,r^\prime$ with $0 \le r_0 < p$ and look at $(1 + x)^r$.
 +++ Ours
-$x^3 - 2 = (x - a)(x^2 + ax + a^2)$. The second factor has no real roots for real $a$, because $a^2 - 4a^2 < 0$. So it cannot be factored in $\mathbb Q(a)$, which contains only real numbers. There are two rooms. In the first Ben's number is Ada's. This room is $\mathbb Q(a)$, with $3$ dimensions over $\mathbb Q$. In the second it is one of the two others, and it has $6$ dimensions. Together these are $9 = 3 \cdot 3$.
+If $r$ has the digits $r_{k-1}, \dots, r_0$ and $c$ the digits $c_{k-1}, \dots, c_0$, the law says that $\binom rc$ leaves the same remainder on division by $p$ as $\binom{r_{k-1}}{c_{k-1}}\cdots\binom{r_0}{c_0}$.
 
-So nothing but "the same or not" can be said, and in the second case the two other roots cannot be told apart even with the help of $a$.
+For $0 < j < p$ the number $\binom pj = \frac{p(p - 1)\cdots(p - j + 1)}{j!}$ is divisible by $p$, since $p$ does not divide $j!$. So $(1 + x)^p = 1 + x^p$ modulo $p$. With $r = r_0 + p\,r^\prime$ we get
+$$\begin{aligned} (1 + x)^r &= (1 + x)^{r_0}\bigl((1 + x)^p\bigr)^{r^\prime}\\ &= (1 + x)^{r_0}(1 + x^p)^{r^\prime} . \end{aligned}$$
+Write $c = c_0 + p\,c^\prime$ with $0 \le c_0 < p$. In the first factor only powers $x^j$ with $j < p$ occur, and in the second only powers of $x^p$. So $x^c$ arises in one way only, and $\binom rc = \binom{r_0}{c_0}\binom{r^\prime}{c^\prime}$ modulo $p$. Now go on with $r^\prime$ and $c^\prime$.
 :::
 
-:::try differentroots
-Ada has $\sqrt2$ and Ben has $\sqrt3$, over the fractions. How many rooms are there?
+Édouard Lucas found the [rule for single numbers](A:nt.modular.lucas) in 1878. In the form with tables one sees more, because much of what one knows about the small table passes to the large one.
+
+:::try oddnumbers
+How many odd numbers are there in the first $2^k$ rows of Pascal's triangle? What part of all its numbers is that, if $k$ is large? Do the same for the numbers that are not divisible by a prime $p$, in the first $p^k$ rows.
 +++ Ours
-Only one. $x^2 - 3$ cannot be factored with the help of $\sqrt2$. For if $(r + s\sqrt2)^2 = 3$ with fractions $r$ and $s$, then $2rs = 0$, since $\sqrt2$ is no fraction. So $r^2 = 3$ or $2s^2 = 3$, and both are impossible for fractions. So $\mathbb Q(\sqrt2) \otimes \mathbb Q(\sqrt3)$ is a field with four dimensions. Whatever Ada and Ben have chosen, the situation is always the same: $\sqrt2$ and $\sqrt3$ know nothing of each other.
+The small table for $p = 2$ has $3$ odd numbers. An entry of $P \otimes \dots \otimes P$ is a product of $k$ entries, and it is odd if all of them are. So there are $3^k$. The first $2^k$ rows contain $\frac{2^k(2^k + 1)}2$ numbers. The part of the odd ones is less than $2 \cdot \bigl(\frac34\bigr)^k$ and comes as near to $0$ as one likes.
+
+For a prime $p$ the first $p$ rows of the triangle have $\frac{p(p + 1)}2$ numbers, and none of them is divisible by $p$: such a number $\binom rc$ divides $r!$ with $r < p$. So there are $\bigl(\frac{p(p+1)}2\bigr)^k$ among $\frac{p^k(p^k + 1)}2$ numbers, and the part is less than $2\bigl(\frac{p + 1}{2p}\bigr)^k$. So for every prime nearly all numbers of the triangle are divisible by it.
 :::
 
-That $\sqrt2$ and $\sqrt3$ know nothing of each other is the same as with two coins at the beginning, and two copies of $\sqrt2$ hang together like two coins that agree or disagree. The place for two shows which connections are possible.
+## A million dishes
 
-:::read R:dev.lin.tensors.side.roots-that-add | What does a tensor product do to maps?
-There one finds an equation for $\sqrt2 + \sqrt3$ from two small tables.
+A cook has $20$ spices. For each of the $2^{20} = 1{,}048{,}576$ choices $T$ of spices somebody has written down how many guests like exactly this mixture. Let this number be $f(T)$. For each choice $S$ of spices in the cupboard the cook wants to know how many guests find their mixture, which may use only spices from $S$. So one has to add up $f(T)$ over all $T$ that are contained in $S$, and this for each of the million $S$.
+
+:::try dishes
+How many numbers does one have to add up altogether, if one does it for each $S$ by itself? Find a way that needs only about ten million additions.
++++ A hint
+For one single spice the table is $Z = \begin{pmatrix} 1 & 0\\ 1 & 1\end{pmatrix}$. What is it for twenty?
++++ Another hint
+$Z \otimes Z = (Z \otimes 1)(1 \otimes Z)$.
++++ Ours
+For each spice there are three possibilities: in $T$ and in $S$, only in $S$, or in neither. So there are $3^{20} = 3{,}486{,}784{,}401$ pairs of a choice $S$ and a choice $T$ in it, and that many numbers have to be added up.
+
+A choice of spices is a list of twenty digits $0$ or $1$, and the table for the task is $Z \otimes \dots \otimes Z$ with twenty factors: its entry for $S$ and $T$ is $1$ if $T$ is contained in $S$, and otherwise $0$. This table is a product of twenty tables, each of which works on one digit only and leaves the others alone. So one goes through the list for the first spice and adds to each number with this spice the number for the same choice without it. Those are $2^{19}$ additions. Then one does the same for the second spice, and so on. Altogether there are $20 \cdot 2^{19} = 10{,}485{,}760$ additions.
+:::
+
+*A product of maps can be done one factor at a time.* The fast Fourier transform, which takes sounds and pictures apart into waves, rests on a similar thought.
+
+:::try backagain
+The cook has lost the first list and has only the sums $g(S)$. Find $f(S)$ from them. What does this say about Pascal's triangle modulo $2$?
++++ A hint
+How does one undo $Z$?
++++ Ours
+The inverse of $Z$ is $\begin{pmatrix} 1 & 0\\ -1 & 1\end{pmatrix}$, and the inverse of $Z \otimes \dots \otimes Z$ is the product of the inverses. Its entry for $S$ and $T$ is $0$ if $T$ is not contained in $S$, and otherwise it is $(-1)^{|S| - |T|}$, where $|S|$ is the number of spices in $S$. So
+$$f(S) = \sum_{T \subseteq S}(-1)^{|S| - |T|}\,g(T) .$$
+This is the rule of inclusion and exclusion. Nobody had to think about what is counted twice.
+
+Modulo $2$ we have $-1 = 1$, and so $Z$ is its own inverse. But $Z$ is also the small Pascal table for $p = 2$. So *the table of Pascal's triangle with $2^k$ rows, multiplied by itself, is the table that changes nothing, modulo $2$.*
+:::
+
+:::read R:dev.grp.actions.lucas-congruence.rings-of-beads | What do rings of beads know about prime numbers?
+There the rule for single numbers comes from rings of beads.
+:::
+
+:::read R:dev.fld.symmetry.tensor.one-coordinate-each | What does an extension look like from inside itself?
+There two people have each chosen a root of an equation in secret, and the place for two keeps all the cases.
 :::
 
 :::read R:dev.lin.tensors.rings.cube-and-tetrahedron | What changes over a ring?
@@ -515,15 +537,16 @@ There lengths and angles have a place for two, and one sees that a cube cannot b
 :::
 
 :::found
-- Two people with a square root of $-1$ have together a place with two rooms, the same and the opposite
-- For a root of any equation the rooms are the cases that cannot be excluded
-- $\sqrt2$ and $\sqrt3$ share only one room
+- Pascal's triangle modulo a prime is a product of small tables, one for each digit
+- Nearly all numbers of the triangle are divisible by any given prime
+- A product of maps can be done one factor at a time, and this turns three billion additions into ten million
+- To undo a product of maps, undo each factor
 :::
 
 # Your turn
 @ What does a bilinear map become when it is made linear?
 
-*A map that is linear in each of two things becomes linear in one thing, their product.* The price is that there are more things than products. We have seen what lives among them: coins that agree, hidden groups, nets, words, and pairs of roots.
+*A map that is linear in each of two things becomes linear in one thing, their product.* The price is that there are more things than products. We have seen what lives among them: coins that agree, hidden groups, nets, and words.
 
 ## Four problems
 
@@ -581,7 +604,7 @@ Ten safe words are $00, 02, 14, 20, 22, 34, 41, 46, 53, 65$. To check it, one on
 
 What a single product forgets is only how a factor was shared between the two sides. What the space has in addition are sums of products, and in them the two sides can be connected although each side alone looks ordinary. Such a connection can be used to send something, but not to copy it.
 
-It is good for three things. One can use what is known about linear maps, as with the eigenvalues that showed the hidden groups. One can join many such things by strings and calculate in any order, as with the nets. And one can go from one letter to words of any length, because lengths, angles and traces of products are products.
+It is good for three things. One can use what is known about linear maps, as with the eigenvalues that showed the hidden groups. One can join many such things by strings and calculate in any order, as with the nets. And one can go from one letter to words of any length and from one digit to numbers of any size, because lengths, angles, traces and inverses of products are products.
 :::
 
 :::found
@@ -590,5 +613,5 @@ It is good for three things. One can use what is known about linear maps, as wit
 - Hidden groups that three tests can show and two cannot
 - Loops of string that count, and the number of a net
 - Five letters, an umbrella and $\sqrt5$
-- Two roots in two rooms
+- Pascal's triangle as a product of small tables
 :::

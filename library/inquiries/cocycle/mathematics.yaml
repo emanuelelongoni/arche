@@ -1,0 +1,105 @@
+# What the text states in its own words and no atom was found to hold. All are open.
+- id: round-trip
+  place: 'The law "Moved, and not removed", try round'
+  claim: 'Let $n \geq 1$, let $d_1, \dots, d_n$ be real numbers, $x_0 \in \mathbb R/\mathbb Z$ and $x_i = x_{i-1} + d_i$ in $\mathbb R/\mathbb Z$, with $x_n = x_0$. Let $s : \mathbb R/\mathbb Z \to \mathbb R$ choose a real number from each class. Then each $e_i = d_i - s(x_i) + s(x_{i-1})$ is an integer, and $e_1 + \dots + e_n = d_1 + \dots + d_n$.'
+  lean: {status: open}
+- id: no-calendar-adds
+  place: 'Try half'
+  claim: 'There is no map $s : \mathbb R/\mathbb Z \to \mathbb R$ that chooses a number from each class and satisfies $s(x) + s(y) = s(x + y)$ for all $x, y$.'
+  lean: {status: open}
+- id: bells
+  place: 'Try bells, try sixdays'
+  claim: 'Let $k \geq 1$. There is a homomorphism $s : \mathbb Z/24 \to \mathbb Z/24k$ with $s(x) \equiv x$ modulo $24$ for all $x$ if and only if $\gcd(24, k) = 1$. For $k = 7$ it is unique, and $s(1) = 49$. For $k = 5$ one is given by $s(1) = 25$.'
+  lean: {status: open}
+- id: ask-everybody
+  place: 'The law "Ask everybody", try everybody'
+  claim: 'Let $Q$ be a finite group with $n$ elements, $A$ a commutative group written with $+$ in which $a \mapsto na$ is bijective, and $f : Q \times Q \to A$ with $f(x, y) + f(xy, z) = f(y, z) + f(x, yz)$ for all $x, y, z$. Let $S(x)$ be the element with $n S(x) = \sum_{z \in Q} f(x, z)$. Then $f(x, y) = S(x) + S(y) - S(xy)$ for all $x, y$.'
+  lean: {status: open}
+- id: five-days
+  place: 'Try mean'
+  claim: 'For $x, z \in \{0, \dots, 23\}$ let $u(x, z) \in \mathbb Z/7$ be $1$ if $x + z \geq 24$ and $0$ otherwise. The only $S(x) \in \mathbb Z/7$ with $24\,S(x) = \sum_z u(x, z)$ is $5x$, and $x - 24 \cdot 5x \equiv 49x$ modulo $168$.'
+  lean: {status: open}
+- id: unique-good-choice
+  place: 'Try coprime, try onlyzero'
+  claim: 'Let $Q$ be a finite group with $n$ elements and $A$ a commutative group in which $a \mapsto na$ is one-to-one. Then the only homomorphism $Q \to A$ is $0$. In a finite commutative group with $m$ elements, $\gcd(m, n) = 1$, the map $a \mapsto na$ is bijective.'
+  lean: {status: open}
+- id: lengths
+  place: 'Try lengths'
+  claim: 'Let $m \geq 1$, $V = (\mathbb Z/2)^m$ and $f : V \times V \to \mathbb Z/2$. For $a, b \in \mathbb R^V$ let $(ab)_z = \sum_{x + y = z} (-1)^{f(x, y)} a_x b_y$ and $|a|^2 = \sum_x a_x^2$. Then $|ab|^2 = |a|^2|b|^2$ for all $a, b$ if and only if $f(x, y) + f(x + d, y + d) + f(x, y + d) + f(x + d, y) = 1$ for all $x, y, d \in V$ with $d \neq 0$.'
+  lean: {status: open}
+- id: not-both
+  place: 'Try both'
+  claim: 'Let $V = (\mathbb Z/2)^m$ and let $f : V \times V \to \mathbb Z/2$ satisfy $f(0, y) = f(x, 0) = 0$, $f(x, y) + f(x + y, z) = f(y, z) + f(x, y + z)$ for all $x, y, z$, and $f(x, y) + f(x + d, y + d) + f(x, y + d) + f(x + d, y) = 1$ for all $x, y$ and all $d \neq 0$. Then $m \leq 2$.'
+  lean: {status: open}
+- id: eight-squares
+  place: 'The law "Eight squares", try octonions, try brackets'
+  claim: 'For $x, y \in (\mathbb Z/2)^3$ let $f(x, y) = \sum_{i \leq j} x_i y_j + y_1x_2x_3 + x_1y_2x_3 + x_1x_2y_3$. (a) With $(ab)_z = \sum_{x+y=z} (-1)^{f(x, y)} a_x b_y$ we have $|ab|^2 = |a|^2|b|^2$ for all $a, b \in \mathbb R^8$. (b) $f(x, y) + f(x + y, z) + f(y, z) + f(x, y + z) = \det(x, y, z)$ in $\mathbb Z/2$, and this is $1$ if and only if $x, y, z$ are linearly independent.'
+  lean: {status: open}
+- id: two-units
+  place: 'Try two'
+  claim: 'With the signs $f$ of the last claim and $u_xu_y = (-1)^{f(x, y)}u_{x+y}$, extended to all real sums of the eight units, $u_x(u_xb) = (u_xu_x)b$ and $(u_xu_y)u_x = u_x(u_yu_x)$ for all $x, y \in (\mathbb Z/2)^3$ and all $b$.'
+  lean: {status: open}
+- id: calendar
+  place: 'Try calendar'
+  claim: 'For integers $n \geq 0$ let $D(n) = 365n + \lfloor n/4 \rfloor - \lfloor n/100 \rfloor + \lfloor n/400 \rfloor$. Then $-1 \leq D(m + n) - D(m) - D(n) \leq 2$ for all $m, n \geq 0$, and $|D(n) - 365.2425\,n| < 2$. For real $\alpha \neq 365.2425$ the numbers $D(n) - \alpha n$ are not bounded.'
+  lean: {status: open}
+- id: something-exact-nearby
+  place: 'The law "Something exact nearby", try limit, try additive'
+  claim: 'Let $G$ be a commutative group, $\delta \geq 0$ and $f : G \to \mathbb R$ with $|f(x + y) - f(x) - f(y)| \leq \delta$ for all $x, y$. Then there is exactly one homomorphism $g : G \to \mathbb R$ with $f - g$ bounded. It satisfies $g(x) = \lim_{k \to \infty} f(2^kx)/2^k$ and $|f(x) - g(x)| \leq \delta$ for all $x$.'
+  lean: {status: open}
+- id: roof
+  place: 'Try floor'
+  claim: 'Let $\delta \geq 0$ and $f : \mathbb Z^2 \to \mathbb Z$ with $|f(x + y) - f(x) - f(y)| \leq \delta$ for all $x, y$. Then there is exactly one pair of real numbers $\alpha, \beta$ for which $f(m, n) - \alpha m - \beta n$ is bounded, and $|f(m, n) - \alpha m - \beta n| \leq \delta$ for all $m, n$.'
+  lean: {status: open}
+- id: twice-the-root
+  place: 'Try roottwo'
+  claim: 'For $n \geq 0$ let $f(n)$ be the largest integer $m \geq 0$ with $m^2 \leq 2n^2$, and $f(-n) = -f(n)$. Then $|f(m + n) - f(m) - f(n)| < 3$ for all integers $m, n$, and for $n \geq 1$ we have $f(f(n)) \in \{2n - 1, 2n - 2\}$.'
+  lean: {status: open}
+- id: numbers-as-rules
+  place: 'The law "A number is a rule that nearly adds", try slopes'
+  claim: 'Let $N$ be the set of all $f : \mathbb Z \to \mathbb Z$ for which $f(m + n) - f(m) - f(n)$ is bounded. For $f \in N$ there is exactly one real $\alpha(f)$ such that $f(n) - \alpha(f)n$ is bounded. The map $\alpha : N \to \mathbb R$ is onto, $\alpha(f) = \alpha(g)$ if and only if $f - g$ is bounded, and for $f, g \in N$ also $f + g$ and $f \circ g$ lie in $N$, with $\alpha(f + g) = \alpha(f) + \alpha(g)$ and $\alpha(f \circ g) = \alpha(f)\alpha(g)$.'
+  lean: {status: open}
+- id: one-over
+  place: 'Try divide'
+  claim: 'Let $f : \mathbb Z \to \mathbb Z$ and real $\alpha > 0$ with $f(n) - \alpha n$ bounded. For $n \geq 0$ let $g(n)$ be the smallest $m \geq 0$ with $f(m) \geq n$, and $g(-n) = -g(n)$ for $n > 0$. Then $g$ is well defined and $g(n) - n/\alpha$ is bounded.'
+  lean: {status: open}
+- id: two-orders
+  place: 'Try order'
+  claim: 'For real $\alpha, \beta > 0$ and every integer $n$ we have $\bigl|\lfloor \alpha\lfloor \beta n \rfloor \rfloor - \lfloor \beta\lfloor \alpha n \rfloor \rfloor\bigr| < 1 + \max(\alpha, \beta)$.'
+  lean: {status: open}
+- id: clocks-nearly-add
+  place: 'Try speed'
+  claim: 'Let $F, G : \mathbb R \to \mathbb R$ be strictly increasing with $F(t + 1) = F(t) + 1$ and $G(t + 1) = G(t) + 1$ for all $t$. Then $|F(G(0)) - F(0) - G(0)| < 1$.'
+  lean: {status: open}
+- id: two-standing-clocks
+  place: 'Try standstill'
+  claim: 'There are continuous strictly increasing $F, G : \mathbb R \to \mathbb R$ with $F(t + 1) = F(t) + 1$, $G(t + 1) = G(t) + 1$, $F(0) = 0$ and $G(\frac12) = \frac12$, and a real $t$ with $F(G(t)) = t + 1$.'
+  lean: {status: open}
+- id: wrong-by-one
+  place: 'Try fork'
+  claim: 'For $w$ in the free group on $a, b$ let $h(w)$ be the number of places with $ab$ in the reduced word of $w$ minus the number of places with $b^{-1}a^{-1}$. Then $h(w^{-1}) = -h(w)$ and $|h(uv) - h(u) - h(v)| \leq 1$ for all $u, v, w$.'
+  lean: {status: open}
+- id: nothing-nearby
+  place: 'The law "Nothing nearby", try where'
+  claim: 'Let $h$ be as in the last claim. There is no homomorphism $g$ from the free group on $a, b$ to $\mathbb R$ for which $h - g$ is bounded. The limit $H(w) = \lim_k h(w^{2^k})/2^k$ exists for every $w$, with $H(a) = H(b) = 0$ and $H(ab) = 1$.'
+  lean: {status: open}
+- id: three-for-two
+  place: 'Try cheaper'
+  claim: 'With $[u, v] = uvu^{-1}v^{-1}$ we have $[a, b]^3 = [aba^{-1}, b^{-1}aba^{-2}]\,[b^{-1}ab, b^2]$ in every group, for all elements $a, b$.'
+  lean: {status: open}
+- id: no-fixed-price
+  place: 'The law "No fixed price", try price'
+  claim: 'Let $n, k \geq 1$, and let $[a, b]^n$ in the free group on $a, b$ be a product of $k$ elements of the form $uvu^{-1}v^{-1}$. Then $n \leq 4k - 1$.'
+  lean: {status: open}
+- id: asymmetry
+  place: 'Try asymmetry'
+  claim: 'Let $A$ be a subgroup of the centre of a group $G$ with $Q = G/A$ commutative, let $s$ choose an element from each coset, and $s(x)s(y) = f(x, y)s(xy)$ with $f(x, y) \in A$. Then $f(x, y)f(y, x)^{-1}$ does not depend on $s$, and it is $1$ for all $x, y$ if and only if $G$ is commutative.'
+  lean: {status: open}
+- id: point-of-view
+  place: 'Try conjugate'
+  claim: 'Let $G$ be a group, $\delta \geq 0$, and $f : G \to \mathbb R$ with $|f(xy) - f(x) - f(y)| \leq \delta$ for all $x, y$ and $f(x^n) = n f(x)$ for all $x$ and $n \geq 1$. Then $f(yxy^{-1}) = f(x)$ for all $x, y$.'
+  lean: {status: open}
+- id: nearly-multiplying
+  place: 'Try nearlymultiply'
+  claim: 'Let $G$ be a group, $\delta \geq 0$, and $f : G \to \mathbb R$ with $|f(xy) - f(x)f(y)| \leq \delta$ for all $x, y$. Then $f$ is bounded, or $f(xy) = f(x)f(y)$ for all $x, y$.'
+  lean: {status: open}

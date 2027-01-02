@@ -1,0 +1,88 @@
+# What the text states in its own words and no entry was found to hold. Each claim can be read without the page.
+# Common words. A WORD is a list of letters from a finite alphabet with q letters (q = 2 unless said). It CONTAINS w if w stands in it in consecutive places.
+# For words v, w of length k let O(v, w) be the set of l with 1 <= l <= k such that the last l letters of v are the first l letters of w, and
+# [v, w] the sum of 2^l over l in O(v, w). Identities of series are between formal power series over the rational numbers.
+- id: one-word
+  place: 'The law "The overlaps know everything", with tries equation, overlaps and letters'
+  claim: 'Let $w$ be a word of length $k \ge 1$ over $q \ge 1$ letters, $a_n$ the number of words of length $n$ that do not contain $w$, $S = \sum a_n x^n$, and $c = \sum_{l \in O(w, w)} x^{k-l}$. Then $S \cdot (x^k + (1 - qx)c) = c$. For $q \ge 2$ moreover $\sum_n a_n q^{-n}$ converges and is $\sum_{l \in O(w,w)} q^l$.'
+  lean: { status: open }
+- id: waiting
+  place: 'The law "The overlaps know everything", last sentence, and try bets'
+  claim: 'For $q \ge 2$ and independent letters, each with chance $1/q$, the mean of the first $n$ such that $w$ stands at the places $n-k+1, \dots, n$ is $\sum_{l \in O(w,w)} q^l$.'
+  lean: { status: open }
+- id: who-first
+  place: 'The law "Who comes first", with tries two, circle and longer'
+  claim: 'Let $v \ne w$ be words of length $k \ge 1$ over two letters, and toss a fair coin until one of them stands at the end. Let $p$ be the chance that $v$ is first. Then $0 < p < 1$ and $p \cdot ([v,v] - [v,w]) = (1 - p) \cdot ([w,w] - [w,v])$, and both brackets are positive. So HHT comes before HTT, and TTH before THH, with chance $2/3$; HTT before TTH, and THH before HHT, with chance $3/4$; THTH before HTHH with chance $9/14$.'
+  lean: { status: open }
+- id: reply
+  place: 'Chapter "A bet" and try firstthree'
+  claim: 'For a word $a_1a_2a_3$ of H and T let $b = \bar a_2 a_1 a_2$, where $\bar{\ }$ exchanges H and T. Then $b$ comes before $a$ with a chance of at least $2/3$, for each of the eight words. For HHH it is $7/8$.'
+  lean: { status: open }
+- id: piles
+  place: 'The law "One over the things that do not touch", with try ontop'
+  claim: 'Let $K$ be a finite set with a symmetric relation "touch" such that each kind touches itself. Two words over $K$ are equivalent if one comes from the other by exchanging neighbours that do not touch, again and again. Let $p_n$ be the number of classes of words of length $n$, and $t_j$ the number of sets of $j$ kinds of which no two touch. Then $\sum_j (-1)^j t_j x^j \cdot \sum_n p_n x^n = 1$.'
+  lean: { status: open }
+- id: dominoes
+  place: 'Tries recur and five'
+  claim: 'With $K = \{1, \dots, m\}$, where $i$ and $j$ touch if $|i - j| \le 1$, and $p_n$ as in the claim piles: for $m = 3$, $p_0 = 1$, $p_1 = 3$, $p_n = 3p_{n-1} - p_{n-2}$ for $n \ge 2$. For $m = 4$, $p_n = (3^{n+1} - 1)/2$.'
+  lean: { status: open }
+- id: each-once
+  place: 'Try once'
+  claim: 'With the words of the claim piles: the classes of words in which each kind occurs exactly once are as many as the ways to direct the edges of the graph on $K$ whose edges are the pairs of different kinds that touch, such that there is no directed cycle.'
+  lean: { status: open }
+- id: up-down
+  place: 'Try largest and the law "Counting up and down gives the tangent"'
+  claim: 'Let $z_n$ be the number of permutations $s$ of $1, \dots, n$ with $s_1 < s_2 > s_3 < \cdots$, $z_0 = 1$. Then $2 z_{n+1} = \sum_{k=0}^n \binom nk z_k z_{n-k}$ for $n \ge 1$. So $y = \sum z_n x^n / n!$ satisfies $2 \frac{dy}{dx} = 1 + y^2$, and $y(x) = \tan(x/2 + \pi/4) = 1/\cos x + \tan x$ for $|x| < \pi/2$.'
+  lean: { status: open }
+- id: seidel
+  place: 'Try triangle'
+  claim: 'Let $E(0,0) = 1$, and for $n \ge 1$ let $E(n, 0) = 0$ and $E(n, k) = E(n, k-1) + E(n-1, n-k)$ for $1 \le k \le n$. Then $E(n, k)$ is the number of permutations $s$ of $1, \dots, n+1$ with $s_1 = k + 1$ and $s_1 > s_2 < s_3 > \cdots$, and $E(n, n) = z_n$.'
+  lean: { status: open }
+- id: cancel
+  place: 'Try cancel'
+  claim: 'For $n \ge 1$: $\sum_{j=0}^n (-1)^j \binom{2n}{2j} z_{2n-2j} = 0$, with $z$ as in the claim up-down.'
+  lean: { status: open }
+- id: nearest-hole
+  place: 'The law "The nearest hole decides"'
+  claim: 'Let $(a_n)$ be complex numbers, $c, \varrho$ complex with $\varrho \ne 0$, and $R > |\varrho|$ such that $\sum (a_n - c\varrho^{-n}) x^n$ converges for all complex $x$ with $|x| < R$. Then for each $s$ with $0 < s < R$ there is $M$ with $|a_n - c\varrho^{-n}| \le M s^{-n}$ for all $n$.'
+  lean: { status: open }
+- id: up-down-growth
+  place: 'Chapter "The nearest hole" and try pi'
+  claim: 'With $z_n$ as in the claim up-down, $\frac{z_n}{n!} \big/ \frac4\pi \left(\frac2\pi\right)^n \to 1$, and $2(n+1) z_n / z_{n+1} \to \pi$.'
+  lean: { status: open }
+- id: races
+  place: 'Try race'
+  claim: 'Let $r_0 = 1$ and $r_n = \sum_{k=1}^n \binom nk r_{n-k}$ for $n \ge 1$. Then $(2 - e^x) \sum r_n x^n / n! = 1$, and $r_n \cdot 2 (\ln 2)^{n+1} / n! \to 1$. For $1 \le n \le 12$, $r_n$ is the whole number nearest to $n! / (2 (\ln 2)^{n+1})$.'
+  lean: { status: open }
+- id: rarest
+  place: 'Try rarest'
+  claim: 'The numbers of words of length $n$ without HHT, HTH, HHH have the series $1/((1-x)(1-x-x^2))$, $(1+x^2)/(1-2x+x^2-x^3)$ and $(1+x+x^2)/(1-x-x^2-x^3)$. The smallest positive zeros of the denominators lie in the intervals $(0.6180, 0.6181)$, $(0.5698, 0.5699)$ and $(0.5436, 0.5437)$.'
+  lean: { status: open }
+- id: odd-brackets
+  place: 'Try freshman and the law "The odd ones"'
+  claim: 'For a power series $A$ over the field with two elements, $A(x)^2 = A(x^2)$. The Catalan number $C_n$ ($C_0 = 1$, $C_{n+1} = \sum_i C_i C_{n-i}$) is odd if and only if $n + 1$ is a power of two.'
+  lean: { status: open }
+- id: odd-others
+  place: 'Tries fib and powers'
+  claim: 'With $F_0 = F_1 = 1$ and $F_{n+2} = F_{n+1} + F_n$, $F_n$ is even exactly if $n$ leaves the remainder $2$ on division by $3$. For $m \ge 0$ the number of $k$ with $0 \le k \le m$ and $\binom mk$ odd is $2^b$, where $b$ is the number of ones among the binary digits of $m$.'
+  lean: { status: open }
+- id: folded-paper
+  place: 'Try paper'
+  claim: 'Let $d_n$ for $n \ge 1$ be given by $d_{2n} = d_n$, $d_{4n+1} = 1$, $d_{4n+3} = 0$, and let $D = \sum_{n \ge 1} d_n x^n$ over the field with two elements. Then $(1 + x)^4 (D + D^2) = x$. Let $w_0$ be the empty word and $w_{k+1} = w_k\, 1\, w_k^*$, where $w^*$ is $w$ read backwards with $0$ and $1$ exchanged. Then $w_k = d_1 d_2 \cdots d_{2^k - 1}$.'
+  lean: { status: open }
+- id: twice-the-memory
+  place: 'The law "Twice the memory is enough", with try worse'
+  claim: 'Let $K$ be a field, $r \ge 1$, $Q, Q''$ polynomials over $K$ of degree $\le r$ with $Q(0), Q''(0) \ne 0$, and $P, P''$ polynomials that are $0$ or of degree $< r$. If the series of $P/Q$ and $P''/Q''$ have the same coefficients of $x^0, \dots, x^{2r-1}$, they are equal. With $2r - 1$ coefficients this is false for every $r \ge 1$.'
+  lean: { status: open }
+- id: same-series
+  place: 'Try same'
+  claim: 'Let $v, w$ be words of length $k \ge 1$ over two letters. For all $n$ as many words of length $n$ do not contain $v$ as do not contain $w$, if and only if $O(v, v) = O(w, w)$.'
+  lean: { status: open }
+- id: ternary
+  place: 'Try threes'
+  claim: 'Let $T$ be the power series with whole coefficients with $T = 1 + xT^3$. Its coefficient $T_n$ leaves the remainder $1$ on division by $3$ if $2n + 1$ is a power of three ($1$ included), and otherwise $0$.'
+  lean: { status: open }
+- id: last-digit
+  place: 'Try digits'
+  claim: 'With $r_n$ as in the claim races, $r_{n+4} \equiv r_n \pmod{10}$ for all $n \ge 1$.'
+  lean: { status: open }

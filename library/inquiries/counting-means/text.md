@@ -418,7 +418,7 @@ That is where counting ends as a way to understand. The number forgets everythin
 
 ## Four problems
 
-:::try three-kinds
+:::try threekinds
 **Three kinds of sums.** Now the order counts. Match, without calculating: the sums for $n$ made of ones and twos, the sums for $n + 1$ made of odd numbers, and the sums for $n + 2$ made of numbers that are at least $2$. Here $n \ge 1$.
 +++ A hint
 Cut each odd number into a one and some twos.

@@ -83,13 +83,15 @@ function Shown({ view, data }: { view: SceneName; data: OrderIn }) {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     );
     space.current = s;
-    void document.fonts.ready.then(() => s.stir());
+    let here = true;
+    void document.fonts.ready.then(() => here && s.stir());
     // For the tests.
     (window as unknown as { space?: Space }).space = s;
     // On a phone the panel grows and shrinks, and the picture has what is left.
     const grown = new ResizeObserver(() => s.stir());
     grown.observe(side.current!);
     return () => {
+      here = false;
       grown.disconnect();
       s.destroy();
     };

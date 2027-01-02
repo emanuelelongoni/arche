@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { BREAKS, flight, project, STEPS, cell, TRUE_VIEW, type View } from "../../lib/days/stairs";
 import { Stage, type PostProps } from "./Stage";
 
@@ -79,7 +79,8 @@ export default function Whole({ post }: PostProps) {
   now.current.turn = turn;
   now.current.from = BREAKS[where];
 
-  useEffect(() => {
+  // A layout effect, since only its clean-up comes before the elements leave the page.
+  useLayoutEffect(() => {
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frame = 0;
     let last = 0;

@@ -1,43 +1,60 @@
 owner: dev.ring.quotient.kill.what-else-is-zero
 piles:
 - name: forced
-  title: What else must be zero?
+  title: Does it show that?
   show: 2
-  place: after the kernel absorbs products
-  note: '*Compute, or name one map.* To show that something must be zero, build it from what is given. To show that it need
-    not be, one ring map is enough. Try the simplest rings first.'
+  place: after the tool, at the end of the first part
+  note: '*Put in zero.* To see what a calculation proves, one does not have to simplify it. Carry it out a second time with
+    $0$ in the place of what was set to zero, and look at what comes out.'
   items:
-  - id: dev.ring.quotient.kill.what-else-is-zero/least-number
-    marks: {purpose: least-forced-number, capability: apply, about: [ring.forced.map], needs: [], world: integers, load: 1,
-      belief: Only the numbers named and their multiples become zero.}
-    form: numbers
-    question: In the integers the numbers named are set equal to zero. Which is the least positive integer that must become
-      zero? In other words, which is the least $n \ge 1$ with $f(n) = 0$ for every ring map $f$ from $\mathbb{Z}$ that sends
-      the numbers named to zero?
-    rows:
-    - $14$ and $21$
-    - $12$, $20$ and $30$
-    - $8$ and $27$
-    - $18$, $81$ and $180$
+  - id: dev.ring.quotient.kill.what-else-is-zero/does-it-show-zero
+    marks:
+      purpose: calculation-from-zeros
+      capability: apply
+      about:
+      - ring.ideals.elements
+      needs: []
+      world: any
+      load: 2
+      belief: Only a visible multiple of x becomes zero, or everything in which x occurs does.
+    form: choice
+    many: true
+    question: An element $x$ of a ring is set to zero, and $r$ and $s$ are any other elements of the ring. The multiplication
+      need not commute. Which of these calculations show, whatever the ring and its elements are, that their result must become
+      zero?
+    options:
+    - $(1 + x)(1 - x) - 1$
+    - $(x + 1)^3$
+    - $(r + x)s - rs$
+    - $(r + x)(s + x) - sr$
+    - $r(xs - sx)$
+    notes:
+    - ''
+    - What does it give if $0$ is put for $x$?
+    - ''
+    - Put $0$ for $x$. Are $rs$ and $sr$ the same?
+    - ''
     answer:
-    - 7
+    - 0
     - 2
-    - 1
-    - 9
-    explanation: $7 = 21 - 14$. From $12, 20, 30$ one gets $2 = 12 + 20 - 30$. From $8$ and $27$ one gets $1 = 3 \cdot 27
-      - 10 \cdot 8$. In the last line $9 = 81 - 4 \cdot 18$, and $9$ divides all three numbers. No smaller number must be
-      zero. For $7$ divides $14$ and $21$, and one can go to the integers modulo $7$. In the same way one goes to the integers
-      modulo $2$ and modulo $9$.
+    - 4
+    explanation: Put $0$ for $x$ in each line. The first gives $1 \cdot 1 - 1 = 0$, the third $rs - rs = 0$, and the last
+      $r(0 - 0) = 0$. So these three results must become zero, and one need not multiply out to see it. The second line gives
+      $1$, so its result becomes equal to $1$. The fourth gives $rs - sr$, and this need not be $0$ if the multiplication
+      does not commute. It is tempting to look for a factor $x$. Put in $0$ instead.
     lean:
-      status: certified
-      path: lean/Arche/Drills/Items/WhatElseIsZero.lean
-      declaration: Arche.Drills.Items.WhatElseIsZero.least_number
-      scope: For every row, the least positive integer that every ring map from ℤ, to any ring, sends to zero when it sends
-        the numbers named to zero. Moreover exactly the multiples of 7, 2, 1 and 9 must become zero. The sums of the explanation
-        are checked, and that no smaller number must become zero is proved with the integers modulo that number.
+      scope: To be written.
+      status: open
   - id: dev.ring.quotient.kill.what-else-is-zero/one-goes-to-one
-    marks: {purpose: zero-under-a-map, capability: apply, about: [ring.ideals.kernel], needs: [], world: any, load: 2, belief: What
-        commutes in the image must commute above.}
+    marks:
+      purpose: zero-under-a-map
+      capability: apply
+      about:
+      - ring.ideals.kernel
+      needs: []
+      world: any
+      load: 2
+      belief: What commutes in the image must commute above.
     form: choice
     many: true
     question: Let $f$ be a ring map from $R$ to $S$, and let $x$, $y$ and $r$ be elements of $R$ with $f(x) = 0$ and $f(y)
@@ -60,8 +77,8 @@ piles:
     - 1
     - 3
     explanation: We compute with the values. $f(ryx) = f(r) \cdot 1 \cdot 0 = 0$, and $f(y^2 - 1) = 1 - 1 = 0$, and $f(ry
-      - yr) = f(r) - f(r) = 0$. But $f(y + 1) = 1 + 1$, and this is zero in $\mathbb{Z}/2$ and not in $\mathbb{Z}$. And
-      $f(r^2 - r) = f(r)^2 - f(r)$ is $2$ for the identity map of $\mathbb{Z}$ and $r = 2$.
+      - yr) = f(r) - f(r) = 0$. But $f(y + 1) = 1 + 1$, and this is zero in $\mathbb{Z}/2$ and not in $\mathbb{Z}$. And $f(r^2
+      - r) = f(r)^2 - f(r)$ is $2$ for the identity map of $\mathbb{Z}$ and $r = 2$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/WhatElseIsZero.lean
@@ -69,16 +86,89 @@ piles:
       scope: For all rings, commutative or not, and all ring maps with f(x) = 0 and f(y) = 1, the elements ryx, y² - 1 and
         ry - yr go to zero. For the identity map of ℤ and r = 2 the other two go to 2, which is not zero. For the map from
         ℤ to ℤ/2 the element y + 1 does go to zero.
+  - id: dev.ring.quotient.kill.what-else-is-zero/one-of-the-five
+    marks:
+      purpose: compute-after-setting-to-zero
+      capability: apply
+      about:
+      - ring.quotient.ring
+      needs: []
+      world: Z[i]
+      load: 2
+      belief: One has to finish the calculation in the large ring before one sets something to zero.
+    form: numbers
+    question: In the Gaussian integers $a + bi$ set $i - 2$ to zero. Then every number becomes equal to exactly one of $0,
+      1, 2, 3, 4$. To which one?
+    rows:
+    - $3 + 4i$
+    - $(1 + i)^{10}$
+    - $i^{2027}$
+    - $(7 - i)^{100}$
+    answer:
+    - 1
+    - 4
+    - 3
+    - 0
+    explanation: Put $2$ for $i$ at once, and use $5 = 0$ wherever you can. The first number becomes $3 + 8 = 11 = 1$. In
+      the second $1 + i$ becomes $3$, and $3^2 = 9 = -1$, so $3^{10} = (-1)^5 = -1 = 4$. In the third $2^4 = 16 = 1$, and
+      $2027 = 4 \cdot 506 + 3$, so $2^{2027} = 2^3 = 8 = 3$. In the last $7 - i$ becomes $5 = 0$. Whoever first multiplies
+      out $(1 + i)^{10}$ in the large ring gets the same, with more work.
+    lean:
+      scope: To be written.
+      status: open
 - name: everything
   title: How much is generated?
-  show: 1
+  show: 2
   place: after a unit in the ideal
   note: '*Look for* $1$. The ideal is the whole ring if and only if $1$ is a sum of products $rxs$ with the generators $x$.
-    If you do not find such a sum, look for a property that all elements of the ideal share.'
+    If you do not find such a sum, look for a map that spares $1$.'
   items:
+  - id: dev.ring.quotient.kill.what-else-is-zero/one-corner-is-zero
+    marks:
+      purpose: generate-from-both-sides
+      capability: apply
+      about:
+      - ring.ideals.elements
+      needs: []
+      world: matrices
+      load: 2
+      belief: What is no multiple from the left does not follow, or one corner always brings down everything.
+    form: choice
+    many: true
+    question: Take the ring of all matrices $\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}$ with integers $a$, $b$, $d$. In
+      this ring set $\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$ to zero. Which of these matrices must become zero as well?
+    options:
+    - $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 7 & 3 \\ 0 & 0 \end{pmatrix}$
+    notes:
+    - ''
+    - Is there a map that remembers only $d$?
+    - In this ring the lower left corner is always $0$.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: $\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}\begin{pmatrix} a & b \\ 0 & d \end{pmatrix} = \begin{pmatrix}
+      a & b \\ 0 & 0 \end{pmatrix}$, so every matrix with $d = 0$ becomes zero. The others need not, for the map that sends
+      a matrix of this ring to its entry $d$ is a ring map to $\mathbb{Z}$, and it sends the given matrix to $0$. Among all
+      $2 \times 2$ matrices everything would become zero. There one may also multiply by a matrix with a $1$ in the lower
+      left corner.
+    lean:
+      scope: To be written.
+      status: open
   - id: dev.ring.quotient.kill.what-else-is-zero/whole-ring
-    marks: {purpose: generate-the-whole-ring, capability: apply, about: [ring.ideals.elements, ring.ideals.unit], needs: [],
-      world: several, load: 2, belief: Only a generator that is itself invertible gives everything.}
+    marks:
+      purpose: generate-the-whole-ring
+      capability: apply
+      about:
+      - ring.ideals.elements
+      - ring.ideals.unit
+      needs: []
+      world: several
+      load: 2
+      belief: Only a generator that is itself invertible gives everything.
     form: choice
     many: true
     question: In which cases do the elements named generate the whole ring as an ideal? In $\mathbb{Z} \times \mathbb{Z}$
@@ -101,30 +191,37 @@ piles:
     - 0
     - 2
     - 4
-    explanation: $1 = 21 - 2 \cdot 10$. In $\mathbb{Z}/12$ we have $7 \cdot 7 = 49 = 1$. And $(1, 0) + (0, 1) = (1, 1)$
-      is the identity of the ring of pairs. The multiples of $9$ in $\mathbb{Z}/12$ are $0, 9, 6, 3$, all divisible by $3$.
-      In $\mathbb{Q}$ the element $0$ generates only $\lbrace 0 \rbrace$. Every multiple of $(2, 3)$ has an even first entry.
+    explanation: $1 = 21 - 2 \cdot 10$. In $\mathbb{Z}/12$ we have $7 \cdot 7 = 49 = 1$. And $(1, 0) + (0, 1) = (1, 1)$ is
+      the identity of the ring of pairs. The multiples of $9$ in $\mathbb{Z}/12$ are $0, 9, 6, 3$, all divisible by $3$. In
+      $\mathbb{Q}$ the element $0$ generates only $\lbrace 0 \rbrace$. Every multiple of $(2, 3)$ has an even first entry.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/WhatElseIsZero.lean
       declaration: Arche.Drills.Items.WhatElseIsZero.whole_ring
-      scope: The first, third and fifth line generate the whole ring as an ideal, the other three do not. In every ring
-        a set generates everything exactly when 1 lies in its ideal. The ideals of 9 in ℤ/12 and of 0 in ℚ are listed, and
-        every element of the ideal of (2, 3) has an even first entry.
+      scope: The first, third and fifth line generate the whole ring as an ideal, the other three do not. In every ring a
+        set generates everything exactly when 1 lies in its ideal. The ideals of 9 in ℤ/12 and of 0 in ℚ are listed, and every
+        element of the ideal of (2, 3) has an even first entry.
 - name: members
   title: Change the members
   show: 1
-  place: after which half was used for which term
+  place: after the cosets that can be multiplied
   note: '*Test the rule on small members.* A rule on cosets makes sense if other members of the same cosets give the same
     result. If you believe that it does, prove it with letters. If not, give two members of one coset and the two results.'
   items:
   - id: dev.ring.quotient.kill.what-else-is-zero/integers-in-the-rationals
-    marks: {purpose: well-defined-or-not, capability: apply, about: [ring.quotient.ring], needs: [], world: Q, load: 2,
-      belief: Cosets of any subgroup under addition can also be multiplied.}
+    marks:
+      purpose: well-defined-or-not
+      capability: apply
+      about:
+      - ring.quotient.ring
+      needs: []
+      world: Q
+      load: 2
+      belief: Cosets of any subgroup under addition can also be multiplied.
     form: yesno
-    question: In $\mathbb{Q}$ take the cosets $a + \mathbb{Z}$ of the integers. One tries to multiply two of them by the
-      rule $(a + \mathbb{Z})(b + \mathbb{Z}) = ab + \mathbb{Z}$. Is the result always independent of the members $a$ and
-      $b$ that one takes?
+    question: In $\mathbb{Q}$ take the cosets $a + \mathbb{Z}$ of the integers. One tries to multiply two of them by the rule
+      $(a + \mathbb{Z})(b + \mathbb{Z}) = ab + \mathbb{Z}$. Is the result always independent of the members $a$ and $b$ that
+      one takes?
     answer: false
     explanation: The coset of $0$ is also the coset of $1$. Multiply it by the coset of $\frac12$. With the member $0$ the
       result is the coset of $0$, and with the member $1$ it is the coset of $\frac12$. These are different. Under addition
@@ -139,15 +236,27 @@ piles:
 - name: kernels
   title: Can it be a kernel?
   show: 2
-  place: after the kernels are the ideals
-  note: '*Two tests.* First the addition: is it a subgroup? Then the multiplication, by every element of the ring, from
-    both sides. One element that leads out of the set is enough to say no.'
+  place: after the theorem on a calculation or a map
+  note: '*Two tests.* First the addition: is it a subgroup? Then the multiplication, by every element of the ring, from both
+    sides. One element that leads out of the set is enough to say no.'
   items:
   - check: dev.ring.quotient.kill.what-else-is-zero.check-05
-    marks: {purpose: recognise-an-ideal, needs: [determinants], world: several, load: 2}
+    marks:
+      purpose: recognise-an-ideal
+      needs:
+      - determinants
+      world: several
+      load: 2
   - id: dev.ring.quotient.kill.what-else-is-zero/which-are-ideals
-    marks: {purpose: recognise-an-ideal, capability: recognise, about: [ring.split.ideals], needs: [], world: several, load: 1,
-      belief: Every set that is closed under addition is an ideal.}
+    marks:
+      purpose: recognise-an-ideal
+      capability: recognise
+      about:
+      - ring.split.ideals
+      needs: []
+      world: several
+      load: 1
+      belief: Every set that is closed under addition is an ideal.
     form: choice
     many: true
     question: Which of these sets are ideals of the ring named? In $\mathbb{Z} \times \mathbb{Z}$ pairs are added and multiplied
@@ -167,16 +276,16 @@ piles:
     answer:
     - 1
     - 3
-    explanation: In the second case every element is a pair $(0, b)$, and $(r, s)(0, b) = (0, sb)$. Sums and differences
-      of such pairs are such pairs too. In the fourth case we have the multiples of $4$ in $\mathbb{Z}/12$, the ideal that
-      $4$ generates. The equal pairs contain $(1, 1)$, but not $(1, 0) \cdot (1, 1) = (1, 0)$. The integers $\ge 0$ contain
-      $1$ and not $-1$. The set $\lbrace 0, 4, 6 \rbrace$ contains $4$ and not $4 + 4 = 8$.
+    explanation: In the second case every element is a pair $(0, b)$, and $(r, s)(0, b) = (0, sb)$. Sums and differences of
+      such pairs are such pairs too. In the fourth case we have the multiples of $4$ in $\mathbb{Z}/12$, the ideal that $4$
+      generates. The equal pairs contain $(1, 1)$, but not $(1, 0) \cdot (1, 1) = (1, 0)$. The integers $\ge 0$ contain $1$
+      and not $-1$. The set $\lbrace 0, 4, 6 \rbrace$ contains $4$ and not $4 + 4 = 8$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/WhatElseIsZero.lean
       declaration: Arche.Drills.Items.WhatElseIsZero.which_are_ideals
-      scope: The pairs (0, b) and the set {0, 4, 8} are two-sided ideals, the other three sets are not. The products and
-        sums of the explanation and the notes that lead out of the three sets are checked, and {0, 4, 8} is the set of multiples
+      scope: The pairs (0, b) and the set {0, 4, 8} are two-sided ideals, the other three sets are not. The products and sums
+        of the explanation and the notes that lead out of the three sets are checked, and {0, 4, 8} is the set of multiples
         of 4 in ℤ/12.
 - name: left
   title: What is left?
@@ -186,8 +295,16 @@ piles:
     in $\mathbb{Z}$. How many different cosets are left then?'
   items:
   - id: dev.ring.quotient.kill.what-else-is-zero/count-what-is-left
-    marks: {purpose: count-what-is-left, capability: apply, about: [ring.quotient.membership, ring.ideals.principal-sum],
-      needs: [], world: Z/n, load: 2, belief: 'If $27$ is zero in $\mathbb{Z}/36$, then $27$ elements are left.'}
+    marks:
+      purpose: count-what-is-left
+      capability: apply
+      about:
+      - ring.quotient.membership
+      - ring.ideals.principal-sum
+      needs: []
+      world: Z/n
+      load: 2
+      belief: If $27$ is zero in $\mathbb{Z}/36$, then $27$ elements are left.
     form: numbers
     question: In $\mathbb{Z}/36$ the elements named are set equal to zero. How many elements does the remaining ring have?
     rows:
@@ -213,13 +330,21 @@ piles:
 - name: sums
   title: Sums and intersections
   show: 2
-  place: after one generator at a time
+  place: after which cosets belong
   note: '*Which way is larger?* The sum of two ideals contains both of them, and the intersection lies in both. In the integers
     compare the generators: does a larger ideal have a larger generator?'
   items:
   - id: dev.ring.quotient.kill.what-else-is-zero/sum-and-intersection
-    marks: {purpose: sum-and-intersection, capability: apply, about: [ring.ideals.lattice, ring.ideals.principal-sum], needs: [],
-      world: integers, load: 2, belief: The sum of $(m)$ and $(n)$ is $(m + n)$.}
+    marks:
+      purpose: sum-and-intersection
+      capability: apply
+      about:
+      - ring.ideals.lattice
+      - ring.ideals.principal-sum
+      needs: []
+      world: integers
+      load: 2
+      belief: The sum of $(m)$ and $(n)$ is $(m + n)$.
     form: numbers
     question: Each of these ideals of $\mathbb{Z}$ consists of the multiples of one positive integer. Which one?
     rows:
@@ -232,10 +357,10 @@ piles:
     - 24
     - 2
     - 6
-    explanation: The sum of $(8)$ and $(12)$ contains $12 - 8 = 4$, and $4$ divides both. A number that is divisible by
-      $8$ and by $12$ is divisible by $24$, and every multiple of $24$ is divisible by both. In the third line $2 = 20 -
-      18$, and all three numbers are even. In the last line $(4) \cap (6) = (12)$, and $(12) + (18)$ contains $18 - 12 =
-      6$, and $6$ divides both.
+    explanation: The sum of $(8)$ and $(12)$ contains $12 - 8 = 4$, and $4$ divides both. A number that is divisible by $8$
+      and by $12$ is divisible by $24$, and every multiple of $24$ is divisible by both. In the third line $2 = 20 - 18$,
+      and all three numbers are even. In the last line $(4) \cap (6) = (12)$, and $(12) + (18)$ contains $18 - 12 = 6$, and
+      $6$ divides both.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/WhatElseIsZero.lean
@@ -243,18 +368,66 @@ piles:
       scope: 'For each row, a positive integer generates the ideal exactly when it is the number of the key: 4, 24, 2 and
         6. The ideal of n consists of the multiples of n, and (4) ∩ (6) = (12). The sums of the explanation are checked.'
   - id: dev.ring.quotient.kill.what-else-is-zero/order-does-not-matter
-    marks: {purpose: compare-two-ideals, capability: apply, about: [ring.ideals.lattice], needs: [], world: any, load: 3,
-      belief: Sums and intersections can never be exchanged.}
+    marks:
+      purpose: compare-two-ideals
+      capability: apply
+      about:
+      - ring.ideals.lattice
+      needs: []
+      world: any
+      load: 3
+      belief: Sums and intersections can never be exchanged.
     form: yesno
-    question: Let $I$, $J$ and $K$ be ideals of a ring, and let $I$ be contained in $K$. Must $(I + J) \cap K$ and $I +
-      (J \cap K)$ be the same ideal?
+    question: Let $I$, $J$ and $K$ be ideals of a ring, and let $I$ be contained in $K$. Must $(I + J) \cap K$ and $I + (J
+      \cap K)$ be the same ideal?
     answer: true
     explanation: Let $x$ lie in $(I + J) \cap K$. Then $x = i + j$ with $i$ in $I$ and $j$ in $J$. Since $I$ is contained
-      in $K$, the element $j = x - i$ lies in $K$ too. So $j$ lies in $J \cap K$, and $x$ in $I + (J \cap K)$. The other
-      way round, $i + j$ with $j$ in $J \cap K$ lies in $I + J$, and in $K$, since both terms do.
+      in $K$, the element $j = x - i$ lies in $K$ too. So $j$ lies in $J \cap K$, and $x$ in $I + (J \cap K)$. The other way
+      round, $i + j$ with $j$ in $J \cap K$ lies in $I + J$, and in $K$, since both terms do.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/WhatElseIsZero.lean
       declaration: Arche.Drills.Items.WhatElseIsZero.order_does_not_matter
-      scope: For all two-sided ideals I, J and K of every ring, commutative or not, with I contained in K, the ideals (I
-        + J) ∩ K and I + (J ∩ K) are equal. Also that the sum of two ideals consists of the sums of their elements.
+      scope: For all two-sided ideals I, J and K of every ring, commutative or not, with I contained in K, the ideals (I +
+        J) ∩ K and I + (J ∩ K) are equal. Also that the sum of two ideals consists of the sums of their elements.
+- name: conjugates
+  title: How much is left of a group?
+  show: 1
+  place: after the two examples in S3
+  note: '*Conjugates come along.* What is set equal to $e$ takes all its conjugates with it, and their products. Count what
+    has become $e$ before you count what is left.'
+  items:
+  - id: dev.ring.quotient.kill.what-else-is-zero/how-much-of-s4-is-left
+    marks:
+      purpose: set-to-e-in-a-group
+      capability: apply
+      about:
+      - grp.cosets.quotient-group
+      needs: []
+      world: S4
+      load: 3
+      belief: If an element of order k is set equal to e, then |G|/k elements are left.
+    form: numbers
+    question: In the group $S_4$ of the $24$ permutations of $1, 2, 3, 4$ one element is set equal to $e$, and with it everything
+      that must then become $e$. How many elements are left?
+    rows:
+    - $(1\,2)(3\,4)$
+    - $(1\,2)$
+    - $(1\,2\,3)$
+    - $(1\,2\,3\,4)$
+    answer:
+    - 6
+    - 1
+    - 2
+    - 1
+    explanation: All conjugates become $e$ too, and these are all permutations of the same cycle type. The conjugates of $(1\,2)(3\,4)$
+      together with $e$ are a normal subgroup with four elements, and $24/4 = 6$. With $(1\,2)$ all swaps become $e$, and
+      every permutation is a product of swaps. With $(1\,2\,3)$ all eight cycles of length three become $e$. They and $e$
+      are nine even permutations, so the subgroup that they generate has more than $6$ of the $12$ even ones, and it consists
+      of even ones only. So it consists of all $12$, and $24/12 = 2$. With $(1\,2\,3\,4)$ all cycles of length four become
+      $e$. One of them is $(1\,2\,4\,3)$, and the product of two of them, $(1\,2\,3\,4)(1\,2\,4\,3)$, is a cycle of length
+      three. So all even permutations become $e$, and an odd one does as well. To divide $24$ by the order of the element
+      is tempting, but it forgets the conjugates.
+    lean:
+      scope: To be written.
+      status: open

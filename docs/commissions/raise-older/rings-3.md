@@ -21,6 +21,12 @@ This lane holds the tool folders `ring-points`, `ring-spec`, `ring-splitting`, `
 
 ## Third
 
+These belong to the core of a first degree, so they are counted as 9.
+
+- `dev.ring.splitting.finite.local-pieces` (9) What does a finite commutative ring fall into? *Now 0.*
+
+## Fourth
+
 - `dev.mod.sequences.sections.two-small-clocks` (7) When does the middle fall apart into the two ends?
 - `dev.ring.spec.pieces.two-islands` (4) When does the space of primes fall into two pieces?
 - `dev.mod.sequences.short-five.not-yet-right` (3) How does one follow an element through a diagram?
@@ -28,7 +34,6 @@ This lane holds the tool folders `ring-points`, `ring-spec`, `ring-splitting`, `
 
 ## Last
 
-No other reading of the plan rests on these, now or later.
+No other reading of the plan rests on these, now or later, and they are not in the core.
 
 - `dev.ring.interpolation.crt.three-theorems` (0) How many theorems is the theorem on remainders?
-- `dev.ring.splitting.finite.local-pieces` (0) What does a finite commutative ring fall into?

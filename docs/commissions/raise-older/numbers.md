@@ -16,13 +16,18 @@ This lane holds the tool folders `nt-quadratic`, `nt-places`, `nt-whole`, `nt-di
 
 ## Third
 
+These belong to the core of a first degree, so they are counted as 9.
+
+- `dev.nt.whole.discriminant.have-we-found-all` (9) How does one know that no whole number is missing? *Now 4.*
+- `dev.nt.whole.splitting.no-number-to-divide` (9) What does a prime split into if there is no number to divide it? *Now 3.*
+
+## Fourth
+
 - `dev.nt.digits.expansion.digits-to-the-left` (8) What happens if the digits go on to the left?
 - `dev.nt.padic.hensel.what-will-last` (6) When does an approximate root become a root?
 - `dev.nt.quadratic.formulas.every-second-number` (5) When does $z^2=ax^2+by^2$ have only the solution zero?
 - `dev.nt.quadratic.product.never-alone` (4) Can such an equation fail at just one place?
-- `dev.nt.whole.discriminant.have-we-found-all` (4) How does one know that no whole number is missing?
 - `dev.nt.quadratic.ternary.down-and-up` (3) Is a solution at every place enough for three unknowns?
-- `dev.nt.whole.splitting.no-number-to-divide` (3) What does a prime split into if there is no number to divide it?
 - `dev.nt.places.approximation.who-pays` (2) How many ways are there to say how large a fraction is?
 - `dev.nt.digits.euclid.what-euclid-writes-down` (1) What do the quotients in Euclid's algorithm know?
 - `dev.nt.quadratic.hasse-minkowski.one-new-prime` (1) What changes with four unknowns?
@@ -30,6 +35,6 @@ This lane holds the tool folders `nt-quadratic`, `nt-places`, `nt-whole`, `nt-di
 
 ## Last
 
-No other reading of the plan rests on these, now or later.
+No other reading of the plan rests on these, now or later, and they are not in the core.
 
 - `dev.nt.places.quartic.one-sign-too-many` (0) Where does the principle fail?

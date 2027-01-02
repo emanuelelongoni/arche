@@ -15,7 +15,7 @@ This lane holds the tool folders `cat-universal`, `cat-maps`, `cat-natural`, `ca
 - `dev.cat.cancel.iso-criteria.what-decides` (10) Can one see without elements that a map is injective? *Counted as 10: 0 now, 44 when the plan is written.*
 - `dev.cat.universal.unique.whole-euros` (10) What makes a solution the best one? *Counted as 10: 3 now, 38 when the plan is written.*
 
-## Third
+## Fourth
 
 - `dev.alg.laws.free-unique.nothing-equal-without-reason` (9) What is the freest algebra with given laws?
 - `dev.alg.laws.derivation.rock-scissors-paper` (3) How does one show that an equation does not follow?
@@ -32,7 +32,7 @@ This lane holds the tool folders `cat-universal`, `cat-maps`, `cat-natural`, `ca
 
 ## Last
 
-No other reading of the plan rests on these, now or later.
+No other reading of the plan rests on these, now or later, and they are not in the core.
 
 - `dev.alg.laws.rank.one-equals-two` (0) Can one see how many generators a free algebra has?
 - `dev.cat.pairing.cantor.one-number-two-answers` (0) What can a pair encode?

@@ -22,18 +22,20 @@ This lane holds the tool folders `lin-dual`, `lin-rank`, `lin-det`, `lin-tensors
 
 ## Third
 
-- `dev.lin.det.clever.seventy-seven-years` (6) How is a determinant computed cleverly?
-- `dev.lin.rank.minors.root-in-the-answer` (5) How does the rank show without any choice?
-- `dev.lin.tensors.rank.tables-for-adding` (4) How many products does a tensor need?
-- `dev.lin.tensors.maps.in-and-out` (3) How does a linear map become a tensor?
-- `dev.lin.rank.normal.sixteen-matrices` (1) What is left when both bases are free?
-- `dev.lin.tensors.rings.cube-and-tetrahedron` (1) What changes over a ring?
-- `dev.lin.rank.products.falling-ranks` (0) How does rank behave under sums and products?
+These belong to the core of a first degree, so they are counted as 9.
+
+- `dev.lin.rank.minors.root-in-the-answer` (9) How does the rank show without any choice? *Now 5.*
+- `dev.lin.tensors.rank.tables-for-adding` (9) How many products does a tensor need? *Now 4.*
+- `dev.lin.tensors.maps.in-and-out` (9) How does a linear map become a tensor? *Now 3.*
+- `dev.lin.det.clever.seventy-seven-years` (9) How is a determinant computed cleverly? *Now 6.*
+- `dev.lin.rank.normal.sixteen-matrices` (9) What is left when both bases are free? *Now 1.*
+- `dev.lin.rank.products.falling-ranks` (9) How does rank behave under sums and products? *Now 0.*
+- `dev.lin.tensors.rings.cube-and-tetrahedron` (9) What changes over a ring? *Now 1.*
+- `dev.lin.dual.second.baskets-and-prices` (9) Why does only the second dual come for free? *Now 0.*
 
 ## Last
 
-No other reading of the plan rests on these, now or later.
+No other reading of the plan rests on these, now or later, and they are not in the core.
 
 - `dev.lin.det.permanent.all-signs-plus` (0) What if all the signs are plus?
-- `dev.lin.dual.second.baskets-and-prices` (0) Why does only the second dual come for free?
 - `dev.lin.tensors.side.roots-that-add` (0) What does a tensor product do to maps?

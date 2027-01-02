@@ -21,18 +21,20 @@ This lane holds the tool folders `lin-invariant`, `lin-annihilate`, `lin-canonic
 
 ## Third
 
-- `dev.lin.annihilate.cyclic.move-the-list` (5) When does one vector carry the whole operator?
-- `dev.lin.forms.diagonal.table-of-squares` (5) How is a form made diagonal?
-- `dev.lin.canonical.chains.impossible-ranks` (4) What are the chains of a nilpotent operator?
-- `dev.lin.canonical.jordan.one-tiny-entry` (2) Which numbers decide whether two matrices are similar?
-- `dev.lin.annihilate.module.times-t` (1) What if polynomials are the scalars?
-- `dev.lin.canonical.cyclic.six-of-168` (1) Is there a normal form when the eigenvalues are missing?
-- `dev.lin.canonical.fields.a-real-one` (0) Can more numbers make two matrices similar?
+These belong to the core of a first degree, so they are counted as 9.
+
+- `dev.lin.forms.diagonal.table-of-squares` (9) How is a form made diagonal? *Now 5.*
+- `dev.lin.annihilate.cyclic.move-the-list` (9) When does one vector carry the whole operator? *Now 5.*
+- `dev.lin.canonical.chains.impossible-ranks` (9) What are the chains of a nilpotent operator? *Now 4.*
+- `dev.lin.annihilate.module.times-t` (9) What if polynomials are the scalars? *Now 1.*
+- `dev.lin.canonical.jordan.one-tiny-entry` (9) Which numbers decide whether two matrices are similar? *Now 2.*
+- `dev.lin.canonical.cyclic.six-of-168` (9) Is there a normal form when the eigenvalues are missing? *Now 1.*
+- `dev.lin.canonical.fields.a-real-one` (9) Can more numbers make two matrices similar? *Now 0.*
+- `dev.lin.forms.finite.circle-on-a-clock` (9) What are the forms over a finite field? *Now 0.*
+- `dev.lin.forms.inertia.no-more-plus` (9) What do the signs of a real form mean? *Now 0.*
 
 ## Last
 
-No other reading of the plan rests on these, now or later.
+No other reading of the plan rests on these, now or later, and they are not in the core.
 
 - `dev.lin.canonical.squares.a-few-zeros` (0) Which operators have square roots?
-- `dev.lin.forms.finite.circle-on-a-clock` (0) What are the forms over a finite field?
-- `dev.lin.forms.inertia.no-more-plus` (0) What do the signs of a real form mean?

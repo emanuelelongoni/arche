@@ -22,6 +22,11 @@ This lane holds the tool folders `fld-embeddings`, `fld-symmetry`, `fld-extensio
 
 ## Third
 
-- `dev.fld.symmetry.larger-base.what-is-left` (8) What remains of the symmetry when the base grows?
-- `dev.fld.embeddings.perfect.roots-coincide` (5) When can two roots of an irreducible polynomial coincide?
+These belong to the core of a first degree, so they are counted as 9.
+
+- `dev.fld.embeddings.perfect.roots-coincide` (9) When can two roots of an irreducible polynomial coincide? *Now 5.*
+- `dev.fld.symmetry.larger-base.what-is-left` (9) What remains of the symmetry when the base grows? *Now 8.*
+
+## Fourth
+
 - `dev.alg.structures.distributive.eight-cases` (1) Which algebras cannot be taken apart any further?

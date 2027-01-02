@@ -28,8 +28,13 @@ This lane holds the tool folders `top-filters`, `top-nearness`, `top-built`, `to
 
 ## Third
 
-- `dev.top.limits.pushout.factor.two-climbers` (8) How do gluing and matching work with spaces?
-- `dev.top.built.orbit-space.when-orbits-stay-apart` (7) When do the orbits of a group form a good space?
+These belong to the core of a first degree, so they are counted as 9.
+
+- `dev.top.limits.pushout.factor.two-climbers` (9) How do gluing and matching work with spaces? *Now 8.*
+- `dev.top.built.orbit-space.when-orbits-stay-apart` (9) When do the orbits of a group form a good space? *Now 7.*
+
+## Fourth
+
 - `dev.top.sheaves.sheaf.near-each-point` (4) Which properties can be checked near each point?
 - `dev.top.sheaves.exact.around-the-lamp` (3) Where is surjectivity lost?
 - `dev.top.choices.classes.paper-rings` (2) What do all local solutions together make?
@@ -37,7 +42,7 @@ This lane holds the tool folders `top-filters`, `top-nearness`, `top-built`, `to
 
 ## Last
 
-No other reading of the plan rests on these, now or later.
+No other reading of the plan rests on these, now or later, and they are not in the core.
 
 - `dev.top.filters.extend.settling-down` (0) What does "equally close everywhere" mean without a distance?
 - `dev.top.filters.unordered-sums.no-first-term` (0) What is a sum without an order?

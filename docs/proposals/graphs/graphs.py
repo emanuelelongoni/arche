@@ -31,7 +31,8 @@ def live():
                     n = L.name(q, r)
                     Q[q["id"]]["readings"].append(n)
                     R[n] = {"question": r["question"], "needs": [[x] for x in need[n]], "atoms": r["atoms"], "states": [g["what"] for g in r.get("missing", [])],
-                            "inquiry": q["id"], "tree": t["id"], "new": False, "written": bool(r.get("exists"))}
+                            "inquiry": q["id"], "tree": t["id"], "new": False, "written": bool(r.get("exists")),
+                            "leads": {m: " ".join(str(w).split()) for m, w in (r.get("leads") or {}).items()}}
     return R, Q, S, T, plan
 
 
@@ -126,10 +127,46 @@ def second_doors(R, Q):
     return out
 
 
+def live_needs(R, Q):
+    """Needs for live readings that are listed without any, and mark those that have none still: their cost is not known."""
+    bad = []
+    for row in rows("live-needs.txt"):
+        a, _, needs = row[0].partition(" < ")
+        n = place(a.removesuffix(" -"), Q)
+        ways = [place(x, Q) for x in needs.split()]
+        if not n or None in ways or R[n]["needs"]:
+            bad.append(("live needs", row[0]))
+            continue
+        R[n]["needs"] = [[w] for w in ways]
+        R[n]["first"] = not ways
+    for r in R.values():
+        r["unpriced"] = not (r["needs"] or r["new"] or r["written"] or r.get("first"))
+    return bad
+
+
+def last_parts(R, Q):
+    """Needs of undesigned live pages that only some of their atoms have: the page opens without them, and they are kept as `late`."""
+    bad = []
+    for ab, atoms in rows("last-parts.txt"):
+        a, b = (place(x, Q) for x in ab.split(" ~ "))
+        ways = [w for w in R[a]["needs"] if b in w] if a in R else []
+        if not ways or not set(atoms.split()) < set(R[a]["atoms"]):
+            bad.append(("last part", ab))
+            continue
+        R[a]["needs"].remove(ways[0])
+        R[a].setdefault("late", []).append({"to": b, "for": atoms.split()})
+    return bad
+
+
+def unpriced(goals, R, have=()):
+    """Readings below the goals that are listed without needs because nobody has designed them: with them a cost is only a lower bound."""
+    return [n for n in closure(goals, R, have) if R[n].get("unpriced")]
+
+
 def closure(goals, R, have=()):
     """All readings below the goals, apart from those the reader has: the least set that holds the goals and its needs.
 
-    A need with several ways takes one that the reader has, or that the path holds already, and otherwise the first.
+    A need with several ways takes one that the reader has, or that the path holds already, and otherwise the first, which is the cheapest.
     Finding the smallest set is NP-hard once needs have alternatives, so this is a path and not always the shortest.
     """
     seen, todo = set(), list(goals)
@@ -210,10 +247,10 @@ def tables(Q):
     G["echoes"] = [dict(a, new=a in new, steps=[next(iter(s.items())) for s in a["steps"]]) for a in old + new]
     lost.extend(("echo " + a["id"], i) for a in G["echoes"] for i, _ in a["steps"] if i not in Q)
     G["leads"] = []
-    for ab, question in rows("leads.txt"):
+    for ab, question in [*rows("leads.txt"), *rows("leads-out.txt")]:
         a, b = (at("lead " + ab, x) for x in ab.split(" > "))
         if a and b:
-            G["leads"].append({"from": a[0], "to": b[0], "question": question})
+            G["leads"].append({"from": a[0], "to": b[0], "question": question, "live": False})
     G["quests"] = []
     for row in (HERE / "source/quests.txt").read_text().split("\n"):
         if row.startswith("! "):
@@ -233,7 +270,7 @@ def walk_quest(q, R, leads=()):
     have, out, last = set(closure(q["have"], R)), [], None
     for n in q["via"]:
         new = closure([n], R, have)
-        out.append((n, len(new - {n}), last is None or last in closure([n], R) or (last, n) in doors or R[last]["inquiry"] == R[n]["inquiry"]))
+        out.append((n, len(new - {n}), last is None or last in closure([n], R) or n in closure([last], R) or (last, n) in doors or R[last]["inquiry"] == R[n]["inquiry"]))
         have |= new | {n}
         last = n
     return out
@@ -244,9 +281,17 @@ def everything(doors=True):
     faults = source(R, Q, S, T)
     lost, blunt = resolve(R, Q)
     bad, added = use_held(R)
+    bad += live_needs(R, Q)
     if doors:
-        bad += second_doors(R, Q)
+        bad += second_doors(R, Q) + last_parts(R, Q)
+    for r in R.values():  # of several ways the cheapest stands first
+        for ways in r["needs"]:
+            if len(ways) > 1:
+                ways.sort(key=lambda w: len(closure([w], R)))
     G, more = tables(Q)
+    known = {(x["from"], x["to"]) for x in G["leads"]}
+    G["leads"] += [{"from": n, "to": m, "question": w, "live": True} for n, r in R.items() for m, w in r.get("leads", {}).items()
+                   if m in R and (n, m) not in known]
     return R, Q, S, T, plan, faults + bad, lost + more, blunt, G
 
 
@@ -258,6 +303,8 @@ def defects(R, Q, G, faults, lost, blunt):
     seen |= {R[n]["inquiry"] for f in G["forces"] for n in f["bites"] + f["theories"]}
     seen |= {R[n]["inquiry"] for f in G["functors"] for n in f["at"]} | {R[n]["inquiry"] for f in G["quests"] for n in f["via"]}
     seen |= {R[x["to"]]["inquiry"] for x in G["leads"]}
+    steps = [(R[x["from"]]["inquiry"], R[x["to"]]["inquiry"]) for x in G["leads"]]
+    out, into = {a for a, b in steps if a != b}, {b for a, b in steps if a != b}
     return {
         "twin or unreadable": faults, "lost": lost, "blunt": blunt,
         "hollow": [i for i, q in Q.items() if not q["readings"]],
@@ -265,10 +312,27 @@ def defects(R, Q, G, faults, lost, blunt):
         "no door": [i for i, q in Q.items() if q["new"] and not used[i] and i not in seen],
         "broken step": [(q["id"], a) for q in G["quests"] for a, _, ok in walk_quest(q, R, G["leads"]) if not ok],
         "steep step": [(q["id"], n, k) for q in G["quests"] for n, k, _ in walk_quest(q, R)[1:] if k > 30],
-        "opens before it can be read": [(x["from"], x["to"]) for x in G["leads"] if x["to"] in closure([x["from"]], R)],
+        "opens before it can be read": [(x["from"], x["to"]) for x in G["leads"] if not x["live"] and x["to"] in closure([x["from"]], R)],
+        "no way out": [i for i, q in Q.items() if q["readings"] and q["tree"] != "physics" and i not in out],
+        "no way in": [i for i, q in Q.items() if q["readings"] and q["tree"] != "physics" and i not in into],
+        "dear entrance": entrances(R, Q),
+        "not priced": [n for n, r in R.items() if r.get("unpriced") and r["tree"] != "physics"],
         "worlds apart": islands(G),
         "gap": [g["who"] for g in G["gate"] if not g["goals"]],
     }
+
+
+def entrances(R, Q, limit=45):
+    """Live inquiries of mathematics in which even the cheapest page asks for more than `limit` others, and the need that costs most."""
+    out = []
+    for i, q in Q.items():
+        if q["new"] or not q["readings"] or q["tree"] == "physics":
+            continue
+        k, n = min((len(closure([n], R)) - 1, n) for n in q["readings"])
+        if k > limit:
+            cost = {w[0]: k - len(closure([v[0] for v in R[n]["needs"] if v is not w], R)) for w in R[n]["needs"]}
+            out.append((short(n, Q), k, *[f"{short(w, Q)} +{c}" for w, c in sorted(cost.items(), key=lambda x: -x[1])[:2]]))
+    return out
 
 
 def islands(G):
@@ -306,7 +370,9 @@ def ask(R, Q, G, words):
     via = [place(x, Q) for x in words[1:]]
     assert all(via), f"names nothing: {[x for x, n in zip(words[1:], via) if not n]}"
     for n, k, ok in walk_quest({"have": [], "via": via}, R, G["leads"]):
-        print(f"{short(n, Q)} | {R[n]['question']} | {k} readings before it that the road has not passed | {'linked' if ok else 'NO LINK from the stop before'}")
+        print(f"{short(n, Q)} | {R[n]['question']} | {"at least " if unpriced([n], R) else ""}{k} readings before it that the road has not passed | {'linked' if ok else 'NO LINK from the stop before'}")
+        for x in R[n].get("late", []):
+            print(f"    its last part ({', '.join(x['for'])}) also asks for {short(x['to'], Q)}: {len(closure([x['to']], R, closure([n], R)))} more")
 
 
 if __name__ == "__main__":

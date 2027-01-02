@@ -1,0 +1,117 @@
+# What the text states in its own words and no atom was found to hold.
+- id: coin-average
+  place: 'One child each, tries average, alive and survivors'
+  claim: 'In a branching process with $f_0 = 1$, where each person independently has $k$ children with the chance $2^{-(k+1)}$ for $k = 0, 1, 2, \dots$, the number $f_n$ of people in the generation $n$ satisfies: the mean of $f_n$ is $1$, the chance that $f_n \ne 0$ is $\frac1{n+1}$, and the mean of $f_n$ under the condition $f_n \ne 0$ is $n + 1$, for every $n \ge 0$.'
+  lean: { status: open }
+- id: coin-total
+  place: 'One child each, try total'
+  claim: 'In this process the total number of people $\sum_{n \ge 0} f_n$ is finite with probability $1$ and has an infinite mean, and the number of generations $n \ge 0$ with $f_n \ne 0$ has an infinite mean.'
+  lean: { status: open }
+- id: mean-one-dies-out
+  place: 'One child each, try every'
+  claim: 'Let $p_0, p_1, p_2, \dots \ge 0$ with $\sum p_k = 1$, $\sum k\,p_k = 1$ and $p_1 \ne 1$. Let $g(s) = \sum p_ks^k$ for $0 \le s \le 1$, let $d_0 = 0$ and $d_n = g(d_{n-1})$. Then $g(s) > s$ for $0 \le s < 1$, and $d_n \to 1$.'
+  lean: { status: open }
+- id: waiting
+  place: 'The law "Under one roof", try patience'
+  claim: 'On a space of finite measure let $f_1, f_2, \dots$ be measurable functions with $|f_n| \le M$ for all $n$, which converge at almost every point to a measurable function $f$. Then $\int|f_n - f| \to 0$ and $\int f_n \to \int f$.'
+  lean: { status: open }
+- id: largest-of-many
+  place: 'Under one roof, try largest'
+  claim: 'For continuous $f: [0, 1] \to \mathbb R$ we have $\int_0^1nx^{n-1}f(x)\,dx \to f(1)$ for $n \to \infty$.'
+  lean: { status: open }
+- id: little-above
+  place: 'The law "Little above the roof", try above'
+  claim: 'On a space of finite measure let $f_n \ge 0$ be integrable functions that converge at almost every point to an integrable function $f$. Then $\int f_n \to \int f$ if and only if for each $\varepsilon > 0$ there is a number $M$ with $\int(f_n - \min(f_n, M)) \le \varepsilon$ for all $n$.'
+  lean: { status: open }
+- id: missing-mass
+  place: 'The account, try loss'
+  claim: 'Let $f_n \ge 0$ be measurable functions that converge at almost every point to an integrable function $f$. Then $\int\min(f_n, f) \to \int f$, so for each $\varepsilon > 0$ we have $\int f_n \ge \int f - \varepsilon$ for all large $n$.'
+  lean: { status: open }
+- id: no-loss
+  place: 'The law "No loss, no difference", try match'
+  claim: 'Let $f_n \ge 0$ and $f$ be integrable functions with $f_n \to f$ at almost every point and $\int f_n \to \int f$. Then $\int|f_n - f| \to 0$.'
+  lean: { status: open }
+- id: misprints
+  place: 'The account, try misprints'
+  claim: 'Let $c > 0$, and for $n \ge c$ let $b_n(k) = \binom nk\left(\frac cn\right)^k\left(1 - \frac cn\right)^{n-k}$ for $0 \le k \le n$ and $b_n(k) = 0$ for $k > n$. Then $\sum_{k \ge 0}\left|b_n(k) - e^{-c}\frac{c^k}{k!}\right| \to 0$ for $n \to \infty$. So the chance that the number of misprints lies in a set $K$ converges uniformly over all sets $K$ of numbers.'
+  lean: { status: open }
+- id: powers-inequality
+  place: 'The account, try powers, first part'
+  claim: 'Let $p > 0$ and $\varepsilon > 0$. There is a number $C$ with $\big||a+b|^p - |a|^p\big| \le \varepsilon|a|^p + C|b|^p$ for all real $a$ and $b$.'
+  lean: { status: open }
+- id: account
+  place: 'The law "The account", tries once and powers'
+  claim: 'Let $p > 0$. Let $f_n$ be measurable real functions that converge at almost every point to a measurable real function $f$, and let $\int|f_n|^p \le C$ for all $n$ with a finite $C$. Then $\int|f|^p$ is finite and $\int|f_n|^p - \int|f_n - f|^p \to \int|f|^p$.'
+  lean: { status: open }
+- id: half-a-winner
+  place: 'The account, try winner'
+  claim: 'Let $T$ be a linear map from the real functions with a finite $\int f^2$ on a measure space to the real measurable functions on a measure space, and let $S > 0$ be the smallest number with $\int(Tf)^4 \le S\left(\int f^2\right)^2$ for all $f$. Let $\int f_n^2 = 1$, $\int(Tf_n)^4 \to S$, and at almost every point $f_n \to f$ and $Tf_n \to Tf$. Then $\int f^2$ is $0$ or $1$, and if it is $1$, then $\int(Tf)^4 = S$.'
+  lean: { status: open }
+- id: birthday-integral
+  place: 'Birthdays, try birthdays'
+  claim: 'For $n \ge 1$ we have $\sum_{k=0}^n\frac{n(n-1)\cdots(n-k+1)}{n^k} = \int_0^\infty\left(1 + \frac xn\right)^ne^{-x}\,dx$. The left side is the mean number of independent uniform choices from $n$ days until a day comes for the second time.'
+  lean: { status: open }
+- id: glass
+  place: 'Birthdays, tries glass, canopy and bell'
+  claim: 'For $t > -\sqrt n$ let $h_n(t) = \left(1 + \frac t{\sqrt n}\right)^ne^{-t\sqrt n}$. Then $h_n(t) \to e^{-t^2/2}$ for each real $t$. For $t \ge 0$ the numbers $h_n(t)$ do not increase with $n$, and $h_n(t) \le (1+t)e^{-t}$. For $-\sqrt n < t \le 0$ we have $h_n(t) \le e^{-t^2/2}$.'
+  lean: { status: open }
+- id: birthday-limit
+  place: 'Birthdays, tries canopy and bell'
+  claim: 'With $E_n = \sum_{k=0}^n\frac{n(n-1)\cdots(n-k+1)}{n^k}$ we have $\frac{E_n}{\sqrt n} \to \sqrt{\frac\pi2}$.'
+  lean: { status: open }
+- id: from-a-distance
+  place: 'The law "From a distance", try frames'
+  claim: 'Let $G: [0, 1] \to [0, 1]$ be continuous. For $n \ge 1$ let $f_n(x) = 1$ if $0 \le x < 1$ and $x - \frac in < \frac1nG\left(\frac in\right)$ with $i = \lfloor nx\rfloor$, and $f_n(x) = 0$ otherwise. Then $\int_0^1f_ng \to \int_0^1Gg$ for each integrable $g$ on $[0, 1]$.'
+  lean: { status: open }
+- id: dots-in-the-mean
+  place: 'Black, white and grey, try squares'
+  claim: 'With $G$ and $f_n$ as in the law "From a distance": $\int_0^1f_n^2 \to \int_0^1G$ and $\int_0^1|f_n - G| \to \int_0^12G(1 - G)$.'
+  lean: { status: open }
+- id: dots-do-not-settle
+  place: 'Black, white and grey, try settle'
+  claim: 'With $G$ and $f_n$ as in the law "From a distance" let $0 < G(x) < 1$ for all $x$. Then for every strictly increasing sequence $n_1 < n_2 < \dots$ the set of all $x$ in $[0, 1]$ for which $f_{n_j}(x)$ converges has measure $0$.'
+  lean: { status: open }
+- id: quiet-waves
+  place: 'The law "Quiet waves", try quiet'
+  claim: 'Let $E \subseteq \mathbb R$ be a measurable set of positive length, $\rho_n \ge 0$ and $\varphi_n$ real numbers for $n \ge 1$, and $\rho_n\cos(nx + \varphi_n) \to 0$ for every $x$ in $E$. Then $\rho_n \to 0$.'
+  lean: { status: open }
+- id: sine-over-x
+  place: 'Seven times the same, tries first and blind'
+  claim: 'For real $b$ the integral $\int_0^R\frac{\sin bx}x\,dx$ has a limit for $R \to \infty$. It is $\frac\pi2$ for $b > 0$, $0$ for $b = 0$ and $-\frac\pi2$ for $b < 0$.'
+  lean: { status: open }
+- id: walk-average
+  place: 'Seven times the same, try walk'
+  claim: 'For real $a_1, \dots, a_n \ne 0$ and $x \ne 0$ the mean of $\sin\left((1 + a_1u_1 + \dots + a_nu_n)x\right)$ over $(u_1, \dots, u_n)$ in $[-1, 1]^n$ is $\sin x\prod_{k=1}^n\frac{\sin a_kx}{a_kx}$.'
+  lean: { status: open }
+- id: reach
+  place: 'The law "The reach of the walk", try reach'
+  claim: 'Let $a_1, \dots, a_n > 0$, and let $q$ be the volume of the set of all $u$ in $[-1, 1]^n$ with $1 + \sum a_ku_k < 0$, divided by $2^n$. Then $\int_0^R\frac{\sin x}x\prod_{k=1}^n\frac{\sin a_kx}{a_kx}\,dx \to \frac\pi2(1 - 2q)$ for $R \to \infty$. And $q = 0$ if and only if $a_1 + \dots + a_n \le 1$.'
+  lean: { status: open }
+- id: fifty-five
+  place: 'Seven times the same, try later'
+  claim: '$\sum_{k=1}^{6}\frac1{2k+1} < 1 < \sum_{k=1}^{7}\frac1{2k+1}$ and $\sum_{k=1}^{55}\frac1{2k+1} < 2 < \sum_{k=1}^{56}\frac1{2k+1}$. For $a_1, \dots, a_n > 0$ the integral $\int_0^\infty2\cos x\,\frac{\sin x}x\prod\frac{\sin a_kx}{a_kx}\,dx$, as a limit of integrals from $0$ to $R$, is $\frac\pi2$ if and only if $\sum a_k \le 2$.'
+  lean: { status: open }
+- id: two-rings
+  place: 'Too many steps, try rings'
+  claim: 'Let $A$ and $B$ be measurable subsets of the circle $\mathbb R/\mathbb Z$ of length $a$ and $b$. Then there are $t$ and $t''$ such that the set of the $x$ in $A$ with $x - t$ in $B$ has at least the length $ab$, and the set of the $x$ in $A$ with $x - t''$ in $B$ has at most the length $ab$.'
+  lean: { status: open }
+- id: strange-order
+  place: 'Too many steps, tries darts and half'
+  claim: 'Let $\prec$ be a strict total order on $[0, 1]$ such that for each $y$ the set of all $x$ with $x \prec y$ is countable, and let $f(x, y) = 1$ if $x \prec y$ and $0$ otherwise. Then $\int_0^1f(x, y)\,dx = 0$ for each $y$ and $\int_0^1f(x, y)\,dy = 1$ for each $x$. So the set of all $(x, y)$ with $x \prec y$ is not Lebesgue measurable in the plane.'
+  lean: { status: open }
+- id: dream
+  place: 'Your turn, try dream'
+  claim: '$\int_0^1x^{-x}\,dx = \sum_{n=1}^\infty\frac1{n^n}$.'
+  lean: { status: open }
+- id: frullani
+  place: 'Your turn, try frullani'
+  claim: 'Let $f: [0, \infty) \to \mathbb R$ be continuous with $f(x) \to L$ for $x \to \infty$, and let $a, b > 0$. Then $\int_\varepsilon^R\frac{f(ax) - f(bx)}x\,dx \to (f(0) - L)\ln\frac ba$ for $\varepsilon \to 0$, $\varepsilon > 0$, and $R \to \infty$.'
+  lean: { status: open }
+- id: square-steps
+  place: 'Your turn, try jumps'
+  claim: 'Let $f: \mathbb R \to \mathbb R$ be integrable. Then $f(n^2x) \to 0$ for $n \to \infty$, for almost every real $x$.'
+  lean: { status: open }
+- id: squares-and-averages
+  place: 'Your turn, try sharp'
+  claim: 'Let $f_n$ and $G$ be measurable functions on $[0, 1]$ with values in $[-1, 1]$, with $\int f_ng \to \int Gg$ for each integrable $g$, and with $\int f_n^2 \to \int G^2$. Then $\int(f_n - G)^2 \to 0$.'
+  lean: { status: open }

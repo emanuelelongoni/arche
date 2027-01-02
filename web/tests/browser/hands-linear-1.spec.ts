@@ -31,9 +31,12 @@ test("lamps: three dials, and a network that is cut apart", async ({ page }) => 
   await step(page, dials, "Dial between lamps 2 and 3", ["ArrowLeft"]);
   await expect(dials).toContainText("One lamp at 1, and the others at 0.");
   const own = plates(page, "How many lamps");
+  await expect(own).toContainText("Can this be reached?");
+  await own.getByRole("button", { name: "Show the answer" }).click();
   await expect(own).toContainText("Nobody can reach this.");
   await own.getByRole("button", { name: "Connection between lamp 1 and lamp 3" }).focus();
   await page.keyboard.press("Enter");
+  await own.getByRole("button", { name: "Show the answer" }).click();
   await expect(own).toContainText("This can be reached.");
   await own.getByRole("button", { name: "Lamp 1", exact: true }).click();
   await expect(own).toContainText("All dark: that is where you begin.");

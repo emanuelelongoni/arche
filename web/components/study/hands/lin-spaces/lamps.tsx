@@ -41,7 +41,7 @@ function Three() {
   );
 }
 
-/** The reader's own network and a state they wish for. The page finds the way, or a witness that there is none. */
+/** The reader's own network and a state they wish for. Asked for it, the page shows the way, or a witness that there is none. */
 function Network() {
   const [net, setNet] = useState<Net>(NETS[1].net);
   const [goal, setGoal] = useState([1, 0, 0, 0, 0, 0]);
@@ -50,19 +50,31 @@ function Network() {
   const { x, witness } = reach(net, wish, dials === 1);
   const same = (o: Net) => o.n === net.n && o.edges.length === net.edges.length && o.edges.every(([a, b]) => net.edges.some(([c, d]) => a === c && b === d));
   const ties = net.edges.map(([a, b]) => `${a + 1}–${b + 1}`);
-  const marks = witness?.map((v) => q(Math.sign(v[0])));
+  // The answer belongs to one question. Whoever changes anything is asked again.
+  const question = JSON.stringify([net, wish, dials]);
+  const [told, tell] = useState("");
+  const asked = wish.some(Boolean) && told !== question;
+  const marks = asked ? undefined : witness?.map((v) => q(Math.sign(v[0])));
   return (
     <>
       <Choose names={NETS.map((o) => o.name)} at={NETS.findIndex((o) => same(o.net))} on={(i) => setNet(NETS[i].net)} label="A network to begin with" />{" "}
       <Choose names={["switches", "dials"]} at={dials} on={setDials} label="Switches or dials" />
       <div className="duo">
         <Lamps net={net} lit={wish.map((v) => q(v))} edge={(a, b) => setNet(join(net, a, b))} lamp={(i) => setGoal(goal.map((v, k) => (k === i ? 1 - v : v)))} marks={marks} />
-        <div className="duo__say" aria-live="polite" style={{ "--say": "15em" } as React.CSSProperties}>
+        <div className="duo__say" aria-live="polite" style={{ "--say": "18em" } as React.CSSProperties}>
           <p className="lab">
             Touch the lamps that shall be lit. Touch a line to connect two lamps, or to cut them apart.{" "}
             <Scrub value={net.n} min={1} max={6} px={26} label="How many lamps" on={(n) => setNet({ n, edges: net.edges.filter(([, b]) => b < n) })} /> {net.n === 1 ? "lamp" : "lamps"}.
           </p>
-          {witness ? (
+          {asked ? (
+            <>
+              <p className="big">Can this be reached?</p>
+              <p>{dials ? "Look for a way to turn the dials, or for signs + and − beside some lamps, such that every dial leaves the signed sum as it is." : "Look for switches to press, or for some lamps of which every switch changes an even number."}</p>
+              <button type="button" className="drill__link" onClick={() => tell(question)}>
+                Show the answer
+              </button>
+            </>
+          ) : witness ? (
             <>
               <p className="big">Nobody can reach this.</p>
               <p>

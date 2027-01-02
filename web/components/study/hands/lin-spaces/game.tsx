@@ -167,11 +167,11 @@ function Even() {
         <button type="button" className="drill__link" onClick={() => other(n)}>
           Another board
         </button>
-        {n < 5 && (
-          <button type="button" className="drill__link" onClick={() => other(n + 1)}>
-            With {n + 1} lamps
+        {[3, 4, 5].filter((m) => Math.abs(m - n) === 1).map((m) => (
+          <button key={m} type="button" className="drill__link" onClick={() => other(m)}>
+            With {m} lamps
           </button>
-        )}
+        ))}
       </div>
       <div className="duo">
         <div className="switchboard" style={{ "--n": n, "--rows": n } as React.CSSProperties}>

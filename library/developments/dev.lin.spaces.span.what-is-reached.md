@@ -19,7 +19,7 @@ You begin.
 
 ::live lin-spaces/game
 
-Ben is careful. As long as there is a switch that does not lose, he builds such a one. Play against him as often as you like: you lose. Let him begin, and he loses. Then take four lamps, and it is the other way round.
+Ben is careful. As long as there is a switch that does not lose, he builds such a one. Play against him as often as you like: you lose. Let him begin, and you can make him lose, if you are as careful as he is. Then take four lamps, and it is the other way round.
 
 :::write mistake line | Where was the mistake?
 With three lamps whoever begins loses, if the other one is careful. Which of their moves was the mistake? Guess in one line.
@@ -69,7 +69,7 @@ After two safe switches [there are two halves and nothing between them][^halves]
 With $n$ lamps there are $2^n$ states. After $k$ safe switches $2^k$ are useless, $2^k$ are losing, and together these are $2^{k+1}$. So there is a safe switch as long as $k < n - 1$, and none when $k = n - 1$. *A careful game with $n$ lamps has exactly $n - 1$ safe switches, whatever they are, and the next one loses.*
 
 :::recall mistake
-There was no mistake. Each careful game has the same length, so the number of lamps alone decides who has to build the last switch. You wrote:
+No move decided it. Whoever builds a losing switch too early only ends the game sooner. Each careful game has the same length, so the number of lamps alone decides who has to build the losing switch. You wrote:
 :::
 
 :::note
@@ -131,7 +131,7 @@ This one line holds for switches and for dials. With switches $2 = 0$. Then $c =
 It is the number $2$ that matters. Dials can halve, and for switches $2$ is zero. You wrote:
 :::
 
-Once one lamp can be lit alone, so can the others, by symmetry, and so every state is possible. In every field in which $1 + 1$ is not $0$, the vectors $a, b, c$ span everything. Over the field with two elements they span only $\{0, a, b, c\}$, four of the eight states.
+Now that $a$, $b$ and $c$ are all built, each lamp can be lit alone, by symmetry, and so every state is possible. In every field in which $1 + 1$ is not $0$, the vectors $a, b, c$ span everything. Over the field with two elements they span only $\{0, a, b, c\}$, four of the eight states.
 
 ::drills fields
 
@@ -159,9 +159,15 @@ since sums and multiples of such vectors have this form too. And it is so in onl
 
 Let $T(r + \lambda t) = \lambda$. If one adds two vectors, their $\lambda$ are added, and the same goes for multiples. So $T$ is linear. It is zero on $R$, which contains $S$, and $T(t) = 1$.
 
-If no finite list spans $V$, the game may never end. [One can still get to the end of it](/read/dev.lin.bases.existence.always-a-basis), with a principle from set theory, and the statement is true for every vector space.
+:::pause
+Play it once, with dials on three lamps. Only $a = (1, 1, 0)$ is built, and $t = (1, 0, 0)$. Go through $e_1 = (1, 0, 0)$, $e_2 = (0, 1, 0)$ and $e_3 = (0, 0, 1)$. Which of them are refused, and which witness comes out?
++++
+The first is $t$ itself and is refused. The second is refused too, for $a - e_2 = t$. So $e_2 = a - t$, and $T(e_2) = -1$. The third is harmless: with $a$ and $e_3$ the lamps $1$ and $2$ stay equally bright. So $T(e_3) = 0$, and the witness is $T(x, y, z) = x - y$. If somebody builds $b = (0, 1, 1)$ first, $e_3$ is refused as well, for $e_3 = b - e_2 = (b - a) + t$. Then $x - y + z$ comes out, the witness that we found before.
+:::
 
-*What cannot be reached is forbidden by one equation.* If a state is possible, somebody can name the combination. If it is not, somebody can name a witness. Either answer fits on one line.
+If no finite list spans $V$, one never gets to a last vector in this way. [One can still finish the board](/read/dev.lin.bases.existence.always-a-basis), with a principle from set theory, and the statement is true for every vector space.
+
+*What cannot be reached is forbidden by one equation.* With finitely many lamps, if a state is possible, somebody can name the combination, and if it is not, somebody can name a witness. Either answer fits on one line.
 
 ::live lin-spaces/lamps show=network
 
@@ -187,11 +193,11 @@ And if $t = (1, 0, 0, 0)$ is not in the span, there is a witness. It is zero on 
 
 This is the game with the lamps, move for move. Let two players ask in turn. Each must ask something to which the answer is not known yet, and whoever makes it known whether circle $1$ is marked loses. What was possible is now what is known.
 
-The same holds over every field $K$. Let the secret be a linear map $V \to K$, and let its values on $S$ be told to you. If $v$ is in the span of $S$, you can calculate the value at $v$. If it is not, add multiples of a witness to the secret: the values on $S$ stay, and at $v$ every element of $K$ can occur. *In a vector space you know exactly what you can reach.* [More can be asked in this way](/read/dev.lin.rank.factor.from-what-you-know).
+The same holds over every field $K$. Let the secret be a linear map $V \to K$, and let its values on $S$ be told to you. If $v$ is in the span of $S$, you can calculate the value at $v$. If it is not, add multiples of a witness to the secret: the values on $S$ stay, and at $v$ every element of $K$ can occur. *In a vector space, what you are told on $S$ settles the value at $v$ exactly if $v$ can be reached from $S$.* [More can be asked in this way](/read/dev.lin.rank.factor.from-what-you-know).
 
 ## The smallest subspace
 
-On the boards we never looked at how the vectors of $R$ were put together. We used only that $R$ contains the switches and that sums and multiples do not lead out of it. In other words, $R$ is a subspace. There is a description of the span that says just this.
+When we counted halves and when we looked for a witness, it did not matter how a vector of $R$ was put together. Three things mattered: $R$ contains the switches, sums and multiples do not lead out of it, and it contains nothing that is not forced by this. These three things describe the span completely.
 
 The span is a subspace: a combination plus a multiple of a combination is again a combination. It contains every $s$ in $S$, since $s = 1s$. And if any subspace $U$ contains $S$, it contains all multiples and all sums of these, and so the whole span.
 
@@ -244,7 +250,7 @@ And what can they do together? In a combination of Ann's and Ben's vectors colle
 Let $U$ and $W$ be subspaces of $V$. The set $U + W$ of all vectors $u + w$ with $u$ in $U$ and $w$ in $W$ is the smallest subspace that contains both.
 :::
 
-You come into a room with five lamps in a row. Each lamp has a button, which changes this lamp and its neighbours. Ann holds the buttons of lamps $1$ and $2$, and Ben those of $4$ and $5$. At first all lamps were dark, and now lamp $3$ alone is lit.
+You know this row of five lamps already: each has a button, which changes the lamp and its neighbours. Ann holds the buttons of lamps $1$ and $2$, and Ben those of $4$ and $5$. At first all lamps were dark, and now lamp $3$ alone is lit.
 
 :::pause
 Who was it?
@@ -272,7 +278,7 @@ If moreover $U \oplus W$ is the whole space $V$, then $U$ and $W$ are called *co
 
 ## A tempting mistake
 
-Two games on three lamps have ended with different sets of marked lamps, and we look at the finished boards without the switches that lost. On neither can one light lamp $1$ alone. Now somebody puts all the switches of both on one board.
+Two careful games on three lamps have ended with different sets of marked lamps, and we look at the finished boards without the switches that lost. On neither can one light lamp $1$ alone. Now somebody puts all the switches of both on one board.
 
 :::pause yes
 Can one light lamp $1$ alone now?
@@ -299,9 +305,17 @@ The right side always lies in the left side. And one useful case is safe. If $W$
 
 ::drills trap
 
+:::write whole-proof proof | One way or many, with nothing in front of you
+Let $U$ and $W$ be subspaces of a vector space. Prove that every vector of $U + W$ can be written as $u + w$, with $u$ in $U$ and $w$ in $W$, in only one way, if and only if $U \cap W = \{0\}$.
++++
+Let $U \cap W = \{0\}$ and $u + w = u' + w'$. Then $u - u' = w' - w$. This vector lies in $U$ and in $W$, so it is $0$. Hence $u = u'$ and $w = w'$.
+
+Conversely let the writing be unique, and let $x$ be in $U \cap W$. Then $0 = 0 + 0 = x + (-x)$, where $x$ is in $U$ and $-x$ is in $W$. By uniqueness $x = 0$.
+:::
+
 ## Where one cannot divide
 
-Twice we have divided by a scalar: when a vector was refused, and when we saw that $r + \lambda t$ can be written in only one way. Take the dividing away. There is one lamp, and its brightness is a whole number. A dial has a *step*, a positive whole number, and each turn raises or lowers the brightness by this step. Forbidden is the brightness $2$. Ann has built a dial with step $4$.
+The proof that there is always a witness divided twice by a scalar: when a vector was refused, and when we saw that $r + \lambda t$ can be written in only one way. Take the dividing away. There is one lamp, and its brightness is a whole number. A dial has a *step*, a positive whole number, and each turn raises or lowers the brightness by this step. Forbidden is the brightness $2$. Ann has built a dial with step $4$.
 
 :::pause
 Ben must build a dial that makes something new possible. Is there one that doesn't lose?
@@ -313,17 +327,9 @@ The board is finished: every new dial loses. But there are no two halves any mor
 
 And there is no witness, at least not among the whole numbers. If a map $T$ from the whole numbers to themselves respects sums and $T(4) = 0$, then $4\,T(1) = 0$. So $T(1) = 0$, and $T$ is zero everywhere. What forbids the brightness $2$ is the remainder on division by $4$. Its values lie in another world, in which four times $1$ is $0$.
 
-So here you can know more than you can reach. A shop sells eggs only in boxes of four, all eggs at the same price, and a box costs $12$. You cannot buy two eggs. But you know what two eggs cost.
+So with whole numbers you can know more than you can reach. A shop sells eggs only in boxes of four, all eggs at the same price, and a box costs $12$. You cannot buy two eggs. But you know what two eggs cost.
 
-One more thing was lost when we left the switches: the count. Does every careful game with dials and $n$ lamps also have $n - 1$ safe moves? It does, but one cannot see it by doubling, for a board with a dial has infinitely many states from the first move on. One has to [exchange one vector for another](/read/dev.lin.dimension.size.changing-places), and what one finds is called the dimension.
-
-:::write whole-proof proof | One way or many, with nothing in front of you
-Let $U$ and $W$ be subspaces of a vector space. Prove that every vector of $U + W$ can be written as $u + w$, with $u$ in $U$ and $w$ in $W$, in only one way, if and only if $U \cap W = \{0\}$.
-+++
-Let $U \cap W = \{0\}$ and $u + w = u' + w'$. Then $u - u' = w' - w$. This vector lies in $U$ and in $W$, so it is $0$. Hence $u = u'$ and $w = w'$.
-
-Conversely let the writing be unique, and let $x$ be in $U \cap W$. Then $0 = 0 + 0 = x + (-x)$, where $x$ is in $U$ and $-x$ is in $W$. By uniqueness $x = 0$.
-:::
+Go back to dials that can be turned by any rational amount. There one can divide, but when we left the switches we lost the count. Does every careful game with such dials and $n$ lamps also have $n - 1$ safe moves? It does, but one cannot see it by doubling, for a board with a dial has infinitely many states from the first move on. One has to [exchange one vector for another](/read/dev.lin.dimension.size.changing-places), and what one finds is called the dimension.
 
 ## What to take with you
 
@@ -347,7 +353,7 @@ Each of the three switches was new, so $2^3 = 8$ states are possible. A board on
 
 Every switch has to change an even number of the marked lamps. Because of the first two, either all of the lamps $1, 2, 3$ are marked or none. Because of the third, none or two of the lamps $4, 5, 6$ are marked. And if all six are lit, the number of lit lamps among the marked ones must be odd. So $1, 2, 3$ are marked, and there are four sets: $\{1, 2, 3\}$, $\{1, 2, 3, 4, 5\}$, $\{1, 2, 3, 4, 6\}$ and $\{1, 2, 3, 5, 6\}$.
 
-For $\{1, 2, 3\}$ build a switch for lamp $4$ alone and one for lamp $5$ alone. Both are new, neither changes a marked lamp, and now $32$ states are possible. Each game that is still possible ends with one of the four sets.
+For $\{1, 2, 3\}$ build a switch for lamp $4$ alone and one for lamp $5$ alone. Both are new, neither changes a marked lamp, and now $32$ states are possible. Each careful game that goes on from here ends with one of the four sets.
 :::
 
 :::write whole-steps proof | Brightness six

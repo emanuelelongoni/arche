@@ -349,7 +349,7 @@ So at most a third is left after one line of thought. But one test of this kind 
 
 ## Why almost nothing is left
 
-Larry Dornhoff published this in 1968 under the title *Simple groups are scarce*. The proof uses nothing but Sylow's conditions. Let us find it. In what follows $\ln$ is the natural logarithm, and $L = 1 + \ln N$. You may use that
+Larry Dornhoff published this in 1968 under the title *Simple groups are scarce*. The proof that we look for splits the numbers as Paul Erdős [did it in 1974](https://www.renyi.hu/~p_erdos/1974-27.pdf). About groups it uses nothing but Sylow's conditions. In what follows $\ln$ is the natural logarithm, and $L = 1 + \ln N$. You may use that
 $$1 + \frac12 + \frac13 + \dots + \frac1N \leq L .$$
 
 The idea is this. If $n$ has a large prime factor $p$, then $n_p > 1$ must be at least $p + 1$, and such a divisor is a rare piece of luck. And numbers without any large prime factor are rare as well.
@@ -394,7 +394,9 @@ The first term tends to $0$. The second one is $e^{8\sqrt L - (L - 1)/4}$, and $
 
 Notice what has been proved. We know nothing about the large simple groups. But we know that for almost every number nobody needs to look.
 
-The truth is much more extreme. Up to a million there are only $56$ simple groups in which not all elements commute. One knows this from a list of all finite simple groups, and we shall speak of it at the end.
+Erdős asked how fast the share of the numbers that pass Sylow's conditions falls. In 2026 Eric Li gave [an answer in a manuscript](https://arxiv.org/abs/2606.24872): among the numbers up to $N$ it is about $e^{-c\sqrt{\ln N \cdot \ln\ln N}}$ with $c = \frac1{\sqrt{2\ln 2}}$, where "about" means that the exponent is right up to a factor that tends to $1$. This is the curve that you have seen.
+
+For the simple groups themselves the truth is much more extreme. Up to a million there are only $56$ simple groups in which not all elements commute. One knows this from a list of all finite simple groups, and we shall speak of it at the end.
 
 :::answer 2
 You have looked at single numbers and at all at once. **How does a number betray that a group is not simple?**
@@ -630,11 +632,11 @@ For $p = 3$ and $5$ one gets $5$ and $13$. For $p = 7$ it is $25$. So there is a
 
 ## Still open
 
-**Four primes.** Two different primes are never enough for a simple group. With exactly three different primes there are exactly eight simple groups, with $60$, $168$, $360$, $504$, $2448$, $5616$, $6048$ and $25920$ elements. Are there finitely many with exactly four different primes, or infinitely many? [Nobody knows](https://oeis.org/A364004). It is not a question about groups any more. The candidates have about $q^3$ elements for a prime power $q$, and one would have to know how often $q - 1$ and $q + 1$ have only few prime factors.
+**Four primes.** Two different primes are never enough for a simple group. With exactly three different primes there are exactly eight simple groups, with $60$, $168$, $360$, $504$, $2448$, $5616$, $6048$ and $25920$ elements. Are there finitely many with exactly four different primes, or infinitely many? [Nobody knows](https://link.springer.com/article/10.1007/s41980-019-00350-z). It is not a question about groups any more. Apart from [a finite list](https://arxiv.org/abs/2407.06595), the candidates are groups of tables with two rows over a field with $q$ elements. They have $q(q^2 - 1)$ elements, or half as many if $q$ is odd. So one would have to know how often $q(q - 1)(q + 1)$ has exactly four different prime factors, if $q$ is a power of a prime.
 
-**Squares.** Are there infinitely many primes $p$ for which $p^2 + 1$ is twice a square? They begin with $7$, $41$, $239$ and $9369319$. Morris Newman, Daniel Shanks and Hugh Williams [came upon them](https://en.wikipedia.org/wiki/Newman%E2%80%93Shanks%E2%80%93Williams_prime) in 1980, when they looked for simple groups with a square number of elements. Nobody knows whether they ever stop.
+**Squares.** Are there infinitely many primes $p$ for which $p^2 + 1$ is twice a square? They begin with $7$, $41$, $239$ and $9369319$. Morris Newman, Daniel Shanks and Hugh Williams [came upon them](https://doi.org/10.4064/aa-38-2-129-140) in 1980, when they looked for simple groups with a square number of elements. Nobody knows whether they ever stop.
 
-**The list.** All finite simple groups are known. There are the clocks with a prime number of hours, the even rearrangements, groups of tables over finite fields in sixteen kinds, and $26$ others. The proof grew over half a century in hundreds of papers, and nobody had ever read all of it. In October 2026 a company, Axiom, [published a version](https://github.com/AxiomMath/CFSG) that a computer can check step by step, in $43$ million lines. As far as we know at the turn of the year, nobody has yet examined it independently. But a proof that a human being can understand as a whole is missing. What is the reason that there are exactly $26$ exceptions?
+**The list.** All finite simple groups are known. There are the clocks with a prime number of hours, the even rearrangements, groups of tables over finite fields in sixteen kinds, and $26$ others. The proof grew over half a century in hundreds of papers, and nobody had ever read all of it. In October 2026 a company, Axiom, [published a version](https://github.com/AxiomMath/CFSG) that a computer can check step by step, in more than $43$ million lines. Axiom reports that the computer has checked every step. Whether the definitions say what they should, above all those of the $26$ others, [is a question of its own](https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/). At the turn of the year we found no published report of anybody else who had repeated the whole check or gone through all the definitions. And a proof that a human being can understand as a whole is missing. What is the reason that there are exactly $26$ exceptions?
 
 :::ours
 A number betrays a group by leaving it too little freedom. A simple group must show many faces. For every prime that divides the number it has several subgroups of the largest possible size, it carries them into each other, and it must be faithful to every set of things that it moves. Each of these duties costs room, and each can be read off from the number.

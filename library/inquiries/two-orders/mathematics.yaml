@@ -1,0 +1,116 @@
+# What the text states in its own words, for a certificate.
+- id: one-sentence
+  place: 'The law "Two orders that answer each other", try lines'
+  claim: 'Let $P, Q$ be partially ordered sets and $f : P \to Q$, $g : Q \to P$ maps with $f(t) \le s \iff t \le g(s)$ for all $t \in P$, $s \in Q$. Then $f$ and $g$ are monotone, $t \le g(f(t))$, $f(g(s)) \le s$, $f(g(f(t))) = f(t)$ and $g(f(g(s))) = g(s)$ for all $t, s$. If $g''$ satisfies the same condition with $f$, then $g'' = g$, and if $f''$ satisfies it with $g$, then $f'' = f$.'
+  lean:
+    status: open
+- id: buses
+  place: 'Try sentence, try useful'
+  claim: 'Let $B$ be a finite set of pairs $(a, b)$ of real numbers. In the extended real numbers put $f(t) = \min\{b : (a, b) \in B, a \ge t\}$ and $g(s) = \max\{a : (a, b) \in B, b \le s\}$ for real $t, s$, with $f(t) = \infty$ and $g(s) = -\infty$ if the set is empty. Then for real $t, s$: $f(t) \le s \iff t \le g(s)$. Call $(a, b) \in B$ useful if no other $(a'', b'') \in B$ has $a'' \ge a$ and $b'' \le b$. The finite values of $f$ are exactly the $b$ of useful pairs, the finite values of $g$ exactly the $a$ of useful pairs, and $f(a) = b$ and $g(b) = a$ for each useful pair $(a, b)$.'
+  lean:
+    status: open
+- id: rounding-twice
+  place: 'Try rounding'
+  claim: 'For integers $a, b \ge 1$ and $y$: $\lfloor \lfloor y/a \rfloor / b \rfloor = \lfloor y/(ab) \rfloor$. For an integer $x$: $ax \le y \iff x \le \lfloor y/a \rfloor$. If $f, g$ and $f'', g''$ satisfy $f(t) \le s \iff t \le g(s)$ and $f''(s) \le r \iff s \le g''(r)$, then $f''(f(t)) \le r \iff t \le g(g''(r))$.'
+  lean:
+    status: open
+- id: left-over
+  place: 'The law "What one does not count, the other counts", try column, try steps'
+  claim: 'Let $f : \{1, 2, \dots\} \to \{0, 1, \dots\}$ be monotone and unbounded, and for $m \ge 1$ let $h(m) = |\{n \ge 1 : f(n) < m\}|$. This is finite, $f(n) < m \iff n \le h(m)$ for all $n, m \ge 1$, the map $h$ is monotone and unbounded, and each integer $k \ge 1$ is of exactly one of the two forms $n + f(n)$ and $m + h(m)$ with $n, m \ge 1$, and for exactly one $n$ or $m$.'
+  lean:
+    status: open
+- id: non-squares
+  place: 'Try squares, try gaps'
+  claim: 'For $n \ge 1$ let $r(n)$ be the integer nearest to $\sqrt n$. Then $n \mapsto n + r(n)$ is a strictly increasing bijection from the positive integers onto the positive integers that are not squares. The hundredth of these is $110$. The positive integers not of the form $n + \lfloor \sqrt n \rfloor$ with $n \ge 1$ are exactly the numbers $m^2 + m - 1$ with $m \ge 1$.'
+  lean:
+    status: open
+- id: beatty
+  place: 'Try beatty'
+  claim: 'Let $\alpha > 0$ be irrational. Each integer $k \ge 1$ is of exactly one of the forms $\lfloor n(1 + \alpha) \rfloor$ and $\lfloor m(1 + 1/\alpha) \rfloor$ with $n, m \ge 1$, and for exactly one $n$ or $m$.'
+  lean:
+    status: open
+- id: asking-back
+  place: 'Try asking, try table'
+  claim: 'Let $X, Y$ be sets, $F \subseteq X \times Y$, and $\rho(A) = \{y : \forall x \in A, (x, y) \in F\}$, $\lambda(B) = \{x : \forall y \in B, (x, y) \in F\}$. Then $B \subseteq \rho(A) \iff A \subseteq \lambda(B)$. Conversely, if maps $\rho, \lambda$ between the sets of subsets satisfy this equivalence for all $A \subseteq X$ and $B \subseteq Y$, then there is exactly one $F$ from which they come in this way. Always $A \subseteq \lambda(\rho(A))$ and $\rho(\lambda(\rho(A))) = \rho(A)$.'
+  lean:
+    status: open
+- id: reuleaux
+  place: 'The law "The triangle that answers itself", try half, try triangle'
+  claim: 'For a subset $A$ of the Euclidean plane let $A^*$ be the set of all points whose distance from each point of $A$ is at most $1$. Let $a, b, c$ be points with pairwise distance $1$ and $T = \{a, b, c\}^*$. Then $T = T^*$. Also $D = D^*$ for each closed disc $D$ of radius $\frac12$.'
+  lean:
+    status: open
+- id: own-answer
+  place: 'Try largest, try circles'
+  claim: 'Let $X$ be a set with a symmetric reflexive relation $\sim$, and for $A \subseteq X$ let $A^* = \{y : \forall x \in A, x \sim y\}$. Then $A = A^*$ if and only if $x \sim y$ for all $x, y \in A$ and no set $B$ with $A \subsetneq B$ has this property. If $X$ is finite, each $A$ with $x \sim y$ for all $x, y \in A$ is contained in some $C$ with $C = C^*$.'
+  lean:
+    status: open
+- id: market
+  place: 'Try below, try market'
+  claim: 'Let $N \ge 1$, $f : \{0, \dots, N\} \to \mathbb R$, $f^*(p) = \max_x (px - f(x))$ for real $p$, and $f^{**}(x) = \max_p (px - f^*(p))$ over all real $p$. The second maximum exists. $f^*(p) \le c$ if and only if $px - c \le f(x)$ for all $x$. We have $f^{**}(x) \le f(x)$, with equality if and only if $px - f(x) = f^*(p)$ for some real $p$, and $\max_x (px - f^{**}(x)) = f^*(p)$ for all $p$.'
+  lean:
+    status: open
+- id: sharing-adds
+  place: 'Try two'
+  claim: 'Let $X, Y$ be finite nonempty sets of real numbers, $f : X \to \mathbb R$, $g : Y \to \mathbb R$, and for $n \in X + Y$ let $F(n)$ be the minimum of $f(x) + g(y)$ over all $x \in X$, $y \in Y$ with $x + y = n$. Then for every real $p$: $\max_n (pn - F(n)) = \max_x (px - f(x)) + \max_y (py - g(y))$.'
+  lean:
+    status: open
+- id: self-conjugate
+  place: 'The law "The only function that answers itself", try parabola'
+  claim: 'Let $f : \mathbb R \to \mathbb R$. The following are equivalent. (1) For every real $p$ the set $\{px - f(x) : x \in \mathbb R\}$ has the greatest element $f(p)$. (2) $f(x) = x^2/2$ for all $x$.'
+  lean:
+    status: open
+- id: calculator
+  place: 'Try year, try seventeen'
+  claim: 'Let $S$ be the smallest set of integers with $1 \in S$ such that $3x \in S$ and $4x + 1 \in S$ for all $x \in S$. Every element of $S$ leaves one of the remainders $1, 3, 5, 9$ on division by $12$. So $2027 \notin S$. Also $17 \notin S$. For $2 \le m \le 11$ there is an element of $S$ that is congruent to $2027$ modulo $m$. Let $S''$ be the smallest set with $1 \in S''$ and $x + 1 \in S''$ for all $x \in S''$. Then $0 \notin S''$, and for each $m \ge 1$ some element of $S''$ is divisible by $m$.'
+  lean:
+    status: open
+- id: invariant
+  place: 'The law "One fact for all runs"'
+  claim: 'Let $\to$ be a relation on a set $Z$, $z_0 \in Z$, and $G \subseteq Z$ with $z_0 \in G$ such that $z \in G$ and $z \to z''$ imply $z'' \in G$. Then every $z$ that is reached from $z_0$ by finitely many steps lies in $G$.'
+  lean:
+    status: open
+- id: forgetting-between
+  place: 'Try order, try bounds'
+  claim: 'Let $\alpha : P \to Q$ and $\gamma : Q \to P$ satisfy $\alpha(a) \le r \iff a \le \gamma(r)$ for partial orders $P, Q$, and let $F, G : P \to P$ be monotone. Then $\alpha(G(F(\gamma(r)))) \le \alpha(G(\gamma(\alpha(F(\gamma(r))))))$ for all $r \in Q$. For real $x$ with $0 \le x \le 10$: $0 \le x(10 - x) \le 25$, and every value from $0$ to $25$ occurs.'
+  lean:
+    status: open
+- id: five-reasons
+  place: 'The law "Five reasons are enough", tries passed to nosum'
+  claim: 'Let $M$ be a set of operations on $\{0, 1\}$, each with a finite number $n \ge 1$ of inputs. Let $[M]$ be the smallest set of such operations that contains $M$ and all projections and is closed under putting operations into an operation. Then $[M]$ contains all operations on $\{0,1\}$ with at least one input if and only if $M$ contains an operation $f$ with $f(0, \dots, 0) = 1$, one with $f(1, \dots, 1) = 0$, one that is not monotone, one that does not satisfy $f(1 - x_1, \dots, 1 - x_n) = 1 - f(x_1, \dots, x_n)$ for all inputs, and one that is not of the form $c + \sum_{i \in I} x_i$ modulo $2$. (One operation may serve for several.)'
+  lean:
+    status: open
+- id: alone
+  place: 'Try alone'
+  claim: 'In the notation of `five-reasons`, exactly two of the sixteen operations $f$ with two inputs satisfy: $[\{f\}]$ contains all operations. They are $1 - xy$ and $(1 - x)(1 - y)$.'
+  lean:
+    status: open
+- id: even-handed-box
+  place: 'Try fair'
+  claim: 'In the notation of `five-reasons`, let $m(x, y, z)$ be $1$ if and only if at least two of $x, y, z$ are $1$, and let $\neg x = 1 - x$. Then $[\{\neg, m\}]$ does not contain $xy$. For an operation $g$ with at least one input $[\{\neg, m, g\}]$ contains all operations if and only if $g(1 - x_1, \dots, 1 - x_n) \neq 1 - g(x_1, \dots, x_n)$ for some inputs.'
+  lean:
+    status: open
+- id: no-latest-bus
+  place: 'Try never'
+  claim: 'Let $f : \mathbb R \to \mathbb R \cup \{\infty\}$ with $f(t) = 9$ for $t < 8$ and $f(t) = \infty$ for $t \ge 8$. There is no map $g$ from $\mathbb R \cup \{\infty\}$ to $\mathbb R$ or to $\mathbb R \cup \{\pm\infty\}$ with $f(t) \le s \iff t \le g(s)$ for all real $t$ and all $s$.'
+  lean:
+    status: open
+- id: rounding-partner
+  place: 'Try nearest'
+  claim: 'For real $x$ let $d(x)$ be the nearest integer, rounded down in the middle, and $u(x)$ the nearest integer, rounded up in the middle. For integers $n$: $d(x) \le n \iff x \le n + \frac12$ and $n \le u(x) \iff n - \frac12 \le x$. There is no $g : \mathbb Z \to \mathbb R$ with $u(x) \le n \iff x \le g(n)$ for all real $x$ and integers $n$.'
+  lean:
+    status: open
+- id: both-partners
+  place: 'Try both'
+  claim: 'Let $\varphi : X \to Y$ be a map, and for $A \subseteq X$ let $\varphi_!(A) = \{y \in Y : \forall x, \varphi(x) = y \Rightarrow x \in A\}$. For $A \subseteq X$ and $B \subseteq Y$: $\varphi(A) \subseteq B \iff A \subseteq \varphi^{-1}(B)$ and $\varphi^{-1}(B) \subseteq A \iff B \subseteq \varphi_!(A)$. If $\varphi$ is not injective, there are $A, A'' \subseteq X$ with $\varphi(A \cap A'') \neq \varphi(A) \cap \varphi(A'')$.'
+  lean:
+    status: open
+- id: zeros-and-polynomials
+  place: 'Try closed'
+  claim: 'For $A \subseteq \mathbb R$ let $I(A) = \{q \in \mathbb R[x] : q(a) = 0 \text{ for all } a \in A\}$ and for $J \subseteq \mathbb R[x]$ let $V(J)$ be the set of common real zeros. Then $V(I(A)) = A$ if and only if $A$ is finite or $A = \mathbb R$. For the set $J$ of all multiples of $x^2 + 1$ we have $I(V(J)) = \mathbb R[x] \neq J$.'
+  lean:
+    status: open
+- id: shared-load
+  place: 'Try resistors'
+  claim: 'Let $a, b > 0$ and $n$ be real and $c = ab/(a + b)$. For all real $x, y$ with $x + y = n$ we have $ax^2 + by^2 \ge cn^2$, with equality if and only if $x = cn/a$ and $y = cn/b$.'
+  lean:
+    status: open

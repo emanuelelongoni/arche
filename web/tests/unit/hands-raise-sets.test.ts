@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { HOUSES, journey, sign, upTo, type Town } from "../../components/study/hands/set-numbers/counting.ts";
-import { INSTRUCTIONS, remembered, told } from "../../components/study/hands/set-numbers/remembered.ts";
+import { INSTRUCTIONS, remembered, told, walkers } from "../../components/study/hands/set-numbers/remembered.ts";
 
 const lists = (n: number, m: number): number[][] => (n ? lists(n - 1, m).flatMap((f) => upTo(m).map((y) => [...f, y])) : [[]]);
 const TOWNS: Town[] = [false, true].flatMap((road) => lists(4, road ? 7 : 6).map((o) => ({ next: [...o, 5, road ? 6 : 0], road })));
@@ -56,5 +56,29 @@ test("remembering once: the reached pairs (house, origin), each time one house m
         return y[0] === "nobody" ? [...x.slice(0, 1), "nobody"] : [x[0], ...y];
       };
     }
+  }
+});
+
+test("two walkers meet twice, and the second time at the house with two origins", () => {
+  for (const t of TOWNS) {
+    const { way, back } = journey(t);
+    const step = (x: number) => sign(t, x);
+    let [slow, quick, k] = [0, 0, 0];
+    do {
+      [slow, quick, k] = [step(slow), step(step(quick)), k + 1];
+      assert.deepEqual(walkers(t, k), { slow, quick, phase: slow === quick ? "met" : "apart" });
+    } while (slow !== quick && k < 40);
+    assert.equal(slow === quick, back >= 0);
+    if (back < 0) continue;
+    const moves = k;
+    for (slow = 0, k++; slow !== quick; k++) {
+      assert.deepEqual(walkers(t, k), { slow, quick, phase: "again" });
+      [slow, quick] = [step(slow), step(quick)];
+    }
+    assert.deepEqual(walkers(t, k), { slow, quick, phase: "found" });
+    assert.ok(k - moves - 1 <= moves);
+    assert.equal(slow, way[back]);
+    const origins = way.filter((x) => step(x) === slow).length + (slow === 0 ? 1 : 0);
+    assert.equal(origins, 2);
   }
 });

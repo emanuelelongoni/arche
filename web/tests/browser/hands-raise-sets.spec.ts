@@ -41,3 +41,23 @@ test("a town of one's own bears an instruction or not, and gets one house more w
   await press(town, "a road without end");
   await expect(memory).toContainText("Nothing has been gained.");
 });
+
+test("two walkers find the house with two origins, and on a road without end nothing", async ({ page }) => {
+  await open(page, "set.numbers.recursion.postman");
+  const [town, two] = [plate(page, "Pull a house sideways"), plate(page, "the quick one two")];
+  for (const _ of [1, 2, 3]) await press(two, "One move");
+  await expect(two).toContainText("The slow one is at house 3, and the quick one at house 2.");
+  await press(two, "One move");
+  await expect(two).toContainText("They stand together at house 4.");
+  await press(two, "The slow one goes back");
+  await press(two, "One move");
+  await expect(two).toContainText("The slow one is at house 1, and the quick one at house 5.");
+  await press(two, "One move");
+  await expect(two).toContainText("They stand together at house 2.");
+  await expect(two.getByRole("button", { name: "One move" })).toBeDisabled();
+  await key(page, town.getByRole("slider", { name: "The sign of house 5" }), "ArrowRight");
+  await expect(two).toContainText("Both stand at house 0.");
+  await press(two, "a road without end");
+  for (const _ of [1, 2, 3, 4, 5]) await press(two, "One move");
+  await expect(two).toContainText("The slow one is at house 5, and the quick one at house 10.");
+});

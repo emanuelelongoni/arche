@@ -279,6 +279,30 @@ Ask where they came from. It is the house where the walk began. Any other house 
 
 Without meetings a walk in a finite town comes back to its beginning before it sees any other house again, because any other house would need a second origin. For the same reason [the powers of an element of a finite group come back to $1$](/read/dev.grp.foundations.order-of-power.come-back).
 
+## Two who remember nothing
+
+What if nobody can remember anything, neither the houses nor the walker? Somebody who walks alone then passes the house with two origins again and again, and it looks like any other. But [two together][^two] can find it.
+
+[^two]: Computer programs find out in this way whether a calculation has begun to repeat itself, without storing what they have seen. Donald Knuth ascribes the idea to Robert Floyd (*The Art of Computer Programming*, volume 2).
+
+They begin together at the first house. At each move the slow one takes one step and the quick one takes two, and after each move they look whether they stand at the same house. As soon as they do, the slow one goes back to the beginning. From now on both take one step at each move, until they stand together again. (If they have met at the first house, this is so at once.)
+
+::live set-numbers/arrivals show=two
+
+:::pause
+The second time they always stand together at the house that one can reach in two ways. Why?
++++
+Ask where they came from. One move earlier they stood at two different houses, for otherwise they would have been together before. So the signs of two houses point to the house where they stand.
+
+If no move was needed, they had met at the first house itself. Then a sign leads back to it.
+:::
+
+Do they come together at all? In a finite town each of them gets into the circle at some time. Once both are in it, the quick one is some number of houses behind the slow one, and with each move one house less. So they meet, say after $n$ moves. The slow one has made $n$ steps and the quick one $2n$, so $n$ more steps have led from the meeting place back to it. Now the slow one begins again. After $n$ moves it is at the meeting place once more, and so is the other. They meet again then, if they have not met before.
+
+And in $\mathbb{N}$? After $n$ moves the quick one is $n$ houses ahead, and they never meet. *But they never find this out.* After a thousand moves they have noticed nothing that they would not have noticed on a circle of five thousand houses. If there is a fault on their way, it shows itself when they go on long enough. That there is none shows itself at no time.
+
+*So nobody can learn by counting that counting never comes back to where it was. One has to demand it, and this is what the first two postulates do.*
+
 ## What to take with you
 
 :::pause
@@ -288,6 +312,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - To define a map, show that there is a value, and that there is only one. Induction along the houses gives the first half only.
 - If a second value troubles you, ask where it came from.
 - If you have no numbers to count steps with, take what lies in every set that contains the beginning and with each thing the next. In it each thing is the beginning, or comes from another one in it.
+- A fault shows itself if one goes on long enough. That there is none never shows itself, and so it stands among the postulates.
 - It does not matter what the numbers are made of. Each is the first, or the next one of exactly one, and nothing is left over.
 :::
 

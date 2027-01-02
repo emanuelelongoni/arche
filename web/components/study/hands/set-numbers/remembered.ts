@@ -31,3 +31,16 @@ export function remembered(t: Town, times: number, show: number): { homes: Home[
   }));
   return { homes, back: back < 0 ? -1 : back + times };
 }
+
+/** Two walkers after `k` presses. At first the slow one takes one step and the quick one two. When they have met, one press sends the slow one back to the beginning, and from then on both take one step. */
+export function walkers(t: Town, k: number): { slow: number; quick: number; phase: "apart" | "met" | "again" | "found" } {
+  const { way, back } = journey(t);
+  const round = way.length - back;
+  const at = (i: number) => (i < way.length ? way[i] : back < 0 ? HOUSES + i - way.length : way[back + ((i - back) % round)]);
+  // They meet after the first number of moves that is a multiple of the circle and leads into it.
+  const first = back < 0 ? Infinity : round * Math.max(1, Math.ceil(back / round));
+  if (k <= first) return { slow: at(k), quick: at(2 * k), phase: k === first ? "met" : "apart" };
+  const j = k - first - 1;
+  const [slow, quick] = [at(j), at(first + j)];
+  return { slow, quick, phase: slow === quick ? "found" : "again" };
+}

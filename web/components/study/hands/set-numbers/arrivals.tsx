@@ -4,7 +4,7 @@ import { useRef, useState, type PointerEvent } from "react";
 import { Choose, kept, place, signed } from "../kit";
 import { clamp } from "../numbers";
 import { HOUSES, sign, upTo, type Town } from "./counting";
-import { INSTRUCTIONS, remembered, told } from "./remembered";
+import { INSTRUCTIONS, remembered, told, walkers } from "./remembered";
 import "./town.css";
 
 const TOWNS: (Town & { name: string })[] = [
@@ -26,9 +26,9 @@ function Sign({ x, y, pitch }: { x: number; y: number; pitch: number }) {
   return <path className="edge" d={`M${p} ${Y - 40}A${r} ${Math.min(24 + Math.abs(y - x) * 14, 100)} 0 0 ${d > 0 ? 1 : 0} ${q} ${Y - 40}m-5 -9l5 9l5 -9`} />;
 }
 
-/** The reader's own town. Without more: an instruction goes through it, or two values meet. show=remember: each house remembers where one came from. */
+/** The reader's own town. Without more: an instruction goes through it, or two values meet. show=remember: each house remembers where one came from. show=two: two walkers find the house with two origins. */
 export default function Arrivals({ show = "try" }: { show?: string }) {
-  return show === "remember" ? <Remember /> : <Try />;
+  return show === "remember" ? <Remember /> : show === "two" ? <Two /> : <Try />;
 }
 
 function Try() {
@@ -170,6 +170,56 @@ function Remember() {
               ? "At the house with the strong frame one can arrive from two houses. If it remembers from which, it becomes two."
               : "The house with the strong frame is the first one, and still a sign leads to it. If it remembers, it becomes two."}
           {times > 0 && " Below each house: where one comes from, with the last house on top. A dash means that one comes from nobody."}
+        </p>
+      </div>
+    </>
+  );
+}
+
+function Two() {
+  const own = mine.use();
+  const [{ which, k, of }, set] = useState({ which: 2, k: 0, of: own });
+  const town = [TOWNS[0], TOWNS[2], own][which];
+  // Whoever pulls at a sign of the town further up begins anew here.
+  const moves = which === 2 && of !== own ? 0 : k;
+  const { slow, quick, phase } = walkers(town, moves);
+  const shown = upTo(town.road ? 8 : HOUSES);
+  const go = (n: number) => set({ which, k: n, of: own });
+  return (
+    <>
+      <p>At each move the slow one takes one step, and the quick one two. Let them go until they stand together.</p>
+      <Choose names={["a circle", "a road without end", "your town"]} at={which} on={(i) => set({ which: i, k: 0, of: own })} label="A town" />
+      <svg viewBox="0 0 720 250" className="art town" role="img" aria-label={`The slow one is at house ${slow}, and the quick one at house ${quick}`}>
+        {shown.map((x) => (sign(town, x) > 7 ? <path key={x} className="edge" d={`M${X(x) + 26} ${Y - 14}h20m-8 -5l8 5l-8 5`} /> : <Sign key={x} x={x} y={sign(town, x)} pitch={88} />))}
+        {shown.map((x) => (
+          <g key={x} className="cot" data-quarrel={(phase === "found" && x === slow) || undefined} transform={`translate(${X(x)} ${Y})`}>
+            <path className="wall" d={WALL} />
+            <text y={14} className="cap">
+              {x}
+            </text>
+            {x === slow && <text y={54}>slow</text>}
+            {x === quick && <text y={84}>quick</text>}
+          </g>
+        ))}
+      </svg>
+      <p className="hands__acts">
+        <button type="button" className="btn btn--primary" disabled={phase === "found"} onClick={() => go(moves + 1)}>
+          {phase === "met" ? "The slow one goes back" : "One move"}
+        </button>
+        <button type="button" className="btn" disabled={!moves} onClick={() => go(0)}>
+          Begin again
+        </button>
+      </p>
+      <div className="duo__say" style={{ "--say": "6.5em" } as React.CSSProperties} aria-live="polite">
+        <p className="big">{moves === 0 ? "Both stand at house 0." : slow === quick ? `They stand together at house ${slow}.` : `The slow one is at house ${slow}, and the quick one at house ${quick}.`}</p>
+        <p>
+          {phase === "met"
+            ? "This was the first meeting."
+            : phase === "again"
+              ? "Now both take one step at each move."
+              : phase === "found"
+                ? "This is the second meeting."
+                : moves > 0 && "They have not met so far."}
         </p>
       </div>
     </>

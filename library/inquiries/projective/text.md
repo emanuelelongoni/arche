@@ -88,7 +88,7 @@ At the place of $x$ the line is at the height $\frac{px + q}{1+x}$ and the curve
 $$\frac{x^2 + px + q}{1 + x} .$$
 For $q = \frac{p^2}4$ the numerator is $\bigl(x + \frac p2\bigr)^2$. So the line meets the curve only at $x = -\frac p2$, and everywhere else it is above. It touches the curve.
 
-If $q$ becomes greater, the right end of the line goes up and it leaves the curve. If $q$ becomes smaller, the line cuts into it. So the sign of $p^2 - 4q$, which one learns at school, says whether a line misses the curve, touches it, or cuts it.
+If $q$ becomes greater, the right end of the line goes up and it leaves the curve. If $q$ becomes smaller, the line cuts into it. So the sign of $p^2 - 4q$, which one learns at school, says for $p < 0$ whether a line misses the curve, touches it, or cuts it.
 :::
 
 And the negative solutions? Exchange $p$ for $-p$. Then each solution changes its sign.
@@ -96,7 +96,7 @@ And the negative solutions? Exchange $p$ for $-p$. Then each solution changes it
 Look at the trick. A condition on three numbers has become "these three points lie on one line". A whole family of equations has become one family of lines. And all lines that share a solution share a point.
 
 :::try lens
-Two lengths $u$ and $v$ are given, and one looks for $w$ with $\frac1w = \frac1u + \frac1v$. (So one calculates where a lens shows a picture, and how strong two electric resistances are side by side.) Show that this is done by three equal scales that go out from one point, each at $60$ degrees to the next.
+Two lengths $u$ and $v$ are given, and one looks for $w$ with $\frac1w = \frac1u + \frac1v$. (So the distances of a thing and of its picture give the strength of a lens, and so one finds the resistance of two wires side by side.) Show that this is done by three equal scales that go out from one point, each at $60$ degrees to the next.
 +++ A hint
 Compare areas.
 +++ Ours
@@ -147,7 +147,7 @@ The horizon line shows everything that is as high as the camera, for the level p
 The person is parallel to the film. So on this one upright line everything is shrunk by the same factor. So heights above the foot are in the picture in the same ratio as in the world.
 :::
 
-So the horizon cuts all people of the same height in the same ratio. If you are as tall as the camera stands high, your eyes, or rather the top of your head, are on the horizon, near or far. And a ship whose mast is higher than the horizon is higher than you, if the sea is flat.
+So the horizon cuts all people of the same height in the same ratio. If you are as tall as the camera stands high, your eyes, or rather the top of your head, are on the horizon, near or far. And if the mast of a ship rises above the horizon, then its top is higher above the water than your eyes, if the sea is flat.
 
 Nobody knows how far away the people are. That is lost. But the ratio of their heights has survived.
 
@@ -161,6 +161,8 @@ In the world the line through the two feet and the line above it at the height o
 Draw the line through the two feet, and go on with it until it meets the horizon in a point $H$. Join $H$ to the top of the first person, and see where this line crosses the upright line through the second person.
 
 In the world the line at the height of the first person is level and parallel to the line of the feet. So in the picture both run to the same point of the horizon. So the crossing shows the height of the first person at the place of the second. If the second person is taller, the top is above it.
+
+If one person stands exactly behind the other, both lines are the same, and there is no crossing. Then carry the height first to a place beside them, and from there to the second person.
 
 If the line of the feet runs level in the picture, it does not meet the horizon. Then the two are at the same distance from the film, and one draws the level line through the top of the first person.
 :::
@@ -206,7 +208,7 @@ Answer again. **What survives when only straight lines are kept?** The sheets an
 
 We have read numbers from scales. Somebody had to put the numbers there. Can one do without? Here is a line with three points on it, which we call $0$, $1$ and "infinity". There is a ruler. Nothing is measured.
 
-Choose a second line through "infinity" as well, a third one through $0$, and so on. To see what we do, first let "infinity" be very far away, where parallels meet. Then "draw the line through $P$ and the point far away on $\ell$" means: draw the parallel to $\ell$ through $P$.
+To see what we do, first let "infinity" be very far away, where parallels meet. Then "draw the line through $P$ and the point far away on $\ell$" means: draw the parallel to $\ell$ through $P$.
 
 :::piece calculate
 :::
@@ -230,7 +232,7 @@ The triangle $0, b, R$ is the triangle $0, 1, U$, made larger by the factor $b$ 
 These constructions use only joining and crossing, and one line that plays the horizon. So they can be carried out on any photograph, and there the results are the pictures of the right numbers. In the middle of the nineteenth century Karl von Staudt built up the numbers in this way, from lines alone.
 
 :::law What four points know
-Let four points of the plane be given, no three on one line, and a ruler. Choose coordinates in which they are $(0, 0)$, $(1, 0)$, $(0, 1)$ and $(1, 1)$, so that two of the crossings of the lines through them are the points at infinity of the axes. Then one can reach exactly the points with coordinates that are fractions, and the points at infinity in directions with a slope that is a fraction or is upright.
+Let four points of the plane be given, no three on one line, and a ruler. Choose coordinates in which they are $(0, 0)$, $(1, 0)$, $(0, 1)$ and $(1, 1)$, so that two of the crossings of the lines through them are the points at infinity of the axes. One may draw lines through two points that one has, and the crossings of these lines are new points. Then one can reach exactly the points with coordinates that are fractions, and the points at infinity in directions with a slope that is a fraction or is upright.
 :::
 
 That such coordinates exist is [a theorem on projective maps](A:grp.linear.projective-frames). They take lines to lines, so the ruler does not notice them.
@@ -258,7 +260,7 @@ Put differently: from four points the ruler makes the fractions, and nothing but
 :::try remainders
 Do the same in the plane in which the coordinates are the remainders $0, 1, \dots, p - 1$ modulo a prime $p$, together with the points at infinity. How many points does one reach?
 +++ Ours
-All. The proofs for sum and product use only calculation, and this one can do with remainders. Already by adding $1$ again and again one gets all remainders. So one reaches all $p^2$ points with coordinates, and the points at infinity: for each of the $p$ slopes one, and the upright one. That makes $p^2 + p + 1$.
+All. The constructions for sum and product work here too, for one can check them by calculation: the line $x + \frac yu = c$ has the same direction for each $c$, and it goes through $(c, 0)$ and $(0, cu)$. All this one can do with remainders. Already by adding $1$ again and again one gets all remainders. So one reaches all $p^2$ points with coordinates, and the points at infinity: for each of the $p$ slopes one, and the upright one. That makes $p^2 + p + 1$.
 
 With $p = 2$ it is over very soon. The four points, and the three crossings of the lines through them, are all seven. In this plane the three crossings lie on one line.
 :::
@@ -271,7 +273,7 @@ Somebody tells you on the telephone: "I have drawn nine points and nine lines. I
 Often one can. One pushes a point here and there until the coordinates are fractions, and then one makes the squares small enough.
 
 :::try push
-Somebody draws a figure point by point. Each new point is put anywhere, or on one line that is already there, or where two such lines cross. In the end some points lie on lines and others do not. Show that the same figure can also be drawn with fractions, and as near to the first drawing as you like.
+Somebody draws a figure point by point. Each new point is put anywhere, or on one line that is already there, or where two such lines cross. Suppose that a point lies on the line through two others only where it was put there in this way. Show that the same figure can also be drawn with fractions, and as near to the first drawing as you like.
 +++ A hint
 Which points can be chosen freely? What happens to the crossings if one moves these only a little?
 +++ Ours
@@ -287,7 +289,7 @@ So a figure that resists must be one that cannot be drawn in this way, in no ord
 
 Here is the figure, or rather a way to see it. Five points are on the paper, $O$, $P$, $Q$, $S$ and $T$, and four at infinity, in the directions of the two axes, of $OS$ and of $OT$. Ask that
 
-- $P$ lies level with $O$, and $S$ upright above $P$;
+- $P$ lies level with $O$, and $S$ on the upright line through $P$;
 - $Q$ lies upright above $O$, and $T$ level with $Q$;
 - $PT$ is parallel to $OS$;
 - $QS$ is parallel to $OT$.
@@ -299,7 +301,7 @@ Put $O = (0, 0)$, $P = (1, 0)$, $Q = (0, 1)$, $S = (1, s)$ and $T = (t, 1)$. Whi
 +++ A hint
 Write down the slopes of the four lines $OS$, $PT$, $OT$ and $QS$.
 +++ Ours
-The slopes are $s$ for $OS$ and $\frac1{t-1}$ for $PT$, then $\frac1t$ for $OT$ and $s - 1$ for $QS$. So we need
+We have $t \ne 0$, as $T$ is not $Q$, and $t \ne 1$, as otherwise $PT$ would be upright and $OS$ is not. The slopes are $s$ for $OS$ and $\frac1{t-1}$ for $PT$, then $\frac1t$ for $OT$ and $s - 1$ for $QS$. So we need
 $$s(t - 1) = 1, \qquad t(s - 1) = 1 .$$
 The two equations say $st = 1 + s$ and $st = 1 + t$. So $s = t$, and then $t^2 = t + 1$. So $t = \frac{1 + \sqrt5}2$ or $t = \frac{1 - \sqrt5}2$.
 :::
@@ -329,7 +331,7 @@ What could go wrong if some points of the figure fall together?
 +++ Ours
 Write the equation as a list of steps, each a sum or a product of two numbers that one has already, beginning with $0$, $1$ and the unknowns. At the end two results are to be the same. Turn each step into the construction with the ruler. A solution in fractions gives a drawing with fractions, and a drawing with fractions gives a solution.
 
-In a drawing some points may fall together that are different in general, for example if an unknown is $0$ or if two are equal. But there are only finitely many ways in which points can fall together. So write down one figure for each of them. The equation has a solution in fractions exactly if at least one of these finitely many figures can be drawn with fractions.
+One has to be careful in two places. The unknowns must be real numbers: so demand in the figure that no unknown lies on the line that plays the horizon. Without this $x = x + 1$ would have a drawing, with $x$ at the point "infinity". And no step may break down if points fall together, for example if an unknown is $0$. Look at the steps: each line joins a point of the first line to $U$ or $R$, or a point to one on the horizon. If $b = 0$ and so $R = 0$, the line from $R$ to the horizon is still a line. So each step gives the right number in all cases.
 :::
 
 That these two questions are equally hard [was shown by Bernd Sturmfels in 1987](https://doi.org/10.1090/S0273-0979-1987-15532-7). So a sheet of paper with points and lines is not a simple thing at all.
@@ -368,7 +370,7 @@ With lines alone one may change the picture as one likes, as long as lines remai
 *Choose a line.* The dark fields are triangles that had a side on the line you have sent away. They have only two sides left that one can see.
 
 :::law Three triangles at each line
-Let $n \ge 4$ lines be given, each two of which cross, no three in one point. Then each of them is a side of at least three triangles. So there are at least $n$ triangles among the fields.
+Let $n \ge 4$ lines be given, each two of which cross, no three in one point. Count the fields through infinity. Then each line is a side of at least three triangles. So there are at least $n$ triangles among the fields.
 :::
 
 :::try three
@@ -401,7 +403,7 @@ Let a piece from $P$ to $Q$ be a side of two triangles, one on each side. Throug
 So three times the number of triangles is at most $n(n - 2)$.
 :::
 
-Through infinity each line has one piece more, and there can be a few more triangles. At most $\frac{n(n-1)}3$, one shows in nearly the same way. For six lines this would be $10$ triangles, and each line would have a triangle at each of its five pieces. Is there such a picture? *Choose "Six special lines" above.*
+Through infinity each line has one piece more, and there can be a few more triangles. There are at most $\frac{n(n-1)}3$. The proof needs one more thought. Three lines alone make four fields through infinity, and two of these share each piece. But a fourth line runs through three of the four, so through at least one of the two. So again each piece belongs to at most one triangle. For six lines this would be $10$ triangles, and each line would have a triangle at each of its five pieces. Is there such a picture?
 
 :::try ten
 Find six lines with ten triangles.
@@ -412,12 +414,12 @@ Which solid has twelve corners, in six opposite pairs?
 +++ Ours
 Take the solid with twenty equal triangles and twelve corners. Each pair of opposite corners gives a direction, and through the centre we put the plane that is at right angles to it. That makes six planes.
 
-They cut a ball round the centre along six great circles. The pattern on the ball is as regular as the solid itself. Round each of the twelve corners lies a field with five equal sides, and at the middle of each of the twenty triangles lies a field with three. That is $12 + 20 = 32$ fields.
+They cut a ball round the centre along six great circles. No three circles meet in one point, for no three of the six directions lie in one plane. The five circles that belong to the neighbours of a corner pass round it at the same distance, and the sixth one is far away. So round each of the twelve corners lies a field with five equal sides. Likewise three circles pass round the middle of each of the twenty triangles, and there lies a field with three sides. That is $12 + 20 = 32$ fields.
 
 Now look from the centre onto a sheet of paper. Each plane is seen as a line, and two opposite fields of the ball are seen as one field through infinity. So six lines are left with $16$ fields: $6$ have five sides, and $10$ are triangles. By the count above $1 + \frac{6 \cdot 5}2 = 16$, so none is missing.
 :::
 
-On the ball everybody sees that the ten triangles are equal. On the sheet they look quite different, some are thin, and some are cut in two by the horizon. But for the ruler they are all the same.
+*Choose "Six special lines" above, and send one after the other away.* On the ball everybody sees that the ten triangles are equal. On the sheet they look quite different, some are thin, and some are cut in two by the horizon. But for the ruler they are all the same.
 
 And what about the order of points? If one sends a line away, a point between two others need not stay there.
 
@@ -430,10 +432,10 @@ On the line let the picture be changed by $x \mapsto \frac1{x-c}$. In the plane 
 
 Close the line to a ring by its point at infinity. If $x$ runs to the right from $c$, then $\frac1{x - c}$ comes down from infinity to $0$, arrives there when $x$ is at infinity, goes on to negative numbers, and is at infinity again when $x$ comes back to $c$. So the change runs once round the ring, only in the other sense. So the order *on the ring* is kept. Two points $A$ and $C$ cut the ring into two arcs, and $B$ and $D$ lie on different ones. That is what "separate" means, and it remains true.
 
-Every change of a line that comes from taking lines to lines in this way is a combination of these and of shifts, stretchings and reflections, and they all keep the order on the ring.
+Here we mean by a change what a photograph does, and the photograph of a photograph. On the line this is always $x \mapsto \frac{\alpha x + \beta}{\gamma x + \delta}$ with $\alpha\delta \ne \beta\gamma$. For $\gamma \ne 0$ it is a shift, then $\frac1x$, then a stretching, perhaps with a reflection, and a shift again. They all keep the order on the ring, or turn its sense round.
 :::
 
-So "between" is lost for three points, but for four something of it is kept. With complex numbers as coordinates even this would be gone.
+So "between" is lost for three points, but for four something of it is kept. With complex numbers as coordinates a line is no ring any more, and two points do not cut it into two parts.
 
 # Your turn
 @ What can you do with a ruler alone?
@@ -475,7 +477,7 @@ The line $MX$ crosses $BC$ in $N$, the picture of the middle of $BC$. In the wor
 :::try star
 **Triangles.** What is the largest number of triangles among the fields that four lines can have on paper? And five?
 +++ Ours
-By the bound it is at most $\frac{4 \cdot 2}3$, so at most $2$, for four lines. Take a triangle and a fourth line that cuts off a corner of another side: for example the lines $y = 0$, $x = 0$, $x + y = 4$ and $y = 2x - 2$. The crossings on $y = 0$ are $0$, $1$ and $4$. The triangle with the corners $(1, 0)$, $(4, 0)$, $(2, 2)$ is a field, and so is the one with the corners $(0, 0)$, $(1, 0)$, $(0, -2)$. So it is $2$.
+By the bound it is at most $\frac{4 \cdot 2}3$, so at most $2$, for four lines. Take for example the lines $y = 0$, $x = 0$, $x + y = 4$ and $y = 2x - 2$. The crossings on $y = 0$ are $0$, $1$ and $4$. The triangle with the corners $(1, 0)$, $(4, 0)$, $(2, 2)$ is a field, and so is the one with the corners $(0, 0)$, $(1, 0)$, $(0, -2)$. So it is $2$.
 
 For five lines the bound is $\frac{5 \cdot 3}3 = 5$. Extend the sides of a regular pentagon. That is a star, and its five points are triangles. So it is $5$.
 :::
@@ -491,7 +493,7 @@ For five lines the bound is $\frac{5 \cdot 3}3 = 5$. Extend the sides of a regul
 :::
 
 :::ours
-**Our answer.** Lengths, angles, and ratios on a line are lost. For three points it is even lost which one lies between the others. What is kept is only whether points lie on a line.
+**Our answer.** Lengths, angles, and ratios on a line are lost. For three points it is even lost which one lies between the others. What is kept is whether points lie on a line, and what follows from that: a ratio of ratios, and which pairs of points on a line separate each other.
 
 But this "only" holds a lot. Three points on a line can say $ab = c$, or that $x$ solves an equation. Two people in a photograph can be compared. From four points the ruler makes all fractions, with sum and product, and so one can write down equations as figures. Then a figure may force a number on us that nobody has put in, such as $\sqrt5$, or it may be impossible.
 

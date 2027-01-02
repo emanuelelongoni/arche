@@ -28,7 +28,7 @@ near(Math.log(1e12), 27.631, 1e-3);
 // low or high after two looks
 for (let i = 0; i <= 1000; i++) for (const e of [-0.00999, 0, 0.00999]) {
   const x = i / 1000;
-  assert(x + e < 0.5 ? x < 0.6 : x > 0.4);
+  assert(x + e < 0.5 ? x < 0.52 : x > 0.48);
 }
 
 // the boxes

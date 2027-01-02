@@ -19,7 +19,7 @@
     scope: To be written.
 - id: sheet-touch
   place: 'Try touch'
-  claim: 'For $p<0$ and $q=\frac{p^2}4$ and every $x>0$ the height $\frac{px+q}{1+x}$ of the line through $(0,p)$ and $(1,q)$ at the place $\frac1{1+x}$ is at least $-\frac{x^2}{1+x}$, with equality exactly for $x=-\frac p2$.'
+  claim: 'For $p<0$ and $q=\frac{p^2}4$ and every $x>0$ the height $\frac{px+q}{1+x}$ of the line through $(0,p)$ and $(1,q)$ at the place $\frac1{1+x}$ is at least $-\frac{x^2}{1+x}$, with equality exactly for $x=-\frac p2$. For $p<0$ and $q>\frac{p^2}4$ it is greater for every $x>0$, and for $p<0$ and $q<\frac{p^2}4$ it is smaller for some $x>0$.'
   lean:
     status: open
     scope: To be written.
@@ -43,7 +43,7 @@
     scope: To be written.
 - id: carry-height
   place: 'Try carry'
-  claim: 'With the camera of the claim before, let $F=(x,y,0)$ and $G=(x'',y'',0)$ with $y,y''>0$, $y\ne y''$, and $h>0$. The picture of the line $FG$ meets the line of the horizon in one point $H$, and the line through $H$ and the picture of $(x,y,h)$ contains the picture of $(x'',y'',h)$.'
+  claim: 'With the camera of the claim before, let $F=(x,y,0)$ and $G=(x'',y'',0)$ with $y,y''>0$, $y\ne y''$, $xy''\ne x''y$, and $h>0$. The picture of the line $FG$ meets the line of the horizon in one point $H$, and the line through $H$ and the picture of $(x,y,h)$ contains the picture of $(x'',y'',h)$.'
   lean:
     status: open
     scope: To be written.
@@ -103,7 +103,7 @@
     scope: To be written.
 - id: middle-exchanged
   place: 'Try between'
-  claim: 'Let $A<B<C$ be real numbers. For $A<c<B$ the number $\frac1{C-c}$ lies between $\frac1{A-c}$ and $\frac1{B-c}$, and for $B<c<C$ the number $\frac1{A-c}$ lies between the two others. For $A<B<C<D$ and $c$ different from all four, exactly one of $\frac1{B-c}$, $\frac1{D-c}$ lies between $\frac1{A-c}$ and $\frac1{C-c}$.'
+  claim: 'Let $A<B<C$ be real numbers. For $A<c<B$ the number $\frac1{C-c}$ lies between $\frac1{A-c}$ and $\frac1{B-c}$, and for $B<c<C$ the number $\frac1{A-c}$ lies between the two others. For $A<B<C<D$ and $c$ different from all four, exactly one of $\frac1{B-c}$, $\frac1{D-c}$ lies between $\frac1{A-c}$ and $\frac1{C-c}$. The same is true for $f(x)=\frac{\alpha x+\beta}{\gamma x+\delta}$ with $\alpha\delta\ne\beta\gamma$ in place of $\frac1{x-c}$, if $\gamma x+\delta\ne0$ at the four points.'
   lean:
     status: open
     scope: To be written.
@@ -164,6 +164,18 @@
 - id: ten-triangles
   place: 'Try ten'
   claim: 'Let $\varphi=\frac{1+\sqrt5}2$. The six lines of $\mathbb{P}^2(\mathbb{R})$ with the equations $y\pm\varphi z=0$, $x\pm\varphi y=0$, $z\pm\varphi x=0$ have no three through one point, and of the $16$ regions into which they cut the plane $10$ have three sides and $6$ have five.'
+  lean:
+    status: open
+    scope: To be written.
+- id: no-fraction-figure
+  place: 'Text after Try golden'
+  claim: 'There are no nine different points $O,P,Q,S,T,X,Y,M,N$ of $\mathbb{P}^2(\mathbb{Q})$ such that the triples $OPX$, $OQY$, $PSY$, $QTX$, $OSM$, $PTM$, $OTN$, $QSN$, $XYM$, $XYN$ each lie on one line and $O,P,Q$ do not lie on one line, nor $O$ on the line $XY$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: equations-as-figures
+  place: 'Try everything'
+  claim: 'For each polynomial $F\in\mathbb{Z}[x_1,\dots,x_m]$ there are a finite set of names of points and lines and a finite list of conditions of the forms "the point $p$ lies on the line $g$" and "the point $p$ does not lie on the line $g$", such that for each field $K\in\{\mathbb{Q},\mathbb{R},\mathbb{C}\}$ the names can be given points and lines of $\mathbb{P}^2(K)$ that satisfy all conditions if and only if $F$ has a zero in $K^m$.'
   lean:
     status: open
     scope: To be written.

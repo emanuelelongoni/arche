@@ -38,7 +38,7 @@ The second is not. It is true for $x = 0$, but then each look leaves room for so
 The hint holds the whole secret. A look does not show a point. It shows a small stretch, and the claim is proved only when it is true for everything in the stretch.
 
 :::law What finite looks can show
-A claim about a number is confirmable exactly if the numbers for which it is true form an [open set](A:top.nearness.axioms): with each number $x$ it holds for all numbers that are nearer to $x$ than some $r > 0$.
+A claim about a number is confirmable exactly if the numbers for which it is true form an [open set](A:top.base.metric): with each number $x$ it holds for all numbers that are nearer to $x$ than some $r > 0$.
 :::
 
 *Proof.* Let it hold for all numbers nearer to $x$ than $r$. After a look with an error below $\frac r2$, all numbers that are still possible are nearer to $x$ than $r$. So the claim is proved. Conversely, let it be confirmable and true for $x$. Your friend may happen to show you, at each look, the number $x$ itself. After some look, say the $n$-th, you have a proof. But every $y$ with $|y - x| < \frac1{10^n}$ could have shown the very same numbers. So the claim is true for all these $y$ too. $\square$
@@ -112,7 +112,7 @@ Consider all starts from which the ball is in the left valley at *some* time.
 +++ Ours
 For each time $T$ the starts that have led to the left valley by then are an open set. "At some time" is an *or* over all $T$. So the starts that lead to the left valley at some time are an open set, and so are those that lead to the right. No start belongs to both, since the ball stays where it is. If each start belonged to one of them, we should have a clean cut. So there is a start that belongs to neither.
 
-Note the two different arguments. For each fixed $T$ there are starts that are late. That alone would leave it possible that each start is decided sooner or later. The second argument shows that one start at least is never decided.
+Note the two different arguments. For each fixed $T$ there are starts that are late. Taken alone, this does not yet say that one start is never decided. The second argument shows that one start at least is never decided.
 :::
 
 :::try wait
@@ -126,18 +126,18 @@ Each further second divides the danger by the same number. This is why computers
 Is there really no way out? Here is one, and it is instructive.
 
 :::try overlap
-Somebody has to call each number $x$ from $0$ to $1$ *low* or *high*. To say low is allowed if $x < 0.6$, and to say high is allowed if $x > 0.4$. Describe a rule that is always finished after two looks. Why does this not contradict the law?
+Somebody has to call each number $x$ from $0$ to $1$ *low* or *high*. To say low is allowed if $x < 0.52$, and to say high is allowed if $x > 0.48$. Describe a rule that is always finished after two looks. Why does this not contradict the law?
 +++ A hint
-Between $0.4$ and $0.6$ both answers are right.
+Between $0.48$ and $0.52$ both answers are right.
 +++ Ours
 The second look shows a number $a$ with $|a - x| < \frac1{100}$. Say low if $a < 0.5$, and high otherwise. In the first case $x < 0.51$, in the other $x > 0.49$. Both answers are allowed.
 
 It does not contradict the law, because the answer does not depend on $x$ alone. For $x = 0.5$ one person may see $0.495$ and say low, and another one sees $0.505$ and says high. Both have told the truth. "This person will say low" is not a claim about $x$.
 :::
 
-*One can always decide if one may decide the same case in two ways.* A gate that treats equal cases equally, and is always finished in time, does not exist on a line. The ball is such a gate: the same start always leads to the same valley. So it must sometimes be late.
+*One can always decide in time if on a whole stretch round the border both answers are allowed.* A gate that treats equal cases equally, and is always finished in time, does not exist on a line. The ball is such a gate: the same start always leads to the same valley. So it must sometimes be late.
 
-And does it help to allow a third answer, "too close to call"? Then there are three separate answers in place of two. The law applies again, at the border between low and too close.
+And does it help to allow a third answer, "too close to call"? If equal cases must still get equal answers, it does not. Then there are three separate answers in place of two, and the law applies again, at the border between low and too close.
 
 # A lamp that may come on
 @ What can one see of a program while it runs?
@@ -169,15 +169,15 @@ Take a program into which one puts a whole number $0, 1, 2, \dots$ and which giv
 :::try watch
 Which of these claims about a box can be confirmed by watching it?
 
-1. For the number $3$ it gives $7$.
-2. It gives an answer for at least ten numbers.
-3. It never gives the answer $0$.
-4. It gives an answer for every number.
-5. If one puts in $3$ and later $5$, one receives the same answer twice.
+1. For some number it gives this number itself.
+2. It gives some answer twice, for two different numbers.
+3. For the number $3$ it gives no answer.
+4. It gives an answer for every even number.
+5. It gives answers for ten numbers that follow each other.
 +++ Ours
-The first, the second and the fifth. In each of these cases finitely many answers are enough. For the second one has to run the box for many numbers side by side: one second for $0$, then another second for $0$ and one for $1$, then one more for each of $0$, $1$, $2$, and so on. So each number gets as much time as it needs.
+The first, the second and the fifth. In each of these cases finitely many answers are enough. But one does not know for which numbers they come. So one has to run the box for many numbers side by side: one second for $0$, then another second for $0$ and one for $1$, then one more for each of $0$, $1$, $2$, and so on. So each number gets as much time as it needs.
 
-The third is true as long as nothing speaks against it, and there is never a proof. For the fourth one would have to see infinitely many answers.
+The third can stand as long as nothing speaks against it, but there is never a proof: the answer may still come. For the fourth one would have to see infinitely many answers.
 :::
 
 But must one only watch? A box can be opened. Inside is a program, and one can *read* it. A clever reader may see at once that it can never give the answer $0$. So reading should be worth more than watching.
@@ -274,14 +274,14 @@ Let a world have infinitely many points that can be numbered $x_1, x_2, x_3, \do
 
 *Go through the fractions on the line, and watch the partner in the plane.* How are the partners found? Each point gets an address, and the address says everything that finite looks can say.
 
-Begin with the point number $1$, which is called the *head*. Around it lay smaller and smaller balls, which shrink to it. The rest of the world falls into rings. Each ring that is not empty becomes a province: the first province, the second, the third, and so on.
+Begin with the point number $1$, which is called the *head*. Around it lay smaller and smaller balls, such that each region around the head contains all of them from some number on. What lies outside the first ball is the first ring, what lies in the first ball and outside the second one is the next ring, and so on. So the rest of the world falls into rings. Each ring that is not empty becomes a province: the first province, the second, the third, and so on.
 
 :::try rings
 Choose the radii of the balls in such a way that each ring can be told from the rest by finite looks: it is open, and all the rest is open as well. Why is this possible here and not on the full line? And why are infinitely many rings not empty?
 +++ A hint
 How many distances from the head occur?
 +++ Ours
-The points can be numbered, so the distances from the head can be numbered too. But no list contains all positive numbers. So between any two positive numbers there is a radius $r$ that no point has as its distance from the head. Then "nearer than $r$" and "farther than $r$" are contraries of each other, and both can be confirmed. So the ball can be cut off cleanly, and so can each ring between two such balls. On the full line each radius occurs as a distance, and there is no clean cut at all.
+The points can be numbered, so the distances from the head can be numbered too. But no list contains all numbers of a stretch, however short. So between any two positive numbers there is a radius $r$ that no point has as its distance from the head. Then "nearer than $r$" and "farther than $r$" are contraries of each other, and both can be confirmed. So the ball can be cut off cleanly, and so can each ring between two such balls. On the full line each radius occurs as a distance, and there is no clean cut at all.
 
 There are points other than the head in each ball, as the head is not lonely. Each of them lies outside some smaller ball. So infinitely many rings contain points.
 :::
@@ -356,9 +356,9 @@ The irrational numbers have a distance that gives the usual open sets and is com
 
 *Proof.* Number the fractions: $q_1, q_2, q_3, \dots$ For each $n$ let $s_n(x, y) = \left|\frac1{x - q_n} - \frac1{y - q_n}\right|$, but if this is more than $1$, take $1$ in its place. The new distance is
 $$|x - y| + \tfrac12 s_1(x, y) + \tfrac14 s_2(x, y) + \tfrac18 s_3(x, y) + \dots$$
-If points tend to an irrational $x$ in the usual sense, each $s_n$ tends to $0$. Since the far members of the sum are together as small as one likes, the new distance tends to $0$ too. And it is at least the usual distance. So the open sets are the same. If points $x_k$ come near to each other in the new distance, they do so in the usual one, and they have a limit $x$ on the line. For each $n$ the numbers $s_n(x_k, x_l)$ become small as well. So the $\frac1{x_k - q_n}$ stay below a bound, and $x$ is not $q_n$. So $x$ is irrational, and it is the limit in the new distance too. $\square$
+This is a distance. For each $s_n$ the way over a third point is never shorter: that is clear before the cut at $1$, and if one of two parts is cut to $1$, their sum is at least $1$. If points tend to an irrational $x$ in the usual sense, each $s_n$ tends to $0$. Since the far members of the sum are together as small as one likes, the new distance tends to $0$ too. And it is at least the usual distance. So the open sets are the same. If points $x_k$ come near to each other in the new distance, they do so in the usual one, and they have a limit $x$ on the line. For each $n$ the numbers $s_n(x_k, x_l)$ become small as well. So the $\frac1{x_k - q_n}$ stay below a bound, and $x$ is not $q_n$. So $x$ is irrational, and it is the limit in the new distance too. $\square$
 
-All the holes have been moved infinitely far away, one after the other, each with less weight than the one before. Surely one can do the same for the fractions, and move away the irrational numbers?
+No hole can be reached any more. The points of a sequence that runs to a hole do not come near to each other, whichever hole it is. And each hole has less weight in the sum than the one before, so that all of them fit in. Surely one can do the same for the fractions, and move away the irrational numbers?
 
 :::try broken
 Where does the proof break down for the fractions?
@@ -448,7 +448,7 @@ Suppose that $x < y$ have the same name $(m, q)$. Then $d(x, y) \le d(x, q) + d(
 So different numbers have different names. But the pairs of a whole number and a fraction can be numbered, and the real numbers cannot. This is a contradiction.
 :::
 
-It is worth seeing what was used. Near each point there is a fraction, so a list that can be numbered comes near to everything. With a distance, such a list always gives a list of open sets from which all open sets can be put together: the balls around the points of the list with the radii $1, \frac12, \frac13, \dots$ The instrument that rounds down has no such list. *It can be explored with a list of points, but not described with a list of claims.* With a distance the two would go together.
+It is worth seeing what was used. Near each point there is a fraction, so a list that can be numbered comes near to everything. With a distance, such a list always gives a list of open sets from which all open sets can be put together: the balls around the points of the list with the radii $1, \frac12, \frac13, \dots$ The instrument that rounds down has no such list: it would need for each number $x$ a set that contains $x$ and nothing to the left of it, and these sets are all different, as $x$ is the smallest number in its set. *It can be explored with a list of points, but not described with a list of claims.* With a distance the two would go together.
 
 :::read R:dev.top.base.construct.countable-lists | What a numbered list of open sets is good for
 :::
@@ -460,7 +460,7 @@ When do two numbers look the same for a long time?
 +++ Ours
 Let $x \neq y$ be two numbers. Let the distance be $1$ if their whole parts are different, where the whole part is the greatest whole number that is not above the number. Otherwise let it be $\frac1{10^n}$, where $n$ is the place of the first decimal in which they differ. (The decimals are those of what remains above the whole part, and never nines only from some place on.) If $x$ and $y$ agree up to the place $n$, and $y$ and $z$ too, then $x$ and $z$ do as well. So it is a distance. All points nearer to $x$ than $\frac1{10^n}$ are those that show the same as $x$ up to the place $n$. That is one look.
 
-Here the display prefers the finite decimals. At $3$ it cuts sharply, and at $\frac13$ it behaves as the usual looks do. There are only as many sharp places as one can number, and a distance can cope with that. With a sharp cut at *every* number, no distance can.
+Here the display prefers the finite decimals. At $3$ it cuts sharply, and at $\frac13$ it behaves as the usual looks do. There are only as many sharp places as one can number, and a distance can cope with that. With a sharp cut at *every* number, while the numbers to the right still come as near as one likes, no distance can.
 :::
 
 So the world of looks is wider than the world of distances. Distances lead to open sets, and one cannot go back: from one list of confirmable claims there may be many ways back to a distance, and from another one there is none.
@@ -507,7 +507,7 @@ So every table of distances between numbered points, however it was made, can be
 :::
 
 :::try below
-**What is known only from below.** You look for the longest winning series in an endless pile of old games. At each time you know a number that the true value surely exceeds, and these numbers come as near to the true value as one likes, but nobody tells you how near they are. So the confirmable claims about the value $x$ are "$x > a$", for each number $a$, and besides them only the claim that is always true and the one that is never true. Which functions $f$ from numbers to numbers can be passed on, that is, for which $f$ is each confirmable claim about $f(x)$ a confirmable claim about $x$?
+**What is known only from below.** You measure a winding path with straight strings from stake to stake, and put in more and more stakes. At each time you know a number that the true value surely exceeds, and these numbers come as near to the true value as one likes, but nobody tells you how near they are. So the confirmable claims about the value $x$ are "$x > a$", for each number $a$, and besides them only the claim that is always true and the one that is never true. Which functions $f$ from numbers to numbers can be passed on, that is, for which $f$ is each confirmable claim about $f(x)$ a confirmable claim about $x$?
 +++ A hint
 Let $x < y$. Each claim that is confirmable and true for $x$ is true for $y$.
 +++ Ours
@@ -542,7 +542,7 @@ And the looks reach farther than the rulers. A lamp that may come on, a program 
 
 :::found
 - Why any number of open sets have an open union, and only finitely many surely an open intersection
-- That no gate with two outcomes is always finished in time, and why computers work all the same
+- That a gate with two outcomes that treats equal cases equally is not always finished in time, and why computers work all the same
 - That whoever may read a program can confirm no more about its behaviour by a general method than one who only watches it
 - That the fractions of the line and of the plane are the same dust, and how to find the partner of each point
 - A ruler with which the irrational numbers are complete, and a proof that the fractions have none

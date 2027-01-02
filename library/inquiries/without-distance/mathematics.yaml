@@ -67,7 +67,7 @@
     scope: To be written.
 - id: six-four
   place: 'Try six'
-  claim: 'Let $C_{2k}$, $k \ge 2$, have the elements $p_1, \dots, p_k, a_1, \dots, a_k$ with $p_i \le a_i$ and $p_{i+1} \le a_i$ (indices modulo $k$), each element $\le$ itself, and no other relations. No element is idle. There is a map $C_6 \to C_4$ that preserves $\le$ and goes round once. Each map $C_4 \to C_6$ that preserves $\le$ goes round $0$ times.'
+  claim: 'Let $C_{2k}$, $k \ge 2$, have the elements $p_1, \dots, p_k, a_1, \dots, a_k$ with $p_i \le a_i$ and $p_{i+1} \le a_i$ (indices modulo $k$), each element $\le$ itself, and no other relations. For a closed walk of elements, each $\le$ or $\ge$ the next, count $+1$ for the steps $p_i\to a_i\to p_{i+1}$, $-1$ for the reverse ones and $0$ for staying, and call the sum divided by $2k$ the number of rounds. A map goes round as often as the image of the walk $p_1,a_1,p_2,\dots,a_k,p_1$. No element is idle. There is a map $C_6 \to C_4$ that preserves $\le$ and goes round once. Each map $C_4 \to C_6$ that preserves $\le$ goes round $0$ times.'
   lean:
     status: open
     scope: To be written.
@@ -97,7 +97,7 @@
     scope: To be written.
 - id: one-shadow
   place: 'The law "One shadow"'
-  claim: 'Let $R$ be the closed ring between two circles with the same centre in the plane. Let $A$ be $R$ with two disjoint segments, each of which has exactly one end in common with $R$, both on the outer circle, and let $B$ be $R$ with two such segments, one at the outer and one at the inner circle. Then $A \times [0, 1]$ and $B \times [0, 1]$ are homeomorphic, and $A$ and $B$ are not.'
+  claim: 'Let $R$ be the closed ring between two circles with the same centre in the plane. Let $A$ be $R$ with two disjoint segments, each of which has exactly one point in common with $R$, and this point is an end of the segment and lies on the outer circle, and let $B$ be $R$ with two such segments, one at the outer and one at the inner circle. Then $A \times [0, 1]$ and $B \times [0, 1]$ are homeomorphic, and $A$ and $B$ are not.'
   lean:
     status: open
     scope: To be written.
@@ -127,7 +127,7 @@
     scope: To be written.
 - id: many-guards
   place: 'Try guards'
-  claim: 'In a finite graph without rings of three or four vertices let each vertex have at least $d \ge 1$ neighbours. Then $d - 1$ guards, who move together, cannot catch a thief who plays well.'
+  claim: 'In a finite graph with at least one vertex and without rings of three or four vertices let each vertex have at least $d \ge 1$ neighbours. Then $d - 1$ guards, who move together, cannot catch a thief who plays well.'
   lean:
     status: open
     scope: To be written.
@@ -146,6 +146,36 @@
 - id: many-shapes
   place: 'Try many'
   claim: 'For each $n \ge 1$ there are $n$ compact subsets of the plane, no two homeomorphic, whose products with $[0, 1]$ are all homeomorphic.'
+  lean:
+    status: open
+    scope: To be written.
+- id: ring-and-tree
+  place: 'Try ring'
+  claim: 'In the game of the claim one-guard: on a ring with at least four vertices the thief can avoid the guard for ever, and on a finite tree the guard has a winning strategy.'
+  lean:
+    status: open
+    scope: To be written.
+- id: cores-compare
+  place: 'The text after the law "Only one core"'
+  claim: 'Call two maps $f,g$ between finite sets with reflexive and transitive relations joined if there is a chain of relation-preserving maps $f=h_0,\dots,h_m=g$ with $h_i\le h_{i+1}$ everywhere or $h_i\ge h_{i+1}$ everywhere for each $i$. Let $X,Y$ be such sets and $K,L$ what is left when idle elements are taken out of $X$ and of $Y$, one after the other, until there are none. There are relation-preserving maps $f:X\to Y$, $g:Y\to X$ with $gf$ joined to the identity of $X$ and $fg$ to that of $Y$ if and only if $K$ and $L$ are isomorphic.'
+  lean:
+    status: open
+    scope: To be written.
+- id: cannot-be-drawn-together
+  place: 'The text after Try leap'
+  claim: 'On the four points $N,S\le E,W$ the identity is not joined, in the sense of the claim cores-compare, to a constant map.'
+  lean:
+    status: open
+    scope: To be written.
+- id: idle-gives-guard
+  place: 'Try spaces'
+  claim: 'If a finite set with a reflexive and transitive relation can be stripped to one element by taking out idle elements one after the other, then in the graph of the claim space-to-town one guard has a winning strategy.'
+  lean:
+    status: open
+    scope: To be written.
+- id: shapes-all-reached
+  place: 'Try fourth'
+  claim: 'For a word $w\in\{0,1\}^8$ let $L(w)$ be the length of the longest block of equal neighbouring letters. For $P,Q\in\{1,\dots,8\}$ let $s(P,Q)$ be the number of pairs $(w,i)$ with $L(w)=P$ such that changing the $i$-th letter of $w$ gives a word with $L=Q$, divided by $8$ times the number of $w$ with $L(w)=P$. Let $P\to Q$ if $s(P,Q)\ge\frac1{10}$. Then from each $P\in\{2,\dots,8\}$ one reaches each $Q\in\{2,\dots,8\}$ by finitely many arrows, and no arrow leads from another shape to $1$.'
   lean:
     status: open
     scope: To be written.

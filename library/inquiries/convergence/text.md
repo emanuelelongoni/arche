@@ -13,7 +13,7 @@ Three people share a counter on their phones. Whoever buys an apple presses a bu
 :::piece phones
 :::
 
-*Try the simple rule first*: whoever receives a message adds the number in it to their own. Press each button once, and then send messages in some order until all three phones show the same. It will not be $3$.
+*Try the simple rule first*: whoever receives a message adds the number in it to their own. Press each button once, and then send messages. Can you bring all three phones to the same number again? Here each message arrives at once. So whoever receives one shows more than the sender, and you cannot.
 
 There is no first message and no last one that all three would agree on. Each phone has its own story. And yet we want to say: sooner or later all will show the right number.
 
@@ -59,6 +59,8 @@ After one call each phone knows at most two pieces. A phone that knew all four a
 
 What is the "sooner or later" here? Not a number of seconds. It is a *stage*: a set of messages that have arrived. Let us call a stage *later* than another one if it contains all its messages. Of two stages neither need be later. But they always have a common later one, the one at which both sets have arrived. And this is all that one needs in order to say that something settles.
 
+For one phone, $a_i$ is what it shows at the stage $i$.
+
 :::law What settles
 Let there be stages, at least one, such that any two have a common later one. Let a number $a_i$ belong to each stage $i$. We say that the numbers *settle at* $L$ if for each $\varepsilon > 0$ there is a stage from which on, at it and at all later ones, the distance from $a_i$ to $L$ is less than $\varepsilon$. They cannot settle at two different numbers.
 :::
@@ -72,6 +74,8 @@ Suppose that they settle at $L$ and at $M$, with $L \neq M$. Take $\varepsilon =
 
 For the second part let $L$ be the least number that is not exceeded by any $a_i$. For $\varepsilon > 0$ the number $L - \varepsilon$ is exceeded by some $a_i$, as $L$ is the least bound. At all stages later than $i$ the numbers are at least $a_i$ and at most $L$. So they are nearer to $L$ than $\varepsilon$.
 :::
+
+The phones are such a case. With the good rule the number on a phone never falls, and it is at most the number of apples.
 
 The places $1, 2, 3, \dots$ of a sequence are stages too, lined up. Here it is clear that one never needed the line. Nobody asked how many stages come before, and nobody asked which one comes next.
 
@@ -133,7 +137,7 @@ What do the numbers from $10^j$ to $10^{j+1} - 1$ weigh together? And those amon
 +++ Ours
 The sum of $\frac1k$ for $k$ from $a$ to $b - 1$ lies between $\ln \frac ba$ and $\ln \frac ba + \frac1a - \frac1b$, as one sees by comparing it with the area under $\frac1x$. So the numbers from $10^j$ to $10^{j+1} - 1$ weigh nearly $\ln 10$ together, with an error below $10^{-j}$. Those with a $1$ in front, from $10^j$ to $2 \cdot 10^j - 1$, weigh nearly $\ln 2$.
 
-All errors together stay below $\frac{10}9$. So up to $n$, with $k$ digits, the one weight is $k \ln 2$ and the other one $k \ln 10$, up to errors that stay below a fixed bound. The quotient tends to $\frac{\ln 2}{\ln 10} = \log_{10} 2$.
+All errors together stay below $\frac{10}9$. The last block may be cut off, and that changes each of the two weights by less than $4$. So up to $n$, with $k$ digits, the one weight is $k \ln 2$ and the other one $k \ln 10$, up to errors that stay below a fixed bound. The quotient tends to $\frac{\ln 2}{\ln 10} = \log_{10} 2$.
 :::
 
 :::try digits
@@ -165,7 +169,7 @@ In the sum of the weights the number of digits is what counts. Repeat the trick.
 +++ Ours
 Take all numbers for which the *number of digits* begins with $1$. So numbers with $1$ digit belong to it, and those with $10$ to $19$ digits, with $100$ to $199$ digits, and so on. Numbers with $d$ digits weigh about $\ln 10$ together, whatever $d$ is. So the share with these weights, up to the end of the numbers with $d$ digits, is about the share of the numbers up to $d$ that begin with $1$. And that does not settle.
 
-With weights such as $\frac1{k \ln k}$ one can deal with this set as well. Then there is a next one, and so on.
+There are weights that become small even faster, and they can deal with this set as well. But they too leave some sets open.
 :::
 
 :::read R:dev.ana.tauberian.methods.doubling-for-ever | How one gives a value to a sum that does not settle
@@ -174,7 +178,7 @@ With weights such as $\frac1{k \ln k}$ one can deal with this set as well. Then 
 # Somebody has to decide
 @ Can every bounded sequence get a value?
 
-Each way of averaging leaves some questions open. Let us ask for everything at once, and see what it costs.
+Each way of averaging that we tried leaves some questions open. Let us ask for everything at once, and see what it costs.
 
 We look for a rule LIM that gives a number to *each* bounded sequence $a = (a_1, a_2, a_3, \dots)$, and such that
 
@@ -211,7 +215,7 @@ Let $p$ be a voting rule. For each bounded sequence $a$ there is exactly one num
 :::try halving
 Prove that there is such an $L$, and only one.
 +++ A hint
-Let all $a_n$ lie between $u$ and $v$. Halve this stretch and let the places vote.
+Let all $a_n$ lie between $u$ and $v$. Is $L$ in the left half of this stretch or in the right one? Who could decide that?
 +++ Ours
 Cut the stretch from $u$ to $v$ into two halves, where the middle belongs to the left one. Each $a_n$ lies in exactly one of them. So for one half the set of the $n$ with $a_n$ in it is strong. Go on with this half, and so on. The halves shrink to a number $L$. For $\varepsilon > 0$ some half is shorter than $\varepsilon$ and lies near $L$. For $p$-most $n$ the number $a_n$ lies in it, so nearer to $L$ than $\varepsilon$.
 
@@ -258,7 +262,7 @@ With the means M one can do something that seemed impossible: draw a whole numbe
 
 Ada and Ben each draw a whole number in this way, independently of each other. Whoever has the larger one wins. Nobody has seen anything yet, and the game is fair.
 
-Ada looks at her number. It is large, say $8\,000\,000\,000$. But there are only finitely many numbers below it, and infinitely many above it. The chance that Ben's number is below hers, or equal, is $0$. She has lost, with certainty. Meanwhile Ben has looked at his number, and he knows the same about himself.
+Ada looks at her number. It is large, say $8\,000\,000\,000$. But there are only finitely many numbers below it, and infinitely many above it. The chance that Ben's number is below hers, or equal, is $0$. So the chance that she has not lost is $0$. Meanwhile Ben has looked at his number, and he knows the same about himself.
 
 :::piece draw
 :::
@@ -299,7 +303,7 @@ Now a much harder task. Each whole number $1, 2, 3, \dots$ is red or blue. We lo
 :::piece sums
 :::
 
-*Try to find four numbers whose fifteen sums have one colour.* For each of these colourings there is a trick. But what if somebody colours without any plan?
+*Try to find four numbers whose fifteen sums have one colour.* For the first three colourings there is a trick. For the last one, which has no plan, one can only search. But is there always something to find?
 
 :::law All sums
 However the numbers $1, 2, 3, \dots$ are coloured with finitely many colours, there is an endless sequence $x_1 < x_2 < x_3 < \dots$ such that all sums of finitely many different members of it have the same colour.
@@ -320,7 +324,7 @@ Check that $p + q$ is a voting rule again. Then explain why $(p + q) + r = p + (
 
 *Larger sets* are clear. *The rest.* If $A$ is not strong, then for $p$-most $m$ it is not true that $m + n$ lies in $A$ for $q$-most $n$. So for $p$-most $m$, for $q$-most $n$, the sum does not lie in $A$. So the rest is strong. Both cannot be strong, as their common part is empty.
 
-*Brackets.* On both sides $A$ is strong exactly if for $p$-most $k$, for $q$-most $m$, for $r$-most $n$, the sum $k + m + n$ lies in $A$.
+*Brackets.* Unfold the left side. The set $A$ is strong for $(p + q) + r$ if for $(p + q)$-most $s$ we have $s + n \in A$ for $r$-most $n$. And "for $(p + q)$-most $s$" means: for $p$-most $k$, for $q$-most $m$, with $s = k + m$. The right side is unfolded in the same way. So on both sides $A$ is strong exactly if for $p$-most $k$, for $q$-most $m$, for $r$-most $n$, the sum $k + m + n$ lies in $A$.
 :::
 
 :::try swap
@@ -355,7 +359,7 @@ So Hindman's theorem is a few lines, *if* there is a voting rule that is its own
 
 For a set $A$ of numbers let $[A]$ be the set of all voting rules for which $A$ is strong. Call a set of voting rules *closed* if it consists of all $p$ that belong to each of some given sets $[A]$. Two facts make this space good.
 
-- *It is compact.* If closed sets are given and any finitely many of them have a common member, then all of them have one. For then any finitely many of the sets $A$ that describe them have infinitely many numbers in common, and [there is a voting rule](A:top.compact.ultrafilter) for which all of them are strong.
+- *It is compact.* If closed sets are given and any finitely many of them have a common member, then all of them have one. For then any finitely many of the sets $A$ that describe them have infinitely many numbers in common. This remains so if one adds all sets that leave out only finitely many numbers. So [there is a voting rule](A:top.compact.ultrafilter) for which all of them are strong, and finite sets are not.
 - *Adding is continuous on the left.* For fixed $q$ the set of all $p$ with $p + q$ in $[A]$ is of the same kind again. It is $[B]$, where $B$ is the set of all $m$ with $m + n \in A$ for $q$-most $n$.
 
 :::try itself
@@ -432,7 +436,7 @@ Let $g(i)$ be greater than $f_1(i), \dots, f_i(i)$. Then $g(i) > f_k(i)$ for all
 
 Let $R_1, R_2, \dots$ be regions near the light. Let $f_k(i)$ be a height above which $R_k$ contains all posts of the column $i$, if there is one, and $0$ otherwise. Take away in each column all posts up to the height $g(i) + 1$. What is left is a region near the light. It contains none of the $R_k$, since in the column $i$, for large $i$, the post at the height $g(i) + 1$ lies in $R_k$ and not in it.
 
-So no list of regions near the light is enough, such that each region contains one of the list. *There are too many ways to come near.* A walker can take care of one demand after the other, and here the demands cannot be lined up.
+So no list of regions near the light is enough, such that each region contains one of the list. *There are too many ways to come near.* If a list were enough, a walker could meet one demand after the other, and would arrive. So where no walker arrives, no list is enough. (The converse is false. If a region had to contain nearly all posts of *every* column, no list would be enough either, but one could climb up a single column.)
 :::
 
 How many demands does one need, then? As many as functions are needed so that each function is exceeded by one of them from some column on. More than a list, by what was just shown. Whether one needs as many as there are functions at all, the usual axioms of set theory do not decide. This was found with the method that Paul Cohen invented in 1963.
@@ -444,7 +448,7 @@ Let $p$ be a voting rule on $1, 2, 3, \dots$ Say that a set of posts is strong i
 +++ Ours
 Let $R$ be a region near the light. For all columns $i$ from some column on, so for $p$-most $i$, it contains the posts at all heights $j$ but finitely many, so for $p$-most $j$. So $R$ is strong.
 
-Let $f$ be continuous at the light, where it has the value $c$. For $\varepsilon > 0$ the posts at which $f$ differs from $c$ by less than $\varepsilon$ contain a region near the light. So they are strong. So $c$ is the double limit: first $\operatorname{LIM}_p$ over the heights, then $\operatorname{LIM}_p$ over the columns. No single sequence of posts gives this for all $f$. The two limits in the right order do.
+Let $f$ be continuous at the light, where it has the value $c$. For $\varepsilon > 0$ the posts at which $f$ differs from $c$ by less than $\varepsilon$ contain a region near the light. So they are strong. That means: for $p$-most columns, $f$ differs from $c$ by less than $\varepsilon$ at $p$-most heights, and so the limit over the heights differs from $c$ by at most $\varepsilon$. This is so for each $\varepsilon$. So $c$ is the double limit: first $\operatorname{LIM}_p$ over the heights, then $\operatorname{LIM}_p$ over the columns. No single sequence of posts gives this for all $f$. The two limits in the right order do.
 :::
 
 If one exchanges the order, first the columns and then the heights, one arrives somewhere else: the set of all posts below the diagonal would be strong, and its rest is a region near the light. Here the order of "most" has become a place.
@@ -509,9 +513,9 @@ In 1987 Andreas Blass, Jeffry Hirst and Stephen Simpson found two bounds. From b
 :::ours
 **Our answer.** A sequence does two things at once. It says what comes later, and it lines everything up. Only the first is needed in order to settle down. Three phones without a common clock can agree, because any two states have a common later one. So stages replace the places $1, 2, 3, \dots$
 
-Stages can leave a question open. The share of the numbers that begin with $1$ swings for ever, and each way of averaging leaves some other question open. A voting rule leaves none open. It costs a good deal: nobody can write one down, and it does not treat all places alike. But in return one can calculate with "most" as if it were "all", and one can add votes, because one may say what comes first and what comes second. So a hard theorem on sums gets a short proof.
+Stages can leave a question open. The share of the numbers that begin with $1$ swings for ever, and each way of averaging that we tried leaves some other question open. A voting rule leaves none open. It costs a good deal: nobody can write one down, and it does not treat all places alike. But in return each statement or its contrary holds for most, and two that hold for most hold together. And one can add votes, because one may say what comes first and what comes second. So a hard theorem on sums gets a short proof.
 
-And sometimes a sequence cannot do it even though there are only countably many points. Around the light in the field there are too many ways to come near, and a walker can take care of only one after the other. Two limits in the right order arrive there.
+And sometimes a sequence cannot do it even though there are only countably many points. The light in the field is touched by all the posts together, but every walker misses some region around it for ever. Two limits in the right order arrive there.
 
 So what replaces a sequence is an answer to the question what "from now on" means. A place in a line, a stage, a strong set. The sequence is the case in which the demands themselves can be lined up.
 :::
@@ -520,7 +524,7 @@ So what replaces a sequence is an answer to the question what "from now on" mean
 - A rule for joining with which messages may arrive late, twice and in any order
 - Why no share of the numbers begins with $1$, and why $\log_{10} 2$ is a good answer all the same
 - A value for each bounded sequence, and what it costs
-- Why Ada and Ben are both sure to have lost
+- Why Ada and Ben, each with a look at their own number, both give themselves the chance $0$ to win
 - A limit that is its own double, and from it all sums in one colour
 - A field with countably many posts and a light that no walker reaches
 :::

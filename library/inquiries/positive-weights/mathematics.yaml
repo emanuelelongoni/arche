@@ -48,7 +48,7 @@
     status: open
     scope: To be written.
 - id: threads-halves
-  place: 'Try threads'
+  place: 'Try tip'
   claim: 'Let $b_0,\dots,b_n$ and $0\le t\le1$, and $b_i^0=b_i$, $b_i^{k+1}=(1-t)b_i^k+tb_{i+1}^k$ for $0\le i\le n-k-1$. For a list $c_0,\dots,c_n$ write $B(c;u)=\sum_i\binom niu^i(1-u)^{n-i}c_i$. Then $b_0^n=B(b;t)$, and for $0\le u\le1$ one has $B(b;tu)=B\bigl((b_0^0,b_0^1,\dots,b_0^n);u\bigr)$ and $B(b;t+(1-t)u)=B\bigl((b_0^n,b_1^{n-1},\dots,b_n^0);u\bigr)$.'
   lean:
     status: open
@@ -103,7 +103,7 @@
     scope: To be written.
 - id: nothing-crosses
   place: 'The law "Nothing crosses"'
-  claim: 'In the same situation the triangles $x_ux_vx_w$, for the triangles $uvw$ of the net, have pairwise no inner points in common, and their union is the polygon.'
+  claim: 'In the same situation the triangles $x_ux_vx_w$, for the triangles $uvw$ of the net, have pairwise no inner points in common, and their union is the polygon. Moreover $x_u\ne x_v$ for $u\ne v$, and the intersection of two of these triangles is empty or the convex hull of their common corners.'
   lean:
     status: open
     scope: To be written.
@@ -146,6 +146,18 @@
 - id: two-solutions
   place: 'Try roots'
   claim: 'The polynomial $p(t)=t^3+3t^2(1-t)-6t(1-t)^2+(1-t)^3$ has exactly two zeros in $(0,1)$, and it changes its sign at both.'
+  lean:
+    status: open
+    scope: To be written.
+- id: saw-the-polygon
+  place: 'Try saw'
+  claim: 'Let $P_0,\dots,P_n$ be points of the plane, $0<i<n$, $X$ a point of the segment $[P_{i-1},P_i]$ and $Y$ one of $[P_i,P_{i+1}]$. Let an affine function $f$ be not $0$ at $X$, $Y$ and all $P_j$. Then the list $f(P_0),\dots,f(P_{i-1}),f(X),f(Y),f(P_{i+1}),\dots,f(P_n)$ has at most as many changes of sign as $f(P_0),\dots,f(P_n)$, and the polygon $P_0\dots P_{i-1}XYP_{i+1}\dots P_n$ is at most as long as $P_0\dots P_n$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: pins-go-up
+  place: 'The text after Try threads'
+  claim: 'With $p$ as in the claim no-more-than-pins, if $b_0\le b_1\le\dots\le b_n$, then $p(s)\le p(t)$ for $0\le s\le t\le1$.'
   lean:
     status: open
     scope: To be written.

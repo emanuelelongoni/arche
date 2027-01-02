@@ -59,7 +59,7 @@ Let $P = w_1L_1 + \dots + w_kL_k$ with positive weights and the sum $1$, and sup
 Where the border of the map is curved, no segment passes through a pure light. So such a light has to be a lamp itself. On the curved part there are infinitely many of them. So no finite number of lamps is enough.
 :::
 
-The map knows even more. From about $570$ on, the border is almost straight. So a pure orange can be mixed from red and a yellowish green, and the eye does not notice. But near $500$ the border turns sharply. There every screen fails.
+The map knows even more. From about $570$ on, the border is almost straight. So a pure orange can be mixed from red and a yellowish green, and the eye does not notice. But round $520$ the border turns sharply. There a screen with three lamps loses much.
 
 With ten lamps there are many recipes for one colour. Do we ever need all of them?
 
@@ -73,7 +73,7 @@ That is [Carathéodory's theorem](A:geo.convex.caratheodory) in the plane. Here 
 Now change the weights to $w_i - sc_i$ and let $s$ grow from $0$. The colour and the sum of the weights do not change. As $\sum c_i = 0$, some $c_i$ is positive, and so some weight becomes smaller. At some moment a weight is $0$ for the first time. Stop there. One lamp is off, and nothing was negative. Go on until at most three are on.
 :::
 
-Remember this trick. *Move the weights along a direction that changes nothing that matters, until the first one meets the wall at zero.* Without the wall one would never have to stop, and would never win anything.
+Remember this trick. *Move the weights along a direction that changes nothing that matters, until the first one meets the wall at zero.* Because of the wall the first zero comes while all other weights are still allowed.
 
 :::read R:dev.geo.between.hull.the-dog-is-home | The points between two points and between many, and a dog that swam seven times
 :::
@@ -103,7 +103,7 @@ Say it with the points $P_i = (x_i, f(x_i))$. What is the set of all points on o
 Let $G$ be the set of points on or above the curve. With two points it contains the segment between them: the segment lies above, or on, the one between the points of the curve below them, and that one lies on or above the curve. So $G$ is convex. Then it contains every mixture of its points with weights that are not negative, by adding one point after the other. The centre of gravity of the $P_i$ is such a mixture. So it lies in $G$, and that is the claim.
 :::
 
-This is [Jensen's inequality](A:ana.ineq.jensen). For the car take $f(x) = x^3$ on the numbers from $0$ on. So for a given distance and a given time, an even speed is always best, whatever one does to the speed.
+This is [Jensen's inequality](A:ana.ineq.jensen). For the car take $f(x) = x^3$ on the numbers from $0$ on. So for a given distance and a given time an even speed is always best, if one may drive at finitely many speeds, one after the other.
 
 :::try product
 Show for positive numbers $a_1, \dots, a_n$ that $\sqrt[n]{a_1a_2 \cdots a_n} \le \frac{a_1 + \dots + a_n}n$.
@@ -116,15 +116,15 @@ On the left stands the root of the product.
 :::
 
 :::try polygon
-Of all polygons with $n$ corners on a given circle, and with the centre of the circle inside, which one has the greatest area?
+Of all polygons with $n$ corners on a given circle, and with the centre of the circle inside, show that none has a greater area than the regular one.
 +++ A hint
 Cut the polygon into triangles at the centre.
 +++ Another hint
-On which side of its segments does the curve of the sine lie between $0$ and $\pi$?
+On which side of its segments does the curve of the sine lie between $0$ and $\pi$? Look at its slope.
 +++ Ours
 Let the radius be $1$. Lines from the centre to the corners cut the polygon into $n$ triangles with angles $\alpha_1, \dots, \alpha_n$ at the centre. Each angle is between $0$ and $\pi$, and their sum is $2\pi$. The triangle number $i$ has the area $\frac12\sin\alpha_i$.
 
-Between $0$ and $\pi$ the sine is bent *downwards*. So the inequality holds the other way round:
+Between $0$ and $\pi$ the sine is bent *downwards*, for its slope, the cosine, only falls. So the inequality holds the other way round:
 $$\tfrac12\bigl(\sin\alpha_1 + \dots + \sin\alpha_n\bigr) \le \tfrac n2\sin\tfrac{2\pi}n .$$
 On the right stands the area of the regular polygon. So none is greater.
 :::
@@ -140,10 +140,10 @@ Between $P$ and $Q$ the guess is never too low, by what the word "bent upwards" 
 
 Now let $R$ lie beyond $Q$, so $R = (1 + s)Q - sP$ with $s > 0$. Then $Q = \frac{1}{1+s}R + \frac s{1+s}P$ is a mixture with positive weights. So $f(Q) \le \frac1{1+s}f(R) + \frac s{1+s}f(P)$, and this says
 $$f(R) \ge (1 + s)f(Q) - sf(P) .$$
-On the right stands the guess. So beyond $Q$ it is never too high. *With a negative weight the inequality turns round.*
+On the right stands the guess. So beyond $Q$ it is never too high. *With two points, one of them with a negative weight, the inequality turns round.* With more points either may happen.
 :::
 
-To guess between two things that one knows is something quite different from guessing beyond them. Between, the error stays in a cage. Beyond, it has no wall on the other side.
+So to guess between two things that one knows is something quite different from guessing beyond them: one errs to the other side. How large the error is, the two values do not say in either place.
 
 :::answer 1
 Answer again. **What changes when the weights must not be negative?** What does one know about a mean without knowing the weights?
@@ -173,7 +173,7 @@ Do it in two steps. First put the new points on the sides, and remove nothing.
 
 It is worth saying once more, for lists of numbers. The *changes* of a list are the places where the sign changes, when one leaves out all zeros. So $3, 0, -1, -2, 5$ has two changes.
 
-*If one inserts between two neighbours a number that lies between them, the number of changes remains the same. If one leaves out a number, it does not grow.*
+*If one inserts between two neighbours a number that lies between them, or is equal to one of them, the number of changes remains the same. If one leaves out a number, it does not grow.* A zero does no harm here: it is left out in the count, and its neighbours then stand side by side.
 
 Nobody can hide something between two neighbours as long as the weights are not negative. This small remark is strong. Here are the curves with which letters and cars are drawn. To the points $P_0, \dots, P_n$ belongs the curve
 $$C(t) = \sum_{i=0}^n \binom ni t^i(1-t)^{n-i}\,P_i , \qquad 0 \le t \le 1 .$$
@@ -183,8 +183,27 @@ All weights are at least $0$, and their sum is $1$.
 Let $b_0, \dots, b_n$ be real numbers and $p(t) = \sum_{i=0}^n \binom ni t^i(1-t)^{n-i}\,b_i$. Then for all $0 < t_1 < \dots < t_m < 1$ the list $p(t_1), \dots, p(t_m)$ has at most as many changes as the list $b_0, \dots, b_n$. So the curve $C$ changes the side of a line at most as often as the polygon $P_0P_1 \dots P_n$ does.
 :::
 
+For the proof we use the construction of Paul de Casteljau. Write the list $b_0, \dots, b_n$ in a row. Below each pair of neighbours $a, b$ write $(1 - t)a + tb$. So a shorter row comes up. Do the same with it, until a single number is left.
+
+:::try tip
+Show that this last number is $p(t)$. Show that the numbers at the right edge of the triangle, from bottom to top, are the pins for the part of the curve from $t$ to $1$.
++++ A hint
+Let $L$ stand for "take the left neighbour" and $R$ for "take the right one". How often does each $b_i$ come into the last number?
++++ Another hint
+Write $p(t) = \bigl((1 - t)L + tR\bigr)^n b_0$, where $L$ leaves the index as it is and $R$ raises it by one. What is $(1 - u)L + uR$ for $u = t + (1 - t)v$?
++++ Ours
+Let $R$ raise the index of a pin by one: $Rb_i = b_{i+1}$, and let $L$ leave it alone. The rows come from the first one by applying $W = (1 - t)L + tR$ again and again. As $L$ and $R$ may change places, the binomial formula holds:
+$$W^n b_0 = \sum_{i=0}^n \binom ni (1-t)^{n-i}t^i\, b_i = p(t) .$$
+
+At the right edge stand, from bottom to top, $W^nb_0, \; W^{n-1}b_1, \; \dots, \; b_n$, that is $W^{n-i}R^ib_0$ for $i = 0, \dots, n$. The curve with these pins has at the place $v$ the value
+$$\bigl((1 - v)W + vR\bigr)^n b_0 .$$
+But $(1 - v)W + vR = (1 - u)L + uR$ with $u = t + (1 - t)v$. So this value is $p(u)$. When $v$ runs from $0$ to $1$, then $u$ runs from $t$ to $1$.
+:::
+
+In the same way the left edge, from top to bottom, has the pins for the part from $0$ to $t$.
+
 :::try threads
-Prove it, with the construction of Paul de Casteljau. Write the list $b_0, \dots, b_n$ in a row. Below each pair of neighbours $a, b$ write $(1 - t)a + tb$. So a shorter row comes up. Do the same with it, until a single number is left, and that is $p(t)$. The numbers at the left edge of this triangle, from top to bottom, are the list for the part of the curve from $0$ to $t$. Those at the right edge, from bottom to top, are the list for the part from $t$ to $1$.
+Prove the law.
 +++ A hint
 How does one get from the first row to the left edge and the right edge together, by inserting and leaving out?
 +++ Another hint
@@ -197,7 +216,7 @@ Begin with $t = t_1$. The right edge is the list for the part of the curve behin
 For the curve let $b_i$ be the height of $P_i$ above the line, negative on the other side. Then $p(t)$ is the height of $C(t)$, for the height of a mixture is the mixture of the heights.
 :::
 
-So whoever pulls the pins knows in advance what the curve can do. If the pins go up all the time, so does the curve. If they turn only to the left, so does the curve. It has no wave that the pins do not have.
+So whoever pulls the pins knows in advance what the curve can do. If the pins go up all the time, so does the curve, for then a level line meets the polygon at most once. In no direction has it a wave that the pins do not have.
 
 But it does not go through the pins. Can one have both?
 
@@ -211,7 +230,7 @@ Take the heights $0, 0, 0, 1$ one after the other. Between the two in the middle
 The weights $-\frac1{16}, \frac9{16}, \frac9{16}, -\frac1{16}$ have the sum $1$, but two are negative. So the new number need not lie between its neighbours, and a change can come up where none was.
 :::
 
-That is the price. The one curve goes through the points and sometimes swings. The other one never swings, and passes by the points. Whoever draws a car takes the second one.
+This rule pays a price. Its curve goes through the points and sometimes swings. The other one never swings more than its pins, and passes by the points. Whoever draws a car takes the second one.
 
 # A net that untangles itself
 @ What happens if every knot goes to the middle of its neighbours?
@@ -238,7 +257,7 @@ So in no direction does a free knot lie higher than all nails. A point outside t
 :::
 
 :::try one
-Show that there is exactly one state of rest, for every choice of the weights.
+Suppose again that from every free knot one can walk to a nail. Show that there is exactly one state of rest, for every choice of the positive weights.
 +++ A hint
 How many equations and how many unknowns are there? What is the difference of two states of rest?
 +++ Ours
@@ -247,14 +266,14 @@ For each coordinate there are as many linear equations as free knots, and as man
 
 So nothing depends on how the net was tangled at the beginning. The place of every knot is decided by the nails and the threads. But why are there no crossings at the end? The equations know nothing about crossings.
 
-William Tutte proved it [in 1963](https://en.wikipedia.org/wiki/Tutte_embedding): if a net *can* be drawn without crossings, and it hangs together well enough, then this drawing without any art is one without crossings. Whoever has a net only as a list of threads gets a drawing for nothing.
+William Tutte proved it [in 1963](https://en.wikipedia.org/wiki/Tutte_embedding): suppose that a net *can* be drawn without crossings, and that it hangs together well enough. Take one of the regions of such a drawing, and nail the knots on its border, in their order, to the corners of a convex polygon. Then the net comes to rest without crossings. So one need not know the places of the other knots at all.
 
 :::try cube
 Draw the net of the edges of a cube. Nail the four corners of one face to the corners of a square, and give all threads the same strength. Where are the other four knots?
 +++ A hint
 Guess by what the picture must look like, and check.
 +++ Ours
-Let the nails be $P_1, \dots, P_4$, going round, with the middle of the square at $0$. We guess that the free knots are $Q_i = s \cdot P_i$ with one number $s$. The knot $Q_1$ has the neighbours $P_1$, $Q_2$ and $Q_4$. So we need $3sP_1 = P_1 + sP_2 + sP_4$. As $P_4 = -P_2$, this says $3s = 1$. So the inner square is a third as large as the outer one. Since there is only one state of rest, this is it.
+Let the nails be $P_1, \dots, P_4$, going round, with the middle of the square at $0$. We guess that the free knots are $Q_i = s \cdot P_i$ with one number $s$. The knot $Q_1$ has the neighbours $P_1$, $Q_2$ and $Q_4$. So we need $3sP_1 = P_1 + sP_2 + sP_4$. As $P_4 = -P_2$, this says $3s = 1$. So the sides of the inner square are a third as long as those of the outer one. Since there is only one state of rest, this is it.
 :::
 
 *Now give one thread a negative strength*, in the piece. It does not pull, it pushes. The rest of the net can bear it for a while. Then a crossing comes up.
@@ -301,7 +320,7 @@ An inner knot is a mean of its neighbours. Can all of them be higher?
 +++ Ours
 Let $v$ be an inner knot. If not all its neighbours have the same height as $v$ in the new drawing, then one is truly higher and one truly lower, as the height of $v$ is their mean with positive weights. If all have the same height, we ask the old drawing. There $v$ lies inside, with triangles all round it, so there too some neighbour is higher and some is lower. So on the walk round $v$ there is a change, and as one comes back to the beginning, there are at least two.
 
-The outer knots are the corners of a convex polygon. From its highest corner one goes down on both sides to the lowest one. So each other corner has on the border one neighbour above it and one below it, and that makes at least one change.
+The outer knots are the corners of a convex polygon. From its highest corner one goes down on both sides to the lowest one. So each other corner has on the border one neighbour above it and one below it, and that makes at least one change. (Two outer knots can have the same height only at the ends of a top or a bottom side that is level. Whichever order the old drawing gives them, the sentence remains true.)
 :::
 
 Now add. The sum is at least $2i + (a - 2)$. But it is equal to $T$, and that is the same number. *So nowhere is there room for one more.* Each inner knot has exactly two changes. Each outer knot has exactly one, except the highest and the lowest, which have none. And this is true for every direction in the new drawing, and for every choice in the old one.
@@ -339,10 +358,12 @@ Walk with a point from outside into the polygon, and count in how many triangles
 +++ Ours
 All knots lie in the polygon, so all triangles do. Outside, a point is in no triangle. Move it, on a way that passes through no knot. The number of triangles in which it lies can change only when it crosses a thread. If it crosses a side of the polygon, it enters exactly one triangle, as this side belongs to only one. If it crosses an inner thread, it leaves one of its two triangles and enters the other, for they lie on different sides. Threads that it crosses at the same moment do not disturb each other. So inside the number is always $1$.
 
-So no two triangles have inner points in common, and they fill the polygon. As the sides are the same threads as before, it is a net of triangles as the law says.
+So no two triangles have inner points in common, and they fill the polygon.
+
+It remains to see that no knot lies on a side of a triangle to which it does not belong, and no two knots at one place. Go round an inner knot $v$. By the last task each triangle follows the one before it on the other side of their common thread. So they all go round in the same sense. And they go round only once, for otherwise there would be more than two changes. So the triangles at $v$ alone already cover a small disc round $v$. If $v$ lay in another triangle too, inside or on the border, this one would have inner points in common with one of them. At an outer knot the triangles fill the angle of the polygon in the same way. So two triangles can meet only in a common corner or a common side.
 :::
 
-Look back at where positive weights were used. Only once, in one line: a knot has a neighbour above it and one below it. Everything else is counting.
+Look back at where positive weights were used. It was always through the same fact: a free knot is never higher than all its neighbours. Everything else is counting.
 
 # Half a person
 @ Can one do without halves?
@@ -378,7 +399,7 @@ In a town with $n$ families each family chooses a point of the same finite set $
 Let $Q$ be the point. Then $nQ$ is a sum of $n$ mixtures, each equal to $Q$. By the law all but at most two of them can be replaced by points of $A$. The other two families take any point of $A$ that occurs in their mixture. A mixture is at most $D$ away from each point of $A$, since it lies in the convex region. So the sum is wrong by at most $2D$, and the average by at most $\frac{2D}n$.
 :::
 
-For a million families the error is nothing. The number of those who are left with a half does not depend on how many there are. It depends only on how many things are counted.
+For a million families the error is almost nothing. The bound for the number of those who are left with a half does not depend on how many families there are. It depends only on how many things are counted.
 
 But what if *many* things are counted, more than there are people?
 
@@ -413,7 +434,7 @@ What happens to a group? As long as it is large, its sum remains $0$. From the m
 
 József Beck and Tibor Fiala proved this in 1981. It is the trick with the lamps for a third time: change what does not matter, until somebody stands at the wall.
 
-They guessed that much better teams exist, with a difference of about $\sqrt t$ only. This was open for more than forty years.
+They guessed that much better teams exist, with a difference of at most some fixed number times $\sqrt t$. This was open for more than forty years.
 
 # Your turn
 @ What can you do without going below zero?
@@ -480,7 +501,7 @@ For the last time. **What changes when the weights must not be negative?** What 
 
 What one gets is a cage. A mean lies between the smallest and the greatest. So a curve has no wave that its pins do not have, and a bent scale always errs to the same side. In a net no free knot can be higher than all its neighbours, and this alone, with some counting, keeps all threads apart.
 
-And one gets a wall. If a mixture can be changed without changing the result, one goes on until a weight is zero. So three lamps are enough for each colour, almost every family gets a whole thing, and two teams can be fair in all groups at once. Without the zero there would be nothing to arrive at.
+And one gets a wall. If a mixture can be changed without changing the result, one goes on until a weight is zero. So each colour that many lamps can mix needs only three of them, and almost every family gets a whole thing. And with a wall at $1$ and at $-1$ two teams come out that are nearly equal in all groups at once.
 :::
 
 :::found
@@ -488,5 +509,5 @@ And one gets a wall. If a mixture can be changed without changing the result, on
 - Why an even speed is cheapest, and why a guess beyond what one knows errs the other way round
 - Curves that change sides at most as often as their pins, by inserting and leaving out
 - A tangled net that comes to rest without a crossing, and a proof in which there is no room for one turn more
-- Two teams that are fair in every group, however many groups there are
+- Two teams that are nearly equal in every group, however many groups there are
 :::

@@ -56,7 +56,7 @@ If on one evening $A$ and $C$ are different, then $B$ is different from one of t
 The neighbours claimed $1 + 1 + 1 = 3$. That is too much by a whole unit. So the contradiction has a size, and the size belongs to no single report.
 
 :::try build
-Now let each lamp be on for half of the time, and let $x$, $y$ and $z$ be three numbers from $0$ to $1$ with $x + y + z \le 2$, none greater than the sum of the other two. Show that there is a window with $x$ as the difference of $A$ and $B$, $y$ of $B$ and $C$, and $z$ of $A$ and $C$.
+Now let each lamp be on for half of the time, and let $x$, $y$ and $z$ be three fractions from $0$ to $1$ with $x + y + z \le 2$, none greater than the sum of the other two. Show that there is a window with $x$ as the difference of $A$ and $B$, $y$ of $B$ and $C$, and $z$ of $A$ and $C$.
 +++ A hint
 There are four kinds of evenings: all three alike, or $A$ alone is different, or $B$ alone, or $C$ alone. What shares must they have?
 +++ Ours
@@ -112,7 +112,7 @@ With $135$ added, the report $123$ shares the things $1$ and $3$ with the others
 The fourth report has not repaired anything. In the bad example nobody can write it, as it would have to agree with each of the other three. *The contradiction was there before, but no pair could see it. Now one pair can.*
 :::
 
-So more reports can make a pattern safe. What counts is that there is somebody who sees what others have in common.
+So more reports can make a pattern safe. What counts is that a single report sees everything that one report shares with all the others.
 
 :::try chains
 Let things stand in a row, and let each report see a piece of the row without gaps. Show that agreement in pairs is always enough.
@@ -161,7 +161,7 @@ For the circles the ridge is always at a right angle to the direction to the mid
 
 *Loop.* Let the ridges come from below and go back down. Above the end of the loop they run from left to right, and at the two sides up and down. Below the end, inside of the loop, they also run up and down. If we walk from the right side over the top to the left, the direction goes from upright over level to upright, a half turn in the sense of our walk. On the way back below nothing changes. So the number is $1$.
 
-*Triangle.* Between the three bundles one meets three corners. In each sector, a third of the way round, the ridges bend the other way. By symmetry each third adds the same. One third of the way round, the picture looks the same but turned by $120$ degrees. The direction has come there by turning back by $60$ degrees, for these differ by a half turn, and for a line that is the same. Three times this is a half turn backwards. So the number is $-1$.
+*Triangle.* The picture looks the same after a third of a turn, so each third of the way adds the same. Begin on the right, where a ridge points to the middle, $30$ degrees above level. At the top the ridges run level. So on this way, over $60$ degrees, the direction has turned back by $30$ degrees. The picture is also the same in a mirror, so on the next $60$ degrees it turns back by $30$ more. There again a ridge points to the middle. So in a third of the way it turns back by $60$ degrees. Three times this is a half turn backwards. So the number is $-1$.
 :::
 
 :::law What the rim knows
@@ -244,7 +244,7 @@ A cube has four long diagonals. What does a step do with them?
 +++ Another hint
 After each round trip the number of steps is even.
 +++ Ours
-Each rotation of the cube rearranges its four long diagonals, and different rotations give different rearrangements. There are $24$ of both, so each rearrangement occurs exactly once.
+Each rotation of the cube rearranges its four long diagonals, and [different rotations give different rearrangements](A:grp.zoo.s4-cube). There are $24$ of both, so each rearrangement occurs exactly once.
 
 A step is a quarter turn about a level axis, if one forgets that the cube moves on. It takes the four diagonals round in a ring of four. That is an odd rearrangement: it can be made from three exchanges. On a round trip one goes as often to the right as to the left and as often up as down, so the number of steps is even. So the rearrangement is even, and there are $12$ even ones.
 
@@ -277,7 +277,7 @@ Put the tetrahedron on a triangle and give each of its corners the name of the p
 So after each step each corner stands on a point with its own name. When the tetrahedron comes back to its first triangle, each corner stands where it stood.
 :::
 
-So it is the corners that decide. If nothing happens round each single corner, nothing happens on the whole board, for the board has no holes. This is the law about the rim once more.
+So it is the corners that decide. If nothing happens round each single corner, nothing happens on the whole board, for the board has no holes. A round trip can be pulled together over one point of the board after the other, and each time nothing changes.
 
 # Everybody at the same time
 @ Can a choice that exists be found without anybody who sees the whole?
@@ -323,7 +323,7 @@ After the first round all numbers are at most $2 \cdot 266 - 1 = 531$, so they h
 So *five* rounds are enough. From here on it does not become better: with three digits one can again get all numbers from $0$ to $5$.
 :::
 
-This is called [deterministic coin tossing](https://doi.org/10.1016/S0019-9958(86)80023-7), by Richard Cole and Uzi Vishkin. Each round makes of a number about the number of its digits. There is hardly anything that shrinks as fast.
+This is called [deterministic coin tossing](https://doi.org/10.1016/S0019-9958(86)80023-7), by Richard Cole and Uzi Vishkin. Each round makes of a number one that is less than twice the number of its digits. There is hardly anything that shrinks as fast.
 
 :::try last
 Now there are six colours, $0$ to $5$. Get from them to three, in three more rounds.
@@ -336,15 +336,19 @@ In the first of these rounds everybody with the colour $5$ takes a colour among 
 So eight rounds are enough for a table with as many people as there are atoms. Each needs to know only what stands up to eight seats away. With two colours it is quite different.
 
 :::try two
-Let the number $n$ of people be even, so that two colours are enough. Show that there is no rule with which everybody finds their colour after $r$ rounds, if $4r + 4 \le n$.
+Let the number $n$ of people be even, so that two colours are enough. Show that there is no rule with which everybody finds their colour after $r$ rounds, if $2r + 4 \le n$.
 +++ A hint
-After $r$ rounds a person knows only what stands up to $r$ seats away. Take two persons whose surroundings do not meet.
+After $r$ rounds a person knows only what stands up to $r$ seats away. For which tables would two colours never do, whatever the rule?
 +++ Another hint
-Let somebody who sits far from both stand up and sit down elsewhere.
+Take a smaller table, with an odd number of people. What does a person there see, and could they see the same at the large table?
 +++ Ours
-Take two persons, Vera and Tom, such that the pieces of the table with the $2r + 1$ seats around them do not meet. Between the two pieces there are two gaps, with $n - 2(2r + 1) \ge 2$ people in them altogether. Let somebody from one gap stand up and sit down in the other one.
+Suppose that there is such a rule. Put $2r + 3$ people with different numbers round a small table, and let each use the rule. A person sees $r$ seats to each side, so $2r + 1$ different people.
 
-Vera and Tom know nothing of this, as in their surroundings nothing has changed. So both choose the same colours as before. But the distance from Vera to Tom along one side has changed by $1$. With two colours the colours take turns along the table. So Vera and Tom have the same colour exactly if this distance is even. Before and after this cannot both be right.
+Take two neighbours at the small table. Together they see $2r + 2$ people in a row, all different. Such a row can also stand at a large table with $n \ge 2r + 4$ people, with others on the remaining seats. There the rule is right, and the two neighbours get different colours. But they see the same at both tables. So they also get different colours at the small one.
+
+So the small table has two colours that take turns all the way round. But it has an odd number of seats, and that is impossible.
+
+So with two colours everybody has to see the whole table, or all seats but one.
 :::
 
 Three colours or two: both choices exist, and both can be checked by looking at neighbours. But the first can be *found* nearby, and the second cannot. The third colour is a reserve. Wherever two pieces of a colouring do not fit together, one can hide the mistake in it. With two colours the mistake can only be pushed on, all round the table.
@@ -368,7 +372,7 @@ Let us forget the rounds. Whatever is said in $r$ rounds, in the end each person
 
 *Windows of two.* A cell stands for two neighbours $x < y$. Press it to change its colour. The cells $(x, y)$ and $(y, z)$ must have different colours, for these are windows that follow each other. Up to which number do two colours suffice?
 
-To show that something is *not* possible we may make it easy for the rule. We only ask it to work where the numbers increase from seat to seat.
+To show that something is *not* possible we may make it easy for the rule. We only ask it to work where the numbers increase from seat to seat. The table shall have more people than the window, so that such a row can stand somewhere at it.
 
 :::law One seat fewer
 Let a rule with $c$ colours give different colours to $(x_1, \dots, x_k)$ and $(x_2, \dots, x_{k+1})$ whenever $x_1 < x_2 < \dots < x_{k+1}$ are whole numbers from $1$ to $N$, where $k \ge 2$. Then there is a rule with $2^c$ colours that does the same with windows of $k - 1$ numbers.
@@ -387,7 +391,7 @@ Suppose that $g(x_1, \dots, x_{k-1}) = g(x_2, \dots, x_k)$ for some $x_1 < \dots
 :::
 
 :::try tower
-Let a rule with three colours work with windows of $k$ numbers from $1$ to $N$. How large can $N$ be at most, for $k = 1, 2, 3, 4$? What does this say about a rule for all numbers?
+Let a rule with three colours work with windows of $k$ numbers from $1$ to $N$. Which bound for $N$ do you find, for $k = 1, 2, 3, 4$? What does this say about a rule for all numbers?
 +++ A hint
 What does a rule have to do with windows of one number?
 +++ Ours
@@ -396,7 +400,7 @@ With windows of one number the colours of $x$ and $y$ must differ for all $x < y
 For $k = 2$ we get from the rule another one with $2^3 = 8$ colours and windows of one number. So $N \le 8$. For $k = 3$ it is $N \le 2^8 = 256$, and for $k = 4$ it is $N \le 2^{256}$, a number with $78$ digits. In general it is a tower of twos with a three on top, and for each $k$ it is finite. So no rule with a fixed window works for all numbers.
 :::
 
-So for numbers up to $10^{80}$, which has $81$ digits, one needs windows of at least five, and so at least two rounds. We have found a way with eight. And for all numbers together no fixed number of rounds is enough. But what a comfort: to need one round more, the numbers must be so large that nobody could write them down.
+So for numbers up to $10^{80}$, which has $81$ digits, one needs windows of at least five at every table with five people or more, and so at least two rounds. We have found a way with eight. And no fixed number of rounds is enough for all tables and all numbers. But what a comfort: our eight rounds are enough for all numbers below $2^{2^{127}}$, and a greater one nobody could write down digit by digit.
 
 Nathan Linial [found this in 1987](https://doi.org/10.1137/0221015). It is a statement of a new kind about local and global. The common choice exists. Each can check it by looking left and right. Yet to make it one has to know something from ever farther away. And the proof is not a walk round the table. It is a game with sets of possibilities.
 
@@ -405,7 +409,7 @@ Show that for $k = 2$ the bound is exact: with $c$ colours there is a rule for t
 +++ A hint
 You have seen this rule already, or nearly.
 +++ Ours
-Write $x - 1$ and $y - 1$ in base two with $c$ digits. Let the colour of $(x, y)$ be the first place from the left at which they differ. As $x < y$, there $x - 1$ has the digit $0$ and $y - 1$ the digit $1$. If $(y, z)$ had the same colour, then at this place $y - 1$ would have the digit $0$. That is a contradiction. There are $c$ places, so $c$ colours.
+Write $x - 1$ and $y - 1$ in base two with $c$ digits. Let the colour of $(x, y)$ be the first place from the left at which they differ. As $x < y$, there $x - 1$ has the digit $0$ and $y - 1$ the digit $1$. If $(y, z)$ had the same colour, then at this place $y - 1$ would have the digit $0$. That is a contradiction. There are $c$ places, so $c$ colours. In particular, two colours suffice for the numbers up to $4$.
 :::
 
 # Your turn
@@ -454,7 +458,7 @@ Choose the hour in one town, and carry it along the roads.
 +++ Ours
 One has to check only the triangles: if one adds the signs on a trip round a triangle, minus signs for roads in the other direction, the sum must be $0$ up to multiples of $12$. This is necessary, as on a round trip one comes back to the same clock.
 
-It is sufficient. Choose any hour in one town. Carry it along the roads to every other town. If two ways lead to the same town, the one there and the other back is a round trip. Its sum is put together from the sums of triangles, so it is $0$. So both ways bring the same hour. Each sign is fulfilled, for one can carry the hour over this road last.
+It is sufficient. Choose any hour in one town, and carry it along the roads to every town that one can reach. (If some cannot be reached, begin there again.) If two ways lead to the same town, the one there and the other back is a round trip. Its sum is put together from the sums of triangles, so it is $0$. So both ways bring the same hour. Each sign is fulfilled, for one can carry the hour over this road last.
 
 There are $12$ solutions, for the hour in the first town can be chosen and then everything is determined. If the sum is not $0$ on some triangle, there is none.
 :::
@@ -472,9 +476,9 @@ What is still open concerns other networks than a ring. Let everybody have up to
 :::ours
 **Our answer.** Two that agree can always be joined. But the joint may be made in many ways, and a third may demand one in particular. So the trouble comes when one returns to something already decided, having gone round.
 
-Then there is a quantity that nobody on the way can see: the sum of the differences, the number of half turns, the third of a turn of the cube. It does not change if one chooses differently in one place. The mistake can be pushed on but not removed. So it has a size and no place. Where one can take a region apart into small pieces, one has to check only round the single points or triangles. And where there is somebody who sees all that two others share, there is nothing to check but the pairs.
+Then there is a quantity that nobody on the way can see: the sum of the differences, the number of half turns, the third of a turn of the cube. If one bends the ridges a little in one place, the number of half turns does not change. The mistake can be pushed on but not removed. So it has a size and no place. Where one can take a region apart into small pieces, one has to check only round the single points or triangles. And where the reports can be taken away one after the other, each time one whose common part with all the rest is seen by a single other report, there is nothing to check but the pairs.
 
-But not every obstacle is a walk. Reports that see all lamps but one contradict each other though every two lamps are seen together. And at the round table the common choice exists, and still no fixed look around is enough to make it, because the rule would have to be prepared for too many possibilities.
+But not every obstacle is a walk. Reports that see all lamps but one can be impossible together, though every two of them agree and every two lamps are seen by somebody. And at the round table the common choice exists, and still no fixed look around is enough to make it for all tables and all numbers, because the rule would have to be prepared for too many possibilities.
 
 So local choices fail to agree for two quite different reasons. Either the whole has a property that no part has. Or there is a whole, but the parts do not know which one they belong to.
 :::
@@ -484,6 +488,6 @@ So local choices fail to agree for two quite different reasons. Either the whole
 - Patterns of reports that are safe, and why one more report can make a pattern safe
 - As many triangles as loops on a finger whose rim runs like an arch
 - A cube that comes back in twelve ways, and a tetrahedron that always comes back as it was
-- Three colours for a table of $10^{80}$ people in eight rounds, and why with two colours one has to look over about a quarter of the table to each side
-- Why no fixed number of rounds is enough for all numbers
+- Three colours for a table of $10^{80}$ people in eight rounds, and why with two colours one has to see almost the whole table
+- Why no fixed number of rounds is enough for all tables and all numbers
 :::

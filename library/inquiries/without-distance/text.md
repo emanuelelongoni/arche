@@ -52,7 +52,7 @@ Put a row of white squares on top of the board, and a column of black squares at
 +++ Ours
 Add a white row on top, and a black column on the left and on the right, beside the white row too. Pour paint on the new row, and let it run over edges through white squares. Suppose that it does not reach the lowest row of the board. Below the lowest row add a row of squares that we call dry.
 
-Now walk along the line that separates the wet squares from the others. Begin at the upper end of the line between the left black column and the new row, with the wet squares on the left hand. On the right hand there is always a square that is not wet. After each edge the line can be continued. If at a corner there are two ways to go on, because wet and not wet squares meet there crosswise, take the turn that keeps the same wet square on the left hand. So no edge is used twice in the same direction, and the walk can end only where the line meets the border of the whole picture a second time: at the upper end of the line between the new row and the right black column.
+Now walk along the line that separates the wet squares from the others. Begin at the upper end of the line between the left black column and the new row, with the wet squares on the left hand. On the right hand there is always a square that is not wet. After each edge the line can be continued. If at a corner there are two ways to go on, because wet and not wet squares meet there crosswise, take the turn that keeps the same wet square on the left hand. So from each edge one can also tell which one came before it, and the first has none before it. So no edge is used twice in the same direction, and the walk can end only where the line meets the border of the whole picture a second time: at the upper end of the line between the new row and the right black column.
 
 Each square on the right hand borders on a wet square with an edge. If it were white, it would be wet. So it is black, or it is one of the squares in the added lowest row. But it cannot be one of those, for then the lowest row of the board would be wet. So all squares on the right hand are black. Two of them that follow each other are equal or have a corner in common. They lead from the left black column to the right one. The last one in the left column and the first one after it in the right column enclose a part of the way on black squares of the board itself.
 :::
@@ -82,7 +82,7 @@ Look again at the squares on paper. Besides the squares there are edges and corn
 - the *edges*, without their ends;
 - the *corners*.
 
-Which cells are near to which? On paper one can say it exactly. Take any point of a corner, an edge or a face and ask what lies all around it. Around a point inside a face there is only this face. Around a point of an edge lie the edge and the two faces beside it. Around a corner lie the corner, four edges and four faces.
+Which cells are near to which? On paper one can say it exactly. Take any point of a corner, an edge or a face and ask what lies all around it. Around a point inside a face there is only this face. Around a point of an edge lie the edge and the two faces beside it. Around a corner inside the picture lie the corner, four edges and four faces.
 
 So we call a set of cells *open* if with each cell it contains all cells that lie around it: with an edge the two faces, with a corner its four edges and its four faces. Then a set of cells is open exactly if the region on paper that it covers is open.
 
@@ -129,7 +129,7 @@ What do you know about the four faces around a white corner?
 +++ Ours
 *Black.* If two black faces have an edge or a corner in common, this cell is black, and two steps lead over it. Conversely, let a way of steps lead through black cells. Each black edge or corner on it lies on the rim of a black face. Replace it by such a face, and leave the faces as they are. If two cells follow each other on the way, one lies on the rim of the other. So the two faces that we now have contain a common corner on their rims, or they are equal. So they are neighbours over an edge or a corner.
 
-*White.* If two white faces have an edge in common, is the edge white? It lies on the rims of these two faces only, so yes. Conversely, a way through white cells: each face on whose rim a white edge or a white corner lies is white, otherwise the edge or corner would be black. So we may replace each edge by one of its faces, and each corner by one of its four. All of these are white. Two cells that follow each other now have faces that lie around one white edge or around one white corner. The faces around a white corner are all white, and one can go from each to each over edges.
+*White.* If two white faces have an edge in common, is the edge white? It lies on the rims of these two faces only, so yes. Conversely, a way through white cells: each face on whose rim a white edge or a white corner lies is white, otherwise the edge or corner would be black. So we may replace each edge by one of its faces, and each corner by one of the faces around it. All of these are white. Two cells that follow each other now have faces that lie around one white edge or around one white corner. The faces around a white corner are all white, and one can go from each to each over edges.
 :::
 
 *So the trick was no trick.* Eight neighbours for black and four for white is exactly what comes out if the corner belongs to somebody. Whoever owns the rims may pass through the corners. And if white wins, the rules are exchanged.
@@ -139,13 +139,13 @@ That a surface can be made of finitely many cells in this way stands already in 
 Can anything *move* in such a space? A motion is a continuous map from a stretch of time. Time is a real line, and the space has finitely many cells. That sounds as if the thing would have to jump.
 
 :::try timetable
-Something moves from a face $A$ over an edge $e$ into the neighbouring face $B$. At which times can it be where? Show that it can be on the edge for a single moment, and that it cannot pass from $A$ to $B$ without touching the edge (or a corner).
+Something moves from a face $A$ over an edge $e$ into the neighbouring face $B$. At which times can it be where? Show that it can be on the edge for a single moment, and that it cannot pass from $A$ to $B$ if it is never in another cell than these two.
 +++ A hint
 A motion is continuous if for each open set of cells the times at which one is in it form an open set.
 +++ Ours
 The set that contains only $A$ is open, and so is the one with only $B$. So the times in $A$ must form an open set of times, for instance all times before noon, and those in $B$ another one, for instance all times after noon. At noon itself one is on the edge. An open set that contains the edge contains $A$ and $B$ too, and the times in it are all times.
 
-Without the edge the whole time would be divided into two open parts, one for $A$ and one for $B$. But a stretch of time hangs together.
+With only $A$ and $B$ the whole time would be divided into two open parts, one for $A$ and one for $B$. But a stretch of time hangs together.
 :::
 
 So there are motions in a space with three cells. One is in a face for a while, and at a moment that has no length one is on the edge. That is just how we speak of crossing a border.
@@ -159,12 +159,14 @@ Answer again. **What is a space when there is no distance?** What does one have 
 
 Cut a circle at two places. Then it has four cells: two points, $N$ and $S$, and two arcs, $E$ and $W$. Each of the two points lies on the rim of both arcs. This is a space with four points. Is it still round?
 
+We now call any finite set of cells a *finite space* if it is said which cells lie around which. We write $x \le y$ if $y$ lies around $x$. Each cell lies around itself, and what lies around a cell around $x$ lies also around $x$. A set is open if it contains with each cell all cells around it. And a map between two finite spaces is continuous [exactly if it keeps this relation](A:top.nearness.preorders): if $x \le y$, then $f(x) \le f(y)$.
+
 :::try round
 A walker goes round through the cells: $N, E, S, W, N$. Count for each step one quarter, with $+$ in the sense $N, E, S, W$ and with $-$ in the other, and $0$ if one stays. Why is the sum of a closed walk always a whole number of rounds? Now change the walk a little: replace each of its cells $x_i$ by a cell $y_i$ around it, so $x_i \le y_i$, such that the $y_i$ are a closed walk again. Why is the number of rounds the same?
 +++ A hint
 Which steps are possible at all? Look at four cells $x_i, \ y_i, \ y_{i+1}, \ x_{i+1}$ and go round them.
 +++ Ours
-The only steps are between a point and an arc, or none. Mark the quarters of the circle with $0, 1, 2, 3$, in the sense of the walk. Each step changes the mark by what we count, up to multiples of $4$. So at the end of a closed walk the sum of the quarters can be divided by $4$.
+The only steps are between a point and an arc, or none. Mark the cells $N, E, S, W$ with $0, 1, 2, 3$. Each step changes the mark by what we count, up to multiples of $4$. So at the end of a closed walk the sum of the quarters can be divided by $4$.
 
 Now for the change. Let us look at the small walk from $x_i$ to $y_i$, then to $y_{i+1}$, then to $x_{i+1}$ and back to $x_i$. If its sum is $0$, then the step from $x_i$ to $x_{i+1}$ counts the same as the way over the $y$. Add this up over the whole walk. The small steps from $x_i$ to $y_i$ occur once forwards and once backwards, so they cancel, and both walks have the same sum.
 
@@ -174,22 +176,22 @@ The small walk has four steps. So its sum could be different from $0$ only if it
 Steps of this kind are the small motions of a finite space. Let $f$ and $g$ be two continuous maps into a finite space, and let $f(x) \le g(x)$ for each $x$. Then $f$ can be moved into $g$ without a break.
 
 :::try leap
-Prove it. Let $f$ be valid before noon and $g$ after noon. Which of the two must be valid at noon itself?
+Prove it. Let $f$ be valid before noon and $g$ after noon. Which of the two can always be valid at noon itself?
 +++ A hint
 For an open set $U$ consider all pairs $(x, t)$ of a point and a time that are sent into $U$.
 +++ Ours
-At noon $f$ must still be valid. Let $U$ be open. If $f(x)$ lies in $U$, then $g(x)$ does too, because it lies around $f(x)$. So the pairs $(x, t)$ that are sent into $U$ are these: all $(x, t)$ with $f(x) \in U$, at every time, and all $(x, t)$ with $g(x) \in U$ and $t$ after noon. Both are open sets of pairs, and so is their union. So the motion is continuous.
+Let $f$ still be valid at noon. Let $U$ be open. If $f(x)$ lies in $U$, then $g(x)$ does too, because it lies around $f(x)$. So the pairs $(x, t)$ that are sent into $U$ are these: all $(x, t)$ with $f(x) \in U$, at every time, and all $(x, t)$ with $g(x) \in U$ and $t$ after noon. Both are open sets of pairs, and so is their union. So the motion is continuous.
 
-If $g$ were valid at noon already, take an $x$ with $f(x) \ne g(x)$, a corner and a face, say. The times at which one is in the face would have a first moment, noon, and that is not an open set of times. *At the moment of the change one is on the rim.*
+If $g$ were valid at noon already, it could go wrong. Take an $x$ with $f(x) \ne g(x)$, a corner and a face, say. The times at which one is in the face would have a first moment, noon, and that is not an open set of times. *At the moment of the change one is on the rim.*
 
 If one runs the motion backwards, $g$ moves into $f$.
 :::
 
-So a motion in a finite space is a chain of such leaps, up to cells around or down to cells on the rim. And what was proved about the walk says: *in the space with four points a walk round the circle cannot be drawn together by such leaps.* The four points have a hole.
+Such leaps, up to cells around or down to cells on the rim, can be put one after the other. And what was proved about the walk says: *in the space with four points a walk round the circle cannot be drawn together by such leaps.* The four points have a hole.
 
 This is no accident. In 1966 Michael McCord [proved](https://doi.org/10.1215/S0012-7094-66-03352-7) that for each figure that is built from finitely many triangles there is a finite space that has the same holes in all dimensions, in the sense that the same closed ways, and the same spheres, can be drawn together in both. One takes the cells.
 
-But how many cells are needed? A large screen with a single hole has thousands. Most of them are idle.
+But how many cells are needed? A large screen with a single hole has thousands. But most of them can be taken out, one after the other.
 
 :::law Idle cells
 A cell $x$ is *idle* if there is another cell $y$ such that one of these holds. Either $x \le y$, and each cell around $x$, other than $x$ itself, lies also around $y$. Or $y \le x$, and each cell on the rim of $x$, other than $x$ itself, lies also on the rim of $y$. If an idle cell is taken out, the rest is a space into which the whole can be moved by one leap, while all cells of the rest stay where they are.
@@ -238,7 +240,7 @@ Let $r$ be the map from $X$ to $K$ that comes from stripping, and $s$ the one fr
 By the first step the last map before staying is staying too: it is one leap up or down away from it. So is the one before it, and so on. So $r$ after $s$ leaves each cell of $K$ where it is. In the same way $s$ after $r$ leaves each cell of $L$ where it is. So $s$ from $K$ to $L$ and $r$ from $L$ to $K$ undo each other. Both are continuous, so they carry the relation in both directions. $\square$
 :::
 
-This is a theorem of Robert Stong, also from 1966. So finitely many steps decide whether two finite spaces can be moved into each other: strip both and compare.
+This is a theorem of Robert Stong, also from 1966. It also compares two different spaces. Let us say that two finite spaces *can be moved into each other* if there are continuous maps to and fro such that going there and back is joined with staying by a chain of leaps, on both sides. Each space can be moved into its core in this sense. If two cores can be moved into each other, then the proof of the second step says that the two maps undo each other. So finitely many steps decide the question: strip both and compare.
 
 :::try six
 Cut the circle at three places instead of two. So there are six cells, three points and three arcs. Show that none is idle. So the circle of six and the circle of four are different cores, though both come from the same circle. Is there a continuous map from the six to the four that goes round once? And from the four to the six?
@@ -265,11 +267,13 @@ Here is a game that seems to have nothing to do with all this. A guard and a thi
 *You are the guard.* In one of the towns you can win. In the others the thief escapes for ever, if he or she pays attention.
 
 :::try ring
-Show that a thief in a ring of four or more places always escapes. Show that a guard in a town without any ring (a tree) always wins.
+Show that a thief in a ring of four or more places always escapes. Show that a guard always wins in a town that hangs together, has finitely many places and has no ring (a tree).
++++ A hint
+In the ring, let the thief copy each step of the guard. In the tree, how many ways are there from the guard to the thief?
 +++ Ours
 In a ring of at least four places the thief begins at a place that is not next to the guard, and such a place exists. Whenever the guard moves one step, the thief moves one step in the same direction round the ring. When the guard stays, the thief stays. So the distances before the guard's turns are always the same, and the guard is never beside the thief when it is the guard's turn.
 
-In a tree the guard always goes one step towards the thief. There is only one way between them. The thief cannot pass the guard, so the part of the town in which the thief can move becomes smaller with each step of the guard.
+In a tree the guard always goes one step towards the thief. There is only one way between them. The thief cannot pass the guard, so the part of the town in which the thief can move becomes smaller with each step of the guard. As there are finitely many places, this comes to an end.
 :::
 
 When does the guard win? Think of the end. Just before the thief is caught, it is the thief's turn, and there is no place left. So every place to which the thief could go, and the thief's own place, are places which the guard can reach in one step or where the guard stands. Write $N[v]$ for the place $v$ together with its neighbours. Then $N[v]$ is contained in $N[w]$, where $v$ is the place of the thief and $w$ that of the guard. We say that $v$ is *cornered* by $w$.
@@ -282,6 +286,8 @@ Alain Quilliot found this in 1978, and Richard Nowakowski and Peter Winkler in 1
 
 :::try escape
 First half. Suppose that a town has at least two places and that none is cornered. Show that the thief always escapes.
++++ A hint
+The guard has come to $w$, and the thief is at $v$. What does it mean that $v$ is not cornered by $w$?
 +++ Ours
 *The beginning.* Let the guard stand at $w$. If each place were in $N[w]$, then any other place $v$ would be cornered by $w$, since $N[v]$ is contained in the whole. So there is a place outside $N[w]$, and the thief begins there.
 
@@ -291,9 +297,11 @@ First half. Suppose that a town has at least two places and that none is cornere
 :::try shadow
 Second half. Let $v$ be cornered by $w$, and let the town without $v$ be called $T'$. Show: a guard can win in the whole town exactly if a guard can win in $T'$.
 +++ A hint
+The guard knows how to win in $T'$, but the thief can go to $v$. Which place of $T'$ can the guard think of instead?
++++ Another hint
 Let the thief have a shadow. When the thief is at $v$, the shadow stands at $w$. Otherwise it is where the thief is.
 +++ Ours
-*From $T'$ to the town.* The shadow lives in $T'$, and it moves by the rules. For if the thief goes from $u$ to $v$, then $u$ lies in $N[v]$, so in $N[w]$, and the shadow goes from $u$ to $w$ or stays. The same holds for the way back. So the guard plays in $T'$ against the shadow and catches it. If the thief is where the shadow is, the game is won. Otherwise the thief is at $v$ and the guard at $w$. Now the thief has the turn and goes to a place in $N[v]$, so in $N[w]$, and the guard catches the thief with the next step.
+*From $T'$ to the town.* The shadow lives in $T'$, and it moves by the rules. For if the thief goes from $u$ to $v$, then $u$ lies in $N[v]$, so in $N[w]$, and the shadow goes from $u$ to $w$ or stays. The same holds for the way back. So the guard plays in $T'$ against the shadow and catches it. If the thief is where the shadow is, the game is won. Otherwise the thief is at $v$ and the guard at $w$. If the guard has the turn, one step from $w$ to $v$ ends the game. If the thief has the turn, he or she goes to a place in $N[v]$, so in $N[w]$, and the guard catches the thief with the next step.
 
 *From the town to $T'$.* The thief stays in $T'$. In thought the guard plays in the whole town and wins there. But whenever he or she should be at $v$, the guard goes to $w$ instead. These are allowed steps in $T'$, for the same reason as before. In the end the guard in thought reaches the thief, who is not at $v$. So the real guard is there too.
 :::
@@ -337,7 +345,7 @@ Answer a third time. **What is a space when there is no distance?** You have str
 # Two shapes, one shadow
 @ If two things become the same, were they the same before?
 
-Without distances shapes are soft. One must be careful about what "the same" means. Here are two flat figures. Each is a ring with two whiskers. In the figure $A$ both whiskers stand on the outer rim. In the figure $B$ one stands on the outer rim and the other on the inner one.
+Without distances shapes are soft. One must be careful about what "the same" means. Here are two flat figures. Each is a ring with two whiskers. In the figure $A$ both whiskers stand on the outer rim. In the figure $B$ one stands on the outer rim and the other on the inner one. In no figure do two whiskers stand in the same direction from the centre.
 
 :::piece slide
 :::
@@ -429,10 +437,10 @@ In a space of cells the following holds: what lies around a cell that lies aroun
 +++ Ours
 It does not hold. A word of the shape $8$ becomes one of the shape $4$ in a quarter of all changes. A word of the shape $4$ becomes one of the shape $2$ in more than a sixth. But no single change leads from $8$ to $2$: of the eight equal letters, one of the two sides of the changed letter keeps at least four. So $4$ lies around $8$, and $2$ lies around $4$, and $2$ does not lie around $8$.
 
-If one adds what is missing, one allows any number of changes. Then "around $P$" means: what can be reached from $P$ at all by easy changes. This is a space of cells. It answers the question where one can get to. But it does not know any longer whether it takes one step or fifty.
+If one adds what is missing, one allows any number of changes. Then "around $P$" means: what can be reached from $P$ at all by easy changes. This is a space of cells. It answers the question where one can get to. But it does not know any longer whether it takes one step or fifty. And it has lost nearly all that was one way. From $4$ one comes to $5$, from $5$ to $6$, from $6$ to $7$ and from $7$ to $8$, each time with a share of at least $\frac1{10}$. So after adding what is missing, $8$ lies around $4$ as well. In the same way each of the shapes from $2$ to $8$ lies around each other one. Only the shape $1$ can be left and not reached.
 :::
 
-Here the idea of a space comes to an end, and it is good to see where. Open sets know what is around what. They have no memory for the number of steps. For "can one get there?" that is no loss, it is the point. For "how soon?" one needs more than open sets and less than a distance.
+Here the idea of a space comes to an end, and it is good to see where. Open sets know what is around what. If $y$ lies around $x$, they do not say whether one step leads there or fifty. For "can one get there?" that is no loss, it is the point. For "how soon?" one needs more than open sets and less than a distance.
 
 :::read R:dev.top.nearness.axioms.all-around | Four rules for what lies around a point
 :::
@@ -482,6 +490,8 @@ With four cells the circle shows that one can get stuck.
 
 :::try many
 **Many shapes with one shadow.** For each number $n$ find $n$ flat figures of which no two are the same, but which all become the same when they are made thick.
++++ A hint
+The thick figure does not know on which rim a whisker stands. What does the flat figure know about the numbers?
 +++ Ours
 Take a ring with $2n - 1$ whiskers of which $k$ stand on the inner rim and the others on the outer one, for $k = 0, 1, \dots, n - 1$. In the thick figure one fin after the other can be carried from the inner side to the outer one, as above, each in a short piece of the tyre that contains no other fin. So all are the same as the figure with all fins outside. (In what order the whiskers stand round the rim does not matter: they are all alike, and a rim can be moved along itself so that the places go to any other places in the same order.)
 
@@ -503,9 +513,9 @@ The flat figures are different. As above, a homeomorphism carries rims to rims a
 
 Such a space can be small. Four points make a circle, and nobody can draw a walk around it together. One may strip what is idle, in any order, and always arrives at the same core. The same stripping decides whether a guard catches a thief. So a hole is not something that one sees. It is something round which one can run for ever.
 
-One also pays a price. Shapes become so soft that two different ones can be the same as soon as they are made thick. And the open sets do not count steps. If one only wants to know where one can get to, that is a relief. If one wants to know how soon, one needs more.
+One also pays a price. Shapes become so soft that two different ones can be the same as soon as they are made thick. And if one cell lies around another, the open sets do not say how many steps lie between them. If one only wants to know where one can get to, that is a relief. If one wants to know how soon, one needs more.
 
-And there are worlds in which a distance would be wrong, because near is not mutual. From a rare shape one comes easily to a common one, and hardly ever back.
+And there are worlds in which a distance would be wrong, because near is not mutual. From a rare shape one may come easily to a common one, and hardly ever back.
 :::
 
 :::found

@@ -31,7 +31,7 @@
     scope: To be written.
 - id: overlap
   place: 'Try overlap'
-  claim: 'If $0 \le x \le 1$ and $|a - x| < \frac1{100}$, then $a < 0.5$ implies $x < 0.6$, and $a \ge 0.5$ implies $x > 0.4$.'
+  claim: 'If $0 \le x \le 1$ and $|a - x| < \frac1{100}$, then $a < 0.5$ implies $x < 0.52$, and $a \ge 0.5$ implies $x > 0.48$.'
   lean:
     status: open
     scope: To be written.
@@ -67,7 +67,7 @@
     scope: To be written.
 - id: rings
   place: 'Try rings'
-  claim: 'Let $X$ be a countable metric space and $p \in X$ a point that is not isolated. Then there are radii $r_1 > r_2 > \dots$ with the limit $0$, none of which is a distance from $p$ to a point of $X$. For such radii the sets $\{x : d(x, p) < r_n\}$ are open and closed, and infinitely many of the sets $\{x : r_{n+1} < d(x, p) < r_n\}$ are not empty.'
+  claim: 'Let $X$ be a countable metric space and $p \in X$ a point that is not isolated. Then there are radii $r_1 > r_2 > \dots$ with the limit $0$, none of which is a distance from $p$ to a point of $X$. For such radii the sets $\{x : d(x, p) < r_n\}$ are open and closed, infinitely many of the sets $\{x : r_{n+1} < d(x, p) < r_n\}$ are not empty, and these sets together with $\{x:d(x,p)>r_1\}$ and $\{p\}$ cover $X$.'
   lean:
     status: open
     scope: To be written.
@@ -152,6 +152,24 @@
 - id: from-below
   place: 'Try below'
   claim: 'For $f\colon \mathbb R \to \mathbb R$ the following are equivalent. (a) For each real $b$ the set $\{x : f(x) > b\}$ is empty, or $\mathbb R$, or of the form $(a, \infty)$. (b) $f(x) \le f(y)$ for $x < y$, and for all real $x, b$ with $f(x) > b$ there is a $y < x$ with $f(y) > b$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: irrational-ruler
+  place: 'The law on the irrational numbers'
+  claim: 'Let $q_1,q_2,\dots$ be a list of all rational numbers and for irrational $x,y$ let $d(x,y)=|x-y|+\sum_{n\ge1}2^{-n}\min\bigl(1,\bigl|\frac1{x-q_n}-\frac1{y-q_n}\bigr|\bigr)$. This is a metric on the irrational numbers, it gives the usual open sets, and the irrational numbers are complete with it.'
+  lean:
+    status: open
+    scope: To be written.
+- id: no-countable-base
+  place: 'The text after Try distance'
+  claim: 'Let a set of real numbers be open if with each $x$ it contains $[x,x+r)$ for some $r>0$. There is no countable family of open sets such that each open set is a union of some of them.'
+  lean:
+    status: open
+    scope: To be written.
+- id: near-by-addresses
+  place: 'Try nearby'
+  claim: 'Let $X$ be a metric space and $W\subseteq X$ an open set with $p\in W$, and let $W\setminus\{p\}$ be the disjoint union of sets $W_1,W_2,\dots$ that are open and closed in $X$, such that each ball around $p$ contains all but finitely many $W_n$. Then a set $S$ with $p\in S$ contains a ball around $p$ if and only if it contains all $W_n$ from some $n$ on.'
   lean:
     status: open
     scope: To be written.

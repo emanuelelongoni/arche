@@ -25,7 +25,7 @@
     scope: To be written.
 - id: ears-suffice
   place: 'The law "Ears"'
-  claim: 'Let $V$ be a finite set, $S_1,\dots,S_m\subseteq V$ and for each $j$ let $p_j$ be a probability measure on $\{0,1\}^{S_j}$, such that $p_i$ and $p_j$ have the same marginal on $\{0,1\}^{S_i\cap S_j}$ for all $i,j$. Suppose that for each $j\ge2$ there is $i<j$ with $S_j\cap(S_1\cup\dots\cup S_{j-1})\subseteq S_i$. Then there is a probability measure on $\{0,1\}^V$ with the marginal $p_j$ on $\{0,1\}^{S_j}$ for each $j$.'
+  claim: 'Let $V$ be a finite set, $W$ a set, $S_1,\dots,S_m\subseteq V$, $N\ge1$, and for each $j$ let $u_j:\{1,\dots,N\}\to W^{S_j}$ be a list of $N$ rows, such that for all $i,j$ each element of $W^{S_i\cap S_j}$ occurs equally often among the restrictions of the rows of $u_i$ and of $u_j$. Suppose that for each $j\ge2$ there is $i<j$ with $S_j\cap(S_1\cup\dots\cup S_{j-1})\subseteq S_i$. Then there is a list $w:\{1,\dots,N\}\to W^V$ of $N$ rows such that for each $j$ each element of $W^{S_j}$ occurs equally often among the restrictions of the rows of $w$ and among the rows of $u_j$.'
   lean:
     status: open
     scope: To be written.
@@ -49,7 +49,7 @@
     scope: To be written.
 - id: rim-adds
   place: 'The law "What the rim knows"'
-  claim: 'Let $z_1,\dots,z_m$ be different points inside the closed unit disc $D$ of the plane, and let $f:D\setminus\{z_1,\dots,z_m\}\to S^1$ be continuous (the doubled direction of a ridge). Then the degree of $f$ along the unit circle is the sum of the degrees of $f$ along small circles around the points $z_i$, all walked in the same sense.'
+  claim: 'Let $z_1,\dots,z_m$ be different points in the open unit disc, let $D$ be the closed unit disc of the plane, and let $f:D\setminus\{z_1,\dots,z_m\}\to S^1$ be continuous (the doubled direction of a ridge). Then the degree of $f$ along the unit circle is the sum of the degrees of $f$ along small circles around the points $z_i$, all walked in the same sense.'
   lean:
     status: open
     scope: To be written.
@@ -115,7 +115,7 @@
     scope: To be written.
 - id: two-colours-far
   place: 'Try two'
-  claim: 'Let $n$ be even and $4r+4\le n$. There is no function $f$ from sequences of $2r+1$ different natural numbers to two colours such that for each arrangement of $n$ different natural numbers $x_0,\dots,x_{n-1}$ in a ring the colours $f(x_{j-r},\dots,x_{j+r})$ of neighbours $j$ and $j+1$ are different.'
+  claim: 'Let $n$ be even and $2r+4\le n$. There is no function $f$ from sequences of $2r+1$ different natural numbers to two colours such that for each arrangement of $n$ different natural numbers $x_0,\dots,x_{n-1}$ in a ring the colours $f(x_{j-r},\dots,x_{j+r})$ of neighbours $j$ and $j+1$ are different.'
   lean:
     status: open
     scope: To be written.
@@ -157,7 +157,19 @@
     scope: To be written.
 - id: clock-hours
   place: 'Try clocks'
-  claim: 'Let $G$ be a connected graph, and give each directed edge $(u,v)$ an element $d(u,v)\in\mathbb{Z}/12$ with $d(v,u)=-d(u,v)$. There is $h:V\to\mathbb{Z}/12$ with $d(u,v)=h(u)-h(v)$ for all edges if and only if the sum of $d$ along each closed walk is $0$, and then there are exactly $12$ such $h$.'
+  claim: 'Let $G$ be a connected graph, and give each directed edge $(u,v)$ an element $d(u,v)\in\mathbb{Z}/12$ with $d(v,u)=-d(u,v)$. There is $h:V\to\mathbb{Z}/12$ with $d(u,v)=h(u)-h(v)$ for all edges if and only if the sum of $d$ along each closed walk is $0$, and then there are exactly $12$ such $h$. If moreover each cycle of $G$ is, in the group of integer combinations of directed edges (with $(v,u)=-(u,v)$), an integer combination of triangles of $G$, it is enough that the sum along each triangle is $0$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: windows-from-tables
+  place: 'The text before the law "One seat fewer"'
+  claim: 'Let $r\ge0$, $n\ge2r+2$ and $N\ge n$. Suppose that $f$ gives to each sequence of $2r+1$ different numbers from $\{1,\dots,N\}$ one of three colours, such that for each arrangement of $n$ different numbers from $\{1,\dots,N\}$ in a ring the windows around neighbours get different colours. Then $f(x_1,\dots,x_{2r+1})\ne f(x_2,\dots,x_{2r+2})$ for all $x_1<\dots<x_{2r+2}$ in $\{1,\dots,N\}$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: eight-rounds-reach
+  place: 'The text after Try tower'
+  claim: 'For $k\ge1$ and a natural number $x<2^k$ the number that one round of "compare with the next" makes of it is at most $2k-1$. Five such rounds make of numbers below $2^{2^{127}}$ numbers from $0$ to $5$.'
   lean:
     status: open
     scope: To be written.

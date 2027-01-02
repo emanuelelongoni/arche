@@ -1,0 +1,58 @@
+reading: dev.nt.division.linear-equation.reached-from-two
+candidates:
+- title: Five to begin with
+  asks: >-
+    Two players take turns. Each of them names an integer greater than 0 that cannot be paid with coins of the values named so far, where coins of
+    every value may be used as often as one likes, and nobody gives change. Whoever names 1 loses. The first player begins with 5.
+    Can one of the two force a win? Which one?
+  decisions:
+  - stop looking for good answers to 4, 6, 7, … one by one, and ask only whether a winning move exists
+  - find, among the numbers that can still be named, one that every other move makes impossible
+  - let a player take over the move with which the opponent would have won
+  solution: >-
+    The first player can force a win.
+
+
+    Let the second player name b. Since b cannot be paid with coins of 5, it is not a multiple of 5, and so 5 and b are coprime. If b = 1, the second
+    player has lost. So let b be at least 2.
+
+
+    *The game ends.* With coins of 5 and b only finitely many amounts cannot be paid. Each move makes at least one more of them payable, and nobody
+    can name a number that can be paid. So somebody has to name 1 after finitely many moves. Two players take turns here, both see everything, and nothing is left to chance. If such a game always ends, and never in a draw, one of
+    the two can force a win from each position. (Go through the positions from the end: if some move leads to a position that is lost for the
+    player whose turn it is there, the position is won, and otherwise it is lost.)
+
+
+    *The special number.* Let t = 5b - 5 - b = 4b - 5. It is at least 3. Of n and t - n exactly one can be paid with coins of 5 and b, for every
+    integer n. For n = 0 this says that t cannot be paid, so t may be named. Now let m be any other integer greater than 0 that cannot be paid. Then
+    t - m can be paid. So t is m and some coins of 5 and b. This means: as soon as m has been named, t can be paid, and nobody can name it any more.
+
+
+    *Taking over.* It is the first player's turn, and the numbers named are 5 and b. Suppose that this player could not force a win. Then to name t would
+    lose as well. So the second player would have an answer m to it after which the first player is lost. This m is not 1, since whoever names 1 loses, and it is not
+    t. It cannot be paid with 5, b and t, and so not with 5 and b either. But then the first player can name m at once. Coins of 5, b and m pay
+    t, so they pay the same amounts as coins of 5, b, t and m. The position is the one that was lost for the player whose turn it is, and now it is the
+    second player's turn. So the first player could force a win after all, which is a contradiction.
+
+
+    We know that the first player has a winning move after every answer b greater than 1, and the proof does not say which move it is.
+  needs: [dev.nt.division.linear-equation.reached-from-two]
+  uses_subjects: [numbers]
+  for: reading
+  origin: >-
+    The game is Sylver coinage, invented by J. H. Conway, and the theorem is due to R. L. Hutchings. Both are in Berlekamp, Conway and Guy, Winning Ways
+    for your Mathematical Plays. The words and the presentation of the proof are ours.
+  found: >-
+    One plays. After 5 and 2 only 1 and 3 are left, and 3 wins. After 5 and 3 the numbers 1, 2, 4, 7 are left, and the winning move has to be searched
+    for. With 5 and 4, or 5 and 7, the cases become many, and no rule for the winning move shows itself. That is the attempt in vain. But in each case the largest number
+    left disappears, whichever other number is named. So whatever the opponent names next makes this number impossible as well, and to name it is like
+    passing the turn. A player who could pass is never in a lost position, unless the passing move itself loses the game, as 1 does.
+  next:
+    ask: With which other first numbers does this proof work, and for which first numbers can one say that they lose?
+    answer: >-
+      It works for every prime number p of at least 5. Then every answer b is coprime to p, and for b at least 2 the special number (p - 1)(b - 1) - 1 is at least p - 2,
+      and so greater than 1. To begin with 1 loses by the rule. After 2 the answer 3 leaves only 1, and after 3 the answer 2 does the same, so 2 and 3 lose. If n is not a
+      prime number and has a prime divisor p of at least 5, to begin with n loses: the opponent names p. Every multiple of n is a multiple of p, so the
+      opponent is now in the place of a player who has begun with p. There remain the numbers greater than 3 that have no prime divisors except 2 and 3, such as 4, 6, 8 and 9. This
+      proof says nothing about them. It is known that 4, 6, 8, 9 and 12 lose: 4 and 9 to the answer 6, 6 to 4, 8 to 12, and 12 to 8. From 16 on nobody seems to know whether one of these numbers wins (G. Sicherman, Theory and Practice of Sylver Coinage, Integers 2, 2002).
+  by: Opus 5.6

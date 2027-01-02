@@ -1,0 +1,85 @@
+# What the text states in its own words and no atom was found to hold. An affine map respects sums of points with weights of sum 1. "The plane" is the real affine plane unless said otherwise. All are open.
+- id: frog
+  place: 'Try sixjumps, try quad'
+  claim: 'Let $V$ be a vector space over a field in which $2 \neq 0$, and for $A \in V$ let $s_A(x) = 2A - x$. For all $A, B, C \in V$: $s_C \circ s_B \circ s_A = s_{A - B + C}$, and $(s_C \circ s_B \circ s_A)^2$ is the identity. For $A, B, C, D \in V$ the map $s_D \circ s_C \circ s_B \circ s_A$ is the translation by $2(B - A + D - C)$, and it is the identity if and only if $B - A = C - D$.'
+  lean: {status: open}
+- id: pentagon-from-middles
+  place: 'Try middles'
+  claim: 'For points $M_1, \dots, M_5$ of the real plane there is exactly one list $P_1, \dots, P_5$ such that $M_i$ is the midpoint of $P_i$ and $P_{i+1}$ for $i = 1, \dots, 5$, with $P_6 = P_1$, and $P_1 = M_1 - M_2 + M_3 - M_4 + M_5$. For points $M_1, \dots, M_4$ such a list of four points exists if and only if $M_1 - M_2 + M_3 - M_4 = 0$ (as a vector), and then every point of the plane can be $P_1$.'
+  lean: {status: open}
+- id: medians-and-areas
+  place: 'Try medians'
+  claim: 'Let $A, B, C$ be points of the real plane that do not lie on a line, and $S = \frac13(A + B + C)$. Then $S = \frac13A + \frac23M$ for the midpoint $M$ of $B$ and $C$, and in the same way for the other corners. The six triangles with the corners $S$, a corner of $ABC$ and the midpoint of a side at this corner all have one sixth of the area of $ABC$.'
+  lean: {status: open}
+- id: triangle-round-circle
+  place: 'Try roundcircle'
+  claim: 'Every triangle in the Euclidean plane that contains a disc of radius $1$ has an area of at least $3\sqrt3$, and the area is $3\sqrt3$ only if the triangle is equilateral and its sides touch the disc.'
+  lean: {status: open}
+- id: largest-ellipse
+  place: 'The law "The largest ellipse"'
+  claim: 'An ellipse is the image of the unit disc of $\mathbb R^2$ under an invertible affine map. Let $T$ be a triangle (with its interior) in $\mathbb R^2$. Every ellipse contained in $T$ has an area of at most $\frac\pi{3\sqrt3}$ times the area of $T$. Exactly one ellipse in $T$ has this area, and it contains the midpoints of the three sides.'
+  lean: {status: open}
+- id: eight-litres
+  place: 'Try eightlitres'
+  claim: 'The states are triples $(a, b, c)$ of whole numbers with $a + b + c = 8$, $0 \le b \leq 5$, $0 \le c \leq 3$, $a \geq 0$. A move chooses two different jugs with the sizes $8, 5, 3$ and pours from the first into the second until the first is empty or the second is full. From $(8,0,0)$ one can reach $(4,4,0)$ in $7$ moves and not in fewer.'
+  lean: {status: open}
+- id: every-amount
+  place: 'Try residues and the sentence after it'
+  claim: 'Let $p, q \geq 1$ be whole numbers, and let three jugs hold $p + q$, $p$ and $q$ litres, the first full and the others empty. A move pours from one jug into another until the first is empty or the second is full. (a) If $p$ and $q$ are coprime, then for every whole number $m$ with $1 \le m \leq p + q$ one can reach a state in which some jug contains exactly $m$ litres. (b) In every state that can be reached, the content of each jug is a multiple of $\gcd(p, q)$.'
+  lean: {status: open}
+- id: round-cut
+  place: 'Try cylinder'
+  claim: 'Let $M : \mathbb R^3 \to \mathbb R^2$ be a surjective linear map, with the usual lengths on both sides. Then there are a plane $E \subset \mathbb R^3$ through $0$ and a number $p > 0$ with $|Mx| = \frac{|x|}p$ for all $x \in E$.'
+  lean: {status: open}
+- id: pohlke
+  place: 'The law "Any three segments", try pohlke'
+  claim: 'Let $E \subset \mathbb R^3$ be a plane and let $O, A, B, C \in E$ not all lie on one line. Then there are $s > 0$, an orthonormal basis $u_1, u_2, u_3$ of $\mathbb R^3$, a point $P$ and a line direction $k$ that is not parallel to $E$, so that the projection of $\mathbb R^3$ onto $E$ along $k$ sends $P$, $P + su_1$, $P + su_2$, $P + su_3$ to $O, A, B, C$.'
+  lean: {status: open}
+- id: gauss-cube
+  place: 'Try gauss'
+  claim: 'Let $a, b, c$ be complex numbers, not all $0$. Then $a^2 + b^2 + c^2 = 0$ if and only if there are $s > 0$ and an orthonormal basis $u_1, u_2, u_3$ of $\mathbb R^3$ such that the map $(x, y, z) \mapsto x + iy$ sends $su_1, su_2, su_3$ to $a, b, c$.'
+  lean: {status: open}
+- id: four-dots
+  place: 'Try fourdots'
+  claim: 'Let $E \subset \mathbb R^3$ be a plane, let $Q_0, \dots, Q_3 \in E$ not all lie on one line, and let $T_0, \dots, T_3 \in \mathbb R^3$ not lie in one plane. Then there are a similarity $g$ of $\mathbb R^3$ and a direction $k$ not parallel to $E$ such that the projection onto $E$ along $k$ sends $g(T_i)$ to $Q_i$ for $i = 0, \dots, 3$.'
+  lean: {status: open}
+- id: even-drift
+  place: 'Try abba, try sixfail'
+  claim: 'Let $S \subset \{1, \dots, n\}$ with $S \neq \emptyset$ and $S \ne \{1, \dots, n\}$, and for real $a, b, c, d$ let $r_i = a + c + di$ for $i \in S$ and $r_i = b + c + di$ for $i \notin S$. The mean of the $r_i$ with $i \in S$ minus the mean of the others is $a - b$ for all $a, b, c, d$ if and only if the mean of $S$ equals the mean of its complement. For $n = 4$ and $|S| = 2$ this holds exactly for $\{1, 4\}$ and $\{2, 3\}$. For $n = 6$ and $|S| = 3$ it holds for no $S$.'
+  lean: {status: open}
+- id: weighing-in-turns
+  place: 'The law "Weighing in turns", try binomial, try turns'
+  claim: 'Let $n \ge 2$, let $f$ be a real polynomial of degree at most $n - 2$ (or $0$), and let $r_i = f(i) + a$ for odd $i$ and $r_i = f(i) + b$ for even $i$, $1 \le i \leq n$. Then $\sum_{i=1}^n (-1)^{i-1}\binom{n-1}{i-1}r_i = 2^{n-2}(a - b)$.'
+  lean: {status: open}
+- id: zero-and-ruler
+  place: 'The law "A finite symmetry has a zero and a ruler", try ownzero, try ownruler'
+  claim: 'Let $G$ be a finite set, not empty, of bijective affine maps of the real plane to itself with $f \circ g \in G$ for all $f, g \in G$. Then there is a point $S$ with $g(S) = S$ for all $g \in G$, and there is an inner product on the vectors of the plane that is invariant under the linear parts of all $g \in G$.'
+  lean: {status: open}
+- id: five-in-a-ring
+  place: 'The law "Five corners in a ring", try fivering'
+  claim: 'Let $P_0, \dots, P_4$ be five different points of the real plane, and let $f$ be an affine map with $f(P_i) = P_{i+1}$ for $i = 0, \dots, 4$ and $P_5 = P_0$. Then there are $k \in \{1, 2\}$ and a bijective affine map $h$ of the plane to $\mathbb C$ with $h(P_j) = (e^{2\pi\sqrt{-1}/5})^{kj}$ for $j = 0, \dots, 4$.'
+  lean: {status: open}
+- id: no-ruler
+  place: 'Try shear'
+  claim: 'There is no inner product on $\mathbb R^2$ that is invariant under $(x, y) \mapsto (x + y, y)$.'
+  lean: {status: open}
+- id: parallel-medians
+  place: 'Try threemedians'
+  claim: 'Let $A, B, C \in \mathbb F_3^2$ not lie on a line. The midpoint of $B$ and $C$ is $-B - C$. The vectors from $A$, $B$, $C$ to the midpoints of the opposite sides are all equal to $-(A + B + C)$, and this is not $0$. The three medians are parallel and different, and every point of $\mathbb F_3^2$ lies on exactly one of them.'
+  lean: {status: open}
+- id: divide-by-the-order
+  place: 'The law "One must be able to divide", try whole'
+  claim: '(a) Let $K$ be a field, $V$ a vector space over $K$, and $G$ a finite group of $n$ bijective affine maps of $V$ to itself, with $n \ne 0$ in $K$. Then some point of $V$ is fixed by all of $G$. (b) The map $x \mapsto x + 1$ of $\mathbb F_3$ has the order $3$ and no fixed point. (c) The map $x \mapsto 1 - x$ of $\mathbb Z$ has the order $2$ and no fixed point.'
+  lean: {status: open}
+- id: seven-lines
+  place: 'Try sevenlines'
+  claim: 'Let $A, B, C, D$ be points of a real affine space and $S = \frac14(A + B + C + D)$. Then $S = \frac14A + \frac34 \cdot \frac13(B + C + D)$, and in the same way for the other points, and $S$ is the midpoint of the midpoints of $A, B$ and of $C, D$, and in the same way for the other two ways to form pairs.'
+  lean: {status: open}
+- id: equal-slices
+  place: 'Try slices'
+  claim: 'For real $s$ and $w > 0$ the area of $\{(x, y) : s \leq x \leq s + w,\ x^2 \le y \leq (2s + w)x - s(s + w)\}$ does not depend on $s$. The line $y = (2s + w)x - s(s + w)$ meets the parabola $y = x^2$ exactly above $s$ and $s + w$, and the tangent of the parabola at $x = s + \frac w2$ is parallel to it.'
+  lean: {status: open}
+- id: five-parallels
+  place: 'Try fiveparallels'
+  claim: 'Let $P_0, \dots, P_4$ be points of the real plane (indices modulo $5$), no three on a line, such that $P_{i+2} - P_{i-1}$ is a multiple of $P_{i+1} - P_i$ for every $i$. Then there are $k \in \{1, 2\}$ and a bijective affine map $h$ of the plane to $\mathbb C$ with $h(P_j) = (e^{2\pi\sqrt{-1}/5})^{kj}$ for $j = 0, \dots, 4$.'
+  lean: {status: open}

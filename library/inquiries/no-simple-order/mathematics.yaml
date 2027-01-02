@@ -1,0 +1,90 @@
+# What the text states in its own words and no atom was found to hold. All are open.
+# "Simple" means here: simple and not commutative.
+- id: first-test
+  place: 'The text after the piece of the first chapter'
+  claim: 'For $n \geq 2$ and a prime $p \mid n$ let $p^a$ be the full power of $p$ in $n$. The numbers $2 \leq n \leq 200$ for which every prime $p \mid n$ has a divisor $d > 1$ of $n/p^a$ with $d \equiv 1$ modulo $p$ are exactly $12$, $24$, $30$, $36$, $48$, $56$, $60$, $72$, $80$, $90$, $96$, $105$, $108$, $112$, $120$, $132$, $144$, $150$, $160$, $168$, $180$, $192$.'
+  lean: {status: open}
+- id: large-prime
+  place: 'The law "A large prime", try years'
+  claim: 'Let $p$ be a prime that divides $n$, with $p^2 > n$ and $n \neq p$. Then no group with $n$ elements is simple. No group with $2026$, $2028$ or $2030$ elements is simple.'
+  lean: {status: open}
+- id: one-element-halves
+  place: 'The law "Half of it", try half'
+  claim: 'Let $G$ be a group with $2^k m$ elements, $k \geq 1$, $m$ odd, that has an element of order $2^k$. Then $G$ has a normal subgroup with $2^{k-1}m$ elements and a normal subgroup with $m$ elements.'
+  lean: {status: open}
+- id: four-times-odd
+  place: 'Try klein'
+  claim: 'Let $m$ be odd. A simple group with $4m$ elements, not commutative, has no element of order $4$.'
+  lean: {status: open}
+- id: no-square
+  place: 'Try squarefree'
+  claim: 'Let $G$ be a finite simple group that is not commutative, and $p$ the smallest prime that divides $|G|$. Then $p^2$ divides $|G|$.'
+  lean: {status: open}
+- id: class-sums
+  place: 'Try classes, try classes168'
+  claim: 'The only divisors of $60$ that are $1$ plus a sum of some of the numbers $15, 20, 12, 12$ (each used at most once) are $1$ and $60$. The only divisors of $168$ that are $1$ plus a sum of some of the numbers $21, 56, 42, 24, 24$ are $1$ and $168$. So a group with $168$ elements whose conjugacy classes have $1, 21, 56, 42, 24, 24$ elements is simple.'
+  lean: {status: open}
+- id: no-small-home
+  place: 'Try smallhome'
+  claim: 'Let $G$ be a finite simple group that is not commutative, acting on a set with at most four elements. Then every element of $G$ moves nothing.'
+  lean: {status: open}
+- id: six-things
+  place: 'The law "Six things", try six'
+  claim: 'Let $G$ be a finite simple group that is not commutative, acting on a set with six elements so that some element of $G$ moves something. Then $|G| = 60$ or $|G| = 360$.'
+  lean: {status: open}
+- id: killed-by-six
+  place: 'The text after the law "Six things", try more, try thousand'
+  claim: 'No group with $120$, $300$, $600$, $1000$, $1050$, $2000$ or $3000$ elements is simple.'
+  lean: {status: open}
+- id: luck
+  place: 'Try luck'
+  claim: 'Let $N \geq 1$ be an integer, $L = 1 + \ln N$ and $y \geq 1$ real. At most $2NL/y$ of the integers $1 \leq n \leq N$ have a prime factor greater than $y$ and are the number of elements of a finite simple group that is not commutative.'
+  lean: {status: open}
+- id: small-primes
+  place: 'Try smallprimes'
+  claim: 'Let $N \geq 1$ be an integer and $y \geq 1$ real. At most $N^{3/4} e^{8 y^{1/4}}$ of the integers $1 \leq n \leq N$ have no prime factor greater than $y$.'
+  lean: {status: open}
+- id: scarce
+  place: 'The law "Almost no number", try scarce'
+  claim: 'Let $s(N)$ be the number of integers $1 \leq n \leq N$ for which there is a finite simple group with $n$ elements that is not commutative. With $L = 1 + \ln N$ we have $s(N)/N \leq 2/L + N^{-1/4} e^{8\sqrt L}$ for all $N \geq 1$. So $s(N)/N \to 0$.'
+  lean: {status: open}
+- id: orders-of-eight-things
+  place: 'Try orders, try sure'
+  claim: 'The group of the even permutations of eight things has $5040$ elements of order $6$ and $2688$ elements of order $15$.'
+  lean: {status: open}
+- id: five-in-l
+  place: 'Try fifteen'
+  claim: 'Let $L = \mathrm{PSL}_3(\mathbb F_4)$ and $x \in L$ of order $5$. At most $5$ elements of $L$ commute with $x$. So $L$ has no element of order $15$.'
+  lean: {status: open}
+- id: middle
+  place: 'Try two'
+  claim: 'Let $u, v$ be elements of order $2$ of a group, and let $w = uv$ have the finite order $d$. Then $uwu = w^{-1}$. If $d$ is odd, $u$ and $v$ are conjugate. If $d$ is even, $w^{d/2}$ has the order $2$ and commutes with $u$ and with $v$.'
+  lean: {status: open}
+- id: from-its-parts
+  place: 'The law "The number from its parts", try formula'
+  claim: 'Let $G$ be a finite group whose elements of order $2$ form exactly two conjugacy classes, with $x$ in one and $y$ in the other. For $z \in \{x, y\}$ let $c(z)$ be the number of elements that commute with $z$, and $a(z)$ the number of pairs $(u, v)$ with $u$ conjugate to $x$, $v$ conjugate to $y$ and $z = (uv)^{d/2}$, where $d$ is the order of $uv$ and is even. Then $|G| = a(x)c(y) + a(y)c(x)$.'
+  lean: {status: open}
+- id: parts-of-five
+  place: 'Try five, and the piece with the table'
+  claim: 'In $S_5$ let $x = (1\,2)$ and $y = (1\,2)(3\,4)$, and $a$, $c$ as in the law "The number from its parts". Then $c(x) = 12$, $c(y) = 8$, $a(x) = 9$ and $a(y) = 4$.'
+  lean: {status: open}
+- id: parts-of-four
+  place: 'Try four'
+  claim: 'In $S_4$ let $x = (1\,2)$ and $y = (1\,2)(3\,4)$, and $a$, $c$ as in the law "The number from its parts". Then $c(x) = 4$, $c(y) = 8$, $a(x) = 1$ and $a(y) = 4$.'
+  lean: {status: open}
+- id: neighbours
+  place: 'Try neighbours'
+  claim: 'Let $p$ be a prime. No group with $p(p + 1)$ elements is simple.'
+  lean: {status: open}
+- id: prime-index
+  place: 'Try primeindex'
+  claim: 'Let $G$ be a finite simple group that is not commutative, with a subgroup of index $p$, where $p$ is a prime. Then $p$ is the largest prime that divides $|G|$, and $p^2$ does not divide $|G|$.'
+  lean: {status: open}
+- id: perfect
+  place: 'Try perfect'
+  claim: 'Let $k \geq 2$ and let $2^k - 1$ be a prime. No group with $2^{k-1}(2^k - 1)$ elements is simple.'
+  lean: {status: open}
+- id: square-size
+  place: 'Try square'
+  claim: 'Let $p \geq 3$ be a prime. Then $\frac12 p^4(p^2 - 1)(p^4 - 1)$ is a square if and only if $p^2 + 1 = 2m^2$ for an integer $m$. The three smallest such primes are $7$, $41$ and $239$, and for $p = 7$ the number is $11760^2$.'
+  lean: {status: open}

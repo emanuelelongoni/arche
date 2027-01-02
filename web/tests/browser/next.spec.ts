@@ -107,7 +107,7 @@ test("what the reader says about themselves counts, and so does what they want t
   await expect(first).not.toHaveAttribute("href", second!);
   await page.getByRole("link", { name: "Choose another goal" }).click();
   await page.getByText("All goals: ideas").click();
-  await page.getByRole("button", { name: "Sylow subgroups", exact: true }).click();
+  await page.getByRole("button", { name: "The blind waiter", exact: true }).click();
   await page.getByRole("link", { name: "What to do now" }).click();
   await expect(page.locator("[data-first] .why")).toContainText("It is on the way to");
   // Each thing said carries its time.

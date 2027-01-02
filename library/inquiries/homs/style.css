@@ -1,0 +1,23 @@
+.body>.piece--check,.body>.piece--both,.body>.piece--table{max-width:36rem}.body>.piece--coins,.body>.piece--faulty{max-width:32rem}
+.body>.piece--forget,.body>.piece--program,.body>.piece--word{max-width:42rem}
+.piece--coins svg,.piece--faulty svg,.piece--table svg{max-width:27rem;margin-inline:auto}
+.tag{font:600 20px Hanken,sans-serif;text-anchor:middle;fill:var(--ink)}.mid{text-anchor:middle}
+.digits{display:flex;justify-content:center;gap:8px;margin:14px 0}.digits div{display:grid;gap:6px;justify-items:center;width:52px}.digits button{width:100%;padding:0;text-align:center}
+.digits b{font-size:2rem;line-height:1.5;width:100%;text-align:center;border-radius:6px;background:var(--wash)}.digits .wrong b{background:var(--gold)}
+.sheet{font-size:1.35rem;line-height:1.7;font-variant-numeric:tabular-nums}
+.square{fill:#fff;stroke:var(--ink);stroke-width:2}.secret .square{fill:var(--gold)}.coin{fill:#fff;stroke:var(--ink);stroke-width:2.5}.heads .coin{fill:var(--you)}.heads .face{fill:#fff}
+.corner{font:500 15px Hanken,sans-serif;fill:var(--ink)}.points{fill:none;stroke:var(--you);stroke-width:5;stroke-dasharray:12 8;pointer-events:none}
+.press:focus,.press:focus-visible{outline:0}.press:focus-visible .coin,.press:focus-visible .paper{stroke:var(--gold);stroke-width:6}
+.cell{fill:var(--wash);stroke:var(--rule);stroke-width:1}.cell--most{fill:var(--you)}.cell--other{fill:var(--gold)}.cell--fault{stroke:var(--ink);stroke-width:5}
+.fails{fill:#b3261e}.holds{fill:var(--wash);stroke:var(--rule)}
+.nine{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}.nine button{padding:4px 0;text-align:center;font-weight:600;font-size:1.15rem;line-height:1.25}.nine small{display:block;font-weight:400;font-size:.8rem}
+.nine .v1{background:color-mix(in srgb,var(--you) 22%,#fff)}.nine .v2{background:var(--you);color:#fff}
+.paper{fill:#fff;stroke:var(--ink);stroke-width:2.5}.card--on .paper{fill:var(--gold)}.number{font-size:30px}
+.dot{stroke:var(--quiet);stroke-width:1.5;fill:#fff}.dot--me{fill:var(--gold);stroke:var(--ink);stroke-width:3}.dot--look{fill:var(--you);stroke:var(--you)}.dot--gone{fill:color-mix(in srgb,var(--you) 45%,#fff);stroke:var(--you)}
+.thread{fill:none;stroke-width:5}.thread--0{stroke:#1f5f3f}.thread--1{stroke:#c77700}.thread--2{stroke:#3557a8}.thread--3{stroke:#a3195b}.thread--4{stroke:#6d7278}
+.cup--0{fill:#1f5f3f}.cup--1{fill:#a86400}.cup--2{fill:#3557a8}.cup--3{fill:#a3195b}.cup--4{fill:#5d6268}.tag--cup{fill:#fff}
+.cups button{min-width:44px;text-align:center}.set{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center}.set .buttons{margin:.2em 0}
+.go{stroke-width:4}.go--a{stroke:var(--you)}.go--b{stroke:#a86400;stroke-dasharray:9 5}.tip--a,.tag--a{fill:var(--you)}.tip--b,.tag--b{fill:#a86400}.spot{fill:var(--ink)}.end{fill:var(--gold);stroke:var(--ink);stroke-width:2.5}
+.spelt{font-size:1.4rem;text-align:center;min-height:1.8em;margin:.3em 0}
+.piece .says{min-height:3.4em}.piece--coins .says{min-height:4.8em}
+@media(max-width:760px){.piece .says{min-height:6.4em}.digits{gap:4px}.digits div{width:42px}.nine{grid-template-columns:repeat(5,minmax(0,1fr))}.set{grid-template-columns:minmax(0,1fr)}.small,.tag{font-size:25px}.corner{font-size:20px}.piece--table .small,.piece--coins .tag{font-size:22px}.piece--forget .list{min-height:3.2em}.piece--both .says{min-height:7.6em}.tally{min-height:5em}}

@@ -1,0 +1,77 @@
+# What the text states in its own words and no atom was found to hold, with its certificates.
+- id: seven-moves
+  place: 'Try four, try fewer'
+  claim: 'Work with patterns $x \in \mathbb{F}_2^4$ on the places $0, 1, 2, 3$ of a circle. Let $O = (1,0,1,0)$, $N = (1,1,0,0)$, $S = (1,0,0,0)$ and $m_1, \dots, m_7 = O, N, O, S, O, N, O$. For every $x_0$ and all rotations $t_1, \dots, t_7$ of the circle, put $x_i = t_i(x_{i-1} + m_i)$. Then some $x_i$ with $0 \le i \le 7$ is constant. For every list of six patterns there is an $x_0$ such that with all $t_i = 1$ no $x_i$ with $0 \le i \le 6$ is constant.'
+  lean: {status: open}
+- id: waiters-list
+  place: 'The law "The waiter''s list", try three, try stairs, try list, try odd'
+  claim: 'Let $n \geq 2$. Patterns are elements of $\mathbb{F}_2^n$ on a circle of $n$ places. A finite list $m_1, \dots, m_l$ of patterns is certain if for every pattern $x_0$ and all rotations $t_i$ some $x_i = t_i(x_{i-1} + m_i)$ with $0 \le i \le l$ is constant. If $n = 2^k$, there is a certain list with $l = 2^{n-1} - 1$, and none that is shorter. If $n$ is not a power of $2$, there is no certain list.'
+  lean: {status: open}
+- id: any-table
+  place: 'The law "Any table", try anytable'
+  claim: 'Let $p$ be a prime and let a finite group $G$ act faithfully on a set of $n \geq 2$ places. A finite list $m_1, \dots, m_l$ in $\mathbb{F}_p^n$ is certain if for every pattern $x_0 \in \mathbb{F}_p^n$ and all $t_i \in G$ some $x_i = t_i(x_{i-1} + m_i)$ with $0 \le i \le l$ is constant. There is a certain list if and only if the order of $G$ is a power of $p$ (including $1$).'
+  lean: {status: open}
+- id: sum-with-the-turned
+  place: 'Try power, try survive'
+  claim: 'Let $n = 2^km$ with $m$ odd, let $T$ be the rotation by one place on $\mathbb{F}_2^n$ and $D = 1 + T$. Then $D^{2^i} = 1 + T^{2^i}$ for all $i \geq 0$. For a pattern $x$ there is a $j$ with $D^jx = 0$ if and only if $T^{2^k}x = x$.'
+  lean: {status: open}
+- id: ring-of-numbers
+  place: 'Try zeros, and the text after it'
+  claim: 'Let $n = 2^k$, and let $(a_1, \dots, a_n)$ be integers. Replace them again and again by $(|a_1 - a_2|, |a_2 - a_3|, \dots, |a_n - a_1|)$. After finitely many steps all are $0$. For $n = 3$ and $(1, 1, 0)$ this never happens.'
+  lean: {status: open}
+- id: brackets-of-eight
+  place: 'Try count, try odd8, try looks, the law "Eight teams"'
+  claim: 'A bracket on $8$ teams is a partition into $4$ pairs together with a partition of these pairs into $2$ pairs of pairs. There are $315$ brackets, $S_8$ acts transitively on them, and the stabiliser of a bracket has $128$ elements. Different brackets have different stabilisers. Every subgroup of $S_8$ whose order is a power of $2$ fixes a bracket. The subgroups of order $128$ are exactly the $315$ stabilisers, and they are conjugate.'
+  lean: {status: open}
+- id: tables-of-three
+  place: 'Try nine'
+  claim: 'Seat nine people at three round tables with three places each, the tables standing in a circle, and count seatings as equal if they differ by rotating single tables or the circle of tables. There are $4480$ seatings, and every subgroup of $S_9$ whose order is a power of $3$ fixes one of them. For each seating there are exactly four, itself included, with the same stabiliser in $S_9$.'
+  lean: {status: open}
+- id: parts-of-an-element
+  place: 'Try parts'
+  claim: 'Let $G$ be a finite group, $p$ a prime and $g \in G$. There is exactly one pair $(u, v)$ of elements of $G$ with $g = uv = vu$ such that the order of $u$ is a power of $p$ and the order of $v$ is not divisible by $p$. Both are powers of $g$.'
+  lean: {status: open}
+- id: number-of-p-elements
+  place: 'The law "The number of $p$-elements", try frob'
+  claim: 'Let $G$ be a finite group of order $p^km$, $p$ a prime that does not divide $m$. The number of elements of $G$ whose order is a power of $p$ is divisible by $p^k$.'
+  lean: {status: open}
+- id: one-sylow-by-counting
+  place: 'Try unique, and the text after it'
+  claim: 'Let $G$ be a finite group of order $p^km$, $p$ a prime that does not divide $m$. $G$ has exactly one Sylow $p$-subgroup if and only if exactly $p^k$ elements have an order that is a power of $p$. Otherwise there are at least $2p^k$ such elements.'
+  lean: {status: open}
+- id: odd-numbers-occur
+  place: 'Try polygon'
+  claim: 'For every odd $n \geq 1$ there is a finite group with exactly $n$ Sylow $2$-subgroups.'
+  lean: {status: open}
+- id: products-occur
+  place: 'Try seven, try times'
+  claim: 'Let $p$ be a prime. If $q$ is a prime with $q \equiv 1 \pmod p$, there is a group of order $pq$ with exactly $q$ Sylow $p$-subgroups. If finite groups $G$ and $H$ have $n$ and $n''$ Sylow $p$-subgroups, then $G \times H$ has $nn''$.'
+  lean: {status: open}
+- id: prime-powers-occur
+  place: 'The text after try times, and the piece'
+  claim: 'Let $p$ be a prime and $q > 1$ a power of a prime with $q \equiv 1 \pmod p$. There is a finite group with exactly $q$ Sylow $p$-subgroups.'
+  lean: {status: open}
+- id: icosahedron
+  place: 'Try icosa'
+  claim: 'The group of the $60$ rotations of the icosahedron (which is isomorphic to $A_5$) has $10$ Sylow $3$-subgroups and $6$ Sylow $5$-subgroups.'
+  lean: {status: open}
+- id: three-axes
+  place: 'Try fifteen'
+  claim: 'Let $G$ be a finite group with a Sylow $2$-subgroup $P$ with four elements in which every element other than $1$ has order $2$, and let these three elements be conjugate in $G$. Then an element of $N_G(P)$ permutes them in a cycle of length $3$ by conjugation.'
+  lean: {status: open}
+- id: square-in-s4
+  place: 'Try square4'
+  claim: 'Let $P$ be the group of the $8$ symmetries of a square with the corners $1, 2, 3, 4$ in this order, as a subgroup of $S_4$. The elements $(1\,3)(2\,4)$ and $(1\,2)(3\,4)$ of $P$ are conjugate in $S_4$, but not in $N_{S_4}(P)$.'
+  lean: {status: open}
+- id: three-dials
+  place: 'Try dials'
+  claim: 'Work with patterns in $\mathbb{F}_3^3$ on a circle of three places. Let $w = (0, 1, 2)$, $u = (0, 0, 1)$ and $m_1, \dots, m_8 = w, w, u, w, w, u, w, w$. For every $x_0$ and all rotations $t_i$ of the circle some $x_i = t_i(x_{i-1} + m_i)$ with $0 \le i \le 8$ is constant.'
+  lean: {status: open}
+- id: thirteen-teams
+  place: 'Try thirteen'
+  claim: 'The largest power of $2$ that divides $13!$ is $1024$, and $S_{13}$ has a subgroup of this order, which is the product of the symmetries of a bracket on $8$ things and of one on $4$ others.'
+  lean: {status: open}
+- id: strange-switches
+  place: 'Try strange'
+  claim: 'For every list $(x_1, y_1), \dots, (x_l, y_l)$ of pairs in $S_3 \times S_3$ there are $(a_0, b_0) \in S_3 \times S_3$ and choices $t_i$, each the identity or the exchange of the two entries, such that for $(a_i, b_i) = t_i(x_ia_{i-1}, y_ib_{i-1})$ and all $0 \le i \le l$ we have $a_i \neq b_i$.'
+  lean: {status: open}

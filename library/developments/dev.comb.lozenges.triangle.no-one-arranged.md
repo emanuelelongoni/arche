@@ -88,7 +88,7 @@ where, for $0 \le x \le n + t - 1$,
 $$\begin{aligned}\frac1{w(x)} = {}&x!\,(n + t - 1 - x)!\\&\cdot(2n - 1 - x)!\,(n - t + x)! .\end{aligned}$$
 :::
 
-The factor $w$ says how much each walker likes a place. The squares of the differences say that the walkers avoid each other: if two of them are close, the product is small.
+The factor $w$ says how much each walker likes a place. The squares of the differences say that the walkers avoid each other: two walkers who are close to each other give a small factor.
 
 For $n = 2$ there are $20$ tilings. The middle line has the places $0, 1, 2, 3$, and $w$ has there values in the ratio $1 : 9 : 9 : 1$. With the squares of the differences one finds how many tilings belong to each pair of places:
 
@@ -125,7 +125,7 @@ Which factors $B$ and $E$ are the right ones? If we pass from $p$ to $\sqrt w\,p
 
 $$\frac{w(x + 1)}{w(x)} = \frac{(n + t - 1 - x)(2n - 1 - x)}{(x + 1)(n - t + x + 1)} .$$
 
-We take the numerator for $B(x)$ and the denominator for $E(x + 1)$:
+A common factor is still free. We take the simplest choice, the numerator for $B(x)$ and the denominator for $E(x + 1)$:
 
 $$\begin{aligned}B(x) &= (n + t - 1 - x)(2n - 1 - x) ,\\E(x) &= x\,(n - t + x) .\end{aligned}$$
 
@@ -134,12 +134,14 @@ The symmetric matrix $J$ has $B(x) + E(x)$ on the diagonal, $-\sqrt{B(x)\,E(x + 
 :::pause
 Apply $D$ to the polynomial $x$. What do you get? What does $D$ do to the degree?
 +++
-$Dx = -B(x) + E(x)$. The two squares $x^2$ cancel, and what remains is $(4n - 2)\,x$ plus a constant. So the degree does not grow. The same happens for $x^k$: the differences lower the degree by $1$, the terms with $x^{k + 1}$ cancel, and one finds
+$Dx = -B(x) + E(x)$. The two squares $x^2$ cancel, and what remains is $(4n - 2)\,x$ plus a constant. So the degree does not grow. The same happens for $x^k$: the differences lower the degree by $1$, the terms with $x^{k + 1}$ cancel, and [one finds][^powers]
 $$D(x^k) = k\,(4n - 1 - k)\,x^k + \cdots ,$$
 where the dots stand for lower powers.
 :::
 
 So $J$ has the eigenvalues $\lambda_k = k\,(4n - 1 - k)$ for $k = 0, 1, \ldots, n + t - 1$, one for each place of the line. In this range they increase with $k$. And since $D$ never raises the degree, the eigenvectors for the lowest $n$ eigenvalues span exactly the space $V$. The polynomials that belong to them are the [*polynomials of Hahn*][^hahn].
+
+[^powers]: The differences are $x^k - (x \pm 1)^k = \mp k\,x^{k - 1} - \binom k2x^{k - 2} + \cdots$ In $D(x^k)$ the first terms give $-k\,(B - E)\,x^{k - 1}$ and the second ones $-\binom k2(B + E)\,x^{k - 2}$. Here $B - E = -(4n - 2)\,x + \cdots$ and $B + E = 2x^2 + \cdots$ So the factor of $x^k$ is $k\,(4n - 2) - k\,(k - 1)$.
 
 [^hahn]: Named after Wolfgang Hahn. We need no formula for them.
 
@@ -166,9 +168,11 @@ A walk of $m$ steps does not come farther than $m$ places. *It cannot see that t
 
 $$(d - 2h\cos\theta)^m$$
 
-[over all angles $\theta$][^closed]. All moments agree, so the two spreads agree: in the limit the unit is distributed over the eigenvalues as the numbers $d - 2h\cos\theta$ are if $\theta$ is chosen at random. The [share up to $\ell$][^share] can be read off from the cosine.
+[over all angles $\theta$][^closed]. All moments agree, [so the two spreads agree][^moments]: in the limit the unit is distributed over the eigenvalues as the numbers $d - 2h\cos\theta$ are if $\theta$ is chosen at random. The [share up to $\ell$][^share] can be read off from the cosine.
 
 [^closed]: Write $2\cos\theta = e^{i\theta} + e^{-i\theta}$ and multiply out. Take $-h\,e^{i\theta}$ for a step up, $-h\,e^{-i\theta}$ for a step down and $d$ for a rest. In the average only the walks remain that come back.
+
+[^moments]: All eigenvalues lie in one bounded interval, the same for all $n$. If the moments agree in the limit, so do the averages of all polynomials, and by Weierstrass those of all continuous functions. The step that is $1$ up to $\ell$ and $0$ beyond lies between two continuous functions that differ only close to $\ell$, and only a small share of the angles leads there.
 
 [^share]: ![waves]
   The numbers $d - 2h\cos\omega$ for the angles $\omega$ from $0$ to $\pi$. They reach $\ell$ at the angle $\theta$. So the share $\frac\theta\pi$ of all angles lies below.
@@ -260,7 +264,7 @@ This is possible, for [the three numbers are the components][^sum] of one arrow,
 
 [^sum]: They are $r\cos\varphi$, $r\cos(\varphi + 120^\circ)$ and $r\cos(\varphi + 240^\circ)$. The sum of their squares is $\frac32r^2$.
 
-Our triangle has the sides $\sqrt{1 - z_1^2}$, $\sqrt{1 - z_2^2}$ and $\sqrt{1 - z_3^2}$. Such a root is a side of a right triangle: the other short side is $z_i$, and the long one is $1$.
+Our triangle has the sides $\sqrt{1 - z_1^2}$, $\sqrt{1 - z_2^2}$ and $\sqrt{1 - z_3^2}$. Such a root says how far one comes along the ground if one climbs by $z_i$ on a straight way of the length $1$.
 
 :::pause
 Lay the triangle on a table and walk around it once. On the first side climb by $z_1$, on the second by $z_2$, on the third by $z_3$, where a negative number means going down. At which height do you arrive? And how long are the three sloping ways?
@@ -298,6 +302,8 @@ Half a ball covered with equal equilateral triangles, seen from far above. Each 
 :::
 
 *The border is the outline of a ball.* The full moon looks like a flat disc too, and its round craters look narrow near the edge for the same reason. Beyond the outline there is no ball on which a triangle could lie.
+
+The cardboard and the ball explain the shape of the border, once the formula is known. Why lozenges drawn by lot should know of a ball, our calculation does not say.
 
 :::recall guess
 Compare your guess with the circle.

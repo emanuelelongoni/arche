@@ -108,7 +108,7 @@ This was your guess. That the set is open is enough, but it is not necessary. Do
 :::
 
 :::note
-*The third answer is the first.* Ask which languages some people all speak, then who speaks all of these, then which languages those people all speak. [There too one inclusion is used from both sides.](/read/dev.alg.closure.from-relation.who-speaks-what) One may begin with any group of people there, and here only with an open set.
+*The third answer is the first.* Ask which languages some people all speak, then who speaks all of these, then which languages those people all speak. [There too one inclusion is used from both sides.](/read/dev.alg.closure.from-relation.who-speaks-what) There it holds for any group of people. Here it holds for every open set, but not for every set.
 :::
 
 ::drills twice
@@ -174,7 +174,7 @@ So let $A$ consist of the numbers between $0$ and $1$, those between $1$ and $2$
 [^seven]: ![seven]
   The seven sets that are bounded, all different. The dotted piece has only fractions. The other seven are their swaps, and these are not bounded.
 
-So fourteen is reached on the line, by two intervals with a slit between them, a single number, and the fractions of an interval.
+So a single set on the line can reach fourteen. A slit keeps $ooosA$ apart from $osA$, a lone number keeps $oooA$ apart from $oA$, and the fractions of an interval keep $ooA$ apart from $ooosA$.
 
 ::drills game
 
@@ -279,7 +279,7 @@ You can measure an unknown number $x$ as exactly as you like, but never without 
 
 When does a measurement show that the statement is *false*? When the interval around $x$ contains no number of $U$. This is possible for the numbers in $oU$. So let $oU$ stand for "no". Two noes are not always a yes. The statement "$x$ is not $1$" can never be refuted, because every open interval contains numbers other than $1$. So its "no" is the empty set, and its "no, no" is the whole line, with the number $1$, for which the statement is false.
 
-Here "no, no" goes wrong at one number only. It can go wrong at nearly all numbers between $0$ and $1$. Write all fractions between them in a row, $\tfrac12, \tfrac13, \tfrac23, \tfrac14, \tfrac34$ and so on, with growing denominators. Put an open interval of length $\tfrac1{2000}$ around the first one, an interval of length $\tfrac1{4000}$ around the second, and go on like this, each time with half the length. All the lengths together make $\tfrac1{1000}$. Now a number $x$ between $0$ and $1$ is chosen at random, and somebody says: "It lies in one of these intervals." If this is true, a good enough measurement shows it.
+Here "no, no" goes wrong at one number only. Can it go wrong at more? Write all fractions between them in a row, $\tfrac12, \tfrac13, \tfrac23, \tfrac14, \tfrac34$ and so on, with growing denominators. Put an open interval of length $\tfrac1{2000}$ around the first one, an interval of length $\tfrac1{4000}$ around the second, and go on like this, each time with half the length. All the lengths together make $\tfrac1{1000}$. Now a number $x$ between $0$ and $1$ is chosen at random, with the same chance for any two parts of the same length, and somebody says: "It lies in one of these intervals." If this is true, a good enough measurement shows it.
 
 :::pause
 You bet against it. How good is your bet? And if you have won, which measurement shows it?
@@ -287,7 +287,7 @@ You bet against it. How good is your bet? And if you have won, which measurement
 The chance that $x$ lies in one of the intervals is at most the sum of their lengths, and that is $\tfrac1{1000}$. So you win with a chance of at least $\tfrac{999}{1000}$. To show it, a measurement must leave no number of these intervals possible. But each open interval around $x$ contains fractions between $0$ and $1$, and each of these lies in its own interval. So there is no such measurement.
 :::
 
-*You will hardly ever lose this bet, and no measurement will ever show that you have won.* The intervals cover at most a thousandth of the way from $0$ to $1$, but every measurement leaves some fraction possible, and each fraction has its interval. If you lose, a measurement can show it. So between $0$ and $1$ [the "no" is empty, and "no, no" is everything][^bet].
+*You will hardly ever lose this bet, and no measurement will ever show that you have won.* The intervals cover at most a thousandth of the way from $0$ to $1$, but every measurement leaves some fraction possible, and each fraction has its interval. If you lose, a measurement can show it. So between $0$ and $1$ [the "no" is empty, and "no, no" is everything][^bet]. It goes wrong at every number that lies in none of the intervals.
 
 [^bet]: ![bet]
   The set $U$ of the bet and its three outsides, among the numbers between $0$ and $1$. Here the lengths make $\tfrac1{10}$ together and not $\tfrac1{1000}$, or one would see nothing. Most of the intervals are too short for the eye even so.
@@ -349,11 +349,11 @@ Two continuous maps from a space $X$ to the real line that agree on a dense set 
 +++
 No. One should look for a space $Y$ in which two points cannot be kept apart, because the proof has kept $f(x)$ and $g(x)$ apart by the number $t$. One such space is $Y = \lbrace 0, 1 \rbrace$ with the open sets $\varnothing$, $\lbrace 1 \rbrace$ and $Y$. A map from the line to $Y$ is continuous if the numbers sent to $1$ form an open set. Let $f$ be $1$ everywhere, and let $g$ be $1$ everywhere except at $0$, where it is $0$. Both are continuous, and they agree on the dense set of all numbers other than $0$. But they are not equal.
 
-The proof works for each $Y$ in which any two different points lie in two open sets that miss each other. Let $f(x) \in V$ and $g(x) \in W$ with such $V$ and $W$. The points that $f$ sends into $V$ form an open set, and so do those that $g$ sends into $W$. The intersection of the two is an open set around $x$. It contains a point $d$ of the dense set, and $f(d) = g(d)$ would be in $V$ and in $W$. Spaces of this kind are called *Hausdorff spaces*.
+The proof works for each $Y$ in which any two different points lie in two open sets that miss each other. Suppose that $f(x) \ne g(x)$, and let $f(x) \in V$ and $g(x) \in W$ with such $V$ and $W$. The points that $f$ sends into $V$ form an open set, and so do those that $g$ sends into $W$. The intersection of the two is an open set around $x$. It contains a point $d$ of the dense set, and $f(d) = g(d)$ would be in $V$ and in $W$. Spaces of this kind are called *Hausdorff spaces*.
 :::
 
 :::write subgroup proof | The closure of a subgroup
-A set $H$ of real numbers contains $0$, with $x$ also $-x$, and with $x$ and $y$ also $x + y$. Show that its closure has the same three properties. Use no intervals, but only that for each number $a$ the maps $x \mapsto x + a$ and $x \mapsto -x$ are continuous. Then suppose that $H$ contains positive numbers as small as you like. What is its closure now?
+A set $H$ of real numbers contains $0$, with $x$ also $-x$, and with $x$ and $y$ also $x + y$. Show that its closure has the same three properties. For this use no intervals, but only that for each number $a$ the maps $x \mapsto x + a$ and $x \mapsto -x$ are continuous. For the second question intervals are allowed: suppose that $H$ contains positive numbers as small as you like. What is its closure now?
 +++
 The closure $\overline H$ contains $H$, so it contains $0$. Let $x$ touch $H$. The map $t \mapsto -t$ is continuous, so $-x$ touches the set of all $-h$ with $h \in H$, and this set is $H$.
 

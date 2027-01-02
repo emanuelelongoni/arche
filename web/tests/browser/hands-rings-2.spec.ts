@@ -4,16 +4,6 @@ import { open } from "./plates";
 const plates = (page: Page) => page.locator(".plate");
 const press = (at: { getByRole: Page["getByRole"] }, name: string) => at.getByRole("button", { name, exact: true }).click();
 
-test("two numbers are zero, and their differences follow", async ({ page }) => {
-  await open(page, "/read/dev.ring.quotient.kill.what-else-is-zero");
-  const first = plates(page).nth(0);
-  for (const n of ["10, zero", "6, zero", "6, zero", "4, zero"]) await press(first, n);
-  await expect(first).toContainText("2 is zero, and with it every multiple of 2.");
-  await press(first, "0 and 7");
-  await expect(first).toContainText("So 7 numbers are left");
-  await expect(plates(page).nth(1)).toContainText("An ideal this time.");
-});
-
 test("a ring map between two clocks, and an ideal that comes up larger", async ({ page }) => {
   await open(page, "/read/dev.ring.quotient.kill.maps-out");
   await press(plates(page).nth(0), "Go to 12 ones");

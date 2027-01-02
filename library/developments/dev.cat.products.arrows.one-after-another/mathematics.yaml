@@ -1,6 +1,6 @@
 # The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
 - id: m1
-  place: The pause on multiplying entry by entry
+  place: '"What do they move?", tables multiplied entry by entry'
   claim: On the set of all tables of real numbers with n rows and m columns, entrywise multiplication is associative and
     the table with all entries 1 is a two-sided identity. For n = m = 2 this multiplication is not the matrix product, and
     its identity is not the identity table I_2 (in the example of the opening the entry at the top left is 6 and not 7).
@@ -18,7 +18,7 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
-  place: '"Arrows that are not maps", the comparison of relations with tables'
+  place: '"What do they move?", the comparison of relations with tables'
   claim: Let R be a relation from a finite set A to a finite set B and S a relation from B to a finite set C. Let M(R) be
     the table with rows B and columns A whose entry at (b,a) is 1 if (a,b) is in R and 0 otherwise, and M(S) likewise. The
     entry at (c,a) of the matrix product M(S)M(R) is the number of b in B with (a,b) in R and (b,c) in S. The pair (a,c)
@@ -71,11 +71,9 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
-  place: '"Two checks are enough", the list, and the pause after it'
+  place: '"What do they move?", after "Two checks are enough"'
   claim: 'The identity map and composites of: homomorphisms of groups, linear maps between vector spaces over a field, order-preserving
-    maps, continuous maps are of the same kind. For the maps between sets that are not injective: every identity map is
-    injective, and a set with one element has no non-injective map to itself, so that these maps do not form a category
-    with composition of maps.'
+    maps, continuous maps are of the same kind. So each of these kinds of maps forms a category under composition.'
   lean:
     path: lean/Arche/Developments/OneAfterAnother/Claim5.lean
     declaration: Arche.Developments.OneAfterAnother.Claim5.certificate
@@ -91,9 +89,9 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
-  place: '"Two checks are enough", the remark on the map to 0, and the pause after the list'
+  place: '"What do they move?", the margin note on the map to 0'
   claim: On the real numbers the map x ↦ 0 alone, composed as a map, is the only arrow of a category with one object,
-    and it is not the identity map. All sets with the bijective maps form a category under composition of maps.
+    and it is not the identity map.
   lean:
     path: lean/Arche/Developments/OneAfterAnother/Claim6.lean
     declaration: Arche.Developments.OneAfterAnother.Claim6.certificate
@@ -106,3 +104,135 @@
     - Classical.choice
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: 'The opening, the pause, the picture and the words of the tool'
+  claim: 'No two different maps r, b from a set with two elements to itself satisfy g(f(x)) = f(x) for all x and all
+    f, g among r, b. On a set with three elements there are such maps, for example r and b that fix red and blue and
+    send dark to red and to blue. In general, if two maps r, b of a set to itself satisfy these equations and are
+    different, then some state is not a value of r or b.'
+  lean:
+    scope: To be written.
+    status: open
+- id: m8
+  place: '"Three presses"'
+  claim: 'Let r, p, s be maps of a set X to itself such that for two of them, in either order, the composite is the
+    winner (r over s, s over p, p over r). Then r = p = s.'
+  lean:
+    scope: To be written.
+    status: open
+- id: m9
+  place: '"Three presses", the last display, and the statement in "A rule builds its own lamp"'
+  claim: 'Let B be a set with an operation. There are a set X and an injective map from B to the maps of X to itself
+    that turns the operation into composition of maps if and only if the operation is associative. If it is, X can be
+    B together with one more element d, where f sends d to f and u in B to f∘u.'
+  lean:
+    scope: To be written.
+    status: open
+- id: m10
+  place: '"A rule builds its own lamp", the button 1'
+  claim: 'If an operation on B is associative and a new element 1 is added with 1∘f = f = f∘1 for all f, also for f =
+    1, then the new operation is associative. In the lamp of the last claim dark then plays the part of 1.'
+  lean:
+    scope: To be written.
+    status: open
+- id: m11
+  place: '"What do they move?", the first paragraph'
+  claim: 'Let objects, arrows with ends, composites and arrows 1_A be given. Suppose that there are sets S(A) and, for
+    each arrow f from A to B, a map S(f) from S(A) to S(B), such that S(g∘f) = S(g)S(f), S(1_A) is the identity map,
+    and different arrows from A to B have different maps. Then both laws of a category hold.'
+  lean:
+    scope: To be written.
+    status: open
+- id: m12
+  place: '"What do they move?", relations'
+  claim: 'For a relation R from A to B let R send a part U of A to the set of all b with (a,b) in R for some a in U.
+    Then the composite S∘R sends U to what S makes of R(U), the relation of the pairs (a,a) changes no part, and
+    different relations from A to B differ on some part with one element.'
+  lean:
+    scope: To be written.
+    status: open
+- id: m13
+  place: '"Arrows move arrows", the statement'
+  claim: 'In a category in which the arrows that end at each object form a set S(A), let f from A to B send u in S(A)
+    to f∘u in S(B). Composites go to composites of maps, identities to identity maps, and different arrows from A to B
+    to different maps.'
+  lean:
+    scope: To be written.
+    status: open
+- id: m14
+  place: '"Arrows move arrows", the pause and the lines after it'
+  claim: 'On two elements 1, a the operation x∘y = x is associative and has x∘1 = x for all x, but 1∘a is not a. The
+    operation x∘y = y is associative and has 1∘x = x for all x, but a∘1 is not a. On 1, r, p, s, where two different
+    ones of r, p, s give the winner, each of them with itself gives itself, and 1 changes nothing, both equations for
+    1 hold and the operation is not associative.'
+  lean:
+    scope: To be written.
+    status: open
+- id: m15
+  place: '"Arrows move arrows", the divisors of 6'
+  claim: 'Let a preorder be given, with one arrow for each pair a ≼ b. The arrows that end at b match the elements d ≼
+    b, and the arrow from a to b sends the one for d ≼ a to the one for d ≼ b. For the divisors of 6, 2 becomes {1,2}
+    and 6 becomes {1,2,3,6}.'
+  lean:
+    scope: To be written.
+    status: open
+- id: m16
+  place: '"No equation is missing", rounding and the table E'
+  claim: 'If l∘f = 1_A in a category and e = f∘l, then e∘e = e. This holds for l the greatest whole number that is not
+    greater than a real number, and f the inclusion of the whole numbers. With F the column (1,2) and L the row (-1,1)
+    one has LF = 1, FL has the rows (-1,1) and (-2,2), and every power of FL with exponent at least 1 is FL. And l∘f =
+    1_A does not force f∘l = 1_B.'
+  lean:
+    scope: To be written.
+    status: open
+- id: m17
+  place: '"No equation is missing", the statement and its proof'
+  claim: 'Let some arrows have given ends, and let E be equations between composites of them (identities included) and
+    p = q one more, with p and q from the same object to the same object. If p = q holds for all sets and maps with
+    these ends for which E holds, then it holds in every category for all arrows with these ends for which E holds.'
+  lean:
+    scope: To be written.
+    status: open
+- id: m18
+  place: '"No equation is missing", the pause on two sets'
+  claim: 'For any two sets A and B there is a map from A to B or a map from B to A. In the category of the positive
+    whole numbers with one arrow for each a that divides b there is no arrow between 2 and 3 in either direction,
+    though there are maps between the sets of arrows that end at them.'
+  lean:
+    scope: To be written.
+    status: open
+- id: m19
+  place: 'The answer to "Six cards"'
+  claim: 'Let six elements form a group under ∘. Sending f to the map u ↦ f∘u gives different permutations of the six
+    elements for different f, and turns ∘ into composition. The same holds for every group. Some group with six
+    elements also acts in this way on three elements: the permutations of three things.'
+  lean:
+    scope: To be written.
+    status: open
+- id: m20
+  place: 'The answer to "The arrows that come after"'
+  claim: 'In a category in which the arrows that begin at each object form a set, let f from A to B send v that begins
+    at B to v∘f. Then (g∘f)^* is first g^*, then f^*; identities give identity maps; different arrows from A to B give
+    different maps. With all arrows turned round and the composites f̄∘ḡ = the turned g∘f one gets a category again,
+    also without the assumption on sets.'
+  lean:
+    scope: To be written.
+    status: open
+- id: m21
+  place: 'The answer to "Which games have a lamp?"'
+  claim: 'On a set with at least two elements let exactly one of any two different elements beat the other, let x∘y be
+    the one that beats the other, and x∘x = x. The operation is associative if and only if beating is transitive, and
+    if and only if there are no x, y, z with x beating y, y beating z and z beating x. If there is such a circle, then
+    in any maps of a set to itself that obey the rule two of the three are equal. Of the 64 such relations on four
+    named elements 24 are transitive.'
+  lean:
+    scope: To be written.
+    status: open
+- id: m22
+  place: 'The words of the tool after "A rule builds its own lamp"'
+  claim: 'An operation on three elements can be carried out by different maps of a set to itself if and only if all 27
+    triples agree under both ways of setting brackets. An associative operation on r, p, s differs from that of rock,
+    paper, scissors in at least two of the nine places, and two are enough.'
+  lean:
+    scope: To be written.
+    status: open

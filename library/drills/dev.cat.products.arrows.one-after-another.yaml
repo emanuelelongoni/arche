@@ -3,9 +3,9 @@ piles:
 - name: tables
   title: One table for two
   show: 2
-  place: after "How much can be said"
-  note: '*Follow one thing through.* To find an entry of the third table, take one single thing at the start and count what
-    it becomes. The rule about rows and columns will come out by itself.'
+  place: after "how many eggs one needs"
+  note: '*Follow one thing through.* To find an entry of a product, take one single thing at the start and count what it
+    becomes, on every way through the middle.'
   items:
   - id: dev.cat.products.arrows.one-after-another/spokes
     marks: {purpose: compose-two-tables, capability: apply, about: [cat.examples.matrices], needs: [], world: counting,
@@ -64,7 +64,7 @@ piles:
 - name: laws
   title: With the laws alone
   show: 2
-  place: after "You may have seen this before"
+  place: after "One object, one identity"
   note: '*Look at the ends first.* Before you ask whether an equation between arrows is true, ask whether it makes sense:
     does each arrow begin where the one before it has ended?'
   items:
@@ -118,7 +118,7 @@ piles:
 - name: checks
   title: What may be missing?
   show: 2
-  place: after "only map to itself is one-to-one"
+  place: after "what allows one to reason with arrows there"
   note: '*Two questions and no more.* Is there an allowed map that changes no allowed map? Are two allowed maps, one after the other, allowed again? Look for the simplest pair of maps that could lead out.'
   items:
   - id: dev.cat.products.arrows.one-after-another/which-functions
@@ -177,7 +177,7 @@ piles:
 - name: not-maps
   title: Ways and facts
   show: 2
-  place: after "in which ways"
+  place: after "A category knows in which ways"
   note: '*How much is remembered?* The same middle can be crossed in several ways. Ask of each kind of arrow whether it
     still knows how many ways there were.'
   items:
@@ -234,35 +234,10 @@ piles:
 - name: data
   title: How much is left open?
   show: 2
-  place: after "Every category has something of both"
+  place: after "the buttons of one lamp"
   note: '*Fill in the table.* List all pairs of arrows that can be composed. Cross out those that contain an identity. What
     remains has to be chosen, and the law about brackets may still object.'
   items:
-  - id: dev.cat.products.arrows.one-after-another/how-many-completions
-    marks: {purpose: composition-is-a-choice, capability: apply, about: [cat.group.composition-is-data], needs: [], world: small
-        categories, load: 2, belief: The arrows and their ends always decide what the composites are.}
-    form: numbers
-    question: In how many ways can one say what the composites are, so that a category results? In each case all objects
-      and arrows are listed, and it is known which arrows are the identities.
-    rows:
-    - One object, with the arrows $1$ and $a$
-    - Two objects $X$ and $Y$, with $1_X$, $1_Y$ and two arrows from $X$ to $Y$
-    - 'Two objects $X$ and $Y$, with $1_X$, $1_Y$, an arrow $f : X \to Y$ and an arrow $g : Y \to X$'
-    answer:
-    - 2
-    - 1
-    - 1
-    explanation: In the first case $a \circ a$ can be $1$ or $a$, and both work. In the second case every two arrows that
-      can be composed contain an identity, so nothing is left to choose. In the third case $g \circ f$ goes from $X$ to
-      $X$, and the only such arrow is $1_X$. In the same way $f \circ g = 1_Y$.
-    lean:
-      status: certified
-      path: lean/Arche/Drills/Items/OneAfterAnother.lean
-      declaration: Arche.Drills.Items.OneAfterAnother.how_many_completions
-      scope: 'The composition laws that satisfy the laws of a category, for the listed objects, arrows and identities, are
-        counted: 2, 1 and 1. In the first case a∘a can be 1 and can be a; in the second any two arrows that can be composed
-        contain an identity; in the third g∘f = 1_X and f∘g = 1_Y always. The counts are for one set of names of the objects
-        and arrows; that other names change nothing is not stated.'
   - id: dev.cat.products.arrows.one-after-another/numbers-as-arrows
     marks: {purpose: one-object, capability: apply, about: [cat.group.monoid], needs: [], world: numbers, load: 2, belief: An
         operation that looks natural obeys both laws.}
@@ -298,3 +273,65 @@ piles:
         the composites of a category, for some choice of the identity, and the smaller number and the difference are not.
         The identities 0, 0 and 1, the missing identity for the smaller number and the example 1, 1, 2 for the difference
         are as in the explanation.
+  - id: dev.cat.products.arrows.one-after-another/how-many-completions
+    marks: {purpose: composition-is-a-choice, capability: apply, about: [cat.group.composition-is-data], needs: [], world: small
+        categories, load: 2, belief: The arrows and their ends always decide what the composites are.}
+    form: numbers
+    question: In how many ways can one say what the composites are, so that a category results? In each case all objects
+      and arrows are listed, and it is known which arrows are the identities.
+    rows:
+    - One object, with the arrows $1$ and $a$
+    - Two objects $X$ and $Y$, with $1_X$, $1_Y$ and two arrows from $X$ to $Y$
+    - 'Two objects $X$ and $Y$, with $1_X$, $1_Y$, an arrow $f : X \to Y$ and an arrow $g : Y \to X$'
+    answer:
+    - 2
+    - 1
+    - 1
+    explanation: In the first case $a \circ a$ can be $1$ or $a$, and both work. In the second case every two arrows that
+      can be composed contain an identity, so nothing is left to choose. In the third case $g \circ f$ goes from $X$ to
+      $X$, and the only such arrow is $1_X$. In the same way $f \circ g = 1_Y$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneAfterAnother.lean
+      declaration: Arche.Drills.Items.OneAfterAnother.how_many_completions
+      scope: 'The composition laws that satisfy the laws of a category, for the listed objects, arrows and identities, are
+        counted: 2, 1 and 1. In the first case a∘a can be 1 and can be a; in the second any two arrows that can be composed
+        contain an identity; in the third g∘f = 1_X and f∘g = 1_Y always. The counts are for one set of names of the objects
+        and arrows; that other names change nothing is not stated.'
+- name: transfer
+  title: Of all maps, and of all arrows?
+  show: 1
+  place: after "no arrow of the category belongs to them"
+  note: '*Try it in strange places.* A sentence may be obvious for maps, and the reason may still be one that arrows do not
+    have. Ask what it would say in an order, or for a single object with a few arrows.'
+  items:
+  - id: dev.cat.products.arrows.one-after-another/what-carries-over
+    marks: {purpose: what-the-laws-force, capability: recognise, about: [cat.products.arrows], needs: [], world: any category,
+      load: 2, belief: Whatever is true of all sets and maps is true of all objects and arrows.}
+    form: choice
+    many: true
+    question: Each of these sentences is true if the objects are sets and the arrows are all maps between them. Which are true in
+      every category?
+    options:
+    - 'If $f : A \to B$ and $g : B \to A$ satisfy $g \circ f = 1_A$, then $f \circ g \circ f = f$.'
+    - 'If $a, b : A \to A$ satisfy $a \circ a = 1_A$, $b \circ b = 1_A$ and $a \circ b = b \circ a$, then $(a \circ b) \circ
+      (a \circ b) = 1_A$.'
+    - 'For every $f : A \to A$ there is an $h : A \to A$ with $f \circ h \circ f = f$.'
+    - For every object $A$ there is an object $B$ with exactly one arrow from $A$ to $B$.
+    notes:
+    - ''
+    - ''
+    - Take one object, the whole numbers as arrows and multiplication as composition. What about $f = 2$?
+    - Take a single object with two arrows.
+    answer:
+    - 0
+    - 1
+    explanation: 'The first two say that some equations between composites force another one. This carries over from maps to all
+      arrows. Directly: $f \circ (g \circ f) = f \circ 1_A = f$, and $a \circ b \circ a \circ b = a \circ a \circ b \circ b
+      = 1_A$. The last two say that there is something, and this can fail. With the whole numbers as arrows, $2 \cdot h \cdot 2
+      = 2$ has no solution. And if the only object has two arrows to itself, no object has exactly one arrow coming from it.
+      For sets, let $h$ send each image under $f$ to an element that it comes from, and the rest anywhere, and let $B$ have
+      one element.'
+    lean:
+      status: open
+      scope: To be written.

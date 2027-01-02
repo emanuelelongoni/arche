@@ -1,22 +1,35 @@
 # For somebody who comes back: one question for each part, under its heading, and what to compare with.
-- part: A table is a machine
-  ask: Why does one multiply tables "rows times columns", and why do the brackets in $C(BA)$ not matter?
-  say: Because $BA$ is the one table that does the work of first $A$, then $B$, and its columns are what comes out if one puts in a
-    single $1$. Both $C(BA)$ and $(CB)A$ do first $A$, then $B$, then $C$, and two different tables of the same shape do different work.
-- part: What we have kept
+- part: Three presses
+  ask: Why has no lamp three different buttons that obey the rule of rock, paper, scissors, however many states it has?
+  say: Press paper, then scissors, then rock. If the first two presses are replaced by their winner, the three do what rock does. If the
+    last two are replaced, they do what paper does. But in each state three presses lead to one state. So rock and paper do the same, and
+    then scissors does too.
+- part: A rule builds its own lamp
+  ask: A rule names for any two buttons one that does the work of both, and the brackets do not matter. Where do the states of a lamp come from?
+  say: A state is what has been done so far, so the buttons are the states, together with dark for "nothing yet". The button $f$ leads from
+    $u$ to $f \circ u$, and from dark to $f$. The lamp obeys the rule because $g \circ (f \circ u) = (g \circ f) \circ u$, and different buttons
+    already part in the dark.
+- part: Arrows with two ends
   ask: What does one ask of objects and arrows, so that they form a category? And why has an object only one identity?
-  say: Arrows that fit can be composed, the brackets do not matter, and each object has an arrow that changes nothing. If $i$ also changes
-    nothing when it is done after an arrow that ends at $A$, then $i = i \circ 1_A = 1_A$.
-- part: Two checks are enough
-  ask: Some maps between sets with structure are allowed. What has to be checked, and why does nobody check the brackets?
-  say: That the identity maps are allowed, and that the composite of two allowed maps is allowed. Both ways of setting brackets send
-    $x$ to $h(g(f(x)))$, so this law always holds for maps.
-- part: Arrows that are not maps
-  ask: How can an order be a category, though its arrows send nothing anywhere?
-  say: There is one arrow from $a$ to $b$ if $a \preccurlyeq b$, and none otherwise. The identities say $a \preccurlyeq a$, and the
-    composites say that $a \preccurlyeq b$ and $b \preccurlyeq c$ give $a \preccurlyeq c$. The laws hold because there is never more
-    than one arrow from one object to another.
-- part: Must one say how arrows are composed?
+  say: Arrows that fit can be composed, the brackets do not matter, and each object has an arrow that changes nothing, whether it is done
+    before or after another arrow. If $i \circ f = f$ for every arrow $f$ that ends at $A$, then $i = i \circ 1_A = 1_A$.
+- part: A switch and an alarm
   ask: You know the objects of a category, all arrows with their ends, and the identities. What may you still not know?
-  say: How the arrows are composed. With one object and the arrows $1$ and $a$, both $a \circ a = 1$ and $a \circ a = a$ give a category.
-    In the first $a$ can be undone, in the second it cannot.
+  say: How the arrows are composed. With one object and the arrows $1$ and $a$, both $a \circ a = 1$ and $a \circ a = a$ give a category. In the
+    first $a$ is a light switch, in the second an alarm button.
+- part: What do they move?
+  ask: How can one see that the laws of a category hold, without testing the brackets?
+  say: Find something that the arrows move, so that composites do the work of two one after the other, identities do nothing, and different
+    arrows from $A$ to $B$ do different things. Then the two sides of each law do the same. Tables of numbers move columns, and relations move
+    parts of sets. For sets with structure one checks only that the identity maps and the composites of allowed maps are allowed. In an
+    order there is nothing to check, because there is at most one arrow from one object to another.
+- part: Arrows move arrows
+  ask: What can an arrow move in any category, and what does each of the three equations in the laws do for it?
+  say: The arrow $f$ from $A$ to $B$ sends each arrow $u$ that ends at $A$ to $f \circ u$. By the law about brackets a composite does the work of two. By
+    $1_A \circ u = u$ the identity does nothing. By $f \circ 1_A = f$ different arrows from $A$ to $B$ do different things. If the arrows that end at
+    each object form a set, each arrow is a map in this way.
+- part: No equation is missing
+  ask: What may one carry over from sets and maps to every category, and what not?
+  say: If some equations between composites force another one for all sets and maps, they force it in every category. For the named arrows move the
+    composites that end at their beginning, and if both sides of an equation do the same to the identity, they are equal. That an arrow exists does not
+    carry over. Between two sets there is always a map in at least one direction, but neither of $2$ and $3$ divides the other.

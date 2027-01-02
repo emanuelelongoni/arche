@@ -52,6 +52,8 @@ import Arche.Lessons.Astra.AbelianSmithNormalForm2.Torsion
 import Arche.Lessons.Astra.AbelianSmithNormalForm3.Aligned
 import Arche.Lessons.Astra.AbelianSmithNormalForm3.Minors
 import Arche.Lessons.Astra.AbelianSmithNormalForm3.Quotient
+import Arche.Lessons.Astra.AnaContractionContraction1.CompactOrbits
+import Arche.Lessons.Astra.AnaContractionContraction1.Contraction
 import Arche.Lessons.Astra.AnaDensityAnalysis1.Decomposition
 import Arche.Lessons.Astra.AnaDensityAnalysis1.Derivative
 import Arche.Lessons.Astra.AnaDensityAnalysis1.PushForward
@@ -71,6 +73,7 @@ import Arche.Lessons.Astra.AnaEndsTwoEnds2.Tones
 import Arche.Lessons.Astra.AnaEndsTwoEnds2.TraceResult
 import Arche.Lessons.Astra.AnaFlux1.Shell
 import Arche.Lessons.Astra.AnaFlux1.Work
+import Arche.Lessons.Astra.AnaFourierContraction1.Moments
 import Arche.Lessons.Astra.AnaIntegrateAnalysis1.InMeasure
 import Arche.Lessons.Astra.AnaIntegrateAnalysis1.Layers
 import Arche.Lessons.Astra.AnaIntegrateAnalysis1.Linear
@@ -1727,6 +1730,8 @@ import Arche.Lessons.Astra.TopCircle3.Five
 import Arche.Lessons.Astra.TopCircle3.Locked
 import Arche.Lessons.Astra.TopCircle3.Names
 import Arche.Lessons.Astra.TopCircle3.Steep
+import Arche.Lessons.Astra.TopDynamicsContraction1.Attractor
+import Arche.Lessons.Astra.TopDynamicsContraction1.Chaos
 import Arche.Lessons.Astra.TopKnotsGThirdSelection1.LinkMoves
 import Arche.Lessons.Astra.TopKnotsGThirdSelection1.Winding
 import Arche.Lessons.Astra.TopSymbols1.Itinerary

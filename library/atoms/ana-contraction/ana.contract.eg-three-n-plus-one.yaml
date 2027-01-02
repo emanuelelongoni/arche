@@ -1,0 +1,64 @@
+id: ana.contract.eg-three-n-plus-one
+kind: example
+cluster: ana-contraction
+status: draft
+title: Two questions about three n plus one, asked as questions about distances
+gist: Whether the walks of this famous rule have a second loop, and whether they all reach one, are questions about
+  which distances exist on the positive integers.
+body: |-
+  *The rule*
+
+  On the positive integers let $C(1)=1$. For even $n$ let $C(n)=\frac n2$, and for odd $n>1$ let $C(n)=3n+1$. From $6$ the walk is $6,3,10,5,16,8,4,2,1,1,\ldots$ This is the rule in [[logic.machines.eg-collatz]], except that one stays at $1$ after arriving there.
+
+  With the usual distance $C$ is no contraction. It takes the neighbours $4$ and $5$ to $2$ and $16$.
+
+  *No second loop*
+
+  A *loop* is a list of different numbers that $C$ goes through again and again. The number $1$ is a loop by itself. By [[ana.contract.bessaga]] the following are equivalent.
+
+  (a) There is no other loop.
+
+  (b) There is a distance for which the positive integers are a complete metric space and $C$ is a contraction.
+
+  For $n$ belongs to a loop exactly if $C^k(n)=n$ for some $k\ge1$. So (a) says that $1$ is the only fixed point of each $C^k$ with $k\ge1$. If (b) holds, the contraction has the fixed point $1$, since $C(1)=1$.
+
+  *All walks reach one*
+
+  By [[ana.contract.arrival]] the following are equivalent too.
+
+  (c) Every walk reaches $1$.
+
+  (d) There is a distance as in (b) for which moreover all numbers other than $1$ stay at least a fixed distance $r>0$ away from $1$.
+
+  From (d) follows (b), and so from (c) follows (a). The converse is not clear. If there were no second loop, but a walk that grows without a bound, then this walk would tend to $1$ for the distance in (b) and never arrive.
+
+  *What is known*
+
+  Nobody has proved (c), and nobody has proved (a). So nobody can name a distance as in (b) and prove that it has the properties. The theorems do not make the questions easier. They say precisely what a proof by contraction would have to supply.
+source:
+  path: docs/commissions/trust-2026-12/08-contraction.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.bessaga
+  capability: apply
+  reason: Turn the absence of loops into a distance.
+- atom: ana.contract.arrival
+  capability: apply
+  reason: Turn the arrival of all walks into a distance.
+- atom: logic.machines.eg-collatz
+  capability: recognise
+  reason: Know the rule and what is not known about it.
+relations:
+- relation: illuminates
+  target: logic.machines.eg-collatz
+  reason: The open question becomes one about distances.
+parts:
+- id: the-rule
+  title: The rule
+- id: no-second-loop
+  title: No second loop
+- id: all-walks-reach-one
+  title: All walks reach one
+- id: what-is-known
+  title: What is known

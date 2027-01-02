@@ -1,0 +1,55 @@
+id: x.top.dynamics.chaos-without-repeating.solution
+kind: solution
+cluster: top-dynamics
+status: draft
+title: Shares of at most two thirds
+gist: Write each point as a mixture of the corners, and see that no corner can keep more than two thirds.
+body: |-
+  *The answer*
+
+  (a) In the long run the share of a corner in $x_n$ is at most a little more than $\frac23$. So any $\delta$ works that is less than a third of the smallest height of the triangle. In particular the corners, which belong to the attractor of the three maps, are not drawn.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Every point of the plane is $x=u_1P_1+u_2P_2+u_3P_3$ with exactly one triple of real numbers with the sum $1$. The map $f_i$ halves all three numbers and then adds $\frac12$ to $u_i$. Let $s_n$ be the first number of $x_n$. If $i_n\ne1$, then $s_n=\frac12s_{n-1}$. If $i_n=1$ and $n\ge2$, then $i_{n-1}\ne1$, so $s_{n-1}=\frac12s_{n-2}$ and $s_n=\frac12+\frac14s_{n-2}$.
+
+  Let $t_n=s_n-\frac23$. In the second case $t_n=\frac14t_{n-2}$. In the first case $t_n=\frac12t_{n-1}-\frac13$. So with $t^+=\max(t,0)$ we have $t_n^+\le\frac12\max(t_{n-1}^+,t_{n-2}^+)$ for $n\ge2$. So $t_n^+\to0$, and for every $\eta>0$ we have $s_n<\frac23+\eta$ for all large $n$. The distance of $x_n$ from $P_1$ is at least the distance of $x_n$ from the line through $P_1$ on which the first number is $1$. This line is parallel to the opposite side, and the distance is $(1-s_n)H_1$ if $s_n\le1$, where $H_1$ is the height of the triangle over that side. So it is larger than $\bigl(\frac13-\eta\bigr)H_1$ for all large $n$. The same holds for the other corners.
+
+  *Step 2.* In (b) every limit of a subsequence is $\pi(a)$ with $a_{n+1}\ne a_n$ for all $n$. There is $R$ with $|x_n|\le R$ for all $n$, since $|x_n|\le\frac12|x_{n-1}|+\frac12\max_i|P_i|$. We may take $R\geq\max_i|P_i|$, so that all $\pi(a)$ satisfy $|\pi(a)|\le R$ too. Let $x_{n_j}\to x$. Among the letters $i_{n_j}$ one occurs infinitely often. Call it $a_1$ and keep only these $n_j$. Among the letters $i_{n_j-1}$ of the rest one occurs infinitely often. Call it $a_2$, and so on. By the rule $a_{m+1}\ne a_m$. For each $m$ there are infinitely many $j$ with $x_{n_j}=f_{a_1}\cdots f_{a_m}(x_{n_j-m})$. The point $\pi(a)$ is $f_{a_1}\cdots f_{a_m}(\pi(a_{m+1},a_{m+2},\ldots))$. So the distance of $x_{n_j}$ from $\pi(a)$ is at most $2^{-m}\cdot2R$ for infinitely many $j$. As this holds for every $m$, we get $x=\pi(a)$.
+
+  *Step 3.* With probability $1$ every word $w_1,\ldots,w_m$ without equal neighbours occurs infinitely often among the choices. Cut the choices from $i_2$ on into blocks of length $m+1$. Whatever has been chosen before a block, say with the last letter $j$, there is a letter $b$ with $b\ne j$ and $b\ne w_1$, because there are three letters. So the block is $b,w_1,\ldots,w_m$ with the probability $2^{-(m+1)}$. The probability that none of $M$ given consecutive blocks ends with $w_1,\ldots,w_m$ is at most $(1-2^{-(m+1)})^M$, which tends to $0$ for $M\to\infty$. So with probability $1$ the word occurs after every given place. There are countably many words and places.
+
+  *Step 4.* In (b) with probability $1$ every $\pi(a)$ with $a_{n+1}\ne a_n$ for all $n$ is the limit of a subsequence. Read backwards, the word $a_1,\ldots,a_m$ has no equal neighbours either. By the third step there are infinitely many $n$ with $x_{n+m}=f_{a_1}\cdots f_{a_m}(x_n)$. As in the second step the distance of $x_{n+m}$ from $\pi(a)$ is at most $2^{-m}\cdot2R$. This holds for every $m$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/08-contraction.md
+  original: true
+references: []
+solves: x.top.dynamics.chaos-without-repeating
+requires:
+- atom: top.dynamics.chaos-game.proof
+  capability: apply
+  reason: The last choices decide where the point is.
+- atom: ana.contract.compact
+  capability: apply
+  reason: Select a convergent subsequence.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The shares
+- id: s2
+  output: In (b) every limit of a subsequence is $\pi(a)$ with $a_{n+1}\ne a_n$ for all $n$.
+  title: Limits have allowed addresses
+- id: s3
+  output: With probability $1$ every word $w_1,\ldots,w_m$ without equal neighbours occurs infinitely often among
+    the choices.
+  title: Every allowed word turns up
+- id: s4
+  output: In (b) with probability $1$ every $\pi(a)$ with $a_{n+1}\ne a_n$ for all $n$ is the limit of a subsequence.
+  title: All allowed addresses are reached
+  after:
+  - s3

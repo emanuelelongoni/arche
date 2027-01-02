@@ -1,0 +1,26 @@
+id: ana.contract.compact-orbits
+kind: statement
+cluster: ana-contraction
+status: draft
+title: On a compact space every walk settles
+gist: If a map of a compact space brings different points closer, all walks converge to its fixed point, and they
+  do so evenly.
+body: |-
+  (Edelstein) Let $K$ be a nonempty compact metric space, let $T:K\to K$ satisfy $d(Tx,Ty)<d(x,y)$ for all $x\ne y$, and let $p$ be its fixed point. Then
+  $$\max_{x\in K}d(T^nx,p)\to0\qquad\text{for }n\to\infty.$$
+  In particular $T^nx\to p$ for every $x\in K$.
+source:
+  path: docs/commissions/trust-2026-12/08-contraction.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.compact-weak
+  capability: read
+  reason: Know that there is exactly one fixed point.
+relations:
+- relation: generalises
+  target: ana.contract.compact-weak
+  reason: It adds that all walks converge to the fixed point.
+- relation: contrasts-with
+  target: ana.contract.banach
+  reason: There is no common factor here, and so no bound that is known in advance.

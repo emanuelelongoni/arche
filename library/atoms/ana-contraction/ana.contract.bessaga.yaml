@@ -1,0 +1,27 @@
+id: ana.contract.bessaga
+kind: statement
+cluster: ana-contraction
+status: draft
+title: A distance made to order
+gist: If neither a map nor any of its iterates has a second fixed point, one can invent a complete distance that
+  the map shrinks by any factor one likes.
+body: |-
+  (Bessaga, 1959) Let $X$ be a set, let $T:X\to X$ be any map, let $p\in X$, and let $0<q<1$. The following are equivalent.
+
+  (a) For every $n\ge1$ the point $p$ is the only fixed point of $T^n$.
+
+  (b) There is a distance $d$ on $X$ for which $X$ is a complete metric space, $T$ satisfies $d(Tx,Ty)\le q\,d(x,y)$ for all $x,y\in X$, and $p$ is the fixed point of $T$.
+
+  The number $q$ does not occur in (a). So if there is such a distance for one factor between $0$ and $1$, there is one for every such factor.
+source:
+  path: docs/commissions/trust-2026-12/08-contraction.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.banach
+  capability: read
+  reason: Know the theorem of which this is the converse.
+relations:
+- relation: contrasts-with
+  target: ana.contract.converse
+  reason: There the distance is given and the maps vary, here the map is given and the distance is looked for.

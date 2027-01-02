@@ -1,0 +1,61 @@
+id: set.choice.bessaga.proof
+kind: proof
+cluster: set-choice
+status: draft
+title: Where the distance to the fixed point falls below one
+gist: On each line the distance from the fixed point passes the value one at exactly one place, and conversely the
+  possible ways to number the levels of a piece form a line.
+body: |-
+  *The idea*
+
+  A family of lines can be made into one set with one map, by adding a point $p$ that rests. A distance for this map knows for each point how far it is from $p$. Along each line this number falls from arbitrarily large values to arbitrarily small ones, and this singles out a point. In the other direction, what the proof of Bessaga's theorem chooses in each piece is only the level that gets the number $0$.
+
+  *The argument*
+
+  *Step 1.* Statement (b) implies (a). Let $X$ consist of a point $p$ and of all pairs $(i,a)$ with $i\in I$ and $a\in A_i$. Let $T(p)=p$ and $T(i,a)=(i,S_i(a))$. For $n\ge1$ we have $S_i^n(a)\ne a$, since $S_i^0(a)=a$ and the integer is unique. So $p$ is the only fixed point of $T^n$. By (b) there are a distance $d$ and a number $q$ with $0<q<1$ and $d(Tx,Ty)\le q\,d(x,y)$ for all $x,y$.
+
+  Let $\varphi(x)=d(x,p)$. Then $\varphi(Tx)\le q\,\varphi(x)$, and $\varphi$ is positive outside of $p$. Fix $i$ and a point $a\in A_i$, and let $t_n=\varphi(i,S_i^n(a))$ for $n\in\mathbb Z$. Then $t_{n+1}\le q\,t_n<t_n$. For $n\ge0$ we have $t_n\le q^nt_0$ and $t_{-n}\ge q^{-n}t_0$. So there is exactly one $n$ with $t_n\ge1>t_{n+1}$. In other words, there is exactly one point $b\in A_i$ with
+  $$\varphi(i,b)\ge1>\varphi(i,S_i(b)).$$
+  This condition does not mention $a$. So it defines a function that assigns to each $i$ a point of $A_i$.
+
+  *Step 2.* Let $T$ and $p$ be as in (b), and let $C$ be a piece of $X$ that does not contain $p$, where $x$ and $y$ are in the same piece if $T^mx=T^ny$ for some $m,n\ge0$; then the set $H_C$ of all $h:C\to\mathbb Z$ with $h(Tx)=h(x)+1$ for all $x\in C$ is a line for the map $h\mapsto h+1$. In [[ana.contract.bessaga.proof]] such a function is found from a point of $C$. So $H_C$ is not empty. Let $h,h'\in H_C$. The difference $h'-h$ has the same value at $x$ and at $Tx$. If $T^mx=T^ny$, then its values at $x$ and at $y$ are both its value at $T^mx$. So it is constant on $C$, and $h'=h+n$ for exactly one integer $n$.
+
+  *Step 3.* Statement (a) implies (b). By (a) there is a function that assigns to each piece $C$ without $p$ an element $h_C$ of the line $H_C$. Let $\varphi(x)=2^{-h_C(x)}$ for $x\in C$. On the piece of $p$ let $\varphi(p)=0$ and $\varphi(x)=2^{m}$ for $x\ne p$, where $m$ is the least number with $T^mx=p$. Then $\varphi(Tx)\le\frac12\varphi(x)$ for all $x$, and $\varphi$ is $0$ only at $p$. By [[ana.contract.bessaga.proof]] $T$ is a contraction for the complete distance $d(x,y)=\varphi(x)+\varphi(y)$ for $x\ne y$. $\blacksquare$
+
+  *Remarks*
+
+  If the pieces can be described in such a way that each has a point that one can name, no axiom is needed. This is so for maps of the positive integers, where each piece has a least number.
+source:
+  path: docs/commissions/trust-2026-12/08-contraction.md
+  original: true
+references: []
+proves: set.choice.bessaga
+requires:
+- atom: ana.contract.bessaga.proof
+  capability: apply
+  reason: Levels on the pieces of the set give a distance.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Statement (b) implies (a).
+  title: A distance marks a point on each line
+- id: s2
+  output: Let $T$ and $p$ be as in (b), and let $C$ be a piece of $X$ that does not contain $p$, where $x$ and $y$
+    are in the same piece if $T^mx=T^ny$ for some $m,n\ge0$; then the set $H_C$ of all $h:C\to\mathbb Z$ with $h(Tx)=h(x)+1$
+    for all $x\in C$ is a line for the map $h\mapsto h+1$.
+  title: The numberings of one piece form a line
+- id: s3
+  output: Statement (a) implies (b).
+  title: Zeros give a distance
+  after:
+  - s2
+hypotheses:
+- hypothesis: The axiom of choice.
+  used_in: []
+  note: It is not used. In the second step one point of one piece is taken, which needs no axiom.

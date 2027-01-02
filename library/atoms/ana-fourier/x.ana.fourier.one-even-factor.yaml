@@ -1,0 +1,32 @@
+id: x.ana.fourier.one-even-factor
+kind: problem
+cluster: ana-fourier
+status: draft
+title: One evenly spread factor is enough
+gist: Multiply a point that is spread evenly on the circle by any independent random point, and find the distribution
+  of the product.
+body: |-
+  Let $U$ and $V$ be independent random points of the circle $S=\{z\in\mathbb C:|z|=1\}$, and let $U$ be uniformly distributed. Nothing is assumed about the distribution of $V$.
+
+  (a) Find the distribution of the product $UV$.
+
+  (b) Show that $UV$ and $V$ are independent. One may use that two probability measures on $S\times S$ are equal if $\int z^kw^l$ is the same for both, for all integers $k$ and $l$.
+
+  (c) Now let $W$ be a random point of $S$ such that $W$ and $W^2$ have the same distribution. Is $W$ uniformly distributed?
+source:
+  path: docs/commissions/trust-2026-12/08-contraction.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.powers-determine
+  capability: read
+  reason: Recognise a distribution from the means of its powers.
+- atom: ana.measure.probability
+  capability: read
+  reason: The mean of a product of independent variables is the product of the means.
+exercises:
+- atom: ana.fourier.powers-determine
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

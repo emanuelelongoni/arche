@@ -1,0 +1,20 @@
+id: ana.contract.false-one-fixed-point
+kind: refuted-claim
+cluster: ana-contraction
+status: draft
+title: Is one fixed point enough for an invented distance?
+gist: It is claimed that a map with exactly one fixed point becomes a contraction for a suitable complete distance.
+body: Let $X$ be a set and let $T:X\to X$ be a map with exactly one fixed point. Then there is a distance on $X$
+  for which $X$ is a complete metric space and $T$ is a contraction.
+source:
+  path: docs/commissions/trust-2026-12/08-contraction.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.banach
+  capability: read
+  reason: Know that a contraction has exactly one fixed point.
+relations:
+- relation: contrasts-with
+  target: ana.contract.bessaga
+  reason: There the condition is asked of all iterates.

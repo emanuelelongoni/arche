@@ -117,7 +117,7 @@ The sum of the squares has a meaning. Take the function that is $1$ at the place
 
 [^shadow]: The arrow has the coordinate $\varphi_k(x)$ in the direction $\varphi_k$. The shadow keeps the coordinates with $k < n$. See [How is the shadow of a vector computed?](/read/dev.lin.nearest.shadow.stick-and-table)
 
-But which functions $\varphi_k$ should we take? If they were the eigenvectors of a *symmetric* matrix, they would be perpendicular by themselves. So we look for a symmetric matrix that respects the degree of a polynomial. Differences of neighbouring values lower the degree, so let us compare each place with its two neighbours. For a function $p$ on the places let
+But which functions $\varphi_k$ should we take? If they were eigenvectors of a *symmetric* matrix for different eigenvalues, they would be perpendicular by themselves. So we look for a symmetric matrix that respects the degree of a polynomial. Differences of neighbouring values lower the degree, so let us compare each place with its two neighbours. For a function $p$ on the places let
 
 $$\begin{aligned}Dp(x) = {}&B(x)\bigl(p(x) - p(x + 1)\bigr)\\&+ E(x)\bigl(p(x) - p(x - 1)\bigr) .\end{aligned}$$
 
@@ -275,7 +275,7 @@ At the height where you began, since $z_1 + z_2 + z_3 = 0$. So the three sloping
 So the sloping ways close up. Above our triangle hangs another one, and its three sides all have the length $1$. Wherever a point has a triangle, this triangle is the shadow of one and the same equilateral triangle, cut out of cardboard and tilted, with the light falling straight down.
 
 :::figure tilt
-Above: the cardboard triangle and its shadow on the table, for a point in the centre, for one at $r = 0.8$ and for one on the border. Below: the same shadows, seen from above. Their angles are the proportions of the three kinds.
+Above: the cardboard triangle and its shadow on the table, for a point in the centre, for one at $r = 0.8$ and for one on the border. Below: the same shadows, seen from above. Their angles, divided by $180^\circ$, are the proportions of the three kinds. On the border the longest side lies on the two others, and it is drawn a little beside them.
 :::
 
 How steep is the cardboard? If it is tilted by the angle $\alpha$, a way of length $1$ straight up the slope climbs by $\sin\alpha$. A way in another direction on the cardboard climbs by the component of this steepest climb along it. So the climbs $z_1, z_2, z_3$ along the three sides are the components of an arrow of the length $\sin\alpha$ along three directions with angles of $120^\circ$. They are also the components of the arrow from the centre to our point, of the length $r$. And the three components determine the length. So
@@ -284,7 +284,7 @@ $$r = \sin\alpha .$$
 
 The distance from the centre says how steeply the cardboard is tilted, and the direction says to which side. In the centre it lies flat, and the shadow has three equal angles. For each point with $r < 1$ there is such a position of the cardboard, and its shadow is the triangle we look for. At $r = 1$ the cardboard stands upright, and its shadow is only a line segment: the triangle is flat. For $r > 1$ there is no triangle, since no sine is greater than $1$.
 
-So the border is a circle. It is the circle inscribed in the hexagon, which touches each side in its middle. *Hold an equilateral triangle over the table and tilt it: the angles of its shadow are the proportions of the three kinds, and where it stands upright, the order begins.*
+So the border is a circle. It is the circle inscribed in the hexagon, which touches each side in its middle. *Hold an equilateral triangle over the table and tilt it: the angles of its shadow, as parts of $180^\circ$, are the proportions of the three kinds, and where it stands upright, the order begins.*
 
 :::pause
 The shadow stays the same if every climb becomes a descent. So above each point inside the circle lay a tiny piece of this cardboard that slopes down towards the outside, with $\sin\alpha = r$. In the centre it lies flat, and near the border it almost stands upright. Hang the pieces at such heights that together they form one smooth surface. Which surface is it?
@@ -292,13 +292,13 @@ The shadow stays the same if every climb becomes a descent. So above each point 
 Half a ball with the radius $1$. At the distance $r$ from its axis it slopes down by just this angle.
 :::
 
-It is half a ball, standing on the hexagon, and its rim is the circle. [The slope is right everywhere][^slope]. So cover the ball with small equilateral triangles. Lay each of them flat on the top first, with one side at right angles to the upright sides of the hexagon. Then slide it straight down to its place, without turning it aside. Seen from far above, they have the angles of our shadows.
+Such a surface is level in the middle. Further out it falls more and more steeply, and where it reaches the circle it is vertical. Half a ball, standing on the hexagon, does all this, and [its slope is right everywhere][^slope]. So lay small equilateral triangles of equal size on the ball. Put each of them flat on the top first, with one side at right angles to the upright sides of the hexagon. Then slide it straight down to its place, without turning it aside. Seen from far above, they have the angles of our shadows.
 
 [^slope]: ![slope]
   The radius to a point of the ball forms the angle $\alpha$ with the vertical, and $\sin\alpha = r$. The cardboard is at right angles to this radius. So it slopes by $\alpha$.
 
 :::figure ball
-Half a ball covered with equal equilateral triangles, seen from far above. Each corner of a triangle has the colour of one kind, and its angle in the picture, divided by $180^\circ$, is the chance of this kind at this place, in the limit. In each of the six pieces outside, one kind is left.
+Half a ball with equal small equilateral triangles laid on it, seen from far above. Each corner of a triangle has the colour of one kind, and its angle in the picture, divided by $180^\circ$, is the chance of this kind at this place, in the limit. In each of the six pieces outside, one kind is left.
 :::
 
 *The border is the outline of a ball.* The full moon looks like a flat disc too, and its round craters look narrow near the edge for the same reason. Beyond the outline there is no ball on which a triangle could lie.
@@ -311,7 +311,7 @@ Compare your guess with the circle.
 
 If the hexagon is turned by $60^\circ$, nothing changes. So any shape with this symmetry was a sensible guess, a smaller hexagon or a star with six points. But the circle is more symmetric than the hexagon. This comes from the ball, whose outline has no corners and prefers no direction.
 
-This circle is not in the grid, which knows only three directions. Nor is it in the rules of tiling. The circle appears only when one asks what *most* tilings do.
+This circle is not in the grid, which knows only three directions. Nor is it in the rules of tiling. The circle appears only when one looks at all tilings together and asks what happens in *most* of them.
 
 If the hexagon has other sides, one only needs other cardboard.
 
@@ -321,7 +321,7 @@ For a hexagon with the sides $a, b, c, a, b, c$ and all angles $120^\circ$, the 
 
 Here one cuts out the triangle with the sides $\frac{a + b}2$, $\frac{b + c}2$ and $\frac{c + a}2$. Any two of them are together longer than the third, so there always is one. They are [the distances of the centre][^other] from the three pairs of sides. Again the cardboard is tilted in all directions, until it stands upright. But now its sides do not form equal angles, and this stretches the circle into an ellipse.
 
-[^other]: Counted in rows of the grid. If a point lies $z$ rows away from the line through the centre, the product of its two distances is $\bigl(\frac{a + b}2\bigr)^2 - z^2$ for the first pair, and so on. With suitable signs the three numbers $z$ have the sum $0$ again. They depend linearly on the arrow up the slope, and so does the point. A linear map takes a circle to an ellipse.
+[^other]: Counted in rows of the grid. If a point lies $z$ rows away from the line through the centre, the product of its two distances is $\bigl(\frac{a + b}2\bigr)^2 - z^2$ for the first pair, and so on. With suitable signs the three numbers $z$ have the sum $0$ again. They depend linearly on the arrow up the slope, and so does the point. Conversely, the point determines the three numbers, and they determine the arrow. An invertible linear map takes a circle to an ellipse.
 
 ::live comb-lozenges/lot
 
@@ -357,7 +357,7 @@ No. Let all walkers first go up $n$ times, and then down $n$ times. This is a ti
 [^room]: ![room]
   The empty room: a floor and two walls. The circle leaves no trace in it.
 
-[One such tiling is enough to refute the claim](/atom/comb.lozenges.false-every-tiling). But whoever draws from the urn will practically never meet it. Already for the side $20$ its chance is $1$ divided by a number with $137$ digits.
+There is such a tiling for every size, so [the claim stays false for hexagons as large as one likes](/atom/comb.lozenges.false-every-tiling). But whoever draws from the urn will practically never meet it. Already for the side $20$ its chance is $1$ divided by a number with $137$ digits.
 
 ::drills nearly
 
@@ -368,10 +368,10 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - Follow the pieces of a tiling along one direction, and they become walkers. Many objects are easier to count as ways that do not meet.
 - A product of differences is a determinant, and its square belongs to a space of functions. The chance to find somebody at a place is the part of this place that lies in the space.
-- If a matrix changes slowly, one place of it sees only constant numbers. Closed walks show this, since a short walk does not get far.
+- If a matrix has entries only on the diagonal and directly beside it, and they change slowly, then a place far from the ends sees only constant numbers, in the limit. Closed walks show this, since a short walk does not get far.
 - Sharp order can come from a simple comparison: at some places everything lies above what is filled.
 - If a cosine comes out of a calculation, look for the triangle. If roots $\sqrt{1 - z^2}$ come out, look for a shadow.
-- An average says something about a single draw only if one knows that the deviations are small.
+- An average alone can deceive. It says what nearly every single draw looks like if one also knows that the deviations are small.
 - What nearly all do can have a shape that no rule prescribes, and a very small share can ignore it.
 :::
 

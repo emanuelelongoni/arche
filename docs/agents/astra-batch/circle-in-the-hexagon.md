@@ -12,6 +12,13 @@ Eight proofs, one witness and one solution, from docs/commissions/trust-2026-12/
 8. `comb.lozenges.typical.proof`: variance and dominated convergence.
 9. `comb.lozenges.false-every-tiling.witness` and `x.comb.lozenges.two-ways-out.solution`: short.
 
-Then the eleven claims in the `mathematics.yaml` of the reading `dev.comb.lozenges.triangle.no-one-arranged`, and its nine drills. Two of them, `right-angle` and `how-much-is-quiet`, become its placement questions once they are certified.
+The claims m1 to m11 in the `mathematics.yaml` of the reading `dev.comb.lozenges.triangle.no-one-arranged` and its nine first drills are certified and attached. The second and the third pass of the reading (1 and 2 January 2027) brought new mathematics, which is open:
+
+- m12, an entry of the determinant as a common factor times a polynomial of the degree n - 1;
+- m13, where the levels on the middle line lie;
+- m14, the triangle of a point is the shadow of a tilted equilateral triangle, and r is the sine of the tilt. Begin here;
+- m15, the same for the other hexagons;
+- m16, and with it the drill `equal-distance`;
+- m17, the tilted triangles lie on half a ball.
 
 To review first: step 6 of the ellipse (why each outer piece is connected), the slow band, and step 1 of `comb.lozenges.typical.proof`.

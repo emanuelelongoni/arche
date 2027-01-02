@@ -218,6 +218,11 @@ with df.Fig("tilt", 350, 720) as f:
         for points in (air, true):
             for i in KIND_OF:
                 (a, b), (c, d) = points[i], points[i + 1]
+                if points is true and r == 1 and math.dist((a, b), (c, d)) == max(math.dist(true[j], true[j + 1]) for j in KIND_OF):
+                    # The flat triangle: its longest side lies on the two others, so it is drawn beside them.
+                    along = math.dist((a, b), (c, d))
+                    u, v = 6 * (b - d) / along, 6 * (c - a) / along
+                    a, b, c, d = a + u, b + v, c + u, d + v
                 f.raw(f'<path d="M{n1(a)} {n1(b)}L{n1(c)} {n1(d)}" stroke-linecap="round" style="fill:none;stroke:{LINE[i]};stroke-width:3.4"/>')
 
 

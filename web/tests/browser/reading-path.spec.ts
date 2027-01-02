@@ -11,11 +11,13 @@ const read = (page: Page) => page.getByRole("link", { name: "Read", exact: true 
 async function end(page: Page) {
   // Wait for the text and the reader's saved plan before measuring the page.
   await expect(controls(page)).toBeAttached();
-  await page.evaluate(async () => {
-    await document.fonts.ready;
-    window.scrollTo(0, document.documentElement.scrollHeight);
-  });
-  await expect(controls(page)).toBeInViewport({ ratio: 0.99 });
+  await page.evaluate(() => document.fonts.ready);
+  // A part of a long text gets its real height only when it comes near the screen, so the end moves
+  // on while one scrolls. Go there until one has arrived, as a reader does.
+  await expect(async () => {
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await expect(controls(page)).toBeInViewport({ ratio: 0.99, timeout: 500 });
+  }).toPass({ timeout: 10_000 });
 }
 
 async function start(page: Page) {

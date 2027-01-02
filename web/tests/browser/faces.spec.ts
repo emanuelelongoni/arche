@@ -17,8 +17,7 @@ async function open(page: Page, id: FaceId) {
 test("every face is there on its day, as wide as a phone, and leads into the library", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const errors: string[] = [];
-  // The folding cards of the page of the day (Solid.tsx) trip when the page changes from the server's date to this one.
-  page.on("pageerror", (e) => e.message.includes("reading 'getBoundingClientRect'") || errors.push(e.message));
+  page.on("pageerror", (e) => errors.push(e.message));
   for (const id of new Set(FACE_PLAN)) {
     const face = await open(page, id);
     expect(await page.evaluate(() => document.documentElement.scrollWidth), id).toBe(390);

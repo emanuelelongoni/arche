@@ -131,7 +131,7 @@ function Own() {
                 ? "A piece with one mark covers only the place where it is laid."
                 : s.length === size(g)
                   ? "Your piece covers everything by itself."
-                  : `${size(g) / s.length} copies fill everything, wherever one points.`}
+                  : `${size(g) / s.length} copies fill everything, if one points at a free place each time.`}
           </p>
           <p className="hands__acts">
             {first !== undefined ? <Act on={() => put(sorted([...s, first]))}>Put {g.names[first]} into the piece</Act> : <Act on={() => own.set({ s: GROUPS[which].s, ...(which ? {} : { ring: GROUPS[0].s }) })}>Begin again</Act>}

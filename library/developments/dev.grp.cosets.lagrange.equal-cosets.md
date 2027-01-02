@@ -69,7 +69,7 @@ The map $h \mapsto gh$ is a bijection from $H$ to $gH$. So all left cosets of $H
 
 [^gap]: *It is easily forgotten.* B. L. van der Waerden's *Moderne Algebra* of 1930 proved by cosets that the order of a subgroup divides the order of the group, and did not say that the cosets have the same size. The edition of 1937 states and proves it. (R. L. Roth, [A history of Lagrange's theorem on groups](https://www.math.univ-toulouse.fr/~bauval/Roth.pdf), 2001, page 107.)
 
-This answers the question in the title, in one line. And it does not explain the game at all. Look for what the proof used: that $g$ has an inverse. About $H$ it used nothing. The copies of the rectangle have the same size too, for the same reason, and they clash.
+This answers the question in the title, in one line. And it does not explain the game at all. Look for what the proof used: that $g$ has an inverse. About $H$ it used nothing. The copies of the rectangle have the same size too, for the same reason, and yet the copy at $5$ meets the piece at $0$ and $6$, although $5$ was free.
 
 ::drills any-subset
 
@@ -88,7 +88,7 @@ $$g = a\,(h'h^{-1}) .$$
 With $h'$ and $h$ also $h'h^{-1}$ lies in $H$. So $g$ lies in $aH$, and [the place was not free][^back]. *If two copies of a subgroup meet anywhere, then each of them covers the place at which the other was laid.* So one free place is enough. Where there is room for the first mark, there is room for all of them.
 
 [^back]: ![back]
-  The copies meet at $x$. From there the step $h^{-1}$ leads back to $g$. It is a step of $H$, and no step of $H$ leads out of $aH$.
+  The element $x$ lies in both copies. From there the step $h^{-1}$ leads back to $g$. It is a step of $H$, and no step of $H$ leads out of $aH$.
 
 What if you point at a place that is taken, say at $g = ak$ with $k$ in $H$? Then $gH = a(kH)$, and $kH$ is $H$ again:
 
@@ -127,14 +127,16 @@ Could some other set do as well? Let $G$ be a group and $e \in S \subseteq G$, a
 It must. For each two marks there is a place at which the piece carries the one mark onto the other. There it clashes, so this place has to belong to the piece.
 :::
 
-Take $s$ and $t$ in $S$. The element $g = st^{-1}$ carries $t$ to $s$, since $st^{-1}t = s$. So the copy at $st^{-1}$ meets $S$ in $s$. If $S$ keeps the promise, this place was not free: $st^{-1}$ lies in $S$. A set that contains $e$, and with $s$ and $t$ also $st^{-1}$, is a subgroup.
+Take $s$ and $t$ in $S$. The element $g = st^{-1}$ carries $t$ to $s$, since $st^{-1}t = s$. So the copy at $st^{-1}$ meets $S$ in $s$. If $S$ keeps the promise, this place was not free: $st^{-1}$ lies in $S$. For $s = e$ this says that $S$ contains the inverse $t^{-1}$ of each $t$ in it. Then $S$ contains also $s(t^{-1})^{-1} = st$, so all products. It is a subgroup.
 
 *So only subgroups can promise it.* In other words, among the sets that contain $e$, the subgroups are exactly those whose copies are always equal or apart.
 
-It also says what mending does. Each clashing place $st^{-1}$ lies in every subgroup that contains the piece. So if one puts in one after another, in a finite group, one arrives at the smallest subgroup that contains the first marks. On the ring $0$ and $3$ grow to the square.
+It also says what mending does. Each clashing place $st^{-1}$ lies in every subgroup that contains the piece. So if one puts in one after another, in a finite group, one arrives at the smallest subgroup that contains the first marks. On the ring $0$ and $3$ grow [to the square][^even].
+
+[^even]: *Every subgroup of the ring is evenly spaced.* Count the places from $1$ to $12$, where $12$ is the place $0$, and let $d$ be the first one that is marked. Divide any marked number by $d$. The remainder is marked too, and it is smaller than $d$, so it is $0$. So the marks are the multiples of $d$, and $d$ divides $12$.
 
 :::recall guess
-This was your guess. If you said that the marks of the square are evenly spaced, you were right about the ring: its subgroups are the pieces through $0$ whose marks are evenly spaced all the way round. In $S_3$ nothing is evenly spaced. What remains is that the steps of the piece can be put together and taken back, and never lead out of it.
+This is what you wrote before the proofs. If you said that the marks of the square are evenly spaced, you were right about the ring: its subgroups are the pieces through $0$ whose marks are evenly spaced all the way round. But $S_3$ comes without a ring on which marks could be evenly spaced. What remains is that the steps of the piece can be put together and taken back, and never lead out of it.
 :::
 
 Products and inverses are both needed. In $\mathbb{Z}$ the sums of numbers from $N = \lbrace 0, 1, 2, \dots \rbrace$ stay in $N$, but they cannot be taken back. Point at the free place $-1$, and the copy clashes [everywhere but there][^nested]. The piece $\lbrace -1, 0, 1 \rbrace$ contains every step back, but not $1 + 1$. Point at $2$, and it clashes at $1$.
@@ -155,13 +157,13 @@ To fill the ring is less than to promise it. The rectangle fills it, if nobody d
 To know all cosets, one need not lay them one after the other. Take the non-zero complex numbers under multiplication, and for $H$ the circle of numbers with $|z| = 1$. When do $z$ and $w$ lie in the same coset? If and only if $z^{-1}w$ is on the circle, that is, if $|z| = |w|$. So [the cosets are the circles around $0$][^circles].
 
 [^circles]: ![circles]
-  Each circle is a coset of the one with radius $1$. To multiply by $z$ turns that circle and stretches it.
+  Each circle is a coset of the one with radius $1$. To multiply by $z$ turns that circle and gives it the radius $|z|$.
 
 Look at the form of this answer. Two numbers are in the same coset if and only if they answer one question alike: how far from $0$ are you? Find the question in each of these.
 
 ::drills share
 
-A question with an answer for every element is a map. And *any* map cuts the set from which it starts into pieces: points with the same value come together. No point is left out, and none is in two pieces, for each has one value. These pieces are the [*fibres*][^fibres] of the map. For a subgroup there is always such a question: in which coset are you? Write $G/H$ for the set of the left cosets. Then the map is
+A question with an answer for every element is a map. And *any* map cuts the set from which it starts into pieces: points with the same value come together. No point is left out, and none is in two pieces, for each has one value. These pieces are the [*fibres*][^fibres] of the map. (Over a point that is not reached the fibre is empty.) For a subgroup there is always such a question: in which coset are you? Write $G/H$ for the set of the left cosets. Then the map is
 
 $$\pi : G \to G/H, \qquad \pi(g) = gH .$$
 
@@ -175,18 +177,18 @@ The fibre over $aH$ consists of all $g$ with $gH = aH$. By the criterion these a
   Three fibres of $\pi$, each above the point to which it is sent.
 
 :::write no-escape short | Why the criterion is still needed
-Every map cuts its source into fibres, for nothing. And for each subset $S$ of $G$ there is the map $g \mapsto gS$. In two or three sentences: why does this not show that the copies of $S$ cut $G$ into pieces? What does the criterion add if $S$ is a subgroup?
+Every map cuts its source into fibres, for nothing, and every equivalence relation cuts it into classes. Now take a subset $S$ of $G$, and the map $g \mapsto gS$, or the relation $gS = g'S$. In two or three sentences: why does neither of them show that the copies of $S$ cut $G$ into pieces? What does the criterion add if $S$ is a subgroup?
 +++
-The map does cut $G$ into its fibres. But the fibre that contains $a$ is the set of all $g$ with $gS = aS$, and nobody has said that this is the copy $aS$. For the rectangle $R$ it is not: $g + R = R$ holds only for $g = 0$ and $g = 6$, so each fibre has two elements, and each copy has four. For a subgroup the criterion says that $gH = aH$ if and only if $g \in aH$. So here the fibre is the copy.
+Both do cut $G$, and in the same way. But the piece that contains $a$ is the set of all $g$ with $gS = aS$, and nobody has said that this is the copy $aS$. For the rectangle $R$ it is not: $g + R = R$ holds only for $g = 0$ and $g = 6$, so each piece has two elements, and each copy has four. For a subgroup the criterion says that $gH = aH$ if and only if $g \in aH$. So here the piece is the copy.
 :::
+
+For the rectangle $R$ the fibres are not the copies. The map $g \mapsto g + R$ has fibres with two elements, $g$ and $g + 6$. The copies of $R$ have four, and some of them overlap.
 
 ::drills fault
 
-For the rectangle $R$ the fibres are not the copies. The map $g \mapsto g + R$ has fibres with two elements, $g$ and $g + 6$. The copies of $R$ have four, and they overlap.
-
 ## Counting
 
-Now let $G$ be finite. Lay copies of $H$ as long as a place is free. Each time there is room, and $|H|$ new places are taken. So it comes to an end, and at the end nothing is free. The number of copies is the number of left cosets of $H$. It is called the *index* of $H$ in $G$, written $[G:H]$.
+Now let $G$ be finite. Lay copies of $H$ as long as a place is free. Each time there is room, and $|H|$ new places are taken. So it comes to an end, and at the end nothing is free. The number of copies is the number of left cosets of $H$. In every group, finite or not, this number is called the *index* of $H$ in $G$, written $[G:H]$.
 
 :::atom grp.cosets.lagrange | Lagrange’s theorem
 Let $H$ be a subgroup of a finite group $G$. Then
@@ -224,7 +226,7 @@ In a group with $7$ elements the powers of any $g \ne e$ visit every element bef
 
 ## When the group is infinite
 
-Before the count we proved for every group, finite or not, that the cosets have one size and are equal or apart. In $\mathbb{Z}$ the cosets of $3\mathbb{Z}$ are three infinite sets. [Each integer lies in exactly one of them][^transversal].
+Before the count we proved for every group, finite or not, that the left cosets of a subgroup have one size and are equal or apart. In $\mathbb{Z}$ the cosets of $3\mathbb{Z}$ are three infinite sets. [Each integer lies in exactly one of them][^transversal].
 
 [^transversal]: Choose one place in each coset, as you did in the game. With $0, 1, 2$ for $3\mathbb{Z}$, every integer is one of these three numbers plus a multiple of $3$, in one way only. Such a choice gives every group [coordinates](/read/dev.grp.cosets.transversals.coordinates).
 
@@ -267,18 +269,18 @@ Lagrange's theorem can be heard. Let the twelve places be the twelve notes of an
 ::live grp-cosets/room show=chords
 
 :::pause
-Every chord of four notes gives at least three different ones. Why? And when does it give no more than three?
+Every chord of four notes that contains C gives at least three different ones. Why? And when does it give no more than three?
 :::
 
-Each note lies in some copy, namely in the one that begins on it. So the different copies together contain all twelve notes, and with four notes in each one needs at least three. Three are enough only if no two of them share a note, and only a subgroup can promise this. In the same way for every finite group $G$ and every subset $S$ that contains $e$: there are at least $|G| / |S|$ different copies of $S$, and *only a subgroup has so few.*
+Each note lies in some copy, namely in the one that begins on it. So the different copies together contain all twelve notes, and with four notes in each one needs at least three. Three are enough only if no two of them share a note, and among the chords with C only a subgroup can promise this. In the same way for every finite group $G$ and every subset $S$ that contains $e$: there are at least $|G| / |S|$ different copies of $S$, and *only a subgroup has so few.*
 
-The ring has six subgroups, and musicians have a name for every one of them:
+The ring has six subgroups, one for each divisor of $12$, and musicians have a name for every one of them:
 
 - $0$ is a single note, and $0, 6$ a tritone;
 - $0, 4, 8$ is an augmented triad, and $0, 3, 6, 9$, our square, a diminished seventh chord;
 - $0, 2, 4, 6, 8, 10$ is the whole-tone scale, and all twelve are the chromatic scale.
 
-A major chord has twelve different copies. So its notes tell on which of them it was begun. The notes of our square cannot tell this. It is a coset, and [each of its four notes names it equally well][^dim].
+A major chord, $0, 4, 7$, has twelve different copies. Going round the ring, its marks are $4$, $3$ and $5$ places apart. These steps are all different, so no turn but the full one brings the chord back onto itself. So its notes tell on which of them it was begun. The notes of our square cannot tell this. It is a coset, and [each of its four notes names it equally well][^dim].
 
 [^dim]: *A door with four exits.* Composers use just this. They reach a diminished seventh chord in one key, take another of its notes for the first, and go on in a distant key. (*Open Music Theory*, [Reinterpreting diminished seventh chords](https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_2e_%28Gotham_et_al.%29/05%3A_Chromaticism/5.07%3A_Reinterpreting_Diminished_Seventh_Chords).)
 
@@ -295,7 +297,7 @@ It depends on [how one lays them][^ends]. The rectangle can end with two copies 
 
 Say that a copy *blocks* a place $g$ if the copy at $g$ would meet it. We know already which places $S$ blocks when it lies at $e$: $gs = s'$ means $g = s's^{-1}$. Write $SS^{-1}$ for the set of all these products $s's^{-1}$ with $s$ and $s'$ in $S$. A copy at $t$ covers $tS$ and blocks $tSS^{-1}$. The rectangle covers $4$ places and blocks $6$: also $5$ and $11$.
 
-Now let $G$ be finite, and let $n$ copies of a non-empty set $S$ lie without a clash, so that no further copy fits. *Then every place is blocked.* So the $n$ copies of $SS^{-1}$ cover $G$, and the $n$ copies of $S$ lie in $G$ side by side:
+Now let $G$ be finite, and let $n$ copies of a non-empty set $S$, with or without $e$, lie without a clash, so that no further copy fits. *Then every place is blocked.* So the $n$ copies of $SS^{-1}$ cover $G$, and the $n$ copies of $S$ lie in $G$ side by side:
 
 $$\frac{|G|}{|SS^{-1}|} \;\le\; n \;\le\; \frac{|G|}{|S|} .$$
 
@@ -329,7 +331,7 @@ So there are three things that a piece $S$ with $e \in S$ may do in a finite gro
 
 ## Six out of twelve
 
-$6$ divides $12$, and $\mathbb{Z}/12$ has a subgroup with six elements, the even numbers. The group $A_4$ of the even permutations of four things has twelve elements too. Has it a subgroup $H$ with six?
+$6$ divides $12$, and $\mathbb{Z}/12$ has a subgroup with six elements, the even numbers. The group $A_4$ of the even permutations of four things has twelve elements too: $e$, three like $(1\,2)(3\,4)$, and eight $3$-cycles. Has it a subgroup $H$ with six?
 
 Then two copies fill the group: $H$, and $gH$ for any $g$ that is not in $H$.
 
@@ -339,7 +341,7 @@ Where does $g^2$ lie then, in $H$ or in $gH$?
 
 If $g^2$ were in $gH$, we could cancel a $g$, and $g$ would be in $H$. So $g^2$ lies in $H$. For the elements of $H$ this is clear anyway. So [a subgroup of index $2$ contains the square of every element](/atom/grp.cosets.index-two-contains-squares), in every group.
 
-Now let $c$ be a $3$-cycle. Since $c^3 = e$, we have $c = c^4 = (c^2)^2$. So every $3$-cycle is a square and lies in $H$. But $A_4$ has eight of them, and $H$ has room for six elements.
+Now let $c$ be a $3$-cycle. Since $c^3 = e$, we have $c = c^4 = (c^2)^2$. So every $3$-cycle is a square and lies in $H$. But $A_4$ has eight of them, since any one of the four things can stay, and the others go round one way or the other. And $H$ has room for six elements.
 
 :::note
 ![room]
@@ -388,7 +390,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - When a proof seems too short, try it on a case where the conclusion is false. The rectangle showed that the sizes alone explain nothing.
 :::
 
-*Where it goes on.* [Which elements carry one point to another?](/read/dev.grp.actions.orbit-map.fibres-are-cosets) They are a coset as well, and so each point that is reached at all is reached equally often.
+*Where it goes on.* [Which elements carry one point to another?](/read/dev.grp.actions.orbit-map.fibres-are-cosets) If there are any, they are a coset as well, and so each point that is reached at all is reached equally often.
 
 ## Problems
 

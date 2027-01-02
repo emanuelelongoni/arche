@@ -57,16 +57,15 @@ if reading("dev.grp.cosets.lagrange.equal-cosets"):
         f.arrow(108, 14, 150, 14, 0); f.text(128, 9, "_g_ ·", size=13)
         f.arrow(150, 146, 108, 146, 0); f.text(128, 164, "_g_⁻¹ ·", size=13)
 
-    # A copy gH that meets an old copy aH at x: one step of H leads from x back to g, inside aH.
+    # A coset aH with x in it: if x is in gH too, one step of H leads from x back to g, inside aH.
     with Fig("back", 158) as f:
-        f.raw('<ellipse class="wash" cx="98" cy="76" rx="84" ry="54"/>')
-        f.raw('<ellipse class="h" cx="172" cy="88" rx="74" ry="50" fill="none" stroke-dasharray="4 4"/>')
-        f.dot(48, 60, "a"); f.text(48, 50, "_a_")
-        f.dot(146, 56, "b"); f.text(155, 50, "_x_", at="start")
-        f.dot(136, 106, "b"); f.text(128, 121, "_g_", at="end")
-        f.arrow(48, 60, 146, 56, -10); f.text(98, 44, "_h′_")
-        f.arrow(146, 56, 136, 106, -12); f.text(133, 84, "_h_⁻¹", at="end")
-        f.text(42, 146, "_aH_"); f.text(222, 150, "_gH_")
+        f.raw('<ellipse class="wash" cx="128" cy="70" rx="108" ry="62"/>')
+        f.dot(62, 60, "a"); f.text(62, 48, "_a_")
+        f.dot(186, 52, "b"); f.text(195, 47, "_x_", at="start")
+        f.dot(150, 106, "b"); f.text(140, 116, "_g_", at="end")
+        f.arrow(62, 60, 186, 52, -10); f.text(124, 38, "_h′_")
+        f.arrow(186, 52, 150, 106, -10); f.text(183, 90, "_h_⁻¹", at="start")
+        f.text(128, 152, "_aH_")
 
     # The rectangle, laid at 0 and 3 (nothing more fits), and at 0, 2, 4 (the ring is full).
     with Fig("ends", 150) as f:

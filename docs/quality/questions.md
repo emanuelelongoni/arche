@@ -34,7 +34,7 @@ The heading stays `## Problems`, because the site looks for it. Under it stand f
 
 1. **Again, with one thing changed.** The method is clear, the case is new.
 2. **Does it apply?** The reader has to see whether the theorem can be used, and it may be that it cannot.
-3. **With something older.** It needs an earlier reading too, and the text does not say which. Skip this only if nothing comes before.
+3. **With something older.** It needs an earlier reading too, and the text does not say which. Take it from the readings that `python3 tools/quality.py place <id>` lists as read by everyone: many paths cross a page, and only these lie on all of them. Skip this only if nothing comes before.
 4. **The idea, moved.** The proof has to be adapted, and the theorem alone is not enough.
 5. **On your own.** The last one says only what is wanted. The question names no method, and it is not cut into (a), (b), (c) that give the route away.
 

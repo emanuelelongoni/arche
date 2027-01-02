@@ -11,10 +11,11 @@ Read "Code Review Rules, Mathematics" in [AGENTS.md](../../../AGENTS.md). `pytho
 1. Sentences in italics, takeaways, and short sentences made to be remembered. Take each one literally, and try to refute it.
 2. Everything that the lift and the spark added. `git log -p` on the file shows it.
 3. Captions, margin notes, pile notes, explanations of drills, answers in `again.yaml`, and the words of the tools.
-4. Each copy of a theorem against the theorem, condition by condition. What the theorem needs and the copy lacks is a finding.
-5. Each link: open what it leads to, and see whether it contains what is taken from it.
-6. Each tool at both ends of each control, and each number that is shown as exact and is rounded.
-7. "Every", "only", "always", "cannot", "any two", "the same as", "surely", and every reason given for something true. Ask whether the same reason would also prove something false.
+4. The place of the text: `python3 tools/quality.py place <id>`. What the text or a question takes for granted and no reading there gives is a finding, and so is what a later reading takes from it and it does not say.
+5. Each copy of a theorem against the theorem, condition by condition. What the theorem needs and the copy lacks is a finding.
+6. Each link: open what it leads to, and see whether it contains what is taken from it.
+7. Each tool at both ends of each control, and each number that is shown as exact and is rounded.
+8. "Every", "only", "always", "cannot", "any two", "the same as", "surely", and every reason given for something true. Ask whether the same reason would also prove something false.
 
 Try the trivial cases: empty, zero, one, equal, finite, infinite. Look for a bound of which it is said that it is attained, and for one direction that is used as two. Where choosing comes in, "no rule", "no rule is known" and "cannot be proved" are three different things. For a question, look for a second honest reading with another answer. Look up each name, year and quotation.
 

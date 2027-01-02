@@ -113,3 +113,22 @@ def test_only_notes_without_a_decision_are_shown():
 
 def test_the_checklist_and_the_records_in_the_repository():
     assert quality.problems() == []
+
+
+def test_place_says_what_all_readers_know_and_what_later_ones_take(library):
+    folder = library / "docs/proposals/levels/designs"
+    folder.mkdir(parents=True)
+    (folder / "one.yaml").write_text(yaml.safe_dump({"question": "What is one?", "readings": [
+        {"id": "first", "question": "First?", "exists": "dev.a.first"},
+        {"id": "aside", "question": "Aside?"},
+        {"id": "here", "question": "Here?", "exists": "dev.a.b", "role": "spine", "needs": {"two/start": "The start."}}]}))
+    (folder / "two.yaml").write_text(yaml.safe_dump({"question": "What is two?", "readings": [
+        {"id": "start", "question": "Start?", "needs": {"one/first": "The first."}},
+        {"id": "late", "question": "Late?", "needs": {"one/here": "The theorem."}}]}))
+    said = "\n".join(quality.place("dev.a.b", library))
+    assert "reading 3 of 3, role: spine" in said
+    assert "uses\n- Start? (two/start, not written): The start." in said
+    assert "before that\n- First? (dev.a.first)" in said
+    assert "every path\n- before: Aside? (one/aside, not written)" in said
+    assert said.endswith("take from it\n- Late? (two/late, not written): The theorem.")
+    assert "its place is not known" in quality.place("dev.a.c", library)[0]

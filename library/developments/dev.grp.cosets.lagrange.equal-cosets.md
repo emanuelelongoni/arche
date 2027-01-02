@@ -69,7 +69,7 @@ The map $h \mapsto gh$ is a bijection from $H$ to $gH$. So all left cosets of $H
 
 [^gap]: *It is easily forgotten.* B. L. van der Waerden's *Moderne Algebra* of 1930 proved by cosets that the order of a subgroup divides the order of the group, and did not say that the cosets have the same size. The edition of 1937 states and proves it. (R. L. Roth, [A history of Lagrange's theorem on groups](https://www.math.univ-toulouse.fr/~bauval/Roth.pdf), 2001, page 107.)
 
-This answers the question in the title, in one line. And it does not explain the game at all. Look for what the proof used: that $g$ has an inverse. About $H$ it used nothing. The copies of the rectangle have the same size too, for the same reason, and yet the copy at $5$ meets the piece at $0$ and $6$, although $5$ was free.
+This answers the question in the title, in one line. And it does not explain the game at all. Look for what the proof used: that $g$ has an inverse. About $H$ it used nothing. The copies of the rectangle have the same size too, for the same reason, and yet the copy at $5$ falls on $0$ and $6$, which are taken, although $5$ was free.
 
 ::drills any-subset
 
@@ -88,7 +88,7 @@ $$g = a\,(h'h^{-1}) .$$
 With $h'$ and $h$ also $h'h^{-1}$ lies in $H$. So $g$ lies in $aH$, and [the place was not free][^back]. *If two copies of a subgroup meet anywhere, then each of them covers the place at which the other was laid.* So one free place is enough. Where there is room for the first mark, there is room for all of them.
 
 [^back]: ![back]
-  The element $x$ lies in both copies. From there the step $h^{-1}$ leads back to $g$. It is a step of $H$, and no step of $H$ leads out of $aH$.
+  The element $x$ lies in $aH$, and in $gH$ too. From there the step $h^{-1}$ leads back to $g$. It is a step of $H$, and no step of $H$ leads out of $aH$.
 
 What if you point at a place that is taken, say at $g = ak$ with $k$ in $H$? Then $gH = a(kH)$, and $kH$ is $H$ again:
 
@@ -133,7 +133,7 @@ Take $s$ and $t$ in $S$. The element $g = st^{-1}$ carries $t$ to $s$, since $st
 
 It also says what mending does. Each clashing place $st^{-1}$ lies in every subgroup that contains the piece. So if one puts in one after another, in a finite group, one arrives at the smallest subgroup that contains the first marks. On the ring $0$ and $3$ grow [to the square][^even].
 
-[^even]: *Every subgroup of the ring is evenly spaced.* Count the places from $1$ to $12$, where $12$ is the place $0$, and let $d$ be the first one that is marked. Divide any marked number by $d$. The remainder is marked too, and it is smaller than $d$, so it is $0$. So the marks are the multiples of $d$, and $d$ divides $12$.
+[^even]: *Every subgroup of the ring is evenly spaced.* Count the places from $1$ to $12$, where $12$ is the place $0$, and let $d$ be the first one that is marked. In a subgroup all multiples of $d$ are then marked. Take $d$ away from any marked number as often as it goes. What is left is marked too, and it is smaller than $d$, so it is $0$. So the marks are exactly the multiples of $d$, and since $12$ is marked, $d$ divides $12$.
 
 :::recall guess
 This is what you wrote before the proofs. If you said that the marks of the square are evenly spaced, you were right about the ring: its subgroups are the pieces through $0$ whose marks are evenly spaced all the way round. But $S_3$ comes without a ring on which marks could be evenly spaced. What remains is that the steps of the piece can be put together and taken back, and never lead out of it.
@@ -179,10 +179,8 @@ The fibre over $aH$ consists of all $g$ with $gH = aH$. By the criterion these a
 :::write no-escape short | Why the criterion is still needed
 Every map cuts its source into fibres, for nothing, and every equivalence relation cuts it into classes. Now take a subset $S$ of $G$, and the map $g \mapsto gS$, or the relation $gS = g'S$. In two or three sentences: why does neither of them show that the copies of $S$ cut $G$ into pieces? What does the criterion add if $S$ is a subgroup?
 +++
-Both do cut $G$, and in the same way. But the piece that contains $a$ is the set of all $g$ with $gS = aS$, and nobody has said that this is the copy $aS$. For the rectangle $R$ it is not: $g + R = R$ holds only for $g = 0$ and $g = 6$, so each piece has two elements, and each copy has four. For a subgroup the criterion says that $gH = aH$ if and only if $g \in aH$. So here the piece is the copy.
+Both do cut $G$, and in the same way. But the piece that contains $a$ is the set of all $g$ with $gS = aS$, and nobody has said that this is the copy $aS$. For the rectangle $R$ it is not: $g + R = R$ holds only for $g = 0$ and $g = 6$, so each piece has two elements, $g$ and $g + 6$. Each copy has four, and some of the copies overlap. For a subgroup the criterion says that $gH = aH$ if and only if $g \in aH$. So here the piece is the copy.
 :::
-
-For the rectangle $R$ the fibres are not the copies. The map $g \mapsto g + R$ has fibres with two elements, $g$ and $g + 6$. The copies of $R$ have four, and some of them overlap.
 
 ::drills fault
 

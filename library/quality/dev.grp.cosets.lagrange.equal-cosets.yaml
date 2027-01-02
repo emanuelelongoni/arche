@@ -28,6 +28,16 @@ passes:
     by another fresh reader, who found two more blocking faults (a figure that another page uses was deleted, a
     sentence that said too much after a move) and four smaller ones; its replacements are in.'
   stands: 'yes'
+- pass: check
+  by: Opus 5.6
+  date: 2027-01-02
+  checklist: 6
+  state: bd09b9b60837
+  says: 'After Astra''s review of an older commit (37 points) and our second check (7 points): conditions, missing
+    steps, one figure and words of drills mended, no section moved. A fresh Opus 5.6 reader read the corrections
+    and found nothing blocking; its three SHOULD and four MAY are in, and the leading session alone read those last
+    words.'
+  stands: 'yes'
 learned:
 - kind: worked
   about: new
@@ -61,3 +71,13 @@ learned:
   says: 'Two tools shared the reader''s own example, and each was tested alone. Changing the example in the first
     left the second with the old moves: a false sentence, and once a page that did not load. Where tools share an
     example, change it in one and look at all the others, in tests too.'
+- kind: failed
+  about: new
+  seen_by: reader
+  by: Opus 5.6
+  date: 2027-01-02
+  checklist: 6
+  after: 4
+  says: The lift put a new question under the old name of a :::write, as the brief asks (keep the names). Somebody
+    who answered the old question now sees that answer under another one. Either the new question still fits the
+    old answer, or the page needs a way to show an old answer under its old question.

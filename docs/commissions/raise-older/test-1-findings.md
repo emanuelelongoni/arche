@@ -2,6 +2,8 @@
 
 Written on 2 January 2027 by fresh Opus 5.6 readers, each on a copy of the finished page in which three false sentences had been planted. All nine were found; they are not in the pages and are left out here.
 
+**If you review one of these pages independently, do not read on.** Your list is compared with this one.
+
 What follows stands in the finished pages. The lanes groups-3, linear-1 and numbers work in their own part, in the pull request they have. Check each finding on the text first. Make small corrections only and move no section, because the owner is reading these pages. Let a fresh subagent read the corrections, and enter them with `tools/quality.py`. What you do not follow goes into the pull request with the reason.
 
 If Astra's reviews of these pages appear on the pull requests, they concern older commits on purpose. Mend what is still there, answer the rest, and leave the comments standing.

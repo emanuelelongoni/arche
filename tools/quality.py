@@ -9,6 +9,8 @@
                                                       A check adds --stands yes|again: is this the page to give, or does it need
                                                       another round? A comparison adds --won new|old|tie --sure 84
     python3 tools/quality.py questions <id>           the exercises and problems of a text without their answers, to solve first
+    python3 tools/quality.py place <id>               where a reading stands on the paths of its readers: what all of them have
+                                                      read before, what comes next to it, and what later readings take from it
     python3 tools/quality.py learned <id> worked|failed|nothing --about <item, brief or new> --seen-by writer|reader|owner
                                     --by "Opus 5.6" --says "…"
                                                       note what other texts can learn from this one
@@ -58,6 +60,12 @@ def files(text, root=ROOT):
     return [p for p in found if p.exists()]
 
 
+def missing_notes(text, root=ROOT):
+    """Marks of margin notes whose note is gone. Inside a fold nobody sees them: the page then prints "Missing note"."""
+    source = files(text, root)[0].read_text(encoding="utf-8")
+    return sorted(set(re.findall(r"\[\^([^\]\s]+)\](?!:)", source)) - set(re.findall(r"^\[\^([^\]\s]+)\]:", source, re.M)))
+
+
 def questions(text, root=ROOT):
     """The questions to answer in writing and the problems, without hints and answers, so that one can solve them first."""
     source, found = files(text, root)[0].read_text(encoding="utf-8"), []
@@ -68,6 +76,48 @@ def questions(text, root=ROOT):
         else:
             found.append(f"## {m[1]}\n{m[2].strip()}")
     return found
+
+
+def plan(root=ROOT):
+    """The designed readings: {inquiry/reading: reading}, each with the question of its inquiry and its place there."""
+    found = {}
+    for path in sorted((root / "docs/proposals/levels/designs").glob("*.yaml")):
+        design = read(path)
+        row = [f"{path.stem}/{r['id']}" for r in design["readings"]]
+        for n, r in enumerate(design["readings"]):
+            found[row[n]] = r | {"asks": design["question"], "row": row, "at": n}
+    return found
+
+
+def place(text, root=ROOT):
+    """What a writer may count on, and what others count on. Many paths cross a reading, and only its needs lie on all of them."""
+    readings = plan(root)
+    here = next((k for k, r in readings.items() if r.get("exists") == text), None)
+    if not here:
+        return [f"{text}: no design has this reading, so its place is not known"]
+    me = readings[here]
+
+    def needs(key, seen):
+        for other in readings.get(key, {}).get("needs") or {}:
+            if other not in seen:
+                seen.add(other)
+                needs(other, seen)
+        return seen
+
+    def name(key):
+        r = readings.get(key)
+        return f"{r['question']} ({r.get('exists') or f'{key}, not written'})" if r else f"{key} (not designed)"
+
+    direct, later = me.get("needs") or {}, {k: r["needs"][here] for k, r in readings.items() if here in (r.get("needs") or {})}
+    older = sorted(needs(here, set()) - set(direct))
+    row = me["row"]
+    beside = [f"{word}: {name(row[n])}" for word, n in (("before", me["at"] - 1), ("after", me["at"] + 1)) if 0 <= n < len(row) and row[n] not in {*direct, *older}]
+    listed = lambda lines: [f"- {line}" for line in lines] or ["- nothing"]
+    return ["## The inquiry", f"{me['asks']} This is reading {me['at'] + 1} of {len(row)}, role: {me.get('role', 'not said')}.",
+            "## Every reader has read or knows, and the text uses", *listed(f"{name(k)}: {why}" for k, why in direct.items()),
+            "## Every reader has read or knows before that", *listed(map(name, older)),
+            "## Beside it in the inquiry, but not on every path", *listed(beside),
+            "## Later readings take from it", *listed(f"{name(k)}: {why}" for k, why in later.items())]
 
 
 def without_certificates(x):
@@ -244,6 +294,8 @@ def note(args, root=ROOT):
     items, path = checklist(root), root / f"library/quality/{args.text}.yaml"
     entry = {"pass": args.kind, "by": args.by, "date": datetime.date.today(), "checklist": items["version"],
              "state": state(args.text, root), "says": args.says}
+    if gone := missing_notes(args.text, root):
+        raise SystemExit(f"these margin notes are gone, and their marks are still in the text: {', '.join(gone)}")
     if args.kind == "compare":
         entry |= {"won": args.won, "sure": args.sure}
         if not fair(entry):
@@ -306,6 +358,7 @@ def main():
     sub.add_parser("status").add_argument("names", nargs="*")
     sub.add_parser("files").add_argument("text")
     sub.add_parser("questions").add_argument("text")
+    sub.add_parser("place").add_argument("text")
     n = sub.add_parser("note")
     n.add_argument("text")
     n.add_argument("kind", choices=PASSES)
@@ -332,6 +385,8 @@ def main():
         print("state", state(args.text))
     elif args.command == "questions":
         print(*questions(args.text), sep="\n\n")
+    elif args.command == "place":
+        print(*place(args.text), sep="\n")
     elif args.command == "note":
         note(args)
     elif args.command == "learned":

@@ -1,6 +1,6 @@
 # How a text becomes as good as we can make it
 
-*Version 5 of the checklist, 2 January 2027. Opus 5.6 wrote it from the work of the night before, and tried it on a few readings. The owner has not yet ruled on the names used here.*
+*Version 6 of the checklist, 2 January 2027. Opus 5.6 wrote it from the work of the night before, and tried it on a few readings. The owner has not yet ruled on the names used here.*
 
 Three sessions make a text, and only then is it verified. It would be odd to read a lesson five times for mistakes and only once to make it excellent.
 
@@ -35,7 +35,7 @@ flowchart TD
   N -. "notes" .-> V["Next version of the checklist,<br/>between two runs"]
   V -.-> L
   A -- "settled" --> K["Desk: the owner reads<br/>and says yes or no"]
-  A -- "findings" --> M
+  A -- "findings, and small<br/>repairs of its own" --> M
   K -- yes --> O["Online"]
   K -- "no, with a reason" --> G
 ```
@@ -45,13 +45,14 @@ flowchart TD
 | From | To | Through | Not told |
 |---|---|---|---|
 | the one who leads | each pass | the brief, the ID, the working tree | what the leader thinks of the text |
-| the designers | the lift | one chosen design, as a recommendation | the reference pages, which the designers have not seen either |
+| the first reader, who is asked about the conception | the lift | its list of what is weak, as places to look at | whether the leader agrees |
+| the designers | the lift | one chosen design, as a recommendation. Once it stands, the lift reads the reference pages | |
 | lift and spark | the check | the changed files, and the questions without their answers | the reasons for a change |
 | the check | the writer | numbered findings, and `STANDS` | |
 | every pass | the next session | `library/quality/<id>.yaml` | |
 | a finished text | the next version | notes in the same file | |
 | Opus | Astra | the record: without a lift and a later spark a text is not offered | that we think it is right |
-| Astra | the writer | a review on the pull request, answered there | |
+| Astra | the writer | a review on the pull request, answered there. Small repairs on `codex/revise-pr-<number>`, each read by Opus ([how](../agents/astra-reviews.md#repairs-that-astra-makes-itself)) | |
 | Opus and Astra | the owner | the Desk | which page our readers put lowest, until the owner has judged |
 
 ## Words
@@ -91,13 +92,13 @@ python3 tools/quality.py                              # checks the checklist and
 
 ## To take one text through all passes
 
-One session leads, and gives each pass to a fresh subagent. It hands over the brief, the ID and the working tree, and nothing of its own opinion.
+One session leads, and gives each pass to a fresh subagent. It hands over the brief, the ID, the working tree and the place (`python3 tools/quality.py place <id>`), and nothing of its own opinion.
 
 1. Ask the last question of the lift: would this be the best page on its question if every sentence were perfect? A fresh reader answers it. If not, or if many other texts rest on it, begin with the design.
 2. Lift, with the exercises and a problem picked or made ([questions.md](questions.md)). Then look at the page yourself. Commit.
 3. Spark. Commit.
-4. Check. The fresh reader solves first, then reads, then says whether the page stands. If it says `again`, go back to step 1 once, with what it named. If it says `yes`, work in its findings, and the things that it says keep the page from being the best, where you agree. What comes in has to earn its place, and what it makes needless goes.
-5. Somebody else reads the corrections. If one of them changed the argument, the opening or the end, let the page be checked again. Then `note … check --stands yes`, and commit.
+4. Check. The fresh reader solves first, then reads, then says whether the page stands. If it says `again`, go back to step 1 once, with what it named. `yes` is about the conception, so single places may still block: they are mended first, and only then is the check entered. If it says `yes`, the leading session works in its findings, or has somebody do it, and the things that it says keep the page from being the best, where you agree. What comes in has to earn its place, and what it makes needless goes.
+5. Somebody who wrote none of the corrections reads them, each in its place on the page. If one of them changed the argument, the opening or the end, let the page be checked again. Then `note … check --stands yes`, and commit.
 6. Note what other texts can learn from this one, as the next section but one says. Commit.
 7. Open the pull request as [library/developments/README.md](../../library/developments/README.md) says, with the claims that are new. New mathematics means `mathematics-changed: yes`.
 
@@ -114,6 +115,8 @@ In the trial an older reading of 2,000 to 2,500 words took:
 | Blind comparison, only where the answer is open | 90,000 to 130,000 | 1 to 2 |
 | Design: expositions and three designs | about 560,000 in all | 5, side by side |
 | Lift from a new design, with new tools | about 315,000 | 16 |
+
+In test 1 a whole page took 984,000 tokens of subagents without a design and 1,462,000 with one, exercises and a problem included, and 28 to 83 minutes from the claim to the end.
 
 The corrections, a second look at them and the work of the leading session come on top.
 
@@ -166,6 +169,15 @@ Every text moves something along a line from the particular to the universal:
 A change of meaning raises `version` by one, and the item gets this number as its `since`. Its `id` stays. A text that was checked with an older version needs only the items that are newer, and `status` names them. Better wording alone raises nothing. Each version gets an entry below, with the evidence for it.
 
 ## Versions
+
+**6, 2 January 2027.** It comes from test 1: three pages, made by three sessions that had only the documents. No item of the floor is new, and no page has to be checked again.
+
+- *Place.* The owner asked whether the path of a reader informs how texts and exercises are made. It hardly did. `quality.py place <id>` now says what every reader has read before a page and what later readings take from it, and the briefs ask for it. Use what came, deliver what follows.
+- *Does our check find what is false?* Three false sentences were hidden in a copy of each page, and fresh readers found all nine. They were lost conditions, "never" and "only if", the kinds that we know. So this says little about faults of other kinds. And each reader also found things in the finished page that the first check had passed, among them a question with a second right answer. One check does not find everything.
+- *Astra* makes small repairs itself, and Opus reads each of them (the owner, 2 January 2027). Whether our check goes on looking for false sentences is decided when its list and Astra's, for the same three pages, lie side by side.
+- *Gaps in our documents*, each found by a session that had to guess: who reads the reference pages and when, what "stands" means while single places block, who works in the corrections, what the lift is told. They are closed above, in the briefs and in [questions.md](questions.md).
+- *Something deleted that something else still used.* A figure, a margin note and an example shared by two tools went in this way, in two of the three texts. The brief for the lift names the three places to look. `quality.py note` refuses a page with a mark whose note is gone.
+- *What to watch.* All three pages let two players or two friends carry the thought, and so does the page on the sums of two squares. Each does it well. Forty would be a manner. So at most one of three designs may use players, and the reader of all eight pages of test 2 looks for it.
 
 **5, 2 January 2027.** The owner decided that whoever makes a text also picks or makes its exercises and problems, so `ladder` left the trial and is the twentieth item of the floor. The owner also doubted that comparing old and new is worth its price. The record agreed: the new version had won every time. So the comparison is gone from inference, and the check asks its one useful question. The check begins by solving the exercises without seeing the answers.
 

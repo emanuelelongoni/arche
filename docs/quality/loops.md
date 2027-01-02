@@ -12,7 +12,7 @@
 | Rounds | up to three | one, and a second only if a gate stays shut |
 | Changes the method | yes, that is its purpose | never; it leaves notes |
 | Exercises and a problem | picked or made with the page, solved by somebody who has not seen the answers | the same |
-| Cost of a page, subagents only | 4 to 6 million tokens (estimate) | about 0.8 million, with a design about 1.5 million (added up from the trials, without the work on problems, which nobody has measured) |
+| Cost of a page, subagents only | 4 to 6 million tokens (estimate) | about 1 million, with a design about 1.5 million (one page of each kind in test 1, exercises and a problem included) |
 
 A **run** is a whole campaign, such as the older readings. A **group** is twenty finished pages of it.
 
@@ -70,9 +70,9 @@ Test 2 is passed if all of this holds:
 
 **Three measurements go with the tests.** They ask questions to which nobody knows the answer, and the session that makes the next version does them, not the lanes:
 
-1. *Does our check find what is false?* After test 1, three false sentences are planted in a copy of each page, of the kinds that Astra finds most, and a fresh reader checks the copies. If fewer than seven of the nine are found, the brief of the check changes before test 2.
+1. *Does our check find what is false?* After test 1, three false sentences are planted in a copy of each page, of the kinds that Astra finds most, and a fresh reader checks the copies. If fewer than seven of the nine are found, the brief of the check changes before test 2. *Done on 2 January 2027: nine of nine. The same readers found more in the finished pages, so one check does not find everything.*
 2. *Is a design worth its price?* For two of the eight texts of test 2, drawn by a program, the page is made a second time without a design. Three blind readers compare. This decides whether the series needs designs at all.
-3. *How much is left for Astra?* In the 36 readings of 31 December that it read after two passes, Astra found 394 things, eleven in each. If the owner starts it on the three pages of test 1, we can see what the third pass and the check have changed.
+3. *How much is left for Astra?* In the 36 readings of 31 December that it read after two passes, Astra found 394 things, eleven in each. The owner starts it on the three pages of test 1 as they were before our check. If it finds what our check found, the check stops looking for false sentences, and only solves the exercises and says whether the page stands.
 
 The owner's verdict decides. Eight texts are too few to prove that a method works, but they are enough to find out that it does not.
 
@@ -119,9 +119,9 @@ Two texts are compared blind **only if nobody knows the answer beforehand**:
 - **An inquiry never goes to two threads.** Neighbours share letters, pictures and running examples, and most of what must agree lies inside one inquiry.
 - **One sheet of letters for each subject**, at most one page: which letter stands for what, the word for each idea where there are two, which way maps and products go, the running examples, and what up, right and dark mean in the pictures. They are in [letters](letters/README.md), made from the existing readings on 2 January 2027, and one session corrects them from the finished pages before the run begins. Writers follow it, and a wish to change it is a note.
 - **No commit touches two pages.** The shared files that conflict are named in [AGENTS.md](../../AGENTS.md).
-- **Devices are counted.** Each leading session looks at the neighbours in the inquiry before it chooses a design. Two pages in a row do not open in the same way, and a game stands where there are two sides.
+- **Devices are counted.** Each leading session looks at the neighbours in the inquiry before it chooses a design. Two pages in a row do not open in the same way, and a game stands where there are two sides. In test 1 all three pages were carried by two players or two friends. So nobody takes this way again before looking for another one.
 
-**Cost.** A run of 400 pages takes between 350 and 650 million tokens at these prices, without the leading sessions. Test 3 measures the real price. Then each lane gets a limit, and a run begins with the pages of the highest load, so that it can stop at any time and the best part is done.
+**Cost.** A run of 400 pages takes between 400 and 600 million tokens at these prices, without the leading sessions. Test 3 measures the real price. Then each lane gets a limit, and a run begins with the pages of the highest load, so that it can stop at any time and the best part is done.
 
 ## How the owner judges a run
 
@@ -130,7 +130,7 @@ Nobody can read four hundred pages twice. And a few pages drawn by lot say littl
 **This is not the comparison that was dropped.** One reader orders five new pages, and the answer is open.
 
 1. When twenty pages are finished, blind readers get them in groups of five and put each group in order. One more reader orders the lowest of the groups. So the lowest page of the twenty is known, and a few that stand just above it.
-2. The owner reads three pages says yes or no to each, and is told only afterwards which was which: **the lowest**, and **two drawn by lot** by a program after all texts are finished, so that nobody can polish the sample.
+2. The owner reads three pages, says yes or no to each, and is told only afterwards which was which: **the lowest**, and **two drawn by lot** by a program after all texts are finished, so that nobody can polish the sample.
 3. If all three are good enough, the group is taken. A page that is refused goes back with the reason. Then blind readers look through the rest of the group for the same fault, and the owner reads the two next lowest.
 4. The pages drawn by lot test the order itself. If the owner finds one of them clearly worse than the lowest, our readers do not see what the owner sees. Then the order is worth nothing, and this is the most important finding of the day.
 

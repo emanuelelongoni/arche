@@ -134,10 +134,6 @@ One needs [the condition $f(e) = e$][^holomorph]. If $g \ne e$, then $\lambda_g$
 
 :::write whole-proof proof | The other direction
 Let $f$ be a permutation of the set $G$ with $f(e) = e$ and $f\lambda(G)f^{-1} = \lambda(G)$. Show that $f$ respects products.
-+++ hint
-For $g$ in $G$ there is an $h$ with $f\lambda_gf^{-1} = \lambda_h$. Which $h$?
-+++ hint
-Apply both sides to $e$.
 +++
 Let $g$ be in $G$. By the assumption there is an $h$ with $f\lambda_gf^{-1} = \lambda_h$. Apply both sides to $e$. Since $f^{-1}(e) = e$, the left side gives $f(ge) = f(g)$, the right side $h$. So $h = f(g)$.
 
@@ -233,10 +229,6 @@ Number the twelve tones of the octave by the remainders modulo $12$, a semitone 
 (c) The maps $x \mapsto ax + b$ with $a = \pm1, \pm5$ are $48$ permutations of the tones. How many different symmetries of $D$ do they give by conjugation?
 
 (d) Halfway between any two neighbouring tones put another one, which no piano has. The new tones have the numbers $\frac12, 1 + \frac12, \dots$, and the maps of $D$ move them by the same formulas. Let $h$ move each of the $24$ tones up by half a semitone. Show that $g \mapsto hgh^{-1}$ is a symmetry of $D$, and that no permutation of the twelve old tones gives it by conjugation.
-+++ hint
-For (c): when do two of them give the same symmetry?
-+++ hint
-For (d): how many of the twelve old tones does $x \mapsto -x$ leave alone? And $x \mapsto -x + 1$?
 +++
 (a) $7 \cdot 7 = 49$ leaves the remainder $1$, so $u$ is a permutation and $u^{-1} = u$. For $g(x) = \pm x + b$ we get $u(g(u(x))) = 7(\pm7x + b) = \pm x + 7b$. This lies in $D$. So conjugation by $u$ carries $D$ to itself and respects products. The step $x + 1$ goes to $x + 7$, a fifth. The group does not notice the change. The ear does, for the major chord $0, 4, 7$ becomes $0, 4, 1$. A problem beside [the star](/read/dev.grp.portrait.star-polygons.every-second-corner) follows all the chords.
 

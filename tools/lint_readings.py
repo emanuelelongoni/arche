@@ -16,6 +16,7 @@ the exercises with their explanations) and reports:
   guess       the reader is asked for a guess, and the page never comes back to it, or comes back only
               with "This was your guess", so that there is nothing to compare it with
   yes-no      Yes and No stand under a question that they do not answer ("Where is the mistake?")
+  hint        a question to answer in writing has a hint (the owner wants none: docs/quality/questions.md)
   raw         a mark that the page does not understand (tools/form.py, which also stops a merge)
   alone       the reading links to no other reading, or no other reading links to it
 
@@ -48,6 +49,7 @@ MATHS = re.compile(r"\$\$[\s\S]+?\$\$|\$[^$]+\$")
 GUESS = re.compile(r"^:::write guess\b", re.M)
 RECALL = re.compile(r"^:::recall guess[ \t]*\n(.*?)^:::", re.M | re.S)
 PAUSE = re.compile(r"^:::pause (?:yes|no)[ \t]*\n(.*?)^\+\+\+", re.M | re.S)
+HINT = re.compile(r"^\+\+\+ (?:another )?hint\b", re.M)
 OPEN = re.compile(r"\W*(?:(?:and|but|so|then|now),? +)?(?:which|what|where|how|why|who|whose|when)\b", re.I)
 READ = re.compile(r"/read/(dev(?:\.[\w-]+)+)")
 ATOMS = {p.stem: p for p in (ROOT / "library/atoms").glob("*/*.yaml")}
@@ -117,6 +119,11 @@ def yes_no(source):
     return found
 
 
+def hints(source):
+    """The lines on which a hint begins."""
+    return [source.count("\n", 0, m.start()) + 1 for m in HINT.finditer(source)]
+
+
 def links():
     """For each reading, the other readings that it links to."""
     return {p.stem: set(READ.findall(p.read_text())) - {p.stem} for p in DEVS.glob("dev.*.md")}
@@ -129,6 +136,8 @@ def lint(dev, joined):
         found.append(("guess", "the page", wrong, ""))
     for question in yes_no(source):
         found.append(("yes-no", "a pause", "not a question of yes or no", question[-170:]))
+    for line in hints(source):
+        found.append(("hint", f"line {line}", "questions have no hints", ""))
     for line, says in form.faults_of(DEVS / f"{dev}.md"):
         found.append(("raw", f"line {line}", "a mark that the page does not understand", says))
     if not joined[dev]:

@@ -266,12 +266,10 @@ What would you take with you? Say it to yourself in a few words, and then compar
 
 :::write both-sides proof | Lonely numbers
 Show that for each $k \ge 1$ there is a sum of two squares $s$ such that none of the $k$ numbers after $s$ and none of the $k$ numbers before $s$ is a sum of two squares.
-+++ hint
-Here the diameter does not help: inside the circle its square has to shrink by $1, 5, 9, 13, 17, \dots$, and the first of these numbers, up to $17$, have no bad prime to hand on. So give each of the $2k$ neighbours a bad prime of its own, which divides it exactly once. [Remainders for several moduli may be prescribed at will, if no two of the moduli have a common factor](/read/dev.ring.crt.family.many-ideals). Which remainder modulo $q^2$ makes sure that $q$ occurs exactly once? And which numbers are surely sums of two squares? (Squares will not do, for $t^2 + 1^2$ comes right after $t^2$.)
-+++ hint
-Let $s$ be a prime that is $1$ modulo $4$. By a theorem of Dirichlet there are infinitely many primes that leave a given remainder modulo a number $M$, if this remainder and $M$ have no common factor. Which $M$ do you need?
 +++
-Choose $2k$ different bad primes $q_i$, one for each $i$ with $1 \le |i| \le k$, all of them larger than $k$. There are enough, since [by Dirichlet's theorem](/atom/nt.analytic.dirichlet) infinitely many primes are $3$ modulo $4$. By the Chinese remainder theorem there is a number $s_0$ with $s_0 + i \equiv q_i$ modulo $q_i^2$ for all these $i$, and $s_0 \equiv 1$ modulo $4$. Let $M$ be $4$ times the product of the $q_i^2$.
+The diameter does not help on the inner side of a circle: there the number has to shrink by $1, 5, 9, 13, 17, \dots$, and the first of these numbers have no bad prime to hand on. So give each of the $2k$ neighbours a bad prime of its own.
+
+Choose $2k$ different bad primes $q_i$, one for each $i$ with $1 \le |i| \le k$, all of them larger than $k$. There are enough, since [by Dirichlet's theorem](/atom/nt.analytic.dirichlet) infinitely many primes are $3$ modulo $4$. By [the Chinese remainder theorem](/read/dev.ring.crt.family.many-ideals) there is a number $s_0$ with $s_0 + i \equiv q_i$ modulo $q_i^2$ for all these $i$, and $s_0 \equiv 1$ modulo $4$. Let $M$ be $4$ times the product of the $q_i^2$.
 
 The number $s_0$ has no common factor with $M$: it is odd, and modulo $q_i$ it is $-i$, which is not $0$, since $1 \le |i| \le k < q_i$. So by Dirichlet's theorem there is a prime $s$ with $s \equiv s_0$ modulo $M$ and $s > k$. It is $1$ modulo $4$, so it is a sum of two squares. And each $s + i$ with $1 \le |i| \le k$ is positive and contains $q_i$ exactly once. So it is not one.
 :::

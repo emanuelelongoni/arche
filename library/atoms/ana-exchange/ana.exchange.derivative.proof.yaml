@@ -3,22 +3,21 @@ kind: proof
 cluster: ana-exchange
 status: draft
 title: The difference quotients converge at one pace
-gist: A bound for the difference of two derivatives bounds the difference of the difference quotients, whatever
-  the step is.
+gist: A bound for the difference of two derivatives bounds the difference of the two difference quotients for the same step, whatever the step is.
 body: |-
   *The idea*
 
-  A derivative is a limit of difference quotients, and $f$ is a limit of functions. So again two limits are exchanged. One of them has to be uniform. The mean value inequality, used for the difference of two members of the sequence, shows this for the difference quotients.
+  A derivative is a limit of difference quotients, and $f$ is a limit of functions. So again two limits are exchanged. It is enough that one of them is uniform. The mean value inequality, used for the difference of two members of the sequence, shows this for the difference quotients.
 
   *The argument*
 
-  Let $\varepsilon_{mn}=\sup_{x\in I}\|f_m'(x)-f_n'(x)\|$. Since the $f_n'$ converge uniformly, for every $\varepsilon>0$ we have $\varepsilon_{mn}\le\varepsilon$ for all large $m,n$.
+  Let $\varepsilon_{mn}=\sup_{x\in I}\|f_m'(x)-f_n'(x)\|$. For some pairs this may be $\infty$. But since the $f_n'$ converge uniformly, for every $\varepsilon>0$ we have $\varepsilon_{mn}\le\varepsilon$ for all large $m,n$, and only such pairs are used.
 
   *Step 1.* For all $x,c\in I$ and all large $m,n$ we have $\|(f_m-f_n)(x)-(f_m-f_n)(c)\|\le\varepsilon_{mn}|x-c|$. This is [[ana.deriv.mean-inequality]] for the function $f_m-f_n$ on the interval between $c$ and $x$.
 
-  *Step 2.* The $f_n$ converge uniformly on $I$ to a function $f$. Let $\ell$ be the length of $I$. By Step 1 with $c=x_0$ we have $\|f_m(x)-f_n(x)\|\le\|f_m(x_0)-f_n(x_0)\|+\varepsilon_{mn}\ell$ for all $x\in I$. The right side does not depend on $x$ and is small for large $m,n$. So at each $x$ the values $f_n(x)$ form a Cauchy sequence. As in the proof of [[ana.exchange.bounded-functions]], let $m\to\infty$ to see that the limit is approached at one pace.
+  *Step 2.* The $f_n$ converge uniformly on $I$ to a function $f$. Let $\ell$ be the length of $I$. By Step 1 with $c=x_0$ we have $\|f_m(x)-f_n(x)\|\le\|f_m(x_0)-f_n(x_0)\|+\varepsilon_{mn}\ell$ for all $x\in I$. The right side does not depend on $x$. Let $\varepsilon>0$ and choose $N$ such that it is at most $\varepsilon$ for all $m,n\ge N$. So at each $x$ the values $f_n(x)$ form a Cauchy sequence, and they have a limit $f(x)$. Keep $x$ and $n\ge N$ and let $m\to\infty$. Then $\|f(x)-f_n(x)\|\le\varepsilon$ for all $x\in I$ and all $n\ge N$. This is the argument in the proof of [[ana.exchange.bounded-functions]], and it does not need that the functions are bounded.
 
-  *Step 3.* For each $c\in I$ the limit $f$ is differentiable at $c$ with $f'(c)=g(c)$. Let $D=I\setminus\{c\}$. For $x\in D$ let $q_n(x)=\frac{f_n(x)-f_n(c)}{x-c}$ and $q(x)=\frac{f(x)-f(c)}{x-c}$. By Step 2, $q_n(x)\to q(x)$. By Step 1, $\|q_m(x)-q_n(x)\|\le\varepsilon_{mn}$ for all $x\in D$. Let $m\to\infty$ to see that $q_n\to q$ uniformly on $D$. For each $n$ we have $\lim_{x\to c}q_n(x)=f_n'(c)$. By [[ana.exchange.limits]] the limit $\lim_{x\to c}q(x)$ exists and is $\lim_nf_n'(c)=g(c)$. $\blacksquare$
+  *Step 3.* For each $c\in I$ the limit $f$ is differentiable at $c$ with $f'(c)=g(c)$. Let $D=I\setminus\{c\}$. For $x\in D$ let $q_n(x)=\frac{f_n(x)-f_n(c)}{x-c}$ and $q(x)=\frac{f(x)-f(c)}{x-c}$. By Step 2, $q_n(x)\to q(x)$. By Step 1, $\|q_m(x)-q_n(x)\|\le\varepsilon_{mn}$ for all $x\in D$. Let $\varepsilon>0$ and let $\varepsilon_{mn}\le\varepsilon$ for all $m,n\ge N$. For $m\to\infty$ we get $\|q(x)-q_n(x)\|\le\varepsilon$ for all $x\in D$ and $n\ge N$. So $q_n\to q$ uniformly on $D$. For each $n$ we have $\lim_{x\to c}q_n(x)=f_n'(c)$. By [[ana.exchange.limits]] the limit $\lim_{x\to c}q(x)$ exists and is $\lim_nf_n'(c)=g(c)$. $\blacksquare$
 
   *Remarks*
 
@@ -28,6 +27,13 @@ source:
   original: true
 references: []
 proves: ana.exchange.derivative
+techniques:
+- atom: tech.exchange-the-order
+  citation: The derivative of the limit $f$ is a limit in $x$ of a limit in $n$ of difference quotients. These converge
+    uniformly in $x$, so $n$ may go last, and the result is the limit of the $f_n'$.
+  distance: 2
+  span:
+  - s3
 requires:
 - atom: ana.deriv.mean-inequality
   capability: apply

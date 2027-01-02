@@ -22,6 +22,14 @@ source:
   path: library/sources/RG.p091-108.product-size.json
   part: fibre-inverse.proof
 proves: grp.cosets.product-fibre-inverse
+techniques:
+- atom: tech.separate-the-subgroup-factors
+  citation: If $h'k'=hk$, then $h^{-1}h'=kk'^{-1}$. The left side is in $H$ and the right side in $K$, so the two
+    factorisations differ by one element of $H\cap K$.
+  distance: 1
+  span:
+  - overlap
+  - backward
 lean:
   path: lean/Arche/Lessons/Cosets/ProductFibreInverse.lean
   declaration: Arche.Lessons.Cosets.ProductFibreInverse.fibre_inverse

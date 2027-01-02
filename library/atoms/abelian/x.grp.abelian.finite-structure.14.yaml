@@ -14,3 +14,16 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The problem asks for two finite groups with the same order, so the order of a finite group must be understood.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The problem compares the number of elements of order $p$, which uses the definition of the order of an element.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The two groups must have the same exponent, so the exponent of a group is named and used.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The two groups must be non-isomorphic, so that notion is needed.

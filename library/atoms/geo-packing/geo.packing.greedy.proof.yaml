@@ -18,6 +18,22 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: geo.packing.density
+  capability: read
+  reason: The proof constructs a packing $P_0$ and bounds its upper density, so it uses the definition of a packing and its density.
+- atom: ana.line.dense
+  capability: apply
+  reason: A rational point close to any $x\in\mathbb R^n$ has distance less than $2$ from some point of $P_0$, which is then at distance at most $2$ from $x$.
+- atom: set.size.calkin-wilf
+  capability: apply
+  reason: It makes the rational numbers listable so that the points of $\mathbb R^n$ with rational coordinates can be numbered one after another.
+- atom: set.size.square
+  capability: apply
+  reason: It ensures that passing from a list of rational numbers to lists of rational coordinates still gives a single list.
+- atom: ana.lebesgue.linear
+  capability: apply
+  reason: The comparison of $2^nV_n$ and $(R-2)^nV_n$ uses that dilating the unit ball multiplies its volume by the $n$-th power of the factor.
 proves: geo.packing.greedy
 parts:
 - id: idea

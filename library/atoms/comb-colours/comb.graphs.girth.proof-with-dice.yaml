@@ -1,0 +1,61 @@
+id: comb.graphs.girth.proof-with-dice
+kind: proof
+cluster: comb-colours
+status: draft
+title: Dice with N sides
+gist: If each pair is an edge with probability t / n for a fixed t, the expected number of short cycles stays below
+  a fixed bound, and this makes the calculation short.
+body: |-
+  *The idea*
+
+  Throw a die with $N$ sides for each pair of points, and draw a line if it shows a one. Let $N$ grow together with the number of points, so that a point has about $t$ lines on the average.
+
+  *The argument*
+
+  Let $t=8k^2$, let $N\ge1$ and $n=tN$. Then $a=\frac n{2k}=4kN$ is an integer. Let $V$ have $n$ elements. For each of the $\binom n2$ pairs a die with $N$ sides is thrown, all results are equally likely, and the pair is an edge if the die shows $1$.
+
+  *Step 1.* The probability that there are at least $\frac n2$ cycles of length at most $l$ tends to $0$ for $N\to\infty$. For $3\le i\le l$ there are at most $n^i$ sequences of $i$ different vertices, and each one is a cycle with the probability $N^{-i}$. So the expected number of cycles of length at most $l$ is at most $\sum_{i=3}^lt^i\le l\,t^l$. This does not depend on $n$. By [[prob.finite.markov-chebyshev]] the probability is at most $\frac{2l\,t^l}n$.
+
+  *Step 2.* The probability that there are $a$ vertices without an edge between them tends to $0$. There are at most $2^n$ sets of $a$ vertices. For each of them the probability is $\bigl(1-\frac1N\bigr)^{a(a-1)/2}\le e^{-a(a-1)/(2N)}$. Here
+  $$\frac{a(a-1)}{2N}=2k(a-1)=n-2k .$$
+  So the probability in question is at most $2^ne^{2k-n}=e^{2k}\bigl(\frac2e\bigr)^n$.
+
+  *Step 3.* For large $N$ there is a graph as claimed. If both probabilities are less than $\frac12$, some result of the dice gives a graph with fewer than $\frac n2$ short cycles and at least one edge between any $a$ vertices. Remove one vertex from each cycle of length at most $l$. More than $\frac n2$ vertices remain, and there is no short cycle any more. If the rest could be coloured with $k$ colours, some colour would be used for more than $\frac n{2k}=a$ vertices, and there would be no edge between them. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.graphs.girth
+requires:
+- atom: comb.graphs.colouring
+  capability: apply
+  reason: A bound for sets without edges gives a bound for the number of colours.
+- atom: prob.finite.markov-chebyshev
+  capability: apply
+  reason: A mean gives a bound for a probability.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The probability that there are at least $\frac n2$ cycles of length at most $l$ tends to $0$ for $N\to\infty$.
+  title: Few short cycles
+- id: s2
+  output: The probability that there are $a$ vertices without an edge between them tends to $0$.
+  title: No large set without edges
+- id: s3
+  output: For large $N$ there is a graph as claimed.
+  title: Remove a vertex from each short cycle
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N7Colours/Dice.lean
+  declaration: Arche.Lessons.Next.N7Colours.Dice.girth
+  scope: The statement for all k, l >= 3, with cycles as closed walks without repetition. It follows the three steps
+    by counting the functions from the pairs to Fin N, with t=8k^2, n=tN and a=4kN; the lemmas cycles_vanish and
+    sets_vanish state that both probabilities tend to 0, with the bounds of the prose. Short cycles are counted
+    as sequences of different vertices, so each one several times, which only strengthens the event that is avoided.
+    Markov's inequality is proved in place for this count.

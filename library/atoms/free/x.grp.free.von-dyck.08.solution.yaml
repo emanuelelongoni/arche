@@ -21,12 +21,27 @@ references:
 - grp.free.coset-enumeration
 - grp.free.normal-form-set
 - tech.check-well-definedness
+requires:
+- atom: grp.free.word
+  capability: apply
+  reason: The proof writes $v=y_1y_2\cdots y_k$ and forms the formal inverse $v^{-1}=y_k^{-1}\cdots y_1^{-1}$.
+- atom: grp.free.presentation
+  capability: apply
+  reason: The equality $\bar u\,\bar v^{-1}=e$ in $G=\langle X\mid R\rangle$ is what makes line 1 applicable to $uv^{-1}$.
+- atom: grp.free.consequence-of-relations
+  capability: apply
+  reason: Line 1 gives a chain of moves taking $uv^{-1}$ to the empty word, and those same moves may be performed inside the initial part of $uv^{-1}v$.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]].'
   related_uses:
-  - Proof B itself avoids line 2 by evaluating $u v^{-1}$ directly. Line 2 is consequence (b) of [[grp.free.consequence-of-relations]],
-    proved there by the same insertion of $v^{-1} v$. It says that "connected by moves" is exactly the
-    equivalence relation "names the same element", which is how [[grp.free.normal-form-set]] in lesson
-    01 treats derived relations, and which coset enumeration ([[grp.free.coset-enumeration]]) explores
-    mechanically.
+  - The word proof itself avoids line 2 by evaluating $u v^{-1}$ directly. Line 2 is consequence (b) of [[grp.free.consequence-of-relations]],
+    proved there by the same insertion of $v^{-1} v$. It says that "connected by moves" is exactly the equivalence
+    relation "names the same element", which is how [[grp.free.normal-form-set]] in lesson 01 treats derived relations,
+    and which coset enumeration ([[grp.free.coset-enumeration]]) explores mechanically.
+lean:
+  path: lean/Arche/Lessons/EasyPieces/MovesOnWords.lean
+  declaration: Arche.Lessons.EasyPieces.MovesOnWords.main
+  scope: 'For words over any alphabet and any set of relators, with moves that insert or delete an inverse pair,
+    a relator or its inverse: every line of the argument, from words with the same value to words joined by moves
+    to the same value in the target group. The number k of insertions is not stated by itself.'

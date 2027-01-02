@@ -3,7 +3,7 @@ kind: solution
 cluster: solvable
 status: draft
 body: |-
-  (a) By [[grp.solvable.abelian-normal-subgroup-inside-normal]], with the choice of Proof A, $N$ contains a non-trivial abelian subgroup $A$ that is characteristic in $N$ (the last non-trivial term of the derived series of $N$). Let $p$ be a prime dividing $|A|$, and let $E = \lbrace a \in A : a^p = e \rbrace$. Since $A$ is abelian, $(ab)^p = a^pb^p$, so $E$ is a subgroup; it is non-trivial, because $A$ has an element of order $p$ ([[grp.actions.cauchy]]); and every element other than $e$ has order $p$, so $E$ is elementary abelian. Every automorphism of $A$ preserves the orders of elements, so it maps $E$ onto $E$: $E$ is characteristic in $A$. Now let $\alpha$ be an automorphism of $N$. It maps $A$ onto $A$, so its restriction is an automorphism of $A$, which maps $E$ onto $E$. So $E$ is characteristic in $N$, and since $N$ is normal in $G$, conjugation by any $g \in G$ is an automorphism of $N$, so $E$ is normal in $G$ ([[grp.homs.characteristic-subgroup]]).
+  (a) By [[grp.solvable.abelian-normal-subgroup-inside-normal]], with the choice of the last-term proof, $N$ contains a non-trivial abelian subgroup $A$ that is characteristic in $N$ (the last non-trivial term of the derived series of $N$). Let $p$ be a prime dividing $|A|$, and let $E = \lbrace a \in A : a^p = e \rbrace$. Since $A$ is abelian, $(ab)^p = a^pb^p$, so $E$ is a subgroup; it is non-trivial, because $A$ has an element of order $p$ ([[grp.actions.cauchy]]); and every element other than $e$ has order $p$, so $E$ is elementary abelian. Every automorphism of $A$ preserves the orders of elements, so it maps $E$ onto $E$: $E$ is characteristic in $A$. Now let $\alpha$ be an automorphism of $N$. It maps $A$ onto $A$, so its restriction is an automorphism of $A$, which maps $E$ onto $E$. So $E$ is characteristic in $N$, and since $N$ is normal in $G$, conjugation by any $g \in G$ is an automorphism of $N$, so $E$ is normal in $G$ ([[grp.homs.characteristic-subgroup]]).
 
   (b) No. A minimal normal subgroup $M \le N$ of $G$ is normal in $G$ and elementary abelian ([[grp.solvable.minimal-normal-elementary-abelian]]), but it need not be characteristic in $N$. Take $G = N = V_4 = \lbrace e, a, b, ab \rbrace$. Each of its three subgroups of order $2$ is normal, hence minimal normal; but the automorphism exchanging $a$ and $b$ moves $\langle a \rangle$ to $\langle b \rangle$, so none is characteristic. Here (a) gives $E = V_4$.
 
@@ -25,6 +25,37 @@ references:
 - grp.solvable.minimal-normal-elementary-abelian.proof-characteristic-subgroups-of-the-minimal-normal
 - grp.solvable.nontrivial-normal-p-subgroup
 - tech.pass-through-a-characteristic-subgroup
+requires:
+- atom: grp.solvable.abelian-normal-subgroup-inside-normal
+  capability: apply
+  reason: With its last-term choice this theorem supplies a non-trivial abelian $A$ characteristic in $N$, the last non-trivial term of the derived series of $N$.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: 'The set $E = \lbrace a \in A : a^p = e \rbrace$ is closed under products because $(ab)^p = a^pb^p$, so the finite subgroup test makes it a subgroup.'
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Cauchy's theorem supplies an element of order $p$ in $A$, so $E$ is non-trivial.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: Every non-identity element of $E$ has order $p$, which is the defining property of an elementary abelian $p$-group.
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: An automorphism of $A$ preserves element orders, hence maps $E$ onto itself.
+- atom: grp.homs.characteristic-subgroup
+  capability: apply
+  reason: The definition of characteristic is used to pass from automorphisms of $A$ to automorphisms of $N$, and normality of $E$ in $G$ follows from characteristicity in the normal subgroup $N$.
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  capability: apply
+  reason: A minimal normal subgroup $M$ of the solvable group $G$ is elementary abelian, so only characteristicity in $N$ can fail.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: The counterexample compares minimal normal subgroups of $G$ with the notion used in (a).
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: In $V_4$ there are three subgroups of order $2$, each normal and therefore minimal normal.
+- atom: grp.zoo.v4-automorphisms
+  capability: apply
+  reason: An automorphism of $V_4$ exchanging $a$ and $b$ carries $\langle a \rangle$ to $\langle b \rangle$, showing no one is characteristic in $V_4$.
 annotations:
   technique_note:
   - '[[tech.pass-through-a-characteristic-subgroup]], twice: $A$ in $N$, then $E$ in $A$.'

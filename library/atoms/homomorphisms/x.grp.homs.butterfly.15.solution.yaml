@@ -43,6 +43,19 @@ references:
 - grp.products.crt
 - grp.series.schreier-refinement
 - tech.tabulate-and-guess
+requires:
+- atom: grp.homs.eg-butterfly-gcd-lcm
+  capability: apply
+  reason: It gives the order of the body as $\gcd(\operatorname{lcm}(a', b), \operatorname{lcm}(a, b')) / \operatorname{lcm}(a, b)$, which the five cases and part (c) evaluate.
+- atom: grp.homs.butterfly
+  capability: apply
+  reason: It matches the wings with the body, so the wings have the same order as the body.
+- atom: nt.division.exponents
+  capability: apply
+  reason: The rules for exponents of primes turn $\operatorname{lcm}$ into $\max$ and $\gcd$ into $\min$ and give $\alpha \le \alpha'$ and $\beta \le \beta'$, which yields the rule in part (b) and the proof in part (c).
+- atom: nt.division.exponent
+  capability: read
+  reason: Part (b) computes with the exponents $v_p(a)$, $v_p(a')$, $v_p(b)$ and $v_p(b')$ of a prime in a number.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]]. A table of small cases, read one prime at a time, suggested the rule

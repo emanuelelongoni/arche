@@ -42,13 +42,56 @@ references:
 - tech.choose-an-extremal-object
 - tech.restrict-and-project-a-series
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.series.series-on-subgroups-and-quotients
+  capability: apply
+  reason: Part (a) uses the series $G_i N / N$ induced on $G/N$ and the fact that its factors are quotients of the factors $G_i/G_{i+1}$.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: A quotient of a simple group $S$ is $S/K$ with $K$ normal in $S$, which is $1$ or $S$.
+- atom: grp.series.composition-series
+  capability: read
+  reason: Part (a) concludes that the series obtained is a composition series of $G/N$ of length at most $n$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotients $S/K$ and the trivial quotient are quotient groups, so the reader needs the quotient group construction.
+- atom: grp.permutations.finitary-alternating-group-simple
+  capability: apply
+  reason: '$\mathrm{FAlt}(\mathbb{N})$ is simple, so it has a composition series.'
+- atom: grp.permutations.finitary-permutation
+  capability: read
+  reason: Each element of $\mathrm{FAlt}(\mathbb{N})$ moves only finitely many points, so the reader needs support and finitary permutations.
+- atom: grp.permutations.finitary-alternating-group
+  capability: read
+  reason: The group $\mathrm{FAlt}(\mathbb{N})$ used in (b) is defined as the even finitary permutations.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: The $3$-cycle moving a point outside $F$ lies in $\mathrm{FAlt}(\mathbb{N})$ because a cycle of odd length is even.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: If finitely many elements generated the group, every element would be a product of them and their inverses, hence would fix $F$.
+- atom: grp.series.composition-iff-unrefinable
+  capability: apply
+  reason: Part (c) needs that a series without repeated terms with no proper subnormal refinement is a composition series.
+- atom: grp.series.equivalence-ignores-trivial-factors
+  capability: apply
+  reason: Deleting repeated terms from the induced or refined series leaves a subnormal series.
+- atom: grp.series.refinement
+  capability: read
+  reason: Part (c) speaks of a proper subnormal refinement of $S$, so the reader needs the notion of refinement.
+- atom: grp.products.coordinate-factor-quotients
+  capability: apply
+  reason: Part (d) uses that $N = G \times 1$ is normal in $G \times G$ and that $(G \times G)/N \cong G$.
+- atom: grp.series.splicing-series
+  capability: apply
+  reason: By the splicing theorem the series of $(G \times G)/N$ pulled back and the series of $N$ splice to a subnormal series of $G \times G$.
 annotations:
   technique_note:
   - (a) [[tech.restrict-and-project-a-series]]; (b) [[tech.test-against-infinite-groups]]; (c) [[tech.choose-an-extremal-object]];
     (d) [[tech.assemble-from-normal-subgroup-and-quotient]].
   related_uses:
   - (a) and its companion for normal subgroups are Exercise 13 and part of [[grp.series.refine-to-composition-series]].
-    (c) is Proof B of [[grp.series.composition-series-exists]] with the bound as a hypothesis; the converse,
+    (c) is the longest-series proof of [[grp.series.composition-series-exists]] with the bound as a hypothesis; the converse,
     that in a group with a composition series of length $n$ every subnormal series without repeated terms
     has length at most $n$, is in [[grp.series.refine-to-composition-series]]. (d) is the case $H = G$
     of [[grp.series.composition-factors-of-products]].

@@ -21,6 +21,16 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: cat.adjunction.monad
+  capability: apply
+  reason: The monad and algebra laws $a\eta=1$ and $a\mu=aT(a)$ are used to verify that $\sup$ is an algebra structure and to recover an algebra from its order.
+- atom: grp.order.poset
+  capability: read
+  reason: The relation $x\le y$ defined by $a(\{x,y\})=y$ must be checked for reflexivity, antisymmetry and transitivity as a partial order.
+- atom: grp.order.supremum
+  capability: apply
+  reason: The proof shows that $a(A)$ is the supremum of $A$ and that the order can be read back from these suprema.
 proves: cat.monads.power-sets
 parts:
 - id: idea

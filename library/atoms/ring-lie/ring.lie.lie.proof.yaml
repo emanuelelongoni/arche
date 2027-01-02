@@ -64,3 +64,10 @@ lean:
   scope: The codimension-one induction uses the cyclic filtration to compute the trace by nilpotence of the shifted
     triangular action, then lifts a quotient basis. The proof works for solvable representations in characteristic
     zero and in characteristic greater than the dimension.
+requires:
+- atom: ring.lie.algebra
+  capability: read
+  reason: It defines ideals, solvable algebras and representations.
+- atom: lin.turn.eigen
+  capability: apply
+  reason: An operator on a nonzero space over an algebraically closed field has an eigenvector.

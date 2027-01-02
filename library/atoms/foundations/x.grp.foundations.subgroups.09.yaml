@@ -22,3 +22,19 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The task is to sort a proof that $H\le G$ and reject lines that assume the subgroup property prematurely.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The condition $a^{|H|}=e$ refers to the order of $a$.
+- atom: grp.foundations.cancellation-left
+  capability: read
+  reason: The cancellation steps deduce $x=y$ from $ax=ay$ and $x=e$ from the relation for $a$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The proof writes the integer powers $a^{|H|}$ and $a^{-1}$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: recognise
+  reason: The assertion that an injective map from a finite set to itself is surjective is exactly this theorem.

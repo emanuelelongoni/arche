@@ -17,3 +17,13 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.linear.general-linear-group-over-a-commutative-ring
+  capability: read
+  reason: The question considers $n \times n$ integer matrices with determinant $\pm 1$ and their actions on $\mathbb{Z}^n$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The matrices are described as a finite group of automorphisms of $\mathbb{Z}^n$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (a) asks about the order of every element of $A$, and part (b) about an element of order $3$.

@@ -2,12 +2,12 @@ id: ana.line.cauchy.proof
 kind: proof
 cluster: ana-line
 status: draft
-title: One limit point draws in all terms
-gist: A subsequence converges, and the other terms are close to its terms.
+title: In a Cauchy sequence a convergent subsequence draws all terms along
+gist: A subsequence converges, and in a Cauchy sequence all late terms are close to its late terms.
 body: |-
   *The idea*
 
-  The terms of a Cauchy sequence stay in a bounded region, so some of them approach a point $s$. The others are finally close to these, and so they approach $s$ as well.
+  The terms of a Cauchy sequence stay in a bounded region, so a subsequence converges to some $s$. All late terms are close to late terms of the subsequence, and so the whole sequence converges to $s$.
 
   *The argument*
 
@@ -21,6 +21,12 @@ source:
   original: true
 references: []
 proves: ana.line.cauchy
+techniques:
+- atom: tech.go-through-a-third-point
+  citation: A late term $x_n$ and the limit $s$ are compared through a late term $x_{n_k}$ of the convergent subsequence. It is within $\varepsilon/2$ of both.
+  distance: 1
+  span:
+  - s3
 requires:
 - atom: ana.line.bolzano-weierstrass
   capability: apply

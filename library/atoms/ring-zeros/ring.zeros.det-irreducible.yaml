@@ -1,0 +1,22 @@
+id: ring.zeros.det-irreducible
+kind: statement
+cluster: ring-zeros
+status: draft
+title: The determinant is irreducible
+gist: The determinant of a matrix of variables is not a product of two polynomials of positive degree.
+body: Let $K$ be a field, $n\ge1$, and let $X_{ij}$ be $n^2$ variables. The polynomial $\det(X_{ij})\in K[X_{11},X_{12},\ldots,X_{nn}]$
+  is irreducible.
+source:
+  path: docs/proposals/levels/designs/nullstellensatz.yaml
+  original: true
+references: []
+requires:
+- atom: lin.exterior.determinant
+  capability: read
+  reason: The claim concerns $\det(X_{ij})$, whose meaning is the signed sum over choices of one entry from each row and each column given by the determinant over a commutative ring.
+- atom: ring.seq.variables
+  capability: read
+  reason: The ring $K[X_{11},X_{12},\ldots,X_{nn}]$ in which irreducibility is claimed is a polynomial ring in a finite collection of variables, whose construction that entry must use.
+- atom: ring.factors.prime-irreducible
+  capability: read
+  reason: Saying that $\det(X_{ij})$ is irreducible requires the definition of a nonunit that admits no factorisation into two nonunits.

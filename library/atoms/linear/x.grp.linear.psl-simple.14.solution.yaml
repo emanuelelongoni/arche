@@ -15,18 +15,40 @@ source:
 solves: x.grp.linear.psl-simple.14
 techniques:
 - atom: tech.test-against-infinite-groups
-  citation: '[[tech.test-against-infinite-groups]] for (b): the statement is tested on an infinite field
-    of characteristic $2$ and fails there.'
+  citation: '[[tech.test-against-infinite-groups]] for (b): the statement is tested on an infinite field of characteristic
+    $2$ and fails there.'
 references:
 - grp.linear.eg-real-and-complex-projective-groups
 - grp.linear.false-sl-simple
 - grp.linear.infinite-simple-linear-groups
 - grp.linear.normal-subgroups-of-sl-and-gl
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.linear.infinite-simple-linear-groups
+  capability: apply
+  reason: Its criterion says $SL_n(\mathbb{Q})$ and $SL_2(F_2(x))$ are simple when $1$ is the only scalar $a$ with $a^n=1$ or $a^2=1$.
+- atom: ring.fractions.polynomials
+  capability: apply
+  reason: It supplies the rational function field $F=\mathbb{F}_2(x)$ used as an infinite field in the counterexample to part (b).
+- atom: ring.characteristic
+  capability: apply
+  reason: It defines characteristic and gives $kr=(k1)r$, so from $1+1=0$ we get $2a=0$ and $(a-1)^2=a^2+1$ in $\mathbb{F}_2(x)$.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: The centre consists of scalar matrices, so in part (c) it is $\lbrace aI:a^2=1\rbrace=\lbrace I,-I\rbrace$.
+- atom: grp.linear.normal-subgroups-of-sl-and-gl
+  capability: apply
+  reason: For $(2,F)$ not exceptional a proper normal subgroup of $SL_2(F)$ lies in the centre, hence has at most two elements.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]] for (b): the statement is tested on an infinite field of characteristic
     $2$ and fails there.'
   related_uses:
-  - '[[grp.linear.infinite-simple-linear-groups]]; [[grp.linear.eg-real-and-complex-projective-groups]];
-    [[grp.linear.false-sl-simple]] is the finite version of (b).'
+  - '[[grp.linear.infinite-simple-linear-groups]]; [[grp.linear.eg-real-and-complex-projective-groups]]; [[grp.linear.false-sl-simple]]
+    is the finite version of (b).'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B37.lean
+  declaration: Arche.Lessons.Sol.L4.B37.psl14
+  scope: 'All three verdicts: SL_n(Q) is simple exactly for n odd, the witness F_2(x) for (b) together with the
+    failure of simplicity whenever -1 differs from 1 (with -I generating a normal subgroup of order 2), and (c)
+    for every field with more than three elements.'

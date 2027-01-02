@@ -1,0 +1,19 @@
+id: fld.layers.exchange
+kind: statement
+cluster: fld-layers
+status: draft
+title: Elements that generate over p-th powers can be exchanged
+gist: If all p-th powers lie in the small field, an element that becomes reachable by adjoining x makes x reachable
+  in turn.
+body: |-
+  Let $L$ be a field of characteristic $p>0$, let $M\subseteq L$ be a subfield that contains $x^p$ for every $x\in L$, and let $T\subseteq L$. If $x,y\in L$ satisfy
+  $$y\in M(T\cup\{x\})\qquad\text{and}\qquad y\notin M(T),$$
+  then $x\in M(T\cup\{y\})$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.inseparable.derivations
+  capability: compare
+  reason: A basis of the kind described there is a largest independent family in this sense.

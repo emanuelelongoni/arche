@@ -32,6 +32,12 @@
   }
 }
 
+/* Parts further down, until the page is there (components/Veil.tsx). */
+[data-veil] article > :nth-child(n + 6):not([data-seen]) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
 /* ── Notes ───────────────────────────────────────────────────────────────────────────────── */
 /* A note belongs to a phrase, and the phrase is its mark: a raised number would read as an exponent. */
 .cue {
@@ -146,7 +152,7 @@
 @media (min-width: 1000px) {
   .way {
     left: 0;
-    top: 56px;
+    top: 65px;
     bottom: 0;
     display: flex;
     align-items: center;
@@ -245,9 +251,9 @@
 }
 @media (max-width: 999.98px) {
   .way {
-    top: 10px;
-    right: 12px;
-    z-index: 6;
+    position: relative;
+    flex: none;
+    z-index: 4;
   }
   .way__button {
     display: block;
@@ -261,9 +267,15 @@
     border: var(--hairline) solid var(--rule-strong);
     border-radius: var(--r-pill);
   }
+  .way__button svg {
+    display: none;
+  }
   .way ol {
     display: none;
-    margin-top: 8px;
+    position: absolute;
+    top: 100%;
+    right: max(-125px, -38vw);
+    margin-top: 6px;
     width: min(320px, calc(100vw - 24px));
     box-sizing: border-box;
     padding: 10px 18px;
@@ -271,6 +283,23 @@
     border: var(--hairline) solid var(--rule-strong);
     border-radius: var(--r-lg);
     box-shadow: var(--glass-shadow);
+  }
+  @media (max-width: 380px) {
+    .way__button {
+      display: grid;
+      width: 40px;
+      height: 44px;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+    .way__button svg {
+      display: block;
+    }
+    .way__button span {
+      display: none;
+    }
   }
   .way[data-open="true"] ol {
     display: block;
@@ -627,8 +656,21 @@
 .write {
   margin: 38px 0;
 }
-.write > details {
+.write:not(.atom) > details {
   margin-top: 10px;
+}
+/* Under "Problems" it wears the frame of a problem (globals.css, .atom). */
+.write.atom {
+  margin: 34px 0 36px;
+}
+.write h3.atom__title {
+  margin: 0;
+  font-weight: 400;
+  line-height: inherit;
+}
+/* It leads nowhere, unlike the name of a problem of the library. */
+.write h3.atom__title:hover {
+  color: inherit;
 }
 .recall {
   margin: 28px 0;
@@ -755,6 +797,23 @@
   }
 }
 
+/* A narrow proof map is drawn at 344px. Give it the margins on small
+   phones and scale the diagram and all its labels together on the smallest. */
+@media (max-width: 384px) {
+  .page .proofs {
+    margin-inline: -15px;
+    overflow-x: auto;
+  }
+  .proofs figcaption {
+    margin-inline: 15px;
+  }
+}
+@media (max-width: 355px) {
+  .proofs__in--narrow {
+    zoom: 0.9;
+  }
+}
+
 /* A table to fill in, on a phone: the row's words over its fields, and nothing to scroll. */
 @media (max-width: 720px) {
   .check .md-body__table-wrap :is(table, thead, tbody) {
@@ -847,9 +906,9 @@
   border-left: var(--hairline) solid var(--rule-strong);
   background: var(--air);
   color: var(--ink);
-  box-shadow: -30px 0 60px -40px rgba(33, 51, 40, 0.3);
-}
-.sheet[open] {
+  box-shadow: -30px 0 60px -40px var(--cast);
+  outline: 0;
+  contain: content;
   animation: sheet var(--dur-base) var(--ease-out);
 }
 @keyframes sheet {
@@ -857,12 +916,6 @@
     transform: translateX(28px);
     opacity: 0;
   }
-}
-.sheet::backdrop {
-  background: rgba(33, 51, 40, 0.14);
-}
-.sheet__in:focus {
-  outline: none;
 }
 .sheet__in {
   display: flex;
@@ -891,6 +944,7 @@
 }
 .sheet__body.page {
   overflow: auto;
+  overscroll-behavior: contain;
   flex: 1;
   width: 100%;
   max-width: none;
@@ -942,4 +996,19 @@
   .drill__clock {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
+}
+/* A mistake that comes back, and a question about it. */
+.mistake {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: var(--hairline) solid var(--rule-strong);
+}
+.page .mistake > p {
+  margin: 0 0 12px;
+}
+.page .mistake > div + p {
+  margin-top: 14px;
+}
+.mistake > div:focus {
+  outline: none;
 }

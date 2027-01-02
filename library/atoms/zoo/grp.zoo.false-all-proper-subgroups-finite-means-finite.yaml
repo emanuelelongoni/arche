@@ -11,3 +11,13 @@ source:
   first: 491
   last: 499
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The claim is about a group being finite when all of its proper subgroups are finite, so the definitions of finite and infinite groups and of order are needed.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The claim tries to bound a group by its subgroups, as when $\mathbb{Z}$ is seen to contain the infinite subgroup $2\mathbb{Z}$, so you need to know what a subgroup is.
+- atom: grp.foundations.subgroup-conventions
+  capability: read
+  reason: Only the proper subgroups are assumed finite; proper leaves out the group itself, whose finiteness is what the claim concludes.

@@ -1,0 +1,42 @@
+# How the three constructions of an algebraic closure hang together (web/lib/proofmap.ts). A strut from below says that the statement above uses the one below.
+alt: >-
+  Three constructions of an algebraic closure. Two of them begin with a ring that has one letter for each polynomial. One repeats this step for ever, the other does it once and uses a theorem. The third
+  takes a maximal field inside a large set. All stand on the fact that one polynomial has a root in some extension.
+caption: 'The first two share a room, and part when it is finished. The third has another room beside it. Under all of them lies the easy case, a root for one polynomial.'
+height: {wide: 700, narrow: 780}
+ground: {wide: 556, narrow: 626}
+rooms:
+  goal:
+    text: 'Every field has an<br>algebraic closure'
+    wide: [50, 56, 42, 90]
+    narrow: [50, 54, 76, 90]
+    tone: goal
+  rounds:
+    text: '**Round after round**<br>the union of all<br>rounds is closed'
+    wide: [18, 230, 30, 116]
+    narrow: [17, 236, 32, 130]
+  once:
+    text: '**One round**<br>one root of each<br>is enough'
+    wide: [50, 230, 28, 116]
+    narrow: [50, 236, 30, 130]
+  set:
+    text: '**One large set**<br>a maximal field<br>lacks no root'
+    wide: [82, 230, 30, 116]
+    narrow: [83, 236, 32, 130]
+  letters:
+    text: 'One letter for each<br>polynomial, and<br>a maximal ideal'
+    wide: [34, 420, 32, 116]
+    narrow: [34, 446, 50, 126]
+  ground:
+    text: 'One polynomial has a root<br>in some extension'
+    wide: [50, 626, 48, 90]
+    narrow: [50, 700, 80, 96]
+    tone: ground
+struts:
+  - [rounds, goal, 12, -18]
+  - [once, goal, 12, 0]
+  - [set, goal, 12, 18]
+  - [letters, rounds, 12, -14]
+  - [letters, once, 12, 14]
+  - [ground, letters, 12, -14]
+  - [ground, set, 12, 18]

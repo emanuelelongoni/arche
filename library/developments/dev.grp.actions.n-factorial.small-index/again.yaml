@@ -1,0 +1,17 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Between $n$ and $n!$
+  ask: A subgroup has $n$ cosets. What do you know about the index of its core, and from which group does each condition come?
+  say: It is a multiple of $n$, because the core lies in the subgroup. It divides $n!$, because the group acts on the $n$ cosets, and this is
+    Lagrange's theorem in $S_n$. So the group itself may be infinite.
+- part: The same count inside $H$
+  ask: Why does the index of the core in $H$ divide $(n-1)!$, and not only $n!$?
+  say: The elements of $H$ leave the coset $H$ in its place and permute only the other $n - 1$. For $n = 2$ nothing is left to permute, so a subgroup
+    of index two is normal.
+- part: A group that does not fit
+  ask: When does a subgroup of finite index $n > 1$ force a normal subgroup other than $\lbrace e \rbrace$ and the whole group?
+  say: 'When the group does not fit into $S_n$: if it is infinite, or if it is finite and its order does not divide $n!$. Then different elements
+    move the cosets in the same way, so the core is more than $\lbrace e \rbrace$. If the order divides $n!$, the count does not decide.'
+- part: What the count leaves open
+  ask: Does every number that is a multiple of $n$ and divides $n!$ occur as the index of a core?
+  say: 'No. For $n = 5$ the two conditions allow $40$, and $S_5$ has no subgroup of order $40$. And in between something may occur: in the group
+    of the square a subgroup of order two that is not normal has index $4$ and a core of index $8$.'

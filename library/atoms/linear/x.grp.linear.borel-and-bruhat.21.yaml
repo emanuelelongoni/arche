@@ -17,3 +17,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The ambient group is $G=GL_n(F)$.
+- atom: grp.linear.parabolic-subgroups
+  capability: read
+  reason: The subgroups $P_J$ and $P_K$ are the parabolic subgroups defined for subsets of $\{1,\dots,n-1\}$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Part (a) assumes $gP_Jg^{-1}=P_K$, a conjugacy statement for subgroups.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Part (b) asks to deduce that each $P_J$ is its own normaliser.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (b) asks for the number $[G:P_J]$ of conjugates.

@@ -21,6 +21,19 @@ techniques: []
 references:
 - grp.solvable.an-perfect
 - grp.solvable.false-derived-subgroup-is-set-of-commutators
+requires:
+- atom: grp.solvable.commutator
+  capability: apply
+  reason: The point-by-point verification computes $[x,y]$ by applying $y^{-1}$, then $x^{-1}$, then $y$, then $x$, using the definition of the commutator.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The cycles $x = (1\,2\,3)$ and $u = (1\,2\,3)$ and their inverses are read and multiplied using cycle notation.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: All four chosen permutations are claimed to be even and hence elements of $A_5$.
+- atom: grp.permutations.sign-formulas
+  capability: apply
+  reason: The sign computed from cycle lengths shows that the $3$-cycles and $(1\,5)(2\,4)$ are even.
 annotations:
   technique_note:
   - None from the registry. Each answer is verified by applying the definition of a commutator point by

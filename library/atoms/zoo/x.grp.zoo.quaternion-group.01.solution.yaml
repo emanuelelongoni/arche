@@ -37,11 +37,23 @@ techniques: []
 references:
 - grp.zoo.q8-generators
 - grp.zoo.q8-multiplication
+requires:
+- atom: grp.foundations.group
+  capability: apply
+  reason: Solving for $ij$, $jk$ and the other products by multiplying on a side by an inverse and using cancellation uses the group laws.
+- atom: grp.foundations.identity-and-inverse-unique-right-inverse
+  capability: apply
+  reason: From $i \cdot (-i) = 1$ the conclusion $i^{-1} = -i$ uses the fact that a right inverse is the inverse.
 annotations:
   technique_note:
-  - None from the registry. Each product is obtained by multiplying a known relation by an inverse on
-    one side.
+  - None from the registry. Each product is obtained by multiplying a known relation by an inverse on one side.
   related_uses:
-  - The same table, with $A, B, C$ in place of $i, j, k$, is item 5 of [[grp.zoo.q8-multiplication]],
-    where it was computed from matrices instead of derived from relations; the rules of this exercise
-    are a presentation of $Q_8$ equivalent to the one in [[grp.zoo.q8-generators]].
+  - The same table, with $A, B, C$ in place of $i, j, k$, is item 5 of [[grp.zoo.q8-multiplication]], where it was
+    computed from matrices instead of derived from relations; the rules of this exercise are a presentation of $Q_8$
+    equivalent to the one in [[grp.zoo.q8-generators]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B25.lean
+  declaration: Arche.Lessons.Sol.L8.B25.q8_table
+  scope: 'In any group with elements z central of order dividing 2 and i, j, k with i^2 = j^2 = k^2 = ijk = z (z
+    playing -1): the six products and the whole 8 by 8 table. An example shows the rules hold with eight distinct
+    elements.'

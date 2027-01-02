@@ -37,15 +37,19 @@ annotations:
 requires:
 - atom: grp.homs.first-isomorphism
   capability: apply
-  reason: Identify each quotient by a kernel with the fixed target and compare the induced isomorphisms
-    for two epimorphisms with that kernel.
+  reason: Identify each quotient by a kernel with the fixed target and compare the induced isomorphisms for two
+    epimorphisms with that kernel.
 - atom: grp.homs.automorphism-group
   capability: apply
   reason: Compose automorphisms of the target with the epimorphisms to define the action.
 - atom: grp.actions.free-action
   capability: apply
-  reason: Count each orbit by the automorphism group because every epimorphism is surjective and has trivial
-    stabiliser.
+  reason: Count each orbit by the automorphism group because every epimorphism is surjective and has trivial stabiliser.
 - atom: grp.homs.determined-on-generators
   capability: apply
   reason: Bound the number of epimorphisms by the possible images of a finite generating set.
+lean:
+  path: lean/Arche/Lessons/Astra/FreeRank1/Kernels.lean
+  declaration: Arche.Lessons.Astra.FreeRank1.Kernels.certificate
+  scope: Each kernel fibre is freely parametrized by automorphisms via quotient isomorphisms. Includes finiteness,
+    the exact count, generating tuples and the three examples with numerators and denominators.

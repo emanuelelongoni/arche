@@ -1,0 +1,60 @@
+id: x.fld.reach.thirteen.solution
+kind: solution
+cluster: fld-reach
+status: draft
+title: One square root and then a cubic
+gist: The two halves of the six doubled cosines have the sum -1 and the product -3, and what is left has degree
+  3.
+body: |-
+  *The answer*
+
+  (a) For $3,4,5,6,8,10,12,15,16,17,20$. (b) $x^2+x-3=0$ and $c_1+c_3+c_4=\frac{-1+\sqrt{13}}2$. (c) The degree is $3$, and a step of degree $3$ is no square root.
+
+  *The argument*
+
+  *Step 1.* The list in (a) is right. By [[geo.constructions.gauss-wantzel]] $n$ must be a product of a power of $2$ and different primes among $3$, $5$ and $17$. This excludes $7,11,13,14,19$ because of a prime factor, and $9$ and $18$ because of the factor $9$. The others are in the list.
+
+  *Step 2.* The number $x=c_1+c_3+c_4$ is the positive root of $x^2+x-3=0$. Let $y=c_2+c_5+c_6$. The $13$ numbers $e^{2\pi ik/13}$ have the sum $0$, and their real parts give $x+y=-1$. We have $c_jc_k=c_{j+k}+c_{j-k}$ and $c_k=c_{-k}=c_{k+13}$. So
+  $$c_1y=(c_3+c_1)+(c_6+c_4)+(c_6+c_5)=c_1+c_3+c_4+c_5+2c_6 .$$
+  Multiply all indices by $3$. This carries $c_1$ to $c_3$, $c_3$ to $c_4$, $c_4$ to $c_1$, and $c_2$ to $c_6$, $c_6$ to $c_5$, $c_5$ to $c_2$. So
+  $$c_3y=c_3+c_4+c_1+c_2+2c_5,\qquad c_4y=c_4+c_1+c_3+c_6+2c_2 .$$
+  The sum is $xy=3x+3y=-3$. So $x$ and $y$ are the roots of $x^2+x-3=0$. Here $c_1>\sqrt3$, $c_3>0$ and $c_4>-1$, because $\frac{2\pi}{13}<\frac\pi6$, $\frac{6\pi}{13}<\frac\pi2$ and $\frac{8\pi}{13}<\frac{2\pi}3$. So $x>0$.
+
+  *Step 3.* The degree in (c) is $3$. By the second step of [[geo.constructions.gauss-wantzel.proof-by-primes]] $c_1$ has the degree $6$ over $\mathbb Q$. The field $\mathbb Q(c_1)$ contains $c_3$ and $c_4$, since $2\cos k\varphi$ is a polynomial in $2\cos\varphi$ with integer coefficients. So it contains $\sqrt{13}$, and the degree over $\mathbb Q(\sqrt{13})$ is $3$. For $17$ the degree $8$ falls to $4$, $2$ and $1$, and each step is a square root. Here the steps are $2$ and $3$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.fld.reach.thirteen
+requires:
+- atom: geo.constructions.gauss-wantzel
+  capability: apply
+  reason: Which polygons can be drawn.
+- atom: geo.constructions.gauss-wantzel.proof-by-primes
+  capability: apply
+  reason: The degree of the cosine is half of p-1.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The list in (a) is right.
+  title: The list
+- id: s2
+  output: The number $x=c_1+c_3+c_4$ is the positive root of $x^2+x-3=0$.
+  title: The first square root
+- id: s3
+  output: The degree in (c) is $3$.
+  title: What is left
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N3Reach/Thirteen.lean
+  declaration: Arche.Lessons.Next.N3Reach.Thirteen.thirteen
+  scope: (a) For 3 ≤ n ≤ 20 the polygon can be drawn exactly for the numbers of the list, from the theorem of Gauss
+    and Wantzel in the form certified in ByPrimes.lean. (b) The equation x²+x-3=0 and x=(-1+√13)/2, with the products
+    c₁y, c₃y, c₄y by multiplying the indices by 3 and the sign from the three estimates. (c) The degree of c₁ is
+    6 over ℚ and 3 over ℚ(√13), and c₁ lies in no field ℚ(√13)(s) with s² in ℚ(√13). The comparison with 17 is formalised
+    as the degrees 8, 4, 2, 1 of 2cos(2π/17) over ℚ, ℚ(√17), ℚ(√17,a) and the last field, with a from geo.constructions.seventeen.

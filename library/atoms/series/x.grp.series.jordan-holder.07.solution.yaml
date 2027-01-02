@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Answer.** (d), (h), (b), (f), (j), (e), (i), (a). Lines (c) and (g) do not belong.
 
-  (d) sets up the induction and settles the base case $n = 0$. (h) is the first case; (b) opens the other, with "otherwise". (f) needs $D$, defined in (b). (j) needs the series of $D$ from (f). (e) uses the length $k + 1 = n - 1$ found in (j) to apply the hypothesis to $N$. (i) compares $S'$ and $T'$, named in (e), and (a) concludes. Line (c) belongs to the induction on the order, for finite groups (Proof C); this proof is for every group with a composition series and inducts on length. Line (g) is false: $G/D$ has the normal subgroup $M/D$, which is proper because $M \ne G$ and non-trivial because $D \ne M$ (as $M/D \cong G/N$ is simple), so $G/D$ is not simple.
+  (d) sets up the induction and settles the base case $n = 0$. (h) is the first case; (b) opens the other, with "otherwise". (f) needs $D$, defined in (b). (j) needs the series of $D$ from (f). (e) uses the length $k + 1 = n - 1$ found in (j) to apply the hypothesis to $N$. (i) compares $S'$ and $T'$, named in (e), and (a) concludes. Line (c) belongs to the induction on the order, for finite groups (the order-induction proof); this proof is for every group with a composition series and inducts on length. Line (g) is false: $G/D$ has the normal subgroup $M/D$, which is proper because $M \ne G$ and non-trivial because $D \ne M$ (as $M/D \cong G/N$ is simple), so $G/D$ is not simple.
 source:
   path: lessons/groups/series/05-jordan-holder.md
   first: 647
@@ -25,6 +25,28 @@ references:
 - grp.solvable.derived-series
 - tech.induct-along-a-series
 - tech.take-a-maximal-normal-subgroup
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The ordered proof is entirely about composition series such as $G=G_0>\cdots>G_n=1$, $S'$ and $T'$.
+- atom: grp.series.refinement
+  capability: read
+  reason: Equivalence of series and the exchange of adjacent factors are used to conclude that the two given series are equivalent.
+- atom: grp.series.two-maximal-normal-subgroups
+  capability: apply
+  reason: It supplies the isomorphisms $G/M\cong N/D$ and $G/N\cong M/D$ for $D=M\cap N$.
+- atom: grp.series.length-additive
+  capability: apply
+  reason: It makes $D$, a normal subgroup of the group $M$ with a composition series, inherit a composition series.
+- atom: grp.homs.maximal-normal-subgroup
+  capability: read
+  reason: The proof uses that $M$ and $N$ are maximal normal and tests whether $D$ could be maximal normal in $G$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The rejected assertion would make $G/D$ simple, whereas $M/D\cong G/N$ is simple and gives a proper non-trivial normal subgroup.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It reads $M/D$ as a normal subgroup of the quotient $G/D$.
 annotations:
   technique_note:
   - '[[tech.induct-along-a-series]]: induction on the length of a composition series, handling the top

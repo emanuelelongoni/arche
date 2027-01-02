@@ -9,7 +9,7 @@ body: |-
 
   *What is true*
 
-  For closed bounded intervals a common point always exists [[ana.line.nested]]. The closed intervals $[0,\frac1n]$ have the common point $0$. Boundedness is needed as well: the closed half-lines $\{x:x\ge n\}$ have no common point.
+  Nonempty closed bounded intervals, each inside the one before, always have a common point [[ana.line.nested]]. The closed intervals $[0,\frac1n]$ have the common point $0$. If none of the intervals is bounded, a common point is no longer certain: the closed half-lines $\{x:x\ge n\}$ have none.
 source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
@@ -28,5 +28,4 @@ parts:
 lean:
   path: lean/Arche/Lessons/RealLine/Sequences.lean
   declaration: Arche.Lessons.RealLine.Sequences.openGap
-  scope: Positive reciprocal intervals are nested with empty intersection by the Archimedean property. Their closures
-    contain zero and the closed rays have empty intersection.
+  scope: Positive reciprocal intervals are nested with empty intersection by the Archimedean property. Zero lies in all the corresponding closed intervals, and the closed rays have empty intersection.

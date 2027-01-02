@@ -19,6 +19,18 @@ source:
   original: true
 references: []
 proves: nt.padic.simple-root
+techniques:
+- atom: tech.solve-for-one-piece-at-a-time
+  citation: The root is found digit by digit. When it is known modulo $p^n$, the condition modulo $p^{n+1}$ contains
+    only the next digit $t$ as an unknown, and it has exactly one solution.
+  distance: 1
+  span: whole
+- atom: tech.linearise
+  citation: A change of $c$ by the small amount $tp^n$ changes $f(c)$ by $tp^nf'(c)$, up to multiples of $p^{2n}$.
+    So a polynomial equation becomes a linear one for $t$ modulo $p$.
+  distance: 1
+  span:
+  - s1
 requires:
 - atom: nt.padic.inverse-limit
   capability: apply

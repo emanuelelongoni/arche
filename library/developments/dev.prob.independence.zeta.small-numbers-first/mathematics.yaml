@@ -1,0 +1,52 @@
+# The mathematics that the text states in its own words and that no atom holds (R16). The certificates are still to be written.
+- id: one-to-eight
+  place: '"From $1$ to $N$"'
+  claim: For a uniform draw from 1, ..., N the events "2 divides the number" and "3 divides the number" are independent for N = 8 and not for N = 9. For N = 30 the events for 2, 3 and 5 are independent.
+  lean:
+    status: open
+    scope: To be written.
+- id: primes-never-end
+  place: '"What the number $1$ knows"'
+  claim: If there were only finitely many primes, then zeta(s) would be the product of 1/(1 - p^-s) over them for every s > 1, and it would stay bounded for s tending to 1. But the first m terms of zeta(s) tend to 1 + 1/2 + ... + 1/m, which is unbounded in m. So there are infinitely many primes.
+  lean:
+    status: open
+    scope: To be written.
+- id: towards-one
+  place: '"What the number $1$ knows"'
+  claim: For s tending to 1 from above, the weight n^-s / zeta(s) of each positive integer n tends to 0, and the chance p^-s that p divides the number tends to 1/p.
+  lean:
+    status: open
+    scope: To be written.
+- id: any-chance-for-two
+  place: The answer to the guess
+  claim: For every c with 0 < c < 1 there is a probability on the positive integers that gives each of them a positive weight, for which divisibility by the different primes is independent and 2 divides the number with the chance c.
+  lean:
+    status: open
+    scope: To be written.
+- id: squares
+  place: The problem "Squares, and numbers without a square in them"
+  claim: For s > 1 and the weights n^-s / zeta(s), the number is a square with the chance zeta(2s)/zeta(s), and square-free with the chance 1/zeta(2s). Its largest square divisor and its square-free part are independent. The products of 1/(1 + p^-s) over the first r primes tend to zeta(2s)/zeta(s), and zeta(s) is zeta(2s) times the sum of b^-s over the square-free numbers b.
+  lean:
+    status: open
+    scope: To be written.
+- id: dividing-teaches-nothing
+  place: '"The draw with one rule"'
+  claim: >-
+    Let P be a probability on the positive integers with P(n) > 0 for all n, and let f(d) be the chance that d divides the number. If for every d, given that d divides the number, the quotient by d has the law P, then P(dm) = f(d)P(m) and f(dm) = f(d)f(m) for all d and m, and the exponents of the different primes are independent. Conversely every probability from part (c) of prob.independence.prime-chances with all c_p > 0 has this property.
+  lean:
+    status: open
+    scope: To be written.
+- id: only-powers
+  place: '"The draw with one rule"'
+  claim: >-
+    If P as in the first wish also satisfies P(n) >= P(m) for n < m, then there is a real s > 1 with f(n) = n^-s and P(n) = n^-s / zeta(s) for all n. Hence an even number has a chance below 1/2, and this chance determines P.
+  lean:
+    status: open
+    scope: To be written.
+- id: room-for-three
+  place: 'The tool "own-primes"'
+  claim: >-
+    Let 0 < x < 1 and 0 < y < 1, and give 2^a 3^b the value x^a y^b. The values do not increase along the numbers 2^a 3^b up to N (N >= 4) if and only if y lies between x^t and x^r, where r is the largest lower bound and t the smallest upper bound that two neighbours m < n of this list give for log y / log x by the condition that the value of n is at most the value of m. For N = 10 they are r = 3/2 and t = 2, and for N = 10^6 they are r = 19/12 and t = 8/5.
+  lean:
+    status: open
+    scope: To be written.

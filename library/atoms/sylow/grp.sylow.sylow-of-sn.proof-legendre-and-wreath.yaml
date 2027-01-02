@@ -3,7 +3,7 @@ kind: proof
 cluster: sylow
 status: draft
 body: |-
-  **Proof A of the theorem on symmetric groups: count the factors $p$ by divisibility, then nest cyclic shifts in blocks.**
+  **Proof of the theorem on symmetric groups: count the factors $p$ by divisibility, then nest cyclic shifts in blocks.**
 
   *Idea.* Count the factors $p$ in $n!$ by sorting the numbers $1, \dots, n$ according to the powers of $p$ that divide them. Then build a subgroup with exactly that many factors $p$ in its order by shifting blocks of points inside blocks.
 
@@ -32,17 +32,13 @@ source:
   last: 208
 cited_uses:
 - atom: grp.cosets.lagrange
-  citation: '[[grp.sylow.first-facts]], [[grp.sylow.conjugacy]], [[grp.permutations.conjugacy-is-cycle-type]],
-    [[grp.cosets.lagrange]].'
+  citation: '[[grp.sylow.first-facts]], [[grp.sylow.conjugacy]], [[grp.permutations.conjugacy-is-cycle-type]], [[grp.cosets.lagrange]].'
 - atom: grp.permutations.conjugacy-is-cycle-type
-  citation: '[[grp.sylow.first-facts]], [[grp.sylow.conjugacy]], [[grp.permutations.conjugacy-is-cycle-type]],
-    [[grp.cosets.lagrange]].'
+  citation: '[[grp.sylow.first-facts]], [[grp.sylow.conjugacy]], [[grp.permutations.conjugacy-is-cycle-type]], [[grp.cosets.lagrange]].'
 - atom: grp.sylow.conjugacy
-  citation: '[[grp.sylow.first-facts]], [[grp.sylow.conjugacy]], [[grp.permutations.conjugacy-is-cycle-type]],
-    [[grp.cosets.lagrange]].'
+  citation: '[[grp.sylow.first-facts]], [[grp.sylow.conjugacy]], [[grp.permutations.conjugacy-is-cycle-type]], [[grp.cosets.lagrange]].'
 - atom: grp.sylow.first-facts
-  citation: '[[grp.sylow.first-facts]], [[grp.sylow.conjugacy]], [[grp.permutations.conjugacy-is-cycle-type]],
-    [[grp.cosets.lagrange]].'
+  citation: '[[grp.sylow.first-facts]], [[grp.sylow.conjugacy]], [[grp.permutations.conjugacy-is-cycle-type]], [[grp.cosets.lagrange]].'
 proves: grp.sylow.sylow-of-sn
 scope_review: reconciled
 references:
@@ -52,19 +48,25 @@ references:
 - grp.sylow.first-facts
 annotations:
   uses_note:
-  - '[[grp.sylow.first-facts]], [[grp.sylow.conjugacy]], [[grp.permutations.conjugacy-is-cycle-type]],
-    [[grp.cosets.lagrange]].'
+  - '[[grp.sylow.first-facts]], [[grp.sylow.conjugacy]], [[grp.permutations.conjugacy-is-cycle-type]], [[grp.cosets.lagrange]].'
   packaging:
   - 'Direct: a double count for part 1, then a construction checked against it.'
 requires:
 - atom: grp.sylow.first-facts
   capability: apply
-  reason: Full prime-power order certifies that the triangular subgroup and each block construction are
-    Sylow.
+  reason: Full prime-power order certifies that the triangular subgroup and each block construction are Sylow.
 - atom: grp.sylow.conjugacy
   capability: apply
-  reason: Relabelling the blocks by a conjugating permutation gives every Sylow subgroup of the symmetric
-    group.
+  reason: Relabelling the blocks by a conjugating permutation gives every Sylow subgroup of the symmetric group.
 - atom: grp.products.internal-product-of-many
   capability: apply
   reason: Subgroups acting on disjoint blocks commute and intersect the product of the other factors trivially.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/SymmetricGroupsByLegendre.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.SymmetricGroupsByLegendre.certificate
+  scope: 'All four parts, for the permutations of the points 0, ..., p^k - 1 and of n points, by the route of the
+    prose: pairs (m, i) with p^i dividing m are counted in two ways, the order of W_k is the number of choices of
+    the data, and the block form, the generators, the wreath product and the copies on blocks follow as written.
+    Closure of W_k under products and inverses is proved from the equivalent condition that what is added to a digit
+    depends only on the digits before it, not by writing out the new data; a splitting of the n points is a numbering
+    of all blocks at once, the one-point blocks included.'

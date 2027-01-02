@@ -21,6 +21,25 @@ source:
 references:
 - grp.classification.false-filters-suffice
 - grp.classification.false-simple-order-not-prime-power
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: All five restrictions are on the order of a group $G$ that is simple.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The restrictions need $G$ to be non-abelian, and each of them fails for some abelian simple group.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Parts 3 and 5 concern the number $n_p(G)$ of Sylow $p$-subgroups of $G$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part 4 starts from a subgroup $H$ of index $k > 1$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Part 4 embeds $G$ into the alternating group $A_k$, whose order is $k!/2$.
+- atom: grp.classification.order-sieve
+  capability: read
+  reason: The theorem concludes that $n$ passes the sieve, which means that it fails none of the tests T1 to T4.
 relations:
 - relation: uses
   target: grp.classification.twice-odd-index-two

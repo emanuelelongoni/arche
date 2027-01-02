@@ -28,6 +28,34 @@ references:
 - tech.search-the-small-groups-first
 - x.grp.order.lattice.15
 - x.grp.order.zorn.11
+requires:
+- atom: grp.order.boolean-subgroup-lattice
+  capability: apply
+  reason: Part (a) uses the cited theorem to identify the required finite group as cyclic of squarefree order with three prime factors.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: The minimality argument for part (b) uses the classification of the groups of orders $1$, $2$, $3$ and $4$.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: The diamond in $V_4$, its complemented property and its failure of distributivity are read from the subgroup lattice of $V_4$.
+- atom: grp.order.distributive-lattice
+  capability: apply
+  reason: Part (b) checks a failure of the distributive law, while part (c) uses distributivity of the subgroup lattices of $C_4$ and of $\mathbb{Z}$.
+- atom: grp.foundations.subgroup-lattice-of-cyclic
+  capability: apply
+  reason: Part (c) uses the chain of three subgroups of $C_4$ to see that its middle element has no complement.
+- atom: grp.order.ore-locally-cyclic
+  capability: apply
+  reason: The solution asserts that the subgroup lattice of $\mathbb{Z}$ is distributive by the cited theorem for locally cyclic groups.
+- atom: grp.foundations.lattice-of-z
+  capability: apply
+  reason: The obstruction for $2\mathbb{Z}$ in part (c) uses the subgroup description of $\mathbb{Z}$ and the computation of intersections there.
+- atom: grp.pgroups.eg-infinite-p-groups
+  capability: apply
+  reason: The finitely supported sequences offered in part (d) must be seen to form an infinite group of exponent $2$.
+- atom: x.grp.order.zorn.11.solution
+  capability: apply
+  reason: Its solution proves that every subgroup of an abelian group $E$ with $pE=0$ has a complement, which is applied with $p=2$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] in (b).'

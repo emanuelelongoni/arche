@@ -22,6 +22,25 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: ana.lebesgue.existence
+  capability: apply
+  reason: For each fixed $x$ the set of admissible $t$ has volume $\varrho^k$ in $[0,1)^k$.
+- atom: ana.measure.space
+  capability: apply
+  reason: The counting function $n(t)$ is integrated over $[0,1)^k$, and its integral is $\varrho^kN$.
+- atom: ana.integrate.linear
+  capability: apply
+  reason: Linearity of the integral turns the sum over the $x\in\mathbb Z/N$ into the integral $\varrho^kN$ and yields a $t$ with $n(t)\ge\varrho^kN$.
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: As $m^k<p$, two of the $p$ points $P(x)$ lie in the same cube of the subdivision.
+- atom: comb.tally.maps
+  capability: apply
+  reason: There are $m^k$ cubes because each of the $k$ coordinates chooses one of $m$ intervals.
+- atom: ring.residues.prime-field
+  capability: apply
+  reason: Because $p$ is a prime and $q\ne0$, the elements $jq$ are different modulo $p$ whenever the integers $j$ are different modulo $p$.
 proves: nt.sumsets.bohr
 parts:
 - id: idea

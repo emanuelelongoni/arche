@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The order $p_1^{a_1}\cdots p_r^{a_r}$ of $G$ and the orders of the $P_i$ are central to the hypothesis.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: For each $i$ the subgroup $P_i$ is assumed to be normal.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The conclusion uses the direct product $P_1\times\dots\times P_r$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The claim to be proved is $G\cong P_1\times\dots\times P_r$.

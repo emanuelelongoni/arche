@@ -22,6 +22,25 @@ references:
 - grp.order.eg-height-and-width
 - tech.read-the-hasse-diagram
 - x.grp.order.poset.02
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: The argument about comparable pairs, covers and maximal chains works in the partial order of divisibility.
+- atom: grp.order.chains-and-antichains
+  capability: apply
+  reason: The computations of height and width and the listings of maximal chains and largest antichains use these definitions.
+- atom: grp.order.eg-hasse-diagrams
+  capability: apply
+  reason: The covering pairs of the divisors of $12$ are read from the Hasse diagram example.
+- atom: grp.order.covering-and-hasse
+  capability: read
+  reason: A maximal chain is followed through covering pairs such as $1 \lessdot 2$ and $2 \lessdot 4$.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: The proof notes that $1$ is the only minimal element and $12$ the only maximal element in the divisor order.
+- atom: grp.foundations.eg-subgroups-of-c30-and-prime-powers
+  capability: recognise
+  reason: For $30=2\cdot 3\cdot 5$, this example identifies a divisor with the subset of its prime factors and divisibility with inclusion.
 annotations:
   technique_note:
   - '[[tech.read-the-hasse-diagram]]: maximal chains are read as upward paths of covers, and the comparable

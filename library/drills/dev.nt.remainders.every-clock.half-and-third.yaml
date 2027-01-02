@@ -1,0 +1,234 @@
+owner: dev.nt.remainders.every-clock.half-and-third
+piles:
+- name: clocks
+  title: A hand that points to a fraction
+  show: 2
+  place: before "What no clock can see"
+  note: '*Ask each prime.* For every prime power in the modulus look for a fraction whose denominator has an inverse there.
+    Only at the end put the pieces together.'
+  items:
+  - id: dev.nt.remainders.every-clock.half-and-third/fractions-on-clocks
+    marks:
+      purpose: fractions-as-classes
+      capability: apply
+      about:
+      - nt.division.linear-congruence
+      needs: []
+      world: Z/n
+      load: 1
+      belief: A clock has no place for a fraction.
+    form: numbers
+    question: Which number from $0$ to $m - 1$ behaves like the fraction, that is, gives $1$ if one multiplies it by the denominator?
+    rows:
+    - $\frac12$ modulo $9$
+    - $\frac12$ modulo $15$
+    - $\frac13$ modulo $8$
+    - $\frac13$ modulo $16$
+    answer:
+    - 5
+    - 8
+    - 3
+    - 11
+    explanation: $2 \cdot 5 = 10 \equiv 1 \pmod 9$ and $2 \cdot 8 = 16 \equiv 1 \pmod{15}$. $3 \cdot 3 = 9 \equiv 1 \pmod
+      8$ and $3 \cdot 11 = 33 \equiv 1 \pmod{16}$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.nt.remainders.every-clock.half-and-third/the-only-root
+    marks:
+      purpose: paste-solutions
+      capability: apply
+      about:
+      - nt.remainders.false-every-clock
+      needs: []
+      world: Z/n
+      load: 3
+      belief: A quadratic equation has two solutions modulo every number.
+    form: numbers
+    question: Modulo each of these numbers $m$ exactly one of the numbers $0, \dots, m - 1$ satisfies $(2x - 1)(3x - 1) \equiv
+      0 \pmod m$. Find it.
+    rows:
+    - $m = 12$
+    - $m = 24$
+    - $m = 36$
+    answer:
+    - 11
+    - 11
+    - 23
+    explanation: 'Modulo $3$ and $9$ the factor $3x - 1$ has an inverse, so $x$ is one half: $2$ modulo $3$ and $5$ modulo
+      $9$. Modulo $4$ and $8$ the factor $2x - 1$ has an inverse, so $x$ is one third: $3$. The numbers with both remainders
+      are $11$, $11$ and $23$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.nt.remainders.every-clock.half-and-third/which-pairs-hide
+    marks:
+      purpose: paste-solutions
+      capability: recognise
+      about:
+      - nt.remainders.false-every-clock
+      needs: []
+      world: Z/n
+      load: 2
+      belief: Any two fractions together satisfy every modulus.
+    form: choice
+    many: true
+    question: Which of these polynomials have a root modulo every number $m \ge 1$?
+    options:
+    - $(2x - 1)(5x - 1)$
+    - $(2x - 1)(4x - 1)$
+    - $(3x - 1)(6x - 1)$
+    - $(4x - 1)(9x - 1)$
+    notes:
+    - ''
+    - What happens modulo $2$?
+    - What happens modulo $3$?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: A prime that divides both denominators leaves $(-1)(-1) = 1$, so there is no root modulo it. This happens
+      for $2, 4$ with the prime $2$ and for $3, 6$ with the prime $3$. If each prime spares one denominator, one can paste.
+    lean:
+      scope: To be written.
+      status: open
+- name: blind
+  title: Seen and not seen
+  show: 1
+  place: before "One modulus that sees everything"
+  note: '*Squares of real numbers are not negative.* That is a reason why none of these equations has a solution. The question
+    is whether a remainder also gives a reason.'
+  items:
+  - id: dev.nt.remainders.every-clock.half-and-third/sums-that-are-negative
+    marks:
+      purpose: limits-of-remainders
+      capability: apply
+      about:
+      - nt.remainders.eg-no-sign
+      needs: []
+      world: Z/n
+      load: 3
+      belief: Since remainders do not see signs, none of these equations is excluded by a modulus.
+    form: choice
+    many: true
+    question: None of these equations has a solution in integers. For which of them does some modulus $m \ge 1$ show it?
+    options:
+    - $x^2 + y^2 = -1$
+    - $x^2 + y^2 = -2$
+    - $x^2 + y^2 + z^2 = -1$
+    - $x^2 + y^2 + z^2 + w^2 = -1$
+    notes:
+    - ''
+    - ''
+    - ''
+    - Every number $0, 1, 2, \dots$ is a sum of four squares.
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: Squares are $0, 1$ modulo $4$, so two of them never give $-1 \equiv 3$. Squares are $0, 1, 4$ modulo $8$.
+      Two of them give $0, 1, 2, 4, 5$ and never $-2 \equiv 6$, and three never give $-1 \equiv 7$. Four squares reach $m
+      - 1 \equiv -1$ for every $m$, by the theorem of Lagrange.
+    lean:
+      scope: To be written.
+      status: open
+- name: linear
+  title: The modulus that decides
+  show: 2
+  place: before "Two equations at once"
+  note: '*Beware of "for all".* For one linear equation with integers on both sides, whose coefficients are not all $0$, one modulus decides, and one can name it: the greatest common divisor of the coefficients. In general a solution for
+    each modulus is not one solution for all.'
+  items:
+  - id: dev.nt.remainders.every-clock.half-and-third/name-the-modulus
+    marks:
+      purpose: decide-a-linear-equation
+      capability: apply
+      about:
+      - nt.remainders.one-modulus
+      needs: []
+      world: integers
+      load: 1
+      belief: The deciding modulus is the smallest coefficient.
+    form: numbers
+    question: For each left side name the greatest common divisor $g$ of the coefficients. By the theorem, a right side $c$
+      is possible exactly if $g$ divides it.
+    rows:
+    - $6x + 10y$
+    - $12x + 18y$
+    - $35x + 21y$
+    - $6x + 10y + 15z$
+    answer:
+    - 2
+    - 6
+    - 7
+    - 1
+    explanation: $\gcd(6, 10) = 2$, $\gcd(12, 18) = 6$ and $\gcd(35, 21) = 7$. Any two of $6, 10, 15$ have a common divisor greater than $1$, namely $2$, $3$ or $5$, but no number greater than $1$ divides all three. So $6x + 10y + 15z$ takes every value.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.nt.remainders.every-clock.half-and-third/one-for-all
+    marks:
+      purpose: order-of-quantifiers
+      capability: explain
+      about:
+      - nt.remainders.false-every-clock
+      needs: []
+      world: Z/n
+      load: 2
+      belief: A solution for every modulus is one solution for all moduli.
+    form: fault
+    question: Let $f$ be a polynomial with integer coefficients that has a root modulo every $m \ge 1$. Somebody wants to
+      show that it has an integer root. Which is the first line that does not follow?
+    lines:
+    - For every $m \ge 1$ choose an integer $x_m$ with $f(x_m) \equiv 0 \pmod m$.
+    - For two coprime moduli $m$ and $m'$ there is an integer $x$ with $x \equiv x_m \pmod m$ and $x \equiv x_{m'} \pmod{m'}$.
+    - So there is an integer $x$ with $x \equiv x_m \pmod m$ for every $m \ge 1$.
+    - For this $x$ every $m \ge 1$ divides $f(x)$.
+    - So $f(x) = 0$.
+    answer: 2
+    explanation: 'The Chinese remainder theorem pastes finitely many conditions with coprime moduli. Here there are infinitely
+      many, and the chosen roots need not even agree with each other. For $(2x - 1)(3x - 1)$ an integer $x$ as in the third
+      line would be a root, and there is none. The fourth and fifth lines are right: only $0$ is divisible by every $m$.'
+    lean:
+      scope: To be written.
+      status: open
+- name: systems
+  title: Together or alone
+  show: 1
+  place: after "From the second degree on"
+  note: '*Eliminate first.* Take away one unknown. In these four systems one equation with one unknown is left. If its
+    coefficient does not divide the right side, the absolute value of the coefficient is a modulus that objects. If it does, solve it
+    and look for the other unknown.'
+  items:
+  - id: dev.nt.remainders.every-clock.half-and-third/which-systems
+    marks:
+      purpose: decide-a-linear-system
+      capability: apply
+      about:
+      - mod.pid.solve-integers
+      needs: []
+      world: integers
+      load: 2
+      belief: If each equation has a solution in integers, the system has one.
+    form: choice
+    many: true
+    question: Which of these systems have no solution in integers?
+    options:
+    - $x + y = 0$ and $x - y = 1$
+    - $x + 2y = 1$ and $2x + y = 1$
+    - $x + 2y = 1$ and $3x + 5y = 1$
+    - $x + y = 2$ and $x - y = 0$
+    notes:
+    - ''
+    - ''
+    - Subtract the second from three times the first.
+    - Guess a solution.
+    answer:
+    - 0
+    - 1
+    explanation: Subtracting multiples of one equation from the other gives $2x = 1$ for the first, $3x = 1$ for the second,
+      $y = 2$ for the third and $2x = 2$ for the fourth. So the moduli $2$ and $3$ exclude the first two. The others have
+      the solutions $(-3, 2)$ and $(1, 1)$.
+    lean:
+      scope: To be written.
+      status: open

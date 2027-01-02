@@ -1,0 +1,33 @@
+id: lin.canonical.same-ranks
+kind: statement
+cluster: lin-canonical
+status: draft
+title: Ranks decide whether two matrices are similar
+gist: No basis has to be found, since the ranks of polynomials in two matrices tell whether a change of basis leads
+  from one to the other.
+body: |-
+  Let $A$ and $B$ be $n$ by $n$ matrices over a field $K$, with $n\ge1$. The following are equivalent.
+
+  (a) $A$ and $B$ are similar over $K$, that is, $B=P^{-1}AP$ for an invertible matrix $P$ over $K$.
+
+  (b) $\operatorname{rank}h(A)=\operatorname{rank}h(B)$ for every polynomial $h\in K[t]$.
+
+  (c) $\operatorname{rank}p(A)^e=\operatorname{rank}p(B)^e$ for every irreducible factor $p\in K[t]$ of $\chi_A$ and $1\le e\le n$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: lin.turn.similarity
+  capability: read
+  reason: Know what it means that two matrices are similar.
+- atom: lin.systems.rank
+  capability: read
+  reason: Compute the ranks that are compared.
+- atom: lin.charpoly.polynomials
+  capability: read
+  reason: Put a matrix into a polynomial.
+relations:
+- relation: generalises
+  target: lin.operator.jordan
+  reason: There the eigenvalues lie in the field and only the powers of $t-\lambda$ are needed.

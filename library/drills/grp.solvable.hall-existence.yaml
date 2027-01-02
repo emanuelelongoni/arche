@@ -1,0 +1,91 @@
+owner: grp.solvable.hall-existence
+piles:
+- name: orders
+  title: Which orders are promised?
+  show: 2
+  note: '*Each prime fully or not at all.*'
+  items:
+  - id: grp.solvable.hall-existence/how-many-orders
+    marks:
+      purpose: count-the-hall-orders
+      capability: apply
+      about:
+      - grp.solvable.hall-existence
+      needs: []
+      world: finite solvable groups
+      load: 2
+      belief: Every divisor is the order of a Hall subgroup.
+    form: numbers
+    question: For how many divisors $d$ of the order does the theorem promise a subgroup with $d$ elements in a solvable group?
+      Count $1$ and the whole group too.
+    rows:
+    - order $72 = 8 \cdot 9$
+    - order $30$
+    - order $64$
+    - order $420 = 4 \cdot 3 \cdot 5 \cdot 7$
+    answer:
+    - 4
+    - 8
+    - 2
+    - 16
+    explanation: Each set of the primes that divide the order gives one number. So with $k$ different primes there are $2^k$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: grp.solvable.hall-existence/number-of-hall
+    marks:
+      purpose: number-of-hall-subgroups
+      capability: apply
+      about:
+      - grp.solvable.hall-existence
+      needs: []
+      world: solvable groups with 60 elements
+      load: 3
+      belief: The number of Hall subgroups can be any number.
+    form: choice
+    question: In a solvable group with $60$ elements, how many subgroups with $12$ elements can there be?
+    options:
+    - $1$ or $5$
+    - any divisor of $60$
+    - only $1$
+    notes:
+    - ''
+    - The normaliser contains the subgroup itself.
+    - In the symmetries of a polygon with $30$ corners the subgroup is not normal.
+    answer: 0
+    explanation: They are conjugate, so their number is the index of a normaliser. This contains the subgroup, so the index
+      divides $60/12 = 5$.
+    lean:
+      scope: To be written.
+      status: open
+- name: use
+  title: What follows?
+  show: 1
+  note: '*Take the full power of each wanted prime.*'
+  items:
+  - id: grp.solvable.hall-existence/split-off
+    marks:
+      purpose: complement-of-a-normal-sylow-subgroup
+      capability: apply
+      about:
+      - grp.solvable.hall-existence
+      needs: []
+      world: finite solvable groups
+      load: 2
+      belief: A normal Sylow subgroup has a normal complement.
+    form: choice
+    question: $G$ is a finite solvable group with a normal Sylow subgroup $P$ for the prime $p$. What does the theorem give?
+    options:
+    - A subgroup $Q$ with $G = PQ$ and $P \cap Q = \{e\}$.
+    - A normal subgroup $Q$ with $G = PQ$ and $P \cap Q = \{e\}$.
+    - A subgroup $Q$ whose elements commute with those of $P$.
+    notes:
+    - ''
+    - Look at $S_3$ with $p = 3$.
+    - Look at $S_3$ with $p = 3$.
+    answer: 0
+    explanation: A Hall subgroup $Q$ for all primes except $p$ meets $P$ only in $e$, and $|P| \cdot |Q| = |G|$. In $S_3$
+      with $p = 3$ it has two elements and is not normal.
+    lean:
+      scope: To be written.
+      status: open

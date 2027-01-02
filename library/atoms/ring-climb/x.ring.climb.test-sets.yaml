@@ -1,0 +1,32 @@
+id: x.ring.climb.test-sets
+kind: problem
+cluster: ring-climb
+status: draft
+title: Find the words that test the others
+gist: Name for three sets of words finitely many members that decide whether two codes agree on all.
+body: |-
+  Two codes $g$ and $h$ replace the letters $a$ and $b$ by words. Find in each case finitely many words of the set such that $g$ and $h$ agree on the whole set if they agree on these, and give a proof.
+
+  (a) All words in $a$ and $b$ of length at least $2$.
+
+  (b) The words $a^nb$ with $n\ge1$.
+
+  (c) The words $a^nba^n$ with $n\ge0$.
+
+  (d) Read off the word in $a$ and $b$ whose matrix in [[ring.climb.words-as-matrices]] is $\begin{pmatrix}7&5\\4&3\end{pmatrix}$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.climb.test-words
+  capability: recognise
+  reason: It promises such words without naming them.
+exercises:
+- atom: ring.climb.test-words
+  capability: explain
+- atom: ring.climb.words-as-matrices
+  capability: apply
+cue: hinted
+difficulty:
+- idea

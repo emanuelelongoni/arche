@@ -5,9 +5,22 @@ status: draft
 body: |-
   **False: "a normal subgroup of order $p^2$ of any finite group has centraliser of index at most $p$."**
 
-  *Why it is tempting.* Proof A of the theorem on normal subgroups of order $p^2$ seems to use only the automorphism group of $N$.
+  *Why it is tempting.* The automorphism proof of the theorem on normal subgroups of order $p^2$ seems to use only the automorphism group of $N$.
 source:
   path: lessons/groups/pgroups/03-normal-meets-centre.md
   first: 398
   last: 406
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim quantifies over a normal subgroup of order $p^2$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The index in question is that of the centraliser of that normal subgroup.
+- atom: grp.cosets.index
+  capability: read
+  reason: The bound at most $p$ is a bound on the index of the centraliser.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The subgroup is required to have order $p^2$ inside a finite group, so the order of a group is in use.

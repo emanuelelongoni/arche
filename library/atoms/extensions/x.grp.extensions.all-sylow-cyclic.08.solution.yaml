@@ -22,6 +22,40 @@ references:
 - grp.free.metacyclic-by-generators
 - grp.sylow.order-pq-relation
 - tech.take-an-outside-element-and-find-its-relations
+requires:
+- atom: grp.extensions.metacyclic-group
+  capability: apply
+  reason: Every element is written uniquely as $a^ib^j$ and multiplication uses $r^j$, as given by the definition of $G(m,n,r)$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The condition for $g=a^ib^j$ to be central is the defining condition for the centre.
+- atom: grp.cosets.centre-from-generators
+  capability: apply
+  reason: It suffices to test that $g$ commutes with the generating pair $a,b$, which is the criterion for the centre on generators.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The simplification of $gag^{-1}$ uses that $\langle a\rangle$ is abelian because it is cyclic.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The order $k$ of $r$ modulo $m$ is taken on the residue of $r$ in the group of invertible residues modulo $m$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The conditions $r^j\equiv1\pmod m$ and $r^n\equiv1\pmod m$ are turned into $k\mid j$ and $k\mid n$ using the criterion for powers equal to the identity.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: From $m\mid i(r-1)$ and $\gcd(m,r-1)=1$ the conclusion $m\mid i$ is Euclid's lemma for a coprime divisor.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Since $b$ has order $n$ and $k\mid n$, the order of $b^k$ is $n/k$, by the formula for the order of a power.
+- atom: grp.extensions.z-group-converse
+  capability: apply
+  reason: Part (b) uses $G'=\langle a\rangle$ from the theorem identifying the derived subgroup of $G(m,n,r)$.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The map sending $(i,j)$ to $(i,\bar j)$ is checked to preserve products, so the definition of a homomorphism is used.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The conclusion $G/Z(G)\cong G(m,k,r)$ from kernel $\langle b^k\rangle$ is the first isomorphism theorem.
 annotations:
   technique_note:
   - '[[tech.take-an-outside-element-and-find-its-relations]].'

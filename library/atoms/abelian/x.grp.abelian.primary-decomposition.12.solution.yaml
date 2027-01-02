@@ -22,10 +22,41 @@ references:
 - grp.pgroups.counting-subgroups
 - grp.pgroups.elementary-abelian
 - tech.argue-one-prime-at-a-time
+requires:
+- atom: x.grp.abelian.primary-decomposition.08.solution
+  capability: apply
+  reason: It gives that each subgroup $H$ of a finite abelian group is the internal direct product of the $H\cap A_p$.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: In an abelian group the product $K=\prod_p K_p$ of subgroups is again a subgroup.
+- atom: grp.abelian.primary-decomposition
+  capability: apply
+  reason: It gives the uniqueness of the expression of an element as a product of elements from the primary components, which makes $K\cap A_p=K_p$.
+- atom: grp.abelian.primary-component
+  capability: read
+  reason: The components $A_2,A_3,A_5$ occurring in the examples are the primary components for the primes dividing the group order.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The notation $A[4]$ used to identify the $2$-primary component requires the $n$-torsion subgroup.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It identifies the orders of $x^3$, $x^2$, $z^5$ and $z^2$ inside $C_6\times C_2$ and $C_6\times C_{10}$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: 'The Klein four-group has exactly $5$ subgroups: the trivial subgroup, the whole group and three subgroups of order $2$.'
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It shows that a group of prime order $3$ or $5$, and the Klein four-group, have no further subgroups beyond those counted.
 annotations:
   technique_note:
   - '[[tech.argue-one-prime-at-a-time]].'
   related_uses:
-  - The same reduction counts subgroups of every finite nilpotent group; the counts for abelian $p$-groups
-    are in [[grp.pgroups.counting-subgroups]] and [[grp.pgroups.elementary-abelian]] (the subgroups of
-    an elementary abelian group are subspaces).
+  - The same reduction counts subgroups of every finite nilpotent group; the counts for abelian $p$-groups are in
+    [[grp.pgroups.counting-subgroups]] and [[grp.pgroups.elementary-abelian]] (the subgroups of an elementary abelian
+    group are subspaces).
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B3.lean
+  declaration: Arche.Lessons.Sol.L4.B3.exercise12
+  scope: The product formula for the number of subgroups of any finite abelian group, five subgroups of the Klein
+    four-group, and the counts 10 and 20. The bijection with families of subgroups is stated only as the count,
+    and the generators of the components are not named.

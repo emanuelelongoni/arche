@@ -1,0 +1,29 @@
+id: ana.asymptotics.false-turning.witness
+kind: witness
+cluster: ana-asymptotics
+status: draft
+title: Slowly eastwards, quickly westwards
+gist: If one direction is always passed slowly and the opposite one quickly, each full turn leaves a small gain, and
+  the gains add up.
+body: |-
+  Think of a point that moves with speed $1$ in the direction $\varphi(t)$. The integral is the way from its beginning to its end. The claim says that nobody gets far who turns at least at the speed $1$.
+
+  Let $T(x)=\frac{2x+\sin x}3$. Then $T'(x)=\frac{2+\cos x}3$ lies between $\frac13$ and $1$. So $T$ has an inverse function $\varphi$, which is infinitely often differentiable, and $1\le\varphi'\le3$. With $t=T(x)$
+  $$\int_0^{4\pi n/3}e^{i\varphi(t)}\,dt=\int_0^{2\pi n}e^{ix}\,\frac{2+\cos x}3\,dx=\frac{\pi n}3$$
+  for every integer $n\ge1$, because $\int_0^{2\pi}e^{ix}\,dx=0$ and $\int_0^{2\pi}e^{ix}\cos x\,dx=\pi$. So no constant $C$ is large enough.
+
+  *What is true*
+
+  If $\varphi'\ge1$ and $\varphi'$ is monotone, the integral is at most $3$ in absolute value, by [[ana.asymptotics.van-der-corput]]. In the example $\varphi'$ rises and falls once in every turn, and in the same way each time.
+source:
+  path: docs/proposals/levels/designs/large-parameter.yaml
+  original: true
+references: []
+refutes: ana.asymptotics.false-turning
+requires:
+- atom: ana.asymptotics.false-turning
+  capability: read
+  reason: Know the claim that is to be refuted.
+parts:
+- id: what-is-true
+  title: What is true

@@ -14,3 +14,16 @@ task:
   marking: judged
   form: compute
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Part (a) asks for the Sylow $p$-subgroups of $SL_2(\mathbb F_q)$ and part (c) speaks of an element of order $p$.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The ambient group in all three parts is $SL_2(\mathbb F_q)$.
+- atom: grp.linear.transvection
+  capability: read
+  reason: Each part counts or classifies transvections and elements of order $p$ that are transvections.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The last part starts from an element of order $p$.

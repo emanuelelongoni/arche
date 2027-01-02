@@ -21,6 +21,46 @@ references:
 - grp.solvable.smallest-nonsolvable-group
 - grp.sylow.counting
 - grp.sylow.order-pq
+requires:
+- atom: grp.solvable.smallest-nonsolvable-group
+  capability: apply
+  reason: It shows that a group of order $60$ not isomorphic to $A_5$ is solvable.
+- atom: grp.solvable.hall-existence
+  capability: apply
+  reason: It gives a Hall $\lbrace 3, 5 \rbrace$-subgroup $K$ of order $15$ and a Hall $\lbrace 2, 5 \rbrace$-subgroup of order $20$.
+- atom: grp.solvable.hall-subgroup
+  capability: apply
+  reason: It supplies the meaning of the Hall orders $60_{\lbrace 3, 5 \rbrace} = 15$ and of the Hall $\lbrace 2, 5 \rbrace$-subgroup.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: It gives that the number of Sylow $5$-subgroups is $1$ and the number of Sylow $3$-subgroups is $1$ in $K$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: It turns the unique Sylow subgroups of orders $3$ and $5$ into normal subgroups $\langle x \rangle$ and $\langle y \rangle$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: It gives generators $x$ and $y$ for the subgroups of prime orders $3$ and $5$.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: It gives $\langle x \rangle \cap \langle y \rangle = 1$ from the coprime orders $3$ and $5$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: It makes $xyx^{-1}y^{-1}$ lie in both $\langle x \rangle$ and $\langle y \rangle$ by closure under conjugation.
+- atom: grp.solvable.commutator-trivial-iff-commute
+  capability: apply
+  reason: It turns the fact that $xyx^{-1}y^{-1}$ is $e$ into the conclusion that $x$ and $y$ commute.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: It gives $(xy)^k = x^k y^k$ once $x$ and $y$ commute.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: It gives that $xy$ has order $15$ once $(xy)^k = x^k y^k$ is $e$ only when $3 \mid k$ and $5 \mid k$.
+- atom: grp.solvable.eg-hall-subgroups-of-a5
+  capability: apply
+  reason: It is the cited fact that $A_5$ has no subgroup of order $20$.
+- atom: grp.permutations.a5-census
+  capability: apply
+  reason: It gives that $A_5$ has elements of orders $1, 2, 3, 5$ only, so none of order $15$.
 annotations:
   technique_note:
   - None from the registry. The solution applies the classification of the smallest non-solvable group,

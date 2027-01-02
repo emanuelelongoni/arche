@@ -18,3 +18,25 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The claimed conclusion is the existence of an element of order $14$ in a group of order $28$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Step (1) concludes that the subgroup $P$ of order $7$ is normal.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Step (2) forms the quotient $G/P$ of order $4$ and uses its subgroups.
+- atom: grp.sylow.counting
+  capability: read
+  reason: Step (1) counts subgroups of order $7$ by divisibility of $4$ and congruence $1$ modulo $7$.
+- atom: grp.homs.correspondence
+  capability: read
+  reason: Step (2) takes the preimage of a subgroup of $G/P$ and reads off a subgroup $H$ of order $14$ above $P$.
+- atom: grp.classification.order-4
+  capability: read
+  reason: Step (2) uses that the order-$4$ quotient has an element of order $2$.
+- atom: grp.sylow.order-pq
+  capability: read
+  reason: Step (3) invokes the classification of groups of order $pq$ and the congruence $2\not\equiv1\pmod7$.

@@ -25,6 +25,22 @@ techniques: []
 references:
 - grp.permutations.alternating-group.proof-multiply-by-a-transposition
 - grp.permutations.false-odd-permutations-form-a-subgroup
+requires:
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The answers classify each assertion in terms of whether the relevant permutations are even or odd.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Parts (a), (c) and (d) test subgroup membership by the presence of the identity and closure under products.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Parts (b) and (e) use multiplicativity of the sign, for instance when two odd permutations multiply to an even one.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: The signs of the transpositions in (c) and of the $3$-cycles in (f) are read from the formula for the sign of a cycle.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The computations in (c) and (d) multiply transpositions and identify the resulting $3$-cycle, so cycle notation must be understood.
 annotations:
   technique_note:
   - None from the registry. Each part applies the multiplicativity of the sign, or exhibits a product.

@@ -1,0 +1,28 @@
+id: x.ana.exp.digits
+kind: problem
+cluster: ana-exp
+status: draft
+title: How long is a power of two?
+gist: The logarithm for the base ten knows the number of digits and the first of them.
+body: |-
+  Use $\log_{10}2=0.3010299957$, rounded to ten digits after the point.
+
+  (a) How many digits has $2^{1000}$?
+
+  (b) Find its first three digits.
+
+  (c) Is there a power of $2$ with a positive integer exponent that is also a power of $10$ with an integer exponent? What does the answer say about $\log_{10}2$?
+source:
+  path: docs/proposals/levels/designs/growing.yaml
+  original: true
+references: []
+requires:
+- atom: ana.exp.logarithm
+  capability: read
+  reason: Know the logarithm for the base $10$.
+exercises:
+- atom: ana.exp.logarithm
+  capability: apply
+cue: named
+difficulty:
+- idea

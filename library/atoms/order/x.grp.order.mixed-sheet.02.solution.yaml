@@ -23,6 +23,16 @@ references:
 - grp.order.maximal-and-greatest
 - grp.order.preorder-quotient
 - x.grp.order.poset.17
+requires:
+- atom: grp.order.extremal-elements
+  capability: apply
+  reason: In (c), from $m\le b$ with $m$ maximal the proof concludes $m=b$.
+- atom: grp.order.preorder-quotient
+  capability: apply
+  reason: The last paragraph uses the theorem that the classes under mutual dominance form a partially ordered set.
+- atom: grp.order.interval-and-down-set
+  capability: apply
+  reason: A down-set $D$ satisfies $D={\downarrow}D$, which identifies the classes with down-sets of $P$.
 annotations:
   technique_note:
   - 'None from the registry. Part (c) uses maximality as a substitute for antisymmetry: an element that

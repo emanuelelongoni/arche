@@ -15,3 +15,19 @@ source:
   first: 171
   last: 179
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Condition (a) asks that $H$ and $K$ both be normal in $G$.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Condition (a) uses the product set $HK$ and requires $HK = G$.
+- atom: grp.products.unique-representation
+  capability: read
+  reason: Condition (b) says that $H$ and $K$ commute elementwise and that each $g = hk$ in only one way.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Condition (c) has the external direct product $H \times K$ as the source of $\mu$.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: Condition (c) says that the multiplication map is an isomorphism.

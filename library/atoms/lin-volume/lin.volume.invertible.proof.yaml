@@ -19,6 +19,19 @@ source:
   original: true
 references: []
 proves: lin.volume.invertible
+techniques:
+- atom: tech.send-it-through-a-map
+  citation: The determinant is applied to the matrix equation $AB=I$. In $R$ it leaves $\det A\det B=1$, so $\det
+    A$ is invertible.
+  distance: 1
+  span:
+  - s2
+- atom: tech.kill-all-but-one
+  citation: 'From $b=x_1a_1+\cdots+x_na_n$ only $x_i$ is wanted. Put $b$ in place of column $i$ and take the determinant:
+    each term with another $a_j$ has a column twice and is $0$, and $x_i\det A$ remains.'
+  distance: 1
+  span:
+  - s1
 requires:
 - atom: lin.exterior.characterised
   capability: apply

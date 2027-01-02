@@ -25,3 +25,22 @@ source:
 references:
 - grp.zoo.q8
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: tech.pin-down-a-map-by-generator-images
+  capability: apply
+  reason: An automorphism is fixed by the images of the generators $i,j$, and different pairs of images give different maps.
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: Since $\varphi$ is an automorphism, $\varphi(i)$ and $\varphi(j)$ have order $4$, the same as $i$ and $j$.
+- atom: grp.zoo.q8-generators
+  capability: apply
+  reason: It gives that $i$ and $j$ generate $Q_8$, that any order-$4$ elements $u,v$ with $v\ne\pm u$ generate $Q_8$, and the presentation $Q_8=\langle a, b \mid a^4,\ a^2 = b^2,\ b a b^{-1} = a^{-1} \rangle$.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: It supplies $u^2=-1=v^2$ for every element of order $4$ and the anticommutation $vu=-uv$ for two different ones of $i,j,k$.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Because the images $u,v$ satisfy all relators, they define a homomorphism $\varphi\colon Q_8\to Q_8$ with $\varphi(i)=u$ and $\varphi(j)=v$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: The image is all of $Q_8$, and a map from the finite set $Q_8$ onto itself is a bijection, so each pair gives an automorphism.

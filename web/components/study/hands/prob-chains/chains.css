@@ -1,0 +1,22 @@
+/* The tools of the readings on random walks between places. */
+.ch-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin: 0 auto 14px; max-width: 620px; }
+.ch-die { width: 27px; height: 27px; display: grid; place-items: center; border-radius: 5px; background: var(--air); border: 1px solid var(--rule-strong); font-size: 14px; color: var(--ink-3); }
+.ch-die.on { background: var(--moss-soft); border-color: var(--canopy); color: var(--ink); }
+.ch-die.all { background: var(--canopy); border-color: var(--canopy); color: var(--air); }
+.ch-line { margin: 0 0 14px; text-align: center; }
+.ch-do { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 14px 0; }
+.ch-cards { display: flex; flex-direction: column; gap: 4px; width: 150px; margin: 0 auto; padding: 0; list-style: none; }
+.ch-cards li { height: 27px; display: grid; place-items: center; border-radius: 5px; border: 1px solid var(--rule-strong); background: var(--air); font-size: 15px; }
+.ch-cards li.low { background: var(--moss-soft); border-color: var(--canopy); }
+.ch-cards li.red { background: var(--other); border-color: var(--other); color: var(--air); }
+.art .ch-text { font-family: var(--font-body); font-size: 16px !important; fill: var(--ink-2); text-anchor: middle; }
+.art .ch-axis { stroke: var(--ink-5); stroke-width: 1.2; fill: none; }
+.art .ch-a { stroke: var(--canopy); stroke-width: 2.4; fill: none; }
+.art .ch-b { stroke: var(--other); stroke-width: 2.4; fill: none; }
+.art .ch-fa { fill: var(--canopy); }
+.art .ch-fb { fill: var(--other); }
+.art .ch-soft { fill: var(--moss-soft); }
+.art .ch-hit { fill: transparent; stroke: transparent; cursor: pointer; }
+.art .ch-hit:focus-visible { stroke: var(--ink); stroke-width: 2; outline: none; }
+.art.ch-small { max-width: 380px; margin-inline: auto; }
+.art.ch-mid { max-width: 500px; margin-inline: auto; }

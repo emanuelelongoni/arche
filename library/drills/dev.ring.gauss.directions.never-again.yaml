@@ -1,0 +1,209 @@
+owner: dev.ring.gauss.directions.never-again
+piles:
+- name: close
+  title: Remainders instead of decimals
+  show: 1
+  place: before "Two angles at once"
+  note: '*Do not calculate the powers.* If $z = a + bi$, then $z^2 = 2a \cdot z - (a^2 + b^2)$. So modulo $a^2 + b^2$ multiplication
+    by $z$ only multiplies by $2a$, from $z$ onwards.'
+  items:
+  - id: dev.ring.gauss.directions.never-again/last-remainders
+    marks: {purpose: exact-by-remainders, capability: apply, about: [nt.whole.gaussian-table], needs: [], world: Gaussian
+        integers, load: 1, belief: One has to calculate the power first.}
+    form: numbers
+    question: Find the remainder of the imaginary part on division by the given number.
+    rows:
+    - $(2 + i)^{1000}$, division by $5$
+    - $(3 + 2i)^2$, division by $13$
+    - $(3 + 2i)^3$, division by $13$
+    answer:
+    - 4
+    - 12
+    - 7
+    explanation: Modulo $5$ the powers of $2 + i$ alternate between $2 + i$ and $3 + 4i$, and $1000$ is even. So the remainder
+      is $4$. For $z = 3 + 2i$ we have $z^2 = 6z - 13$. So modulo $13$ the square is $6z$, with the imaginary part $12$,
+      and the cube is $36z$, with $72 = 5 \cdot 13 + 7$. This goes on. The imaginary part of $z^n$ is $2 \cdot 6^{n - 1}$
+      modulo $13$, and it is never $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NeverAgain.lean
+      declaration: Arche.Drills.Items.NeverAgain.last_remainders
+      scope: 'The three remainders are proved. So is the explanation: modulo 5 the powers of 2 + i alternate between 2 +
+        i and 3 + 4i, and for every n >= 1 the imaginary part of (3 + 2i)^n is 2 * 6^(n-1) modulo 13 and never 0. The note
+        is proved for all integers a, b: z^2 = 2a z - (a^2 + b^2), and modulo a^2 + b^2 the power z^(n+1) is (2a)^n z.'
+- name: exponents
+  title: Read off the exponents
+  show: 4
+  place: before "Triangles that can be multiplied"
+  note: '*Begin with the norm.* First divide $a$ and $b$ by their greatest common divisor, which does not change the direction.
+    Then the norm $a^2 + b^2$ shows which prime numbers occur, and how often. Only signs and the power of $1 + i$ are left
+    to find.'
+  items:
+  - id: dev.ring.gauss.directions.never-again/a-prime-on-the-diagonal
+    marks: {purpose: mirror-argument, capability: explain, about: [ring.gauss.directions, nt.whole.gaussian-table], needs: [],
+      world: Gaussian integers, load: 2, belief: Different primes are never associated.}
+    form: fault
+    question: Somebody proves that no power $(1 + i)^n$ with $n \ge 1$ is real. But $(1 + i)^4 = -4$. Which is the first
+      line that is wrong?
+    lines:
+    - Suppose that $(1 + i)^n$ is real. Then it is equal to its mirror image.
+    - So $(1 + i)^n = (1 - i)^n$.
+    - The prime $1 + i$ divides the right side. So it divides $1 - i$.
+    - But $1 - i$ is another prime, not associated to $1 + i$.
+    - So $1 + i$ does not divide $1 - i$, a contradiction.
+    answer: 3
+    explanation: $1 - i = -i(1 + i)$. So $1 + i$ and its mirror image are associated, although they are different. The number
+      $2$ is the only prime number that is the product of a Gaussian prime and its mirror image where the two are associated,
+      and this is why it gives an eighth of a turn. For $2 + i$ the same proof is right, since none of $\pm(2 + i)$ and
+      $\pm i(2 + i)$ is $2 - i$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NeverAgain.lean
+      declaration: Arche.Drills.Items.NeverAgain.a_prime_on_the_diagonal
+      scope: 'For every n >= 1 lines one, two and three follow. Line four is false: 1 - i = -i(1 + i) is another prime,
+        but it is associated to 1 + i. Line five would follow from line four. If a prime number is a Gaussian prime times
+        its mirror image, these two are associated exactly for 2. And 2 + i is not associated to 2 - i, and no power of
+        it with n >= 1 is real.'
+  - id: dev.ring.gauss.directions.never-again/find-the-exponents
+    marks: {purpose: direction-as-exponents, capability: apply, about: [ring.gauss.directions], needs: [], world: Gaussian
+        integers, load: 2, belief: 'The factor $1 - i$ counts as an exponent $-1$ of $1 + i$, which is not allowed here.'}
+    form: numbers
+    question: Two numbers have the same direction if one is a positive real number times the other. Write the direction
+      of the number as $(1 + i)^e\,\pi_5^{\,n_5}\,\pi_{13}^{\,n_{13}} \cdots$ with $e$ from $0$ to $7$, with integers $n_p$,
+      where $\pi_5 = 2 + i$ and $\pi_{13} = 3 + 2i$. Give the exponent that is asked for.
+    rows:
+    - $e$ for $1 + 2i$
+    - $n_5$ for $8 + i$
+    - $n_5$ for $7 + i$
+    - $e$ for $7 + i$
+    answer:
+    - 2
+    - -1
+    - 2
+    - 7
+    explanation: $1 + 2i = i(2 - i)$, and $i$ has the direction of $(1 + i)^2$. So $e = 2$ and $n_5 = -1$. The norm of $8
+      + i$ is $65 = 5 \cdot 13$, and $8 + i = (2 - i)(3 + 2i)$, so $n_5 = -1$. The norm of $7 + i$ is $50$, and $(2 + i)^2
+      = 3 + 4i$. Then $(1 - i)(3 + 4i) = 7 + i$. So $n_5 = 2$, and $1 - i$ has the direction of $(1 + i)^7$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NeverAgain.lean
+      declaration: Arche.Drills.Items.NeverAgain.find_the_exponents
+      scope: For every choice of the primes with pi_5 = 2 + i and pi_13 = 3 + 2i, all exponents of 1 + 2i, 8 + i and 7 +
+        i are determined, with e from 0 to 7, and no others give the same direction. Two numbers have the same direction
+        if one is a positive real number times the other. The norms and factorisations of the explanation are proved too.
+  - id: dev.ring.gauss.directions.never-again/which-turns-close
+    marks: {purpose: which-angles-close, capability: recognise, about: [ring.gauss.directions], needs: [], world: Gaussian
+        integers, load: 1, belief: A number with whole distance from 0 has a nice angle.}
+    form: choice
+    many: true
+    question: If one turns again and again by the angle of this number, for which numbers does one look in the first direction
+      again?
+    options:
+    - $3 - 3i$
+    - $3 + 4i$
+    - $(1 + 2i)(2 + i)$
+    - $1000 + i$
+    - $7 + i$
+    - $(3 + i)(2 + i)$
+    answer:
+    - 0
+    - 2
+    - 5
+    explanation: Exactly the numbers on an axis or on a diagonal come back. $3 - 3i$ is on a diagonal, $(1 + 2i)(2 + i)
+      = 5i$ is on an axis, and $(3 + i)(2 + i) = 5 + 5i$ is on a diagonal. The other three, $3 + 4i$, $1000 + i$ and $7
+      + i$, lie on no axis and on no diagonal.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NeverAgain.lean
+      declaration: Arche.Drills.Items.NeverAgain.which_turns_close
+      scope: For each of the six numbers it is proved whether some power with n >= 1 is a positive real number. In general
+        this is so for a + bi, not 0, exactly if the number is on an axis or on a diagonal, and exactly if all exponents
+        n_p are 0. The products of the explanation and the exponents of 3 + 4i and 7 + i are proved.
+  - id: dev.ring.gauss.directions.never-again/related-angles
+    marks: {purpose: which-angles-related, capability: select, about: [ring.gauss.directions], needs: [], world: Gaussian
+        integers, load: 2, belief: Two angles are related as soon as a common prime number occurs in the norms.}
+    form: choice
+    many: true
+    question: In which cases do the two angles have something to do with each other? That is, some whole numbers of turns
+      by the one and by the other, not both $0$, lead back to the first direction together. (Turns may also go the other
+      way round.)
+    options:
+    - $2 + i$ and $3 + i$
+    - $2 + i$ and $3 + 2i$
+    - $2 + i$ and $7 + i$
+    - $5 + i$ and $3 + 2i$
+    - $4 + i$ and $3 + i$
+    - $8 + i$ and $2 + i$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: Up to eighths of a turn, only the exponents of $\pi_5 = 2 + i$, $\pi_{13} = 3 + 2i$ and so on matter. $2
+      + i$ has $n_5 = 1$, $3 + i$ has $n_5 = -1$ and $7 + i$ has $n_5 = 2$. So these are related, and with $8$ times as
+      many turns the eighths disappear. $5 + i = (1 + i)(3 - 2i)$ has $n_{13} = -1$ and no other exponent $n_p$, so it is
+      related to $3 + 2i$. But $4 + i$ has the norm $17$ and $3 + i$ the norm $10$. And $8 + i$ has $n_5 = -1$ and $n_{13}
+      = 1$. The exponent of $13$ disappears only if one does not turn by $8 + i$ at all.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NeverAgain.lean
+      declaration: Arche.Drills.Items.NeverAgain.related_angles
+      scope: For each of the six pairs z, w it is proved whether there are integers m, n, not both 0 and possibly negative,
+        for which z^m w^n is a positive real number. In general this depends only on the exponents n_p, and the exponents
+        of all the numbers are given.
+- name: triangles
+  title: Multiply triangles
+  show: 2
+  place: before "What to take with you"
+  note: '*Distances are multiplied.* So the longest side is known before one calculates, and it can be used to check the
+    result.'
+  items:
+  - id: dev.ring.gauss.directions.never-again/multiply-triangles
+    marks: {purpose: multiply-triangles, capability: apply, about: [ring.gauss.rational-points], needs: [], world: Gaussian
+        integers, load: 1}
+    form: numbers
+    question: Multiply right triangles, written as Gaussian integers, and give the side that is asked for.
+    rows:
+    - the shortest side of $(3 + 4i)(8 + 15i)$
+    - the shortest side of $(5 + 12i)^2$
+    - the longest side of $(3 + 4i)^3$
+    answer:
+    - 36
+    - 119
+    - 125
+    explanation: $(3 + 4i)(8 + 15i) = -36 + 77i$, and $36^2 + 77^2 = 85^2$. $(5 + 12i)^2 = -119 + 120i$, and $119^2 + 120^2
+      = 169^2$. Distances are multiplied, so the longest side of the third triangle is $5^3 = 125$. Its other sides are
+      $44$ and $117$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NeverAgain.lean
+      declaration: Arche.Drills.Items.NeverAgain.multiply_triangles
+      scope: 'The three products and all sides of the resulting triangles are proved: 36, 77, 85 and 119, 120, 169 and 44,
+        117, 125. The sides are the absolute values of the two coordinates and the distance from 0. Distances are multiplied,
+        for all Gaussian integers.'
+  - id: dev.ring.gauss.directions.never-again/whole-distance
+    marks: {purpose: whole-distance, capability: recognise, about: [ring.gauss.rational-points], needs: [], world: Gaussian
+        integers, load: 1}
+    form: choice
+    many: true
+    question: Which of these numbers have a whole distance from $0$?
+    options:
+    - $8 + 6i$
+    - $7 + i$
+    - $3(1 + 2i)^2$
+    - $(2 + i)(3 + 2i)$
+    - $(1 + i)^2(2 + i)^4$
+    - $(2 + i)^3(3 + 2i)$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The square of the distance is the norm, and norms are multiplied. $8 + 6i$ has the norm $100$. $3(1 + 2i)^2$
+      has the norm $9 \cdot 25$. $(1 + i)^2(2 + i)^4$ has the norm $4 \cdot 5^4$. These are squares. The other norms are
+      $2 \cdot 25$, $5 \cdot 13$ and $5^3 \cdot 13$, and they are not squares, since a prime number occurs an odd number
+      of times.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NeverAgain.lean
+      declaration: Arche.Drills.Items.NeverAgain.whole_distance
+      scope: For each of the six numbers it is proved whether its distance from 0 is a whole number. In general this is
+        so exactly if the norm is a square. Norms are multiplied, and the six norms are the ones of the explanation.

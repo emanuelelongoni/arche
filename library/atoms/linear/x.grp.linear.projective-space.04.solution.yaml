@@ -26,6 +26,28 @@ references:
 - grp.linear.projective-frames
 - grp.permutations.order-of-k-transitive-group
 - tech.count-by-successive-choices
+requires:
+- atom: grp.linear.projective-space-action
+  capability: apply
+  reason: The counts that $P^2(\\mathbb{F}_3)$ has $13$ points and $4$ points on each line come from the projective space counts, which also describe points of $P^3(\\mathbb{F}_2)$.
+- atom: comb.count.inclusion-exclusion
+  capability: apply
+  reason: The union of the three lines has $3\\cdot 4-3=9$ points, obtained by subtracting the three pairwise intersections that were counted twice.
+- atom: grp.linear.projective-frames
+  capability: apply
+  reason: The four-tuples with no three collinear are the ordered projective frames, and exactly one element of $PGL_3(\\mathbb{F}_3)$ carries the standard frame to the frame in (c).
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: apply
+  reason: The solution writes the matrices as $\mathrm{diag}(d_1,d_2,d_3)$, and that entry defines diagonal matrices and the condition that their diagonal entries are non-zero.
+- atom: grp.linear.projective-groups
+  capability: apply
+  reason: Elements of $PGL_3(\\mathbb{F}_3)$ are matrices modulo a scalar, so diagonal matrices differing by $\\pm1$ give the same element and $8/2=4$ remain.
+- atom: grp.linear.count-independent-tuples
+  capability: apply
+  reason: The ordered basis count $15\\cdot14\\cdot12\\cdot8$ is the number of linearly independent ordered $4$-tuples over $\\mathbb{F}_2$.
+- atom: lin.coords.basis
+  capability: apply
+  reason: The fifth vector must have all four coordinates non-zero in the chosen basis, and over $\\mathbb{F}_2$ the only such vector is the sum of the four.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]].'
@@ -33,3 +55,10 @@ annotations:
   - The same count for $n = 2$ gives $|PGL_2(\mathbb{F}_q)| = (q + 1)q(q - 1)$ ([[grp.linear.pgl2-sharply-three-transitive]]);
     counting ordered bases gives $|GL_n(\mathbb{F}_q)|$ ([[grp.linear.order-of-gl.proof-count-ordered-bases]]);
     the general statement behind it is [[grp.permutations.order-of-k-transitive-group]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B33.lean
+  declaration: Arche.Lessons.Sol.L4.B33.space04
+  scope: The counts of parts (a) to (d), with no three points on a line and no four in a plane stated through subspaces;
+    the four elements of (b) as diagonal matrices, the one in (c), that they send the point (1,1,1) to exactly the
+    possible fourth points of a frame, 13 points and 4 per line, and the orders of PGL_3(F_3), GL_4(F_2) and PGL_4(F_2).
+    Here -1 is the element 2 of F_3.

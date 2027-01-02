@@ -16,3 +16,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question asks for the kernel and image of the map $S_4\to\mathrm{Sym}(\{P_1,P_2,P_3\})$ and calls this a homomorphism.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The final task is to name the quotient of $S_4$ by the kernel, which requires the notion of the group formed by the cosets of a normal subgroup.

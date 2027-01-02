@@ -17,3 +17,22 @@ source:
 references:
 - grp.extensions.cyclic-sylow-in-or-out-of-derived
 - grp.extensions.false-in-or-out-without-cyclic
+requires:
+- atom: grp.extensions.cyclic-sylow-in-or-out-of-derived
+  capability: apply
+  reason: Both computations apply the theorem that a cyclic Sylow subgroup lies in $G'$ or meets it only in $e$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The numbers $n_3 = 4$ and $24/n_3 = 24/4 = 6$ use the count of Sylow subgroups as the index of the normaliser.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The subgroups $P = \langle (1\,2\,3) \rangle$ are treated as Sylow $3$-subgroups of $S_4$ and $A_4$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The comparisons $N_G(P) \ne C_G(P) = P$ and $N_{A_4}(P) = C_{A_4}(P) = P$ use normalisers of $P$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The same comparisons use the centraliser $C_G(P)$ of the subgroup $P$.
+- atom: grp.solvable.eg-derived-subgroup-of-symmetric-groups
+  capability: apply
+  reason: The facts $S_4' = A_4$ and $A_4' = V_4$ used to decide membership in the derived subgroups come from this computation.

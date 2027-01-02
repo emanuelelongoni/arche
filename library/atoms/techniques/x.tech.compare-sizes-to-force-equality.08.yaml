@@ -13,3 +13,10 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The question compares $G$ with the external direct product $H \times K$ and its group operation.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: It states what it means for $G$ not to be isomorphic to $H \times K$.

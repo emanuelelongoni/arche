@@ -1,0 +1,25 @@
+id: comb.pairs.coin-game
+kind: statement
+cluster: comb-pairs
+status: draft
+title: A coin that never returns
+gist: Two players move a coin along edges to places where it has not been, and the second one wins exactly if there
+  is a perfect matching.
+body: |-
+  Let $G$ be a finite graph with at least one vertex. The first player puts a coin on a vertex. Then the players move in turn, beginning with the second one. A move takes the coin along an edge to a vertex where it has not been before. Who cannot move loses.
+
+  (a) If $G$ has a perfect matching, the second player can always win.
+
+  (b) If $G$ has no perfect matching, the first player can always win.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.matchings.matching
+  capability: read
+  reason: Perfect matchings are defined there.
+relations:
+- relation: illuminates
+  target: comb.matchings.berge
+  reason: An augmenting path would be a way of the coin at whose end the first player has no partner to go to.

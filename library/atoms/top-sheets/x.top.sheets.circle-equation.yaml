@@ -1,0 +1,27 @@
+id: x.top.sheets.circle-equation
+kind: problem
+cluster: top-sheets
+status: draft
+title: Is every solution of p²+q²=1 a cosine and a sine?
+gist: Two continuous complex functions with p²+q²=1 are the cosine and the sine of one continuous function if the
+  space is simply connected, and not always on a circle.
+body: |-
+  For a complex number $g$ let $\cos g=\frac{e^{ig}+e^{-ig}}2$ and $\sin g=\frac{e^{ig}-e^{-ig}}{2i}$. Let $Y$ be a path connected and locally path connected space, and let $p,q:Y\to\mathbb C$ be continuous functions with $p^2+q^2=1$.
+
+  (a) Let $Y$ be simply connected. Show that there is a continuous $g:Y\to\mathbb C$ with $p=\cos g$ and $q=\sin g$.
+
+  (b) Find $p$ and $q$ on $Y=S^1$ for which there is no such $g$.
+
+  (c) For general $Y$ describe the pairs $p,q$ for which there is such a $g$, by the numbers of turns of one function.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.coverings.covering
+  capability: read
+  reason: Lifts.
+exercises:
+- atom: top.sheets.roots-and-logarithms
+  capability: apply
+cue: hinted

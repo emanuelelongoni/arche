@@ -20,6 +20,13 @@ source:
   original: true
 references: []
 proves: lin.nearest.projection
+techniques:
+- atom: tech.a-square-is-never-negative
+  citation: The squared distance from $v$ to $u$ is $\|v-Pv\|^2+\|Pv-u\|^2$. The second square is at least $0$,
+    and it is $0$ only for $u=Pv$.
+  distance: 1
+  span:
+  - s2
 requires:
 - atom: lin.rail.pythagoras
   capability: apply

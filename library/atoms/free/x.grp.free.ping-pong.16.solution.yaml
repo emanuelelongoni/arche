@@ -38,6 +38,37 @@ references:
 - tech.detect-in-a-concrete-model
 - tech.factor-through-the-quotient
 - tech.identify-a-quotient-by-a-surjection
+requires:
+- atom: x.grp.free.ping-pong.15.solution
+  capability: apply
+  reason: The proof keeps the notation $\Gamma(2)$ and $\Gamma = \langle a, b \rangle$ and the fact $-I \in \Gamma(2) \setminus \Gamma$ from the solution of Exercise 15.
+- atom: grp.free.psl2z-is-free-product
+  capability: apply
+  reason: The reduction from $C_2 \ast C_3$ to $PSL_2(\mathbb{Z})$ uses that these two groups are isomorphic.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The proof uses that $\Gamma(2)$ is a kernel modulo $2$ and that the kernel $N$ of $\overline{\mu}$ is normal in $PSL_2(\mathbb{Z})$.
+- atom: grp.homs.image-of-normal-subgroup
+  capability: apply
+  reason: The statement that $N = \pi(\Gamma(2))$ is normal because it is the image of the normal subgroup $\Gamma(2)$ under the surjection $\pi$ uses the image-of-normal-subgroup theorem.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: The factorization $\overline{\mu}\circ\pi=\mu$ exists because $-I\in\ker\mu$, so $\ker\pi=\lbrace I,-I\rbrace\subseteq\ker\mu$, and the universal property factors $\mu$ through $PSL_2(\mathbb{Z})$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The identification $\ker \overline{\mu} = N$ with $PSL_2(\mathbb{Z})/N \cong SL_2(\mathbb{Z}/2)$ gives the quotient of order $6$ by the first isomorphism theorem.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: The non-abelian group of order $6$ obtained as $PSL_2(\mathbb{Z})/N$ is identified as $S_3$ by the classification of groups of order at most $7$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The decomposition $\Gamma(2) = \Gamma \cup (-I)\Gamma$ uses that $\Gamma$ has index $2$ and therefore two cosets.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: The restriction of $\pi$ to $\Gamma$ is injective because its kernel is $\Gamma \cap \lbrace I, -I \rbrace = \lbrace I \rbrace$ and a homomorphism with trivial kernel is injective.
+- atom: grp.free.sanov-subgroup
+  capability: apply
+  reason: The subgroup $\Gamma$ is free on $\lbrace a, b \rbrace$ and hence $N$ is free of rank $2$ by the theorem on two shears.
 annotations:
   technique_note:
   - '[[tech.identify-a-quotient-by-a-surjection]], [[tech.factor-through-the-quotient]]; and [[tech.detect-in-a-concrete-model]],

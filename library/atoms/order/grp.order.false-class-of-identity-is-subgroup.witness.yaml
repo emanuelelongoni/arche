@@ -13,3 +13,13 @@ source:
 refutes: grp.order.false-class-of-identity-is-subgroup
 references:
 - grp.order.congruence-on-group
+requires:
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: read
+  reason: The witness uses $C_3$ with elements $e$, $a$ and $a^2$, and the product of $a$ with itself is $a^2$.
+- atom: grp.order.equivalence-partition-correspondence
+  capability: apply
+  reason: The partition into the two blocks gives the class of $e$ as the first block.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The class containing $e$ and $a$ fails the subgroup condition because it is not closed under products.

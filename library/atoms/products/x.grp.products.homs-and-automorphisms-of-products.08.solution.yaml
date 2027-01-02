@@ -31,6 +31,31 @@ references:
 - grp.products.normal-trivial-intersection-commute
 - grp.products.product-commutative-associative
 - tech.trap-a-commutator-in-two-normal-subgroups
+requires:
+- atom: grp.products.product-commutative-associative
+  capability: apply
+  reason: Part (a) uses the swap automorphism $\sigma(g,h)=(h,g)$ of a direct square, supplied by commutativity of the product.
+- atom: grp.products.aut-of-product-factorwise
+  capability: apply
+  reason: This theorem shows that maps $\alpha\times\beta$ preserve the factor $G\times1$ in (a), and it counts the automorphisms fixing $F_1$ and $F_2$ in (b).
+- atom: grp.products.factors-in-product
+  capability: apply
+  reason: The subgroups $F_1=S_3\times1$ and $F_2=1\times S_3$ and their normality come from the theorem on the two factors inside the product.
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: In showing that an $N$ disjoint from $F_1$ lies in $F_2$, the commutant of $F_1$ is computed as $Z(S_3)\times S_3$.
+- atom: grp.homs.image-of-normal-subgroup
+  capability: apply
+  reason: The image of $N\cap F_1$ under the projection is a normal subgroup of $S_3$, so a nontrivial one has order at least $3$.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The two intersections of size at least $3$ are normal subgroups of $N$ meeting trivially, so their product would give at least $9$ elements in $N$, contradicting $|N|=6$.
+- atom: grp.homs.aut-of-s3
+  capability: apply
+  reason: The count of automorphisms fixing both factors is $|\operatorname{Aut}(S_3)|^2=6\cdot6=36$.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: The normal subgroups of $S_3$ are $1$, $A_3$ and $S_3$, so a nontrivial normal subgroup of $S_3$ has order at least $3$.
 annotations:
   technique_note:
   - '[[tech.trap-a-commutator-in-two-normal-subgroups]]: the commutator of $n \in N$ and $f \in F_1$ was

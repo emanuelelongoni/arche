@@ -17,3 +17,25 @@ references:
 - grp.classification.false-agreeing-invariants-isomorphic
 - grp.classification.false-order-statistics-complete
 - grp.classification.order-up-to-7
+requires:
+- atom: grp.zoo.q8-versus-d4
+  capability: apply
+  reason: The comparison theorem for $Q_8$ and $D_4$ supplies their common order, class sizes, centre and central quotient and their difference in involutions.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: The subgroup list for $D_4$ gives its three subgroups of order $4$ and shows that $Z$ is its only normal subgroup of order $2$.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: The subgroup list for $Q_8$ gives its three subgroups of order $4$ and its unique subgroup of order $2$.
+- atom: grp.zoo.q8-hamiltonian
+  capability: apply
+  reason: Every subgroup of $Q_8$ is normal, as required for the count of normal subgroups in each order.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The three order-$4$ subgroups of $D_4$ have index $2$ and are therefore normal.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B40.lean
+  declaration: Arche.Lessons.Sol.L8.B40.many_agreeing_invariants
+  scope: All listed properties of D4 and Q8, that no two non-isomorphic groups of order below 8 have equal order
+    and isomorphic abelianisations, and that the claim is false. The closing remarks on complete invariants and
+    order statistics at order 16, cited from other atoms, are left out.

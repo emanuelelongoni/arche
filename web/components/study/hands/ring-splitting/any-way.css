@@ -1,0 +1,36 @@
+.pieces {
+  display: grid;
+  gap: 6px;
+}
+.pieces > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding: 6px 12px;
+  background: var(--air-2);
+  border-radius: var(--r-md);
+}
+.pieces > div[data-done] {
+  background: #f3cf9f;
+}
+.pieces small {
+  display: block;
+}
+.pieces__cuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.pieces__cuts > button {
+  min-width: 44px;
+  min-height: 44px;
+  font: inherit;
+  color: var(--air);
+  cursor: pointer;
+  background: var(--canopy);
+  border: 0;
+  border-radius: var(--r-md);
+}

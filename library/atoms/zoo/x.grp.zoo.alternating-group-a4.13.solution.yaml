@@ -29,10 +29,43 @@ references:
 - grp.zoo.q8
 - tech.abelianise
 - tech.list-the-possible-kernels
+requires:
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The first division into cases begins from the fact that the kernel of a homomorphism out of $A_4$ is a normal subgroup.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: The possible kernels are exactly $1$, $V$ and $A_4$ by the list of normal subgroups of $A_4$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The arguments for $C_6$ and $C_2$ use that these cyclic groups are abelian.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: The step that a homomorphism into an abelian group kills the derived subgroup and factors through the quotient uses the abelian quotient criterion.
+- atom: grp.zoo.a4-derived-subgroup-and-quotient
+  capability: apply
+  reason: The same steps use that the derived subgroup of $A_4$ is $V$ and that $A_4/V\cong C_3$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Comparing kernel orders with image orders in (b), including the impossible kernel $1$ since $12>6$ and image order $3$ when the kernel is $V$, uses the quotient-to-image description.
+- atom: grp.homs.homs-from-finite-cyclic
+  capability: apply
+  reason: Counting the maps out of $C_3$ in (a) and (b) uses that an image of a generator with order dividing $3$ determines the homomorphism.
+- atom: grp.foundations.elements-of-order-d-in-cyclic-count
+  capability: apply
+  reason: The three choices for the image in $C_6$, and the two isomorphisms from $C_3$ to $A_3$, are counts of elements of the relevant orders in cyclic groups.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The orders $12$ and $6$, the subgroup $A_3$ of order $3$ in $S_3$, and the two $3$-cycles in it come from the alternating group inside the symmetric group.
 annotations:
   technique_note:
   - '[[tech.abelianise]]: maps to abelian groups are counted on $A_4 / A_4'' \cong C_3$. [[tech.list-the-possible-kernels]]:
     in (b) the kernel is one of the three normal subgroups.'
   related_uses:
-  - The same count of homomorphisms through the abelianisation applies to $S_n$, whose abelianisation
-    is $C_2$ ([[grp.permutations.sign]]), and to $Q_8$ ([[grp.zoo.q8]]).
+  - The same count of homomorphisms through the abelianisation applies to $S_n$, whose abelianisation is $C_2$ ([[grp.permutations.sign]]),
+    and to $Q_8$ ([[grp.zoo.q8]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B11.lean
+  declaration: Arche.Lessons.Sol.L8.B11.sol13
+  scope: All three counts (3 to the cyclic group of order 6, 3 to S3, 1 to the group of order 2), the possible kernels,
+    and for S3 that no kernel is trivial, one homomorphism is trivial and two have kernel V with image A3.

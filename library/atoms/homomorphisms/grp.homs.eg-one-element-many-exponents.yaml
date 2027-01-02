@@ -14,3 +14,19 @@ source:
   first: 122
   last: 129
 references: []
+requires:
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: The opening assertion that there is at most one homomorphism $A \to H$ sending $a$ to $h$ is the theorem on homomorphisms out of a cyclic group.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The text takes $A=\langle a\rangle$ and the examples $C_6=\langle a\rangle$ and $C_4=\langle c\rangle$ as cyclic groups.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The condition that the exponents with $a^k=e$ are the multiples of $n$ when $a$ has order $n$ is this criterion.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The last distinction between finite and infinite order depends on the definition of the order of an element.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The equivalence $a^i = a^j$ exactly when $a^{i - j} = e$ and the surrounding exponent arithmetic use the laws of exponents.

@@ -25,6 +25,37 @@ references:
 - grp.linear.psl-simple
 - grp.sylow.simple-168-first-facts
 - grp.sylow.sylow-of-gl
+requires:
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The order $7\cdot 6\cdot 4=168$ of $GL_3(\mathbb{F}_2)$ is quoted from the order formula for a general linear group.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The equality $G=PSL_3$ uses that $SL_3$ consists of the matrices of determinant $1$, and the text checks that every determinant is $1$.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The identification $G=PSL_3(\mathbb{F}_2)$ uses the definition of the projective special linear group.
+- atom: grp.linear.psl-simple
+  capability: apply
+  reason: The simplicity of $PSL_3(\mathbb{F}_2)$ is used to conclude that $G$ is simple and to restrict its Sylow numbers.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The divisibility and congruence conditions give $n_7 \mid 24$ with $n_7 \equiv 1 \pmod 7$, and simplicity rules out $n_7=1$, so $n_7=8$ and $|N_G(\langle A\rangle)|=168/8=21$; they also constrain $n_3$ to divide $56$ and be $1 \pmod 3$.
+- atom: grp.sylow.sylow-of-gl
+  capability: apply
+  reason: The upper unitriangular Sylow $2$-subgroup $U$, its normaliser and the count $n_2=21$ by flags come from the theorem on Sylow subgroups of $GL_n$.
+- atom: grp.classification.order-8
+  capability: apply
+  reason: The information that a non-abelian group of order $8$ is either dihedral or quaternion is needed to classify $U$.
+- atom: grp.zoo.q8-versus-d4
+  capability: apply
+  reason: The choice between the two non-abelian groups of order $8$ uses their different numbers of elements of order $2$, since $U$ has five and the quaternion group has one.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The counts of elements of orders $2$, $3$, $4$ and $7$, and the order of the permutation $A$, use the definition of the order of an element.
+- atom: grp.permutations.power-of-a-cycle
+  capability: apply
+  reason: The displayed permutation $A$ is recognized as having order $7$ from the rule for the powers of a cycle.
 relations:
 - relation: illuminates
   target: grp.sylow.simple-168-first-facts

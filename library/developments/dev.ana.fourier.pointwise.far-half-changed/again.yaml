@@ -1,0 +1,21 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Divide by a wave'
+  ask: '$f$ is continuous with the period $1$, and $0$ near the point $0$. Every share feels the far values, and yet $S_Nf(0)
+    \to 0$. Why?'
+  say: 'Because $f$ is $0$ near $0$, one may divide by $e_1 - 1$ and gets a continuous function $g$. Then $\hat f(n) = \hat
+    g(n - 1) - \hat g(n)$, and the sum collapses to two shares of $g$ with high frequencies. These tend to $0$. So
+    only the neighbourhood counts in the limit, but not for a single $N$.'
+- part: 'A slope is enough'
+  ask: '$f$ is continuous with the period $1$ and has a slope at one point. Why do the partial sums come back there?'
+  say: 'Take away the value at this point and move it to $0$. Then $f(t)$ and $e_1(t) - 1$ both begin like multiples of $t$,
+    so their quotient has a limit at $0$ and is continuous. The sum collapses as before.'
+- part: 'Fast waves average out'
+  ask: 'Why is a fast wave times a fixed continuous function almost nothing in the integral?'
+  say: 'Half a wavelength further the wave has the opposite sign, and the function has hardly changed. So neighbouring halves
+    of the wave almost cancel. How well they do depends on how much the function changes on such a short way.'
+- part: 'Is continuity enough?'
+  ask: '$f$ is continuous with the period $1$, and $f(0) = 0$. Why is it not enough that the values near $0$ are small?'
+  say: 'If $|f(t)| \le \varepsilon$ near $0$, the absolute value of this part of the integral is at most $\varepsilon$ times the integral of $|D_N|$
+    there, and this integral grows beyond all bounds with $N$. So this is no bound for all $N$.
+    If $\frac{|f(t) + f(-t)|}t$ has a finite integral near $0$, the sums tend to $0$. This is so at a corner, too. The condition is
+    sufficient and not necessary.'

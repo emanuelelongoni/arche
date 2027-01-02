@@ -7,6 +7,9 @@ purpose: >-
   For a reader who can run the simple tests on the order of a simple group: what to do with the orders that pass them.
   Counting elements, looking at the common part of two Sylow subgroups, and working inside an alternating group
   remove all but two.
+mathematics: dev.grp.classification.simple-up-to-200.which-resist/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: grp.sylow.counting, capability: apply}
   - {atom: grp.classification.simple-order-filters, capability: apply}
@@ -31,6 +34,8 @@ $$56,\ 60,\ 105,\ 120,\ 132,\ 144,\ 168,\ 180 .$$
 
 [^sieve]: ![sieve]
   The orders between $50$ and $200$ that pass the four tests. For the two dark ones we know a simple group.
+
+::live grp-classification/sieve
 
 There is a simple group with $60$ elements, namely $A_5$, and one with $168$. The second, for which this is known but not shown here, is $PSL_2(\mathbb{F}_7)$, the group of the $2 \times 2$ matrices of determinant $1$ over the residues modulo $7$, where $A$ and $-A$ count as the same ([[grp.zoo.psl2-f7-classes-and-simplicity]]).
 
@@ -178,11 +183,13 @@ Look back at the three hard orders. Which of the tools would you try first on th
 There is no fixed rule. If a prime divides the order just once, count the elements of this order. If a number $n_p$ is small, look into the alternating group, and compare the orders. If the square of a prime divides the order, ask whether two Sylow subgroups must overlap. It is worth writing down first all numbers $n_p$ that are allowed.
 :::
 
+::live grp-classification/room
+
 ## What to take with you
 
 - A simple group that is not abelian and has at most $200$ elements has $60$ or $168$ elements.
 - To exclude many cases, use cheap tests first. Keep the hard arguments for what is left.
-- To show that there is no room, count elements whose orders are different, so that nothing is counted twice.
+- To show that there is no room, count the elements of order $p$ for the primes $p$ that divide the order only once. Then two different Sylow $p$-subgroups share only $e$, and elements for different primes have different orders, so nothing is counted twice.
 - If a small group lies in a larger one that you know well, ask what the larger one says about a subgroup of this index.
 - If two abelian Sylow subgroups must overlap, look at everything that normalises the overlap. It contains both of them.
 

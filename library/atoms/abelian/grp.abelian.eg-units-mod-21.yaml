@@ -29,3 +29,16 @@ references:
 - grp.abelian.primary-decomposition
 - grp.zoo.units-mod-n
 - grp.zoo.v4
+requires:
+- atom: grp.zoo.units-mod-n
+  capability: read
+  reason: The group $A$ is the group of units modulo $21$, which that entry defines.
+- atom: grp.abelian.primary-decomposition
+  capability: apply
+  reason: Parts 1, 2 and 3 give the components $A_2,A_3$ via $x^9$ and $x^4$, the splitting $A=A_2A_3$, and the orders $4$ and $3$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The conclusion that the order-$4$ component is a Klein four-group is read from the description of $V_4$ given there.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The assertion that $A$ is not cyclic because no element has order $12$ uses the definition of a cyclic group.

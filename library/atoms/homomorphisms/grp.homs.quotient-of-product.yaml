@@ -14,3 +14,13 @@ source:
   last: 214
 references:
 - grp.products.direct-product
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The theorem takes quotients of $H_1 \times H_2$ by $N_1 \times N_2$, with the componentwise product of pairs.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Both sides are built from quotient groups, and the map sends the coset of $(h_1, h_2)$ to $(h_1 N_1, h_2 N_2)$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The claim is that the two groups are isomorphic by that map.

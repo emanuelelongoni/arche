@@ -11,3 +11,13 @@ source:
   first: 493
   last: 501
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: One alternative in the false claim is that the group is cyclic, so the definition of a cyclic group is needed.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The second alternative uses a product of two copies of a cyclic group, so the external direct product must be defined.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The claim says the group is isomorphic to that product, so the defining condition of group isomorphism is needed.

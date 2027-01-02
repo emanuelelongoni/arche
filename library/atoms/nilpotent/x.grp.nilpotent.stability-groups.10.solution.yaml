@@ -32,10 +32,29 @@ references:
 - tech.induct-along-a-series
 - tech.put-group-and-automorphisms-in-one-group
 - tech.rotate-with-three-subgroups-lemma
+requires:
+- atom: grp.nilpotent.three-subgroups-lemma
+  capability: apply
+  reason: The two admissible orders are explained by the two hypotheses $[A, \gamma_i, G]\le\gamma_{i+2}$ and $[G, A, \gamma_i]\le\gamma_{i+2}$ of the lemma and by its conclusion.
+- atom: grp.nilpotent.commutators-of-series-terms
+  capability: apply
+  reason: Line A is justified through the theorem on commutators of terms of the lower central series.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: apply
+  reason: The step uses part 6 of the basic lemma on commutator subgroups.
+- atom: grp.nilpotent.lower-central-series
+  capability: apply
+  reason: The conclusion uses $[\gamma_i(G), G] = \gamma_{i+1}(G)$ and the descending nature of the series.
+- atom: grp.products.semidirect-structure
+  capability: read
+  reason: The explanation says that B sets up $\Gamma$ and the normality of $\gamma_{i+2}(G)$ in it.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The ordering argument says that B supplies the normality of $\gamma_{i+2}(G)$ that C needs.
 annotations:
   technique_note:
   - '[[tech.put-group-and-automorphisms-in-one-group]], [[tech.rotate-with-three-subgroups-lemma]], [[tech.induct-along-a-series]].'
   related_uses:
-  - The same induction with an arbitrary normal chain in place of the lower central series is Proof A
+  - The same induction with an arbitrary normal chain in place of the lower central series is the commutator proof
     of [[grp.nilpotent.stability-group-nilpotent]]; with $A$ replaced by $G$ itself it is [[grp.nilpotent.commutators-of-series-terms]].
     Exercise 11 reaches the conclusion of this exercise by a computation with elements.

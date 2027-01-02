@@ -27,3 +27,19 @@ references:
 - grp.sylow.order-12
 - grp.sylow.order-30
 - grp.zoo.dic3
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The table lists the Sylow numbers $n_p$, and the values that can occur are those the counting theorem allows.
+- atom: grp.zoo.dn
+  capability: read
+  reason: Several columns of the table are dihedral groups $D_n$ of order $2n$ and their products.
+- atom: grp.zoo.dic3
+  capability: read
+  reason: One group of order $12$ in the table is $\mathrm{Dic}_3$.
+- atom: grp.zoo.a4
+  capability: read
+  reason: '$A_4$ is the group of order $12$ in the table with four Sylow $3$-subgroups.'
+- atom: grp.products.direct-product
+  capability: read
+  reason: Groups such as $C_2 \times C_6$ and $S_3 \times C_5$ in the table are direct products.

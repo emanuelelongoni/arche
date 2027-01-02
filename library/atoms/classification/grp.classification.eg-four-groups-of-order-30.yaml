@@ -22,3 +22,34 @@ source:
 references:
 - grp.classification.twice-odd-index-two
 - grp.classification.twice-odd-with-cyclic-half
+requires:
+- atom: grp.classification.order-30
+  capability: read
+  reason: It supplies that every group of order $30$ has a cyclic subgroup of order $15$ and lists the four groups compared here.
+- atom: grp.classification.twice-odd-index-two
+  capability: apply
+  reason: That every element of odd order lies in the cyclic subgroup of order $15$ is what puts the $2$, $4$ and $8$ elements of orders $3$, $5$ and $15$ there.
+- atom: grp.classification.twice-odd-with-cyclic-half
+  capability: apply
+  reason: Part 4 of this theorem gives the number of involutions as $15$ divided by the order of the centre in the three non-abelian groups.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The counts in the cyclic subgroup of order $15$ are written with $\varphi(3)=2$, $\varphi(5)=4$ and $\varphi(15)=8$.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: It gives $\varphi(3)=2$, $\varphi(5)=4$ and $\varphi(15)=8$ elements of orders $3$, $5$ and $15$ in the cyclic group of order $15$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The table and the computation of $15$ involutions use the centre and its order in each group.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The classes of the direct products are obtained from the stated criterion for when $(x,y)$ and $(x',y')$ are conjugate.
+- atom: grp.zoo.dn-conjugacy-classes
+  capability: apply
+  reason: It supplies the nine classes of $D_{15}$, with seven classes of two rotations and one of $15$ reflections, and the four classes of $D_5$.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: It gives the three classes of $S_3$ used to obtain the $5\cdot 3$ classes of $C_5\times S_3$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The groups $C_5\times S_3$ and $C_3\times D_5$ and the entrywise conjugation formula $(g,h)(x,y)(g,h)^{-1}=(gxg^{-1},hyh^{-1})$ use the direct product.

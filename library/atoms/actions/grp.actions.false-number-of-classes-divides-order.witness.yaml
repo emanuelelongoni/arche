@@ -20,7 +20,8 @@ references:
 - grp.classification.order-up-to-7
 - grp.zoo.q8-classes-and-centre
 title: Five classes in a group of order eight
-gist: The dihedral group of order $8$ has five conjugacy classes, and no smaller group has a number of classes that fails to divide its order.
+gist: The dihedral group of order $8$ has five conjugacy classes, and no smaller group has a number of classes that
+  fails to divide its order.
 parts:
 - id: example
   title: The example
@@ -29,10 +30,18 @@ parts:
 requires:
 - atom: grp.actions.pair-s3-and-d4-under-conjugation
   capability: read
-  reason: Its two tables list the three classes of the symmetric group on three points and the five of the dihedral group of order $8$.
+  reason: Its two tables list the three classes of the symmetric group on three points and the five of the dihedral
+    group of order $8$.
 - atom: grp.classification.order-up-to-7
   capability: apply
-  reason: The only group of order at most $7$ that is not abelian is the symmetric group on three points, so no smaller witness exists.
+  reason: The only group of order at most $7$ that is not abelian is the symmetric group on three points, so no
+    smaller witness exists.
 - atom: grp.zoo.q8-classes-and-centre
   capability: state
   reason: It lists the five classes of the quaternion group, the second witness.
+lean:
+  path: lean/Arche/Lessons/Sol/First/B05.lean
+  declaration: Arche.Lessons.Sol.First.B05.fiveClasses
+  scope: D4 and Q8 have order 8 and five conjugacy classes; every group of order at most 7 is abelian with as many
+    classes as elements, or is isomorphic to S3 with three classes; so the claim is false and 8 is the smallest
+    order. The remark on where the argument fails is left out.

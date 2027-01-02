@@ -20,6 +20,13 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: prob.finite.space
+  capability: apply
+  reason: The proof uses the probabilities $p$ and $q=1-p$ of the first round and the conditioning equations $h(x)=p\,h(x+1)+q\,h(x-1)$ and $m(x)=1+p\,m(x+1)+q\,m(x-1)$.
+- atom: ana.series.ratio-root
+  capability: apply
+  reason: The bound $(1-p^N)^k$ shows that the probability of lasting longer than $kN$ tends to $0$ and has a finite sum over $k$.
 proves: prob.finite.ruin
 parts:
 - id: idea

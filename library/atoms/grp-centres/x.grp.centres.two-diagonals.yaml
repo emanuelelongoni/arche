@@ -1,0 +1,29 @@
+id: x.grp.centres.two-diagonals
+kind: problem
+cluster: grp-centres
+status: draft
+title: Turns by a third about two diagonals of a cube
+gist: Two rotations by a third of a full turn about different diagonals of a cube are combined, and one asks what
+  a group of quaternions above a half turn must contain.
+body: |-
+  For a quaternion $q$ of length $1$ let $\rho_q$ be the rotation $v\mapsto qvq^{-1}$ of the space of the pure quaternions $xi+yj+zk$. Let $R$ be the rotation by a third of a full turn about the axis $(1,1,1)$, and $S$ the one about the axis $(1,1,-1)$, both counterclockwise, seen from the tip of the arrow that gives the axis.
+
+  (a) Which rotation is $RS$, where $S$ is done first?
+
+  (b) Which rotation is $SR$?
+
+  (c) Let $H$ be a group of quaternions of length $1$. Suppose that some $\rho_q$ with $q\in H$ is a half turn. Show that $-1\in H$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.quaternions.rotation
+  capability: apply
+  reason: A quaternion of length one turns space by twice its angle, and products go to products.
+exercises:
+- atom: geo.quaternions.rotation
+  capability: apply
+cue: named
+difficulty:
+- length

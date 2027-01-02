@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-map-become-tensor" of the inquiry "tensors" in docs/proposals/levels (issue 1297)
 checks: dev.lin.tensors.maps.in-and-out/checks/
 mathematics: dev.lin.tensors.maps.in-and-out/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -65,6 +67,10 @@ So in finite dimension *a linear map is a tensor*. From now on we write $f \otim
 
 ::drills measure
 
+Choose $f$ and $w$ yourself, and send something through.
+
+::live lin-tensors/own-through show=measure
+
 ## Lead the output back
 
 Now let $W = V$. A linear map from $V$ to itself is called an *operator* on $V$. What comes out lies in $V$ again, so it can be [led back to the input][^loop], and $f$ can measure $w$. This gives a number, $f(w)$.
@@ -109,6 +115,10 @@ Imagine it as a picture: $T$ and $S$ stand on one closed loop, and nobody can sa
 ::proofs check-on-products
 
 ::drills trace
+
+Look at your operator in a basis that is not made for it.
+
+::live lin-tensors/own-through show=back
 
 ## One argument after the other
 

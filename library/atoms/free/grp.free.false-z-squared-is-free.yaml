@@ -11,3 +11,10 @@ source:
   first: 446
   last: 454
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group in the claim is $\mathbb{Z}\times\mathbb{Z}$, so the reader must know the direct product of two groups.
+- atom: grp.free.free-group
+  capability: read
+  reason: The claim says that this direct product is free on $(1,0)$ and $(0,1)$, so free group and free basis on two elements must be understood.

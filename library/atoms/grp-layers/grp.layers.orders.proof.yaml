@@ -1,0 +1,53 @@
+id: grp.layers.orders.proof
+kind: proof
+cluster: grp-layers
+status: draft
+title: Fill up with a cyclic group
+gist: A simple group whose order divides n is multiplied by a cyclic group to reach n elements, and the other direction
+  is the reduction to simple groups for the divisors of n.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $S$ be a simple group that is not abelian, with an order that divides $n$. Then $S\times C_{n/|S|}$ has $n$ elements and contains a subgroup isomorphic to $S$. A solvable simple group has prime order and is abelian ([[grp.solvable.solvable-simple-is-prime-order]]), so $S$ is not solvable. By [[grp.solvable.closure-properties]] the product is not solvable either. So (a) implies (b).
+
+  *Step 2.* The set $D$ of the divisors of $n$ contains all divisors of its members. If (b) holds, no non-abelian simple group has its order in $D$. By [[grp.solvable.solvable-orders-reduce-to-simple]] every group whose order lies in $D$ is solvable, and $n$ lies in $D$. So (b) implies (a).
+
+  *Step 3.* The group $S_5$ has $120$ elements and contains $A_5$, which is simple with $60$ elements. A simple group $G$ with $120=5\cdot24$ elements does not exist. It would have $6$ subgroups with five elements by Sylow's theorem and would act on them by conjugation. The action is transitive, so its kernel is not $G$, and since $G$ is simple, the kernel is $1$. The even permutations in the image form a normal subgroup of index $1$ or $2$, and again since $G$ is simple, the index is $1$. So $G$ would be isomorphic to a subgroup of $A_6$ of index $3$. Then $A_6$ would act on the three cosets, and as it is simple, it would embed in $S_3$, which is impossible. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.layers.orders
+requires:
+- atom: grp.solvable.solvable-orders-reduce-to-simple
+  capability: apply
+  reason: Applied to the set of the divisors of n.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Subgroups of solvable groups are solvable.
+relations:
+- relation: uses
+  target: grp.solvable.solvable-simple-is-prime-order
+  reason: A solvable simple group has prime order.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $S$ be a simple group that is not abelian, with an order that divides $n$.
+  title: From all groups to simple ones
+- id: s2
+  output: The set $D$ of the divisors of $n$ contains all divisors of its members.
+  title: From simple groups to all
+- id: s3
+  output: The group $S_5$ has $120$ elements and contains $A_5$, which is simple with $60$ elements.
+  title: The example
+lean:
+  path: lean/Arche/Lessons/Next/N2Solvable/Orders.lean
+  declaration: Arche.Lessons.Next.N2Solvable.Orders.orders
+  scope: 'The equivalence for every n ≥ 1, with all groups in one arbitrary universe, and the example: S5 has 120
+    elements and is not solvable, and no simple group has 120 elements. The steps are those of the prose: the product
+    S × C_{n/|S|}, the set of divisors of n, and for 120 the six Sylow subgroups, a subgroup of index 3 in A6 and
+    its three cosets. The cited reduction to simple groups is proved in the same file by induction on the order;
+    that a simple group acts on its Sylow subgroups by even permutations is taken from the certified file SimpleInAlternating.lean,
+    and the simplicity of A5 and A6 from Mathlib.'

@@ -18,3 +18,19 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.classification.order-statistics
+  capability: read
+  reason: The question asks for the order statistics of six groups, so the definition of order statistics is needed.
+- atom: grp.classification.isomorphism-invariant
+  capability: read
+  reason: The phrase complete invariant in the question is exactly the notion defined there.
+- atom: grp.classification.order-8
+  capability: read
+  reason: The five groups of order $8$ used in part (a) are the groups classified here.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The groups $C_2 \times G$ and $C_4 \times C_4$ in the question are formed as external direct products.
+- atom: grp.free.presentation
+  capability: read
+  reason: The notation $M = \langle a, b \mid a^4 = b^4 = e,\ b a b^{-1} = a^{-1} \rangle$ in part (c) is a group presentation.

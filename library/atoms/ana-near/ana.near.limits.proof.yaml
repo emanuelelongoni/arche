@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* If $x_n\to p$, then $(x_n)$ is a Cauchy sequence. For $\varepsilon>0$ choose $N$ with $d(x_n,p)<\frac\varepsilon2$ for all $n\ge N$. For $m,n\ge N$ we get $d(x_m,x_n)\le d(x_m,p)+d(p,x_n)<\varepsilon$.
 
-  *Step 3.* If $(x_n)$ is a Cauchy sequence and $a\in X$, then the numbers $d(x_n,a)$ are bounded. There is $N$ with $d(x_n,x_N)<1$ for all $n\ge N$. So $d(x_n,a)\le1+d(x_N,a)$ for these $n$. The finitely many numbers $d(x_n,a)$ with $n<N$ have a largest one.
+  *Step 3.* If $(x_n)$ is a Cauchy sequence and $a\in X$, then the numbers $d(x_n,a)$ are bounded. There is $N$ with $d(x_n,x_N)<1$ for all $n\ge N$. So $d(x_n,a)\le1+d(x_N,a)$ for these $n$. The finitely many numbers $d(x_n,a)$ with $n<N$ have a common upper bound $C$ (take $C=0$ if there are none). So the larger of $C$ and $1+d(x_N,a)$ bounds all the numbers $d(x_n,a)$.
 
   *Step 4.* If $(x_n)$ is a Cauchy sequence and a subsequence converges to $p$, then $x_n\to p$. For $\varepsilon>0$ choose $N$ with $d(x_m,x_n)<\frac\varepsilon2$ for $m,n\ge N$. The subsequence has a member $x_m$ with $m\ge N$ and $d(x_m,p)<\frac\varepsilon2$. So $d(x_n,p)\le d(x_n,x_m)+d(x_m,p)<\varepsilon$ for all $n\ge N$.
 
@@ -25,6 +25,11 @@ source:
   original: true
 references: []
 proves: ana.near.limits
+techniques:
+- atom: tech.go-through-a-third-point
+  citation: Two limits are compared through a late term of the sequence, two late terms through the limit, and a late term with $p$ through a member of the subsequence. The sum of the two distances bounds the third.
+  distance: 1
+  span: whole
 requires:
 - atom: top.base.metric
   capability: apply

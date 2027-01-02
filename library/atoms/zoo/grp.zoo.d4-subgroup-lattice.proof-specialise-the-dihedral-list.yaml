@@ -3,7 +3,7 @@ kind: proof
 cluster: zoo
 status: draft
 body: |-
-  **Proof B of the subgroup lattice: intersect with the rotations.**
+  **Proof of the subgroup lattice: intersect with the rotations.**
 
   *Idea.* This is the general description of the subgroups of $D_n$ ([[grp.zoo.dn]]) at $n = 4$: a subgroup is determined by the rotations it contains, which form a subgroup of the cyclic group $C$, together with any one of its reflections, if it has one. Normality and inclusions are then read off from the same two pieces of data.
 
@@ -42,9 +42,15 @@ annotations:
   uses_note:
   - '[[grp.zoo.dn]], [[grp.foundations.subgroups-of-cyclic]], [[grp.zoo.d4]], [[grp.zoo.d4-elements-and-classes.proof-conjugate-by-the-generators]].'
   packaging:
-  - Direct; a classification by an invariant ($H \cap C$) and a choice of one more generator, from which
-    normality and inclusions are read off.
+  - Direct; a classification by an invariant ($H \cap C$) and a choice of one more generator, from which normality
+    and inclusions are read off.
 requires:
 - atom: grp.zoo.dn-subgroups
   capability: apply
   reason: Uses the rotation intersection and the possible extra reflection to exhaust the subgroups.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooDihedralGroupOfOrder1/Lattice.lean
+  declaration: Arche.Lessons.Astra.ZooDihedralGroupOfOrder1.Lattice.specialiseTheDihedralList
+  scope: All ten subgroups, orders and types, six normal subgroups, fifteen covering pairs and the correspondence
+    over the half turn. Uses the intersection with rotations and one reflection coset, checking the finite cases
+    and half turn criterion in Lean.

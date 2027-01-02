@@ -1,0 +1,27 @@
+id: comb.moves.time-behind
+kind: statement
+cluster: comb-moves
+status: draft
+title: How long is one behind if the game ends level?
+gist: Among the sequences with n steps up and n steps down, every possible number of steps below zero occurs equally
+  often.
+body: |-
+  Let $n\ge0$, and consider the $\binom{2n}n$ sequences of $n$ steps $1$ and $n$ steps $-1$. A sequence is a path that begins and ends at the height $0$. A step lies *below zero* if it leads from a height $h$ to $h+1$ with $h<0$ or from $h$ to $h-1$ with $h\le0$.
+
+  (a) The number of steps below zero is even.
+
+  (b) (Chung and Feller) For each $k$ with $0\le k\le n$ there are exactly
+  $$\frac1{n+1}\binom{2n}n$$
+  sequences with exactly $2k$ steps below zero.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.count.catalan
+  capability: compare
+  reason: The sequences without a step below zero are the balanced ones, so the case k = 0 is that theorem.
+relations:
+- relation: generalises
+  target: comb.count.catalan
+  reason: It finds the same number for every time below zero and so explains why one divides by n + 1.

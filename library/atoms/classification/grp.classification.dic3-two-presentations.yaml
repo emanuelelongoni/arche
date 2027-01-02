@@ -13,7 +13,7 @@ body: |-
 
   This group is the *dicyclic group of order $12$*, written $\mathrm{Dic}_3$ ([[grp.zoo.dic3]]). Since $a^5 = a^{-1}$, the third relation of $G_1$ says that $b$ inverts $a$. In the language of [[lesson.grp.classification.orders-2p-pq-and-p-squared]], $G_2$ is a group with $x$ of order $3$, $y$ of order $4$ and twist $t = 2$.
 
-  Part 2 has two halves. "At most $12$ elements" uses only the relations of $G_1$. "At least $12$" cannot come from the relations alone, since relations only ever make a group smaller; it needs a group in which the relations hold and which visibly has $12$ elements.
+  Part 2 has two halves. "At most $12$ elements" uses only the relations of $G_1$. "At least $12$" needs a proof that these twelve forms are different elements of $G_1$. For this it is enough to find a group with two elements that satisfy the relations and for which the twelve products $a^i b^j$ are different. That the relations hold is not enough: they also hold in every group for $a = b = e$.
 source:
   path: lessons/groups/classification/05-five-groups-of-order-12.md
   first: 202
@@ -22,6 +22,25 @@ references:
 - grp.free.presentation
 - grp.zoo.dic3
 - lesson.grp.classification.orders-2p-pq-and-p-squared
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: Both groups $G_1$ and $G_2$ are given by generators and relations.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: 'Part 1 asserts an isomorphism $\varphi : G_2 \to G_1$ with inverse $\psi$.'
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part 2 gives the orders of the generators $a$ and $b$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part 3 says that $G_1$ is not abelian.
+- atom: grp.foundations.involution
+  capability: read
+  reason: Part 3 says that $a^3$ is the only involution of $G_1$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part 3 determines the centre of $G_1$ to be $\lbrace e, a^3 \rbrace$.
 relations:
 - relation: illuminates
   target: grp.zoo.dicn

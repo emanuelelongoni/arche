@@ -26,6 +26,22 @@ references:
 - grp.linear.transvection
 - grp.zoo.units-mod-n
 - tech.expand-one-plus-nilpotent-binomially
+requires:
+- atom: grp.nilpotent.unitriangular-nilpotent
+  capability: read
+  reason: The notation for upper unitriangular matrices gives $U_3(\mathbb Z/4)$ and the elements of $U_4(\mathbb F_2)$.
+- atom: grp.linear.heisenberg-group
+  capability: apply
+  reason: It allows $U_3(\mathbb Z/4)=H(\mathbb Z/4)$ to be written by triples $(a,b,c)$ and supplies the group law behind the power computations.
+- atom: grp.linear.heisenberg-over-prime-fields
+  capability: apply
+  reason: The power formula holds over $\mathbb Z/4$ and gives $g^2=(2a,2b,2c+ab)$, $g^4=(0,0,2ab)$ and $g^8=(0,0,0)$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The equations $g^4=(0,0,2ab)$ and $g^8=(0,0,0)$ make the possible orders divide $8$ or $4$.
+- atom: grp.linear.orders-of-unipotent-matrices
+  capability: apply
+  reason: For $g=I+N$ in $U_4(\mathbb F_2)$ it gives that the order divides $4$ and is at most $2$ exactly when $N^2=0$.
 annotations:
   technique_note:
   - '[[tech.expand-one-plus-nilpotent-binomially]].'

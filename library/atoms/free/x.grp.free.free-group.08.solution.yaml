@@ -17,6 +17,22 @@ references:
 - grp.free.reduced-product-length
 - grp.free.reduced-words-form-a-group
 - grp.free.reduced-words-form-a-group.proof-associativity-from-unique-reduced-form
+requires:
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The witness uses the empty word $m$ and segments of the words $u$, $v$ and $w$.
+- atom: grp.free.word
+  capability: apply
+  reason: The formal inverses in the witness are read from the letters $a$, $b$ and their inverses.
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: Whether a word is reduced is checked by looking for an inverse pair, as with the displayed pair consisting of $a$ and its inverse.
+- atom: grp.free.reduced-product-length
+  capability: apply
+  reason: Step (A) and the statement that step (A) is valid rely on the theorem about cancellation at the junction.
+- atom: grp.free.free-group
+  capability: apply
+  reason: The computations of the two bracketings and of the value at the end use the product of reduced words in the free group.
 annotations:
   technique_note:
   - None from the registry; the solution finds the case in which a general-looking step breaks and gives

@@ -18,3 +18,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The question is set in $D_4$, the symmetries of a square with corners $1,2,3,4$, with $r=(1\,2\,3\,4)$ and $s=(2\,4)$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The elements $r=(1\,2\,3\,4)$ and $s=(2\,4)$ are given in cycle notation.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Part (a) asks for all left and right cosets of $H=\lbrace e,s\rbrace$.
+- atom: grp.cosets.transversal
+  capability: read
+  reason: Parts (b) and (c) ask about left transversals of $H$, so one needs the notion of a transversal selecting one representative from each coset.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Part (c) asks which left transversals are subgroups of $D_4$.

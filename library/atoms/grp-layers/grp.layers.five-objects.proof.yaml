@@ -1,0 +1,53 @@
+id: grp.layers.five-objects.proof
+kind: proof
+cluster: grp-layers
+status: draft
+title: The commutator is an and
+gist: A commutator is trivial as soon as one of its two entries is, so running two programs and their inverses joins
+  two conditions, and with five letters the result is again a cycle of three letters.
+body: |-
+  *The argument*
+
+  *Step 1.* For $k=0$ the program with the one triple $(1,\sigma,e)$ does it.
+
+  *Step 2.* Let (a) hold for $k$ and every cycle of three letters. Let $\sigma=(a\,b\,c)$, and let $d,e'$ be the two other letters. With $\alpha=(a\,b\,d)$ and $\beta=(a\,c\,e')$ we have $\sigma=\alpha\beta\alpha^{-1}\beta^{-1}$, as in the proof of [[grp.solvable.an-perfect]]. Take a program $P$ for the first $2^k$ switches with the value $\alpha$ or $e$, and a program $Q$ for the other $2^k$ switches with the value $\beta$ or $e$. The reversed list $P^{-1}$, with all elements replaced by their inverses, has the inverse value for the same positions of the switches, and so has $Q^{-1}$. Run $P$, $Q$, $P^{-1}$, $Q^{-1}$ one after the other. This has the length $4\cdot4^k$. If all $2^{k+1}$ switches are on, the value is $\alpha\beta\alpha^{-1}\beta^{-1}=\sigma$. If a switch of the first half is off, $P$ has the value $e$, and the total value is $\beta\beta^{-1}=e$. If one of the second half is off, it is $\alpha\alpha^{-1}=e$. This proves (a) by induction.
+
+  *Step 3.* Let $n\ge1$, and let $k$ be the smallest number with $2^k\ge n$. Then $2^k<2n$. In the program for $2^k$ switches let the switches after the $n$th one be copies of $x_1$. All $2^k$ switches are on exactly if $x_1,\dots,x_n$ are. The length is $4^k<4n^2$. This proves (b).
+
+  *Step 4.* In a commutative group the factors of a program may be sorted by the switch. So the value is $u(x_1)v(x_2)$, where $u$ depends only on the first switch and $v$ only on the second. Write $1$ for on and $0$ for off. Then
+  $$u(1)v(1)\cdot u(0)v(0)=u(1)v(0)\cdot u(0)v(1) .$$
+  If three of the four values $u(1)v(0)$, $u(0)v(1)$, $u(0)v(0)$ and $u(1)v(1)$, namely the first three, are $e$, then the last one is $e$ too. This proves (c). $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.layers.five-objects
+requires:
+- atom: grp.solvable.an-perfect
+  capability: apply
+  reason: With five letters a cycle of three letters is a commutator of two such cycles.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $k=0$ the program with the one triple $(1,\sigma,e)$ does it.
+  title: One switch
+- id: s2
+  output: Let (a) hold for $k$ and every cycle of three letters.
+  title: Twice as many switches
+- id: s3
+  output: Let $n\ge1$, and let $k$ be the smallest number with $2^k\ge n$.
+  title: Any number of switches
+- id: s4
+  output: In a commutative group the factors of a program may be sorted by the switch.
+  title: Commutative groups
+lean:
+  path: lean/Arche/Lessons/Next/N2Solvable/FiveObjects.lean
+  declaration: Arche.Lessons.Next.N2Solvable.FiveObjects.five_objects
+  scope: 'Parts (a), (b), (c), with programs as lists of triples (switch, element if on, element if off), the length
+    as the length of the list and the value as the product in the order of the list; permutations act on 0 to 4
+    and are composed right to left. The steps are those of the prose: one triple for k = 0, then P, Q, P⁻¹, Q⁻¹,
+    the smallest k with 2^k ≥ n and copies of the first switch, and sorting by the switch in a commutative group.
+    The cited identity (a b c) = [(a b d), (a c e)] is proved here point by point. The remark on Barrington''s theorem
+    is not formalised.'

@@ -1,0 +1,21 @@
+id: logic.machines.shift
+kind: statement
+cluster: logic-machines
+status: draft
+title: A fast register machine has not looked at the whole number
+gist: If a run is shorter than the number in a register, one more unit in this register changes nothing else.
+body: |-
+  (a) Let a register machine be started with $x$ in $R_1$ and any contents in the other registers, and let it stop after $t\le x$ steps. If it is started with $x+1$ in $R_1$ and the same contents in the others, it also stops after $t$ steps. In the end the other registers contain the same numbers as before, and $R_1$ contains $1$ more.
+
+  (b) Let a register machine with at least two registers stop for every $x\in\mathbb N$, started with $x$ in $R_1$ and $0$ elsewhere, with $1$ in $R_2$ if $x$ is even and $0$ in $R_2$ if $x$ is odd. Then it makes more than $x$ steps for every $x$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.register-machine
+  capability: read
+  reason: Know how one line changes the registers.
+- atom: logic.machines.system
+  capability: read
+  reason: The number of steps of a run is counted.

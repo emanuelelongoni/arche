@@ -47,6 +47,28 @@ references:
 - tech.argue-one-prime-at-a-time
 - tech.project-onto-a-factor
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.abelian.finitely-generated-subgroups-of-q
+  capability: apply
+  reason: Part (a) uses part 2 to say every nonzero subgroup of $\mathbb{Q}$ is indecomposable.
+- atom: grp.abelian.torsion-primary-decomposition
+  capability: apply
+  reason: Part (b) writes $\mathbb{Q}/\mathbb{Z}$ as the internal direct sum of its primary components, and part (e) applies the same decomposition to $D$.
+- atom: grp.abelian.eg-q-mod-z-into-prufer-groups
+  capability: apply
+  reason: Part (b) replaces these components by the groups $\mathbb{Z}(p^\infty)$, so splitting the primes into $\lbrace2\rbrace$ and the odd primes gives a nontrivial decomposition.
+- atom: grp.abelian.subgroups-of-prufer
+  capability: apply
+  reason: Part (c) uses that the subgroups of $\mathbb{Z}(p^\infty)$ form a chain, and the last step of (e) uses that its only divisible subgroups are $0$ and the whole group.
+- atom: grp.abelian.indecomposable-group
+  capability: apply
+  reason: Part (c) uses the intersection criterion for indecomposability, and part (e) uses indecomposability to force $D=D_p$.
+- atom: grp.abelian.divisible-closure
+  capability: apply
+  reason: In part (e) the projection $\pi:\mathbb{Q}/\mathbb{Z}\to D$ is a surjection from a divisible group, so part 1 makes $D$ divisible.
+- atom: grp.products.direct-factor-quotient
+  capability: apply
+  reason: The decomposition $\mathbb{Q}/\mathbb{Z}=D\oplus K$ supplies the projection $\pi:\mathbb{Q}/\mathbb{Z}\to D$ used to prove that $D$ is divisible.
 annotations:
   technique_note:
   - '[[tech.argue-one-prime-at-a-time]] in (b) and (e); [[tech.project-onto-a-factor]] in (e); [[tech.search-the-small-groups-first]]

@@ -18,12 +18,22 @@ references:
 - grp.abelian.rank-well-defined
 - grp.foundations.cyclic-classification
 - grp.zoo.cn-quotients
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The proof supposes that one element $(a, b)$ generates $\mathbb{Z} \times \mathbb{Z}$ and shows no element generates, which is not being cyclic.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The multiples of $(a, b)$ are computed coordinatewise, giving $(1, 0) = k(a, b)$ and $(0, 1) = l(a, b)$.
 annotations:
   technique_note:
-  - None from the registry. The solution writes two elements as multiples of a supposed generator and
-    compares coordinates.
+  - None from the registry. The solution writes two elements as multiples of a supposed generator and compares coordinates.
   related_uses:
-  - 'That $\mathbb{Z}^r \cong \mathbb{Z}^s$ only when $r = s$ is [[grp.abelian.rank-well-defined]]; a
-    quotient argument does the same: $(\mathbb{Z} \times \mathbb{Z})/(2\mathbb{Z} \times 2\mathbb{Z})$
-    is $\mathbb{Z}/2 \times \mathbb{Z}/2$, not cyclic, while every quotient of a cyclic group is cyclic
-    ([[grp.zoo.cn-quotients]]).'
+  - 'That $\mathbb{Z}^r \cong \mathbb{Z}^s$ only when $r = s$ is [[grp.abelian.rank-well-defined]]; a quotient argument
+    does the same: $(\mathbb{Z} \times \mathbb{Z})/(2\mathbb{Z} \times 2\mathbb{Z})$ is $\mathbb{Z}/2 \times \mathbb{Z}/2$,
+    not cyclic, while every quotient of a cyclic group is cyclic ([[grp.zoo.cn-quotients]]).'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B13.lean
+  declaration: Arche.Lessons.Sol.L8.B13.int_prod_not_cyclic
+  scope: Z x Z is not cyclic, it is infinite and not isomorphic to Z, and a group is infinite cyclic exactly when
+    it is isomorphic to Z.

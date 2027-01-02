@@ -17,3 +17,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: read
+  reason: The group $D_6 = \langle r, s \rangle$ and its elements are read through the normal form theorem for dihedral groups.
+- atom: grp.extensions.transfer
+  capability: read
+  reason: Parts (a) and (b) ask for the values, image and kernel of transfer maps $V \colon D_6 \to P$ and $W \colon D_6 \to R$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (c) refers to $R$ as a subgroup of index $2$ in $D_6$, so the index of a subgroup is used.

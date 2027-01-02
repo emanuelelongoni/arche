@@ -13,3 +13,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.products.complement
+  capability: read
+  reason: The question asks how many complements each subgroup of order $p$ has in $C_p\times C_p$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: The second assertion concerns whether two of these complement subgroups are conjugate.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $C_p\times C_p$ is a direct product, which fixes the multiplication used in the question.

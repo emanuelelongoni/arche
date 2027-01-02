@@ -2,12 +2,12 @@ id: ana.line.bolzano-weierstrass.proof-by-a-supremum
 kind: proof
 cluster: ana-line
 status: draft
-title: The highest level that is passed infinitely often
+title: The border of the levels that are passed infinitely often
 gist: Take the least upper bound of all levels that infinitely many terms exceed.
 body: |-
   *The idea*
 
-  A level $t$ is passed infinitely often if $x_n>t$ for infinitely many $n$. Low levels are, and high levels are not. At the border between them the terms accumulate.
+  A level $t$ is passed infinitely often if $x_n>t$ for infinitely many $n$. Low levels are, and high levels are not. Let $s$ be the border between them. Then for each $\varepsilon>0$ there are infinitely many $n$ with $|x_n-s|<\varepsilon$.
 
   *The argument*
 
@@ -21,6 +21,11 @@ source:
   original: true
 references: []
 proves: ana.line.bolzano-weierstrass
+techniques:
+- atom: tech.go-to-the-border
+  citation: Low levels are exceeded by infinitely many terms, high levels are not. At the border $s$, for every $\varepsilon>0$, infinitely many terms are above $s-\varepsilon$ but only finitely many above $s+\varepsilon/2$, so infinitely many are within $\varepsilon$ of $s$.
+  distance: 1
+  span: whole
 requires:
 - atom: ana.line.supremum
   capability: apply
@@ -54,5 +59,4 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/RealLine/Subsequences.lean
   declaration: Arche.Lessons.RealLine.Subsequences.levels
-  scope: The supremum of levels exceeded arbitrarily late lies in the interval. Discarding eventual overshoots gives
-    increasing indices within reciprocal errors of that limit.
+  scope: The supremum of levels exceeded arbitrarily late lies in the interval. For each error, discarding the finitely many terms above the level by more than half of it gives increasing indices within reciprocal errors of that limit.

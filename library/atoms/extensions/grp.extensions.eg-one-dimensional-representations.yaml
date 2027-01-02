@@ -14,3 +14,19 @@ references:
 - grp.abelian.character
 - grp.abelian.dual-group
 - grp.extensions.irreducibles-of-abelian-groups
+requires:
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: 'A one-dimensional representation on $F$ is a homomorphism $\lambda : G \to GL_1(F) = F^\times$ in this sense.'
+- atom: grp.abelian.character
+  capability: read
+  reason: For $F = \mathbb{C}$ the homomorphisms $G \to F^\times$ are identified with the characters of $G$ as defined there.
+- atom: grp.extensions.irreducibles-of-abelian-groups
+  capability: apply
+  reason: It tells us that for a finite abelian group $A$ the one-dimensional complex representations are all the irreducible ones.
+- atom: grp.abelian.dual-group
+  capability: apply
+  reason: It gives exactly $|A|$ such representations for the finite abelian group $A$.
+- atom: grp.abelian.dual-of-cyclic
+  capability: apply
+  reason: The explicit list $c \mapsto \zeta^k$ for $k = 0, 1, \dots, n - 1$ of the characters of $C_n$ is taken from the dual of a cyclic group.

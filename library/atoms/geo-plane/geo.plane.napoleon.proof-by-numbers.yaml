@@ -20,6 +20,13 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: grp.homs.circle-models
+  capability: apply
+  reason: Multiplication by $e^{i\pi/3}$ on the complex plane is used to express the rotation through $60^\circ$ that carries $v-u$ to $w-u$.
+- atom: geo.affine.average
+  capability: read
+  reason: The centre $r_c$ of the equilateral triangle on $ab$ is computed as $\frac13(a+b+p)$, the average of its three vertices.
 proves: geo.plane.napoleon
 parts:
 - id: idea

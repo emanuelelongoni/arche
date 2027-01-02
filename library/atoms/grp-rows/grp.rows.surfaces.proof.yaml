@@ -1,0 +1,77 @@
+id: grp.rows.surfaces.proof
+kind: proof
+cluster: grp-rows
+status: draft
+title: One handle is a number
+gist: The sum of all commutators in the group algebra acts on each irreducible representation as a number, and so
+  does the sum of all squares, so several handles give a power of this number.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $\rho$ be an irreducible representation with the character $\chi$, and let $u=\sum_{x,y}xyx^{-1}y^{-1}$. For fixed $x$ the map $\sum_y\rho(yx^{-1}y^{-1})$ commutes with all $\rho(h)$. By [[grp.extensions.schur-lemma]] it is a number, and its trace is $|G|\chi(x^{-1})$. So it is $\frac{|G|}{\chi(e)}\overline{\chi(x)}$, and
+  $$\rho(u)=\frac{|G|}{\chi(e)}\sum_x\overline{\chi(x)}\,\rho(x) .$$
+  The last sum also commutes with all $\rho(h)$, because $\chi$ is constant on classes, and its trace is $\sum_x|\chi(x)|^2=|G|$. So it is the number $\frac{|G|}{\chi(e)}$, and $u$ acts as $\bigl(\frac{|G|}{\chi(e)}\bigr)^2$. The number of solutions in (a) is the coefficient of $e$ in $u^g$. By [[grp.rows.coefficient]] it is
+  $$\frac1{|G|}\sum_\chi\chi(e)^2\Bigl(\frac{|G|}{\chi(e)}\Bigr)^{2g}=|G|\sum_\chi\Bigl(\frac{|G|}{\chi(e)}\Bigr)^{2g-2} .$$
+
+  *Step 2.* Let $v=\sum_xx^2$. Conjugation with $h$ permutes the summands, so $v$ acts as a number, and its trace is $|G|\nu(\chi)$. So the number is $\frac{|G|\nu(\chi)}{\chi(e)}$. The number of solutions in (b) is the coefficient of $e$ in $v^k$, which is
+  $$\frac1{|G|}\sum_\chi\chi(e)^2\Bigl(\frac{|G|\nu(\chi)}{\chi(e)}\Bigr)^k=|G|^{k-1}\sum_\chi\nu(\chi)^k\chi(e)^{2-k} .$$
+
+  *Step 3.* By [[top.surfaces.normal-form]] the two surfaces arise from a polygon whose border is glued along the word $a_1b_1a_1^{-1}b_1^{-1}\cdots a_gb_ga_g^{-1}b_g^{-1}$, or $c_1c_1\cdots c_kc_k$. After the gluing all corners are one point, and the border is a union of circles with this point in common. By [[top.surfaces.van-kampen]] the fundamental group has the letters as generators and the word as its only relation. A homomorphism to $G$ is the same as a choice of images of the letters for which the word becomes $e$.
+
+  *Step 4.* Both groups have the degrees $1,1,1,1,2$, so (a) gives the same numbers. The characters of degree $1$ have $\nu=1$, and the one of degree $2$ has $\nu=1$ for $D_4$ and $\nu=-1$ for $Q_8$ by [[grp.chars.eg-square-roots]]. So (b) is $8^{k-1}\bigl(4+(\pm1)^k2^{2-k}\bigr)$. For even $k$ the two agree, and for $k=3$ they are $64(4+\frac12)=288$ and $64(4-\frac12)=224$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.rows.surfaces
+requires:
+- atom: grp.rows.coefficient
+  capability: apply
+  reason: The coefficient of the identity from the traces.
+- atom: grp.extensions.schur-lemma
+  capability: apply
+  reason: What commutes with the group acts as a number.
+- atom: grp.chars.eg-square-roots
+  capability: apply
+  reason: The numbers for the two groups with eight elements.
+- atom: top.surfaces.normal-form
+  capability: compare
+  reason: The words of the closed surfaces.
+- atom: top.surfaces.van-kampen
+  capability: apply
+  reason: The fundamental group of a polygon with glued sides.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\rho$ be an irreducible representation with the character $\chi$, and let $u=\sum_{x,y}xyx^{-1}y^{-1}$.
+  title: The sum of the commutators
+- id: s2
+  output: Let $v=\sum_xx^2$.
+  title: The sum of the squares
+- id: s3
+  output: By [[top.surfaces.normal-form]] the two surfaces arise from a polygon whose border is glued along the
+    word $a_1b_1a_1^{-1}b_1^{-1}\cdots a_gb_ga_g^{-1}b_g^{-1}$, or $c_1c_1\cdots c_kc_k$.
+  title: Surfaces
+- id: s4
+  output: Both groups have the degrees $1,1,1,1,2$, so (a) gives the same numbers.
+  title: Two groups with eight elements
+hypotheses:
+- hypothesis: G is finite
+  used_in:
+  - s1
+  - s2
+  note: The sums over all elements lie in the group algebra.
+lean:
+  path: lean/Arche/Lessons/Next/N11Rows/Surfaces.lean
+  declaration: Arche.Lessons.Next.N11Rows.Surfaces.surfaces
+  scope: Parts (a) for g ≥ 1 and (b) for k ≥ 1, for any complete list of irreducible complex representations; the
+    numbers of homomorphisms to G from the fundamental group, at any base point, of the polygon glued along a₁b₁a₁⁻¹b₁⁻¹⋯
+    and along c₁c₁⋯c_kc_k; and the example, with equal numbers in (a) for all g ≥ 1, equal numbers in (b) for all
+    even k ≥ 1, and 288 and 224 for k = 3. The proof follows Steps 1 to 4. The presentation of the fundamental group
+    is imported from the certificate of top.surfaces.classification, which contains the use of van Kampen's theorem.
+    The sphere with g handles or k crosscaps is by definition this glued polygon, as in the atoms on surfaces; that
+    cutting holes and gluing in handles or crosscaps gives the same space is not formalised. The rows of D₄ and
+    Q₈ are explicit matrices over the Gaussian integers, checked by finite computations. The attribution to Frobenius,
+    Schur and Mednykh is not covered.

@@ -21,3 +21,16 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The assumption that $K$ is indecomposable is used when one direct factor must be trivial.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: It defines homomorphisms and their kernels and images, which are the notions used by the maps and subgroups in the lines.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: It defines an automorphism of $H$, which is what the composite of the two maps is assumed to be.
+- atom: grp.products.internal-direct-product-equivalents
+  capability: read
+  reason: The criterion for an internal direct product turns the product of two normal subgroups with trivial intersection into the decomposition used to invoke indecomposability.

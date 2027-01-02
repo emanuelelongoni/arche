@@ -2,11 +2,11 @@ id: grp.nilpotent.maximal-subgroups-normal.proof-supplement-the-derived-subgroup
 kind: comparison
 cluster: nilpotent
 status: draft
-body: '**Comparing the two proofs.** Proof A reaches normality through the normaliser condition and gets
-  $G'' \le M$ last; Proof B gets $G'' \le M$ first, from the theorem on supplements, and normality follows.
-  They are different ideas: Proof A works for any group with the normaliser condition (so also for the
-  infinite group of [[grp.nilpotent.false-normaliser-condition-implies-nilpotent]]), while Proof B works
-  in any group in which no proper subgroup supplements $G''$. Proof B shows more directly why maximal
+body: '**Comparing the two proofs.** The normaliser proof reaches normality through the normaliser condition and gets
+  $G'' \le M$ last; the derived-subgroup proof gets $G'' \le M$ first, from the theorem on supplements, and normality follows.
+  They are different ideas: the normaliser proof works for any group with the normaliser condition (so also for the
+  infinite group of [[grp.nilpotent.false-normaliser-condition-implies-nilpotent]]), while the derived-subgroup proof works
+  in any group in which no proper subgroup supplements $G''$. The derived-subgroup proof shows more directly why maximal
   subgroups of nilpotent groups are so special: they are exactly the preimages of the maximal subgroups
   of the abelian group $G/G''$. The step from "normal" to "prime index" is the same in both, and it is
   the one place where the structure of cyclic groups enters.'
@@ -19,3 +19,16 @@ source_proof_group:
 - grp.nilpotent.maximal-subgroups-normal.proof-supplement-the-derived-subgroup
 references:
 - grp.nilpotent.false-normaliser-condition-implies-nilpotent
+requires:
+- atom: grp.nilpotent.maximal-subgroups-normal.proof-normaliser-of-a-maximal-subgroup
+  capability: reconstruct
+  reason: This is the normaliser proof whose route to normality is being contrasted with the derived-subgroup route.
+- atom: grp.nilpotent.maximal-subgroups-normal.proof-supplement-the-derived-subgroup
+  capability: reconstruct
+  reason: This is the proof that first obtains $G' \le M$ from the supplement theorem and then derives normality.
+- atom: grp.nilpotent.normaliser-condition
+  capability: apply
+  reason: The comparison identifies the normaliser condition as the general hypothesis behind the normaliser proof.
+- atom: grp.nilpotent.no-proper-supplement-of-derived
+  capability: apply
+  reason: The derived-subgroup proof works because no proper subgroup supplements $G'$.

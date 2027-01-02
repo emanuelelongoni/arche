@@ -16,3 +16,19 @@ source:
   last: 544
 references:
 - grp.series.fitting-decomposition-of-a-linear-map
+requires:
+- atom: grp.series.fitting-decomposition-of-a-linear-map
+  capability: apply
+  reason: The computed values of $n$ and the bound $n\le d$ are instances of the Fitting decomposition theorem.
+- atom: lin.spaces.kernel-image
+  capability: read
+  reason: The image and kernel of $A$ and of the powers of $N$ must be recognised as subspaces.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: The ranks $3,2,1,0$ of $N^0,N^1,N^2,N^3$ and the dimensions of the stable image come from rank and nullity.
+- atom: lin.maps.direct
+  capability: read
+  reason: The decomposition of the real three-space into the plane and the line is a direct sum of complementary subspaces.
+- atom: mod.free.matrix
+  capability: read
+  reason: The given matrices are read as linear maps by their values on the standard basis.

@@ -1,0 +1,27 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Pieces that overlap
+  ask: When do maps on the pieces of a set fit together to one map on the whole? And why may this map fail to be injective, though it
+    is injective on each piece?
+  say: If the pieces cover the set and any two of the maps agree where both are defined. Then there is exactly one such map. "Injective"
+    compares two points, and if they never lie in one piece together, no piece can compare them.
+- part: Pieces that know nothing of each other
+  ask: What does the disjoint union do that the union does not?
+  say: It marks each element with the index of its set, so that an element of two sets occurs twice. Then a map out of it is one map
+    out of each set, with no condition. Gluing is this, and then to ask for equal values on the entries that belong to the same point.
+- part: Turn the arrows round
+  ask: What do a map into a product and a map out of a disjoint union have in common?
+  say: Both are known by their parts. For maps $S \to X_i$, one for each $i$, there is exactly one map $S \to \prod_i X_i$ with these
+    entries. For maps $X_i \to S$ there is exactly one map $\coprod_i X_i \to S$ with these restrictions. One sentence becomes the other
+    if all arrows are turned round.
+- part: A family is a map, read backwards
+  ask: 'How is a map $p : E \to I$ the same as a family of sets, and what is then a section?'
+  say: The family consists of the fibres of $p$, one for each $i$ in $I$, and each element of $E$ lies in exactly one. A section chooses
+    one element from every fibre. So the sections are the elements of the product, and if one fibre is empty there are none.
+- part: A table is a list of lists
+  ask: How can a map of two variables be read as a map of one variable?
+  say: 'Hold the first variable fixed. What is left is a map of the second one. So $f : A \times B \to C$ becomes $g : A \to C^B$ with
+    $g(a)(b) = f(a, b)$, and each $g$ comes from exactly one $f$.'
+- part: You have known this for a long time
+  ask: Why is $c^{a+b} = c^a \cdot c^b$, and why is $0^0 = 1$, if a power counts maps?
+  say: A map from a disjoint union of sets with $a$ and $b$ elements is a map on the first together with a map on the second. And from
+    the empty set there is exactly one map to every set, also to the empty one.

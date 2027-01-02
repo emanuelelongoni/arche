@@ -1,0 +1,47 @@
+id: prob.independence.definition
+kind: definition
+cluster: prob-independence
+status: draft
+title: Conditional chances and independence on a countable set
+gist: To learn that an event has happened means to keep only its part of the weight, and independence means that
+  weights multiply.
+body: |-
+  Let $\Omega$ be a countable probability space.
+
+  *Conditional chances*
+
+  Let $B$ be an event with $P(B)>0$. The *conditional probability* of an event $A$ given $B$ is
+  $$P(A\mid B)=\frac{P(A\cap B)}{P(B)}.$$
+  If $X$ is a real random variable that is at least $0$ or has an expectation, then its *conditional expectation* given $B$ is $E(X\mid B)=\sum_\omega X(\omega)P(\{\omega\}\mid B)$.
+
+  *Independence*
+
+  Random variables $X_1,\ldots,X_n$ on $\Omega$, with values in any sets, are *independent* if
+  $$P(X_1=x_1,\ldots,X_n=x_n)=P(X_1=x_1)\cdots P(X_n=x_n)$$
+  for all values $x_1,\ldots,x_n$. Events $A_1,\ldots,A_n$ are independent if the variables $1_{A_1},\ldots,1_{A_n}$ are, where $1_A$ is $1$ on $A$ and $0$ elsewhere. Infinitely many variables are independent if any finitely many of them are. Variables or events are *independent in pairs* if any two of them are independent.
+
+  *Two events*
+
+  The events $A$ and $B$ are independent if and only if $P(A\cap B)=P(A)P(B)$. The other three equations, with a complement in place of $A$ or $B$ or both, follow from this one. For example $P(A\setminus B)=P(A)-P(A)P(B)=P(A)(1-P(B))$. If $P(B)>0$, independence means $P(A\mid B)=P(A)$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.chance.discrete
+  capability: read
+  reason: Outcomes, weights and expectations on a countable set.
+relations:
+- relation: generalises
+  target: prob.finite.space
+  reason: There the set of outcomes is finite.
+- relation: specialises
+  target: ana.measure.probability
+  reason: There the events form a system of sets, and the outcomes need not be countable.
+parts:
+- id: conditional-chances
+  title: Conditional chances
+- id: independence
+  title: Independence
+- id: two-events
+  title: Two events

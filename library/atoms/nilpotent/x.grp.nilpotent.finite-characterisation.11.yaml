@@ -15,3 +15,19 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $C_3\times D_4$ and the decomposition $x=yz$ use the external direct product.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: It supplies the notation $C_3=\langle c\rangle$ for a cyclic group of order $3$, so every element of the factor is a power of $c$.
+- atom: grp.products.order-in-product
+  capability: read
+  reason: The quoted equality $|x| = \mathrm{lcm}(|y|, |z|) = 12$ is the order formula for a product element.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The symbols $|x|$, $|y|$ and $|z|$ and the forced values $|y| = 3$ and $|z| = 4$ concern element orders.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: read
+  reason: It restricts the possible orders of $z\in D_4$, so that the lcm condition forces $|z|=4$.

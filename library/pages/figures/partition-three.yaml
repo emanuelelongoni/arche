@@ -1,0 +1,43 @@
+# How the three proofs that the left cosets partition the group hang together. The format is that of web/lib/proofmap.ts.
+alt: >-
+  Three proofs that every element of G lies in exactly one left coset of H, drawn as three stems that rise from one root and meet at the
+  top. Root: H contains e, inverses and products, so steps in H can be undone and combined. Left stem, a relation: a⁻¹b in H is an
+  equivalence relation, and its classes are the cosets. Middle stem, an overlap: if aH and bH share an element, they are equal. Right
+  stem, an action: when h sends g to gh⁻¹, the orbits are the cosets.
+caption: 'Three ways up from one root. The one in the middle is the shortest. The other two pass through something more general: classes and orbits.'
+height: {wide: 560, narrow: 800}
+ground: {wide: 408, narrow: 640}
+rooms:
+  goal:
+    text: 'Each $g \in G$ lies in<br>exactly one left coset'
+    wide: [50, 54, 38, 86]
+    narrow: [50, 50, 72, 80]
+    tone: goal
+  relation:
+    text: '“$a^{-1}b \in H$” is an equivalence relation, with the classes $aH$'
+    wide: [16, 240, 30, 118]
+    narrow: [22, 226, 42, 136]
+  overlap:
+    text: 'If $aH$ and $bH$<br>share an element,<br>they are equal'
+    wide: [50, 240, 30, 96]
+    narrow: [50, 448, 42, 104]
+  action:
+    text: 'Let $h$ send $g$ to $gh^{-1}$: the orbits are the sets $gH$'
+    wide: [84, 240, 29, 118]
+    narrow: [78, 226, 42, 136]
+  steps:
+    text: '$H$ contains $e$, inverses and products:<br>steps in $H$ can be undone and combined'
+    wide: [50, 466, 60, 96]
+    narrow: [50, 704, 92, 112]
+    tone: ground
+struts:
+  - [relation, goal, 14, -24]
+  - [overlap, goal, 14]
+  - [action, goal, 14, 24]
+  - [steps, relation, 14, [-40, -190]]
+  - [steps, overlap, 14]
+  - [steps, action, 14, [40, 190]]
+routes:
+  - {text: a relation, wide: [14, 150], narrow: [13, 122]}
+  - {text: an overlap, wide: [59, 160], narrow: [64, 366]}
+  - {text: an action, wide: [87, 150], narrow: [87, 122]}

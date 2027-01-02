@@ -1,0 +1,17 @@
+id: top.turns.false-zero-winding
+kind: refuted-claim
+cluster: top-turns
+status: draft
+title: Winding numbers tell everything about a loop
+gist: False. The loop on two nails has the winding number zero around each nail and cannot be contracted.
+body: '**Claim (refuted).** Let $P$ be a finite set of points of $\mathbb C$, and let $\gamma$ be a loop in $\mathbb
+  C\setminus P$. If for each $p\in P$ the loop $s\mapsto\frac{\gamma(s)-p}{|\gamma(s)-p|}$ in $S^1$ has the degree
+  $0$, then $\gamma$ is homotopic to a constant loop in $\mathbb C\setminus P$.'
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.loops.degree
+  capability: read
+  reason: The winding number is the degree of the direction.

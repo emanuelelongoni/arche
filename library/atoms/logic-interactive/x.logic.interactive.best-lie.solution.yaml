@@ -25,6 +25,22 @@ source:
   path: docs/commissions/atoms-2026-12/l-missing-computation.md
   original: true
 references: []
+requires:
+- atom: logic.interactive.sum-check
+  capability: apply
+  reason: The honest polynomials $g_i$, the challenge points $r_1,\ldots,r_n$ and the acceptance rule come from the sum-check protocol, on which the whole estimate rests.
+- atom: ring.poly.degree
+  capability: read
+  reason: The statements that $h$ has degree $d$ and that $s_i$ has degree at most $d$ use this definition of the degree of a polynomial.
+- atom: ring.poly.product-degree
+  capability: apply
+  reason: The product $k=X(X-b_2)\cdots(X-b_d)$ has degree $d$, and multiplication by the nonzero constant $k(1)^{-1}$ gives $h$ the same degree $d$.
+- atom: ring.divisors.field
+  capability: apply
+  reason: Since $k(1)=(1-b_2)\cdots(1-b_d)\ne0$, no factor vanishes and the field has no zero divisors, so $k(1)$ can be inverted to form $h=k/k(1)$.
+- atom: prob.finite.space
+  capability: apply
+  reason: The points $r_i$ are independent and uniform in the finite field of size $q$, so the chance of a hit among the $d$ zeros is $\frac dq$ and the chance of no hit is $(1-\frac dq)^n$.
 solves: x.logic.interactive.best-lie
 parts:
 - id: answer

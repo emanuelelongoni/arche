@@ -24,6 +24,22 @@ source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
 references: []
+requires:
+- atom: ana.series.sum
+  capability: read
+  reason: The proof works with partial sums and the convergence of an infinite series.
+- atom: ana.complex.power-series
+  capability: apply
+  reason: The identity for $H'$ differentiates the power series $B$ term by term.
+- atom: ana.linearise.product
+  capability: apply
+  reason: The derivative of the product defining $H$ is computed by the product rule.
+- atom: ana.integral.parts
+  capability: apply
+  reason: The integral of the exponential times $B$ is transformed by integration by parts.
+- atom: ana.integral.antiderivative
+  capability: apply
+  reason: The geometric case evaluates the exponential integral using an antiderivative.
 proves: ana.tauberian.borel
 parts:
 - id: idea
@@ -46,6 +62,13 @@ steps:
 - id: s4
   output: Part (b) holds.
   title: The geometric series
+techniques:
+- atom: tech.split-into-few-and-small
+  citation: The numbers $x_n$ are averaged with the weights $e^{-t}\frac{t^n}{n!}$. Those with $n\ge m$ are within
+    $\varepsilon$ of $x$, and each of the finitely many others loses its weight for large $t$.
+  distance: 2
+  span:
+  - s1
 lean:
   path: lean/Arche/Lessons/Tauberian/Borel.lean
   declaration: Arche.Lessons.Tauberian.Borel.borel

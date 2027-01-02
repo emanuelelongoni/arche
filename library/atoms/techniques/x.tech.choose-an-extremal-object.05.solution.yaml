@@ -28,6 +28,13 @@ references:
 - grp.sylow.maximal-has-full-order
 - tech.carry-over-by-analogy
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The answer distinguishes 'not of the largest order' from 'contained in no larger $p$-subgroup', so the latter defining property is what makes $P$ a Sylow subgroup.
+- atom: grp.order.eg-abelian-subgroups-of-s3
+  capability: apply
+  reason: In $S_3$ the subgroups $\langle(1\,2)\rangle$ and $A_3$ are abelian and lie in no larger abelian subgroup, of orders $2$ and $3$, which refutes the analogous abelian statement.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]], which finds the test case $S_3$; [[tech.carry-over-by-analogy]],

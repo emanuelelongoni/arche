@@ -2,11 +2,11 @@ id: grp.foundations.totient-multiplicative.proof-inclusion-exclusion.comparison
 kind: comparison
 cluster: foundations
 status: draft
-body: '**Comparing the two proofs.** Proof A gives a bijection: it is the Chinese remainder theorem in
+body: '**Comparing the two proofs.** The residue-pair proof gives a bijection: it is the Chinese remainder theorem in
   the form of a count, and read with multiplication it says more than a count, namely that $(\mathbb{Z}/mn)^\times$
   and the pairs of units mod $m$ and mod $n$ correspond by a map respecting products ([[grp.products.crt-units]],
   from the isomorphism of [[grp.products.crt]]). It reaches the product formula only afterwards, by induction.
-  Proof B reaches the product formula at once, and shows exactly where coprimality enters part 1: in the
+  The sieve proof reaches the product formula at once, and shows exactly where coprimality enters part 1: in the
   disjointness of the two sets of primes. It counts integers avoiding a finite set of primes, which is
   the start of sieve methods in number theory, but it says nothing about the multiplication of residues.
   The ideas differ: a bijection of residues against a signed count of multiples.'
@@ -20,3 +20,13 @@ source_proof_group:
 references:
 - grp.products.crt
 - grp.products.crt-units
+requires:
+- atom: grp.foundations.totient-multiplicative.proof-residue-pairs
+  capability: apply
+  reason: The comparison identifies this as the residue-pair proof giving a bijection, and contrasts that bijection with the signed count of the sieve proof.
+- atom: grp.foundations.totient-multiplicative.proof-inclusion-exclusion
+  capability: apply
+  reason: The comparison identifies this as the sieve proof that reaches the product formula at once and shows where coprimality enters through disjointness of the two sets of primes.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The two proofs compare ways of counting the residues coprime to a modulus whose product formula is at issue, which is what Euler's function measures.

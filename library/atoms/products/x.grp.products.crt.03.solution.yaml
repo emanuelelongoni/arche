@@ -28,6 +28,25 @@ references:
 - grp.products.eg-abelian-groups-of-order-8
 - grp.products.product-commutative-associative
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.products.crt
+  capability: apply
+  reason: The solution uses the theorem for coprime cyclic factors when it asserts that $C_3$ with $C_8$ is isomorphic to $C_{24}$ and that $C_6$ is isomorphic to $C_2$ with $C_3$.
+- atom: grp.products.product-commutative-associative
+  capability: apply
+  reason: The chain regrouping $C_6$ with $C_4$ into $C_2$ with $C_{12}$ and then swapping the factors uses commutativity and associativity up to isomorphism.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: The solution distinguishes the classes by the number of elements of order $2$, which an isomorphism preserves.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: The root counts in $C_{24}$, in the product of $C_2$ and $C_{12}$, and in the product of $C_2$, $C_2$, $C_6$ use how many elements of order $2$ a cyclic group has.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The square of a pair is checked entry by entry, so the coordinatewise operation in the products of $C_2$ and $C_{12}$ and of $C_2$, $C_2$, $C_6$ is used.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The counts $2$ times $2$ and $2$ times $2$ times $2$ choose entries independently, and the solution subtracts $1$, using the product rule of counting.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]].'

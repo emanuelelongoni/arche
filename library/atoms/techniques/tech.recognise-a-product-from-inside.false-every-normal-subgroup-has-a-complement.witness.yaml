@@ -20,3 +20,16 @@ references:
 - grp.products.complement
 - grp.products.false-cyclic-quotient-splits
 - grp.solvable.schur-zassenhaus
+requires:
+- atom: grp.foundations.subgroup-lattice-of-cyclic
+  capability: apply
+  reason: In $C_4=\langle c\rangle$ it makes $N=\langle c^2\rangle$ the only subgroup of order $2$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: The cyclic group $C_4$ is abelian, so $N$ is normal and satisfies the claim's hypothesis.
+- atom: grp.products.complement
+  capability: read
+  reason: A complement of $N$ must be a subgroup that meets $N$ only in the identity and generates $G$ together with $N$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Since a complement meets $N$ trivially, this formula forces any complement to have order $2$, hence to be the subgroup $N$ itself.

@@ -28,6 +28,12 @@ source:
   original: true
 references: []
 proves: prob.gaussian.conditioning
+techniques:
+- atom: tech.correct-it-by-a-known-element
+  citation: $X$ is not independent of $Y$. Subtracting the linear function $\mu_X+B(Y-\mu_Y)$ removes the covariance,
+    and for Gaussian vectors the rest is independent of $Y$. For a known $Y$ the function is added back.
+  distance: 1
+  span: whole
 requires:
 - atom: prob.gaussian.vector
   capability: apply

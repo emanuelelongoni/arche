@@ -12,3 +12,13 @@ source:
   last: 460
 references:
 - grp.zoo.cn-subgroup-lattice
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The assertion supposes that $H$ and $K$ are normal subgroups of $G$, so the reader needs the defining condition for normality.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The groups $G/H$ and $G/K$ in the assertion are quotient groups, so the reader needs how cosets of a normal subgroup form a group.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The assertion compares $G/H$ and $G/K$ by an isomorphism and concludes that $H$ and $K$ are isomorphic, so the meaning of an isomorphism of groups is needed.

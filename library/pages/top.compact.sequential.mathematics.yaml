@@ -1,0 +1,111 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: guards
+  place: Can the others go home?
+  claim: The sets of all t in [0, 24) with t < 24 − 1/n for n = 1, 2, 3, … cover [0, 24) and no finitely many of them do.
+    If a set U contains all t with 24 − 2/60 < t ≤ 24, then U together with the t < 24 − 1/31 contains [0, 24]. [0, 24]
+    is compact and [0, 24) is not.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/CompactSpaces.lean
+    declaration: Arche.Drills.Claims.CompactSpaces.guards
+    scope: The whole claim. The shifts are taken as sets of moments in [0, 24), and no finite set of numbers n gives shifts
+      that cover [0, 24). [0, 24] and [0, 24) are taken as spaces of their own, with the definition of the page.
+- id: table
+  place: the table
+  claim: A finite space is compact for every topology. The numbers 1/n for n = 1, 2, 3, … together with 0 form a compact
+    set, and without 0 they do not. [0, 1] is compact. R is not compact; the intervals from −n to n cover it and no finitely
+    many of them do. The strings N → {0, 1}, where a set is open if for each string in it some finite beginning guarantees
+    that one is in it, form a compact space. If no finitely many members of a family of sets cover all strings with a given
+    finite beginning, then this is so for one of the two beginnings that are longer by one sign.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/CompactSpaces.lean
+    declaration: Arche.Drills.Claims.CompactSpaces.table
+    scope: The whole claim, line by line. The strings are the maps from N to a set of two signs, with the open sets written
+      out in the words of the page. The last part holds for every family of sets of strings, open or not, and for beginnings
+      of every length, 0 included.
+- id: move
+  place: The move it allows
+  claim: Let X be compact and f from X to R continuous. For each x the z with |f(z) − f(x)| < 1 form an open set containing
+    x; there is a bound M with f(x) < M for all x. If X is not empty and no point has a largest value, the sets V_y of all
+    x with f(x) < f(y) are open and cover X, and for any finitely many y_1, …, y_n (n ≥ 1) one of the points y_i lies in
+    none of the V_{y_1}, …, V_{y_n}; so f has a largest value at some point. For f(x) = x on the numbers with 0 < x < 1
+    the sets V_y cover, and no finitely many of them do.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/CompactSpaces.lean
+    declaration: Arche.Drills.Claims.CompactSpaces.move
+    scope: 'The whole claim, for all spaces. What does not need compactness is proved without it: that the sets V_y are
+      open and cover if there is no largest value, and that one of finitely many points y_1, …, y_n lies in none of their
+      V. The bound and the largest value are proved for compact X.'
+- id: places
+  place: Compactness is this passage
+  claim: 'For a space X are equivalent: (a) from every family of open sets that covers X finitely many cover X; (b) every
+    family P of open sets such that each point of X lies in a member of P, the empty set is a member and the union of any
+    two members is a member, has X as a member.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/CompactSpaces.lean
+    declaration: Arche.Drills.Claims.CompactSpaces.places
+    scope: The whole claim, for every space X, with both conditions written out in the words of the page. A further theorem
+      shows that (a) is compactness in Mathlib.
+- id: rivals
+  place: the second table
+  claim: Every space is covered by finitely many open sets. If from every family of arbitrary subsets that covers X finitely
+    many cover X, then X is finite, and conversely. For every r > 0 finitely many balls of radius r with centres in the
+    space cover the numbers with 0 < x < 1, and this space is not compact; a complete metric space with this property for
+    every r > 0 is compact. A metric space is compact exactly when every sequence in it has a convergent subsequence. A
+    subset of Rⁿ is compact exactly when it is closed and bounded.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/CompactSpaces.lean
+    declaration: Arche.Drills.Claims.CompactSpaces.rivals
+    scope: The whole claim. The numbers with 0 < x < 1 have the usual distance and are a space of their own. Bounded means
+      that some R satisfies |x| ≤ R for all x in the set, with the Euclidean length, and n = 0 is included.
+- id: neighbours
+  place: Its neighbours
+  claim: X is compact exactly when for every family of closed sets of which any finitely many have a common point all have
+    a common point. With the distance min(|x − y|, 1) the real numbers are a metric space with the usual open sets, closed
+    in itself and bounded, and not compact.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/CompactSpaces.lean
+    declaration: Arche.Drills.Claims.CompactSpaces.neighbours
+    scope: The whole claim. Among any finitely many closed sets is also the choice of none, whose common points are all
+      points of X; so the first part holds for the empty space too. The ideals form a sequence in which each is contained
+      in the next.
+- id: compact-element
+  place: Its neighbours, a finitely generated ideal
+  claim: In an ordered set in which every family has a least upper bound, call c compact if for every family whose least
+    upper bound is ≥ c, the least upper bound of some finitely many members is ≥ c. A space X is compact exactly when X
+    is such an element among the open sets of X ordered by inclusion. An ideal of a commutative ring is finitely generated
+    exactly when it is such an element among the ideals ordered by inclusion.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/CompactSpaces.lean
+    declaration: Arche.Drills.Claims.CompactSpaces.compact_element
+    scope: The whole claim. An ordered set in which every family has a least upper bound is a complete lattice in Mathlib,
+      and the notion is written out in the words of the claim; no members at all are among the finitely many. The open sets
+      of X and the ideals of a commutative ring are ordered by inclusion, and an ideal is finitely generated if some finite
+      set generates it.
+- id: subset
+  place: the definition in plain words
+  claim: A subset K of a space X is compact as a space of its own, with the sets K ∩ U for U open in X as open sets, exactly
+    when from every family of open sets of X whose union contains K finitely many have a union that contains K.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/CompactSpaces.lean
+    declaration: Arche.Drills.Claims.CompactSpaces.subset
+    scope: The whole claim, for every subset of every space. It is also proved that the sets K ∩ U with U open in X are
+      the open sets of K as a subspace in Mathlib.
+- id: problems
+  place: Problems
+  claim: (1) If X is compact and f from X to Y is continuous and onto, Y is compact. There is no continuous map from [0,
+    1] onto the numbers with 0 < x < 1. (2) If F₁ ⊇ F₂ ⊇ … are non-empty closed subsets of a compact space, some point lies
+    in all of them. On R the sets of all x ≥ n are closed, non-empty and decreasing and have no common point.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/CompactSpaces.lean
+    declaration: Arche.Drills.Claims.CompactSpaces.problems
+    scope: The whole claim. The sets in part (2) are numbered from 0, and on R they are the sets of all x ≥ n for n = 0,
+      1, 2, …

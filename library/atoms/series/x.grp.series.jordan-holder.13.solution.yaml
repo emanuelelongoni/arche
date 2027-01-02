@@ -21,6 +21,22 @@ references:
 - grp.series.composition-factors-of-products
 - grp.series.eg-groups-without-composition-series
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The conclusion that a composition series of length $0$ makes $H$ trivial uses the definition of a composition series.
+- atom: grp.series.composition-factors-of-products
+  capability: apply
+  reason: It gives that $H$ has a composition series and that $l(G\times H)=l(G)+l(H)$.
+- atom: grp.series.abelian-composition-series
+  capability: apply
+  reason: It excludes a composition series for the infinite abelian group $V$ constructed in part (b).
+- atom: grp.products.direct-product
+  capability: read
+  reason: The map $(x_1,x_2,x_3,\dots)\mapsto((x_2,x_3,\dots),x_1)$ is an isomorphism onto the direct product $V\times\mathbb{Z}/2$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The proof uses the isomorphisms $G\cong G\times H$ and $V\cong V\times C_2$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]]: the composition length is preserved by isomorphism and adds

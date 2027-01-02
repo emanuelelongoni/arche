@@ -5,6 +5,8 @@ status: draft
 commission: the reading "when-do-roots-coincide" of the inquiry "places-for-a-field" in docs/proposals/levels, for issue 1294 (docs/commissions/first-readings/README.md)
 checks: dev.fld.embeddings.perfect.roots-coincide/checks/
 mathematics: dev.fld.embeddings.perfect.roots-coincide/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: fld.embeddings.count, capability: apply}
   - {atom: fld.embeddings.separable, capability: apply}
@@ -58,6 +60,8 @@ The square $(X-r)^2$ divides $f$ exactly if $X-r$ divides $h$, that is, if $h(r)
 :::
 
 So the multiple roots of a polynomial $f\ne0$ are the common roots of $f$ and $f'$, in every field. And this has a consequence that no graph shows. There is a common root in some larger field exactly if $f$ and $f'$ have a common factor over $K$ that is not constant. And [common factors][^common] can be found by division, without leaving $K$. So one can find out whether $f$ has a multiple root *anywhere*, in any extension, and never see a root.
+
+::live fld-embeddings/shared-factor
 
 [^common]: If $f'=0$, then $f$ itself is the common factor. Otherwise divide $f$ by $f'$, then $f'$ by the remainder, and so on, as with whole numbers. If the last divisor is a constant, one can write $uf+vf'=1$ with polynomials $u,v$ over $K$, and then no field contains a common root. If it is not constant, it has a root in [some extension](/atom/ring.splitting.root). [The statement](/atom/ring.multiple.coprime)
 
@@ -126,7 +130,7 @@ So the trouble needs a field that is infinite, and in which $p=0$. The standard 
 
 ::drills perfect
 
-Among the integers modulo a prime $p$ nothing has to be looked for: each element is its own $p$th root, since $a^p\equiv a$. [When does a power return to 1?](/read/dev.grp.cosets.fermat-euler.what-powers-do) In a larger finite field the root is there too, but it is usually another element.
+Among the integers modulo a prime $p$ nothing has to be looked for: each element is its own $p$th root, since $a^p\equiv a$. [When does a power return to 1?](/read/dev.grp.cosets.fermat-euler.what-powers-do) In a larger finite field the root is there too, but for an element that is not an integer modulo $p$ it is another element.
 
 :::recall guess
 How much of the trick has survived?

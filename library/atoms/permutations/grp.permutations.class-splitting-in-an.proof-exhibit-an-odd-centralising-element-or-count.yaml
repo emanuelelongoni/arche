@@ -76,3 +76,7 @@ requires:
 - atom: grp.permutations.centraliser-distinct-cycle-lengths
   capability: apply
   reason: Use the all-even centraliser and its order in the case of distinct odd lengths.
+lean:
+  path: lean/Arche/Lessons/Astra/PermutationsClassSplitting1/Split.lean
+  declaration: Arche.Lessons.Astra.PermutationsClassSplitting1.Split.certificate
+  scope: Full partition criterion, both half sizes and one class otherwise. The certificate assumes n at least 2. It includes the even cycle and the fixed-point swap. For two cycles of equal odd length k it proves that some product of k disjoint transpositions is odd, commutes with x and exchanges the two cycles, without saying that it is the entrywise exchange written in the proof. The 3-cycle in degree five and the exception in degree one are separate lemmas of the same file.

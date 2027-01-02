@@ -23,6 +23,25 @@ references:
 - grp.products.internal-direct-product-equivalents
 - grp.series.false-complemented-normal-subgroup-is-a-direct-factor
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The domain of the displayed map is the external direct product $A_3\times K$, whose componentwise product produces $(aa')(kk')$.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The check for being a homomorphism compares $(aa')(kk')$ with $(ak)(a'k')$ and uses the product rule for group homomorphisms.
+- atom: grp.products.multiplication-homomorphism-iff-commute
+  capability: apply
+  reason: Rewriting the homomorphism condition yields $a'k=ka'$ for all $a'\in A_3$ and $k\in K$, the commuting criterion for a multiplication map.
+- atom: grp.products.internal-direct-product-equivalents
+  capability: apply
+  reason: The solution says that a normal complement gives a direct product and therefore forces elements of $K$ to commute with $A_3$.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: It shows that the transposition subgroup $K$ is not normal in $S_3$, so the commuting condition fails.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The explicit products involving a transposition and the $3$-cycle are computed from the definition of permutation cycles.
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]]: a normal subgroup and a complement give a semidirect product,

@@ -1,0 +1,18 @@
+id: ana.integrate.layers
+kind: statement
+cluster: ana-integrate
+status: draft
+title: The integral from horizontal layers
+gist: An integral is the area under the function that tells how large the sets above each height are.
+body: |-
+  Let $\mu$ be a measure on $X$ and $f:X\to[0,\infty]$ measurable. Then
+  $$\int f\,d\mu=\int_0^\infty\mu(\{x:f(x)>t\})\,dt.$$
+  If $f$ has only the values $0,1,2,\ldots$ and $\infty$, this is $\sum_{n\ge1}\mu(\{f\ge n\})$.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+requires:
+- atom: ana.measure.space
+  capability: read
+  reason: Know the integral of a function that is not negative.

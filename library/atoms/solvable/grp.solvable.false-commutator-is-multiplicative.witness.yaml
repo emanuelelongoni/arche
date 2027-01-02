@@ -13,3 +13,10 @@ source:
 refutes: grp.solvable.false-commutator-is-multiplicative
 references:
 - grp.solvable.commutator-identities
+requires:
+- atom: grp.solvable.commutator
+  capability: apply
+  reason: Computing $[ab, c] = e$ and $[a,c] = [b,c] = (1\,2\,3)$ uses the defining formula for commutators.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The counterexample uses the elements $a = b = (1\,2)$ and $c = (1\,2\,3)$ of $S_3$, together with their products and inverses.

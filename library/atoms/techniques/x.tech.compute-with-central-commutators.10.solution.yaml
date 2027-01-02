@@ -25,6 +25,31 @@ references:
 - grp.zoo.false-exponent-p-means-abelian
 - tech.compute-with-central-commutators
 - tech.compute-with-central-commutators.eg-power-map-into-the-centre
+requires:
+- atom: grp.solvable.power-of-product-with-central-commutator
+  capability: apply
+  reason: 'It supplies the formula used in step 2: with central $[y,x]$ of order dividing $p$, it yields $(xy)^p=x^p y^p$ for all $x,y$.'
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: It turns the statement that $xZ(G)$ has order $p$ into $x^p \in Z(G)$ rather than $x^p=e$, exposing the error in step 4.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The corrected conclusion is membership in $Z(G)$, and centrality is used in the argument that $G = \langle x, y \rangle$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The element $[x,y]$ belongs to $G'=Z(G)$, and the first step concerns this derived subgroup.
+- atom: grp.foundations.generated-by-commuting
+  capability: apply
+  reason: If the commutator $[x,y]$ were trivial, then $x$ and $y$ would commute and, together with the central elements, generate an abelian group.
+- atom: grp.pgroups.non-abelian-order-p-cubed-odd
+  capability: apply
+  reason: It supplies the model $C_{p^2} \rtimes C_p$ that serves as the witness group $M$ with an element of order $p^2$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Since $Z(G)$ has order $p$, the nontrivial element $[x,y]$ generates all of it, hence $Z(G)=\langle [x,y]\rangle$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Choosing lifts of generators of $G/Z(G)$ gives $G = \langle x, y \rangle Z(G)$, which uses the quotient and its cosets.
 annotations:
   technique_note:
   - '[[tech.compute-with-central-commutators]], in steps 1 to 3; the error is in reading the quotient.'

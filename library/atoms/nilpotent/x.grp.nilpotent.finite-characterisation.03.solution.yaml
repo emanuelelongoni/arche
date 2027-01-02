@@ -26,6 +26,28 @@ references:
 - grp.sylow.order-pq
 - tech.recognise-a-product-from-inside
 - tech.squeeze-by-coprime-divisibility
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The step taking a Sylow $q$-subgroup $Q$ and checking that each $P_i$ is a Sylow subgroup of $N$ uses the definition of a Sylow subgroup.
+- atom: grp.sylow.existence
+  capability: apply
+  reason: A Sylow $q$-subgroup $Q$ exists with the full $q$-part of the order, which is needed before the count $|NQ| = |N| |Q| = |G|$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Since each $P_i$ is the only Sylow subgroup for its prime, this theorem makes it normal in $G$.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: Because $|N|$ is prime to $q$ and $Q$ has prime-power order, the intersection $N\cap Q$ is trivial.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The product formula gives $|NQ| = |N| |Q| = |G|$, and hence $G=NQ$.
+- atom: grp.nilpotent.finite-characterisation
+  capability: apply
+  reason: The $P_i$ are normal Sylow subgroups of $N$, so this characterisation gives that $N$ is nilpotent.
+- atom: grp.nilpotent.direct-product-of-sylows.proof-normal-subgroups-of-coprime-order-commute
+  capability: apply
+  reason: The proof of the partial products shows that normal subgroups of distinct prime-power orders have normal products of order $|P_1|\cdots|P_i|$, giving the internal direct product $N=P_1\cdots P_m$ of order $|G|/|G|_q$.
 annotations:
   technique_note:
   - '[[tech.squeeze-by-coprime-divisibility]], [[tech.recognise-a-product-from-inside]].'

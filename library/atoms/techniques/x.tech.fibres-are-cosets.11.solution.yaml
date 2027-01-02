@@ -19,6 +19,28 @@ references:
 - grp.cosets.index-two-contains-squares
 - grp.cosets.index-two-normal
 - grp.cosets.left-right-bijection
+requires:
+- atom: grp.cosets.left-cosets-partition
+  capability: apply
+  reason: The proof uses that the left cosets of $H$ partition $G$, so with two cosets they are $H$ and its complement.
+- atom: grp.cosets.right-cosets-partition
+  capability: apply
+  reason: The same partition statement is needed for the right cosets of $H$ to identify them as $H$ and the complement.
+- atom: grp.cosets.left-right-bijection
+  capability: apply
+  reason: The observation that there are as many right cosets as left cosets is supplied by inversion of cosets.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The step $gH=Hg$ compares the left coset $gH$ with the right coset $Hg$ through $g$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Multiplying $gH=Hg$ on the right by $g^{-1}$ gives the condition $gHg^{-1}=H$ for normality.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The rejection of the claim about order $2$ turns on the order of $1$ in the additive group $\mathbb{Z}/4$, where it is $4$.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The counterexample takes the subgroup $\lbrace 0,2\rbrace$ and the element $1$ in the additive group of $\mathbb{Z}/4$.
 annotations:
   technique_note:
   - None from the registry. The proof compares two partitions of $G$, into left and into right cosets,

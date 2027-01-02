@@ -21,12 +21,25 @@ techniques: []
 references:
 - grp.foundations.powers-in-a-monoid
 - grp.zoo.units-mod-n
+requires:
+- atom: grp.foundations.generalised-associativity
+  capability: apply
+  reason: Generalised associativity rewrites $b_1\cdots b_n$ as $b_1\cdots b_{j-1}(a_n y)$ and then as $b_1\cdots b_{j-1}\,b_{j+1}\cdots b_n\,a_n$.
+- atom: grp.foundations.commutative-operation
+  capability: read
+  reason: Commutativity gives the single step $a_n y=y a_n$ that moves $a_n$ to the end of the product.
 annotations:
   technique_note:
-  - None from the registry. The proof is an induction on the number of factors in which one chosen factor,
-    $a_n$, is moved to its place.
+  - None from the registry. The proof is an induction on the number of factors in which one chosen factor, $a_n$,
+    is moved to its place.
   related_uses:
-  - Proof B of law 3 in [[grp.foundations.powers-in-a-monoid]] rearranges the factors of $(ab)^n$ by swaps,
-    using only that $a$ and $b$ commute. In a finite abelian group this exercise makes the product of
-    all the elements well defined, which is how $a^{\lvert G \rvert} = e$ is proved for abelian groups
-    later in this cluster without Lagrange's theorem; compare the units modulo $n$ ([[grp.zoo.units-mod-n]]).
+  - The factor-counting proof of law 3 in [[grp.foundations.powers-in-a-monoid]] rearranges the factors of $(ab)^n$
+    by swaps, using only that $a$ and $b$ commute. In a finite abelian group this exercise makes the product of
+    all the elements well defined, which is how $a^{\lvert G \rvert} = e$ is proved for abelian groups later in
+    this cluster without Lagrange's theorem; compare the units modulo $n$ ([[grp.zoo.units-mod-n]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B11.lean
+  declaration: Arche.Lessons.Sol.L1.B11.product_independent_of_order
+  scope: For every commutative semigroup, and every semigroup whose chosen factors commute in pairs, the product
+    of n at least 1 factors is unchanged by any permutation. Products are formed in the semigroup with an identity
+    adjoined.

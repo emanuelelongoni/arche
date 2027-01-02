@@ -55,9 +55,8 @@ references:
 - grp.permutations.even-and-odd
 annotations:
   uses_note:
-  - '[[grp.permutations.centraliser-of-permutation]], [[grp.permutations.disjoint-permutations-commute]],
-    [[grp.cosets.class-size-is-index]], [[grp.cosets.lagrange]]; for part 3 [[grp.permutations.sign-of-a-cycle]],
-    [[grp.permutations.sign]], [[grp.permutations.even-and-odd]].'
+  - '[[grp.permutations.centraliser-of-permutation]], [[grp.permutations.disjoint-permutations-commute]], [[grp.cosets.class-size-is-index]],
+    [[grp.cosets.lagrange]]; for part 3 [[grp.permutations.sign-of-a-cycle]], [[grp.permutations.sign]], [[grp.permutations.even-and-odd]].'
   packaging:
   - 'Direct: a special case of the theorem.'
 requires:
@@ -79,3 +78,8 @@ requires:
 - atom: grp.permutations.sign
   capability: apply
   reason: Extend evenness to all products of those generators.
+lean:
+  path: lean/Arche/Lessons/Astra/PermutationsConjugacy2/Distinct.lean
+  declaration: Arche.Lessons.Astra.PermutationsConjugacy2.Distinct.certificate
+  scope: All three conclusions for any full disjoint cycle presentation with distinct lengths. Includes equality
+    with integer-power products, abelianness, both counts and the odd-length sign implication.

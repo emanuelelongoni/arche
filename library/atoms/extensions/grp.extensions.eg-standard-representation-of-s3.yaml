@@ -18,3 +18,10 @@ source:
   last: 383
 references:
 - grp.extensions.irreducibles-of-abelian-groups
+requires:
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The action of $S_3$ on $F^3$ and the irreducibility of the plane $S$ use the definitions of representation and invariant subspace.
+- atom: grp.extensions.irreducibles-of-abelian-groups
+  capability: apply
+  reason: The contrapositive of part 2 gives that the non-abelian finite group $S_3$ has an irreducible complex representation of dimension greater than $1$, and the plane $S$ supplies one of dimension $2$.

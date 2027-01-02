@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The question requires a normal subgroup isomorphic to $S_3$, so the normality condition is part of what is asked.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The groups to be counted contain a copy of the specific group $S_3$ as a normal subgroup.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Counting isomorphism types of such groups $G$ uses the definition of isomorphic groups and isomorphism classes.

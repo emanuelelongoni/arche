@@ -31,6 +31,25 @@ references:
 - tech.trap-a-commutator-in-two-normal-subgroups
 - x.grp.extensions.all-sylow-cyclic.08
 - x.grp.solvable.derived-subgroup.08
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The ordering follows how the commutators lie in $N$ and in $G'$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Line C and Line G use that a commutator lies in $G'$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Lines G and H use the centre $Z(G)$ and its quotient over $N$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Line E uses the normality of $N$ to place the commutator in $N$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Lines A and H work in $G/N$, with commutators of cosets and the subgroup $Z(G)/N$.
+- atom: grp.solvable.commutator-trivial-iff-commute
+  capability: apply
+  reason: It turns $[g, h]$ being trivial into membership in $Z(G)$ and similarly handles the commutator in the first inclusion.
 annotations:
   technique_note:
   - '[[tech.trap-a-commutator-in-two-normal-subgroups]], twice: once for $[n, g]$ and once for $[g, h]$.

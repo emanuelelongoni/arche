@@ -23,6 +23,13 @@ source:
   original: true
 references: []
 proves: ana.deriv.newton
+techniques:
+- atom: tech.linearise
+  citation: One step replaces $f$ by its tangent at $x$ and takes the zero of the tangent. Tangent and function
+    differ by a term with $(z-x)^2$, so the new error is at most a multiple of the old one squared.
+  distance: 1
+  span:
+  - s2
 requires:
 - atom: ana.deriv.taylor
   capability: apply

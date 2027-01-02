@@ -16,3 +16,10 @@ source:
   last: 102
 references:
 - grp.solvable.commutator-identities
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The commutator is a product of two elements and their inverses.
+- atom: grp.cosets.conjugate
+  capability: recognise
+  reason: A commutator is a conjugate of one element times the inverse of that element.

@@ -13,3 +13,19 @@ source:
   first: 210
   last: 216
 references: []
+requires:
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The group $G$ is assumed to be the internal direct product of $H_1$ and $H_2$, which is why each element can be written $h_1h_2$ in the displayed map.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The subgroup divided out, $N_1N_2$, is the set of all products of an element of $N_1$ with an element of $N_2$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: 'Both sides of the isomorphism are built from quotient groups: $G/(N_1N_2)$, $H_1/N_1$ and $H_2/N_2$.'
+- atom: grp.products.direct-product
+  capability: read
+  reason: The right-hand side $H_1/N_1\times H_2/N_2$ is an external direct product, whose elements are pairs of cosets.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The proposition asserts that $G/(N_1N_2)$ and $H_1/N_1\times H_2/N_2$ are isomorphic by an explicit map.

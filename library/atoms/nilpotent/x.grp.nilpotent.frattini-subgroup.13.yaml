@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The hypothesis speaks of every maximal subgroup of $G$, so that notion must be understood.
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis is about the index of each maximal subgroup, so the reader needs the definition of index.

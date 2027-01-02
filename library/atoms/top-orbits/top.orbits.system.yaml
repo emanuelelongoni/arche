@@ -1,0 +1,45 @@
+id: top.orbits.system
+kind: definition
+cluster: top-orbits
+status: draft
+title: One map, repeated
+gist: The words for what happens to a point when the same map is applied to it again and again.
+body: |-
+  Let $X$ be a set and $T:X\to X$ a map. The pair $(X,T)$ is called a *system*. One thinks of the points of $X$ as states, and of $T$ as the step from one moment to the next. For $n\ge0$ let $T^n$ be the map $T$ applied $n$ times, so $T^0$ is the identity and $T^{m+n}=T^m\circ T^n$.
+
+  *Orbits*
+
+  The *orbit* of $x\in X$ is the set of all points $T^n(x)$ with $n\ge0$. The point $T^n(x)$ is where $x$ is at the *time* $n$.
+
+  - $x$ is a *fixed point* if $T(x)=x$.
+  - $x$ is *periodic* if $T^n(x)=x$ for some $n\ge1$. The least such $n$ is its *least period*. The orbit is then called a *cycle*.
+  - $x$ is *eventually periodic* if some point of its orbit is periodic.
+
+  *Sets that are not left*
+
+  A set $A\subseteq X$ is *invariant* if $T(A)\subseteq A$. Then $T$ restricts to a map $A\to A$, and $A$ is a system itself. Every orbit is invariant.
+
+  *What is not asked*
+
+  The set $X$ has no other structure here, and $T$ need not be injective. Two points may be joined for ever after one step, and there may be no way to tell where a point came from. When $X$ is a space and $T$ is continuous, more can be said about orbits that never repeat.
+
+  *An example*
+
+  Let $X$ be the circle $\mathbb R/\mathbb Z$ of real numbers modulo $1$, and let $D(x)=2x$. The orbit of $\frac16$ is $\frac16,\frac13,\frac23,\frac13,\ldots$ So $\frac16$ is eventually periodic and not periodic, and $\frac13$ has the least period $2$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.maps.composite
+  capability: read
+  reason: Know injective, surjective and bijective maps and their composites.
+parts:
+- id: orbits
+  title: Orbits
+- id: sets-that-are-not-left
+  title: Sets that are not left
+- id: what-is-not-asked
+  title: What is not asked
+- id: an-example
+  title: An example

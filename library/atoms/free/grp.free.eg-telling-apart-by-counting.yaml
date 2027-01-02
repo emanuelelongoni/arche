@@ -17,3 +17,10 @@ source:
   last: 527
 references:
 - grp.free.invariants-from-presentations
+requires:
+- atom: grp.free.invariants-from-presentations
+  capability: apply
+  reason: Statement 1 makes the counts of homomorphisms an isomorphism invariant, and statement 3 gives the $2^2$ and $2^1$, $3^0$ and $3^1$ values from the matrix ranks.
+- atom: lin.systems.rank
+  capability: read
+  reason: It defines matrix rank, needed to read the ranks $0, 1, 2$ from the displayed matrices modulo $2$ and $3$.

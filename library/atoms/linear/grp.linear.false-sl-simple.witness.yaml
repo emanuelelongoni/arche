@@ -15,3 +15,28 @@ source:
 refutes: grp.linear.false-sl-simple
 references:
 - grp.linear.normal-subgroups-of-sl-and-gl
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The reader must know which group $SL_2(\mathbb{F}_5)$ is before the matrix $-I$ and the quoted order $120$ can mean anything.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The witness compares a normal subgroup of $SL_2(\mathbb{F}_5)$ with the quotient group $PSL_2(\mathbb{F}_5)$, so that projective group must be understood.
+- atom: grp.linear.order-of-sl
+  capability: apply
+  reason: The quoted value that $SL_2(\mathbb{F}_5)$ has order $120$ makes the centre of order $2$ a proper subgroup.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: The identification of the centre as $\lbrace I, -I \rbrace$ is needed to see the displayed subgroup of order $2$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The refutation turns on what it means for a group to fail to be simple, namely to have a proper non-trivial normal subgroup.
+- atom: grp.linear.psl2-f5-f7-simple
+  capability: apply
+  reason: The claim is refuted only because $PSL_2(\mathbb{F}_5)$ really is simple, which is the result quoted for that fact.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B12.lean
+  declaration: Arche.Lessons.Sol.L4.B12.sl_not_simple
+  scope: SL_2(F_5) of order 120 is not simple while PSL_2(F_5) is, the claim is false, normal subgroups lie in the
+    centre or are everything outside the two exceptions, SL_n(F_q) is then simple exactly when the centre is trivial,
+    that is gcd(n,q-1) = 1, with the stated answers for SL_2, SL_3 and SL_n(F_2), n at least 3.

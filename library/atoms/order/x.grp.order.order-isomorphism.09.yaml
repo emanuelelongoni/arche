@@ -15,3 +15,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.subgroups-form-a-complete-lattice
+  capability: read
+  reason: The question orders the subgroups of $G$ by containment when it asks for the shape of the poset they form.
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: Two such posets have the same shape only when they are order isomorphic, so this is the extraction asked of the reader.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The subgroup $Z(D_4)$ in part (a) is the centre, and its meaning as the elements commuting with everything is needed to identify $N$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (a) concerns the particular group $D_4$, so its presentation and elements must be available.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (d) concerns the quaternion group $Q_8$ and the subgroup $\lbrace \pm 1 \rbrace$ inside it.

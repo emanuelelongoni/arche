@@ -1,0 +1,35 @@
+id: grp.obey.three-orders
+kind: statement
+cluster: grp-obey
+status: draft
+title: When the orders of a, b and ab leave a finite group
+gist: For l, m, n at least 2 the largest group in which a, b and ab have orders dividing l, m, n is finite exactly
+  if 1/l + 1/m + 1/n > 1, and in it the three orders are exactly l, m, n.
+body: |-
+  Let $l,m,n\ge2$ be whole numbers and
+  $$T=\langle a,b\mid a^l,\ b^m,\ (ab)^n\rangle .$$
+
+  (a) In $T$ the elements $a$, $b$, $ab$ have exactly the orders $l$, $m$, $n$.
+
+  (b) If $\frac1l+\frac1m+\frac1n\le1$, then $aba^{-1}b^{-1}$ has infinite order. So $T$ is infinite.
+
+  (c) If $\frac1l+\frac1m+\frac1n>1$, then $T$ is finite.
+
+  *The orders 2, 3, n.* Here $T$ has $6,12,24,60$ elements for $n=2,3,4,5$, and is infinite from $n=6$ on. One number shows the change. There are matrices for $a$ and $b$ up to sign for which the commutator has the trace $4\cos^2\frac\pi n-1$. For $n=2,\dots,7$ this is
+  $$-1,\quad 0,\quad 1,\quad 1.618\dots,\quad 2,\quad 2.246\dots,$$
+  and the powers of a matrix with determinant $1$ and such a trace from $2$ on, if it is not the identity, never come back to $1$ or $-1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.free.triangle-presentation
+  capability: read
+  reason: The groups given by the orders of two elements and of their product.
+- atom: grp.free.polyhedral-presentations
+  capability: compare
+  reason: The finite cases with the orders 2, 3 and at most 5.
+relations:
+- relation: illuminates
+  target: geo.tilings.poincare
+  reason: There triangles with such angles tile a sphere, a plane or a hyperbolic plane.

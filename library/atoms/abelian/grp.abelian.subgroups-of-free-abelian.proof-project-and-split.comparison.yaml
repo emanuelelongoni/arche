@@ -2,7 +2,7 @@ id: grp.abelian.subgroups-of-free-abelian.proof-project-and-split.comparison
 kind: comparison
 cluster: abelian
 status: draft
-body: '**Comparing with lesson 02, and the second idea.** This is the induction of Proof B of the theorem
+body: '**Comparing with lesson 02, and the second idea.** This is the induction of the lifting proof of the theorem
   on subgroups of $n$-generated groups ([[grp.abelian.subgroups-of-n-generated.proof-lift-to-z-n]]) with
   one thing added. There the same projection produced $n$ generators of $H$: generators of $H_0$ and one
   element $w$ with $\pi(w) = d$. Here the splitting theorem says that $H$ is the direct sum of $H_0$ and
@@ -22,3 +22,22 @@ references:
 - grp.abelian.aligned-bases
 - grp.abelian.subgroups-of-n-generated.proof-lift-to-z-n
 - x.grp.abelian.generators.14
+requires:
+- atom: grp.abelian.subgroups-of-free-abelian.proof-project-and-split
+  capability: recognise
+  reason: This is the projection-and-split proof whose induction is being compared with the other arguments.
+- atom: grp.abelian.subgroups-of-n-generated.proof-lift-to-z-n
+  capability: recognise
+  reason: The comparison identifies the projection-and-split proof as the lifting proof of lesson 02 with the independence of the generators added.
+- atom: grp.abelian.aligned-bases.proof-extremal-homomorphism
+  capability: recognise
+  reason: This is the different-idea proof starting with a homomorphism $\mathbb{Z}^n \to \mathbb{Z}$ whose image of $H$ is $d\mathbb{Z}$ with $d$ least.
+- atom: grp.abelian.aligned-bases
+  capability: apply
+  reason: That different proof yields a basis $f_1, \dots, f_n$ of $\mathbb{Z}^n$ with $d_1 f_1, \dots, d_k f_k$ a basis of $H$.
+- atom: grp.abelian.surjection-onto-free-splits
+  capability: apply
+  reason: The splitting theorem is what makes $H$ the direct sum of $H_0$ and $\langle w \rangle$, giving the independence missing from lesson 02.
+- atom: grp.abelian.subgroups-of-free-abelian
+  capability: state
+  reason: The comparison is about the subgroup theorem for $H$, so the statement fixing the subgroup and its rank conclusion is needed.

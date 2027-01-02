@@ -23,6 +23,16 @@ references:
 - grp.solvable.central-commutator-powers
 - grp.solvable.commutator-identities
 - tech.expand-a-commutator-of-products
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: Writing $c^2=[x,y^2]=[x^2,y]$ uses the meaning of the commutator bracket.
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: The second and first product rules $[a,uv]=[a,u](u[a,v]u^{-1})$ and $[uv,w]=(u[v,w]u^{-1})[u,w]$ drive both computations.
+- atom: grp.foundations.commuting-elements
+  capability: apply
+  reason: The reductions $ycy^{-1}=c$ and $xcx^{-1}=c$ use the hypothesis that $c$ commutes with $y$ and with $x$.
 annotations:
   technique_note:
   - '[[tech.expand-a-commutator-of-products]].'

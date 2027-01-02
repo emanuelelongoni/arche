@@ -1,0 +1,30 @@
+id: alg.points.sentences
+kind: statement
+cluster: alg-points
+status: draft
+title: The algebra of sentences
+gist: Up to provable equivalence the propositional formulas form the free Boolean algebra on the letters, a formula
+  can be proved exactly if it equals 1, and the ultrafilters are the valuations.
+body: |-
+  Consider the propositional formulas in the letters of a set $P$ that is not empty, with the axioms and the rule of [[logic.models.propositional]]. Write $A\vee B$ for $\neg A\to B$ and $A\wedge B$ for $\neg(A\to\neg B)$. Call $A$ and $B$ equivalent if $\vdash A\to B$ and $\vdash B\to A$. Let $[A]$ be the class of $A$ and $\mathcal L$ the set of the classes.
+
+  (a) With $[A]\vee[B]=[A\vee B]$, $[A]\wedge[B]=[A\wedge B]$ and $[A]'=[\neg A]$ the set $\mathcal L$ is a Boolean algebra. We have $[A]\le[B]$ if and only if $\vdash A\to B$, and $[A]=1$ if and only if $\vdash A$.
+
+  (b) For every Boolean algebra $B$ and every map $f:P\to B$ there is exactly one homomorphism $\mathcal L\to B$ with $[p]\mapsto f(p)$ for all $p\in P$.
+
+  (c) For an ultrafilter $F$ in $\mathcal L$ let $v_F$ be the valuation for which $p$ is true exactly if $[p]\in F$. Then $F\mapsto v_F$ is a bijection from the ultrafilters to the valuations, and every formula $A$ is true for $v_F$ exactly if $[A]\in F$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.models.propositional
+  capability: read
+  reason: Formulas, axioms and derivations.
+- atom: logic.models.boolean-ultrafilter
+  capability: read
+  reason: Ultrafilters.
+relations:
+- relation: illuminates
+  target: alg.laws.derivation
+  reason: There too an algebra is made out of what can be derived.

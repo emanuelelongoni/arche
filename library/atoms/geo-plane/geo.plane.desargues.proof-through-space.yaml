@@ -20,6 +20,25 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: The construction chooses $\sigma\in K$ different from $0,1,a,b,c$ and divides by differences such as $\sigma-a$.
+- atom: geo.affine.flat
+  capability: read
+  reason: The proof uses lines and planes in $K^3$ and concludes collinearity of $P,Q,R$ from their lying in the intersection of two planes.
+- atom: geo.affine.meet
+  capability: read
+  reason: It gives that two distinct planes through $S$ and $S'$ meet exactly in the line $A_1B_1$ and that $\Pi_1$ meets $\Pi$ in a line.
+- atom: geo.affine.independent
+  capability: read
+  reason: The non-collinearity of $A,B,C$ and of $A_1,B_1,C_1$ is used to show that the relevant planes are different and that the three lifted points are not on one line.
+- atom: ring.fractions.polynomials
+  capability: apply
+  reason: When $K$ is too small, a rational function field over $K$ supplies the required larger field with a new element available.
+- atom: lin.rank.extension-field
+  capability: apply
+  reason: Passing to the larger field does not change the incidence relations or the linear independence of the points of the figure.
 proves: geo.plane.desargues
 parts:
 - id: idea
@@ -43,6 +62,12 @@ hypotheses:
 - hypothesis: Each pair of corresponding sides lies on two different lines with a common point.
   used_in:
   - s2
+techniques:
+- atom: tech.enlarge-the-problem
+  citation: In the plane there is no room for the argument. The two triangles are shadows of one triangle in space,
+    and there $P,Q,R$ lie in two different planes, so on the line where these meet.
+  distance: 1
+  span: whole
 lean:
   path: lean/Arche/Lessons/PlaneGeometry/Desargues.lean
   declaration: Arche.Lessons.PlaneGeometry.Desargues.space

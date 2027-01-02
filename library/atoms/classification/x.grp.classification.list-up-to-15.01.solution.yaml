@@ -9,8 +9,8 @@ body: |-
 
   (a) The groups of order $10$ are $C_{10}$, with one element of order $2$, and $D_5$, with five.
   (b) The groups of order $8$ have $1, 3, 7, 5, 1$ elements of order $2$ ($C_8$, $C_4 \times C_2$, $C_2^3$, $D_4$, $Q_8$). Only $D_4$ has five.
-  (c) The groups of order $12$ with one element of order $2$ are $C_{12}$ and $\mathrm{Dic}_3$, and $C_{12}$ has an element of order $12$.
-  (d) $C_{14}$ is abelian, so its centre is the whole group; $D_7$ has trivial centre, since only $e$ commutes with all turns and all reflections of a polygon with an odd number of corners.
+  (c) The groups of order $12$ have $1, 3, 3, 7, 1$ elements of order $2$ ($C_{12}$, $C_6 \times C_2$, $A_4$, $D_6$, $\mathrm{Dic}_3$). So $C_{12}$ and $\mathrm{Dic}_3$ are left. $C_{12}$ has an element of order $12$, and the elements of $\mathrm{Dic}_3$ have the orders $1, 2, 3, 4, 6$.
+  (d) $C_{14}$ is abelian, so its centre is the whole group. $D_7$ has trivial centre: a reflection does not commute with the turn $r$, since it inverts it, and $r^i$ commutes with a reflection only if $r^{2i} = e$, so only if $7$ divides $i$.
 source:
   path: lessons/groups/classification/07-list-up-to-15.md
   first: 406
@@ -18,17 +18,40 @@ source:
 solves: x.grp.classification.list-up-to-15.01
 techniques:
 - atom: tech.eliminate-from-a-complete-list
-  citation: '[[tech.eliminate-from-a-complete-list]]: each part computes one invariant on every group
-    of a complete list and keeps the one that matches.'
+  citation: '[[tech.eliminate-from-a-complete-list]]: each part computes one or two invariants on the groups of a complete list and keeps the one that matches.'
 references:
 - grp.classification.eg-recognise-from-class-equation
 - grp.classification.order-up-to-15
 - grp.classification.pair-two-identifications
 - tech.eliminate-from-a-complete-list
+requires:
+- atom: grp.classification.order-up-to-15
+  capability: apply
+  reason: The completeness of the list of groups of each order used in all four parts is the classification of groups of order at most $15$.
+- atom: grp.zoo.dn-involutions
+  capability: apply
+  reason: The group $D_5$ has five elements of order $2$, namely its five reflections, while other dihedral groups behave according to the same count.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: The cyclic group $C_{10}$ has exactly one element of order $2$, and $C_{12}$ has an element of order $12$.
+- atom: grp.pgroups.eg-groups-of-order-8
+  capability: apply
+  reason: The counts $1, 3, 7, 5, 1$ of elements of order $2$ in the five groups of order $8$ are read from this table.
+- atom: grp.zoo.eg-order-statistics-of-order-12
+  capability: apply
+  reason: The groups of order $12$ with one involution are exactly $C_{12}$ and $\mathrm{Dic}_3$, as this order-statistics table shows.
+- atom: grp.zoo.dn-centre
+  capability: apply
+  reason: The group $D_7$ has trivial centre because a polygon with an odd number of corners has no non-identity rotation or reflection commuting with all symmetries.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The cyclic group $C_{14}$ is abelian, so its centre is the whole group.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The conclusion that $C_{14}$ has its centre equal to the whole group, and that a trivial centre is a property of $D_7$, uses the definition of the centre.
 annotations:
   technique_note:
-  - '[[tech.eliminate-from-a-complete-list]]: each part computes one invariant on every group of a complete
-    list and keeps the one that matches.'
+  - '[[tech.eliminate-from-a-complete-list]]: each part computes one or two invariants on the groups of a complete list and keeps the one that matches.'
   related_uses:
   - The opening pair [[grp.classification.pair-two-identifications]]; [[grp.classification.eg-recognise-from-class-equation]];
     Exercise 3.

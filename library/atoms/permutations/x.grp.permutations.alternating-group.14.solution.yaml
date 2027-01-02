@@ -28,6 +28,31 @@ references:
 - grp.permutations.embeds-in-alternating-and-linear-groups
 - grp.permutations.minimal-degree
 - grp.permutations.order-from-cycle-type
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The orders of $A_1,A_2,A_3,A_4,A_5$ and the condition that a subgroup lie in $A_m$ decide all the lower bounds.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: 'Divisibility arguments in the $S_2$ and $S_4$ cases use Lagrange''s theorem: $2$ does not divide the order of $A_3$, and $24$ does not divide the orders of $A_4$ and $A_5$.'
+- atom: grp.permutations.eg-alternating-sn-inside-an-plus-2
+  capability: read
+  reason: The bounds and the displayed subgroups for $S_3$ and $S_4$ come from the example embedding $S_n$ in $A_{n+2}$.
+- atom: grp.permutations.an-has-no-subgroup-of-index-two
+  capability: apply
+  reason: The exclusion of $A_4$ for $S_3$ uses that $A_4$ has no subgroup of index $2$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The classification of an element of order $4$ in $S_m$ by its cycle lengths is taken from the order-from-cycle-type theorem.
+- atom: grp.permutations.cycle-decomposition
+  capability: read
+  reason: The assertion that an arbitrary element of order $4$ has cycle lengths $1$, $2$ or $4$ uses the disjoint cycle decomposition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The elements $(1 2)(3 4)$ and $(1 2 3 4)(5 6)$ are read in cycle notation.
+- atom: grp.permutations.sign-formulas
+  capability: apply
+  reason: A single $4$-cycle is odd while $(1 2 3 4)(5 6)$ is even, as their cycle lengths determine their signs.
 annotations:
   technique_note:
   - None from the registry. Lower bounds come from Lagrange's theorem, the absence of a subgroup of index

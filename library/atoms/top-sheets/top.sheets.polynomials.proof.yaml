@@ -1,0 +1,68 @@
+id: top.sheets.polynomials.proof
+kind: proof
+cluster: top-sheets
+status: draft
+title: Count the roots of f-b
+gist: The equation f(z)=b has n different roots exactly if b is no value at a zero of the derivative.
+body: |-
+  *The idea*
+
+  One only has to count. A double root of $f-b$ is a zero of $f'$.
+
+  *The argument*
+
+  *Step 1.* The fibre over $b\in\mathbb C$ has exactly $n$ points if $b\notin S$, and at least one but fewer than $n$ if $b\in S$. By [[ana.complex.fundamental-algebra]] $f-b=c\,(z-z_1)\cdots(z-z_n)$ with $c\ne0$. So the fibre has at least one point and at most $n$. It has fewer than $n$ exactly if two of the $z_i$ are equal. This happens exactly if some $z_i$ is also a zero of the derivative $f'$, so exactly if $b\in S$.
+
+  *Step 2.* Part (a) holds. The set $E$ is open, and it is a Hausdorff space as a subset of the plane. For $z\in E$ we have $f'(z)\ne0$, because otherwise $f(z)\in S$. The derivative of $f$ as a map of the real plane is the multiplication by $f'(z)$, which is invertible. By [[ana.contract.inverse-function]] $f$ maps an open neighbourhood of $z$ in $E$ homeomorphically onto an open set. By Step 1 all fibres have $n$ points. So by [[top.sheets.finite-fibres]] (a) $f:E\to B$ is a covering with $n$ sheets. The sets $S$ and $f^{-1}(S)$ are finite. The plane without a finite set is path connected. Two points are joined by infinitely many arcs of circles that meet only at the two ends, and only finitely many of these arcs meet the finite set.
+
+  *Step 3.* Part (b) holds. For $n\ge2$ the derivative has a zero $c$, and the fibre over $f(c)$ has fewer than $n$ points. The plane has a point outside the finite set $S$, and its fibre has $n$ points. By [[top.coverings.sheets]] $f$ is not a covering of the connected space $\mathbb C$. For $n=1$ the derivative is a constant that is not zero, and $S$ is empty.
+
+  *Step 4.* For $f=z^3-3z$ we have $f'=3(z-1)(z+1)$, $f(1)=-2$ and $f(-1)=2$, so $S=\{2,-2\}$. Moreover $f-2=(z+1)^2(z-2)$ and $f+2=(z-1)^2(z+2)$, so $f^{-1}(S)=\{1,-1,2,-2\}$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.sheets.polynomials
+requires:
+- atom: ana.complex.fundamental-algebra
+  capability: apply
+  reason: A polynomial of degree n is a product of n linear factors.
+- atom: ana.contract.inverse-function
+  capability: apply
+  reason: Near a point with an invertible derivative the map is a homeomorphism between open sets.
+- atom: top.sheets.finite-fibres
+  capability: apply
+  reason: A local homeomorphism whose fibres all have n points is a covering.
+- atom: top.coverings.sheets
+  capability: apply
+  reason: Over a connected space all fibres have the same number of points.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The fibre over $b\in\mathbb C$ has exactly $n$ points if $b\notin S$, and at least one but fewer than
+    $n$ if $b\in S$.
+  title: Different roots
+- id: s2
+  output: Part (a) holds.
+  title: The covering
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: All of the plane
+  after:
+  - s1
+- id: s4
+  output: For $f=z^3-3z$ we have $f'=3(z-1)(z+1)$, $f(1)=-2$ and $f(-1)=2$, so $S=\{2,-2\}$.
+  title: The cubic
+lean:
+  path: lean/Arche/Lessons/Next/N4Sheets/Polynomials.lean
+  declaration: Arche.Lessons.Next.N4Sheets.Polynomials.polynomials
+  scope: The finiteness of S, S empty exactly for n = 1, parts (a) and (b), and the example z³ - 3z. The roots are
+    counted as in Step 1, the covering comes from top.sheets.finite-fibres and the inverse function theorem, and
+    the plane without a finite set is path connected by the arcs of circles of the prose. Part (b) uses the certificate
+    of top.coverings.sheets.

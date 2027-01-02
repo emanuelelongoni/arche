@@ -1,0 +1,31 @@
+id: ana.quantum.polynomials
+kind: statement
+cluster: ana-quantum
+status: draft
+title: Few questions, low degree
+gist: After T questions the amplitudes are polynomials of degree at most T in the bits of the table, and the probabilities
+  have degree at most 2T.
+body: |-
+  (Beals, Buhrman, Cleve, Mosca, de Wolf) Take a method with $T\ge0$ questions for tables $x\in\{0,1\}^n$, with $n\ge1$.
+
+  (a) Each coordinate of the state $\psi_x$ at the end, in the basis $(e_{i,j})$, is a function of $x$ that is given by a polynomial of degree at most $T$ in $x_1,\ldots,x_n$ with complex coefficients.
+
+  (b) The probability of each outcome is a function of $x$ that is given by a polynomial of degree at most $2T$ with real coefficients.
+
+  (c) If the method always gives $f(x)$, where $f:\{0,1\}^n\to\{0,1\}$, then $2T\ge\deg f$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.quantum.questions
+  capability: read
+  reason: Methods with $T$ questions, and their state at the end.
+- atom: logic.lower-bounds.query
+  capability: read
+  reason: Each function on $\{0,1\}^n$ is given by exactly one polynomial without squares of variables. The degree
+    is that of this polynomial.
+relations:
+- relation: illuminates
+  target: logic.lower-bounds.decision
+  reason: For decision trees the degree is at most the number of questions. Here it is at most twice this number.

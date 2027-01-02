@@ -1,0 +1,56 @@
+id: x.nt.equations.difference-of-fourth-powers.solution
+kind: solution
+cluster: nt-equations
+status: draft
+title: A triangle whose area would be a square
+gist: From a solution one builds a right triangle with integer sides, and its area is the square of the product
+  of the three numbers.
+body: |-
+  *The answer*
+
+  The triangle with the legs $x^4-y^4$ and $2x^2y^2$.
+
+  *The argument*
+
+  Suppose that $x,y,z$ are positive integers with $x^4-y^4=z^2$.
+
+  *Step 1.* There is a right triangle with the legs $z^2$ and $2x^2y^2$ and the hypotenuse $x^4+y^4$. For
+  $$(x^4-y^4)^2+(2x^2y^2)^2=(x^4+y^4)^2.$$
+
+  *Step 2.* Its area is $\frac{z^2\cdot2x^2y^2}2=(xyz)^2$, a square. By [[nt.elliptic.congruent]] there is no such triangle. $\blacksquare$
+
+  *Remarks*
+
+  This shows again that $x^4+y^4=z^4$ has no solution in positive integers, since $z^4-y^4$ would be the square of $x^2$. The equation $x^4+y^4=z^2$ is another one, because there the square stands alone on one side.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.nt.equations.difference-of-fourth-powers
+requires:
+- atom: nt.elliptic.congruent
+  capability: apply
+  reason: The area of a right triangle with integer sides is never a square.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There is a right triangle with the legs $z^2$ and $2x^2y^2$ and the hypotenuse $x^4+y^4$.
+  title: A triangle
+- id: s2
+  output: Its area is $\frac{z^2\cdot2x^2y^2}2=(xyz)^2$, a square.
+  title: Its area
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N5Equations/Triangles.lean
+  declaration: Arche.Lessons.Next.N5Equations.Triangles.fourthPowers
+  scope: 'No positive integers satisfy x⁴ - y⁴ = z²: a solution gives a right triangle with the legs x⁴ - y⁴ = z²
+    and 2x²y², the hypotenuse x⁴ + y⁴ and the area (xyz)², which the certified theorem on areas excludes. The remark
+    that x⁴ + y⁴ = z⁴ has no solution follows as in the prose. A right triangle is given by its three sides. The
+    last comment, that x⁴ + y⁴ = z² is a different equation, is not formalised.'

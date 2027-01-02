@@ -1,0 +1,57 @@
+id: logic.finite.word-problem.proof
+kind: proof
+cluster: logic-finite
+status: draft
+title: Each element has its own future
+gist: What has to follow a word so that the product becomes the neutral element is the inverse of its value.
+body: |-
+  *The argument*
+
+  *Step 1.* For words $u$ and $v$ we have $u^{-1}W=v^{-1}W$ if and only if $\pi(u)=\pi(v)$. Here $u^{-1}W$ is the set of all words $w$ with $uw\in W$, while $\pi(u)^{-1}$ is the inverse in the group. A word $w$ is in $u^{-1}W$ if and only if $\pi(u)\pi(w)=1$, that is, $\pi(w)=\pi(u)^{-1}$. So equal values give equal futures. Since $S$ generates $G$, every element of $G$ is a product of elements of $S\cup S^{-1}$. So there is a word $w$ with $\pi(w)=\pi(u)^{-1}$. If the futures are equal, then $w\in v^{-1}W$, so $\pi(w)=\pi(v)^{-1}$, and $\pi(u)=\pi(v)$.
+
+  *Step 2.* There are exactly as many futures as elements of $G$, so $W$ is regular if and only if $G$ is finite, and then the smallest automaton has $|G|$ states. The map $\pi$ is surjective, so by Step 1 the languages $u^{-1}W$ correspond to the elements of $G$. Now use [[logic.automata.myhill-nerode]]. $\blacksquare$
+
+  *Remarks*
+
+  For finite $G$ the smallest automaton is the group itself. The states are the elements, and the letter $s$ leads from $g$ to $gs$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: logic.finite.word-problem
+requires:
+- atom: logic.automata.myhill-nerode
+  capability: apply
+  reason: It turns the number of futures into the number of states.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For words $u$ and $v$ we have $u^{-1}W=v^{-1}W$ if and only if $\pi(u)=\pi(v)$.
+  title: Futures and elements
+- id: s2
+  output: There are exactly as many futures as elements of $G$, so $W$ is regular if and only if $G$ is finite,
+    and then the smallest automaton has $|G|$ states.
+  title: Counting
+  after:
+  - s1
+hypotheses:
+- hypothesis: The set S generates G
+  used_in:
+  - s1
+- hypothesis: The set S is finite
+  used_in:
+  - s2
+  note: Automata are defined over finite alphabets.
+lean:
+  path: lean/Arche/Lessons/Next/N13Memory/WordProblem.lean
+  declaration: Arche.Lessons.Next.N13Memory.WordProblem.word_problem
+  scope: 'For every group G and finite generating set S, with the alphabet S ∪ S⁻¹ as a subset of G: the words with
+    value 1 form a regular language if and only if G is finite, and then some deterministic automaton for them has
+    |G| states and none has fewer. Step 1 is future_eq_iff and Step 2 is the bijection futures_equiv between the
+    futures and G, followed by the certified theorem of Myhill and Nerode. The remark is included: the automaton
+    on G in which s leads from g to gs accepts the language, and for finite G every automaton with |G| states for
+    it is the same up to the names of the states. G lies in the lowest universe.'

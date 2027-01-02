@@ -1,0 +1,64 @@
+id: x.nt.good-fractions.root-of-e.solution
+kind: solution
+cluster: nt-good-fractions
+status: draft
+title: The same matrix slides
+gist: The matrix that leads to the digits of e also passes through the digits of the hyperbolic cotangent of one
+  over two s.
+body: |-
+  *The answer*
+
+  $$e^{1/s}=[1;s-1,1,1,3s-1,1,1,5s-1,1,1,\ldots],$$
+  that is, $a_{3m}=1$, $a_{3m+1}=(2m+1)s-1$ and $a_{3m+2}=1$ for $m\ge0$. In particular $\sqrt e=[1;1,1,1,5,1,1,9,1,1,13,\ldots]$.
+
+  *The argument*
+
+  Let $D(a)=\begin{pmatrix}a&1\\1&0\end{pmatrix}$ and $C=\begin{pmatrix}1&1\\1&-1\end{pmatrix}$, and let $w=\coth\frac1{2s}=\frac{e^{1/s}+1}{e^{1/s}-1}$. Then $e^{1/s}=\frac{w+1}{w-1}$ is the image of $w$ under $C$. By [[nt.good-fractions.coth]] $w=[2s;6s,10s,\ldots]$, with the digits $2(2m+1)s$ for $m\ge0$.
+
+  *Step 1.* For every integer $t$ we have $C\,D(2t)=D(1)\,D(t-1)\,D(1)\,C$. Both sides are $\begin{pmatrix}2t+1&1\\2t-1&1\end{pmatrix}$.
+
+  *Step 2.* The partial quotients are those in the answer. Let $w_n=[2(2n+1)s;2(2n+3)s,\ldots]$. As in the proof [[nt.continued-fractions.e.proof-by-a-change-of-basis]] the first step with $t=(2m+1)s$ shows that $e^{1/s}$ is the image of $\frac{w_n+1}{w_n-1}>1$ under
+  $$\prod_{m=0}^{n-1}D(1)\,D\bigl((2m+1)s-1\bigr)\,D(1).$$
+  Since $s\ge2$, all these digits are at least $1$. The last entry is larger than $1$, so each digit before it is the greatest integer below the number that begins with it. This holds for every $n$. $\blacksquare$
+
+  *Remarks*
+
+  For $s=1$ the second digit would be $0$. There $D(1)D(0)D(1)=D(2)$, and one gets the digits of $e$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.nt.good-fractions.root-of-e
+requires:
+- atom: nt.good-fractions.coth
+  capability: apply
+  reason: It gives the digits of the number from which one starts.
+- atom: nt.continued-fractions.e.proof-by-a-change-of-basis
+  capability: adapt
+  reason: The same matrix is moved through a product.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For every integer $t$ we have $C\,D(2t)=D(1)\,D(t-1)\,D(1)\,C$.
+  title: The matrix passes through a digit
+- id: s2
+  output: The partial quotients are those in the answer.
+  title: The digits appear
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N5GoodFractions/RootOfE.lean
+  declaration: Arche.Lessons.Next.N5GoodFractions.RootOfE.rootOfE
+  scope: 'The whole answer for every integer s ≥ 2: e^{1/s} is irrational, a_{3m} = 1, a_{3m+1} = (2m+1)s − 1, a_{3m+2}
+    = 1, its convergents tend to it, and the digits of √e. The identity of matrices for every integer t and the
+    image of (w_n+1)/(w_n−1) > 1 under the first n blocks are part of the statement, with w_n the n-th complete
+    quotient of coth(1/(2s)). The proof moves C through the digits one block at a time as in the prose and takes
+    the digits of coth from the certificate of nt.good-fractions.coth; that each digit is a greatest integer is
+    the lemma on chains of complete quotients in Quotients.lean. The product of the two matrices written out is
+    the separate theorem slide, and the remark on s = 1 and e is the separate theorem remark.'

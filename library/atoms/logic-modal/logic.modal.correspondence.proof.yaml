@@ -26,6 +26,16 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: logic.modal.frames
+  capability: read
+  reason: The proof evaluates modal formulas at states and forms valuations such as $V(p)=\{v:wRv\}$.
+- atom: grp.order.binary-relation
+  capability: read
+  reason: It uses the definitions of reflexive, transitive and symmetric relations when it checks $wRw$, $wRuRv$ and $wRv$.
+- atom: set.choice.dependent
+  capability: apply
+  reason: When it infers an infinite sequence $w_0Rw_1R\ldots$ from the successive existence of $w_{i+1}$, it uses dependent choice along nonempty sets of successors.
 proves: logic.modal.correspondence
 parts:
 - id: idea

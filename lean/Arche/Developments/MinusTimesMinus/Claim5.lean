@@ -9,7 +9,7 @@ namespace Arche.Developments.MinusTimesMinus.Claim5
 
 /-!
 Certificate for the claim `m5` of `dev.set.numbers.pairs.minus-times-minus`, stated in the problem
-"When nothing can be cancelled".
+"When one cannot always cancel".
 
 The two numbers are `Fin 2`, and `max x y` is the larger of `x` and `y`.
 -/

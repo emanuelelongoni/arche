@@ -1,0 +1,49 @@
+id: ana.orbit-means.stretching.proof
+kind: proof
+cluster: ana-orbit-means
+status: draft
+title: The share cannot be lost at any place
+gist: A set that does not change has at every small place at least a fixed part of its share in the whole, so it
+  leaves no room for its complement.
+body: |-
+  *The argument*
+
+  Let $A$ be measurable with $T^{-1}(A)=A$. Then $T^{-n}(A)=A$ for all $n$.
+
+  *Step 1.* We have $\mu(A\cap B)\ge c\,\mu(A)\,\mu(B)$ for every measurable $B$. For $B\in\mathcal I$ this is (b). If one adds these inequalities, one gets it for disjoint unions of finitely many members of $\mathcal I$. In general let $\varepsilon>0$, and let $B'$ be as in (a). If one passes from $B'$ to $B$, both $\mu(A\cap B')$ and $\mu(B')$ change by less than $\varepsilon$. So $\mu(A\cap B)\ge c\,\mu(A)\bigl(\mu(B)-\varepsilon\bigr)-\varepsilon$. Let $\varepsilon\to0$.
+
+  *Step 2.* The measure of $A$ is $0$ or $1$. For $B=X\setminus A$ the first step says $0\ge c\,\mu(A)\bigl(1-\mu(A)\bigr)$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ana.orbit-means.stretching
+requires:
+- atom: ana.ergodic.birkhoff
+  capability: read
+  reason: It defines ergodic maps.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\mu(A\cap B)\ge c\,\mu(A)\,\mu(B)$ for every measurable $B$.
+  title: The inequality for all sets
+- id: s2
+  output: The measure of $A$ is $0$ or $1$.
+  title: The complement
+  after:
+  - s1
+hypotheses:
+- hypothesis: The property (a)
+  used_in:
+  - s1
+- hypothesis: The property (b)
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N14Ergodic/Stretching.lean
+  declaration: Arche.Lessons.Next.N14Ergodic.Stretching.stretching
+  scope: 'For a map that preserves a probability measure, a family of measurable sets with (a) and (b) and a number
+    c > 0, every measurable A equal to its preimage has measure 0 or 1. The two steps of the prose: the share c
+    μ(A) of members, of finite disjoint unions, of all measurable sets by an ε, and then of the complement of A.'

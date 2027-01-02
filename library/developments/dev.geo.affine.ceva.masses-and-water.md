@@ -5,6 +5,8 @@ status: draft
 commission: the reading "lines-that-meet" of the inquiry "affine" in docs/proposals/levels, lane geometry of docs/commissions/first-readings/README.md
 checks: dev.geo.affine.ceva.masses-and-water/checks/
 mathematics: dev.geo.affine.ceva.masses-and-water/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -52,7 +54,9 @@ $$\frac cb \cdot \frac ac \cdot \frac ba = 1 .$$
 
 If the product of the three given ratios is not $1$, there are no masses. If it is $1$, there are: choose $b = 1$, let the first ratio give $c$, let the second give $a$, and the third is then right by itself.
 
-You may have met this question on a market. If one goose costs three hens, and one hen costs four loaves, how many loaves should a goose cost? If it is not twelve, somebody can walk in a circle, trade, and come home richer. Three rates come from prices exactly when their product, once round the circle, is $1$. Masses are prices for points.
+You may have met this question on a market. If one goose costs three hens, and one hen costs four loaves, how many loaves should a goose cost? If it is not twelve, somebody can walk in a circle, trade, and come home richer. Three rates come from prices exactly when their product, [once round the circle][^elsewhere], is $1$. Masses are prices for points.
+
+[^elsewhere]: With more goods, and only some pairs traded, there are many circles. Must one test them all? The same question arises for signs on stairs that tell differences of height. [When do differences come from heights?](/read/dev.comb.heights.loops.which-sign-is-wrong)
 
 And if there are masses, do the lines meet? Put $B$ and $C$ together, then add $A$: the balance point of all three is on $AD$. Put $C$ and $A$ together first, and it is on $BE$. Put $A$ and $B$ together first, and it is on $CF$. So the three lines meet, because a sum does not depend on the order in which one adds.
 
@@ -79,11 +83,13 @@ Let $A$, $B$, $C$ be the corners of a triangle, and let $D$, $E$, $F$ be points 
 $$\frac{D - B}{C - D} \cdot \frac{E - C}{A - E} \cdot \frac{F - A}{B - F} = 1 .$$
 :::
 
-One half is proved: if the product is $1$, there are masses, and they give a point or a direction. For the other half, let the lines have a common point or a common direction. This is $aA + bB + cC$ for some numbers with the sum $1$ or $0$, not all $0$, and for no other numbers with the same sum. As it belongs to $AD$, the quotient of $c$ and $b$ is [the one that $D$ gives][^zero]. The same holds for $E$ and $F$, and so the product is $1$.
+One half is proved: if the product is $1$, there are masses, and they give a point or a direction. For the other half, let the lines have a common point, or let them be parallel. In the first case take this point, in the second *one* shift that is not $0$ and goes along all three lines. As $A$, $B$, $C$ are not on one line, the point is $aA + bB + cC$ for exactly one choice of numbers with the sum $1$, and the shift is so for exactly one choice with the sum $0$. The point lies on $AD$, or the shift is a multiple of $D - A$. In both cases the quotient of $c$ and $b$ is [the one that $D$ gives][^zero]. The same holds for $E$ and $F$, and so the product is $1$.
 
 [^zero]: None of the three numbers is $0$. On $AD$ the numbers $b$ and $c$ are both $0$ or both not. If one of the three were $0$, then all would be.
 
 ::drills round
+
+::live geo-affine/cevians show=round
 
 ## How large is the triangle in the middle?
 
@@ -94,7 +100,7 @@ $$P:\ (1, 4, 2) , \qquad Q:\ (2, 1, 4) , \qquad T:\ (4, 2, 1) .$$
 [^sevenths]: ![sevenths]
   Areas in sevenths of the whole: three triangles with $2$ each, and the one that they leave.
 
-Seven is the sum of the masses. It has to do with areas, for *a weight is a share of the area*. Let $X = \alpha A + \beta B + \gamma C$ be any point inside the triangle, with $\alpha + \beta + \gamma = 1$. Then $\gamma$ is the area of $ABX$ divided by the area of $ABC$. For with the base $AB$ fixed, the area grows in the same ratio as the height above $AB$. This height respects averages: the height of an average of points is the same average of their heights. It is $0$ for $A$ and for $B$. So for $X$ it is $\gamma$ times the height of $C$.
+Seven is the sum of the masses. It has to do with areas, for *inside the triangle a weight is a share of the area*. Let $X = \alpha A + \beta B + \gamma C$ be any point inside the triangle, with $\alpha + \beta + \gamma = 1$. Then $\gamma$ is the area of $ABX$ divided by the area of $ABC$. For with the base $AB$ fixed, the area grows in the same ratio as the height above $AB$. This height respects averages: the height of an average of points is the same average of their heights. It is $0$ for $A$ and for $B$. So for $X$ it is $\gamma$ times the height of $C$.
 
 Now look at the picture once more. The pieces $AP$, $BQ$ and $CT$ of the three lines cut the large triangle into the small one and three others: $ABP$, $BCQ$ and $CAT$. The mass of $P$ in $C$ is $2$ of $7$, so $ABP$ is $\tfrac27$ of the whole. So is $BCQ$, by the mass of $Q$ in $A$, and so is $CAT$, by the mass of $T$ in $B$. What is left is
 
@@ -115,6 +121,8 @@ times the area of $ABC$. It is $0$ if the three lines meet in one point.
 For $\lambda = \mu = \nu = \tfrac12$ this is $\tfrac17$. It is $0$ exactly when $\lambda\mu\nu = 1$. This is Ceva's condition: the triangle in the middle measures by how much the three lines miss each other.
 
 ::drills areas
+
+::live geo-affine/cevians show=gap
 
 ## Dip the triangle into water
 
@@ -147,9 +155,11 @@ No. Suppose first that no corner is in the surface. Then a side is cut between i
 
 ::drills water
 
+::live geo-affine/waterline
+
 ## Points and lines change places
 
-Compare what we have used.
+Compare what we have used. Here no mass and no height is $0$, neither two of the masses nor all three add up to $0$, and no two heights are equal.
 
 | three masses | three heights |
 |---|---|
@@ -163,7 +173,7 @@ $$a\,h(A) + b\,h(B) + c\,h(C) = 0 .$$
 
 Exchange the masses with the heights, and the equation stays the same. So it does not know which of the two belong to a point and which to a line.
 
-But the exchange is not perfect. Three masses with the sum $0$, not all $0$, give no point, but a direction. And three equal heights $\neq 0$ give no line, for then the whole plane has one and the same height. Look at the equation with the heights $1, 1, 1$. It says $a + b + c = 0$. So the missing points are exactly those that would lie on the missing line. One is tempted to add them: a point for every direction, and one line that contains them all. Then parallel lines meet, too, and Ceva's theorem needs no second case. This is [the projective plane](/atom/geo.projective.plane-over-field).
+But the exchange is not perfect. Three masses with the sum $0$, not all $0$, give no point, but a direction. And three equal heights $\neq 0$ give no line, for then the whole plane has one and the same height. (Three zeros are left out on both sides.) Look at the equation with the heights $1, 1, 1$. It says $a + b + c = 0$. So the missing points are exactly those that would lie on the missing line. One is tempted to add them: a point for every direction, and one line that contains them all. Then parallel lines meet, too, and Ceva's theorem needs no second case. This is [the projective plane](/atom/geo.projective.plane-over-field).
 
 :::recall guess
 This was your guess about the small triangle and about $F$. Which of the two answers would have been harder to find without masses?
@@ -193,7 +203,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Three quotients come from one choice of numbers exactly when their product, once round, is $1$.
 - When a calculation breaks down because a sum is $0$, ask what the sum is *then*.
 - To see where a line goes, give every point its height above it.
-- A weight is a share of the area.
+- Write a point in or on a triangle with weights that add up to $1$. The weight of a corner is a share of the area: that of the triangle between the point and the opposite side.
 :::
 
 ## Problems
@@ -205,30 +215,30 @@ Let three different lines of a plane through a point $O$ contain $A$ and $A'$, $
 :::
 
 :::write desargues proof | Out of the plane
-Prove this without calculating. [Lift the figure][^lift] out of the plane: leave $O$, $A$, $A'$, $B$, $B'$ where they are, and raise $C$ and $C'$ to points $C_1$ and $C_1'$ of space, so that $O$, $C_1$, $C_1'$ are still on one line. The old figure is the shadow of the new one, when the sun stands straight above.
+Prove this without calculating. [Lift the figure][^lift] out of the plane: leave $O$, $A$, $A'$, $B$, $B'$ where they are, and move $C$ and $C'$ straight up or down to points $C_1$ and $C_1'$ of space, so that $O$, $C_1$, $C_1'$ are still on one line. Call the point of the old plane that is straight above or below a point its *shadow*. Then the old figure is the shadow of the new one.
 
 [^lift]: ![lift]
   The lifted figure. Two planes cut the three lines through $O$.
 
-1. Why can one raise $C$ and $C'$ in this way?
+1. Why can one move $C$ and $C'$ in this way?
 2. The planes $ABC_1$ and $A'B'C_1'$ are different. In what do they meet?
-3. Show that $P$ lies on both, and that above $Q$ and above $R$ there is a point that lies on both.
+3. Show that $P$ lies on both, and that there are points with the shadows $Q$ and $R$ that lie on both.
 +++ hint
 $BC_1$ and $B'C_1'$ lie in one plane. Which?
 +++ hint
 Look at this plane from straight above. Can two of its points have the same shadow?
 +++
-1. Raise $C$ by an upright shift $n \neq 0$. If $C' = O + t(C - O)$, raise $C'$ by $tn$. Then $C_1' = O + t(C_1 - O)$.
+1. Move $C$ by an upright shift $n \neq 0$. If $C' = O + t(C - O)$, move $C'$ by $tn$. Then $C_1' = O + t(C_1 - O)$. If $t$ is negative, one of the two goes up and the other down.
 
 2. The lines $OA$, $OB$, $OC_1$ are not in one plane, for the only plane that contains the first two is the old one, and $C_1$ is not in it. If the two planes were equal, this plane would contain $A$ and $A'$, so also $O$. Then it would contain the three lines, and this is impossible. The point $P$ is in both, as the next step shows, and two different planes in space with a common point meet in a line.
 
 3. $P$ is on $AB$ and on $A'B'$, so it is in both planes. The lines $BC_1$ and $B'C_1'$ lie in the plane through $O$, $B$ and $C_1$. This plane does not contain the direction $n$. Otherwise it would contain $C$, and $O$, $B$, $C$ would be on one line, because the plane meets the old one only in the line $OB$. So its points have different shadows, and every point of the old plane is the shadow of one of them, since the plane and the direction $n$ together fill the space. Let $Q_1$ be the point with the shadow $Q$. Then $Q_1$ is on $BC_1$, since $Q$ is on the shadow $BC$, and in the same way it is on $B'C_1'$. So $Q_1$ is in both planes. For $R$ the argument is the same.
 
-So $P$, $Q_1$ and the point $R_1$ above $R$ lie on one line, the one in which the planes meet. The shadow of a line is a line or a point. So $P$, $Q$, $R$ lie on one line.
+So $P$, $Q_1$ and the point $R_1$ with the shadow $R$ lie on one line, the one in which the planes meet. The shadow of a line is a line or a point. So $P$, $Q$, $R$ lie on one line.
 :::
 
 :::write rates proof | Rates and prices
-On a market $n$ goods are traded. For each pair of different goods $i, j$ there is a rate $r_{ij} > 0$: for one unit of $i$ one gets $r_{ij}$ units of $j$. Let $r_{ji} = \frac1{r_{ij}}$.
+On a market $n \ge 1$ goods are traded. For each pair of different goods $i, j$ there is a rate $r_{ij} > 0$: for one unit of $i$ one gets $r_{ij}$ units of $j$. Let $r_{ji} = \frac1{r_{ij}}$.
 
 1. Show that there are prices $p_1, \dots, p_n > 0$ with $r_{ij} = \frac{p_i}{p_j}$ for all pairs, exactly when $r_{ij}\,r_{jk}\,r_{ki} = 1$ for any three different goods.
 2. How much freedom does one have in choosing the prices?

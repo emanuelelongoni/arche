@@ -18,3 +18,22 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: Part (b) defines $k(G)$ as the number of conjugacy classes, so the notion is needed.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The groups $D_4$ and $D_8$ in part (a) are dihedral groups, so their definition is needed.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (a) asks to compute the commuting proportion for $Q_8$, so the quaternion group must be defined.
+- atom: grp.zoo.s3
+  capability: read
+  reason: Part (a) includes $S_3$, so its definition as the group of permutations of three points is needed.
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: Part (a) includes $H_3$, so the definition of the Heisenberg groups of which $H_3$ is a member is needed.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (a) includes $C_2 \times D_4$, so the direct product construction is needed.

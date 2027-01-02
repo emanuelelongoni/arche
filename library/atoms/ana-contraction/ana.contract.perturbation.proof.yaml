@@ -25,6 +25,13 @@ source:
   original: true
 references: []
 proves: ana.contract.perturbation
+techniques:
+- atom: tech.iterate-until-it-settles
+  citation: The equation $Bx=y$ is written as $x=A^{-1}y+A^{-1}(A-B)x$. A solution is a point that the right side
+    leaves unchanged, and Banach's theorem gives it because $A-B$ is small.
+  distance: 2
+  span:
+  - s1
 requires:
 - atom: ana.contract.banach
   capability: apply

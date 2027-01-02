@@ -1,0 +1,30 @@
+id: mod.glue.move
+kind: statement
+cluster: mod-glue
+status: draft
+title: Change the bottom or the top
+gist: A map from A pushes an extension of C by A down to one with a new bottom, a map to C pulls it back to one
+  with a new top, and these split exactly if the map extends or lifts.
+body: |-
+  Let $0\to A\to E\xrightarrow pC\to0$ be an extension, with $A\subseteq E$. Let $0\to K\to P\xrightarrow{\pi}C\to0$ be exact with a projective module $P$, and let the class of $E$ be given by $u:K\to A$. For linear maps $h:A\to A'$ and $k:C'\to C$ let
+  $$hE=(A'\oplus E)\big/\{(h(a),-a):a\in A\},\qquad Ek=\{(e,c')\in E\oplus C':p(e)=k(c')\}.$$
+
+  (a) $hE$ is an extension of $C$ by $A'$, with $a'\mapsto[(a',0)]$ and $[(a',e)]\mapsto p(e)$. Its class is given by $hu$.
+
+  (b) $Ek$ is an extension of $C'$ by $A$, with $a\mapsto(a,0)$ and $(e,c')\mapsto c'$. Let $0\to K'\to P'\xrightarrow{\pi'}C'\to0$ be exact with a projective module $P'$, and let $\tilde k:P'\to P$ be a lift of $k$, so $\pi\tilde k=k\pi'$. The class of $Ek$ is given by $u\circ\tilde k|_{K'}$.
+
+  (c) $hE$ splits if and only if $h$ can be extended to a linear map $E\to A'$. $Ek$ splits if and only if $k$ can be lifted to a linear map $C'\to E$.
+
+  (d) Let the ring be commutative and $r$ a scalar. Multiplication by $r$ on $A$ and multiplication by $r$ on $C$ carry $E$ to equivalent extensions, and their class is $r$ times the class of $E$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.extensions
+  capability: read
+  reason: The class of an extension.
+relations:
+- relation: illuminates
+  target: mod.homological.baer-sum
+  reason: The sum is made of these two changes, applied to the direct sum of two extensions.

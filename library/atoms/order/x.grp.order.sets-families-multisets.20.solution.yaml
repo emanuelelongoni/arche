@@ -30,6 +30,40 @@ references:
 - grp.classification.order-8
 - grp.foundations.order-of-conjugate
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.order.multiset
+  capability: apply
+  reason: Writing the multiplicities as exponents such as $2^3$ and comparing the five multisets uses the multiset notation defined there.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The numbers $1,2,4,8$ listed for $C_8$ and the other multisets are element orders, whose meaning is given there.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The orders in $C_4 \times C_2$, $C_2^3$, $C_4 \times C_4$ and $C_2 \times Q_8$ are computed entry by entry using the product group's componentwise multiplication.
+- atom: grp.cosets.euler-phi
+  capability: read
+  reason: The symbol $\varphi(d)$ used for the number of elements of order $d$ in $C_8$ is Euler's function defined there.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The orders of the quarter turns, half turn and reflections in $D_4$ are read from the dihedral group described there.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The elements $-1$ and $\pm i, \pm j, \pm k$ whose orders are listed are those of the quaternion group defined there.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The facts that $-1$ has order $2$, that the other six have order $4$, and that $ij \ne ji$ come from the multiplication of $Q_8$ stated there.
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: An isomorphism preserves the order of each element, which is why different multisets $\omega$ prevent two groups from being isomorphic.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: The groups $C_4 \times C_4$ and $C_2 \times Q_8$ are separated because the first is abelian and the second is not, and an isomorphism preserves that property.
+- atom: grp.classification.order-8
+  capability: apply
+  reason: The claim that every group of order $8$ is one of the five listed uses the classification of groups of order $8$.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: The theorem gives that a cyclic group of order $n$ has exactly $\varphi(d)$ elements of order $d$ for each divisor $d$ of $n$, so for $C_8$ it yields the displayed count.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]].'

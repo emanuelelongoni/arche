@@ -1,0 +1,31 @@
+id: x.set.match.calm
+kind: problem
+cluster: set-match
+status: draft
+title: Sets with no more sequences than elements
+gist: Find large sets with as many endless sequences as elements, and others with more.
+body: |-
+  Call a set $X$ *calm* if $|X^{\mathbb N}|=|X|$, where $X^{\mathbb N}$ is the set of all sequences $x_0,x_1,x_2,\ldots$ in $X$. So $\mathbb R$ is calm and $\mathbb N$ is not.
+
+  (a) Show that $X^{\mathbb N}$ is calm for every set $X$. Deduce that for every set $X$ there is a larger set that is calm.
+
+  (b) Show that for every infinite set $X$ there is a larger set that is not calm.
+
+  (c) Show that an infinite calm set is not a union of countably many sets that are all smaller than it.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.size.konig-sum
+  capability: apply
+  reason: Unions of smaller sets are smaller than products.
+- atom: set.match.eg-tower
+  capability: compare
+  reason: There a set has more sequences than elements.
+exercises:
+- atom: set.size.konig-sum
+  capability: apply
+cue: hinted
+difficulty:
+- idea

@@ -24,6 +24,13 @@ references:
 - F.symm.elementary
 - F.symm.symmetric
 - F.p084-087.symmetric
+requires:
+- atom: ring.seq.variables
+  capability: read
+  reason: The $s_k$ are elements of the polynomial ring $R[t_1,\dots,t_n]$ in several variables.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: A symmetric polynomial is one that every permutation $\sigma$ of $\{1,\dots,n\}$ leaves unchanged.
 relations:
 - relation: illuminates
   target: grp.actions.eg-permuting-variables

@@ -2,13 +2,12 @@ id: grp.products.goursat.proof-two-projections-one-quotient.comparison
 kind: comparison
 cluster: products
 status: draft
-body: '**Comparing the two proofs.** Proof A works with elements: it needs only the definition of a coset
+body: '**Comparing the two proofs.** The pair-reading proof works with elements: it needs only the definition of a coset
   and of a quotient group, and every step can be checked on a pair $(a, b)$. Its key equivalence $(\ast)$
   is what an attempt to define "the coset that $a$ is paired with" runs into, so it shows where the axis
-  parts come from. Proof B does not build $\theta_L$ coset by coset; it gets it as the composite $\bar\beta
+  parts come from. The common-quotient proof does not build $\theta_L$ coset by coset; it gets it as the composite $\bar\beta
   \circ \bar\alpha^{-1}$ of two induced isomorphisms, and so it explains why the two quotients are isomorphic
-  (both are one quotient of $L$) and why $L$ is determined by $\theta_L$ (it is a full preimage). Proof
-  B is the one that generalises: the same argument describes a subring of a product of rings, or a submodule
+  (both are one quotient of $L$) and why $L$ is determined by $\theta_L$ (it is a full preimage). The common-quotient proof is the one that generalises: the same argument describes a subring of a product of rings, or a submodule
   of a product of modules, as the preimage of the graph of an isomorphism between quotients of subobjects,
   because there too every quotient is a quotient by a kernel (an ideal, a submodule). More generally the
   statement, with congruences on the projections in place of axis parts, holds for algebras whose congruences
@@ -28,3 +27,19 @@ source_proof_group:
 - grp.products.goursat.proof-graph-of-an-isomorphism
 - grp.products.goursat.proof-two-projections-one-quotient
 references: []
+requires:
+- atom: grp.products.goursat.proof-graph-of-an-isomorphism
+  capability: read
+  reason: The pair-reading proof is one of the two arguments compared here, and its work on pairs must be followed.
+- atom: grp.products.goursat.proof-two-projections-one-quotient
+  capability: read
+  reason: The common-quotient proof is the other argument compared, including its composite of two induced isomorphisms.
+- atom: grp.products.goursat
+  capability: state
+  reason: The comparison concerns the relation between the two proofs of Goursat's lemma and refers to its quotient isomorphism and part 2.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The comparison explicitly says that the pair-reading proof needs only the definition of a coset.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The comparison discusses quotient groups and a quotient of $L$ seen from both sides.

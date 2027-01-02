@@ -1,0 +1,57 @@
+id: ana.quantum.fourier-sampling.proof
+kind: proof
+cluster: ana-quantum
+status: draft
+title: Only one pattern fits the signs
+gist: The first transformation asks everywhere, and the second one compares the signs with each pattern.
+body: |-
+  *The idea*
+
+  The coefficient at $y$ is the mean of the signs $(-1)^{f(x)}$ multiplied with the signs of the pattern $y$.
+
+  *The argument*
+
+  *Step 1.* The coefficient of $e_y$ in $WO_fWe_0$ is $\frac1N\sum_x(-1)^{f(x)+x\cdot y}$. We have $We_0=\frac1{\sqrt N}\sum_xe_x$, so $O_fWe_0=\frac1{\sqrt N}\sum_x(-1)^{f(x)}e_x$. In $We_x$ the vector $e_y$ has the coefficient $\frac1{\sqrt N}(-1)^{x\cdot y}$. This gives part (a).
+
+  *Step 2.* Part (b) holds. The number $\frac1N\sum_x(-1)^{f(x)+x\cdot y}$ is a mean of $N$ signs. Its square is $1$ exactly if all signs are equal, that is, if $f(x)+x\cdot y$ modulo $2$ is the same bit $c$ for all $x$.
+
+  *Step 3.* Part (c) holds. Apply $W_n$, then $W_{n-1}$, and so on to $W_1$. After all $n$ steps $e_x$ has become a sum over all $y$. Each $y$ occurs once, because its bits are chosen one after the other. When the bit $y_i$ is chosen, the bit at the place $i$ is still $x_i$, so this step gives the factor $\frac1{\sqrt2}(-1)^{x_iy_i}$. The product of the factors is $\frac1{\sqrt N}(-1)^{x\cdot y}$. $\blacksquare$
+
+  *Remarks*
+
+  (Bernstein, Vazirani) If it is known that $f(x)=s\cdot x+c$ for some $s$ and $c$, one question gives $s$ with certainty. For $n=2$ and the function $f(x)=x_1x_2$ all four outcomes have the probability $\frac14$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.quantum.fourier-sampling
+requires:
+- atom: ana.quantum.deutsch-jozsa
+  capability: apply
+  reason: The definitions of $W$ and $O_f$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The coefficient of $e_y$ in $WO_fWe_0$ is $\frac1N\sum_x(-1)^{f(x)+x\cdot y}$.
+  title: The amplitudes
+- id: s2
+  output: Part (b) holds.
+  title: Certainty
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: One bit after the other
+lean:
+  path: lean/Arche/Lessons/Next/N13QuantumB/Pattern.lean
+  declaration: Arche.Lessons.Next.N13QuantumB.Pattern.fourier_sampling
+  scope: Parts (a), (b) and (c), with W and O_f of the certificate of ana.quantum.deutsch-jozsa. In (c) the operators
+    W_i are any operators with the stated values on the basis, and the product is taken in the order W_1 ... W_n;
+    the induction follows the bits chosen one after the other. The remark (Bernstein, Vazirani, and the function
+    x_1x_2) is not formalised.

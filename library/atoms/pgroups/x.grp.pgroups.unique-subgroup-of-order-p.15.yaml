@@ -12,3 +12,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The question concerns finite $2$-groups, so this definition fixes the prime-power subgroup terminology being used.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The condition to be excluded is the existence of a normal subgroup isomorphic to $V_4$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The clause 'isomorphic to $V_4$' must be read with the definition of an isomorphism between groups.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The forbidden subgroup is the Klein four-group $V_4$, whose elements and multiplication are specified here.

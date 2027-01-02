@@ -1,0 +1,31 @@
+# How the two proofs of Morley's theorem hang together (web/lib/proofmap.ts). A strut from below says that the statement above uses the one below.
+alt: >-
+  Two proofs of Morley's theorem. The left one begins with the equilateral triangle, fits six triangles around it and uses similarity.
+  The right one sees the three points as fixed points of products of turns and calculates. Both use that the thirds of the angles add up to 60 degrees.
+caption: 'The left proof begins with the end and needs only angles and one ratio. The right one begins with the corners, and the third root of unity appears by itself. Both need that the thirds of the angles add up to $60^\circ$.'
+height: {wide: 600, narrow: 690}
+ground: {wide: 440, narrow: 520}
+rooms:
+  goal:
+    text: 'The three points form<br>an equilateral triangle'
+    wide: [50, 50, 40, 84]
+    narrow: [50, 50, 76, 84]
+    tone: goal
+  inside:
+    text: '**From the inside**<br>six triangles fit around<br>an equilateral one; the result<br>is similar to the given triangle'
+    wide: [24, 240, 42, 140]
+    narrow: [25, 250, 48, 200]
+  turns:
+    text: '**From the corners**<br>the fixed points of $f_1f_2$, $f_2f_3$, $f_3f_1$,<br>with $f_1^3f_2^3f_3^3 = 1$:<br>$p + \omega q + \omega^2r = 0$'
+    wide: [76, 240, 44, 140]
+    narrow: [76, 250, 47, 200]
+  ground:
+    text: 'the thirds of the angles<br>add up to $60^\circ$'
+    wide: [50, 512, 46, 90]
+    narrow: [50, 598, 76, 92]
+    tone: ground
+struts:
+  - [inside, goal, 14, -20]
+  - [turns, goal, 14, 20]
+  - [ground, inside, 14, -20]
+  - [ground, turns, 14, 20]

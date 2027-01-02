@@ -13,3 +13,16 @@ source:
 refutes: grp.products.false-units-cyclic
 references:
 - grp.products.eg-units-mod-8-and-15
+requires:
+- atom: grp.zoo.units-mod-n
+  capability: read
+  reason: The witness works with $U(8)$ and the four units $1, 3, 5, 7$ modulo $8$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The conclusion that $U(8)$ is not cyclic uses the definition of a cyclic group.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Because every element of $U(8)$ squares to $1$, no element can generate a cyclic group of order $4$.
+- atom: grp.products.eg-units-mod-8-and-15
+  capability: apply
+  reason: The quoted units modulo $8$ and their squares are supplied by this example.

@@ -23,3 +23,19 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Orders $1$, $2$, $3$ and $6$ of elements are discussed throughout the displayed proof.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The claim speaks of a subgroup $H$ of order $3$ and of elements outside it.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Step 3 uses that $G$ is not cyclic, so the term cyclic must be understood.
+- atom: grp.cosets.order-of-element-divides
+  capability: read
+  reason: Step 3 quotes that the order of $b$ divides $6$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: read
+  reason: Step 2 uses that an element of the subgroup $H$ of order $3$ other than $e$ has order $3$ and generates $H$.

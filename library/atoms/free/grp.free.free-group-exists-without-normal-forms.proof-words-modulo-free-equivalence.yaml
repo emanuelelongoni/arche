@@ -28,9 +28,6 @@ cited_uses:
 - atom: grp.free.free-group-unique
   citation: '[[grp.free.word]], [[grp.free.elementary-reduction]], [[grp.free.free-group-unique]], [[grp.foundations.check-on-generators]];
     not [[grp.free.reduced-words]].'
-- atom: grp.free.reduced-words
-  citation: '[[grp.free.word]], [[grp.free.elementary-reduction]], [[grp.free.free-group-unique]], [[grp.foundations.check-on-generators]];
-    not [[grp.free.reduced-words]].'
 - atom: grp.free.word
   citation: '[[grp.free.word]], [[grp.free.elementary-reduction]], [[grp.free.free-group-unique]], [[grp.foundations.check-on-generators]];
     not [[grp.free.reduced-words]].'
@@ -50,8 +47,7 @@ annotations:
 requires:
 - atom: grp.free.free-equivalence
   capability: apply
-  reason: Pass cancellations and insertions through concatenation and use them to define the equivalence
-    classes.
+  reason: Pass cancellations and insertions through concatenation and use them to define the equivalence classes.
 - atom: grp.free.word-monoid
   capability: apply
   reason: Inherit associativity and the identity and compute the formal word inverses.
@@ -61,3 +57,11 @@ requires:
 - atom: grp.homs.determined-on-generators
   capability: apply
   reason: Make the homomorphism defined by evaluation unique because the classes of symbols generate.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeWords1/ClassesOfWords.lean
+  declaration: Arche.Lessons.GroupProofs.FreeWords1.ClassesOfWords.classes_free
+  scope: The quotient of the words by free equivalence is built as a group with [u][v] = [uv], and every map from
+    X to a group extends to exactly one homomorphism; the classes of different symbols are different. The proof
+    follows the text and uses no fact on reduced words and not Mathlib's free group; only the definitions of a removal
+    step and of the formal inverse of a word, and their elementary properties, are taken from Mathlib. The group
+    G ranges over an arbitrary universe.

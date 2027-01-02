@@ -35,6 +35,37 @@ references:
 - grp.order.eg-abelian-subgroups-of-s3
 - grp.order.eg-closed-families-in-a-group
 - grp.order.false-finite-index-intersections
+requires:
+- atom: grp.foundations.closed-under-intersections
+  capability: apply
+  reason: Each family is tested by checking the empty intersection and intersections of two members, so the criterion for being intersection-closed is applied.
+- atom: grp.order.eg-closed-families-in-a-group
+  capability: apply
+  reason: The answers for the subgroup and normal subgroup families are taken from this example, which records that both are intersection-closed.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: The definition of an abelian group is applied to the displayed non-commuting pair in $S_3$ and to conclude that a subgroup of an abelian group is abelian.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: The non-empty intersections in the abelian, cyclic and finite cases are first known to be subgroups by the intersection theorem.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A non-empty intersection of cyclic subgroups is cyclic because it is a subgroup of a cyclic group, which is the result stated there.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The argument that the empty subfamily fails for cyclic subgroups of $V_4$ uses that $V_4$ is not cyclic and every element has order at most $2$.
+- atom: grp.cosets.index
+  capability: apply
+  reason: The counterexample in $\mathbb{Z}$ relies on $\bigcap_p p\mathbb{Z}=\lbrace 0\rbrace$ having infinite index while every $p\mathbb{Z}$ has finite index.
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: The subgroups $p\mathbb{Z}$ and the intersection $\lbrace 0\rbrace$ are read from the description of subgroups of the integers.
+- atom: grp.order.poset
+  capability: apply
+  reason: The checks for transitive relations and for partial orders on $\lbrace 1, 2 \rbrace$ use transitivity, reflexivity and antisymmetry as in the definition of a partial order.
+- atom: grp.order.interval-and-down-set
+  capability: apply
+  reason: The down-set family is shown intersection-closed by using that $x \le y$ and membership of $y$ in every member put $x$ in every member.
 annotations:
   technique_note:
   - None from the registry. Each family is tested against the definition, and the empty subfamily is checked

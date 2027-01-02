@@ -16,3 +16,10 @@ source:
 references:
 - grp.order.false-countable-chains-suffice
 - grp.order.false-fixed-point-monotone-suffices
+requires:
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The hypothesis is about every chain, and here a chain is not empty.
+- atom: grp.order.supremum
+  capability: read
+  reason: Every chain is assumed to have one.

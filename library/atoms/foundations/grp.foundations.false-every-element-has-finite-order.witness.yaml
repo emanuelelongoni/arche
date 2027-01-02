@@ -14,3 +14,15 @@ refutes: grp.foundations.false-every-element-has-finite-order
 references:
 - grp.foundations.eg-quarter-turn-and-shear
 - grp.foundations.finite-group-is-torsion.proof-two-powers-coincide
+requires:
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The notation $m \cdot 1$ is an integer multiple in the additive group, so integer powers and multiples must be understood.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The witness checks that $m \cdot 1 = m \ne 0$ for every $m \ge 1$, showing that $1$ has infinite order.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B03.lean
+  declaration: Arche.Lessons.Sol.L1.B03.every_element_has_finite_order_witness
+  scope: m times 1 is not 0 in the integers for every m at least 1, so 1 has infinite order; the real shear matrix
+    in GL_2 has infinite order; the claim is false. The discussion of where the finiteness proof fails is left out.

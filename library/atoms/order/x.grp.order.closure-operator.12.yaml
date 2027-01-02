@@ -14,3 +14,19 @@ task:
   form: compute
 references:
 - grp.order.eg-commuting-relation
+requires:
+- atom: grp.order.eg-commuting-relation
+  capability: read
+  reason: The relation whose closed sets are to be listed is the commuting relation defined in that entry.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The question states that the closed sets are the centralisers $C_G(A)$ of subsets $A$, so the notation and definition of that centraliser are needed.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The question asks for the centralisers in the explicit group $S_3$ of permutations of three points.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The list is also required for the concrete group $D_4$ of the symmetries of a square.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The list is also required for the quaternion group $Q_8$.

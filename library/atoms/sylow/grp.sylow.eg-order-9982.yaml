@@ -14,3 +14,13 @@ source:
   last: 281
 references:
 - grp.sylow.forced-means-normal
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The index $1426$ is the index of a Sylow $7$-subgroup, so the definition of a Sylow $p$-subgroup is needed.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The divisors of $1426$ are filtered by the requirement that $n_7$ divides the index and is $1$ modulo $7$.
+- atom: grp.sylow.forced-means-normal
+  capability: apply
+  reason: Once only the divisor $1$ passes, this theorem gives the normal subgroup of order $7$ that contains every element of order $7$.

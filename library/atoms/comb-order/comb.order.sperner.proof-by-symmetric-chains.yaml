@@ -20,6 +20,10 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: comb.count.binomial
+  capability: read
+  reason: The count of the chains is $\binom n{\lfloor n/2\rfloor}$, the number of subsets of middle size used by the proof.
 proves: comb.order.sperner
 parts:
 - id: idea

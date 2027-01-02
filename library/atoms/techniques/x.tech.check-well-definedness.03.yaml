@@ -19,3 +19,10 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The proof is written with left cosets $gH$ and right cosets $Hg^{-1}$, so the definition of left and right cosets is needed.
+- atom: grp.order.well-defined-map
+  capability: read
+  reason: Step 3 speaks of a well-defined map defined by a rule with a representative $g$, so the criterion for a map on classes is in question.

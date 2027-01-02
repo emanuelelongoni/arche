@@ -15,3 +15,22 @@ source:
 references:
 - grp.linear.bruhat
 - grp.linear.bruhat-normal-form
+requires:
+- atom: grp.linear.bruhat
+  capability: apply
+  reason: Statement 2 gives $g\in C(w_0)$ exactly when $r_g(i,j)=\min(j,n+1-i)$ for all $i,j$.
+- atom: grp.linear.bruhat-normal-form
+  capability: apply
+  reason: It gives the unique expression $u\,P_{w_0}\,b$ with $u\in U$ and $b\in B$ for every element of the big cell.
+- atom: grp.linear.bruhat-cell-size
+  capability: apply
+  reason: The cell-size theorem gives the number $q^{N_0}|B|$ of elements of the big cell.
+- atom: lin.rank.minors
+  capability: apply
+  reason: The largest possible rank of a corner block is read from its square minor being non-zero and from invertible subblocks controlling the rectangular cases.
+- atom: grp.linear.complete-flag
+  capability: read
+  reason: The final description uses complete flags $\mathcal{V}$ and the intersections $V_i\cap gV_j$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The numerical fraction $64/168=8/21$ uses the order $168$ of $GL_3(\mathbb{F}_2)$.

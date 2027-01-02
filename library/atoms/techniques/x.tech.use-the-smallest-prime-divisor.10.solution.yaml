@@ -29,6 +29,31 @@ references:
 - tech.multiply-by-a-normal-subgroup
 - tech.use-the-smallest-prime-divisor
 - x.grp.cosets.lagrange.16
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem gives $3\mid |G|$ from the index, and it turns $[K:K\cap H]$ into $|K|/|K\cap H|$ and gives the oddness of $|K|$.
+- atom: grp.actions.smallest-prime-index
+  capability: apply
+  reason: Since $3$ is the smallest prime index, this makes $H\trianglelefteq G$, and the same theorem applied in $K$ makes $K\cap H$ normal in $K$.
+- atom: tech.multiply-by-a-normal-subgroup
+  capability: apply
+  reason: Because $H\trianglelefteq G$, this makes $HK$ a subgroup of $G$, containing $H$ and $K$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The maps into $G/H$ and the quotient $K/(K\cap H)$ require the quotient group of a normal subgroup.
+- atom: grp.homs.restriction-of-projection
+  capability: apply
+  reason: Restricting the quotient projection to $K$ gives the homomorphism $K\to G/H$, $k\mapsto kH$, with kernel $K\cap H$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: A kernel is normal, which is why $K\cap H$ is normal in $K$ once it is the kernel of $k\mapsto kH$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The first isomorphism theorem turns $K\to G/H$ into $K/(K\cap H)\cong G/H$ and hence gives $[K:K\cap H]=3$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The second way computes the size of the set $HK$ as $|H|\,|K|/|H\cap K|$.
 annotations:
   technique_note:
   - '[[tech.use-the-smallest-prime-divisor]], then [[tech.multiply-by-a-normal-subgroup]].'

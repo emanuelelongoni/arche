@@ -3,16 +3,24 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Fragment } from "react";
 import { AtomBlock, AtomRows, Lean } from "../../../components/Atom";
+import { AtWork } from "../../../components/AtWork";
+import { ComeBack, Part } from "../../../components/ComeBack";
 import { Compass } from "../../../components/Compass";
 import { Html } from "../../../components/Html";
 import { Reading } from "../../../components/Reading";
-import { Header } from "../../../components/Mark";
+import { Veil } from "../../../components/Veil";
+import { ReadingBar } from "../../../components/study/ReadingBar";
+import { Header, TextTools } from "../../../components/Mark";
+import { NoIdea } from "../../../components/NoIdea";
 import { Sheet } from "../../../components/Sheet";
+import { Turns } from "../../../components/Turns";
 import { Answer } from "../../../components/study/Answer";
 import { Ready, Routes } from "../../../components/study/Routes";
 import { Way } from "../../../components/Way";
 import { entriesOf } from "../../../lib/chapters";
 import { developments, shownIn } from "../../../lib/developments";
+import { cameFrom, turnName, turnsOf } from "../../../lib/false";
+import { againOf, STATEMENT } from "../../../lib/hands";
 import { gathered } from "../../../lib/inquiries";
 import { restsOn } from "../../../lib/next";
 import { pageOf } from "../../../lib/pages";
@@ -20,6 +28,7 @@ import { REACH, splitReach } from "../../../lib/reach";
 import { atomBody, bodyUnderTitle, inline, isUntitled, labelHtml, plainTitle } from "../../../lib/render";
 import { hasAtom, incoming, kindName, loadAtom } from "../../../lib/repo";
 import { familyTitle } from "../../../lib/subjects";
+import { elsewhere, isSentence, shared, situations } from "../../../lib/techniques";
 import { compassOf, problemsOf, proofView, said, usesOf, type ProofView } from "../../../lib/theorem";
 import { signsIn } from "../../../lib/study/words";
 
@@ -32,6 +41,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   return { title: hasAtom(id) ? plainTitle(id) : "Not found" };
 }
+
+/** Above what becomes false when the theorem is turned round or loses an assumption. */
+const NOT_TRUE = "What is not true";
 
 const gistOf = (id: string) => {
   const g = loadAtom(id)?.gist;
@@ -56,6 +68,7 @@ function List({ ids, first = 8, kinds, gist = gistOf }: { ids: string[]; first?:
 
 function Proof({ p, open, named }: { p: ProofView; open: boolean; named: boolean }) {
   const a = loadAtom(p.id)!;
+  const known = new Set(shared());
   return (
     <details className="route" id={p.id} open={open}>
       <summary>
@@ -110,6 +123,13 @@ function Proof({ p, open, named }: { p: ProofView; open: boolean; named: boolean
                   {p.techniques.map((t) => (
                     <li key={t.id}>
                       <Link href={`/atom/${t.id}`} prefetch={false} dangerouslySetInnerHTML={{ __html: t.title }} />
+                      {isSentence(t.reason) && <span className="route__how" dangerouslySetInnerHTML={{ __html: t.reason }} />}
+                      {known.has(t.id) &&
+                        elsewhere(t.id, a.proves ?? p.id, 1).map((o) => (
+                          <span className="route__how" key={o.proof}>
+                            The same in {o.subject.title.toLowerCase()}: <Link href={`/atom/${o.about}`} prefetch={false} dangerouslySetInnerHTML={{ __html: o.title }} />
+                          </span>
+                        ))}
                     </li>
                   ))}
                 </ul>
@@ -133,7 +153,8 @@ export default async function AtomPage({ params, searchParams }: Props) {
   const inCrown = devs[0]?.id ?? plans[0]?.id;
   const crown = inCrown ? `/map?at=${inCrown}` : "/map";
   const reading = from ? developments().get(from) : undefined;
-  const places = entriesOf(id);
+  // The front matter of a book says nothing about a theorem that it names.
+  const places = entriesOf(id).filter(({ chapter }) => !chapter.title.startsWith("Front matter"));
   const requires = [...new Map((a.requires ?? []).flatMap((r) => (r && hasAtom(r.atom) ? [[r.atom, r.reason] as const] : [])))];
   const parent = a.proves ?? a.refutes ?? a.solves;
   // Some atoms have a page that teaches; what the library lists about them stands below it.
@@ -144,6 +165,9 @@ export default async function AtomPage({ params, searchParams }: Props) {
     near.falseClaims = near.falseClaims.filter((x) => !page.named.has(x));
     for (const side of Object.keys(ties) as (keyof typeof ties)[]) ties[side] = ties[side].filter((t) => !page.named.has(t.id));
   }
+  const turns = turnsOf(id).filter((t) => !page?.named.has(t.claim));
+  near.falseClaims = near.falseClaims.filter((x) => !turns.some((t) => t.claim === x));
+  const origins = a.kind === "refuted-claim" ? cameFrom(id) : [];
   const proofs = near.proofs.map(proofView);
   const comparisons = near.proofs.flatMap((p) => incoming(p).comparisons).filter((c, i, all) => all.indexOf(c) === i);
   const compared = comparisons.map((c) => ({ id: c, ...splitReach(loadAtom(c)?.body ?? "") }));
@@ -156,6 +180,20 @@ export default async function AtomPage({ params, searchParams }: Props) {
   // Without a title of its own it is not given its first words twice.
   const bare = isUntitled(id);
 
+  const again = page ? againOf(id, true) : new Map();
+  const recall = again.get(STATEMENT);
+
+  // What the solution does, under names that serve elsewhere. It stands behind the solution, since it would give it away.
+  const used = [...new Set(near.solutions.flatMap((s) => (loadAtom(s)?.techniques ?? []).flatMap((t) => (t && hasAtom(t.atom) ? [t.atom] : []))))].slice(0, 4);
+  // What a problem trains. Named behind the solution, and before it only to whoever asks for a second hint:
+  // there not the statement that the exercise itself asks for, and none that the solution does not apply.
+  const trains = near.practises.filter((t) => hasAtom(t) && !used.includes(t));
+  const helps = trains.filter((t) => loadAtom(t)?.kind === "statement" && id !== `x.${t}` && near.solutions.some((s) => loadAtom(s)?.requires?.some((r) => r?.atom === t && r.capability === "apply")));
+  const technique = a.kind === "technique";
+  const situation = technique ? situations().find((s) => s.techniques.includes(id)) : undefined;
+  const smaller = (a.components ?? []).filter(hasAtom);
+  const larger = near.partOf;
+
   const certified = page
     ? [
         ...page.blocks.flatMap((b, i) => (b.type === "pile" ? b.pile.lean.map((l, j) => ({ key: `${i}.${j}`, name: b.pile.title, scope: l.scope, declaration: l.declaration })) : [])),
@@ -165,33 +203,87 @@ export default async function AtomPage({ params, searchParams }: Props) {
 
   const parts = [
     ...(page?.sections ?? []),
+    near.atWork.length && { id: "at-work", html: "At work" },
+    smaller.length + larger.length && { id: "made-of", html: "Smaller and larger" },
     proofs.length && { id: "proofs", html: page ? `The proof${proofs.length > 1 ? "s" : ""}, step by step` : proofs.length > 1 ? "Proofs" : "The proof" },
     reach.length && { id: "reach", html: REACH },
     ties.stronger.length + ties.weaker.length + ties.same.length + ties.apart.length + ties.light.length && { id: "neighbours", html: page ? "Other neighbours" : "Its neighbours" },
     near.examples.length && { id: "examples", html: "Examples" },
-    near.falseClaims.length && { id: "false", html: "False claims nearby" },
+    turns.length + near.falseClaims.length && { id: "false", html: turns.length ? NOT_TRUE : "False claims nearby" },
     problems.length && { id: "exercises", html: page ? "More exercises" : "Exercises" },
     requires.length + uses.length && { id: "place", html: "Before and after it" },
   ].filter((p) => !!p);
 
+  // What stands under the statement would tell somebody who comes back a part of it, so it folds with it.
+  const statement = (
+    <>
+      <Html className="atom__body folio__says" html={page?.says || bodyUnderTitle(id)} />
+      {page?.says && (
+        <details className="more">
+          <summary>The statement in full</summary>
+          <Html className="atom__body" html={bodyUnderTitle(id)} />
+        </details>
+      )}
+      <Lean lean={a.lean} />
+      {page?.needs && <p className="assumes" dangerouslySetInnerHTML={{ __html: page.needs }} />}
+      {page && page.readings.length > 0 && (
+        <div className="around">
+          <p>{page.readings.length > 1 ? "Whole readings are built around it:" : "A whole reading is built around it:"}</p>
+          <ul>
+            {page.readings.map((r) => (
+              <li key={r.id}>
+                <Link href={`/read/${r.id}`} prefetch={false} dangerouslySetInnerHTML={{ __html: r.title }} /> <span dangerouslySetInnerHTML={{ __html: r.says }} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </>
+  );
+  const taught = (
+    <>
+      {recall ? (
+        <Part heading="" ask={recall.ask} say={recall.say}>
+          {statement}
+        </Part>
+      ) : (
+        statement
+      )}
+      {page && <Reading blocks={page.blocks} id={id} page={page} again={again} sections={page.sections} />}
+    </>
+  );
+
   return (
     <>
-      <Header map={crown}>
-        <nav className="crumbs" aria-label="Where you are">
-          <Link href={back}>{reading ? "Back to the reading" : "On the map"}</Link>
-          {reading && (
-            <>
-              <i aria-hidden="true" className="crumbs__last" />
-              <Link href={back} className="crumbs__last" dangerouslySetInnerHTML={{ __html: inline(reading.title) }} />
-            </>
-          )}
-        </nav>
-      </Header>
-      {parts.length > 1 && <Way title={title} parts={parts} />}
+      <Header map={crown} />
       <main className={page ? "page page--reading page--taught" : "page page--folio"} id="top">
         <header className="folio__head">
+          <nav className="crumbs" aria-label="Where you are">
+            <Link href={back}>{reading ? "Back to the reading" : "On the map"}</Link>
+            {reading && (
+              <>
+                <i aria-hidden="true" className="crumbs__last" />
+                <Link href={back} className="crumbs__last" dangerouslySetInnerHTML={{ __html: inline(reading.title) }} />
+              </>
+            )}
+          </nav>
           {!bare && <span className="atom__kind">{kindName(a.kind)}</span>}
           <h1 className="t-h1" data-plain={plainTitle(id)} data-kind={kindName(a.kind)} dangerouslySetInnerHTML={{ __html: bare ? kindName(a.kind) : title }} />
+          <TextTools map={crown} path={["definition", "statement", "object", "construction", "technique", "representation"].includes(a.kind) ? `/way#atom-${id}` : undefined}>
+            {parts.length > 1 && <Way title={title} parts={parts} />}
+          </TextTools>
+          {situation && (
+            <p className="assumes">
+              For when <Link href={`/techniques#${situation.id}`}>{situation.title[0].toLowerCase() + situation.title.slice(1)}</Link>
+            </p>
+          )}
+          {origins.map(({ theorem, turn }) => (
+            <p className="assumes" key={theorem}>
+              {turn.converse && "The converse of "}
+              <Link href={`/atom/${theorem}`} prefetch={false} dangerouslySetInnerHTML={{ __html: labelHtml(theorem) }} />
+              {turn.change && <span dangerouslySetInnerHTML={{ __html: `, ${inline(turn.change)}` }} />}
+            </p>
+          ))}
           {parent && hasAtom(parent) && (
             <p className="assumes">
               {a.proves ? "A proof of " : a.refutes ? "It shows to be false: " : "A solution of "}
@@ -199,45 +291,57 @@ export default async function AtomPage({ params, searchParams }: Props) {
             </p>
           )}
         </header>
-        <Html className="atom__body folio__says" html={page?.says || bodyUnderTitle(id)} />
-        {page?.says && (
-          <details className="more">
-            <summary>The statement in full</summary>
-            <Html className="atom__body" html={bodyUnderTitle(id)} />
-          </details>
-        )}
-        <Lean lean={a.lean} />
-        {page?.needs && <p className="assumes" dangerouslySetInnerHTML={{ __html: page.needs }} />}
-        {page && page.readings.length > 0 && (
-          <div className="around">
-            <p>{page.readings.length > 1 ? "Whole readings are built around it:" : "A whole reading is built around it:"}</p>
-            <ul>
-              {page.readings.map((r) => (
-                <li key={r.id}>
-                  <Link href={`/read/${r.id}`} prefetch={false} dangerouslySetInnerHTML={{ __html: r.title }} /> <span dangerouslySetInnerHTML={{ __html: r.says }} />
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-        {page && <Reading blocks={page.blocks} id={id} page={page} />}
+        <Veil />
+        {again.size ? <ComeBack>{taught}</ComeBack> : taught}
+        <ReadingBar text={id} />
         {page?.reading && (
           <p className="taught__from">
             How one comes to this, step by step: <Link href={`/read/${page.reading.id}`} dangerouslySetInnerHTML={{ __html: page.reading.title }} />
           </p>
         )}
         {a.kind === "problem" && <Answer id={id} title={plainTitle(id)} signs={signsIn(a.body)} />}
+        {a.kind === "problem" && <NoIdea helps={helps} />}
         {near.solutions.length > 0 && (
           <details className="solution">
             <summary>Show a solution</summary>
             {near.solutions.map((s) => (
               <Html key={s} className="atom__body" html={atomBody(loadAtom(s)?.body ?? "")} />
             ))}
+            {trains.length > 0 && (
+              <>
+                <h4>This practises</h4>
+                <AtomRows ids={trains} gist={gistOf} />
+              </>
+            )}
+            {used.length > 0 && (
+              <>
+                <h4>{used.length > 1 ? "Techniques" : "Technique"}</h4>
+                <AtomRows ids={used} gist={gistOf} />
+              </>
+            )}
           </details>
         )}
         {near.witnesses.map((w) => (
           <AtomBlock key={w} id={w} kind="witness" html={bodyUnderTitle(w)} lean={loadAtom(w)?.lean} />
         ))}
+
+        {technique && <AtWork id={id} />}
+        {smaller.length + larger.length > 0 && (
+          <section className="folio__part folio__two" id="made-of">
+            {smaller.length > 0 && (
+              <div>
+                <h2>Made of</h2>
+                <List ids={smaller} />
+              </div>
+            )}
+            {larger.length > 0 && (
+              <div>
+                <h2>Part of</h2>
+                <List ids={larger} />
+              </div>
+            )}
+          </section>
+        )}
 
         {proofs.length > 0 && (
           <section className="folio__part" id="proofs">
@@ -271,10 +375,12 @@ export default async function AtomPage({ params, searchParams }: Props) {
             <List ids={near.examples} />
           </section>
         )}
-        {near.falseClaims.length > 0 && (
+        {turns.length + near.falseClaims.length > 0 && (
           <section className="folio__part" id="false">
-            <h2>False claims nearby</h2>
-            <List ids={near.falseClaims} />
+            <h2>{turns.length ? NOT_TRUE : "False claims nearby"}</h2>
+            {turns.length > 0 && <Turns turns={turns} />}
+            {turns.length > 0 && near.falseClaims.length > 0 && <h3>False claims nearby</h3>}
+            {near.falseClaims.length > 0 && <List ids={near.falseClaims} />}
           </section>
         )}
         {problems.length > 0 && (

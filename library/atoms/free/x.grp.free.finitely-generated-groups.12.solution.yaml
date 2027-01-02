@@ -21,6 +21,16 @@ references:
 - grp.free.eg-conjugates-of-x-by-positive-powers-of-y
 - grp.free.free-product-normal-form
 - tech.choose-an-extremal-object
+requires:
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: The witness word $y x x^{-1} y x y^{-2}$ is non-reduced because of the inverse pair $x x^{-1}$, which is removed in forming its reduced word.
+- atom: grp.free.reduced-words
+  capability: apply
+  reason: Uniqueness of reduced words is used for the reduced word $y^2xy^{-2}$ of the witness and at the end to compare the initial $y$'s of the reduced words of $s$ and $g_m$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The repair uses the law $a^m a^n=a^{m+n}$ for powers of an element to combine $g_{k_i}^{a_i}$ and $g_{k_i}^{a_{i+1}}$ when $k_i=k_{i+1}$.
 annotations:
   technique_note:
   - '[[tech.choose-an-extremal-object]].'

@@ -1,0 +1,32 @@
+id: top.sheets.closure
+kind: statement
+cluster: top-sheets
+status: draft
+title: Every finite covering lies under one whose sheets are alike
+gist: The orderings of a finite fibre, as far as loops lead from one to another, form a normal covering, and it
+  is the smallest one above the given covering.
+body: |-
+  Let $X$ be path connected and locally path connected, let $p:E\to X$ be a covering with path connected $E$ and $n$ sheets, $1\le n<\infty$, and let $x\in X$. Let $F=p^{-1}(x)$, and let $P$ be the group of the permutations of $F$ that come from loops at $x$.
+
+  (a) There are a normal covering $q:\widehat E\to X$ with path connected $\widehat E$ and $|P|$ sheets, and a covering $r:\widehat E\to E$ with $p\circ r=q$.
+
+  (b) The group of the deck transformations of $q$ is isomorphic to $P$.
+
+  (c) Let $q':E'\to X$ be a normal covering with path connected $E'$, and let $r':E'\to E$ be continuous with $p\circ r'=q'$. Then there is a continuous $s:E'\to \widehat E$ with $q\circ s=q'$.
+
+  So the number of sheets of $q$ is a multiple of $n$ and a divisor of $n!$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.coverings.deck
+  capability: read
+  reason: Deck transformations and normal coverings.
+- atom: top.coverings.fibre-action
+  capability: read
+  reason: Loops permute the fibre.
+relations:
+- relation: illuminates
+  target: grp.actions.kernel-is-intersection-of-stabilisers
+  reason: The subgroup of the new covering is the kernel of the action on the fibre.

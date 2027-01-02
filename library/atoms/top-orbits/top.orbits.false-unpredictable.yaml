@@ -1,0 +1,19 @@
+id: top.orbits.false-unpredictable
+kind: refuted-claim
+cluster: top-orbits
+status: draft
+title: Is a map with a dense orbit unpredictable?
+gist: It is claimed that an orbit which comes near every place makes prediction impossible.
+body: Let $X$ be a compact metric space with infinitely many points and $T:X\to X$ continuous with a dense orbit.
+  Then $T$ depends sensitively on the start.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.orbits.sensitive
+  capability: read
+  reason: Know sensitive dependence.
+- atom: top.orbits.dense-cycles
+  capability: read
+  reason: With cycles in every region the claim is true.

@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Theorem (the maximal subgroups of a $p$-group).** Let $G$ be a finite $p$-group with $d = d(G)$ and $V = G/\Phi(G)$. The rule $M \mapsto M/\Phi(G)$ is a bijection from the set of maximal subgroups of $G$ onto the set of hyperplanes of $V$; its inverse sends a hyperplane to its preimage under $\pi$. Consequently $G$ has exactly
 
-  $$\frac{p^d - 1}{p - 1} = 1 + p + \cdots + p^{d-1}$$
+  $$\frac{p^d - 1}{p - 1} = \sum_{0 \le i < d} p^i$$
 
   maximal subgroups. When $d \ge 1$ this number is congruent to $1$ modulo $p$; when $d = 0$, that is $G = \lbrace e \rbrace$, it is $0$.
 source:
@@ -13,8 +13,24 @@ source:
   first: 197
   last: 203
 references: []
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The theorem counts the maximal subgroups of $G$.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: Each maximal subgroup $M$ is sent to $M/\Phi(G)$.
+- atom: grp.pgroups.rank-of-p-group
+  capability: read
+  reason: The count is expressed through $d = d(G)$.
+- atom: grp.pgroups.elementary-abelian
+  capability: read
+  reason: It makes $V = G/\Phi(G)$ a vector space over $\mathbb{F}_p$, so that one can speak of its hyperplanes.
+- atom: lin.dual.hyperplane
+  capability: read
+  reason: The maximal subgroups correspond to the hyperplanes of $V$.
 relations:
 - relation: specialises
   target: grp.pgroups.counting-subgroups
-  reason: The number (p^d - 1)/(p - 1) of maximal subgroups is congruent to 1 modulo p, the case of subgroups
-    of index p in the congruence for subgroups of any order p^k.
+  reason: For d ≥ 1 the number (p^d - 1)/(p - 1) of maximal subgroups is congruent to 1 modulo p. This is the case k = n
+    - 1, of subgroups of index p, in the congruence for subgroups of any order p^k. For d = 0 the number is 0.

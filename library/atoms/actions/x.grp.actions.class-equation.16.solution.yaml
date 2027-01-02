@@ -25,11 +25,42 @@ references:
 - grp.products.semidirect-product
 - grp.sylow.order-pq
 - tech.act-on-normal-subgroup-by-automorphisms
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: 'The map $\gamma : G \to \mathrm{Aut}(N)$ is checked against the homomorphism rule through $\gamma_{gh} = \gamma_g \circ \gamma_h$.'
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Calling each $\gamma_g$ an automorphism of $N$ and using $\mathrm{Aut}(N)$ as a group requires the definition of automorphism and its group structure.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The normality of $N$ is used precisely to conclude that each $\gamma_g$ maps $N$ to $N$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The image $I$ is isomorphic to $G/\ker\gamma$, so $|I|$ is the order of this quotient and divides $|G|$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Since $I \le \mathrm{Aut}(N)$, Lagrange's theorem gives that $|I|$ divides $|\mathrm{Aut}(N)|$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The conclusion that $gng^{-1} = n$ for all $g \in G$ and $n \in N$ is read as $N \subseteq Z(G)$ using the definition of the centre.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Part (b) needs that a subgroup $N$ of prime order $7$ is cyclic before its automorphisms can be counted.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The value $|\mathrm{Aut}(N)| = 6$ for the cyclic group of order $7$ is used in part (b) and again in part (c).
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The twisted multiplication on pairs is identified as the semidirect product $C_7 \rtimes C_3$ of order $21$ used in part (c).
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The map $(x,y) \mapsto y$ has kernel $N = \lbrace (x, 0) \rbrace$, and the normality of this kernel is what makes $N$ normal.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]].'
   related_uses:
-  - Proof B of [[grp.actions.normal-of-smallest-prime-order-is-central]] is the case $|N| = p$. The kernel
+  - The action proof of [[grp.actions.normal-of-smallest-prime-order-is-central]] is the case $|N| = p$. The kernel
     of $\gamma$ is the centraliser of $N$, and the image is the quotient of the normaliser by the centraliser
     in [[grp.homs.n-over-c]]. The same argument is used to show that a group of order $pq$ with $q \not\equiv
     1$ modulo $p$ is cyclic ([[grp.sylow.order-pq]]).

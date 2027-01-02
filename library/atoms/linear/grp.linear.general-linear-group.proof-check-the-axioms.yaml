@@ -37,3 +37,11 @@ requires:
 - atom: grp.foundations.group
   capability: apply
   reason: Check each group axiom using the identity matrix and inverses within the invertible matrices.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinBasics/GroupLaws.lean
+  declaration: Arche.Lessons.CertFour.LinBasics.GroupLaws.group
+  scope: 'For every field F and every n, with invertible meaning that some B has AB = BA = I: invertible matrices
+    are closed under products, the inverse is unique, and there is a group structure on the set of invertible matrices
+    whose product is matrix multiplication, whose identity is I and whose inverse is the two-sided inverse. The
+    steps are those of the atom; Mathlib supplies the associativity and unit laws of matrix multiplication. The
+    two other descriptions of GL_n in the definition atom are not part of the proved claim and are left out.'

@@ -1,0 +1,22 @@
+id: grp.rows.coprime-zero
+kind: statement
+cluster: grp-rows
+status: draft
+title: A zero that sizes predict
+gist: If the size of a conjugacy class and the degree of an irreducible character have no common prime, the character
+  is zero on the class, or the class acts by numbers.
+body: Let $\rho$ be an irreducible complex representation of a finite group $G$ with the character $\chi$, and let
+  $C$ be a class of conjugate elements such that $|C|$ and $\chi(e)$ have no common prime. Let $c\in C$. Then $\chi(c)=0$,
+  or $\rho(c)$ is a multiple of the identity. (Burnside)
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.chars.central-character
+  capability: read
+  reason: The number by which a class acts.
+relations:
+- relation: implies-in-context
+  target: grp.extensions.prime-power-class
+  reason: The heart of the theorem that a simple group has no class of prime power size greater than one.

@@ -37,6 +37,10 @@ references:
 - grp.permutations.number-of-classes-of-an
 - tech.tabulate-and-guess
 - x.grp.permutations.conjugacy.17
+requires:
+- atom: grp.permutations.number-of-classes-of-an
+  capability: apply
+  reason: Part (c) uses the formula $e(n)+d(n)$ for the number of classes of $A_n$, and the proved equality $d(n)=s(n)$ rewrites it as $e(n)+s(n)$.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]].'

@@ -16,6 +16,13 @@ source:
   last: 408
 references:
 - grp.actions.smallest-prime-index
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The claim's hypothesis is that the subgroup's index is the largest prime dividing $|G|$, so index must be understood.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion asserts that this subgroup is normal, so the meaning of a normal subgroup is required.
 title: Largest prime index does not give normality
 gist: Putting the largest prime where the theorem has the smallest gives a false statement.
 parts:

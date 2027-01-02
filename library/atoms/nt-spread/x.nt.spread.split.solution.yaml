@@ -1,0 +1,61 @@
+id: x.nt.spread.split.solution
+kind: solution
+cluster: nt-spread
+status: draft
+title: Each small prime divides exactly one part
+gist: A small prime divides one of the two parts and not the other, so it divides neither the sum nor the difference.
+body: |-
+  *The answer*
+
+  (c) The sums are $29,31,37,41,47,73,107,211$, and all are prime. The differences are $1,11,23,29,37,67,103,209$. All except $1$ and $209=11\cdot19$ are prime.
+
+  *The argument*
+
+  *Step 1.* Every prime divisor of $A+B$ or of $A-B$ is greater than $p_k$. Let $i\le k$. The prime $p_i$ occurs exactly once in $AB$, so it divides one of the numbers $A$ and $B$ and not the other. If it divided $A+B$ or $A-B$, then it would divide both. The primes up to $p_k$ are $p_1,\ldots,p_k$, so all other primes are greater.
+
+  *Step 2.* If $1<n<p_{k+1}^2$ for $n=A+B$ or $n=A-B$, then $n$ is prime. Otherwise the least divisor $d>1$ of $n$ is a prime with $d^2\le n$ by [[nt.primes.prime-divisor]]. By the first step $d\ge p_{k+1}$, so $n\ge p_{k+1}^2$.
+
+  *Step 3.* From $210$ come the sums and differences of the pairs $(210,1)$, $(105,2)$, $(70,3)$, $(42,5)$, $(35,6)$, $(30,7)$, $(21,10)$, $(15,14)$. The sums are $211,107,73,47,41,37,31,29$, and the differences are $209,103,67,37,29,23,11,1$. By the second step with $p_5=11$ all of them that lie between $1$ and $121$ are prime. The number $209$ is $11\cdot19$. The number $211$ is less than $17^2$. It is not divisible by $2,3,5,7$ by the first step, and $11\cdot19=209$ and $13\cdot16=208$ show that $11$ and $13$ do not divide it. So it is prime. $\blacksquare$
+
+  *Remarks*
+
+  Euclid's number is the case $B=1$ with the sum.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.nt.spread.split
+requires:
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: A composite number has a prime divisor whose square is at most the number.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Every prime divisor of $A+B$ or of $A-B$ is greater than $p_k$.
+  title: No small prime divides
+- id: s2
+  output: If $1<n<p_{k+1}^2$ for $n=A+B$ or $n=A-B$, then $n$ is prime.
+  title: A small number without small divisors is prime
+  after:
+  - s1
+- id: s3
+  output: From $210$ come the sums and differences of the pairs $(210,1)$, $(105,2)$, $(70,3)$, $(42,5)$, $(35,6)$,
+    $(30,7)$, $(21,10)$, $(15,14)$.
+  title: The number 210
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N5Primes/Split.lean
+  declaration: Arche.Lessons.Next.N5Primes.Split.split
+  scope: Parts (a) and (b) for every k ≥ 1 and all positive A > B with AB = p_1⋯p_k, where p_i is the i-th prime.
+    (c) The sets of the sums and of the differences from 210 are exactly the two lists; all sums are prime, and
+    a difference is prime if and only if it is not 1 or 209 = 11·19. As in the prose, the numbers between 1 and
+    121 are prime by part (b) with p_5 = 11, and 211 is prime by part (a) and the divisions by 11 and 13. The remark
+    on Euclid's number is not formalised.

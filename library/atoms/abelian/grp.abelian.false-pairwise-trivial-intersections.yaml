@@ -12,3 +12,10 @@ source:
   last: 388
 references:
 - grp.products.internal-direct-product
+requires:
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The hypothesis writes the product of the subgroups as the whole group, so the definition of a product of subsets must be understood.
+- atom: grp.products.internal-product-of-many
+  capability: read
+  reason: The conclusion says that the finite family of subgroups makes the group their internal direct product, so the criterion for a product of several factors is needed.

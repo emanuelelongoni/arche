@@ -13,3 +13,10 @@ source:
 refutes: grp.free.false-order-condition-is-redundant
 references:
 - grp.free.eg-templates-of-order-four
+requires:
+- atom: grp.free.template
+  capability: read
+  reason: The witness displays a template with the conditions $a^2 = e$, $b^2 = e$, $ab = ba$ and then removes its order condition.
+- atom: grp.free.eg-templates-of-order-four
+  capability: apply
+  reason: That example shows that the template with $|G|=4$, $a^2=e$, $b^2=e$, $ab=ba$ defines $V_4$ uniquely.

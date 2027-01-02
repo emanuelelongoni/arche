@@ -13,3 +13,10 @@ source:
 refutes: grp.order.false-bounded-pairs-have-suprema
 references:
 - grp.order.maximal-and-greatest
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: The witness defines a partial order on the four elements $a$, $b$, $c$ and $d$ and uses incomparability.
+- atom: grp.order.supremum
+  capability: read
+  reason: The refutation shows that the pair $a$, $b$ has two upper bounds and no least one.

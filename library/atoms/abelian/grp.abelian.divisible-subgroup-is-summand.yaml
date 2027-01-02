@@ -17,6 +17,19 @@ source:
 references:
 - grp.abelian.false-complement-of-divisible-part-unique
 - grp.abelian.false-every-subgroup-is-a-summand
+requires:
+- atom: grp.abelian.divisible-group
+  capability: read
+  reason: The subgroup $D$ is assumed to be divisible, and the theorem fails without this.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The conclusion $G=D\oplus C$ says that $D+C=G$ and $D\cap C=0$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part 3 compares every complement $C$ with the quotient $G/D$.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: The relation $C\cong G/D$ is an isomorphism of groups.
 relations:
 - relation: contrasts-with
   target: grp.abelian.surjection-onto-free-splits

@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.abelian.invariant-factors
+  capability: read
+  reason: The question asks for the invariant factors of each unit group, so the invariant factor decomposition is the requested notion.
+- atom: grp.zoo.units-mod-n
+  capability: read
+  reason: The object studied is the group of units modulo $n$.
+- atom: grp.abelian.minimal-number-of-generators
+  capability: read
+  reason: The second question asks how many elements each group needs to generate it.

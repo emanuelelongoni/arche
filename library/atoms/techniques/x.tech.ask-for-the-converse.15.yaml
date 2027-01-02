@@ -15,3 +15,10 @@ task:
   form: explore
 references:
 - grp.cosets.product-is-subgroup
+requires:
+- atom: grp.cosets.product-is-subgroup
+  capability: read
+  reason: The opening implication and the question's property use when a product $HK$ of subgroups is a subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The comparison is with groups in which every subgroup is normal, so normality must be understood.

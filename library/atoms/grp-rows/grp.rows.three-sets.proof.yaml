@@ -1,0 +1,64 @@
+id: grp.rows.three-sets.proof
+kind: proof
+cluster: grp-rows
+status: draft
+title: A large eigenvalue would occur often
+gist: Multiplying by A is a linear map that commutes with all right translations, so away from the constants each
+  of its eigenvalues occurs at least d times, and the trace leaves no room for a large one.
+body: |-
+  *The argument*
+
+  Let $H$ be the space of all functions $f:G\to\mathbb C$ with $\langle f,f'\rangle=\sum_xf(x)\overline{f'(x)}$. If $|G|=1$, the assumption says that the three sets are not empty, and $a=b=c=e$. Let $|G|>1$.
+
+  *Step 1.* Let $(Lf)(x)=\sum_{a\in A}f(a^{-1}x)$. In the row of $x$ the matrix of $L$ has a $1$ in the columns $a^{-1}x$ with $a\in A$, and $0$ elsewhere. So it has $|G||A|$ entries $1$, and $\operatorname{tr}(L^*L)$, the sum of the squares of the absolute values of the entries, is $|G||A|$. Let $S\subset H$ be the space of the functions with the sum $0$. We have $\sum_x(Lf)(x)=|A|\sum_xf(x)$, so $L$ keeps $S$. It also sends constants to constants, and $S$ is the orthogonal complement of the constants. So $L^*$ keeps $S$ too.
+
+  *Step 2.* The group acts on $H$ by $(g\cdot f)(x)=f(xg)$. These maps are unitary, keep $S$ and commute with $L$, so also with $L^*$. By [[lin.spectral.decomposition]] $L^*L$ has a basis of eigenvectors in $S$ with real eigenvalues, which are at least $0$ because $\langle L^*Lf,f\rangle=\|Lf\|^2$. Let $\sigma^2$ be the largest one, with $\sigma\ge0$. Its eigenspace $E\subseteq S$ is not $0$, and $G$ keeps it. A function that is fixed by all $g$ is constant, and in $S$ only $0$ is constant. So the trivial representation does not occur in $E$, and $\dim E\ge d$. As no eigenvalue is negative, $d\sigma^2\le\operatorname{tr}(L^*L)=|G||A|$. For every $f\in S$ we have $\|Lf\|\le\sigma\|f\|$.
+
+  *Step 3.* Let $1_B$ be the function that is $1$ on $B$ and $0$ elsewhere, and $1_B=\frac{|B|}{|G|}+f$ with $f\in S$. The constant and $f$ are orthogonal, so $\|f\|^2\le\|1_B\|^2=|B|$. The number $N$ of the triples $(a,b,c)\in A\times B\times C$ with $ab=c$ is $\langle L1_B,1_C\rangle$, because $(L1_B)(c)$ is the number of $a\in A$ with $a^{-1}c\in B$. So
+  $$N=\frac{|A||B||C|}{|G|}+\langle Lf,1_C\rangle,\qquad|\langle Lf,1_C\rangle|\le\sigma\sqrt{|B|}\sqrt{|C|}\le\sqrt{\frac{|G||A||B||C|}d} .$$
+  If $N=0$, then $\frac{|A||B||C|}{|G|}\le\sqrt{\frac{|G||A||B||C|}d}$. The sets are not empty, so squaring and dividing gives $|A||B||C|\le\frac{|G|^3}d$, against the assumption. The last claim is the case $A=B=C$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.rows.three-sets
+requires:
+- atom: grp.extensions.complete-reducibility
+  capability: apply
+  reason: An eigenspace splits into irreducible representations.
+- atom: lin.spectral.decomposition
+  capability: apply
+  reason: A selfadjoint map has an orthonormal basis of eigenvectors.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $(Lf)(x)=\sum_{a\in A}f(a^{-1}x)$.
+  title: The map and its trace
+- id: s2
+  output: The group acts on $H$ by $(g\cdot f)(x)=f(xg)$.
+  title: Away from the constants
+- id: s3
+  output: Let $1_B$ be the function that is $1$ on $B$ and $0$ elsewhere, and $1_B=\frac{|B|}{|G|}+f$ with $f\in
+    S$.
+  title: The number of solutions
+hypotheses:
+- hypothesis: Every irreducible representation that is not trivial has dimension at least d
+  used_in:
+  - s2
+  note: An eigenspace away from the constants has dimension at least d.
+- hypothesis: The product of the sizes is large
+  used_in:
+  - s3
+  note: It exceeds the possible error.
+lean:
+  path: lean/Arche/Lessons/Next/N11Rows/ThreeSets.lean
+  declaration: Arche.Lessons.Next.N11Rows.ThreeSets.three_sets
+  scope: 'For a finite group G and a real number d ≥ 1 below all dimensions of the nontrivial irreducible complex
+    representations: |A||B||C| > |G|^3/d gives a, b, c with ab = c, and a set without a, b, c in A with ab = c has
+    at most |G| d^(-1/3) elements; empty sets and the trivial group are included. The proof follows Steps 1 to 3:
+    tr(L*L) = |G||A| from the entries, the unitary action on the functions with the sum 0, the eigenspace of the
+    largest eigenvalue σ² of L*L there, and the number of triples with its error √(|G||A||B||C|/d). That dim E ≥
+    d is read off from an irreducible part of E. The spectral theorem is Mathlib''s, and complete reducibility is
+    imported from its certificate. The attribution to Gowers is not covered.'

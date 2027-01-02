@@ -10,7 +10,7 @@ body: |-
   of [[grp.zoo.psl2-f7-fano-model]]:
 
   1. $GL_3(\mathbb{F}_2)$ has eight subgroups of order $7$, and they can be labelled by the points of $P^1(\mathbb{F}_7)$ in such a way that conjugation by $T$, $M$, $W$ permutes them as $z \mapsto z + 1$, $z \mapsto 2z$, $z \mapsto -1/z$ permute the points. The resulting map $\varphi : GL_3(\mathbb{F}_2) \to PSL_2(\mathbb{F}_7)$ is an isomorphism.
-  2. $PSL_2(\mathbb{F}_7)$ acts linearly on a vector space $U$ of dimension $3$ over $\mathbb{F}_2$ that is built from subsets of $P^1(\mathbb{F}_7)$ (defined in Proof B). The resulting map $\rho : PSL_2(\mathbb{F}_7) \to GL(U) \cong GL_3(\mathbb{F}_2)$ is an isomorphism, and in a suitable basis
+  2. $PSL_2(\mathbb{F}_7)$ acts linearly on a vector space $U$ of dimension $3$ over $\mathbb{F}_2$ that is built from subsets of $P^1(\mathbb{F}_7)$ (defined in the subset-space proof). The resulting map $\rho : PSL_2(\mathbb{F}_7) \to GL(U) \cong GL_3(\mathbb{F}_2)$ is an isomorphism, and in a suitable basis
 
   $$\rho(z \mapsto z + 1) = \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 1 \end{pmatrix}, \qquad \rho(z \mapsto -1/z) = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 0 \\ 0 & 1 & 1 \end{pmatrix}.$$
 
@@ -22,6 +22,25 @@ source:
 references:
 - grp.linear.fano-plane
 - grp.zoo.psl2-f7-fano-model
+requires:
+- atom: grp.zoo.psl2-f7-fano-model
+  capability: state
+  reason: The matrices $T$, $M$ and $W$, and the common order $168$ of the two groups, are taken from the Fano model theorem.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The notation $PSL_2(\mathbb{F}_7)$ and the projective linear groups involved in the isomorphism are defined there.
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The points of $P^1(\mathbb{F}_7)$ and the Möbius maps $z\mapsto z+1$, $z\mapsto 2z$ and $z\mapsto -1/z$ are those of the projective line action.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: The labelling condition says that conjugation by $T$, $M$ and $W$ permutes the eight subgroups of order $7$.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: The space $U$ of dimension $3$ over $\mathbb{F}_2$ and the comparison $GL(U)\cong GL_3(\mathbb{F}_2)$ require the notion of a basis.
+- atom: grp.linear.fano-plane
+  capability: apply
+  reason: The statements that $GL_3(\mathbb{F}_2)$ is equal to $SL_3(\mathbb{F}_2)$ and to the projective groups are those recorded for the Fano plane.
 relations:
 - relation: equivalent-to
   target: grp.zoo.psl2-f7-fano-model

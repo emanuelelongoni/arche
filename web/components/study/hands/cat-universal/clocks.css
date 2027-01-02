@@ -1,0 +1,35 @@
+.dials {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 6px;
+  margin: 4px 0 16px;
+}
+.dials button {
+  padding: 6px 6px 4px;
+  font: inherit;
+  color: var(--ink-4);
+  background: none;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  opacity: 0.6;
+}
+.dials button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--air-2);
+  opacity: 1;
+}
+.dials .rim {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1.6;
+}
+.dials .tick {
+  stroke: var(--ink-3);
+  stroke-width: 1.6;
+}
+.dials .hand {
+  stroke: var(--canopy);
+  stroke-width: 4;
+  stroke-linecap: round;
+}

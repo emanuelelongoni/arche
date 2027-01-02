@@ -24,6 +24,28 @@ references:
 - grp.pgroups.false-hamming-corrects-two-errors
 - grp.pgroups.hamming-code
 - grp.pgroups.linear-code-distance-is-weight
+requires:
+- atom: grp.pgroups.hamming-code
+  capability: apply
+  reason: Part (a) uses part 3 of the theorem on Hamming codes, and part (c) uses the syndrome and minimum distance $3$ of $H_3$.
+- atom: grp.pgroups.false-hamming-corrects-two-errors.witness
+  capability: apply
+  reason: Part (b) is refuted by the exhibited decoding of $1100000$ to $1110000$, which shows that two changed letters need not be corrected to the original codeword.
+- atom: grp.pgroups.linear-code
+  capability: read
+  reason: Part (d) checks that $1110000$ has syndrome $0$ as a codeword, using the definition of the Hamming code and its syndrome.
+- atom: grp.pgroups.linear-code-distance-is-weight
+  capability: apply
+  reason: Part (e) invokes the theorem that the minimum distance of a linear code is its least non-zero weight to get distance $4$ from the listed weights.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The parity-appended words form the image of a homomorphism, so the image is a subgroup and hence a linear code, using that images of subgroups are subgroups.
+- atom: grp.zoo.binary-words-hamming-weight
+  capability: apply
+  reason: The words and their weights in the appended coordinate use the binary-word weight and addition of coordinates.
+- atom: x.grp.pgroups.elementary-abelian.16.solution
+  capability: apply
+  reason: The listed codewords of $H_3$ have weights $0,3,4,7$, which are used to get minimum distance $4$ after appending the parity letter.
 annotations:
   technique_note:
   - None from the registry. Each part applies the theorem on Hamming codes or the list of weights.

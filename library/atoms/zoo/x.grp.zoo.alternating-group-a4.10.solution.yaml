@@ -23,10 +23,44 @@ references:
 - grp.sylow.order-p2q
 - tech.count-elements-until-no-room
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The correction shows that $n_3$ can only be $1$ or $4$, using the divisor and congruence conditions.
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: The counterexample $A_4$ has four subgroups of order $3$, and in $A_4$ the unique Sylow $2$-subgroup is $V$.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: The four subgroups of order $3$ in $A_4$ are not normal because the normal subgroups of $A_4$ are $1$, $V$ and $A_4$.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: The count of $4 \cdot 2 = 8$ elements uses that two distinct subgroups of order $3$ meet only in $e$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The intersection of two subgroups of order $3$ has order dividing $3$ and less than $3$, so it is trivial.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Each subgroup of order $3$ has two non-identity elements of order $3$, since a group of prime order is cyclic.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Elements of a Sylow $2$-subgroup have order dividing $4$, so none of them has order $3$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Once the remaining four elements form the only Sylow $2$-subgroup, this theorem makes it normal.
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: The theorem states that a group of order $12$ has a subgroup of order $4$, and that its Sylow $2$-subgroups are exactly the subgroups of order $4$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]]: list the divisors of the index that are 1 modulo $p$. [[tech.count-elements-until-no-room]]:
     with $n_3 = 4$, count the elements of order 3 and see what room is left.'
   related_uses:
-  - The same count is the start of the classification of groups of order 12 ([[grp.classification.order-12]])
-    and of the proof that a group of order $p^2 q$ has a normal Sylow subgroup ([[grp.sylow.order-p2q]]).
+  - The same count is the start of the classification of groups of order 12 ([[grp.classification.order-12]]) and
+    of the proof that a group of order $p^2 q$ has a normal Sylow subgroup ([[grp.sylow.order-p2q]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B10.lean
+  declaration: Arche.Lessons.Sol.L8.B10.sol10
+  scope: 'Step 3 is false and so is the claim: A4 has four subgroups of order 3, none normal. For every group of
+    order 12: n3 is 1 or 4, if 4 there are eight elements of order 3 and one normal Sylow 2-subgroup, and there
+    is always a normal subgroup of order 3 or 4; in A4 the Sylow 2-subgroup is V.'

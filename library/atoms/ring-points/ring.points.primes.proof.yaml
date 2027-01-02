@@ -3,8 +3,7 @@ kind: proof
 cluster: ring-points
 status: draft
 title: Remove the denominator
-gist: A denominator is invertible, so an ideal of the fractions is known from its numerators, and a prime ideal
-  without denominators gets nothing new.
+gist: A denominator is invertible, so an ideal of the fractions is known from its numerators, and a prime ideal without denominators gets no new numerator from R.
 body: |-
   *The argument*
 
@@ -18,6 +17,12 @@ source:
   original: true
 references: []
 proves: ring.points.primes
+techniques:
+- atom: tech.write-down-the-way-back
+  citation: A prime ideal $Q$ of the fractions goes to its set of numerators $j^{-1}(Q)$. The way back sends $P$
+    to the fractions with numerator in $P$. Each of the two undoes the other.
+  distance: 2
+  span: whole
 requires:
 - atom: ring.localisation.arithmetic
   capability: apply

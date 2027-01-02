@@ -3,7 +3,7 @@ kind: proof
 cluster: extensions
 status: draft
 body: |-
-  **Proof A of the short five lemma: chase an element through the kernel and through the image.**
+  **Proof of the short five lemma: chase an element through the kernel and through the image.**
 
   *Idea.* An element killed by $\theta$ is killed by $\pi$, so it comes from $N$, where $\iota'$ sees it. An element of $G'$ agrees with some $\theta(g)$ modulo $\iota'(N)$, and $\iota'(N)$ is already in the image of $\theta$.
 
@@ -51,3 +51,8 @@ requires:
 - atom: grp.homs.inverse-of-isomorphism
   capability: apply
   reason: Use the inverse of the bijective homomorphism as a homomorphism in the opposite direction.
+lean:
+  path: lean/Arche/Lessons/Astra/ExtensionsExtensionProblem1/Chase.lean
+  declaration: Arche.Lessons.Astra.ExtensionsExtensionProblem1.Chase.certificate
+  scope: Full short five lemma by chasing kernel and image, inverse identities, equivalence relation on bundled
+    extensions and middle group isomorphism.

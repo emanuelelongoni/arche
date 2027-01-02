@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-a-part-inherits" of the inquiry "gluing-spaces" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.built.patching.cut-and-join/checks/
 mathematics: dev.top.built.patching.cut-and-join/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -57,6 +59,10 @@ Keep these two lines in mind. They will decide which cuts are good.
 
 ## Maps into a part
 
+A map is [continuous][^continuous] if the points that it sends into an open set always form an open set. Now we can say what "continuous on a piece" means. A function on $X$ is continuous on the part $A$ if its restriction to $A$ is continuous, where $A$ carries the topology of the traces.
+
+[^continuous]: For distances this says the same as the definition with $\varepsilon$ and $\delta$ at every point. [What is left of distance when only the open sets are kept?](/read/dev.top.limits.continuity.open-sets-only)
+
 A map $f : W \to A$ can also be seen as a map into the whole of $X$. Does it matter for continuity? For an open set $U$ of $X$ the points that $f$ sends into $U \cap A$ are the points that it sends into $U$, since all values lie in $A$. So nothing changes.
 
 :::atom top.built.subspace-map | Maps into a part are tested in the whole
@@ -86,6 +92,8 @@ Moreover, if on each part a continuous map into the same space $Y$ is given, and
 :::
 
 The last sentence adds only one thing: the value at a point does not depend on the part in which we look, so there is a function on $X$, and only one.
+
+::live top-built/own-joint
 
 :::pause
 The parts $(-\infty, 0)$ and $[0, \infty)$ cover the line, and they do not even overlap. Why does the theorem say nothing about them?

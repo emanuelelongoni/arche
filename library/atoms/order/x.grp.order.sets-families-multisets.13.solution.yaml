@@ -18,6 +18,25 @@ references:
 - grp.order.false-set-of-cycle-lengths
 - grp.order.multiset-as-orbit.proof-match-the-fibres
 - grp.permutations.conjugacy-is-cycle-type
+requires:
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The different multisets of cycle lengths show that $\sigma$ and $\tau$ are not conjugate, and the corrected step (3) gives the direction that same cycle type implies conjugate.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: The assertion that the other steps are sound relies on each permutation being a product of disjoint cycles, as stated there.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The example counts one cycle of length $2$ and three of length $1$ against two of length $2$ and one of length $1$, which is inequality of cycle types.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The pair $\sigma=(1\,2)$ and $\tau=(1\,2)(3\,4)$ in $S_5$ uses the cycle notation defined there.
+- atom: grp.permutations.conjugation-relabels
+  capability: read
+  reason: The solution says step (2) is the computation making the corrected argument work, so the relabelling action of conjugation on a cycle is needed.
+- atom: grp.order.multiset
+  capability: read
+  reason: Two multisets are equal when each element has the same multiplicity, which is what a pairing of cycles by length needs.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against what its hypothesis supplies; step (3) asks for

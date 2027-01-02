@@ -30,6 +30,19 @@ references:
 - grp.extensions.maschke
 - grp.linear.order-of-gl
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The example takes $G = GL_2(\mathbb{F}_2)$ as invertible matrices over $\mathbb{F}_2$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: It gives the order $(4 - 1)(4 - 2) = 6$ of $GL_2(\mathbb{F}_2)$.
+- atom: ring.characteristic
+  capability: read
+  reason: It makes the characteristic of $\mathbb{F}_2$ equal to $2$, which divides $6$.
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The inclusion $G \to GL(V)$ is the representation of dimension $2$, and its irreducibility is checked by the absence of an invariant line.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]]: the smallest non-abelian group, in the smallest characteristic

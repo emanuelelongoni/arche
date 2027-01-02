@@ -15,3 +15,28 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: Part (a) counts equivalence relations $\sim$ on the four groups.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Part (b) uses the left and right cosets whose meetings with a transversal determine the counts.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The group $C_{12}$ is a cyclic group whose multiplication is used in the compatibility condition.
+- atom: grp.zoo.s3
+  capability: read
+  reason: Part (b) uses the specific element $(1\,2)$ in $S_3$ and its cosets.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The subgroup lattice of $D_4$ is one of the four lattices whose maximal chains are counted.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The subgroup lattice of $Q_8$ is one of the four lattices whose maximal chains are counted.
+- atom: grp.foundations.subgroups-form-a-complete-lattice
+  capability: read
+  reason: Part (c) asks about maximal chains in $\operatorname{Sub}(G)$ as an ordered lattice.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The phrase maximal chains in $\operatorname{Sub}(G)$ uses the notion of a chain in a poset.

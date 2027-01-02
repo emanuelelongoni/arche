@@ -26,6 +26,34 @@ references:
 - grp.homs.aut-of-cyclic
 - tech.distinguish-by-an-invariant
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The proof takes $\alpha\in\mathrm{Aut}(G)$ and concludes $\Phi(\alpha)\in\mathrm{Aut}(H)$, so it works with the automorphism group of each group.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: The map $\varphi^{-1}$ in $\Phi(\alpha)=\varphi\circ\alpha\circ\varphi^{-1}$ is an isomorphism because the inverse of an isomorphism is one.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: It lets the composite $\varphi\circ\alpha\circ\varphi^{-1}$ be called an isomorphism and hence an element of $\mathrm{Aut}(H)$.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: An automorphism of $C_4=\langle g\rangle$ is determined by the image of $g$, so only the possible images of the generator are checked.
+- atom: grp.classification.standard-invariants
+  capability: apply
+  reason: It says an automorphism preserves the order of an element, so the image of $g$ has order $4$, and it also says isomorphic groups have the same number of elements when orders $2$ and $6$ are compared.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The formula $|g^k|=4/\gcd(4,k)$ shows that among the elements of $C_4$ only $g$ and $g^3$ have order $4$.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: apply
+  reason: It supplies that the power map $x\mapsto x^3$ is a homomorphism because $C_4$ is abelian.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The multiplication described for $a,b,c$ in $V_4$ shows that every permutation of $a,b,c$ fixing $e$ preserves products, so all six are automorphisms.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: An automorphism carries the identity to the identity, so a bijection of $V_4$ fixes $e$ and only permutes $a,b,c$.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]], [[tech.distinguish-by-an-invariant]].'

@@ -13,3 +13,33 @@ source:
 refutes: grp.linear.false-solvable-version-without-perfect
 references:
 - grp.linear.iwasawa-with-solvable-subgroup
+requires:
+- atom: grp.linear.eg-s4-on-four-points
+  capability: apply
+  reason: This example gives that the natural action of $S_4$ on $\lbrace 1, 2, 3, 4 \rbrace$ is primitive and faithful, which supplies $K = \lbrace e \rbrace$.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The series $S_3 \ge A_3 \ge \lbrace e \rbrace$ shows solvability only under the definition of a solvable group.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normality is needed both for the assertion that $A$ is normal in itself and for saying that $V_4$ is a normal subgroup.
+- atom: grp.cosets.normal-closure
+  capability: read
+  reason: The claim that the conjugates of $S_3$ generate $S_4$ is the assertion that their normal closure is $S_4$.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: The subgroup $V_4$ is one of the normal subgroups listed for $S_4$, which is what makes it a counterexample to the conclusion.
+- atom: grp.solvable.eg-derived-subgroup-of-symmetric-groups
+  capability: apply
+  reason: The value $S_4' = A_4$ identifies the derived subgroup that $V_4$ fails to contain.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The notation $S_4'$ in the witness names the derived subgroup, whose definition is needed to state what $V_4$ fails to contain.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B13.lean
+  declaration: Arche.Lessons.Sol.L4.B13.solvableWithoutPerfect
+  scope: S_4 acts primitively and faithfully with point stabiliser A = S_3, solvable with a normal subgroup of order
+    3 and abelian quotient, whose conjugates contain all transpositions and generate S_4; the group V_4 of even
+    square-trivial permutations is normal, non-trivial, does not contain S_4' = A_4, meets A trivially, and S_4/V_4
+    = S_3 is solvable and not abelian; the false statement is refuted. The remark that a solvable quotient forces
+    N = G only for perfect G is left out.

@@ -24,6 +24,10 @@ references:
 - grp.sylow.no-simple-below-60
 - grp.sylow.order-pq
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.sylow.arithmetic-condition
+  capability: apply
+  reason: For each prime it requires writing $n=p^a m$ and checking the divisors of $m$ congruent to $1$ modulo $p$, exactly as done for $45$, $63$, $100$ and $108$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]].'

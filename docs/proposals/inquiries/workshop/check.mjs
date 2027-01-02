@@ -32,6 +32,7 @@ for (const id of fs.readdirSync(full).filter((f) => fs.existsSync(path.join(full
   for (const [, r] of t.matchAll(/R:([\w.-]+)/g)) no(known.has(`${r}.md`), `no reading ${r}`);
   for (const [, a] of t.matchAll(/\(A:([^)]*)\)/g)) no(atoms.has(a), `no entry ${a}`);
   for (const [, k] of t.matchAll(/^:::(\w+)/gm)) no(kinds.includes(k), `no block ${k}`);
+  for (const [l] of t.matchAll(/^:::read (?!.*\| \S).*$/gm)) no(false, `a reading without its title: ${l}`);
   const used = [...t.matchAll(/^:::piece (\w+)/gm)].map((m) => m[1]), made = [...pieces.matchAll(/^  (\w+)\(box\)/gm)].map((m) => m[1]);
   no(used.length === made.length && used.every((x) => made.includes(x)), `pieces in the text: ${used}; made: ${made}`);
   const tasks = [...t.matchAll(/^:::try (\w+)/gm)].map((m) => m[1]);

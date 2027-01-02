@@ -1,0 +1,42 @@
+# Two bounds for the meetings of points and lines (web/lib/proofmap.ts). A strut from below says that the statement above uses the one below.
+alt: >-
+  The two bounds for points and lines, drawn as two stems. The left one counts pairs of points and holds in every plane. The right one draws
+  the lines as a graph and throws coins, and holds in the real plane. Both stand on the rule that two points have only one line.
+caption: 'The left bound holds in every plane and is the best one there. The right one needs a drawing, and only the real plane has one.'
+height: {wide: 640, narrow: 780}
+ground: {wide: 486, narrow: 618}
+rooms:
+  every:
+    text: '**In every plane**<br>$I \le m + n\sqrt m$'
+    wide: [22, 60, 34, 92]
+    narrow: [24, 62, 44, 104]
+    tone: goal
+  real:
+    text: '**In the real plane**<br>$I \le 4(mn)^{2/3} + m + 4n$'
+    wide: [73, 60, 48, 92]
+    narrow: [74, 62, 50, 104]
+    tone: goal
+  crossing:
+    text: '**Many crossings**<br>at least $\frac{e^3}{64n^2}$'
+    wide: [73, 238, 36, 96]
+    narrow: [74, 254, 46, 120]
+  weak:
+    text: '**A weak bound and coins**<br>$\mathrm{cr} \ge e - 3n$'
+    wide: [76, 408, 42, 92]
+    narrow: [74, 448, 50, 120]
+  rule:
+    text: '**Two points, one line**<br>so two lines cross at most once'
+    wide: [30, 566, 48, 100]
+    narrow: [28, 700, 52, 140]
+    tone: ground
+  euler:
+    text: '**Euler''s formula**<br>$3n - 6$ edges'
+    wide: [80, 566, 34, 100]
+    narrow: [79, 700, 38, 140]
+    tone: ground
+struts:
+  - [rule, every, 13, 0]
+  - [rule, real, 11, -20]
+  - [crossing, real, 13, 0]
+  - [weak, crossing, 13, 0]
+  - [euler, weak, 12, 0]

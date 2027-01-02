@@ -1,0 +1,52 @@
+id: logic.procedures.in-order.proof
+kind: proof
+cluster: logic-procedures
+status: draft
+title: Wait until the list has passed
+gist: As soon as the list reaches a number that is not smaller, it is known whether a given number belongs to the
+  set.
+body: |-
+  *The argument*
+
+  *Step 1.* If $S$ is decidable and not empty, there is such a function. Let $a$ be the least element of $S$. Let $f(0)=a$, and let $f(n+1)=n+1$ if $n+1\in S$, and $f(n+1)=f(n)$ otherwise. This is a computable total function, and all its values are in $S$. Each $s\in S$ with $s\ge1$ is the value $f(s)$, and if $0\in S$, then $a=0$. By induction $f(n)\le\max(a,n)$. If $n+1\in S$, then $n+1\ge a$, so $f(n)\le n+1=f(n+1)$. Otherwise $f(n+1)=f(n)$.
+
+  *Step 2.* If there is such a function, then $S$ is decidable. If $S$ is finite, it is decidable. Let $S$ be infinite. For $x\in\mathbb N$ there is $n$ with $f(n)\ge x$, since otherwise all values would be smaller than $x$. Search for the least such $n$. If $f(n)=x$, then $x\in S$. If $f(n)>x$, then all later values are greater than $x$ and all earlier ones are smaller, so $x\notin S$. $\blacksquare$
+
+  *Remarks*
+
+  The proof of the second step treats two cases and does not say how to find out from $f$ which one holds. It shows that a program exists that decides $S$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: logic.procedures.in-order
+requires:
+- atom: logic.diagonal.computable
+  capability: apply
+  reason: Primitive recursion and search give computable functions, and finite sets are decidable.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $S$ is decidable and not empty, there is such a function.
+  title: From a decision to a list
+- id: s2
+  output: If there is such a function, then $S$ is decidable.
+  title: From a list to a decision
+hypotheses:
+- hypothesis: The set is not empty
+  used_in:
+  - s1
+- hypothesis: The values never go down
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N13Procedures/InOrder.lean
+  declaration: Arche.Lessons.Next.N13Procedures.InOrder.in_order
+  scope: Both directions for a nonempty set of natural numbers. The list is the recursive function of the prose
+    that starts at the least element, and the decision treats a finite set separately and otherwise waits for the
+    first value that is not smaller than x; the remark that the proof does not tell the two cases apart from f is
+    not formalised.

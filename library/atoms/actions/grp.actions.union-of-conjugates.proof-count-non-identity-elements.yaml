@@ -45,3 +45,10 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Use the product of the index and subgroup order to express the cardinality bound.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/UnionOfConjugates.lean
+  declaration: Arche.Lessons.Catalogue.Actions.UnionOfConjugates.by_counting
+  scope: For a proper subgroup H of a finite group G the union of the conjugates has at most n - [G:H] + 1 elements,
+    where n is the order of G, and some element lies in no conjugate. It follows the prose by counting the elements
+    other than the identity. That there are at most [G:H] conjugates is proved directly, because a conjugate depends
+    only on a coset of H. The remark that G must be finite is not included.

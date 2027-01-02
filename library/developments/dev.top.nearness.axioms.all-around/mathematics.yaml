@@ -106,10 +106,22 @@
     declaration: Arche.Developments.AllAround.Claim6.certificate
     scope: The whole claim, for every group, every reflexive relation and every distance. The pixels are shown to be the
       case of the integers with S = {-1, 0, 1}. S_x is the smallest open set that contains x. For radii at most 1 the balls
-      of d and e are the same. The remark that open sets alone cannot say how large a space is is left to judgement.
+      of d and e are the same. That |x - y| is unbounded on the real line is not stated. With it the open sets do not in general tell whether a distance is bounded.
     status: certified
     axioms:
     - propext
     - Classical.choice
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: '"Three rules, and a fourth", the strip of the reader''s own'
+  claim: Let S_n be a set of integers with n in S_n, for each integer n, and call N around n if N contains S_n. For a set
+    N let U be the set of all n such that N is around n. The fourth rule holds for N at a point n of U (some M around n has
+    N around each of its points) if and only if U is around n. If S_n = {n, n+1} for even n and {n-1, n} for odd n, the four
+    rules hold for every N. If S_n = {n, n+1} for every n, or S_n = {n-1, n, n+1} for every n, then the fourth rule fails
+    for N = S_0 at 0.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopNearnessAxiomsAllAround1/Strip.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopNearnessAxiomsAllAround1.Strip.certificate
+    scope: "The local equivalence for all integer families and points even without reflexivity or membership in U, all four rules for adjacent even-odd pairs, and both failures at 0 for N = S₀."

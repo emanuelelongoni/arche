@@ -33,6 +33,25 @@ references:
 - grp.linear.crystallographic-restriction
 - grp.linear.finite-subgroups-of-integer-matrices
 - tech.average-over-the-group
+requires:
+- atom: grp.abelian.subgroups-of-free-abelian
+  capability: apply
+  reason: Step 3 uses that a subgroup of the free abelian group $\tfrac{1}{d}\mathbb{Z}^n$ of rank $n$ is free abelian of rank at most $n$.
+- atom: grp.abelian.rank-of-free-abelian
+  capability: read
+  reason: The conclusion $r=n$ compares the rank $r$ of $\Lambda$ with the ambient rank $n$.
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: The notation that $b_1,\dots,b_n$ form an abelian basis means every element is an integer combination in exactly one way, as used when $gb_j$ is written in that basis.
+- atom: lin.coords.between
+  capability: apply
+  reason: Step 3 needs that the spanning family $b_1,\dots,b_r$ contains a basis of $\mathbb{Q}^n$ and that the spanning family $b_1,\dots,b_n$ with $r=n$ is itself a basis.
+- atom: lin.further.basis-size
+  capability: apply
+  reason: The comparison $r=n$ uses that every basis of $\mathbb{Q}^n$ has the same size as the standard basis.
+- atom: grp.linear.general-linear-group-group-laws
+  capability: read
+  reason: The matrix $B$ with columns $b_1,\dots,b_n$ is placed in $GL_n(\mathbb{Q})$, and the matrix product $gB=BC$ gives $B^{-1}gB=C$.
 annotations:
   technique_note:
   - '[[tech.average-over-the-group]], in the form without division: a choice (the lattice $\mathbb{Z}^n$)
@@ -40,7 +59,7 @@ annotations:
     No division is possible here, and none is needed, because a sum of lattices inside $\tfrac{1}{d}\mathbb{Z}^n$
     is again a lattice.'
   related_uses:
-  - 'Proof B of [[grp.extensions.maschke]] and Exercise 18, where an inner product is summed over the
+  - 'The inner-product proof of [[grp.extensions.maschke]] and Exercise 18, where an inner product is summed over the
     group, also without division. The result feeds [[grp.linear.finite-subgroups-of-integer-matrices]]:
     a finite group of integer matrices embeds in $GL_n(\mathbb{F}_3)$, so the finite subgroups of $GL_n(\mathbb{Q})$
     have bounded order for each $n$. It is also what makes [[grp.linear.crystallographic-restriction]]

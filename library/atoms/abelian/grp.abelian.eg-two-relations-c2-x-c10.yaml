@@ -20,3 +20,22 @@ references:
 - grp.abelian.invariant-factors
 - grp.abelian.quotient-from-the-diagonal
 - grp.abelian.smith-normal-form-unique
+requires:
+- atom: grp.abelian.relation-matrix
+  capability: read
+  reason: The matrix $A$ is treated as a relation matrix, and its row and column operations produce $PAQ$.
+- atom: grp.abelian.aligned-bases
+  capability: apply
+  reason: The rows of $Q^{-1}$ are identified as the aligned basis $f_1=(1,2)$, $f_2=(0,1)$, and $H=R(A)$ has basis $2f_1=(2,4)$, $10f_2=(0,10)$.
+- atom: grp.abelian.quotient-from-the-diagonal
+  capability: apply
+  reason: The map $\psi(x,y)=(x\bmod 2,(y-2x)\bmod 10)$ is the surjection with kernel $H$ given by reading the quotient off the diagonal.
+- atom: grp.abelian.smith-normal-form-unique
+  capability: apply
+  reason: The determinantal divisors $\Delta_1(A)=2$ and $\Delta_2(A)=20$ give $d_1=2$ and $d_2=20/2=10$.
+- atom: grp.abelian.elementary-divisors
+  capability: read
+  reason: The final statement identifies the elementary divisors of the group as $2,2,5$.
+- atom: grp.abelian.invariant-factors
+  capability: apply
+  reason: The cyclic decomposition $C_2\times C_{10}$ is converted to its elementary divisors $2,2,5$ through the invariant-factor theorem.

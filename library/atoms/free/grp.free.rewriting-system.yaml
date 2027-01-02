@@ -15,3 +15,13 @@ source:
   first: 168
   last: 176
 references: []
+requires:
+- atom: grp.order.binary-relation
+  capability: read
+  reason: A rewriting system is defined as a relation $\to$ on a set, so you need to know what a relation is.
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: Rules $l_i \to r_i$ are pairs of words, and they act on $A^\ast$ by replacing a subword inside $p\, l_i\, q$.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The removal system given by the rules $y\, y^{-1} \to \epsilon$ is described through removal steps, the relation $\ge$ and reduced words.

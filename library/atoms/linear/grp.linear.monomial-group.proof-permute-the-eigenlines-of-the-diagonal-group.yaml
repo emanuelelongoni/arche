@@ -22,17 +22,17 @@ source:
   last: 392
 cited_uses:
 - atom: grp.cosets.normaliser
-  citation: '[[grp.linear.permutation-matrices-and-inversions]], [[grp.products.internal-semidirect-product]],
-    [[grp.products.wreath-product]], [[grp.cosets.normaliser]].'
+  citation: '[[grp.linear.permutation-matrices-and-inversions]], [[grp.products.internal-semidirect-product]], [[grp.products.wreath-product]],
+    [[grp.cosets.normaliser]].'
 - atom: grp.linear.permutation-matrices-and-inversions
-  citation: '[[grp.linear.permutation-matrices-and-inversions]], [[grp.products.internal-semidirect-product]],
-    [[grp.products.wreath-product]], [[grp.cosets.normaliser]].'
+  citation: '[[grp.linear.permutation-matrices-and-inversions]], [[grp.products.internal-semidirect-product]], [[grp.products.wreath-product]],
+    [[grp.cosets.normaliser]].'
 - atom: grp.products.internal-semidirect-product
-  citation: '[[grp.linear.permutation-matrices-and-inversions]], [[grp.products.internal-semidirect-product]],
-    [[grp.products.wreath-product]], [[grp.cosets.normaliser]].'
+  citation: '[[grp.linear.permutation-matrices-and-inversions]], [[grp.products.internal-semidirect-product]], [[grp.products.wreath-product]],
+    [[grp.cosets.normaliser]].'
 - atom: grp.products.wreath-product
-  citation: '[[grp.linear.permutation-matrices-and-inversions]], [[grp.products.internal-semidirect-product]],
-    [[grp.products.wreath-product]], [[grp.cosets.normaliser]].'
+  citation: '[[grp.linear.permutation-matrices-and-inversions]], [[grp.products.internal-semidirect-product]], [[grp.products.wreath-product]],
+    [[grp.cosets.normaliser]].'
 proves: grp.linear.monomial-group
 scope_review: reconciled
 references:
@@ -42,8 +42,8 @@ references:
 - grp.products.wreath-product
 annotations:
   uses_note:
-  - '[[grp.linear.permutation-matrices-and-inversions]], [[grp.products.internal-semidirect-product]],
-    [[grp.products.wreath-product]], [[grp.cosets.normaliser]].'
+  - '[[grp.linear.permutation-matrices-and-inversions]], [[grp.products.internal-semidirect-product]], [[grp.products.wreath-product]],
+    [[grp.cosets.normaliser]].'
   packaging:
   - Direct; the first step of 3 by contradiction.
 requires:
@@ -55,5 +55,19 @@ requires:
   reason: Identify the product of the normal diagonal subgroup and the disjoint permutation subgroup.
 - atom: grp.linear.determinant-laws
   capability: apply
-  reason: Force a triangular invertible matrix to have nonzero diagonal so a monomial triangular matrix must
-    be diagonal.
+  reason: Force a triangular invertible matrix to have nonzero diagonal so a monomial triangular matrix must be
+    diagonal.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinEuclidean/Monomial.lean
+  declaration: Arche.Lessons.CertFour.LinEuclidean.Monomial.monomialGroup
+  scope: 'For every field F and every n (0 included), N is the subgroup of GL_n(F) of the matrices with exactly
+    one non-zero entry in each row and in each column, T the diagonal and W the permutation matrices, each also
+    described by entries in the statement. 1: T is normal in N, T ∩ W is trivial, N = TW, each element is t P_w
+    for exactly one t and w, conjugation by P_w permutes the diagonal entries, N is isomorphic by (t,w) ↦ t P_w
+    to the semidirect product of (F*)ⁿ by Sₙ permuting the coordinates (the wreath product, by its definition),
+    and |N| = (q-1)ⁿ n! for F with q elements. 2: a matrix of N is upper triangular exactly when it is in T. 3:
+    if F has three distinct elements, N is the normaliser of T. The proof follows the prose: g = P_w d = t P_w column
+    by column; non-zero diagonal entries for 2; for 3, a vector whose line is fixed by all of T has a single non-zero
+    coordinate (test matrix with a ≠ 1 in one place), so each column of g has one non-zero entry, and no row is
+    zero. Mathlib supplies the determinant of a triangular matrix and SemidirectProduct. The remark that the hypothesis
+    of 3 cannot be dropped belongs to another atom and is left out.'

@@ -17,3 +17,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The text starts with an internal direct sum $G = D \oplus R$ of two subgroups and speaks of complements.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: 'Part (a) considers homomorphisms $h : R \to D$, and part (c) considers homomorphisms $G/dG \to dG$.'
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: Part (b) uses the Prüfer group $\mathbb{Z}(2^\infty)$.
+- atom: grp.abelian.divisible-and-reduced-parts
+  capability: read
+  reason: Part (c) asks about the divisible part $dG$ of an abelian group.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $G/dG$ appears in the condition in part (c).

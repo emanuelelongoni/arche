@@ -11,3 +11,13 @@ source:
   first: 464
   last: 472
 references: []
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The claim asserts that a non-trivial $p$-group has a maximal subgroup.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The claim also asks for a homomorphism onto the group $C_p$.
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: read
+  reason: The target $C_p$ is a cyclic group of prime order.

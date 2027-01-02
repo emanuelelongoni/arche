@@ -1,0 +1,32 @@
+id: ring.artinian.when
+kind: statement
+cluster: ring-climb
+status: draft
+title: Down and up in a commutative ring
+gist: For a commutative ring that ideals cannot descend for ever says the same as that all chains of ideals have
+  a common bound, and more than that they cannot climb for ever.
+body: |-
+  Let $R$ be a commutative ring with $1$. The following are equivalent.
+
+  (a) $R$ is Artinian.
+
+  (b) $R$ is Noetherian, and every prime ideal of $R$ is maximal.
+
+  (c) There is a number $N$ such that every chain $I_0\subset I_1\subset\dots\subset I_k$ of different ideals of $R$ has $k\le N$.
+
+  If they hold, $R$ has only finitely many prime ideals.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: The two chain conditions.
+relations:
+- relation: generalises
+  target: ring.artinian.noetherian
+  reason: That a commutative Artinian ring is Noetherian is a part of this.
+- relation: illuminates
+  target: ring.artinian.primes
+  reason: That prime ideals of an Artinian ring are maximal is a part of this.

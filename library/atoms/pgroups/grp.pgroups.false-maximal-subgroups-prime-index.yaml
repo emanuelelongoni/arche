@@ -11,3 +11,10 @@ source:
   first: 409
   last: 417
 references: []
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The claim speaks of maximal subgroups, so you need the condition that no intermediate subgroup lies between the subgroup and the group.
+- atom: grp.cosets.index
+  capability: read
+  reason: The claim says that a maximal subgroup has prime index, so the reader needs the definition of the index of a subgroup.

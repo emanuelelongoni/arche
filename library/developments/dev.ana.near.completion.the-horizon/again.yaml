@@ -1,0 +1,25 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: The point is known before it is there
+  ask: A Cauchy sequence has no limit in the space. How can one know the distances of the missing limit from all points of the space?
+  say: 'If $x_1, x_2, \dots$ is the sequence, then for each point $y$ the numbers $d(x_n, y)$ settle, by the triangle inequality. The real line is
+    complete, so they have a limit. If the sequence has a limit in a larger space that keeps the old distances, this must be its distance from $y$.'
+- part: Let the wish be the point
+  ask: The points are now the Cauchy sequences of old points, and two count as one if the distance of their $n$th terms goes to $0$. Why does this make no new gaps?
+  say: 'Take any Cauchy sequence of these points, old or new. Beside the $k$th of them there is an old one closer than $\frac1k$. These old ones settle too. So they are a wish, which has been granted, and
+    the given sequence converges to the same point.'
+- part: Let the distances be the point
+  ask: How can one find the missing points in a space that is there already?
+  say: 'Send each point $x$ to the function $d(x, y) - d(a, y)$ of $y$, with a fixed point $a$. The largest gap between two such functions is the distance of the two points.
+    With the least upper bound of all gaps as the distance, every Cauchy sequence of bounded functions with real values has a limit among them. The limits of our functions form the completion. Add $d(a, y)$ again,
+    and you have the list of the distances, for the new points too. (If the space is empty, it is complete already.)'
+- part: What colour is the horizon?
+  ask: A map is known on a dense part. What guarantees that it has a continuous continuation, and why is there only one?
+  say: 'It is enough that the map is uniformly continuous and its values lie in a complete space. Then sequences that settle go to sequences that settle, and two sequences with the same limit give the same value. A continuous
+    continuation has no other choice. Bounded and continuous is not enough.'
+- part: Two builders, one house
+  ask: Why is there between any two completions of a space exactly one continuous map that respects the points of the space, and why does it match them? The proof has three lines.
+  say: 'There is a continuous map there that agrees with the given maps of $X$, and one back, and both keep distances. There and back together leave the points of $X$ alone, as the identity does. And only one
+    continuous map does so, because $X$ is dense.'
+- part: The laws move in
+  ask: Which laws pass from a space to its completion without a new proof, and which may not?
+  say: 'Equations between continuous maps into a metric space, and $\le$ between continuous functions with real values: what holds on a dense part holds everywhere. A $<$ may become an equality in the limit.'

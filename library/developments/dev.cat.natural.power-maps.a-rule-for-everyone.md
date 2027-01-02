@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-natural" of the inquiry "same-everywhere" in docs/proposals/levels, lane categories of docs/commissions/first-readings/README.md
 checks: dev.cat.natural.power-maps.a-rule-for-everyone/checks/
 mathematics: dev.cat.natural.power-maps.a-rule-for-everyone/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -47,6 +49,8 @@ If one asks in addition that the rule is a homomorphism $G \to G$ for every grou
 So there are infinitely many, but they stand in a single row, one for each integer. The second sentence is a problem at the end.
 
 ::drills rules
+
+::live cat-natural/own-rule
 
 :::pause
 Now the rule gets *two* elements $x$ and $y$ of the same group, and answers with one. Again it has to agree with all homomorphisms. Which rules can you think of?
@@ -142,7 +146,7 @@ Conversely let $u$ be any element of $F(\mathbb{Z})$, and define $\alpha_G(x) = 
 We have had the case $F = U$. There $u$ is an integer $n$, and $\alpha_G(x) = h_x(n) = x^n$.
 :::
 
-This is a famous argument. If all arrows into a thing are known, one [asks the identity](/read/dev.cat.maps.known-by-maps.ask-the-identity), and here we have asked $1$ in $\mathbb{Z}$, which belongs to the identity of $\mathbb{Z}$. In any category one can put an object $A$ in the place of $\mathbb{Z}$, and the arrows from $A$ to $G$ in the place of the elements of $G$. Then it is called the *lemma of Yoneda*.
+This is a famous argument. If a rule for all arrows into a thing agrees with composition, one [asks the identity](/read/dev.cat.maps.known-by-maps.ask-the-identity). Here it is the same with all arrows out of a thing. The elements of $G$ are the arrows from $\mathbb{Z}$ to $G$, and we have asked $1$ in $\mathbb{Z}$, which belongs to the identity of $\mathbb{Z}$. In any category one can put an object $A$ in the place of $\mathbb{Z}$, and the arrows from $A$ to $G$ in the place of the elements of $G$. Then it is called the *lemma of Yoneda*.
 
 ## What to take with you
 

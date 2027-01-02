@@ -1,0 +1,50 @@
+id: comb.pairs.triangles.proof
+kind: proof
+cluster: comb-pairs
+status: draft
+title: One side cannot be a boundary
+gist: Triangles with a common side are joined, every triangle has three neighbours, and a bridge would be a side
+  that belongs to a piece of the surface only once, all alone.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $G$ be the graph whose vertices are the triangles in $T$, where two different triangles are joined if they have a common side. In $G$ each vertex has the degree $3$. Two different triangles have at most one common side, because two sides contain all three points. So the three sides of a triangle lead to three different neighbours.
+
+  *Step 2.* The graph $G$ has no bridge. Suppose that the edge between the triangles $t$ and $t'$ with the common side $uv$ is a bridge. Remove this edge, and let $K$ be the set of the triangles in the component of $t$. Then $t'\notin K$. So the side $uv$ belongs to exactly one triangle in $K$. If another side belongs to a triangle in $K$, the second triangle with this side is a neighbour by another edge, so it is in $K$ too. Now count the pairs of a triangle in $K$ and one of its sides that contains $u$. Each triangle that contains $u$ has two such sides, so the number is even. On the other hand the side $uv$ gives one pair, and every other side at $u$ gives two pairs or none. So the number is odd. This is a contradiction.
+
+  *Step 3.* The triangles can be divided into pairs as claimed. By [[comb.matchings.petersen]] the graph $G$ has a perfect matching. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.pairs.triangles
+requires:
+- atom: comb.matchings.petersen
+  capability: apply
+  reason: It gives a perfect matching.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $G$ be the graph whose vertices are the triangles in $T$, where two different triangles are joined
+    if they have a common side.
+  title: A cubic graph
+- id: s2
+  output: The graph $G$ has no bridge.
+  title: No bridge
+  after:
+  - s1
+- id: s3
+  output: The triangles can be divided into pairs as claimed.
+  title: The pairs
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N7Pairs/Triangles.lean
+  declaration: Arche.Lessons.Next.N7Pairs.Triangles.triangles
+  scope: For every finite set T of sets of three points in which each side of a triangle is a side of exactly two
+    triangles, there is a partition of T into pairs of two different triangles with a common side. The degree 3,
+    the double count that excludes a bridge, and the certified theorem of Petersen follow the prose. The example
+    of the icosahedron in the statement is not formalised.

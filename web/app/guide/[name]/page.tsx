@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ReadingBar } from "../../../components/study/ReadingBar";
 import { Header } from "../../../components/Mark";
 import { Reading } from "../../../components/Reading";
+import { Veil } from "../../../components/Veil";
 import { Way } from "../../../components/Way";
 import { readingOf } from "../../../lib/developments";
 import { guide, guideNames } from "../../../lib/guides";
@@ -30,7 +32,9 @@ export default async function GuidePage({ params }: Props) {
         <header className="page__head">
           <h1 className="t-h1" dangerouslySetInnerHTML={{ __html: inline(g.title) }} />
         </header>
+        <Veil />
         <Reading blocks={blocks} id={g.id} />
+        <ReadingBar />
         {others.length > 0 && (
           <nav className="onward" aria-label="Other guides">
             <h2>Another way of working</h2>

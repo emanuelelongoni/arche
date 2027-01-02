@@ -1,0 +1,26 @@
+id: x.cat.match.colours
+kind: problem
+cluster: cat-match
+status: draft
+title: How many matching pairs?
+gist: Count pairs of the same colour, and find out for groups when the number is the product of two orders divided
+  by the third.
+body: |-
+  (a) In one bag there are $2$ red and $3$ blue balls, in another $4$ red and $1$ blue. In how many ways can one take a ball from each bag so that the colours agree? Compare with $5\cdot5/2$.
+
+  (b) Let $f:G\to K$ and $g:H\to K$ be homomorphisms of finite groups, and let $P$ be the set of pairs with $f(x)=g(y)$. Show that
+  $$|P|=\frac{|G|\,|H|}{|f(G)\,g(H)|},$$
+  where $f(G)g(H)$ is the set of all products $ab$ with $a\in f(G)$, $b\in g(H)$.
+
+  (c) Conclude that $|P|=|G||H|/|K|$ if $f$ or $g$ is surjective. Is this still true if neither is?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.match.fibres
+  capability: apply
+  reason: The number of matching pairs is a sum over the common target.
+cue: named
+difficulty:
+- coordination

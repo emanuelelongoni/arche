@@ -1,0 +1,160 @@
+owner: dev.grp.centres.two-centres.paper-on-the-table
+piles:
+- name: shift
+  title: How far?
+  show: 2
+  place: after the bench with the four moves
+  note: '*$2\,\bigl|\sin\frac\alpha2\bigr|$ for each turn.* Then times the distance.'
+  items:
+  - id: dev.grp.centres.two-centres.paper-on-the-table/sixth-and-half
+    marks:
+      purpose: length-of-commutator-shift
+      capability: apply
+      about:
+      - grp.centres.two-centres
+      needs: []
+      world: sixth and half
+      load: 1
+      belief: The shift is as long as the distance of the centres.
+    form: numbers
+    question: The centres have the distance $1$. By which length does $ghg^{-1}h^{-1}$ shift, if
+    rows:
+    - $g$ is a sixth of a turn and $h$ a half turn?
+    - both are sixths of a turn?
+    - both are half turns?
+    answer:
+    - 2
+    - 1
+    - 4
+    explanation: The factors are $2\sin 30° = 1$ for a sixth and $2\sin 90° = 2$ for a half turn.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.centres.two-centres.paper-on-the-table/product-of-two-turns
+    marks:
+      purpose: when-is-product-a-shift
+      capability: recognise
+      about:
+      - grp.centres.two-centres
+      needs: []
+      world: two turns
+      load: 2
+      belief: The product of two turns about different centres is always a turn.
+    form: choice
+    question: $g$ and $h$ are turns about different points by the angles $\alpha$ and $\beta$. When is already $gh$ a shift?
+    options:
+    - If $\alpha + \beta$ is a multiple of $360°$.
+    - If $\alpha = \beta$.
+    - Never.
+    answer: 0
+    notes:
+    - ''
+    - Two quarter turns make a half turn about a third point.
+    - Two half turns do it.
+    explanation: The linear part of $gh$ is the turn by $\alpha + \beta$. $gh$ is a shift exactly if this is the identity.
+    lean:
+      status: open
+      scope: To be written.
+- name: second
+  title: The other direction
+  show: 2
+  place: after the half turns
+  note: '*Turn the shift.* $\tau_v$ becomes $\tau_{Av}$.'
+  items:
+  - id: dev.grp.centres.two-centres.paper-on-the-table/half-turn-fault
+    marks:
+      purpose: where-half-turn-breaks
+      capability: reconstruct
+      about:
+      - grp.centres.two-centres.proof
+      needs: []
+      world: half turns
+      load: 2
+      belief: The theorem on two directions holds for all turns.
+    form: fault
+    question: Somebody applies the proof to two half turns. Where does it go wrong?
+    options:
+    - $ghg^{-1}h^{-1}$ is the shift by $v = 4(p - q)$.
+    - $g\tau_vg^{-1}$ is the shift by $Av$, and it lies in the group.
+    - $v$ and $Av$ have the same length and $Av \ne v$.
+    - So $v$ and $Av$ are linearly independent.
+    answer: 3
+    explanation: $Av = -v$. The two are different, but they lie on one line.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.centres.two-centres.paper-on-the-table/quarter-and-half
+    marks:
+      purpose: one-non-half-turn-enough
+      capability: apply
+      about:
+      - grp.centres.two-centres
+      needs: []
+      world: quarter and half
+      load: 2
+      belief: Both turns must be other than half turns.
+    form: yesno
+    question: A group contains a quarter turn about $p$ and a half turn about $q \ne p$. Does it contain shifts in two directions?
+    answer: true
+    explanation: One turn that is no half turn is enough. The quarter turn carries the shift $v$ to one at a right angle to it.
+    lean:
+      status: open
+      scope: To be written.
+- name: discrete
+  title: Too many, too few
+  show: 2
+  place: after the theorem on lattices
+  note: '*Two conditions.* Test them one after the other.'
+  items:
+  - id: dev.grp.centres.two-centres.paper-on-the-table/which-crystallographic
+    marks:
+      purpose: recognise-crystallographic
+      capability: recognise
+      about:
+      - grp.crystal.group
+      needs: []
+      world: groups of motions
+      load: 2
+      belief: Every discrete group with infinitely many elements is crystallographic.
+    form: choice
+    many: true
+    question: Which of these groups of motions of the plane are crystallographic?
+    options:
+    - all shifts by $(m, n)$ with whole $m, n$
+    - all shifts by $(m, 0)$ with whole $m$
+    - all shifts by $(x, y)$ with fractions $x, y$
+    - all shifts by $(m, n)$ and all half turns that carry the points with whole coordinates to such points
+    answer:
+    - 0
+    - 3
+    notes:
+    - ''
+    - Points far above the $x$-axis are far from all images of $0$.
+    - Infinitely many of them move $0$ by at most $1$.
+    - ''
+    explanation: The second group is discrete and too small, the third is too large.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.centres.two-centres.paper-on-the-table/basis-by-hand
+    marks:
+      purpose: shortest-shift-and-next
+      capability: apply
+      about:
+      - grp.crystal.bieberbach
+      needs: []
+      world: a slanted lattice
+      load: 2
+      belief: The two vectors that one is given are the shortest ones.
+    form: numbers
+    question: A lattice consists of all $m(3, 1) + n(5, 2)$ with whole $m, n$.
+    rows:
+    - Square of the length of a shortest vector other than $0$
+    - Square of the length of a shortest vector that is not on its line
+    answer:
+    - 1
+    - 1
+    explanation: $2(3, 1) - (5, 2) = (1, 0)$ and $3(5, 2) - 5(3, 1) = (0, 1)$. So it is the lattice of all points with whole coordinates.
+    lean:
+      status: open
+      scope: To be written.

@@ -30,6 +30,28 @@ references:
 - tech.count-fixed-points-mod-p
 - tech.interpret-the-fixed-points
 - tech.restrict-the-action-to-a-subgroup
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: apply
+  reason: The proof identifies the fixed points with the Sylow $p$-subgroups $R$ that satisfy $T \le R$.
+- atom: grp.pgroups.p-group
+  capability: apply
+  reason: The argument uses that $T$ has order a power of $p$ and acts on a finite set of $n_p$ elements.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: The conjugate $tRt^{-1}$ is said to be a Sylow $p$-subgroup by (F2).
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: The fixed points are those with $T \le N_G(R)$ by the definition of the normaliser.
+- atom: grp.sylow.normaliser-p-elements
+  capability: apply
+  reason: Part 1 of the lemma gives $T \le R$ from $T \le N_G(R)$.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: The fixed-point congruence says that the number of fixed points is congruent to $n_p$ modulo $p$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The congruence $n_p \equiv 1 \pmod p$ comes from the counting theorem.
 annotations:
   technique_note:
   - '[[tech.restrict-the-action-to-a-subgroup]], [[tech.interpret-the-fixed-points]], [[tech.count-fixed-points-mod-p]].'

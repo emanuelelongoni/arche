@@ -3,7 +3,7 @@ kind: proof
 cluster: order
 status: draft
 body: |-
-  **Proof B of statement 1: the two factors have no common quotient.**
+  **Proof of statement 1: the two factors have no common quotient.**
 
   *Idea.* Goursat's lemma describes every subgroup of $G \times H$ by an isomorphism between a quotient of a subgroup of $G$ and a quotient of a subgroup of $H$. Coprime orders leave room only for the trivial quotient, and then the subgroup is a product.
 
@@ -35,3 +35,10 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Coprime ambient orders force these quotient orders to equal one.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/SubgroupLatticeAndProducts.lean
+  declaration: Arche.Lessons.GroupProofs.Order.SubgroupLatticeAndProducts.no_common_quotient
+  scope: For finite groups of coprime orders every subgroup of the product is the product of its two projections.
+    As in the prose, Goursat's lemma, taken from Mathlib, gives two isomorphic quotients whose common order divides
+    both group orders and is therefore 1. That the two subgroups in Goursat's lemma are the projections is read
+    off at the end, once the subgroup is known to be a product.

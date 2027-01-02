@@ -16,3 +16,13 @@ source:
   last: 408
 references:
 - grp.free.basis-criterion
+requires:
+- atom: grp.free.basis-criterion
+  capability: apply
+  reason: Both checks that $a^2, b^2$ and $ab, ba$ are free bases apply the criterion of substituting into every nonempty reduced word.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The arguments about adjacent blocks producing no inverse pair and about junctions of $p, q, p^{-1}, q^{-1}$ use inverse pairs and reduced words.
+- atom: grp.free.free-group
+  capability: read
+  reason: The elements of $F(a,b)$ are the reduced words, so a non-empty reduced word in $a$ and $b$ is not $e$.

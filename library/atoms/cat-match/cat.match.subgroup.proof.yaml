@@ -1,0 +1,82 @@
+id: cat.match.subgroup.proof
+kind: proof
+cluster: cat-match
+status: draft
+title: One extra point that changes places with a coset
+gist: The group moves the cosets, and a further point takes the part of the subgroup in a second action, which only
+  the elements of the subgroup do not notice.
+body: |-
+  *The argument*
+
+  *Step 1.* The group $H$ acts in two ways on the set $X$ that consists of the left cosets of $K$ and one further point $\infty$. In the first action $\lambda(y)$ sends $xK$ to $yxK$ and fixes $\infty$. By [[grp.actions.coset-action]] this is a homomorphism from $H$ to the group $L$ of all permutations of $X$. Let $\tau\in L$ exchange the two points $K$ and $\infty$ and fix the others. Then $\mu(y)=\tau\lambda(y)\tau^{-1}$ defines a homomorphism too.
+
+  *Step 2.* We have $\lambda(y)=\mu(y)$ if and only if $y\in K$. If $y\in K$, then $\lambda(y)$ fixes both $K$ and $\infty$. So it commutes with $\tau$, which moves only these two points, and $\mu(y)=\lambda(y)$. If $y\notin K$, then $\lambda(y)$ sends the point $K$ to $yK\ne K$. But $\mu(y)$ sends $K$ first to $\infty$, then to $\infty$, then to $K$. This proves (a).
+
+  *Step 3.* The injective homomorphisms are exactly the equalisers. An equaliser is monic by [[cat.pullback.cancel]], and a monic homomorphism of groups is injective by [[cat.cancel.monic-groups]]. Conversely let $j:G\to H$ be injective and let $K=j(G)$. Take $\lambda,\mu$ from (a). By [[cat.equaliser-examples.monoids]] the inclusion of $K$ in $H$ is an equaliser of $\lambda$ and $\mu$. The homomorphism $j$ is this inclusion after the isomorphism $G\to K$, so it is an equaliser of the same pair. This proves (b).
+
+  *Step 4.* The kernels are exactly the normal subgroups. A kernel is normal by [[grp.homs.kernel-normal]]. If $K$ is normal, it is the kernel of $H\to H/K$. This proves (c). $\blacksquare$
+
+  *Remarks*
+
+  Let $H=S_3$ and $K=\{e,(1\,2)\}$. A coset $xK$ is known from the number $x(3)$, so the three cosets can be called $1,2,3$ and the coset $K$ is $3$. Call the further point $4$. Then $\lambda$ lets $S_3$ permute $1,2,3$ and leave $4$ alone, and $\mu$ does the same with $3$ and $4$ in exchanged parts. The two agree exactly at $e$ and $(1\,2)$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: cat.match.subgroup
+requires:
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: The group acts on the left cosets of the subgroup.
+- atom: cat.equaliser-examples.monoids
+  capability: apply
+  reason: The subgroup of agreement, with its inclusion, is an equaliser in the category of groups.
+- atom: cat.pullback.cancel
+  capability: apply
+  reason: An equaliser is monic.
+- atom: cat.cancel.monic-groups
+  capability: apply
+  reason: Monic homomorphisms of groups are injective.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Kernels are normal.
+relations:
+- relation: illuminates
+  target: cat.group.epis
+  reason: The same two homomorphisms show there that an epic homomorphism is surjective.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The group $H$ acts in two ways on the set $X$ that consists of the left cosets of $K$ and one further
+    point $\infty$.
+  title: Two actions
+- id: s2
+  output: We have $\lambda(y)=\mu(y)$ if and only if $y\in K$.
+  title: They agree exactly on the subgroup
+  after:
+  - s1
+- id: s3
+  output: The injective homomorphisms are exactly the equalisers.
+  title: Injective homomorphisms
+  after:
+  - s2
+- id: s4
+  output: The kernels are exactly the normal subgroups.
+  title: Kernels
+hypotheses:
+- hypothesis: $K$ is a subgroup.
+  used_in:
+  - s1
+  - s2
+  note: It need not be normal, and $H$ may be infinite.
+lean:
+  path: lean/Arche/Lessons/Next/N6Match/Subgroups.lean
+  declaration: Arche.Lessons.Next.N6Match.Subgroups.subgroup
+  scope: 'Parts (a), (b) and (c) by the four steps of the prose, with the cosets of K and one further point, the
+    action λ, the exchange τ and μ = τλτ⁻¹; an equaliser is the textbook condition "exactly one factor" in the category
+    of all groups of one universe. The remark on S₃ and {e, (1 2)} is included: with the names x(3) for xK and 4
+    for the further point, λ and μ become the stated homomorphisms to S₄, and they agree exactly at e and (1 2).'

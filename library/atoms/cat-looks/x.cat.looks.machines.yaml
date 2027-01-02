@@ -1,0 +1,27 @@
+id: x.cat.looks.machines
+kind: problem
+cluster: cat-looks
+status: draft
+title: Which machines are matrices?
+gist: Decide for four rules on tables whether they are multiplication by a matrix, and find the matrix.
+body: |-
+  Four rules turn every real matrix with three rows, of any width, into another matrix of the same width. Which of them are multiplication from the left by one fixed matrix? Give the matrix, or a table and a column operation with which the rule does not agree.
+
+  (a) Exchange the first two rows, then add twice the new first row to the third.
+
+  (b) Replace every entry by its square.
+
+  (c) Replace each column by the column of its partial sums, from top to bottom.
+
+  (d) Divide each column that is not zero by its first entry that is not zero.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.looks.row-rules
+  capability: apply
+  reason: The rule is tested on the identity matrix and on column operations.
+cue: hinted
+difficulty:
+- idea

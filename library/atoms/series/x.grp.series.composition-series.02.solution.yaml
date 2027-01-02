@@ -31,10 +31,59 @@ references:
 - grp.series.eg-s5
 - grp.zoo.q8-subgroup-lattice
 - tech.take-a-maximal-normal-subgroup
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The count uses the definition of a composition series as a chain whose successive factors are simple.
+- atom: grp.homs.maximal-normal-subgroup
+  capability: apply
+  reason: The second term $G_1$ is a maximal normal subgroup exactly when $G/G_1$ is simple, reducing the count to a sum over such subgroups.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The exclusions of simple quotients of order $4$, $6$, $8$ and $12$ use the definition of a simple group.
+- atom: grp.homs.simple-abelian
+  capability: apply
+  reason: The groups of order $4$ and $6$ that are abelian and not prime of order are not simple by the classification of simple abelian groups.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The list of possible simple quotient orders for $D_4$, $Q_8$ and $D_6$ uses that quotient orders divide $8$ and $12$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Every subgroup of index $2$ is normal, so every such subgroup is a maximal normal subgroup with quotient of order $2$.
+- atom: grp.zoo.index-two-subgroup-contains-squares
+  capability: apply
+  reason: A subgroup of index $2$ contains every square, which forces it to contain $\langle r^2\rangle$ in $D_4$ and $D_6$.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: The identifications of the groups of order $4$ and $6$ with $C_4$, $V_4$, $C_6$ and $S_3$ are quoted from the classification up to order $7$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The classification identifies the non-abelian group of order $6$ as $S_3$, and $S_3$ is not simple because it has a proper non-trivial normal subgroup.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The descriptions of $D_4=\langle r,s\rangle$ and $D_6=\langle r,s\rangle$ and the lists of their squares and reflections use the normal form and relation $srs^{-1}=r^{-1}$.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: For $Q_8$, the facts that $-1$ is its only element of order $2$ and that $\langle i\rangle$, $\langle j\rangle$, $\langle k\rangle$ are its index-$2$ subgroups come from the subgroup list.
+- atom: grp.series.eg-cyclic-groups
+  capability: apply
+  reason: The numbers of composition series of the cyclic groups $C_4$ and $C_6$ are read from the small cyclic example.
+- atom: grp.series.eg-s3-a4-s4
+  capability: apply
+  reason: The composition series count for $S_3$ is read from the $S_3$, $A_4$, $S_4$ example.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: The two subgroups isomorphic to $V_4$ have all their order-$2$ subgroups normal, giving three composition series each.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: In the order-$3$ quotient an element of order $2$ maps to an element whose order divides both $2$ and $3$, because homomorphisms preserve powers.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The kernel then contains the six reflections and $e$, contradicting the index $12/3=4$ forced by the quotient of order $3$.
 annotations:
   technique_note:
   - '[[tech.take-a-maximal-normal-subgroup]].'
   related_uses:
-  - The same sum over maximal normal subgroups is Proof B of [[grp.series.composition-series-of-cyclic-groups]]
+  - The same sum over maximal normal subgroups is the recursive proof of [[grp.series.composition-series-of-cyclic-groups]]
     and the general count of [[grp.series.counting-composition-series]]; the examples of $S_4$ and $S_5$
     ([[grp.series.eg-s3-a4-s4]], [[grp.series.eg-s5]]) start the same way.

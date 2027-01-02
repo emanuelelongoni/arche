@@ -25,6 +25,37 @@ references:
 - grp.solvable.eg-s4-from-v4-and-s3
 - tech.list-the-possible-kernels
 - x.grp.solvable.mixed-sheet.07
+requires:
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: A homomorphism with kernel $K$ factors through $G/K$, and the first isomorphism theorem turns it into an injective homomorphism $G/K \to S_3$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The kernels to be sorted are exactly the normal subgroups, and every normal $K$ arises from the projection to $G/K$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order $|G/K|$ must divide $6$ because $G/K$ embeds in $S_3$ of order $6$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: An injective homomorphism from $S_3$ to itself is bijective, hence an automorphism, because the group is finite.
+- atom: grp.zoo.s4-normal-series
+  capability: apply
+  reason: It gives the normal subgroups $1$, $V_4$, $A_4$, $S_4$ of $S_4$ with their quotient orders.
+- atom: grp.zoo.sl2-f3-data-sheet
+  capability: apply
+  reason: It supplies the normal subgroups $1$, $\lbrace \pm I \rbrace$, $Q$, $SL_2(\mathbb{F}_3)$ and the quotients of orders $24$, $12$, $3$, $1$.
+- atom: grp.solvable.eg-s4-from-v4-and-s3
+  capability: apply
+  reason: It gives $S_4/V_4 \cong S_3$, so injective endomorphisms of this quotient are the six automorphisms of $S_3$.
+- atom: grp.zoo.s3-automorphisms
+  capability: apply
+  reason: It supplies the count of six automorphisms of $S_3$ used for kernel $V_4$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The data sheet for $S_3$ supplies its three transpositions and two $3$-cycles, which are the possible generator images.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The quotients $S_4/A_4$ and $SL_2(\mathbb{F}_3)/Q$ of prime order are the cyclic groups $C_2$ and $C_3$ used in the count.
 annotations:
   technique_note:
   - '[[tech.list-the-possible-kernels]].'

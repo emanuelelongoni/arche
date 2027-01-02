@@ -1,0 +1,52 @@
+id: fld.equation.eg-all-permutations
+kind: example
+cluster: fld-equation
+status: draft
+title: Two primes for an equation of degree five
+gist: The factors of one quintic modulo 2 and modulo 3 are enough to show that every permutation of its complex
+  roots is a symmetry.
+body: |-
+  Let $f=x^5-x-1$.
+
+  *Modulo 3*
+
+  The polynomial has no root, since $x^5-x=x(x^4-1)$ is $0$ for $x=0,1,2$. Suppose it had a factor of degree $2$, irreducible with the leading coefficient $1$. Its roots $a$ lie in a field with $9$ elements, so $a^8=1$ and $a^4=\pm1$. For $a^4=1$ we get $a^5-a-1=-1$. For $a^4=-1$ we get $a^5-a-1=-2a-1=a-1$, and this is $0$ only for $a=1$, where $a^4=1$. So there is no such factor, and $f$ is irreducible modulo $3$. So it is irreducible over $\mathbb Q$, and by [[fld.equation.prime-shows-element]] the group contains a cycle of length $5$.
+
+  *Modulo 2*
+
+  Here $f=(x^2+x+1)(x^3+x^2+1)$. Neither factor has a root, so both are irreducible, and they are different. So the group contains an element $\sigma$ with one cycle of length $2$ and one of length $3$. Its third power $\sigma^3$ exchanges two roots and fixes the other three.
+
+  *Together*
+
+  The group is transitive on five roots and contains an exchange of two roots. By [[grp.permutations.prime-degree-with-a-transposition]] it is $S_5$, with $120$ elements.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.equation.prime-shows-element
+  capability: apply
+  reason: A prime shows an element of the group.
+- atom: grp.permutations.prime-degree-with-a-transposition
+  capability: apply
+  reason: A transitive group of prime degree with an exchange is everything.
+relations:
+- relation: illuminates
+  target: fld.equation.prime-shows-element
+  reason: Two primes give two elements that generate the whole group.
+parts:
+- id: modulo-3
+  title: Modulo 3
+- id: modulo-2
+  title: Modulo 2
+- id: together
+  title: Together
+lean:
+  path: lean/Arche/Lessons/Next/N3Equation/AllPermutations.lean
+  declaration: Arche.Lessons.Next.N3Equation.AllPermutations.main
+  scope: 'All of the example, for any splitting field of x^5 - x - 1 over Q and any numbering of the roots: irreducibility
+    modulo 3 (no root, and no root in a field with 9 elements by a^8 = 1) and over Q, the two irreducible factors
+    modulo 2, a cycle of length 5, an element with cycles 2 and 3 whose third power is an exchange, and the group
+    S_5 with 120 elements. The elements come from the certified theorem fld.equation.prime-shows-element; the theorem
+    on transitive groups of prime degree with a transposition is taken from Mathlib. The statement on the third
+    power is checked over all elements of S_5.'

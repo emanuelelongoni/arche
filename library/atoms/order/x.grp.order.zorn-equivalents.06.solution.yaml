@@ -22,11 +22,21 @@ references:
 - grp.order.order-isomorphism
 - grp.order.well-founded-induction
 - tech.take-a-minimal-counterexample
+requires:
+- atom: grp.order.chain-conditions
+  capability: apply
+  reason: In part (a) the non-empty set $S$ has a least element $x_0$, and in part (c) the failure is that the analogous set has no least element, so the defining least-element property of a well-ordering is applied.
+- atom: grp.order.order-isomorphism
+  capability: apply
+  reason: Part (b) uses that an order isomorphism preserves inequalities and has an order-preserving inverse, and that a composite of two order isomorphisms is again one.
+- atom: grp.order.poset
+  capability: read
+  reason: Part (a) uses totality and part (b) uses antisymmetry to obtain equality from the two opposite inequalities for $g$, so the partial-order axioms are applied.
 annotations:
   technique_note:
   - '[[tech.take-a-minimal-counterexample]], in its order-theoretic form: suppose the statement fails,
     take the least element at which it fails, and produce a smaller one.'
   related_uses:
   - '[[grp.order.well-founded-induction]], which is this move for any poset with the minimal condition;
-    the induction along the ordinals in Proof B of [[grp.order.bourbaki-witt]]; Exercise 18(b), where
+    the induction along the ordinals in the ordinal proof of [[grp.order.bourbaki-witt]]; Exercise 18(b), where
     a least element is sought among the powers of an element and none exists.'

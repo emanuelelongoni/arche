@@ -1,0 +1,87 @@
+id: nt.reciprocity.jacobi.proof-dealing-cards
+kind: proof
+cluster: nt-mutual
+status: draft
+title: Dealing mn cards in three ways
+gist: If the symbol is the sign of a shuffle for all odd numbers, then reversing, shuffling and dealing cards prove
+  the three laws at once.
+body: |-
+  *The idea*
+
+  The proof for two primes [[nt.reciprocity.reciprocity.proof-dealing-cards]] uses only that the symbol is the sign of a multiplication, and that both numbers are odd and coprime. With [[nt.mutual.shuffle]] it holds for all such numbers.
+
+  *The argument*
+
+  *Step 1.* We have $\bigl(\frac{-1}n\bigr)=(-1)^{(n-1)/2}$. By [[nt.mutual.shuffle]] the symbol is the sign of $x\mapsto-x$. This permutation fixes the class $0$ and exchanges the members of the $\frac{n-1}2$ pairs $\{x,-x\}$ with $x\ne0$. The two members are different because $n$ is odd.
+
+  *Step 2.* We have $\bigl(\frac2n\bigr)=(-1)^{(n^2-1)/8}$. This is part (c) of [[nt.mutual.perfect-shuffle]]. For $n=8k\pm1$ the exponent is $8k^2\pm2k$, which is even, and for $n=8k\pm3$ it is $8k^2\pm6k+1$, which is odd.
+
+  *Step 3.* Let $m$ and $n$ be coprime, and let $X$ be the set of places $(i,j)$ with $0\le i<m$ and $0\le j<n$. Then the rules $R(i,j)=ni+j$ and $C(i,j)=i+mj$ and the rule $D(i,j)\equiv i\pmod m$, $D(i,j)\equiv j\pmod n$ define bijections from $X$ to $\{0,\ldots,mn-1\}$. The first two are division with remainder, and the third is [[grp.products.crt-congruences]].
+
+  *Step 4.* The permutations $D^{-1}R$ and $D^{-1}C$ of $X$ have the signs $\bigl(\frac nm\bigr)$ and $\bigl(\frac mn\bigr)$. The first sends $(i,j)$ to $(ni+j,\,j)$, with the first entry modulo $m$. On each of the $n$ columns it is the multiplication by $n$ modulo $m$, followed by a translation. A translation by $1$ is a cycle of the odd length $m$, so all translations are even. By [[nt.mutual.shuffle]] the sign is $\bigl(\frac nm\bigr)^n=\bigl(\frac nm\bigr)$. In the same way $D^{-1}C$ sends $(i,j)$ to $(i,\,i+mj)$, and its sign is $\bigl(\frac mn\bigr)^m=\bigl(\frac mn\bigr)$.
+
+  *Step 5.* The permutation $R^{-1}C$ of $X$ has the sign $(-1)^{\frac{m-1}2\cdot\frac{n-1}2}$. After renaming the places by $R$ its inversions are the pairs of places $(i,j),(i',j')$ with $R(i,j)<R(i',j')$ and $C(i,j)>C(i',j')$. The first condition says that $i<i'$, or $i=i'$ and $j<j'$. The second says that $j>j'$, or $j=j'$ and $i>i'$. Together they say $i<i'$ and $j>j'$. So there are $\binom m2\binom n2=mn\cdot\frac{m-1}2\cdot\frac{n-1}2$ inversions [[grp.permutations.sign-formulas]], and $mn$ is odd.
+
+  *Step 6.* We have $\bigl(\frac mn\bigr)\bigl(\frac nm\bigr)=(-1)^{\frac{m-1}2\cdot\frac{n-1}2}$. This follows by taking signs in $D^{-1}C=(D^{-1}R)(R^{-1}C)$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.reciprocity.jacobi
+requires:
+- atom: nt.mutual.shuffle
+  capability: apply
+  reason: Every symbol is the sign of a multiplication.
+- atom: nt.mutual.perfect-shuffle
+  capability: apply
+  reason: It gives the symbol of two.
+- atom: grp.products.crt-congruences
+  capability: apply
+  reason: A number is found by its remainders modulo two coprime numbers.
+- atom: grp.permutations.sign-formulas
+  capability: apply
+  reason: The sign is minus one to the number of inversions.
+relations:
+- relation: generalises
+  target: nt.reciprocity.reciprocity.proof-dealing-cards
+  reason: The same three layouts are used there for two primes.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\bigl(\frac{-1}n\bigr)=(-1)^{(n-1)/2}$.
+  title: Minus one
+- id: s2
+  output: We have $\bigl(\frac2n\bigr)=(-1)^{(n^2-1)/8}$.
+  title: Two
+- id: s3
+  output: Let $m$ and $n$ be coprime, and let $X$ be the set of places $(i,j)$ with $0\le i<m$ and $0\le j<n$.
+  title: Three arrangements
+- id: s4
+  output: The permutations $D^{-1}R$ and $D^{-1}C$ of $X$ have the signs $\bigl(\frac nm\bigr)$ and $\bigl(\frac
+    mn\bigr)$.
+  title: From rows to diagonals
+  after:
+  - s3
+- id: s5
+  output: The permutation $R^{-1}C$ of $X$ has the sign $(-1)^{\frac{m-1}2\cdot\frac{n-1}2}$.
+  title: From rows to columns
+  after:
+  - s3
+- id: s6
+  output: We have $\bigl(\frac mn\bigr)\bigl(\frac nm\bigr)=(-1)^{\frac{m-1}2\cdot\frac{n-1}2}$.
+  title: The law
+  after:
+  - s4
+  - s5
+lean:
+  path: lean/Arche/Lessons/Next/N5Mutual/JacobiCards.lean
+  declaration: Arche.Lessons.Next.N5Mutual.JacobiCards.laws
+  scope: 'For odd positive m and n: the two supplements, the values of (2/n) for n modulo 8, the law of reciprocity
+    for coprime m and n, and that symbols of 1 and with modulus 1 are 1. The proof has the six steps of the prose,
+    with the bijections R, C, D on the pairs of a class modulo m and a class modulo n, and takes its signs from
+    the two certificates for the shuffles, not from Mathlib''s law of reciprocity. The closing remark on the practical
+    gain is not formalised.'

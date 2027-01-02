@@ -9,7 +9,7 @@ body: |-
 
   *What is true*
 
-  Continuous functions and monotone functions are integrable [[ana.integral.continuous]]. Jumps are allowed if there are not too many of them. A theorem of Lebesgue says that a bounded function is Riemann integrable exactly when its discontinuities form a set that can be covered by intervals of arbitrarily small total length. The function above is discontinuous everywhere.
+  Continuous functions and nondecreasing functions on $[a,b]$ are integrable [[ana.integral.continuous]]. A theorem of Lebesgue says that a bounded function on $[a,b]$ is Riemann integrable exactly when for every $\varepsilon>0$ its discontinuities can be covered by at most countably many open intervals whose lengths have a sum less than $\varepsilon$. This is so, for example, if there are at most countably many discontinuities. The function above is discontinuous everywhere.
 source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
@@ -18,7 +18,7 @@ refutes: ana.integral.false-bounded
 requires:
 - atom: ana.integral.false-bounded
   capability: read
-  reason: Test the claim on a function that jumps everywhere.
+  reason: Test the claim on a bounded function that is discontinuous everywhere.
 - atom: ana.line.dense
   capability: apply
   reason: Find rational and irrational numbers in every piece.

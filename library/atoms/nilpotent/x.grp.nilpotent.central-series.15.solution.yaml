@@ -29,6 +29,25 @@ references:
 - grp.nilpotent.upper-central-series
 - grp.solvable.derived-series
 - tech.iterate-until-the-chain-stabilises
+requires:
+- atom: grp.nilpotent.upper-central-series
+  capability: apply
+  reason: It gives the stalling of the upper series and the quotient relation $Z(G/Z_k) = Z_{k+1}/Z_k$ used in parts (a) and (b).
+- atom: grp.nilpotent.lower-central-series
+  capability: apply
+  reason: It provides the lower series recurrence $[\gamma_l, G] = \gamma_{l+1}$ and its stalling property.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It yields $\lvert Z_{i+1} \rvert \ge 2 \lvert Z_i \rvert$ at a strict step, so only $\log_2 \lvert G \rvert$ strict steps occur.
+- atom: grp.nilpotent.series-terms-characteristic
+  capability: apply
+  reason: Part 3 gives $\gamma_l(\bar G) = \gamma_l \gamma_l / \gamma_l$ in $\bar G = G/\gamma_l$, which is trivial.
+- atom: grp.nilpotent.central-series
+  capability: apply
+  reason: Statement 2 connects $Z_{l-1}(\bar G) = \bar G$ with $\gamma_l(\bar G)$ being trivial and is used again in part (d).
+- atom: grp.nilpotent.eg-series-that-never-stop
+  capability: apply
+  reason: It supplies the infinite examples showing that the lower series of the infinite dihedral group and the upper series of $\bigoplus_k D_{2^k}$ never stop changing.
 annotations:
   technique_note:
   - '[[tech.iterate-until-the-chain-stabilises]].'

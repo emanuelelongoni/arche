@@ -1,0 +1,58 @@
+id: x.top.turns.flies.solution
+kind: solution
+cluster: top-turns
+status: draft
+title: Choose a point from which nothing is in the way
+gist: A point of F lies in such a triangle only if q lies in one of finitely many planes, and finitely many planes
+  do not fill the space.
+body: |-
+  *The answer*
+
+  (a), (b) and (c) hold. For $n=2$ one plane is already the whole space, so in (b) there may be no $q$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $\alpha$ be a loop in $U$. If $F$ is not empty, let $\delta>0$ be the smallest distance of a point $\alpha(s)$ from a point of $F$, and otherwise let $\delta=1$. By [[top.compact.heine-cantor]] there is $N$ with $|\alpha(s)-\alpha(s')|<\delta$ for $|s-s'|\le\frac1N$. Let $P(s)$ run on $[\frac{k-1}N,\frac kN]$ at a constant speed along the segment from $\alpha(\frac{k-1}N)$ to $\alpha(\frac kN)$. For $s$ in this interval both ends lie in the open ball of radius $\delta$ around $\alpha(s)$. So $P(s)$ and the segment from $\alpha(s)$ to $P(s)$ lie in this ball too, and it contains no point of $F$. Hence $(1-t)\alpha(s)+tP(s)$ is a homotopy in $U$ with fixed ends.
+
+  *Step 2.* Part (b) holds. Let $f\in F$ lie in the triangle with the corners $q,u,v$, where $u=u_{k-1}$ and $v=u_k$. Then $f=\lambda q+(1-\lambda)y$ with $0\le\lambda\le1$ and a point $y$ of the segment from $u$ to $v$. This segment does not contain $f$, so $\lambda>0$, and $q$ lies on the line through $f$ and $y$. So $q$ lies in the smallest plane, line or point that contains $f$, $u$ and $v$ in the sense of affine geometry. These are finitely many sets of dimension at most $2$. Each of them lies in the set of the zeros of some function $x\mapsto c_0+c_1x_1+\dots+c_nx_n$ that is not $0$, because $n\ge3$. On the curve of all points $(t,t^2,\dots,t^n)$ such a function has at most $n$ zeros. So some point $q$ of the curve lies in none of them.
+
+  *Step 3.* Part (c) holds. By Step 1 it is enough to consider the loop $P$ with the corners $u_0,\dots,u_N$. With $q$ as in Step 2 the map $(z,t)\mapsto(1-t)P(s)+tq$ for $z=e(s)$ is a homotopy in $U$ from the map $S^1\to U$ that belongs to $P$ to a constant map. By [[top.turns.homotopy-invariance]] (a), for this homotopy and the loop $s\mapsto e(s)$, the class of $P$ is sent to the neutral element by an isomorphism. So $P$ is homotopic to a constant loop. Any two points $u,v\in U$ are joined by a path in $U$. Each line through a point of $F$ and one of the points $u,v$ also lies in the set of the zeros of a function as in Step 2. So some point $q$ of the curve lies on none of these finitely many lines. Go from $u$ to $q$ and from there to $v$ along segments. For $n=2$ and $F=\{0\}$ the loop $s\mapsto e(s)$ cannot be contracted. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.turns.flies
+requires:
+- atom: top.compact.heine-cantor
+  capability: apply
+  reason: One size of steps for the whole loop.
+- atom: top.turns.homotopy-invariance
+  capability: apply
+  reason: A loop that is deformed to a point while its base point moves is trivial.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Straighten the loop
+- id: s2
+  output: Part (b) holds.
+  title: Avoid finitely many planes
+- id: s3
+  output: Part (c) holds.
+  title: Pull the loop to one point
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N4Turns/Flies.lean
+  declaration: Arche.Lessons.Next.N4Turns.Flies.flies
+  scope: 'Parts (a), (b) and (c) for n ≥ 3 and every finite F, by the steps of the prose: uniform continuity and
+    balls of radius δ, a point q on the curve (t,…,tⁿ), and the contraction to q with homotopy invariance (a). In
+    (c) the path from u to v goes over a point q of the curve that lies on no line through a point of F and one
+    of the points u, v; this is taken from Step 2 for the two segments that consist of u alone and of v alone. For
+    n = 2 and F = {0}: a triangle for which no q exists, and the loop e(s) cannot be contracted. The number n of
+    zeros on the curve is replaced by "finitely many".'

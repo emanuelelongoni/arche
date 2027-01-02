@@ -21,6 +21,28 @@ source:
   part: intact
 references:
 - A.xVII.5.16
+requires:
+- atom: ring.witt.division-literal
+  capability: read
+  reason: The whole argument starts from a finite division ring, so its defining unit condition is needed.
+- atom: fld.finite.quoted-characteristic
+  capability: read
+  reason: Step 2 treats the case where the index is one by identifying the prime field, whose characteristic description is supplied there.
+- atom: ring.witt.square
+  capability: apply
+  reason: Step 2 quotes the separate treatment for $n=2$, which is the commutativity theorem stated there.
+- atom: ring.seq.roman
+  capability: read
+  reason: Step 5 asks which division subrings contain the chosen unit, so the ambient notion of a subring is needed.
+- atom: ring.witt.centraliser-division
+  capability: apply
+  reason: Step 6 needs the fact that the centraliser of one element in a division ring is again a division ring.
+- atom: ring.witt.centraliser-subring
+  capability: read
+  reason: Step 6 speaks of the ring centraliser of $a$, whose subring status and notation are given there.
+- atom: ring.witt.centre-subring
+  capability: read
+  reason: Steps 6 and 7 place $a$ in the centre and conclude that the centre is the whole ring, so the centre's definition is needed.
 task:
   parts:
   - x.ring.witt.primitive.order

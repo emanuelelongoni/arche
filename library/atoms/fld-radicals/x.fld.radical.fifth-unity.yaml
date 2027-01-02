@@ -1,0 +1,29 @@
+id: x.fld.radical.fifth-unity
+kind: problem
+cluster: fld-radicals
+status: draft
+title: Fifth roots of 1 from a fourth root
+gist: Over the rational numbers with i the fifth roots of 1 form a cyclic extension of degree 4, and one finds the
+  number whose fourth root generates it.
+body: |-
+  Let $\zeta=e^{2\pi i/5}$, $K=\mathbb Q(i)$ and $L=K(\zeta)$. You may use that there is an automorphism $\sigma$ of $L$ over $K$ with $\sigma(\zeta)=\zeta^2$.
+
+  (a) Let $u=\zeta+i\zeta^2-\zeta^4-i\zeta^3$. Show that $\sigma(u)=-iu$.
+
+  (b) Calculate $u^4$, and show that $L=K(u)$.
+
+  (c) Write $\zeta$ with the numbers $u$, $\sqrt5$ and $\frac1u$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.kummer
+  capability: apply
+  reason: Cyclic extensions are made by one root.
+exercises:
+- atom: fld.galois.kummer.proof-by-eigenvectors
+  capability: apply
+cue: hinted
+difficulty:
+- length

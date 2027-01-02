@@ -12,3 +12,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.f20
+  capability: read
+  reason: The question concerns the specific group $F_{20}$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The requested classes are conjugacy classes of elements of $F_{20}$.
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: A character table collects the values of irreducible representations, so the notion of a linear representation is needed.
+- atom: grp.extensions.character
+  capability: read
+  reason: The entries of the table are character values, so the definition of a character is needed.

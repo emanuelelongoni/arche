@@ -19,6 +19,22 @@ references:
 - grp.actions.cube-colourings.proof-sort-the-rotations-by-axis
 - grp.actions.eg-cube-numbers
 - grp.actions.eg-graphs-on-four-vertices
+requires:
+- atom: grp.actions.cube-colourings
+  capability: apply
+  reason: It confirms that the correct number of colourings of the faces in two colours is $10$.
+- atom: grp.actions.eg-cube-numbers
+  capability: apply
+  reason: The check by number of black faces gives $1+1+2+2+2+1+1=10$, so the erroneous $12$ is detected.
+- atom: grp.actions.colouring-count
+  capability: apply
+  reason: With the edge half turn having $3$ cycles, it fixes $2^3$ colourings, making the last term $6\cdot 2^3=48$.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: Averaging the corrected fixed-colouring counts gives $(64+48+48+32+48)/24=240/24=10$.
+- atom: grp.actions.eg-cube-rotations
+  capability: read
+  reason: It describes the rotations of the cube whose action on the faces gives no fixed face for an edge half turn.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against the geometry of the rotation it describes.

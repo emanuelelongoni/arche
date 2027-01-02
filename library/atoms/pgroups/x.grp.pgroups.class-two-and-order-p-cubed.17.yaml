@@ -17,3 +17,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The subgroup $Z$ is the centre $Z(G)$ and conjugation is required to fix every element of it.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Part (a) studies conjugation and the formula for the conjugate of $g$ by $h$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The map in part (a) is written $g \mapsto [h,g]g$ using commutators.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Part (a) asks that conjugation carry each coset $gZ$ to itself, and part (c) uses the condition $\alpha(g) \in gZ$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Part (c) begins with an arbitrary automorphism $\alpha$ of $G$.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: Parts (b) and (c) ask for the number of inner automorphisms and whether every such $\alpha$ is inner.

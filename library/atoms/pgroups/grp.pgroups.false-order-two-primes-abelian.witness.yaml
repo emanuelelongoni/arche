@@ -5,7 +5,7 @@ status: draft
 body: |-
   $S_3$, of order $6 = 2 \cdot 3$: $(1\,2)(2\,3) = (1\,2\,3)$ while $(2\,3)(1\,2) = (1\,3\,2)$.
 
-  *Where the argument fails.* In Proofs A and B, at the centre: the class sizes of $S_3$ are $1$, $2$ and $3$, which are not all multiples of one prime, so nothing forces the centre to be non-trivial, and it is trivial. In Proof C, at normality: the subgroup $\langle (1\,2\,3) \rangle$ has index $2$ and is normal, but the subgroup $\langle (1\,2) \rangle$ has index $3$, which is not the smallest prime dividing $6$, and it is not normal: conjugating $(1\,2)$ by $(1\,3)$ gives $(2\,3)$. Which orders $pq$ force commutativity is settled in [[grp.sylow.order-pq]].
+  *Where the argument fails.* In the cyclic-quotient and centraliser proofs, at the centre: the class sizes of $S_3$ are $1$, $2$ and $3$, which are not all multiples of one prime, so nothing forces the centre to be non-trivial, and it is trivial. In the two-subgroups proof, at normality: the subgroup $\langle (1\,2\,3) \rangle$ has index $2$ and is normal, but the subgroup $\langle (1\,2) \rangle$ has index $3$, which is not the smallest prime dividing $6$, and it is not normal: conjugating $(1\,2)$ by $(1\,3)$ gives $(2\,3)$. Which orders $pq$ force commutativity is settled in [[grp.sylow.order-pq]].
 source:
   path: lessons/groups/pgroups/02-order-p-squared.md
   first: 323
@@ -13,3 +13,13 @@ source:
 refutes: grp.pgroups.false-order-two-primes-abelian
 references:
 - grp.sylow.order-pq
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The counterexample is $S_3$, whose six permutations and composition law are supplied by its data sheet.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The two products of transpositions in $S_3$ are read in cycle notation, so the cycle definition is needed.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The displayed products differ in their order, which is what makes $S_3$ refute the assertion that the group is abelian.

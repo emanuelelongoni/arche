@@ -35,8 +35,7 @@ annotations:
 requires:
 - atom: grp.homs.short-exact-sequence
   capability: interpret
-  reason: Use exactness at the middle group to identify the image of the left map with the kernel of the right
-    map.
+  reason: Use exactness at the middle group to identify the image of the left map with the kernel of the right map.
 - atom: grp.homs.kernel-normal
   capability: apply
   reason: Infer normality of the image of the left map from it being a kernel.
@@ -49,3 +48,10 @@ requires:
 - atom: grp.homs.canonical-projection
   capability: apply
   reason: Use the quotient projection with kernel K to construct the converse short exact sequence.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/ProductsAndExactSequences.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.ProductsAndExactSequences.short_exact_sequences
+  scope: Both directions for any groups. Exactness is stated as an injective first map, a surjective second map,
+    and image equal to kernel. As in the prose, the image is normal because it is a kernel, the first map is an
+    isomorphism onto it, and the first isomorphism theorem, taken from Mathlib, gives the isomorphism of the quotient
+    with the stated rule; conversely the inclusion and the projection of a normal subgroup are exact.

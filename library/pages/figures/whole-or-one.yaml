@@ -1,0 +1,43 @@
+# How the two proofs that a complex operator has an eigenvalue hang together (web/lib/proofmap.ts). A strut from below
+# says that the statement above uses the one below.
+alt: >-
+  Two proofs that an operator on a complex space of finite dimension at least 1 has an eigenvalue. On the left the determinant of the
+  whole operator is 0 at a root of its characteristic polynomial, and the eigenvalues are the roots of that polynomial. On the right a polynomial comes from
+  one vector, and one of its factors is not injective. Both rest on one ground: a complex polynomial of degree at least 1 has a root.
+caption: 'On the left the polynomial comes from the whole operator, on the right from one vector. Both proofs stand on the same theorem about complex numbers.'
+height: {wide: 640, narrow: 720}
+ground: {wide: 500, narrow: 580}
+rooms:
+  goal:
+    text: '$T$ has an eigenvalue'
+    wide: [50, 46, 40, 70]
+    narrow: [50, 44, 66, 66]
+    tone: goal
+  root:
+    text: '**With the determinant**<br>$\chi_T$ has a root, and<br>it is an eigenvalue'
+    wide: [24, 196, 36, 96]
+    narrow: [25, 190, 48, 116]
+  factor:
+    text: '**Without it**<br>some $T - \lambda_i$<br>is not injective'
+    wide: [76, 196, 36, 116]
+    narrow: [76, 190, 44, 122]
+  roots:
+    text: 'The eigenvalues<br>are the roots<br>of $\chi_T$'
+    wide: [13, 376, 23, 112]
+    narrow: [18, 400, 34, 116]
+  dependent:
+    text: '$v, Tv, \dots, T^n v$<br>are dependent:<br>$p(T)v = 0$, $p \ne 0$'
+    wide: [86, 376, 26, 116]
+    narrow: [81, 400, 36, 120]
+  complex:
+    text: 'A complex polynomial of<br>degree at least $1$ has a root'
+    wide: [50, 580, 56, 92]
+    narrow: [50, 662, 88, 92]
+    tone: ground
+struts:
+  - [root, goal, 14, -20]
+  - [factor, goal, 14, 20]
+  - [roots, root, 13, [-10, -30]]
+  - [dependent, factor, 13, [10, 30]]
+  - [complex, root, 14, [44, 74]]
+  - [complex, factor, 14, [-44, -84]]

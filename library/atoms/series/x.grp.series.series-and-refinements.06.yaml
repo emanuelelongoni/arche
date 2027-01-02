@@ -18,3 +18,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The four claims speak of normal and subnormal series, their factors, and placing a subgroup between consecutive terms of a series.
+- atom: grp.series.refinement
+  capability: read
+  reason: Part (a) turns on what it means for two series to be equivalent, and part (d) on what a subnormal refinement is.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Parts (b) and (c) require knowing what it means for $N$ to be normal in $G$ or in a consecutive term of the series.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (d) asks whether every factor of every subnormal refinement is abelian.

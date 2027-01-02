@@ -15,3 +15,16 @@ references:
 - grp.abelian.false-subgroup-is-product-of-intersections
 - grp.abelian.free-abelian-universal-property
 - grp.homs.first-isomorphism
+requires:
+- atom: grp.abelian.free-abelian-universal-property
+  capability: apply
+  reason: The homomorphism $f$ with $f(e_n)=1/n!$ is obtained from the universal property of a free abelian group on the basis elements $e_n$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Surjectivity of $f$ together with the first isomorphism theorem gives $\mathbb{Q}\cong\Sigma/\ker f$.
+- atom: grp.abelian.q-not-sum-of-cyclics
+  capability: apply
+  reason: The last step needs the theorem that $\mathbb{Q}$ is not a direct sum of cyclic groups.
+- atom: grp.abelian.sum-of-cyclic-groups
+  capability: read
+  reason: The witness writes $\Sigma$ as a direct sum of copies of $\mathbb{Z}$, so the definition of a direct sum of cyclic groups is needed to see that $\Sigma$ has the property being quotiented.

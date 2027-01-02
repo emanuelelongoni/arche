@@ -26,7 +26,7 @@ body: |-
 
   *Step 4.* The classes form a commutative ring with zero $0/1$ and identity $1/1$. Substitution gives $(1/1)(a/m)=a/m$ and $0/1+a/m=a/m$. For additive inverses,
   $$\frac am+\frac{-a}m=\frac{am-ma}{m^2}=\frac0{m^2}=\frac01,$$
-  where the last equality has witness $1$. Thus each class has a negative. If $y,z$ are both negatives of $x$, then $y=y+(x+z)=(y+x)+z=z$. This makes the formula independent of the name. The two operations now meet all the laws of [[ring.commutative]], including when $0/1=1/1$. $\blacksquare$
+  where the last equality has witness $1$. Thus each class has a negative. If $y,z$ are both negatives of $x$, then $y=y+(x+z)=(y+x)+z=z$. This makes the formula independent of the name. The two operations now meet all the laws of a ring [[ring.divisors.ring]], and the product is commutative [[ring.commutative]], including when $0/1=1/1$. $\blacksquare$
 source:
   path: library/evidence/localisation.md
   original: true
@@ -35,9 +35,12 @@ requires:
 - atom: ring.localisation.relation
   capability: apply
   reason: Test independence using the two multipliers and use witness $1$ for exact cross products.
+- atom: ring.divisors.ring
+  capability: apply
+  reason: Know the laws of a ring that have to be checked.
 - atom: ring.commutative
   capability: apply
-  reason: Combine the abelian additive group and ring laws into the commutative ring conclusion.
+  reason: Know what is asked of a ring that is commutative.
 parts:
 - id: idea
   title: The idea
@@ -85,7 +88,7 @@ lean:
   declaration: Arche.Rings.LocalisationClasses.arithmetic
   scope: compatible checks both outputs via the product witness. sum and Localization.mk_mul fix the operations.
     arithmetic proves both commutativities, both associativities and distributivity on arbitrary representatives,
-    with identity and zeroNeg for the constants.
+    with identity and zeroNeg for the constants. These are the displayed equations in Mathlib's ring of fractions. That its zero, one and negatives are the ones shown uses the ring laws that Mathlib has proved for it.
 proves: ring.localisation.arithmetic
 techniques:
 - atom: tech.check-well-definedness

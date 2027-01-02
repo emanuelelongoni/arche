@@ -42,8 +42,8 @@ references:
 - grp.foundations.order-of-power
 annotations:
   uses_note:
-  - '[[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]], [[grp.cosets.quotient-group]],
-    and [[grp.cosets.lagrange]] through $(\star)$.'
+  - '[[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]], [[grp.cosets.quotient-group]], and
+    [[grp.cosets.lagrange]] through $(\star)$.'
   packaging:
   - Direct, part by part; each part uses the one before.
 requires:
@@ -59,3 +59,11 @@ requires:
 - atom: grp.foundations.order-of-power
   capability: apply
   reason: A nontrivial coset of prime-power order has a power of order p.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbFinite/Roots.lean
+  declaration: Arche.Lessons.CertFour.AbFinite.Roots.roots_in_cyclic_subgroup
+  scope: 'For a finite commutative p-group A (IsPGroup, p prime) and u of largest order p^n: part 1, both sentences
+    (the root in ⟨u⟩ of an element killed by p^(n-k) for k ≤ n, and the consequence for every b and every k ≥ 0);
+    part 2, a coset of order p^k in A/⟨u⟩ contains an element of order p^k; part 3, if ⟨u⟩ ≠ A some element of order
+    p lies outside. Proof step by step as in the atom, starting from a^(p^n) = 1 for all a. The closing remarks
+    on necessity are left out.'

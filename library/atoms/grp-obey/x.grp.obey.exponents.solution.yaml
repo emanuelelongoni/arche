@@ -1,0 +1,46 @@
+id: x.grp.obey.exponents.solution
+kind: solution
+cluster: grp-obey
+status: draft
+title: One cyclic group for each exponent
+gist: In a cyclic group whose order divides s - 1 the relations hold for every choice, so only s = 0 and s = 2 leave
+  nothing.
+body: |-
+  *The argument*
+
+  *Step 1.* For $s=0$ the right side is $e$, so $x_{i+1}=e$ for all $i$. For $s=2$ the claim is [[grp.free.higman-relations-no-finite-quotients]]. In a commutative group the relations read $x_{i+1}^{\,s-1}=e$. If $s=1$, they hold for all elements of the group with two elements. If $s$ is not $0$, $1$ or $2$, then $|s-1|\ge2$, and they hold for all elements of the cyclic group with $|s-1|$ elements. So $s=0$ is the only other exponent.
+
+  *Step 2.* The proof [[grp.free.higman-relations-no-finite-quotients.proof-smallest-prime-divisor-decreases-round-the-cycle]] takes the smallest prime divisor $p$ of the order of $x_{i+1}$, and $k$ with $2^k\equiv1$ modulo $p$. It needs that $2\not\equiv1$ modulo $p$. For then the smallest such $k\ge1$ is larger than $1$ and has a prime divisor smaller than $p$. For an exponent $s$ in place of $2$ one would need $s\not\equiv1$ modulo $p$, and this fails if $p$ divides $s-1$. For $s=2$ no prime number divides $s-1=1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.grp.obey.exponents
+requires:
+- atom: grp.free.higman-relations-no-finite-quotients
+  capability: apply
+  reason: The case s = 2.
+relations:
+- relation: uses
+  target: grp.free.higman-relations-no-finite-quotients.proof-smallest-prime-divisor-decreases-round-the-cycle
+  reason: The proof that part (b) asks about.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $s=0$ the right side is $e$, so $x_{i+1}=e$ for all $i$.
+  title: The exponents
+- id: s2
+  output: The proof [[grp.free.higman-relations-no-finite-quotients.proof-smallest-prime-divisor-decreases-round-the-cycle]]
+    takes the smallest prime divisor $p$ of the order of $x_{i+1}$, and $k$ with $2^k\equiv1$ modulo $p$.
+  title: The place in the proof
+lean:
+  path: lean/Arche/Lessons/Next/N2Obey/Exponents.lean
+  declaration: Arche.Lessons.Next.N2Obey.Exponents.exponents
+  scope: '(a) For every n ≥ 1 and every integer s, all elements are always e in finite groups exactly if s is 0
+    or 2; for each other s the relations hold for all elements of the cyclic group with 2 elements (s = 1) or |s
+    − 1| ≥ 2 elements. The case s = 2 is taken from the certificate of the cited theorem. (b) is made precise as
+    three statements: the step of the proof that finds a smaller prime works for any s if the smallest prime divisor
+    p of the order of x_{i+1} does not divide s − 1, it fails in the cyclic group with p elements for every prime
+    p that divides s − 1, and no prime divides 2 − 1.'

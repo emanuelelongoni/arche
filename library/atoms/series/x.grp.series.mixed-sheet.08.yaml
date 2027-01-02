@@ -14,3 +14,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.series.operator-composition-series
+  capability: read
+  reason: It defines a $W$-composition series and therefore the length $l_W(G)$ asked for.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: It defines $\operatorname{Inn}(G)$, one of the operator sets $W$ in the question.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: It defines endomorphisms and automorphisms and introduces $\operatorname{Aut}(G)$, used in the choices of $W$.

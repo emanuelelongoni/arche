@@ -12,3 +12,16 @@ source:
   first: 171
   last: 176
 references: []
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Part 1 places $G$ in $A_N$, the alternating group of even permutations.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Both parts assert that $G$ is isomorphic to a subgroup, so the notion of isomorphic groups is required.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: Part 2 uses the general linear group $GL_n(F)$ as the ambient group.
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: read
+  reason: Part 2 restricts to copies consisting of permutation matrices.

@@ -21,29 +21,31 @@ piles:
     - 2
     - 1
     - 1
-    explanation: Whole numbers settle only by standing still, so nothing is missing. The numbers between $0$ and $1$ lack
-      $0$ and $1$. The set $1, \tfrac12, \tfrac13, \dots$ lacks $0$. If one takes $0$ away from the line, sequences from
-      the left and from the right that go to $0$ come close to each other. So they give the same new point.
+    explanation: Different whole numbers are at least $1$ apart. So a sequence of them settles only by standing still from some place on, and nothing is missing. For the others add
+      the limits on the line that are not in the set. This gives a closed part of the line, so it is complete, and the
+      set is dense in it. The numbers between $0$ and $1$ get the limits $0$ and $1$, and $1, \tfrac12, \tfrac13, \dots$
+      gets $0$ and nothing else, since every other number outside this set has a positive distance from it. If one takes $0$ away from the line, sequences from the left and from the right that go to $0$ come close
+      to each other. So they give the same new point.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/TheHorizon.lean
       declaration: Arche.Drills.Items.TheHorizon.how_many_are_added
       scope: Every completion of the four sets, however it is made, has exactly 0, 2, 1 and 1 points besides the old ones;
         for the whole numbers this is proved with and without the negative ones. A sequence of whole numbers that settles
-        is constant from some place on. The sets lack exactly 0 and 1, 0, and 0 on the line, and all sequences of numbers
+        is constant from some place on. The limits of the sets on the line that are not in them are exactly 0 and 1, 0, and 0, and all sequences of numbers
         x ≠ 0 that go to 0, from either side, give the same new point.
   - id: dev.ana.near.completion.the-horizon/same-place
     marks: {purpose: same-wish, capability: recognise, about: [top.compact.completion.proof-by-cauchy-sequences], needs: [],
       world: fractions, load: 1, belief: Different sequences give different points.}
     form: choice
     many: true
-    question: Complete the fractions. The sequence $1,\ 1.4,\ 1.41,\ 1.414,\ \dots$ of the decimals of $\sqrt2$ gives a
+    question: Complete the fractions with the usual distance. The sequence $1,\ 1.4,\ 1.41,\ 1.414,\ \dots$ of $\sqrt2$, cut off after $0, 1, 2, 3, \dots$ decimals, gives a
       new point. Which of these sequences give the same new point?
     options:
     - $2,\ 1.5,\ 1.42,\ 1.415,\ \dots$ (always rounded up)
-    - $-1,\ -1.4,\ -1.41,\ -1.414,\ \dots$
+    - $-1,\ -1.4,\ -1.41,\ -1.414,\ \dots$ (the given terms with a minus sign)
     - $1.4,\ 1.414,\ 1.41421,\ \dots$ (every second of the terms)
-    - $1.414,\ 1.414,\ 1.414,\ \dots$
+    - $1.414,\ 1.414,\ 1.414,\ \dots$ (always the same)
     notes:
     - ''
     - How far are the $n$th terms from each other?
@@ -52,10 +54,11 @@ piles:
     answer:
     - 0
     - 2
-    explanation: Two sequences give the same point if the distance between their $n$th terms goes to $0$. Rounded up and
-      rounded down to $n$ digits after the point, the decimals differ by $\tfrac1{10^n}$. In the third sequence the terms
-      are only taken later. The negative numbers stay away. And the last sequence stands still at a fraction, so it gives
-      the old point $1.414$.
+    explanation: Two sequences that settle give the same point exactly if the distance between their $n$th terms goes to
+      $0$. Rounded up and rounded down to $n$ digits after the point, the numbers differ by $\tfrac1{10^n}$, since $\sqrt2$
+      is no fraction and so never ends. The given terms are less than $\tfrac1{10^n}$ below $\sqrt2$, and those of the third sequence are only taken later.
+      So both sequences go to $\sqrt2$ on the line, and the distance of their $n$th terms goes to $0$. The negative numbers have at least the distance $2$ from the given terms.
+      And the last sequence stands still at a fraction, so it gives the old point $1.414$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/TheHorizon.lean
@@ -93,7 +96,7 @@ piles:
       status: certified
       path: lean/Arche/Drills/Items/TheHorizon.lean
       declaration: Arche.Drills.Items.TheHorizon.from_the_limit
-      scope: In every metric space d(a, b) lies between 2 and 8, so 1 and 9 are impossible. On the line with a = 3 and b
+      scope: In every metric space with such a sequence d(a, b) lies between 2 and 8, so 1 and 9 are impossible. On the line with a = 3 and b
         = 5 or b = -5, and a sequence that goes to 0, the distances 2 and 8 occur. In every completion the sequence has
         a limit with the distance 3 from a and 5 from b.
 - name: extend
@@ -101,7 +104,7 @@ piles:
   show: 2
   place: after the proof of the theorem on dense parts
   note: '*Walk there by two ways.* If the values along two ways to the same place have different limits, there is no value
-    that fits.'
+    with which the function is continuous.'
   items:
   - id: dev.ana.near.completion.the-horizon/which-extend
     marks: {purpose: one-delta-for-all, capability: recognise, about: [top.compact.extension, ana.near.false-extends], needs: [],
@@ -123,9 +126,11 @@ piles:
     answer:
     - 0
     - 1
-    explanation: For $x^2$ and $\sqrt x$ the values at $0$ and $1$ are given by the same formulas. The values of $\tfrac1x$
-      grow beyond every bound near $0$. The function $\sin\tfrac1x$ is bounded, but near $0$ it takes the values $1$ and
-      $-1$ again and again, so no value at $0$ fits.
+    explanation: The formulas $x^2$ and $\sqrt x$ are continuous for all $x$ from $0$ to $1$, both ends included. For $|x^2
+      - y^2| \le 2|x - y|$ and $|\sqrt x - \sqrt y| \le \sqrt{|x - y|}$ there. (The second holds because $|\sqrt x - \sqrt y|^2 \le |\sqrt x - \sqrt y|(\sqrt x + \sqrt y) = |x - y|$.) The values of $\tfrac1x$ grow beyond every
+      bound near $0$. The function $\sin\tfrac1x$ is bounded, but it has the value $1$ where $\tfrac1x$ is $2\pi n + \tfrac\pi2$
+      and the value $-1$ where $\tfrac1x$ is $2\pi n - \tfrac\pi2$, for $n = 1, 2, 3, \dots$ Both kinds of places go to $0$,
+      so no value at $0$ fits.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/TheHorizon.lean
@@ -142,7 +147,7 @@ piles:
     - $f\left(\sqrt2\right)$
     answer:
     - 5
-    explanation: Fractions $r_n$ can come as close to $\sqrt2$ as we like. Then $f(r_n) = r_n^4 + 1$ converges to $f\left(\sqrt2\right)$,
+    explanation: For each $n \ge 1$ choose a fraction $r_n$ that is closer to $\sqrt2$ than $\tfrac1n$. Then $r_n \to \sqrt2$, and $f(r_n) = r_n^4 + 1$ converges to $f\left(\sqrt2\right)$,
       because $f$ is continuous, and also to $\left(\sqrt2\right)^4 + 1 = 5$.
     lean:
       status: certified
@@ -203,9 +208,11 @@ piles:
     answer:
     - 0
     - 2
-    explanation: 'If $d(x_n, y_n) \le 1$ for all $n$, the limit is at most $1$. The third statement is an inequality of
-      this kind too. For the second take the numbers with $0 < x < 1$: all distances are less than $1$, but the new points
-      $0$ and $1$ have the distance $1$. For the last take the fractions.'
+    explanation: 'Every point of the completion is the limit of a sequence of old points. If $x_n \to x$ and $y_n \to y$, then
+      $d(x_n, y_n) \to d(x, y)$. So if $d(x_n, y_n) \le 1$ for all $n$, then $d(x, y) \le 1$. The third statement is an inequality
+      with $\le$ too. Take $z_n \to z$ as well, with the same $y_n$ in both distances. If two sequences of numbers have the limits $u$ and $v$, the larger of the two terms goes to the larger of $u$ and $v$, since the larger of two numbers is half of their sum and their distance. For the second take the numbers with
+      $0 < x < 1$: all distances are less than $1$, but the new points $0$ and $1$ have the distance $1$. For the last take the
+      fractions with the usual distance: $0$ and $\sqrt2$ have the distance $\sqrt2$.'
     lean:
       status: certified
       path: lean/Arche/Drills/Items/TheHorizon.lean

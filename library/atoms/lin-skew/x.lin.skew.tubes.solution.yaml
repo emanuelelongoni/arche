@@ -1,0 +1,57 @@
+id: x.lin.skew.tubes.solution
+kind: solution
+cluster: lin-skew
+status: draft
+title: Stretch the partner
+gist: What one coordinate loses its partner has to gain.
+body: '*The answer*
+
+
+  (c) For all pairs except $q_1,p_1$ and $q_2,p_2$.
+
+
+  *The argument*
+
+
+  A diagonal matrix with the entries $a_1,a_2,b_1,b_2$ for $q_1,q_2,p_1,p_2$ is symplectic exactly if $a_1b_1=1$
+  and $a_2b_2=1$, since it multiplies $q_kp''_k-p_kq''_k$ by $a_kb_k$.
+
+
+  *Step 1.* Part (a) holds with the entries $\varepsilon,\varepsilon,\frac1\varepsilon,\frac1\varepsilon$. The ball
+  goes to points with $q_1^2+q_2^2\le\varepsilon^2$.
+
+
+  *Step 2.* Part (b) holds with the entries $\varepsilon,\frac1\varepsilon,\varepsilon,\frac1\varepsilon$. The determinant
+  is $1$.
+
+
+  *Step 3.* Part (c) holds. If the two coordinates are not partners, take the factor $\varepsilon$ for both and
+  $\frac1\varepsilon$ for their partners. For the pairs $q_1,p_1$ and $q_2,p_2$ the shadow of the image has at least
+  the area $\pi$ by [[lin.skew.shadow]], and a disc of radius $\varepsilon$ has a smaller one. For $q_2,p_2$ exchange
+  the two numbers first. $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/symplectic.yaml
+  original: true
+references: []
+solves: x.lin.skew.tubes
+requires:
+- atom: lin.skew.shadow
+  capability: apply
+  reason: Exclude two of the pairs.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds with the entries $\varepsilon,\varepsilon,\frac1\varepsilon,\frac1\varepsilon$.
+  title: Two positions
+- id: s2
+  output: Part (b) holds with the entries $\varepsilon,\frac1\varepsilon,\varepsilon,\frac1\varepsilon$.
+  title: Only the volume
+- id: s3
+  output: Part (c) holds.
+  title: All pairs
+  after:
+  - s1

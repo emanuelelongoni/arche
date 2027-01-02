@@ -25,6 +25,13 @@ references:
 - grp.sylow.conjugacy
 - grp.sylow.normaliser-self-normalising
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The normaliser definition gives that the trivial subgroup has normaliser the whole group, that $G$ normalises itself, and that $N_K(H)=N_G(H)$ intersected with $K$.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: In $S_3$ the three transpositions are conjugate, so only the elements of $K$ normalise $K$, while the trivial subgroup has all of $S_3$ as normaliser.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

@@ -18,13 +18,26 @@ source:
   original: true
 references: []
 proves: ring.points.continuous
+techniques:
+- atom: tech.finitely-many-choices-suffice
+  citation: At each point x some function of the family is not 0, and it stays so near x. Finitely many of these
+    neighbourhoods cover [a, b], so finitely many functions have no common zero.
+  distance: 1
+  span:
+  - s1
+- atom: tech.a-square-is-never-negative
+  citation: The sum f₁² + ... + fₙ² can be 0 at a point only if every fᵢ is 0 there. This happens nowhere, so the
+    sum is positive and one can divide by it.
+  distance: 1
+  span:
+  - s1
 requires:
 - atom: ana.line.heine-borel
   capability: apply
   reason: Finitely many of the open sets where some function is not zero cover the interval.
 - atom: ring.points.kernels
   capability: apply
-  reason: The kernel of a surjective map to a field is maximal.
+  reason: The kernel of a surjective ring homomorphism to a field is maximal.
 parts:
 - id: argument
   title: The argument
@@ -46,6 +59,9 @@ hypotheses:
   used_in:
   - s1
 - hypothesis: The functions are continuous
+  used_in:
+  - s1
+- hypothesis: The values are real numbers
   used_in:
   - s1
 lean:

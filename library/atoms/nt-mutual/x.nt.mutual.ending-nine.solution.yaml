@@ -1,0 +1,53 @@
+id: x.nt.mutual.ending-nine.solution
+kind: solution
+cluster: nt-mutual
+status: draft
+title: Not all prime divisors can end in one
+gist: The prime divisors end in one or nine, the number itself ends in nine, and so one of them does.
+body: |-
+  *The argument*
+
+  *Step 1.* Every prime divisor $p$ of $5x^2-1$ ends in $1$ or $9$. Since $x$ is even, the number $5x^2-1$ is odd, and it is not divisible by $5$. So $p$ is odd and $p\ne5$. From $5x^2\equiv1\pmod p$ we get $(5x)^2\equiv5\pmod p$. So $5$ is a square modulo $p$, and the claim is [[nt.mutual.eg-four-primes]].
+
+  *Step 2.* One of the prime divisors of $5x^2-1$ ends in $9$. Since $x$ is even, $5x^2$ is divisible by $10$, and the positive number $5x^2-1$ ends in $9$. A product of numbers that end in $1$ ends in $1$.
+
+  *Step 3.* For every finite list of primes there is a prime that ends in $9$ and is not on the list. Let $x$ be $2$ times the product of the primes on the list. No prime on the list divides $5x^2-1$. By the second step it has a prime divisor that ends in $9$. $\blacksquare$
+
+  *Remarks*
+
+  For $x=2$ the number is $19$, for $x=4$ it is $79$, and for $x=6$ it is $179$. For $x=8$ it is $319=11\cdot29$. The classes that this idea reaches are $1$ and $9$, whose squares are $1$ modulo $10$. This idea does not reach the last digits $3$ and $7$. That they too belong to infinitely many primes is a case of Dirichlet's theorem.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.nt.mutual.ending-nine
+requires:
+- atom: nt.mutual.eg-four-primes
+  capability: apply
+  reason: If five is a square modulo a prime, the prime ends in one or nine.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Every prime divisor $p$ of $5x^2-1$ ends in $1$ or $9$.
+  title: The prime divisors
+- id: s2
+  output: One of the prime divisors of $5x^2-1$ ends in $9$.
+  title: One of them ends in nine
+  after:
+  - s1
+- id: s3
+  output: For every finite list of primes there is a prime that ends in $9$ and is not on the list.
+  title: A new prime
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N5Mutual/EndingNine.lean
+  declaration: Arche.Lessons.Next.N5Mutual.EndingNine.endingNine
+  scope: Part (a) for every even integer x ≠ 0, and part (b), that infinitely many primes end in 9, also in the
+    form that no finite list of primes contains them all. The proof has the three steps of the prose. Of the remarks,
+    the numbers for x = 2, 4, 6, 8 with their factorisations are proved, and that 1 and 9 are the only classes modulo
+    10 with square 1. The comment that the last digits 3 and 7 need Dirichlet's theorem is not formalised.

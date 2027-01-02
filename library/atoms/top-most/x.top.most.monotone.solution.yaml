@@ -1,0 +1,83 @@
+id: x.top.most.monotone.solution
+kind: solution
+cluster: top-most
+status: draft
+title: Countably many wishes, and one too many
+gist: A small tent destroys monotony and equal values, so countably many closed sets without a ball contain all
+  functions that fail one of the three wishes.
+body: |-
+  *The answer*
+
+  (a), (b) and (c) hold. The answer to (d) is no.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $M$ be the set of all $f\in C$ that do not decrease on $[p,q]$. If $f_k\to f$ and $f_k(x)\le f_k(y)$ for all $k$, then $f(x)\le f(y)$. So $M$ is closed. Let $f\in C$ and $\varepsilon>0$. There is an interval $[c,c+\delta]\subseteq[p,q]$ with $\delta>0$ on which $|f(x)-f(c)|<\frac\varepsilon4$. Let $\varphi$ be the function that is $0$ outside $[c,c+\delta]$, has the value $\frac\varepsilon2$ at $c+\frac\delta2$ and is linear between. For $g=f-\varphi$ we have $g(c)=f(c)$ and $g(c+\frac\delta2)<f(c)+\frac\varepsilon4-\frac\varepsilon2<g(c)$. So $g\notin M$, and the distance of $f$ and $g$ is $\frac\varepsilon2$. Hence $M$ contains no ball. The set of the functions that do not increase on $[p,q]$ consists of all $-f$ with $f\in M$, so the same holds for it. The union of two closed sets without a ball is closed and contains no ball. For a ball in the union contains a point outside the first set, and a smaller ball around it lies in the second.
+
+  *Step 2.* Part (b) holds. If $f_k\to f$ and $f_k(p)=f_k(q)$ for all $k$, then $f(p)=f(q)$. If $f(p)=f(q)$ and $\varepsilon>0$, then $g(x)=f(x)+\varepsilon x$ has at most the distance $\varepsilon$ from $f$, and $g(q)-g(p)=\varepsilon(q-p)\ne0$.
+
+  *Step 3.* Part (c) holds. Each interval of positive length contains some $[p,q]$ with rational $p<q$. So the functions that fail the first wish lie in countably many sets as in (a). The functions that fail the second lie in countably many sets as in (b). By [[ana.second-proofs.nowhere]] (a) the functions that fail the third lie in countably many closed sets without a ball. All these sets together are still countably many, so most $f\in C$ have the three properties. By [[ana.contract.sup-norm]] the space $C$ is complete. By [[top.most.baire]] (b) countably many closed sets without a ball do not cover a ball of $C$.
+
+  *Step 4.* The answer to (d) is no. By [[ana.cont.injective-monotone]] a continuous function that has different values at different points of an interval is monotone on it. This contradicts the first property. $\blacksquare$
+
+  *Remarks*
+
+  The second wish is of the kind in (c) because there are only countably many pairs of rational numbers. By [[ana.lebesgue.monotone]] a continuous function that is monotone on an interval has a derivative at almost all points of it. So the third wish contains the first. The solution does not use this deeper theorem.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.most.monotone
+requires:
+- atom: ana.second-proofs.nowhere
+  capability: apply
+  reason: Most continuous functions have no derivative at any point.
+- atom: ana.contract.sup-norm
+  capability: apply
+  reason: The space of continuous functions is complete.
+- atom: top.most.baire
+  capability: apply
+  reason: A property of most points holds for a point in each ball.
+- atom: ana.cont.injective-monotone
+  capability: apply
+  reason: A continuous function without equal values on an interval is monotone there.
+relations:
+- relation: illuminates
+  target: ana.lebesgue.monotone
+  reason: By that theorem the third wish contains the first.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Functions that are monotone on one interval
+- id: s2
+  output: Part (b) holds.
+  title: Functions with equal values at two places
+- id: s3
+  output: Part (c) holds.
+  title: Three wishes
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The answer to (d) is no.
+  title: A wish that cannot be granted
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N4Most/Monotone.lean
+  declaration: Arche.Lessons.Next.N4Most.Monotone.monotone
+  scope: 'All of (a), (b), (c) and (d), by the four steps of the prose: the dent in the graph for (a), where the
+    interval [c,c+δ] is chosen with c = p, the function f(x)+εx for (b), one list of countably many closed sets
+    for the three wishes in (c), and strict order of injective continuous functions for (d). "Most" is the definition
+    of top.most.meagre in Baire.lean. The closed sets that contain all functions with a derivative somewhere come
+    from Archē''s certificate of ana.second-proofs.nowhere, part (a), and the strict order from that of ana.cont.injective-monotone,
+    part (a). In (c) and (d) the interval may be of any kind, with or without its ends, and derivatives at 0 and
+    1 are one-sided. The completeness of C is taken from Mathlib. The remark that the third wish contains the first
+    is not formalised.'

@@ -19,3 +19,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The hypothesis and conclusion concern $gHg^{-1}$, so the conjugated subgroup and the notation for it must be known.
+- atom: grp.cosets.index
+  capability: read
+  reason: 'Part (c) assumes that $[G : H]$ is finite, so the index of a subgroup must be known.'
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (b) assumes that $g$ has finite order while part (d) says it does not, so the order of an element is needed.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Part (a) assumes that $H$ is finite and part (d) excludes all three finiteness conditions, so finite subgroup and group order must be understood.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: Part (d) puts $G$ among the invertible $2 \times 2$ rational matrices, so the general linear group of rational matrices must be available.

@@ -53,3 +53,22 @@ references:
 - grp.order.join-of-subgroups
 - grp.zoo.s3
 - grp.zoo.v4
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The first case uses the elements $a,b,ab$ of $V_4$ and the fact that every non-identity element has order $2$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The second case lists the six subgroups of $S_3$ and computes products of its transpositions.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem limits the orders of subgroups in $V_4$ and $S_3$ and bounds the join in $S_3$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The counts of the products $HK$ in the two cases use the size formula for a subgroup product.
+- atom: grp.foundations.join-of-subgroups
+  capability: read
+  reason: The join $H \vee K$ is the smallest subgroup containing both $H$ and $K$.
+- atom: grp.order.join-of-subgroups
+  capability: read
+  reason: The summary uses the theorem that the join consists of alternating products and equals $HK$ exactly when $HK=KH$.

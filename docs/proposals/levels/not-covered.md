@@ -1,6 +1,6 @@
 # Inquiries of the atlas that these units do not reach
 
-The atlas names 461 inquiries. 109 of them match no inquiry and no reading here when their wording is compared. The comparison was made by a script, so a few may be here under another name. The mark is the one the atlas gives: how much of the material the library held when the atlas was drawn.
+The atlas names 461 inquiries. 109 of them match no inquiry and no reading here when their wording is compared. The comparison was made by a script, so a few may be here under another name. On 25 December [a comparison with the syllabuses of three departments](../coverage/README.md) gave a place in the outline to about ten of these questions; the list below was not made again. The mark is the one the atlas gives: how much of the material the library held when the atlas was drawn.
 
 ## Analysis
 

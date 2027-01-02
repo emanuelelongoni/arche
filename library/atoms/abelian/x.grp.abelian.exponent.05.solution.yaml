@@ -26,6 +26,25 @@ references:
 - grp.zoo.false-exponent-is-an-element-order.witness
 - grp.zoo.s3
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.abelian.exponent
+  capability: apply
+  reason: For an abelian group the largest element order equals the exponent, so it is enough to prove that every group of order at most $5$ is abelian.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It gives that the order of a non-identity element of a group of prime order $2$, $3$ or $5$ is the whole order, and that orders in a group of order $4$ divide $4$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: A non-identity element of a group of prime order generates the whole group, and an element of order $4$ in a group of order $4$ makes that group cyclic.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The cyclic groups obtained for orders $1,2,3,4,5$ are abelian.
+- atom: grp.foundations.exponent-two-abelian
+  capability: apply
+  reason: When every element of the group of order $4$ satisfies $x^2=e$, that theorem forces the group to be abelian.
+- atom: grp.zoo.s3-exponent
+  capability: apply
+  reason: It states the element orders of $S_3$ as $1$, $2$ and $3$ with their multiplicities, its exponent $6$, and its largest element order $3$, so $S_3$ works and has order $6$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

@@ -28,23 +28,23 @@ source:
   last: 309
 cited_uses:
 - atom: grp.order.covering-and-hasse
-  citation: '[[grp.order.supremum]], [[grp.order.extremal-elements]], [[grp.order.covering-and-hasse]],
-    [[grp.order.interval-and-down-set]], [[grp.order.image-and-preimage]], [[grp.order.order-isomorphism]].'
+  citation: '[[grp.order.supremum]], [[grp.order.extremal-elements]], [[grp.order.covering-and-hasse]], [[grp.order.interval-and-down-set]],
+    [[grp.order.image-and-preimage]], [[grp.order.order-isomorphism]].'
 - atom: grp.order.extremal-elements
-  citation: '[[grp.order.supremum]], [[grp.order.extremal-elements]], [[grp.order.covering-and-hasse]],
-    [[grp.order.interval-and-down-set]], [[grp.order.image-and-preimage]], [[grp.order.order-isomorphism]].'
+  citation: '[[grp.order.supremum]], [[grp.order.extremal-elements]], [[grp.order.covering-and-hasse]], [[grp.order.interval-and-down-set]],
+    [[grp.order.image-and-preimage]], [[grp.order.order-isomorphism]].'
 - atom: grp.order.image-and-preimage
-  citation: '[[grp.order.supremum]], [[grp.order.extremal-elements]], [[grp.order.covering-and-hasse]],
-    [[grp.order.interval-and-down-set]], [[grp.order.image-and-preimage]], [[grp.order.order-isomorphism]].'
+  citation: '[[grp.order.supremum]], [[grp.order.extremal-elements]], [[grp.order.covering-and-hasse]], [[grp.order.interval-and-down-set]],
+    [[grp.order.image-and-preimage]], [[grp.order.order-isomorphism]].'
 - atom: grp.order.interval-and-down-set
-  citation: '[[grp.order.supremum]], [[grp.order.extremal-elements]], [[grp.order.covering-and-hasse]],
-    [[grp.order.interval-and-down-set]], [[grp.order.image-and-preimage]], [[grp.order.order-isomorphism]].'
+  citation: '[[grp.order.supremum]], [[grp.order.extremal-elements]], [[grp.order.covering-and-hasse]], [[grp.order.interval-and-down-set]],
+    [[grp.order.image-and-preimage]], [[grp.order.order-isomorphism]].'
 - atom: grp.order.order-isomorphism
-  citation: '[[grp.order.supremum]], [[grp.order.extremal-elements]], [[grp.order.covering-and-hasse]],
-    [[grp.order.interval-and-down-set]], [[grp.order.image-and-preimage]], [[grp.order.order-isomorphism]].'
+  citation: '[[grp.order.supremum]], [[grp.order.extremal-elements]], [[grp.order.covering-and-hasse]], [[grp.order.interval-and-down-set]],
+    [[grp.order.image-and-preimage]], [[grp.order.order-isomorphism]].'
 - atom: grp.order.supremum
-  citation: '[[grp.order.supremum]], [[grp.order.extremal-elements]], [[grp.order.covering-and-hasse]],
-    [[grp.order.interval-and-down-set]], [[grp.order.image-and-preimage]], [[grp.order.order-isomorphism]].'
+  citation: '[[grp.order.supremum]], [[grp.order.extremal-elements]], [[grp.order.covering-and-hasse]], [[grp.order.interval-and-down-set]],
+    [[grp.order.image-and-preimage]], [[grp.order.order-isomorphism]].'
 proves: grp.order.isomorphism-invariants
 scope_review: reconciled
 references:
@@ -63,15 +63,14 @@ annotations:
 requires:
 - atom: grp.order.order-isomorphism
   capability: apply
-  reason: Order isomorphisms preserve and reflect comparisons and are bijective, and anti-isomorphisms
-    become isomorphisms to the dual.
+  reason: Order isomorphisms preserve and reflect comparisons and are bijective, and anti-isomorphisms become isomorphisms
+    to the dual.
 - atom: grp.order.supremum
   capability: apply
   reason: The upper-bound property and leastness are expressed by the preserved comparisons.
 - atom: grp.order.extremal-elements
   capability: apply
-  reason: The defining inequalities for maximal, minimal, greatest, and least elements are transported
-    both ways.
+  reason: The defining inequalities for maximal, minimal, greatest, and least elements are transported both ways.
 - atom: grp.order.covering-and-hasse
   capability: apply
   reason: A covering pair has no intermediate point, and the covering pairs determine the Hasse diagram.
@@ -81,3 +80,11 @@ requires:
 - atom: grp.order.image-and-preimage
   capability: apply
   reason: Injectivity sends the intersection defining an interval to the intersection of its images.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/PosetTransport.lean
+  declaration: Arche.Lessons.GroupProofs.Order.PosetTransport.isomorphism_invariants
+  scope: Statements 1 to 6 for an order isomorphism and 1′ to 6′ for an anti-isomorphism between arbitrary posets;
+    numbers of elements are cardinals, so infinite posets are included, and chains are non-empty. The proof applies
+    the map to each definition, using that every element of Q is a value, gets lower bounds, minimal and least elements
+    from the dual posets, and reads an anti-isomorphism as an isomorphism onto the dual of Q. The closing sentence
+    on drawings of Hasse diagrams is present only as statements 3 and 3′ on covering pairs.

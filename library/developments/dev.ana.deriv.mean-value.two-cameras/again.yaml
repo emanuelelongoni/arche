@@ -1,0 +1,24 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'The best line'
+  ask: >-
+    What does it mean that $f$ has the slope $c$ at $x$, and why can there be only one such number?
+  say: >-
+    That $f(x + h) = f(x) + c\,h + r(h)$ with an error for which $\frac{r(h)}h$ goes to $0$ with $h$. If $c$ and
+    $d$ both do it, then $(c - d)h$ is small compared with $h$, and so $c = d$. A function with a slope at $x$ is
+    continuous at $x$. $|x|$ has no slope at $0$.
+- part: 'Calculating with errors'
+  ask: >-
+    What are the slopes of $fg$, of $f(g(x))$ and of $f^{-1}$, and how does one prove them without dividing by a
+    step that may be $0$?
+  say: >-
+    $f'g + fg'$, then $f'(g(x))\,g'(x)$, and for the inverse $\frac1{f'(x)}$ at the point $f(x)$, if $f$ is
+    continuous on an interval, takes no value twice, and $f'(x) \ne 0$. Write $f(x + h)$ as value, slope times $h$
+    and error, put one into the other, and see that what is left over is small compared with $h$.
+- part: 'From a point to a road'
+  ask: >-
+    What does the mean value theorem say, and how do two cars prove it?
+  say: >-
+    If $f$ is continuous for $a \le x \le b$, with $a < b$, and has a slope at every point between them, then at
+    some point between them the slope is the average slope $\frac{f(b) - f(a)}{b - a}$. Subtract the straight line
+    with the same two ends. The difference is $0$ at both ends, so a highest or a lowest point lies inside, or the
+    difference is constant. There its slope is $0$.

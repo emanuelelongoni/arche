@@ -29,6 +29,46 @@ references:
 - x.grp.series.composition-factors-in-practice.14
 - x.grp.series.indecomposable-groups.08
 - x.grp.series.minimal-normal-subgroups.08
+requires:
+- atom: grp.cosets.centraliser-normal-in-normaliser
+  capability: apply
+  reason: Because $N$ is normal in $G$, it makes $C=C_G(N)$ normal in $G$.
+- atom: grp.zoo.a5
+  capability: apply
+  reason: It gives $Z(N)=1$, so $C\cap N=1$.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: It gives $C\cong CN/N\le G/N$, hence $|C|$ is $1$ or $2$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It gives $|CN|=120=|G|$ from $|N|=60$ and $|C|=2$ when the intersection is trivial.
+- atom: grp.products.internal-direct-product-multiplication-isomorphism
+  capability: apply
+  reason: With $C,N$ normal, $C\cap N=1$ and $|CN|=120=|G|$, it gives $G=N\times C$.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: When $C=1$, conjugation gives a homomorphism $G\to\operatorname{Aut}(N)$ with kernel $C_G(N)=1$.
+- atom: grp.zoo.a5-automorphisms
+  capability: apply
+  reason: It identifies $\operatorname{Aut}(A_5)$ with $S_5$ and gives its order $120$, so $G\cong S_5$ in this case.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: It gives $Z(S_5)=1$ for the comparison of the two groups.
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: It shows that $A_5\times C_2$ has a centre of order $2$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: The different orders of the centres show that $S_5$ and $A_5\times C_2$ are not isomorphic.
+- atom: grp.series.eg-three-groups-with-factors-c2-and-a5
+  capability: apply
+  reason: It supplies the third group $SL_2(\mathbb{F}_5)$ in the case $M\cong C_2$, so the answer to the last question is No.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The last answer starts from a composition series $G>M>1$ with the two stated factors.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: It makes $C_2$ and $A_5$ the simple quotients appearing along that composition series.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]]: the group is compared with $\operatorname{Aut}(N)$

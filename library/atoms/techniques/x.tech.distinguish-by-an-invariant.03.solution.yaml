@@ -25,6 +25,16 @@ references:
 - tech.distinguish-by-an-invariant
 - tech.distinguish-by-an-invariant.eg-three-groups-of-order-24
 - x.grp.zoo.symmetric-group-s4.13
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The computation shows that no non-identity $\sigma \in S_4$ commutes with every $\tau$, which is exactly proving $Z(S_4) = \lbrace e \rbrace$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The missing step is computed in the symmetric group $S_4$ on the four points $\lbrace 1, 2, 3, 4 \rbrace$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The proof chooses $\tau = (j\,k)$ and uses that it fixes $i$ while swapping $j$ and $k$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]], with the order of the centre as the invariant.'

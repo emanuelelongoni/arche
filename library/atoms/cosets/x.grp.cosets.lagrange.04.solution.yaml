@@ -30,9 +30,8 @@ annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'
   related_uses:
-  - 'The witnesses come from the standard list: $S_3$ ([[grp.zoo.s3]]) for (a) and $D_4$ ([[grp.zoo.d4]])
-    for (b). The count in (c) is the one made in general in [[x.grp.cosets.lagrange.11]], and it reappears
-    in [[grp.sylow.counting]].'
+  - 'The witnesses come from the standard list: $S_3$ ([[grp.zoo.s3]]) for (a) and $D_4$ ([[grp.zoo.d4]]) for (b).
+    The count in (c) is the one made in general in [[x.grp.cosets.lagrange.11]], and it reappears in [[grp.sylow.counting]].'
 requires:
 - atom: grp.permutations.symmetric-group
   capability: read
@@ -49,3 +48,8 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: The intersection of two subgroups of order 3 has order dividing 3.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B41.lean
+  declaration: Arche.Lessons.Sol.L1.B41.true_or_false_orders
+  scope: S_3 refutes (a) with its element orders, the two order 4 subgroups of the permutation group on four corners
+    refute (b), and (c) is proved for every group of order 9.

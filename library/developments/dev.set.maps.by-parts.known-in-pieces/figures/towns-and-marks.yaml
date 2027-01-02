@@ -1,0 +1,44 @@
+# Two proofs that maps which agree on the overlaps can be glued in exactly one way. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two ways that rise to one goal: maps on the pieces that agree on the overlaps come from exactly one map. Left, town by town: every paper with this town says the same value. Right, in two steps: any maps on the pieces give one map side by side, and, in the middle, the entries of one town may be declared the same if they have equal values. The left room and the middle one rest on this: every point lies in some piece. The right room rests on the marks that keep the pieces apart.
+caption: 'The left stem asks each town for its value. The right stem first puts everything side by side, where no condition is needed, and then makes one town out of its entries. The condition on the overlaps comes in only at the second step.'
+height: {wide: 556, narrow: 730}
+ground: {wide: 418, narrow: 580}
+rooms:
+  goal:
+    text: 'Maps that agree on overlaps<br>are glued in one way'
+    wide: [50, 50, 46, 82]
+    narrow: [50, 50, 80, 82]
+    tone: goal
+  left:
+    text: 'Each town<br>has exactly<br>one value'
+    wide: [17, 240, 29, 118]
+    narrow: [19, 232, 37, 128]
+  middle:
+    text: 'Equal values on<br>entries of<br>the same town'
+    wide: [50, 240, 29, 118]
+    narrow: [50, 408, 42, 124]
+  right:
+    text: 'Side by side<br>any maps<br>fit together'
+    wide: [83, 240, 29, 118]
+    narrow: [81, 232, 37, 128]
+  lower-left:
+    text: 'Every point lies<br>in some piece'
+    wide: [30, 482, 40, 112]
+    narrow: [24, 656, 44, 124]
+    tone: ground
+  lower-right:
+    text: 'Marks keep the<br>pieces apart'
+    wide: [77, 482, 36, 112]
+    narrow: [77, 656, 42, 124]
+    tone: ground
+struts:
+  - [left, goal, 14, -20]
+  - [middle, goal, 14, 0]
+  - [right, goal, 14, 20]
+  - [lower-left, left, 14, [-10, -24]]
+  - [lower-left, middle, 14, 10]
+  - [lower-right, right, 14, [10, 24]]
+routes:
+  - {text: town by town, wide: [14, 136], narrow: [14, 140]}
+  - {text: in two steps, wide: [86, 136], narrow: [86, 140]}

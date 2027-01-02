@@ -3,7 +3,7 @@ kind: statement
 cluster: sylow
 status: draft
 title: The binomial congruence
-gist: The number of subsets of size $p^k$ in a set of size $p^n m$ is known modulo the next power of $p$ above $p^{n-k}$.
+gist: For a prime $p$ and $0 \le k \le n$, the number of subsets of size $p^k$ in a set of size $p^n m$ is known modulo $p^{n-k+1}$.
 body: |-
   *The congruence*
 
@@ -25,13 +25,17 @@ parts:
   title: The congruence
 - id: scope
   title: Which hypotheses it needs
-  reason: The congruence and the exact power of $p$ have different hypotheses on $m$, and both can fail for a modulus that is not prime.
+  reason: The congruence and the exact power of $p$ have different hypotheses on $m$, and both can fail if a composite number takes the place of the prime $p$ throughout.
 source:
   path: lessons/groups/sylow/02-existence.md
   first: 150
   last: 162
 references:
 - grp.sylow.false-binomial-congruence-for-any-modulus
+requires:
+- atom: comb.count.binomial
+  capability: read
+  reason: The congruence is about the binomial coefficient $\binom{p^n m}{p^k}$.
 relations:
 - relation: illuminates
   target: grp.actions.lucas-congruence
@@ -41,4 +45,4 @@ relations:
     modulo p^(n-k+1), for k < n, is not a case of it.
 - relation: contrasts-with
   target: grp.sylow.false-binomial-congruence-for-any-modulus
-  reason: That claim replaces the prime $p$ by an arbitrary whole number, and the congruence then fails.
+  reason: That claim replaces the prime $p$ by an arbitrary whole number $d \ge 2$, and the congruence can then fail.

@@ -171,7 +171,7 @@ Options 0, 2, 3: no step changes the set of all combinations of the rows, the se
 `Av = 0`, or the rank, for every matrix over every field.
 Option 1: over every field a step turns the matrix with the rows `(1)`, `(1)` into the one with the rows
 `(1)`, `(0)`, and this changes the set of all combinations of the columns.
-Option 4: a step turns the identity matrix with two rows over the rational numbers, with determinant
+Not used by the drill: a step turns the identity matrix with two rows over the rational numbers, with determinant
 `1`, into a matrix with determinant `-1`.
 The rest is the explanation: a step can be undone; the rank is the dimension of the space of the
 combinations of the rows; the column `1, 1` is not a multiple of the column `1, 0`; and an exchange of

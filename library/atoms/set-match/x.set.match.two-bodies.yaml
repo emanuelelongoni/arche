@@ -1,0 +1,29 @@
+id: x.set.match.two-bodies
+kind: problem
+cluster: set-match
+status: draft
+title: Two figures, cut into two parts each
+gist: Decide which pairs of bounded figures can be cut into two parts that are similar to each other.
+body: |-
+  A *similarity* of the plane is a map that multiplies all distances by the same positive factor.
+
+  (a) Let $M$ and $N$ be two bounded sets of points in the plane, each of which contains a disc of positive radius. Show that there are disjoint sets $M_1,M_2$ with $M=M_1\cup M_2$, disjoint sets $N_1,N_2$ with $N=N_1\cup N_2$, and similarities $s$ and $t$ with $s(M_1)=N_1$ and $t(N_2)=M_2$.
+
+  (b) Let $M$ be a segment and $N$ a disc, both of positive size. Show that this is impossible, even with any finite number of parts.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.match.two-parts
+  capability: apply
+  reason: The figures are compared by two injective maps.
+- atom: set.match.eg-disc-and-square
+  capability: compare
+  reason: There the figures are a disc and a square.
+exercises:
+- atom: set.match.two-parts
+  capability: apply
+cue: named
+difficulty:
+- idea

@@ -5,10 +5,17 @@ status: draft
 body: |-
   **False: "if $a$ has order $p$ and $b$ has order $2$ and they commute, then $ab$ has order $2p$"** (the hypothesis that $p$ is odd, dropped).
 
-  *Why it is tempting.* It is the step of Proof A of [[grp.classification.order-2p]] that makes the abelian case cyclic, and nothing in it seems to use that $p$ is odd.
+  *Why it is tempting.* It is the step of the twist proof of [[grp.classification.order-2p]] that makes the abelian case cyclic, and nothing in it seems to use that $p$ is odd.
 source:
   path: lessons/groups/classification/04-orders-2p-pq-and-p-squared.md
   first: 406
   last: 414
 references:
 - grp.classification.order-2p
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The claim prescribes orders $p$, $2$ and asserts the order $2p$ of the product.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The hypothesis that $a$ and $b$ commute uses the definition of commuting elements.

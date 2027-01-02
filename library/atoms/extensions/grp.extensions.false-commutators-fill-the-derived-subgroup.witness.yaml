@@ -11,10 +11,35 @@ body: |-
 
   The element $(0, e_{12} + e_{34})$ of $G_4'$ is not a commutator. Record $w \in W$ as the symmetric $4 \times 4$ matrix $M_w$ over $\mathbb{F}_2$ with zero diagonal and entries $w_{ij}$ in places $(i, j)$ and $(j, i)$. For a commutator, $M_w = v^{\mathsf T} v' + v'^{\mathsf T} v$ (with $v, v'$ as row vectors), a sum of two matrices of rank at most $1$, so of rank at most $2$. But $M_{e_{12} + e_{34}}$ is a permutation matrix, of rank $4$. In all, $G_4$ has $36$ commutators among the $64$ elements of $G_4'$.
 
-  *Where the argument fails.* Closure under inverses and conjugation does not give closure under products: $(0, e_{12} + e_{34}) = [(e_1, 0), (e_2, 0)] \, [(e_3, 0), (e_4, 0)]$ is a product of two commutators and not one. What Schur's theorem gives is a bound on the number of commutators needed, $n^3$ by Proof B, not the bound $1$.
+  *Where the argument fails.* Closure under inverses and conjugation does not give closure under products: $(0, e_{12} + e_{34}) = [(e_1, 0), (e_2, 0)] \, [(e_3, 0), (e_4, 0)]$ is a product of two commutators and not one. What Schur's theorem gives is a bound on the number of commutators needed, $n^3$ by the short-product proof, not the bound $1$.
 source:
   path: lessons/groups/extensions/07-schur-centre-finite-index.md
   first: 327
   last: 341
 refutes: grp.extensions.false-commutators-fill-the-derived-subgroup
 references: []
+requires:
+- atom: grp.nilpotent.generalised-heisenberg
+  capability: apply
+  reason: The product $(v,w)(v',w')=(v+v',w+w'+\sum_{i<j} v_i v'_j e_{ij})$ is the bilinear-map construction that makes the set a group.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The witness computes $[(v,w),(v',w')]$ from the commutator definition to find $G_4'$ and its elements.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: Since the commutators $(0,e_{ij})$ generate all of $\lbrace0\rbrace\times W$, this identifies $G_4'$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Centrality is tested against all pairs, giving $Z(G_4)=\lbrace0\rbrace\times W$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The value $n=16$ verifies the hypothesis that $Z(G_4)$ has finite index.
+- atom: lin.coords.basis
+  capability: read
+  reason: The basis $e_{ij}$ of $W$ and the vectors $e_i$ of $\mathbb{F}_2^4$ are used to record matrices and commutators.
+- atom: lin.systems.rank
+  capability: read
+  reason: The distinction between rank at most $2$ and rank $4$ is the criterion that shows $(0,e_{12}+e_{34})$ is not a commutator.
+- atom: lin.rank.sum
+  capability: apply
+  reason: For a commutator $M_w=v^{\mathsf T}v'+v'^{\mathsf T}v$ is a sum of two matrices of rank at most $1$, so its rank is at most $2$.

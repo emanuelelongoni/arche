@@ -1,0 +1,32 @@
+id: logic.ordinals.erasing
+kind: definition
+cluster: logic-ordinals
+status: draft
+title: Erasing isolated points, round after round
+gist: In each round all isolated points of a set of numbers are erased, and after infinitely many rounds one goes
+  on with what every round has left.
+body: |-
+  Let $F$ be a set of real numbers. A point $x\in F$ is *isolated* in $F$ if there is an open interval that contains $x$ and no other point of $F$.
+
+  For every ordinal $\alpha$ define a set $F_\alpha\subseteq F$, *what is left after $\alpha$ rounds*, as follows.
+
+  - $F_0=F$.
+  - $F_{\alpha+1}$ is $F_\alpha$ without the points that are isolated in $F_\alpha$.
+  - $F_\lambda=\bigcap_{\alpha<\lambda}F_\alpha$ if $\lambda$ is a limit ordinal.
+
+  A point that lies in $F_\alpha$ and not in $F_{\alpha+1}$ is *erased in the round after $\alpha$*.
+
+  *Example.* Let $F$ consist of $0$ and the numbers $1,\frac12,\frac13,\ldots$ The point $\frac1n$ is isolated and $0$ is not. So $F_1=\{0\}$ and $F_2=\varnothing$. An interval $[a,b]$ with $a<b$ has no isolated points, and nothing is ever erased.
+
+  *Non-example.* One may not erase the points one after another. In $\{0,1,\frac12,\frac13,\ldots\}$ after erasing any finitely many of the points $\frac1n$ the point $0$ is still not isolated. The rounds count how often one has to look at the whole.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.sets.arithmetic
+  capability: read
+  reason: The next ordinal and limit ordinals.
+- atom: logic.ordinals.recursion
+  capability: read
+  reason: A rule that looks at everything before.

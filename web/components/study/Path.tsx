@@ -2,12 +2,10 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { Logged } from "../../lib/study/drilled";
 import { onDone } from "../../lib/study/drilled";
-import type { Belief } from "../../lib/study/known";
 import { answers, asked, beliefOf, readingOf, said, say, type NextData, type Said } from "../../lib/study/next";
 import { aims, long, offer, pathOf, suggest, type Offer, type Path as Walk, type Station } from "../../lib/study/path";
-import { wayOf, WAYS, type Way } from "../../lib/study/way";
+import { EVERYTHING, wayOf, WAYS, type Way } from "../../lib/study/way";
 import { useFound } from "./find";
 import { data } from "./readings";
 
@@ -19,12 +17,11 @@ const WAY: Record<Way, { name: string; about: string }> = {
 };
 const readings = (n: number) => (n === 1 ? "one reading" : `${n} readings`);
 
-function Stations({ data: d, path: p, known, short }: { data: NextData; path: Walk; known?: (id: string) => void; short?: boolean }) {
-  const list = short ? p.stations.filter((x, k) => x.state !== "ahead" || p.stations[k - 1]?.state === "now" || k === p.stations.length - 1) : p.stations;
+function Stations({ data: d, path: p, known }: { data: NextData; path: Walk; known?: (id: string) => void }) {
   const lacks = (x: Station) => x.read.filter((r) => !r.has).length;
   return (
-    <ol className="path" data-short={short || undefined}>
-      {list.map((x) => (
+    <ol className="path">
+      {p.stations.map((x) => (
         <li key={x.id} data-state={x.state}>
           <h3>
             {x.state === "now" ? (
@@ -36,13 +33,9 @@ function Stations({ data: d, path: p, known, short }: { data: NextData; path: Wa
             )}
             {x.state !== "ahead" && <span className="sr">, {x.state === "now" ? "you are here" : "behind you"}</span>}
           </h3>
-          {(!short || x.state === "now") && (
-            <p>
-              <Html of={x.why} />
-            </p>
-          )}
-          {!short && (
-            <>
+          <p>
+            <Html of={x.why} />
+          </p>
               {x.able && x.state !== "behind" && (
                 <p className="quiet">
                   Then you can <Html of={x.able} />.
@@ -78,38 +71,9 @@ function Stations({ data: d, path: p, known, short }: { data: NextData; path: Wa
                   ))}
                 </ul>
               </details>
-            </>
-          )}
         </li>
       ))}
     </ol>
-  );
-}
-
-/** On `/next`: where one is on the path, or, without one, that there can be one. */
-export function Short({ data: d, belief, log, said: s, now, assess }: { data: NextData; belief: Belief; log: Logged[]; said: Said; now: number; assess: () => void }) {
-  const p = useMemo(() => pathOf(d, belief, log, s, now), [d, belief, log, s, now]);
-  return (
-    <section className="next__path">
-      <h2 className="t-h2">{p ? <Html of={p.reached ? `You have come to “${p.goal.title}”` : `Your path to “${p.goal.title}”`} /> : "Where do you want to go?"}</h2>
-      {p ? (
-        <>
-          {!p.reached && <Stations data={d} path={p} short />}
-          <p className="next__acts">
-            <Link href="/next/path">{p.reached ? "Choose where to go from here" : "The whole path, and other goals"}</Link>
-            {!p.reached && (
-              <button type="button" className="rows__let" onClick={assess}>
-                What do I lack for it?
-              </button>
-            )}
-          </p>
-        </>
-      ) : (
-        <p>
-          Choose a question, an idea or a subject, and there is <Link href="/next/path">a path to it</Link> that begins where you are.
-        </p>
-      )}
-    </section>
   );
 }
 
@@ -119,7 +83,7 @@ export function Paths() {
   const [failed, fail] = useState(false);
   const fetchIt = useCallback(() => {
     fail(false);
-    data().then(setData, () => fail(true));
+    data(said().goal).then(setData, () => fail(true));
   }, []);
   useEffect(fetchIt, [fetchIt]);
   if (d) return <Chosen data={d} />;
@@ -152,6 +116,7 @@ function Chosen({ data: d }: { data: NextData }) {
   const paths = useMemo(() => Object.fromEntries(WAYS.map((way) => [way, pathOf(d, belief, log, { ...s, way }, now)])) as Record<Way, Walk | null>, [d, belief, log, s, now]);
   const p = paths[wayOf(s.way)];
   const offers = useMemo(() => suggest(d, belief, log, s), [d, belief, log, s]);
+  const subject = s.goal?.startsWith("subject:") ? s.goal.slice(8) : null;
   const go = (goal: string) => {
     change((x) => void (x.goal = goal));
     requestAnimationFrame(() => {
@@ -192,6 +157,11 @@ function Chosen({ data: d }: { data: NextData }) {
                 What to do now
               </Link>
             )}
+            {subject && (
+              <button type="button" className="rows__let" onClick={() => change((x) => void (x.fresh = s.fresh?.[subject] ? {} : { ...x.fresh, [subject]: Date.now() }))}>
+                {s.fresh?.[subject] ? "Count what I knew before" : "Study it from scratch"}
+              </button>
+            )}
             <button type="button" className="rows__let" onClick={() => change((x) => void (x.goal = null))}>
               Go without a goal
             </button>
@@ -201,6 +171,31 @@ function Chosen({ data: d }: { data: NextData }) {
               Nothing is known about you yet, so this path begins at the beginning. <Link href="/next">Say how far you have come</Link>, and it begins where you are.
             </p>
           )}
+        </section>
+      )}
+
+      {s.goal === EVERYTHING ? (
+        <section ref={top} tabIndex={-1} aria-label="Your path">
+          <h2 className="t-h2">You study everything</h2>
+          <p>Every few weeks you get a new goal: mostly one thing and what goes on from it, with something close to it and something far away. What comes near is chosen by how many readings of the two need or help one another.</p>
+          <p className="next__acts">
+            <Link className="btn btn--primary" href="/next">
+              Your goal for the next weeks
+            </Link>
+            <button type="button" className="rows__let" onClick={() => change((x) => void (x.goal = null))}>
+              Only the subjects I chose
+            </button>
+          </p>
+        </section>
+      ) : (
+        <section>
+          <h2 className="t-h2">Study everything</h2>
+          <p>No single goal, but a mix of all of Archē that changes every few weeks: mostly one thing and what goes on from it, with something close to it and something far away.</p>
+          <p className="next__acts">
+            <button type="button" className="btn" onClick={() => go(EVERYTHING)}>
+              Study everything
+            </button>
+          </p>
         </section>
       )}
 

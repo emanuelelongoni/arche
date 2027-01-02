@@ -14,3 +14,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.series.special-cases-of-operators
+  capability: read
+  reason: The three nested classes fully invariant, characteristic and normal are the standard operator choices discussed there.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The middle class in the sorting is invariance of a subgroup under every automorphism, which is the notion defined there.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (a) sorts the ten subgroups of $D_4$, so the group and its multiplier notation must be known.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The witnesses asked for in (a) are endomorphisms or automorphisms of $D_4$.

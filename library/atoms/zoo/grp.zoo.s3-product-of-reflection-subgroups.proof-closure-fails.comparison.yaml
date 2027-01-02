@@ -2,10 +2,10 @@ id: grp.zoo.s3-product-of-reflection-subgroups.proof-closure-fails.comparison
 kind: comparison
 cluster: zoo
 status: draft
-body: '**Comparing the two proofs.** Proof A uses two general theorems and never multiplies; it shows
-  only that some product must leave $HK$. Proof B finds the product that leaves. Proof A generalises at
+body: '**Comparing the two proofs.** The order-4 proof uses two general theorems and never multiplies; it shows
+  only that some product must leave $HK$. The square proof finds the product that leaves. The order-4 proof generalises at
   once (whenever $|H||K| / |H \cap K|$ does not divide $|G|$, $HK$ is not a subgroup) but is silent when
-  the count does divide $|G|$; Proof B''s method, closing up under multiplication, always applies but
+  the count does divide $|G|$; the square proof''s method, closing up under multiplication, always applies but
   needs the multiplication.'
 source:
   path: lessons/groups/zoo/03-symmetric-group-s3.md
@@ -15,3 +15,16 @@ source_proof_group:
 - grp.zoo.s3-product-of-reflection-subgroups.proof-size-four-does-not-divide-six
 - grp.zoo.s3-product-of-reflection-subgroups.proof-closure-fails
 references: []
+requires:
+- atom: grp.zoo.s3-product-of-reflection-subgroups.proof-size-four-does-not-divide-six
+  capability: reconstruct
+  reason: This is the order-$4$ proof compared, which uses the product size and Lagrange's theorem without multiplying.
+- atom: grp.zoo.s3-product-of-reflection-subgroups.proof-closure-fails
+  capability: reconstruct
+  reason: This is the square proof compared, which closes under multiplication and finds the product that leaves $HK$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The generalisation is stated with the size $|H||K|/|H\cap K|$ of the subgroup product.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The inference that $HK$ is not a subgroup when that size does not divide $|G|$ uses Lagrange's theorem.

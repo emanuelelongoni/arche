@@ -17,6 +17,19 @@ source:
   last: 268
 references:
 - grp.homs.correspondence
+requires:
+- atom: grp.abelian.character
+  capability: read
+  reason: The maps $H\mapsto H^\perp$ and $X\mapsto X_\perp$ go between subgroups of $G$ and subgroups of the dual group $\widehat G$ of characters.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part 2 identifies $H^\perp$ with the dual of the quotient group $G/H$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The order of $H^\perp$ is the index $[G:H]$.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: The relations $H^\perp\cong\widehat{G/H}$ and $\widehat G/H^\perp\cong\widehat H$ assert isomorphisms.
 relations:
 - relation: illuminates
   target: grp.homs.correspondence

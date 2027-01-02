@@ -20,6 +20,16 @@ references:
 - grp.extensions.h2-of-cyclic
 - grp.extensions.outer-action
 - tech.choose-a-section-and-measure-its-failure
+requires:
+- atom: grp.extensions.outer-action
+  capability: apply
+  reason: Item 4 says conjugation by a lift of $x$ sends $\iota(a)$ to $\iota(x\cdot a)$, which yields $s(x)\iota(c(y))=\iota(x\cdot c(y))s(x)$.
+- atom: grp.extensions.factor-set
+  capability: apply
+  reason: It gives the factor-set expression $s(x)s(y)s(xy)^{-1}=\iota(f_s(x,y))$ used in step (3) and the four elements combined in step (4).
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The last collection uses that elements of $\iota(A)$ commute because $A$ is abelian.
 annotations:
   technique_note:
   - '[[tech.choose-a-section-and-measure-its-failure]]: the step is the core of how the failure changes

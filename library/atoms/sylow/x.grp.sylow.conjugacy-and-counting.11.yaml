@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The variable $T$ is assumed to be a $p$-subgroup of $G$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question counts the Sylow $p$-subgroups of $G$ that contain $T$.

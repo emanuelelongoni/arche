@@ -1,0 +1,73 @@
+id: ana.length.dust.proof
+kind: proof
+cluster: ana-length
+status: draft
+title: The gaps are too small to use up the interval
+gist: The lengths that remain can be computed at each step, and their limit is the length of the dust.
+body: |-
+  *The idea*
+
+  In step $n$ one takes out $2^{n-1}$ intervals of length $4^{-n}$, together $2^{-n-1}$. All steps together take away $\frac14+\frac18+\frac1{16}+\cdots=\frac12$. The other half must be somewhere, although no interval is left.
+
+  *The argument*
+
+  *Step 1.* Each interval of $F_n$ has the length $\ell_n=\frac12(2^{-n}+4^{-n})$. This is true for $n=0$. If it holds for $n-1$, then $\ell_{n-1}=2^{-n}+2\cdot4^{-n}>4^{-n}$, so there is room for the gap, and two equal intervals remain, of the length $\frac12(\ell_{n-1}-4^{-n})=\frac12(2^{-n}+4^{-n})$.
+
+  *Step 2.* If $J$ is one of the intervals of $F_n$, then $\lambda(F\cap J)=2^{-n-1}$. After $m$ more steps $2^m$ intervals of length $\ell_{n+m}$ remain in $J$. Together they have the length $2^m\ell_{n+m}=\frac12(2^{-n}+2^{-2n-m})$. The sets $F_{n+m}\cap J$ decrease to $F\cap J$. By [[ana.measure.continuity]] $\lambda(F\cap J)=\lim_m2^m\ell_{n+m}=\frac12\cdot2^{-n}$. For $n=0$ this says $\lambda(F)=\frac12$. Division by $\lambda(J)=\ell_n$ gives (c).
+
+  *Step 3.* $F$ is closed and contains no interval of positive length. It is an intersection of closed sets. An interval in $F$ lies in $F_n$, so in one of the intervals of $F_n$, for every $n$. Its length is at most $\ell_n$, and $\ell_n\to0$.
+
+  *Step 4.* The function $1_F$ is not Riemann integrable. Divide $[0,1]$ into finitely many pieces of positive length. By the third step each piece contains a point outside $F$. So every lower sum is at most $0$. The pieces that contain a point of $F$ cover $F$, so together they are at least as long as $\lambda(F)=\frac12$. So every upper sum is at least $\frac12$. $\blacksquare$
+
+  *Remarks*
+
+  If one takes out $3^{-n}$ in place of $4^{-n}$ in the $n$-th step, one gets the Cantor set of [[ana.measure.cantor-set]], and its length is $0$. The two sets look alike. Only the sizes of the gaps are different.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+proves: ana.length.dust
+requires:
+- atom: ana.length.dust
+  capability: read
+  reason: Know how the set is made.
+- atom: ana.measure.continuity
+  capability: apply
+  reason: Compute the length of a decreasing intersection.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Each interval of $F_n$ has the length $\ell_n=\frac12(2^{-n}+4^{-n})$.
+  title: The length of the intervals
+- id: s2
+  output: If $J$ is one of the intervals of $F_n$, then $\lambda(F\cap J)=2^{-n-1}$.
+  title: The length that remains in an interval
+  after:
+  - s1
+- id: s3
+  output: $F$ is closed and contains no interval of positive length.
+  title: No interval is left
+  after:
+  - s1
+- id: s4
+  output: The function $1_F$ is not Riemann integrable.
+  title: No Riemann integral
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: The gaps of step n have the length 4 to the power of minus n
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Astra/AnaLengthAnalysis1/Dust.lean
+  declaration: Arche.Lessons.Astra.AnaLengthAnalysis1.Dust.dust
+  scope: All stages, widths, total length, exact share in each cell by continuity from above, closedness, absence
+    of intervals and Darboux nonintegrability.

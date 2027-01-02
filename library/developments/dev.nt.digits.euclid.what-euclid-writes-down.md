@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-euclid-writes-down" of the inquiry "approximations" in docs/proposals/levels (lane numbers of docs/commissions/first-readings)
 checks: dev.nt.digits.euclid.what-euclid-writes-down/checks/
 mathematics: dev.nt.digits.euclid.what-euclid-writes-down/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -44,6 +46,8 @@ and call the numbers $a_k$ the *digits*. For $n = 0$ this is $[a_0] = a_0$.
 :::
 
 So $[a_0; a_1, \dots, a_n] = a_0 + \frac{1}{[a_1; a_2, \dots, a_n]}$ if $n \ge 1$. We have found $\frac{1071}{462} = \frac{51}{22} = [2; 3, 7]$, and the sheet of paper has the shape $\frac{297}{210} = \frac{99}{70} = [1; 2, 2, 2, 2, 2]$.
+
+::live nt-digits/own-sheet
 
 :::pause
 The next smaller sheet, A5, is half of an A4 sheet, and so it is $210$ by $148$ millimetres, because half a millimetre is left out. Calculate the digits of $\frac{210}{148}$. What do you think has happened?
@@ -151,6 +155,8 @@ The second name $[2; 3, 6, 1]$ has one digit more, so the sign changes. Without 
 So the two names of a fraction are useful: one for each sign.
 :::
 
+::live nt-digits/own-sheet show=front
+
 ## Backwards
 
 What is the shape for the numbers $7, 3, 2$? Nobody would expect that it has much to do with the shape for $2, 3, 7$.
@@ -187,11 +193,15 @@ At the right end lies a square or a domino. If it is a square, there are $a_n$ c
 
 And now the claim about the numerators is clear without any calculation: *turn the strip round.*
 
+::proofs two-reasons
+
 :::note
 *What each reason sees.* The mirror needs matrices, but it gives all four numbers. The equation between the matrices also holds if some digits are negative, though then a list may have no value when it is read backwards. The count needs digits that are not negative. In return it says what the number $51$ counts, and it proves an equality [by matching](/read/dev.comb.tally.rules.same-number), without any formula.
 :::
 
 ::drills backwards
+
+::live nt-digits/own-sheet show=back
 
 :::write whole-proof proof | The last fraction but one, with nothing in front of you
 Let $a_0$ be an integer and $a_1, \dots, a_n$ integers that are at least $1$, with $n \ge 1$. Define $p_k$ and $q_k$ by $p_{-1} = 1$, $q_{-1} = 0$, $p_0 = a_0$, $q_0 = 1$ and the rules $p_k = a_k p_{k-1} + p_{k-2}$ and $q_k = a_k q_{k-1} + q_{k-2}$ for $1 \le k \le n$. Show that $p_n q_{n-1} - p_{n-1} q_n = (-1)^{n+1}$. Conclude that $p_n$ and $q_n$ are coprime, and find integers $x$ and $y$ with $p_n x + q_n y = 1$.

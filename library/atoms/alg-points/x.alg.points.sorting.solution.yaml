@@ -1,0 +1,53 @@
+id: x.alg.points.sorting.solution
+kind: solution
+cluster: alg-points
+status: draft
+title: Five relations on three people
+gist: The equivalence relations on three points form a diamond themselves, two steps are enough for subgroups of
+  a commutative group, and laws pass to parts.
+body: |-
+  *The argument*
+
+  *Step 1.* On $\{1,2,3\}$ there are five equivalence relations, namely equality, $12|3$, $13|2$, $23|1$ and the relation of all pairs. Any two of the three in the middle have only equality in common, and they connect all three points. So all five form a diamond. If the pentagon could be represented with three people, its five elements would be all five relations, and it would be isomorphic to the diamond. With fewer people there are at most two relations. That four are enough is shown in [[alg.points.eg-four-people]].
+
+  *Step 2.* Let $x-y=u+w$ with $u\in U$ and $w\in W$. Then $x$ is related to $x-u$ by $U$, and $x-u=y+w$ is related to $y$ by $W$. So two steps are enough, and the order of $U$ and $W$ does not matter. The relation of $U\cap W$ is the intersection, and that of $U+W$ is the supremum. By [[alg.points.three-steps]] the lattice of the subgroups is modular.
+
+  *Step 3.* Let the equation hold in the lattice of the subgroups of every group. By [[alg.points.in-subgroups]] a given lattice is isomorphic to a sublattice of one of them, and by [[alg.laws.preserved]] the equation holds there. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.alg.points.sorting
+requires:
+- atom: alg.points.three-steps
+  capability: apply
+  reason: Relations that permute.
+- atom: alg.points.in-subgroups
+  capability: apply
+  reason: Every lattice is a part of a lattice of subgroups.
+- atom: alg.points.eg-four-people
+  capability: apply
+  reason: The pentagon with four people.
+- atom: alg.laws.preserved
+  capability: apply
+  reason: Laws hold in subalgebras.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: On $\{1,2,3\}$ there are five equivalence relations, namely equality, $12|3$, $13|2$, $23|1$ and the relation
+    of all pairs.
+  title: Three people
+- id: s2
+  output: Let $x-y=u+w$ with $u\in U$ and $w\in W$.
+  title: Commutative groups
+- id: s3
+  output: Let the equation hold in the lattice of the subgroups of every group.
+  title: Laws
+lean:
+  path: lean/Arche/Lessons/Next/N9Points/Sorting.lean
+  declaration: Arche.Lessons.Next.N9Points.Sorting.solution
+  scope: All three parts. In (a) the pentagon is excluded for every set with at most three elements, by the comparison
+    with the diamond as in the prose. (c) is stated for terms in the two operations over any set of variables and
+    uses that identities pass to subalgebras.

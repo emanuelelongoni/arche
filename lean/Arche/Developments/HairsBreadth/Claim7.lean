@@ -1,6 +1,7 @@
 import Arche.Lessons.First.W5Operators.Volterra
 import Arche.Lessons.First.W5Near.NormMetric
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Topology.UniformSpace.UniformApproximation
 
@@ -158,6 +159,78 @@ theorem wave_uniform : TendstoUniformly wave (fun _ => 0) atTop := by
   rw [dist_zero_left, wave, Real.norm_eq_abs, abs_mul, abs_of_nonneg (by positivity)]
   exact (mul_le_of_le_one_right (by positivity) (Real.abs_sin_le_one _)).trans_lt hn
 
+/-- The functions `log(1 + n²x²) / (2n)`. -/
+noncomputable def hill (n : ℕ) (x : ℝ) : ℝ := Real.log (1 + (n : ℝ) ^ 2 * x ^ 2) / (2 * n)
+
+theorem hill_slope (n : ℕ) (x : ℝ) :
+    HasDerivAt (hill n) (n * x / (1 + (n : ℝ) ^ 2 * x ^ 2)) x := by
+  have p : 1 + (n : ℝ) ^ 2 * x ^ 2 ≠ 0 := by positivity
+  have h := ((((hasDerivAt_pow 2 x).const_mul ((n : ℝ) ^ 2)).const_add 1).log p).div_const
+    (2 * (n : ℝ))
+  refine h.congr_deriv ?_
+  rcases eq_or_ne (n : ℝ) 0 with h0 | h0
+  · simp [h0]
+  · push_cast
+    field_simp
+
+/-- On `[0,1]` the height is at most `2 / √n`. -/
+theorem hill_le {n : ℕ} (hn : 0 < n) {x : ℝ} (hx : x ∈ Icc (0 : ℝ) 1) :
+    |hill n x| ≤ 2 / √n := by
+  have n0 : (0 : ℝ) < n := Nat.cast_pos.2 hn
+  have s0 : 0 < √(n : ℝ) := Real.sqrt_pos.2 n0
+  have sq : √(n : ℝ) ^ 2 = n := Real.sq_sqrt n0.le
+  have x2 : x ^ 2 ≤ 1 := pow_le_one₀ hx.1 hx.2
+  have l0 : 0 ≤ Real.log (1 + (n : ℝ) ^ 2 * x ^ 2) :=
+    Real.log_nonneg (le_add_of_nonneg_right (by positivity))
+  have l1 : Real.log (1 + (n : ℝ) ^ 2 * x ^ 2) ≤ 4 * √(n : ℝ) := by
+    have b : 1 + (n : ℝ) ^ 2 * x ^ 2 ≤ (1 + √(n : ℝ)) ^ 4 := by
+      have : (n : ℝ) ^ 2 * x ^ 2 ≤ √(n : ℝ) ^ 4 := by
+        rw [show √(n : ℝ) ^ 4 = (√(n : ℝ) ^ 2) ^ 2 by ring, sq]
+        exact mul_le_of_le_one_right (by positivity) x2
+      have e : (1 + √(n : ℝ)) ^ 4 = 1 + √(n : ℝ) ^ 4 +
+        (4 * √(n : ℝ) + 6 * √(n : ℝ) ^ 2 + 4 * √(n : ℝ) ^ 3) := by ring
+      have : 0 ≤ 4 * √(n : ℝ) + 6 * √(n : ℝ) ^ 2 + 4 * √(n : ℝ) ^ 3 := by positivity
+      linarith
+    have := Real.log_le_log (by positivity) b
+    rw [Real.log_pow] at this
+    have c := Real.log_le_sub_one_of_pos (show 0 < 1 + √(n : ℝ) by positivity)
+    push_cast at this
+    linarith
+  rw [hill, abs_of_nonneg (by positivity), div_le_div_iff₀ (by positivity) s0]
+  nlinarith
+
+theorem hill_uniform : TendstoUniformlyOn hill (fun _ => 0) atTop (Icc 0 1) := by
+  rw [Metric.tendstoUniformlyOn_iff]
+  intro ε hε
+  have h : Tendsto (fun n : ℕ => 2 / √(n : ℝ)) atTop (𝓝 0) :=
+    (Real.tendsto_sqrt_atTop.comp tendsto_natCast_atTop_atTop).const_div_atTop 2
+  filter_upwards [h.eventually (gt_mem_nhds hε), eventually_gt_atTop 0] with n hn n0 x hx
+  rw [dist_zero_left, Real.norm_eq_abs]
+  exact (hill_le n0 hx).trans_lt hn
+
+/-- At each point the slopes go to 0. -/
+theorem hill_slope_tendsto (x : ℝ) :
+    Tendsto (fun n : ℕ => n * x / (1 + (n : ℝ) ^ 2 * x ^ 2)) atTop (𝓝 0) := by
+  rcases eq_or_ne x 0 with rfl | hx
+  · simp
+  have h := (tendsto_one_div_atTop_nhds_zero_nat (𝕜 := ℝ)).mul_const (1 / |x|)
+  rw [zero_mul] at h
+  refine squeeze_zero_norm' ?_ h
+  filter_upwards [eventually_gt_atTop 0] with n hn
+  have n0 : (0 : ℝ) < n := Nat.cast_pos.2 hn
+  have x0 : 0 < |x| := abs_pos.2 hx
+  rw [Real.norm_eq_abs, abs_div, abs_mul, abs_of_pos n0,
+    abs_of_pos (show 0 < 1 + (n : ℝ) ^ 2 * x ^ 2 by positivity), ← sq_abs x, div_mul_div_comm,
+    div_le_div_iff₀ (by positivity) (by positivity)]
+  nlinarith
+
+/-- At `1/n` the slope is `1/2`. -/
+theorem hill_slope_peak {n : ℕ} (hn : 0 < n) :
+    n * (1 / (n : ℝ)) / (1 + (n : ℝ) ^ 2 * (1 / (n : ℝ)) ^ 2) = 1 / 2 := by
+  have n0 : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.2 hn.ne'
+  field_simp
+  norm_num
+
 /-- The claim `m7`. -/
 theorem certificate :
     -- the space, its derivatives and its length
@@ -187,6 +260,19 @@ theorem certificate :
       (∀ n x, HasDerivAt (wave n) (n * Real.cos ((n : ℝ) ^ 2 * x)) x) ∧
       (∀ n : ℕ, HasDerivAt (wave n) n 0) ∧
       ¬ ∃ g : ℝ → ℝ, TendstoUniformlyOn (fun (n : ℕ) x => n * Real.cos ((n : ℝ) ^ 2 * x)) g atTop
+        (Icc 0 1)) ∧
+    -- that the slopes converge uniformly is not necessary: the functions `log(1 + n²x²) / (2n)` go
+    -- to 0 uniformly, their slopes are continuous and go at every point to 0, the slope of the limit,
+    -- but not uniformly, for at `1/n` they are `1/2`
+    (TendstoUniformlyOn (fun (n : ℕ) x => Real.log (1 + (n : ℝ) ^ 2 * x ^ 2) / (2 * n))
+        (fun _ => 0) atTop (Icc 0 1) ∧
+      (∀ (n : ℕ) (x : ℝ), HasDerivAt (fun x => Real.log (1 + (n : ℝ) ^ 2 * x ^ 2) / (2 * n))
+        (n * x / (1 + (n : ℝ) ^ 2 * x ^ 2)) x) ∧
+      (∀ n : ℕ, Continuous fun x : ℝ => n * x / (1 + (n : ℝ) ^ 2 * x ^ 2)) ∧
+      (∀ x : ℝ, Tendsto (fun n : ℕ => n * x / (1 + (n : ℝ) ^ 2 * x ^ 2)) atTop (𝓝 0)) ∧
+      (∀ n : ℕ, 0 < n → 1 / (n : ℝ) ∈ Icc (0 : ℝ) 1 ∧
+        n * (1 / (n : ℝ)) / (1 + (n : ℝ) ^ 2 * (1 / (n : ℝ)) ^ 2) = 1 / 2) ∧
+      ¬ ∃ g : ℝ → ℝ, TendstoUniformlyOn (fun (n : ℕ) x => n * x / (1 + (n : ℝ) ^ 2 * x ^ 2)) g atTop
         (Icc 0 1)) := by
   -- a uniform limit of continuous functions is continuous
   have lift : ∀ (w : ℕ → C01) (g : Icc (0 : ℝ) 1 → ℝ),
@@ -203,9 +289,13 @@ theorem certificate :
     obtain ⟨G, rfl, hG⟩ := lift _ g hg
     obtain ⟨h, h1, h2⟩ := limit_from_point hG hc
     exact ⟨h, ContinuousMap.tendsto_iff_tendstoUniformly.1 h1, by rw [h2]⟩
+  have mem : ∀ n : ℕ, 0 < n → 1 / (n : ℝ) ∈ Icc (0 : ℝ) 1 := fun n hn =>
+    ⟨by positivity, div_le_one_of_le₀ (Nat.one_le_cast.2 hn) (Nat.cast_nonneg n)⟩
   refine ⟨⟨fun f => Iff.rfl, slope_spec, norm_isGreatest, fun _ => rfl, norm1_isNorm⟩,
-    fun f => ?_, fun u f g hf hg => ?_, point, fun u hu => ?_, wave_uniform.tendstoUniformlyOn,
-    wave_slope, fun n => ?_, ?_⟩
+    fun f => ?_, fun u f g hf hg => ?_, point, fun u hu => ?_,
+    ⟨wave_uniform.tendstoUniformlyOn, wave_slope, fun n => ?_, ?_⟩,
+    hill_uniform, hill_slope, fun n => ?_, hill_slope_tendsto,
+    fun n hn => ⟨mem n hn, hill_slope_peak hn⟩, ?_⟩
   · exact ((slope f).norm_coe_le_norm one).trans (le_add_of_nonneg_left (norm_nonneg _))
   · obtain ⟨h, h1, h2⟩ := point u g zero _ hg (hf.tendsto_at zero)
     exact ⟨h, funext fun x => tendsto_nhds_unique (h1.tendsto_at x) (hf.tendsto_at x), h2⟩
@@ -236,5 +326,14 @@ theorem certificate :
     have := hg.tendsto_at (left_mem_Icc.2 zero_le_one)
     simp only [mul_zero, Real.cos_zero, mul_one] at this
     exact not_tendsto_nhds_of_tendsto_atTop tendsto_natCast_atTop_atTop _ this
+  · exact (by fun_prop : Continuous fun x : ℝ => n * x).div (by fun_prop) fun x => by positivity
+  · rintro ⟨g, hg⟩
+    obtain ⟨n, hn, n0⟩ := ((Metric.tendstoUniformlyOn_iff.1 hg (1 / 4) (by norm_num)).and
+      (eventually_gt_atTop 0)).exists
+    have h := hn _ (mem n n0)
+    -- the limit can only be 0
+    rw [tendsto_nhds_unique (hg.tendsto_at (mem n n0)) (hill_slope_tendsto _), hill_slope_peak n0]
+      at h
+    norm_num [Real.dist_eq] at h
 
 end Arche.Developments.HairsBreadth.Claim7

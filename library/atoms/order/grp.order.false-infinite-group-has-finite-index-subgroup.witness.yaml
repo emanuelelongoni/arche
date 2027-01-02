@@ -13,3 +13,13 @@ source:
 refutes: grp.order.false-infinite-group-has-finite-index-subgroup
 references:
 - grp.order.finite-index-sublattice
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis that $H$ has finite index $n$ uses the definition of index, and its index-one case shows that the subgroup $H=\mathbb{Q}$ reached in the proof is not proper.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The proof forms $\mathbb{Q}/H$ and uses that its order is the index $n$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem turns the order $n$ of the quotient into the relation $n(x + H) = H$ for every $x$.

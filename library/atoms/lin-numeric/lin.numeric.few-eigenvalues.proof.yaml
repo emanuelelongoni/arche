@@ -1,0 +1,61 @@
+id: lin.numeric.few-eigenvalues.proof
+kind: proof
+cluster: lin-numeric
+status: draft
+title: A polynomial that is zero at every eigenvalue
+gist: The inverse of the matrix is a polynomial in the matrix of small degree.
+body: |-
+  *The idea*
+
+  A symmetric matrix satisfies the polynomial whose zeros are its different eigenvalues. If this polynomial has the value $1$ at $0$, it can be solved for the inverse.
+
+  *The argument*
+
+  *Step 1.* The solution $x_*$ lies in the span of $b,Ab,\ldots,A^{d-1}b$. Let $\lambda_1,\ldots,\lambda_d$ be the different eigenvalues, and $Q(t)=\prod_i\bigl(1-\frac t{\lambda_i}\bigr)$. As $Q(0)=1$, $Q(t)=1-t\,p(t)$ with a polynomial $p$ of degree less than $d$. There is a basis of eigenvectors of $A$, and $Q(A)$ is $0$ on each of them. So $0=Q(A)x_*=x_*-p(A)Ax_*=x_*-p(A)b$.
+
+  *Step 2.* The method reaches $x_*$ after at most $d$ steps. If it has not ended before, then by [[ana.optimisation.conjugate]] (a) $x_d$ is the point with the least value of $f$ in the span of $b,\ldots,A^{d-1}b$. By the first step this point is $x_*$. If all eigenvalues are equal, one sees this directly. Then $A=\lambda I$, and for $b\ne0$ the first step of the method goes from $0$ to $\alpha_0b$ with $\alpha_0=\frac1\lambda$, which is $x_*$. $\blacksquare$
+
+  *Remarks*
+
+  With rounding the vectors lose their right angles after some steps, and the method may need more steps than $d$, or than $n$. It is used as a repetition that comes near, not as a method that ends.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: lin.numeric.few-eigenvalues
+requires:
+- atom: ana.optimisation.conjugate
+  capability: apply
+  reason: The method finds the best point of each subspace of the chain.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The solution $x_*$ lies in the span of $b,Ab,\ldots,A^{d-1}b$.
+  title: The solution as a polynomial in the matrix
+- id: s2
+  output: The method reaches $x_*$ after at most $d$ steps.
+  title: The method
+  after:
+  - s1
+hypotheses:
+- hypothesis: A is symmetric
+  used_in:
+  - s1
+  - s2
+- hypothesis: The eigenvalues are positive
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/C4Numeric/FewEigenvalues.lean
+  declaration: Arche.Lessons.Next.C4Numeric.FewEigenvalues.fewEigenvalues_matrix
+  scope: 'For a real symmetric matrix with positive eigenvalues, d of them different, the solution lies in the span
+    of b, Ab, …, A^(d-1)b, and every run of conjugate gradients from 0 ends at the solution after some k ≤ d steps.
+    Same route: Q(t) = ∏(1 - t/λ) = 1 - t p(t) vanishes on a basis of eigenvectors; then the certified theorem on
+    conjugate gradients if d ≥ 2, and the first step computed directly if A = λI. The case n = 0 is included.'

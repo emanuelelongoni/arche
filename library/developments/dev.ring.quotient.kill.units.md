@@ -4,6 +4,8 @@ title: What can a ring map do to units and identities?
 status: draft
 commission: units in docs/proposals/levels/designs/kill.yaml
 checks: dev.ring.quotient.kill.units/checks/
+raised: 2026-12-27
+mathematics-changed: yes
 purpose: >-
   For a reader who knows ring maps, ideals and kernels: what a ring map must do to elements with an inverse, why a map
   out of a field loses nothing unless it loses everything, and why a map can be cancelled without being onto.
@@ -52,6 +54,8 @@ Whether $2$ is a unit, one sees from [the products with $2$][^twice].
 
 The other way round nothing is forced. An element that has no inverse may [get one on the way][^units].
 
+::live ring-quotient/on-the-way
+
 [^units]: ![units]
   From $\mathbb{Z}/12$ to $\mathbb{Z}/4$. The dark elements are units. Each column goes to the element below it. All dark ones go to dark ones. But $3$ and $9$ become units only below.
 
@@ -64,6 +68,8 @@ In a group, $f(e)f(e) = f(e)$, and one cancels $f(e)$. In a ring we get $f(1)f(1
 
 The map $x \mapsto 3x$ respects sums. It respects products too, since $3x \cdot 3y = 9xy$ and $9 = 3$ modulo $6$. But it sends $1$ to $3$. So $f(1) = 1$ must be asked for.
 :::
+
+::live ring-quotient/almost
 
 ::drills is-there-one
 

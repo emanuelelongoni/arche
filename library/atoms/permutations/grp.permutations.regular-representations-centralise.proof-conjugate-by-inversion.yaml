@@ -3,7 +3,7 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  **Proof B of part 3: carry part 2 across the inversion map.**
+  **Proof of part 3: carry part 2 across the inversion map.**
 
   *Idea.* Part 3 is part 2 seen through the relabelling $x \mapsto x^{-1}$ of $G$, which turns left translations into right ones.
 
@@ -14,14 +14,14 @@ source:
   last: 265
 cited_uses:
 - atom: grp.cosets.centraliser
-  citation: Parts 1 and 2 from Proof A, [[grp.cosets.centraliser]].
+  citation: Parts 1 and 2 from the direct proof, [[grp.cosets.centraliser]].
 proves: grp.permutations.right-translations-centraliser-by-inversion
 scope_review: reconciled
 references:
 - grp.cosets.centraliser
 annotations:
   uses_note:
-  - Parts 1 and 2 from Proof A, [[grp.cosets.centraliser]].
+  - Parts 1 and 2 from the direct proof, [[grp.cosets.centraliser]].
   packaging:
   - Direct, by transport of structure.
 requires:
@@ -34,3 +34,10 @@ requires:
 - atom: grp.homs.conjugation-automorphism
   capability: apply
   reason: Conjugate the given centraliser equality in the full symmetric group.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermCycles/Regular.lean
+  declaration: Arche.Lessons.CertFour.PermCycles.Regular.conjugateByInversion
+  scope: 'For every group G: if the centraliser of λ(G) in Sym(G) is ρ(G), then the centraliser of ρ(G) is λ(G).
+    The hypothesis is the one in the claim. The proof shows that conjugation by the inversion exchanges the two
+    images and carries the centraliser of a set to the centraliser of its image; it does not use the direct computation
+    of centralisers.'

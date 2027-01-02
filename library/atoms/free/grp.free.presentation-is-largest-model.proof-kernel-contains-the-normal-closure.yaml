@@ -53,8 +53,8 @@ references:
 - grp.homs.quotient-universal-property
 annotations:
   uses_note:
-  - '[[grp.free.reduced-words-form-a-group]], [[grp.free.universal-property]], [[grp.homs.kernel-normal]],
-    [[grp.cosets.normal-closure]], [[grp.homs.quotient-universal-property]], [[grp.foundations.check-on-generators]].'
+  - '[[grp.free.reduced-words-form-a-group]], [[grp.free.universal-property]], [[grp.homs.kernel-normal]], [[grp.cosets.normal-closure]],
+    [[grp.homs.quotient-universal-property]], [[grp.foundations.check-on-generators]].'
   packaging:
   - Direct.
 requires:
@@ -73,3 +73,8 @@ requires:
 - atom: grp.homs.determined-on-generators
   capability: apply
   reason: Make the comparison homomorphism unique because the images of the free symbols generate.
+lean:
+  path: lean/Arche/Lessons/Astra/FreePresentations1/Largest.lean
+  declaration: Arche.Lessons.Astra.FreePresentations1.Largest.largest
+  scope: All four assertions for sets of words, including descent via the kernel, passage through the generated
+    subgroup for an arbitrary assignment, and the conversion of relations to relators.

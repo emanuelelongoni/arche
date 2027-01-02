@@ -12,3 +12,16 @@ source:
   last: 539
 refutes: grp.classification.false-order-18-trivial-centre-dihedral
 references: []
+requires:
+- atom: grp.classification.dih-cp-cp
+  capability: read
+  reason: The definition of the displayed generalized dihedral group supplies the object whose centre and element orders are examined.
+- atom: grp.zoo.dn-involutions
+  capability: apply
+  reason: The theorem on element orders in $D_9$ gives the existence of an element of order $9$ there.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The definition of the centre is what lets the displayed group be recognised as having only the identity central.
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: An isomorphism preserves element orders, so the absence of an element of order $9$ in the displayed group separates it from $D_9$.

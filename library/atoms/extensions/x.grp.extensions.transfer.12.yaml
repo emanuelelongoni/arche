@@ -17,3 +17,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.extensions.transfer
+  capability: read
+  reason: The question asks for values of $V(g)$ and calls them signs in $H$, so the transfer's definition is needed.
+- atom: grp.foundations.units-mod-prime-cyclic
+  capability: read
+  reason: The group $G$ of non-zero remainders modulo $p$ is the unit group whose order $p-1$ and subgroup $H$ with $n$ are at issue.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The transfer's target uses the derived subgroup of $H$, and here $H$ is abelian so that subgroup is trivial.
+- atom: nt.reciprocity.symbol
+  capability: read
+  reason: Part (c) asks whether $g$ is a square modulo $p$, so the definition of a quadratic residue is needed.

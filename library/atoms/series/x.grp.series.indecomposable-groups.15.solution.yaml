@@ -37,6 +37,31 @@ references:
 - grp.series.indecomposable-cyclic-groups
 - grp.products.crt-units
 - tech.tabulate-and-guess
+requires:
+- atom: grp.zoo.units-mod-n
+  capability: apply
+  reason: The reduction starts from $U(n)$ being a finite abelian group and works with its invertible residue classes.
+- atom: x.grp.series.indecomposable-groups.04.solution
+  capability: apply
+  reason: The other direction of the reduction, that a finite abelian indecomposable group is cyclic of prime power order, is the exercise result invoked there.
+- atom: grp.series.indecomposable-cyclic-groups
+  capability: apply
+  reason: It supplies the direction that a cyclic group of prime power order greater than $1$ is indecomposable.
+- atom: grp.homs.cyclic-unit-groups
+  capability: apply
+  reason: The theorem identifies the moduli with cyclic unit group, namely $n = 1, 2, 4, p^e, 2p^e$ with $p$ an odd prime.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: Where the table gives a non-cyclic group of order $4$, the classification names it $V_4$.
+- atom: grp.foundations.totient
+  capability: apply
+  reason: The order of $U(n)$ is the Euler function value $\varphi(n)$ used throughout the table and the proof.
+- atom: grp.foundations.totient-multiplicative
+  capability: apply
+  reason: Multiplicativity yields the evaluation $\varphi(n) = p^{e-1}(p-1)$ for $n = p^e$ or $n = 2p^e$.
+- atom: grp.homs.units-mod-n-decomposition
+  capability: apply
+  reason: The test at $n = 34$ uses $U(34) \cong U(2) \times U(17)$ for the coprime factors.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]]. The proof in (c) uses no registry technique: it goes through the known

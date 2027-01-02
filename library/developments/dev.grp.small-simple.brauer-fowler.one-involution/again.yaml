@@ -1,0 +1,17 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Few that commute, many that are conjugate
+  ask: In a finite group few elements commute with the involution $t$. What does this say about the number of involutions, and what does an involution
+    $x$ do to a product $xy$ with another one?
+  say: The number of conjugates of $t$ is the index of its centraliser. So if few elements commute with $t$, it has many conjugates, and all of
+    them are involutions. If $x$ and $y$ are involutions, then $x(xy)x^{-1} = yx$, and this is the inverse of $xy$.
+- part: Counting pairs
+  ask: Let $t$ be an involution in a finite group $G$ that does not lie in the centre. Why must some element $g \neq e$ commute with many elements,
+    and why does this bound the order of $G$ if $G$ is simple?
+  say: There are many pairs of different conjugates of $t$, and an element $g \neq e$ is the product of at most $|C_G(g)|$ of them. If $m$ elements
+    commute with $t$, some centraliser therefore has an index $k < 2m^2$. If $G$ is simple, it moves the $k$ cosets of this centraliser, and different
+    elements move them differently. So $|G| \le k!$.
+- part: Why one began with involutions
+  ask: How did the theorem suggest a way to find all finite simple groups that are not abelian, and why does the plan reach all of them?
+  say: For each possible centraliser $C$ of an involution there are only finitely many finite simple groups, so one can try to find them, one
+    $C$ after the other. The plan needs an involution. There is one, since the order of a finite simple group that is not abelian is even. This
+    is the theorem of Feit and Thompson.

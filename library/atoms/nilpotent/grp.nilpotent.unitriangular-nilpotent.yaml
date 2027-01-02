@@ -20,3 +20,16 @@ source:
   first: 160
   last: 173
 references: []
+requires:
+- atom: grp.linear.general-linear-group-over-a-commutative-ring
+  capability: read
+  reason: The group $U_n(R)$ consists of invertible $n \times n$ matrices with entries in a commutative ring $R$.
+- atom: grp.solvable.commutator-of-subgroups
+  capability: read
+  reason: Statement 2 bounds the commutator subgroup $[U^{(i)}, U^{(j)}]$.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: Statement 3 identifies the lower central series term $\gamma_k(U)$ with $U^{(k)}$.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: Statement 4 says that $U$ is nilpotent of class exactly $n - 1$.

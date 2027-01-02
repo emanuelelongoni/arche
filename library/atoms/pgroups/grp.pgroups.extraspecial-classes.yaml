@@ -16,6 +16,22 @@ source:
   last: 268
 references:
 - grp.pgroups.eg-extraspecial-groups-of-order-32
+requires:
+- atom: grp.pgroups.extraspecial-group
+  capability: read
+  reason: All three parts are about an extraspecial group of order $p^{1+2n}$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The theorem computes $C_G(x)$ for elements and $C_G(A)$ for subgroups.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Part 1 describes and counts the conjugacy classes of $G$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part 1 says that a non-central element has a centraliser of index $p$.
+- atom: grp.pgroups.extraspecial-symplectic-form
+  capability: state
+  reason: It provides the form $f$ on $V = G/Z$ and the meaning of $W^\perp$ used in part 2.
 relations:
 - relation: generalises
   target: grp.pgroups.central-quotient-of-order-p-squared

@@ -14,3 +14,19 @@ refutes: grp.pgroups.false-modular-distinguished-by-order-statistics
 references:
 - grp.pgroups.false-order-statistics-determine-p-cubed
 - grp.pgroups.modular-group-properties
+requires:
+- atom: grp.pgroups.modular-group
+  capability: read
+  reason: '$M_{16}$ is the first named group, so you need the definition of the modular group to identify its elements.'
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: '$C_8$ and $C_2$ are cyclic factors in the second group, so you need the definition of a cyclic group.'
+- atom: grp.products.direct-product
+  capability: read
+  reason: The second named group is a direct product of $C_8$ and $C_2$, so you need coordinatewise multiplication to compare it with $M_{16}$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The displayed counts $1$, $3$, $4$ and $8$ are numbers of elements of each order, so you need the definition of order.
+- atom: grp.pgroups.modular-group-properties
+  capability: apply
+  reason: The theorem gives an order-preserving bijection between $M_{p^n}$ and the product group, which is why the two displayed lists of counts agree.

@@ -19,3 +19,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: read
+  reason: The elements $r^d$ and $s r^k$ and the subgroup notation in the argument are read in the normal form of $D_n$.
+- atom: nt.functions.divisor-functions
+  capability: read
+  reason: The claimed expression $\tau(n)+n\,\tau(n)$ uses the divisor-count function $\tau(n)$.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Steps (A) and (C) use the subgroup notation $\langle r^d\rangle$ and $\langle r^d, s r^k\rangle$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: read
+  reason: Step (A) claims that the part of a subgroup lying in the rotations is a power-generated subgroup $\langle r^d\rangle$.

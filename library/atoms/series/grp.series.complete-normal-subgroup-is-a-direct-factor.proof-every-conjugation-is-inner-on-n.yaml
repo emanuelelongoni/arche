@@ -3,7 +3,7 @@ kind: proof
 cluster: series
 status: draft
 body: |-
-  **Proof A of the theorem on complete normal subgroups: correct each element by an element of $N$.**
+  **Proof of the theorem on complete normal subgroups: correct each element by an element of $N$.**
 
   *Idea.* Conjugation by $g \in G$ is an automorphism of $N$, so it is conjugation by some $n \in N$. Then $n^{-1}g$ commutes with all of $N$, and $g = n \cdot n^{-1}g$.
 
@@ -47,8 +47,15 @@ requires:
   reason: Identify the intersection of N with this centraliser as the trivial centre of N.
 - atom: grp.products.internal-direct-product-equivalents
   capability: apply
-  reason: Use trivial intersection, normality and exhaustion to obtain the direct product and use commutation
-    to put any complement inside the centraliser.
+  reason: Use trivial intersection, normality and exhaustion to obtain the direct product and use commutation to
+    put any complement inside the centraliser.
 - atom: grp.cosets.dedekind-intermediate
   capability: apply
   reason: Use containment of the proposed complement in the centraliser to show the two subgroups coincide.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/CompleteNormalSubgroup.lean
+  declaration: Arche.Lessons.GroupSeries.CompleteNormalSubgroup.direct_factor_by_correction
+  scope: 'The whole theorem for an arbitrary group: the decomposition G = N × C_G(N) as an internal direct product,
+    and the uniqueness of the complement. It follows the prose: the centraliser is the kernel of the action by conjugation,
+    each g is corrected by an element n of N that acts on N as g does, and Dedekind''s argument gives the uniqueness.
+    The remark that both hypotheses are needed belongs to another atom and is not formalised.'

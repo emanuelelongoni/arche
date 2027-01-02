@@ -12,3 +12,13 @@ source:
   last: 414
 references:
 - grp.actions.fixed-points-constant-on-classes
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: The false claim compares the number of orbits with an average of fixed-point counts.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The expression for each class representative counts the points fixed by that element.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The average is taken over one representative chosen from every conjugacy class.

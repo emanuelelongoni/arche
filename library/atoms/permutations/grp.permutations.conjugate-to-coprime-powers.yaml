@@ -11,3 +11,16 @@ source:
   first: 175
   last: 177
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The theorem takes $\sigma\in S_n$ of order $m$ and an integer $k$ coprime to that order.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The central assertion is that $\sigma^k$ has the same cycle type as $\sigma$.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The step from equal cycle type to being conjugate in $S_n$ uses the characterization of conjugacy by cycle type.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The concluding claim that every element is conjugate to its inverse uses the meaning of conjugate elements in $S_n$.

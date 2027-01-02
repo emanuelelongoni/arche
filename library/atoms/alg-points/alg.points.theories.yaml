@@ -1,0 +1,27 @@
+id: alg.points.theories
+kind: statement
+cluster: alg-points
+status: draft
+title: Not provable means false at some point
+gist: If a formula cannot be derived from given ones, an ultrafilter of the algebra of sentences gives a valuation
+  for which they are true and it is false.
+body: |-
+  Let $\Gamma$ be any set of propositional formulas, finite or not, and let $A$ be a formula.
+
+  (a) If $\Gamma\nvdash A$, there is a valuation for which all formulas in $\Gamma$ are true and $A$ is false.
+
+  (b) $\Gamma\vdash A$ if and only if $\Gamma\models A$.
+
+  (c) If for each finite subset of $\Gamma$ there is a valuation for which its members are true, then there is one for which all formulas in $\Gamma$ are true.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: alg.points.sentences
+  capability: read
+  reason: Ultrafilters are valuations.
+relations:
+- relation: generalises
+  target: logic.models.completeness
+  reason: The same equivalence for any set of letters, proved with points.

@@ -1,0 +1,259 @@
+[
+  {
+    "name": "every mark on one line",
+    "source": "Text.\n\n::atom grp.a\n::problem x.grp.a.01\n::check check-01\n::proofs map\n::drills pile\n::live pairs/two group=z12 h=0 set=0,4,8\n::bench grp.a.proof carry\n::worlds statement\n::neighbours\n::techniques\n",
+    "items": [
+      "prose",
+      "atom grp.a",
+      "problem x.grp.a.01",
+      "check check-01",
+      "proofs map",
+      "drills pile",
+      "live pairs/two",
+      "bench grp.a.proof",
+      "worlds",
+      "neighbours",
+      "techniques"
+    ],
+    "faults": []
+  },
+  {
+    "name": "every box",
+    "source": ":::atom grp.a | A title\nWords.\n:::\n:::pause\nWhy?\n+++\nSo.\n:::\n:::pause yes\nIs it?\n+++\nYes.\n:::\n:::note\n*Heading.* Words.\n:::\n:::write guess line | A guess\nHow many?\n+++ hint\nCount.\n+++\nFour.\n:::\n:::recall guess\nIt was four.\n:::\n:::claim c | A claim\nSo it is.\n+++\nProof.\n:::\n:::live area/said\n$2$ and $3$.\n:::\n:::figure wide\nCaption.\n:::\n:::aloud\n$a$ | a\n:::\n",
+    "items": [
+      "told grp.a",
+      "pause",
+      "pause",
+      "note",
+      "write guess",
+      "recall guess",
+      "claim c",
+      "said area/said",
+      "figure wide",
+      "aloud"
+    ],
+    "faults": []
+  },
+  {
+    "name": "notes are taken out, and lines still counted",
+    "source": "One [phrase][^a] here.\n\n[^a]: The note,\nover two lines.\n\n  Its second paragraph.\n\nMore.\n::atm grp.a\n",
+    "items": [
+      "prose",
+      "unknown"
+    ],
+    "faults": [
+      [
+        9,
+        "::atm grp.a is no mark that the site knows, or not written as it should be"
+      ]
+    ]
+  },
+  {
+    "name": "a note at the end",
+    "source": "One [phrase][^a] here.\n\n[^a]: The note.",
+    "items": [
+      "prose"
+    ],
+    "faults": []
+  },
+  {
+    "name": "only empty lines are no text",
+    "source": "\n\n::atom grp.a\n\n\n",
+    "items": [
+      "atom grp.a"
+    ],
+    "faults": []
+  },
+  {
+    "name": "a problem is no box",
+    "source": ":::problem x.grp.a.01\nWords.\n:::\nAfter it.\n",
+    "items": [
+      "unknown",
+      "prose",
+      "prose"
+    ],
+    "faults": [
+      [
+        1,
+        ":::problem x.grp.a.01 is no mark that the site knows, or not written as it should be"
+      ]
+    ]
+  },
+  {
+    "name": "a mark written wrongly",
+    "source": "::atoms grp.a\n::live\n::worlds both\n::bench\n",
+    "items": [
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown"
+    ],
+    "faults": [
+      [
+        1,
+        "::atoms grp.a is no mark that the site knows, or not written as it should be"
+      ],
+      [
+        2,
+        "::live is no mark that the site knows, or not written as it should be"
+      ],
+      [
+        3,
+        "::worlds both is no mark that the site knows, or not written as it should be"
+      ],
+      [
+        4,
+        "::bench is no mark that the site knows, or not written as it should be"
+      ]
+    ]
+  },
+  {
+    "name": "a box without a name",
+    "source": ":::write | Title\nWhy?\n:::\n:::recall\nWords.\n:::\n",
+    "items": [
+      "write",
+      "recall"
+    ],
+    "faults": [
+      [
+        1,
+        ":::write needs a name"
+      ],
+      [
+        4,
+        ":::recall needs a name"
+      ]
+    ]
+  },
+  {
+    "name": "a box that is never closed",
+    "source": "Text.\n:::note\nWords.\n\n::atom grp.a\n",
+    "items": [
+      "prose",
+      "note"
+    ],
+    "faults": [
+      [
+        5,
+        "::atom grp.a stands inside the box of line 2, which is not closed before it"
+      ],
+      [
+        2,
+        ":::note is never closed by a line :::"
+      ]
+    ]
+  },
+  {
+    "name": "a box in a box",
+    "source": ":::pause\nWhy?\n:::note\nWords.\n:::\nText.\n:::\n",
+    "items": [
+      "pause",
+      "prose",
+      "unknown"
+    ],
+    "faults": [
+      [
+        3,
+        ":::note stands inside the box of line 1, which is not closed before it"
+      ],
+      [
+        7,
+        "::: closes a box that was never opened"
+      ]
+    ]
+  },
+  {
+    "name": "a close without a box",
+    "source": "Text.\n:::\nMore.\n",
+    "items": [
+      "prose",
+      "unknown",
+      "prose"
+    ],
+    "faults": [
+      [
+        2,
+        "::: closes a box that was never opened"
+      ]
+    ]
+  },
+  {
+    "name": "a pause may have a name",
+    "source": ":::pause first\nWhy?\n:::\n",
+    "items": [
+      "pause"
+    ],
+    "faults": []
+  },
+  {
+    "name": "parts of a box written wrongly",
+    "source": ":::pause\nWhy?\n+++ \nSo.\n:::\n:::write a short\nWhy?\n+++hint\nA.\n+++ Hint\nB.\n+++ hint\nC.\n+++\nD.\n:::\n:::note\nWords.\n+++\nMore.\n:::\n",
+    "items": [
+      "pause",
+      "write a",
+      "note"
+    ],
+    "faults": [
+      [
+        3,
+        "“+++ ” opens no part of the box of line 1"
+      ],
+      [
+        8,
+        "“+++hint” opens no part of the box of line 6"
+      ],
+      [
+        10,
+        "“+++ Hint” opens no part of the box of line 6"
+      ],
+      [
+        19,
+        "“+++” opens no part of the box of line 17"
+      ]
+    ]
+  },
+  {
+    "name": "a name has plain letters only",
+    "source": "::live é\n[^é]: note\n",
+    "items": [
+      "unknown",
+      "prose"
+    ],
+    "faults": [
+      [
+        1,
+        "::live é is no mark that the site knows, or not written as it should be"
+      ]
+    ]
+  },
+  {
+    "name": "a mark in a note",
+    "source": "A [phrase][^a] and [another][^b].\n\n[^a]: :::embed grp.a\n\n[^b]: Words.\n\n  ::atom grp.a\n\n::atm\n",
+    "items": [
+      "prose",
+      "unknown"
+    ],
+    "faults": [
+      [
+        3,
+        ":::embed grp.a stands in a note, which can hold no mark"
+      ],
+      [
+        7,
+        "::atom grp.a stands in a note, which can hold no mark"
+      ],
+      [
+        9,
+        "::atm is no mark that the site knows, or not written as it should be"
+      ]
+    ]
+  },
+  {
+    "name": "a mark in the middle of a line is text",
+    "source": "See ::atom grp.a here.\n  ::atom grp.b\n",
+    "items": [
+      "prose"
+    ],
+    "faults": []
+  }
+]

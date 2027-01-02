@@ -19,3 +19,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The question concerns matrices $g\in GL_n(F)$ and their products.
+- atom: grp.linear.determinant-laws
+  capability: read
+  reason: Leading principal minors and the determinants in parts (a) and (b) use the determinant of square matrices.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: Parts (a) and (b) ask for decomposition into lower and upper triangular factors, and part (b) adds the unitriangular condition.
+- atom: grp.linear.eg-the-big-cell
+  capability: read
+  reason: Part (c) asks to compare the count with the size of the big cell.

@@ -9,7 +9,7 @@ body: |-
 
   $$\langle (1,0) \rangle = \lbrace (0,0), (1,0), (2,0), (3,0) \rbrace, \quad \langle (1,1) \rangle = \lbrace (0,0), (1,1), (2,0), (3,1) \rbrace, \quad \lbrace (0,0), (2,0), (0,1), (2,1) \rbrace ,$$
 
-  and each contains $(2, 0)$. So $W$ has no complement. Proof B of the theorem on complements breaks at the two steps that use $py = 0$: $U = \langle (0,1) \rangle$ meets $W$ in $0$, and $y = (1, 0)$ lies outside $W + U$. The set $\lbrace u + by : u \in U,\ 0 \le b < 2 \rbrace = \lbrace (0,0), (0,1), (1,0), (1,1) \rbrace$ is not a subgroup, as $(1,0) + (1,0) = (2,0)$ is not in it; the subgroup $U + \langle y \rangle$ is all of $A$, and it meets $W$ in $(2, 0) = 0 + 2y$, from which $y$ cannot be recovered, since $2$ is not invertible modulo the order $4$ of $y$.
+  and each contains $(2, 0)$. So $W$ has no complement. The largest-subgroup proof of the theorem on complements breaks at the two steps that use $py = 0$: $U = \langle (0,1) \rangle$ meets $W$ in $0$, and $y = (1, 0)$ lies outside $W + U$. The set $\lbrace u + by : u \in U,\ 0 \le b < 2 \rbrace = \lbrace (0,0), (0,1), (1,0), (1,1) \rbrace$ is not a subgroup, as $(1,0) + (1,0) = (2,0)$ is not in it; the subgroup $U + \langle y \rangle$ is all of $A$, and it meets $W$ in $(2, 0) = 0 + 2y$, from which $y$ cannot be recovered, since $2$ is not invertible modulo the order $4$ of $y$.
 
   *A characteristic subgroup of order $2$.* $W = 2A = \lbrace 2x : x \in A \rbrace$, and every automorphism $\alpha$ satisfies $\alpha(2x) = 2\alpha(x)$, so $\alpha(W) \subseteq W$, and $W$ is characteristic. The automorphism group has $8$ elements, and the characteristic subgroups are $\lbrace 0 \rbrace$, $W$, $\Omega_1(A) = \lbrace (0,0), (2,0), (0,1), (2,1) \rbrace$ and $A$. The other two subgroups of order $2$ are not characteristic: the automorphism $(a, b) \mapsto (a + 2b, b)$ swaps $(0,1)$ and $(2,1)$. Each of them has two complements, $\langle (1,0) \rangle$ and $\langle (1,1) \rangle$.
 source:
@@ -18,3 +18,34 @@ source:
   last: 474
 references:
 - grp.pgroups.elementary-abelian-complements
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $A=C_4\times C_2$ is written as pairs under the direct product.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors $C_4$ and $C_2$ are cyclic groups.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The element $(1, 0)$ is quoted as having order $4$.
+- atom: grp.pgroups.elementary-abelian-complements
+  capability: apply
+  reason: Both conclusions that are said to fail are the conclusions of this theorem.
+- atom: grp.products.complement
+  capability: read
+  reason: The first failure is that the subgroup $W$ has no complement, using the definition of complement.
+- atom: grp.classification.order-4
+  capability: recognise
+  reason: The assertion that a subgroup of order $4$ is cyclic or contains three elements of order $2$ uses this classification.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The second part exhibits $W$ as a characteristic subgroup of order $2$ and tests other subgroups against automorphisms.
+- atom: grp.pgroups.aut-of-c4-times-c2
+  capability: apply
+  reason: The quoted number of elements of the automorphism group is $8$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The phrase every automorphism $\alpha$ uses the notion of automorphism and its group.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The definition of an elementary abelian 2-group shows that $A$ is not elementary abelian because $(1,0)$ has order $4$.

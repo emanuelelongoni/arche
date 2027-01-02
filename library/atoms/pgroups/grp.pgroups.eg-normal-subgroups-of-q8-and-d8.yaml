@@ -22,3 +22,16 @@ source:
   last: 336
 references:
 - grp.zoo.q8
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The elements $\pm i, \pm j, \pm k$ and the group $Q_8$ are those defined there.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The class lists for $Q_8$ and $D_8$ and the test that a subgroup is normal exactly when it is a union of classes use this definition of conjugacy classes.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Checking the listed subgroups against conjugate elements, as with $\langle r^2 \rangle$ being a union of classes, uses the definition of a normal subgroup.
+- atom: grp.pgroups.normal-meets-centre
+  capability: apply
+  reason: The final claim that every non-trivial normal subgroup contains $r^4$ rests on the theorem that a normal subgroup of a finite $p$-group meets the centre.

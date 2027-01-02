@@ -20,3 +20,28 @@ source:
   last: 311
 refutes: grp.extensions.false-free-abelian-quotient-splits
 references: []
+requires:
+- atom: grp.linear.heisenberg-group
+  capability: read
+  reason: The witness's group is the integer matrix group $h(x,y,z)$, whose multiplication and coordinates come from the Heisenberg group over the integers.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map $p(h(x,y,z))=(x,y)$ is used as a homomorphism onto $\mathbb{Z}^2$, so the notion of homomorphism and kernel is needed.
+- atom: grp.extensions.extension
+  capability: read
+  reason: Together with the kernel $N$, the surjection $p$ presents $G$ as an extension of $N$ by $\mathbb{Z}^2$.
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: The quotient $\mathbb{Z}^2$ is free abelian on $(1,0)$ and $(0,1)$, as stated in the witness.
+- atom: grp.products.complement
+  capability: read
+  reason: The argument shows that the kernel $N$ has no complement, using the intersection and product conditions for a complement.
+- atom: grp.extensions.split-iff-complement
+  capability: apply
+  reason: A complement of the kernel would give a splitting, so the equivalence between splitting and having a complement transfers the failure to the extension.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: A complement would be isomorphic to $\mathbb{Z}^2$, hence abelian, and this isomorphism claim uses the definition of isomorphic groups.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The complement is isomorphic to $\mathbb{Z}^2$, hence abelian, and the conclusion that two of its elements commute uses the definition of an abelian group.

@@ -14,3 +14,13 @@ refutes: grp.permutations.false-split-means-not-conjugate-to-inverse
 references:
 - grp.permutations.classes-of-a5
 - grp.permutations.conjugate-to-inverse-in-an
+requires:
+- atom: grp.permutations.classes-of-a5
+  capability: apply
+  reason: The theorem on the classes of $A_5$ gives that the class of $x = (1\,2\,3\,4\,5)$ splits into two halves, which is the hypothesis the claim under test assumes.
+- atom: grp.permutations.conjugate-by-even-or-odd
+  capability: read
+  reason: 'Reading ''the same half'' needs the definition of conjugacy by an even permutation: $(2\,5)(3\,4)$ carries $x$ to $x^{-1}$, so $x^{-1}$ lies in the class of $x$ inside $A_5$.'
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The witness turns on $(2\,5)(3\,4)$ being even, which is read off the definition of even and odd permutations.

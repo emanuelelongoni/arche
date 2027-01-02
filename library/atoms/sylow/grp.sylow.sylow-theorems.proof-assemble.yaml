@@ -7,9 +7,9 @@ body: |-
 
   *Idea.* Each part has been proved above; this unit only says where.
 
-  Throughout, conjugacy, containment, the counting theorem and the full order are taken with their Proofs A, none of which uses the existence theorem of the previous lesson; their Proofs B of conjugacy and of the full order do use it, and are not needed here.
+  Throughout, conjugacy, containment, the counting theorem and the full order are taken with the conjugate-action proof, the conjugacy proof, the orbit proof and the index proof, in this order, none of which uses the existence theorem of the previous lesson; the fixed-coset proof of conjugacy and the conjugation proof of the full order do use it, and are not needed here.
 
-  *Part 1.* By (F1) there is a Sylow $p$-subgroup, and by Proof A of [[grp.sylow.maximal-has-full-order]] it has order $p^n$. That is the fourth proof of existence, [[grp.sylow.existence.proof-maximal-subgroup-index]], and it does not use the existence theorem of the previous lesson. A subgroup of order $p^n$ is a Sylow $p$-subgroup by (F3), and a Sylow $p$-subgroup has order $p^n$ by [[grp.sylow.maximal-has-full-order]].
+  *Part 1.* By (F1) there is a Sylow $p$-subgroup, and by the index proof of [[grp.sylow.maximal-has-full-order]] it has order $p^n$. That is the fourth proof of existence, [[grp.sylow.existence.proof-maximal-subgroup-index]], and it does not use the existence theorem of the previous lesson. A subgroup of order $p^n$ is a Sylow $p$-subgroup by (F3), and a Sylow $p$-subgroup has order $p^n$ by [[grp.sylow.maximal-has-full-order]].
 
   *Part 2.* Conjugacy is [[grp.sylow.conjugacy]]. A conjugate of a Sylow $p$-subgroup is one by (F2), so $\operatorname{Syl}_p(G)$ is exactly one orbit of $G$ under conjugation, one conjugacy class of subgroups. Containment is (F1) and [[grp.sylow.containment]].
 
@@ -74,8 +74,8 @@ requires:
   reason: Full-order existence follows from the index of a maximal p-subgroup.
 - atom: grp.sylow.maximal-has-full-order.proof-index-factorisation
   capability: apply
-  reason: The index argument identifies the maximal p-subgroups with the full-order p-subgroups without
-    assuming existence.
+  reason: The index argument identifies the maximal p-subgroups with the full-order p-subgroups without assuming
+    existence.
 - atom: grp.sylow.conjugacy.proof-fixed-point-among-conjugates
   capability: apply
   reason: The fixed-point argument gives conjugacy from maximality without assuming full-order existence.
@@ -87,5 +87,13 @@ requires:
   reason: Orbit-stabiliser and fixed-point congruence give the Sylow count and its divisibility.
 - atom: grp.sylow.normal-iff-unique.proof-conjugacy
   capability: apply
-  reason: Conjugacy gives that a normal Sylow subgroup is the only one, and the first facts give the converse
-    and the contents of that subgroup.
+  reason: Conjugacy gives that a normal Sylow subgroup is the only one, and the first facts give the converse and
+    the contents of that subgroup.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/SylowTheoremsCollected.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.SylowTheoremsCollected.certificate
+  scope: All four parts for a finite group of order p^n m with p not dividing m, with Sylow subgroups defined as
+    maximal p-subgroups; n = 0 is allowed. As in the prose, the full order comes from factoring the index, conjugacy
+    and containment from fixed points among the conjugates, and the count from orbit and stabiliser, without using
+    the theorem that a subgroup of order p^n exists. The table of what each part rests on is commentary and is not
+    formalised.

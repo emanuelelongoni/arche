@@ -4,7 +4,7 @@ answer: >-
   A net, which is a family of points whose stages are compared and not counted, or a filter, for example the collection of all sets in which a net finally stays. With nets and filters, what sequences say in metric spaces about closure, continuity and compactness holds in every space, and nearly with the same proofs.
   The proper filters that decide every set are the ultrafilters. A space is compact exactly if they all converge. If one also wants to say that a family settles down before one knows where, a topology is not enough, and one needs a uniform space.
 belongs: >-
-  A reading belongs if it says what convergence can see of a space. That sequences are not always enough, and how a filter is turned into a net, is told in *Open sets*. What compactness is good for has an inquiry of its own.
+  A reading belongs if it says what convergence can see of a space. That sequences are not always enough, and how a proper filter is turned into a net, is told in *Open sets*. What compactness is good for has an inquiry of its own.
 readings:
   - id: what-can-sequences-see
     question: What can sequences see?
@@ -17,7 +17,7 @@ readings:
     able:
       - prove a statement on closures or continuity with sequences, and say where a countable local base is used
       - show that sequences suffice in a given space, or find a set for which they do not
-      - show that a point of the closure is not the limit of a sequence
+      - find a point in the closure of a set $A$ to which no sequence of points of $A$ converges
     needs:
       without-distance/what-a-set-touches: Closure, and closed sets.
       gluing-spaces/how-many-coordinates-at-once: The example lies in a product, and sequences in a product converge in each coordinate.
@@ -30,7 +30,8 @@ readings:
       refutes: [top.filters.false-sequences-suffice]
     leads:
       nearness/what-distances-say: In metric spaces sequences also test whether a map is uniformly continuous, [[ana.near.sequences]].
-      compact/what-can-added-space-make: There is an infinite compact Hausdorff space with a countable dense set in which only the sequences that finally stand still converge.
+      compact/what-if-every-function-extends: There is an infinite compact Hausdorff space with a countable dense set in which only the sequences that finally stand still converge.
+      dual/why-only-second-dual-come: Whichever finitely many lamps an inspector looks at, there is a picture with only countably many lamps on that looks there like "all on". Whichever finitely many linear functions an inspector tries, there is a vector on which they have the same values as at a given element of the second dual. In infinite dimension there are still elements that are no vector.
     note: >-
       The proof has one idea, to choose one point from each set of a decreasing local base. The next reading but one repeats it with other stages, so set it out in steps that can be reused. Say in the margin that a union of countably many countable sets is countable and that the real numbers are not, [[top.trace.interval-uncountable]]. The picture shows
       the functions as rows of dots with finitely many places marked. Countable local bases are sufficient and not necessary, so say that a space without them may still be fine. The remark on filters and nets in the witness is a look ahead. The problem x.top.filters.two-topologies belongs after the reading on filters, because its first part needs them.
@@ -61,9 +62,9 @@ readings:
       proofs: [top.filters.bases.proof, top.filters.filters-suffice.proof]
       refutes: [top.filters.false-image]
     leads:
-      forcing/what-dense-sets-ask-filter: In logic a filter collects pieces of information that do not contradict each other. The definition is the same, for an order in place of the subsets of a set.
-      adjoint-order/what-any-relation-between-two: The smaller a set, the larger the filter of all sets that contain it.
-      kill/maps-out: A filter behaves like an ideal turned upside down. The complements of the sets of a filter are closed under finite unions and under smaller sets. In general this is only a likeness. In the Boolean ring of all subsets of a set it is a theorem that the complements of the sets of a filter form an ideal.
+      forcing/what-dense-sets-ask-filter: In logic a filter consists of conditions. With a condition it contains every weaker one, and any two members have a common stronger one in it. If the conditions are the non-empty subsets of a set, smaller ones being stronger, these are its proper filters.
+      adjoint-order/what-any-relation-between-two: To a set of points belongs the filter of all sets that contain it, and to a family of sets the points common to all. Both maps reverse inclusions. Every relation gives two such maps. Here it is "the point lies in the set".
+      kill/maps-out: The complements of the sets of a filter form an ideal in the ring of all subsets. There $S + T$ consists of the points in exactly one of them. In the quotient two subsets are equal if they agree on some member of the filter.
     note: >-
       The page begins with the four phrases of the definition of a filter base as a table, and asks the reader for a fifth. In parts (a) and (b) of [[top.filters.filters-suffice]] the filter of neighbourhoods is the key, since no point has to be chosen. Compare the proof with the one on sequences side by side. Of [[top.net.limits]] show only the first paragraph here, on filters. The second, on nets, belongs to the next reading.
       The problem x.top.filters.two-topologies closes the page.
@@ -90,10 +91,10 @@ readings:
       proofs: [top.filters.nets-suffice.proof, top.filters.subnets.proof]
       refutes: [top.filters.false-bounded-net]
     leads:
-      matching/how-all-limits-built-from: A directed set is an order in which finite families have upper bounds. Along such an order a colimit of sets is easy to describe, since any two elements meet at a common later stage. A limit of a net and a limit in a category are different notions with the same name.
+      matching/how-all-limits-built-from: Let each stage carry a set, with compatible maps from later to earlier stages. The limit in the sense of categories, not of nets, consists of the families that match under these maps. An equaliser cuts it out of a product.
       infinite-galois/why-topology-needed: The finite extensions inside an infinite one are the stages of a directed set.
     note: >-
-      Show the proof of the first theorem next to the one for sequences, with the same step names, so that the reader sees that only the stages have changed. The problem x.top.filters.countable-stages closes the page. Its second part shows a directed set on which a net of real numbers converges only if it finally has the value of its limit. Recall how a filter gives a net, [[top.net.recover]], in one sentence.
+      Show the proof of the first theorem next to the one for sequences, with the same step names, so that the reader sees that only the stages have changed. The problem x.top.filters.countable-stages closes the page. Its second part shows a directed set on which a net of real numbers converges only if it finally has the value of its limit. Recall how a proper filter gives a net, [[top.net.recover]], in one sentence.
 
   - id: what-is-a-sum-without-order
     question: What is a sum without an order?
@@ -110,7 +111,7 @@ readings:
     needs:
       convergence/how-does-one-converge-without-counting: Nets.
     helps:
-      riemann-integral/what-can-calculated: 'Lower and upper sums and the integral. The page recalls them in the margin and shows what it uses.'
+      riemann-integral/what-can-calculated: Let $f \ge 0$ be continuous and never rise. The numbers $f(1), f(2), f(3), \dots$ have an unordered sum exactly if the areas under $f$ from $1$ to $n$ stay below a bound. So an area can decide whether a sum exists.
     atoms: [top.filters.unordered-sums, top.filters.riemann-sums]
     shows:
       terms: [ana.integral.riemann]
@@ -118,7 +119,7 @@ readings:
       refutes: [top.filters.false-unordered-series]
     leads:
       limit-integral/what-three-theorems: An unordered sum of nonnegative numbers is an integral for the measure that counts points.
-      averages-settle/why-average-coins-converge: The probabilities of the single values of a random number have an unordered sum, so at most countably many of them are positive.
+      averages-settle/why-average-coins-converge: Toss a fair coin again and again, each time independently of the others. Count heads as $1$ and tails as $-1$. The fourth power of the average of $n$ throws has expectation at most $\frac{3}{n^2}$, and these numbers have an unordered sum. So almost surely the fourth powers have one too, and the averages tend to $0$.
     note: >-
       The words series, absolutely convergent and rearrangement come from analysis and are recalled in the margin, with the facts that the harmonic series diverges and the alternating one converges. The picture shows the finite sets of indices as a branching order, with the path $\{1\},\{1,2\},\{1,2,3\},\dots$ that a series takes through it. For the integral the tags play no part in the order, so two different tagged partitions can each be later than the other. This is why antisymmetry is not demanded of stages.
 
@@ -132,7 +133,7 @@ readings:
       Give every bounded sequence of real numbers a limit, also $0,1,0,1,\dots$ A sequence that converges must keep its usual limit, and limits must respect sums and products. Can this be done? It can. But the limit of $0,1,0,1,\dots$ is then $0$ or $1$, and the shifted sequence $1,0,1,0,\dots$ gets the other value.
     able:
       - prove that a filter is an ultrafilter by any of three tests
-      - extend a filter to an ultrafilter and use it to find a point
+      - extend a proper filter to an ultrafilter and use it to find a point
       - pass between coverings, nets, filters and ultrafilters in questions on compactness
       - say which statements on subsequences fail in a general compact space
     needs:
@@ -148,8 +149,8 @@ readings:
       refutes: [top.filters.false-subsequence]
     leads:
       compactness/how-ultraproduct-prove-again: An ultrafilter also decides which statements are true for most factors of a product of structures.
-      nonstandard/how-one-calculate-with-them: There a bounded sequence is itself a number, and its limit along the ultrafilter is the real number infinitely close to it.
-      compact/what-can-added-space-make: The ultrafilters on a set form a compact Hausdorff space themselves.
+      nonstandard/how-one-calculate-with-them: Along an ultrafilter without finite sets each sequence of real numbers gives a hyperreal number. Sequences that agree on a set of the ultrafilter give the same one. For a bounded sequence the limit along the ultrafilter is the real number infinitely close to it.
+      compact/what-if-every-function-extends: The ultrafilters on a set form a compact Hausdorff space themselves.
     note: >-
       Existence of ultrafilters uses Zorn's lemma, which is recalled in the margin with a link, [[grp.order.zorn]]. Tychonoff's theorem is quoted in the witness, and proved in the inquiry on compactness. The proof that a maximal filter splits unions is worth a comparison with the proof that a maximal ideal is prime. In [[top.filters.limit-map]] compactness and separation are existence and uniqueness of limits. Say in one sentence that
       the topology is determined by the operation that gives each ultrafilter its limit, with a link to [[cat.monads.compact]]. The problem x.top.filters.ultralimit closes the page and answers the opening.
@@ -159,9 +160,9 @@ readings:
     role: tangent
     exists: dev.top.filters.extend.settling-down
     answer: >-
-      It means that sets of pairs are given, one for each degree of closeness, with three rules in place of the rules for a distance. With such a uniformity one can speak of uniformly continuous maps and of Cauchy filters. Each topological group has one, because two elements $x$ and $y$ can be compared by $x^{-1}y$. On a compact space every continuous map is uniformly continuous. A uniformly continuous map into a complete Hausdorff space extends from a dense part to the whole.
+      It means that a filter of sets of pairs is given, one set for each degree of closeness, and that three rules hold in place of the rules for a distance. With such a uniformity one can speak of uniformly continuous maps and of Cauchy filters. Each topological group has one, because two elements $x$ and $y$ can be compared by $x^{-1}y$. Every continuous map from a compact uniform space to a uniform space is uniformly continuous. A uniformly continuous map into a complete Hausdorff space extends from a dense part to the whole.
     opening: >-
-      Does the sum $1!+2!+3!+4!+\cdots$ settle down? For the usual distance certainly not. But call two integers the closer, the larger the $k$ for which their difference is divisible by all of $1,2,\dots,k$. Any given number divides all late terms, so the partial sums get closer and closer to each other. Still there is no integer to which they converge. Something is missing among the integers.
+      Does the sum $1!+2!+3!+4!+\cdots$ settle down? For the usual distance certainly not. But call two integers the closer, the larger the $k$ for which their difference is divisible by all of $1,2,\dots,k$. Every positive integer divides all late terms, so the partial sums get closer and closer to each other. Still there is no integer to which they converge. Something is missing among the integers.
     able:
       - check the rules for a uniformity, and find its topology
       - compare points of a topological group in the same way everywhere
@@ -172,17 +173,17 @@ readings:
       convergence/what-if-a-filter-decides-everything: Compact spaces.
       without-distance/how-few-sets-suffice: The topology of the progressions, in which the sum of factorials is studied.
     helps:
-      nearness/what-distances-say: Uniformly continuous maps between metric spaces.
+      nearness/what-distances-say: A map between metric spaces is uniformly continuous if for each $\varepsilon$ one $\delta$ serves at all points. Without a distance, sets of pairs of close points take the place of $\varepsilon$ and $\delta$.
     atoms: [top.filters.uniform-topology, top.filters.group-uniformity, top.filters.compact-uniform, top.filters.extend]
     shows:
       terms: [top.filters.uniformity, top.filters.complete, top.groups.definition]
       proofs: [top.filters.uniform-topology.proof, top.filters.group-uniformity.proof, top.filters.compact-uniform.proof, top.filters.extend.proof]
       refutes: [top.filters.false-cauchy-sequences]
     leads:
-      hasse/what-p-adic-number: If closeness is measured with powers of one prime $p$ only, filling the gaps gives the $p$-adic integers.
-      fibres/origin: Whether $y$ lies near $x$ in a group is decided by the one element that takes $x$ to $y$. It is $x^{-1}y$ if one multiplies on the right and $yx^{-1}$ if one multiplies on the left. So a torsor under a topological group is a uniform space too.
-      completion/what-completion: The completion of a ring adds a limit for each family that settles down.
-      nearness/how-gaps-are-filled: The completion of a metric space, with the same description by maps out of it.
+      hasse/what-p-adic-number: Call two integers close if their difference is divisible by a high power of one prime $p$. Then some sequences of integers settle down and have no integer as limit. If one adds the missing limits, one gets the $p$-adic integers.
+      fibres/origin: In a torsor under a group exactly one element of the group takes a point $x$ to a point $y$. If the group is topological, call $x$ and $y$ close if this element is near the identity. So every such torsor is a uniform space.
+      completion/what-completion: Call two elements of a commutative ring close if their difference lies in a high power of an ideal. In the completion every sequence that settles down in this sense has a limit. Two elements of the ring become equal there if their difference lies in all powers of the ideal. For integers and the ideal $(10)$, the last digits settle one after another.
+      nearness/how-gaps-are-filled: 'The completion of a metric space is known by the maps out of it: a uniformly continuous map into a complete space extends to it in exactly one way. For uniform spaces this is true as well, if the target is also a Hausdorff space.'
     note: >-
       Two spaces can be homeomorphic and only one of them complete, as the line and an open interval show, [[top.nearness.squeeze]]. So the words of this page do not belong to the topology. The picture shows the square $X\times X$ with a strip around the diagonal, for the line and for the group of the circle. In the witness the space from the first reading comes back, and the two pages should use the same letters.
       Name the pattern of the last theorem, that a uniformly continuous map into a complete Hausdorff space is the same on the whole as on the dense part. The problem x.top.filters.factorials closes the page and answers the opening.

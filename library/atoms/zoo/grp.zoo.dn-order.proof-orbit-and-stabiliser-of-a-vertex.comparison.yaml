@@ -2,11 +2,11 @@ id: grp.zoo.dn-order.proof-orbit-and-stabiliser-of-a-vertex.comparison
 kind: comparison
 cluster: zoo
 status: draft
-body: '**Comparing the two proofs.** The ideas differ. Proof A describes every symmetry: it is $x \mapsto
+body: '**Comparing the two proofs.** The ideas differ. The adjacent-vertex proof describes every symmetry: it is $x \mapsto
   \varepsilon x + b$ on the labels, which gives the full statement of the theorem and most of [[grp.zoo.dn-vertex-labelling]];
-  the price is the induction round the polygon. Proof B looks only at one vertex and its two neighbours
+  the price is the induction round the polygon. The orbit proof looks only at one vertex and its two neighbours
   and gives the number $2n$ and nothing about the other symmetries; it proves the last line of the theorem,
-  not the first sentence. Proof B is the one that carries over to solids, where "follow the neighbours
+  not the first sentence. The orbit proof is the one that carries over to solids, where "follow the neighbours
   round" has no simple analogue but the stabiliser of a face or a vertex is easy to find (the rotations
   of a cube are counted this way in the lesson on the orbit–stabiliser theorem).'
 source:
@@ -18,3 +18,16 @@ source_proof_group:
 - grp.zoo.dn-order.proof-orbit-and-stabiliser-of-a-vertex
 references:
 - grp.zoo.dn-vertex-labelling
+requires:
+- atom: grp.zoo.dn-order.proof-adjacent-vertices
+  capability: read
+  reason: The comparison calls it the adjacent-vertex proof, which describes each symmetry as $x \mapsto \varepsilon x + b$ on the labels.
+- atom: grp.zoo.dn-order.proof-orbit-and-stabiliser-of-a-vertex
+  capability: read
+  reason: The comparison says the orbit proof uses one vertex and its two neighbours and proves only the last line of the theorem.
+- atom: grp.zoo.dn-order
+  capability: state
+  reason: The comparison distinguishes the first sentence of the theorem from its last line, so its statement is needed.
+- atom: grp.zoo.dn-vertex-labelling
+  capability: read
+  reason: The adjacent-vertex proof is said to give most of that entry, whose action $x \mapsto \varepsilon x + b$ is compared here.

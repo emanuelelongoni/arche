@@ -21,15 +21,13 @@
   place: Exercise 'Any two answers'
   claim: >
     For real R and C there is a table with rows first R and columns first C: (C - R) times the table of claim 1 plus R in
-    the place (1,1). For the table of claim 1 plus its mirror image: diagonal 2, both neighbours -1; row sums 1, 0, 0, ...,
+    the place (1,1). For the table of claim 1 plus its mirror image: 2 for j = k, -1 for |j - k| = 1, and 0 otherwise (j, k >= 1); row sums 1, 0, 0, ...,
     the same for the columns; there is an enumeration of all places whose partial sums pass every bound.
   lean:
     path: lean/Arche/Developments/CoinsAndDebts/Claim2.lean
     declaration: Arche.Developments.CoinsAndDebts.Claim2.certificate
     scope: 'All parts of the claim, for all real numbers R and C and for the table that the claim names. For the table plus
-      its mirror image it is also proved that rows first and columns first both give 1. The enumeration is the one of the
-      solution: two entries 2, one entry -1 and one empty place, again and again. It is a bijection from 0, 1, 2, ... to
-      all places, its first 4i entries have the sum 3i, and its partial sums go to infinity.'
+      its mirror image it is also proved that rows first and columns first both give 1. The enumeration has the pattern of values of the solution: two entries 2, one entry -1 and one empty place, again and again. It is a bijection from 0, 1, 2, ... to all places. That such a bijection exists is proved by counting; in which order the places of one value come is said only in the text. Its first 4i entries have the sum 3i, and its partial sums go to infinity.'
     status: certified
     axioms:
     - propext
@@ -64,9 +62,7 @@
     path: lean/Arche/Developments/CoinsAndDebts/Claim4.lean
     declaration: Arche.Developments.CoinsAndDebts.Claim4.certificate
     scope: 'All parts of the claim, for tables with entries in any complete normed space, by the argument of the prose.
-      S is unique, and the sum along every order converges absolutely too. The estimates of the prose are part of the statement:
-      every finite part that contains F_0 is at most 2 eps away from S, and so is the sum of the first m row sums (or column
-      sums) as soon as all rows (or columns) of F_0 are among them.'
+      S is unique, and the sum along every order converges absolutely too. The estimates of the prose are part of the statement. Let eps > 0, and let F_0 be any finite set of places outside of which every finite sum of sizes is less than eps. Then every finite part that contains F_0 is at most 2 eps away from S, and so is the sum of the first m row sums (or column sums) as soon as all rows (or columns) of F_0 are among them.'
     status: certified
     axioms:
     - propext
@@ -84,8 +80,7 @@
     scope: 'All parts of the claim. The equality in [0, infinity] is proved for tables whose entries may themselves be infinite,
       and for real entries >= 0 it is also said with limits: rows first gives the number R exactly if columns first does.
       The second part is proved for entries in any complete normed space, with the argument of the text (finitely many places
-      lie in finitely many rows), and it states the conclusion of claim 4 in full; that conclusion is taken from the certificate
-      of ana.exchange.double-sum.'
+      lie in finitely many rows), and it states the absolute convergence and the common sum of claim 4, which are taken from the certificate of ana.exchange.double-sum. The estimates with eps are only in the certificate of claim 4.'
     status: certified
     axioms:
     - propext
@@ -94,29 +89,28 @@
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: '''Turned over on purpose'''
-  claim: >
-    The sum of all n/2^n, n >= 1, is 2; in the table with 1/2^n in the places k <= n of row n, the column k has the sum
-    1/2^(k-1). The sum of all 1/2^n, n >= 1, is 1. The chance that a fair coin shows no head in the first k - 1 throws is
-    1/2^(k-1).
+  claim: >-
+    The sum of all n/2^n, n >= 1, is 2; in the table with 1/2^n in the places k <= n of row n and 0 in the others (n, k >= 1), the column k has the sum 1/2^(k-1). The sum of all 1/2^n,
+    n >= 1, is 1. For independent throws of a fair coin: the chance of no head in the first k - 1 throws is 1/2^(k-1), the chance that no head ever comes
+    is 0, and the expectation of the number of throws up to the first head is 2.
   lean:
     path: lean/Arche/Developments/CoinsAndDebts/Claim6.lean
     declaration: Arche.Developments.CoinsAndDebts.Claim6.certificate
-    scope: All parts of the claim. The value 2 is found by turning the staircase over, as in the text. The chance is proved
-      for every sequence of independent throws of a fair coin, together with the chance 1/2^n that the first head comes
-      at the throw n, and such sequences are shown to exist. That the value 2 is the average number of throws is not stated
-      as an expectation; this reading is left to judgement.
+    scope: All parts of the claim. The value 2 of the sum is found by turning the staircase over, as in the text. The chances are proved for every sequence
+      of independent throws of a fair coin, together with the chance 1/2^n that the first head comes at the throw n, and such sequences are shown to exist.
+      The expectation is the Lebesgue integral of the number of throws. It is 2 whatever values in [0, infinity] this number is given on the outcomes in which no head ever comes; these have the chance 0, so the number agrees almost surely with the measurable sum of the indicators of the throws that take place. It is found by
+      columns, as the sum of the chances that the throw k takes place, and this sum is also stated.
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: '''A limit under a ceiling'''
   claim: >
-    With a_nk = 1 for k = n and 0 otherwise, all row sums are 1 and all columns go to 0, and every M with |a_nk| <= M_k
-    for all n, k has M_k >= 1. If |a_nk| <= M_k, the M_k have a finite sum, and a_nk -> a_k for each k, then the sum of
-    the a_k converges absolutely and the row sums go to it. For real x: |C(n,k) x^k/n^k| <= |x|^k/k!, these have a finite
+    With a_nk = 1 for k = n and 0 otherwise, all row sums are 1 and all columns go to 0, and every M with |a_nk| <= M_k for all n, k has M_k >= 1. For real numbers a_nk: if |a_nk| <= M_k, the M_k have a finite sum, and a_nk -> a_k for each k, then the sum of
+    the a_k converges absolutely and the row sums go to it. For real x, whole n >= 1 and k >= 0 (with C(n,k) = 0 for k > n): |C(n,k) x^k/n^k| <= |x|^k/k!, these have a finite
     sum, and (1 + x/n)^n goes to the sum of all x^k/k!.
   lean:
     path: lean/Arche/Developments/CoinsAndDebts/Claim7.lean
@@ -133,16 +127,14 @@
 - id: m8
   place: '''A ceiling for functions'''
   claim: >
-    If |f_k(x)| <= M_k on S and the M_k have a finite sum, the partial sums converge uniformly on S; if S is a metric space
+    Let the f_k have real values. If |f_k(x)| <= M_k on S and the M_k have a finite sum, the partial sums converge uniformly on S; if S is a metric space
     and all f_k are continuous, the sum is continuous. For s(x) = distance to the nearest integer, 0 <= s <= 1/2, and T(x)
     = sum over k >= 0 of s(2^k x)/2^k is continuous on the real line and has a derivative at no point.
   lean:
     path: lean/Arche/Developments/CoinsAndDebts/Claim8.lean
     declaration: Arche.Developments.CoinsAndDebts.Claim8.certificate
     scope: 'All parts of the claim; the first for functions with values in any complete normed space, taken from the certificate
-      of ana.exchange.majorant. That s(x) is the least distance from x to a whole number is proved. That T has a derivative
-      at no point, which the text only states, is proved with the slopes of the chords between neighbouring dyadic numbers
-      around the point: they change by exactly 1 at each step.'
+      of ana.exchange.majorant. That s(x) is the least distance from x to an integer is proved. That T has a derivative at no point, which the text only states, is proved with chords: for each n the one between m/2^n and (m+1)/2^n, where m is the largest integer with m/2^n <= x. These intervals lie one in the other, and from each n to the next the slope of the chord goes up or down by exactly 1.'
     status: certified
     axioms:
     - propext
@@ -152,15 +144,13 @@
 - id: m9
   place: Problem 'All the powers'
   claim: >
-    Over s >= 2 and n >= 2, the sum of all 1/n^s is 1, that is, the sum of all (zeta(s) - 1), s >= 2, is 1; the alternating
-    sum of (-1)^s (zeta(s) - 1) is 1/2. The columns have the sums 1/(n(n-1)) and 1/(n(n+1)). The sizes in the second table
-    have the total 1.
+    Take each pair of integers s >= 2 and n >= 2 once. The sum of all 1/n^s is 1, that is, the sum of all (zeta(s) - 1), s >= 2, is 1. The sum of all (-1)^s (zeta(s) - 1), s >= 2, is 1/2. The columns, in which n is fixed, have the sums 1/(n(n-1)) in the table of the 1/n^s and 1/(n(n+1)) in the table of the (-1)^s/n^s. The sizes in the second table have the total 1.
   lean:
     path: lean/Arche/Developments/CoinsAndDebts/Claim9.lean
     declaration: Arche.Developments.CoinsAndDebts.Claim9.certificate
     scope: All parts of the claim, with zeta(s) defined as the sum of the series for whole numbers s >= 2. The totals 1
       and 1/2 over all pairs (n, s) are proved without order as well as rows first, and the column sums as in the text.
-      The sums over s of zeta(s) - 1 are taken from the certificate of x.ana.exchange.all-powers.
+      The sums over s of zeta(s) - 1 are taken from the certificate of x.ana.exchange.all-powers, whose table is the mirror image of this one, for there the rows fix the base.
     status: certified
     axioms:
     - propext
@@ -169,19 +159,31 @@
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m10
   place: Problem 'A table and its mirror image'
-  claim: >
-    If a(j,k) = -a(k,j) and rows first gives R, columns first gives -R; if the sizes have bounded finite sums, R = 0. For
-    a(j,k) = 1/(j^2 - k^2), j != k, and 0 for j = k, the row j has the sum -3/(4j^2), rows first gives R = -(3/4)(1 + 1/4
-    + 1/9 + ...), which is not 0, so the finite sums of the sizes have no bound.
+  claim: >-
+    Let j, k >= 1 and all entries be real. If a(j,k) = -a(k,j) and rows first gives R, columns first gives -R; if the sizes have bounded finite sums, R = 0. For a(j,k) = 1/(j^2 - k^2), j != k,
+    and 0 for j = k, the row j has the sum -3/(4j^2), rows first gives R = -(3/4)(1 + 1/4 + 1/9 + ...), which is not 0, so the finite sums of the sizes
+    have no bound. Still the entries become small in every direction: for each e > 0 only finitely many of them have a size of e or more.
   lean:
     path: lean/Arche/Developments/CoinsAndDebts/Claim10.lean
     declaration: Arche.Developments.CoinsAndDebts.Claim10.certificate
-    scope: 'All parts of the claim, for tables of real numbers. The row sum is found as in the text: what remains is 1/j
-      + 1/(2j) and, with a minus, 2j terms that go to 0. It is also stated that columns first gives another number than
-      rows first. That the totals agree under a common bound is taken from the certificate of ana.exchange.double-sum.'
+    scope: 'All parts of the claim, for tables of real numbers. The row sum is found as in the text: for N >= j the first N entries of the row j add up to -1/(2j) times a bracket. In the bracket remain 1/j + 1/(2j) and, with a minus, the 2j terms from 1/(N-j+1) to 1/(N+j), which go to 0 if N grows. It is also stated that columns first gives another number than rows first. That the totals agree under a common bound is taken
+      from the certificate of ana.exchange.double-sum. That the entries become small in every direction is stated as the limit 0 along the filter of the
+      sets of places that leave out only finitely many.'
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m11
+  place: >-
+    The game with another coin (web/components/study/hands/ana-exchange/staircase.tsx)
+  claim: >-
+    Let 0 < h < 1, q = 1 - h and n, k >= 1. The table with the entry h q^(n-1) in row n and column k for k <= n, and 0 for k
+    > n, has the row sums n h q^(n-1) and the column sums q^(k-1), and both orders of adding give 1/h. (For h = 1
+    only the first entry is not 0, and the total is 1.)
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaExchangeDoubleSumCoinsAndDebts1/Game.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaExchangeDoubleSumCoinsAndDebts1.Game.certificate
+    scope: "Both sums and both totals for 0 < h ≤ 1, with the single nonzero entry identified at h = 1. Indices start at zero. That these numbers are the chances of the game, and what the strips after number i give, is reasoned in tables.ts and not part of the certificate; the certificate of claim 6 has the chances for h = 1/2."

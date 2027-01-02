@@ -5,12 +5,22 @@ status: draft
 body: |-
   **False: "a group that is not simple has a normal Sylow $p$-subgroup for some prime $p$ dividing its order."**
 
-  *Why it is tempting.* In the previous two lessons every argument that showed a group was not simple did so by producing a normal Sylow subgroup, and so did most steps of Proof A of the main theorem.
+  *Why it is tempting.* In the previous two lessons every argument that showed a group was not simple did so by producing a normal Sylow subgroup, and so did most steps of the order-by-order proof of the main theorem.
 source:
   path: lessons/groups/sylow/09-no-simple-below-60.md
   first: 455
   last: 463
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The claim is about a group that is not simple, so the definition of a simple group is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion asserts a normal Sylow $p$-subgroup, so the definition of a normal subgroup is needed.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The conclusion concerns a Sylow $p$-subgroup, so the definition of a Sylow subgroup is needed.
 relations:
 - relation: contrasts-with
   target: grp.sylow.forced-means-normal

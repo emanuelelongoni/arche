@@ -16,3 +16,13 @@ source:
   last: 152
 references:
 - grp.solvable.false-infinite-group-has-solvable-radical
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The radical $R(G)$ is the largest normal subgroup of $G$ that is solvable, so the reader must know what solvable means.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Part 2 asserts that $R(G)$ is characteristic, that is, preserved by every automorphism of $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part 3 speaks of the normal subgroups of the quotient $G/R(G)$.

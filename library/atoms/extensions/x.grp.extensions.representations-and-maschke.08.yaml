@@ -20,3 +20,22 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The question concerns an invariant subspace $W$ of a representation $(V, \rho)$ and the invariant complement whose construction is claimed.
+- atom: grp.extensions.kernel-and-image-invariant
+  capability: read
+  reason: Step (3) concludes that $U=\ker\sigma$ is invariant because $\sigma$ commutes with every $\rho(h)$, which is the case of this lemma for the kernel of a homomorphism of representations.
+- atom: lin.dimension.complement
+  capability: read
+  reason: Step (1) chooses a map onto $W$ fixing $W$, which uses the existence of a complement of the subspace $W$ stated there.
+- atom: lin.maps.glue
+  capability: read
+  reason: Together with a complement, this says a linear map can be made the identity on $W$ and zero on the complement, giving the map $\pi_0$ of step (1).
+- atom: lin.maps.direct
+  capability: read
+  reason: Step (6) concludes $V = W \oplus U$, which is the direct sum of subspaces defined there.
+- atom: grp.foundations.translations-are-bijections
+  capability: read
+  reason: Step (3) reindexes the sum using that $g \mapsto hg$ is a bijection of $G$.

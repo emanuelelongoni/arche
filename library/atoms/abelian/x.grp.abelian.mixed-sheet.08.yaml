@@ -18,3 +18,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: Step (1) quotes Lagrange's theorem to deduce $x^h = e$ for every $x \in H$.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The proof uses the subgroup $G[h]$, so the notation for $n$-torsion must be understood.
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypotheses give $H$ index $m$, so index must be understood.

@@ -1,0 +1,31 @@
+id: x.ana.ends.against-the-push
+kind: problem
+cluster: ana-ends
+status: draft
+title: Can a rope move against the push?
+gist: Find a condition under which a push never moves any place backwards, and an equation for which it does.
+body: |-
+  Let $p,q$ be as in [[ana.ends.problem]] on $[a,b]$, and let $Lu=-(pu')'+qu$.
+
+  (a) Let $q\ge0$, and let $u$ have a continuous second derivative with $Lu\ge0$ and $u(a)=u(b)=0$. Show that $u\ge0$.
+
+  (b) Find Green's function for $-u''-\omega^2u=f$, $u(0)=u(1)=0$, where $\omega>0$ is not a multiple of $\pi$.
+
+  (c) For $\omega=\frac{3\pi}2$ push at the middle. In which direction does the middle move?
+source:
+  path: docs/proposals/levels/designs/two-ends.yaml
+  original: true
+references: []
+requires:
+- atom: ana.ends.problem
+  capability: read
+  reason: Know the problem.
+- atom: ana.ends.green
+  capability: read
+  reason: Know Green's function.
+exercises:
+- atom: ana.ends.green
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

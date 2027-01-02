@@ -20,6 +20,13 @@ source:
   path: docs/commissions/atoms-2026-12/l-missing-computation.md
   original: true
 references: []
+requires:
+- atom: comb.tally.double-count
+  capability: apply
+  reason: Counting the uncovered elements of $T_1,\ldots,T_k$ by summing over the sets shows that some $T_j$ contains at least $\frac{N-c_i}k$ of them.
+- atom: ana.ineq.exponential-tangent
+  capability: apply
+  reason: The inequality on the exponential gives the bound $\ln(1-\frac1k)<-\frac1k$, and hence $(1-\frac1k)^k<\frac1e$.
 solves: x.comb.approx.few-sets
 parts:
 - id: answer

@@ -18,6 +18,13 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: prob.finite.space
+  capability: apply
+  reason: The proof uses the finite probability of the key choices and the equality of the probabilities that $E(k,m)=c$ for all $m$.
+- atom: grp.foundations.translations-are-bijections
+  capability: apply
+  reason: For fixed $m$ and $c$ in the group $G$, translation shows that there is exactly one $k$ with $km=c$, and for fixed $k$ that $m\mapsto km$ is injective.
 proves: prob.codes.secrecy
 parts:
 - id: idea

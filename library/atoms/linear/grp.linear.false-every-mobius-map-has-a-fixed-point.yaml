@@ -11,3 +11,13 @@ source:
   first: 433
   last: 441
 references: []
+requires:
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The group $PGL_2(F)$ whose every element is claimed to fix a point is defined there.
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The set $P^1(F)$ and the way $PGL_2(F)$ acts on it as Möbius maps are defined there.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The claim that an element fixes a point of $P^1(F)$ uses the notion of a fixed point of an action.

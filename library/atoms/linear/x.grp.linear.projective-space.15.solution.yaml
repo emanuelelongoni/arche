@@ -23,11 +23,36 @@ references:
 - grp.linear.eg-squaring-is-not-mobius
 - grp.linear.fano-plane
 - grp.linear.projective-frames
+requires:
+- atom: fld.finite.quoted-characteristic
+  capability: apply
+  reason: The simplification $(a + b)^2 = a^2 + 2ab + b^2 = a^2 + b^2$ uses $2 = 0$, the characteristic of a field with four elements.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: For non-zero $a$, the step from order $3$ of $\mathbb{F}_4^\ast$ to $a^4 = a$ is the theorem that the order of an element divides the group order.
+- atom: lin.spaces.subspace-test
+  capability: apply
+  reason: The image $\varphi(W)$ is shown to be a subspace by checking closure under addition and under scalar multiplication.
+- atom: lin.coords.basis
+  capability: apply
+  reason: The span $\varphi(w_1), \dots, \varphi(w_k)$ and the dimension of $\varphi(W)$ are read from a basis.
+- atom: grp.linear.projective-space-action
+  capability: apply
+  reason: Points are one-dimensional subspaces, so $\langle v \rangle \mapsto \langle \varphi(v) \rangle$ is well defined from $\varphi(cv) = c^2\varphi(v)$.
+- atom: grp.linear.projective-frames
+  capability: apply
+  reason: If a projective transformation fixed the standard frame it would be the identity, by the theorem on frames.
 annotations:
   technique_note:
-  - 'None from the registry. Part (b) uses the theorem on frames as a test: an element of $PGL_n(F)$ that
-    fixes a frame is the identity.'
+  - 'None from the registry. Part (b) uses the theorem on frames as a test: an element of $PGL_n(F)$ that fixes
+    a frame is the identity.'
   related_uses:
   - The same test shows that $z \mapsto z^2$ is not a Möbius map over $\mathbb{F}_4$ ([[grp.linear.eg-squaring-is-not-mobius]]);
-    over $\mathbb{F}_2$ nothing of the kind can happen ([[grp.linear.fano-plane]]); an additive map that
-    is linear over the prime field only is the theme of [[grp.linear.aut-of-elementary-abelian]].
+    over $\mathbb{F}_2$ nothing of the kind can happen ([[grp.linear.fano-plane]]); an additive map that is linear
+    over the prime field only is the theme of [[grp.linear.aut-of-elementary-abelian]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B35.lean
+  declaration: Arche.Lessons.Sol.L4.B35.squaring
+  scope: 'All three parts for every field of order 4: squaring is a permutation of the points carrying lines to
+    lines, is induced by no element of GL_3 or PGL_3, and fixes exactly 7 points. The closing remarks on the order
+    60480 of PGL_3, the generated group of order 120960 and the full collineation group are left out.'

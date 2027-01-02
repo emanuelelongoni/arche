@@ -20,6 +20,22 @@ source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
 references: []
+requires:
+- atom: lin.spectral.square-root
+  capability: apply
+  reason: The proof takes the positive square roots $S$ of $A$ and $T$ of $B$ and uses their defining properties.
+- atom: lin.spectral.adjoint
+  capability: apply
+  reason: Step 1 uses that the Hermitian matrix $T-S$ can be moved to the other side of the inner product.
+- atom: lin.spectral.self-adjoint-real
+  capability: read
+  reason: The eigenvalues of the Hermitian matrix $T-S$ are real, so the finding that each eigenvalue is non-negative makes sense.
+- atom: lin.rail.length
+  capability: apply
+  reason: The step that turns a zero quadratic value into a zero vector uses the squared length attached to the positive square root of the matrix.
+- atom: lin.spectral.positive
+  capability: apply
+  reason: At the end, non-negative eigenvalues of the Hermitian matrix $T-S$ are converted into the conclusion that $S$ is at most $T$.
 proves: lin.inequalities.root-monotone
 parts:
 - id: idea
@@ -34,6 +50,13 @@ steps:
   output: We have $\lambda\ge0$.
   title: The sign
   after:
+  - s1
+techniques:
+- atom: tech.move-it-to-the-other-side
+  citation: In $\langle v,(T-S)Sv\rangle$ the Hermitian matrix $T-S$ is moved to the left partner $v$. This is an
+    eigenvector of $T-S$, so only a number $\lambda$ is left.
+  distance: 1
+  span:
   - s1
 lean:
   path: lean/Arche/Lessons/Inequalities/RootMonotone.lean

@@ -19,6 +19,28 @@ references:
 - grp.series.abelian-composition-series
 - grp.series.order-from-factors
 - tech.induct-along-a-series
+requires:
+- atom: grp.homs.simple-abelian
+  capability: apply
+  reason: Line A applies the classification of simple abelian groups to each simple abelian factor.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: Line G is judged by the definition of a simple group, which requires the group to be non-trivial and its only normal subgroups to be $1$ and itself.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The counterexample to line C is $V_4$, which is not cyclic although its composition factors are cyclic.
+- atom: grp.zoo.z-subgroups
+  capability: apply
+  reason: The group $\mathbb{Z}$ has proper non-trivial subgroups, so it is not simple and refutes line G.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Line G assumes that every subgroup of an abelian group is normal.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The claim that the composition factors of $V_4$ are cyclic uses the notion of a composition factor.
+- atom: grp.series.composition-series
+  capability: read
+  reason: Lines B and D set up and run down the composition series, so the reader needs the definition of a composition series.
 annotations:
   technique_note:
   - '[[tech.induct-along-a-series]].'

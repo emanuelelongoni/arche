@@ -1,0 +1,32 @@
+id: x.alg.points.sentences
+kind: problem
+cluster: alg-points
+status: draft
+title: Prove by calculating
+gist: Decide by a calculation whether a sentence can be proved, count the sentences that imply a letter, and show
+  that with infinitely many letters there are no smallest ones above 0.
+body: |-
+  (a) Can $((p\to q)\to p)\to p$ be derived? Decide it by a calculation in a Boolean algebra.
+
+  (b) How many of the sixteen classes with two letters lie below $[p]$, that is, imply $p$?
+
+  (c) Let there be infinitely many letters, and let $[A]\ne0$. Find $[C]$ with $0<[C]<[A]$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: alg.points.sentences
+  capability: apply
+  reason: Provable means equal to 1.
+- atom: alg.points.eg-sixteen
+  capability: apply
+  reason: Classes and tables.
+exercises:
+- atom: alg.points.sentences
+  capability: apply
+- atom: alg.points.theories
+  capability: apply
+cue: named
+difficulty:
+- coordination

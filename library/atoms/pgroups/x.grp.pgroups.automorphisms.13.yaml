@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The group $G$ is assumed to be a finite abelian $p$-group.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The question asks when $\operatorname{Aut}(G)$ is abelian.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The alternative is that $G$ is cyclic.

@@ -1,0 +1,32 @@
+id: top.fixed.cycle-multiplier
+kind: statement
+cluster: top-fixed
+status: draft
+title: A cycle has one multiplier
+gist: The derivative of a whole round is the product of the derivatives along the cycle, so it is the same at each
+  of its points.
+body: |-
+  Let $f:\mathbb R\to\mathbb R$ be a function and let $x_0,x_1,\ldots,x_{m-1}$ be a cycle of $f$ with $m$ points, $f(x_i)=x_{i+1}$ with the indices modulo $m$. Let $f$ be differentiable at each $x_i$, and let
+  $$\lambda=f'(x_0)f'(x_1)\cdots f'(x_{m-1}).$$
+
+  (a) For every $i$ the function $f^m$ is differentiable at $x_i$, with the derivative $\lambda$.
+
+  (b) Let $|\lambda|<1$. There is $r>0$ such that for all $i$ and all $x$ with $|x-x_i|<r$
+  $$|f^n(x)-x_{i+n}|\to0\qquad\text{for }n\to\infty.$$
+
+  (c) If $|\lambda|>1$, every $x_i$ is repelling for $f^m$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.fixed.multiplier
+  capability: read
+  reason: Know what the multiplier of a fixed point says.
+- atom: ana.deriv.chain
+  capability: read
+  reason: Know the chain rule.
+relations:
+- relation: illuminates
+  target: top.dynamics.eg-first-doubling
+  reason: There the product is computed for the cycles of length two of the logistic maps.

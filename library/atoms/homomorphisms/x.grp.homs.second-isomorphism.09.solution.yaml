@@ -34,6 +34,28 @@ references:
 - tech.multiply-by-a-normal-subgroup
 - tech.squeeze-by-coprime-divisibility
 - x.grp.homs.second-isomorphism.08
+requires:
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: The solution uses that $HN$ is a subgroup when $N\trianglelefteq G$.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The tower law gives $[G:H]=[G:HN]\,[HN:H]$ and hence divisibility of $[G:H]$.
+- atom: grp.homs.diamond-indices
+  capability: apply
+  reason: Applied to $N$ and $H$, the diamond gives $[HN:H]=[N:N\cap H]$ when $HN$ is a subgroup.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange gives that $[N:N\cap H]$ divides $|N|$.
+- atom: grp.cosets.index
+  capability: apply
+  reason: The equality $[N:N\cap H]=1$ is turned into $N=N\cap H$, and indices measure the cosets throughout.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The order of $S_4$ gives index $3$ to a subgroup of order $8$.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: The deduction uses $|V_4|=4$ and that $V_4\trianglelefteq S_4$.
 annotations:
   technique_note:
   - '[[tech.squeeze-by-coprime-divisibility]]: $[HN : H]$ divides two coprime numbers. [[tech.multiply-by-a-normal-subgroup]]:

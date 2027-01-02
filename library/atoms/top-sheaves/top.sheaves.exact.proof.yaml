@@ -22,6 +22,20 @@ source:
   original: true
 references: []
 proves: top.sheaves.exact
+techniques:
+- atom: tech.look-at-the-difference
+  citation: Two lifts $g_i$ and $g_j$ of the same section $h$ differ by an element of the kernel $F$. So $h$ has
+    a global lift exactly if these differences have the form $s_j-s_i$.
+  distance: 1
+  span:
+  - s2
+  - s3
+- atom: tech.agree-on-overlaps-and-glue
+  citation: If $f_{ij}=s_j-s_i$, the corrected lifts $g_i-\iota(s_i)$ agree on all intersections $U_i\cap U_j$.
+    So they come from one section $g$ over $X$ with $\pi(g)=h$.
+  distance: 1
+  span:
+  - s3
 requires:
 - atom: top.sheaves.stalks
   capability: apply

@@ -1,0 +1,57 @@
+id: x.mod.grid.bases.solution
+kind: solution
+cluster: mod-grid
+status: draft
+title: Follow the last coordinate
+gist: The last coordinate of a solution is even, and this gives one basis element, while the solutions with last
+  coordinate 0 give the other.
+body: |-
+  *The answer*
+
+  (a) For example $(5,-3,0)$ and $(0,3,-2)$. (b) For example $\{0,3\}$, $(2,1+\sqrt{-5})$ and $(2,X)$. (c) The common multiple, which needs finitely many generators.
+
+  *The argument*
+
+  *Step 1.* In (a) the last coordinate is even, because $15z=-(6x+10y)$ is. For the solution $(0,3,-2)$ it is $-2$. So each solution is a multiple of $(0,3,-2)$ plus a solution with $z=0$. For $z=0$ we have $3x=-5y$, so $x=5k$ and $y=-3k$. The two vectors are independent, as their first coordinates are $5$ and $0$ and their last ones $0$ and $-2$.
+
+  *Step 2.* In $\mathbb Z/6$ the ideal $\{0,3\}$ has no basis, because $2\cdot3=0$, so $3$ is in no basis, and neither is $0$. The other two rings have no zero divisors, and by Step 2 of the proof of [[mod.grid.bases]] an ideal with a basis has one generator. The ideal $(2,1+\sqrt{-5})$ consists of the $a+b\sqrt{-5}$ with $a\equiv b\pmod2$, so it is not the whole ring. A generator $c$ would divide $2$ and $1+\sqrt{-5}$. Its norm $N(a+b\sqrt{-5})=a^2+5b^2$ would divide $4$ and $6$, so it would be $1$ or $2$. The value $2$ does not occur, and with norm $1$ $c$ would be a unit. A generator of $(2,X)$ would divide $2$, so it would be an integer, and it would divide $X$, so it would be $1$ or $-1$. But $1$ is not in $(2,X)$.
+
+  *Step 3.* The number $1$ is a maximal independent subset of $\mathbb Q$, and each fraction has a multiple in $\mathbb Z$. The proof of [[mod.pid.torsion-free]] multiplies by the product of these factors for finitely many generators. No integer $a\ne0$ carries all fractions into $\mathbb Z$, since $\frac a{2a}$ is not in it. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.mod.grid.bases
+requires:
+- atom: mod.pid.torsion-free
+  capability: apply
+  reason: Its proof needs finitely many generators.
+- atom: mod.grid.bases
+  capability: apply
+  reason: An ideal with a basis has a basis with at most one member.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In (a) the last coordinate is even, because $15z=-(6x+10y)$ is.
+  title: The solutions
+- id: s2
+  output: In $\mathbb Z/6$ the ideal $\{0,3\}$ has no basis, because $2\cdot3=0$, so $3$ is in no basis, and neither
+    is $0$.
+  title: Ideals without a basis
+- id: s3
+  output: The number $1$ is a maximal independent subset of $\mathbb Q$, and each fraction has a multiple in $\mathbb
+    Z$.
+  title: The rational numbers
+lean:
+  path: lean/Arche/Lessons/Next/N9Grid/IdealsWithoutBasis.lean
+  declaration: Arche.Lessons.Next.N9Grid.IdealsWithoutBasis.solution
+  scope: '(a) The two vectors are a basis of the module of solutions, by the parity of the last coordinate. (b)
+    None of the three ideals has a basis, finite or infinite; Step 2 of the certified proof of mod.grid.bases gives
+    one generator, which the norm, respectively the degree and the value at 0, exclude. (c) The facts behind the
+    answer: Q is torsion-free without a basis, {1} is a maximal independent subset, each fraction and each finite
+    set of fractions has a nonzero multiple in Z, and no nonzero integer carries all fractions into Z. That this
+    is the step of the proof of mod.pid.torsion-free that fails is a remark on that proof and is not itself formalised.'

@@ -17,3 +17,22 @@ source:
 references:
 - grp.linear.pgl2-sharply-three-transitive
 - grp.linear.psl2-two-transitive
+requires:
+- atom: grp.linear.projective-space-action
+  capability: read
+  reason: The triples consist of points of $P^{n-1}(F)$, on which the matrix groups act.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: Part 1 asserts that already $SL_n(F)$ moves any triple of one kind to any other of that kind.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: Part 2 also counts orbits for $PSL_n(F)$ and $PGL_n(F)$.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Part 1 says that $SL_n(F)$ is transitive on collinear triples and on non-collinear triples.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Part 2 states that there are exactly two orbits on ordered triples of distinct points.
+- atom: grp.permutations.k-transitive
+  capability: read
+  reason: Part 2 concludes that none of the groups is $3$-transitive on the points.

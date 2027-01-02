@@ -20,3 +20,22 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The claim and argument concern composition factors $C_2$ and $C_3$.
+- atom: grp.series.composition-series
+  capability: read
+  reason: Step (1) writes a composition series $G = G_0 > G_1 > G_2 = 1$.
+- atom: grp.series.order-from-factors
+  capability: read
+  reason: Step (2) asserts that the orders of the factors multiply to $|G|$.
+- atom: grp.series.jordan-holder
+  capability: state
+  reason: Step (3) quotes the Jordan-Hölder theorem, so its exact assertion about the factors is needed to judge the step.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: Step (5) appeals to the definition of a subnormal series.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion and step (5) use the notion of a normal subgroup.

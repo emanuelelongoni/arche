@@ -5,12 +5,14 @@ status: draft
 commission: the reading "what-changes-over-ring" of the inquiry "tensors" in docs/proposals/levels (issue 1297)
 checks: dev.lin.tensors.rings.cube-and-tetrahedron/checks/
 mathematics: dev.lin.tensors.rings.cube-and-tetrahedron/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
 Take two polygons with the same area. One can always cut the first with straight cuts into finitely many pieces and put the second together from them. This is an old theorem, and it is a good game with paper.
 
-Is it the same in space? In 1900 David Hilbert asked for two solids of the same volume for which it is impossible ([he wanted two tetrahedra][^hilbert]). In the same year Max Dehn showed that there are such solids. We shall see it for a cube and [a regular tetrahedron][^tetrahedron]. Nobody will ever cut one with plane cuts into finitely many pieces that make the other.
+Is it the same in space? In 1900 [David Hilbert asked](https://en.wikisource.org/wiki/Mathematical_Problems) for two solids of the same volume for which it is impossible ([he wanted two tetrahedra][^hilbert]). In the same year [Max Dehn showed](https://gdz.sub.uni-goettingen.de/id/PPN252457811_1900) that there are such solids. We shall see it for a cube and [a regular tetrahedron][^tetrahedron]. Nobody will ever cut one with plane cuts into finitely many pieces that make the other.
 
 [^hilbert]: With equal bases and equal heights. Euclid compared their volumes by a limit, and Hilbert wanted to know whether one can do without it.
 
@@ -52,6 +54,10 @@ In $\mathbb{Q} \otimes \mathbb{Z}/n$ we have $x \otimes b = n\frac xn \otimes b 
 :::
 
 ::drills groups
+
+How much is left for other numbers?
+
+::live lin-tensors/own-cyclic
 
 ## A quantity that no cut changes
 
@@ -100,6 +106,10 @@ $\mathbb{R}$ is a vector space over $\mathbb{Q}$. There is a $\mathbb{Q}$-linear
 That $\alpha$ is not a rational multiple of $\pi$ is the last stone. You find it among the problems. Then the proof for the cube and the tetrahedron is complete.
 
 ::drills angles
+
+The cube is not alone. Cut some upright columns.
+
+::live lin-tensors/own-prism
 
 ## From the right of one to the left of the other
 
@@ -225,7 +235,7 @@ Let $\alpha$ be the angle with $0 < \alpha < \pi$ and $\cos\alpha = \frac13$.
 
 (d) No. For the edge $c$ its $D$ is $-12\,(c \otimes \alpha)$, and the map $\sigma$ sends it to $-12c \ne 0$. For the cube it is $0$.
 
-*In 1965 Jean-Pierre Sydler proved the converse: of two solids with the same volume and the same $D$, one can always be cut into pieces that make the other.*
+*In 1965 Jean-Pierre Sydler [proved the converse](https://doi.org/10.1007/bf02564364): of two solids with the same volume and the same $D$, one can always be cut into pieces that make the other.*
 :::
 
 :::write rows proof | Rows and columns

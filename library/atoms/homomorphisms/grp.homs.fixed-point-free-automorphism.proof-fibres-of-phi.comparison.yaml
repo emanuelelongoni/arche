@@ -3,9 +3,9 @@ kind: comparison
 cluster: homomorphisms
 status: draft
 body: '**Comparing the two proofs.** Both turn on the same rearrangement, $a^{-1} f(a) = b^{-1} f(b) \iff
-  ba^{-1} \in F$, so they are one idea. Proof A uses it only at $F = \lbrace e \rbrace$ and then counts.
-  Proof B keeps $F$ general and gets a statement for every automorphism: the elements of the form $a^{-1}
-  f(a)$ number $[G : F]$. Proof B also shows what survives for infinite groups: $\varphi$ is injective
+  ba^{-1} \in F$, so they are one idea. The injectivity proof uses it only at $F = \lbrace e \rbrace$ and then counts.
+  The fibre proof keeps $F$ general and gets a statement for every automorphism: the elements of the form $a^{-1}
+  f(a)$ number $[G : F]$. The fibre proof also shows what survives for infinite groups: $\varphi$ is injective
   exactly when $F$ is trivial, with no finiteness used. Surjectivity is what needs finiteness, and the
   false statement below on $\mathbb{Z}$ shows that it can fail.'
 source:
@@ -16,3 +16,16 @@ source_proof_group:
 - grp.homs.fixed-point-free-automorphism.proof-injective-then-count
 - grp.homs.fixed-point-free-automorphism.proof-fibres-of-phi
 references: []
+requires:
+- atom: grp.homs.fixed-point-free-automorphism.proof-injective-then-count
+  capability: read
+  reason: The comparison identifies this as the proof that uses the rearrangement only when $F$ is the identity subgroup and then counts.
+- atom: grp.homs.fixed-point-free-automorphism.proof-fibres-of-phi
+  capability: read
+  reason: The comparison describes this as the proof that keeps $F$ general and counts the values $a^{-1} f(a)$ by the index $[G:F]$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The comparison measures the number of elements of the form $a^{-1} f(a)$ by the index $[G:F]$, including the infinite case.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The comparison contrasts what survives for infinite groups with what needs finiteness, so the reader needs the definitions of finite and infinite groups.

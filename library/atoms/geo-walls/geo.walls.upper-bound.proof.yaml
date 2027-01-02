@@ -1,0 +1,79 @@
+id: geo.walls.upper-bound.proof
+kind: proof
+cluster: geo-walls
+status: draft
+title: Compare a facet with the whole
+gist: If a facet comes first, as many edges arrive at its corners in the facet as in the whole polytope.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $P$ be simple, and let $G$ be a facet. Then $G$ is simple, and $h_i(G)\le h_i(P)$ for $0\le i\le d-1$. At each vertex of $G$ exactly $d-1$ edges of $G$ meet, by Step 1 of [[geo.polytopes.dehn-sommerville.proof]]. So $G$ is simple by [[geo.walls.simple]]. Some linear function is constant on $G$ and larger at all other vertices of $P$. Change it a little such that all vertices of $P$ have different values and those of $G$ still come first. At a vertex of $G$ the one edge of $P$ that is not in $G$ goes up. So as many edges arrive there in $G$ as in $P$. Count the vertices of $G$ with $i$ arriving edges. As the numbers do not depend on the direction, this gives the claim.
+
+  *Step 2.* We have $\sum_Gh_i(G)=(i+1)h_{i+1}(P)+(d-i)h_i(P)$ for $0\le i\le d-1$, where the sum is over all facets $G$. Fix one direction with different values at the vertices, and count the pairs of a facet $G$ and a vertex $v$ of $G$ at which exactly $i$ edges of $G$ arrive. Let $j$ edges of $P$ arrive at $v$. The $d$ facets at $v$ are those that contain all edges at $v$ but one. In $j$ of them an arriving edge is missing, so $j-1$ edges arrive, and in the other $d-j$ all $j$ edges arrive. So a vertex with $j=i+1$ gives $i+1$ pairs, one with $j=i$ gives $d-i$ pairs, and all others give none.
+
+  *Step 3.* Part (a) holds. By the first two steps $(i+1)h_{i+1}+(d-i)h_i\le nh_i$, so
+  $$h_{i+1}\le\frac{n-d+i}{i+1}\,h_i .$$
+  As $h_0=1$ by $h_0=h_d=f_d$, induction gives the bound, because $\binom{n-d-1+i}i\cdot\frac{n-d+i}{i+1}=\binom{n-d+i}{i+1}$. Use $h_i=h_{d-i}$ for $i>\frac d2$, and add.
+
+  *Step 4.* Part (b) holds. Let $P$ be given by $\langle a_i,x\rangle\le b_i$, $i=1,\dots,n$. An inequality with $a_i=0$ can be left out. The number $M(n,d)$ grows with $n$, so we may assume that all $a_i$ are different from $0$. Move the walls outwards. For $\delta\in(0,1)$ choose $t_i\in[0,\delta]$ such that no $d+1$ of the hyperplanes $\langle a_i,x\rangle=b_i+t_i$ have a common point. This is possible: $d+1$ of the $a_i$ satisfy an equation $\sum\lambda_ia_i=0$ in which not all $\lambda_i$ are $0$, and a common point would give $\sum\lambda_i(b_i+t_i)=0$. So one has to avoid finitely many hyperplanes in the space of the $t$.
+
+  Let $P_\delta$ be the set given by $\langle a_i,x\rangle\le b_i+t_i$. It contains $P$. It is bounded. Otherwise it contains points $w_k$ with $|w_k|\to\infty$, and for a part of the sequence $\frac{w_k}{|w_k|}$ converges to some $w\ne0$. Then $\langle a_i,w\rangle\le0$ for all $i$, and with a point $z$ also all $z+tw$ with $t\ge0$ would lie in $P$. Leave out superfluous inequalities until none is superfluous, and let $n'$ be the number of the others. By [[geo.walls.facets]] they give the $n'$ facets. We have $n'>d$. For each vertex lies in at least $d$ facets, and if there were only $d$, every vertex would be the one common point of their hyperplanes. Each vertex lies in at least $d$ facets, and in at most $d$ by the choice of the $t_i$. So $P_\delta$ is simple, and it has at most $M(n',d)\le M(n,d)$ vertices.
+
+  It remains to show that $P_\delta$ has at least as many vertices as $P$ if $\delta$ is small. For each vertex $v$ of $P$ let $c_v$ be a vector such that $\langle c_v,\cdot\rangle$ is largest on $P$ only at $v$. Let $r>0$ be smaller than half of the distance of any two vertices of $P$. For small $\delta$ every point $w$ of $P_\delta$ with $\langle c_v,w\rangle\ge\langle c_v,v\rangle$ has a distance less than $r$ from $v$. Otherwise there would be such points $w_k$ for some $\delta_k\to0$ with a distance of at least $r$ from $v$. All of them lie in the bounded set $\langle a_i,x\rangle\le b_i+1$, so a part of the sequence converges to a point $w\in P$ with $\langle c_v,w\rangle\ge\langle c_v,v\rangle$ and $w\ne v$, against the choice of $c_v$. Now for each $v$ choose a vertex of $P_\delta$ at which $\langle c_v,\cdot\rangle$ is largest on $P_\delta$. These vertices are different for different $v$. $\blacksquare$
+
+  *Remarks*
+
+  McMullen proved in 1970 that the bounds for all numbers of faces that follow from (a) hold for all polytopes, not only for simple ones. Here this is shown only for the number of the vertices.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.walls.upper-bound
+requires:
+- atom: geo.polytopes.dehn-sommerville
+  capability: apply
+  reason: The numbers h do not depend on the direction and are symmetric.
+- atom: geo.walls.simple
+  capability: apply
+  reason: Simple polytopes are those with d facets at each corner.
+- atom: geo.walls.facets
+  capability: apply
+  reason: It connects walls and facets.
+relations:
+- relation: uses
+  target: geo.polytopes.dehn-sommerville.proof
+  reason: Its first step counts the edges of a face at a corner.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $P$ be simple, and let $G$ be a facet.
+  title: A facet first
+- id: s2
+  output: We have $\sum_Gh_i(G)=(i+1)h_{i+1}(P)+(d-i)h_i(P)$ for $0\le i\le d-1$, where the sum is over all facets
+    $G$.
+  title: Count pairs
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: The bound for simple polytopes
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Move the walls
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N10Walls/UpperBound.lean
+  declaration: Arche.Lessons.Next.N10Walls.UpperBound.upper_bound
+  scope: The parts (a) and (b) and the three examples M(n,2), M(n,3), M(n,4), along the four steps of the prose
+    (Steps 1 to 3 in UpperBoundSimple.lean, Step 4 in Outward.lean). In (a) the h_i are taken for any linear function
+    with different values at the vertices, and the polytope may lie in a larger space; that a facet is simple is
+    read from the definition directly instead of from geo.walls.simple. In (b) the coefficient vector 0 is allowed.
+    The small shifts are t_i = s^i for a suitable s, and the moved set is bounded by the lemma of Farkas. The remark
+    on McMullen's bounds for all numbers of faces is not formalised.

@@ -22,6 +22,13 @@ references:
 - grp.cosets.product-formula
 - grp.pgroups.elementary-abelian
 - tech.count-two-ways
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: In $G=C_2\times C_2\times C_2$ the group law is componentwise, which gives $x^2=e$ for every element and $xy=yx$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element of order $2$ generates a subgroup of order $2$, and a subgroup of order $2$ has only one element other than $e$.
 annotations:
   technique_note:
   - '[[tech.count-two-ways]].'

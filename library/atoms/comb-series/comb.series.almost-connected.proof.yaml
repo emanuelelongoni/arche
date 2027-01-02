@@ -1,0 +1,42 @@
+id: comb.series.almost-connected.proof
+kind: proof
+cluster: comb-series
+status: draft
+title: A small group without a line to the rest
+gist: A graph that is not connected has a set of at most half of the points with no edge to the others, and such
+  sets are rare.
+body: |-
+  *The argument*
+
+  *Step 1.* For a set $A$ of $k$ vertices the share of the graphs without an edge between $A$ and the rest is $2^{-k(n-k)}$. There are $k(n-k)$ pairs between $A$ and the rest, and each of them is an edge in half of all graphs, independently of the others.
+
+  *Step 2.* The bound holds. In a graph that is not connected some component has $k$ vertices with $1\le k\le\frac n2$. So the share is at most
+  $$\sum_{1\le k\le n/2}\binom nk2^{-k(n-k)}\le\sum_{k\ge1}\bigl(n\,2^{-n/2}\bigr)^k=\frac q{1-q},$$
+  because $\binom nk\le n^k$ and $n-k\ge\frac n2$. We have $q<1$, since $n^2<2^n$ for $n\ge5$. As $n^2 2^{-n}$ tends to $0$, so does $q$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.series.almost-connected
+requires:
+- atom: comb.graphs.graph
+  capability: apply
+  reason: A component has no edge to the rest of the graph.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For a set $A$ of $k$ vertices the share of the graphs without an edge between $A$ and the rest is $2^{-k(n-k)}$.
+  title: One group
+- id: s2
+  output: The bound holds.
+  title: All groups
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N7Series/Connected.lean
+  declaration: Arche.Lessons.Next.N7Series.Connected.almostConnected
+  scope: For n >= 5 the inequality q < 1 and the bound q/(1-q) for the share of the graphs that are not connected,
+    and the limit 0 of the bound. The share of the graphs without an edge between A and the rest is found by counting
+    the graphs on both parts, not by independence of the edges.

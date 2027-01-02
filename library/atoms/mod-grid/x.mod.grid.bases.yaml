@@ -1,0 +1,32 @@
+id: x.mod.grid.bases
+kind: problem
+cluster: mod-grid
+status: draft
+title: A basis of the solutions, and ideals without one
+gist: Find a basis of the integer solutions of one equation, and find ideals without a basis in rings that are not
+  principal ideal domains.
+body: |-
+  (a) Find a basis of the module of all $(x,y,z)\in\mathbb Z^3$ with $6x+10y+15z=0$.
+
+  (b) Each of the rings $\mathbb Z/6$, $\mathbb Z[\sqrt{-5}]$ and $\mathbb Z[X]$ has an ideal without a basis. Find one.
+
+  (c) The group $\mathbb Q$ has no element $x\ne0$ with $ax=0$ for an integer $a\ne0$, but it has no basis over $\mathbb Z$. Which step in the proof of [[mod.pid.torsion-free]] fails?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.pid.torsion-free
+  capability: read
+  reason: The theorem whose hypotheses are tested.
+- atom: mod.grid.bases
+  capability: apply
+  reason: Every commutative ring with 1 ≠ 0 that is no principal ideal domain has an ideal without a basis.
+exercises:
+- atom: mod.pid.submodule-free
+  capability: apply
+- atom: mod.grid.bases
+  capability: apply
+cue: named
+difficulty:
+- length

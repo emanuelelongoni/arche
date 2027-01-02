@@ -1,0 +1,23 @@
+id: logic.procedures.same-function
+kind: statement
+cluster: logic-procedures
+status: draft
+title: Whether two programs do the same can be confirmed in neither direction
+gist: Neither the pairs of equal programs nor the pairs of different ones can be listed.
+body: Neither the set of all pairs $(e,e')$ with $\varphi_e=\varphi_{e'}$ nor the set of all pairs with $\varphi_e\ne\varphi_{e'}$
+  is listable. This remains true if $e'$ is a fixed number of the constant function $0$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.universal
+  capability: read
+  reason: Two numbers in the list may belong to the same function.
+- atom: logic.diagonal.listable
+  capability: read
+  reason: What waiting confirms is a listable set.
+relations:
+- relation: contrasts-with
+  target: logic.diagonal.rice
+  reason: Rice's theorem gives only that the question is not decidable.

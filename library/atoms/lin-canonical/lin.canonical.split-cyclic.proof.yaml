@@ -1,0 +1,99 @@
+id: lin.canonical.split-cyclic.proof
+kind: proof
+cluster: lin-canonical
+status: draft
+title: A linear function that sees the end of the chain
+gist: The complement consists of the vectors whose whole path is invisible to one linear function.
+body: |-
+  *The idea*
+
+  The vectors $v,Tv,T^2v,\ldots$ form a chain that ends when $\mu_v$ closes it. Take a linear function that is $0$ on the chain except at its last member. A vector $x$ is put into the complement if this function is $0$ on the whole path $x,Tx,T^2x,\ldots$
+
+  *The argument*
+
+  For $V=\{0\}$ part (a) holds with $W=\{0\}$. Let $V\ne\{0\}$, let $d$ be the degree of $\mu_T$, so that $d\ge1$, and let $\mu_v=\mu_T$.
+
+  *Step 1.* There is a linear function $\varphi\colon V\to K$ with $\varphi(T^jv)=0$ for $0\le j<d-1$ and $\varphi(T^{d-1}v)=1$. The vectors $v,Tv,\ldots,T^{d-1}v$ are independent, because a relation between them would be an equation for $v$ of a degree less than $d$. Extend them to a basis and prescribe the values there.
+
+  *Step 2.* The set $W=\{x\in V:\varphi(T^jx)=0\text{ for all }j\ge0\}$ is a subspace that is invariant under $T$, and $\dim W\ge\dim V-d$. The invariance is clear, because the path of $Tx$ is a part of the path of $x$. Since $\mu_T(T)=0$, the operator $T^d$ is a combination of $1,T,\ldots,T^{d-1}$, and so is every higher power. So the $d$ conditions with $j<d$ imply all the others. Hence $W$ is the kernel of the linear map $V\to K^d$ with $x\mapsto(\varphi(x),\ldots,\varphi(T^{d-1}x))$, and the bound follows from [[grp.linear.rank-nullity]].
+
+  *Step 3.* The cyclic subspace $U$ of $v$ satisfies $U\cap W=\{0\}$. Let $x\in U$ and $x\ne0$. Then $x=g(T)v$ with a polynomial $g\ne0$ of degree $i<d$. Let $c\ne0$ be its leading coefficient. In $T^{d-1-i}x$ the vector $T^{d-1}v$ has the coefficient $c$, and all other terms are multiples of $T^jv$ with $j<d-1$. So $\varphi(T^{d-1-i}x)=c\ne0$, and $x\notin W$.
+
+  *Step 4.* We have $V=U\oplus W$. The dimension of $U$ is $d$. By the third step the sum $U+W$ is direct, and by the second its dimension is at least $d+(\dim V-d)=\dim V$.
+
+  *Step 5.* If $V\ne\{0\}$, then $V$ is a direct sum of cyclic subspaces as in (b). Use induction on $\dim V$. By [[lin.annihilate.vector]] there is a vector $v$ with $\mu_v=\mu_T$. Split $V=U\oplus W$ as in (a). If $W=\{0\}$, one piece is enough. Otherwise $\dim W<\dim V$, because $\dim U=d\ge1$. The induction hypothesis gives pieces of $W$ with polynomials $f_1\mid\cdots\mid f_{k-1}$, where $f_{k-1}$ is the minimal polynomial of the restriction of $T$ to $W$. As $\mu_T$ vanishes at this restriction, $f_{k-1}$ divides $\mu_T$. Put $u_k=v$ and $f_k=\mu_T$. $\blacksquare$
+
+  *Remarks*
+
+  For a nilpotent operator this is the proof of [[lin.operator.nilpotent-form]] by duality. The hypothesis $\mu_v=\mu_T$ is needed. For $Te_1=e_2$ and $Te_2=0$ the line of $e_2$ is cyclic and invariant, and no invariant line is a complement of it.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: lin.canonical.split-cyclic
+requires:
+- atom: lin.annihilate.vector
+  capability: apply
+  reason: Choose a vector whose polynomial is the minimal polynomial of the operator.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Bound from below the dimension of a space given by $d$ linear conditions.
+- atom: lin.dual.separate
+  capability: apply
+  reason: Prescribe the values of a linear function on independent vectors.
+relations:
+- relation: generalises
+  target: lin.operator.nilpotent-form
+  reason: For a nilpotent operator the argument is the proof by duality of the basis of chains.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There is a linear function $\varphi\colon V\to K$ with $\varphi(T^jv)=0$ for $0\le j<d-1$ and $\varphi(T^{d-1}v)=1$.
+  title: A function that sees the last vector
+- id: s2
+  output: The set $W=\{x\in V:\varphi(T^jx)=0\text{ for all }j\ge0\}$ is a subspace that is invariant under $T$,
+    and $\dim W\ge\dim V-d$.
+  title: The invisible vectors
+- id: s3
+  output: The cyclic subspace $U$ of $v$ satisfies $U\cap W=\{0\}$.
+  title: Nothing in common
+  after:
+  - s1
+  - s2
+- id: s4
+  output: We have $V=U\oplus W$.
+  title: Together they are everything
+  after:
+  - s2
+  - s3
+- id: s5
+  output: If $V\ne\{0\}$, then $V$ is a direct sum of cyclic subspaces as in (b).
+  title: One piece after the other
+  after:
+  - s4
+hypotheses:
+- hypothesis: $V$ has finite dimension
+  used_in:
+  - s2
+  - s4
+  - s5
+- hypothesis: $\mu_v=\mu_T$
+  used_in:
+  - s1
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Next/LinCanonical/Split.lean
+  declaration: Arche.Lessons.Next.LinCanonical.Split.splitCyclic
+  scope: 'Both parts for an operator on any finite-dimensional space over any field; the zero space is included
+    in part (a). The proof has the five steps of the text: a linear function that is 1 at the end of the chain and
+    0 before it, the invariant subspace of the vectors with an invisible path, the bound for its dimension by rank
+    and nullity, the leading coefficient that shows that nothing is in common, and induction on the dimension. The
+    vector with the whole minimal polynomial comes from the certified proof of lin.annihilate.vector; the remarks
+    are not formalised.'

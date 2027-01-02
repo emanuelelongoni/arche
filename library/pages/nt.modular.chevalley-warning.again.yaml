@@ -1,0 +1,27 @@
+- part: The statement
+  ask: What does the theorem ask of the polynomials, and what does it promise?
+  say: The field is finite, no polynomial has a constant term, and the degrees add up to less than the number of unknowns.
+    Then there is a common zero besides the origin.
+- part: Nine buttons
+  ask: Four dials with three positions, and nine buttons that turn them by fixed steps. Why can one press some of them and
+    leave all dials as they are?
+  say: Give each button an unknown modulo $3$, and press it if the unknown is not $0$. Its square is then $1$ or $0$. Each
+    dial gives an equation of degree at most two. The degrees add up to at most $8$, and there are nine unknowns.
+- part: The move it allows
+  ask: How does one turn a choice among objects into equations modulo $p$?
+  say: Each object gets an unknown $x$, and it is chosen if $x \ne 0$. Then $x^{p-1}$ is $1$ or $0$, and each condition on
+    a sum over the chosen objects becomes an equation of degree $p - 1$ without constant term.
+- part: Two proofs
+  ask: Both proofs use the polynomial that is $1$ at the common zeros and $0$ elsewhere. What does each do with it?
+  say: The first adds all its values. The degree is too small, so the sum is $0$, and the number of zeros is a multiple of
+    $p$. The second compares it with the polynomial that singles out the origin, which has the larger degree $n(q-1)$.
+- part: No condition can be spared
+  ask: Give an example without a second zero for each condition that is dropped.
+  say: 'With a constant term: $x^2 - 3$ modulo $7$, in three unknowns. With as many unknowns as the degree: $x^2 + y^2$ modulo
+    $3$. Over an infinite field: $x^2 + y^2 + z^2$ over the real numbers.'
+- part: Techniques
+  ask: How do you make a polynomial that is $1$ where $f$ is $0$, and $0$ elsewhere?
+  say: $1 - f^{p-1}$, since $c^{p-1} = 1$ for every class $c \ne 0$.
+- part: Its neighbours
+  ask: You know no zero of the system, but the degrees are small enough. What do you still know?
+  say: The number of common zeros is a multiple of the characteristic. It may be $0$.

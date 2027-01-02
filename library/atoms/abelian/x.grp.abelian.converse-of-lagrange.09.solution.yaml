@@ -16,6 +16,16 @@ references:
 - grp.abelian.cauchy-abelian.proof-induct-through-a-quotient
 - grp.foundations.order-of-element
 - grp.foundations.order-of-power
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: It gives $(bN)^k=b^kN$ and the identity coset $N$, so $b^k=e$ yields $(bN)^k=N$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Applied to the element $bN$ of $G/N$, it turns $(bN)^k=N$ into the statement that the order $p$ of $bN$ divides $k$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It gives the order of $b^{k/p}$ as $k/\gcd(k,k/p)=p$ once $p$ divides $k$.
 annotations:
   technique_note:
   - None from the registry. The step applies the criterion for $x^k = e$ in the quotient group.

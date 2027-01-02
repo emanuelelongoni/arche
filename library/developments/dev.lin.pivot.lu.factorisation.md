@@ -2,6 +2,9 @@
 id: dev.lin.pivot.lu.factorisation
 title: When is elimination a factorisation?
 status: draft
+mathematics: dev.lin.pivot.lu.factorisation/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 commission: factorisation in docs/proposals/levels/designs/elimination.yaml
 purpose: >-
   For a reader who can eliminate and knows determinants: how the steps of an elimination become a triangular factor,
@@ -73,7 +76,7 @@ None. We only subtract multiples of higher rows from lower rows. If the lower ro
 [^blocks]: ![blocks]
   The three upper left blocks of $A$, with one, two and three rows.
 
-At the end the block is triangular, and its determinant is the product of the first $k$ pivots. So the determinants of the blocks, the *leading principal minors*, determine the pivots in advance.
+At the end the block is triangular, and its determinant is the product of the first $k$ pivots. So, as long as no pivot is $0$, the determinants of the blocks, the *leading principal minors*, determine the pivots in advance.
 
 :::atom lin.pivot.lu-minors | The test
 Let $A$ be an invertible $n$ by $n$ matrix over a field, and let $\Delta_k$ be the determinant of the block in its first $k$ rows and columns. Put $\Delta_0 = 1$.
@@ -99,6 +102,8 @@ For which $t$ does the matrix with the rows $(1, 2, 1)$, $(2, t, 3)$, $(1, 1, 1)
 +++
 The minors are $1$, $t - 4$ and $1$. So it has one for all $t$ except $4$.
 :::
+
+::live lin-pivot/own-lu
 
 ::drills corner-blocks
 
@@ -130,6 +135,8 @@ There are two orders of the rows $(1, 0)$ and $(1, 1)$. Which of them have an LU
 +++
 Both. The top left entry is $1$ in either case, and the determinant is $1$ or $-1$. So both minors are different from $0$. One is free to choose the pivot, and in numerical work with real numbers one takes, among the entries that are still available in the column, the one with the largest absolute value, because small pivots make rounding errors grow.
 :::
+
+::live lin-pivot/own-lu show=orders
 
 ## The determinant is a by-product
 
@@ -182,7 +189,7 @@ Let $A = LDU$ be such a factorisation of an $n$ by $n$ matrix, and let $d_1, \ld
 
 If $d_1, \ldots, d_{n-1}$ are not $0$, the proof above still works, because an entry off the diagonal always meets one of these. If $d_k = 0$ for some $k < n$, then row $k$ of $DU$ is zero. So it does not matter how often it is added to row $k + 1$, and $L$ can be changed there. For the last row there is no row below, and so $d_n$ does no harm.
 
-This is about three factors. If a pivot is $0$, one cannot always take the pivots out of $U$. So for two factors one has to look at the matrix itself.
+This is about three factors. If a pivot is $0$, one cannot always take the pivots out of $U$. But for two factors the same condition decides: $A = LU$ is the only way exactly when the first $n - 1$ diagonal entries of $U$ are all different from $0$. If $u_{kk} = 0$ for some $k < n$, then row $k$ of $U$ begins with $k$ zeros. So one can add it to row $k + 1$, and $U$ stays upper triangular, while $L$ changes. If none of them is $0$, compare two ways $LU = L'U'$. The matrix $M = L'^{-1}L$ has ones on the diagonal and zeros above it, and $MU = U'$ has zeros below the diagonal. Go through the columns of $U$ from left to right: they show that $M$ has zeros below the diagonal too.
 
 ::drills how-many-ways
 

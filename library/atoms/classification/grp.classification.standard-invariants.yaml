@@ -17,3 +17,22 @@ source:
   first: 152
   last: 162
 references: []
+requires:
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: 'The theorem starts from an isomorphism $\varphi : G \to H$ and lists what it preserves.'
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Parts 1 and 4 compare the orders $|G|$ and $|H|$ and count subgroups of a given order.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part 3 says that $\varphi(g)$ has the same order as $g$, possibly infinite.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part 2 says that $G$ is abelian exactly when $H$ is.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part 5 says that $\varphi$ maps the centre $Z(G)$ onto $Z(H)$.
+- atom: grp.classification.isomorphism-invariant
+  capability: read
+  reason: The theorem concludes that the listed quantities are isomorphism invariants on the family of all groups.

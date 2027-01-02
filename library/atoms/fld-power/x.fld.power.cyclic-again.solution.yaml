@@ -1,0 +1,65 @@
+id: x.fld.power.cyclic-again.solution
+kind: solution
+cluster: fld-power
+status: draft
+title: Sums of the elements of the group
+gist: The sums of elements of the group form a finite ring in which one can divide, so they commute.
+body: |-
+  *The answer*
+
+  (b) No. The eight quaternions $\pm1,\pm i,\pm j,\pm k$ form a group that does not commute.
+
+  *The argument*
+
+  *Step 1.* In (a) the set $R$ of all sums $\sum_{g\in G}m_gg$ with whole numbers $m_g$ is a finite subring of $D$. It contains $1\in G$, and it is closed under differences. The product of two such sums is one again, since $G$ is closed under products. Because $p\cdot1=0$, only the $m_g$ modulo $p$ matter. So $R$ has at most $p^{|G|}$ elements.
+
+  *Step 2.* Every nonzero element $x$ of $R$ has an inverse in $R$. The map $y\mapsto xy$ from $R$ to $R$ is injective, because $x$ has an inverse in $D$. Since $R$ is finite, the map is also surjective, so $xy=1$ for some $y\in R$. This $y$ is the inverse of $x$ in $D$. So $R$ is a finite division ring.
+
+  *Step 3.* The group $G$ is cyclic. By [[ring.witt.wedderburn]] $R$ is commutative, so it is a field, and $G$ is a finite subgroup of $R^\times$. By [[grp.abelian.finite-subgroup-of-field-cyclic]] it is cyclic.
+
+  *Step 4.* In (b) the claim fails. In the quaternions $\pm1,\pm i,\pm j,\pm k$ form a group with $ij=-ji\ne ji$ [[grp.foundations.false-finite-subgroup-of-division-ring.witness]]. The first step fails: the sums with whole coefficients are infinitely many. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.fld.power.cyclic-again
+requires:
+- atom: ring.witt.wedderburn
+  capability: apply
+  reason: Every finite division ring is commutative.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: Finite groups of nonzero elements in a field are cyclic.
+- atom: grp.foundations.false-finite-subgroup-of-division-ring.witness
+  capability: read
+  reason: The quaternions and their eight elements.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In (a) the set $R$ of all sums $\sum_{g\in G}m_gg$ with whole numbers $m_g$ is a finite subring of $D$.
+  title: A finite ring
+- id: s2
+  output: Every nonzero element $x$ of $R$ has an inverse in $R$.
+  title: Division inside it
+  after:
+  - s1
+- id: s3
+  output: The group $G$ is cyclic.
+  title: The group
+  after:
+  - s2
+- id: s4
+  output: In (b) the claim fails.
+  title: Characteristic zero
+lean:
+  path: lean/Arche/Lessons/Next/N3Finite/CyclicAgain.lean
+  declaration: Arche.Lessons.Next.N3Finite.CyclicAgain.cyclic_again
+  scope: '(a) for every division ring and every finite subgroup of its nonzero elements, by the steps of the prose:
+    the ring of sums has at most p^|G| elements, it has inverses, it commutes by the certificate of ring.witt.wedderburn.proof,
+    and the group is cyclic by that of grp.abelian.finite-subgroup-of-field-cyclic. The bound and the inverses are
+    separate lemmas. (b) in the real quaternions: no multiple of 1 vanishes, the eight elements form a group with
+    ij = -ji, not equal to ji, which is not cyclic, and the sums with whole coefficients are infinitely many.'

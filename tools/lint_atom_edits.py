@@ -10,7 +10,8 @@ request, under "Edit lint", or undoes it. Paste the table into the pull request.
 
 Rules that read one atom apply to atoms that record a `title`, which is how an atom
 written to library/CONTRACT.md is told from an inherited one. Rules that compare an
-edit with its base apply to every edited atom.
+edit with its base apply to every edited atom, and so does the rule against calling a
+proof by a letter.
 """
 import argparse
 import re
@@ -28,6 +29,7 @@ POSITIONAL = re.compile(
     r"|the (?:above|foregoing)\b|Exercise \d|Proof [A-Z]\b"
     r"|(?:the|this) (?:last|previous|preceding) (?:step|proof|section|exercise|problem|lemma|theorem|example|part))",
     re.I)
+PROOF_LETTER = re.compile(r"\bProofs?\s+[A-H]\b")
 DANGLING = re.compile(r"\b(?:grp\.[a-z-]+|tech|x\.grp\.[a-z-]+)\.(?![a-z0-9])")
 STEP_NUMBER = re.compile(r"\b[Ss]teps? \d")
 STOCK_LIMIT = 4      # the same reason on this many changed atoms is a template, not a reason
@@ -63,6 +65,28 @@ def reasons(atom):
             yield "techniques", row["citation"]
 
 
+def earlier(base, paths, root=ROOT):
+    """The text of each path at base, from one git process instead of one for each file."""
+    got = subprocess.run(["git", "cat-file", "--batch"], cwd=root, capture_output=True, check=True,
+                         input="".join(f"{base}:{path}\n" for path in paths).encode()).stdout
+    texts, at = {}, 0
+    for path in paths:
+        end = got.index(b"\n", at)
+        size = int(got[at:end].split()[-1])
+        texts[path] = got[end + 1:end + 1 + size].decode()
+        at = end + size + 2
+    return texts
+
+
+def named(text):
+    """Every ID that a text could name: a run of ID characters, or its start before a full stop that ends a sentence."""
+    ids = set()
+    for run in re.findall(r"(?<![\w.-])[\w.-]+", text):
+        ids.add(run)
+        ids.update(run[:m.start()] for m in re.finditer(r"\.(?![a-z])", run))
+    return ids
+
+
 def lint(new, old, shown=None):
     """Findings for one branch.
 
@@ -84,6 +108,10 @@ def lint(new, old, shown=None):
         hit = DANGLING.search(flat(atom))
         if hit and not DANGLING.search(flat(before)):
             errors.append((key, "dangling-prefix", f"'{hit.group(0)}' is a cluster prefix with no atom after it"))
+        hit = PROOF_LETTER.search(flat(atom))
+        if hit:
+            errors.append((key, "proof-letter", f"'{hit.group(0)}': a letter tells the reader nothing; "
+                           "say what the proof does (“the counting proof”) or give its established name"))
 
         if "title" in atom:
             hit = POSITIONAL.search(body)
@@ -147,7 +175,7 @@ def lint(new, old, shown=None):
 
 def collect(base, root=ROOT):
     base = git("merge-base", base, "HEAD", root=root).strip()
-    new, old = {}, {}
+    new, old, edited = {}, {}, {}
     for line in git("diff", "--name-status", "--no-renames", base, "--", "library/atoms", root=root).splitlines():
         status, path = line.split("\t")
         if status == "D" or not path.endswith(".yaml"):
@@ -155,15 +183,16 @@ def collect(base, root=ROOT):
         atom = yaml.load((root / path).read_text(encoding="utf-8"), Loader=LOADER)
         new[atom["id"]] = atom
         if status == "M":
-            old[atom["id"]] = yaml.load(git("show", f"{base}:{path}", root=root), Loader=LOADER)
+            edited[path] = atom["id"]
+    for path, text in earlier(base, list(edited), root).items():
+        old[edited[path]] = yaml.load(text, Loader=LOADER)
     shown = defaultdict(set)
     home = root / "library/developments"
     for page in home.glob("**/*"):
         if page.suffix in {".md", ".yaml"} and page.name != "README.md":
             text = page.read_text(encoding="utf-8")
-            for key in new:
-                if re.search(rf"(?<![\w.-]){re.escape(key)}(?![\w-]|\.[a-z])", text):
-                    shown[key].add(page.relative_to(home).parts[0].removesuffix(".md"))
+            for key in named(text) & new.keys():
+                shown[key].add(page.relative_to(home).parts[0].removesuffix(".md"))
     return new, old, shown
 
 

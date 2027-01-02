@@ -1,0 +1,42 @@
+id: comb.pairs.regular-infinite.proof
+kind: proof
+cluster: comb-pairs
+status: draft
+title: Count finite groups on both sides
+gist: Every finite group has enough candidates, so each side can be served alone, and then both can.
+body: |-
+  *The argument*
+
+  *Step 1.* There are a matching in $E$ that covers $A$ and one that covers $B$. Let $S\subseteq A$ be finite. The $k|S|$ pairs with an element in $S$ have their other elements in $N(S)$, and each of these belongs to only $k$ pairs. So $k|S|\le k|N(S)|$. Each $a$ has $k$ candidates, a finite number. By [[comb.order.hall-infinite]] there is a matching that covers $A$. The same argument holds for $B$.
+
+  *Step 2.* There is a bijection as claimed. By [[comb.pairs.both-sides]] with $A_0=A$ and $B_0=B$ some matching in $E$ covers all elements of both sets. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.pairs.regular-infinite
+requires:
+- atom: comb.order.hall-infinite
+  capability: apply
+  reason: Finite groups are enough if every list is finite.
+- atom: comb.pairs.both-sides
+  capability: apply
+  reason: It joins the matchings of the two sides.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are a matching in $E$ that covers $A$ and one that covers $B$.
+  title: Each side alone
+- id: s2
+  output: There is a bijection as claimed.
+  title: Both sides
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N7Pairs/Infinite.lean
+  declaration: Arche.Lessons.Next.N7Pairs.Infinite.regularInfinite
+  scope: The full statement for any two sets and every k ≥ 1. As in the prose, the pairs at a finite set are counted,
+    the certified theorem of Hall for infinitely many finite choices is applied to each side, and the two matchings
+    are joined by comb.pairs.both-sides.

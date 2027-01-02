@@ -21,6 +21,28 @@ references:
 - grp.series.chief-series
 - tech.search-the-small-groups-first
 - x.grp.series.groups-with-operators.06
+requires:
+- atom: grp.zoo.a4
+  capability: apply
+  reason: The witness takes $G=A_4$ and $H=V_4$, so the elements and the normal four-subgroup of $A_4$ are needed.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: The list $1$, $V_4$, $A_4$ of normal subgroups of $A_4$ shows that nothing normal lies strictly between $1$ and $V_4$.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: Exhibiting $L$ as a proper non-trivial normal subgroup shows that $V_4$ is not simple, so the conclusion $H/K$ simple fails.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Since $V_4$ is abelian, every subgroup of $V_4$, in particular $L$, is normal in $V_4$.
+- atom: grp.series.pair-v4-alone-and-v4-in-a4
+  capability: apply
+  reason: The same subgroup $L$ is not normal in $A_4$, which is the counterexample to step (B).
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The assertion that steps (A), (C) and (D) are correct uses the correspondence between subgroups above $K$ and subgroups of the quotient $G/K$.
+- atom: grp.series.operator-composition-series
+  capability: read
+  reason: The closing distinction between $G$-simple and simple uses the meaning of $W$-simple for a group with operators.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] (the witness $A_4$ comes from the standard list of small groups).'

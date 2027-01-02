@@ -33,10 +33,32 @@ references:
 - grp.sylow.normaliser-self-normalising
 - tech.act-by-conjugation-on-subgroups
 - tech.induct-on-the-order
+requires:
+- atom: grp.foundations.finitely-generated-has-maximal
+  capability: apply
+  reason: If $P$ is not normal, the proper subgroup $N_G(P)$ of the finite group $G$ lies in a maximal subgroup $M$.
+- atom: grp.sylow.sylow-subgroup
+  capability: apply
+  reason: Since $P$ has the full power of $p$ and lies in $M$, it is also a Sylow $p$-subgroup of $M$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: 'It gives $n_p = [G : N_G(P)] \equiv 1 \pmod p$, applied both in $G$ and in $M$.'
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: 'It gives $[G : N_G(P)] = [G : M]\,[M : N_G(P)]$, from which $q \equiv 1 \pmod p$.'
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Maximal subgroups of $G/P$ come from maximal subgroups of $G$ containing $P$ with the same index, so induction applies.
+- atom: grp.solvable.p-groups-solvable
+  capability: apply
+  reason: It shows that the normal Sylow subgroup $P$ is solvable.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: A group with a solvable normal subgroup $P$ and solvable quotient $G/P$ is solvable.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-subgroups]], [[tech.induct-on-the-order]].'
   related_uses:
   - Comparing the Sylow count of $G$ with that of a subgroup containing the normaliser also proves that
     a subgroup containing $N_G(P)$ is self-normalising ([[grp.sylow.normaliser-self-normalising]]). The
-    induction through a normal Sylow subgroup is Step 2 of Proof B of [[grp.solvable.supersolvable-sylow-tower]].
+    induction through a normal Sylow subgroup is Step 2 of the largest-prime proof of [[grp.solvable.supersolvable-sylow-tower]].

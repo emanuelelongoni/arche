@@ -49,8 +49,13 @@ annotations:
   - '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.generators-of-sn]], [[grp.permutations.sign]],
     [[grp.homs.homomorphism]].'
   packaging:
-  - 'Direct: a homomorphism is fixed by its values on a generating set, and here all the generators are
-    conjugate.'
+  - 'Direct: a homomorphism is fixed by its values on a generating set, and here all the generators are conjugate.'
+techniques:
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: The transpositions generate $S_n$ and are all conjugate, so a homomorphism to an abelian group has one
+    value $a$ on all of them. This $a$ fixes the map, and it must satisfy $a^2 = 1$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.permutations.conjugacy-is-cycle-type
   capability: apply
@@ -64,3 +69,12 @@ requires:
 - atom: grp.permutations.sign
   capability: apply
   reason: Read the parity from the sign and factor the constructed homomorphism through the sign.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSign/SignUnique.lean
+  declaration: Arche.Lessons.CertFour.PermSign.SignUnique.homomorphismsToAbelianGroups
+  scope: 'Statement for n >= 2 and an abelian group A: a homomorphism f from Perm (Fin n) to A has a = f((1 2))
+    with a^2 = 1, takes the value a on every transposition, 1 on even and a on odd permutations; every a with a^2
+    = 1 gives such a homomorphism; f -> f((1 2)) is a bijection onto the solutions of a^2 = 1; every f is psi after
+    sgn for a homomorphism psi from the units of the integers; a homomorphism to these units is onto if and only
+    if it is sgn, and otherwise it is trivial. Proof as in the atom: transpositions are conjugate (Mathlib), values
+    on words of transpositions, the homomorphism psi checked on four products.'

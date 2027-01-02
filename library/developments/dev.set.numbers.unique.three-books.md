@@ -5,6 +5,8 @@ status: draft
 commission: the reading "only-one-line" of the inquiry "numbers" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.set.numbers.unique.three-books/checks/
 mathematics: dev.set.numbers.unique.three-books/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -22,7 +24,7 @@ A class of sequences is not a set of fractions, and neither is a sequence of dig
 
 The first book we know: [sequences that settle](/read/dev.set.numbers.reals.three-dots) are taken as numbers, and two of them are the same number if their differences go to $0$.
 
-The second book goes back to an idea of Richard Dedekind. In it a real number *is* a set $A$ of fractions. The set is not empty, and it does not contain all fractions. With each fraction it contains all smaller ones, and it has no largest member. The number $\sqrt{2}$ is the set of all fractions that are negative or have a square less than $2$.
+The second book goes back to [an idea of Richard Dedekind](https://www.gutenberg.org/ebooks/21016). In it a real number *is* a set $A$ of fractions. The set is not empty, and it does not contain all fractions. With each fraction it contains all smaller ones, and it has no largest member. The number $\sqrt{2}$ is the set of all fractions that are negative or have a square less than $2$.
 
 In the third book a real number is an integer and after it a sequence of digits, such as $3.14159\dots$, and those in which from some place on there are only nines are forbidden. The digits are always added to the integer. So $-0.5$ is the integer $-1$ and after it the digits $5, 0, 0, \dots$
 
@@ -169,6 +171,8 @@ But one of them is positive, and the other is not! Yes, and so in the small worl
   The point $(a, b)$ stands for $a + b \sqrt{2}$, to the right $a$ and upwards $b$. Dark points are positive, hollow ones negative or $0$. On the slanted line $a + b\sqrt{2}$, or $a - b\sqrt{2}$, would be $0$. The upper picture shows the usual order, the lower one the other. The map $\tau$ is the mirror between them.
 
 Now go up to the real numbers. Here $\sqrt{2}$ has a root of its own, and $-\sqrt{2}$ has none. Whoever can calculate finds out: *look which of the two is a square.* By filling the gaps we have got new numbers, and among them a root of every positive one. So calculation now sees the order, and every single number can be told from every other: between the two there is a fraction $r$, and one of them is $r$ plus a square, and the other is not. Each has its place, and nobody can change places with anybody.
+
+::live set-numbers/orders
 
 (If one then adds a root of $-1$, the game begins anew. There are two such roots, $i$ and $-i$, and [no calculation prefers one](/read/dev.fld.embeddings.splitting-unique.no-preferred-root).)
 

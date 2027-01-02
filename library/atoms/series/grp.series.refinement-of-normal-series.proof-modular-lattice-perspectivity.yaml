@@ -3,11 +3,11 @@ kind: proof
 cluster: series
 status: draft
 body: |-
-  **Proof B of the theorem on normal series: a computation in a modular lattice.**
+  **Proof of the theorem on normal series: a computation in a modular lattice.**
 
   *Idea.* Forget the elements. The normal subgroups of $G$ form a modular lattice, and the computation in each cell of the grid uses nothing but the modular law. Group theory enters once, at the end: the second isomorphism theorem makes a perspective pair of quotients isomorphic.
 
-  *The lattice.* Let $\mathcal{L}$ be the set of normal subgroups of $G$, ordered by inclusion. For $P, Q \in \mathcal{L}$ write $P \wedge Q = P \cap Q$ and $P \vee Q = PQ$; both lie in $\mathcal{L}$ (Proof A), and they are the greatest lower and least upper bounds of $P$ and $Q$ in $\mathcal{L}$. By [[grp.order.modular-lattice]], $\mathcal{L}$ is modular: if $P \le R$ then $P \vee (Q \wedge R) = (P \vee Q) \wedge R$, which for normal subgroups is Dedekind's law $P(Q \cap R) = PQ \cap R$ ([[grp.cosets.dedekind-law]]).
+  *The lattice.* Let $\mathcal{L}$ be the set of normal subgroups of $G$, ordered by inclusion. For $P, Q \in \mathcal{L}$ write $P \wedge Q = P \cap Q$ and $P \vee Q = PQ$; both lie in $\mathcal{L}$ (the grid proof), and they are the greatest lower and least upper bounds of $P$ and $Q$ in $\mathcal{L}$. By [[grp.order.modular-lattice]], $\mathcal{L}$ is modular: if $P \le R$ then $P \vee (Q \wedge R) = (P \vee Q) \wedge R$, which for normal subgroups is Dedekind's law $P(Q \cap R) = PQ \cap R$ ([[grp.cosets.dedekind-law]]).
 
   *The chains.* The series $\mathcal{H}$ and $\mathcal{K}$ are chains $G = H_0 \ge \cdots \ge H_m = 1$ and $G = K_0 \ge \cdots \ge K_n = 1$ in $\mathcal{L}$, with $G$ the greatest element and $1$ the least. Put $H_{i,j} = H_{i+1} \vee (H_i \wedge K_j)$ for $i < m$ and $0 \le j \le n$. Then $H_{i,0} = H_{i+1} \vee (H_i \wedge G) = H_{i+1} \vee H_i = H_i$, because $H_{i+1} \le H_i$; and $H_{i,n} = H_{i+1} \vee (H_i \wedge 1) = H_{i+1} \vee 1 = H_{i+1}$. If $j \le j'$ then $K_{j'} \le K_j$, so $H_i \wedge K_{j'} \le H_i \wedge K_j$ and $H_{i,j'} \le H_{i,j}$. So, listed with $i$ outer and $j$ inner as in part 2 of [[grp.series.butterfly-grid]], the $H_{i,j}$ form a chain of length $mn$ in $\mathcal{L}$, which passes through $H_i$ at position $in$ for every $i \le m$; that is the index condition for a refinement of $\mathcal{H}$. Every term lies in $\mathcal{L}$, so it is normal in $G$, and in particular normal in the term before it: the chain is a normal series. The same holds for the $K_{j,i} = K_{j+1} \vee (K_j \wedge H_i)$, with the letters exchanged.
 
@@ -22,36 +22,36 @@ body: |-
 
   So the interval from $w = H_{i,j+1}$ up to $H_{i,j} = u \vee w$ and the interval from $d = u \wedge w$ up to $u$ are the two opposite sides of the parallelogram with corners $u \wedge w$, $u$, $w$, $u \vee w$. The elements $u$ and $d$ do not change when the letters $H$ and $K$ are exchanged, so the same holds for $K_{j,i+1}$ and $K_{j,i}$.
 
-  *Back to groups.* For normal subgroups $P$ and $Q$ of $G$, the quotients $PQ/Q$ and $P/(P \cap Q)$ are perspective (case 1 of [[grp.series.perspective-factors]] with $A = PQ$, $B = Q$, $C = P$), hence isomorphic by [[grp.homs.second-isomorphism]]. With $P = u$ and $Q = w$ this says that $H_{i,j}/H_{i,j+1}$ is perspective to $X_{i,j}/Y_{i,j}$, and likewise $K_{j,i}/K_{j,i+1}$. What remains is bookkeeping of positions, which uses neither elements nor the grid theorem: the bijection $\sigma(in + j) = jm + i$ of $\lbrace 0, \dots, mn - 1 \rbrace$ sends the $(i,j)$ factor of the first chain to the $(j,i)$ factor of the second, which is isomorphic to it, so the two refinements are equivalent; and deleting repeated terms, as in Proof A of [[grp.series.schreier-refinement]], removes the same number of trivial factors from each side and keeps the remaining terms, which are still normal in $G$. $\blacksquare$
+  *Back to groups.* For normal subgroups $P$ and $Q$ of $G$, the quotients $PQ/Q$ and $P/(P \cap Q)$ are perspective (case 1 of [[grp.series.perspective-factors]] with $A = PQ$, $B = Q$, $C = P$), hence isomorphic by [[grp.homs.second-isomorphism]]. With $P = u$ and $Q = w$ this says that $H_{i,j}/H_{i,j+1}$ is perspective to $X_{i,j}/Y_{i,j}$, and likewise $K_{j,i}/K_{j,i+1}$. What remains is bookkeeping of positions, which uses neither elements nor the grid theorem: the bijection $\sigma(in + j) = jm + i$ of $\lbrace 0, \dots, mn - 1 \rbrace$ sends the $(i,j)$ factor of the first chain to the $(j,i)$ factor of the second, which is isomorphic to it, so the two refinements are equivalent; and deleting repeated terms, as in the grid proof of [[grp.series.schreier-refinement]], removes the same number of trivial factors from each side and keeps the remaining terms, which are still normal in $G$. $\blacksquare$
 source:
   path: lessons/groups/series/04-schreier-refinement.md
   first: 312
   last: 338
 cited_uses:
 - atom: grp.cosets.dedekind-law
-  citation: '[[grp.order.modular-lattice]], [[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]],
-    [[grp.series.perspective-factors]], [[grp.series.refinement]], [[grp.series.schreier-refinement.proof-butterfly-grid]]
-    (for the bookkeeping of positions only).'
+  citation: '[[grp.order.modular-lattice]], [[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]], [[grp.series.perspective-factors]],
+    [[grp.series.refinement]], [[grp.series.schreier-refinement.proof-butterfly-grid]] (for the bookkeeping of positions
+    only).'
 - atom: grp.homs.second-isomorphism
-  citation: '[[grp.order.modular-lattice]], [[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]],
-    [[grp.series.perspective-factors]], [[grp.series.refinement]], [[grp.series.schreier-refinement.proof-butterfly-grid]]
-    (for the bookkeeping of positions only).'
+  citation: '[[grp.order.modular-lattice]], [[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]], [[grp.series.perspective-factors]],
+    [[grp.series.refinement]], [[grp.series.schreier-refinement.proof-butterfly-grid]] (for the bookkeeping of positions
+    only).'
 - atom: grp.order.modular-lattice
-  citation: '[[grp.order.modular-lattice]], [[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]],
-    [[grp.series.perspective-factors]], [[grp.series.refinement]], [[grp.series.schreier-refinement.proof-butterfly-grid]]
-    (for the bookkeeping of positions only).'
+  citation: '[[grp.order.modular-lattice]], [[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]], [[grp.series.perspective-factors]],
+    [[grp.series.refinement]], [[grp.series.schreier-refinement.proof-butterfly-grid]] (for the bookkeeping of positions
+    only).'
 - atom: grp.series.perspective-factors
-  citation: '[[grp.order.modular-lattice]], [[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]],
-    [[grp.series.perspective-factors]], [[grp.series.refinement]], [[grp.series.schreier-refinement.proof-butterfly-grid]]
-    (for the bookkeeping of positions only).'
+  citation: '[[grp.order.modular-lattice]], [[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]], [[grp.series.perspective-factors]],
+    [[grp.series.refinement]], [[grp.series.schreier-refinement.proof-butterfly-grid]] (for the bookkeeping of positions
+    only).'
 - atom: grp.series.refinement
-  citation: '[[grp.order.modular-lattice]], [[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]],
-    [[grp.series.perspective-factors]], [[grp.series.refinement]], [[grp.series.schreier-refinement.proof-butterfly-grid]]
-    (for the bookkeeping of positions only).'
+  citation: '[[grp.order.modular-lattice]], [[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]], [[grp.series.perspective-factors]],
+    [[grp.series.refinement]], [[grp.series.schreier-refinement.proof-butterfly-grid]] (for the bookkeeping of positions
+    only).'
 - atom: grp.series.schreier-refinement.proof-butterfly-grid
-  citation: '[[grp.order.modular-lattice]], [[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]],
-    [[grp.series.perspective-factors]], [[grp.series.refinement]], [[grp.series.schreier-refinement.proof-butterfly-grid]]
-    (for the bookkeeping of positions only).'
+  citation: '[[grp.order.modular-lattice]], [[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]], [[grp.series.perspective-factors]],
+    [[grp.series.refinement]], [[grp.series.schreier-refinement.proof-butterfly-grid]] (for the bookkeeping of positions
+    only).'
 proves: grp.series.refinement-of-normal-series
 scope_review: reconciled
 references:
@@ -66,15 +66,14 @@ references:
 annotations:
   uses_note:
   - '[[grp.order.modular-lattice]], [[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]], [[grp.series.perspective-factors]],
-    [[grp.series.refinement]], [[grp.series.schreier-refinement.proof-butterfly-grid]] (for the bookkeeping
-    of positions only).'
+    [[grp.series.refinement]], [[grp.series.schreier-refinement.proof-butterfly-grid]] (for the bookkeeping of positions
+    only).'
   packaging:
   - Direct; a computation in a lattice, then one translation.
 requires:
 - atom: grp.cosets.normal-intersection-and-product
   capability: apply
-  reason: Compute the meet and join of normal subgroups by intersection and product inside the same normal
-    lattice.
+  reason: Compute the meet and join of normal subgroups by intersection and product inside the same normal lattice.
 - atom: grp.order.modular-lattice
   capability: apply
   reason: Use the modular identity to identify the common meet of the two opposite sides of each cell.
@@ -86,5 +85,11 @@ requires:
   reason: Turn each perspective pair of quotients into an isomorphic pair.
 - atom: grp.series.refinement
   capability: apply
-  reason: Read off inclusion of the original chains at the specified positions and compare factors via cell
-    transposition.
+  reason: Read off inclusion of the original chains at the specified positions and compare factors via cell transposition.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/RefineNormalSeries.lean
+  declaration: Arche.Lessons.GroupSeries.RefineNormalSeries.by_modular_lattice
+  scope: 'The same full claim as for the grid proof, by the lattice computation of the prose: the two equalities
+    of a cell are proved for two chains in an arbitrary modular lattice, the normal subgroups of G are shown to
+    form a modular lattice by Dedekind''s law, and the two equalities then give perspective quotients. Only the
+    bookkeeping of positions, the end terms and the deletion of repeated terms are lemmas shared with the grid proof.'

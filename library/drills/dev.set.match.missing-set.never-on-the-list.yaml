@@ -1,0 +1,376 @@
+owner: dev.set.match.missing-set.never-on-the-list
+piles:
+- name: game
+  title: Disagree with every row
+  show: 2
+  place: after the paragraph on other places than the diagonal
+  note: >-
+    *One reason for each row.* A new row is safe if you can name, for every old row, a place at which the two differ.
+    Two old rows may need different signs, so do not let them share a place.
+  items:
+  - id: dev.set.match.missing-set.never-on-the-list/exchange-the-diagonal
+    marks:
+      purpose: make-a-missing-row
+      capability: apply
+      about:
+      - set.match.missing-set
+      needs: []
+      world: rows of signs
+      load: 1
+      belief: The missing row must differ from the others at every place.
+    form: numbers
+    question: >-
+      Four rows of four signs are given: $0110$, $1101$, $0010$, $1110$. Exchange the signs on the diagonal, that
+      is, take the first sign of the first row, the second of the second, and so on, and replace each by the other.
+      Which four signs do you get?
+    rows:
+    - first
+    - second
+    - third
+    - fourth
+    answer:
+    - 1
+    - 0
+    - 0
+    - 1
+    explanation: >-
+      On the diagonal stand $0,1,1,0$. Exchanged, they give $1,0,0,1$. This row agrees with $1101$ at three places.
+      That does not matter, because it differs from it at the second one.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.match.missing-set.never-on-the-list/which-places
+    marks:
+      purpose: make-a-missing-row
+      capability: recognise
+      about:
+      - set.match.missing-set
+      needs: []
+      world: endless rows
+      load: 2
+      belief: Only the diagonal works.
+    form: choice
+    many: true
+    question: >-
+      An endless list of endless rows of zeros and ones is given, and one wants to write a new row that differs
+      from all of them. For each $i=1,2,3,\dots$ one takes the sign of the $i$-th row at a certain place and writes
+      the other sign there. Which choices of places always work, whatever the rows are?
+    options:
+    - place $2i$ for row $i$
+    - place $1$ for every row
+    - place $i+5$ for row $i$
+    - place $\frac{i+1}2$ for odd $i$ and place $\frac i2$ for even $i$
+    notes:
+    - ''
+    - What if the first row begins with $0$ and the second with $1$?
+    - ''
+    - Which place do the rows $1$ and $2$ get?
+    answer:
+    - 0
+    - 2
+    explanation: >-
+      It is enough that no two rows share a place. The places $2i$ and $i+5$ are different for different $i$. The
+      first signs or odd places of the new row are then free. If all rows use the place $1$, the rows $0\dots$ and
+      $1\dots$ need different signs there. In the last case the rows $1$ and $2$ share the place $1$, and the same
+      difficulty arises.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.match.missing-set.never-on-the-list/seven-rows
+    marks:
+      purpose: make-a-missing-row
+      capability: explain
+      about:
+      - set.match.missing-set
+      needs: []
+      world: rows of signs
+      load: 2
+      belief: The game can be won against any number of rows.
+    form: yesno
+    question: >-
+      The game with rows of six signs is played with *seven* rounds. In each round I write a row, and you answer
+      with one sign as long as your row is not full. Can you still be sure to win?
+    answer: false
+    explanation: >-
+      After six rounds your row is full, and I can see it. In the seventh round I simply copy it. You have only
+      six places, so you cannot reserve a place for each of seven rows. For endless rows there is a place for each
+      row of an endless list, and nobody ever sees your finished row.
+    lean:
+      status: open
+      scope: To be written.
+- name: numbers
+  title: A new row, a new number?
+  show: 2
+  place: after the box on intervals
+  note: >-
+    *Is the new thing one of those that were listed?* After every diagonal ask two things. Is it different from
+    all things on the list, and not only written differently? And does it belong to those of which the list should
+    have all?
+  items:
+  - id: dev.set.match.missing-set.never-on-the-list/fault-binary
+    marks:
+      purpose: complete-diagonal
+      capability: explain
+      about:
+      - set.match.false-binary-flip
+      needs: []
+      world: real numbers
+      load: 2
+      belief: A new row of digits is always a new number.
+    form: fault
+    question: Which is the first line that does not follow?
+    lines:
+    - Let $x_1,x_2,\dots$ be numbers between $0$ and $1$, each written in base two.
+    - >-
+      The row of digits $y$ that has at each place $n$ the other digit than $x_n$ differs from the row of every
+      $x_n$.
+    - So the number $y$ differs from every $x_n$.
+    - So no list contains all numbers between $0$ and $1$.
+    answer: 2
+    explanation: >-
+      The row $y$ is new, but a number can have two rows of digits in base two, such as $0.1000\dots$ and $0.0111\dots$
+      So line 3 does not follow from line 2. The conclusion is true all the same. To repair the proof,
+      use the diagonal only for rows of zeros and ones, not for numbers: no list contains all these rows. Then read
+      each row in base ten as a number $h$. Different rows give different $h$, and the numbers $\frac{1+h}2$ lie strictly
+      between $0$ and $1$. So a list of all numbers between $0$ and $1$ would contain all of these, and would give
+      a list of all rows.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.match.missing-set.never-on-the-list/fault-fractions
+    marks:
+      purpose: complete-diagonal
+      capability: explain
+      about:
+      - set.match.missing-set
+      needs: []
+      world: fractions
+      load: 2
+      belief: The diagonal shows that every infinite set is uncountable.
+    form: fault
+    question: >-
+      Somebody "proves" that the fractions between $0$ and $1$ are uncountable. Which is the first line that does
+      not follow?
+    lines:
+    - >-
+      Suppose that $x_1,x_2,\dots$ is a list of all fractions between $0$ and $1$, written in decimals.
+    - >-
+      Let $z$ have the digit $1$ at the place $n$ if $x_n$ has another digit there, and the digit $2$ if $x_n$ has
+      a $1$ there.
+    - Then $z$ is different from all $x_n$.
+    - So $z$ is a fraction between $0$ and $1$ that is missing from the list.
+    answer: 3
+    explanation: >-
+      The number $z$ is different from all fractions on the list. But is it a fraction? It lies between
+      $0$ and $1$, and the list contains all fractions between $0$ and $1$. So $z$ is certainly none. And its digits
+      never become periodic: if they repeated after $m$ places with the period $p$, then $10^{m+p}z$ and $10^mz$ would have
+      the same digits behind the point, their difference would be a whole number, and $z$ would be a fraction. Here the diagonal produces a new number.
+      One has to check that it is one of the things that were to be listed.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.match.missing-set.never-on-the-list/which-uncountable
+    marks:
+      purpose: complete-diagonal
+      capability: recognise
+      about:
+      - top.trace.interval-uncountable
+      needs: []
+      world: sets of sequences
+      load: 2
+      belief: Endless sequences are always uncountably many.
+    form: choice
+    many: true
+    question: Which of these sets of endless sequences are uncountable?
+    options:
+    - the sequences of zeros and ones without two neighbouring ones
+    - the sequences of natural numbers that are constant from some place on
+    - the sequences of zeros and ones that repeat one finite block for ever
+    - the sequences of natural numbers in which no member is larger than the one before
+    notes:
+    - ''
+    - How much must one say to describe one of them?
+    - How much must one say to describe one of them?
+    - How often can such a sequence become smaller?
+    answer:
+    - 0
+    explanation: >-
+      Sequences of zeros and ones that contain no two neighbouring ones are still too many: put any row of zeros
+      and ones on the odd places and zeros on the even ones. Sequences that become constant are known from a finite
+      beginning and the constant, so they have finite names. The same holds for sequences that repeat a block for
+      ever. For the last set, a falling sequence of natural numbers can go down only finitely often, and so it becomes
+      constant.
+    lean:
+      status: open
+      scope: To be written.
+- name: missing
+  title: Who is in the missing set?
+  show: 2
+  place: after the pause on the set of all sets
+  note: >-
+    *Ask each element about itself.* To decide whether $x$ belongs to $D$, look only at the subset attached to $x$,
+    and there only at $x$.
+  items:
+  - id: dev.set.match.missing-set.never-on-the-list/find-d
+    marks:
+      purpose: missing-set
+      capability: apply
+      about:
+      - set.match.missing-set
+      needs: []
+      world: finite sets
+      load: 1
+      belief: D consists of the elements that lie in no subset at all.
+    form: choice
+    question: >-
+      To the elements of $X=\lbrace1,2,3,4\rbrace$ subsets are attached: $\varphi(1)=\lbrace2,3\rbrace$, $\varphi(2)=\lbrace2\rbrace$,
+      $\varphi(3)=\varnothing$, $\varphi(4)=\lbrace1,2,3,4\rbrace$. Which set consists of all $x$ that do not belong
+      to $\varphi(x)$?
+    options:
+    - $\lbrace1,3\rbrace$
+    - $\lbrace2,4\rbrace$
+    - $\varnothing$, since each number lies in some subset
+    - $\lbrace3\rbrace$
+    notes:
+    - ''
+    - These are the ones that do lie in their own subset.
+    - Each number is asked only about its own subset.
+    - And what about $1$?
+    answer: 0
+    explanation: >-
+      The number $1$ is not in $\varphi(1)$ and $3$ is not in $\varphi(3)$. The numbers $2$ and $4$ lie in their
+      own subsets. It does not matter that $1$ and $3$ lie in *other* subsets.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.match.missing-set.never-on-the-list/d-empty
+    marks:
+      purpose: missing-set
+      capability: recognise
+      about:
+      - set.match.missing-set
+      needs: []
+      world: any sets
+      load: 1
+      belief: The missing set has at least one element.
+    form: choice
+    question: >-
+      To each element $x$ of a non-empty set $X$ a subset $\varphi(x)$ is attached. Which condition is necessary
+      and sufficient for the set $D=\lbrace x\in X:x\notin\varphi(x)\rbrace$ to be empty?
+    options:
+    - Every $x$ belongs to $\varphi(x)$.
+    - Every $\varphi(x)$ is empty.
+    - The map $\varphi$ is surjective.
+    - $X$ is finite.
+    notes:
+    - ''
+    - Then every $x$ belongs to $D$.
+    - Can this happen?
+    - Try $\varphi(x)=\varnothing$ on a finite set.
+    answer: 0
+    explanation: >-
+      $D$ is empty exactly if no $x$ is outside its own subset. Then the empty set is the missing one. Indeed none
+      of the $\varphi(x)$ is empty, since each contains at least $x$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.match.missing-set.never-on-the-list/count-missed
+    marks:
+      purpose: missing-set
+      capability: explain
+      about:
+      - set.match.missing-set
+      needs: []
+      world: any infinite sets
+      load: 3
+      belief: Only the one set D is missed.
+    form: yesno
+    question: >-
+      Let $X$ be the set of natural numbers, and let subsets $\varphi(n)$ be attached to all $n$. Can it be that
+      $D$ is the *only* subset that is attached to no number?
+    answer: false
+    explanation: >-
+      If all subsets except $D$ were attached, one could put $D$ in front and move all others on by one place. Then
+      all subsets would be in one list, and no list contains all of them. In fact uncountably many subsets are missed,
+      for the same reason: a countable set of missing ones could be merged with the list.
+    lean:
+      status: open
+      scope: To be written.
+- name: counting
+  title: Too few of the other kind
+  show: 2
+  place: after the note on numbers without a name
+  note: >-
+    *Count those that you do not want.* If they have finite names in one finite alphabet, they fit into a list. In an uncountable set there
+    is then something else, and there are uncountably many of these.
+  items:
+  - id: dev.set.match.missing-set.never-on-the-list/what-follows
+    marks:
+      purpose: existence-by-counting
+      capability: recognise
+      about:
+      - nt.approx.transcendental-count
+      needs: []
+      world: real numbers
+      load: 2
+      belief: Counting shows that sums of transcendental numbers are transcendental.
+    form: choice
+    many: true
+    question: >-
+      What follows from the fact alone that the real algebraic numbers are countable and the numbers between $a$ and $b$
+      are not, whenever $a<b$?
+    options:
+    - Between $3$ and $4$ there is a transcendental number.
+    - $\pi$ is transcendental.
+    - There is a $t$ for which $t$ and $t+\sqrt2$ are both transcendental.
+    - The sum of two transcendental numbers is transcendental.
+    notes:
+    - ''
+    - Which numbers does counting speak about?
+    - ''
+    - Try $t$ and $-t$.
+    answer:
+    - 0
+    - 2
+    explanation: >-
+      Between $3$ and $4$ lie uncountably many transcendental numbers, but nothing says that $\pi$ is one of them.
+      If $t$ runs through all real numbers, the numbers $t$ with $t$ algebraic and those with $t+\sqrt2$ algebraic
+      are only countably many together, so some $t$ avoids both. The last sentence is false. Take
+      any transcendental $t$. Then $-t$ is transcendental too, for if $-t$ were a root of a polynomial with integer
+      coefficients that are not all zero, one could change the signs of the coefficients of the odd powers and get another such polynomial with the
+      root $t$. And the sum of $t$ and $-t$ is $0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.match.missing-set.never-on-the-list/points-off-lines
+    marks:
+      purpose: existence-by-counting
+      capability: apply
+      about:
+      - top.trace.interval-uncountable
+      needs: []
+      world: plane
+      load: 2
+      belief: Countably many lines through a point can cover the plane.
+    form: fault
+    question: >-
+      Let $L_1,L_2,L_3,\dots$ be a list of straight lines in the plane. Somebody proves that there is a point on
+      none of them. Which is the first line of the proof that does not follow?
+    lines:
+    - Take any circle. Each line $L_n$ meets it in at most two points.
+    - So the points of the circle that lie on some $L_n$ form a countable set.
+    - The circle has uncountably many points.
+    - So some point of the circle lies on none of the lines.
+    - So there is even a circle that meets none of the lines.
+    answer: 4
+    explanation: >-
+      Each line meets the circle in at most two points. Write down those of $L_1$, then those of $L_2$, and so on,
+      and of two points on one line first the one further to the left, or the lower one if neither is. So these points
+      fit into a list. If the circle has the radius $r>0$ and the centre $(a,b)$, it has a point above every $x$ between
+      $a-r$ and $a+r$, and so it has uncountably many points. Hence one of them lies on none of the lines. But only
+      *one point* has been found. A whole circle that meets none of the lines need not exist. Let all the vertical
+      lines $x=q$ with rational $q$ be on the list. Between $a-r$ and $a+r$ there is a rational number, so every circle
+      meets one of them.
+    lean:
+      status: open
+      scope: To be written.

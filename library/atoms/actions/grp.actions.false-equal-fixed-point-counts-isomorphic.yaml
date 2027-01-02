@@ -12,3 +12,10 @@ source:
   last: 559
 references:
 - grp.actions.stabilisers-under-equivariant-maps
+requires:
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The claim compares two actions by the number of points fixed by each group element.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: Its asserted conclusion is that the two actions are isomorphic, meaning that a bijective equivariant map exists.

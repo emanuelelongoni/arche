@@ -18,3 +18,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The four claims concern normal series, subnormal series, and the lengths of series.
+- atom: grp.series.refinement
+  capability: read
+  reason: Parts (a), (b) and (c) ask for common or equivalent refinements of series.
+- atom: grp.series.composition-series
+  capability: read
+  reason: Part (d) assumes a composition series of $G$ of length $n$.

@@ -21,6 +21,18 @@ source:
   original: true
 references: []
 proves: geo.between.hull
+techniques:
+- atom: tech.define-the-smallest-such-object
+  citation: Wanted is the smallest convex set around $S$. The averages of points of $S$ with weights at least 0
+    form a convex set, and every convex set that contains $S$ contains them.
+  distance: 1
+  span: whole
+- atom: tech.split-off-one-piece
+  citation: From an average of $n$ points one point $P_n$ is taken off. The others have an average $M$ in $C$, and
+    the whole average lies on the segment from $M$ to $P_n$.
+  distance: 1
+  span:
+  - s1
 requires:
 - atom: geo.affine.grouping
   capability: apply

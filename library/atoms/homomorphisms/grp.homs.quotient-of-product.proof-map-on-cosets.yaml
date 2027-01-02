@@ -24,17 +24,13 @@ source:
   last: 374
 cited_uses:
 - atom: grp.cosets.coset-equality
-  citation: '[[grp.cosets.coset-equality]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]],
-    [[grp.products.direct-product]].'
+  citation: '[[grp.cosets.coset-equality]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]], [[grp.products.direct-product]].'
 - atom: grp.cosets.normal-subgroup
-  citation: '[[grp.cosets.coset-equality]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]],
-    [[grp.products.direct-product]].'
+  citation: '[[grp.cosets.coset-equality]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]], [[grp.products.direct-product]].'
 - atom: grp.cosets.quotient-group
-  citation: '[[grp.cosets.coset-equality]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]],
-    [[grp.products.direct-product]].'
+  citation: '[[grp.cosets.coset-equality]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]], [[grp.products.direct-product]].'
 - atom: grp.products.direct-product
-  citation: '[[grp.cosets.coset-equality]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]],
-    [[grp.products.direct-product]].'
+  citation: '[[grp.cosets.coset-equality]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]], [[grp.products.direct-product]].'
 proves: grp.homs.quotient-of-product
 scope_review: reconciled
 references:
@@ -59,8 +55,15 @@ requires:
   reason: Apply coordinatewise normality to show that every conjugate of a pair remains in the subgroup.
 - atom: grp.cosets.coset-equality
   capability: apply
-  reason: Translate equality of cosets of the product subgroup into equality of cosets in both factors, in
-    both directions.
+  reason: Translate equality of cosets of the product subgroup into equality of cosets in both factors, in both
+    directions.
 - atom: grp.cosets.quotient-group
   capability: apply
   reason: Compare the products of cosets in the domain and codomain of the explicit map.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/ProductsAndExactSequences.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.ProductsAndExactSequences.quotient_of_product_on_cosets
+  scope: For any two groups with normal subgroups, the product subgroup is normal and the stated rule on cosets
+    is an isomorphism. As in the prose, normality is checked by coordinates, one chain of equivalences gives that
+    the map is well defined and injective, and multiplicativity and surjectivity are checked directly. That the
+    product of two subgroups is a subgroup is taken from Mathlib.

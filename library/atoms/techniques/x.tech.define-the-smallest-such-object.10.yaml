@@ -19,3 +19,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: 'The set $C=\lbrace [a,b] : a, b \in G \rbrace$ is defined using the commutator bracket shown in the displayed calculations.'
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim says $C$ is itself a normal subgroup, so normality is one of the assertions the reader must assess.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Step 5 uses the quotient group $G/C$ and the quotient map $q\colon G\to G/C$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Step 5 concludes that $G/C$ is abelian by checking $q(a)q(b)=q(b)q(a)$, so the defining commuting condition must be known.

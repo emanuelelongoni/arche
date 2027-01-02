@@ -1,0 +1,155 @@
+owner: top.loops.degree
+piles:
+- name: compute-a-degree
+  title: How many turns?
+  show: 2
+  note: '*Deform first, then count.* Drop what is too small to change the direction. Remember that on the circle the conjugate
+    is the inverse.'
+  items:
+  - id: top.loops.degree/degrees
+    marks:
+      purpose: compute-degree
+      capability: apply
+      about:
+      - top.loops.degree
+      needs: []
+      world: circle
+      load: 1
+      belief: The highest power decides.
+    form: numbers
+    question: Find the degree of each map of the circle to itself.
+    rows:
+    - $z \mapsto z^5 \, \overline z^{\,2}$
+    - $z \mapsto \frac{z^2 + 3}{|z^2 + 3|}$
+    - $z \mapsto \frac{5z^2 + 3}{|5z^2 + 3|}$
+    - $z \mapsto (\overline z)^4$ followed by $z \mapsto z^2$
+    answer:
+    - '3'
+    - '0'
+    - '2'
+    - '-8'
+    explanation: $\overline z = z^{-1}$ on the circle. In the second map $3$ is greater than $|z^2| = 1$, so the point never
+      goes around $0$. In the third $5z^2$ wins. In the last one the degrees $-4$ and $2$ are multiplied.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.loops.degree/same-degree
+    marks:
+      purpose: compute-degree
+      capability: recognise
+      about:
+      - top.loops.degree
+      - top.turns.free-homotopy
+      needs: []
+      world: circle
+      load: 2
+      belief: A map and its reflection have the same degree.
+    form: choice
+    many: true
+    question: Which maps of the circle can be deformed into $z \mapsto z^2$ through maps to the circle?
+    options:
+    - $z \mapsto -z^2$
+    - $z \mapsto i z^2$
+    - $z \mapsto \overline z^{\,2}$
+    - $z \mapsto z^2$ after the reflection $z \mapsto \overline z$, followed by the same reflection
+    - $z \mapsto z$ for $z$ in the upper half, and $\overline z$ in the lower half
+    notes:
+    - ''
+    - ''
+    - Which way does it turn?
+    - ''
+    - It walks along the upper half and back.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: Degree $2$ is needed, and it is enough. Turning by a constant does not change the degree. The two reflections
+      together give $\overline{\overline z^{\,2}} = z^2$.
+    lean:
+      status: open
+      scope: To be written.
+- name: what-the-number-proves
+  title: What does the number prove?
+  show: 2
+  note: '*A degree that is not zero forces something.* A degree that is zero forces nothing. Look for the difference in each
+    case.'
+  items:
+  - id: top.loops.degree/onto
+    marks:
+      purpose: use-degree
+      capability: apply
+      about:
+      - top.loops.degree
+      needs: []
+      world: circle
+      load: 1
+      belief: A negative degree means that something is missed.
+    form: yesno
+    question: $f$ is a continuous map of the circle to itself with $\deg f = -2$. Does it reach every point of the circle?
+    answer: true
+    explanation: The angle changes by $2$ in all. So by the intermediate value theorem it passes through each value between
+      the first and the last, and these belong to all points.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.loops.degree/zero-not-onto
+    marks:
+      purpose: use-degree
+      capability: recognise
+      about:
+      - top.loops.degree
+      needs: []
+      world: circle
+      load: 1
+      belief: Degree 0 means that the map is not surjective.
+    form: yesno
+    question: $f$ is a continuous map of the circle to itself with $\deg f = 0$. Must it miss a point?
+    answer: false
+    explanation: It can walk once around and then back. It reaches every point, and the angle returns to its first value.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.loops.degree/no-root-inside
+    marks:
+      purpose: use-degree
+      capability: recognise
+      about:
+      - top.loops.degree
+      - top.turns.zero-inside
+      needs: []
+      world: disc
+      load: 1
+      belief: No turns, no zeros.
+    form: yesno
+    question: $p$ is a continuous map of the closed disc to the plane, and on the rim it is never $0$ and turns $0$ times
+      around $0$. Can it be $0$ somewhere inside?
+    answer: true
+    explanation: For example $p(z) = |z|$ is $0$ at the centre and constant on the rim. The number $0$ forces no zero, but
+      it does not forbid one.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.loops.degree/injective
+    marks:
+      purpose: use-degree
+      capability: reconstruct
+      about:
+      - top.loops.degree
+      needs: []
+      world: circle
+      load: 2
+      belief: Injective maps keep the direction.
+    form: fault
+    question: Someone proves that an injective continuous map $f$ of the circle to itself has the degree $1$. Which is the
+      first line that does not follow?
+    lines:
+    - Let $F$ be a continuous angle for $s \mapsto f(e(s))$ on $[0, 1]$.
+    - Since $f$ is injective, $F$ is injective on $[0, 1)$. So $F$ is strictly monotonic.
+    - If $F$ grew or fell by more than $1$, it would take two values that differ by $1$ at two times in $[0, 1)$, and $f$
+      would not be injective. It cannot stay the same either. So $F$ changes by exactly one whole turn.
+    - So the degree is $1$.
+    answer: 3
+    explanation: The function may be decreasing, as for the reflection $z \mapsto \overline z$. The degree is $1$ or $-1$.
+    lean:
+      status: open
+      scope: To be written.

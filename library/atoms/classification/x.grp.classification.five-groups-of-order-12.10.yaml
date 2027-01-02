@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.dic3
+  capability: read
+  reason: Both questions concern the dicyclic group $\mathrm{Dic}_3$, whose definition is needed.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The first question asks for the automorphisms of $\mathrm{Dic}_3$, so the definition of an automorphism is needed.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The second question asks which automorphisms are conjugation by an element, which is the notion of an inner automorphism.

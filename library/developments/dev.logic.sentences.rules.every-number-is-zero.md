@@ -5,6 +5,8 @@ status: draft
 commission: the reading "rules" of the inquiry "sentences" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.logic.sentences.rules.every-number-is-zero/checks/
 mathematics: dev.logic.sentences.rules.every-number-is-zero/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -29,6 +31,10 @@ So one has to keep books. Each line of a proof has two halves: on the left what 
 $$\Gamma \vdash \varphi$$
 
 for "from the assumptions $\Gamma$ one gets $\varphi$". Here $\Gamma$ is a finite set of formulas, which may be empty, and $\Gamma, \psi$ means that $\psi$ is assumed as well.
+
+:::aloud
+$\Gamma\vdash\varphi$ | gamma proves phi
+:::
 
 For each sign there are rules of two kinds. How does one *prove* a statement with this sign? And how does one *use* it, once one has it? You know all the answers, for they are what one says in a proof.
 
@@ -104,6 +110,8 @@ What would happen without the condition? From line 2 one gets $x = 0 \to \forall
 
 ::drills arbitrary
 
+::live log-sentences/bookkeeping
+
 ## What the rules respect
 
 A list of rules is easily made. But why *these*? How do we know that nobody, with two hundred pages of allowed steps, will derive that every number is zero?
@@ -138,7 +146,7 @@ At "the formulas of $\Gamma$ do not notice this". If $x = 0$ belongs to $\Gamma$
 
 So the conditions on free letters are no whim. They are just what the proof needs.
 
-Now we can answer. "Every number is zero" is false in the integers. So nobody will ever derive it without assumptions, nor from any that are true in the integers, with two pages or with two thousand. *One world in which a sentence is false refutes all proofs of it at once,* also those that nobody has written yet.
+Now we can answer. "Every number is zero" is false in the integers. So nobody will ever derive it without assumptions, nor from any that are true in the integers, with two pages or with two thousand. *One world in which the assumptions are true and the sentence is false rules out all proofs of it from these assumptions at once,* also those that nobody has written yet.
 
 ::drills one-world
 
@@ -152,9 +160,11 @@ Stand back for a moment. The same thought occurs in many places. Here are three.
 | a set [is definable](/read/dev.logic.sentences.symmetry.which-hand) | a formula | a symmetry that moves it |
 | one can reach a goal | a way | a property that no step loses |
 
-To show that something can be done, do it. To show that it cannot, one would have to look through infinitely many attempts. One way out has served each time: *find a property that is there in the beginning, that no single step loses, and that the goal does not have.* In a derivation it is the truth in a chosen structure. For formulas it is that a symmetry leaves alone what they define. (It need not always exist. There are sets that have no formula although no symmetry moves them.) Such a thing is called an *invariant*. To find it is an art, and to use it is a proof by induction with a single line.
+To show that something can be done, do it. To show that it cannot, one would have to look through infinitely many attempts. One way out has served each time: *find a property that is there in the beginning, that no single step loses, and that the goal does not have.* In a derivation it is that the line is correct in a chosen structure. For formulas it is that a symmetry leaves alone what they define. (But a symmetry that moves the set need not exist: there are sets that have no formula although no symmetry moves them.) Such a thing is called an *invariant*. To find it is an art, and to use it is a proof by induction with a single line.
 
-Our theorem has a converse, and it is much deeper: *if $\varphi$ is true for every structure and every assignment for which all formulas of $\Gamma$ are true, then $\varphi$ can be derived from $\Gamma$.* The few rules that you have known for so long are enough. Nothing that follows escapes them. Kurt Gödel proved this in 1929, and we only report it here.
+Our theorem has a converse, and it is much deeper: *if a sentence $\varphi$ is true in every structure in which all sentences of $\Gamma$ are true, then $\varphi$ can be derived from $\Gamma$.* (For formulas with free letters one has to allow one step more, to give a bound letter a new name. From $x = x$ our rules lead to $\forall y \; y = y$, but not to $\forall x \; x = x$, because $x$ is free on the left.) The few rules that you have known for so long [are enough][^elsewhere]. Nothing that follows escapes them. Kurt Gödel [proved this in 1929](https://plato.stanford.edu/entries/goedel/) for languages whose signs can be written in a list. It holds for all languages, and we only report it here.
+
+[^elsewhere]: If all sentences are equations, [this can be proved in a few lines](/read/dev.alg.laws.derivation.rock-scissors-paper). One builds a world from the terms themselves, and lets two terms count as the same exactly if their equation can be derived. An equation that cannot be derived is false in this world.
 
 So what is a proof? A list that can be checked without understanding, line by line, with two halves in each line. And yet nobody finds or enjoys a proof in this way. The rules say when a proof is *right*. They do not say why it is *good*.
 

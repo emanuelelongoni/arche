@@ -13,3 +13,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The claim specifies a finite group that is not cyclic and has a cyclic subgroup of index $2$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The cyclic subgroup is required to have index $2$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The group is required to have exactly one element of order $2$.
+- atom: grp.zoo.dicn
+  capability: read
+  reason: It asks whether the group must be dicyclic.

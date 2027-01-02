@@ -18,3 +18,16 @@ references:
 - grp.permutations.class-splitting-in-an
 - grp.permutations.false-conjugacy-class-size-ignores-repeats
 - lesson.grp.permutations.sign
+requires:
+- atom: grp.permutations.cycle-decomposition
+  capability: read
+  reason: The statement begins with the disjoint cycle decomposition $\alpha=\gamma_1\gamma_2\cdots\gamma_m$, with fixed points treated as cycles of length $1$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The group $C_{S_n}(\alpha)$ described in part 1 and bounded in part 3 is the centraliser of $\alpha$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Part 2 counts the conjugates of $\alpha$ in $S_n$ as $n!/(k_1k_2\cdots k_m)$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Part 3 concludes that $C_{S_n}(\alpha)\le A_n$ when every cycle length $k_j$ is odd.

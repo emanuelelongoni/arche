@@ -21,3 +21,28 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The claim and proof use element orders $p^2$ and $p$, including that an element of order $p^2$ would generate $A$.
+- atom: grp.foundations.order-divides-group-order
+  capability: read
+  reason: Every non-identity element is asserted to have order $p$, which uses that its order divides the given order $p^2$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: read
+  reason: An element of order $p^2$ would generate $A$, and $\langle u\rangle$ and $\langle v\rangle$ have order $p$, so the size of a cyclic subgroup from its generator's order is used.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The hypothesis that $A$ is not cyclic and the target $C_p\times C_p$ require the notion of a cyclic group.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The computation $\mu(g g', h h')=g g' h h'=(gh)(g'h')=\mu(g,h)\mu(g',h')$ uses that $A$ is abelian.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The domain $\langle u\rangle\times\langle v\rangle$ and the conclusion $C_p\times C_p$ use the external direct product.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map $\mu(g,h)=gh$ is checked to be a homomorphism before the missing step is supplied.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The final sentence turns a bijective homomorphism into an isomorphism and concludes $A\cong C_p\times C_p$.

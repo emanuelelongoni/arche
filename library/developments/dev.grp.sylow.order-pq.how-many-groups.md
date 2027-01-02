@@ -9,6 +9,9 @@ purpose: >-
   leave only the cyclic group; twenty-one leave room for one more, and the room is a multiplier modulo 7.
   The reader sees that a count can forbid and cannot build, meets the affine maps that do the building, and
   ends with the numbers for which there is only one group.
+mathematics: dev.grp.sylow.order-pq.how-many-groups/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: grp.sylow.counting, capability: apply}
   - {atom: grp.sylow.conjugacy, capability: apply}
@@ -39,6 +42,8 @@ $$1 + (p - 1) + (q - 1) = p + q - 1$$
 in number. This is less than $pq$, since $pq - (p + q - 1) = (p - 1)(q - 1)$. So something is left over, and it generates the group.
 
 There is a second way to see this. Let $a$ generate the only subgroup of order $q$, and $b$ the only one of order $p$. Both subgroups are normal. So $aba^{-1}b^{-1}$ lies in both, as the brackets $a(ba^{-1}b^{-1})$ and $(aba^{-1})b^{-1}$ show. The orders $p$ and $q$ have no common factor, so the two subgroups have only $e$ in common, and $aba^{-1}b^{-1} = e$. So $a$ and $b$ commute. Since their orders have no common factor, $ab$ has order $pq$. The count shows that there must be a generator, and [this argument][^two-ways] names one.
+
+::proofs two-proofs
 
 [^two-ways]: The first way is to [count elements by their orders](/atom/tech.count-elements-by-order). The second asks what [two normal subgroups](/atom/grp.cosets.disjoint-normals-commute) do to each other. It also works for normal subgroups that are not cyclic: if they have only $e$ in common, every element of the one commutes with every element of the other.
 
@@ -84,6 +89,8 @@ Why are there $p$ such numbers? The $q - 1$ numbers other than $0$ form a group 
 
 ::drills multipliers
 
+::live grp-sylow/affine show=maps
+
 ## Is that all of them?
 
 We made one group with $21$ elements that is not cyclic. There may be others. We chose doubling, for instance, and we could have chosen to multiply by $4$.
@@ -116,7 +123,7 @@ Let $p < q$ be primes. If $p$ does not divide $q - 1$, every group with $pq$ ele
 :::pause
 For $p = 2$ the condition always holds, so for every odd prime $q$ there are two groups with $2q$ elements. Which group is the second?
 +++
-The solutions of $c^2 = 1$ are $1$ and $-1$. So the maps are $x \mapsto x + d$ and $x \mapsto -x + d$. Put the numbers modulo $q$ at the corners of a regular polygon with $q$ sides, and these are its rotations and its reflections. It is the [dihedral group](/atom/grp.classification.dihedral-group). Each reflection keeps one corner, and that is why there are $q$ subgroups of order $2$.
+The solutions of $c^2 = 1$ are $1$ and $-1$. So the maps are $x \mapsto x + d$ and $x \mapsto -x + d$. Put the numbers modulo $q$ at the corners of a regular polygon with $q$ sides, and these are its rotations and its reflections. It is the [dihedral group](/atom/grp.zoo.dn). As $q$ is odd, [each reflection keeps one corner](/atom/grp.zoo.dn-axis-convention), and that is why there are $q$ subgroups of order $2$.
 :::
 
 :::recall guess
@@ -132,7 +139,7 @@ $$a^q = e, \qquad b^p = e, \qquad ba = a^sb .$$
 The third rule is $bab^{-1} = a^s$, written so that one sees what it is good for. It brings a letter $b$ past a letter $a$. With it [every product of the two letters can be sorted][^sorted], first the powers of $a$ and then those of $b$. The first two rules make the exponents small. So whatever two elements obey these rules, they generate at most the $pq$ elements $a^ib^j$ with $0 \le i < q$ and $0 \le j < p$.
 
 [^sorted]: ![sorted]
-  The $21$ elements $a^ib^j$ for $q = 7$, $p = 3$ and $s = 2$, one row for each $j$ and one column for each $i$. The pale dot is $e$. The lines join $x$ in one row with $bx$ in the next, and each step doubles $i$. The lines from the last row back to the first are not drawn.
+  The $21$ elements $a^ib^j$ for $q = 7$, $p = 3$ and $s = 2$, one row for each $j$ and one column for each $i$. The lower left dot is $e$. The lines join $x$ in one row with $bx$ in the next, and each step doubles $i$. The lines from the last row back to the first are not drawn.
 
 At most: but do the rules leave that many? A rule can have consequences that one did not intend.
 
@@ -142,7 +149,9 @@ Take $q = 7$, $p = 3$ and $s = 3$. So $a^7 = e$, $b^3 = e$ and $bab^{-1} = a^3$.
 On the one hand $b^3ab^{-3} = a$, since $b^3 = e$. On the other hand the exponent is multiplied by $3$ each time, so $b^3ab^{-3} = a^{27} = a^6$. So $a^5 = e$. Together with $a^7 = e$ this gives $a = e$. At most $e$, $b$ and $b^2$ are left.
 :::
 
-If $s^p = 1$ modulo $q$, such a collapse cannot happen. To prove this we need an example. Calculating with letters is not enough. If $s = 1$ modulo $q$, take a cyclic group with $pq$ elements, and in it $a$ of order $q$ and $b$ of order $p$. Otherwise take the maps $x \mapsto x + 1$ and $x \mapsto sx$. They obey the three rules, and the product $a^ib^j$ is the map $x \mapsto s^jx + i$. In both groups the $pq$ products are different. So the rules cannot force two of them to be equal. And the rules say how to multiply any two of these products, so two groups with $pq$ elements are isomorphic if both are generated by such $a$ and $b$ with the same $s$.
+If $s^p = 1$ modulo $q$, such a collapse cannot happen. To prove this we give an example. It is not enough that we have sorted the letters and met no collapse. If $s = 1$ modulo $q$, take a cyclic group with $pq$ elements, and in it $a$ of order $q$ and $b$ of order $p$. Otherwise take the maps $x \mapsto x + 1$ and $x \mapsto sx$. They obey the three rules, and the product $a^ib^j$ is the map $x \mapsto s^jx + i$. In both groups the $pq$ products are different. So the rules [cannot force two of them to be equal][^elsewhere]. And the rules say how to multiply any two of these products, so two groups with $pq$ elements are isomorphic if both are generated by such $a$ and $b$ with the same $s$.
+
+[^elsewhere]: One example defeats every possible calculation with the rules. The other direction is true as well. If two products cannot be shown equal by calculating with given rules, there is always [an example in which they are different](/read/dev.alg.laws.derivation.rock-scissors-paper). In the argument given there, take $a$ and $b$ as names of two fixed elements. Other terms may be put in place of the variables in the laws of a group, but not in place of $a$ and $b$.
 
 :::atom grp.sylow.order-pq-presentation | What the rules leave
 Let $p < q$ be primes and let $s^p = 1$ modulo $q$. The largest group that is generated by two elements $a$ and $b$ with
@@ -155,6 +164,8 @@ has exactly $pq$ elements, the products $a^ib^j$ with $0 \le i < q$ and $0 \le j
 :::
 
 ::drills rules
+
+::live grp-sylow/affine show=rules
 
 ## Which numbers have only one group?
 
@@ -186,6 +197,8 @@ elements. But they do not hold all $n - 1$, as $n/m$ is at least $2$. So [some e
   Each family of conjugates needs at least $n/2$ places. The line on the right marks the $n - 1$ elements other than $e$. Two families do not fit.
 
 ::drills one-group
+
+::live grp-sylow/single
 
 ## What to take with you
 

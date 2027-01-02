@@ -31,6 +31,34 @@ references:
 - grp.sylow.sylow-of-dihedral
 - grp.zoo.dn-subgroups
 - tech.tabulate-and-guess
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The proof works with $|H| = (2n)_\pi$ and with the unique subgroup $R_\pi$ of order $n_\pi$, which uses the Hall and prime-part definitions.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: Every element is a rotation or a reflection, a reflection has order $2$, and the relation $sr^k = r^{-k}s$ controls all the products.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: If $2 \notin \pi$ then $|H|$ is odd, so $H$ cannot contain an element of order $2$ such as a reflection.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The cyclic group $R$ has a unique subgroup of each order dividing $n$, giving $H \cap R = R_\pi$ and $R_\pi = \langle r^m \rangle$.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: The product calculations show that each set $R_\pi \cup R_\pi\,r^is$ is a non-empty finite subset closed under multiplication, hence a subgroup.
+- atom: grp.cosets.conjugates-of-subgroup-count
+  capability: apply
+  reason: The orbit of a Hall subgroup has size $[D_n:N(H)]$, which is how the normaliser order is read off from the count.
+- atom: grp.solvable.hall-existence
+  capability: apply
+  reason: Because $D_n$ is solvable, Hall's theorem gives that all Hall $\pi$-subgroups are conjugate.
+- atom: grp.solvable.solvable-group
+  capability: recognise
+  reason: The series $D_n > R > 1$ with abelian factors shows that $D_n$ is solvable, as required for Hall's theorem.
+- atom: grp.homs.restriction-of-projection
+  capability: apply
+  reason: Restricting the projection $D_n\to D_n/R$ to $H$ has kernel $H\cap R$, so $[H:H\cap R]$ is the order of the image of $H$ in the two-element group $D_n/R$, hence is $1$ or $2$.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]].'

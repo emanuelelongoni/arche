@@ -5,10 +5,17 @@ status: draft
 body: |-
   **False: "a map of the plane that fixes $0$ and preserves the length of every vector lies in $O_2$."** (The hypothesis that distances between all pairs of points are preserved, weakened to distances from $0$.)
 
-  *Why it is tempting.* Proof B of [[grp.linear.o2-rotations-and-reflections]] seems to need only lengths: its first line is $|s(x)| = |x|$.
+  *Why it is tempting.* The dot-product proof of [[grp.linear.o2-rotations-and-reflections]] seems to need only lengths: its first line is $|s(x)| = |x|$.
 source:
   path: lessons/groups/linear/13-plane-isometries.md
   first: 441
   last: 449
 references:
 - grp.linear.o2-rotations-and-reflections
+requires:
+- atom: grp.linear.plane-isometry
+  capability: read
+  reason: The claim concerns a map of the plane fixing $0$ and membership in $O_2$.
+- atom: lin.rail.real
+  capability: read
+  reason: Preserving the length of every vector is read with the usual length in the real plane.

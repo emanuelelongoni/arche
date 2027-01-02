@@ -25,10 +25,23 @@ references:
 - grp.permutations.centre-of-sn
 - grp.permutations.conjugation-relabels
 - tech.conjugate-by-relabelling
+requires:
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The test for a transposition to commute with $\sigma$ uses the formula $\sigma (a b) \sigma^{-1} = (\sigma(a) \sigma(b))$ supplied by that entry.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The proof works with cycles $(a b c \ldots)$ and with cycles of length $2$, so the definition of a cycle is needed.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: Part (d) classifies every non-identity permutation by the lengths of its cycles, which uses the decomposition into disjoint cycles.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The conclusion that $Z(S_n)$ consists only of the identity and the assertion that no such $\sigma$ is central use the definition of the centre as the elements commuting with all elements.
 annotations:
   technique_note:
   - '[[tech.conjugate-by-relabelling]].'
   related_uses:
-  - This is Proof A of [[grp.permutations.centre-of-sn]] sorted by cycle type. It also shows that the
+  - This is the arrow-moving proof of [[grp.permutations.centre-of-sn]] sorted by cycle type. It also shows that the
     only element commuting with every transposition is $e$, so that a homomorphism fixing all transpositions
     is controlled, as in [[grp.permutations.automorphisms-preserving-transpositions]].

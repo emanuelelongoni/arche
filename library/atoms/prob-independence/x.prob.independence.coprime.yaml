@@ -1,0 +1,33 @@
+id: x.prob.independence.coprime
+kind: problem
+cluster: prob-independence
+status: draft
+title: The greatest common divisor of two random numbers
+gist: Draw two whole numbers with chances that fall like a power, and look at their greatest common divisor.
+body: |-
+  Let $s>1$ be real. Two positive integers $m$ and $n$ are drawn independently, each with the weights $\frac{n^{-s}}{\zeta(s)}$, where $\zeta(s)=\sum_{n\ge1}n^{-s}$.
+
+  (a) Let $g\ge1$. What is the chance that $g$ divides both numbers?
+
+  (b) Show that the greatest common divisor is $g$ with the chance $g^{-2s}c$, where $c$ is the chance that $m$ and $n$ have no common divisor except $1$.
+
+  (c) Calculate $c$. What is the law of the greatest common divisor?
+
+  (d) What does the result become for $s\to1$, if one uses $\zeta(2)=\frac{\pi^2}6$? Is this the chance that two numbers without common divisor are drawn, if all whole numbers have the same chance?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.independence.zeta
+  capability: apply
+  reason: Learning that a number divides the drawn one does not change the law of the quotient.
+exercises:
+- atom: prob.independence.zeta
+  capability: apply
+- atom: prob.independence.conditioning
+  capability: explain
+cue: hinted
+difficulty:
+- idea
+- coordination

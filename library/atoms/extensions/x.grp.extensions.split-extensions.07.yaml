@@ -20,3 +20,22 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The argument works with $Q_8$, its elements $i, j, k$ and the subgroup $Z = \lbrace 1, -1 \rbrace$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: 'The map $\pi : Q_8 \to Q_8 / Z$ and its four cosets are quotient-group data.'
+- atom: grp.zoo.v4
+  capability: read
+  reason: Step (1) identifies the quotient of order $4$ as the Klein four-group $\lbrace e, a, b, ab \rbrace$.
+- atom: grp.products.section-of-quotient-map
+  capability: read
+  reason: Step (2) defines a section $s$, and step (5) calls it a homomorphic section.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Step (4) claims that $s$ is a homomorphism, which is the assertion to be checked.
+- atom: grp.extensions.split-extension
+  capability: read
+  reason: Step (5) concludes that the extension splits with complement $\lbrace 1, i, j, k \rbrace$.

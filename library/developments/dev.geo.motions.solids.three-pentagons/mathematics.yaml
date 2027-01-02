@@ -72,7 +72,7 @@
       each plane, the exchanges of coordinates with changes of sign, the 20 centres with their twelve regular pentagons, three at each centre, and the cube, the tetrahedron
       and the octahedron with their faces and numbers. For the icosahedron, cube, tetrahedron and octahedron it is also proved that these are all the faces, where
       a face is the set of the corners on a plane that has all corners on it or on one side and contains three corners that are not on a line. For the dodecahedron
-      it is proved that the twelve pentagons are faces, but not that there are no others.'
+      it is proved that the twelve pentagons are faces, but not that there are no others; that is m7.'
     status: certified
     axioms:
     - propext
@@ -123,4 +123,26 @@
     - propext
     - Classical.choice
     - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: '"The five exist", the sentences on the centres of the faces, and "Five solids, three groups", the smaller cube'
+  claim: >-
+    The centre of a face is the average of its corners. For the solids with the coordinates of the page: the centres of the faces of the cube are the corners
+    of the octahedron; those of the octahedron are the corners of a smaller cube, the points (+-1/3, +-1/3, +-1/3); those of the tetrahedron are the corners
+    of a tetrahedron, -1/3 times the first one, with all distances sqrt8/3; those of the icosahedron are the corners of the dodecahedron; those of the dodecahedron
+    are the corners of an icosahedron, (3 + 4 phi)/15 times the first one. The faces of the dodecahedron are exactly the twelve pentagons, and the centre
+    of the pentagon around the corner p of the icosahedron is (3 + 4 phi)/15 times p.
+  lean:
+    path: lean/Arche/Developments/ThreePentagons/Claim7.lean
+    declaration: Arche.Developments.ThreePentagons.Claim7.certificate
+    scope: Everything in the claim is proved in real three-dimensional space for the five solids with the coordinates of the page and the definitions of
+      the certificate of m4. A face is the set of the corners on a plane that has all corners on it or on one side and contains three corners that are not
+      on a line. That the dodecahedron has no faces besides the twelve pentagons is proved here, which the certificate of m4 leaves open. The theorem speaks
+      about these coordinates; that every solid of the same kind is similar to one of them is not proved. The statement on the equal groups of turns is
+      not part of it.
+    status: certified
+    axioms:
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

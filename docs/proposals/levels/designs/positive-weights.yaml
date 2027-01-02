@@ -63,7 +63,7 @@ readings:
     needs:
       positive-weights/what-lies-between: Hulls, and the two sides of a hyperplane.
     helps:
-      opens/what-open-sets-keep: Closed sets.
+      opens/what-open-sets-keep: A set is closed if the points outside it form an open set. If two non-empty convex sets in $\mathbb{R}^n$ have no common point, one is closed and the other closed and bounded, then a wall fits between them that touches neither.
     atoms: [geo.between.join, geo.between.partition, geo.between.separation]
     shows:
       terms: [geo.between.convex, geo.between.sides]
@@ -72,8 +72,7 @@ readings:
       refutes: [geo.between.false-rational-wall, geo.between.false-every-dimension, geo.between.false-gap, geo.between.false-closed-hull]
     leads:
       helly/when-can-wall-put-between: What walls say about the points of a convex set, and which of them are corners.
-      inequalities/what-certifies-there-none: A wall is a proof that a system of inequalities has no solution.
-      opens/what-open-sets-keep: Closed and compact sets decide here whether there is room between two sets.
+      inequalities/what-certifies-there-none: If finitely many linear inequalities over $\mathbb{R}$ have no common solution, one can add multiples of them, with factors that are not negative, and get $0\le-1$. The factors come from a wall between a closed convex cone and a point outside it.
     note: >-
       Picture: a half-plane and a branch of a hyperbola with the only line that fits between them; and the triangle of three points with a segment entering it, for the
       proof of the division. Tools from elsewhere: Zorn's lemma, which may be replaced by adding one point after another if the space is countable; compactness of the

@@ -17,3 +17,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The groups $G_1$ and $G_2$ are given by the relators $a^6, b^2, baba$ and $a^6, a^3 b^{-2}, b a b^{-1} a$.
+- atom: grp.solvable.abelianisation
+  capability: read
+  reason: Part (a) asks for the largest abelian quotient of $G_1$ and of $G_2$, which is the quotient described by the abelianisation.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (b) asks whether $G_1$ and $G_2$ are isomorphic.

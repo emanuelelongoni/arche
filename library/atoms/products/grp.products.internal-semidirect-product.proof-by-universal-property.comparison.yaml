@@ -19,6 +19,22 @@ references:
 - grp.products.internal-semidirect-product
 - grp.products.internal-semidirect-product.proof-by-universal-property
 - grp.products.internal-semidirect-product.proof-move-h-past-n
+requires:
+- atom: grp.products.internal-semidirect-product.proof-move-h-past-n
+  capability: read
+  reason: The proof that moves $h$ past $m$ is one of the two proofs compared, and the comparison follows which conclusions it proves and where normality enters.
+- atom: grp.products.internal-semidirect-product.proof-by-universal-property
+  capability: read
+  reason: The proof by the universal property is the other proof compared, proving the multiplication map is an isomorphism through the semidirect universal property.
+- atom: grp.products.internal-semidirect-product
+  capability: state
+  reason: The comparison distinguishes the first and second conclusions of the recognition theorem and asks where normality of $N$ is used.
+- atom: grp.products.internal-semidirect-multiplication-isomorphism
+  capability: state
+  reason: The proof by the universal property proves the multiplication-map statement, which the comparison identifies with the second conclusion alone.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The general situation is stated for homomorphisms $\alpha$ and $\beta$ and an induced map, so a group homomorphism must be understood.
 relations:
 - relation: illuminates
   target: grp.products.internal-semidirect-product.proof-move-h-past-n

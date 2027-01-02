@@ -13,3 +13,16 @@ source:
 refutes: grp.series.false-characteristically-simple-is-a-product-of-simple-groups
 references:
 - grp.homs.simple-abelian
+requires:
+- atom: grp.series.characteristically-simple-group
+  capability: state
+  reason: 'The witness checks the definition: every non-trivial characteristic subgroup of $\mathbb{Q}$ is all of $\mathbb{Q}$.'
+- atom: grp.homs.characteristic-subgroup
+  capability: apply
+  reason: A characteristic subgroup $C$ is mapped into itself by each automorphism $x \mapsto (w/u)x$, so it contains every $w$.
+- atom: grp.homs.automorphism-group
+  capability: recognise
+  reason: You must see that multiplication by a non-zero rational is an automorphism of $(\mathbb{Q}, +)$.
+- atom: grp.homs.simple-abelian
+  capability: apply
+  reason: It shows that a simple subgroup of $\mathbb{Q}$ would be cyclic of prime order, which $\mathbb{Q}$ does not have.

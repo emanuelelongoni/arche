@@ -1,0 +1,181 @@
+owner: dev.alg.corners.names.zero-inverse
+piles:
+- name: roots
+  title: Inside the new box
+  show: 2
+  place: before "The inverse of zero"
+  note: '*More operations never mean more parts.* A part must be closed under everything that has a name.'
+  items:
+  - id: dev.alg.corners.names.zero-inverse/closed-under-halves
+    marks:
+      purpose: subalgebras-depend-on-the-signature
+      capability: apply
+      about:
+      - alg.corners.eg-square-roots
+      needs: []
+      world: rational numbers
+      load: 2
+      belief: A subgroup is always a part.
+    form: choice
+    many: true
+    question: The rational numbers have the operations $+$, $0$, $-x$ and $r(x) = \frac x2$. Which sets are parts?
+    options:
+    - the integers
+    - the fractions whose denominator is a power of $2$
+    - the fractions with odd denominator
+    - $0$ alone
+    - the multiples of $3$ among the integers
+    notes:
+    - Half of $1$ is missing.
+    - ''
+    - Half of $1$ is missing.
+    - ''
+    - Half of $3$ is missing.
+    answer:
+    - 1
+    - 3
+    explanation: A part must contain with $x$ also half of $x$. A number with an odd denominator such as $1$ has the half
+      $\frac12$, whose denominator is even.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.alg.corners.names.zero-inverse/which-groups-have-roots
+    marks:
+      purpose: groups-with-unique-square-roots
+      capability: apply
+      about:
+      - alg.corners.eg-square-roots
+      needs: []
+      world: commutative groups
+      load: 2
+      belief: Every group in which roots exist has only one for each element.
+    form: choice
+    many: true
+    question: In which groups has every element exactly one square root?
+    options:
+    - the remainders modulo $5$ with $+$
+    - the remainders modulo $4$ with $+$
+    - the positive real numbers with $\cdot$
+    - the real numbers except $0$ with $\cdot$
+    notes:
+    - ''
+    - $0 + 0 = 2 + 2$.
+    - ''
+    - $1 = (-1)(-1)$, and $-1$ has no root.
+    answer:
+    - 0
+    - 2
+    explanation: In the group with $5$ elements, written with addition, $3x$ is half of $x$. In the group with $4$ elements
+      $0$ and $2$ both have the double $0$. The positive numbers with multiplication have one positive root each. Among all
+      real numbers except $0$ the number $1$ has two.
+    lean:
+      scope: To be written.
+      status: open
+- name: sizes
+  title: Sizes multiply
+  show: 2
+  place: before "Which sentences can be bought with a name?"
+  note: '*Multiply what you have.* What is not a product of given sizes need not occur.'
+  items:
+  - id: dev.alg.corners.names.zero-inverse/must-occur
+    marks:
+      purpose: sizes-of-a-variety
+      capability: apply
+      about:
+      - alg.corners.sizes
+      needs: []
+      world: algebras of one kind
+      load: 2
+      belief: The sizes of a class described by laws can be added.
+    form: choice
+    many: true
+    question: A class that is described by laws has members with $4$ and with $6$ elements. Which sizes must then occur?
+    options:
+    - $1$
+    - $2$
+    - $10$
+    - $24$
+    - $36$
+    notes:
+    - ''
+    - A divisor need not occur.
+    - Sizes are multiplied, not added.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: With $4$ and $6$ also $16$, $24$ and $36$ occur, and $1$ always does. A sum need not occur, and neither need
+      a divisor. The products of fours and sixes, together with $1$, are closed under multiplication, and neither $2$ nor
+      $10$ is among them. By a theorem of Grätzer some class described by laws has exactly these finite sizes.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.alg.corners.names.zero-inverse/excluded-by-size
+    marks:
+      purpose: use-sizes-against-equations
+      capability: select
+      about:
+      - alg.corners.sizes
+      needs: []
+      world: finite and infinite algebras
+      load: 3
+      belief: If the sizes can be multiplied, laws describe the class.
+    form: choice
+    many: true
+    question: For which classes do the finite sizes $n \ge 1$ alone show that no operations and laws describe them?
+    options:
+    - the cyclic groups
+    - the groups whose order is a power of a prime
+    - the groups with an odd or infinite number of elements
+    - the groups with more than one element
+    notes:
+    - Every finite size $n \ge 1$ occurs.
+    - ''
+    - The product of odd numbers is odd.
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: The sizes in the second class are not closed under multiplication, since $2 \cdot 3$ is missing. In the fourth
+      $1$ is missing. In the first and the third the finite sizes are closed and contain $1$, so they say nothing.
+    lean:
+      scope: To be written.
+      status: open
+- name: sort
+  title: Which can be bought?
+  show: 1
+  place: after "Which sentences can be bought with a name?"
+  note: '*Look for the word "or".* Let it stand between two equations. If in one place of a product only the first is true and in another only the second, then neither is true in the product, and no name changes this.'
+  items:
+  - id: dev.alg.corners.names.zero-inverse/buy-with-a-name
+    marks:
+      purpose: which-axioms-become-equations
+      capability: select
+      about:
+      - alg.corners.eg-square-roots
+      - alg.corners.false-more-names
+      needs: []
+      world: algebras of one kind
+      load: 2
+      belief: Every axiom becomes a law if one names enough.
+    form: choice
+    question: Which sentence can be replaced by a name and laws, without anything being lost or chosen?
+    options:
+    - For each $x$ there is exactly one $y$ with $y y y = x$.
+    - If $xy = 0$, then $x = 0$ or $y = 0$.
+    - For each $x$ there is some $y$ with $yy = x$.
+    - There are at most two elements.
+    notes:
+    - ''
+    - In the pairs modulo $2$ and modulo $3$ the product $(1, 0)(0, 1)$ is $0$, and no factor is.
+    - A name would choose one of several.
+    - A product of two algebras with two elements has four.
+    answer: 0
+    explanation: In the first sentence there is exactly one such $y$. The second contains an "or". In the third there can be many. In $\mathbb{Q}/\mathbb{Z}$ each element has a half. Suppose one could name operations there without a choice, so that the laws leave only one possibility for them. The map $x \mapsto -x$ is a bijection of the group that respects addition. It carries the named operations to operations that satisfy the same laws. So these are the same operations, and the map respects them. So $0$ and $\frac12$, the elements with $-x = x$, would be a
+      part. But in it $\frac12$ has no half. The last says that of any three elements two are equal, and this is an
+      "or" as well.
+    lean:
+      scope: To be written.
+      status: open

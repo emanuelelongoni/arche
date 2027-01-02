@@ -2,15 +2,15 @@ id: grp.solvable.sn-not-solvable.proof-three-cycles-survive-abelian-quotients.co
 kind: comparison
 cluster: solvable
 status: draft
-body: '**Comparing the three proofs.** Proofs A and C rest on the same identity, so they count as one
-  idea in two packagings. A computes the derived series exactly, and for that it needs that the $3$-cycles
-  generate $A_n$. C needs less: it never computes a derived subgroup and does not use that the $3$-cycles
+body: '**Comparing the three proofs.** The derived-series and 3-cycle proofs rest on the same identity, so they count as one
+  idea in two packagings. The derived-series proof computes the derived series exactly, and for that it needs that the $3$-cycles
+  generate $A_n$. The 3-cycle proof needs less: it never computes a derived subgroup and does not use that the $3$-cycles
   generate $A_n$; it runs down an arbitrary chain of subgroups with abelian factors and shows directly
-  that every term keeps all the $3$-cycles. Its conclusion is no stronger than A''s: a subgroup of $S_n$
+  that every term keeps all the $3$-cycles. Its conclusion is no stronger than the derived-series proof''s: a subgroup of $S_n$
   containing every $3$-cycle contains $A_n$, which they generate, and $A_n$ has index $2$, so the subgroup
-  is $A_n$ or $S_n$, the two groups A already handles. C''s form, a chain of abelian steps that never
+  is $A_n$ or $S_n$, the two groups the derived-series proof already handles. The 3-cycle proof''s form, a chain of abelian steps that never
   loses the $3$-cycles, is the one met in the theory of equations, where one must show that no chain of
-  abelian steps leads from $S_5$ to $1$. Proof B is a different idea. It knows nothing about commutators
+  abelian steps leads from $S_5$ to $1$. The simplicity proof is a different idea. It knows nothing about commutators
   and uses a much harder theorem, the simplicity of $A_n$. In return it shows exactly what blocks solvability:
   the composition factors of $S_n$ are $C_2$ and $A_n$, and the second is a non-abelian simple group.
   Each idea generalises in its own direction: writing generators as commutators proves other groups perfect
@@ -28,3 +28,28 @@ source_proof_group:
 - grp.solvable.sn-not-solvable.proof-three-cycles-survive-abelian-quotients
 references:
 - grp.linear.transvections-generate
+requires:
+- atom: grp.solvable.sn-not-solvable.proof-derived-series-stalls-at-an
+  capability: read
+  reason: The comparison compares the derived-series proof with the others, so its use of the derived series must be known.
+- atom: grp.solvable.sn-not-solvable.proof-three-cycles-survive-abelian-quotients
+  capability: read
+  reason: The comparison explains what the proof through quotients that keep the $3$-cycles needs and avoids, so that proof must be known.
+- atom: grp.solvable.sn-not-solvable.proof-an-is-a-simple-composition-factor
+  capability: read
+  reason: The comparison contrasts the simplicity proof and its use of the simplicity of $A_n$, so that proof must be known.
+- atom: grp.permutations.an-generated-by-3-cycles
+  capability: read
+  reason: The comparison says a subgroup of $S_n$ containing every $3$-cycle contains $A_n$ because the $3$-cycles generate it.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The comparison uses that $A_n$ has index $2$, so a subgroup of $S_n$ containing it is $A_n$ or $S_n$.
+- atom: grp.permutations.an-simple
+  capability: read
+  reason: The simplicity proof is said to use the simplicity of $A_n$, so that theorem is required.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The phrase composition factors is used for the factors of $S_n$, so their definition is needed.
+- atom: grp.series.composition-factors-of-symmetric-groups
+  capability: read
+  reason: The comparison states that the composition factors of $S_n$ are $C_2$ and $A_n$, a fact supplied by the theorem on those groups.

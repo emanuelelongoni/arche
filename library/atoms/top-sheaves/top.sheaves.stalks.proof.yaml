@@ -20,6 +20,10 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: top.sheaves.sheaf
+  capability: apply
+  reason: The proof uses the sheaf uniqueness and gluing axioms whenever local equalities on a neighbourhood cover are turned into global sections.
 proves: top.sheaves.stalks
 parts:
 - id: idea
@@ -39,6 +43,20 @@ steps:
   output: Part (d) holds.
   title: Isomorphisms
   after:
+  - s2
+techniques:
+- atom: tech.agree-on-overlaps-and-glue
+  citation: Near each point $t$ is the image of a section $s_i$ of $F$. On overlaps the $s_i$ have the same image
+    and $\varphi$ is injective, so they agree and are glued to one $s$ with $\varphi(s)=t$.
+  distance: 1
+  span:
+  - s3
+- atom: tech.look-through-every-map
+  citation: The maps send a section to its germ at $x$, one map for each point. Sections with equal germs everywhere
+    are equal, so injectivity can be checked at the single points.
+  distance: 2
+  span:
+  - s1
   - s2
 lean:
   path: lean/Arche/Lessons/Sheaves/Stalks.lean

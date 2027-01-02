@@ -42,6 +42,34 @@ references:
 - tech.change-the-presentation
 - tech.rewrite-to-a-normal-form
 - x.grp.free.tietze.01
+requires:
+- atom: grp.free.infinite-dihedral-presentation
+  capability: apply
+  reason: It identifies $D=\langle a,b\mid a^2,b^2\rangle$ and states that every element is the value of exactly one alternating word, which justifies reducing $w$ to $n(w)$.
+- atom: grp.free.tietze-transformations
+  capability: read
+  reason: Replacing a relator by a consequence and then removing a redundant relator are the moves (T1) and (T2) used to pass from $G_w$ to $G_{n(w)}$.
+- atom: grp.free.tietze-moves-preserve-the-group
+  capability: apply
+  reason: Since each Tietze move preserves the presented group, the replacement of $w$ by $n(w)$ gives $G_w=G_{n(w)}$.
+- atom: grp.cosets.normal-closure
+  capability: read
+  reason: Replacing $w$ by a conjugate or by its inverse leaves its normal closure unchanged, so the relation imposed on $D$ does not change.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The assertion that the reversed piece $u'$ has the value of $u^{-1}$ uses the rule for the inverse of a product.
+- atom: grp.free.generator-elimination
+  capability: apply
+  reason: The relator $a$ allows $a$ to be eliminated from $\langle a, b \mid a^2, b^2, a \rangle$, leaving $\langle b \mid b^2 \rangle$.
+- atom: grp.free.cyclic-and-abelian-presentations
+  capability: apply
+  reason: The resulting presentation $\langle b \mid b^2 \rangle$ is identified as $C_2$.
+- atom: grp.free.dihedral-presentation
+  capability: apply
+  reason: Statement 2 identifies $\langle a, b \mid a^2, b^2, (ab)^k \rangle$ with $D_k$ and gives its order $2k$.
+- atom: grp.zoo.eg-triangle-is-s3
+  capability: apply
+  reason: The case $ababab$ gives $D_3 \cong S_3$, and the same identification names the length $6$ case in part (b).
 annotations:
   technique_note:
   - '[[tech.change-the-presentation]], [[tech.rewrite-to-a-normal-form]].'

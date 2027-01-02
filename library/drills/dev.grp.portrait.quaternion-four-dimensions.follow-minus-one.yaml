@@ -1,0 +1,182 @@
+owner: dev.grp.portrait.quaternion-four-dimensions.follow-minus-one
+piles:
+- name: the-rules
+  title: Calculate with eight elements
+  show: 2
+  place: after the comparison with the group of the square
+  note: '*Round the circle.* In the order $i, j, k, i$ the sign is plus, against it minus.'
+  items:
+  - id: dev.grp.portrait.quaternion-four-dimensions.follow-minus-one/product-chain
+    marks:
+      purpose: multiply-quaternion
+      capability: apply
+      about:
+      - grp.zoo.q8-multiplication
+      needs: []
+      world: Q8
+      load: 1
+      belief: The elements commute up to the order in which one writes them.
+    form: choice
+    question: What is $k\,j\,i$?
+    options:
+    - $1$
+    - $-1$
+    - $i$
+    - $-k$
+    answer: 0
+    notes:
+    - ''
+    - This is $ijk$.
+    - ''
+    - ''
+    explanation: $kj = -i$, and $-i \cdot i = 1$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.portrait.quaternion-four-dimensions.follow-minus-one/orders
+    marks:
+      purpose: element-orders
+      capability: apply
+      about:
+      - grp.zoo.q8-subgroup-lattice
+      needs: []
+      world: Q8
+      load: 1
+      belief: The quaternion group has as many elements of order two as the group of the square.
+    form: numbers
+    question: How many elements of the quaternion group
+    rows:
+    - have the order two?
+    - have the order four?
+    - satisfy $x^2 = -1$?
+    answer:
+    - 1
+    - 6
+    - 6
+    explanation: $\pm i, \pm j, \pm k$ have the square $-1$, and $-1$ has the square $1$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.portrait.quaternion-four-dimensions.follow-minus-one/conjugate-of-i
+    marks:
+      purpose: normal-subgroups
+      capability: apply
+      about:
+      - grp.zoo.q8-subgroup-lattice
+      needs: []
+      world: Q8
+      load: 2
+      belief: In a group that is not commutative there is a subgroup that is not normal.
+    form: yesno
+    question: Is every subgroup of the quaternion group normal?
+    answer: true
+    explanation: The subgroups with four elements are half of the group. The subgroup $\lbrace \pm1 \rbrace$ commutes with everything. The other two are always normal.
+    lean:
+      status: open
+      scope: To be written.
+- name: count-the-points
+  title: How many points?
+  show: 2
+  place: after the bench
+  note: '*Follow one element.* Which element lies in all subgroups except the trivial one?'
+  items:
+  - id: dev.grp.portrait.quaternion-four-dimensions.follow-minus-one/eleven-points
+    marks:
+      purpose: extra-orbits
+      capability: apply
+      about:
+      - grp.zoo.q8-minimal-permutation-degree
+      needs: []
+      world: actions
+      load: 3
+      belief: If only $1$ leaves all points alone, every orbit has eight points.
+    form: yesno
+    question: The quaternion group acts on a set of eleven points, and only $1$ leaves every point alone. Is there a point that $-1$ leaves alone?
+    answer: true
+    explanation: If $-1$ moves a point, this point has eight images. For all eleven points to be moved the number of points would have to be divisible by $8$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.portrait.quaternion-four-dimensions.follow-minus-one/which-need-all
+    marks:
+      purpose: same-argument-elsewhere
+      capability: select
+      about:
+      - grp.zoo.q8-minimal-permutation-degree
+      needs: []
+      world: small groups
+      load: 3
+      belief: Only the quaternion group needs as many points as it has elements.
+    form: choice
+    many: true
+    question: Which groups $G$ cannot act on fewer points than they have elements, if only $e$ is to leave every point alone?
+    options:
+    - the cyclic group with eight elements
+    - the cyclic group with six elements
+    - the cyclic group with nine elements
+    - the group of the square
+    answer:
+    - 0
+    - 2
+    notes:
+    - The turn by four steps lies in every subgroup except the trivial one.
+    - It acts on five points, by a circle of length two and one of length three.
+    - The turns by three and six steps lie in every subgroup except the trivial one.
+    - It acts on four corners.
+    explanation: If some element other than $e$ lies in all subgroups except the trivial one, the argument for the quaternion group can be repeated word for word.
+    lean:
+      status: open
+      scope: To be written.
+- name: right-angles
+  title: Right angles from squares
+  show: 2
+  place: after the theorem on four dimensions
+  note: '*Apply the motion to both vectors.* It keeps their product.'
+  items:
+  - id: dev.grp.portrait.quaternion-four-dimensions.follow-minus-one/square-is-minus
+    marks:
+      purpose: square-minus-one
+      capability: apply
+      about:
+      - grp.portrait.quaternion-four-dimensions
+      needs: []
+      world: linear maps
+      load: 2
+      belief: If $A^2 = -1$, then $Av$ is perpendicular to $v$, for every linear map $A$.
+    form: choice
+    question: A linear map $A$ of the plane satisfies $A^2v = -v$ for all $v$. What follows about $v$ and $Av$?
+    options:
+    - They are perpendicular.
+    - They are linearly independent for every $v \ne 0$.
+    - They have the same length.
+    answer: 1
+    notes:
+    - This needs that $A$ keeps lengths. Take $A$ with $e_1 \mapsto e_1 + e_2$ and $e_2 \mapsto -2e_1 - e_2$.
+    - From $Av = \lambda v$ it would follow that $\lambda^2 = -1$, for a real number $\lambda$.
+    - Not if $A$ does not keep lengths.
+    explanation: The proof of the right angle used $\langle Av, Aw \rangle = \langle v, w \rangle$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.portrait.quaternion-four-dimensions.follow-minus-one/in-dimension-eight
+    marks:
+      purpose: multiples-of-four
+      capability: apply
+      about:
+      - grp.portrait.quaternion-four-dimensions
+      needs: []
+      world: dimensions
+      load: 3
+      belief: If the group acts on $\mathbb R^m$, then $m$ is divisible by $4$.
+    form: numbers
+    question: The quaternion group acts by linear maps on $\mathbb R^m$ that keep lengths, and only $1$ acts as the identity. What is the smallest $m$
+    rows:
+    - if nothing more is asked?
+    - if some vector other than $0$ is to be left alone by the whole group?
+    answer:
+    - 4
+    - 5
+    explanation: Take $\mathbb R^4$ and one more coordinate on which nothing happens. In four dimensions $v, iv, jv, kv$ are a basis and $-1$ reverses all of them, so no vector other than $0$ is left alone.
+    lean:
+      status: open
+      scope: To be written.

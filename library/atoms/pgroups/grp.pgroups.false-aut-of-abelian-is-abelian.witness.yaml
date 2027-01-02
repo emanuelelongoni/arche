@@ -13,3 +13,13 @@ source:
 refutes: grp.pgroups.false-aut-of-abelian-is-abelian
 references:
 - grp.homs.false-aut-of-abelian-is-abelian
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The first witness $V_4$ is an abelian $2$-group.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: The theorem shows that $\operatorname{Aut}(V_4)$ is the group of all permutations of the three nonidentity elements, hence $S_3$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The expression $\operatorname{Aut}(V_4)$ is the automorphism group shown there not to be abelian.

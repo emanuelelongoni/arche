@@ -1,0 +1,23 @@
+id: comb.degrees.chvatal
+kind: statement
+cluster: comb-degrees
+status: draft
+title: A list of degrees that forces a round trip
+gist: If for each i below half of n the i-th smallest degree exceeds i or the i + 1 largest are at least n - i,
+  every graph with these degrees has a cycle through all vertices.
+body: |-
+  (Chvátal) Let $G$ be a graph with $n\ge3$ vertices, and let $d_1\le d_2\le\cdots\le d_n$ be its degrees in order. Suppose that for each integer $i$ with $1\le i<\frac n2$
+  $$d_i>i\quad\text{or}\quad d_{n-i}\ge n-i .$$
+  Then $G$ has a cycle through all vertices.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Cycles and degrees are used in the statement.
+relations:
+- relation: generalises
+  target: comb.graphs.ore
+  reason: Its part (b), in which all degrees are at least half of n, is the case in which no i has to be checked.

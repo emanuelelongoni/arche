@@ -18,6 +18,13 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: The proof removes a vertex with at most five neighbours and colours the remaining graph, so it works with the graph and its vertices and edges.
+- atom: comb.graphs.colouring
+  capability: read
+  reason: The induction produces a proper colouring with six colours, and at most five colours are forbidden for the removed vertex.
 proves: comb.chromatic.six
 parts:
 - id: idea

@@ -17,6 +17,13 @@ source:
 references:
 - grp.pgroups.central-chain
 - grp.pgroups.false-normal-subgroup-inside-any-subgroup
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The theorem assumes $N$ is normal in $G$ and produces normal subgroups of prescribed orders inside and above $N$.
+- atom: grp.pgroups.central-chain
+  capability: read
+  reason: Part 3 says that the chain has the form described in the central chain statement and that its term $G_k$ is $N$.
 relations:
 - relation: uses
   target: grp.pgroups.normal-meets-centre

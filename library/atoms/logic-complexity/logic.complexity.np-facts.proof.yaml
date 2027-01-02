@@ -20,6 +20,16 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: logic.complexity.np
+  capability: apply
+  reason: The proof uses the definition of $NP$ by certificates of bounded length and the notions of reduction and NP-completeness.
+- atom: logic.complexity.machine
+  capability: apply
+  reason: A reduction running in time $q(n)$ produces a word with $|g(x)|\le q(|x|)$, because each step writes at most one symbol, and a computation of time $r$ then takes at most $r(q(|x|))$ steps.
+- atom: comb.tally.maps
+  capability: apply
+  reason: The certificates are words of length at most $m$, of which there are fewer than $2^{m+1}$.
 proves: logic.complexity.np-facts
 parts:
 - id: idea

@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The question asks for the normaliser in $S_4$ of each listed subgroup, so the reader must know the elements of a group that carry a subgroup onto itself by conjugation.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: The question asks how many conjugates $\langle (1\,2\,3)\rangle$ and $\langle (1\,2\,3\,4)\rangle$ have, so the reader needs the notion of conjugate subgroups.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: It identifies $\langle (1\,2\,3)\rangle$ and $\langle (1\,2\,3\,4)\rangle$ as the subgroups formed by the powers of the displayed permutations.

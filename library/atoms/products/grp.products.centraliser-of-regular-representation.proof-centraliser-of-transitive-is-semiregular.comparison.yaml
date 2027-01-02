@@ -3,8 +3,8 @@ kind: comparison
 cluster: products
 status: draft
 body: '**Comparing the two proofs.** Both rest on the same fact, that commuting with a transitive group
-  leaves a permutation only one free value, so they are close relatives. Proof A uses it as a formula:
-  it computes $\sigma(g)$ outright and never mentions transitivity. Proof B isolates the lemma, which
+  leaves a permutation only one free value, so they are close relatives. The image-of-the-identity proof uses it as a formula:
+  it computes $\sigma(g)$ outright and never mentions transitivity. The transitive-group proof isolates the lemma, which
   is true for every transitive group $T$, and then needs to know in advance a supply of commuting permutations,
   here $R$. The lemma is what generalises: the centraliser in $\mathrm{Sym}(X)$ of any transitive group
   acts freely on $X$, so evaluation at a base point gives an injection into $X$. If $X$ is finite, equality
@@ -24,3 +24,25 @@ source_proof_group:
 references:
 - grp.actions.equivariant-map
 - grp.products.normaliser-of-regular-subgroup
+requires:
+- atom: grp.products.centraliser-of-regular-representation.proof-determined-by-image-of-identity
+  capability: reconstruct
+  reason: The comparison calls this the image-of-the-identity proof, which computes $\sigma(g)$ directly.
+- atom: grp.products.centraliser-of-regular-representation.proof-centraliser-of-transitive-is-semiregular
+  capability: reconstruct
+  reason: The comparison calls this the transitive-group proof, which isolates the statement for every transitive group $T$.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The general lemma compared here concerns a transitive group acting on a set $X$.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: The comparison's computation with the points $H$ and $kH$ uses the action on cosets and their stabilisers.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: For the coset action the comparison identifies the commuting permutations as equivariant bijections.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The final isomorphism in the comparison uses the normaliser appearing as $N_G(H)/H$.
+- atom: grp.actions.stabilisers-under-equivariant-maps
+  capability: apply
+  reason: The comparison's argument from an equivariant bijection sending $H$ to $kH$ to the equality $kHk^{-1}=H$ uses preservation of stabilisers.

@@ -13,3 +13,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (b) assumes the centre of the group has order $2$.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: Both questions ask whether the class is at most $4$ or equal to $4$.

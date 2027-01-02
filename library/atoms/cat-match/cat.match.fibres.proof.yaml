@@ -1,0 +1,58 @@
+id: cat.match.fibres.proof
+kind: proof
+cluster: cat-match
+status: draft
+title: The pairs that begin with x
+gist: A pair with a given first entry x is a point of Y over the image of x.
+body: |-
+  *The argument*
+
+  *Step 1.* The map $(x,y)\mapsto y$ is a bijection from $p^{-1}(x)$ to $g^{-1}(f(x))$. The elements of $p^{-1}(x)$ are the pairs $(x,y)$ with $g(y)=f(x)$, so $y$ may be any element of $g^{-1}(f(x))$. This is (a).
+
+  *Step 2.* What is true for the number of elements in every fibre of $g$ is true for every fibre of $p$. A map is surjective, injective or bijective if each fibre has at least one, at most one or exactly one element. By step 1 each fibre of $p$ has as many elements as some fibre of $g$. This proves (b).
+
+  *Step 3.* The number of matching pairs is $\sum_z|f^{-1}(z)|\cdot|g^{-1}(z)|$. By step 1 it is the sum of $|g^{-1}(f(x))|$ over all $x\in X$. For each $z$ the $|f^{-1}(z)|$ elements $x$ with $f(x)=z$ contribute the same number. This proves (c).
+
+  *Step 4.* For groups $\ker p\cong\ker g$. If $f(x)=g(y)$ and $f(x')=g(y')$, then $f(xx')=g(yy')$ and $f(x^{-1})=g(y^{-1})$, and $f(e)=g(e)$. So $P$ is a subgroup. The kernel of $p$ consists of the pairs $(e,y)$ with $g(y)=e$, and $(e,y)\mapsto y$ respects products. This proves (d). $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: cat.match.fibres
+requires:
+- atom: cat.pullback.book
+  capability: apply
+  reason: The set of matching pairs is taken from there.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $(x,y)\mapsto y$ is a bijection from $p^{-1}(x)$ to $g^{-1}(f(x))$.
+  title: One fibre
+- id: s2
+  output: What is true for the number of elements in every fibre of $g$ is true for every fibre of $p$.
+  title: Properties of all fibres
+  after:
+  - s1
+- id: s3
+  output: The number of matching pairs is $\sum_z|f^{-1}(z)|\cdot|g^{-1}(z)|$.
+  title: Counting
+  after:
+  - s1
+- id: s4
+  output: For groups $\ker p\cong\ker g$.
+  title: Groups
+  after:
+  - s1
+hypotheses:
+- hypothesis: $f$ is any function.
+  used_in: []
+  note: Nothing about $f$ is used in (a) and (b).
+lean:
+  path: lean/Arche/Lessons/Next/N6Match/Fibres.lean
+  declaration: Arche.Lessons.Next.N6Match.Fibres.fibres
+  scope: 'All of (a) to (d), for sets and groups in arbitrary universes, by the four steps of the prose: the map
+    to the second entry is a bijection of fibres, surjective, injective and bijective are read from the fibres,
+    the pairs are counted over x and then grouped by z, and (e,y) ↦ y is the isomorphism of kernels. In (b) "n elements"
+    is stated as a bijection of each fibre with one set N of any size. In (c) cardinalities are natural numbers.'

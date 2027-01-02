@@ -17,6 +17,16 @@ source:
   last: 201
 references:
 - grp.series.poly-x
+requires:
+- atom: grp.series.poly-x
+  capability: read
+  reason: The assertions concern groups that are poly-$\mathcal{X}$ and classes $\mathcal{X}$ of groups, both named here.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part 3 assumes $N \trianglelefteq G$, so the normality condition on $N$ is used.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Parts 2 and 3 and the equivalence in part 4 use the quotient group $G/N$.
 relations:
 - relation: uses
   target: grp.series.splicing-series

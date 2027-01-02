@@ -21,6 +21,19 @@ references:
 - grp.free.free-product-unique.proof-two-induced-maps-compose-to-the-identity
 - grp.products.product-universal-property
 - tech.universal-property-uniqueness
+requires:
+- atom: grp.free.free-product
+  capability: apply
+  reason: Step E uses the universal property of $(P,j_G,j_H)$ to obtain $\theta \colon P \to P'$ with the required composites on $j_G$ and $j_H$.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: Steps F and G form $\theta' \circ \theta$ and $\theta \circ \theta'$, and uniqueness is then applied to these homomorphisms.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The identity map $\mathrm{id}_P$ in D and the composites in F and G must qualify as homomorphisms for the uniqueness statement in I.
+- atom: grp.homs.isomorphic-groups
+  capability: apply
+  reason: Line B turns the bijectivity of the homomorphism $\theta$ into the assertion that $\theta$ is an isomorphism.
 annotations:
   technique_note:
   - '[[tech.universal-property-uniqueness]].'

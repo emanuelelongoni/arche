@@ -1,0 +1,49 @@
+id: fld.power.digits.proof
+kind: proof
+cluster: fld-power
+status: draft
+title: Multiply by q and carry the first digit to the end
+gist: Multiplication by q moves all digits to the left, and the digit that leaves on the left comes back on the
+  right because the exponent counts only modulo q to the n minus 1.
+body: |-
+  *The argument*
+
+  *Step 1.* The assignment is a bijection. The words other than $00\ldots0$ are the numbers $k$ with $1\le k\le q^n-1$, written with $n$ digits in base $q$. The element $a$ has order $q^n-1$. So the powers $a^k$ with these $k$ are all nonzero elements, each once.
+
+  *Step 2.* The $q$th power rotates the word. For the word $00\ldots0$ this is clear, since $0^q=0$. For another word let $k'$ be the number of the rotated word. Then
+  $$qk=k_{n-1}q^n+k_{n-2}q^{n-1}+\cdots+k_0q=k_{n-1}(q^n-1)+k' .$$
+  Since $a^{q^n-1}=1$, we get $(a^k)^q=a^{qk}=a^{k'}$. $\blacksquare$
+
+  *Remarks*
+
+  The word $11\ldots1$ for $q=2$ belongs to $a^{2^n-1}=1$, not to $0$. The word with all digits $q-1$ always belongs to $1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.power.digits
+requires:
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: The generator has order q to the n minus 1.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The assignment is a bijection.
+  title: A bijection
+- id: s2
+  output: The $q$th power rotates the word.
+  title: The rotation
+lean:
+  path: lean/Arche/Lessons/Next/N3Finite/Digits.lean
+  declaration: Arche.Lessons.Next.N3Finite.Digits.main
+  scope: For a field K with q^n elements, a subfield with q elements and any generator a of the unit group, the
+    assignment of elements to the words of n digits is a bijection, and the q-th power of the element of a word
+    is the element of the word whose first digit has moved to the end. The steps are those of the prose, with the
+    equation qk = k_{n-1}(q^n - 1) + k'; that every number below q^n has one expansion in base q is taken from Mathlib,
+    and n ≥ 1 is a hypothesis. The remark that the word with all digits q - 1 belongs to 1 is included; its case
+    q = 2 is not stated separately.

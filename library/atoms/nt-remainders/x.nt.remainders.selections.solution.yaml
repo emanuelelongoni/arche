@@ -1,0 +1,55 @@
+id: x.nt.remainders.selections.solution
+kind: solution
+cluster: nt-remainders
+status: draft
+title: One equation for each coordinate and one for the number
+gist: The power with exponent p minus one says whether a position is selected, so each condition is an equation
+  of degree p minus one.
+body: |-
+  *The answer*
+
+  For (b) take $p-1$ times the vector $(1,0)$ and $p-1$ times the vector $(0,1)$.
+
+  *The argument*
+
+  Let the vectors be $(a_i,b_i)$ for $1\le i\le n$. For $x\in(\mathbb Z/p)^n$ let $I(x)$ be the set of all $i$ with $x_i\ne0$. By Fermat's theorem [[grp.cosets.fermat-euler]] $x_i^{p-1}$ is $1$ for $i\in I(x)$ and $0$ for the other $i$.
+
+  *Step 1.* If $n=2p-1$, there is a selection whose sum has both coordinates divisible by $p$. The polynomials $\sum a_iX_i^{p-1}$ and $\sum b_iX_i^{p-1}$ have no constant term, and their degrees add up to at most $2(p-1)<n$. By [[nt.modular.chevalley-warning]] they have a common zero $x\ne0$. The set $I(x)$ is not empty, and the two equations say that $\sum_{i\in I(x)}a_i$ and $\sum_{i\in I(x)}b_i$ are divisible by $p$.
+
+  *Step 2.* The list of $p-1$ vectors $(1,0)$ and $p-1$ vectors $(0,1)$ has no such selection. The sum of a selection is $(u,v)$, where $u$ and $v$ are the numbers of selected vectors of the two kinds. Both are at most $p-1$. If both are divisible by $p$, they are $0$, and the selection is empty.
+
+  *Step 3.* If $n=3p-2$, there is such a selection with $p$ or $2p$ positions. Add the third polynomial $\sum X_i^{p-1}$. The degrees add up to at most $3(p-1)<n$, so there is a common zero $x\ne0$. The third equation says that the number of elements of $I(x)$ is divisible by $p$. It lies between $1$ and $3p-2$, so it is $p$ or $2p$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.nt.remainders.selections
+requires:
+- atom: nt.modular.chevalley-warning
+  capability: apply
+  reason: It gives a common zero other than the origin.
+- atom: grp.cosets.fermat-euler
+  capability: apply
+  reason: The power with exponent p minus one is one for nonzero classes.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $n=2p-1$, there is a selection whose sum has both coordinates divisible by $p$.
+  title: Two equations
+- id: s2
+  output: The list of $p-1$ vectors $(1,0)$ and $p-1$ vectors $(0,1)$ has no such selection.
+  title: A list that is too short
+- id: s3
+  output: If $n=3p-2$, there is such a selection with $p$ or $2p$ positions.
+  title: Three equations
+lean:
+  path: lean/Arche/Lessons/Next/N5Remainders/VectorSelections.lean
+  declaration: Arche.Lessons.Next.N5Remainders.VectorSelections.selections
+  scope: 'For every prime p: a list of 2p - 1 vectors in ℤ² has a non-empty set of positions whose sum has both
+    coordinates divisible by p; the list of p - 1 times (1,0) and p - 1 times (0,1) has none; a list of 3p - 2 vectors
+    has such a set with exactly p or 2p positions. The proof uses the certified theorem of Chevalley with one polynomial
+    for each coordinate and one for the number, as in the prose.'

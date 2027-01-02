@@ -40,12 +40,16 @@ annotations:
 requires:
 - atom: grp.homs.automorphism-group
   capability: apply
-  reason: Conjugate each original action automorphism by the factor isomorphism and compose the resulting
-    automorphisms.
+  reason: Conjugate each original action automorphism by the factor isomorphism and compose the resulting automorphisms.
 - atom: grp.products.semidirect-product
   capability: apply
   reason: Compare old and relabelled multiplication in twisted pair coordinates.
 - atom: grp.homs.inverse-of-isomorphism
   capability: apply
-  reason: Use the inverse of the factor isomorphism in the transported action and conclude the final bijective
-    homomorphism is an isomorphism.
+  reason: Use the inverse of the factor isomorphism in the transported action and conclude the final bijective homomorphism
+    is an isomorphism.
+lean:
+  path: lean/Arche/Lessons/Astra/ProductsInternalSemidirectProduct1/Relabel.lean
+  declaration: Arche.Lessons.Astra.ProductsInternalSemidirectProduct1.Relabel.certificate
+  scope: For arbitrary factor isomorphisms constructs the action by conjugating through the labels, and proves the
+    given coordinate map is an isomorphism by the twisted multiplication rule.

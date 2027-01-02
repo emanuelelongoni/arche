@@ -88,15 +88,13 @@ annotations:
 requires:
 - atom: grp.cosets.centraliser
   capability: apply
-  reason: The centraliser of a normal subgroup is normal and every element in it commutes with the given
-    subgroup.
+  reason: The centraliser of a normal subgroup is normal and every element in it commutes with the given subgroup.
 - atom: grp.nilpotent.closure-properties
   capability: apply
   reason: The quotient by the normal subgroup A is nilpotent.
 - atom: grp.nilpotent.normal-meets-centre
   capability: apply
-  reason: A larger centraliser would give a nontrivial normal subgroup of the quotient that meets its
-    centre.
+  reason: A larger centraliser would give a nontrivial normal subgroup of the quotient that meets its centre.
 - atom: grp.nilpotent.central-modulo-n
   capability: apply
   reason: A central coset in the quotient gives a generator extending A to a normal abelian subgroup.
@@ -108,12 +106,10 @@ requires:
   reason: The finite p-group quotients used to construct the normal chain inside A are nilpotent.
 - atom: grp.homs.correspondence
   capability: apply
-  reason: A central subgroup of order p in each successive quotient lifts to the next normal subgroup
-    in A.
+  reason: A central subgroup of order p in each successive quotient lifts to the next normal subgroup in A.
 - atom: grp.foundations.order-of-power
   capability: apply
-  reason: A nonidentity central coset of prime-power order gives a central coset of order p by taking
-    a power.
+  reason: A nonidentity central coset of prime-power order gives a central coset of order p by taking a power.
 steps:
 - id: centraliser
   inputs:
@@ -141,8 +137,8 @@ steps:
 - id: embed
   inputs:
   - conjugation by the elements of G on the normal subgroup A
-  output: g ↦ (y ↦ gyg⁻¹) is a homomorphism from G to Aut(A) with kernel C_G(A) = A, so G/A is isomorphic
-    to a subgroup of Aut(A).
+  output: g ↦ (y ↦ gyg⁻¹) is a homomorphism from G to Aut(A) with kernel C_G(A) = A, so G/A is isomorphic to a subgroup
+    of Aut(A).
   after:
   - self-centralising
   technique: tech.act-on-normal-subgroup-by-automorphisms
@@ -150,11 +146,21 @@ steps:
   inputs:
   - '|G| = pⁿ'
   - '|A| = pᵃ'
-  output: There are normal subgroups 1 = A₀ < A₁ < ⋯ < A_a = A of G with |A_j| = pʲ and [A_j, G] ≤ A_{j−1},
-    and elements x_j of A_j outside A_{j−1} that generate A.
+  output: There are normal subgroups 1 = A₀ < A₁ < ⋯ < A_a = A of G with |A_j| = pʲ and [A_j, G] ≤ A_{j−1}, and
+    elements x_j of A_j outside A_{j−1} that generate A.
 - id: bound
-  output: Ag ↦ (x₁^g, …, x_a^g) is an injective map from the right cosets of A into a set of p^{a(a−1)/2}
-    tuples, so n ≤ a(a+1)/2.
+  output: Ag ↦ (x₁^g, …, x_a^g) is an injective map from the right cosets of A into a set of p^{a(a−1)/2} tuples,
+    so n ≤ a(a+1)/2.
   after:
   - self-centralising
   - chain
+lean:
+  path: lean/Arche/Lessons/Nilpotent/MaximalAbelianNormal.lean
+  declaration: Arche.Lessons.Nilpotent.MaximalAbelianNormal.maximalAbelianNormal
+  scope: 'Parts 1, 2 and 3, and the remark that a maximal abelian normal subgroup exists in every group (by Zorn''s
+    lemma); parts 1 and 2 hold for every nilpotent group, finite or not, and part 3 for G of order pⁿ and A of order
+    pᵃ with p prime. The proof follows the text: enlarging A by an element central modulo A, the conjugation homomorphism
+    and its kernel, the chain of normal subgroups with factors of order p, generators along the chain, and the count
+    of their conjugates. Two details of the count differ in form only: a coset is evaluated at a chosen representative,
+    and the conjugate of x_j is recorded by the commutator [x_j, g]; the closing comments of the text (what part
+    3 used, and the example C₃ × C₃) are not formalised.'

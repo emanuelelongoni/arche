@@ -19,6 +19,22 @@ references:
 - grp.nilpotent.false-class-equals-derived-length
 - grp.nilpotent.false-solvable-implies-nilpotent
 - grp.solvable.derived-series
+requires:
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The statement uses $G^{(0)}=G$ and $G^{(i+1)}=[G^{(i)},G^{(i)}]$ and concludes that $G^{(c)}=\{e\}$.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The inclusion $G^{(i)}\le\gamma_{i+1}(G)$ is compared with the terms $\gamma_{i+1}(G)$ of the lower central series.
+- atom: grp.solvable.commutator-of-subgroups
+  capability: read
+  reason: The step $G^{(i+1)}=[G^{(i)},G^{(i)}]$ and the term $\gamma_{i+1}$ use commutators of subgroups.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The hypothesis that $G$ is nilpotent of class $c$ uses the definition of nilpotency and its class.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The conclusion that $G$ is solvable, of derived length at most $c$, uses the definition of a solvable group.
 relations:
 - relation: specialises
   target: grp.solvable.solvable-group

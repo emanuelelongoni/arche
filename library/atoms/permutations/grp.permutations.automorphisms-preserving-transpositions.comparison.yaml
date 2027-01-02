@@ -1,0 +1,47 @@
+id: grp.permutations.automorphisms-preserving-transpositions.comparison
+kind: comparison
+cluster: permutations
+status: draft
+title: Star or triangle
+gist: >-
+  Both proofs have to exclude a triangle. One computes a product of three transpositions, the other counts the permutations of three points.
+body: |-
+  *What each proof does*
+
+  In both proofs the images of $(1\,2),\ldots,(1\,n)$ are transpositions that share a point in pairs, and one has to show that it is the same point.
+
+  [[grp.permutations.automorphisms-preserving-transpositions.proof-the-star-of-transpositions-goes-to-a-star]] supposes that three images form a triangle and compares the orders $4$ and $2$ of two products.
+
+  [[grp.permutations.automorphisms-preserving-transpositions.proof-too-large-for-three-points]] uses that pairs which meet each other form a star or lie in a triangle [[grp.permutations.sets-that-meet-in-all-but-one]]. On three points there are only $6$ permutations, too few for $S_n$ with $n\ge4$.
+
+  *How far it reaches*
+
+  The theorem on families holds for sets of any size. With triples it gives the theorem on automorphisms that preserve $3$-cycles [[grp.permutations.automorphisms-preserving-three-cycles]]. So the two theorems have one proof, once with $k=2$ and once with $k=3$.
+
+  The argument that a family generates too small a group replaces a calculation. It can be used whenever an automorphism moves a generating set and the wrong pattern would fit into fewer points.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-26-second-lane-two.md
+  original: true
+references: []
+compares:
+- grp.permutations.automorphisms-preserving-transpositions.proof-the-star-of-transpositions-goes-to-a-star
+- grp.permutations.automorphisms-preserving-transpositions.proof-too-large-for-three-points
+requires:
+- atom: grp.permutations.automorphisms-preserving-transpositions.proof-the-star-of-transpositions-goes-to-a-star
+  capability: read
+  reason: The proof with a product of three transpositions.
+- atom: grp.permutations.automorphisms-preserving-transpositions.proof-too-large-for-three-points
+  capability: read
+  reason: The proof that counts permutations.
+- atom: grp.permutations.sets-that-meet-in-all-but-one
+  capability: read
+  reason: Star or triangle, for sets of any size.
+parts:
+- id: what-each-proof-does
+  title: What each proof does
+- id: reach
+  title: How far it reaches
+relations:
+- relation: illuminates
+  target: grp.permutations.automorphisms-preserving-three-cycles
+  reason: The same proof with triples in place of pairs.

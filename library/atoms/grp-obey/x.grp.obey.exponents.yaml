@@ -1,0 +1,31 @@
+id: x.grp.obey.exponents
+kind: problem
+cluster: grp-obey
+status: draft
+title: Which exponents leave nothing
+gist: Decide for which exponents s the circle of relations x_i x_{i+1} x_i^-1 = x_{i+1}^s forces all elements of
+  a finite group to be the identity.
+body: |-
+  Let $n\ge1$ and let $s$ be a whole number. In a finite group let $x_1,\dots,x_n$ be elements with
+  $$x_ix_{i+1}x_i^{-1}=x_{i+1}^{\,s}\qquad(1\le i\le n),$$
+  where $x_{n+1}$ means $x_1$. For $s=2$ all of them are $e$.
+
+  (a) For which other $s$ are all of them always $e$?
+
+  (b) Where does the proof for $s=2$ use that the exponent is $2$?
+
+  *Hint.* Look first at commutative groups.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.free.higman-relations-no-finite-quotients
+  capability: apply
+  reason: The case of squares.
+exercises:
+- atom: grp.free.higman-relations-no-finite-quotients
+  capability: apply
+cue: hinted
+difficulty:
+- idea

@@ -15,3 +15,23 @@ references:
 - grp.actions.coset-action
 - grp.classification.order-up-to-7
 - grp.pgroups.order-p-squared
+requires:
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: read
+  reason: It lists the three subgroups $\langle(1\,2)\rangle$, $\langle(1\,3)\rangle$ and $\langle(2\,3)\rangle$ of index $3$ in $S_3$.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: read
+  reason: It gives the derived subgroup of $S_3$, hence that $S_3^{\mathrm{ab}}\cong C_2$ has no subgroup of index $3$.
+- atom: grp.solvable.abelianisation
+  capability: read
+  reason: The symbol $S_3^{\mathrm{ab}}$ is read as the quotient of $S_3$ by its derived subgroup.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: An order $2$ group cannot have a subgroup of index $3$, while each listed subgroup has index $3$ in $S_3$.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B35.lean
+  declaration: Arche.Lessons.Sol.L8.B35.subgroups_of_every_index
+  scope: The index claim is refuted; the abelianisations of S3 and S4 are C2; S3 with its three non-normal subgroups
+    of index 3, V4 normal of index 6 in S4 with quotient S3, minimality of order 6, the abelian case and the prime
+    and prime-square index statements are proved. The closing remark that the abelianisation cannot see the coset
+    action is left out.

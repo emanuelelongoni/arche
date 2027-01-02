@@ -15,3 +15,16 @@ source:
 references:
 - grp.zoo.circle
 - x.grp.foundations.generated-subgroup.13
+requires:
+- atom: grp.foundations.mixed-group
+  capability: read
+  reason: The notation $T(\mathbb{C}^{\times})$ and the conclusion that $\mathbb{C}^{\times}$ is mixed use the definitions of torsion elements and mixed groups.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The assertions that $2$ has infinite order and $-1$ has order $2$ use the definition of the order of an element.
+- atom: grp.abelian.eg-three-multiplicative-groups
+  capability: read
+  reason: The non-zero complex numbers under multiplication form the group $\mathbb{C}^{\times}$ in which the example computes orders.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The identities $(z^{-1})^k=1$ and the description of the $k$-fold sum as the fractional part of $kx$ use the laws of integer exponents.

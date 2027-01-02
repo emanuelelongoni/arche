@@ -26,3 +26,16 @@ references:
 - grp.classification.split-data-determine-group
 - grp.zoo.v4
 - tech.classify-actions-up-to-equivalence
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The example identifies $P=\lbrace e,x,y,xy\rbrace$ with $V_4$ and uses that its automorphisms permute the three subgroups of order $2$ in every possible way.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The three rows are realised inside $D_6$ with $a=r^2$ and $P_0=\lbrace e,r^3,s,r^3s\rbrace$, so the notation and relations of the dihedral group are needed.
+- atom: grp.classification.split-data-determine-group
+  capability: apply
+  reason: The final step applies condition $(\dagger)$ from the lemma to deduce $G\cong G'$ once $\varepsilon'\circ\psi=\varepsilon$ is known.
+- atom: grp.homs.kernel-image-subgroups
+  capability: read
+  reason: The sign $\varepsilon$ has a kernel that is one of the three subgroups of order $2$, so the kernel of a homomorphism must be understood as a subgroup.

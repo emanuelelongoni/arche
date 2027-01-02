@@ -3,7 +3,7 @@ kind: solution
 cluster: techniques
 status: draft
 body: |-
-  *How the choice could be made.* "One that contains all the others" asks for a largest member of a family of normal subgroups, so the question is whether the family is closed under joins. For two normal subgroups the join is their product, and the order of a product is controlled by the orders of the factors. The existence part is the closure argument of Problem 3 for a condition that is not "of prime-power order": what it practises is noticing that "order prime to $p$" also survives products of normal subgroups. The new work is the computation, where the move gives no description and the obvious description from the inside fails.
+  *How the choice could be made.* "One that contains all the others" asks for a largest member of a family of normal subgroups, so the question is whether the family is closed under joins. For two normal subgroups the join is their product, and the order of a product is controlled by the orders of the factors. The existence part is the closure argument for a largest normal $p$-subgroup, applied to a condition that is not "of prime-power order": what it practises is noticing that "order prime to $p$" also survives products of normal subgroups. The new work is the computation, where the move gives no description and the obvious description from the inside fails.
 
   **Answer.** Write $O_{p'}(G)$ for the subgroup. For $D_6$: $O_{2'} = \lbrace e, r^2, r^4 \rbrace$ and $O_{3'} = \lbrace e, r^3 \rbrace$. For $A_4$: $O_{2'} = \lbrace e \rbrace$ and $O_{3'} = V$.
 
@@ -37,14 +37,40 @@ references:
 - grp.permutations.normal-subgroups-of-s4
 - grp.sylow.containment
 - grp.sylow.normal-iff-unique
+- grp.sylow.p-core
 - tech.define-the-smallest-such-object
 - tech.show-normal-by-uniqueness
+requires:
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: Normality of $N$ ensures that the product $NK$ of two members of the family is a subgroup in which both factors can be absorbed.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The formula $|N|\,|K| / |N \cap K|$ controls the order of $NK$ and shows that it divides $|N|\,|K|$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: A subgroup is normal when every $gng^{-1}$ stays in it, which is checked for $NK$ and gives the centrality of a normal subgroup of order $2$ that occurs later.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The normal form of the elements of $D_6$, together with the rule for moving $s$ past a power of $r$, permits the reflection form $r^i s$ and the conjugations in the centre calculation.
+- atom: grp.zoo.dn-involutions
+  capability: apply
+  reason: The theorem lists the seven elements of order $2$ in $D_6$ and counts the elements of order $3$, the facts used to test the possible normal subgroups.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: Conjugation carries a subgroup to a subgroup of the same order, so the only subgroup of order $3$ in $D_6$ is mapped to itself.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: A normal Sylow $2$-subgroup would be the only Sylow $2$-subgroup, which is the uniqueness criterion invoked.
+- atom: grp.sylow.containment
+  capability: apply
+  reason: Each element of order $2$ lies in some Sylow $2$-subgroup, so a unique Sylow $2$-subgroup would have to contain all seven of them.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: The theorem lists every normal subgroup of $A_4$ as $\lbrace e\rbrace$, $V$ and $A_4$, so these are the only candidates for the two subgroups sought.
 annotations:
   technique_note:
   - '[[tech.define-the-smallest-such-object]] for the existence; [[tech.show-normal-by-uniqueness]] for
     the subgroup of order $3$.'
   related_uses:
-  - Problem 3, the same closure by a count of orders for normal $p$-subgroups; [[grp.extensions.normal-p-complement]],
-    a normal subgroup of order prime to $p$ with quotient a $p$-group, which when it exists is $O_{p'}(G)$;
-    [[grp.nilpotent.p-core-self-centralising]], whose hypotheses are that $G$ is solvable and $O_{p'}(G)$
-    is trivial.
+  - '[[grp.sylow.p-core]], the same closure by a count of orders for normal $p$-subgroups; [[grp.extensions.normal-p-complement]], a normal subgroup of order prime to $p$ with quotient a $p$-group, which when it exists is $O_{p''}(G)$; [[grp.nilpotent.p-core-self-centralising]], whose hypotheses are that $G$ is solvable and $O_{p''}(G)$ is trivial.'

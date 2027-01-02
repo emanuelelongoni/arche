@@ -20,10 +20,25 @@ references:
 - grp.linear.pgl2-sharply-three-transitive
 - grp.linear.stabilisers-on-the-line
 - grp.permutations.s4-modulo-v4
+requires:
+- atom: grp.linear.pgl2-sharply-three-transitive
+  capability: apply
+  reason: The theorem supplies the map $n$ carrying $(z_1,z_2,z_3)$ to $(\infty,0,1)$ and the uniqueness of the element swapping the four points in the required way.
+- atom: grp.linear.cross-ratio
+  capability: apply
+  reason: The number $\lambda$ is defined as $n\cdot z_4$, and statement 1 gives equality of cross-ratios for the reordered quadruples related by $PGL_2(F)$.
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The map $k:z\mapsto\lambda/z$, given by rows $(0,\lambda),(1,0)$, and the composition $g=n^{-1}kn$ are read as Möbius maps on $P^1(F)$.
 annotations:
   technique_note:
-  - None from the registry. The proof moves three points to $\infty, 0, 1$, writes down the swap there,
-    and conjugates it back.
+  - None from the registry. The proof moves three points to $\infty, 0, 1$, writes down the swap there, and conjugates
+    it back.
   related_uses:
-  - Moving a configuration to a standard one and conjugating back is Proof A of [[grp.linear.pgl2-sharply-three-transitive]]
+  - Moving a configuration to a standard one and conjugating back is the normalising proof of [[grp.linear.pgl2-sharply-three-transitive]]
     and of [[grp.linear.stabilisers-on-the-line]]; the Klein four-group as a kernel onto $S_3$ is [[grp.permutations.s4-modulo-v4]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B32.lean
+  declaration: Arche.Lessons.Sol.L4.B32.ex12
+  scope: 'For every field and four distinct points: exactly one element of PGL2(F) makes the two swaps, every such
+    element squares to 1, and the cross-ratio is unchanged by the three double transpositions.'

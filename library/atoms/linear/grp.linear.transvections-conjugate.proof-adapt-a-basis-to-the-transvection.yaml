@@ -25,25 +25,25 @@ source:
   last: 324
 cited_uses:
 - atom: grp.linear.conjugacy-of-transvections
-  citation: '[[grp.linear.regular-action-on-bases]], [[grp.linear.conjugacy-of-transvections]] (part 2),
-    [[grp.linear.elementary-matrix-relations]] (part 4), [[grp.linear.sl-normal-in-gl]], [[grp.linear.eg-counting-transvections]];
-    that scaling a column scales the determinant.'
+  citation: '[[grp.linear.regular-action-on-bases]], [[grp.linear.conjugacy-of-transvections]] (part 2), [[grp.linear.elementary-matrix-relations]]
+    (part 4), [[grp.linear.sl-normal-in-gl]], [[grp.linear.eg-counting-transvections]]; that scaling a column scales
+    the determinant.'
 - atom: grp.linear.eg-counting-transvections
-  citation: '[[grp.linear.regular-action-on-bases]], [[grp.linear.conjugacy-of-transvections]] (part 2),
-    [[grp.linear.elementary-matrix-relations]] (part 4), [[grp.linear.sl-normal-in-gl]], [[grp.linear.eg-counting-transvections]];
-    that scaling a column scales the determinant.'
+  citation: '[[grp.linear.regular-action-on-bases]], [[grp.linear.conjugacy-of-transvections]] (part 2), [[grp.linear.elementary-matrix-relations]]
+    (part 4), [[grp.linear.sl-normal-in-gl]], [[grp.linear.eg-counting-transvections]]; that scaling a column scales
+    the determinant.'
 - atom: grp.linear.elementary-matrix-relations
-  citation: '[[grp.linear.regular-action-on-bases]], [[grp.linear.conjugacy-of-transvections]] (part 2),
-    [[grp.linear.elementary-matrix-relations]] (part 4), [[grp.linear.sl-normal-in-gl]], [[grp.linear.eg-counting-transvections]];
-    that scaling a column scales the determinant.'
+  citation: '[[grp.linear.regular-action-on-bases]], [[grp.linear.conjugacy-of-transvections]] (part 2), [[grp.linear.elementary-matrix-relations]]
+    (part 4), [[grp.linear.sl-normal-in-gl]], [[grp.linear.eg-counting-transvections]]; that scaling a column scales
+    the determinant.'
 - atom: grp.linear.regular-action-on-bases
-  citation: '[[grp.linear.regular-action-on-bases]], [[grp.linear.conjugacy-of-transvections]] (part 2),
-    [[grp.linear.elementary-matrix-relations]] (part 4), [[grp.linear.sl-normal-in-gl]], [[grp.linear.eg-counting-transvections]];
-    that scaling a column scales the determinant.'
+  citation: '[[grp.linear.regular-action-on-bases]], [[grp.linear.conjugacy-of-transvections]] (part 2), [[grp.linear.elementary-matrix-relations]]
+    (part 4), [[grp.linear.sl-normal-in-gl]], [[grp.linear.eg-counting-transvections]]; that scaling a column scales
+    the determinant.'
 - atom: grp.linear.sl-normal-in-gl
-  citation: '[[grp.linear.regular-action-on-bases]], [[grp.linear.conjugacy-of-transvections]] (part 2),
-    [[grp.linear.elementary-matrix-relations]] (part 4), [[grp.linear.sl-normal-in-gl]], [[grp.linear.eg-counting-transvections]];
-    that scaling a column scales the determinant.'
+  citation: '[[grp.linear.regular-action-on-bases]], [[grp.linear.conjugacy-of-transvections]] (part 2), [[grp.linear.elementary-matrix-relations]]
+    (part 4), [[grp.linear.sl-normal-in-gl]], [[grp.linear.eg-counting-transvections]]; that scaling a column scales
+    the determinant.'
 proves: grp.linear.transvections-conjugate
 scope_review: reconciled
 references:
@@ -55,8 +55,8 @@ references:
 annotations:
   uses_note:
   - '[[grp.linear.regular-action-on-bases]], [[grp.linear.conjugacy-of-transvections]] (part 2), [[grp.linear.elementary-matrix-relations]]
-    (part 4), [[grp.linear.sl-normal-in-gl]], [[grp.linear.eg-counting-transvections]]; that scaling a
-    column scales the determinant.'
+    (part 4), [[grp.linear.sl-normal-in-gl]], [[grp.linear.eg-counting-transvections]]; that scaling a column scales
+    the determinant.'
   packaging:
   - Direct.
 requires:
@@ -65,8 +65,8 @@ requires:
   reason: Compute the dimension of the kernel of the defining nonzero linear form.
 - atom: grp.order.basis-exists
   capability: apply
-  reason: Extend the transvection direction to a basis of the kernel and choose the final independent vector
-    outside the kernel.
+  reason: Extend the transvection direction to a basis of the kernel and choose the final independent vector outside
+    the kernel.
 - atom: grp.linear.regular-action-on-bases
   capability: apply
   reason: Build the conjugating matrix from the adapted basis as its columns.
@@ -85,3 +85,9 @@ requires:
 - atom: grp.linear.eg-counting-transvections
   capability: apply
   reason: Divide the total number of transvections in dimension two between the two equally sized classes.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearTransvections1/Conjugate.lean
+  declaration: Arche.Lessons.Astra.LinearTransvections1.Conjugate.conjugacy
+  scope: For nontrivial transvections as elements of SL, adapted bases and column scalings prove GL and SL conjugacies.
+    Includes the SL₂ square-class bijection, diagonal scaling, and finite class counts. Computes odd-field class
+    sizes via the triangular centralizer and group order in place of the cited total count.

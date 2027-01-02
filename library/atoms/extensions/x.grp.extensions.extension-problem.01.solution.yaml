@@ -26,6 +26,19 @@ references:
 - grp.extensions.central-extensions-of-c2-by-v4
 - grp.products.internal-semidirect-product
 - tech.act-on-normal-subgroup-by-automorphisms
+requires:
+- atom: grp.extensions.outer-action
+  capability: apply
+  reason: For $N$ abelian the outer action is independent of the chosen lift, which is why an element outside $N$ acts by a single automorphism in each case.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Each $N$ is cyclic, so this theorem lets us treat it as abelian when applying the outer action.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: An automorphism of a cyclic group is fixed by the image of a generator, so knowing the image of $r$ or $i$ determines the action.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The values $ij = k$, $ji = -k$, $kj = -i$ and $j^{-1} = -j$ used to compute $j i j^{-1} = -i$ come from the multiplication theorem of $Q_8$.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]].'

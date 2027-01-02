@@ -1,0 +1,64 @@
+id: cat.glue.loop.proof
+kind: proof
+cluster: cat-glue
+status: draft
+title: A functor that closes the arrow is one loop
+gist: A functor with equal values at both ends consists of one arrow from an object to itself, and its powers are
+  all determined.
+body: |-
+  *The argument*
+
+  *Step 1.* The functor in (a) is the coequaliser. A functor $k$ from $\mathbf 2$ to a small category $\mathcal C$ with $k(0)=k(1)=x$ is the same as an arrow $s=k(a):x\to x$, and $s$ may be any such arrow. A functor $u$ from $(\mathbb N,+)$ to $\mathcal C$ with $u(1)=s$ must send the object to $x$, and $n$ to $s^n$, with $s^0=1_x$. This is a functor since $s^{m+n}=s^m\circ s^n$. So there is exactly one $u$ that gives $k$.
+
+  *Step 2.* In (b) the same holds with $\mathbb Z$. Now $k(a)=s$ is an isomorphism $x\to x$, and it determines $k$. A functor $u$ from $(\mathbb Z,+)$ with $u(1)=s$ must send $n$ to $s^n$ for all integers $n$, and this is a functor.
+
+  *Step 3.* In (c) a functor that makes all objects equal is a family of arrows $s_j:x\to x$ for one object $x$. A functor from the monoid of words with $a_j\mapsto s_j$ must send a word to the composite of the values of its letters in the same order, and the empty word to $1_x$. This is a functor. If the $a_j$ are isomorphisms, the $s_j$ lie in the group of isomorphisms $x\to x$. By [[grp.free.universal-property]] exactly one homomorphism from the free group on $J$ to this group sends each $a_j$ to $s_j$. A functor from the free group sends every element to an isomorphism, so there is no other functor.
+
+  *Step 4.* In (d) a monotone map with equal values at $0$ and $1$ is constant, and it factors through a single point in exactly one way. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: cat.glue.loop
+requires:
+- atom: cat.forget.functor
+  capability: apply
+  reason: A functor respects identities and composites.
+- atom: grp.free.universal-property
+  capability: apply
+  reason: A homomorphism from a free group is given by the values at the letters.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The functor in (a) is the coequaliser.
+  title: One arrow
+- id: s2
+  output: In (b) the same holds with $\mathbb Z$.
+  title: One isomorphism
+- id: s3
+  output: In (c) a functor that makes all objects equal is a family of arrows $s_j:x\to x$ for one object $x$.
+  title: Many arrows
+  after:
+  - s1
+  - s2
+- id: s4
+  output: In (d) a monotone map with equal values at $0$ and $1$ is constant, and it factors through a single point
+    in exactly one way.
+  title: Preorders
+hypotheses:
+- hypothesis: $J$ is not empty.
+  used_in:
+  - s3
+  note: Without an arrow there is no object, and the result is the empty category.
+lean:
+  path: lean/Arche/Lessons/Next/N6Glue/Loop.lean
+  declaration: Arche.Lessons.Next.N6Glue.Loop.loopTheorem
+  scope: 'All four parts, each as a coequaliser with existence and uniqueness of the factoring functor, for functors
+    to every category in any fixed universes, which includes all small ones; the category 2 is the ordered set {0
+    < 1}, monoids are Mathlib''s SingleObj, and making all objects equal is the coequaliser of the two projections
+    from the discrete category of pairs of objects. The proof follows the prose: a functor with one value x on objects
+    is a functor to the monoid of arrows x → x, and then powers, integer powers, words and the cited universal property
+    of the free group give exactly one homomorphism. The remark that s may be any arrow x → x is not a separate
+    statement.'

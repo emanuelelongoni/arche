@@ -1,0 +1,27 @@
+id: grp.portrait.star-polygons
+kind: statement
+cluster: grp-portraits
+status: draft
+title: How many polygons share one group
+gist: On n corners in a circle exactly half as many closed polygons as there are units modulo n have the group of
+  the regular n-gon, and this is one polygon only for n equal to 3, 4 and 6.
+body: |-
+  Let $n\ge3$. A *round trip* on $\mathbb Z/n$ is a way to join the $n$ corners by $n$ edges to one closed polygon that passes through every corner once. So every corner has two neighbours, and one reaches every corner by walking along edges. For a unit $d$ modulo $n$ let $P_d$ be the round trip in which $x$ has the neighbours $x+d$ and $x-d$. Thus $P_1$ is the regular $n$-gon, and $P_d=P_{-d}$.
+
+  (a) A round trip is carried to itself by the turn $x\mapsto x+1$ if and only if it is one of the $P_d$. There are exactly $\frac{\varphi(n)}2$ of them.
+
+  (b) For each of them the permutations of the corners that carry neighbours to neighbours form the same group $D_n$, the group of the maps $x\mapsto\pm x+b$.
+
+  (c) Multiplication by $d$ carries $P_1$ to $P_d$ and carries the group $D_n$ to itself.
+
+  (d) There is only one $P_d$ if and only if $n$ is $3$, $4$ or $6$.
+
+  For $n=5$ the two round trips are the pentagon and the five-pointed star.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.zoo.dn-vertex-labelling
+  capability: apply
+  reason: The group consists of the maps $x\mapsto\pm x+b$ on the corners.

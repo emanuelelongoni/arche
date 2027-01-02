@@ -54,3 +54,7 @@ relations:
 - relation: illuminates
   target: ring.crt.comaximal
   reason: A combination equal to $1$ makes the two principal ideals comaximal.
+requires:
+- atom: ring.gcd.relative
+  capability: read
+  reason: For two entries the condition is the test by common divisors given there.

@@ -1,0 +1,25 @@
+id: fld.between.orbit-sum
+kind: statement
+cluster: fld-between
+status: draft
+title: Add up an orbit
+gist: The sum of the images under a finite group of automorphisms always lies in the fixed field, and the orbit
+  sums of a spanning set span the fixed field.
+body: |-
+  Let $G$ be a finite group of automorphisms of a field $L$, let $K=L^G$, and put $T(a)=\sum_{\sigma\in G}\sigma(a)$ for $a\in L$. We call $T(a)$ the orbit sum of $a$. An element of the orbit is counted in it once for each $\sigma$ that gives it.
+
+  (a) The map $T$ is linear over $K$, and its image is $K$.
+
+  (b) Let $k$ be a subfield of $K$, and let $B$ be a subset of $L$ that spans $L$ as a vector space over $k$. Then the elements $T(b)$ with $b\in B$ span $K$ over $k$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.independence
+  capability: read
+  reason: Different automorphisms are linearly independent.
+relations:
+- relation: illuminates
+  target: fld.galois.artin
+  reason: The theorem gives the degree over the fixed field, and orbit sums give its elements.

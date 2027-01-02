@@ -1,0 +1,70 @@
+id: ring.zeros.unbounded.proof
+kind: proof
+cluster: ring-zeros
+status: draft
+title: One free coordinate takes every value
+gist: After normalisation some polynomial in the coordinates takes all complex values.
+body: '*The idea*
+
+
+  If the solutions are not finitely many, there is at least one free element. Its shadow is the whole complex line.
+
+
+  *The argument*
+
+
+  Let $J=I(V)$ and $A=\mathbb C[X_1,\ldots,X_n]/J$. By [[geo.vanish.reversal]] the zeros of $J$ are exactly the
+  points of $V$, and $V\neq\varnothing$ gives $A\ne0$. By [[ring.comm.normalisation]] $A$ is integral over $\mathbb
+  C[y_1,\ldots,y_d]$ with algebraically independent $y_i$. As $A$ is generated as a ring by finitely many elements,
+  it is a finitely generated module over this ring by [[ring.comm.integral-closure]].
+
+
+  *Step 1.* If $V$ is infinite, then $d\ge1$. If $d=0$, each coordinate $x_i$ satisfies a monic equation over $\mathbb
+  C$. So there are only finitely many values for each coordinate, and $V$ is finite.
+
+
+  *Step 2.* If $d\ge1$, then $y_1$ takes every complex value on $V$. Let $c\in\mathbb C$. By [[ring.over.point-above]]
+  above the maximal ideal $(y_1-c,y_2,\ldots,y_d)$ there is a maximal ideal of $A$. By [[ring.comm.weak-nullstellensatz]]
+  it belongs to a point of $V$, and there $y_1$ has the value $c$.
+
+
+  *Step 3.* If $d\ge1$, then $V$ is unbounded. The element $y_1$ is a polynomial in the coordinates. A polynomial
+  is bounded on a bounded set. $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/nullstellensatz.yaml
+  original: true
+references: []
+proves: ring.zeros.unbounded
+requires:
+- atom: geo.vanish.reversal
+  capability: apply
+  reason: Know that V is the set of zeros of its ideal.
+- atom: ring.comm.normalisation
+  capability: apply
+  reason: Find free elements.
+- atom: ring.comm.integral-closure
+  capability: apply
+  reason: Pass from integral generators to a finitely generated module.
+- atom: ring.over.point-above
+  capability: apply
+  reason: Find a point above each value.
+- atom: ring.comm.weak-nullstellensatz
+  capability: apply
+  reason: Read a maximal ideal as a point.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $V$ is infinite, then $d\ge1$.
+  title: At least one free element
+- id: s2
+  output: If $d\ge1$, then $y_1$ takes every complex value on $V$.
+  title: Every value is taken
+- id: s3
+  output: If $d\ge1$, then $V$ is unbounded.
+  title: A polynomial that is not bounded
+  after:
+  - s2

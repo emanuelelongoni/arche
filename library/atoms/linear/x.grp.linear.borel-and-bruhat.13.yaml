@@ -14,3 +14,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The ambient group is $GL_4(\mathbb F_2)$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The subgroup $B$ containing which the subgroups are listed is the upper triangular subgroup.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: For each subgroup the question asks for its order.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The question asks which of the listed subgroups are maximal subgroups of $GL_4(\mathbb F_2)$.
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: read
+  reason: The last question names the permutation matrix $P_{s_2}$ exchanging $e_2$ and $e_3$.

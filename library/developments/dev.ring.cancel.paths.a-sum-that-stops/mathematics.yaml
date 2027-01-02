@@ -1,0 +1,102 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Undoing one minus a"'
+  claim: In every ring and for every n >= 1, (1 - a)(1 + a + ... + a^(n-1)) = 1 - a^n = (1 + a + ... + a^(n-1))(1 - a). In Z/32, 2^5 = 0 and 1 + 2 + 4 +
+    8 + 16 = 31 = -1.
+  lean:
+    path: lean/Arche/Developments/ASumThatStops/Claim1.lean
+    declaration: Arche.Developments.ASumThatStops.Claim1.certificate
+    scope: Proved as claimed, for every ring, commutative or not.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: The question about the derivative, and the problem "An equation without an integral"
+  claim: For every real polynomial g there is exactly one real polynomial f with f - f' = g; if D^(n+1) g = 0 it is the sum of the D^k g for k <= n. For
+    g = x^3 it is x^3 + 3x^2 + 6x + 6. No power of D is 0 on all polynomials. If f is differentiable with f - f' = g, then so is f + c exp for every real
+    c, and these are different functions.
+  lean:
+    path: lean/Arche/Developments/ASumThatStops/Claim2.lean
+    declaration: Arche.Developments.ASumThatStops.Claim2.certificate
+    scope: Proved as claimed. The sum of the derivatives is shown to be the only solution, and the functions in the last part are from the real numbers
+      to themselves.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"When the powers do not end"'
+  claim: In Z/5 no power 2^n is 0 and 1 - 2 is a unit, its own inverse. Let A be the 3 by 3 matrix over the rationals with all entries 1. Then A^2 = 3A,
+    (1 - A)(1 - A/2) = 1 = (1 - A/2)(1 - A), and no power of A is 0. With all nine arrows on three points there are paths of every length k >= 0 between
+    any two points, except for k = 0 between two different ones.
+  lean:
+    path: lean/Arche/Developments/ASumThatStops/Claim3.lean
+    declaration: Arche.Developments.ASumThatStops.Claim3.certificate
+    scope: Proved as claimed, with a path as the sequence of the points that it visits.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"More room"'
+  claim: In the real polynomials 1 - x has no inverse, and no power of x is 0. In the power series over a commutative ring (1 - x)(1 + x + x^2 + ...) =
+    1. If g is a power series with constant term 0, then g^k has the coefficient 0 at x^n for all n < k. The inverse of 1 - x - x^2 over the integers has
+    the coefficients c_0 = c_1 = 1 and c_(n+2) = c_(n+1) + c_n.
+  lean:
+    path: lean/Arche/Developments/ASumThatStops/Claim4.lean
+    declaration: Arche.Developments.ASumThatStops.Claim4.certificate
+    scope: Proved as claimed. The rule for the coefficients of the inverse of 1 - x - x^2 is proved in both directions, and that the inverse exists.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Three ways to have a sum"'
+  claim: For every k >= 1, in Z/2^k one has 2^n = 0 for all n >= k and 1 + 2 + ... + 2^(n-1) = -1 for all n >= k.
+  lean:
+    path: lean/Arche/Developments/ASumThatStops/Claim5.lean
+    declaration: Arche.Developments.ASumThatStops.Claim5.certificate
+    scope: Proved as claimed, for all k >= 1 and n >= k.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The two parts of "The sum that stops, with nothing in front of you"
+  claim: Let a^n = 0 with n >= 1 in a ring, not necessarily commutative, S the sum of the a^k for k < n, and b a unit. Then 1 + a has the two-sided inverse
+    given by the sum of the (-a)^k for k < n, and 1 - b a b^(-1) has the two-sided inverse b S b^(-1).
+  lean:
+    path: lean/Arche/Developments/ASumThatStops/Claim6.lean
+    declaration: Arche.Developments.ASumThatStops.Claim6.certificate
+    scope: Proved as claimed, for every ring. That S is the inverse of 1 - a on both sides is proved too.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The problem "A unit and a nilpotent"
+  claim: In a ring let u be a unit, a nilpotent and ua = au. Then u + a is a unit. For the real matrices u with rows (0, 1), (1, 0) and a with rows (0,
+    -1), (0, 0) one has u^2 = 1, a^2 = 0, and u + a is not a unit.
+  lean:
+    path: lean/Arche/Developments/ASumThatStops/Claim7.lean
+    declaration: Arche.Developments.ASumThatStops.Claim7.certificate
+    scope: Proved as claimed; the first part for every ring, commutative or not.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

@@ -43,6 +43,28 @@ references:
 - grp.products.internal-direct-product
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The solution works with $K=\iota(N)$, with kernels and preimages under $\pi$, and with the conditions for equivalence of extensions.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The subgroup $C=C_G(K)$ is introduced as the set of elements commuting with every element of $K$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The intersection $C\cap K$ is trivial because it corresponds to the centre $Z(N)$, which is assumed trivial.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The proof that $C$ is normal checks that every conjugate of an element of $C$ lies again in $C$, so the definition of normality is used.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The automorphism $\kappa_g$ of $N$ is inner by hypothesis and is therefore written as conjugation by some element $m\in N$.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The decomposition $G=KC$ with $K\cap C$ trivial and both subgroups normal is recognised as an internal direct product.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: The restriction of $\pi$ to $C$ has trivial kernel and is onto, so it is an isomorphism onto $Q$.
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]]; [[tech.act-on-normal-subgroup-by-automorphisms]] (the map

@@ -19,6 +19,13 @@ source:
   original: true
 references: []
 proves: comb.walks.shorten
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: The candidates are the walks from $x$ to $y$ inside the given one, and a shortest is taken. If it met
+    a vertex twice, the part between the two visits could be left out.
+  distance: 1
+  span:
+  - s1
 requires:
 - atom: comb.graphs.graph
   capability: apply

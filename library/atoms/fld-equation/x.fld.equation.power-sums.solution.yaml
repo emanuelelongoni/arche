@@ -1,0 +1,58 @@
+id: x.fld.equation.power-sums.solution
+kind: solution
+cluster: fld-equation
+status: draft
+title: Three roots, one rule
+gist: The rule comes from the equation itself, and the trace of a power is the sum of the powers of the eigenvalues.
+body: |-
+  *The answer*
+
+  (a) $3,0,2,3,2,5,5,7,10,12,17,22,29,39$. (b) and (c) follow from the congruence for power sums.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. We have $(x-\alpha)(x-\beta)(x-\gamma)=x^3-x-1$, so $\alpha+\beta+\gamma=0$ and $\alpha\beta+\alpha\gamma+\beta\gamma=-1$. So $P(1)=0$ and $P(2)=0^2-2\cdot(-1)=2$. Also $P(0)=3$. Multiply $\alpha^3=\alpha+1$ by $\alpha^n$, do the same for $\beta$ and $\gamma$, and add the three equations. This gives the rule. The numbers follow from it.
+
+  *Step 2.* The prime $p$ divides $P(p)$. By [[fld.equation.prime-powers]] $P(p)\equiv P(1)=0$ modulo $p$.
+
+  *Step 3.* Part (c) holds. The characteristic polynomial $f$ of $A$ has integer coefficients and the leading coefficient $1$. Let $\alpha_1,\ldots,\alpha_n$ be its complex roots, each written as often as it occurs. Over $\mathbb C$ the matrix $A$ is similar to a triangular matrix with the diagonal $\alpha_1,\ldots,\alpha_n$, and $A^p$ to the $p$th power of this matrix, which has the diagonal $\alpha_1^p,\ldots,\alpha_n^p$. Similar matrices have the same trace. So the two traces are $\sum\alpha_i^p$ and $\sum\alpha_i$. Use [[fld.equation.prime-powers]]. $\blacksquare$
+
+  *Remarks*
+
+  The converse of (b) is false: there are numbers $n>1$ that are not prime and divide $P(n)$. One of them is $271441=521^2$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.fld.equation.power-sums
+requires:
+- atom: fld.equation.prime-powers
+  capability: apply
+  reason: The congruence for the roots.
+- atom: fld.equation.values
+  capability: apply
+  reason: Symmetric values come from the coefficients.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The rule
+- id: s2
+  output: The prime $p$ divides $P(p)$.
+  title: Prime numbers
+- id: s3
+  output: Part (c) holds.
+  title: Matrices
+lean:
+  path: lean/Arche/Lessons/Next/N3Equation/PowerSums.lean
+  declaration: Arche.Lessons.Next.N3Equation.PowerSums.main
+  scope: 'All three parts by the steps of the prose: the first values, the rule and the 14 numbers of (a), the divisibility
+    in (b) for every prime, and the congruence for the traces in (c) for every integer matrix of any size, 0 included,
+    through a similar triangular matrix over the complex numbers (certified in lin.charpoly.triangular). The remark
+    is included: 271441 = 521^2 is not prime and divides P(271441), calculated by repeated squaring.'

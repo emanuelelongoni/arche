@@ -3,11 +3,11 @@ kind: comparison
 cluster: homomorphisms
 status: draft
 body: '**Comparing the two proofs of part 2.** They rest on one fact, $f(a)^k = f(a^k)$, together with
-  the fact that nothing but $e$ goes to $e$ in either direction. Proof A uses injectivity directly and
-  shows that the two sets of exponents are equal; Proof B uses the homomorphism going back and the divisibility
-  of orders. So they are one idea in two packagings. Proof A shows more for less: its argument for a single
+  the fact that nothing but $e$ goes to $e$ in either direction. The equation-carrying proof uses injectivity directly and
+  shows that the two sets of exponents are equal; the order-division proof uses the homomorphism going back and the divisibility
+  of orders. So they are one idea in two packagings. The equation-carrying proof shows more for less: its argument for a single
   element never uses surjectivity, so it proves that any *injective* homomorphism preserves orders (Exercise
-  2). Proof B shows what survives for a homomorphism that is not injective: the order of $f(a)$ still
+  2). The order-division proof shows what survives for a homomorphism that is not injective: the order of $f(a)$ still
   divides that of $a$.'
 source:
   path: lessons/groups/homomorphisms/02-isomorphisms.md
@@ -17,3 +17,13 @@ source_proof_group:
 - grp.homs.isomorphism-invariants.proof-transport-each-property
 - grp.homs.isomorphism-invariants.proof-divisibility-both-ways
 references: []
+requires:
+- atom: grp.homs.isomorphism-invariants.proof-transport-each-property
+  capability: read
+  reason: The comparison calls this the equation-carrying proof, which uses injectivity directly and shows that the two sets of exponents are equal.
+- atom: grp.homs.isomorphism-invariants.proof-divisibility-both-ways
+  capability: read
+  reason: The comparison calls this the order-division proof, which uses the homomorphism in the other direction and the divisibility of orders.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The comparison distinguishes the proofs by how they compare the order of $f(a)$ with the order of $a$.

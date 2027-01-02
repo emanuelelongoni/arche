@@ -1,0 +1,25 @@
+id: set.choice.climb
+kind: statement
+cluster: set-choice
+status: draft
+title: Zermelo's climb
+gist: A rule that names an element for every set of elements can be followed as far as it goes, past every limit,
+  and without choice.
+body: |-
+  Let $X$ be a set, and let $f$ be a map that assigns to every subset of $X$ an element of $X$. Then there is exactly one subset $W\subseteq X$ with a well-ordering such that
+
+  (a) $f(W_{<x})=x$ for every $x\in W$,
+
+  (b) $f(W)\in W$.
+
+  The axiom of choice is not used.
+
+  So the first element of $W$ is $f(\varnothing)$, and each element is the one that the rule names for all that came before it. The climb ends when the rule names something that is already there.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.choice.well-order
+  capability: read
+  reason: Initial parts of a well-ordered set.

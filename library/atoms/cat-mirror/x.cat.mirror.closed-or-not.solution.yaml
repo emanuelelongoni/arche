@@ -1,0 +1,46 @@
+id: x.cat.mirror.closed-or-not.solution
+kind: solution
+cluster: cat-mirror
+status: draft
+title: Turn the condition round
+gist: Four conditions are their own mirror images, and for the other two an order without a least element and the
+  empty set are counterexamples.
+body: |-
+  *The argument*
+
+  *Step 1.* The classes (a), (b), (d) and (e) contain with each category its opposite. By [[cat.duality.notions]] an arrow is an isomorphism in $\mathcal C$ exactly if it is one in $\mathcal C^{op}$, monic and epic change places, and so do initial and terminal. So the conditions (a), (d) and (e) do not change when they are read in $\mathcal C^{op}$. For (b): the arrows $A\to B$ of $\mathcal C^{op}$ are the arrows $B\to A$ of $\mathcal C$.
+
+  *Step 2.* The class (c) does not contain with each category its opposite. Read the natural numbers as a category with an arrow $m\to n$ if $m\ge n$. Then $0$ is terminal. In the opposite category a terminal object would be a number $m$ that is at least as large as every other, and there is none.
+
+  *Step 3.* The class (f) does not either. In the category of sets every epic function is surjective and has a section, by the axiom of choice. In the opposite category this would say that every injective function $f:X\to Y$ has a function $r:Y\to X$ with $r\circ f=1_X$. For $X=\varnothing$ and $Y$ with one element there is no function $Y\to X$ at all. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.cat.mirror.closed-or-not
+requires:
+- atom: cat.mirror.closed-classes
+  capability: apply
+  reason: A class given by axioms may be turned round exactly if the duals of the axioms hold in it.
+- atom: cat.duality.notions
+  capability: apply
+  reason: Monic and epic, initial and terminal, left and right inverse change places.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The classes (a), (b), (d) and (e) contain with each category its opposite.
+  title: Four that may
+- id: s2
+  output: The class (c) does not contain with each category its opposite.
+  title: Terminal objects
+- id: s3
+  output: The class (f) does not either.
+  title: Sections
+lean:
+  path: lean/Arche/Lessons/Next/N6Mirror/ClosedClasses.lean
+  declaration: Arche.Lessons.Next.N6Mirror.ClosedClasses.closedOrNot
+  scope: 'The classes (a), (b), (d) and (e) contain with each category its opposite, by the certified facts of cat.duality.notions.
+    The classes (c) and (f) do not, with the counterexamples of the prose: the natural numbers with an arrow m →
+    n if m ≥ n, and the category of sets with the function from the empty set to a set with one element.'

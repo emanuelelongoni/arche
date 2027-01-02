@@ -24,6 +24,13 @@ source:
   original: true
 references: []
 proves: lin.dual.hyperplane
+techniques:
+- atom: tech.correct-it-by-a-known-element
+  citation: Let $f(v_0)=1$. A general vector $v$ is not in $\ker f$, but $v-f(v)v_0$ is. There $g$ is zero too,
+    and this gives $g(v)=f(v)g(v_0)$.
+  distance: 1
+  span:
+  - s4
 requires:
 - atom: lin.spaces.isomorphism
   capability: apply

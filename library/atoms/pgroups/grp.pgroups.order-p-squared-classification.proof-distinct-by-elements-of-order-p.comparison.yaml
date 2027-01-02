@@ -2,8 +2,7 @@ id: grp.pgroups.order-p-squared-classification.proof-distinct-by-elements-of-ord
 kind: comparison
 cluster: pgroups
 status: draft
-body: '**Comparing the two proofs of the classification.** Both need the theorem that $G$ is abelian;
-  the first only to know that $H$ and $K$ are normal, which Proof C of the theorem gets without it. The
+body: '**Comparing the two proofs of the classification.** As written, both use the theorem that $G$ is abelian; the first only to know that $H$ and $K$ are normal, which it could also get without the theorem, as the two-subgroups proof of the theorem does. The
   first builds $G$ from two chosen elements and distinguishes by one element of order $p^2$. The second
   looks at a whole subgroup, $\Omega$, and treats the non-cyclic case as linear algebra. The second generalises
   further: for an abelian $p$-group, $\Omega$ and the vector-space structure on it are the start of [[grp.pgroups.elementary-abelian]]
@@ -20,3 +19,13 @@ references:
 - grp.abelian.finite-structure
 - grp.pgroups.elementary-abelian
 - grp.pgroups.order-p-cubed
+requires:
+- atom: grp.pgroups.order-p-squared-classification.proof-distinct-by-elements-of-order-p
+  capability: read
+  reason: The comparison describes this proof's construction from two chosen elements and its distinction by an element of order $p^2$.
+- atom: grp.pgroups.order-p-squared-classification.proof-split-by-largest-element-order
+  capability: read
+  reason: The comparison describes this proof's use of the subgroup $\Omega$ and of linear algebra in the non-cyclic case.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: Both proofs of the classification use this theorem that a group of order $p^2$ is abelian.

@@ -25,6 +25,12 @@ annotations:
   - '[[grp.foundations.commuting-coprime-orders]].'
   packaging:
   - Induction on the number $r$ of factors.
+techniques:
+- atom: tech.split-off-one-piece
+  citation: The last element $a_r$ is taken off the product. The other r − 1 elements form a product of the same
+    kind, and its order $n_1\cdots n_{r-1}$ is coprime to $n_r$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.commuting-coprime-product-order
   capability: apply
@@ -32,3 +38,10 @@ requires:
 - atom: grp.foundations.generalised-associativity
   capability: apply
   reason: Move the last factor past the factors of the earlier product one at a time.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/ProductsOfCommutingElements.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.ProductsOfCommutingElements.order_of_pairwise_coprime_product
+  scope: The corollary for r at least 1 elements that commute in pairs, with finite orders coprime in pairs, in
+    any group; the product is taken in the given order. The induction on r, the step that moves the last factor
+    past the others and the argument with a prime follow the prose. The case of two commuting elements of coprime
+    orders is Mathlib's theorem, where the prose cites it, and the example in Z/6 is left out.

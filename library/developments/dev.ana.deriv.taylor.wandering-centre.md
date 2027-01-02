@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-well-polynomial-follow-function" of the inquiry "derivative-first" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.deriv.taylor.wandering-centre/checks/
 mathematics: dev.ana.deriv.taylor.wandering-centre/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -14,10 +16,10 @@ Try this, with pencil and paper:
 
 $$0.1 - \frac{0.001}6 + \frac{0.00001}{120} = 0.09983341666\dots$$
 
-All ten digits are right! What have $6$ and $120$ to do with a circle?
+The first ten digits after the point are the same, if one stops there and does not round! What have $6$ and $120$ to do with a circle?
 
 :::write guess line
-For the angle $1$ the same three terms, $1 - \frac16 + \frac1{120}$, give $0.841666\dots$ Do you think that this is too large or too small? And how many digits are right? Can one know this without knowing the sine?
+For the angle $1$ the same three terms, $1 - \frac16 + \frac1{120}$, give $0.841666\dots$ Do you think that this is too large or too small? And how many digits after the point agree with the true value? Can one know this without knowing the sine?
 :::
 
 ## What one point knows
@@ -34,7 +36,9 @@ Let $p(x) = c_0 + c_1x + c_2x^2 + c_3x^3$. Calculate $p(0)$, $p'(0)$, $p''(0)$ a
 They are $c_0$, $c_1$, $2c_2$ and $6c_3$. Each step brings the exponent down as a factor, and $3 \cdot 2 \cdot 1 = 6$. All terms with a higher power still contain an $x$ and vanish at $0$, and all with a lower power are gone. So $c_3$ must be $\frac{f'''(0)}6$. For the sine this is $-\frac16$. The $120$ is $5 \cdot 4 \cdot 3 \cdot 2 \cdot 1$.
 :::
 
-So there is no choice. In general, with any point $a$ as the centre, the coefficient of $(x - a)^k$ must be $\frac{f^{(k)}(a)}{k!}$. The polynomial with these coefficients up to $k = n$ is called the [*Taylor polynomial*][^picture] $T_n$ of $f$ at $a$.
+So [there is no choice][^elsewhere]. In general, with any point $a$ as the centre, the coefficient of $(x - a)^k$ must be $\frac{f^{(k)}(a)}{k!}$. The polynomial with these coefficients up to $k = n$ is called the [*Taylor polynomial*][^picture] $T_n$ of $f$ at $a$.
+
+[^elsewhere]: If $f$ is a polynomial, these first terms are simply its remainder on division by $(x - a)^{n + 1}$. A value at a point is a remainder too, on division by $x - a$. [How many theorems is the theorem on remainders?](/read/dev.ring.interpolation.crt.three-theorems)
 
 [^picture]: ![sine]
   The sine, in red, and its polynomials of the degrees $1$, $3$, $5$ and $7$ at $0$. Each follows it a little farther.
@@ -67,6 +71,8 @@ It goes on like this. Every term cancels what the one before has left, and in th
 $$E'(t) = -\frac{f^{(n + 1)}(t)}{n!}\,(x - t)^n .$$
 
 This one line contains everything. We know how fast the error changes at each moment, and that it ends at $0$. So we know how large it was at the beginning.
+
+::live ana-deriv/centre
 
 :::write two proof | Two ways to say it
 Let $n \ge 0$, and let $f$ have $n + 1$ derivatives on an interval that contains $a$ and $x \ne a$.
@@ -105,12 +111,12 @@ The first form is easy to remember: the error looks like the next term, but with
 :::pause
 Which digits of the sine of $1$ are sure? The sum $1 - \frac16 + \frac1{120}$ is the value at $x = 1$ of a Taylor polynomial of the sine with the centre $0$. Of which degree?
 +++
-It is $T_5(1)$. But the sixth derivative of the sine is $0$ at $0$, so it is also $T_6(1)$, and this is better. The seventh derivative is $-\cos$. So the error is $-\frac{\cos\xi}{5040}$ with $0 < \xi < 1$. Here $\cos\xi$ is positive and less than $1$. So the error is negative, and its size is less than $0.0002$. So the sine of $1$ lies between $0.84146$ and $0.84167$. Three digits after the point are sure, and the guess is too large.
+It is $T_5(1)$. But the sixth derivative of the sine is $0$ at $0$, so it is also $T_6(1)$, and this is better. The seventh derivative is $-\cos$. So the error is $-\frac{\cos\xi}{5040}$ with $0 < \xi < 1$. Here $\cos\xi$ is positive and less than $1$. So the error is negative, and its size is less than $0.0002$. So the sine of $1$ lies between $0.84146$ and $0.84167$. So its digits begin with $0.841$: three digits after the point are sure. And the guess is too large.
 :::
 
 This is how one gets a number *with a guarantee*. A calculator needs more: it first [folds a large angle back][^fold] into a small one.
 
-[^fold]: The sine repeats after $2\pi$, and a mirror brings every angle to one between $0$ and $\frac\pi4$, if one also has the cosine. Many programs use polynomials that divide the error more evenly over the interval. Many pocket calculators use another method, with rotations by fixed angles.
+[^fold]: The sine repeats after $2\pi$. Mirrors then reduce the task to the sine or the cosine of an angle between $0$ and $\frac\pi4$, up to a sign that depends on the quadrant. Many programs use polynomials that divide the error more evenly over the interval. Many pocket calculators use another method, with rotations by fixed angles.
 
 :::recall guess
 Too large, by less than $\frac1{5040}$. The true value is $0.841470\dots$
@@ -147,11 +153,13 @@ For $x \ne 0$ every derivative of $f$ is a sum of terms $\frac c{x^k}\,e^{-1/x^2
 
 The claim is false. At $0$ this function has the same derivatives as the function $0$, and it is a different function. One can even glue the two together there, and all derivatives still exist. This is [not a defect but a tool][^glue].
 
+::live ana-deriv/arrival
+
 [^glue]: With such functions one builds a function with derivatives of all orders that is $0$ outside of an interval and positive inside, and with these one cuts large problems into small ones. For functions on a connected open region of the complex plane that have [a derivative at every point](/atom/ana.complex.identity) nothing like this can happen: there one small piece decides everything.
 
 ## Signs are enough
 
-When does the series give the function back? We could ask for bounds on all derivatives. In $1914$ Bernstein found a condition that asks for no bound at all.
+When does the series give the function back? We could ask for bounds on all derivatives. In [1914](https://eudml.org/doc/158674) Bernstein found a condition that asks for no bound at all.
 
 :::atom ana.second-proofs.bernstein | No derivative is ever negative
 Let $f$ have derivatives of all orders on the numbers between $a$ and $b$, and let *none of them be negative at any point*, $f$ itself included. Let $c$ be between $a$ and $b$. Then for all $x$ between $a$ and $b$ with $|x - c| < b - c$
@@ -197,7 +205,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - The polynomial of degree at most $n$ that agrees with $f$ at $a$ in the value and the first $n$ derivatives has the coefficients $\frac{f^{(k)}(a)}{k!}$.
 - Keep $x$ and let the centre walk from $a$ to $x$. The slope of the error has only one term. This gives the error as an integral, and also with a point in between.
 - If one can bound the next derivative, one has a value with a guarantee.
-- All derivatives at one point together need not determine the function near this point: $e^{-1/x^2}$. If no derivative of $f$ is negative anywhere on an interval around the point, the series gives $f$ back near the point.
+- All derivatives at one point together need not determine the function near this point: $e^{-1/x^2}$. If neither $f$ nor any of its derivatives is negative anywhere on an interval around the point, the series gives $f$ back near the point.
 :::
 
 ## Problems

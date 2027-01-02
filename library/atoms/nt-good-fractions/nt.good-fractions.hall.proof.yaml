@@ -1,0 +1,91 @@
+id: nt.good-fractions.hall.proof
+kind: proof
+cluster: nt-good-fractions
+status: draft
+title: Always split the piece with the larger gap
+gist: Two intervals are cut down step by step so that the next gap of each is never longer than the other interval,
+  and so the sum is never lost.
+body: |-
+  *The idea*
+
+  The set $F$ arises from an interval by taking out gaps again and again. If a gap is taken out of $A$, then the sums with $B$ stay the same, as long as the gap is not longer than $B$. So one keeps two intervals and always cuts the one whose next gap is longer.
+
+  *The argument*
+
+  For $t\in F$ let $[j+t]$ mean that the first digit is $j$, so the number is $\frac1{j+t}$.
+
+  *Step 1.* The smallest element of $F$ is $y=[0;4,1,4,1,\ldots]=\frac{\sqrt2-1}2$, and the largest is $s=[0;1,4,1,4,\ldots]=2(\sqrt2-1)$. The number $\frac1{j+t}$ falls if $j$ or $t$ grows. So the smallest element has the first digit $4$ and then the largest possible rest, and the largest has the first digit $1$ and then the smallest possible rest. The equations $y=\frac1{4+s}$ and $s=\frac1{1+y}$ give $4y^2+4y=1$.
+
+  *Step 2.* If $A=[a,a']$ and $B=[b,b']$ are intervals and an open gap $(g,g')$ with $a\le g<g'\le a'$ and $g'-g\le b'-b$ is taken out of $A$, then the sums of $B$ with $[a,g]$ and with $[g',a']$ together are all of $A+B$. The first sums fill $[a+b,g+b']$, and the second fill $[g'+b,a'+b']$. These overlap or touch, because $g'+b\le g+b'$.
+
+  *Step 3.* For digits $a_1,\ldots,a_k\le4$ let $T(t)=\frac{p_k+p_{k-1}t}{q_k+q_{k-1}t}$ be the number with the first digits $0,a_1,\ldots,a_k$ and the rest $t$. The elements of $F$ with these digits lie in the interval $I=T([y,s])$. In $I$ we make three cuts. They separate the next digit $1$ from the digits $2,3,4$, then $2$ from $3,4$, then $3$ from $4$. The rests with the next digit $j$ lie in $[c_j,d_j]$ with $c_j=\frac1{j+s}$ and $d_j=\frac1{j+y}$. So the gaps are the images under $T$ of $(d_2,c_1)$, $(d_3,c_2)$, $(d_4,c_3)$, and the pieces that arise are the images of $[c_1,d_1]$ and $[c_4,d_2]$, of $[c_2,d_2]$ and $[c_4,d_3]$, and of $[c_3,d_3]$ and $[c_4,d_4]$. In a piece that belongs to one digit $j$ the next cut is the first cut for the digits $a_1,\ldots,a_k,j$. Its gap is the image of $\bigl(\frac1{j+c_1},\frac1{j+d_2}\bigr)$.
+
+  *Step 4.* Each gap is at most $0.77$ times as long as each of the two pieces beside it, and the next gap in such a piece is at most $0.65$ times as long. With $\beta=\frac{q_{k-1}}{q_k}$ we have
+  $$|T(t)-T(t')|=\frac{|t-t'|}{q_k^2(1+\beta t)(1+\beta t')}\qquad\text{and}\qquad0\le\beta\le1.$$
+  So the quotient of the lengths of two such images depends only on $\beta$, and for two intervals without common inner points it is monotone in $\beta$. It is enough to calculate it for $\beta=0$ and $\beta=1$. The larger value of the two is as follows.
+
+  | gap | piece above | piece below | next gap above | next gap below |
+  |---|---|---|---|---|
+  | between $1$ and $2$ | $0.420$ | $0.382$ | $0.445$ | $0.564$ |
+  | between $2$ and $3$ | $0.465$ | $0.399$ | $0.360$ | $0.641$ |
+  | between $3$ and $4$ | $0.493$ | $0.769$ | $0.326$ | $0.206$ |
+
+  *Step 5.* For $z\in[2y,2s]$ there are two sequences of intervals $A_0\supseteq A_1\supseteq\cdots$ and $B_0\supseteq B_1\supseteq\cdots$, made by such cuts from $A_0=B_0=[y,s]$, with $z\in A_n+B_n$ for all $n$, and the lengths of $A_n$ and of $B_n$ tend to $0$. Let $g(A)$ be the length of the next gap in $A$. We keep the condition that $g(A_n)$ is at most the length of $B_n$ and $g(B_n)$ at most the length of $A_n$. By the fourth step it holds for $n=0$. If $g(A_n)\ge g(B_n)$, cut $A_n$. By the second step one of the two pieces, $A_{n+1}$, satisfies $z\in A_{n+1}+B_n$. By the fourth step $g(A_{n+1})\le g(A_n)$, which is at most the length of $B_n$, and $g(B_n)\le g(A_n)$, which is at most the length of $A_{n+1}$. So with $B_{n+1}=B_n$ the condition holds again. If $g(A_n)<g(B_n)$, cut $B_n$ in the same way. Each cut makes the next gap at most $0.65$ times as long. If $A_n$ were cut only finitely often, $g(B_n)$ would tend to $0$ and fall below $g(A_n)$, a contradiction. So both are cut infinitely often. After three cuts at most a new digit is fixed, and the interval of the numbers with $k$ given digits is not longer than $\frac1{q_k^2}$.
+
+  *Step 6.* The sums are the given interval. The intervals $A_n$ have exactly one common point $x$, and it is the number in $F$ whose digits were fixed. In the same way the $B_n$ have a common point $x'\in F$. The number $z$ and $x+x'$ both lie in all $A_n+B_n$, so $z=x+x'$. Conversely by the first step all sums lie in $[2y,2s]$. This interval has the length $3(\sqrt2-1)>1$, so every real number becomes an element of it by subtracting an integer. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.good-fractions.hall
+requires:
+- atom: nt.good-fractions.shares.proof
+  capability: apply
+  reason: Its first step describes the numbers with given first digits.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The smallest element of $F$ is $y=[0;4,1,4,1,\ldots]=\frac{\sqrt2-1}2$, and the largest is $s=[0;1,4,1,4,\ldots]=2(\sqrt2-1)$.
+  title: The smallest and the largest element
+- id: s2
+  output: If $A=[a,a']$ and $B=[b,b']$ are intervals and an open gap $(g,g')$ with $a\le g<g'\le a'$ and $g'-g\le
+    b'-b$ is taken out of $A$, then the sums of $B$ with $[a,g]$ and with $[g',a']$ together are all of $A+B$.
+  title: One gap does no harm
+- id: s3
+  output: For digits $a_1,\ldots,a_k\le4$ let $T(t)=\frac{p_k+p_{k-1}t}{q_k+q_{k-1}t}$ be the number with the first
+    digits $0,a_1,\ldots,a_k$ and the rest $t$.
+  title: The cuts
+- id: s4
+  output: Each gap is at most $0.77$ times as long as each of the two pieces beside it, and the next gap in such
+    a piece is at most $0.65$ times as long.
+  title: Each cut is small enough
+  after:
+  - s3
+- id: s5
+  output: For $z\in[2y,2s]$ there are two sequences of intervals $A_0\supseteq A_1\supseteq\cdots$ and $B_0\supseteq
+    B_1\supseteq\cdots$, made by such cuts from $A_0=B_0=[y,s]$, with $z\in A_n+B_n$ for all $n$, and the lengths
+    of $A_n$ and of $B_n$ tend to $0$.
+  title: The two sequences of intervals
+  after:
+  - s2
+  - s4
+- id: s6
+  output: The sums are the given interval.
+  title: The sum is an interval
+  after:
+  - s1
+  - s5
+lean:
+  path: lean/Arche/Lessons/Next/N5GoodFractions/Hall.lean
+  declaration: Arche.Lessons.Next.N5GoodFractions.Hall.hall
+  scope: 'The full statement: the sums of two irrational numbers [0; a_1, a_2, …] with all digits at most 4 are
+    exactly the numbers from √2-1 to 4(√2-1), this interval is longer than 1, and every real number is the sum of
+    an integer and two such numbers. All six steps of the prose. The smallest and the largest element with their
+    digits are Hall.ends. The table of the fourth step is HallTable.row1, row2, row3: each of its twelve entries
+    is proved as an upper bound for all first digits, by the formula for the lengths and the reduction to β = 0
+    and β = 1 (HallTable.extremes); that the entries are the exact values rounded up is not proved. The bounds 0.77
+    and 0.65 are Hall.small. For the lengths of the intervals 1/k is used, which follows from 1/q_k² and q_k ≥ k.'

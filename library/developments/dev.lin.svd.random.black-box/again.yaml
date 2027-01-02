@@ -1,0 +1,15 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Which questions?
+  ask: 'Ten questions that are fixed in advance can fail for a matrix of rank ten. Why do ten random ones do?'
+  say: 'The matrix was there before the questions, and does not depend on them. As long as the answers span too small a space, the vectors that would give
+    nothing new form a subspace that is not the whole space. With entries from the normal distribution one hits it only with probability $0$. So the answers
+    span the image with probability $1$.'
+- part: Nearly of small rank
+  ask: 'How can one bound the error $A - PA$ of the projection onto the space of the answers without calculating $P$?'
+  say: 'The nearest point of a space is at least as near as any point that one can name. Every matrix $A\Omega X$ has its columns in the space of the answers.
+    A good choice of $X$, made with the first $k$ axes of $A$, gives a bound: the least possible sum of squares for rank $k$, and a second term as the price
+    for not knowing the axes.'
+- part: The price on average
+  ask: 'How good is the space of $k + q$ random answers on average, and what does this not say?'
+  say: 'For $q \ge 2$ the sum of the squares of the error is on average at most $1 + \frac k{q-1}$ times the least possible one for rank $k$. The size of
+    the matrix does not occur in this factor. But the space may have up to $k + q$ dimensions, and a single choice can be worse than the average.'

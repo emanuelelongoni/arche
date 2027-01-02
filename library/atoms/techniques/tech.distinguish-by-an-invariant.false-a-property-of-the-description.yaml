@@ -14,3 +14,16 @@ source:
   last: 239
 references:
 - grp.permutations.conjugacy-is-cycle-type
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The groups $H$ and $K$ are subgroups of $S_n$, so the symmetric group and its elements must be understood.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The first distinguishing condition compares how many points the elements of $H$ and of $K$ move.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The second distinguishing condition compares whether the action on $\lbrace 1, \dots, n \rbrace$ is transitive.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The conclusion uses the relation $H \not\cong K$ between the two groups.

@@ -1,0 +1,49 @@
+id: x.cat.mirror.broken-line.solution
+kind: solution
+cluster: cat-mirror
+status: draft
+title: One line quotes the axiom
+gist: Everything in the proof is about all categories except the step where the extra axiom is used, and its mirror
+  image fails for a point in a larger set.
+body: |-
+  *The argument*
+
+  *Step 1.* The category of sets satisfies (E). An initial object is the empty set. A function $X\to\varnothing$ exists only if $X=\varnothing$, and then it is bijective.
+
+  *Step 2.* If (E) holds and $f:X\to0$ is an arrow to an initial object, then $X$ is initial. By (E) $f$ is an isomorphism. For each object $Y$ there is exactly one arrow $k:0\to Y$. So $k\circ f$ is an arrow $X\to Y$. If $u:X\to Y$ is any arrow, then $u\circ f^{-1}=k$, so $u=k\circ f$.
+
+  *Step 3.* The mirror image says: if there is an arrow from a terminal object to $X$, then $X$ is terminal. This is false for sets. A set with one element is terminal and has a function to a set with two elements, and that set is not terminal.
+
+  *Step 4.* The only line that is lost is the first one, which quotes (E). Its mirror image would say that every arrow whose source is a terminal object is an isomorphism, and the function in step 3 is not. The other lines use only the definitions of an isomorphism and of an initial object, so they become correct statements on isomorphisms and terminal objects. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.cat.mirror.broken-line
+requires:
+- atom: cat.mirror.closed-classes
+  capability: compare
+  reason: The class of categories with this axiom does not contain all opposites.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The category of sets satisfies (E).
+  title: Sets satisfy the axiom
+- id: s2
+  output: If (E) holds and $f:X\to0$ is an arrow to an initial object, then $X$ is initial.
+  title: The proof
+- id: s3
+  output: 'The mirror image says: if there is an arrow from a terminal object to $X$, then $X$ is terminal.'
+  title: The mirror image is false
+- id: s4
+  output: The only line that is lost is the first one, which quotes (E).
+  title: The place
+lean:
+  path: lean/Arche/Lessons/Next/N6Mirror/ClosedClasses.lean
+  declaration: Arche.Lessons.Next.N6Mirror.ClosedClasses.brokenLine
+  scope: All four parts. For part (d) the theorem says that the mirror image of (E) is (E) in the opposite category,
+    that it is false for sets because the arrow of part (c) is no isomorphism, and that the remaining lines, turned
+    round, hold in every category. That the first line is the only one lost is expressed in this way, not as a statement
+    about formal derivations.

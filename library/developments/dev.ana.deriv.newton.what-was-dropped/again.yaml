@@ -1,0 +1,44 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'What was dropped is what remains'
+  ask: >-
+    You look for $x$ with $x^2 = 2$ and drop the $h^2$ in $(x + h)^2 = x^2 + 2xh + h^2$. What is the next side,
+    and how wrong is its area?
+  say: >-
+    The rest is solved by $h = \frac{2 - x^2}{2x}$, so the next side is $\frac12\left(x + \frac2x\right)$. Its
+    area is $2 + h^2$: what was dropped is what remains.
+- part: 'Another start'
+  ask: >-
+    The walk from $3$ has the numerators $7, 7^2, 7^4, 7^8$ in the error of the area. In which two senses does it
+    solve $x^2 = 2$?
+  say: >-
+    Among the real numbers it goes to $\sqrt2$. And if a whole number counts as small when $7$ divides it many
+    times, the errors go to $0$ too, because a step squares the numerator, and $7$ never divides the denominators.
+    So there are whole numbers whose squares agree with $2$ up to every power of $7$.
+- part: 'Follow the tangent'
+  ask: >-
+    What is a step of Newton’s method for a polynomial $f$, and what is the error of the next point?
+  say: >-
+    $x' = x - \frac{f(x)}{f'(x)}$, if $f'(x) \ne 0$: one follows the tangent to the axis. From $f(x + h) = f(x) +
+    f'(x)h + rh^2$ one gets $f(x') = rh^2$ for the value. For a zero $z$, with the $r$ that belongs to the step
+    from $x$ to $z$, $x' - z = \frac r{f'(x)}(x - z)^2$.
+- part: 'Near enough'
+  ask: >-
+    When does the walk surely arrive, among the real numbers and modulo powers of a prime $p$?
+  say: >-
+    If $f$ has a continuous second derivative and $f'(z) \ne 0$, then from every start near enough to the zero $z$
+    it goes to $z$, and $|x' - z| \le K|x - z|^2$. If $f$ has whole coefficients and $p$ divides $f(a)$ but not
+    $f'(a)$, then every start with the remainder of $a$ is near enough: modulo $p^n$ there is exactly one root
+    with this remainder, for each $n \ge 1$.
+- part: 'Which root?'
+  ask: >-
+    To which zero does the walk for $(z - a)(z - b)$ with $a \ne b$ go, and which coordinate shows it at once?
+  say: >-
+    To the nearer one. For $w = \frac{z - a}{z - b}$ a step is $w \mapsto w^2$, and $|w| < 1$ says that $z$ is
+    nearer to $a$. If the start is equally far from both, then $|w| = 1$: the walk stays on the line in the middle
+    and has no limit, or it reaches the point halfway and breaks off.
+- part: 'Three proofs from one line'
+  ask: >-
+    Which one line carries all three proofs, and which question about $\frac r{f'(x)}$ does each of them ask?
+  say: >-
+    $f(x + h) = f(x) + f'(x)h + rh^2$. Among the real numbers: is the factor bounded near the zero? Modulo powers
+    of $p$: is $p$ missing in its denominator? For two zeros: can one get rid of it by dividing?

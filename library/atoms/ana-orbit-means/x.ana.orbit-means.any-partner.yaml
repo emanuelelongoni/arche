@@ -1,0 +1,37 @@
+id: x.ana.orbit-means.any-partner
+kind: problem
+cluster: ana-orbit-means
+status: draft
+title: A partner for every fair motion
+gist: If two copies of a motion cannot be divided, what about one copy beside another motion, and what about the
+  double step?
+body: |-
+  Let $T$ preserve $\mu$ with $\mu(X)=1$, and suppose that $T\times T$ is ergodic.
+
+  (a) Let $S$ preserve $\nu$ on $Y$ with $\nu(Y)=1$, and let $S$ be ergodic. Show that $T\times S$ is ergodic on $X\times Y$. It is enough to test overlaps of rectangles.
+
+  (b) Conclude that $T^2$ is ergodic. Let $S$ exchange two points, and look for a set of pairs that is made from a set $A$ with $T^{-2}(A)=A$.
+
+  (c) Is (a) true if one only knows that $T$ is ergodic?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.ergodic.ergodic
+  capability: read
+  reason: Parts (a) and (c) ask whether $T\times S$ or $T$ is ergodic, and part (b) concludes that $T^2$ is ergodic.
+- atom: ana.orbit-means.two-copies
+  capability: read
+  reason: The hypothesis that $T\times T$ is ergodic uses the product of two independent copies of the motion.
+- atom: ana.measure.fubini
+  capability: read
+  reason: Testing overlaps of rectangles in $X\times Y$ uses integration or measure on product sets.
+exercises:
+- atom: ana.orbit-means.two-copies
+  capability: apply
+- atom: ana.ergodic.ergodic
+  capability: apply
+cue: hinted
+difficulty:
+- idea

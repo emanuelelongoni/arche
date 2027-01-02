@@ -16,3 +16,16 @@ references:
 - grp.actions.false-isomorphic-stabilisers-isomorphic-actions
 - grp.linear.eg-fano-plane-and-a-point-stabiliser
 - grp.linear.eg-two-classes-of-s4-in-gl3-f2
+requires:
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: An equivariant bijection would carry the fixed point $100$ of $P$ to a line fixed by $P$, so no such bijection can exist.
+- atom: grp.linear.eg-two-classes-of-s4-in-gl3-f2
+  capability: apply
+  reason: This example states that a point stabiliser has orbits of sizes $3$ and $4$ on the lines, so it fixes no line.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B11.lean
+  declaration: Arche.Lessons.Sol.L4.B11.points_lines_not_isomorphic
+  scope: There is no bijection from the 7 points to the 7 lines of the Fano plane commuting with GL3(F2); the stabiliser
+    of the point 100 preserves no line, and has two orbits on lines, of sizes 3 and 4. The remarks on the duality
+    map delta, on conjugacy of stabilisers and on the two classes of S4 are left out.

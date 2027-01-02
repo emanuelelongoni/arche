@@ -24,6 +24,28 @@ references:
 - grp.actions.transitive-subgroup-factorisation
 - grp.pgroups.maximal-subgroups
 - tech.supplement-a-maximal-subgroup
+requires:
+- atom: grp.products.complement
+  capability: apply
+  reason: The proof uses $N\cap K=\{e\}$ for a complement and concludes that $M$ is a complement from $N\cap M=\{e\}$ and $NM=P$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The equality $|K|=|P|/p$ comes from the product formula and the fact that $N$ has order $p$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Together with $|K|=|P|/p$, Lagrange's theorem converts the finite order count into $[P:K]=p$.
+- atom: grp.cosets.prime-index-maximal
+  capability: apply
+  reason: An index $p$ subgroup is maximal, which is used to show that $K$ is maximal and cannot lie strictly below $P$.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: apply
+  reason: Because $\Phi(P)$ is the intersection of all maximal subgroups, $N\not\le K$ gives $N\not\le\Phi(P)$, and $N\not\le\Phi(P)$ supplies a maximal subgroup missing $N$.
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: Every maximal subgroup of a finite $p$-group is normal of index $p$, as used for the maximal subgroup $M$.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: The product $NM$ is a subgroup because $N$ and $M$ are normal, and maximality then gives $NM=P$.
 annotations:
   technique_note:
   - '[[tech.supplement-a-maximal-subgroup]].'

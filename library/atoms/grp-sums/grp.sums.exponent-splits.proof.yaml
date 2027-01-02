@@ -1,0 +1,57 @@
+id: grp.sums.exponent-splits.proof
+kind: proof
+cluster: grp-sums
+status: draft
+title: Extend the identity by one element after another
+gist: A homomorphism onto the cyclic group that is the identity there can be extended to any further element, because
+  the equation that decides it is solvable when the order is the exponent.
+body: |-
+  *The argument*
+
+  We write $G$ as a multiplicative group with exponent $E$.
+
+  *Step 1.* Let $u$ have the order $E$. It is enough to find a homomorphism $f:G\to\langle u\rangle$ with $f(u)=u$. For then each $g\in G$ is $f(g)\cdot f(g)^{-1}g$ with $f(g)^{-1}g$ in the kernel $X$ of $f$, and $\langle u\rangle\cap X=\{e\}$, because $f$ is the identity on $\langle u\rangle$.
+
+  We begin with the identity on $H=\langle u\rangle$. Let $f:H\to\langle u\rangle$ be defined on a subgroup $H\ne G$ that contains $u$, and let $x\in G$ be not in $H$. The whole numbers $m$ with $x^m\in H$ are the multiples of some $d\ge1$, and $d$ divides $E$, because $x^E=e$. By [[grp.abelian.extend-by-one-element]] the homomorphism can be extended to $\langle H,x\rangle$ if there is $w\in\langle u\rangle$ with $w^d=f(x^d)$. We have $f(x^d)^{E/d}=f(x^E)=e$. Write $f(x^d)=u^j$. Then $E$ divides $j\frac Ed$, so $d$ divides $j$, and $w=u^{j/d}$ is a solution. As $G$ is finite, after finitely many such steps $f$ is defined on all of $G$. This proves (a).
+
+  *Step 2.* We show (b) by induction on the number of elements, and also that $d_r$ is the exponent of $G$ if $G$ is not trivial. For the trivial group there is nothing to show. Let $G$ be not trivial, with exponent $E>1$. By [[grp.abelian.exponent]] some $u\in G$ has the order $E$, and $G=\langle u\rangle\times X$ by (a). The group $X$ is smaller. So it is trivial, or it is a direct product of cyclic subgroups of orders $d_1\mid\dots\mid d_{r-1}$ with $d_1>1$, where $d_{r-1}$ is the exponent of $X$. This exponent divides $E$, since $x^E=e$ for all $x\in X$. So with $d_r=E$ the claim holds for $G$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.sums.exponent-splits
+requires:
+- atom: grp.abelian.exponent
+  capability: apply
+  reason: There is an element whose order is the exponent.
+- atom: grp.abelian.extend-by-one-element
+  capability: apply
+  reason: It says which equation decides about the extension.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $u$ have the order $E$.
+  title: The first factor
+- id: s2
+  output: We show (b) by induction on the number of elements, and also that $d_r$ is the exponent of $G$ if $G$
+    is not trivial.
+  title: The others
+hypotheses:
+- hypothesis: G is finite
+  used_in:
+  - s1
+  - s2
+  note: So that the extension ends and the induction runs.
+- hypothesis: The order of u is the exponent of G
+  used_in:
+  - s1
+  note: So that the equation has a solution.
+lean:
+  path: lean/Arche/Lessons/Next/N2Sums/ExponentSplits.lean
+  declaration: Arche.Lessons.Next.N2Sums.ExponentSplits.exponentSplits
+  scope: Both parts, with the exponent as the last order, by extending the identity of ⟨u⟩ one element at a time
+    (the cited extension lemma is imported from its certificate) and by induction on the number of elements. The
+    remark that some cyclic subgroup of C₈ × C₂ in no larger cyclic one is not a direct factor is proved too, with
+    u = (2, 1); the prose gives no argument for it.

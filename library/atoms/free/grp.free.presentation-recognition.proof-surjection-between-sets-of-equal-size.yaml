@@ -34,11 +34,15 @@ annotations:
 requires:
 - atom: grp.free.von-dyck
   capability: apply
-  reason: Obtain the surjective homomorphism from the relator-satisfying assignment and use its value
-    on each word.
+  reason: Obtain the surjective homomorphism from the relator-satisfying assignment and use its value on each word.
 - atom: grp.free.normal-forms-bound-order
   capability: apply
   reason: Exhaust the presented group with the stated normal forms.
 - atom: tech.compare-sizes-to-force-equality
   capability: apply
   reason: Make a surjection between the finite sets injective by comparison with the upper bound.
+lean:
+  path: lean/Arche/Lessons/Astra/FreeVonDyck1/Recognition.lean
+  declaration: Arche.Lessons.Astra.FreeVonDyck1.Recognition.certificate
+  scope: Surjectivity, finite comparison directly and via a finite set of normal forms, then bijectivity and unique
+    representatives from separated forms for arbitrary targets.

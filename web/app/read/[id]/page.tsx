@@ -1,16 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Moves } from "../../../components/AtWork";
 import { GatheredAtoms } from "../../../components/Gathered";
 import { Html } from "../../../components/Html";
 import { Reading } from "../../../components/Reading";
-import { Header } from "../../../components/Mark";
+import { Veil } from "../../../components/Veil";
+import { ReadingBar } from "../../../components/study/ReadingBar";
+import { Header, TextTools } from "../../../components/Mark";
 import { MemberLink, TieRow } from "../../../components/Members";
 import { Sheet } from "../../../components/Sheet";
 import { Way } from "../../../components/Way";
 import { developments, readingOf } from "../../../lib/developments";
+import { againOf } from "../../../lib/hands";
 import { gathered, nextOf, placeOf, type Member, plan as plans } from "../../../lib/inquiries";
 import { inline, md, plainText } from "../../../lib/render";
+import { movesIn } from "../../../lib/techniques";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -46,23 +51,24 @@ export default async function Read({ params }: Props) {
     ) ?? [];
   return (
     <>
-      <Header map={back}>
-        <nav className="crumbs" aria-label="Where you are">
-          {place && (
-            <>
-              <Link href={`/plan/${place.inquiry.tree}#${place.inquiry.name}`} className="crumbs__wide">
-                {plans().trees.find((t) => t.id === place.inquiry.tree)!.title}
-              </Link>
-              <i aria-hidden="true" className="crumbs__wide" />
-              <Link href={`/inquiry/${place.inquiry.name}`} dangerouslySetInnerHTML={{ __html: inline(place.inquiry.title) }} />
-            </>
-          )}
-        </nav>
-      </Header>
-      {reading && <Way title={inline(dev.title)} parts={reading.sections} />}
+      <Header map={back} />
       <main className="page page--reading" id="top">
         <header className="page__head">
+          <nav className="crumbs" aria-label="Where you are">
+            {place && (
+              <>
+                <Link href={`/plan/${place.inquiry.tree}#${place.inquiry.name}`} className="crumbs__wide">
+                  {plans().trees.find((t) => t.id === place.inquiry.tree)!.title}
+                </Link>
+                <i aria-hidden="true" className="crumbs__wide" />
+                <Link href={`/inquiry/${place.inquiry.name}`} dangerouslySetInnerHTML={{ __html: inline(place.inquiry.title) }} />
+              </>
+            )}
+          </nav>
           <h1 className="t-h1" dangerouslySetInnerHTML={{ __html: inline(dev?.title ?? plan!.title) }} />
+          <TextTools map={back} path={dev && place ? `/way#text-${id}` : undefined}>
+            {reading && <Way title={inline(dev.title)} parts={reading.sections} />}
+          </TextTools>
         </header>
         {plan && (
           <div className="prose">
@@ -71,7 +77,10 @@ export default async function Read({ params }: Props) {
           </div>
         )}
         {plan && <GatheredAtoms dev={plan} />}
-        {reading && <Reading blocks={reading.blocks} id={id} />}
+        <Veil />
+        {reading && <Reading blocks={reading.blocks} id={id} again={againOf(id)} sections={reading.sections} />}
+        <ReadingBar text={place ? `${place.inquiry.name}/${place.member.handle}` : undefined} subject={place?.inquiry.tree} />
+        {dev && <Moves moves={movesIn(id)} />}
         {next && (
           <nav className="onward" aria-label="Where to go from here">
             {next.spine.length > 0 && (

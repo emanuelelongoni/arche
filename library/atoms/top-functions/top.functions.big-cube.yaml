@@ -1,0 +1,25 @@
+id: top.functions.big-cube
+kind: statement
+cluster: top-functions
+status: draft
+title: Uncountably many coordinates have no distance
+gist: A continuous function on a product of two-point spaces hears only countably many coordinates at a time, and
+  a distance from a point would have to hear all.
+body: |-
+  Let $J$ be a set and let $C=\{0,1\}^J$ be the product of copies of the discrete space $\{0,1\}$, one for each $j\in J$.
+
+  (a) Let $f:C\to\mathbb R$ be continuous and $x\in C$. There is a countable set $S\subseteq J$ such that $f(y)=f(x)$ for all $y\in C$ with $y_j=x_j$ for every $j\in S$.
+
+  (b) If $J$ is uncountable, the topology of $C$ does not come from a distance, although $C$ is a compact Hausdorff space.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.compact.tychonoff
+  capability: read
+  reason: The product is a compact Hausdorff space.
+relations:
+- relation: illuminates
+  target: top.functions.countable-distance
+  reason: For countably many coordinates there is a distance.

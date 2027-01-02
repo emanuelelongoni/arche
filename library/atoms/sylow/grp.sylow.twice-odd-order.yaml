@@ -12,7 +12,23 @@ source:
   last: 175
 references:
 - grp.sylow.false-even-order-index-two
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The hypothesis is $|G|=2k$ with $k$ odd, so the order of a group and its parity are used.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The theorem identifies the elements of $G$ of odd order, so the order of an element must be understood.
+- atom: grp.cosets.index
+  capability: read
+  reason: The distinguished subgroup is described as having index $2$, so the index of a subgroup is used.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The theorem asserts that this subgroup of index $2$ is normal.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The final assertion says that $G$ is not simple when $k>1$.
 relations:
 - relation: same-idea-as
   target: grp.sylow.order-30.proof-index-two-subgroup
-  reason: That proof is Proof A of the theorem on order twice an odd number, carried out for k = 15.
+  reason: That proof is the parity proof of the theorem on order twice an odd number, carried out for k = 15.

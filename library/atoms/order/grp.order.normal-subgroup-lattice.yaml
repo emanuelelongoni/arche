@@ -20,9 +20,28 @@ references:
 - grp.homs.characteristic-subgroup
 - grp.homs.fully-invariant-subgroup
 - grp.homs.inner-automorphism
+requires:
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: A complete sublattice is defined through infima and suprema taken in $\operatorname{Sub}(G)$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The set $E$ consists of endomorphisms, which are homomorphisms from $G$ to itself.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: When $E$ is the set of inner automorphisms, the invariant subgroups are the normal ones.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Statement 3 identifies the join of normal subgroups with the product sets $MN$ and $N_1 N_2 \cdots N_r$.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: When $E = \operatorname{Aut}(G)$, the invariant subgroups are the characteristic subgroups.
+- atom: grp.homs.fully-invariant-subgroup
+  capability: read
+  reason: When $E$ is the set of all endomorphisms, the invariant subgroups are the fully invariant subgroups.
 relations:
 - relation: illuminates
   target: grp.actions.conjugation-on-subgroups
   reason: G acts on Sub(G) by conjugation through automorphisms of the lattice; the normal subgroups are
-    the fixed points of this action, and Proof B shows that the fixed points of any set of lattice automorphisms
+    the fixed points of this action, and the fixed-point proof shows that the fixed points of any set of lattice automorphisms
     are closed under all meets and joins.

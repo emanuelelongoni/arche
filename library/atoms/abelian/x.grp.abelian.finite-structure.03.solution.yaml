@@ -16,6 +16,13 @@ references:
 - grp.abelian.pair-counting-solutions
 - grp.abelian.size-of-killed-subgroup
 - grp.abelian.subgroup-and-quotient-types.proof-kernels-and-images-of-powers
+requires:
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The term $P[p^j]$ in the cited formula denotes the subgroup of elements killed by $p^j$.
+- atom: grp.abelian.size-of-killed-subgroup
+  capability: apply
+  reason: The first equality is justified by the formula $|P[p^j]| = p^{\sum_i \min(j, e_i)}$ for a product of cyclic groups.
 annotations:
   technique_note:
   - None from the registry. The step is arithmetic with minima, term by term.

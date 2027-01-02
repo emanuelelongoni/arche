@@ -18,6 +18,25 @@ references:
 - grp.series.chief-series
 - grp.series.composition-series
 - grp.series.max-and-min-are-independent
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: Part 1 says exactly which groups have a composition series.
+- atom: grp.series.chief-series
+  capability: read
+  reason: Part 2 says exactly which groups have a chief series.
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: Both characterisations are given by the conditions Max-sn, Min-sn, Max-n and Min-n.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: Part 1 bounds the length of every chain of subnormal subgroups of $G$.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The bound for chains of subnormal subgroups is the composition length $l$ of $G$.
+- atom: grp.series.chief-jordan-holder
+  capability: read
+  reason: The bound for chains of normal subgroups is the chief length $n$, which is the same for every chief series.
 relations:
 - relation: generalises
   target: grp.series.composition-series-exists

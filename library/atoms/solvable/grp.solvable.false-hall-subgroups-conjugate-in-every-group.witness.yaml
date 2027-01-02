@@ -19,3 +19,22 @@ refutes: grp.solvable.false-hall-subgroups-conjugate-in-every-group
 references:
 - grp.actions.stabilisers-conjugate
 - grp.zoo.psl2-f7
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The group is $GL_3(\mathbb{F}_2)$, the invertible $3 \times 3$ matrices over $\mathbb{F}_2$.
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The stabilisers of order $24$ and index $7$ must be recognised as Hall $\lbrace 2,3 \rbrace$-subgroups.
+- atom: lin.coords.between
+  capability: apply
+  reason: Extending independent vectors to a basis of $\mathbb{F}_2^3$ produces the matrices that show transitivity.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: '$GL_3(\mathbb{F}_2)$ is transitive on the seven non-zero vectors and on the seven planes.'
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: It gives each stabiliser the order $168/7 = 24$.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: A conjugate of a vector stabiliser is again a vector stabiliser, so never the stabiliser of a plane.

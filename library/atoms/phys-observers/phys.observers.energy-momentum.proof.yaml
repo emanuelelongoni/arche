@@ -1,0 +1,44 @@
+id: phys.observers.energy-momentum.proof
+kind: proof
+cluster: phys-observers
+status: draft
+title: Expand the square
+gist: As a function of the added velocity the loss has a quadratic part, a linear part and a constant.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $M=\sum m_i$, $P=\sum m_iv_i$, and $M'$, $P'$ in the same way. Expanding the squares,
+  $$E(u)=E(0)+P\cdot u+\tfrac12M|u|^2.$$
+  So the loss is $L(u)=L(0)+(P-P')\cdot u+\frac12(M-M')|u|^2$.
+
+  *Step 2.* If (b) holds, then $L(u)=L(0)$ for all $u$.
+
+  *Step 3.* Let $L$ be constant. Adding the equations for $u$ and $-u$ we get $(M-M')|u|^2=0$ for all $u$. Since $V\ne0$, there is a $u$ with $|u|\ne0$, so $M=M'$. Then $(P-P')\cdot u=0$ for all $u$. For $u=P-P'$ this gives $P=P'$. $\blacksquare$
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+proves: phys.observers.energy-momentum
+requires: []
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $L(u)=L(0)+(P-P^{\prime})\cdot u+\frac12(M-M^{\prime})|u|^2$.
+  title: Expand
+- id: s2
+  output: Mass and momentum conserved give a constant loss.
+  title: One direction
+  after:
+  - s1
+- id: s3
+  output: $M=M^{\prime}$ and $P=P^{\prime}$.
+  title: The other direction
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Physics/Collisions.lean
+  declaration: Arche.Lessons.Physics.Collisions.energy_momentum
+  scope: The equivalence of (a) and (b) in every real inner product space V ≠ 0, by the expansion of the loss in u and
+    the comparison of u with -u. Positive masses are not needed and not assumed.

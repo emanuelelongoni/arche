@@ -22,6 +22,28 @@ references:
 - grp.series.series-with-factors-in-a-class
 - grp.solvable.closure-properties
 - tech.restrict-and-project-a-series
+requires:
+- atom: grp.series.series-on-subgroups-and-quotients
+  capability: apply
+  reason: It supplies the induced series on $H$ by intersections and the indicated induced series on $S_4/V_4$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The orders of the displayed $4$-cycle and double transposition, and of $T$, are read from their cycle types.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: A $4$-cycle is odd, so the elements of $H$ lying in $A_4$ are precisely those found by intersecting with $A_4$.
+- atom: grp.zoo.a4
+  capability: apply
+  reason: It identifies $A_4$ as the even permutations and supplies its order in the quotient computations.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The orders of the intersections and quotients, such as $4/2 = 2$ and the orders $6$ and $3$, come from Lagrange's theorem.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The factors in part (b) are the quotient groups $S_4/V_4$ and $A_4/V_4$ and their trivial quotients.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The non-trivial factors of orders $2$ and $3$ are therefore $C_2$ and $C_3$.
 annotations:
   technique_note:
   - '[[tech.restrict-and-project-a-series]].'

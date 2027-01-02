@@ -27,9 +27,30 @@ references:
 - grp.foundations.order-of-commuting-product
 - grp.foundations.primitive-root-mod-p
 - tech.compute-order-as-lcm
+requires:
+- atom: grp.foundations.element-of-lcm-order
+  capability: apply
+  reason: It supplies the choices $m'=4$, $n'=9$ and the element $a^3b^2$ in part (a), and later the split giving $ab^2$ in part (b).
+- atom: grp.foundations.order-of-commuting-product
+  capability: apply
+  reason: It gives the divisibility by $30$ and the lower multiple $15$ for the product in part (b).
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It verifies the displayed order calculations for $3$, $2$, $a^3$ and $b^2$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It lets the power computations modulo $31$ certify the exact orders $6$, $10$ and $15$.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: It supplies the additive group modulo $36$ in which the numerical example and its order check are made.
 annotations:
   technique_note:
   - '[[tech.compute-order-as-lcm]], with the two elements first cut down to coprime orders.'
   related_uses:
   - '[[grp.foundations.eg-element-of-order-12-from-orders-4-and-6]]; [[grp.abelian.exponent]]; [[grp.foundations.primitive-root-mod-p]],
     where the same construction produces a generator of the units mod $p$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B47.lean
+  declaration: Arche.Lessons.Sol.L1.B47.coprimeOrders08
+  scope: 'Both parts: the orders for all commuting elements of orders 12 and 18, the instance in Z/36, and the computations
+    modulo 31.'

@@ -16,8 +16,21 @@ source:
   last: 154
 references:
 - grp.foundations.order-of-element
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The element $g$ lives in a free group, whose elements are reduced words with length $\ell$.
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The formula uses the concatenation of $n$ copies of a word and the length $\ell$ of the result.
+- atom: grp.free.cyclically-reduced-word
+  capability: read
+  reason: The words $c$ and $u$ are the cyclic reduction and the conjugating part of $g$, and $c^n$ is claimed to be cyclically reduced.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The conclusion is that no element $g \ne e$ of a free group has finite order.
 relations:
 - relation: uses
   target: grp.free.cyclically-reduced-word
-  reason: Proof A writes g = u c u^-1 with c cyclically reduced and observes that u c^n u^-1 is reduced
+  reason: The cyclic-reduction proof writes g = u c u^-1 with c cyclically reduced and observes that u c^n u^-1 is reduced
     as written, of length 2 l(u) + |n| l(c).

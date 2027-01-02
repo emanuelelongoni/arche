@@ -1,0 +1,141 @@
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.Algebra.Module.ZMod
+import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+
+set_option autoImplicit false
+
+/-!
+# Automorphisms of an elementary abelian group, by linear algebra
+-/
+
+namespace Arche.Lessons.GroupProofs.ProductsDirect1.ElementaryLinear
+
+variable {p n : ℕ}
+
+/-- Part 1: multiplication by a scalar is repeated addition, so an additive map is linear. -/
+theorem additive_respects_scalars [NeZero p] (f : (Fin n → ZMod p) →+ (Fin n → ZMod p))
+    (c : ZMod p) (v : Fin n → ZMod p) : f (c • v) = c • f v := by
+  have copies : ∀ w : Fin n → ZMod p, c • w = c.val • w := fun w => by
+    funext i
+    rw [Pi.smul_apply, Pi.smul_apply, nsmul_eq_mul, ZMod.natCast_zmod_val, smul_eq_mul]
+  rw [copies, copies, map_nsmul]
+
+/-- The linear map with the same values as an additive map. -/
+def toLinear [NeZero p] (f : (Fin n → ZMod p) →+ (Fin n → ZMod p)) :
+    (Fin n → ZMod p) →ₗ[ZMod p] (Fin n → ZMod p) :=
+  { f with map_smul' := additive_respects_scalars f }
+
+/-- Automorphisms of the group are invertible linear maps, that is units of the ring of
+endomorphisms; the matrix with respect to `e₁, …, eₙ` turns them into invertible matrices. (Mathlib
+writes the group of automorphisms of an additive group additively, `φ + ψ` being the composite; so
+`Multiplicative` stands in front, and products on both sides are composites and matrix products.) -/
+def autEquivGL [NeZero p] : Multiplicative (AddAut (Fin n → ZMod p)) ≃* GL (Fin n) (ZMod p) :=
+  MulEquiv.trans
+    { toFun := fun φ =>
+        { val := toLinear (Multiplicative.toAdd φ).toAddMonoidHom
+          inv := toLinear (Multiplicative.toAdd φ).symm.toAddMonoidHom
+          val_inv := LinearMap.ext fun x => (Multiplicative.toAdd φ).apply_symm_apply x
+          inv_val := LinearMap.ext fun x => (Multiplicative.toAdd φ).symm_apply_apply x }
+      invFun := fun u => Multiplicative.ofAdd
+        { toFun := u.val
+          invFun := u.inv
+          left_inv := fun x => LinearMap.congr_fun u.inv_val x
+          right_inv := fun x => LinearMap.congr_fun u.val_inv x
+          map_add' := u.val.map_add }
+      left_inv := fun _ => rfl
+      right_inv := fun _ => rfl
+      map_mul' := fun _ _ => rfl }
+    (Units.mapEquiv (LinearMap.toMatrixAlgEquiv' (R := ZMod p) (n := Fin n)).toMulEquiv)
+
+/-- The `k`-th column of the matrix of `φ` is `φ e_k`. -/
+theorem autEquivGL_apply [NeZero p] (φ : AddAut (Fin n → ZMod p)) (i k : Fin n) :
+    (autEquivGL (.ofAdd φ)).val i k = φ (Pi.single k 1) i := by
+  change LinearMap.toMatrix' (toLinear φ.toAddMonoidHom) i k = _
+  rw [LinearMap.toMatrix'_apply]
+  rfl
+
+/-- Over `𝔽_p` the span of a set is the subgroup it generates. -/
+theorem mem_span_iff (S : Set (Fin n → ZMod p)) (x : Fin n → ZMod p) :
+    x ∈ Submodule.span (ZMod p) S ↔ x ∈ AddSubgroup.closure S := by
+  constructor
+  · intro h
+    have le : Submodule.span (ZMod p) S ≤
+        AddSubgroup.toZModSubmodule p (AddSubgroup.closure S) :=
+      Submodule.span_le.mpr AddSubgroup.subset_closure
+    exact le h
+  · intro h
+    have le : AddSubgroup.closure S ≤ (Submodule.span (ZMod p) S).toAddSubgroup :=
+      (AddSubgroup.closure_le _).mpr Submodule.subset_span
+    exact le h
+
+/-- Vectors are linearly independent exactly when none is a combination of the ones before it. -/
+theorem independent_iff [Fact p.Prime] : ∀ {k : ℕ} (v : Fin k → Fin n → ZMod p),
+    LinearIndependent (ZMod p) v ↔ ∀ i, v i ∉ Submodule.span (ZMod p) (v '' {j | j < i})
+  | 0, v => iff_of_true (linearIndependent_empty_type) fun i => i.elim0
+  | k + 1, v => by
+    have before : ∀ i : Fin k, v '' {j | j < i.castSucc} =
+        (fun j : Fin k => v j.castSucc) '' {j | j < i} := fun i => by
+      ext x
+      constructor
+      · rintro ⟨j, hj, rfl⟩
+        exact ⟨j.castLT (lt_trans (Fin.lt_def.mp hj) i.2), Fin.lt_def.mpr (Fin.lt_def.mp hj), rfl⟩
+      · rintro ⟨j, hj, rfl⟩
+        exact ⟨j.castSucc, Fin.castSucc_lt_castSucc_iff.mpr hj, rfl⟩
+    have last : v '' {j | j < Fin.last k} = Set.range fun j : Fin k => v j.castSucc := by
+      ext x
+      constructor
+      · rintro ⟨j, hj, rfl⟩
+        exact ⟨j.castLT (Fin.lt_def.mp hj), rfl⟩
+      · rintro ⟨j, rfl⟩
+        exact ⟨j.castSucc, Fin.castSucc_lt_last j, rfl⟩
+    refine (linearIndependent_finSucc' (K := ZMod p) (v := v)).trans ?_
+    rw [Fin.forall_fin_succ', last]
+    simp only [before]
+    exact and_congr (independent_iff _) Iff.rfl
+
+/-- Certifies `grp.products.aut-of-elementary-abelian.proof-additive-maps-are-linear`: for a prime
+`p` and `V = (ℤ/p)ⁿ`, the additive maps `V → V` are the linear ones; sending an automorphism to its
+matrix, with columns the images of `e₁, …, eₙ`, is an isomorphism onto `GLₙ(𝔽_p)`; the number of
+automorphisms is `(pⁿ - 1)(pⁿ - p) ⋯ (pⁿ - pⁿ⁻¹)`; there is an automorphism with `e_k ↦ v_k`
+exactly when no `v_k` lies in the subgroup generated by the entries before it, and it is unique. -/
+theorem additive_maps_are_linear (p n : ℕ) [Fact p.Prime] :
+    ((∀ f : (Fin n → ZMod p) →+ (Fin n → ZMod p), ∃ l : (Fin n → ZMod p) →ₗ[ZMod p] (Fin n → ZMod p),
+        ∀ x, l x = f x) ∧
+      (∀ l : (Fin n → ZMod p) →ₗ[ZMod p] (Fin n → ZMod p),
+        ∃ f : (Fin n → ZMod p) →+ (Fin n → ZMod p), ∀ x, f x = l x) ∧
+      ∃ e : Multiplicative (AddAut (Fin n → ZMod p)) ≃* GL (Fin n) (ZMod p),
+        ∀ φ i k, (e (.ofAdd φ)).val i k = φ (Pi.single k 1) i) ∧
+    Nat.card (AddAut (Fin n → ZMod p)) = ∏ i ∈ Finset.range n, (p ^ n - p ^ i) ∧
+    (∀ v : Fin n → Fin n → ZMod p,
+      (∃ φ : AddAut (Fin n → ZMod p), ∀ k, φ (Pi.single k 1) = v k) ↔
+        ∀ k, v k ∉ AddSubgroup.closure (v '' {j | j < k})) ∧
+    ∀ φ ψ : AddAut (Fin n → ZMod p), (∀ k, φ (Pi.single k 1) = ψ (Pi.single k 1)) → φ = ψ := by
+  refine ⟨⟨fun f => ⟨toLinear f, fun _ => rfl⟩, fun l => ⟨l.toAddMonoidHom, fun _ => rfl⟩,
+    autEquivGL, autEquivGL_apply⟩, ?_, fun v => ?_, fun φ ψ h => ?_⟩
+  · rw [Nat.card_congr (Multiplicative.ofAdd.trans autEquivGL.toEquiv),
+      Finset.prod_range fun i => p ^ n - p ^ i]
+    refine (Matrix.card_GL_field (𝔽 := ZMod p) n).trans ?_
+    rw [ZMod.card]
+  · simp only [← mem_span_iff]
+    rw [← independent_iff]
+    let M : Matrix (Fin n) (Fin n) (ZMod p) := Matrix.of fun i k => v k i
+    have columns : LinearIndependent (ZMod p) v ↔ IsUnit M :=
+      Matrix.linearIndependent_col_iff_isUnit (A := M)
+    rw [columns]
+    constructor
+    · rintro ⟨φ, hφ⟩
+      have : (autEquivGL (.ofAdd φ)).val = M := by
+        ext i k
+        rw [autEquivGL_apply, hφ]
+        rfl
+      exact this ▸ (autEquivGL (.ofAdd φ)).isUnit
+    · rintro ⟨u, hu⟩
+      refine ⟨(autEquivGL.symm u).toAdd, fun k => funext fun i => ?_⟩
+      rw [← autEquivGL_apply, ofAdd_toAdd, MulEquiv.apply_symm_apply, hu]
+      rfl
+  · refine Multiplicative.ofAdd.injective (autEquivGL.injective (Units.ext (Matrix.ext fun i k => ?_)))
+    rw [autEquivGL_apply, autEquivGL_apply, h]
+
+end Arche.Lessons.GroupProofs.ProductsDirect1.ElementaryLinear

@@ -22,6 +22,19 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: lin.turn.fields
+  capability: read
+  reason: Points of the plane are treated as complex numbers and $\rho_u(z)=u+\omega(z-u)$ is read as rotation about $u$ through $120^\circ$.
+- atom: grp.homs.circle-models
+  capability: read
+  reason: The complex number $\omega$ of modulus one represents a rotation through $120^\circ$.
+- atom: geo.affine.map
+  capability: apply
+  reason: The rotations $\rho_u(z)=u+\omega(z-u)$ and their composition have the affine form $z\mapsto az+b$.
+- atom: geo.affine.fixed
+  capability: apply
+  reason: The composition $\rho_{r_b}\rho_{r_c}\rho_{r_a}$ becomes the translation $z\mapsto z+t$, and having the fixed point $c$ forces $t=0$.
 proves: geo.plane.napoleon
 parts:
 - id: idea

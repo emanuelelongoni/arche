@@ -45,6 +45,34 @@ references:
 - tech.map-into-a-product-by-components
 - tech.multiply-by-a-normal-subgroup
 - tech.supplement-a-maximal-subgroup
+requires:
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: It gives that $M_1$ and $M_2$ are normal of order $p^{n-1}$.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Since $M_1$ is normal, it makes $M_1 M_2$ a subgroup containing $M_1$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: It computes the order of the intersection from the two subgroup orders and the order of $M_1 M_2$.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: It supplies the fact that the intersection of normal subgroups is normal.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: It gives that each quotient $G/M_i$ has order equal to the index $p$ and hence has order $p$.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: The two components of the map to the product are the quotient projections.
+- atom: grp.products.maps-into-product
+  capability: apply
+  reason: It guarantees that the map into $G/M_1 \times G/M_2$ is a homomorphism when its components are.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It identifies $G$ modulo the kernel of the map with the image, which has order $p^2$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: It identifies each quotient of order $p$ with a copy of $C_p$.
 annotations:
   technique_note:
   - '[[tech.multiply-by-a-normal-subgroup]] for $M_1 M_2$ being a subgroup, of order $|M_1| |M_2| / |M_1

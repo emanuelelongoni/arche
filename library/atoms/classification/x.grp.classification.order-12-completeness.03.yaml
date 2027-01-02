@@ -13,3 +13,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question speaks of a Sylow $2$-subgroup and a Sylow $3$-subgroup of a group of order $12$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis says that both Sylow subgroups are normal.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The true-or-false claim is whether such a group is abelian.

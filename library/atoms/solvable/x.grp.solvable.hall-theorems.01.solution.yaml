@@ -19,6 +19,22 @@ references:
 - grp.solvable.pair-hall-subgroups-of-d15-and-a4xc5
 - grp.zoo.s4-subgroups
 - grp.zoo.s4-sylow-subgroups
+requires:
+- atom: grp.solvable.p-complement
+  capability: apply
+  reason: Its order criterion says that a Hall $\pi$-subgroup has order $24_\pi$.
+- atom: grp.zoo.s4
+  capability: apply
+  reason: It gives $|S_4| = 24 = 2^3 \cdot 3$.
+- atom: grp.zoo.s4-sylow-subgroups
+  capability: apply
+  reason: It gives the three Sylow $2$-subgroups and the four Sylow $3$-subgroups of $S_4$, with the eight $3$-cycles in pairs $\lbrace x, x^{-1} \rbrace$.
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: It is the cited reason that each family of Sylow subgroups is one conjugacy class.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It gives the indices $6$, $4$ and $2$ of subgroups of orders $4$, $6$ and $12$ in $S_4$.
 annotations:
   technique_note:
   - None from the registry. The solution reads the Hall subgroups off the prime factorisation of the order

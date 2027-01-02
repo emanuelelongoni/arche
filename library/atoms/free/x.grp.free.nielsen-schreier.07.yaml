@@ -13,3 +13,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The domain $F(a,b)$ and the requested free basis of a kernel are understood through the free group on $a$ and $b$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question asks for a free basis of the kernel of the displayed homomorphism $\varphi$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The images $\sigma=(1\,2)$ and $\tau=(2\,3)$ are written in cycle notation.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The target is the symmetric group $S_3$, whose six elements and multiplication rules are needed to understand the map.

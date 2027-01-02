@@ -19,6 +19,13 @@ references:
 - grp.free.free-product-normal-form.proof-diamond-lemma
 - grp.free.reduced-words.proof-diamond-lemma
 - tech.diamond-lemma
+requires:
+- atom: grp.free.free-product
+  capability: apply
+  reason: The letters $(i, g)$, $(i, h)$ and $(i, k)$ are neighbouring letters of one factor, so step (M) and its output $(i, (gh)k)$ come from the multiplication rule for sequences.
+- atom: grp.foundations.group
+  capability: apply
+  reason: The equality $(gh)k = g(hk)$ comes from associativity of the group operation of $G_i$.
 annotations:
   technique_note:
   - '[[tech.diamond-lemma]].'

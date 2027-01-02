@@ -19,3 +19,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: Each part asks for the orbits of a subgroup on the corners.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Each part asks whether that action is transitive.
+- atom: grp.actions.eg-dihedral-on-vertices
+  capability: read
+  reason: The worked example gives the action of $D_4$ on the corners with $r$ the quarter turn and $s$ a diagonal reflection, so it supplies the labels used in the listed subgroups.

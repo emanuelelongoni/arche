@@ -1,0 +1,154 @@
+owner: top.coverings.covering
+piles:
+- name: is-it-a-covering
+  title: Is it a covering?
+  show: 2
+  note: '*Count first.* Over a connected space the number of points must be the same everywhere. If it is, look for a set
+    below that is evenly covered.'
+  items:
+  - id: top.coverings.covering/recognise-coverings
+    marks:
+      purpose: recognise-covering
+      capability: recognise
+      about:
+      - top.coverings.covering
+      - top.sheets.polynomials
+      needs: []
+      world: maps
+      load: 1
+      belief: The space above has to be connected.
+    form: choice
+    many: true
+    question: Which of these maps are coverings?
+    options:
+    - $z \mapsto z^3$ from the plane without $0$ to itself
+    - $z \mapsto z^3$ from the plane to itself
+    - two copies of $X$, each mapped to $X$ by the identity
+    - $(x, y) \mapsto x$ from the plane to the line
+    - $z \mapsto e^z$ from the plane to the plane without $0$
+    notes:
+    - ''
+    - How many points lie over $0$?
+    - ''
+    - What does a fibre look like?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: 'The space above need not be in one piece. For the exponential function, take a small disc that does not
+      contain $0$: a logarithm exists there, and its values differ by $2 \pi i k$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.coverings.covering/points-above
+    marks:
+      purpose: recognise-covering
+      capability: apply
+      about:
+      - top.coverings.covering
+      - top.coverings.examples
+      needs: []
+      world: circle and torus
+      load: 1
+      belief: The number of sheets of a product is a sum.
+    form: numbers
+    question: Count the points in each fibre.
+    rows:
+    - The circle to itself, $z \mapsto z^{-4}$
+    - The torus to itself, $(z, w) \mapsto (z^2, w^3)$
+    - The sphere to the space of pairs of opposite points
+    answer:
+    - '4'
+    - '6'
+    - '2'
+    explanation: For the torus the fibre over $(a, b)$ consists of pairs, $2$ choices for $z$ and $3$ for $w$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.coverings.covering/equal-size-not-enough
+    marks:
+      purpose: recognise-covering
+      capability: recognise
+      about:
+      - top.coverings.covering
+      - top.sheets.finite-fibres
+      needs: []
+      world: circle
+      load: 1
+      belief: Fibres of equal size suffice.
+    form: yesno
+    question: $p$ is continuous, $E$ is a Hausdorff space, all fibres are infinite, and near each point of $E$ the map $p$
+      is a homeomorphism onto an open set. Must $p$ be a covering?
+    answer: false
+    explanation: Take the stretch $t > 0$ of the line over the circle. Backwards one falls off at the end. For finite fibres
+      of equal size the answer is yes.
+    lean:
+      status: open
+      scope: To be written.
+- name: use-the-sheets
+  title: Use the sheets
+  show: 2
+  note: '*A question about $E$ near a point is a question about $X$ near its image.* Whatever can be decided locally goes
+    up and down.'
+  items:
+  - id: top.coverings.covering/discrete-fibre
+    marks:
+      purpose: local-properties
+      capability: apply
+      about:
+      - top.coverings.covering
+      needs: []
+      world: coverings
+      load: 1
+      belief: A fibre may accumulate.
+    form: yesno
+    question: $p$ is a covering of $X$ by $E$. Can a fibre contain a point $e$ such that every neighbourhood of $e$ in $E$
+      contains other points of this fibre?
+    answer: false
+    explanation: The sheet that contains $e$ contains no other point over the same place, for $p$ is injective on it.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.coverings.covering/hausdorff-up
+    marks:
+      purpose: local-properties
+      capability: apply
+      about:
+      - top.coverings.covering
+      needs: []
+      world: coverings
+      load: 1
+      belief: Points in one fibre cannot be separated.
+    form: yesno
+    question: $X$ is a Hausdorff space, and $p$ is a covering of $X$ by $E$. Must $E$ be a Hausdorff space?
+    answer: true
+    explanation: Two points over different places are separated by inverse images of open sets. Two points over one place
+      lie in different sheets.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.coverings.covering/section
+    marks:
+      purpose: local-properties
+      capability: reconstruct
+      about:
+      - top.coverings.covering
+      - top.sheets.roots-and-logarithms
+      needs: []
+      world: circle
+      load: 1
+      belief: Local inverses can be glued.
+    form: fault
+    question: Someone shows that every surjective covering $p$ of $X$ by $E$ has a continuous map $s$ from $X$ to $E$ with
+      $p(s(x)) = x$ for all $x$. Which is the first line that does not follow?
+    lines:
+    - Every point lies in an evenly covered open set $U$.
+    - Over $U$ there is a sheet $V$, and the inverse of $p$ on $V$ is continuous from $U$ to $E$.
+    - Choose such a sheet for every $U$. The maps on the different sets $U$ together give a map $s$ on $X$.
+    answer: 2
+    explanation: On two sets that overlap, the chosen sheets may disagree. For $z \mapsto z^2$ on the circle no choice of
+      sheets fits together everywhere, for the square root comes back with the other sign.
+    lean:
+      status: open
+      scope: To be written.

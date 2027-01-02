@@ -26,6 +26,22 @@ references:
 - grp.products.diagonal-subgroup
 - grp.products.factors-in-product.proof-cosets-are-rows
 - tech.turn-coset-equality-into-membership
+requires:
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Part (a) verifies $(e, e) \in \Delta$, $(g, g)(h, h) = (gh, gh)$ and $(g, g)^{-1} = (g^{-1}, g^{-1})$ to prove that $\Delta$ is a subgroup.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The calculations in (a) and (b) use coordinatewise products and inverses such as $(x, y)^{-1}(u, v) = (x^{-1}u, y^{-1}v)$ in $G \times G$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Part (b) rewrites $(u, v) \in (x, y)\Delta$ as $(x, y)^{-1}(u, v) \in \Delta$, and similarly for the right coset, using the criterion for membership in a coset.
+- atom: grp.cosets.right-cosets-partition
+  capability: apply
+  reason: Part (c) uses that right cosets partition $G \times G$ to conclude that a left coset sharing an element with a right coset cannot equal a different right coset.
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: Part (c) computes with $(1\,2\,3)$, $(1\,2)$ and $(1\,3)$ in $S_3$ and their products, such as $(1\,2\,3)(1\,2) = (1\,3)$.
 annotations:
   technique_note:
   - '[[tech.turn-coset-equality-into-membership]]: membership of $(u, v)$ in $(x, y)\Delta$ becomes membership

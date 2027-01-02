@@ -20,3 +20,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The symbol $Z=Z(G)$ in the alleged proof requires the definition of the centre.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $G/Z$ and products such as $g_iZ\cdot g_jZ$ use the quotient group.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Choosing $g_1,\dots,g_k$ such that the cosets generate $G/Z$ uses subgroup generation.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Steps (3) and (6) use the meaning of abelian and of commuting elements.

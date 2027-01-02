@@ -3,7 +3,7 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof C of the butterfly lemma: from wing to wing, with $C$ as a common set of representatives.**
+  **Proof of the butterfly lemma: from wing to wing, with $C$ as a common set of representatives.**
 
   *Idea.* The elements of $C$ represent every coset on both wings, and two of them represent the same coset on the left exactly when they do on the right, since both conditions say that they differ by an element of $K$. So "the coset of $x$ on the left" determines "the coset of $x$ on the right", and this is the isomorphism. The body quotient is never formed.
 
@@ -47,8 +47,8 @@ requires:
   reason: Use the normality needed to form both wings and the body quotient.
 - atom: grp.homs.butterfly-body-meets-wings
   capability: apply
-  reason: Take representatives in C and use the common intersection K to compare representative equality on
-    the two wings.
+  reason: Take representatives in C and use the common intersection K to compare representative equality on the
+    two wings.
 - atom: grp.cosets.coset-equality
   capability: apply
   reason: Relate equality of two represented cosets to the same difference in K on both sides, giving well-definedness
@@ -56,3 +56,11 @@ requires:
 - atom: grp.cosets.quotient-group
   capability: apply
   reason: Verify multiplicativity by computing products of cosets with representatives in C.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/ButterflyThreeWays.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.ButterflyThreeWays.butterfly_wing_to_wing
+  scope: The same claim as for the proof by the diamond, with the remark on different subquotients again left out.
+    As in the prose, every coset on either wing has a representative in C, two representatives agree on the left
+    exactly when they agree on the right because both conditions say that they differ by an element of K, and the
+    map from wing to wing is defined by representatives without the body quotient; the two maps from the body come
+    from the same comparison.

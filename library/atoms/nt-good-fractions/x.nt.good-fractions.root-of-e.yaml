@@ -1,0 +1,27 @@
+id: x.nt.good-fractions.root-of-e
+kind: problem
+cluster: nt-good-fractions
+status: draft
+title: The digits of the square root of e
+gist: The digits of e to the power one over s follow a rule for every integer s that is at least two.
+body: Let $s\ge2$ be an integer. Find all partial quotients of $e^{1/s}$, and in particular those of $\sqrt e$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.approx.continued-fraction
+  capability: read
+  reason: The question asks for all partial quotients of $e^{1/s}$.
+- atom: ana.series.e-limit
+  capability: read
+  reason: The number $e$ occurring in $e^{1/s}$ is the number identified by its limit and by the reciprocal-factorial sum.
+- atom: nt.irrational.exponential
+  capability: recognise
+  reason: Each $e^{1/s}$ is a rational power of $e$, so the result that such powers are irrational shows that its continued fraction is infinite.
+exercises:
+- atom: nt.continued-fractions.e
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

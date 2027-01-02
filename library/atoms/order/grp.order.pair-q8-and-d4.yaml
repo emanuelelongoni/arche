@@ -37,3 +37,28 @@ references:
 - grp.order.modular-lattice
 - grp.zoo.q8
 - grp.zoo.q8-hamiltonian
+requires:
+- atom: grp.zoo.q8-hamiltonian
+  capability: read
+  reason: The fact that every subgroup of $Q_8$ is normal makes each join a product and lets Dedekind's law apply.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The statement that every subgroup of $Q_8$ is normal and the step making products into joins use the notion of a normal subgroup.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The second case uses the generators $r,s$ of $D_4$ and the subgroup $K_1$ determined by its relations.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The count of the product of two subgroups as having eight elements uses the size formula for a subgroup product.
+- atom: grp.order.join-of-subgroups
+  capability: read
+  reason: The claim that every join in $Q_8$ is a product set and that the join in $D_4$ is larger uses this theorem.
+- atom: grp.order.modular-lattice
+  capability: read
+  reason: The final diagnosis of the subgroup lattice of $Q_8$ as modular and that of $D_4$ as not modular uses this definition and theorem.
+- atom: grp.cosets.dedekind-law
+  capability: read
+  reason: The product version of Dedekind's law under the containment hypothesis is the identity that remains true in both cases.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: read
+  reason: States that the listed six subgroups are exactly the subgroups of $Q_8$.

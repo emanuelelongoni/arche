@@ -30,6 +30,43 @@ references:
 - grp.sylow.sylow-of-sn
 - tech.compare-sizes-to-force-equality
 - tech.follow-a-sylow-into-subgroup-or-quotient
+requires:
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: It gives $|A_6| = 360 = 8 \cdot 45$, that $A_6$ is normal in $S_6$, and that its elements are the even permutations.
+- atom: grp.permutations.sign-formulas
+  capability: apply
+  reason: It lets the even elements of $P$ be recognised as the even elements of $W$ and the odd elements of $W$ times $(5\,6)$.
+- atom: grp.sylow.sylow-of-sn
+  capability: apply
+  reason: Part 4 gives the Sylow 2-subgroup $P = W \times \langle (5\,6) \rangle$ for the block sizes $4+2$, with $W$ a copy of $W_2$ on the first four points.
+- atom: grp.sylow.sylow-of-normal-subgroup
+  capability: apply
+  reason: It makes $P \cap A_6$ a Sylow $2$-subgroup of $A_6$ because $A_6$ is normal in $S_6$.
+- atom: grp.zoo.s4-sylow-subgroups
+  capability: apply
+  reason: It supplies the three subgroups of order $8$ in $S_4$ as stabilisers of the three splittings, which identifies $W$ and its copy $Q$ as $D_4$.
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: It turns the restriction maps onto $W$ and onto $S_4$ into the assertions $Q \cong D_4$ and $Y \cong S_4$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: It fixes the normality of $W$ in $S_4$ and of $Q$ in $Y$ that is denied and used when excluding $N_{A_6}(Q)=Y$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: It shows that $W$ is not normal in $S_4$ because there are three Sylow $2$-subgroups, and hence $Q$ is not normal in $Y$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It limits the order of $N_{A_6}(Q)$ to $8$ or $24$, and gives $360/8 = 45$.
+- atom: grp.actions.orbit
+  capability: apply
+  reason: It is the orbit identity $(gQg^{-1}) \cdot g(x) = Q \cdot g(x)$ used to show that an element normalising $Q$ preserves $\{1,2,3,4\}$ and $\{5,6\}$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: It fixes $N_{A_6}(Q)$ and what it means for an element to normalise $Q$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: It gives $n_2(A_6) = 360/8 = 45$ as the index of the normaliser.
 annotations:
   technique_note:
   - '[[tech.follow-a-sylow-into-subgroup-or-quotient]]; [[tech.compare-sizes-to-force-equality]] at the

@@ -20,9 +20,25 @@ references:
 - grp.homs.second-isomorphism
 - grp.series.chief-jordan-holder
 - tech.slide-across-the-diamond
+requires:
+- atom: grp.homs.restriction-of-projection
+  capability: apply
+  reason: Restricting the quotient projection to $M$ gives the map $m\mapsto mN$ with image $MN/N$ and kernel $M\cap N$.
+- atom: grp.cosets.set-product
+  capability: apply
+  reason: Elements of $MN$ are written as products $mn$, so the subset product is used throughout the map and its image.
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: The equality $mnN=mN$ for $n\in N$ uses the product and coset absorption laws.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: The kernel is $M\cap N=1$, so the map is injective by the kernel test.
+- atom: grp.series.chief-series
+  capability: apply
+  reason: Commuting with conjugation is precisely the $G$-isomorphism required for chief factors.
 annotations:
   technique_note:
   - '[[tech.slide-across-the-diamond]]: $M/(M \cap N) \cong MN/N$, with $M \cap N = 1$.'
   related_uses:
-  - '[[grp.homs.second-isomorphism]]; Step 1 of Proof B of [[grp.series.chief-jordan-holder]]; Exercise
+  - '[[grp.homs.second-isomorphism]]; Step 1 of the refinement proof of [[grp.series.chief-jordan-holder]]; Exercise
     9(b).'

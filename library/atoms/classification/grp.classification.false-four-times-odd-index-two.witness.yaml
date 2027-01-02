@@ -16,3 +16,10 @@ references:
 - grp.classification.order-4
 - grp.permutations.a4-no-subgroup-of-order-6
 - grp.zoo.a4
+requires:
+- atom: grp.zoo.a4
+  capability: read
+  reason: The witness is the group $A_4$ of order $12$.
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: apply
+  reason: A subgroup of index $2$ in $A_4$ would have order $6$, and there is none.

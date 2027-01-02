@@ -22,6 +22,22 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: comb.count.binomial
+  capability: apply
+  reason: The relation between the binomial coefficients in the differentiation step and the computation of the values at the ends use the combinatorial definition of those coefficients.
+- atom: ana.deriv.chain
+  capability: apply
+  reason: The chain rule differentiates the shifted terms $B_n(x+1)$ and $B_n(1-x)$ and produces $D_n'=nD_{n-1}$ and $E_n'=-nE_{n-1}$.
+- atom: ana.linearise.antiderivatives
+  capability: apply
+  reason: The induction that $D_n$ and $E_n$ are constant uses that a function with zero derivative on the interval is constant.
+- atom: ana.integral.fundamental-two
+  capability: apply
+  reason: The formula for the integral of $B_n$ over $0$ to $1$ as the difference of the values of $B_{n+1}$ at the two ends is the fundamental theorem of calculus.
+- atom: ana.integral.parts
+  capability: apply
+  reason: The substitution $x\mapsto 1-x$ gives $\int_0^1B_n(1-x)\,dx=\int_0^1B_n(x)\,dx$, and this integral is $0$ by the preceding step, so the integral of $E_n$ vanishes.
 proves: ana.gamma.bernoulli
 parts:
 - id: idea
@@ -49,6 +65,14 @@ steps:
   after:
   - s1
   - s3
+techniques:
+- atom: tech.look-at-the-difference
+  citation: The two sides of a formula for $B_n$ are subtracted. By the formula for $n-1$ the difference has derivative
+    $0$, so it is constant, and its value at $0$ or its integral shows that it is $0$.
+  distance: 2
+  span:
+  - s2
+  - s4
 lean:
   path: lean/Arche/Lessons/GammaFunction/Bernoulli.lean
   declaration: Arche.Lessons.GammaFunction.Bernoulli.identities

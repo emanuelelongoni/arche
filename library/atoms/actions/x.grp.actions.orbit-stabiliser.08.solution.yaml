@@ -26,6 +26,22 @@ references:
 - grp.cosets.product-formula
 - grp.sylow.conjugacy
 - tech.let-the-group-act
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: Part (a) identifies the orbit of the coset $K$ under $H$ as the set of cosets $hK$.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Part (a) identifies the elements of $H$ fixing the coset $K$ as the intersection of $H$ and $K$.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: The orbit-stabiliser index formula gives the index of the intersection of $H$ and $K$ as the number of cosets $hK$ with $h$ in $H$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The index of the intersection is replaced by the quotient of $|H|$ by its order to obtain the formula for the size of $HK$.
+- atom: grp.cosets.cosets-same-size
+  capability: apply
+  reason: Part (b) uses that each left coset of $K$ has $|K|$ elements.
 annotations:
   technique_note:
   - '[[tech.let-the-group-act]].'

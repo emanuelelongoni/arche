@@ -21,11 +21,11 @@ source:
 solves: x.grp.cosets.dedekind-law.12
 techniques:
 - atom: tech.look-at-the-smallest-case
-  citation: '[[tech.look-at-the-smallest-case]] and [[tech.search-the-small-groups-first]]: the degenerate
-    cases are cleared first, and the first group with room for a chain of three proper inclusions is tried.'
+  citation: '[[tech.look-at-the-smallest-case]] and [[tech.search-the-small-groups-first]]: the degenerate cases
+    are cleared first, and the first group with room for a chain of three proper inclusions is tried.'
 - atom: tech.search-the-small-groups-first
-  citation: '[[tech.look-at-the-smallest-case]] and [[tech.search-the-small-groups-first]]: the degenerate
-    cases are cleared first, and the first group with room for a chain of three proper inclusions is tried.'
+  citation: '[[tech.look-at-the-smallest-case]] and [[tech.search-the-small-groups-first]]: the degenerate cases
+    are cleared first, and the first group with room for a chain of three proper inclusions is tried.'
 references:
 - grp.cosets.eg-pentagon-in-d4
 - grp.cosets.false-modular-law-for-joins
@@ -35,11 +35,11 @@ references:
 - tech.search-the-small-groups-first
 annotations:
   technique_note:
-  - '[[tech.look-at-the-smallest-case]] and [[tech.search-the-small-groups-first]]: the degenerate cases
-    are cleared first, and the first group with room for a chain of three proper inclusions is tried.'
+  - '[[tech.look-at-the-smallest-case]] and [[tech.search-the-small-groups-first]]: the degenerate cases are cleared
+    first, and the first group with room for a chain of three proper inclusions is tried.'
   related_uses:
-  - '[[grp.cosets.false-modular-law-for-joins]]; [[grp.order.modular-lattice]]; [[grp.zoo.d4]], the smallest
-    witness to several other false statements.'
+  - '[[grp.cosets.false-modular-law-for-joins]]; [[grp.order.modular-lattice]]; [[grp.zoo.d4]], the smallest witness
+    to several other false statements.'
 requires:
 - atom: grp.cosets.eg-pentagon-in-d4
   capability: apply
@@ -47,3 +47,8 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: A strict tower of three steps forces order at least 8.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B38.lean
+  declaration: Arche.Lessons.Sol.L1.B38.dedekind_law_12
+  scope: The D4 witness of order 8, the three degenerate cases in any group, and the identity in every finite group
+    of order below 8.

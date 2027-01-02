@@ -24,6 +24,28 @@ references:
 - grp.sylow.sylow-of-subgroup
 - tech.ask-for-the-converse
 - tech.follow-a-sylow-into-subgroup-or-quotient
+requires:
+- atom: grp.extensions.burnside-normal-complement
+  capability: apply
+  reason: Part (b) applies Burnside's normal $p$-complement theorem to $H$ once $P \le Z(N_H(P))$ is shown.
+- atom: grp.extensions.normal-p-complement
+  capability: read
+  reason: Both parts ask about a normal $p$-complement, and the theorem applied in part (b) produces one.
+- atom: grp.sylow.sylow-subgroup
+  capability: apply
+  reason: The proof checks that the given $P$ is still a Sylow $p$-subgroup of $H$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Since $P \le H \le G$ and $|H|$ divides $|G|$, the full power of $p$ dividing $|G|$ is also the full power dividing $|H|$, which uses Lagrange's theorem.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: The equality $N_H(P) = N_G(P) \cap H \le N_G(P)$ uses the normaliser definition.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (b) requires $P \le Z(N_H(P))$ after showing that every element of $N_G(P)$ commutes with $P$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The witness $G = D_4$ needs that $D_4$ is non-abelian, so $P = D_4$ does not lie in $Z(D_4)$.
 annotations:
   technique_note:
   - '[[tech.ask-for-the-converse]] for (a), whose smallest witness is a $p$-group; [[tech.follow-a-sylow-into-subgroup-or-quotient]]

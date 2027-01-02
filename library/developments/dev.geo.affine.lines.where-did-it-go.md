@@ -5,6 +5,8 @@ status: draft
 commission: the reading "maps-that-keep-lines" of the inquiry "affine" in docs/proposals/levels, lane geometry of docs/commissions/first-readings/README.md
 checks: dev.geo.affine.lines.where-did-it-go/checks/
 mathematics: dev.geo.affine.lines.where-did-it-go/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -87,9 +89,9 @@ With this all points are found. The point $(x, y)$ is now at
 
 $$A' + x\,(B' - A') + y\,(C' - A') .$$
 
-A map of this form is called [affine][^affine]. So the answer to the question at the top is yes, if one also allows a shift. What was close together is still close together, midpoints are still midpoints, and three points tell everything.
+A map of this form is called [affine][^affine]. So the answer to the question at the top is yes, if one also allows a shift. What was close together is still close together, midpoints are still midpoints, and three points that are not on one line tell everything.
 
-[^affine]: An affine map satisfies $f(P + v) = f(P) + L(v)$ with a linear map $L$. That three points decide it is the theme of [another page](/read/dev.geo.affine.determined.three-points).
+[^affine]: An affine map satisfies $f(P + v) = f(P) + L(v)$ with a linear map $L$. That three points that are not on one line decide it is the theme of [another page](/read/dev.geo.affine.determined.three-points).
 
 ## Numbers that can move
 
@@ -120,6 +122,8 @@ The two fields must even be the same up to a new naming of the numbers. A plane 
 
 ::drills moving
 
+::live geo-affine/two-faces
+
 ## Why more than two numbers?
 
 This statement is about all dimensions, and our proof was about the plane. There is one gap. In space, two lines without a common point need not be parallel. Could two parallel lines $\ell$ and $m$ go to lines that pass each other in space?
@@ -136,8 +140,10 @@ And if there are only two, $0$ and $1$ with $1 + 1 = 0$? Then a line has exactly
 :::pause yes
 In the *plane* over this field there are four points. Every rearrangement of them keeps the lines. Is every one of them affine?
 +++
-Yes. For the proof in the plane two numbers were enough. One can also count. An affine bijection is given by the images of three points that are not on one line. In this plane no three points are on one line, so there are $4 \cdot 3 \cdot 2 = 24$ affine bijections. And there are only $24$ rearrangements of four points.
+Yes. For the proof in the plane two numbers were enough. One can also count. An affine bijection is given by the images of three points that are not on one line. In this plane no three points are on one line, so there are $4 \cdot 3 \cdot 2 = 24$ affine bijections. And there are only [$24$ rearrangements][^elsewhere] of four points.
 :::
+
+[^elsewhere]: So the group $S_4$ of all these rearrangements contains the four shifts as a normal subgroup, with exactly one shift from any point to any other. From five points on, $S_n$ has [no such subgroup](/read/dev.grp.products.point-stabiliser-normal-complement.which-n).
 
 ::drills third
 
@@ -169,7 +175,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - Look for what must survive although nobody has promised it. Here it was the parallels, then the sums, then the products.
 - A question about figures can turn into a question about numbers.
-- For real numbers, "positive" means "a square and not zero". So whoever respects sums and products respects the order.
+- For real numbers, "positive" means "a square and not zero". So a bijection of the real numbers that respects sums and products respects the order.
 - If a proof needs a third number, look at what happens when there are only two.
 :::
 
@@ -179,7 +185,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 What happens in dimension $1$? Let $f \colon \mathbb R \to \mathbb R$ be a bijection. The space $\mathbb R$ has only one line, and $f$ sends it to itself.
 
 1. Give such an $f$ that is not affine.
-2. At which place does the proof on this page break down?
+2. At which place does the proof above break down?
 3. Suppose now that $f$ also respects midpoints, $f(\frac{x + y}{2}) = \frac{f(x) + f(y)}{2}$, and that $f(x) < f(y)$ for $x < y$. Show that $f$ is affine.
 +++ hint
 For the third part, first make $f(0) = 0$ and $f(1) = 1$ by an affine change. Which numbers does $f$ then leave in their places?
@@ -194,15 +200,15 @@ For the third part, first make $f(0) = 0$ and $f(1) = 1$ by an affine change. Wh
 :::write two-clocks proof | Two observers
 Ada and Bo watch the same events on a long straight road. Ada writes down for each event its time $t$ and its place $x$, and Bo writes down $t'$ and $x'$ with a clock and a ruler of their own. Each pair of real numbers belongs to exactly one event, for Ada and also for Bo. A body that moves uniformly makes a straight line in Ada's plane. Suppose that every straight line of Ada's plane is a straight line in Bo's plane.
 
-1. Which form do the formulas for $t'$ and $x'$ have? Ada looks at Bo's clock from a body that moves uniformly. Why does its reading $t'$ change evenly with $t$, although nobody has assumed this?
-2. The event $t = 0$, $x = 0$ has $t' = 0$, $x' = 0$ for Bo. Suppose that for both of them light moves with the speed $1$, so that the line $x = t$ becomes the line $x' = t'$, and $x = -t$ becomes $x' = -t'$. Show that there are numbers $a, b \neq 0$ with
+1. Which form do the formulas for $t'$ and $x'$ have? Ada looks at Bo's clock from a body that moves uniformly. Why does its reading $t'$ change by equal amounts in equal intervals of $t$, although nobody has assumed this?
+2. The event $t = 0$, $x = 0$ has $t' = 0$, $x' = 0$ for Bo. Light moves with the speed $1$ for both of them. Suppose also that they agree on its two directions: the line $x = t$ becomes the line $x' = t'$, and $x = -t$ becomes $x' = -t'$. Show that there are numbers $a, b \neq 0$ with
 $$t' + x' = a\,(t + x) , \qquad t' - x' = b\,(t - x) .$$
 3. When is $t'^2 - x'^2 = t^2 - x^2$ for all events?
 4. Suppose that this is so, and that $a > 0$. Bo is always at $x' = 0$. With which velocity does Bo move for Ada?
 +++ hint
 The second part becomes short in the coordinates $p = t + x$ and $q = t - x$.
 +++
-1. The change from $(t, x)$ to $(t', x')$ is a bijection of the real plane that sends lines to lines. So it is affine: $t'$ and $x'$ are expressions of the first degree in $t$ and $x$. For a body that moves uniformly $x$ is of the first degree in $t$, and so $t'$ is, too.
+1. The change from $(t, x)$ to $(t', x')$ is a bijection of the real plane that sends lines to lines. So it is affine: $t'$ and $x'$ are expressions of the first degree in $t$ and $x$. For a body that moves uniformly $x = vt + c$ with fixed numbers $v$ and $c$. Put this in: $t' = kt + m$ with fixed numbers $k$ and $m$. So in equal intervals of $t$ the reading changes by equal amounts. (Nothing said so far excludes $k = 0$ for some body.)
 
 2. Because the event $(0, 0)$ stays, there are no constant terms. Put $p = t + x$, $q = t - x$, and $p' = t' + x'$, $q' = t' - x'$. Then $p' = ap + cq$ and $q' = dp + bq$ with some numbers $a, b, c, d$. The line $x = -t$ is $p = 0$, and it becomes $p' = 0$. So $cq = 0$ for all $q$, and $c = 0$. In the same way $d = 0$. As the map is a bijection, $a$ and $b$ are not $0$.
 

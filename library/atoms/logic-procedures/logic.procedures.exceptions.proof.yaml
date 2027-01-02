@@ -1,0 +1,46 @@
+id: logic.procedures.exceptions.proof
+kind: proof
+cluster: logic-procedures
+status: draft
+title: Write the exceptions into the program
+gist: A list of exceptions is part of a program, and a set that is closed downwards is finite or everything.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. By induction on the number of exceptions it is enough to change one answer. Let $c$ be the computable function that is $1$ on $S$ and $0$ outside, and let $m$ be the only exception. The function that is $1-c(m)$ at $m$ and $c(x)$ at all $x\ne m$ is computable, since a program can test whether $x=m$. The empty set is decidable, and a finite set differs from it at finitely many numbers.
+
+  *Step 2.* Part (b) holds. If $S=\mathbb N$, it is decidable, with the constant function $1$. Otherwise there is $m\notin S$. By induction no $k\ge m$ is in $S$, because $k+1\in S$ would imply $k\in S$. So $S$ is finite, and it is decidable by Step 1. $\blacksquare$
+
+  *Remarks*
+
+  The proof of (b) does not say how to find the program, if $S$ is given only by a description.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: logic.procedures.exceptions
+requires:
+- atom: logic.diagonal.computable
+  capability: apply
+  reason: Equality is decidable, and decidable cases can be put together.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: One exception after the other
+- id: s2
+  output: Part (b) holds.
+  title: Closed downwards
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N13Procedures/Exceptions.lean
+  declaration: Arche.Lessons.Next.N13Procedures.Exceptions.exceptions_theorem
+  scope: Parts (a), with finite sets as its special case, and (b), for sets of natural numbers. As in the prose,
+    one answer is changed by the test x = m, then induction runs over the finite set of exceptions, and a set closed
+    downwards is everything or bounded and hence finite; the remark that the proof of (b) does not say how to find
+    the program is not formalised.

@@ -39,6 +39,43 @@ references:
 - grp.zoo.units-mod-n
 - tech.recognise-a-product-from-inside
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: The notation $U(n)$ and the multiplicative group law of invertible residue classes are used whenever reduction or order of $U(2^k)$ is discussed.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Step 1 uses the fact that a finite cyclic group of order $p^k$ has exactly one subgroup of each order dividing $p^k$.
+- atom: grp.products.eg-cyclic-coprime-factors
+  capability: apply
+  reason: Step 1 also uses that a cyclic group of order $p^a m$ with coprime factors is the internal direct product of subgroups of orders $p^a$ and $m$.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The recognition theorem is applied in Step 2 to turn a decomposition by coprime factors into an internal direct product.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: In the case $n=2^k$ both subgroups are normal because $U(2^k)$ is abelian.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The equality $|H|\cdot|K|=2^{k-1}=|U(2^k)|$ and trivial intersection give $HK=U(2^k)$ by the product formula.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The reduction map's kernel $K$ is a subgroup by that entry, which is needed when its order is computed.
+- atom: grp.homs.order-of-image-finite-domain
+  capability: apply
+  reason: The reduction map onto $U(4)$ has kernel $K$, and the order formula for a finite-domain image gives $|K|=2^{k-1}/2$.
+- atom: grp.products.crt-units
+  capability: apply
+  reason: For coprime $m_1$ and $m_2$ the unit-group Chinese remainder theorem gives $U(n)\cong U(m_1)\times U(m_2)$.
+- atom: grp.homs.cyclic-unit-groups
+  capability: apply
+  reason: Step 3 uses that for $n=1,2,4,p^k,2p^k$ the group $U(n)$ is cyclic.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The order quoted in Step 3 as $\varphi(n)$ is the count of invertible residues defined by Euler's function.
+- atom: grp.foundations.totient-multiplicative
+  capability: apply
+  reason: The values $\varphi(p^k)=p^{k-1}(p-1)$ and the small values $\varphi(1)=\varphi(2)=1$, $\varphi(4)=2$ used in Step 3 come from this computation.
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]], [[tech.search-the-small-groups-first]].'

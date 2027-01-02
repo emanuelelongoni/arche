@@ -3,11 +3,18 @@ kind: refuted-claim
 cluster: order
 status: draft
 body: |-
-  **False statement.** *In Proof A of the well-ordering theorem the condition "initial segment" can be dropped: if well-ordered subsets of $X$ are ordered by "$A \subseteq B$ and the order of $B$ restricts to that of $A$", the union of a chain, with the union of the orders, is well-ordered.*
+  **False statement.** *In the Zorn proof of the well-ordering theorem the condition "initial segment" can be dropped: if well-ordered subsets of $X$ are ordered by "$A \subseteq B$ and the order of $B$ restricts to that of $A$", the union of a chain, with the union of the orders, is well-ordered.*
 
-  *Why it is tempting.* The union of the orders is still a total order, by the same argument as in Proof A, and each piece is well-ordered.
+  *Why it is tempting.* The union of the orders is still a total order, by the same argument as in the Zorn proof, and each piece is well-ordered.
 source:
   path: lessons/groups/order/08-zorn-equivalents.md
   first: 541
   last: 549
 references: []
+requires:
+- atom: set.choice.well-order
+  capability: read
+  reason: The claim concerns well-ordered subsets and the condition that one is an initial segment of another, so the definition of well-ordering and initial parts is needed.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The claim asks whether the union of a chain of well-ordered subsets is well-ordered, so the definition of a chain is needed.

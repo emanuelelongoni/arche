@@ -28,6 +28,10 @@ references:
 - grp.sylow.order-pq
 - tech.compare-sizes-to-force-equality
 - tech.squeeze-by-coprime-divisibility
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Membership of $n_1^{-1}n$ in $N$ and of $p_1p^{-1}$ in $P$ comes from the closure of subgroups, which forces both elements into $N\cap P$.
 annotations:
   technique_note:
   - '[[tech.squeeze-by-coprime-divisibility]] in step 1: the order of $N \cap P$ divides two coprime numbers.

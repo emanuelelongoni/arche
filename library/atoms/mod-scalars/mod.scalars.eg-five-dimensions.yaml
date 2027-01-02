@@ -1,0 +1,55 @@
+id: mod.scalars.eg-five-dimensions
+kind: example
+cluster: mod-scalars
+status: draft
+title: What commutes with everything that commutes
+gist: For one matrix with three rows the matrices that commute with it form a space of dimension five, and those
+  that commute with all of these form a space of dimension two.
+body: |-
+  *A matrix*
+
+  Let $K$ be a field and
+  $$A=\begin{pmatrix}1&1&0\\0&1&0\\0&0&1\end{pmatrix}=1+E_{12},$$
+  where $E_{ij}$ has the entry $1$ in row $i$ and column $j$ and $0$ elsewhere. A matrix $B=(b_{ij})$ commutes with $A$ if and only if $BE_{12}=E_{12}B$. The matrix $BE_{12}$ has the first column of $B$ as its second column and zeros elsewhere. The matrix $E_{12}B$ has the second row of $B$ as its first row and zeros elsewhere. So the condition is
+  $$b_{11}=b_{22},\qquad b_{21}=b_{31}=b_{23}=0,$$
+  and the solutions are the matrices
+  $$B=\begin{pmatrix}p&q&x\\0&p&0\\0&y&z\end{pmatrix}.$$
+  They form a space of dimension $5$. The polynomials in $A$ are the matrices $a+bE_{12}$, a space of dimension $2$.
+
+  *Twice*
+
+  Which matrices $C$ commute with all these $B$? As $C$ commutes with $E_{33}$, the entries $c_{13},c_{23},c_{31},c_{32}$ are $0$. As it commutes with $E_{12}$, we have $c_{21}=0$ and $c_{11}=c_{22}$. As it commutes with $E_{13}$, we have $c_{11}=c_{33}$. So $C=c_{11}+c_{12}E_{12}$ is a polynomial in $A$. Conversely each polynomial in $A$ commutes with everything that commutes with $A$.
+
+  Over the field with three elements the numbers are $3^9=19683$ matrices, of which $3^5=243$ commute with $A$, and $3^2=9$ commute with all of these.
+
+  *The same for a group*
+
+  Let $M=\mathbb Z/2\oplus\mathbb Z/4$. An additive map $M\to M$ is given by the image of $(1,0)$, one of the four elements killed by $2$, and by the image of $(0,1)$, any of the eight elements. So there are $32$ additive maps. The group is a module over $\mathbb Z/4$, and the projection to $\mathbb Z/4$ has the value $1$ at $(0,1)$. By [[mod.scalars.one-module]] exactly the four multiplications by $0,1,2,3$ commute with all $32$ maps.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.scalars.one-module
+  capability: compare
+  reason: The second example is a case of it, with the projection to the larger cyclic group.
+relations:
+- relation: illuminates
+  target: lin.operator.false-commutant
+  reason: There one matrix commutes with an operator and is not a polynomial in it. Here all such matrices are found,
+    and then what commutes with all of them.
+parts:
+- id: a-matrix
+  title: A matrix
+- id: twice
+  title: Twice
+- id: the-same-for-a-group
+  title: The same for a group
+lean:
+  path: lean/Arche/Lessons/Next/N9Scalars/FiveDimensions.lean
+  declaration: Arche.Lessons.Next.N9Scalars.FiveDimensions.five_dimensions
+  scope: 'Over every field (in the lowest universe): the condition for commuting with A, the general solution, the
+    dimensions 5 and 2, the polynomials in A as the matrices a+bE_12, and the double commutant, by commuting with
+    E_33, E_12 and E_13 as in the prose. The numbers 19683, 243 and 9 come from the dimensions. For the group Z/2+Z/4:
+    the count 4 times 8 = 32 by the images of (1,0) and (0,1), and exactly the four different multiplications by
+    0, 1, 2, 3, by the one-module theorem over Z/4. Rows and columns are numbered from 0.'

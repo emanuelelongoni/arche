@@ -5,7 +5,7 @@ status: draft
 body: |-
   $V_4 = \lbrace e, n, t, tn \rbrace$, with $\iota$ sending the generator of $C_2$ to $n$ and $\pi \colon V_4 \to C_2$ the surjection with kernel $\lbrace e, n \rbrace$. Let $\theta \colon V_4 \to V_4$ send $e, n \mapsto e$ and $t, tn \mapsto t$: the projection of $\langle n \rangle \times \langle t \rangle$ onto its second factor, a homomorphism. Then $\theta(\iota(C_2)) = \lbrace e \rbrace \subseteq \iota(C_2)$ and $\pi \theta = \pi$, and $\theta$ is not injective.
 
-  *Where the argument fails.* In Proof A, $\theta(\iota(n)) = e$ no longer says $\iota'(n) = e$, so $n = e$ cannot be concluded. The true statement keeps an isomorphism on the kernel: if $\theta \circ \iota = \iota' \circ \alpha$ and $\pi' \circ \theta = \beta \circ \pi$ with $\alpha$ and $\beta$ automorphisms, then $\theta \circ (\iota \circ \alpha^{-1}) = \iota'$ and $\pi' \circ \theta = \beta \circ \pi$, so $\theta$ is a morphism from the twist $E^{(\alpha, \beta)} = (G, \iota \circ \alpha^{-1}, \beta \circ \pi)$, an extension by part 1 of [[grp.extensions.twisted-classes]], to $E' = (G', \iota', \pi')$, and hence an isomorphism by [[grp.extensions.equivalence-is-isomorphism]].
+  *Where the argument fails.* In the element-chasing proof, $\theta(\iota(n)) = e$ no longer says $\iota'(n) = e$, so $n = e$ cannot be concluded. The true statement keeps an isomorphism on the kernel: if $\theta \circ \iota = \iota' \circ \alpha$ and $\pi' \circ \theta = \beta \circ \pi$ with $\alpha$ and $\beta$ automorphisms, then $\theta \circ (\iota \circ \alpha^{-1}) = \iota'$ and $\pi' \circ \theta = \beta \circ \pi$, so $\theta$ is a morphism from the twist $E^{(\alpha, \beta)} = (G, \iota \circ \alpha^{-1}, \beta \circ \pi)$, an extension by part 1 of [[grp.extensions.twisted-classes]], to $E' = (G', \iota', \pi')$, and hence an isomorphism by [[grp.extensions.equivalence-is-isomorphism]].
 source:
   path: lessons/groups/extensions/01-extension-problem.md
   first: 377
@@ -14,3 +14,22 @@ refutes: grp.extensions.false-five-lemma-kernel-into-kernel
 references:
 - grp.extensions.equivalence-is-isomorphism
 - grp.extensions.twisted-classes
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The middle group in the witness is the four-group $V_4$, whose elements $e,n,t,tn$ are used in the maps $\iota$ and $\theta$.
+- atom: grp.extensions.extension
+  capability: read
+  reason: The maps $\iota$ and $\pi$ are presented as the injection and quotient map of an extension, so the extension definition is needed.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The witness asserts that $\theta$, a projection onto a factor, is a homomorphism.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The domain of $\iota$ is the cyclic group $C_2$, whose generator is sent to $n$.
+- atom: grp.products.maps-into-product
+  capability: apply
+  reason: The fact that the projection of $\langle n\rangle \times \langle t\rangle$ onto its second factor is a homomorphism is used to establish that $\theta$ is a homomorphism.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Because $\theta$ is not injective, it cannot be an isomorphism, which needs the group-isomorphism definition.

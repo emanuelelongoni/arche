@@ -1,0 +1,27 @@
+id: ana.length.open-outside
+kind: statement
+cluster: ana-length
+status: draft
+title: Measurable sets fit tightly between closed and open sets
+gist: A set in space is measurable exactly if open sets come close to it from outside and closed sets from inside.
+body: |-
+  Let $n\ge1$, let $\lambda^*$ be the outer measure on $\mathbb R^n$ that comes from covers by boxes, and let $A\subseteq\mathbb R^n$. The following are equivalent.
+
+  (1) $A$ is measurable, that is, $\lambda^*(T)=\lambda^*(T\cap A)+\lambda^*(T\setminus A)$ for all $T\subseteq\mathbb R^n$.
+
+  (2) For every $\varepsilon>0$ there is an open set $O\supseteq A$ with $\lambda^*(O\setminus A)<\varepsilon$.
+
+  (3) For every $\varepsilon>0$ there is a closed set $K\subseteq A$ with $\lambda^*(A\setminus K)<\varepsilon$.
+
+  (4) There are Borel sets $B\subseteq A\subseteq C$ with $\lambda^*(C\setminus B)=0$.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+requires:
+- atom: ana.lebesgue.existence
+  capability: read
+  reason: Know the outer measure and that Borel sets are measurable.
+- atom: ana.lebesgue.caratheodory
+  capability: read
+  reason: Know the condition with all test sets.

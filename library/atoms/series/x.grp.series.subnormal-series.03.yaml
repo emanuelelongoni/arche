@@ -15,3 +15,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The proof starts from a subnormal chain $H=H_d\trianglelefteq H_{d-1}\trianglelefteq\cdots\trianglelefteq H_0=G$.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: read
+  reason: The subgroups $L_i=H_i\cap K$ are intersections of subgroups of $G$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The goal is to show $L_{i+1}\trianglelefteq L_i$ by checking that $x y x^{-1}\in L_{i+1}$ for $x\in L_i$ and $y\in L_{i+1}$.

@@ -19,10 +19,17 @@ source:
 references:
 - grp.order.false-fixed-point-without-hypotheses
 - grp.order.false-fixed-points-form-sublattice
+requires:
+- atom: grp.order.complete-lattice
+  capability: read
+  reason: The theorem takes the meet of $\mathrm{Pre}(f)$ and the join of $\mathrm{Post}(f)$ in a complete lattice, and says that $\mathrm{Fix}(f)$ is again one.
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: The map $f$ whose fixed points are studied is assumed to preserve order.
 relations:
 - relation: contrasts-with
   target: grp.order.bourbaki-witt
   reason: Both give fixed points of maps on posets. The fixed-point theorem here asks for an order-preserving
     map on a complete lattice and gives a least and a greatest fixed point; the other asks for a map with
-    x <= f(x) on a poset whose chains have suprema and gives only that a fixed point exists. Proof B here,
+    x <= f(x) on a poset whose chains have suprema and gives only that a fixed point exists. The iteration proof here,
     iterating from the bottom, is the idea of the second.

@@ -11,3 +11,13 @@ source:
   first: 510
   last: 518
 references: []
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: The claim assumes a totally ordered set, so the reader needs the notion of a total order on a poset.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: The claim assumes a least element, so the reader needs the definition of a least element.
+- atom: grp.order.chain-conditions
+  capability: read
+  reason: The claim concludes that the set is well-ordered, so the reader needs the defining condition on every non-empty subset.

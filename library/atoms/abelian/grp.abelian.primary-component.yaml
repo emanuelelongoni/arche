@@ -20,3 +20,13 @@ relations:
   target: grp.sylow.normal-iff-unique
   reason: In a finite abelian group of order p^e m with p not dividing m, A_p has order p^e and contains
     every subgroup of p-power order, so it is the one and only Sylow p-subgroup, and it is normal.
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The component collects the elements whose order is a power of the prime.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: In an abelian group these elements form a subgroup.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The component is a union of the subgroups killed by powers of the prime.

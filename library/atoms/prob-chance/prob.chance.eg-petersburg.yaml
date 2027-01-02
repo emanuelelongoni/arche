@@ -1,0 +1,43 @@
+id: prob.chance.eg-petersburg
+kind: example
+cluster: prob-chance
+status: draft
+title: The price of a game with a bank of limited wealth
+gist: A game with infinite expectation is worth about twenty-one if the bank can pay a million, and about forty-one
+  if it can pay a million times a million.
+body: |-
+  A fair coin is tossed until the first head. If it comes at toss $n$, you win $2^n$ coins. What is a fair price for this game?
+
+  *An infinite expectation*
+
+  The number $n$ has the weight $2^{-n}$. So the expectation of the win is
+  $$2\cdot\tfrac12+4\cdot\tfrac14+8\cdot\tfrac18+\cdots=1+1+1+\cdots=\infty.$$
+  Yet the win is at most $16$ with the probability $1-2^{-4}=\frac{15}{16}$.
+
+  *A bank with an end*
+
+  Suppose that the bank owns $2^k$ coins, $k\ge1$, and pays all it has if the win is larger. The expectation of what it pays is
+  $$\sum_{n=1}^k2^n\cdot2^{-n}+2^k\sum_{n>k}2^{-n}=k+1.$$
+  For $k=20$, which is about a million coins, this is $21$. For $k=40$ it is $41$. If the bank becomes a million times richer, the game becomes dearer by twenty coins.
+
+  So the infinite value comes entirely from payments that no bank can make. The calculation with $\infty$ is correct, and it answers a question about a bank that does not exist.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.chance.discrete
+  capability: apply
+  reason: The outcomes are the numbers of tosses until the first head, with their weights.
+parts:
+- id: an-infinite-expectation
+  title: An infinite expectation
+- id: a-bank-with-an-end
+  title: A bank with an end
+lean:
+  path: lean/Arche/Lessons/Next/N12Chance/Waiting.lean
+  declaration: Arche.Lessons.Next.N12Chance.Waiting.petersburg
+  scope: The outcome k of the space is a first head at toss k+1, with the weight 2^-(k+1) taken from prob.chance.discrete
+    and not derived from words of tosses. The infinite mean, the probability 15/16 of a win of at most 16, the mean
+    k+1 for a bank with 2^k coins, and the values 21 and 41 follow the prose. What a fair price is, and the closing
+    remark on banks, are not formalised.

@@ -30,27 +30,84 @@ Junyi Academy published the answers of 247,606 learners to 722 exercises of scho
 
 School exercises are not proofs, and these numbers may be different here.
 
+## The repairs of 28 December
+
+The tables above and below were made on 24 and 25 December, with fewer readings and the calculation of that time. With 442 readings in thirteen subjects a fresh look found four faults. The simulations had not shown them, because they ran on four subjects and no invented learner had begun nothing.
+
+| Fault | Before | Now |
+|---|---|---|
+| Somebody who says "Nothing yet" everywhere: how probable the first readings of the subjects seemed | 0.65 to 0.67 | 0.23 to 0.26 |
+| The same answers with another draw of the 1200 sets: readings whose probability moved by more than 0.2 | 12 to 77 of 442 | none, and none by more than 0.1, with four draws of four examples |
+| A step deeper after twenty times "Not sure" | offered | needs a sign that you have what it starts from |
+| After 1,800 answers about 300 readings: readings it still knew of | 166 | 300 |
+
+The second came from the way the sets were drawn. Now they are built reading by reading, each choice weighed by the answers, and at the end each subject of each set is drawn anew as a whole, and kept or not by how well it fits. A test compares the outcome with an exact count on small examples.
+
+A fifth fault came to light during the repair: whoever had begun nothing could press *I know this* and see no change. The word of the reader now counts as three answers.
+
+Twelve invented learners of each kind study for twelve weeks in all thirteen subjects (`node web/scripts/simulate-study.mjs 12 84`), with the engine before and after:
+
+| Learners | The proposal fits, before | Now | Mean squared error, before | Now | Readings still there a month later, before | Now |
+|---|---|---|---|---|---|---|
+| As the calculation expects | 89 ± 3% | 88 ± 4% | 0.043 | 0.036 | 53.0 ± 2.1 | 51.5 ± 2.1 |
+| Had begun nothing | 88 ± 2% | 93 ± 1% | 0.011 | 0.002 | 44.2 ± 1.0 | 44.8 ± 0.9 |
+| Knew much before | 81 ± 4% | 85 ± 3% | 0.091 | 0.080 | 108.3 ± 12.1 | 109.3 ± 12.0 |
+| Knew things here and there | 69 ± 4% | 69 ± 3% | 0.203 | 0.197 | 134.4 ± 12.2 | 133.1 ± 12.4 |
+
+So the repairs help those who begin, and for the others this shows no difference beyond chance. It is no evidence that real readers learn more.
+
+The same evening the page was opened as a beginner who names no subject, and it offered the first reading on rings, "What does it mean that a ring acts?". By the plan it needs nothing, but its examples are groups. The plan says so under `helps`, and the engine had not read that. Now a reading was worth up to 30% less to somebody who has nothing of what helps with it. The 30% was a guess. The first proposal is now one that nothing else would have helped. In the simulation nothing changes beyond chance: proposals fit 93% before and now for those who had begun nothing, and 69% before and now for those who knew things here and there.
+
+On the evening of 28 December the 30% became 40%. At 30% the first proposal for a beginner still hung on the draws in 4 of 336 cases (24 draws, each with "Not sure" in one of the thirteen subjects or in none), and one more reading in the plan was enough to change it. At 35% and more it happened in none of them. For twenty invented beginners over 84 days the change makes no difference beyond chance: proposals fit 92% before and 89 ± 2% now with check-ups, 91% before and 92% now without them. The test now looks at several draws.
+
+## Known before, or learned here?
+
+Invented learners study for sixteen weeks, one reading on each of five days a week, 80 readings in four subjects. They forget; what they work on lasts longer, and what stands on it helps by the 0.28 above. The engine sees only their answers (`node web/scripts/simulate-study.mjs 40 112`; 40 learners, the same for every way; standard errors of the last column 0.6 to 2.4).
+
+On the evening of 25 December this showed a fault. Of readings that such a learner had never read and was never asked about, the engine believed some to be held with a probability above 0.9. In truth 9% of those were. It took every good answer as a sign of how far somebody had come in the subject, also the answers given right after reading a page. So whoever read twelve pages in order and answered well was soon thought to know pages further on, and was sent past them. Bayesian knowledge tracing has kept these two apart from its beginning: what was there at the start, and what was learned since. Now the engine does it too.
+
+| Learners | Before: the proposal fits | Readings still there a month later | Now: the proposal fits | Readings still there |
+|---|---|---|---|---|
+| As the calculation expects | 53% | 42.4 | 86% | 61.6 |
+| Knew much before (40 to 95% of what they could) | 36% | 56.7 | 71% | 75.3 |
+| Knew things here and there, without what they need | 43% | 61.3 | 67% | 74.4 |
+| Learn two readings a week elsewhere, and do not say so | 43% | 64.0 | 70% | 78.2 |
+| Half of what they read does not stay at all | 68% | 30.2 | 74% | 33.6 |
+
+"Fits" means that the learner has everything needed and does not have the reading. "Before" is the engine as it was, with its check after 6 readings or two weeks. The mean squared error of what the engine believes about a reading fell from 0.140 to 0.020 in the first row.
+
+These learners were invented by the one who built the engine. The four other kinds were made to break its assumptions, and it holds with them, with one loss: of the last kind 78% of the proposals now come when everything they need is there, in place of 90%, because the engine expects a reading to stay. But that somebody who answers well after reading did not know the next pages is itself an assumption. A mathematician who leafs through what they know will at first be proposed things they have. For them there is an assessment, and the button *I know this*.
+
 ## When should one be assessed?
 
-Invented learners study for sixteen weeks, one reading on each of five days a week, 70 readings in four subjects. They forget; what they work on lasts longer, and what stands on it helps by the 0.28 above. The engine sees only their answers (`node web/scripts/simulate-study.mjs 40 112`; 40 learners, the same for every way; standard errors of the last column about 1.3).
-
-| Way | Questions beyond the readings' own | The proposal fits | Has what the proposal needs | Readings still there a month later |
+| Way, with the engine as it is now | Questions beyond the readings' own | The proposal fits | Has what the proposal needs | Readings still there a month later |
 |---|---|---|---|---|
-| Neither reviews nor checks | 0 | 19% | 53% | 17.8 |
-| Reviews only | 125 | 29% | 66% | 28.2 |
-| Reviews, and two more of them a day | 134 | 30% | 59% | 28.7 |
-| Reviews, and a larger exam every four weeks | 189 | 42% | 77% | 35.1 |
-| Reviews, and a check every two weeks | 206 | 46% | 80% | 37.3 |
-| Reviews, and a check after 3 readings | 239 | 42% | 84% | 34.3 |
-| Reviews, and a check after 8 readings | 204 | 43% | 76% | 37.2 |
-| Our first idea: when the doubt has grown | 195 | 39% | 76% | 33.8 |
-| **Reviews, and a check after 6 readings or two weeks with any** | 215 | 47% | 78% | 37.8 |
+| Neither reviews nor checks | 0 | 78% | 82% | 45.2 |
+| Reviews only | 209 | 86% | 94% | 60.8 |
+| Reviews, and two more of them a day | 215 | 89% | 95% | 62.3 |
+| Reviews, and a check after 6 readings | 265 | 89% | 95% | 63.1 |
+| **Reviews, and a check after 12 readings or four weeks with any** | 232 | 86% | 93% | 61.6 |
 
-- Reviews make the largest difference, and checks add to it. More reviews of the kind that is due add nothing.
-- When exactly a check comes matters little. Our first idea, to measure the growing doubt, was more complicated and did not do better, so we dropped it.
-- Of the ways that did equally well we took the one that follows the work: somebody who studies a lot is asked sooner, and somebody on holiday is not asked at all.
+- **Reviews make the largest difference.**
+- **Checks add little or nothing now.** Before the repair they raised the last column from 30.4 to 42.4, because they corrected the fault. Without them the four other kinds of learners end with 74.1, 72.3, 77.6 and 33.0 readings, against 75.3, 74.4, 78.2 and 33.6 with them. So we ask half as often as before. We do not drop them: every invented learner answers three questions on each page, and a real one may answer none.
+- They follow the work. Somebody on holiday is not asked at all.
 
-"Fits" means that the learner has everything needed and does not have the reading. The two marked runs, every two weeks and ours, were computed after the choice of subject for a check was repaired, the others before it; by that repair the every-two-weeks row went from 45 to 46% fitting, from 76 to 80% having what is needed, and from 37.5 to 37.3 readings.
+## What did not help
+
+All on the new engine with 32 learners, who differ in how fast they forget by a factor of about 1.8 up or down (standard deviation). The usual way left them with 61.1 readings.
+
+| Way of coming back | Readings still there a month later |
+|---|---|
+| The interval fitted to each learner's own successes | 61.8 |
+| The interval fitted to their true speed, which no engine can know | 59.4 |
+| A third of that interval | 61.8 |
+| What is best kept first; what is most probably held first | 61.0; 61.1 |
+| The shortest interval first; the longest first | 61.8; 60.7 |
+| What most stands on first | 61.3 |
+| Leaving out what another review of the day uses; what any due one uses | 59.6; 61.3 |
+| Up to eight a day in place of four | 60.1 |
+
+The standard errors are about 1, so these are all the same. The code of these trials is not kept.
 
 ## How well one assessment finds the edge
 
@@ -81,6 +138,23 @@ Sixty invented readers of each kind walk to a goal, after an assessment of at mo
 | The whole way, nothing passed over | 17.6 | 3.4 | 74% | 17.1 | 3.1 | 78% |
 
 So the site uses 0.8. A best next step that knows only the subjects, and not the goal, took more than 70 readings and brought about 60%; it was not made for this. The readers are invented, the shares of understanding are assumptions, and with 60 readers differences of a few points mean nothing. The last way does nearly as well as a path here, because these readers know little on the way: 2 to 5 readings of 17.
+
+## A goal of several weeks, and how wide its mix should be
+
+Sixteen invented learners who study everything, 84 days, one reading on each of five days a week (`node web/scripts/simulate-study.mjs 16 84 "mix:"`, 28 December 2026). Each value has its standard error. "Links" counts the pairs of readings from different subjects, both still there a month later, of which one needs or helps the other. "Whole" counts inquiries of which everything is there.
+
+| Way | Proposal fits | Needs are there | Still there a month later | Links | Whole | Subjects |
+|---|---|---|---|---|---|---|
+| One reading at a time, as before | 0.91 ± 0.01 | 0.98 ± 0.01 | 53.3 ± 2.2 | 4.1 ± 1.1 | 1.9 ± 0.3 | 5.8 ± 0.5 |
+| A goal, only going on | 0.89 ± 0.02 | 0.95 ± 0.01 | 53.8 ± 1.7 | 5.8 ± 1.4 | 3.2 ± 0.3 | 6.3 ± 0.5 |
+| A goal, with something near | 0.90 ± 0.01 | 0.95 ± 0.01 | 53.2 ± 1.5 | 6.3 ± 1.0 | 3.2 ± 0.4 | 6.7 ± 0.4 |
+| **A goal, the mix of the page** | 0.87 ± 0.01 | 0.94 ± 0.01 | 51.7 ± 1.9 | 7.1 ± 1.3 | 2.8 ± 0.4 | 7.2 ± 0.4 |
+| A goal, wide | 0.86 ± 0.02 | 0.92 ± 0.02 | 51.5 ± 2.1 | 7.2 ± 1.1 | 2.3 ± 0.3 | 7.1 ± 0.4 |
+| A goal, very wide | 0.89 ± 0.02 | 0.95 ± 0.01 | 53.4 ± 1.8 | 6.5 ± 0.9 | 3.4 ± 0.3 | 7.1 ± 0.4 |
+
+A goal costs a little of the fit, since a plan for weeks cannot follow every answer. No way makes these learners keep measurably more or less. With a goal they bring more inquiries to an end and perhaps join more across subjects. Between the mixes there is no difference that sixteen learners can show, so **no optimal mix is known**. The mix of the page is a judgement: enough of one thing to get somewhere, and something of another subject every week. The learners do not get tired or curious, and they gain nothing from seeing how things hang together, which is the reason for going wide at all. Only real readers can decide it.
+
+A first version took ground that was there with a probability of 0.6. Its proposals fitted in 77% only. The goal now stands on what is there with 0.75, or comes earlier in it.
 
 ## What is still a guess
 

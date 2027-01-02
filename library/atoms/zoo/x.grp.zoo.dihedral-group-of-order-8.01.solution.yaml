@@ -24,17 +24,38 @@ source:
 solves: x.grp.zoo.dihedral-group-of-order-8.01
 techniques:
 - atom: tech.rewrite-to-a-normal-form
-  citation: '[[tech.rewrite-to-a-normal-form]]: the relation $r^i s = s r^{-i}$ pushes every product into
-    the shape $s^a r^i$, which shows closure.'
+  citation: '[[tech.rewrite-to-a-normal-form]]: the relation $r^i s = s r^{-i}$ pushes every product into the shape
+    $s^a r^i$, which shows closure.'
 references:
 - grp.free.von-dyck
 - grp.zoo.dn
 - grp.zoo.q8
 - tech.rewrite-to-a-normal-form
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The solution verifies closure, identity and inverses for the eight maps, so it uses the group axioms as the definition of a group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The computations $R^2 = -I$ and $R^4 = I$, and $S \ne I$ with $S^2 = I$, establish that $r$ has order $4$ and $s$ has order $2$ through the definition of the order of an element.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: The four powers $r^k$, $0 \le k \le 3$, are asserted to be distinct because $r$ has order $4$, which is the criterion for equality of powers.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The quarter turn and the reflection are written as the matrices $R$ and $S$, so the reader needs matrix notation and matrix multiplication to carry out the computations.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The separation of the two kinds of elements uses $\det R = 1$ and $\det S = -1$ to conclude $\det(r^k) = 1$ and $\det(s r^k) = -1$, so the multiplicative law for determinants is applied.
 annotations:
   technique_note:
-  - '[[tech.rewrite-to-a-normal-form]]: the relation $r^i s = s r^{-i}$ pushes every product into the
-    shape $s^a r^i$, which shows closure.'
+  - '[[tech.rewrite-to-a-normal-form]]: the relation $r^i s = s r^{-i}$ pushes every product into the shape $s^a
+    r^i$, which shows closure.'
   related_uses:
-  - The same rewriting gives the normal form of every $D_n$ ([[grp.zoo.dn]]) and of $Q_8$ ([[grp.zoo.q8]]);
-    the bound it gives on the order of a group given by a presentation is used in [[grp.free.von-dyck]].
+  - The same rewriting gives the normal form of every $D_n$ ([[grp.zoo.dn]]) and of $Q_8$ ([[grp.zoo.q8]]); the
+    bound it gives on the order of a group given by a presentation is used in [[grp.free.von-dyck]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B15.lean
+  declaration: Arche.Lessons.Sol.L8.B15.symmetries_of_square
+  scope: For the real 2 by 2 matrices of the quarter turn and the reflection, the eight listed maps are distinct
+    and form a group of order 8, s has order 2, r has order 4 and rs = s r^3.

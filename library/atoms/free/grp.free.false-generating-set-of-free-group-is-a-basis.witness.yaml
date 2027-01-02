@@ -15,3 +15,10 @@ references:
 - grp.free.basis-criterion
 - grp.free.hopfian
 - grp.free.rank
+requires:
+- atom: grp.free.free-group
+  capability: recognise
+  reason: The word $s^3 t^{-2}$ is reduced and non-empty yet evaluates to $e$, which by the definition of a free basis shows that $\lbrace a^2, a^3 \rbrace$ is not a free basis.
+- atom: grp.foundations.generating-set
+  capability: recognise
+  reason: The calculation $a = a^3 (a^2)^{-1}$ shows that $\lbrace a^2, a^3 \rbrace$ generates $F(a)$, so the meaning of a generating set is used.

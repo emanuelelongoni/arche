@@ -11,3 +11,10 @@ source:
   first: 279
   last: 287
 references: []
+requires:
+- atom: ring.witt.division-literal
+  capability: read
+  reason: The claim concerns a finite subgroup of the non-zero elements of a division ring, so the reader needs the ring condition that every non-zero element is a two-sided unit.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The assertion is that this finite subgroup is cyclic, which requires the definition of a cyclic group.

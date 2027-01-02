@@ -1,0 +1,178 @@
+owner: dev.geo.triangle.arcs.ring-and-coin
+piles:
+- name: chords
+  title: Directions from products
+  show: 2
+  note: '*Add the angles of the two ends.*'
+  items:
+  - id: dev.geo.triangle.arcs.ring-and-coin/parallel-and-perpendicular
+    marks: {purpose: compare-directions, capability: apply, about: [geo.shapes.chords], needs: [], world: chords of the unit circle, load: 1}
+    form: numbers
+    question: Points of the unit circle are given by their angles. One chord joins $20^\circ$ and $80^\circ$. Another one begins at $10^\circ$. At which
+      angle between $0^\circ$ and $360^\circ$ must it end to be parallel to the first one, and at which to be perpendicular?
+    rows:
+    - parallel
+    - perpendicular
+    answer:
+    - 90
+    - 270
+    explanation: The sums must be equal, $100 = 10 + 90$, or differ by $180^\circ$, $280 = 10 + 270$. For $e^{i180^\circ} = -1$. Whoever computes $80^\circ
+      - 20^\circ + 10^\circ = 70^\circ$ gets a chord of the same length, but not of the same direction. For the direction the sum counts, not the difference.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.arcs.ring-and-coin/seen-from-both-sides
+    marks: {purpose: see-a-chord, capability: apply, about: [geo.shapes.chords], needs: [], world: a chord and points of the circle, load: 1, belief: From
+        all points of a circle one sees a chord under the same angle.}
+    form: numbers
+    question: From the centre of a circle one sees a chord under $80^\circ$. Under which angle does one see it from a point of the longer arc, and under
+      which from a point of the shorter arc?
+    rows:
+    - from the longer arc
+    - from the shorter arc
+    answer:
+    - 40
+    - 140
+    explanation: Half of $80^\circ$, and half of $360^\circ - 80^\circ = 280^\circ$. The two angles add up to $180^\circ$. One easily gives $40^\circ$ twice.
+      But the rule of equal angles holds only on one side of the chord. If the point walks over an end of the chord, the angle jumps from $40^\circ$ to
+      $140^\circ$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.arcs.ring-and-coin/side-from-angle
+    marks: {purpose: see-a-chord, capability: apply, about: [geo.shapes.chords], needs: [], world: a triangle in a circle, load: 1}
+    form: numbers
+    question: A triangle has the circumradius $10$ and an angle of $30^\circ$. How long is the opposite side?
+    rows:
+    - the length
+    answer:
+    - 10
+    explanation: '$2R\sin30^\circ = 20 \cdot \frac12$. The side is as long as the radius: together with the centre it forms an equilateral triangle, because
+      from there it is seen under $60^\circ$. The two other sides may be anything that fits, and one does not need them.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.arcs.ring-and-coin/middles-of-arcs
+    marks: {purpose: halve-the-arcs, capability: apply, about: [geo.shapes.chords], needs: [], world: three points of the unit circle, load: 2, belief: The
+        middle of an arc is the average of the two angles.}
+    form: numbers
+    question: 'The corners $a, b, c$ of a triangle lie on the unit circle at $20^\circ$, $100^\circ$ and $240^\circ$. At which angles between $0^\circ$
+      and $360^\circ$ are the middles of the arcs that do not contain the third corner: $m_c$ between $a$ and $b$, $m_a$ between $b$ and $c$, $m_b$ between
+      $c$ and $a$?'
+    rows:
+    - $m_c$
+    - $m_a$
+    - $m_b$
+    answer:
+    - 60
+    - 170
+    - 310
+    explanation: 'The first two are the averages $60^\circ$ and $170^\circ$. The average of $240^\circ$ and $20^\circ$ is $130^\circ$, but there one is
+      on the arc with $b$. The other arc runs from $240^\circ$ to $380^\circ$, and its middle is $310^\circ$, exactly opposite. These are the two square
+      roots of $ca$, and here one has to choose the right one. As a check: $60 + 170 + 310 = 540$, so the product of the three is $-1 = e^{i540^\circ}$,
+      and $-abc$ has the angle $360^\circ + 180^\circ$, too.'
+    lean:
+      status: open
+      scope: To be written.
+- name: radii
+  title: Ring and coin
+  show: 2
+  note: '*First compare $R$ and $2r$.*'
+  items:
+  - id: dev.geo.triangle.arcs.ring-and-coin/which-pairs
+    marks: {purpose: test-the-radii, capability: recognise, about: [geo.shapes.radii], needs: [], world: pairs of radii, load: 1, belief: Each coin that
+        lies in the ring has a triangle around it.}
+    form: choice
+    many: true
+    question: For which pairs is there a triangle with the circumradius $R$ and the inradius $r$?
+    options:
+    - $R = 5$, $r = 2$
+    - $R = 5$, $r = 3$
+    - $R = 6$, $r = 3$
+    - $R = 10$, $r = 5.5$
+    notes:
+    - ''
+    - Compare $R$ with $2r$.
+    - ''
+    - Compare $R$ with $2r$.
+    answer:
+    - 0
+    - 2
+    explanation: The condition is $R \ge 2r$. For $R = 6$, $r = 3$ the triangle is equilateral. A coin with $r = 3$ fits easily into a ring with $R = 5$,
+      but it is too large for a triangle around it. To lie inside is weaker than to be the incircle.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.arcs.ring-and-coin/distance-of-centres
+    marks: {purpose: use-the-distance, capability: apply, about: [geo.shapes.radii, geo.triangles.euler-distance], needs: [], world: two radii, load: 1}
+    form: numbers
+    question: A triangle has $R = 9$ and $r = 4$. How far apart are the circumcentre and the incentre?
+    rows:
+    - the distance
+    answer:
+    - 3
+    explanation: '$81 - 72 = 9$, and the root is $3$. One might take $R - r = 5$, as if the coin touched the ring. The coin lies deeper: $R^2 - 2Rr$ is
+      less than $(R - r)^2$ by $r^2$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.arcs.ring-and-coin/other-triangle
+    marks: {purpose: change-the-triangle, capability: reconstruct, about: [geo.shapes.arcs], needs: [], world: the middles of the arcs, load: 2}
+    form: choice
+    question: The incentre of a triangle is one of the known points of the triangle of the middles of its arcs. Which one is it in every triangle, and why?
+    options:
+    - Its orthocentre, because the bisectors of the first triangle are the altitudes of the second one.
+    - Its incentre, because halves of halves of arcs are again halves.
+    - Its centroid, because it is $m_a + m_b + m_c$.
+    - Its circumcentre, because both triangles are on the same circle.
+    notes:
+    - ''
+    - Do the lines $am_a$ bisect the angles at $m_a$?
+    - The centroid would be a third of the sum.
+    - The circumcentre is $0$ for both.
+    answer: 0
+    explanation: The chords $am_a$ and $m_bm_c$ are perpendicular, since the products of their ends are opposite. So $am_a$, $bm_b$, $cm_c$ are altitudes
+      there, and in the first triangle they bisect the angles. The circumcentre is $0$, so the orthocentre is the sum $m_a + m_b + m_c$,
+      and the centroid is a third of it. In an equilateral triangle the sum is $0$, and all four points are the same. But only the first answer is right for
+      every triangle.
+    lean:
+      status: open
+      scope: To be written.
+- name: touching
+  title: Do they touch?
+  show: 2
+  note: '*One length against two radii.*'
+  items:
+  - id: dev.geo.triangle.arcs.ring-and-coin/inside-touch
+    marks: {purpose: compare-distance-with-radii, capability: recognise, about: [geo.triangles.feuerbach], needs: [], world: two circles, load: 1}
+    form: choice
+    question: Two circles have the radii $5$ and $2$, and their centres are $3$ apart. How do they lie?
+    options:
+    - The small one is inside and touches the large one.
+    - They touch from outside.
+    - They meet in two points.
+    - The small one is inside and does not touch.
+    notes:
+    - ''
+    - Then the distance would be $7$.
+    - Then the distance would be between $3$ and $7$.
+    - Then the distance would be smaller than $3$.
+    answer: 0
+    explanation: $3 = 5 - 2$, the difference of the radii. If they touched from outside, the distance would be the *sum* $7$. For distances between $3$
+      and $7$ the circles meet in two points, and below $3$ the small one swims inside.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.arcs.ring-and-coin/small-gap
+    marks: {purpose: use-feuerbach, capability: apply, about: [geo.triangles.feuerbach], needs: [], world: two radii, load: 1}
+    form: numbers
+    question: A triangle has $R = 10$ and $r = 4$. How far is the incentre from the centre of the circle of the nine points?
+    rows:
+    - the distance
+    answer:
+    - 1
+    explanation: The circle of the nine points has the radius $5$, and the distance is $5 - 4 = 1$. The two circles touch from inside, and this is Feuerbach's
+      theorem. Whoever uses $R = 10$ in place of the half of it gets $6$. The circle of the nine points is only half as large as the circumcircle.
+    lean:
+      status: open
+      scope: To be written.

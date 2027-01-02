@@ -31,6 +31,34 @@ references:
 - tech.compare-sizes-to-force-equality
 - tech.compare-sizes-to-force-equality.eg-inverses-modulo-n
 - x.grp.foundations.exponents.13
+requires:
+- atom: ring.residues.prime-field
+  capability: apply
+  reason: For the primes $11$ and $13$ it makes the non-zero residue classes a field, so under multiplication they form the abelian group $U$ of order $p - 1$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: It supplies the notions of homomorphism and kernel used when $c(x) = x^3$ is viewed as a homomorphism $U \to U$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The kernel consists of the $x$ with $x^3 = 1$, and this definition is what makes the order of such an element a divisor of $3$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: For $11$ the order of an element of the kernel divides $3$ and divides $10$, while for $13$ it restricts the order of the kernel to $3$, $6$ or $12$.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: In the case $11$ it turns the trivial kernel into injectivity of $c$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: It turns injectivity of $c$ on the finite set $U$ into surjectivity modulo $11$, and failure of injectivity modulo $13$ into existence of a non-cube.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: Because the kernel contains $3$, an element of order $3$, its order is divisible by $3$ when the modulus is $13$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: An even order $6$ or $12$ for the kernel would give an element of order $2$, contradicting that every kernel element satisfies $x^3 = 1$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It gives the image $12/3 = 4$ elements, which is the count of non-zero cubes modulo $13$.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]].'

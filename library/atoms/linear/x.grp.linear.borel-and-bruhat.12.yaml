@@ -19,3 +19,28 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The ambient group in all three parts is $G=GL_n(F)$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The subgroup $T$ is the diagonal subgroup of $GL_n(F)$ whose centraliser and normaliser are asked for.
+- atom: grp.linear.monomial-group
+  capability: read
+  reason: The subgroup $N$ in part (c) is the monomial subgroup of $GL_n(F)$, whose normality is asked there.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Parts (a) and (b) ask for the centraliser $C_G(T)$ of the diagonal subgroup.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Parts (a) and (b) ask for $N_G(T)$ and part (c) asks whether $N$ is normal in $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The expression $N_G(T)/C_G(T)$ is a quotient by the subgroup $C_G(T)$ and is asked to be identified with $S_n$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (a) asks for the isomorphism statement $N_G(T)/C_G(T)\cong S_n$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (c) asks whether the monomial subgroup $N$ is a normal subgroup of $GL_n(F)$.

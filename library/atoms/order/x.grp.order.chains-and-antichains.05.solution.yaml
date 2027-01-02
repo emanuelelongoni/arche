@@ -18,6 +18,13 @@ references:
 - grp.order.disjoint-and-ordinal-sum
 - grp.order.eg-levels-of-a-p-group
 - grp.order.height-and-levels
+requires:
+- atom: grp.order.height-and-levels
+  capability: apply
+  reason: In the five-element case the proof writes $P$ as the union of the $h + 1 \le 2$ levels, each an antichain, which is the assertion of the theorem on levels.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The proof reasons throughout with chains and antichains, including the bound that in the counterexample every chain and every antichain has at most two elements.
 annotations:
   technique_note:
   - None from the registry. The solution grades the poset by height and then counts elements per level;

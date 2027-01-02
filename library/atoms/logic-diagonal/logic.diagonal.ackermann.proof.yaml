@@ -21,6 +21,12 @@ source:
   original: true
 references: []
 proves: logic.diagonal.ackermann
+techniques:
+- atom: tech.compare-with-a-known-one
+  citation: Every primitive recursive function lies below one row $A(m,\cdot)$ of Ackermann's function. The diagonal
+    $A(n,n)$ lies below no row, so it is not primitive recursive.
+  distance: 2
+  span: whole
 requires:
 - atom: logic.diagonal.universal
   capability: apply

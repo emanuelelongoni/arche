@@ -15,3 +15,13 @@ references:
 - grp.zoo.q8-automorphisms
 - grp.zoo.q8-automorphisms.proof-conjugation-inside-gl2-f3
 - grp.zoo.q8-automorphisms.proof-count-ordered-generating-pairs
+requires:
+- atom: grp.zoo.q8-automorphisms.proof-count-ordered-generating-pairs
+  capability: reconstruct
+  reason: This is the counting proof compared, which counts where the generators can go.
+- atom: grp.zoo.q8-automorphisms.proof-conjugation-inside-gl2-f3
+  capability: reconstruct
+  reason: This is the conjugation proof compared, which conjugates inside $GL_2(\mathbb{F}_3)$.
+- atom: grp.zoo.q8-automorphisms
+  capability: read
+  reason: The comparison concerns the two proofs of the automorphism theorem and refers to its item 1 and the common upper bound $24$.

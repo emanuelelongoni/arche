@@ -20,10 +20,28 @@ references:
 - grp.foundations.order-of-element
 - grp.foundations.order-of-power
 - tech.bezout-on-exponents
+requires:
+- atom: nt.division.euclid
+  capability: apply
+  reason: Both routes write $d = um + vn$ for integers $u, v$, which is Bézout's identity for $\gcd(m, n)$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The first route computes $g^{um + vn} = (g^m)^u (g^n)^v = e$ with the laws of exponents.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The second route uses the finite order $|g|$ and the fact that a positive exponent makes that order exist.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The second route uses the criterion to infer from $g^m=e$ and $g^n=e$ that $|g|$ divides $m$ and $n$, and then to conclude $g^d=e$ from the fact that $|g|$ divides $d$.
 annotations:
   technique_note:
   - '[[tech.bezout-on-exponents]].'
   related_uses:
-  - The same combination of exponents gives Proof B of [[grp.foundations.order-of-power]], and it splits
-    an element of order $mn$, with $m$ and $n$ coprime, into commuting parts of orders $m$ and $n$ (`grp.foundations.coprime-decomposition`,
+  - The same combination of exponents gives the divisor-first proof of [[grp.foundations.order-of-power]], and it
+    splits an element of order $mn$, with $m$ and $n$ coprime, into commuting parts of orders $m$ and $n$ (`grp.foundations.coprime-decomposition`,
     lesson 10).
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B24.lean
+  declaration: Arche.Lessons.Sol.L1.B24.order_06
+  scope: In every group, g^gcd(m,n) = e for integers m and n, not both zero, with g^m = g^n = e, by the Bezout route.
+    The second route is left out.

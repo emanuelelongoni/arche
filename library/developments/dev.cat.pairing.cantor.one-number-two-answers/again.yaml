@@ -1,0 +1,24 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Along the diagonals
+  ask: Why is every number $0, 1, 2, \dots$ the code of exactly one pair, if one counts along the diagonals?
+  say: On the diagonal with $m + n = d$ there are $d + 1$ pairs, and their codes are $d + 1$ numbers in a row, beginning with $\frac{d(d
+    + 1)}{2}$. The next diagonal begins just after the last of them, and the first one begins at $0$. So nothing is left out, and nothing
+    is used twice.
+- part: What makes it a code
+  ask: Which two rules does one need, to use a set $O$ of codes as pairs?
+  say: From the code of $(x, y)$ one can read off $x$ and $y$ again, and every element of $O$ is the code of what is read off from it.
+    The first says that nothing is lost, and the second that nothing superfluous is there. A set with two such projections is the same
+    as a product of the two sets.
+- part: One argument is enough
+  ask: An arrow begins at one object. How can an addition, which wants two numbers, be an arrow?
+  say: It begins at the codes. For a function $h$ of two arguments there is exactly one map $\bar h$ on the codes that sends the code
+    of $(x, y)$ to $h(x, y)$. So functions of two arguments are the maps out of a product.
+- part: Copy and exchange
+  ask: Why is it enough to look at components, to prove that one may exchange first and then work, or work first and then exchange?
+  say: Two arrows into a product are equal if they have the same two components. The components of both ways are $g \circ q$ and $f
+    \circ p$, if $f$ works on the first and $g$ on the second. Nothing about the codes is needed.
+- part: What the code has and the pair has not
+  ask: The code of $(2, 3)$ is odd. How does one find out whether a property belongs to the pair or only to its code?
+  say: Take another scheme for the same sets, and go over by the one bijection that respects the projections. If the property changes
+    on the way, it belongs to the code. $17$ is odd, and $108 = 2^2 \cdot 3^3$ is even, and both are codes of $(2, 3)$. What is said
+    with the entries alone cannot change.

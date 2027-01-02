@@ -16,3 +16,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.abelian.torsion-subgroup
+  capability: read
+  reason: The statement begins with the torsion subgroup $T = T(A)$ of the abelian group $A$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Both parts ask about the quotient group $A/T$.
+- atom: grp.abelian.sum-of-cyclic-groups
+  capability: read
+  reason: Part (a) assumes that $A/T$ is a direct sum of cyclic groups and part (b) asks about the converse.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: Part (a) asks whether $T$ is a direct summand of $A$.

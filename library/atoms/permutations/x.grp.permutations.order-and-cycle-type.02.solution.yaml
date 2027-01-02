@@ -20,6 +20,16 @@ references:
 - grp.foundations.subgroups-of-cyclic
 - grp.permutations.power-of-a-cycle
 - grp.zoo.dn
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The cycles $c^2$, $d^2$ and the other powers are read as products of disjoint cycles in the sense of the cycle definition.
+- atom: grp.permutations.power-of-a-cycle
+  capability: apply
+  reason: Part 1 says that the $m$-th power sends $a_i$ to $a_{i+m}$, so stepping along the bracket produces $c^2=(1\,2)(3\,4)$ and the displayed powers of $d$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The conclusions $c^4=e$ from $c$ having order $4$ and $d^5=e$ from $d$ having order $5$ use the definition of order.
 annotations:
   technique_note:
   - None from the registry. The solution reads each power off part 1 of [[grp.permutations.power-of-a-cycle]],

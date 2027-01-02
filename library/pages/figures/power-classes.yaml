@@ -1,0 +1,42 @@
+# How the two proofs hang together (web/lib/proofmap.ts). A strut from below says that the statement above uses the one below.
+alt: >-
+  Two proofs that a class c other than 0 is an n-th power exactly if one other power of it is 1, drawn as two stems. The left one writes every class as a power
+  of a single class and solves a congruence for the exponents. The right one counts: there are at least m different n-th powers, and at most m roots of X to
+  the m minus 1. Both stand on the fact that a polynomial modulo a prime has no more roots than its degree.
+caption: 'The left proof uses the roots once, to find $g$. The right one uses them twice, for this one $n$.'
+height: {wide: 660, narrow: 740}
+ground: {wide: 510, narrow: 584}
+rooms:
+  goal:
+    text: '$c$ is an $n$-th power<br>exactly if $c^{(p-1)/d} = 1$'
+    wide: [50, 56, 46, 96]
+    narrow: [50, 56, 76, 96]
+    tone: goal
+  clock:
+    text: '**The clock**<br>$ns \equiv t$ modulo $p - 1$'
+    wide: [22, 216, 38, 112]
+    narrow: [24, 216, 45, 130]
+  count:
+    text: '**The roots run out**<br>at least $m$ powers,<br>at most $m$ roots'
+    wide: [77, 216, 38, 116]
+    narrow: [76, 216, 45, 134]
+  generator:
+    text: 'every class except $0$<br>is a power of one $g$'
+    wide: [22, 390, 38, 92]
+    narrow: [24, 420, 45, 110]
+  often:
+    text: 'each value is taken<br>at most $d$ times'
+    wide: [77, 390, 38, 92]
+    narrow: [76, 420, 45, 110]
+  ground:
+    text: 'modulo a prime no polynomial<br>has more roots than its degree'
+    wide: [50, 584, 56, 90]
+    narrow: [50, 664, 88, 92]
+    tone: ground
+struts:
+  - [clock, goal, 14, -20]
+  - [count, goal, 14, 20]
+  - [generator, clock, 14, 0]
+  - [often, count, 14, 0]
+  - [ground, generator, 14, -60]
+  - [ground, often, 14, 60]

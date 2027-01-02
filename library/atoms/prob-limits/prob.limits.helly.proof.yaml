@@ -22,6 +22,28 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: prob.limits.weak
+  capability: read
+  reason: The final identity $P(X\le t)=F(t)$ together with $F_n(t)\to F(t)$ at continuity points is read as convergence in distribution by the definition in that entry.
+- atom: ana.line.bolzano-weierstrass
+  capability: apply
+  reason: For each rational point the bounded sequence $F_n(q)$ has a convergent subsequence, which starts the successive selection of subsequences.
+- atom: ana.line.dense
+  capability: apply
+  reason: There is always a rational $q>t$, so the infimum $F(t)=\inf\{G(q):q>t\}$ is taken over a nonempty set and rational bounds may be chosen arbitrarily close to $t$.
+- atom: set.size.countable-union
+  capability: apply
+  reason: It allows the rational points to be counted one after another, so the subsequences can be combined by the diagonal construction.
+- atom: ana.line.supremum
+  capability: apply
+  reason: The definition $F(t)=\inf\{G(q):q>t\}$ and the existence of $\min\{t:F(t)\ge u\}$ use least upper and lower bounds of real sets.
+- atom: ana.lebesgue.existence
+  capability: apply
+  reason: On $(0,1)$ the Lebesgue measure gives $P(X\le t)=F(t)$ from the relation $X(u)\le t$ exactly when $u\le F(t)$.
+- atom: ana.measure.probability
+  capability: read
+  reason: The construction treats $(0,1)$ with Lebesgue measure as a probability space and defines the random variable $X$ on it.
 proves: prob.limits.helly
 parts:
 - id: idea

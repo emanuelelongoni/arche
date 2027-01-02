@@ -53,8 +53,11 @@ export function Way({ title, parts }: { title: string; parts: { id: string; html
   if (!parts.length) return null;
   return (
     <nav className="way" ref={nav} aria-label="Parts of this reading" data-fresh={fresh} data-open={open}>
-      <button type="button" className="way__button" aria-expanded={open} onClick={() => setOpen(!open)}>
-        Contents
+      <button type="button" className="way__button" aria-label="Contents" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
+          <path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11" />
+        </svg>
+        <span>Contents</span>
       </button>
       <ol onClick={() => setOpen(false)}>
         <li aria-current={at === -1 ? "step" : undefined}>

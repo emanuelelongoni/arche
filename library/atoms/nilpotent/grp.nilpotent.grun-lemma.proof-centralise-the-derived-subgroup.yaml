@@ -3,11 +3,11 @@ kind: proof
 cluster: nilpotent
 status: draft
 body: |-
-  **Proof B of Grün's lemma: $Z_2$ centralises $\gamma_2$.**
+  **Proof of Grün's lemma: $Z_2$ centralises $\gamma_2$.**
 
   *Idea.* The case $i = 2$ of [[grp.nilpotent.lower-centralises-upper]] says that $Z_2$ commutes with $G'$; when $G' = G$, that is the statement.
 
-  By [[grp.nilpotent.lower-centralises-upper]] with $i = 2$, every element of $Z_2(G)$ commutes with every element of $\gamma_2(G) = G'$. If $G = G'$, every element of $Z_2(G)$ commutes with every element of $G$, so $Z_2(G) \le Z(G)$. $\blacksquare$
+  By [[grp.nilpotent.lower-centralises-upper]] with $i = 2$, every element of $Z_2(G)$ commutes with every element of $\gamma_2(G) = G'$. If $G = G'$, every element of $Z_2(G)$ commutes with every element of $G$, so $Z_2(G) \le Z(G)$. The reverse inclusion always holds, so $Z_2(G) = Z(G)$, and the centre of $G/Z(G)$, which is $Z_2(G)/Z(G)$, is trivial. By stalling ([[grp.nilpotent.upper-central-series]], part 4), $Z_i(G) = Z(G)$ for every $i \ge 1$. $\blacksquare$
 source:
   path: lessons/groups/nilpotent/01-central-series.md
   first: 318
@@ -31,3 +31,9 @@ requires:
 - atom: grp.nilpotent.upper-central-series-properties
   capability: apply
   reason: Equality of two successive upper terms makes all later terms equal.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/LowerSeriesAgainstUpper.lean
+  declaration: Arche.Lessons.Nilpotent.LowerSeriesAgainstUpper.centralise_the_derived_subgroup
+  scope: The same three assertions for every group with G = G', deduced as in the prose from the case i = 2 of the
+    theorem that γ_i and Z_i commute. The passage from Z_2 ≤ Z(G) to the other assertions, which the prose of this
+    proof leaves out, is supplied by the stalling of the upper series, in a lemma shared with the other proof.

@@ -67,6 +67,118 @@ references:
 - tech.let-the-group-act
 - tech.narrow-the-sylow-count
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.free.free-product
+  capability: apply
+  reason: A homomorphism $C_2 \ast C_3 \to Q$ is treated as a pair $x, y \in Q$ with $x^2 = e$ and $y^3 = e$, and the universal property also gives the maps used later.
+- atom: grp.free.free-product-normal-form
+  capability: apply
+  reason: The cited normal-form statement is used with the reduced-word description to identify the image as $\langle x, y \rangle$ and obtain generating pairs.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The subgroups written $\langle x, y \rangle$, $\langle xy \rangle$ and $\langle w, x \rangle$ throughout are read with the generated-subgroup definition.
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: read
+  reason: The cyclic groups $C_1$, $C_2$, $C_3$ and $C_6$ occurring among the possible quotients are supplied by this existence theorem.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: The equalities $(xy)^3 = x^3 y^3$ and $(xy)^4 = x^4 y^4$ in the abelian case use powers of commuting elements.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: From $(xy)^6 = e$ this criterion gives that the order of $xy$ divides $6$, and it also handles $x^2 = e$ and $y^3 = e$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Since $Q = \langle xy \rangle$ in the abelian case, this theorem turns the divisors of the order of $xy$ into the possible orders $1$, $2$, $3$ and $6$ of $Q$.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: Lagrange's corollary gives that $|x|$ and $|y|$, namely $2$ and $3$, divide $|Q|$ in part (c).
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Subgroups of index $2$, such as $\langle y \rangle$ for $|Q| = 6$ and $T$ for order $18$, are normal and can be used in products with $\langle x \rangle$.
+- atom: grp.free.dihedral-presentation
+  capability: apply
+  reason: The presentation $\langle a, b \mid a^2, b^3, (ab)^2 \rangle$ is identified with $D_3 \cong S_3$ of order $6$.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: The elements $x$ and $y$ satisfying $a^2$, $b^3$ and $(ab)^2$ give a homomorphism from the presented group onto $Q$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: The map from the six-element presented group onto $Q$ of order $6$ is therefore a bijection by this finite-set result.
+- atom: grp.free.eg-homomorphisms-out-of-c2-c3
+  capability: apply
+  reason: This example supplies the occurrence of $S_3$ among the quotients of $C_2 \ast C_3$.
+- atom: grp.sylow.existence
+  capability: apply
+  reason: A Sylow $3$-subgroup $T$ of order $9$ in the order-$18$ case and the Sylow subgroups in orders $12$ and $24$ are guaranteed to exist.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The possible numbers $n_3 = 1$ or $4$ in orders $12$ and $24$ come from this count.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: It makes the set of four Sylow $3$-subgroups a single conjugation orbit, so the action in order $12$ is transitive.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The alternative $n_3 = 1$ gives a normal Sylow subgroup, and in order $18$ the unique $T$ then contains $y$ and $y' = xyx^{-1}$.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: Two different subgroups of order $3$ meet only in $e$, so four Sylow $3$-subgroups contribute $8$ distinct elements of order $3$ in the order-$24$ case.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem relates subgroup orders and indices for $K$, for stabilisers, for $S \cap T$ and for the final counting arguments.
+- atom: grp.cosets.normalising-product
+  capability: apply
+  reason: If one subgroup is normal and the other arbitrary, their product is a subgroup; this is used for $\langle y \rangle \langle x \rangle$, $M \langle x \rangle$ and $A_0 \langle y \rangle$.
+- atom: grp.cosets.finite-subgroup-product-cardinality
+  capability: apply
+  reason: The orders of products such as $M \langle x \rangle$ and $A = A_0 \langle y \rangle$ use the formula for the size of a product of two subgroups.
+- atom: grp.cosets.normality-on-generators
+  capability: apply
+  reason: The subgroup $M = \langle y, y' \rangle$ is normalised by $y$ and by $x$, so the test on generators makes it normal in $Q$.
+- atom: grp.cosets.centre-from-generators
+  capability: apply
+  reason: Since $z$ commutes with $x$ and with every element of $T$, and $T$ together with $x$ fills $Q$, the test on generators makes $z$ central.
+- atom: grp.actions.kernel-is-intersection-of-stabilisers
+  capability: apply
+  reason: The kernel of the action on four Sylow $3$-subgroups is intersected with the four stabilisers and is therefore trivial.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: The action on the Sylow $3$-subgroups is viewed as a homomorphism into $S_4$, and its kernel is used to embed $Q$ or pass to $A_4$.
+- atom: grp.zoo.a4-unique-subgroup-of-order-12-in-s4
+  capability: apply
+  reason: A subgroup of $S_4$ of order $12$, such as the image of $Q$ or $\varphi(Q)$, is therefore $A_4$.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: The Sylow $3$-subgroup $T$ of order $9$ in the order-$18$ case is abelian.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: An abelian group of order $9$ that is not cyclic is $C_3 \times C_3$, which gives the coordinates $y, y'$ and hence $z$ and $w$.
+- atom: grp.products.internal-direct-product-equivalents
+  capability: apply
+  reason: The decompositions $Q = \langle z \rangle \times S$ and $Q = K \times A$ are recognised from a central factor, trivial intersection and the product filling $Q$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: If $3$ divided $|K|$, Cauchy gives an element of order $3$ in $K$.
+- atom: grp.homs.preimage-of-normal-subgroup
+  capability: apply
+  reason: The subgroup $E = \varphi^{-1}(V)$ is normal because it is the inverse image of the normal subgroup $V$ of $A_4$.
+- atom: grp.zoo.a4
+  capability: read
+  reason: In $A_4$ the normal subgroup $V$ of order $4$ has three non-identity elements cyclically permuted by a $3$-cycle, as used after $E = \varphi^{-1}(V)$.
+- atom: grp.foundations.exponent-two-abelian
+  capability: apply
+  reason: Since $(k x_m)^2 = e$ for every element of $E$, this result makes $E$ abelian and lets $\nu$ be defined.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The elements $(1\,2)(3\,4)$, $(1\,2\,3)$, $(1\,2)$ and $(2\,3\,4)$ are read as permutation cycles in the examples and in $A_4$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The examples $C_3 \times S_3$ and $C_2 \times A_4$ use the external direct product operation.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: At the end $A \cong Q/K \cong A_4$ is read from the first isomorphism theorem for the map with kernel $K$.
+- atom: grp.permutations.an-has-no-subgroup-of-index-two
+  capability: apply
+  reason: It states that $A_4$ has no subgroup of index $2$, equivalently no subgroup of order $6$, which rules out a non-trivial homomorphism $A_4 \to C_2$.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]] in (a) to (c); [[tech.narrow-the-sylow-count]] and [[tech.let-the-group-act]]

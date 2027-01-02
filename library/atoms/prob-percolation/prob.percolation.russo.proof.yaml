@@ -18,6 +18,19 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: prob.finite.space
+  capability: apply
+  reason: The identity $P(A)=p_iP(A^+)+(1-p_i)P(A^-)$ averages over the two states of edge $e_i$ in a finite probability space.
+- atom: prob.independence.blocks
+  capability: apply
+  reason: The events $A^+$ and $A^-$ do not depend on $e_i$, so independence lets their probabilities be used unchanged when $e_i$ is opened or closed.
+- atom: ana.deriv.derivative
+  capability: apply
+  reason: The equality $\frac{\partial}{\partial p_i}P(A)=P(A^+)-P(A^-)$ is an ordinary derivative of the affine expression in $p_i$.
+- atom: ana.linearise.chain
+  capability: apply
+  reason: The derivative along $p_1=\cdots=p_n=p$ is the sum of the partial derivatives by the multivariable chain rule.
 proves: prob.percolation.russo
 parts:
 - id: idea

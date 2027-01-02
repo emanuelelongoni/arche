@@ -1,0 +1,47 @@
+id: logic.truth.completeness.proof
+kind: proof
+cluster: logic-truth
+status: draft
+title: No proof means no contradiction in the denial
+gist: If a sentence cannot be derived, its negation can be added without a contradiction, and so it is true somewhere.
+body: |-
+  *The argument*
+
+  *Step 1.* If $T\vdash\varphi$, then $\varphi$ is true in every model of $T$. This is [[logic.sentences.soundness]].
+
+  *Step 2.* If $T\vdash\varphi$ fails, then $\varphi$ is false in some model of $T$. The set $T\cup\{\neg\varphi\}$ is consistent, for otherwise the rule of contradiction would give $T\vdash\varphi$, as said in [[logic.truth.consistent]]. By [[logic.truth.model-existence]] it has a model. This is a model of $T$ in which $\varphi$ is false. $\blacksquare$
+
+  *Remarks*
+
+  Gödel proved this in 1929. The theorem speaks of all models of $T$. A list of axioms for the natural numbers has other models too, and a sentence that is true for the numbers may be false in one of them. So the theorem does not contradict Gödel's later theorem. It says that a list of true axioms for the numbers that a machine can recognise always leaves some true sentence about numbers without a proof.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.truth.completeness
+requires:
+- atom: logic.truth.model-existence
+  capability: apply
+  reason: A consistent list has a model.
+- atom: logic.sentences.soundness
+  capability: apply
+  reason: What is derivable is true in every model.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $T\vdash\varphi$, then $\varphi$ is true in every model of $T$.
+  title: Derivable sentences are true
+- id: s2
+  output: If $T\vdash\varphi$ fails, then $\varphi$ is false in some model of $T$.
+  title: Sentences without a derivation
+lean:
+  path: lean/Arche/Lessons/Next/N8Truth/Completeness.lean
+  declaration: Arche.Lessons.Next.N8Truth.Completeness.completeness
+  scope: 'The equivalence and the sentence after it, by the two steps of the prose: soundness, and a model of T
+    together with ¬φ. "Every model" ranges over the models with at least one element in the universe of the symbols,
+    and soundness is also stated for models of any size. The remarks on Gödel and on the natural numbers are not
+    formalised.'

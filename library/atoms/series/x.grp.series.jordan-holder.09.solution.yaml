@@ -28,11 +28,24 @@ references:
 - grp.series.two-maximal-normal-subgroups
 - tech.slide-across-the-diamond
 - tech.take-a-maximal-normal-subgroup
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The proof starts with an arbitrary composition series $G=H_0>H_1>\cdots>H_m=1$ and sets $N=H_1$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: A series of length $1$ would make $G$ simple, and $M$ itself is simple because it appears as $M/1$.
+- atom: grp.homs.maximal-normal-subgroup
+  capability: read
+  reason: The subgroups $M$ and $N$ are maximal normal because the quotients $G/M$ and $G/N$ are simple.
+- atom: grp.series.two-maximal-normal-subgroups
+  capability: apply
+  reason: It gives that $D=M\cap N$ is maximal normal in $M$, hence $D=1$ because $M$ is simple, and that $N/D\cong G/M$ and $M/D\cong G/N$.
 annotations:
   technique_note:
   - '[[tech.take-a-maximal-normal-subgroup]]: the second terms $M$ and $N$ of the two series are maximal
     normal subgroups. [[tech.slide-across-the-diamond]]: the two sides of the diamond with $D = 1$.'
   related_uses:
-  - '[[grp.series.eg-diamonds-in-d4-and-c6]] for $C_6$; this is the induction step of Proof B when $n
+  - '[[grp.series.eg-diamonds-in-d4-and-c6]] for $C_6$; this is the induction step of the diamond proof when $n
     = 2$; [[grp.series.eg-composition-factors-of-standard-groups]] for $C_2 \times A_5$, where both orders
     occur.'

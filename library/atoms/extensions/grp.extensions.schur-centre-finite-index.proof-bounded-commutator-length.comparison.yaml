@@ -5,10 +5,10 @@ status: draft
 body: |-
   **Comparing the two proofs.** They have different ideas, and each shows something the other hides.
 
-  - Proof A uses the transfer (through the exponent theorem), Schreier's lemma and the counting of a finitely generated abelian group of bounded exponent. It shows the shape of $G'$: a central subgroup $D$ of exponent dividing $n$, with $G'/D$ embedded in $G/Z(G)$. The step that uses the hypothesis most is the exponent theorem, which needs $Z(G)$, not merely some abelian subgroup, to have finite index: the transfer is a power map only into a central subgroup.
-  - Proof B's argument for clauses 1 to 3 uses no transfer and no Schreier's lemma: only that there are finitely many commutators and that $c^n$ is central for each commutator $c$. It shows that $G'$ has *bounded commutator length*: each element is a product of at most $n^3$ commutators, a fact Proof A does not give. It does not give the exponent of $G'$: clause 4 is cited from the exponent theorem, and so rests on the transfer in both proofs.
+  - The bounded-exponent proof uses the transfer (through the exponent theorem), Schreier's lemma and the counting of a finitely generated abelian group of bounded exponent. It shows the shape of $G'$: a central subgroup $D$ of exponent dividing $n$, with $G'/D$ embedded in $G/Z(G)$. The step that uses the hypothesis most is the exponent theorem, which needs $Z(G)$, not merely some abelian subgroup, to have finite index: the transfer is a power map only into a central subgroup.
+  - The short-product proof's argument for clauses 1 to 3 uses no transfer and no Schreier's lemma: only that there are finitely many commutators and that $c^n$ is central for each commutator $c$. It shows that $G'$ has *bounded commutator length*: each element is a product of at most $n^3$ commutators, a fact the bounded-exponent proof does not give. It does not give the exponent of $G'$: clause 4 is cited from the exponent theorem, and so rests on the transfer in both proofs.
 
-  Both bounds on $|G'|$ are far from the truth in small cases, and neither proof decides how large $|G'|$ can be compared with $n$; Exercise 16 shows it can be much larger than $n$. Proof B is the one to reread for the question of which hypotheses are really used for finiteness, since its argument for clauses 1 to 3 uses exactly two.
+  Both bounds on $|G'|$ are far from the truth in small cases, and neither proof decides how large $|G'|$ can be compared with $n$; Exercise 16 shows it can be much larger than $n$. The short-product proof is the one to reread for the question of which hypotheses are really used for finiteness, since its argument for clauses 1 to 3 uses exactly two.
 source:
   path: lessons/groups/extensions/07-schur-centre-finite-index.md
   first: 230
@@ -17,3 +17,25 @@ source_proof_group:
 - grp.extensions.schur-centre-finite-index.proof-transfer-and-finite-generation
 - grp.extensions.schur-centre-finite-index.proof-bounded-commutator-length
 references: []
+requires:
+- atom: grp.extensions.schur-centre-finite-index
+  capability: state
+  reason: The comparison refers to Schur's clauses 1 to 3 and clause 4, which are listed there.
+- atom: grp.extensions.schur-centre-finite-index.proof-bounded-commutator-length
+  capability: read
+  reason: The comparison identifies the short-product proof by its bound $n^3$ on commutator length and by its use of finitely many commutators.
+- atom: grp.extensions.schur-centre-finite-index.proof-transfer-and-finite-generation
+  capability: read
+  reason: The comparison describes the other proof's route through transfer, Schreier's lemma and the shape of $G'$.
+- atom: grp.extensions.derived-exponent-divides-index
+  capability: state
+  reason: The step called the exponent theorem supplies that commutators have central powers and is said to use the hypothesis most.
+- atom: grp.free.schreier-lemma
+  capability: read
+  reason: The bounded-exponent proof is said to use Schreier's lemma to keep the generation under control.
+- atom: grp.extensions.commutators-depend-on-cosets
+  capability: apply
+  reason: The short-product proof rests on there being finitely many commutators, which follows because a commutator depends only on two cosets of the centre.
+- atom: grp.extensions.transfer-into-central-subgroup
+  capability: state
+  reason: The comparison explains that the transfer is a power map only when its target is central, which is the content of that theorem.

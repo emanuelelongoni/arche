@@ -3,7 +3,7 @@ kind: proof
 cluster: free
 status: draft
 body: |-
-  **Proof A of uniqueness: let the letters act on the reduced words.**
+  **Proof of uniqueness: let the letters act on the reduced words.**
 
   *Idea.* Give every letter a permutation of the set of reduced words: put the letter in front, or cancel it against the first letter. A letter and its inverse give inverse permutations, so a word gives the same permutation as each of its reductions, and a reduced word carries $\epsilon$ to itself. So the permutation of $w$ names the reduced word below $w$.
 
@@ -37,24 +37,24 @@ source:
 cited_uses:
 - atom: grp.actions.action
   citation: '[[grp.permutations.symmetric-group]], [[grp.free.reduction-order]], [[grp.free.elementary-reduction]];
-    the maps $\sigma_y$ are an action of the letters on $R$ in the sense of [[grp.actions.action]] once
-    the free group of [[grp.free.free-group]] is available.'
+    the maps $\sigma_y$ are an action of the letters on $R$ in the sense of [[grp.actions.action]] once the free
+    group of [[grp.free.free-group]] is available.'
 - atom: grp.permutations.symmetric-group
   citation: '[[grp.permutations.symmetric-group]], [[grp.free.reduction-order]], [[grp.free.elementary-reduction]];
-    the maps $\sigma_y$ are an action of the letters on $R$ in the sense of [[grp.actions.action]] once
-    the free group of [[grp.free.free-group]] is available.'
+    the maps $\sigma_y$ are an action of the letters on $R$ in the sense of [[grp.actions.action]] once the free
+    group of [[grp.free.free-group]] is available.'
 - atom: grp.free.elementary-reduction
   citation: '[[grp.permutations.symmetric-group]], [[grp.free.reduction-order]], [[grp.free.elementary-reduction]];
-    the maps $\sigma_y$ are an action of the letters on $R$ in the sense of [[grp.actions.action]] once
-    the free group of [[grp.free.free-group]] is available.'
+    the maps $\sigma_y$ are an action of the letters on $R$ in the sense of [[grp.actions.action]] once the free
+    group of [[grp.free.free-group]] is available.'
 - atom: grp.free.free-group
   citation: '[[grp.permutations.symmetric-group]], [[grp.free.reduction-order]], [[grp.free.elementary-reduction]];
-    the maps $\sigma_y$ are an action of the letters on $R$ in the sense of [[grp.actions.action]] once
-    the free group of [[grp.free.free-group]] is available.'
+    the maps $\sigma_y$ are an action of the letters on $R$ in the sense of [[grp.actions.action]] once the free
+    group of [[grp.free.free-group]] is available.'
 - atom: grp.free.reduction-order
   citation: '[[grp.permutations.symmetric-group]], [[grp.free.reduction-order]], [[grp.free.elementary-reduction]];
-    the maps $\sigma_y$ are an action of the letters on $R$ in the sense of [[grp.actions.action]] once
-    the free group of [[grp.free.free-group]] is available.'
+    the maps $\sigma_y$ are an action of the letters on $R$ in the sense of [[grp.actions.action]] once the free
+    group of [[grp.free.free-group]] is available.'
 proves: grp.free.reduced-words
 scope_review: reconciled
 references:
@@ -63,12 +63,12 @@ references:
 - grp.free.reduction-order
 annotations:
   uses_note:
-  - '[[grp.permutations.symmetric-group]], [[grp.free.reduction-order]], [[grp.free.elementary-reduction]];
-    the maps $\sigma_y$ are an action of the letters on $R$ in the sense of [[grp.actions.action]] once
-    the free group of [[grp.free.free-group]] is available.'
+  - '[[grp.permutations.symmetric-group]], [[grp.free.reduction-order]], [[grp.free.elementary-reduction]]; the
+    maps $\sigma_y$ are an action of the letters on $R$ in the sense of [[grp.actions.action]] once the free group
+    of [[grp.free.free-group]] is available.'
   packaging:
-  - 'Direct: an invariant of removal steps (the permutation $\sigma_w$) that can be read off a reduced
-    word. The step $\sigma_r(\epsilon) = r$ is an induction on length.'
+  - 'Direct: an invariant of removal steps (the permutation $\sigma_w$) that can be read off a reduced word. The
+    step $\sigma_r(\epsilon) = r$ is an induction on length.'
 requires:
 - atom: grp.free.elementary-reduction
   capability: apply
@@ -79,3 +79,11 @@ requires:
 - atom: grp.free.reduction-order
   capability: apply
   reason: Know that a reduced form exists and can be compared through any sequence of deletions.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeWords2/ActionOfLetters.lean
+  declaration: Arche.Lessons.GroupProofs.FreeWords2.ActionOfLetters.unique_by_action
+  scope: 'The full theorem for words over any set: exactly one reduced word lies below each word, any two removal
+    sequences to reduced words end at the same word, and the reduced form of w is w iff w is reduced. The proof
+    follows the text: each letter gives a permutation of the set of reduced words, a word and its reductions give
+    the same permutation, and a reduced word carries the empty word to itself. The formula for the reduced form
+    at the end of the text, as one pass over the letters from the last to the first, is included.'

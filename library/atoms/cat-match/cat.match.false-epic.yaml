@@ -1,0 +1,21 @@
+id: cat.match.false-epic
+kind: refuted-claim
+cluster: cat-match
+status: draft
+title: Does an epic arrow stay epic when it is pulled back?
+gist: It is claimed that the pullback of an epic arrow along any arrow is epic.
+body: |-
+  Let $f:X\to Z$ and $g:Y\to Z$ be arrows of a category, let $g$ be epic, and let $P$ with $p:P\to X$ and $q:P\to Y$ be a pullback of $f$ and $g$. Then $p$ is epic.
+
+  *Why it is tempting.* It is true for monic arrows in every category, and for surjective maps of sets and of groups. One may also hope to get it from the theorem on monic arrows by turning all arrows round. But this gives a theorem on pushouts and not on pullbacks.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.pullback.corner
+  capability: read
+  reason: The claim is about pullbacks in any category.
+- atom: cat.cancel.epi
+  capability: read
+  reason: The claim is about this property.

@@ -20,8 +20,8 @@ references:
 relations:
 - relation: uses
   target: grp.sylow.first-facts
-  reason: Conjugacy is proved by letting a Sylow p-subgroup act on the set of its conjugates, which part
-    (b) shows to be Sylow p-subgroups again.
+  reason: By part (b) each conjugate of S is a Sylow p-subgroup. One proof lets first S and then T act on the set of these
+    conjugates. A conjugate of S that T leaves in place contains T, and so is T.
 - relation: uses
   target: grp.actions.fixed-point-congruence
   reason: 'Both proofs find a fixed point of a p-subgroup by counting fixed points modulo p: among the
@@ -40,7 +40,7 @@ requires:
 - atom: grp.cosets.conjugate-subgroup
   capability: read
   reason: The conclusion identifies them by conjugation inside the ambient group.
-title: Conjugacy of Sylow subgroups
+title: Conjugacy of Sylow p-subgroups
 gist: Any two maximal p-subgroups of a finite group are carried to one another by conjugation.
 parts:
 - id: statement

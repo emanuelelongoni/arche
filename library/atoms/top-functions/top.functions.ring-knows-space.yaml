@@ -1,0 +1,28 @@
+id: top.functions.ring-knows-space
+kind: statement
+cluster: top-functions
+status: draft
+title: A compact space can be found in its ring of functions
+gist: The points of a compact Hausdorff space are the maximal ideals of its ring of continuous functions, and the
+  closure of a set can be read off from ideals.
+body: |-
+  For a compact Hausdorff space $X$ let $C(X)$ be the ring of all continuous functions $X\to\mathbb R$, with values added and multiplied. For $x\in X$ let $M_x$ be the ideal of all $f\in C(X)$ with $f(x)=0$.
+
+  (a) The map $x\mapsto M_x$ is a bijection from $X$ to the set of the maximal ideals of $C(X)$.
+
+  (b) For $A\subseteq X$ and $x\in X$ the point $x$ lies in the closure of $A$ if and only if $\bigcap_{a\in A}M_a\subseteq M_x$. For $A=\varnothing$ the intersection is $C(X)$.
+
+  (c) Two compact Hausdorff spaces $X$ and $Y$ are homeomorphic if and only if the rings $C(X)$ and $C(Y)$ are isomorphic.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.sep.zones-result
+  capability: read
+  reason: Compact Hausdorff spaces are normal, so there are enough functions.
+relations:
+- relation: generalises
+  target: ring.points.continuous
+  reason: There for a closed bounded interval, and only the points. Here for every compact Hausdorff space, and
+    with the topology.

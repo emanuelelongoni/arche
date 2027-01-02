@@ -22,10 +22,34 @@ references:
 - grp.abelian.invariant-factors
 - grp.abelian.primary-decomposition
 - grp.abelian.product-of-all-elements
+requires:
+- atom: grp.abelian.primary-decomposition
+  capability: apply
+  reason: Part 2 gives $|A_2|$ and $|A_3|$ as the exact powers of the corresponding primes dividing $|A|$.
+- atom: grp.abelian.primary-component
+  capability: apply
+  reason: The notation $A_p$ denotes the elements of $p$-power order, so every element of order $2$ lies in $A_2$ and $A_3$ consists of the elements of $3$-power order.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A group of order $2$ is cyclic and has one nonidentity element of order $2$.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The witness $C_2\times C_2$ has three elements of order $2$.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The counterexamples $C_2\times C_2$ and $C_3\times C_3$ are computed in direct products.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: In $C_3\times C_3$ every element satisfies $g^3=e$, so no element can have order $9$.
 annotations:
   technique_note:
-  - None from the registry. Parts (a) and (c) apply part 2 of [[grp.abelian.primary-decomposition]] directly;
-    (b) and (d) are settled by a witness.
+  - None from the registry. Parts (a) and (c) apply part 2 of [[grp.abelian.primary-decomposition]] directly; (b)
+    and (d) are settled by a witness.
   related_uses:
   - Part (a) is used for the product of all the elements of a finite abelian group ([[grp.abelian.product-of-all-elements]])
     and in the count of abelian groups of order $2m$ in [[grp.abelian.invariant-factors]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B2.lean
+  declaration: Arche.Lessons.Sol.L4.B2.primary_03
+  scope: (a) proved for all finite abelian groups; (b) refuted by C2 x C2; (c) proved for all finite abelian groups;
+    (d) refuted by C3 x C3.

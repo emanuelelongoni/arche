@@ -5,6 +5,8 @@ status: draft
 commission: the reading "which-solution-best-when-none" of the inquiry "nearest" in docs/proposals/levels (issue 1297)
 checks: dev.lin.nearest.best.three-points/checks/
 mathematics: dev.lin.nearest.best.three-points/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -70,6 +72,8 @@ Why squares? The sum of the squares is the product of the vector of errors with 
 
 ::drills equations
 
+::live lin-nearest/own-points
+
 ## When many are best
 
 The best point $Ax$ is unique. Is $x$ unique too?
@@ -81,6 +85,8 @@ The image of $A$ is the line of $(1, 1)$, and its point nearest to $b$ is $(2, 2
 :::
 
 If $x$ is one best column, all others are $x + h$ with $Ah = 0$. So there is only one exactly if the columns of $A$ are independent. If not, one takes the shortest. It is the one that is perpendicular to the kernel of $A$. (Take away from any best $x$ its shadow on the kernel. What is left is still best, and by Pythagoras all others are longer.) So each $b$ gets one definite answer, and this answer is again given by a matrix.
+
+::live lin-nearest/own-points show=many
 
 :::atom lin.svd.pseudo-inverse | The pseudo-inverse
 Let $A$ be an $m$ by $n$ matrix over $\mathbb{R}$ or $\mathbb{C}$. There is exactly one $n$ by $m$ matrix $X$ with

@@ -38,6 +38,22 @@ references:
 - grp.pgroups.normal-of-order-p-central
 - tech.count-elements-by-order
 - tech.tabulate-and-guess
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The row for $C_8$, with one subgroup of each order, is read from the subgroup theorem for a cyclic group.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: For $C_2^3$ the statement that every subgroup is normal uses that all subgroups of an abelian group are normal.
+- atom: grp.pgroups.normal-of-order-p-central
+  capability: apply
+  reason: Part (c) starts with a normal subgroup of order $p$ being central.
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: The same part uses that every subgroup of $Z(G)$ is normal and that $Z(G)$ is abelian when forming $E$.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: The exponent $r$ at least $1$ in the order $p^r$ of $E$ comes from $Z(G)$ not being trivial.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.count-elements-by-order]].'

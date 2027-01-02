@@ -279,7 +279,7 @@ theorem euclidean (m : ℕ) : Claim (EuclideanSpace ℝ (Fin m)) := by
   filter_upwards [eventually_ge_atTop N] with k hk
   exact hanti (hk.trans (hφ.id_le k)) (hx _)
 
-/-- `ana.near.false-nested.witness`. The claim is false for complete metric spaces: the points
+/-- `ana.near.false-nested.witness`. The claim does not hold for all complete metric spaces: the points
 `1, 2, 3, …` at the distance `1` from each other are a counterexample. All the sets in it have the
 diameter `1`, and the points chosen in them do not form a Cauchy sequence. The claim is true in
 `ℝᵐ`. -/

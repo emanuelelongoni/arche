@@ -17,10 +17,19 @@ techniques: []
 references:
 - grp.zoo.binary-words-hamming-weight
 - grp.zoo.false-hamming-weight-is-a-homomorphism
+requires:
+- atom: grp.zoo.binary-words-hamming-weight
+  capability: apply
+  reason: The witness $u=11110$ and $v=11101$ is checked with the weight formula $\operatorname{wt}(u \oplus v)=4+4-2\times 3=2$ supplied there.
 annotations:
   technique_note:
-  - None from the registry. The witness is built so that two words of weight $4$ overlap in three positions,
-    using the weight formula.
+  - None from the registry. The witness is built so that two words of weight $4$ overlap in three positions, using
+    the weight formula.
   related_uses:
-  - Words of even weight do form a subgroup, part 4 of [[grp.zoo.binary-words-hamming-weight]]; the overlap
-    correction $-2\operatorname{wt}(u \wedge v)$ is [[grp.zoo.false-hamming-weight-is-a-homomorphism]].
+  - Words of even weight do form a subgroup, part 4 of [[grp.zoo.binary-words-hamming-weight]]; the overlap correction
+    $-2\operatorname{wt}(u \wedge v)$ is [[grp.zoo.false-hamming-weight-is-a-homomorphism]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B22.lean
+  declaration: Arche.Lessons.Sol.L8.B22.ex11
+  scope: The claim for every n at least 1 is false, and the words of weight divisible by 4 form a subgroup exactly
+    when n is at most 4. The witnesses for n at least 5 are the padded words of the answer.

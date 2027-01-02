@@ -1,0 +1,28 @@
+id: x.prob.independence.before-the-six
+kind: problem
+cluster: prob-independence
+status: draft
+title: The throws before the first six
+gist: Two rules for stopping, of which only one looks at the past alone.
+body: |-
+  A fair die is thrown until the first six, but at most $n\ge1$ times. Let $\tau$ be the number of throws.
+
+  (a) Calculate $E(\tau)$ and the expectation of the sum of all numbers thrown.
+
+  (b) Let $\sigma$ be the number of throws before the first six, and $\sigma=n$ if there is no six among the $n$ throws. Calculate the expectation of the sum of the first $\sigma$ numbers.
+
+  (c) In (a) the average sum is $\frac72E(\tau)$. Why is the average sum in (b) not $\frac72E(\sigma)$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.independence.stopped-sum
+  capability: apply
+  reason: It gives the average sum for one of the two rules.
+exercises:
+- atom: prob.independence.stopped-sum
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

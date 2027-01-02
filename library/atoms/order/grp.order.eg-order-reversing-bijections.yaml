@@ -18,3 +18,19 @@ source:
 references:
 - grp.order.isomorphism-invariants
 - lesson.grp.order.poset
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: The example studies order-reversing bijections and self-duality of posets.
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: The maps on $D(n)$ and on $\mathcal{P}(X)$ are called anti-automorphisms and are checked through the reversal of the order relation.
+- atom: grp.order.isomorphism-invariants
+  capability: read
+  reason: The complement on $\mathcal{P}(X)$ is said to exchange unions and intersections as the version for anti-isomorphisms of this theorem requires.
+- atom: grp.order.eg-power-set-lattice
+  capability: apply
+  reason: In $\mathcal{P}(X)$ the union and intersection are respectively the suprema and infima that the complement exchanges.
+- atom: grp.foundations.hasse-diagram
+  capability: read
+  reason: For $n=12$ the example speaks of the elements $4,6$ covered by $12$ and the elements $3,2$ covering $1$.

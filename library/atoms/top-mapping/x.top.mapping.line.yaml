@@ -1,0 +1,33 @@
+id: x.top.mapping.line
+kind: problem
+cluster: top-mapping
+status: draft
+title: The functions on the line
+gist: Continuous functions on the line have a distance for uniform convergence on bounded intervals, and composing
+  functions is continuous for it.
+body: |-
+  The sets of maps below have the compact-open topology.
+
+  (a) Which of these sequences converge? In $C(\mathbb R,\mathbb R)$ the functions $\frac xk$. In $C([0,1),\mathbb R)$ the functions $x^k$. In $C([0,1],\mathbb R)$ the functions $x^k$.
+
+  (b) For $f,g\in C(\mathbb R,\mathbb R)$ let
+  $$\rho(f,g)=\sum_{n\ge1}2^{-n}\min\Bigl(1,\max_{|x|\le n}|f(x)-g(x)|\Bigr).$$
+  Show that $\rho$ is a distance that gives the compact-open topology.
+
+  (c) Let $X$ and $Y$ be locally compact Hausdorff spaces and $W$ any space. Show that the composition
+  $$C(X,Y)\times C(Y,W)\to C(X,W),\qquad(f,g)\mapsto g\circ f$$
+  is continuous. Try it without mentioning a single compact set.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.mapping.wishes
+  capability: read
+  reason: The compact-open topology.
+exercises:
+- atom: top.mapping.uniform-on-compacts
+  capability: apply
+- atom: top.mapping.wishes
+  capability: apply
+cue: hinted

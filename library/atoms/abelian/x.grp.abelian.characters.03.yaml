@@ -21,3 +21,13 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.abelian.character
+  capability: read
+  reason: The lines A to G speak about a non-trivial character $\chi$ of a finite group and its values $\chi(g)$.
+- atom: grp.foundations.translations-are-bijections
+  capability: read
+  reason: Line C asserts that for the chosen $h$ the map $g\mapsto hg$ is a bijection from $G$ to $G$.
+- atom: grp.zoo.eg-roots-of-unity
+  capability: read
+  reason: The notion of a root of unity used in the lines is defined there.

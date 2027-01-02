@@ -1,0 +1,52 @@
+id: x.comb.approx.half-bag.solution
+kind: solution
+cluster: comb-approximation
+status: draft
+title: One thing too many beats every bag
+gist: The things in the bag together with the first one that does not fit are worth more than any bag that fits.
+body: |-
+  *The answer*
+
+  A light thing with a slightly better ratio can keep out a heavy valuable one. But the packed bag and the refused thing together are worth more than $\operatorname{opt}$, so one of the two is worth at least half of it.
+
+  *The argument*
+
+  *Step 1.* For $W\ge2$ let there be two things with $w_1=1$, $v_1=2$ and $w_2=v_2=W$. The ratios are $2$ and $1$. After the first thing the second one does not fit any more, so the bag has the value $2$. The best value is $W$. For $W>\frac2c$ the value $2$ is less than $c\operatorname{opt}$.
+
+  *Step 2.* If the thing $j$ does not fit after $1,\ldots,j-1$, then $v_1+\cdots+v_j>\operatorname{opt}$. Let $Q=\{1,\ldots,j\}$ and $\rho=\frac{v_j}{w_j}$. Then $w(Q)>W$. Let $O$ be a set with $w(O)\le W$. The things in $Q$ have $v_i\ge\rho w_i$, and the others have $v_i\le\rho w_i$. So
+  $$v(Q)-v(O)=v(Q\setminus O)-v(O\setminus Q)\ge\rho\bigl(w(Q\setminus O)-w(O\setminus Q)\bigr)=\rho\bigl(w(Q)-w(O)\bigr)>0.$$
+
+  *Step 3.* The better choice has a value of at least $\frac12\operatorname{opt}$. If all things fit, the bag is a best one. Otherwise the values $v_1+\cdots+v_{j-1}$ and $v_j$ have a sum greater than $\operatorname{opt}$ by the second step, so one of them is greater than $\frac12\operatorname{opt}$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.comb.approx.half-bag
+requires:
+- atom: comb.approx.knapsack
+  capability: read
+  reason: 'The setting: weights, values and the best value $\operatorname{opt}$.'
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $W\ge2$ let there be two things with $w_1=1$, $v_1=2$ and $w_2=v_2=W$.
+  title: A bad example
+- id: s2
+  output: If the thing $j$ does not fit after $1,\ldots,j-1$, then $v_1+\cdots+v_j>\operatorname{opt}$.
+  title: One thing too many
+- id: s3
+  output: The better choice has a value of at least $\frac12\operatorname{opt}$.
+  title: The better half
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N13NearlyBest/HalfBag.lean
+  declaration: Arche.Lessons.Next.N13NearlyBest.HalfBag.half_bag
+  scope: Both parts for positive integers as weights and values and w_i ≤ W. (a) The example with two things, for
+    every c > 0. (b) The packed bag exists and is unique; if thing j did not fit, the packed bag and thing j together
+    are worth more than opt, thing j fits alone, and the better one is worth more than opt/2; if all things fit,
+    the bag has the value opt. The proof compares Q with O by the ratio ρ as in the prose.

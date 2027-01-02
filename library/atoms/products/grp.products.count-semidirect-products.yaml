@@ -6,7 +6,7 @@ body: |-
   **Theorem (counting the semidirect products of $N$ by $H$).** Let $N$ and $H$ be groups. Consider the groups $N \rtimes_\varphi H$ for all $\varphi \in \operatorname{Hom}(H, \operatorname{Aut}(N))$, and the action of $\operatorname{Aut}(N) \times \operatorname{Aut}(H)$ on this set of homomorphisms from [[grp.products.equivalent-actions]].
 
   1. Sending the orbit of $\varphi$ to the isomorphism class of $N \rtimes_\varphi H$ is a well-defined surjection from the set of orbits onto the set of isomorphism classes of these groups. So the number of isomorphism classes is at most the number of orbits.
-  2. If $N$ and $H$ are finite of coprime orders and $|H|$ is a prime power (or, more generally, the complements of $\widehat{N}$ are conjugate in each product), this surjection is a bijection: the number of isomorphism classes equals the number of orbits.
+  2. If $N$ and $H$ are finite of coprime orders and, in addition, $|H|$ is a prime power or, more generally, the complements of $\widehat{N}$ are conjugate in each product, then this surjection is a bijection: the number of isomorphism classes equals the number of orbits.
   3. If $H$ is finite cyclic of order $m$, then $\varphi \mapsto \varphi(H)$ induces a bijection from the set of orbits to the set of conjugacy classes of cyclic subgroups of $\operatorname{Aut}(N)$ whose order divides $m$.
 
   In part 1 the inequality can be strict ([[grp.products.false-isomorphic-forces-equivalent-actions]]: two orbits, one group). The count is of groups of the form $N \rtimes H$ for this $N$ and this $H$; a group may also be a semidirect product of other pairs, as $D_4$ is both $C_4 \rtimes C_2$ and $V_4 \rtimes C_2$ ([[grp.products.eg-d4-from-two-normal-factors]]).
@@ -18,6 +18,28 @@ references:
 - grp.products.eg-d4-from-two-normal-factors
 - grp.products.equivalent-actions
 - grp.products.false-isomorphic-forces-equivalent-actions
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The objects being counted are the groups $N \rtimes_\varphi H$ for the various actions $\varphi$.
+- atom: grp.products.equivalent-actions
+  capability: read
+  reason: The orbits counted are those of the action of $\operatorname{Aut}(N) \times \operatorname{Aut}(H)$ on actions defined there.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The theorem compares the set of orbits of this action with the set of isomorphism classes of products.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Part 1 sends each orbit to the isomorphism class of $N \rtimes_\varphi H$.
+- atom: grp.products.complement
+  capability: read
+  reason: The condition in part 2 is that the complements of $\widehat{N}$ in each product are conjugate.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Parts 2 and 3 speak of conjugate complements and of conjugacy classes of subgroups of $\operatorname{Aut}(N)$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part 3 takes $H$ cyclic of order $m$ and counts cyclic subgroups of $\operatorname{Aut}(N)$.
 relations:
 - relation: illuminates
   target: grp.classification.order-p-squared-q-scheme

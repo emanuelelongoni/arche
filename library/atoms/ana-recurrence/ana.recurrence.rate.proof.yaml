@@ -1,0 +1,96 @@
+id: ana.recurrence.rate.proof
+kind: proof
+cluster: ana-recurrence
+status: draft
+title: Back in one's own cell
+gist: The moving target is replaced by finitely many cells, and in each cell few points wait long.
+body: |-
+  *The idea*
+
+  A ball around each point would mean one target for each start. Cut the cube into cells instead. Then there are finitely many targets, and every point lies in one of them.
+
+  *The argument*
+
+  For $m\ge1$ divide $[0,1]^d$ into $m^d$ disjoint cells whose sides have the length $\frac1m$, by dividing $[0,1]$ into the intervals $[0,\frac1m),[\frac1m,\frac2m),\ldots,[\frac{m-1}m,1]$. Two points of one cell have at most the distance $\frac{\sqrt d}m$.
+
+  *Step 1.* Let $C$ be measurable and $N\ge0$. The set $E$ of the $x\in C$ with $r_C(x)>N$ has at most the measure $\frac1{N+1}$. The sets $E,T^{-1}(E),\ldots,T^{-N}(E)$ are disjoint: if $T^i(x)$ and $T^j(x)$ with $i<j\le N$ both belonged to $E$, the point $T^i(x)$ of $E$ would be in $C$ after $j-i\le N$ steps. They all have the measure $\mu(E)$, and their sum is at most $1$.
+
+  *Step 2.* For $m\ge1$ let $G_m$ be the set of the points that are in their own cell again after some $n$ with $1\le n\le Km^d$. Then $\mu(G_m)\ge1-\frac1K$. In each of the $m^d$ cells the points outside $G_m$ have by the first step at most the measure $\frac1{Km^d+1}<\frac1{Km^d}$.
+
+  *Step 3.* The set $G$ of the points that belong to $G_m$ for infinitely many $m$ satisfies $\mu(G)\ge1-\frac1K$. We have $G=\bigcap_{j\ge1}\bigcup_{m\ge j}G_m$. These unions decrease, and each has at least the measure $1-\frac1K$. Use [[ana.measure.continuity]].
+
+  *Step 4.* Every $x\in G$ has the property in (a). For infinitely many $m$ there is $n_m$ with $1\le n_m\le Km^d$ such that $T^{n_m}(x)$ and $x$ lie in one cell. So $\frac1m\le\bigl(\frac K{n_m}\bigr)^{1/d}$, and
+  $$|T^{n_m}(x)-x|\le\frac{\sqrt d}m\le\sqrt d\,\Bigl(\frac K{n_m}\Bigr)^{1/d}.$$
+  If the numbers $n_m$ are not bounded, this gives infinitely many $n$. If they are bounded, one number $n$ occurs for infinitely many $m$. Then $|T^n(x)-x|\le\frac{\sqrt d}m$ for infinitely many $m$, so $T^n(x)=x$. Then the inequality holds for all multiples of $n$.
+
+  *Step 5.* Part (b) holds. The points without such a number $C$ lie outside the set $G$ of every $K$. So they lie in a set of measure at most $\frac1K$ for every $K$. $\blacksquare$
+
+  *Remarks*
+
+  The theorem names no single point for which the bound holds. With $m=10^k$ alone the first three steps speak about digits. If $d=1$ and $T(x)$ is the fractional part of $10x$, two points lie in one cell exactly if their first $k$ digits agree. So for almost every $x$ there is a number $K$ such that for infinitely many $k$ the first $k$ digits stand again after at most $K\,10^k$ places. The original theorem treats metric spaces whose Hausdorff measure of some dimension $\alpha$ is a countable sum of finite measures, with the power $n^{-1/\alpha}$. See M. Boshernitzan, *Quantitative recurrence results*, Inventiones mathematicae 113 (1993), 617 to 631.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ana.recurrence.rate
+requires:
+- atom: ana.recurrence.words
+  capability: apply
+  reason: The preimages of a set have the measure of the set.
+- atom: ana.measure.continuity
+  capability: apply
+  reason: The measures of a decreasing sequence of sets tend to the measure of the intersection.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $C$ be measurable and $N\ge0$.
+  title: Few points of a cell wait long
+- id: s2
+  output: For $m\ge1$ let $G_m$ be the set of the points that are in their own cell again after some $n$ with $1\le
+    n\le Km^d$.
+  title: Most points are back in their own cell in time
+  after:
+  - s1
+- id: s3
+  output: The set $G$ of the points that belong to $G_m$ for infinitely many $m$ satisfies $\mu(G)\ge1-\frac1K$.
+  title: For infinitely many sizes of the cells
+  after:
+  - s2
+- id: s4
+  output: Every $x\in G$ has the property in (a).
+  title: From cells to distances
+  after:
+  - s3
+- id: s5
+  output: Part (b) holds.
+  title: Almost every point
+  after:
+  - s4
+hypotheses:
+- hypothesis: $\mu(X)=1$
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $T$ preserves $\mu$
+  used_in:
+  - s1
+- hypothesis: $X$ is the cube of dimension $d$
+  used_in:
+  - s2
+  - s4
+lean:
+  path: lean/Arche/Lessons/Next/N14Return/Rate.lean
+  declaration: Arche.Lessons.Next.N14Return.Rate.rate
+  scope: 'Both parts, for every d ≥ 1, every measure of total mass 1 on the Borel sets of the cube [0,1]^d (a subtype
+    of EuclideanSpace ℝ (Fin d)) and every measure-preserving map T of the cube, which need not be continuous. The
+    proof follows the five steps: the disjoint preimages of the points that wait longer than N steps, the m^d half-open
+    cells, the decreasing unions with Mathlib''s continuity of measures, the case of unbounded times and the case
+    of one repeated time with a periodic point, and the exceptions outside every G. The condition r_C(x) > N is
+    written as “not in C at the times 1, …, N”. The remarks on Boshernitzan''s original theorem are not formalised.'

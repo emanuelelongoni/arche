@@ -12,3 +12,10 @@ source:
   last: 682
 references:
 - grp.series.cancellation-and-roots
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The claim compares the direct products $G \times H$ and $G \times K$ of groups.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Both the hypothesis $G \times H \cong G \times K$ and the conclusion $H \cong K$ are statements about isomorphic groups.

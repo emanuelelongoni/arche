@@ -1,0 +1,47 @@
+id: top.orbits.false-small-steps.witness
+kind: witness
+cluster: top-orbits
+status: draft
+title: Round and round with harmonic steps
+gist: On a cylinder a point sinks towards the rim and is carried round it for ever, by one half, one third, one
+  quarter.
+body: |-
+  *The example*
+
+  Let $X=[0,1]\times\mathbb R/\mathbb Z$, a cylinder with points $(s,\theta)$. As the distance of two points take $|s-s'|$ plus the length of the shorter arc between $\theta$ and $\theta'$. This space is compact. Let
+  $$T(s,\theta)=\Bigl(\frac s{1+s},\ \theta+s\Bigr).$$
+  This map is continuous, and it leaves every point $(0,\theta)$ of the rim where it is.
+
+  *Why it refutes the claim*
+
+  Start at $x=(1,0)$. If $s=\frac1{n+1}$, then $\frac s{1+s}=\frac1{n+2}$. So by induction $T^n(x)=\bigl(\frac1{n+1},H_n\bigr)$ with $H_n=1+\frac12+\cdots+\frac1n$ and $H_0=0$. The distance from $T^n(x)$ to $T^{n+1}(x)$ is at most $\frac1{n+1}-\frac1{n+2}+\frac1{n+1}$ and tends to $0$.
+
+  The orbit does not converge. The numbers $H_n$ grow beyond every bound, with steps that tend to $0$. Let $\theta$ be a real number, $\varepsilon>0$ and $N\ge0$ with $\frac2{N+1}<\varepsilon$. Choose an integer $m$ with $\theta+m>H_N$, and let $n$ be the last index with $H_n\le\theta+m$. Then $n\ge N$, and $\theta+m-H_n<\frac1{n+1}$. The height of $T^n(x)$ is $\frac1{n+1}$ too, so the distance from $T^n(x)$ to $(0,\theta)$ is less than $\frac2{n+1}<\varepsilon$. So every point $(0,\theta)$ of the rim lies in $\omega(x)$. If the orbit converged, there would be only one limit point.
+
+  *Where the argument breaks*
+
+  If the steps are bounded by a geometric series, the orbit is a Cauchy sequence. Here the steps tend to $0$, but their sum is infinite. All points of the limit set are fixed. The orbit passes each of them again and again, more slowly each time, and stays at none.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: top.orbits.false-small-steps
+requires:
+- atom: top.orbits.limit-set
+  capability: apply
+  reason: Find the points that are approached again and again.
+parts:
+- id: the-example
+  title: The example
+- id: why-it-refutes-the-claim
+  title: Why it refutes the claim
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/Next/N14Orbits/FalseSmallSteps.lean
+  declaration: Arche.Lessons.Next.N14Orbits.FalseSmallSteps.witness
+  scope: The cylinder [0,1] × ℝ/ℤ is compact, T is continuous and fixes the rim, the orbit of (1,0) is (1/(n+1),
+    H_n) with steps that tend to 0, its limit set is exactly the rim, it does not converge, the sum of its steps
+    is infinite, and so the claim is false; the rim is approached as in the prose, by the last n with H_n ≤ θ+m.
+    The space carries the maximum of the two distances instead of their sum; the bound for the steps and their limit
+    0 are proved for the sum as well.

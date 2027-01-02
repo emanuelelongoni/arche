@@ -14,3 +14,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.complement
+  capability: read
+  reason: The data are a normal subgroup $N$ and one complement $H$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The assertion involves the normaliser $N_G(H)$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The assertion and the count use the centraliser $C_N(H)$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The hypothesis says every complement of $N$ is conjugate to $H$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The number of complements is expressed as the index $[N:C_N(H)]$.

@@ -1,0 +1,23 @@
+id: nt.finite-equations.two-is-a-cube
+kind: statement
+cluster: nt-finite-equations
+status: draft
+title: When two is a cube modulo a prime
+gist: Among the primes that are one modulo three, exactly those of the form u² + 27v² divide a number x³ − 2.
+body: |-
+  (Gauss) Let $p$ be a prime number with $p\equiv1\pmod3$. There is an integer $x$ such that $p$ divides $x^3-2$ if and only if there are integers $u,v$ with
+  $$p=u^2+27v^2 .$$
+  In this case exactly three classes $x$ modulo $p$ have the property.
+
+  For $p=3$ and for every prime $p\equiv2\pmod3$ there is exactly one such class.
+
+  So $31=2^2+27$, $43=4^2+27$, $109=1+27\cdot2^2$ and $127=10^2+27$ divide such numbers, and $7$, $13$, $19$ and $37$ do not.
+source:
+  path: docs/commissions/trust-2026-12/09-numbers.md
+  original: true
+references: []
+relations:
+- relation: contrasts-with
+  target: nt.reciprocity.two
+  reason: For squares the remainder modulo $8$ decides whether $2$ is one. For cubes a form decides, and no remainder
+    does.

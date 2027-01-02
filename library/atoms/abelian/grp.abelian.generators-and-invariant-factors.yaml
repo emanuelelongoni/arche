@@ -16,8 +16,21 @@ source:
   first: 150
   last: 159
 references: []
+requires:
+- atom: grp.abelian.minimal-number-of-generators
+  capability: read
+  reason: The theorem computes $d(G)$, the least number of generators.
+- atom: grp.abelian.invariant-factors
+  capability: read
+  reason: The number $r$ and the chain $d_1 \mid \cdots \mid d_r$ are the invariant factors of $G$.
+- atom: grp.abelian.elementary-divisors
+  capability: read
+  reason: The count $m_p$ is of the elementary divisors of $G$ that are powers of $p$.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The formula counts the elements of the subgroup $G[p]$.
 relations:
 - relation: uses
   target: grp.abelian.subgroups-of-n-generated
-  reason: Proof B bounds d(G) from below by d(G[p]), using that a subgroup of an n-generated abelian group
+  reason: The p-torsion proof bounds d(G) from below by d(G[p]), using that a subgroup of an n-generated abelian group
     is n-generated.

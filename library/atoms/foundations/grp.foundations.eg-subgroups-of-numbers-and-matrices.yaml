@@ -19,3 +19,25 @@ references:
 - grp.foundations.eg-invertible-matrices
 - grp.foundations.subgroup-tests
 - grp.zoo.circle
+requires:
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Every inclusion is checked with the subgroup tests, for instance the extremes by statement 2.
+- atom: grp.foundations.eg-invertible-matrices
+  capability: apply
+  reason: It defines the general linear group of real matrices and states the determinant criterion for their invertibility, which is used in the matrix inclusion.
+- atom: grp.zoo.circle
+  capability: apply
+  reason: 'It supplies the circle group $\lbrace z : |z| = 1 \rbrace$ and the $n$-th roots of unity $\mu_n$.'
+- atom: lin.exterior.adjugate
+  capability: apply
+  reason: The formula $(\det B)^{-1} \operatorname{adj} B$ shows that a real invertible $B$ has a real inverse.
+- atom: lin.exterior.multiplicative
+  capability: apply
+  reason: The determinant rule gives $\det(A B^{-1}) = \det A / \det B = 1$ and $\det(AB) = 4$.
+- atom: grp.foundations.eg-number-systems
+  capability: read
+  reason: It supplies the complex numbers $\mathbb{C}$ used in $\mathbb{C}^{\ast}$, the unit circle and the roots of unity.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: It gives $(z w^{-1})^n = z^n (w^n)^{-1} = 1$ for the roots of unity.

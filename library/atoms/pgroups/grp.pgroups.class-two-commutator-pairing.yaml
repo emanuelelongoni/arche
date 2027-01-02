@@ -20,6 +20,25 @@ source:
   first: 149
   last: 162
 references: []
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The pairing sends a pair of cosets to the commutator $[x, y]$ of representatives.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The group $G'$ is assumed central and receives the values of $\beta$, which generate it.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Both the hypothesis $G' \le Z(G)$ and the definition of $V = G/Z$ use the centre.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The pairing is defined on the quotient $V = G/Z$, so it must not depend on the chosen representatives.
+- atom: grp.nilpotent.alternating-pairing
+  capability: read
+  reason: It explains what it means for a map such as $\beta$ to be multiplicative in each variable, alternating and with trivial radical.
+- atom: grp.pgroups.elementary-abelian
+  capability: read
+  reason: The last assertion turns an elementary abelian $V$ into a vector space over $\mathbb{F}_p$.
 relations:
 - relation: illuminates
   target: grp.zoo.heisenberg-p

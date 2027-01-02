@@ -1,0 +1,17 @@
+id: ana.ends.false-formal
+kind: refuted-claim
+cluster: ana-ends
+status: draft
+title: If every coefficient fits, the series is a solution
+gist: One can often calculate a power series coefficient by coefficient. One might expect that it converges at least near
+  the point.
+body: Let $A,B,C$ be polynomials with $A\ne0$, and let $\sum_{n\ge0}a_nx^n$ be a power series for which $A\,u''+B\,u'+C\,u=0$
+  holds coefficient by coefficient. Then the series converges for some $x\ne0$.
+source:
+  path: docs/proposals/levels/designs/two-ends.yaml
+  original: true
+references: []
+requires:
+- atom: ana.ends.power-series
+  capability: read
+  reason: Know the case in which the series does converge.

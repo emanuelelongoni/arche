@@ -2,11 +2,11 @@ id: grp.zoo.elementary-abelian-subgroup-count.proof-count-ordered-bases.comparis
 kind: comparison
 cluster: zoo
 status: draft
-body: '**Comparing the two proofs.** Proof A uses only Lagrange''s theorem and the fact that distinct
+body: '**Comparing the two proofs.** The vector-sharing proof uses only Lagrange''s theorem and the fact that distinct
   subgroups of prime order meet only in the identity; no linear algebra. It reaches order $p$ and therefore
-  settles $C_p \times C_p$ entirely. Proof B needs bases and dimension, but it gives every $k$ at once,
-  and with $k = n$ its first count is the order of $GL_n(\mathbb{F}_p)$. Proof A is the case $k = 1$ of
-  Proof B: a subspace of dimension $1$ has $p - 1$ ordered bases, one for each non-zero vector in it.'
+  settles $C_p \times C_p$ entirely. The basis-counting proof needs bases and dimension, but it gives every $k$ at once,
+  and with $k = n$ its first count is the order of $GL_n(\mathbb{F}_p)$. The vector-sharing proof is the case $k = 1$ of
+  the basis-counting proof: a subspace of dimension $1$ has $p - 1$ ordered bases, one for each non-zero vector in it.'
 source:
   path: lessons/groups/zoo/02-klein-four-and-elementary-abelian.md
   first: 347
@@ -15,3 +15,25 @@ source_proof_group:
 - grp.zoo.elementary-abelian-subgroup-count.proof-count-lines-by-nonzero-vectors
 - grp.zoo.elementary-abelian-subgroup-count.proof-count-ordered-bases
 references: []
+requires:
+- atom: grp.zoo.elementary-abelian-subgroup-count.proof-count-lines-by-nonzero-vectors
+  capability: read
+  reason: This is the vector-sharing proof whose use of Lagrange and of intersections of order-$p$ subgroups is compared.
+- atom: grp.zoo.elementary-abelian-subgroup-count.proof-count-ordered-bases
+  capability: read
+  reason: This is the basis-counting proof that gives every $k$ and yields the order of $GL_n(\mathbb{F}_p)$ at $k=n$.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: The vector-sharing proof is said to need only Lagrange's theorem.
+- atom: grp.sylow.elements-of-order-p
+  capability: read
+  reason: The other ingredient named is that distinct subgroups of order $p$ meet only in the identity.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: The basis-counting proof needs the notion of a basis, and the discussion compares bases and dimension.
+- atom: grp.series.finite-bases-have-the-same-cardinality
+  capability: read
+  reason: It says that all bases of a vector space have the same size, which is what makes the dimension used here well defined.
+- atom: grp.linear.order-of-gl
+  capability: read
+  reason: At $k=n$ the first count is identified as the order of $GL_n(\mathbb{F}_p)$.

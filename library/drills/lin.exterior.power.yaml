@@ -1,0 +1,146 @@
+owner: lin.exterior.power
+piles:
+- name: define
+  title: Is it a linear map?
+  show: 2
+  note: '*Linear in each vector, and $0$ for equal ones.* No basis is needed.'
+  items:
+  - id: lin.exterior.power/which-formulas
+    marks:
+      purpose: define-by-a-formula
+      capability: apply
+      about:
+      - lin.exterior.power
+      needs: []
+      world: a real space
+      load: 2
+      belief: A formula in v and w that makes sense defines a map on products.
+    form: choice
+    many: true
+    question: Let $f$ and $g$ be linear functions on a real space $V$, not multiples of each other. Which formulas define
+      a linear map on $\Lambda^2V$ by $v\wedge w\mapsto\ldots$?
+    options:
+    - $f(v)g(w)-f(w)g(v)$
+    - $f(v)g(w)$
+    - $f(w)v-f(v)w$
+    - $f(v)^2w-f(w)^2v$
+    notes:
+    - ''
+    - For $v=w$ it is $f(v)g(v)$, which is not always $0$.
+    - ''
+    - Doubling $v$ does not double it.
+    answer:
+    - 0
+    - 2
+    explanation: 'The first one is $0$ for $v=w$ and linear in each. The second one gives $f(v)g(v)$ for $v=w$. The third
+      one is $f(v)v-f(v)v=0$ for $v=w$ too, and it is linear in each: it is minus the map of this page. The fourth is not
+      linear in $v$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: lin.exterior.power/cut-numbers
+    marks:
+      purpose: calculate-contraction
+      capability: apply
+      about:
+      - lin.exterior.power
+      needs: []
+      world: space
+      load: 2
+      belief: The image is one of the two vectors.
+    form: numbers
+    question: Let $f$ be the third coordinate, $v=(1,0,1)$ and $w=(0,3,2)$. Which number stands in this place of $\iota_f(v\wedge
+      w)=f(v)w-f(w)v$?
+    rows:
+    - first
+    - second
+    - third
+    answer:
+    - -2
+    - 3
+    - 0
+    explanation: $1\cdot(0,3,2)-2\cdot(1,0,1)=(-2,3,0)$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: lin.exterior.power/twice
+    marks:
+      purpose: twice-is-zero
+      capability: apply
+      about:
+      - lin.exterior.power
+      needs: []
+      world: any field
+      load: 3
+      belief: One can go on taking out vectors with the same function.
+    form: choice
+    question: What is $\iota_f(\iota_f(u\wedge v\wedge w))$?
+    options:
+    - $0$
+    - $f(u)f(v)w$
+    - $6f(u)f(v)f(w)$
+    notes:
+    - ''
+    - The other terms are missing, and then all cancel.
+    - The result is a vector, not a number.
+    answer: 0
+    explanation: 'The kernel $U$ of $f$ contains all factors of the image of $\iota_f$: with $e\wedge\alpha+\beta$ the image
+      is $\alpha\in\Lambda^2U$, and $\iota_f$ is $0$ there. Or one multiplies out, and the terms cancel in pairs.'
+    lean:
+      scope: To be written.
+      status: open
+- name: count
+  title: How many?
+  show: 1
+  note: '*One number for each set of $k$ basis vectors.*'
+  items:
+  - id: lin.exterior.power/functions-over-small-field
+    marks:
+      purpose: count-alternating-functions
+      capability: apply
+      about:
+      - lin.exterior.power
+      needs: []
+      world: the field with two elements
+      load: 2
+      belief: There is only one alternating function.
+    form: numbers
+    question: How many alternating functions of two vectors, with values in the field $K$ with two elements, are there on
+      $K^n$? Count $0$ too.
+    rows:
+    - $n=2$
+    - $n=3$
+    - $n=4$
+    answer:
+    - 2
+    - 8
+    - 64
+    explanation: 'One value for each pair of basis vectors: $2^1$, $2^3$, $2^6$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: lin.exterior.power/split-count
+    marks:
+      purpose: split-the-space
+      capability: apply
+      about:
+      - lin.exterior.power
+      needs: []
+      world: any field
+      load: 2
+      belief: The product of a sum is the sum of the products.
+    form: numbers
+    question: $V=U\oplus W$ with $\dim U=2$ and $\dim W=3$. What is the dimension of the part of $\Lambda^3V$ that is spanned
+      by products with exactly this many factors from $U$?
+    rows:
+    - $0$
+    - $1$
+    - $2$
+    answer:
+    - 1
+    - 6
+    - 3
+    explanation: '$\binom2i\binom3{3-i}$: $1$, $2\cdot3$, $1\cdot3$. Together $10=\binom53$.'
+    lean:
+      scope: To be written.
+      status: open

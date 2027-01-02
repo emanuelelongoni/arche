@@ -1,0 +1,39 @@
+id: ring.gauss.residues
+kind: statement
+cluster: ring-gaussian
+status: draft
+title: When is i an ordinary number?
+gist: Modulo a+bi each class contains an ordinary integer exactly if a and b are coprime, and then the residue ring
+  is a ring of remainders.
+body: |-
+  Let $z=a+bi$ be a nonzero Gaussian integer and $N=a^2+b^2$. The following are equivalent.
+
+  (a) The numbers $a$ and $b$ are coprime.
+
+  (b) Every class of $\mathbb Z[i]/(z)$ contains an integer.
+
+  (c) There is an integer $c$ with $i\equiv c\pmod z$.
+
+  If they hold, then $b$ can be inverted modulo $N$, and with an integer $c$ such that $bc\equiv-a\pmod N$ the map
+  $$\mathbb Z[i]/(z)\longrightarrow\mathbb Z/N,\qquad x+yi\longmapsto x+cy$$
+  is an isomorphism of rings.
+
+  For example $i\equiv-2$ modulo $2+i$, and $\mathbb Z[i]/(2+i)\cong\mathbb Z/5$ by $x+yi\mapsto x-2y$. Modulo $3+4i$ we get $i\equiv18$ and the ring $\mathbb Z/25$. Modulo $5$ there are $25$ classes too, but no integer is congruent to $i$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.residues.gaussian-norm
+  capability: read
+  reason: The norm of a+bi is a²+b².
+- atom: ring.quotient.ring
+  capability: read
+  reason: The classes modulo a+bi form a ring.
+relations:
+- relation: uses
+  target: ring.quadratic.residue-count
+  reason: The number of classes is taken from there.
+- relation: illuminates
+  target: ring.gauss.three-worlds
+  reason: Modulo 5 there is no such number, while modulo 2+i there is one.

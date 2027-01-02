@@ -1,0 +1,26 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Standing and walking
+  ask: Why does $m + n = n + m$ need a proof at all?
+  say: 'In $m + n$ the two numbers have different parts: one stands at $m$ and walks $n$ steps. The definition, $m + 0 = m$ and $m +
+    s(n) = s(m + n)$, says only what happens if the second number goes on. That another walk, from $n$ on with $m$ steps, ends at the
+    same place is not in it.'
+- part: The same beginning, the same step
+  ask: How does one show that two maps on the natural numbers are equal, and which two small claims does this need for $m + n = n +
+    m$?
+  say: One shows that they begin with the same value, and get from each value to the next by the same rule, for only one map does that.
+    If $n$ runs, $m + n$ begins with $m$ and goes one step on each time. That $n + m$ does the same needs $0 + m = m$ and $s(n) + m
+    = s(n + m)$.
+- part: Bags of apples
+  ask: 'What makes $m \cdot n = n \cdot m$ true, if $m \cdot n$ means: put down a bag with $m$ apples, $n$ times?'
+  say: 'One more apple in each of $m$ bags is $m$ more apples: $s(n) \cdot m = n \cdot m + m$. So both sides begin with $0$, and both
+    get $m$ more whenever $n$ goes on. To prove it one uses that in sums the order and the brackets do not matter.'
+- part: Where it stops
+  ask: Why does the proof not go over from products to powers? And what does go over?
+  say: $m^n$ begins with $1$ and is multiplied by $m$ at each step. $n^m$ begins with $0$ for $m \ne 0$, and from it to $(n + 1)^m$
+    there is no such simple rule. What goes over is $k^{m + n} = k^m \cdot k^n$ and $(k^m)^n = k^{m \cdot n}$, since there both sides
+    have the same beginning and the same step.
+- part: Why, then?
+  ask: What have sums and products that powers have not?
+  say: 'In a sum and in a product both numbers count repetitions of one and the same step, and repetitions of one thing never get into
+    each other''s way: $g^m \circ g^n = g^n \circ g^m$ for every map $g$ from a set to itself. In a power only the exponent counts.
+    Two different things may get into each other''s way, but they need not.'

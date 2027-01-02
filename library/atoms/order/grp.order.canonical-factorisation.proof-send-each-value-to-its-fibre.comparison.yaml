@@ -2,9 +2,9 @@ id: grp.order.canonical-factorisation.proof-send-each-value-to-its-fibre.compari
 kind: comparison
 cluster: order
 status: draft
-body: '**Comparing the two proofs.** Proof A is an application of the theorem on maps on classes and so
+body: '**Comparing the two proofs.** The kernel-relation proof is an application of the theorem on maps on classes and so
   shows the factorisation as a special case of the universal property; it generalises to any relation
-  contained in the kernel, giving a surjection in place of a bijection. Proof B avoids the quotient as
+  contained in the kernel, giving a surjection in place of a bijection. The inverse-first proof avoids the quotient as
   a source altogether. It defines the map out of the image, where there is nothing to check, and inverts
   it. This is the move of defining a map in the direction in which it needs no choice and no check, and
   it is often the shorter route when an inverse is wanted anyway.'
@@ -16,3 +16,19 @@ source_proof_group:
 - grp.order.canonical-factorisation.proof-quotient-by-the-kernel
 - grp.order.canonical-factorisation.proof-send-each-value-to-its-fibre
 references: []
+requires:
+- atom: grp.order.canonical-factorisation.proof-quotient-by-the-kernel
+  capability: reconstruct
+  reason: It is the kernel-relation proof that applies the theorem on maps on classes.
+- atom: grp.order.canonical-factorisation.proof-send-each-value-to-its-fibre
+  capability: reconstruct
+  reason: It is the inverse-first proof acting on the image rather than on the quotient.
+- atom: grp.order.quotient-set
+  capability: read
+  reason: The first proof forms the quotient by the relation of having the same value.
+- atom: grp.order.kernel-of-a-map
+  capability: read
+  reason: The generalisation replaces the kernel by any relation contained in it.
+- atom: grp.order.well-defined-map
+  capability: apply
+  reason: The first proof is an application of the theorem on maps on classes.

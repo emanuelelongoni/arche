@@ -3,7 +3,7 @@ kind: proof
 cluster: ana-series
 status: draft
 title: Bounded terms a little farther out
-gist: If the terms are bounded at some distance, they shrink geometrically at every smaller distance.
+gist: If the terms are bounded at some distance, at every smaller distance their absolute values are at most the terms of a convergent geometric series.
 body: |-
   *The idea*
 
@@ -15,12 +15,19 @@ body: |-
 
   *Step 2.* The series diverges for $|z|>R$. By the definition of $R$ the numbers $|c_n||z|^n$ are not bounded, so the terms do not tend to $0$.
 
-  *Step 3.* If $\sqrt[n]{|c_n|}\to L$, then $R=\frac1L$. We have $\sqrt[n]{|c_nz^n|}\to L|z|$. By [[ana.series.ratio-root]] the series converges absolutely if $L|z|<1$ and diverges if $L|z|>1$. Together with the first two steps this determines $R$. $\blacksquare$
+  *Step 3.* If $\sqrt[n]{|c_n|}\to L$, then $R=\frac1L$. We have $\sqrt[n]{|c_nz^n|}\to L|z|$. By [[ana.series.ratio-root]] the series converges absolutely if $L|z|<1$ and diverges if $L|z|>1$. If $R$ and $\frac1L$ were different, there would be a $z$ whose absolute value lies strictly between them, and there the first two steps and the root test would contradict each other. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
 references: []
 proves: ana.series.radius
+techniques:
+- atom: tech.compare-with-a-known-one
+  citation: If $|c_n|r^n\le M$ for all $n$ and $|z|<r$, the terms at $z$ are at most $M\bigl(\frac{|z|}r\bigr)^n$.
+    These are the terms of a convergent geometric series.
+  distance: 1
+  span:
+  - s1
 requires:
 - atom: ana.series.comparison-test
   capability: apply

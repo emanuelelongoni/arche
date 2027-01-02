@@ -48,11 +48,84 @@ references:
 - tech.follow-a-sylow-into-subgroup-or-quotient
 - tech.identify-by-a-faithful-action-and-order
 - tech.list-the-possible-kernels
+requires:
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: For the action on subgroups by conjugation the stabiliser of a Sylow $5$-subgroup $P$ is its normaliser $N_G(P)$.
+- atom: grp.actions.kernel-is-intersection-of-stabilisers
+  capability: apply
+  reason: Because $K$ is the kernel of the conjugation action, it is the intersection of the stabilisers, hence of the groups $N_G(P)$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Being the kernel of a homomorphism, $K$ is normal in $G$, as the argument uses when it contains conjugates.
+- atom: grp.sylow.sylow-count-factorial
+  capability: apply
+  reason: The theorem identifies $K$ as the intersection of the normalisers $N_G(P)$ of the Sylow $5$-subgroups and shows that this kernel is normal in $G$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem gives both that $|K|$ divides $20$ and that $|G/K|=30$ when $|K|=4$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient $G/K$ is treated as a group of order $30$, and subgroups such as $PK/K$ are compared inside it.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: A normal Sylow $5$-subgroup of $N_G(P)$ is the only subgroup of order $5$ there, and uniqueness in the group of order $20$ gives $P=Q$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: If $5$ divides $|K|$, Cauchy's theorem produces a subgroup $Q$ of order $5$ inside $K$.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: All six Sylow $5$-subgroups of $G$ are conjugate, so a normal subgroup containing $Q$ must contain them all.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality of $K$ means that it contains every conjugate of $Q$, which is why it would contain all six Sylow $5$-subgroups.
+- atom: grp.sylow.sylow-of-quotient
+  capability: apply
+  reason: The Sylow $5$-subgroups of $G/K$ are exactly the subgroups $PK/K$ for the Sylow $5$-subgroups $P$ of $G$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Equality of the quotient subgroups $PK/K=QK/K$ corresponds to equality $PK=QK$ in $G$.
+- atom: grp.cosets.normalising-product
+  capability: apply
+  reason: Since $K$ is normal, it is normalised by $P$, so the product $PK$ is a subgroup of $G$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The formula gives $|PK|=|P||K|/|P\cap K|$, which is the value $20$ used in the contradiction.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: The orders $5$ and $4$ are coprime, so $P\cap K$ is the identity and the product formula yields $20$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: In a group of order $20$ it gives $n_5\mid 4$ and $n_5\equiv 1\pmod 5$, forcing $n_5=1$.
+- atom: grp.sylow.order-30
+  capability: apply
+  reason: A group of order $30$ has a unique Sylow $5$-subgroup, contradicting the six Sylow $5$-subgroups found in $G/K$.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: Numbering the six Sylow $5$-subgroups gives the homomorphism $\varphi:G\to S_6$, and the coset action gives $\psi:S_6\to S_6$.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Trivial $K$ makes $\varphi$ injective, and the trivial kernel of the coset action makes $\psi$ injective.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: The action of $S_6$ on the six left cosets of $J$ has a kernel that is normal in $S_6$ and lies in $J$.
+- atom: grp.permutations.normal-subgroups-of-sn
+  capability: apply
+  reason: The normal subgroups of $S_6$ are only the trivial group, $A_6$ and $S_6$, which forces the kernel of the coset action to be trivial.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The group $A_6$ has order $360$, which is larger than $|J|=120$, so $A_6$ cannot lie in $J$.
+- atom: grp.sylow.simple-of-order-60.proof-six-sylow-5-subgroups
+  capability: apply
+  reason: Its Step 3 identifies the subgroup $\psi(J)$ inside $\psi(S_6)=S_6$ as the permutations fixing $6$, hence as the symmetric group on the other five points.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: Counting the $5$-cycles of $S_5$ gives the stated value $n_5=6$ for $S_5$ in part (c).
 annotations:
   technique_note:
   - '[[tech.follow-a-sylow-into-subgroup-or-quotient]], [[tech.list-the-possible-kernels]], [[tech.identify-by-a-faithful-action-and-order]],
     [[tech.act-on-cosets]].'
   related_uses:
-  - Part (b) is Proof B of [[grp.sylow.simple-of-order-60]] with $S_6$ in place of $A_6$; following Sylow
+  - Part (b) is the six-subgroups proof of [[grp.sylow.simple-of-order-60]] with $S_6$ in place of $A_6$; following Sylow
     subgroups into a quotient is [[grp.sylow.sylow-of-quotient]]; the find-flaw of Exercise 7 assumes
     $K$ trivial without proof.

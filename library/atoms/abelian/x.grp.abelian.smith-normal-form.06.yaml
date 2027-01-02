@@ -12,3 +12,10 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The question asks for a finitely generated abelian group, so a finite generating set is the notion to be understood.
+- atom: grp.abelian.torsion-subgroup
+  capability: read
+  reason: The question asks whether such a group can have an infinite torsion subgroup.

@@ -20,3 +20,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The argument works with the faithful representation $\rho \colon G \to GL(V)$ and with homomorphisms of representations.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The group $Z(G)$ whose cyclicity is in question is the centre of $G$.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: read
+  reason: Step (5) asserts that a finite subgroup of $\mathbb{C}^{\times}$ is cyclic, and that assertion is quoted for examination.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The conclusion that $Z(G)$ is cyclic uses the meaning of a cyclic group.

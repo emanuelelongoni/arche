@@ -11,6 +11,16 @@ source:
   first: 182
   last: 186
 references: []
+requires:
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The statement bounds the length of a chain and the height of the subgroup poset.
+- atom: grp.foundations.hasse-diagram
+  capability: read
+  reason: The poset in question is the subgroup lattice ordered by inclusion.
+- atom: grp.cosets.index
+  capability: read
+  reason: The equality case is described by the indices $[H_{i+1}:H_i]$ being prime.
 relations:
 - relation: uses
   target: grp.cosets.index-multiplicative

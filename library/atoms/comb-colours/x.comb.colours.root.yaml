@@ -1,0 +1,23 @@
+id: x.comb.colours.root
+kind: problem
+cluster: comb-colours
+status: draft
+title: Without a triangle a root is enough
+gist: Show that a graph with n vertices and without triangles has a colouring with about twice the root of n colours.
+body: |-
+  Let $G$ be a graph with $n\ge1$ vertices and without triangles.
+
+  (a) Show that $G$ has a colouring with at most $\lfloor\sqrt n\rfloor+\lceil\sqrt n\rceil$ colours in which neighbours have different colours.
+
+  (b) Conclude that a graph without triangles that needs more than $20$ colours has more than $100$ vertices.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.colouring
+  capability: apply
+  reason: It colours a graph with small degrees.
+cue: named
+difficulty:
+- idea

@@ -28,3 +28,16 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The question concerns the group $PSL_2(\mathbb F_q)$ and its definition.
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The projective line and its Möbius maps are the setting of the faithful action on $q+1$ points and of the table.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Part (a) assumes a non-abelian simple group, so its definition through normal subgroups is needed.
+- atom: grp.actions.action
+  capability: read
+  reason: It defines an action of a group on a set, the notion used when the question asks about a faithful action on $m$ points.

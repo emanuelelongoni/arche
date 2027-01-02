@@ -1,0 +1,20 @@
+id: prob.averages.many-from-one
+kind: statement
+cluster: prob-averages
+status: draft
+title: Endless tosses carry every sequence of independent variables
+gist: One coin, tossed for ever, is enough to build independent random variables with any laws that one likes.
+body: Let $P$ be the probability of endless tosses of a fair coin on the set $C$ of sequences of zeros and ones.
+  Let $\mu_1,\mu_2,\ldots$ be probability measures on the Borel sets of $\mathbb R$. Then there are independent
+  random variables $X_1,X_2,\ldots$ on $C$ such that $P(X_i\in B)=\mu_i(B)$ for every $i$ and every Borel set $B$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.chance.endless
+  capability: read
+  reason: The chances of endless fair tossing.
+- atom: ana.measure.probability
+  capability: read
+  reason: Independence of infinitely many random variables.

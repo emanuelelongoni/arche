@@ -3,7 +3,7 @@ kind: proof
 cluster: sylow
 status: draft
 body: |-
-  **Proof B of the theorem on normal subgroups (maximality, then conjugacy).**
+  **Proof of the theorem on normal subgroups (maximality, then conjugacy).**
 
   *Idea.* Do (b) first, by maximality alone: a Sylow subgroup of $N$ lies in a Sylow subgroup of $G$, and cannot be smaller than its intersection with $N$. Then every Sylow subgroup of $G$ is a conjugate of one that meets $N$ well, and conjugation by an element of $G$ is an automorphism of $N$.
 
@@ -13,30 +13,30 @@ body: |-
 
   $$P \cap N = gP'g^{-1} \cap gNg^{-1} = g (P' \cap N) g^{-1} = gQg^{-1} .$$
 
-  Conjugation by $g$ restricts to an automorphism of $N$, as in Proof A of the Frattini argument, so $gQg^{-1} \in \operatorname{Syl}_p(N)$ by [[grp.sylow.first-facts]] (b) in $N$.
+  Conjugation by $g$ restricts to an automorphism of $N$, as in the conjugation proof of the Frattini argument, so $gQg^{-1} \in \operatorname{Syl}_p(N)$ by [[grp.sylow.first-facts]] (b) in $N$.
 
   *(c).* Set $Q=P\cap N$. As $N$ is normal, $N_G(P)\le N_G(Q)$. By [[grp.sylow.frattini-argument]], $n_p(N)=[G:N_G(Q)]$. By [[grp.sylow.counting]], $n_p(G)=[G:N_G(P)]$. Multiplying indices gives $n_p(G)=n_p(N)[N_G(Q):N_G(P)]$.
 
 
 
-  *Comparing the two proofs.* Proof A uses the orders of Sylow subgroups (formulation B) and the arithmetic of indices; it never uses conjugacy for (a), and it gives the extra fact $[N : P \cap N] = [PN : P]$. Proof B uses no orders at all: maximality and conjugacy suffice. Proof A carries over word for word to a Hall $\pi$-subgroup $K$ of $G$ (one whose order and index are coprime, with every prime of $|K|$ in a set $\pi$): $[N : K \cap N] = [KN : K]$ divides $[G : K]$, so $K \cap N$ is a Hall $\pi$-subgroup of $N$. Proof B does not, because a maximal $\pi$-subgroup need not be a Hall subgroup. Part (c) rests on the Frattini argument in both.
+  *Comparing the two proofs.* The index proof uses the orders of Sylow subgroups (formulation B) and the arithmetic of indices; it never uses conjugacy for (a), and it gives the extra fact $[N : P \cap N] = [PN : P]$. The conjugacy proof uses no orders at all: maximality and conjugacy suffice. The index proof carries over word for word to a Hall $\pi$-subgroup $K$ of $G$ (one whose order and index are coprime, with every prime of $|K|$ in a set $\pi$): $[N : K \cap N] = [KN : K]$ divides $[G : K]$, so $K \cap N$ is a Hall $\pi$-subgroup of $N$. The conjugacy proof does not, because a maximal $\pi$-subgroup need not be a Hall subgroup. Part (c) rests on the Frattini argument in both.
 source:
   path: lessons/groups/sylow/04-normalisers-and-inheritance.md
   first: 348
   last: 368
 cited_uses:
 - atom: grp.cosets.normal-subgroup
-  citation: '[[grp.sylow.first-facts]] (a) and (b), [[grp.sylow.conjugacy]], [[grp.cosets.normal-subgroup]];
-    for (c), [[grp.sylow.frattini-argument]].'
+  citation: '[[grp.sylow.first-facts]] (a) and (b), [[grp.sylow.conjugacy]], [[grp.cosets.normal-subgroup]]; for
+    (c), [[grp.sylow.frattini-argument]].'
 - atom: grp.sylow.conjugacy
-  citation: '[[grp.sylow.first-facts]] (a) and (b), [[grp.sylow.conjugacy]], [[grp.cosets.normal-subgroup]];
-    for (c), [[grp.sylow.frattini-argument]].'
+  citation: '[[grp.sylow.first-facts]] (a) and (b), [[grp.sylow.conjugacy]], [[grp.cosets.normal-subgroup]]; for
+    (c), [[grp.sylow.frattini-argument]].'
 - atom: grp.sylow.first-facts
-  citation: '[[grp.sylow.first-facts]] (a) and (b), [[grp.sylow.conjugacy]], [[grp.cosets.normal-subgroup]];
-    for (c), [[grp.sylow.frattini-argument]].'
+  citation: '[[grp.sylow.first-facts]] (a) and (b), [[grp.sylow.conjugacy]], [[grp.cosets.normal-subgroup]]; for
+    (c), [[grp.sylow.frattini-argument]].'
 - atom: grp.sylow.frattini-argument
-  citation: '[[grp.sylow.first-facts]] (a) and (b), [[grp.sylow.conjugacy]], [[grp.cosets.normal-subgroup]];
-    for (c), [[grp.sylow.frattini-argument]].'
+  citation: '[[grp.sylow.first-facts]] (a) and (b), [[grp.sylow.conjugacy]], [[grp.cosets.normal-subgroup]]; for
+    (c), [[grp.sylow.frattini-argument]].'
 proves: grp.sylow.sylow-of-normal-subgroup
 scope_review: reconciled
 references:
@@ -46,15 +46,19 @@ references:
 - grp.sylow.frattini-argument
 annotations:
   uses_note:
-  - '[[grp.sylow.first-facts]] (a) and (b), [[grp.sylow.conjugacy]], [[grp.cosets.normal-subgroup]]; for
-    (c), [[grp.sylow.frattini-argument]].'
+  - '[[grp.sylow.first-facts]] (a) and (b), [[grp.sylow.conjugacy]], [[grp.cosets.normal-subgroup]]; for (c), [[grp.sylow.frattini-argument]].'
   packaging:
   - Direct.
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: Some Sylow subgroup $P'$ of $G$ meets $N$ in a Sylow subgroup of $N$. Conjugation carries $P'$ to $P$
+    and $N$ to itself, so $P \cap N$ is a Sylow subgroup of $N$ too.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.sylow.first-facts
   capability: apply
-  reason: A Sylow subgroup of N can be enlarged to a maximal p-subgroup of G, and automorphisms of N preserve
-    them.
+  reason: A Sylow subgroup of N can be enlarged to a maximal p-subgroup of G, and automorphisms of N preserve them.
 - atom: grp.sylow.conjugacy
   capability: apply
   reason: Every Sylow subgroup of G is conjugate to one whose intersection with N is Sylow in N.
@@ -63,8 +67,13 @@ requires:
   reason: The orbit of the intersection in G consists of all Sylow subgroups of N.
 - atom: grp.sylow.counting
   capability: apply
-  reason: The orbit of P counts all Sylow subgroups of G, so the inclusion of normalisers proves the stated
-    ratio.
+  reason: The orbit of P counts all Sylow subgroups of G, so the inclusion of normalisers proves the stated ratio.
 - atom: grp.cosets.index-multiplicative
   capability: apply
   reason: The factorisation through the two normalisers gives the quotient of their orbit sizes.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/NormalSubgroupInheritance.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.NormalSubgroupInheritance.by_maximality
+  scope: 'Parts (a), (b) and (c), by the route of the prose: (b) by maximality alone (proved for an arbitrary subgroup
+    N), then (a) by conjugacy in G and the automorphism of N given by conjugation, then (c) from the Frattini argument.
+    The closing comparison of the two proofs, with its remark on Hall subgroups, is not included.'

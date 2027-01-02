@@ -28,6 +28,13 @@ references:
 - grp.zoo.dn
 - grp.zoo.infinite-dihedral
 - tech.reach-a-known-generating-set
+requires:
+- atom: grp.pgroups.two-groups-of-maximal-class-data
+  capability: apply
+  reason: It lists the involutions in $Q_{2^n}$, $SD_{2^n}$ and $M_{2^n}$, and shows that in $D_{2^n}$ every element $x^cy$ is an involution.
+- atom: grp.foundations.involution
+  capability: read
+  reason: An involution is an element of order $2$, which is the type of generating elements asked for.
 annotations:
   technique_note:
   - '[[tech.reach-a-known-generating-set]] for the dihedral group: from $y$ and $xy$ one builds the known

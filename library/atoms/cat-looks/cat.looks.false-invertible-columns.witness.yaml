@@ -1,0 +1,50 @@
+id: cat.looks.false-invertible-columns.witness
+kind: witness
+cluster: cat-looks
+status: draft
+title: Multiply a table by its rank
+gist: The rank of a table does not change under column operations that can be undone, so multiplying by it is allowed,
+  and it is no matrix.
+body: |-
+  *The example*
+
+  Let $n=2$ and $\rho_k(A)=\operatorname{rank}(A)\,A$.
+
+  *The argument*
+
+  *Step 1.* We have $\rho_k(AQ)=\rho_k(A)Q$ for every invertible $k\times k$ matrix $Q$. The columns of $AQ$ are combinations of the columns of $A$. Since $A=(AQ)Q^{-1}$, the columns of $A$ are combinations of those of $AQ$. So both span the same space and have the same rank, and $\operatorname{rank}(AQ)\,AQ=(\operatorname{rank}(A)\,A)Q$.
+
+  *Step 2.* There is no $M$ with $\rho_k(A)=MA$ for all $k$ and $A$. For $A=I_2$ we would get $M=2I_2$. But $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ has rank $1$, so $\rho_2(A)=A\ne2A$. $\blacksquare$
+
+  *Remarks*
+
+  The proof for all matrices $Q$ puts $A$ itself in the place of $Q$. Here this is forbidden when $A$ is not invertible, and such an $A$ shows the failure. All square matrices $Q$ together would not be enough either: multiplying each table by the number of its columns agrees with every square $Q$ and is no matrix.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: cat.looks.false-invertible-columns
+requires:
+- atom: lin.bases.matrix-laws
+  capability: apply
+  reason: Matrices are multiplied and compared.
+parts:
+- id: the-example
+  title: The example
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $\rho_k(AQ)=\rho_k(A)Q$ for every invertible $k\times k$ matrix $Q$.
+  title: The rule agrees with invertible matrices
+- id: s2
+  output: There is no $M$ with $\rho_k(A)=MA$ for all $k$ and $A$.
+  title: The rule is no matrix
+lean:
+  path: lean/Arche/Lessons/Next/N6Looks/RowRules.lean
+  declaration: Arche.Lessons.Next.N6Looks.RowRules.false_invertible_columns
+  scope: The rule rank(A)A on real matrices with two rows agrees with every invertible matrix from the right and
+    is no matrix, so the claim for all n and all rules is false. The equality of ranks is proved as in the prose,
+    from the two inclusions of the column spaces. The closing remark is not formalised.

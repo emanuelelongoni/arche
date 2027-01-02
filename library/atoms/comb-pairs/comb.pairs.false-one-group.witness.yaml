@@ -1,0 +1,39 @@
+id: comb.pairs.false-one-group.witness
+kind: witness
+cluster: comb-pairs
+status: draft
+title: Two triangles, also joined together
+gist: Two separate triangles satisfy the condition and cannot be paired, and a connected graph with eight vertices
+  does the same.
+body: |-
+  *Two examples*
+
+  Let $G$ consist of two triangles without an edge between them. It has $6$ vertices. Send each vertex to the next one in its triangle. This is a permutation along edges, so every set $S$ has at least $|S|$ neighbours, the images of its members. But each edge lies in one triangle, and three vertices cannot be paired. So there is no perfect matching.
+
+  Now let $G$ be connected. Take the two triangles and two more vertices $u$ and $v$. Join $v$ to $u$ and to one vertex of each triangle, and join $u$ to no other vertex. This graph has $8$ vertices. The permutation that exchanges $u$ and $v$ and goes round both triangles shows that the condition holds. In a perfect matching $u$ would have the partner $v$, and then each triangle would have to be paired in itself.
+
+  *Where the argument breaks*
+
+  Between two sides the condition gives each person of the one side a partner on the other. Here everybody occurs twice, once as the one who chooses and once as the one who is chosen. The choices are different from each other, but if $x$ chooses $y$, then $y$ may choose somebody else.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: comb.pairs.false-one-group
+requires:
+- atom: comb.pairs.permutation
+  capability: compare
+  reason: It says what the condition really gives, a permutation along edges.
+parts:
+- id: two-examples
+  title: Two examples
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/Next/N7Pairs/Refuted.lean
+  declaration: Arche.Lessons.Next.N7Pairs.Refuted.falseOneGroup
+  scope: Both graphs of the prose, with 6 and with 8 vertices, and their permutations along edges, from which the
+    condition follows as in the prose; the second graph is connected and u is joined only to v. Neither has a perfect
+    matching, because three vertices cannot be paired, so the claim is refuted for all finite graphs and also for
+    the connected ones. Of the paragraph on where the argument breaks it is only shown that in both permutations
+    some vertex does not get back the one that it chooses.

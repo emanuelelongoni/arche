@@ -1,0 +1,39 @@
+id: comb.approx.no-scheme.proof
+kind: proof
+cluster: comb-approximation
+status: draft
+title: Ask for an error of less than one vertex
+gist: With n vertices the accuracy 1/(n + 1) leaves no room for a wrong whole number.
+body: |-
+  *Step 1.* For a graph $G$ with $n$ vertices and $\varepsilon=\frac1{n+1}$ the algorithm finds a cover with exactly $\tau(G)$ elements. Its number of elements is at most $\tau(G)+\frac{\tau(G)}{n+1}<\tau(G)+1$, because $\tau(G)\le n$. As it is an integer and at least $\tau(G)$, it is equal to $\tau(G)$.
+
+  *Step 2.* We have $\mathbf P=\mathbf{NP}$. Here $\frac1\varepsilon=n+1$, so the time is polynomial in the size of $G$. By the first step one can decide in polynomial time whether $\tau(G)\le k$. This problem is NP-complete by part (c) of [[comb.approx.vertex-cover]]. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: comb.approx.no-scheme
+requires:
+- atom: comb.approx.vertex-cover
+  capability: apply
+  reason: 'Part (c): it is NP-complete to decide whether there is a cover with at most $k$ elements.'
+- atom: logic.complexity.np-facts
+  capability: apply
+  reason: If an NP-complete problem is in $\mathbf P$, then $\mathbf P=\mathbf{NP}$.
+steps:
+- id: s1
+  output: For a graph $G$ with $n$ vertices and $\varepsilon=\frac1{n+1}$ the algorithm finds a cover with exactly
+    $\tau(G)$ elements.
+  title: A special accuracy
+- id: s2
+  output: We have $\mathbf P=\mathbf{NP}$.
+  title: The decision
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N13NearlyBest/Gaps.lean
+  declaration: Arche.Lessons.Next.N13NearlyBest.Gaps.no_scheme
+  scope: 'The full statement: a finite stack machine gets the graph as a matrix and ε as numerator and denominator
+    in binary form, writes a vertex cover with at most (1+ε)τ(G) elements for every rational 0 < ε ≤ 1, and its
+    number of steps is at most a polynomial in the length n of the word of the graph and in ⌈1/ε⌉; then P = NP.
+    The machine is run with ε = 1/(n+1) and the size of its cover is compared with k, as in the prose.'

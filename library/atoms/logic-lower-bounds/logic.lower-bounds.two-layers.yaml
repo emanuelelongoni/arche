@@ -1,0 +1,25 @@
+id: logic.lower-bounds.two-layers
+kind: statement
+cluster: logic-lower-bounds
+status: draft
+title: What a third layer is worth
+gist: With two layers the parity of n bits needs exactly 2ⁿ⁻¹ + 1 gates. With three layers the exponent falls to
+  about the square root of n.
+body: |-
+  (a) Let $n\ge2$. Every wide circuit with a depth of at most $2$ that computes the parity of $n$ bits has at least $2^{n-1}+1$ gates. There is one with exactly this number of gates.
+
+  (b) Let $k\ge1$ and $n=k^2$. There is a wide circuit with a depth of at most $3$ and with $k2^k+2^{k-1}+1$ gates that computes the parity of $n$ bits.
+
+  For $n=100$ this is $2^{99}+1$ gates with two layers, a number with $30$ digits, and $10753$ gates with three.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.lower-bounds.wide-circuit
+  capability: apply
+  reason: Wide circuits, their size and their depth.
+relations:
+- relation: illuminates
+  target: logic.lower-bounds.parity-polynomials
+  reason: For two layers the exact number is known, and it is much larger than the general bound.

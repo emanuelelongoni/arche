@@ -21,6 +21,16 @@ references:
 - grp.pgroups.centre-index-at-least-p-squared
 - grp.pgroups.order-p-squared
 - tech.rule-out-cyclic-central-quotient
+requires:
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Since $H/Z(H)$ has order $p$, this theorem makes it cyclic.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: A group whose quotient by its centre is cyclic is abelian, so it gives $H$ abelian, that is $Z(H)=H$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The argument works with the quotient $H/Z(H)$ and its order $p$.
 annotations:
   technique_note:
   - '[[tech.rule-out-cyclic-central-quotient]].'

@@ -19,8 +19,8 @@ source:
 solves: x.grp.zoo.cyclic-groups-and-integers.15
 techniques:
 - atom: tech.test-against-infinite-groups
-  citation: '[[tech.test-against-infinite-groups]]: the finite argument rests on comparing orders, and
-    $\mathbb{Z}$ is where that comparison breaks.'
+  citation: '[[tech.test-against-infinite-groups]]: the finite argument rests on comparing orders, and $\mathbb{Z}$
+    is where that comparison breaks.'
 references:
 - grp.products.cancellation
 - grp.zoo.cn-subgroup-lattice
@@ -29,11 +29,34 @@ references:
 - grp.zoo.false-no-group-is-isomorphic-to-a-proper-subgroup
 - grp.zoo.z-subgroups
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The formula $\lvert H \rvert = \lvert G \rvert / \lvert G/H \rvert$ is Lagrange's theorem for the subgroup $H$ and the quotient $G/H$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The order $\lvert G/H \rvert$ of the quotient is the number of cosets, the index used in Lagrange's theorem.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Isomorphic groups have the same order, used to compare $H$ and $K$ and the quotients.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: A finite cyclic group is isomorphic to $\mathbb{Z}/n$, so the subgroup count can be done there.
+- atom: grp.zoo.cn-subgroup-lattice
+  capability: apply
+  reason: A finite cyclic group has only one subgroup of each order, applied through an isomorphism with $\mathbb{Z}/n$.
+- atom: grp.zoo.z-subgroups
+  capability: apply
+  reason: The subgroups of $\mathbb{Z}$ give the quotients $\mathbb{Z}/m\mathbb{Z}$, and part 4 gives $2\mathbb{Z} \cong \mathbb{Z} \cong 3\mathbb{Z}$.
 annotations:
   technique_note:
-  - '[[tech.test-against-infinite-groups]]: the finite argument rests on comparing orders, and $\mathbb{Z}$
-    is where that comparison breaks.'
+  - '[[tech.test-against-infinite-groups]]: the finite argument rests on comparing orders, and $\mathbb{Z}$ is where
+    that comparison breaks.'
   related_uses:
-  - '[[grp.zoo.false-no-group-is-isomorphic-to-a-proper-subgroup]]; [[grp.products.cancellation]], where
-    cancelling a factor from an isomorphism of products holds for finite groups and fails for some infinite
-    ones.'
+  - '[[grp.zoo.false-no-group-is-isomorphic-to-a-proper-subgroup]]; [[grp.products.cancellation]], where cancelling
+    a factor from an isomorphism of products holds for finite groups and fails for some infinite ones.'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B13.lean
+  declaration: Arche.Lessons.Sol.L8.B13.quotients_and_subgroups
+  scope: In every finite cyclic group, G/H isomorphic to G/K or H isomorphic to K forces H = K, so neither example
+    exists. In Z, isomorphic quotients force H = K, while 2Z and 3Z are isomorphic with non-isomorphic quotients.

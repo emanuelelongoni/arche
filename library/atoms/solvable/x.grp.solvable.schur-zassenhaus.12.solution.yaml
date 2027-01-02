@@ -22,6 +22,22 @@ references:
 - grp.solvable.schur-zassenhaus-conjugacy.proof-reduce-to-abelian-or-to-sylow
 - tech.apply-dedekind-modular-law
 - tech.work-in-a-quotient
+requires:
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It gives $(HA/A)\cap(N/A)=(HA\cap N)/A$ from the correspondence for quotients.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: With $A\le N$, it gives $AH\cap N=A(H\cap N)$.
+- atom: grp.products.complement
+  capability: apply
+  reason: Since $H\cap N=1$, it turns $A(H\cap N)$ into $A$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: It makes $A/A$ the trivial subgroup of $G/A$.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Because $A$ is normal in $G$, it ensures that $HA$ is a subgroup whose quotient $HA/A$ can be taken.
 annotations:
   technique_note:
   - '[[tech.apply-dedekind-modular-law]], [[tech.work-in-a-quotient]].'

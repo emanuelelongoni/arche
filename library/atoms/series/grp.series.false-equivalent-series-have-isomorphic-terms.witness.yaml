@@ -12,3 +12,16 @@ source:
   last: 387
 refutes: grp.series.false-equivalent-series-have-isomorphic-terms
 references: []
+requires:
+- atom: grp.series.refinement
+  capability: read
+  reason: The two displayed chains are identified as equivalent series.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: The subgroups $\langle 3\rangle$ and $\langle 2\rangle$ of $\mathbb{Z}/6$ have orders $2$ and $3$ by the divisor description.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: apply
+  reason: The factors of the two series are computed as $C_3,C_2$ and $C_2,C_3$ from quotients of the cyclic group.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Because $\mathbb{Z}/6$ is abelian, the subgroups in both chains are normal and the chains are subnormal.

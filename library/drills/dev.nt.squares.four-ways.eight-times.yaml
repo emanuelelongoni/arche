@@ -1,0 +1,199 @@
+owner: dev.nt.squares.four-ways.eight-times
+piles:
+- name: double
+  title: Halving and doubling
+  show: 2
+  place: before "From four squares to two products"
+  note: '*Parity decides* which quadruples can be halved.'
+  items:
+  - id: dev.nt.squares.four-ways.eight-times/parity
+    marks:
+      purpose: count-odd-entries
+      capability: explain
+      about:
+      - nt.modforms.four-squares
+      needs: []
+      world: sums of four squares
+      load: 2
+      belief: An even sum has even terms.
+    form: choice
+    question: $a^2 + b^2 + c^2 + d^2 = 12$. How many of the four numbers are odd?
+    options:
+    - none or all four
+    - always all four
+    - always none
+    - exactly two
+    notes:
+    - ''
+    - $12 = 4 \cdot 3$, and one can double the entries of a quadruple for $3$.
+    - $9 + 1 + 1 + 1 = 12$.
+    - Two odd squares give $2$ modulo $4$.
+    answer: 0
+    explanation: '$12$ is divisible by $4$, so the number of odd entries is $0$ or $4$. Both occur: $4 + 4 + 4 + 0$ and $9 + 1 + 1 + 1$. For a multiple
+      of $8$ only the first is possible.'
+    lean:
+      status: open
+  - id: dev.nt.squares.four-ways.eight-times/from-u
+    marks:
+      purpose: pass-from-u-to-4u
+      capability: apply
+      about:
+      - nt.counting-squares.four-odd
+      needs: []
+      world: u = 3
+      load: 2
+      belief: Four times the number has four times as many ways.
+    form: numbers
+    question: $r_4(3) = 32$. Find the numbers without a list.
+    rows:
+    - $r_4(6)$
+    - $r_4(12)$
+    - quadruples for $12$ with odd entries
+    - of these with positive entries
+    answer:
+    - 96
+    - 96
+    - 64
+    - 4
+    explanation: $r_4(6) = 3 \cdot 32$, and $r_4(12) = r_4(6)$. Of the $96$ quadruples for $12$ exactly $32$ have only even entries. One gets
+      them by multiplying all four entries of a quadruple for $3$ by $2$. The other $64$ are odd, and
+      one in $16$ has only positive entries.
+    lean:
+      status: open
+  - id: dev.nt.squares.four-ways.eight-times/three-pairs
+    marks:
+      purpose: explain-the-factor-three
+      capability: explain
+      about:
+      - nt.modforms.four-squares
+      needs: []
+      world: u odd
+      load: 2
+      belief: Doubling the number doubles the ways.
+    form: choice
+    question: Why is $r_4(2u) = 3r_4(u)$ for positive odd $u$?
+    options:
+    - Exactly two entries are odd, and only in one of three ways to form pairs do the odd ones stand together as the map needs it.
+    - Because $2u$ has three times as many divisors.
+    - Because $3$ squares can be odd.
+    - Because the map $(a+b, a-b, c+d, c-d)$ is three to one.
+    notes:
+    - ''
+    - It has twice as many divisors. And divisors have not come in yet.
+    - For $2u$ exactly two are odd.
+    - It is one to one.
+    answer: 0
+    explanation: The map is one to one from the quadruples for $u$ to those for $2u$ in which the first two entries have the same parity, and the last two
+      as well. The four places can be joined in two pairs in three ways, and each is equally frequent.
+    lean:
+      status: open
+- name: partner
+  title: Finding the partner
+  show: 2
+  place: before "The whole theorem"
+  note: '*Divide with remainder,* hand over the rest, and exchange.'
+  items:
+  - id: dev.nt.squares.four-ways.eight-times/find-partner
+    marks:
+      purpose: find-the-partner
+      capability: apply
+      about:
+      - nt.counting-squares.four-odd
+      needs: []
+      world: u = 11
+      load: 3
+      belief: One exchanges without looking.
+    form: numbers
+    question: $u = 11$ and $(k, l, x, e) = (2, 1, 1, 9)$, since $2 \cdot 1 + 1 \cdot 9 = 11$. Find the partner.
+    rows:
+    - the quotient $t$ of $9$ by $2k = 4$
+    - the new $k$
+    - the new $l$
+    - the new $x$
+    - the new $e$
+    answer:
+    - 2
+    - 1
+    - 2
+    - 1
+    - 5
+    explanation: '$9 = 4 \cdot 2 + 1$. The remainder $1$ becomes the new $x$, and the new $e$ is $x + 2lt = 1 + 4 = 5$. Check: $1 \cdot 1 + 2 \cdot 5 =
+      11$. And back: $5 = 2 \cdot 2 + 1$ has the quotient $2$ again.'
+    lean:
+      status: open
+  - id: dev.nt.squares.four-ways.eight-times/why-sign
+    marks:
+      purpose: why-the-sign-changes
+      capability: explain
+      about:
+      - nt.counting-squares.four-odd
+      needs: []
+      world: odd u
+      load: 2
+      belief: The sign changes for every u.
+    form: choice
+    question: Where does the pairing use that $u$ is odd?
+    options:
+    - Then exactly one of $k$ and $l$ is even, so the exchange changes the sign.
+    - Then $u$ can be divided by $2k$.
+    - Then the remainder $e'$ is not $0$.
+    - Then $t$ is even.
+    notes:
+    - ''
+    - Nothing is divided by $2k$ but $e$.
+    - This holds, because $e$ is odd.
+    - In the example with $u = 7$ we had $t = 1$.
+    answer: 0
+    explanation: $kx + le = u$ with odd $x$ and $e$. So $k + l$ is odd. The sign is $+$ for even $k$, and the partner has $l$ in the place of $k$.
+    lean:
+      status: open
+  - id: dev.nt.squares.four-ways.eight-times/left-over
+    marks:
+      purpose: count-the-solutions-that-remain
+      capability: apply
+      about:
+      - nt.counting-squares.four-odd
+      needs: []
+      world: u = 15
+      load: 2
+      belief: All solutions cancel.
+    form: numbers
+    question: Let $u = 15$. Count the solutions of $xd + ye = 30$ in positive odd numbers with $d = e$.
+    rows:
+    - with $d = 1$
+    - with $d = 3$
+    - with $d = 15$
+    - all with $d = e$
+    answer:
+    - 15
+    - 5
+    - 1
+    - 24
+    explanation: 'For $d = 1$ one has $x + y = 30$ with odd $x$ from $1$ to $29$, these are $15$. For $d = 3$: $x + y = 10$, five. For $d = 5$: $x + y =
+      6$, three. For $d = 15$: one. Together $24 = 1 + 3 + 5 + 15$. The others cancel in pairs.'
+    lean:
+      status: open
+  - id: dev.nt.squares.four-ways.eight-times/use-formula
+    marks:
+      purpose: use-jacobis-formula
+      capability: apply
+      about:
+      - nt.modforms.four-squares
+      needs: []
+      world: larger numbers
+      load: 2
+      belief: One adds up all divisors.
+    form: numbers
+    question: Give the number of quadruples of integers.
+    rows:
+    - $r_4(10)$
+    - $r_4(16)$
+    - $r_4(28)$
+    answer:
+    - 144
+    - 24
+    - 192
+    explanation: '$10$: the divisors $1, 2, 5, 10$ have the sum $18$. $16$: only $1$ and $2$ count, $8 \cdot 3 = 24$. $28$: without $4$ and $28$ there remain
+      $1, 2, 7, 14$ with the sum $24$.'
+    lean:
+      status: open

@@ -18,18 +18,11 @@ export interface Facts {
   certified: number;
   /** One statement and its proofs, by the ideas they are known for. */
   theorem: { id: string; title: string; proofs: { id: string; title: string; gist: string }[] };
-  /** One for each day in turn: drills that ask for nothing but thought, each with the reading it is taken from. */
-  questions: { drill: DrillView; href: string; title: string }[];
+  /** A drill that asks for nothing but thought, with the reading it is taken from. */
+  question: { drill: DrillView; href: string; title: string };
 }
 const THEOREM = "nt.primes.infinite";
-const QUESTIONS = [
-  "dev.ana.deriv.mean-value.two-cameras/two-runners",
-  "dev.comb.graphs.eulerian.every-line-once/round-trip-on-the-cube",
-  "dev.geo.affine.thales.without-a-ruler/a-lamp",
-  "dev.ana.contract.converse.what-fixed-points-know/all-different",
-  "dev.comb.tally.rules.same-number/second-loss",
-  "dev.geo.between.hull.the-dog-is-home/from-side-to-side",
-];
+const QUESTION = "dev.ana.deriv.mean-value.two-cameras/two-runners";
 export const WELCOME = path.join(PACK, "welcome.json");
 
 export function countFacts(): Facts {
@@ -43,6 +36,7 @@ export function countFacts(): Facts {
     if (/^lean:\n(?: .*\n)*?  declaration:/m.test(text)) certified++;
   }
   const readings = developments();
+  const reading = QUESTION.slice(0, QUESTION.indexOf("/"));
   return {
     readings: readings.size,
     subjects: nextData().subjects.length,
@@ -54,10 +48,7 @@ export function countFacts(): Facts {
       title: loadAtom(THEOREM)!.title!,
       proofs: titled().filter((p) => p.kind === "proof" && p.id.startsWith(`${THEOREM}.`)).map((p) => ({ id: p.id, title: plainText(p.title), gist: plainText(loadAtom(p.id)?.gist ?? "") })),
     },
-    questions: QUESTIONS.map((id) => {
-      const of = id.slice(0, id.indexOf("/"));
-      return { drill: drillOf(id)!, href: `/read/${of}`, title: plainText(readings.get(of)!.title) };
-    }),
+    question: { drill: drillOf(QUESTION)!, href: `/read/${reading}`, title: plainText(readings.get(reading)!.title) },
   };
 }
 let kept: Facts | undefined;

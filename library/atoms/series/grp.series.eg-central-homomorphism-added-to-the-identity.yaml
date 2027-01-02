@@ -20,3 +20,22 @@ references:
 - grp.series.central-automorphism
 - grp.series.remak-decompositions-and-central-automorphisms
 - grp.series.sum-of-endomorphisms
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: '$Z(G)$ is central and abelian, so $z(gxg^{-1})=z(x)$ and $g\,z(x)\,g^{-1}=z(x)$.'
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: 'The definitions of homomorphism and kernel are used: $z:G\to Z(G)$ is a homomorphism, and the kernel of $\mathrm{id}+z$ is $\lbrace x : z(x)=x^{-1}\rbrace$.'
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The example says that $\mathrm{id}+z$ is a normal automorphism and contrasts it with the identity.
+- atom: grp.series.normal-endomorphism
+  capability: read
+  reason: The computation shows that $z$ is normal as an endomorphism of $G$, and $\mathrm{id}+z$ is later called a normal automorphism.
+- atom: grp.series.sum-of-endomorphisms
+  capability: apply
+  reason: Part 2 says that the sum $\mathrm{id}+z$, whose formula is $x\mapsto x\,z(x)$, is a normal endomorphism.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: In $D_4$ the elements $r$ and $s$ with kernel $\langle r\rangle$ and $z(s)=r^2$ give the map fixing $r$ and sending $s\mapsto s r^2$.

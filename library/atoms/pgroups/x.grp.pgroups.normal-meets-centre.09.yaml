@@ -19,3 +19,22 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The argument concerns a subgroup $H$ of a finite $p$-group $G$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Step 3 identifies fixed points with elements of $H\cap Z(G)$.
+- atom: grp.actions.action
+  capability: read
+  reason: Step 1 proposes an action of $G$ on the set $H$ by conjugation.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: Step 2 calls the orbit of $h$ its conjugacy class in $G$.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Step 3 discusses the fixed points of the proposed action.
+- atom: grp.actions.fixed-point-congruence
+  capability: read
+  reason: Step 4 applies the congruence $|H\cap Z(G)|\equiv|H|\pmod p$.

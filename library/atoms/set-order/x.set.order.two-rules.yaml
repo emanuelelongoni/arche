@@ -1,0 +1,28 @@
+id: x.set.order.two-rules
+kind: problem
+cluster: set-order
+status: draft
+title: Two rules that do not disturb each other
+gist: Two order-preserving maps that commute leave a common element fixed.
+body: |-
+  Let $L$ be a complete lattice, and let $f$ and $g$ be order-preserving maps of $L$ to itself.
+
+  (a) Let $f(g(x))=g(f(x))$ for all $x\in L$. Show that there is an $x$ with $f(x)=x$ and $g(x)=x$.
+
+  (b) Show that this can fail if $f$ and $g$ do not commute.
+
+  (c) Does (a) hold for any set of maps, each two of which commute?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.order.knaster-tarski
+  capability: reconstruct
+  reason: The proof that takes the supremum of all elements that a map raises.
+exercises:
+- atom: grp.order.knaster-tarski
+  capability: reconstruct
+cue: named
+difficulty:
+- idea

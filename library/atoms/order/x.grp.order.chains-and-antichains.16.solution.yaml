@@ -18,6 +18,10 @@ references:
 - grp.foundations.subgroups-of-cyclic
 - grp.order.eg-well-ordering-of-n
 - tech.take-least-exponent-and-divide
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The missing step uses that $H$ is closed under subtraction because it contains $n$ and $qd$, and this closure is part of being a subgroup.
 annotations:
   technique_note:
   - '[[tech.take-least-exponent-and-divide]].'

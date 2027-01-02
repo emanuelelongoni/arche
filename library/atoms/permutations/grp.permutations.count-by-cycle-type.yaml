@@ -13,9 +13,13 @@ source:
   first: 113
   last: 119
 references: []
+requires:
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The formula counts the permutations with $m_i$ cycles of length $i$, that is, those of one given cycle type.
 relations:
 - relation: illuminates
   target: grp.permutations.centraliser-of-permutation
-  reason: The divisor prod i^(m_i) m_i! in Proof A counts the ways of rewriting one permutation in the
+  reason: The divisor prod i^(m_i) m_i! in the template proof counts the ways of rewriting one permutation in the
     template; once the permutations of one cycle type are known to form one conjugacy class, orbit-stabiliser
     identifies that divisor with the order of the centraliser.

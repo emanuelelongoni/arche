@@ -21,3 +21,13 @@ source:
   first: 134
   last: 148
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The classes are those of the rotations $r^k$ and reflections $s r^k$ of the dihedral group $D_n$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The theorem lists the conjugacy classes of $D_n$ with their sizes and number.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: For each rotation and reflection the theorem also gives its centraliser in $D_n$.

@@ -36,8 +36,8 @@ requires:
   reason: Supply the projective groups on three, four and five points in the first four rows.
 - atom: grp.linear.pgl2-f5-acts-on-five-sylow-subgroups
   capability: apply
-  reason: Supply the alternating and symmetric groups realised by the two projective groups over the field
-    of five elements.
+  reason: Supply the alternating and symmetric groups realised by the two projective groups over the field of five
+    elements.
 - atom: grp.linear.gl3-f2-acts-on-eight-sylow-subgroups
   capability: apply
   reason: Supply the isomorphism in order one hundred sixty-eight.
@@ -50,3 +50,9 @@ requires:
 - atom: grp.linear.pgl2-sharply-three-transitive
   capability: apply
   reason: Fill in the corresponding orders of the projective general linear groups.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearExceptionalIsomorphisms1/Collect.lean
+  declaration: Arche.Lessons.Astra.LinearExceptionalIsomorphisms1.Collect.certificate
+  scope: Collects every group in the eight rows, with isomorphisms and both orders in each comparison. Uses ZMod
+    for the prime fields, arbitrary finite fields of orders four and nine, and the explicit common A₅ model to compare
+    the two PSL₂ groups.

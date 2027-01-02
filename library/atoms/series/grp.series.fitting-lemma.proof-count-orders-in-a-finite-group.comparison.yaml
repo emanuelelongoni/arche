@@ -2,15 +2,14 @@ id: grp.series.fitting-lemma.proof-count-orders-in-a-finite-group.comparison
 kind: comparison
 cluster: series
 status: draft
-body: '**Comparing the two.** These are two ideas. Proof A follows both chains and uses each for one half
+body: '**Comparing the two.** These are two ideas. The two-chain proof follows both chains and uses each for one half
   of the conclusion; nothing in it is counted, so it works for infinite groups and, word for word, for
-  groups with operators. Proof B follows the images only and gets both halves from them: the trivial intersection
+  groups with operators. The counting proof follows the images only and gets both halves from them: the trivial intersection
   from finiteness of the set $H$, and the product from an equality of orders. It never mentions that the
   kernels stop, although they do (in a finite group $|K_k| = |G| / |I_k|$, so the two sequences stop at
-  the same step). Proof B shows what Proof A hides, that for a finite group one chain is enough; Proof
-  A shows what Proof B hides, which half of the conclusion each chain condition pays for. Both use the
-  normality of $f$ at the same place, to make $H$ normal. Proof B covers part 1 only; parts 2 and 3 are
-  proved as in Proof A.'
+  the same step). The counting proof shows what the two-chain proof hides, that for a finite group one chain is enough; the two-chain proof shows what the counting proof hides, which half of the conclusion each chain condition pays for. Both use the
+  normality of $f$ at the same place, to make $H$ normal. The counting proof covers part 1 only; parts 2 and 3 are
+  proved as in the two-chain proof.'
 source:
   path: lessons/groups/series/12-fitting-lemma.md
   first: 311
@@ -19,3 +18,19 @@ source_proof_group:
 - grp.series.fitting-lemma.proof-stabilise-then-split
 - grp.series.fitting-lemma.proof-count-orders-in-a-finite-group
 references: []
+requires:
+- atom: grp.series.fitting-lemma.proof-stabilise-then-split
+  capability: read
+  reason: The comparison sets the two-chain proof's use of both chains against the counting proof's use of images only.
+- atom: grp.series.fitting-lemma.proof-count-orders-in-a-finite-group
+  capability: read
+  reason: The comparison explains what the counting proof sees and what it hides, especially that only the images are followed.
+- atom: grp.series.fitting-lemma
+  capability: state
+  reason: The comparison refers to part 1 and to parts 2 and 3, so the statement of Fitting's lemma is needed to know which parts are meant.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The parenthetical equality $|K_k| = |G| / |I_k|$ comes from comparing the kernel and image of $f^k$ in a finite group.
+- atom: grp.series.normal-endomorphism
+  capability: read
+  reason: The remark that both proofs use the normality of $f$ to make $H$ normal requires the definition of a normal endomorphism.

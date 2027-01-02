@@ -77,6 +77,8 @@ theorem certificate :
     (h 0 = 0 ∧ Differentiable ℝ h ∧ deriv h 0 = 1) ∧
     -- in every neighbourhood of `0` its slope takes positive and negative values
     (∀ V ∈ 𝓝 (0 : ℝ), (∃ x ∈ V, 0 < deriv h x) ∧ ∃ x ∈ V, deriv h x < 0) ∧
+    -- more exactly, there is a point with the slope `-1` in it, and one with the slope `3`
+    (∀ V ∈ 𝓝 (0 : ℝ), (∃ x ∈ V, HasDerivAt h (-1) x) ∧ ∃ x ∈ V, HasDerivAt h 3 x) ∧
     -- and it is not injective there
     ∀ V ∈ 𝓝 (0 : ℝ), ¬ InjOn h V := by
   have diff : Differentiable ℝ h := fun x => by
@@ -84,7 +86,7 @@ theorem certificate :
     · exact slope_zero.differentiableAt
     · exact (slope hx).differentiableAt
   refine ⟨⟨?_, fun g left _ dg => ?_⟩, ⟨h_zero, diff, slope_zero.deriv⟩, fun V hV => ?_,
-    fun V hV inj => ?_⟩
+    fun V hV => ?_, fun V hV inj => ?_⟩
   · have odd : Odd 3 := by decide
     refine ⟨odd.strictMono_pow.injective, fun y => ?_⟩
     have b : ContinuousOn (fun x : ℝ => x ^ 3) (Icc (-(1 + |y|)) (1 + |y|)) := by fun_prop
@@ -106,6 +108,12 @@ theorem certificate :
       exact hx.2)
     obtain ⟨⟨x, hx, dx⟩, ⟨y, hy, dy⟩⟩ := both he
     exact ⟨⟨y, s hy, by rw [dy.deriv]; norm_num⟩, ⟨x, s hx, by rw [dx.deriv]; norm_num⟩⟩
+  · obtain ⟨ε, he, sub⟩ := Metric.mem_nhds_iff.1 hV
+    have s : Ioo 0 ε ⊆ V := fun x hx => sub (by
+      rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos hx.1]
+      exact hx.2)
+    obtain ⟨⟨x, hx, dx⟩, ⟨y, hy, dy⟩⟩ := both he
+    exact ⟨⟨x, s hx, dx⟩, ⟨y, s hy, dy⟩⟩
   · obtain ⟨ε, he, sub⟩ := Metric.mem_nhds_iff.1 hV
     have s : Ioo 0 ε ⊆ V := fun x hx => sub (by
       rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos hx.1]

@@ -13,6 +13,25 @@ source:
   first: 170
   last: 176
 references: []
+requires:
+- atom: grp.linear.transvection
+  capability: read
+  reason: The objects being classified are the transvections, including the elementary transvections $E_{12}(c)$.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: Statements 2 and 3 distinguish conjugacy in $SL_n(F)$ from conjugacy in $GL_n(F)$ through the determinant-one subgroup.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The statements and the bijection concern conjugation of elements and $SL_2(F)$-conjugacy classes.
+- atom: ring.divisors.field-group
+  capability: read
+  reason: The multiplicative group $F^\ast$ and its use in $F^\ast/(F^\ast)^2$ require the nonzero elements of a field as a group.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The subgroup $(F^\ast)^2$ of squares in the abelian group $F^\ast$ is the power subgroup defined there.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The notation $F^\ast/(F^\ast)^2$ and the classes of the bijection are quotient classes in the sense defined there.
 relations:
 - relation: uses
   target: grp.linear.conjugacy-of-transvections

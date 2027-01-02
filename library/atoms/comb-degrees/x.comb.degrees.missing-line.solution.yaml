@@ -1,0 +1,49 @@
+id: x.comb.degrees.missing-line.solution
+kind: solution
+cluster: comb-degrees
+status: draft
+title: All lines are alike
+gist: Every pair of points lies in equally many trees, so one divides the number of all lines in all trees by the
+  number of pairs.
+body: |-
+  *The answer*
+
+  $2n^{n-3}$ trees contain the road, and $(n-2)n^{n-3}$ do not.
+
+  *The argument*
+
+  *Step 1.* Each pair of towns is an edge of $2n^{n-3}$ trees. Renaming the towns shows that the number is the same for every pair. By [[comb.graphs.cayley]] and [[comb.graphs.tree]] there are $n^{n-2}$ trees with $n-1$ edges each. So the $\frac{n(n-1)}2$ pairs occur $(n-1)n^{n-2}$ times in all, and each occurs $2n^{n-3}$ times.
+
+  *Step 2.* The others are $n^{n-2}-2n^{n-3}=(n-2)n^{n-3}$ trees. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.comb.degrees.missing-line
+requires:
+- atom: comb.graphs.cayley
+  capability: apply
+  reason: There are n to the power n - 2 trees.
+- atom: comb.graphs.tree
+  capability: apply
+  reason: Each of them has n - 1 edges.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Each pair of towns is an edge of $2n^{n-3}$ trees.
+  title: The trees with the road
+- id: s2
+  output: The others are $n^{n-2}-2n^{n-3}=(n-2)n^{n-3}$ trees.
+  title: The trees without it
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N7Degrees/Trees.lean
+  declaration: Arche.Lessons.Next.N7Degrees.Trees.missingLine
+  scope: 'For every n >= 3: each pair of towns, in particular the first and the second, is an edge of 2n^(n-3) trees,
+    and (n-2)n^(n-3) trees do not contain the road between the first two. The proof renames the towns and counts
+    the pairs of a tree and one of its edges twice, from the certified Cayley formula and the n-1 edges of a tree.'

@@ -12,3 +12,7 @@ source:
   last: 431
 references:
 - grp.zoo.binary-words-hamming-weight
+requires:
+- atom: grp.zoo.binary-words-hamming-weight
+  capability: apply
+  reason: The check gets $\operatorname{wt}(u) = 4$, $\operatorname{wt}(v) = 5$ and weight $3$ for $u \wedge v$, verifying $4 + 5 - 2 \times 3 = 3$.

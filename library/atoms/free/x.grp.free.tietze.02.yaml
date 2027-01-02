@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The question concerns the group presented by the generators $a, b, c$ and the three displayed relators.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The quantity asked for is the number of homomorphisms from $G$ to $C_p$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The target groups $C_p$ are cyclic groups of prime order.

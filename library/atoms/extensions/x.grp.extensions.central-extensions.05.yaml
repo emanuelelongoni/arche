@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: Equivalence of extensions and the middle group are the comparison and the group named in the question.
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: The extensions being found are required to be central, so the kernel must lie in the centre of the middle group.

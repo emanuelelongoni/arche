@@ -1,0 +1,28 @@
+id: cat.sides.both
+kind: statement
+cluster: cat-sides
+status: draft
+title: Best approximations from above and from below
+gist: A class of subsets has a best member around and inside every set exactly if it consists of the sets that cannot
+  be left along the arrows of some relation.
+body: |-
+  (a) Let $L$ be a complete lattice and $S\subseteq L$ with the order of $L$. For every $x\in L$ there is a least element of $S$ that is at least $x$ if and only if the infimum in $L$ of each subset of $S$ lies in $S$. For every $x\in L$ there is a greatest element of $S$ that is at most $x$ if and only if the supremum in $L$ of each subset of $S$ lies in $S$. In both cases the empty subset is included.
+
+  (b) Let $S$ be a family of subsets of a set $X$. Every subset of $X$ has a smallest member of $S$ around it and a greatest member of $S$ inside it if and only if there is a reflexive and transitive relation $\to$ on $X$ such that $S$ consists of all $A\subseteq X$ with
+  $$x\in A\ \text{ and }\ x\to y\quad\text{imply}\quad y\in A.$$
+  There is then only one such relation. The smallest member around $A$ is the set of all $y$ with $a\to y$ for some $a\in A$. The greatest member inside $A$ is the set of all $x$ such that $x\to y$ implies $y\in A$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.adjunction.posets
+  capability: read
+  reason: Best approximations are adjoints of an inclusion.
+- atom: grp.order.complete-lattice
+  capability: read
+  reason: The class lies in a complete lattice.
+relations:
+- relation: illuminates
+  target: grp.order.eg-adjoint-pairs-of-subgroups
+  reason: The normal subgroups have best approximations on both sides among all subgroups.

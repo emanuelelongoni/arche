@@ -1,0 +1,61 @@
+id: x.comb.series.nobody-alone.solution
+kind: solution
+cluster: comb-series
+status: draft
+title: Forbid the pieces with one point
+gist: An alternating sum counts the graphs, and in the series only the piece with a single point has been taken
+  away.
+body: |-
+  *The answer*
+
+  (a) $\sum_{k=0}^n(-1)^k\binom nk2^{\binom{n-k}2}$, which is $4$ for $n=3$ and $41$ for $n=4$. (c) The logarithm counts the connected graphs with at least two vertices.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If the $k$ vertices of a set have the degree $0$, the other $n-k$ vertices carry any graph. Now use [[comb.count.inclusion-exclusion]]. For $n=3$ this gives $8-3\cdot2+3\cdot1-1=4$, and for $n=4$ it gives $64-4\cdot8+6\cdot2-4\cdot1+1=41$.
+
+  *Step 2.* For $n=4$ there are $3$ graphs without a vertex of degree $0$ that are not connected, the ones that consist of two separate edges. If a graph without a vertex of degree $0$ is not connected, each component has at least two vertices. For $n=3$ this is impossible. For $n=4$ there must be two components with two vertices. There are $3$ ways to divide four vertices into two pairs, and $41-3=38$.
+
+  *Step 3.* Part (c) holds. The coefficient of $X^n$ in $e^{-X}\sum2^{\binom n2}\frac{X^n}{n!}$ is $\frac1{n!}$ times the number in (a). So this is the series, where $e^{-X}=\exp(-X)$. By [[comb.partitions.exp-log]] and [[comb.series.connected-graphs]] its logarithm is $\sum_{n\ge1}c_n\frac{X^n}{n!}-X$, and $c_1=1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.comb.series.nobody-alone
+requires:
+- atom: comb.count.inclusion-exclusion
+  capability: apply
+  reason: The condition concerns each vertex.
+- atom: comb.series.connected-graphs
+  capability: apply
+  reason: The logarithm of the series of all graphs is known.
+- atom: comb.partitions.exp-log
+  capability: apply
+  reason: The logarithm of a product is a sum.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The number
+- id: s2
+  output: For $n=4$ there are $3$ graphs without a vertex of degree $0$ that are not connected, the ones that consist
+    of two separate edges.
+  title: Two pairs
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The series
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N7Series/Connected.lean
+  declaration: Arche.Lessons.Next.N7Series.Connected.nobodyAlone
+  scope: 'All three parts: the formula for every n >= 0 by the certified inclusion-exclusion and the values 4 and
+    41; for n = 3 the equivalence with connectedness, for n = 4 the exact description and number 3 of the other
+    graphs, with 41 = 38 + 3; the series exp(-X) times the series of all graphs, and its logarithm as the series
+    of the connected graphs with at least two vertices.'

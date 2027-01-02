@@ -20,6 +20,13 @@ references:
 - grp.classification.false-inverted-cyclic-is-dihedral
 - grp.classification.nonabelian-order-8
 - grp.classification.pair-d6-and-dic3
+requires:
+- atom: grp.zoo.dic3
+  capability: apply
+  reason: The error is exposed by the relation $b^2 = a^3$ in $\mathrm{Dic}_3$, which turns $(a^i b)(a^k b)$ into $a^{i-k+3}$.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The value of $f(a^i b)f(a^k b)$ is computed in $D_6$ as $r^{i-k}$ using $s^2 = e$ and the dihedral relations.
 annotations:
   technique_note:
   - None from the registry. The solution reduces the product to normal form with the relation $b^2 = a^3$

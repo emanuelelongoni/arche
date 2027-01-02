@@ -9,7 +9,7 @@ body: |-
 
   *$G'$ centralises $N$.* Conjugation gives a homomorphism $G \to \operatorname{Aut}(N)$, $g \mapsto (x \mapsto gxg^{-1})$, with kernel the centraliser $C_G(N)$ ([[grp.homs.n-over-c]]). The automorphism group of a cyclic group is abelian, being isomorphic to the unit group of $\mathbb{Z}/n$ or to $\lbrace \pm 1 \rbrace$ ([[grp.homs.aut-of-cyclic]]). So $G/C_G(N)$ is abelian, and $G' \le C_G(N)$ by (F1).
 
-  *$G'$ is abelian.* Let $\pi : G \to G/N$. By fact (ii) of Proof A of [[grp.solvable.closure-properties]], $\pi(G') = (G/N)' \cong S_3' = A_3$, which is cyclic of order $3$. By the second isomorphism theorem, $G'/(G' \cap N) \cong G'N/N = \pi(G')$, cyclic. By the previous step every element of $G'$ commutes with every element of $N$, so $G' \cap N \le Z(G')$. Then $G'/Z(G')$ is a quotient of the cyclic group $G'/(G' \cap N)$, so it is cyclic, and a group whose quotient by its centre is cyclic is abelian ([[grp.cosets.quotient-by-centre-cyclic]]). So $G'' = 1$.
+  *$G'$ is abelian.* Let $\pi : G \to G/N$. By fact (ii) of the derived-series proof of [[grp.solvable.closure-properties]], $\pi(G') = (G/N)' \cong S_3' = A_3$, which is cyclic of order $3$. By the second isomorphism theorem, $G'/(G' \cap N) \cong G'N/N = \pi(G')$, cyclic. By the previous step every element of $G'$ commutes with every element of $N$, so $G' \cap N \le Z(G')$. Then $G'/Z(G')$ is a quotient of the cyclic group $G'/(G' \cap N)$, so it is cyclic, and a group whose quotient by its centre is cyclic is abelian ([[grp.cosets.quotient-by-centre-cyclic]]). So $G'' = 1$.
 
   *$G$ is not abelian*, as its quotient $S_3$ is not. So $\operatorname{dl}(G) = 2$.
 
@@ -37,6 +37,43 @@ references:
 - grp.solvable.eg-sl2-f3-from-q8-and-c3
 - tech.slide-across-the-diamond
 - tech.work-in-a-quotient
+requires:
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: The opening estimate $\operatorname{dl}(G) \le \operatorname{dl}(N)+\operatorname{dl}(S_3)=1+2=3$ is the closure theorem's bound for an extension.
+- atom: grp.solvable.closure-properties.proof-derived-series-functorial
+  capability: apply
+  reason: The identity $\pi(G')=(G/N)'$ for the quotient by $N$ comes from the derived-series step in the proof of the closure theorem.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: Conjugation gives the homomorphism $G \to \operatorname{Aut}(N)$ with kernel $C_G(N)$ precisely by the N/C theorem applied to the normal subgroup $N$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The assertion that $\operatorname{Aut}(N)$ is abelian uses the theorem on automorphisms of a cyclic group.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Once $G/C_G(N)$ is known to be abelian, the inclusion $G' \le C_G(N)$ is the abelian quotient criterion.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: The facts $S_3' = A_3$ cyclic of order $3$ and that $S_3$ is not abelian are taken from the computation of the derived subgroup of $S_3$.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: The isomorphism $G'/(G'\cap N) \cong G'N/N = \pi(G')$ is the second isomorphism theorem applied to $G'$ and $N$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The inclusion $G'\cap N \le Z(G')$ uses the definition of the centre $Z(G')$.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: apply
+  reason: The quotient $G'/Z(G')$ of the cyclic group $G'/(G'\cap N)$ is cyclic by the theorem on quotients of cyclic groups.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: The passage from the cyclic quotient $G'/(G'\cap N)$ to $G'/Z(G')$, using $G'\cap N\le Z(G')$, is the third isomorphism theorem.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: The conclusion that $G'$ is abelian from the cyclicity of $G'/Z(G')$ uses the cyclic-quotient-by-centre theorem, giving $G''=1$.
+- atom: grp.solvable.derived-series
+  capability: apply
+  reason: The final value $\operatorname{dl}(G)=2$ and the identity $G''=1$ are read in the derived series notation.
 annotations:
   technique_note:
   - '[[tech.work-in-a-quotient]], [[tech.slide-across-the-diamond]].'

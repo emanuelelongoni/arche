@@ -13,6 +13,10 @@ source:
   first: 163
   last: 169
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $C_p^n$ whose subgroups are counted is a direct product of $n$ copies of $C_p$.
 relations:
 - relation: specialises
   target: grp.linear.counting-subspaces
@@ -25,4 +29,4 @@ relations:
 - relation: specialises
   target: grp.pgroups.counting-subgroups
   reason: The congruence to 1 modulo p holds for the subgroups of order p^k of every finite p-group; for
-    C_p^n it is part of this theorem, proved by Proof C.
+    C_p^n it is part of this theorem, proved by the hyperplane proof.

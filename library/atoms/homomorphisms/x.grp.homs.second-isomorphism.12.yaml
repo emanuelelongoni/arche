@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis $N\trianglelefteq G$ and the subgroup $H\le G$ are given under normality.
+- atom: grp.cosets.index
+  capability: read
+  reason: The index $[G:N]$ is assumed prime, and $[H:H\cap N]=p$ is to be found.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The conclusion asks that the product $HN$ be $G$.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The deduction asks that a subgroup of $S_n$ containing an odd permutation have equally many even and odd elements.

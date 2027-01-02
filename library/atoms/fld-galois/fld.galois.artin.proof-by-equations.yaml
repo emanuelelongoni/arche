@@ -25,6 +25,20 @@ source:
   original: true
 references: []
 proves: fld.galois.artin
+techniques:
+- atom: tech.too-many-for-the-dimension
+  citation: If $n+1$ elements were independent, the $n$ equations, one for each automorphism, would have $n+1$ unknowns
+    and so a solution that is not 0. A shortest one lies in $K$, a contradiction.
+  distance: 2
+  span:
+  - s1
+  - s2
+- atom: tech.choose-an-extremal-object
+  citation: Among the solutions that are not 0 one with the fewest nonzero entries is taken, with one entry 1. If
+    an automorphism changed it, the difference would be a shorter solution.
+  distance: 1
+  span:
+  - s2
 requires:
 - atom: fld.galois.independence
   capability: apply

@@ -2,9 +2,12 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { test } from "node:test";
-import { barred, blamed, joined, onceEach, oneHead } from "./prepare.mjs";
+import { read } from "./again.mjs";
+import { barred, blamed, checkout, fromGit, joined, mergeOptions, onceEach, oneByOne, oneHead, together } from "./prepare.mjs";
+import { dated, numbers, register } from "./gaps.mjs";
+import { once, shared, whole } from "./imports.mjs";
 import { both, closed, lines } from "./rules.mjs";
 import { Refused, Store, again, checks, decide, handing, letGo, offered, passes, release, sane, standing, waits } from "./store.mjs";
 
@@ -191,6 +194,7 @@ test("the hourly limit of GitHub is not taken for a lost sign-in", () => {
   assert.match(barred("gh: API rate limit exceeded for user ID 1. (HTTP 403)"), /hourly limit/);
   assert.match(barred("gh: Bad credentials (HTTP 401)"), /gh auth login/);
   assert.match(barred("error connecting to api.github.com"), /does not answer/);
+  assert.match(barred("gh: You have exceeded a secondary rate limit. (HTTP 403)"), /short pause/);
 });
 
 test("a pull request answers for the files that do not build, not for those that lead to them or for the one below it", async (t) => {
@@ -215,8 +219,32 @@ test("a pull request answers for the files that do not build, not for those that
   const names = async (error) => (await blamed(repo, pulls, error)).map((p) => p.n);
   assert.deepEqual(await names("    ./web/Live.tsx [Client Component SSR]\n    ./web/other.tsx [Server Component]\n\n./web/parts.tsx:3:1\nExport Vector doesn't exist\n"), [2]);
   assert.deepEqual(await names("./web/Live.tsx:3:1\nUnexpected token\n"), [1]);
+  assert.deepEqual(await names("> site@0 build\n> node web/parts.tsx\n\nfile:///x/web/Live.tsx:3\nTypeError: no\n    at file:///x/web/Live.tsx:3:9\n    at file:///x/web/parts.tsx:9:1\n"), [1]);
   // The type checker runs inside `web` and leaves that out of the names.
   assert.deepEqual(await names("parts.tsx(65,7): error TS2304: Cannot find name 'bounds'.\nFailed to type check.\n"), [2]);
+});
+
+test("what lies beyond mathematics needs no review by Astra, and never enters a release by itself", (t) => {
+  const s = desk(t), own = { ...text, id: "reading:dev.phil.a", beyond: "Philosophy", review: "unread", house: false, ready: false, asked: true, route: "yours" };
+  assert.deepEqual(checks(own).lacks, []);
+  assert.equal(checks(own).astra.state, "none");
+  decide(s, own, "approve");
+  assert.equal(standing(own, s.read()), "approved");
+  assert.deepEqual(release(s.read(), [own]), []);
+  assert.equal(passes({ ...own, ready: true }, s.read(), [own]), null);
+  assert.match(handing(s.read(), [own]).words, /Philosophy: my judgement/);
+  // Its mathematics still needs certificates.
+  assert.equal(checks({ ...own, lean: { claims: 1, open: 1 } }).lacks.length, 1);
+});
+
+test("an approval stays while a text waits for proofs, and does not let it go online", (t) => {
+  const s = desk(t);
+  decide(s, { ...text, ready: true }, "approve");
+  const held = { ...text, ready: false, rests: "It takes something on trust.", trust: ["On trust: …"] };
+  assert.equal(standing(held, s.read()), "approved");
+  assert.deepEqual(release(s.read(), [held]), []);
+  assert.throws(() => decide(s, held, "approve"), Refused);
+  assert.deepEqual(release(s.read(), [{ ...text, ready: true }]).map((r) => r.id), [text.id]);
 });
 
 test("two branches that add a rule to a style sheet at the same place both keep theirs, whole", () => {
@@ -237,4 +265,177 @@ test("brackets in comments and strings of a style sheet do not count", () => {
   assert.equal(closed(".a { .b { }"), false);
   assert.equal(closed("} .a {"), false);
   assert.equal(lines("/* one */\n.a,\n.b {\n  top: 0;\n}\n", false).split("\n").length, 3);
+});
+
+test("a hand-off names the versions it was made from, and again.mjs reads them", () => {
+  const folder = mkdtempSync(join(tmpdir(), "desk-"));
+  const store = new Store(folder), sha = (c) => c.repeat(40), group = { id: "entries:grp.a", mark: "g1", title: "Groups" };
+  const made = { online: sha("a"), main: sha("b"), base: sha("c"), root: sha("d"), heads: [sha("e"), sha("f")] };
+  letGo(store, [], [], [], { groups: [group], chosen: [group], made });
+  const words = handing(store.read(), []).words;
+  assert.deepEqual(read(words), { ...made, heads: ["e".repeat(12), "f".repeat(12)] });
+  assert.throws(() => read("## Release approved"), /does not say/);
+  rmSync(folder, { recursive: true });
+});
+
+test("while GitHub's hourly limit is reached, git alone says what is there", () => {
+  const last = { newest: 7, pulls: [{ n: 3, branch: "claude/a", base: "main", sha: "a1", draft: true, title: "A" }, { n: 5, branch: "claude/gone", base: "main", sha: "g1", draft: false, title: "Gone" }] };
+  const refs = ["a2\trefs/heads/claude/a", "m1\trefs/heads/main", "n1\trefs/heads/claude/new", "c1\trefs/heads/codex/x", "o1\trefs/heads/claude/old", "a2\trefs/pull/3/head", "g1\trefs/pull/5/head", "o1\trefs/pull/6/head", "n1\trefs/pull/8/head", "c1\trefs/pull/9/head", "m1\trefs/pull/10/head"].join("\n");
+  assert.deepEqual(fromGit(last, refs).map((p) => [p.n, p.sha, p.title]), [[3, "a2", "A"], [8, "n1", "Pull request 8"]]);
+});
+
+test("a shared rename beside a new import keeps that import in the preview and hand-off", (t) => {
+  const cwd = mkdtempSync(join(tmpdir(), "desk-merge-"));
+  t.after(() => rmSync(cwd, { recursive: true }));
+  const git = (...args) => execFileSync("git", ["-c", "user.name=Desk", "-c", "user.email=desk@localhost", "-c", "commit.gpgsign=false", ...args], { cwd, encoding: "utf8" }).trim();
+  git("init", "-q", "-b", "base");
+  const file = "web/lib/views/data.ts";
+  mkdirSync(join(cwd, "web/lib/views"), { recursive: true });
+  const put = (text) => {
+    writeFileSync(join(cwd, file), text);
+    git("add", file);
+    git("commit", "-qm", "views");
+  };
+  const old = 'import { loadAtom } from "../repo";\nimport { familyTitle, subjectOf } from "../subjects";\n\nconst x = home(id);\nfunction home() {}\n';
+  const renamed = old.replace("subjectOf", "subjectOfFamily");
+  const moved = renamed.replace("loadAtom", "home, loadAtom").replace("function home() {}\n", "");
+  put(old);
+  git("checkout", "-qb", "working");
+  put(moved);
+  git("checkout", "-q", "base");
+  put(renamed);
+  for (const preview of [true, false]) {
+    const tree = git(...mergeOptions(join(cwd, "attributes"), preview), "merge-tree", "--write-tree", "-X", "theirs", "working", "base");
+    assert.equal(git("show", tree + ":" + file), moved.trim());
+  }
+});
+
+test("an import that one side needs is put back when the other side's imports replace it", () => {
+  const ours = 'import { a } from "./a";\nimport { onSite, type Key } from "./keys";\n\nexport const f = (k: Key) => onSite(k) && a;\n';
+  const theirs = 'import { a } from "./a";\nimport { b } from "./b";\n\nexport const f = a;\nexport const g = b;\n';
+  const joinedText = 'import { a } from "./a";\nimport { b } from "./b";\n\nexport const f = (k: Key) => onSite(k) && a;\nexport const g = b;\n';
+  assert.equal(whole(joinedText, [theirs, ours]), 'import { onSite } from "./keys";\nimport { type Key } from "./keys";\n' + joinedText);
+  // Here the newer side dropped the import and made the thing itself.
+  const own = 'import { b } from "./b";\n\nconst onSite = () => b;\nexport const f = onSite;\n';
+  assert.equal(whole(own, [own, ours]), own);
+});
+
+test("a function that two branches add at different places stands there once, as the newer side has it", () => {
+  const f = "/** One. */\nfunction one(x: number) {\n  return { x };\n}\n", rest = "const two = 2;\n\nexport function three() {\n  return one(two);\n}\n";
+  assert.equal(once(`${f}\n${rest}\n${f}`, `${f}\n${rest}`), `${f}\n${rest}\n`);
+  const newer = f.replace("{ x }", "{ x, two }");
+  assert.equal(once(`${f}\n${rest}\n${newer}`, `${rest}\n${newer}`), `${rest}\n${newer}`);
+  assert.equal(once(rest, rest), rest);
+  // Overloads of a type and a function of the same name inside others are left alone.
+  const inner = "function a() {\n  const b = 1;\n  return b;\n}\n\nfunction c() {\n  const b = 2;\n  return b;\n}\n";
+  assert.equal(once(inner, inner), inner);
+});
+
+test("what is still to verify: matters, faults that are not online, and what the next release mends", (t) => {
+  const s = desk(t), row = (more) => ({ id: "reading:dev.a.b", title: "A", subject: "Groups", path: "/read/dev.a.b", astra: "settled", open: 0, drills: 0, nolist: false, bare: [], trust: [], papers: [], asks: 0, said: "one", ...more });
+  const see = (more, then) => register({ texts: [{ ...row(more), ...(then && { then: { ...row(then) } }) }], entries: [] }, s.read()).texts[0];
+  assert.deepEqual([see({}).gaps, see({}).state], [[], "clear"]);
+  assert.deepEqual([see({ open: 2, bare: ["x.y"] }).words, see({ open: 2 }).state], [["2 claims without a proof in Lean", "1 library entry without a proof in Lean"], "proofs"]);
+  const half = see({ astra: "known", open: 1 }, { astra: "talk", open: 0 });
+  assert.deepEqual([half.gaps, half.mends, half.left], [["known", "open"], ["known", "open"], 1]);
+  assert.equal(see({ astra: "never" }, { astra: "settled" }).left, 0);
+  s.put("matters", "preprint", { texts: [text.id], say: "Reports a preprint." });
+  s.put("matters", "tools", { texts: [text.id], elsewhere: true, reviews: { [text.id]: "one" } });
+  assert.deepEqual([see({ astra: "known" }).gaps, see({}).state], [["matter"], "proofs"]);
+  s.put("wishes", "matter.preprint", { wish: "settled", title: "A", at, about: "Reports a preprint." });
+  assert.deepEqual(see({ astra: "known" }).gaps, []);
+  s.put("wishes", text.id, { wish: "first", title: "A", at });
+  assert.equal(see({ open: 1 }).wish.wish, "first");
+  const { words, names } = handing(s.read(), []);
+  assert.match(words, /## To verify first[^]*reading:dev\.a\.b[^]*## Matters I have settled[^]*`preprint`/);
+  assert.deepEqual(names.wishes.sort(), ["matter.preprint", text.id]);
+  assert.deepEqual(numbers({ texts: [see({}), see({ astra: "never" })], entries: [1] }), { texts: 2, clear: 1, proofs: 0, again: 0, never: 1, known: 0, entries: 1 });
+  assert.deepEqual(dated([{ day: "a", clear: 1 }, { day: "b", clear: 2 }], { clear: 3 }, "b"), [{ day: "a", clear: 1 }, { day: "b", clear: 3 }]);
+});
+
+test("branches are merged among git's objects as in a checkout, and only what is new is merged again", async (t) => {
+  const repo = mkdtempSync(join(tmpdir(), "desk-"));
+  t.after(() => rmSync(repo, { recursive: true }));
+  const git = (...args) => execFileSync("git", ["-C", repo, "-c", "user.name=t", "-c", "user.email=t@localhost", "-c", "commit.gpgsign=false", ...args], { encoding: "utf8" }).trim();
+  const put = (branch, from, files) => {
+    git("checkout", "-q", ...(from ? ["-B", branch, from] : ["--orphan", branch]));
+    for (const [name, words] of Object.entries(files)) words === null ? git("rm", "-q", name) : (writeFileSync(join(repo, name), words), git("add", name));
+    git("commit", "-qm", branch);
+  };
+  git("init", "-q");
+  put("base", null, { a: "1\n2\n3\n", b: "b\n", "with space": "x\n" });
+  put("one", "base", { a: "one\n2\n3\n", "with space": null });
+  put("two", "base", { a: "two\n2\n3\n", "with space": "two\n", new: "2\n" });
+  put("three", "base", { b: null });
+  const known = join(repo, ".git", "merges.json"), seen = [];
+  const merge = (branches) => { seen.length = 0; return together(repo, "base", branches, [], { known, tell: (i) => seen.push(i) }); };
+  const head = await merge(["base", "one", "two"]), show = (name, at = head) => git("show", `${at}:${name}`);
+  assert.deepEqual([show("a"), show("with space"), show("new"), seen], ["two\n2\n3", "two", "2", [2, 3]]);
+  assert.equal(git("rev-list", "--first-parent", "--count", `base..${head}`), "2");
+  const more = await merge(["base", "one", "two", "three"]);
+  assert.deepEqual([seen, git("rev-parse", `${more}^1`)], [[4], head]);
+  assert.throws(() => git("cat-file", "-e", `${more}:b`));
+  writeFileSync(known, "{"); // half written: everything is merged again
+  assert.equal(git("rev-parse", `${await merge(["base", "one", "two"])}^{tree}`), git("rev-parse", `${head}^{tree}`));
+});
+
+test("what the whole site shares counts as it is merged, what belongs to a text as its pull request has it", () => {
+  for (const path of ["web/lib/treatises.ts", "web/app/way/works.js", "web/components/Moving.tsx", "web/components/study/Board.tsx"]) assert.equal(shared(path), true, path);
+  for (const path of ["web/components/study/hands/a/b.tsx", "web/components/study/objects.tsx", "web/components/days/stories/Pair.tsx", "web/lib/days/days.ts", "web/scenes/index.js"]) assert.equal(shared(path), false, path);
+});
+
+test("a copy that a side has itself stays, and so does a type that shares a name with a value", () => {
+  const flush = "class A {\nloop() {\nconst P = 1;\n}\nladder() {\nconst P = 2;\n}\n}\n";
+  assert.equal(once(flush, flush, flush), flush);
+  const both = "export const Kind = 1;\nexport type Kind = string;\n";
+  assert.equal(once(both, both, "export const Kind = 1;\n"), both);
+});
+
+test("in shared code the working branch counts, then the newest pull request; what gave way is named", async () => {
+  const repo = mkdtempSync(join(tmpdir(), "desk-shared-")), git = (...a) => execFileSync("git", ["-C", repo, "-c", "user.name=x", "-c", "user.email=x@y", ...a], { encoding: "utf8" }).trim();
+  const put = (f, t) => { mkdirSync(dirname(join(repo, f)), { recursive: true }); writeFileSync(join(repo, f), t); git("add", "-A"); };
+  const rows = (a, b) => `const a = ${a};\n\n\n\n\nconst b = ${b};\n`;
+  git("init", "-q", "-b", "base");
+  put("web/lib/a.ts", rows(0, 0)); put("web/lib/gone.ts", "const x = 0;\n"); put("web/lib/kept.ts", "const y = 0;\n"); git("commit", "-qm", "0");
+  const branch = (name, ...files) => { git("checkout", "-q", "-b", name, git("rev-list", "--max-parents=0", "base")); for (const [f, t] of files) t === null ? git("rm", "-q", f) : put(f, t); git("commit", "-qm", name); git("checkout", "-q", "base"); };
+  branch("draft", ["web/lib/a.ts", rows(1, 1)]);
+  branch("later", ["web/lib/a.ts", rows(2, 2)], ["web/lib/gone.ts", "const x = 9;\n"], ["web/lib/kept.ts", null]);
+  put("web/lib/a.ts", rows("merged", 0)); git("rm", "-q", "web/lib/gone.ts"); put("web/lib/kept.ts", "const y = 1;\n"); git("commit", "-qm", "1");
+  const lost = [], known = join(repo, ".git", "known"), options = mergeOptions(join(repo, ".git", "unions"), true);
+  const join2 = () => together(repo, "base", ["draft", "later"], options, { known, lost: (b, files) => lost.push([b, files]) });
+  const head = await join2(), show = (f) => git("show", `${head}:${f}`);
+  assert.equal(show("web/lib/a.ts"), rows("merged", 2).trim());
+  assert.equal(show("web/lib/kept.ts"), "const y = 1;");
+  assert.throws(() => execFileSync("git", ["-C", repo, "cat-file", "-e", `${head}:web/lib/gone.ts`], { stdio: "pipe" }));
+  const told = [["draft", ["web/lib/a.ts"]], ["later", ["web/lib/a.ts", "web/lib/gone.ts", "web/lib/kept.ts"]]];
+  assert.deepEqual(lost, told);
+  lost.length = 0;
+  assert.equal(await join2(), head);
+  assert.deepEqual(lost, told, "also when the merges are remembered");
+  lost.length = 0;
+  put("web/components/study/objects.tsx", ""); git("commit", "-qm", "2"); // the older way reads this list
+  const site = `${repo}-site`;
+  git("worktree", "add", "-q", "--detach", site, "base");
+  await oneByOne(site, checkout(site), ["draft", "later"], options, () => {}, (b, files) => lost.push([b, files]));
+  for (const f of ["web/lib/a.ts", "web/lib/kept.ts"]) assert.equal(git("-C", site, "show", `HEAD:${f}`), show(f), "an older git gives the same");
+  assert.equal(git("-C", site, "ls-files", "web/lib/gone.ts"), "");
+  assert.deepEqual(lost, told);
+});
+
+test("a pull request on top of another corrects what that one adds to shared code", async () => {
+  const repo = mkdtempSync(join(tmpdir(), "desk-stack-")), git = (...a) => execFileSync("git", ["-C", repo, "-c", "user.name=x", "-c", "user.email=x@y", ...a], { encoding: "utf8" }).trim();
+  const put = (t) => { mkdirSync(join(repo, "web/lib"), { recursive: true }); writeFileSync(join(repo, "web/lib/a.ts"), t); git("add", "-A"); git("commit", "-qm", "x"); };
+  git("init", "-q", "-b", "base"); put("const a = 0;\n");
+  git("checkout", "-q", "-b", "below"); put("const a = 0;\nconst f = 1;\n");
+  git("checkout", "-q", "-b", "above"); put("const a = 0;\nconst f = 2;\n");
+  const lost = [], head = await together(repo, "base", ["below", "above"], mergeOptions(join(repo, ".git", "unions"), true), { lost: (b) => lost.push(b) });
+  assert.equal(git("show", `${head}:web/lib/a.ts`), "const a = 0;\nconst f = 2;");
+  assert.deepEqual(lost, []);
+});
+
+test("faults that are elsewhere are forgiven for the review that was looked at, and for no later one", () => {
+  const row = (said) => ({ texts: [{ id: "reading:x", title: "x", astra: "known", said, open: 0, drills: 0, nolist: false, bare: [], trust: [], papers: [], asks: 0 }], entries: [] });
+  const kept = { matters: { m: { texts: ["reading:x"], elsewhere: true, reviews: { "reading:x": "one" } } }, wishes: {} };
+  assert.equal(register(row("one"), kept).texts[0].state, "clear");
+  assert.equal(register(row("two"), kept).texts[0].state, "known");
 });

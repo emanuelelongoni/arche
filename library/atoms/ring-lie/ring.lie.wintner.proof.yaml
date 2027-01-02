@@ -20,6 +20,13 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: ana.operators.bounded
+  capability: read
+  reason: The maps $P$ and $Q$ are bounded linear operators, so $\|P\|$ and $\|Q\|$ are their bounded-operator norms.
+- atom: ana.operators.space
+  capability: apply
+  reason: The estimate $n\|P^{n-1}\|\le2\|P\|\,\|Q\|\,\|P^{n-1}\|$ uses the triangle inequality and submultiplicativity of the norm on bounded operators.
 proves: ring.lie.wintner
 parts:
 - id: idea

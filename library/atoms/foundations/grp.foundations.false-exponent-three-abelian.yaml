@@ -12,6 +12,13 @@ source:
   last: 351
 references:
 - grp.foundations.exponent-two-abelian
+requires:
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The statement uses the condition $x^3 = e$, so the definition of integer powers of an element is needed.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The conclusion that the group is abelian needs the definition of an abelian group.
 relations:
 - relation: specialises
   target: grp.foundations.false-cube-law-abelian

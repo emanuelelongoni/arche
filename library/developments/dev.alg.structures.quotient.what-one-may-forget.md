@@ -5,6 +5,8 @@ status: draft
 commission: the reading "classes-that-calculate" of the inquiry "structures" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.alg.structures.quotient.what-one-may-forget/checks/
 mathematics: dev.alg.structures.quotient.what-one-may-forget/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -107,6 +109,8 @@ Two heaps of six divide twelve as evenly as four heaps of three. So equal sizes 
 
 ::drills places
 
+::live alg-structures/own-heaps
+
 ## One heap that knows all the others
 
 The heaps of the clock have a remarkable property. Someone tells us only the heap of $0$, which is $\{0, 4, 8\}$. Then we can find all the others. The heap of $1$ is $\{1, 5, 9\}$, for we may add $1$ to related hours, and we may add $-1$ to come back.
@@ -164,13 +168,15 @@ Take the chain $0 < 1 < 2$. Equality is a congruence. So is the relation with th
 
 [^lattice]: In a lattice any two elements have a greatest lower bound $x \wedge y$ and a least upper bound $x \vee y$. These are the two keys, also called *meet* and *join*. In a chain they are the smaller and the larger element.
 
-Where does the proof for groups break? To compare $1$ with $2$ it would move the question to $0$, by an operation that takes $1$ to $0$ and can be undone. The keys of a lattice do not offer one. The map $x \mapsto x \wedge c$ sends $x$ and $x \wedge c$ to the same element. So if it can be undone, then $x \wedge c = x$ for all $x$, and it has moved nothing. With $\vee$ it is the same. Several such steps in succession do not help: if the whole can be undone, so can the first step, which has then moved nothing, and so on.
+Where does the proof for groups break? To compare $1$ with $2$ it would move the question to $0$, by an operation that takes $1$ to $0$ and can be undone. The keys of a lattice do not offer one. If $x \le y$, then $x \wedge c \le y \wedge c$ and $x \vee c \le y \vee c$. So whatever one builds with these two keys from $x$ and fixed elements keeps the order. If it takes $1$ to $0$, it takes $0$ to something that is not larger than $0$, and that is $0$ again. Then $0$ and $1$ have come to the same place, and nobody can undo it.
 
 So for lattices in general one has to divide by a relation. The short cut through a subset is open only in special ones, such as [the lattice of all subsets of a set][^sets]. In return, congruences on lattices can do something that congruences on groups cannot. They can glue here and leave everything as it was there. Yet they cannot always glue where they like, for one identification may pull others after it. Whoever glues $0$ and $2$ in the chain must glue $1$ as well.
 
 [^sets]: Write $X \setminus Y$ for what lies in $X$ and not in $Y$. If $X \sim Y$, intersect both with the complement of $Y$: this gives $X \setminus Y \sim \varnothing$, and in the same way $Y \setminus X \sim \varnothing$. Conversely, these two give $X \sim X \cup Y \sim Y$.
 
 ::drills spread
+
+::live alg-structures/own-heaps show=later
 
 ## What to take with you
 

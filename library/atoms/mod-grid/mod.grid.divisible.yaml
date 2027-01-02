@@ -1,0 +1,26 @@
+id: mod.grid.divisible
+kind: statement
+cluster: mod-grid
+status: draft
+title: Unknowns that can be divided
+gist: If the unknowns can be divided by every scalar except 0, a system over a principal ideal domain is solvable
+  unless a combination of its equations says that something other than 0 is 0.
+body: |-
+  Let $R$ be a principal ideal domain. An $R$-module $F$ is called *divisible* if for every $a\ne0$ in $R$ and every $f\in F$ there is $y\in F$ with $ay=f$.
+
+  Let $F$ be divisible, $A$ an $m\times n$ matrix over $R$ and $f\in F^m$. There is $y\in F^n$ with $Ay=f$ if and only if $uf=0$ for every row $u\in R^m$ with $uA=0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.balance.linear
+  capability: read
+  reason: Modules, whose elements are here the values of the unknowns.
+relations:
+- relation: generalises
+  target: lin.systems.obstruction
+  reason: Over a field every module can be divided, and one gets the theorem for vector spaces.
+- relation: contrasts-with
+  target: mod.grid.certificate
+  reason: There the unknowns are scalars and cannot be divided, and more can go wrong.

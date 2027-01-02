@@ -17,14 +17,14 @@
   lean:
     path: lean/Arche/Developments/HowMany/Claim2.lean
     declaration: Arche.Developments.HowMany.Claim2.certificate
-    scope: "If m elements generate ℤⁿ, then 2ⁿ ≤ 2ᵐ. For every ring homomorphism from a commutative ring R to a field K and all matrices A (n by m) and B (m by n) over R with AB = 1, the columns of the image of A generate Kⁿ, and n ≤ m. If m elements generate Rⁿ, there are such A and B, and the columns of A are the given elements."
+    scope: "If m elements generate ℤⁿ, then 2ⁿ ≤ 2ᵐ. The certificate gets this from n ≤ m, and not by counting patterns as the reading does. For every ring homomorphism from a commutative ring R to a field K and all matrices A (n by m) and B (m by n) over R with AB = 1, the columns of the image of A generate Kⁿ, and n ≤ m. If m elements generate Rⁿ, there are such A and B, and the columns of A are the given elements."
     status: certified
     axioms: [propext, Classical.choice, Quot.sound]
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: '"Without leaving the ring"'
   claim: >-
-    A surjective map from a finite set to itself is injective, and every injective map from it to itself is surjective. Over the ring with one element every module has one element, and the empty family and every other family in it is a basis. Doubling is injective and not surjective on Z.
+    A surjective map from a finite set to itself is injective, and every injective map from it to itself is surjective. Over the ring with one element every module, with 1x = x as always, has one element, and the empty family and every other family in it is a basis. Doubling is injective and not surjective on Z.
   lean:
     path: lean/Arche/Developments/HowMany/Claim3.lean
     declaration: Arche.Developments.HowMany.Claim3.certificate

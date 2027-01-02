@@ -24,6 +24,25 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: comb.tableaux.tableau
+  capability: read
+  reason: The summands $f^\mu$ for $\mu\lessdot\lambda$ and the removable box containing the largest number concern partition diagrams and standard tableaux.
+- atom: ring.free.roots
+  capability: apply
+  reason: Putting $x_i=x_j$ makes $G$ vanish, so the linear polynomial $x_i-x_j$ divides $G$ as a polynomial in the remaining variables.
+- atom: ring.content.prime-polynomial
+  capability: apply
+  reason: The factors $x_i-x_j$ are prime and not constant multiples of one another, so their product $\Delta(x)$ divides $G$.
+- atom: ring.poly.degree
+  capability: read
+  reason: The argument compares the degree of $G$ with the degree of $\Delta(x)$ in order to write $G=(s+bt)\Delta(x)$.
+- atom: ring.multiple.derivative
+  capability: read
+  reason: The coefficient of $t$ is expressed through the partial derivatives of $\Delta(x)$.
+- atom: ring.multiple.product
+  capability: apply
+  reason: The product rule computes the derivative of the product $\Delta(x)$ and gives the coefficient of $t$.
 proves: comb.tableaux.hook
 parts:
 - id: idea

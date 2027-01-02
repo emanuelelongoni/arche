@@ -11,3 +11,22 @@ source:
   first: 491
   last: 510
 references: []
+requires:
+- atom: grp.solvable.perfect-group
+  capability: read
+  reason: The false statement assumes that $G$ is perfect.
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: read
+  reason: The action in the statement is assumed to be primitive.
+- atom: grp.actions.kernel-of-transitive-action
+  capability: read
+  reason: Faithfulness is the requirement that the kernel of the action be trivial.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: An abelian normal subgroup $A$ of a point stabiliser is part of the hypothesis.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $A$ is required to be normal in the point stabiliser.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The false statement concludes that $G$ is simple.

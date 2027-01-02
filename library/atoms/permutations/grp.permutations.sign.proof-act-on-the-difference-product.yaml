@@ -3,7 +3,7 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  **Proof D of the parity theorem: let permutations act on a polynomial.**
+  **Proof of the parity theorem: let permutations act on a polynomial.**
 
   *Idea.* Permuting the variables of the polynomial $\Delta = \prod_{i<j}(x_j - x_i)$ can only change its sign. The sign it acquires is multiplicative, because permuting variables is an action of $S_n$, and a transposition changes it.
 
@@ -50,14 +50,11 @@ source:
   last: 327
 cited_uses:
 - atom: grp.homs.homomorphism
-  citation: '[[grp.permutations.conjugation-relabels]], [[grp.permutations.parity-reduces-to-the-identity]],
-    [[grp.homs.homomorphism]].'
+  citation: '[[grp.permutations.conjugation-relabels]], [[grp.permutations.parity-reduces-to-the-identity]], [[grp.homs.homomorphism]].'
 - atom: grp.permutations.conjugation-relabels
-  citation: '[[grp.permutations.conjugation-relabels]], [[grp.permutations.parity-reduces-to-the-identity]],
-    [[grp.homs.homomorphism]].'
+  citation: '[[grp.permutations.conjugation-relabels]], [[grp.permutations.parity-reduces-to-the-identity]], [[grp.homs.homomorphism]].'
 - atom: grp.permutations.parity-reduces-to-the-identity
-  citation: '[[grp.permutations.conjugation-relabels]], [[grp.permutations.parity-reduces-to-the-identity]],
-    [[grp.homs.homomorphism]].'
+  citation: '[[grp.permutations.conjugation-relabels]], [[grp.permutations.parity-reduces-to-the-identity]], [[grp.homs.homomorphism]].'
 proves: grp.permutations.sign
 scope_review: reconciled
 references:
@@ -69,11 +66,16 @@ annotations:
   - '[[grp.permutations.conjugation-relabels]], [[grp.permutations.parity-reduces-to-the-identity]], [[grp.homs.homomorphism]].'
   packaging:
   - 'Direct: an action on a set of polynomials, read off on one element with two possible images.'
+techniques:
+- atom: tech.build-a-set-to-act-on
+  citation: Permutations act on polynomials by permuting the variables. The product of all differences $x_j - x_i$
+    with $i<j$ can only keep or change its sign, and this sign is the homomorphism that is wanted.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.actions.action
   capability: apply
-  reason: Use the group action law to compose the variable permutations and calculate their signs on the
-    product.
+  reason: Use the group action law to compose the variable permutations and calculate their signs on the product.
 - atom: grp.permutations.inversions
   capability: apply
   reason: Count the factors whose signs reverse under the variable permutation.
@@ -83,3 +85,15 @@ requires:
 - atom: grp.permutations.parity-reduces-to-the-identity
   capability: apply
   reason: Deduce the remaining parity claims and identify the constructed homomorphism with the sign.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSign/SignPolynomial.lean
+  declaration: Arche.Lessons.CertFour.PermSign.SignPolynomial.parityByDifferenceProduct
+  scope: 'Statement: Parity (Fin n) for every n: no odd-length list of transpositions (Mathlib''s IsSwap) has product
+    1; two lists with one product have lengths congruent mod 2; no permutation is both even and odd; there is exactly
+    one homomorphism to the units of the integers that is -1 on transpositions, it equals sgn (defined in Shared
+    by factorisations, not Mathlib''s sign), and sgn is onto if Fin n has two points. Mathlib''s sign is not used.
+    Proof as in the atom: permutations act on integer polynomials by renaming the variables, a left action; s.Delta
+    = (-1)^inv(s) Delta by rearranging the factors over the sorted pairs; multiplicativity by comparing two ways
+    to act on Delta and evaluating at x_k = k (from 0 instead of 1), where Delta is not zero; the value -1 at (1
+    2), which has one inversion, and at its conjugates; then the certificate ParityReduces. The by-product s.Delta
+    = sgn(s) Delta is the lemma act_eq_sgn.'

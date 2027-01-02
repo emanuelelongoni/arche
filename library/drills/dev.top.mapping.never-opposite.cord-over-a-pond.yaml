@@ -1,0 +1,223 @@
+owner: dev.top.mapping.never-opposite.cord-over-a-pond
+piles:
+- name: shorter-arc
+  title: Along the shorter arc
+  show: 2
+  place: after the section on maps that are never opposite
+  note: '*Ask at which places the points are opposite.* If there is no such place, the maps are of the same kind. If there
+    is one and $n \ge 1$, this alone decides nothing. For $S^0$ it shows that the maps are of different kinds.'
+  items:
+  - id: dev.top.mapping.never-opposite.cord-over-a-pond/cord
+    marks:
+      purpose: cord-length
+      capability: apply
+      about:
+      - top.mapping.never-opposite
+      needs: []
+      world: pond
+      load: 1
+      belief: The cord may have the length 2 somewhere without any harm.
+    form: numbers
+    question: The pond has the radius $1$.
+    rows:
+    - The friends stand $60$ degrees apart. How long is the cord?
+    - The square of the length of the cord, if they stand $90$ degrees apart, is
+    - How many degrees apart are they if the cord has the length $2$?
+    answer:
+    - '1'
+    - '2'
+    - '180'
+    explanation: With an angle $\varphi$ between them the cord has the length $2 \sin \frac\varphi2$. It is $2$ only at opposite
+      points. All shorter cords leave one shorter arc.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.mapping.never-opposite.cord-over-a-pond/never-opposite
+    marks:
+      purpose: find-opposite
+      capability: recognise
+      about:
+      - top.mapping.never-opposite
+      needs: []
+      world: circle
+      load: 2
+      belief: Maps of the same kind are recognised by the same formula.
+    form: choice
+    many: true
+    question: Which pairs of maps from the unit circle in the complex plane to itself are never opposite?
+    options:
+    - $z$ and $z^2$
+    - $z$ and $iz$
+    - $z$ and $\overline z$
+    - $z^3$ and $z^3 \cdot \frac{2 + z}{|2 + z|}$
+    notes:
+    - Is there a $z$ with $z^2 = -z$?
+    - ''
+    - Try $z = i$.
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: $z$ and $iz$ are always a quarter of a circle apart. In the last pair the second factor lies in the right
+      half plane, so it is never $-1$. The first pair is opposite at $z = -1$ and the third at $z = i$. In these two cases
+      the maps are in fact of different kinds.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.mapping.never-opposite.cord-over-a-pond/converse
+    marks:
+      purpose: sufficient-only
+      capability: recognise
+      about:
+      - top.mapping.never-opposite
+      needs: []
+      world: sphere
+      load: 1
+      belief: Opposite maps are of different kinds.
+    form: yesno
+    question: Two maps to a sphere $S^n$ with $n \ge 1$ are homotopic. Can they be opposite at some place, or even everywhere?
+    answer: true
+    explanation: Take two constant maps to opposite points. A path on the sphere joins the points, so the maps are homotopic.
+      That the maps are never opposite is a sufficient condition and not a necessary one. On the way from one map to the other
+      one may have to take several steps.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.mapping.never-opposite.cord-over-a-pond/stop-earlier
+    marks:
+      purpose: stay-in-the-space
+      capability: reconstruct
+      about:
+      - top.mapping.compact-films
+      - top.mapping.never-opposite
+      needs: []
+      world: pond
+      load: 2
+      belief: It is enough if the first and the last walk are closed.
+    form: fault
+    question: Let $w$ be a walk round the pond, $w(t)$ for $0 \le t \le 1$, with $w(0) = w(1)$. Someone claims that every
+      walk can be deformed into standing still. Which is the first line that does not follow?
+    lines:
+    - For $0 \le s \le 1$ let $w_s(t) = w((1 - s) t)$.
+    - This is continuous in $s$ and $t$ together, with $w_0 = w$, and $w_1$ stands still at $w(0)$.
+    - Each $w_s$ is a walk that ends where it began.
+    - So $w$ and the walk that stands still are of the same kind.
+    answer: 2
+    explanation: The walk $w_s$ ends at $w(1 - s)$, and in general this is not $w(0)$. So the film shows maps of an interval
+      and not of a circle. The formula is right, but it leaves the space in which the path has to stay.
+    lean:
+      status: open
+      scope: To be written.
+- name: tables
+  title: Tables and lists
+  show: 2
+  place: after the refuted claim
+  note: '*What does a table have to say?* Two maps with the same table must be close everywhere, also between the noted points.'
+  items:
+  - id: dev.top.mapping.never-opposite.cord-over-a-pond/how-many-kinds
+    marks:
+      purpose: count-kinds
+      capability: apply
+      about:
+      - top.mapping.never-opposite
+      - top.mapping.countably-many-kinds
+      needs: []
+      world: small spaces
+      load: 2
+      belief: The number of kinds grows with the number of points of the target.
+    form: choice
+    many: true
+    question: How many homotopy classes are there? Choose the true sentences.
+    options:
+    - From a space of three separate points to $S^0$ there are $8$.
+    - From a space of three separate points to $S^1$ there are $3$.
+    - From the interval $[0, 1]$ to $S^0$ there are $2$.
+    - From the interval $[0, 1]$ to $S^1$ there are infinitely many.
+    notes:
+    - ''
+    - Any two points of the circle are joined by a path.
+    - ''
+    - The two ends need not go to the same point.
+    answer:
+    - 0
+    - 2
+    explanation: A map to $S^0$ is constant on each connected piece. In these two spaces each piece is open, so every choice
+      of a sign for each piece gives a continuous map, and during a homotopy no sign changes. To $S^1$ there is one class
+      in both cases. Three points can be moved separately, and a path in the circle can be pulled back to its start.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.mapping.never-opposite.cord-over-a-pond/room-in-the-proof
+    marks:
+      purpose: table-error
+      capability: apply
+      about:
+      - top.mapping.countably-many-kinds
+      needs: []
+      world: sphere
+      load: 1
+      belief: The table must be exact to fix the kind.
+    form: numbers
+    question: In the table one allows an error $e > 0$ for the values, and also $e$ for the change of the map up to the next
+      noted point.
+    rows:
+    - Two maps with the same table then differ by at most how many times $e$?
+    - The greatest number $b$ such that this bound is less than $2$ whenever $0 < e < b$ is
+    answer:
+    - '4'
+    - 1/2
+    explanation: There are four steps, from $f(x)$ to $f(p)$, to the table, to $g(p)$ and to $g(x)$. One needs $4e < 2$. So
+      the choice $\frac13$ is only a comfortable one.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.mapping.never-opposite.cord-over-a-pond/noncompact-source
+    marks:
+      purpose: compact-source
+      capability: recognise
+      about:
+      - top.mapping.countably-many-kinds
+      needs: []
+      world: integers
+      load: 2
+      belief: Only the target decides whether the kinds can be listed.
+    form: yesno
+    question: Let $K$ be the set of all integers with the usual distance. Do the maps from $K$ to $S^0$ fall into countably
+      many kinds?
+    answer: false
+    explanation: A map is an endless choice of signs, and since paths in $S^0$ stand still, each one is a kind of its own.
+      There are uncountably many. Different integers have at least the distance $1$. So no finite set has a point closer than
+      $\frac1m$ to each point of $K$, and there are no finite tables. One cannot simply leave out that $K$ is compact.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.mapping.never-opposite.cord-over-a-pond/why-density
+    marks:
+      purpose: what-table-needs
+      capability: explain
+      about:
+      - top.mapping.countably-many-kinds
+      needs: []
+      world: circle
+      load: 1
+      belief: Enough noted points always fix the kind of every map.
+    form: choice
+    question: Why must the noted points lie close enough together *for the particular map*?
+    options:
+    - Because $K$ may have infinitely many points.
+    - Because two maps may agree at all noted points and go round differently often between them.
+    - Because the values are only noted up to $\frac13$.
+    - Because otherwise there would be uncountably many tables.
+    notes:
+    - This is no reason for different maps to need different distances.
+    - ''
+    - Even exact values are not enough.
+    - For each finite set of noted points there are only countably many lists of fractions.
+    answer: 1
+    explanation: '$z$ and $z^{101}$ agree at all the hundredth roots of unity. So the values alone can miss whole rounds.
+      The number $m$ in the table promises that the map moves by at most $\frac13$ on every distance less than $\frac1m$.
+      For $z$ we can take $m = 3$. For $z^{101}$ even $m = 32$ is too small: the points $1$ and $e^{i\pi/101}$ have a distance
+      less than $\frac1{32}$, and their values are the opposite points $1$ and $-1$.'
+    lean:
+      status: open
+      scope: To be written.

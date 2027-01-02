@@ -1,0 +1,31 @@
+id: x.top.functions.distance-or-not
+kind: problem
+cluster: top-functions
+status: draft
+title: Has it a distance?
+gist: Products of countably many factors and images of compact metric spaces have one, and a new point beside uncountably
+  many separate ones has none.
+body: |-
+  Decide for each of the following spaces whether its topology comes from a distance.
+
+  (a) The product $X_1\times X_2\times\cdots$ of countably many compact metric spaces.
+
+  (b) The set $X=D\cup\{\infty\}$, where $D$ is an uncountable set. A subset of $X$ is open if it does not contain $\infty$ or if its complement is finite.
+
+  (c) A Hausdorff space $Y$ that is the image of a compact metric space $X$ under a continuous map $p:X\to Y$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.functions.countable-distance
+  capability: read
+  reason: The question is asked for compact Hausdorff spaces.
+exercises:
+- atom: top.functions.countable-distance
+  capability: apply
+- atom: top.compact.metrisation
+  capability: apply
+cue: hinted
+difficulty:
+- idea

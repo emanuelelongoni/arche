@@ -1,0 +1,234 @@
+owner: dev.top.mapping.wishes.turning-line
+piles:
+- name: right-or-not
+  title: Too many or too few open sets
+  show: 2
+  place: after the proof that at most one topology is right
+  note: '*Two demands.* That every film passes is easier with few open sets. That only films pass is easier with many.'
+  items:
+  - id: dev.top.mapping.wishes.turning-line/all-open
+    marks:
+      purpose: two-demands
+      capability: recognise
+      about:
+      - top.mapping.one-topology
+      needs: []
+      world: real line
+      load: 2
+      belief: With more open sets more families are continuous.
+    form: choice
+    question: Call every subset of $C(\mathbb R, \mathbb R)$ open. What holds?
+    options:
+    - Every film passes, and only films pass.
+    - Every film passes, but not only films.
+    - Only films pass, but not every film.
+    - Neither.
+    notes:
+    - Look at the turning line $tx$.
+    - Few open sets have this effect.
+    - ''
+    - If $z \mapsto f_z$ is continuous, on which sets is it constant?
+    answer: 2
+    explanation: Near each parameter $z_0$ a continuous family is constant, because the set that contains only $f_{z_0}$ is
+      open. So near $z_0$ the value $f_z(x)$ is $f_{z_0}(x)$, and this is continuous. So only films pass. The turning line
+      is a film and does not pass, since it is $0$ at one time only.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.mapping.wishes.turning-line/fewer
+    marks:
+      purpose: two-demands
+      capability: recognise
+      about:
+      - top.mapping.one-topology
+      needs: []
+      world: any space
+      load: 1
+      belief: Taking away open sets destroys continuity.
+    form: yesno
+    question: A topology on $C(X, Y)$ lets every film pass. One takes away some of its open sets, such that a topology remains.
+      Does every film still pass?
+    answer: true
+    explanation: A family is continuous if the preimages of the open sets are open. If there are fewer open sets, there is
+      less to check. What may be lost is the other demand, that *only* films pass.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.mapping.wishes.turning-line/three-points
+    marks:
+      purpose: find-right-topology
+      capability: apply
+      about:
+      - top.mapping.one-topology
+      - top.mapping.wishes
+      needs: []
+      world: finite space
+      load: 1
+      belief: Different descriptions of nearness always give different topologies.
+    form: choice
+    question: Let $X$ have three points, and let all its subsets be open. A map from $X$ to $\mathbb R$ is a list of three
+      real numbers. Which topology on these lists is right?
+    options:
+    - the usual one of $\mathbb R^3$
+    - the one in which all sets are open
+    - there is none
+    - the one whose open sets restrict only the first of the three numbers
+    notes:
+    - ''
+    - The list $(t, t, t)$ is a film with the time $t$. Does it pass?
+    - Each point of $X$ is a compact neighbourhood of itself.
+    - Then the other two numbers could jump.
+    answer: 0
+    explanation: A film is a family $(a(z), b(z), c(z))$ whose three entries are continuous, for on a discrete space nothing
+      else has to be checked. This is what continuity into $\mathbb R^3$ means. For a finite set of places that is not empty
+      the greatest difference, place by place, and compact sets all give the same topology.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.mapping.wishes.turning-line/wrong-way
+    marks:
+      purpose: tested-on-itself
+      capability: reconstruct
+      about:
+      - top.mapping.one-topology
+      needs: []
+      world: any space
+      load: 2
+      belief: If the identity is continuous from T to S, then S has more open sets.
+    form: fault
+    question: Someone proves that two right topologies $\mathcal S$ and $\mathcal T$ on $C(X, Y)$ are equal. Which is the
+      first line that does not follow?
+    lines:
+    - With the parameters $C(X, Y)$ and the topology $\mathcal T$, the family $f \mapsto f$ is continuous.
+    - So the evaluation is a film with these parameters.
+    - Since $\mathcal S$ lets it pass, $f \mapsto f$ is continuous from $C(X, Y)$ with $\mathcal T$ to $C(X, Y)$ with $\mathcal
+      S$.
+    - So each set that is open for $\mathcal T$ is open for $\mathcal S$.
+    answer: 3
+    explanation: The direction is wrong. For a continuous map the preimages of open sets of the *target* are open. The target
+      has $\mathcal S$, so each open set of $\mathcal S$ is open for $\mathcal T$. Since the roles can be exchanged, the result
+      is still true. In such a proof write down the preimage once.
+    lean:
+      status: open
+      scope: To be written.
+- name: on-compact-sets
+  title: Uniformly on compact sets
+  show: 2
+  place: after the turning line with the error on an interval
+  note: '*Prescribe a compact set and an error.* What a function does far away from this set does not matter.'
+  items:
+  - id: dev.top.mapping.wishes.turning-line/which-converge
+    marks:
+      purpose: converge-on-compacts
+      capability: recognise
+      about:
+      - top.mapping.uniform-on-compacts
+      needs: []
+      world: real line
+      load: 2
+      belief: If the greatest values grow, the sequence cannot converge.
+    form: choice
+    many: true
+    question: Which sequences converge to $0$ in the compact-open topology?
+    options:
+    - $\frac xk$, on the line
+    - $x^k$, on the interval $[0, 1)$
+    - $x^k$, on the interval $[0, 1]$
+    - tents of height $k$ over $[k, k + 1]$, on the line
+    - $\sin(kx)$, on the line
+    notes:
+    - ''
+    - ''
+    - The whole interval is compact, and the value at $1$ stays $1$.
+    - ''
+    - What is the greatest value on $[0, 4]$?
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: On $[-r, r]$ we have $\left| \frac xk \right| \le \frac rk$, and this tends to $0$. A compact subset of $[0,
+      1)$ has a greatest element $r < 1$ if it is not empty, and there $x^k \le r^k$. Each compact set of numbers is left
+      by the tents, however high they are. The function $\sin(kx)$ has the value $1$ at $\frac\pi{2k}$, and this place lies
+      in $[0, 4]$ for each $k \ge 1$. So the greatest value there does not tend to $0$. Ask each time what a compact set of
+      this space can contain.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.mapping.wishes.turning-line/time-for-an-error
+    marks:
+      purpose: error-on-compact
+      capability: apply
+      about:
+      - top.mapping.uniform-on-compacts
+      needs: []
+      world: real line
+      load: 1
+      belief: The longer the interval, the longer the film stays near.
+    form: numbers
+    question: The function $0$ has the neighbourhood of all $g$ with $|g(x)| < \frac12$ on $K$.
+    rows:
+    - $K = [-3, 3]$. The turning line $tx$ belongs to it exactly for $|t| < T$. The number $T$ is
+    - $K = [-1, 2]$. The function $t x^2$ belongs to it exactly for $|t| < T$. The number $T$ is
+    - $K = [0, 4]$. The function $t \sqrt x$, for $x \ge 0$, belongs to it exactly for $|t| < T$. The number $T$ is
+    answer:
+    - 1/6
+    - 1/8
+    - 1/4
+    explanation: The greatest value of $|tx|$ on $[-3, 3]$ is $3|t|$, and that of $|t| x^2$ on $[-1, 2]$ is $4|t|$. That of
+      $|t| \sqrt x$ on $[0, 4]$ is $2|t|$. Each time the greatest value on $K$ decides, and it is not always taken at the
+      right end of $K$ alone.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.mapping.wishes.turning-line/which-wishes
+    marks:
+      purpose: grant-wish
+      capability: recognise
+      about:
+      - top.mapping.wishes
+      needs: []
+      world: real line
+      load: 1
+      belief: It is enough if the ends of K go into U.
+    form: choice
+    many: true
+    question: Which wishes $(K, U)$ does the function $x^2$ grant?
+    options:
+    - $K = [0, 2]$ and $U = (-1, 5)$
+    - $K = [-1, 1]$ and $U = (0, 2)$
+    - $K = \lbrace 3 \rbrace$ and $U = (8, 10)$
+    - $K = [1, 2]$ and $U = (1, 5)$
+    notes:
+    - ''
+    - What is the value at $0$?
+    - ''
+    - What is the value at $1$?
+    answer:
+    - 0
+    - 2
+    explanation: The image of $K$ must lie in $U$ with all its points. The images are $[0, 4]$, $[0, 1]$, $\lbrace 9 \rbrace$
+      and $[1, 4]$. In the second and the fourth case one point of the image is an end of $U$ that does not belong to $U$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.mapping.wishes.turning-line/whole-line
+    marks:
+      purpose: noncompact-wish
+      capability: recognise
+      about:
+      - top.mapping.wishes
+      needs: []
+      world: real line
+      load: 2
+      belief: An open condition at each place is an open condition on the function.
+    form: yesno
+    question: Is the set of all $f$ in $C(\mathbb R, \mathbb R)$ with $|f(x)| < 1$ for *all* $x$ open in the compact-open
+      topology?
+    answer: false
+    explanation: 'The function $0$ belongs to it. Each neighbourhood of $0$ contains a basic one, which prescribes something
+      on a compact set only. So it contains functions that are large far away. The turning line shows the same: it is in this
+      set at the time $0$ only, and the set of these times is not open. Without a compact set of places, the functions that
+      grant a wish need not form an open set.'
+    lean:
+      status: open
+      scope: To be written.

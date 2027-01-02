@@ -27,6 +27,28 @@ references:
 - grp.pgroups.order-p-cubed
 - grp.pgroups.order-p-squared-classification
 - tech.rule-out-cyclic-central-quotient
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The proof writes $Z = Z(G)$ and tests whether $Z$ equals $G$ or has order $p$.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: It begins by knowing that $Z(G)$ is not trivial.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem forces $\lvert Z \rvert$ to be $p$ or $p^2$ once it is neither trivial nor all of $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The proof passes to the quotient $G/Z$ and uses its order $p$ or $p^2$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: If $\lvert Z \rvert = p^2$, then $G/Z$ has order $p$ and is therefore cyclic.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: That cyclic quotient would make $G$ abelian, giving the contradiction.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: When $G/Z$ has order $p^2$ and is not cyclic, the classification makes it $C_p \times C_p$.
 annotations:
   technique_note:
   - '[[tech.rule-out-cyclic-central-quotient]].'

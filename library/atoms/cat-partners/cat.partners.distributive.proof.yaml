@@ -1,0 +1,56 @@
+id: cat.partners.distributive.proof
+kind: proof
+cluster: cat-partners
+status: draft
+title: Ask for the arrows out of both sides
+gist: Arrows out of either side are pairs of arrows, and composing with d carries one description to the other.
+body: |-
+  *The argument*
+
+  *Step 1.* For every object $K$ the arrows $h:(A+A')\times B\to K$ correspond to the pairs of arrows $f:A\times B\to K$ and $f':A'\times B\to K$. By [[cat.transpose.correspondence]] an arrow $h$ corresponds to its transpose $h^\sharp:A+A'\to K^B$. This corresponds to the pair of arrows $h^\sharp i:A\to K^B$ and $h^\sharp i':A'\to K^B$. By part 3 of that theorem these are the transposes of $f=h(i\times1_B)$ and $f'=h(i'\times1_B)$. All these passages are bijections.
+
+  *Step 2.* So $h\mapsto h\circ d$ is a bijection from the arrows $(A+A')\times B\to K$ to the arrows $(A\times B)+(A'\times B)\to K$. For an arrow out of the sum on the right is a pair $(f,f')$, and $h\circ d$ is the pair $(h(i\times1_B),h(i'\times1_B))$.
+
+  *Step 3.* The arrow $d:X\to Y$ is an isomorphism. By step 2 for $K=X$ there is $e:Y\to X$ with $ed=1_X$. Then $(de)d=d=1_Yd$, and by step 2 for $K=Y$ we have $de=1_Y$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: cat.partners.distributive
+requires:
+- atom: cat.transpose.correspondence
+  capability: apply
+  reason: Transposing is a bijection and respects a change of the parameter.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every object $K$ the arrows $h:(A+A')\times B\to K$ correspond to the pairs of arrows $f:A\times B\to
+    K$ and $f':A'\times B\to K$.
+  title: Arrows out are pairs
+- id: s2
+  output: So $h\mapsto h\circ d$ is a bijection from the arrows $(A+A')\times B\to K$ to the arrows $(A\times B)+(A'\times
+    B)\to K$.
+  title: The passage is composition with d
+  after:
+  - s1
+- id: s3
+  output: The arrow $d:X\to Y$ is an isomorphism.
+  title: An isomorphism
+  after:
+  - s2
+hypotheses:
+- hypothesis: Every $K$ has an exponential by $B$.
+  used_in:
+  - s1
+  - s3
+  note: At the end it is needed for the two sides of $d$ themselves.
+lean:
+  path: lean/Arche/Lessons/Next/N6Partners/Brackets.lean
+  declaration: Arche.Lessons.Next.N6Partners.Brackets.distributive
+  scope: 'The full statement by the three steps of the prose: arrows out of (A + A'') × B are pairs by the correspondence
+    of transposes, composition with d is a bijection, and d is an isomorphism. The hypothesis is one object B with
+    an object K^B, an evaluation and the universal property for every K; products are chosen for every two objects,
+    and only the two sums that occur are assumed. The count (a + a'')b = ab + a''b is derived by applying the theorem
+    to finite sets.'

@@ -1,0 +1,64 @@
+id: nt.spread.outside.proof
+kind: proof
+cluster: nt-spread
+status: draft
+title: A number outside the subgroup needs a prime outside it
+gist: A product of members of a subgroup stays in it, so a number whose class lies outside has a prime divisor whose
+  class lies outside.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $p_1,\ldots,p_k$ be primes, $k\ge0$, whose classes lie in $U$ and not in $H$, and let $Q$ be their product. There is an integer $N>1$ that is congruent to $1$ modulo $Q$ and whose class modulo $m$ lies in $U$ and not in $H$. Since $H\ne U$, there is an integer $c$ whose class lies in $U$ and not in $H$. The primes $p_i$ do not divide $m$, so $m$ and $Q$ are coprime. By [[grp.products.crt-congruences]] there is an $N$ with $N\equiv c\pmod m$ and $N\equiv1\pmod Q$. Adding a multiple of $mQ$ we can make it larger than $1$.
+
+  *Step 2.* The number $N$ has a prime divisor $q$ that is none of the $p_i$ and whose class lies in $U$ and not in $H$. As $N$ is coprime to $m$, so are its prime divisors, and their classes lie in $U$. If all these classes were in $H$, then the class of $N$ would be in $H$ too, because $N$ is a product of primes and $H$ is closed under multiplication. So for some prime divisor $q$ the class is not in $H$. If $q$ were one of the $p_i$, it would divide $Q$ and so $N-1$, and also $N$. This is impossible. So no finite list contains all primes of this kind, and (a) is proved.
+
+  *Step 3.* The classes in $U$ that contain infinitely many primes generate $U$. Let $H$ be the subgroup that they generate, and suppose $H\ne U$. By (a) there are infinitely many primes with classes in $U$ and not in $H$. There are only finitely many classes, so one of these classes contains infinitely many primes. Then it lies in $H$, a contradiction. $\blacksquare$
+
+  *Remarks*
+
+  What has to be closed under multiplication is the set that is avoided. To reach one single class in this way, all the other classes together would have to be closed. This happens only in small cases, such as $1$ among the units $1,3$ modulo $4$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.spread.outside
+requires:
+- atom: grp.products.crt-congruences
+  capability: apply
+  reason: A number is prescribed modulo m and modulo the product of the listed primes.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: The number is a product of primes.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $p_1,\ldots,p_k$ be primes, $k\ge0$, whose classes lie in $U$ and not in $H$, and let $Q$ be their
+    product.
+  title: A number with the right remainders
+- id: s2
+  output: The number $N$ has a prime divisor $q$ that is none of the $p_i$ and whose class lies in $U$ and not in
+    $H$.
+  title: A new prime
+  after:
+  - s1
+- id: s3
+  output: The classes in $U$ that contain infinitely many primes generate $U$.
+  title: Generators
+  after:
+  - s2
+techniques:
+- atom: tech.pick-outside-and-multiply
+  citation: A class outside the subgroup is chosen and a number is built in it.
+  span:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N5Primes/Classes.lean
+  declaration: Arche.Lessons.Next.N5Primes.Classes.primes_outside
+  scope: 'Both parts of the statement for every m ≥ 1, along the three steps of the prose: the number N from the
+    Chinese remainder theorem, its new prime divisor outside H, and the finite number of classes for (b). In the
+    statement a class "in U and not in H" is a unit u of ℤ/m with u = p and u ∉ H. The closing remark, that the
+    proof fails for a single class, is not formalised.'

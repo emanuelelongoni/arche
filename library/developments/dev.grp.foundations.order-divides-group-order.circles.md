@@ -7,6 +7,8 @@ purpose: >-
   For a reader who knows the order of an element: how multiplication by one element moves a finite group round in
   circles of equal length, and what one can conclude about large powers, about groups of prime order, and about
   which orders occur.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.foundations.distinct-powers, capability: apply}
   - {atom: grp.foundations.finite-group-is-torsion, capability: apply}
@@ -85,7 +87,9 @@ They are $\lbrace 0, 8, 4 \rbrace$, $\lbrace 1, 9, 5 \rbrace$, $\lbrace 2, 10, 6
 Let $1 \le k \le n$. Adding $k$ modulo $n$ cuts the residues into $\gcd(n, k)$ circles with $\frac{n}{\gcd(n, k)}$ members each.
 :::
 
-For the residue $k$ has the order $\frac{n}{\gcd(n, k)}$. This is the length of each circle, and there are $n$ residues.
+For let $d = \gcd(n, k)$. Then $n$ divides $mk$ exactly when $\frac nd$ divides $m\frac kd$, and so exactly when $\frac nd$ divides $m$, since $\frac nd$ and $\frac kd$ have no common divisor greater than $1$. So the residue $k$ has the order $\frac nd$. This is the length of each circle, and there are $n$ residues.
+
+::live grp-foundations/own-circles
 
 ::drills cut-into-circles
 
@@ -103,6 +107,8 @@ One comes to $2$, $4$, $8$, and then to $16 = 4$. One is back at $4$, but never 
   Another example of the same kind: doubling modulo $10$. On the left the walk from $5$, on the right the walk from $1$. Where the tail meets the circle, two arrows end.
 
 As $2$ has no inverse modulo $12$, one cannot conclude from $2x = 2y$ that $x = y$, and two arrows can end at the same place. In a group exactly one arrow ends at each place, for $gx = y$ has exactly one solution $x$. So no walk has a tail, and in a finite group there are only circles.
+
+::live grp-foundations/own-circles show=all
 
 ::drills arrows-with-tails
 

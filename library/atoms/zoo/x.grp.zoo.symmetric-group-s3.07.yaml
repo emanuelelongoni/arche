@@ -13,3 +13,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The group $D_6$ is the group of twelve symmetries of a regular hexagon, as defined for the regular $n$-gon.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The question asks for subgroups with trivial centre and then for the centre of $D_6$, so the definition of the centre is needed.
+- atom: grp.cosets.product-formula
+  capability: read
+  reason: The condition $HK=D_6$ uses the product of two subgroups, which is the set described in the subgroup product formula.

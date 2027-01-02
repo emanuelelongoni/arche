@@ -17,6 +17,31 @@ references:
 - grp.series.false-factors-of-an-abelian-minimal-normal-subgroup-are-permuted
 - grp.solvable.abelian-minimal-normal-prime-exponent
 - grp.solvable.minimal-normal-irreducible-action
+requires:
+- atom: grp.series.minimal-normal-subgroup
+  capability: state
+  reason: The theorem classifies a finite minimal normal subgroup $N$ of $G$ into two kinds.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: In case (A) the subgroup $N$ is an elementary abelian $p$-group.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Case (A) regards $N$ as a vector space over $\mathbb{F}_p$ and speaks of its subspaces.
+- atom: lin.maps.linear
+  capability: read
+  reason: In case (A) each conjugation $c_g$ acts on $N$ as an invertible linear map.
+- atom: grp.homs.conjugation-automorphism
+  capability: read
+  reason: The action on $N$ in case (A) and the permuting of the factors in case (B) are by conjugation $c_g$ with $g\in G$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Case (B) states that the centre $Z(N)$ is trivial.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: In case (B) the factors $S_i$ are non-abelian simple groups.
+- atom: grp.products.internal-product-of-many
+  capability: read
+  reason: Case (B) writes $N$ as the internal direct product of the subgroups $S_1,\dots,S_k$.
 relations:
 - relation: uses
   target: grp.series.normal-subgroups-of-products-of-simple-groups

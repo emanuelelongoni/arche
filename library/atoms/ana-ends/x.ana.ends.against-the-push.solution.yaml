@@ -1,0 +1,55 @@
+id: x.ana.ends.against-the-push.solution
+kind: solution
+cluster: ana-ends
+status: draft
+title: Multiply by the negative part
+gist: A sum of terms that are not negative can only be zero if each of them is.
+body: |-
+  *The answer*
+
+  In (b) $G(x,s)=\dfrac{\sin\omega x\,\sin\omega(1-s)}{\omega\sin\omega}$ for $x\le s$, and $G(x,s)=G(s,x)$. In (c) $G(\frac12,\frac12)=-\frac1{3\pi}$: the middle moves against the push.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Suppose that $u(x_0)<0$ for some $x_0$. Let $(c,d)$ be the largest open interval around $x_0$ on which $u<0$. Then $u(c)=u(d)=0$. Integrate by parts:
+  $$\int_c^du\,Lu\,dx=\int_c^d(pu'^2+qu^2)\,dx.$$
+  The left side is at most $0$, since $u<0$ and $Lu\ge0$. The right side is at least $0$. So $pu'^2=0$ on $(c,d)$, and $u$ is constant there. This constant is $u(c)=0$, which is a contradiction.
+
+  *Step 2.* The kernel is as stated. Take $u_1(x)=\sin\omega x$ and $u_2(x)=\sin\omega(1-x)$ in [[ana.ends.green]]. Then $c=u_1'u_2-u_1u_2'=\omega\bigl(\cos\omega x\sin\omega(1-x)+\sin\omega x\cos\omega(1-x)\bigr)=\omega\sin\omega$. This is not $0$, so $u_1$ and $u_2$ are independent, and only $0$ solves the problem without a load.
+
+  *Step 3.* For $\omega=\frac{3\pi}2$ we have $\sin^2\frac{3\pi}4=\frac12$ and $\sin\frac{3\pi}2=-1$. So $G(\frac12,\frac12)=\frac{1/2}{-3\pi/2}=-\frac1{3\pi}$. $\blacksquare$
+
+  *Remarks*
+
+  The equation in (b) describes a string that is pushed in the rhythm $f(x)\cos\omega t$, in suitable units. Between the first and the second tone the middle always moves against the push.
+source:
+  path: docs/proposals/levels/designs/two-ends.yaml
+  original: true
+references: []
+solves: x.ana.ends.against-the-push
+requires:
+- atom: x.ana.ends.against-the-push
+  capability: read
+  reason: Know the question.
+- atom: ana.ends.green
+  capability: apply
+  reason: Build the kernel from two solutions.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A valley cannot exist
+- id: s2
+  output: The kernel is as stated.
+  title: The kernel
+- id: s3
+  output: For $\omega=\frac{3\pi}2$ we have $\sin^2\frac{3\pi}4=\frac12$ and $\sin\frac{3\pi}2=-1$.
+  title: At the middle
+  after:
+  - s2

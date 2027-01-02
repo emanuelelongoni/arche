@@ -16,11 +16,25 @@ references:
 - grp.linear.false-three-fixed-lines-means-identity-matrix
 - grp.linear.projective-line-action
 - grp.linear.stabilisers-on-the-line
+requires:
+- atom: grp.linear.projective-line-action
+  capability: apply
+  reason: It gives $g\cdot 0=b/d$ and the action formulas, so the missing statement $b=0$ follows from $g\cdot 0=0$.
+- atom: grp.linear.general-linear-group
+  capability: apply
+  reason: It states that an invertible matrix has non-zero determinant, which is the step from $c=0$ to $ad\ne0$.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: It supplies the determinant expression that becomes $ad-bc=ad$ once $c=0$.
 annotations:
   technique_note:
-  - None from the registry. The step evaluates the formula of [[grp.linear.projective-line-action]] at
-    $0$.
+  - None from the registry. The step evaluates the formula of [[grp.linear.projective-line-action]] at $0$.
   related_uses:
-  - 'The same evaluation finds the stabilisers in Proof A of [[grp.linear.stabilisers-on-the-line]], and
-    the false statement [[grp.linear.false-three-fixed-lines-means-identity-matrix]] shows what the last
-    line does not say: the matrix is $aI$, not $I$.'
+  - 'The same evaluation finds the stabilisers in the entry-solving proof of [[grp.linear.stabilisers-on-the-line]],
+    and the false statement [[grp.linear.false-three-fixed-lines-means-identity-matrix]] shows what the last line
+    does not say: the matrix is $aI$, not $I$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B31.lean
+  declaration: Arche.Lessons.Sol.L4.B31.line03
+  scope: 'Over any field, with c = 0: the determinant is ad, d is non-zero, g.0 = b/d, so g.0 = 0 gives b = 0, and
+    the rest of the proof gives g = 1.'

@@ -30,6 +30,31 @@ references:
 - tech.distinguish-by-an-invariant
 - tech.rule-out-a-complement-by-element-orders
 - x.grp.zoo.quaternion-group.05
+requires:
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: Every $C_4\rtimes C_2$ is determined by a homomorphism $C_2\to\operatorname{Aut}(C_4)$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It identifies $\operatorname{Aut}(C_4)$ with $(\mathbb{Z}/4)^\times=\lbrace 1,3\rbrace$, so only the trivial and inversion actions occur.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: It controls the count of involutions in the direct product $C_4\times C_2$, which has $3$ involutions.
+- atom: grp.products.dihedral-as-semidirect
+  capability: apply
+  reason: The action sending the generator to inversion gives $D_4$.
+- atom: grp.zoo.dn-involutions
+  capability: apply
+  reason: 'It gives the count of $5$ involutions in $D_4$: the half turn and four reflections.'
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: It gives that $Q_8$ has only the involution $-1$, and that $-1$ lies in every subgroup of order $4$.
+- atom: grp.products.semidirect-structure
+  capability: apply
+  reason: A decomposition $Q_8\cong N\rtimes K$ puts inside $Q_8$ a subgroup $N\cong C_4$ and a complement $K\cong C_2$ with $N\cap K=\lbrace e\rbrace$.
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: An isomorphism preserves element orders, so $Q_8$ cannot match groups having $3$ or $5$ involutions instead of $1$.
 annotations:
   technique_note:
   - Route 1 is [[tech.distinguish-by-an-invariant]]; route 2 is [[tech.rule-out-a-complement-by-element-orders]].

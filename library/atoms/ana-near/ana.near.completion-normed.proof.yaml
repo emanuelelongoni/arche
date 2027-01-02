@@ -3,7 +3,7 @@ kind: proof
 cluster: ana-near
 status: draft
 title: Equations on a dense set
-gist: Both sides of each law are continuous, and they agree on a dense set.
+gist: The equations and the triangle inequality hold on a dense set. Both sides are continuous, so they pass to the limit. That only zero has length zero comes from the distance.
 body: |-
   *The idea*
 
@@ -19,16 +19,30 @@ body: |-
 
   *Step 3.* The function $\|y\|=d(y,i(0))$ is a norm on $Y$, and $d(y,z)=\|y-z\|$. For $y=i(v)$ and $z=i(w)$ we have $d(y,z)=\|v-w\|=d(i(v-w),i(0))=\|y-z\|$. Both sides are continuous in $(y,z)$, so the equation holds on $Y\times Y$. In the same way $\|ty\|=|t|\,\|y\|$ and $\|y+z\|\le\|y\|+\|z\|$ pass from $V$ to $Y$. If $\|y\|=0$, then $y=i(0)$, since $d$ is a distance. As a metric space $Y$ is complete, so it is a Banach space.
 
-  *Step 4.* There is no other structure of this kind. In every normed space addition and the scaling by $t$ are continuous. If $i$ is linear, they are prescribed on $i(V)$, which is dense, so they are determined on $Y$. The norm is determined by $\|y\|=d(y,0)$, and $0=i(0)$. $\blacksquare$
+  *Step 4.* There is no other structure of this kind. In every normed space addition and the scaling by a fixed $t$ are continuous. If $i$ is linear, they are prescribed on the pairs of points of $i(V)$ and on $i(V)$, which are dense in $Y\times Y$ and in $Y$, so they are determined on $Y$. The norm is determined by $\|y\|=d(y,0)$, and $0=i(0)$. $\blacksquare$
 source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
 proves: ana.near.completion-normed
+techniques:
+- atom: tech.approach-and-take-the-limit
+  citation: New points $y,z$ are limits of $i(v_n),i(w_n)$ for old vectors $v_n,w_n$, and $y+z$ is the limit of $i(v_n+w_n)$. The equations and weak inequalities hold for the old vectors, and by continuity they hold for the limits.
+  distance: 2
+  span:
+  - s1
+  - s3
+- atom: tech.check-on-generators
+  citation: Each law that is an equation, such as $(y+z)+u=y+(z+u)$, holds for the old vectors. All others are limits of these and both
+    sides are continuous, so the law holds everywhere.
+  distance: 2
+  span:
+  - s2
+  - s3
 requires:
 - atom: top.compact.extension
   capability: apply
-  reason: Extend addition and scaling from a dense subset.
+  reason: Extend addition, and scaling by a fixed number, from a dense subset.
 - atom: ana.near.limits
   capability: apply
   reason: Limits are unique, and distances pass to the limit.

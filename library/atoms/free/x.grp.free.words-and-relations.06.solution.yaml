@@ -26,6 +26,19 @@ references:
 - grp.free.eg-q8-from-a-template
 - grp.zoo.q8-automorphisms
 - grp.zoo.q8-multiplication
+requires:
+- atom: lin.turn.fields
+  capability: apply
+  reason: The rule $i^2=-1$ and the complex arithmetic supplied there give $A^2=-I$ and $C^2=-I$.
+- atom: lin.pivot.product
+  capability: apply
+  reason: The products $AB=C$, $BC=A$, $CA=B$ and the signs in $BA=-C$, $CB=-A$, $AC=-B$ are obtained by the matrix product rule described there.
+- atom: grp.free.template
+  capability: apply
+  reason: The list $[a,b,c\mid |G|=8,\ a^2=b^2,\ a^2=c^2,\ c^2=abc]$ is checked against the definition of a fitting template.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Listing the powers of $A$ and their products by $B$ shows that $A$ and $B$ generate $Q$.
 annotations:
   technique_note:
   - None from the registry. The solution computes in a given group of matrices.

@@ -21,6 +21,19 @@ source:
   last: 179
 references:
 - grp.series.endomorphisms-under-chain-conditions
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The two chains consist of the kernels and images of the powers of an endomorphism $f$.
+- atom: grp.series.normal-endomorphism
+  capability: read
+  reason: The images $I_k$ are claimed to be normal, and to stop under Min-n, only when $f$ is normal.
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: Part 3 says that Max-n stops the kernels and Min-n stops the images.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Part 4 asks whether $G$ equals the product $I_n K_n$ of the image and the kernel.
 relations:
 - relation: same-idea-as
   target: grp.series.endomorphisms-under-chain-conditions

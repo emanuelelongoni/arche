@@ -10,6 +10,16 @@ source:
   first: 168
   last: 170
 references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The theorem says for which $n$ the groups $S_n$ and $A_n$ are solvable.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The second part gives the derived length of $S_n$ for $n \le 4$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The statement is about the alternating group $A_n$ of even permutations as well as about $S_n$.
 relations:
 - relation: uses
   target: grp.solvable.solvable-simple-is-prime-order
@@ -17,9 +27,9 @@ relations:
     so it is perfect and its derived series never reaches 1.
 - relation: uses
   target: grp.solvable.an-perfect
-  reason: Proofs A and C of the theorem on S_n rest on the identity (a b c) = [(a b d), (a c e)] for five
+  reason: The derived-series and 3-cycle proofs of the theorem on S_n rest on the identity (a b c) = [(a b d), (a c e)] for five
     distinct points, which is the content of the theorem that A_n is perfect.
 - relation: uses
   target: grp.solvable.nonsolvable-section-criterion
-  reason: Proof B applies the criterion to the non-abelian simple subgroup A_n of S_n, with no use of
+  reason: The simplicity proof applies the criterion to the non-abelian simple subgroup A_n of S_n, with no use of
     commutators.

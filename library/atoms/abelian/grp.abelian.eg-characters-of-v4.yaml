@@ -19,3 +19,16 @@ source:
 references:
 - grp.abelian.orthogonality-relations
 - grp.abelian.subgroups-and-quotients-match
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The elements $e,a,b,c$ and their multiplication are those of $V_4$, as defined there.
+- atom: grp.abelian.character
+  capability: read
+  reason: The symbols $\psi_0,\dots,\psi_3$ are characters, and multiplication of characters uses the dual group defined there.
+- atom: grp.abelian.orthogonality-relations
+  capability: apply
+  reason: The row and column sums seen to be zero are exactly instances of the orthogonality relations.
+- atom: grp.abelian.subgroups-and-quotients-match
+  capability: apply
+  reason: The final comparison of the three subgroups of order $2$ with subgroups of index $2$ relies on the promised matching of subgroups and quotients.

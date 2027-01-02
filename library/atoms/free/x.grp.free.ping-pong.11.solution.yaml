@@ -29,6 +29,22 @@ references:
 - grp.free.free-product-factors-embed
 - grp.free.free-product-normal-form
 - tech.induct-on-word-length
+requires:
+- atom: grp.free.free-product
+  capability: apply
+  reason: It supplies the reduced-sequence description in which the substituted factors $x^{n_i}$ and $c\,x^{m_i}c$ are assembled.
+- atom: grp.free.free-product-normal-form
+  capability: apply
+  reason: Statement 2 identifies the value of $w$ with the product of the reduced sequence of terms, and a non-empty reduced sequence is not the identity.
+- atom: grp.free.basis-criterion
+  capability: apply
+  reason: The basis criterion turns the absence of a non-empty reduced word of value $e$ into the conclusion that $x$ and $y$ are a free basis.
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: It gives $y^m=c\,x^m\,c$ for every integer $m$, because $c^{-1}=c$.
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: The proof begins with a non-empty reduced word $w$ in $p,q$ written in block form $p^{n_1}q^{m_1}p^{n_2}\cdots$.
 annotations:
   technique_note:
   - '[[tech.induct-on-word-length]] in its simplest form: the product is written down and seen to be reduced,

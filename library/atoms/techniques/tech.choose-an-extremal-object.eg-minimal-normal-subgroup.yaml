@@ -24,3 +24,31 @@ references:
 - grp.solvable.closure-properties
 - grp.solvable.derived-series
 - grp.solvable.minimal-normal-elementary-abelian
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The claim concerns a finite solvable group and the proof passes to the solvability of $N$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Minimal normal means a normal subgroup $N\ne\lbrace e\rbrace$ containing no smaller non-trivial normal subgroup of $G$.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: It gives the meaning of characteristic, which is checked for $N'$ and for $N[p]$ by invariance under automorphisms.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: It introduces $N'$ and the derived subgroup whose possible equality $N'=N$ must be excluded.
+- atom: grp.solvable.derived-series-fully-invariant
+  capability: apply
+  reason: It makes $N'$ characteristic in $N$ because endomorphisms preserve the derived series.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: Since $N'$ is characteristic in $N$ and $N$ is normal in $G$, it follows that $N'$ is normal in $G$.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: It makes the subgroup $N$ solvable because $G$ is solvable.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: If $N'=N$, the derived series of $N$ would never reach $\lbrace e\rbrace$, contradicting its solvability.
+- atom: grp.abelian.cauchy-abelian
+  capability: apply
+  reason: Once $N$ is abelian, Cauchy's theorem gives an element of order $p$ in $N$, so $N[p]\ne\lbrace e\rbrace$.

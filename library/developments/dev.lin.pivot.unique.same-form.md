@@ -2,6 +2,9 @@
 id: dev.lin.pivot.unique.same-form
 title: Why does every road lead to the same reduced matrix?
 status: draft
+mathematics: dev.lin.pivot.unique.same-form/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 commission: same-form in docs/proposals/levels/designs/elimination.yaml
 purpose: >-
   For a reader who can bring a matrix into reduced form: why the result does not depend on the steps, because it can be
@@ -21,6 +24,8 @@ These do not look alike. The two go on, each in their own way, and in the end bo
 $$\begin{pmatrix} 1 & 0 & -1 \\ 0 & 1 & 2 \end{pmatrix} .$$
 
 Was that luck? There are infinitely many ways to go on, and nobody can try them all. If the end is always the same, it should be possible to describe it without the road. So let us look for something that no step changes, and then try to recover the reduced matrix from it.
+
+::live lin-pivot/own-road
 
 :::write guess short | A guess
 The rows change at each step. What stays the same? Name something that belongs to the matrix at the beginning and also to the matrix at the end.
@@ -62,7 +67,7 @@ Conversely, take a combination that is not zero. Among the nonzero rows that rea
 :::
 
 [^stairs]: ![stairs]
-  A reduced matrix with three pivots. Shaded places may hold any numbers, empty ones hold $0$. The dark line is the *staircase*: each row begins further to the right than the row above it. In a combination without the first row, everything before the second pivot is $0$.
+  A reduced matrix with three pivots. Shaded places may hold any numbers, empty ones hold $0$. The strong line is the *staircase*: each row begins further to the right than the row above it. In a combination without the first row, everything before the second pivot is $0$.
 
 So the pivot columns can be seen in the row space alone. Two reduced matrices with the same row space have the same pivot columns.
 
@@ -75,6 +80,8 @@ Let $R$ be reduced, with the pivot columns $p_1 < \cdots < p_r$. Which vectors o
 +++
 Only the first row $R_1$. The entry of $c_1R_1 + \cdots + c_rR_r$ in column $p_k$ is $c_k$, so $c_1 = 1$ and all other $c_k$ are $0$.
 :::
+
+::live lin-pivot/own-road show=combine
 
 This is what we were looking for. For $i \le r$, the $i$-th row of $R$ is the only vector of the row space that has a $1$ in the $i$-th pivot column and a $0$ in the other pivot columns. The other rows are zero. So the space and the shape describe the matrix, and there is no word in this about steps.
 
@@ -112,6 +119,8 @@ If the column has no pivot in $R$, look at a row $S_i$. It is a combination of t
 So there is no first difference.
 :::
 
+::proofs two-proofs
+
 The first proof answers the question what the reduced matrix *is*. The second does not. But its method, to look at the first place where two things differ, needs no idea of what they are. It is a good tool when you suspect that something is unique and cannot yet describe it.
 
 ## One matrix for the whole road
@@ -119,14 +128,14 @@ The first proof answers the question what the reduced matrix *is*. The second do
 A road may have many steps. Each of them is a multiplication from the left by a matrix, namely the one that the same step makes from the identity matrix. This matrix is invertible, since the step can be undone. And a product of invertible matrices is invertible. So all steps together are one multiplication $B = PA$. Conversely, each multiplication by an invertible matrix can be reached by steps.
 
 :::atom ring.sets.elementary | Steps and invertible matrices
-Let $A$ and $B$ be matrices of the same shape with $m$ rows. Row operations can turn $A$ into $B$ exactly when $B = PA$ for some invertible matrix $P$ with $m$ rows.
+Let $A$ and $B$ be matrices of the same shape over a field, with $m$ rows. Row operations can turn $A$ into $B$ exactly when $B = PA$ for some invertible matrix $P$ with $m$ rows.
 :::
 
 For if $B = PA$, the rows of $B$ are combinations of the rows of $A$, and since $A = P^{-1}B$, also the other way round. So $A$ and $B$ have the same row space, and they can be brought to the same reduced matrix. Go down the road from $A$, and then back up the road from $B$.
 
 :::note
 ![steps]
-The six invertible matrices with two rows over the field with two elements. A dark square is a $1$. A solid line adds one row to the other, a dashed line exchanges the rows. The shaded matrix is the reduced one, and a road leads to it from each of the others.
+The six invertible matrices with two rows over the field with two elements. A filled square is a $1$. A solid line adds one row to the other, a dashed line exchanges the rows. The shaded matrix is the reduced one, and a road leads to it from each of the others.
 :::
 
 ::drills one-road
@@ -140,7 +149,7 @@ Every matrix over a field is row equivalent to exactly one reduced matrix.
 There is at least one, because elimination comes to an end. There is at most one, because all matrices of a class have the same row space, and this decides the reduced matrix. Over the field with two elements we can [see all classes][^classes] of matrices with two rows and two columns.
 
 [^classes]: ![classes]
-  The $16$ matrices with entries $0$ and $1$. A dark square is a $1$. Each line is a class, and its first matrix is the reduced one.
+  The $16$ matrices with entries $0$ and $1$. A filled square is a $1$. Each line is a class, and its first matrix is the reduced one.
 
 :::pause
 Which of these three matrices with rational entries can be turned into one another by row operations?
@@ -158,7 +167,7 @@ One might think that *two matrices of the same shape and the same rank are row e
 
 Suppose one may stop at any matrix in which the zero rows come last and each other row begins further to the right than the one above it. Then the result can depend on the road. The rows $(1, 2, 3)$ and $(0, -2, -4)$ from the beginning have this shape. The other person can exchange the rows and stop at $(3, 4, 5)$ and $(0, \frac23, \frac43)$. The places where the rows begin are still determined by the row space, because the proof used only the staircase. The rows themselves are not. To fix them we needed two more things: each pivot is $1$, and it is alone in its column.
 
-The division by a pivot needs a field. Among the integers the matrix $(2)$ cannot be turned into $(1)$.
+To make each pivot $1$, we divide by it. In a field this is always possible. Among the integers it is not: the matrix $(2)$ cannot be turned into $(1)$.
 
 ::drills stop-early
 

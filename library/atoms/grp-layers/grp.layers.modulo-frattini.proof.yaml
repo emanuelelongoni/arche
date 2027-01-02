@@ -1,0 +1,44 @@
+id: grp.layers.modulo-frattini.proof
+kind: proof
+cluster: grp-layers
+status: draft
+title: The maximal subgroups are the same
+gist: The maximal subgroups of the quotient are the images of those of the group and have the same indices.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $M$ be a maximal subgroup of $G$. It contains $\Phi(G)$. By [[grp.homs.correspondence]] the group $M/\Phi(G)$ is a maximal subgroup of $G/\Phi(G)$ with the index $[G:M]$. As $G/\Phi(G)$ is supersolvable, this index is a prime ([[grp.solvable.supersolvable-maximal-subgroups-prime-index]]).
+
+  *Step 2.* So all maximal subgroups of $G$ have prime index, and $G$ is supersolvable by [[grp.solvable.huppert-converse]]. If $G=1$, there is nothing to prove. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.layers.modulo-frattini
+requires:
+- atom: grp.solvable.supersolvable-maximal-subgroups-prime-index
+  capability: apply
+  reason: In a supersolvable group maximal subgroups have prime index.
+- atom: grp.solvable.huppert-converse
+  capability: apply
+  reason: If all maximal subgroups have prime index, the group is supersolvable.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Subgroups of a quotient correspond to subgroups above the kernel.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $M$ be a maximal subgroup of $G$.
+  title: Prime indices
+- id: s2
+  output: So all maximal subgroups of $G$ have prime index, and $G$ is supersolvable by [[grp.solvable.huppert-converse]].
+  title: Huppert's theorem
+lean:
+  path: lean/Arche/Lessons/Next/N2Solvable/ModuloFrattini.lean
+  declaration: Arche.Lessons.Next.N2Solvable.ModuloFrattini.moduloFrattini
+  scope: 'For every finite group G and the intersection of its maximal subgroups: if the quotient is supersolvable,
+    so is G. Both steps of the prose: each maximal subgroup gives a maximal subgroup of the quotient with the same
+    index, which is prime, and then Huppert''s theorem is applied. The trivial group is included and needs no separate
+    case.'

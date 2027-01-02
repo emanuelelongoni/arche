@@ -1,0 +1,50 @@
+id: x.top.circle.two-sets-of-names.solution
+kind: solution
+cluster: top-circle
+status: draft
+title: One difference that is not the other
+gist: If the two sets of names differed by a constant, the function k would have to take a value that it does not
+  take.
+body: |-
+  *The argument*
+
+  *Step 1.* We have $F^2(x)=x+1$, so $f^2$ is the identity. Indeed $k(F(x))=k(x)+\frac12$, so $k(F^2(x))=k(x)+1=k(x+1)$, and $k$ is injective.
+
+  *Step 2.* The map $f$ has no fixed point. If $F(x)=x+m$ with an integer $m$, then $k(x)+\frac12=k(x+m)=k(x)+m$, which is impossible.
+
+  *Step 3.* Part (b) holds. For $k$ it is the definition of $F$. For $h$ we have $h(F(x))=\frac12\bigl(F(x)+x+1\bigr)-\frac14=h(x)+\frac12$. This is the average of [[top.circle.finite-order]] for $q=2$ and $p=1$.
+
+  *Step 4.* The function $h-k$ is not constant. We have $k(0)=0$ and $k(\frac12)=\frac12$, so $F(0)=\frac12$ and $h(0)=0=k(0)$. If $h-k$ were constant, it would be $0$, and $F(x)=2k(x)-x+\frac12$ for all $x$. For $x=\frac14$ this gives $F(\frac14)=0.7-0.25+0.5=0.95$. But $k(F(\frac14))=k(\frac14)+\frac12=0.85$, and $k(0.95)=0.95-\frac1{10}\sin18^\circ>0.95-0.04>0.85$, a contradiction.
+
+  *Step 5.* For an irrational rotation number two such functions differ by a constant. This is [[top.circle-maps.semiconjugacy]] (b). The names of a single orbit are already dense there. Here one can choose any continuous strictly increasing function $u$ on $[0,\frac12]$ with $u(\frac12)=u(0)+\frac12$. As $F(0)=\frac12$, the equation $u(F(x))=u(x)+\frac12$ then gives the names on $[\frac12,1]$, and $u(x+1)=u(x)+1$ gives all others. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.circle.two-sets-of-names
+requires:
+- atom: top.circle.finite-order
+  capability: apply
+  reason: The average is a set of names.
+- atom: top.circle-maps.semiconjugacy
+  capability: apply
+  reason: For an irrational rotation number the names are unique up to a constant.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $F^2(x)=x+1$, so $f^2$ is the identity.
+- id: s2
+  output: The map $f$ has no fixed point.
+- id: s3
+  output: Part (b) holds.
+- id: s4
+  output: The function $h-k$ is not constant.
+- id: s5
+  output: For an irrational rotation number two such functions differ by a constant.
+lean:
+  path: lean/Arche/Lessons/Astra/TopCircle3/Names.lean
+  declaration: Arche.Lessons.Astra.TopCircle3.Names.names
+  scope: The two explicit lifts conjugate the fixed-point-free involution to a half turn. Their difference varies,
+    whereas two solutions for an irrational rotation number differ by a constant.

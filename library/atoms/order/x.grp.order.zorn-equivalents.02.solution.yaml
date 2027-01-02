@@ -27,6 +27,16 @@ references:
 - grp.order.eg-group-structures-by-transport
 - grp.order.every-set-a-group
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The final claim that the operation is a group is justified by carrying every group axiom of the integers across the bijection, so the group laws being checked are needed.
+- atom: grp.foundations.transport-of-structure
+  capability: apply
+  reason: The displayed relation between the operation and addition of integers shows that the operation is obtained by transporting the group structure along the bijection, which is the theorem applied here.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The answer states that the resulting group is isomorphic to the additive group of integers, so the definition of a group isomorphism is needed.
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]].'

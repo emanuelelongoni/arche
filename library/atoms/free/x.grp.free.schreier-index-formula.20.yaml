@@ -17,3 +17,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: Both parts concern subgroups of the free group $F = F(X)$.
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The subgroup $H$ is assumed finitely generated.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (a) assumes that $H$ contains a normal subgroup $N$ of $F$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Both parts ask for $H$ to have finite index.

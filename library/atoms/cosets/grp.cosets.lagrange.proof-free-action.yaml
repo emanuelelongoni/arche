@@ -35,10 +35,20 @@ references:
 - grp.cosets.left-right-bijection
 annotations:
   uses_note:
-  - '[[grp.actions.action]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser-finite-count]],
-    [[grp.cosets.left-right-bijection]].'
+  - '[[grp.actions.action]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser-finite-count]], [[grp.cosets.left-right-bijection]].'
   packaging:
   - Direct.
+techniques:
+- atom: tech.act-on-itself-by-translation
+  citation: The subgroup $H$ acts on the elements of $G$ by $g\mapsto hg$. Only $e$ fixes an element, so each orbit
+    $Hg$ has $|H|$ elements.
+  distance: 1
+  span: whole
+- atom: tech.partition-and-compare-sizes
+  citation: The orbits $Hg$ cut $G$ into disjoint pieces with $|H|$ elements each. So $|G|$ is $|H|$ times the number
+    of pieces.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.actions.orbit-stabiliser.proof-count-fibres
   capability: apply
@@ -52,3 +62,12 @@ requires:
 - atom: grp.actions.action
   capability: apply
   reason: Left multiplication by H is checked to be an action on G.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/CosetPartitionInversion.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.CosetPartitionInversion.lagrange_by_free_action
+  scope: 'All three counting statements for a finite group, with left and right cosets as sets of subsets, by the
+    free action of H on the group: the orbits are the right cosets, the stabilisers are trivial, the orbit count
+    is proved by counting fibres without Lagrange''s theorem, and inversion of cosets transfers the count to the
+    left. The opening part of the statement, that congruence modulo H is an equivalence relation whose classes are
+    the left cosets, is included; the prose of this proof does not treat it, and it follows here from the criterion
+    for equal cosets.'

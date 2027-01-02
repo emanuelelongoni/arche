@@ -1,0 +1,50 @@
+id: mod.scalars.false-inclusion.witness
+kind: witness
+cluster: mod-scalars
+status: draft
+title: Even numbers modulo two
+gist: The tensor of 1 and 2 is zero if 2 is taken among all integers, and it is not zero if 2 is taken among the
+  even ones.
+body: |-
+  *The example*
+
+  Take $R=B=\mathbb Z$, $A=2\mathbb Z$ and $M=\mathbb Z/2$, and consider the tensor $1\otimes2$.
+
+  *The argument*
+
+  *Step 1.* In $\mathbb Z/2\otimes\mathbb Z$ we have $1\otimes2=0$. For $1\otimes2=1\otimes2\cdot1=2\otimes1=0\otimes1=0$.
+
+  *Step 2.* In $\mathbb Z/2\otimes2\mathbb Z$ we have $1\otimes2\ne0$. The map $\mathbb Z/2\times2\mathbb Z\to\mathbb Z/2$ with $(m,2k)\mapsto km$ is well defined and additive in both arguments. So it gives a homomorphism on the tensor product, and this sends $1\otimes2$ to $1$. $\blacksquare$
+
+  *Where the argument for it stops*
+
+  The same signs stand on both sides, but a tensor is a class. In Step 1 the factor $2$ crosses from the right to the left and leaves $1$ behind. In $2\mathbb Z$ there is no $1$. So a larger module allows more crossings.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: mod.scalars.false-inclusion
+requires:
+- atom: mod.tensor.product
+  capability: apply
+  reason: A balanced map shows that a tensor is not zero.
+parts:
+- id: the-example
+  title: The example
+- id: argument
+  title: The argument
+- id: where-the-argument-for-it-stops
+  title: Where the argument for it stops
+steps:
+- id: s1
+  output: In $\mathbb Z/2\otimes\mathbb Z$ we have $1\otimes2=0$.
+  title: Zero among all integers
+- id: s2
+  output: In $\mathbb Z/2\otimes2\mathbb Z$ we have $1\otimes2\ne0$.
+  title: Not zero among the even integers
+lean:
+  path: lean/Arche/Lessons/Next/N9Scalars/FalseInclusion.lean
+  declaration: Arche.Lessons.Next.N9Scalars.FalseInclusion.false_inclusion
+  scope: The refuted claim is written out for commutative rings and modules in the lowest universe, with Mathlib's
+    tensor product, and disproved. Step 1 moves the factor 2 across; Step 2 builds the homomorphism with m tensor
+    2k sent to km, which sends 1 tensor 2 to 1. Of the closing paragraph only the fact that 1 is not in 2Z is formalised.

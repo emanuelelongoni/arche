@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-count-overlaps" of the inquiry "counting-means" in docs/proposals/levels
 checks: dev.comb.tally.exactly.what-overlaps/checks/
 mathematics: dev.comb.tally.exactly.what-overlaps/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -96,6 +98,8 @@ Ask the single element again, and use the switch again. But now let only the sub
 
 So an element that should be counted $0$ times is counted too often, or not at all, if one stops at an even place. If one stops at an odd place it is counted a negative number of times, or not at all. The elements outside are counted once in any case. *So if one errs, one knows on which side.*
 
+::live comb-tally/venn
+
 One can also ask for more than the elements outside. How many elements lie in exactly one of the sets, or in exactly $m$ of them?
 
 :::atom comb.tally.exactly | Exactly so many, and when one stops early
@@ -140,7 +144,7 @@ Let $D_n$ be the number of ways to hand out $n$ hats to their $n$ owners so that
 $$\frac{D_n}{n!} = 1 - 1 + \frac12 - \frac16 + \cdots + \frac{(-1)^n}{n!} .$$
 :::
 
-So this is what the number of people decides: *[where the sum stops][^settle]*, and nothing else. For ten people the chance is $0.36787946\ldots$ For ten thousand the sum goes on. But we know what happens if one stops early. Stop the long sum at $\frac1{10!}$, and one is not too low. Go one term further, and one is not too high. The first of these sums is the chance for ten people. So the two chances differ by less than $\frac1{11!}$, and this is less than $\frac1{39\,000\,000}$.
+So this is what the number of people decides: *[where the sum stops][^settle]*, and nothing else. For ten people the chance is $0.36787946\ldots$ For ten thousand the sum goes on. But we know what happens if one stops early. Stop the long sum at $\frac1{10!}$, and one is not too low. Go one term further, and one is not too high. The first of these sums is the chance for ten people. So the two chances differ by at most $\frac1{11!}$, and this is less than $\frac1{39\,000\,000}$.
 
 [^settle]: ![settle]
   The chance that nobody gets their own hat, for $1$ to $8$ people, above a line at $0$. The red line lies at $\frac1e$, of which more in a moment.
@@ -156,6 +160,8 @@ It is almost a draw. With ten thousand people the chance is a little smaller, bu
 :::
 
 ::drills hats
+
+::live comb-tally/hats
 
 :::write whole-proof proof | Inclusion and exclusion, from memory
 Let $A_1, \dots, A_n$ be subsets of a finite set $X$. For a set $I$ of indices let $A_I$ be the set of the elements that lie in all $A_i$ with $i \in I$, and $A_\varnothing = X$. Prove that the number of elements that lie in none of the $A_i$ is the sum of all $|A_I|$, taken with the sign $+$ if $I$ has an even number of elements and $-$ if it has an odd number.

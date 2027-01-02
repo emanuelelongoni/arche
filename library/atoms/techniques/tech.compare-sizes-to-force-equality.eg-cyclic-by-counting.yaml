@@ -24,3 +24,25 @@ references:
 - grp.foundations.false-counting-criterion-infinite
 - grp.foundations.order-of-power
 - grp.foundations.totient-sum
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The number $\psi(d)$ counts elements of order $d$ in $G$, so the order of an element is in use.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The symbol $\phi(d)$ in both sums denotes Euler's function.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The statement that a cyclic group of order $d$ has exactly $\phi(d)$ elements of order $d$ rests on the order of powers.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: The equality $\sum_{d \mid n} \psi(d)=n$ uses that every element has order dividing $n$.
+- atom: grp.foundations.totient-sum
+  capability: apply
+  reason: The matching sum $\sum_{d \mid n} \phi(d)=n$ is the totient identity.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The final conclusion that $G$ is cyclic uses the definition of a cyclic group.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: From an element of order $n$ one needs that its powers form a group of $n$ elements, hence all of $G$.

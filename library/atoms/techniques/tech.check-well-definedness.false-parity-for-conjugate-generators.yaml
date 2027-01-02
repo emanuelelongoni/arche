@@ -7,10 +7,26 @@ body: |-
 
   *The claim.* The $3$-cycles generate $A_n$ for $n \ge 3$ ([[grp.permutations.an-generated-by-3-cycles]]) and are all conjugate in $S_n$, just as the transpositions generate $S_n$ and are all conjugate. So if an even permutation is a product of $k$ three-cycles and also of $l$ three-cycles, then $k \equiv l \pmod 2$.
 
-  *Why it is tempting.* Problem 3 seems to rest on the shape of the generators, and $3$-cycles have the same uniformity as transpositions.
+  *Why it is tempting.* The proof for transpositions seems to rest on the shape of the generators, and $3$-cycles have the same uniformity as transpositions.
 source:
   path: lessons/techniques/check-well-definedness.md
   first: 199
   last: 211
 references:
 - grp.permutations.an-generated-by-3-cycles
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The claim concerns products of three-cycles and an even permutation in $A_n$, so the reader needs the definition of the alternating group $A_n$.
+- atom: grp.permutations.an-generated-by-3-cycles
+  capability: read
+  reason: The claim uses the generation of $A_n$ by the three-cycles as part of its setup, so that generation theorem must be known.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: recognise
+  reason: The assertion that all three-cycles are conjugate in $S_n$ is the case of the criterion that permutations are conjugate exactly when they have the same cycle type.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The phrase that the three-cycles are all conjugate in $S_n$ uses the notion of conjugate permutations, so the reader needs the definition of conjugate elements.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The claim speaks of an even permutation, so the reader needs the definition of even and odd permutations.

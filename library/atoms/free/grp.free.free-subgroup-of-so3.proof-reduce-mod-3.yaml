@@ -71,5 +71,11 @@ requires:
   reason: Multiply the matrices in the group of real matrices of determinant one.
 - atom: grp.free.basis-criterion
   capability: apply
-  reason: Conclude that the rotations freely generate after excluding the identity for every nonempty
-    reduced word.
+  reason: Conclude that the rotations freely generate after excluding the identity for every nonempty reduced word.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeCentralisers1/Rotations.lean
+  declaration: Arche.Lessons.GroupProofs.FreeCentralisers1.Rotations.two_rotations
+  scope: 'The two matrices lie in SO(3), are the rotation matrices of the angle arccos(1/3) about the z-axis and
+    the x-axis, are different, and are a free basis of the subgroup that they generate. The proof follows the text:
+    the integer matrices M(γ), the conjugation by D, the reduction modulo 3 to a column times a row, and the product
+    for a reduced word. The remark on other pairs of perpendicular axes, which the text does not prove, is not formalised.'

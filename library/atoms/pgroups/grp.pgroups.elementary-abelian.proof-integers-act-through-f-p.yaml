@@ -48,18 +48,27 @@ references:
 - grp.zoo.elementary-abelian
 annotations:
   uses_note:
-  - '[[grp.zoo.elementary-abelian]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.subgroup]],
-    [[grp.homs.homomorphism]].'
+  - '[[grp.zoo.elementary-abelian]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.subgroup]], [[grp.homs.homomorphism]].'
   packaging:
   - Direct, part by part.
 requires:
 - atom: grp.foundations.laws-of-exponents
   capability: apply
-  reason: In an abelian group integer multiples satisfy the distributive and associative laws required
-    for scalar multiplication.
+  reason: In an abelian group integer multiples satisfy the distributive and associative laws required for scalar
+    multiplication.
 - atom: grp.foundations.subgroup
   capability: apply
   reason: Subgroups are closed under sums and integer multiples, which become the field scalars.
 - atom: grp.homs.hom-preserves-structure
   capability: apply
   reason: Homomorphisms preserve integer multiples, so they also preserve the induced field scalar multiplication.
+lean:
+  path: lean/Arche/Lessons/PGroups/IntegersActThroughPrimeField.lean
+  declaration: Arche.Lessons.PGroups.IntegersActThroughPrimeField.integers_act_through_f_p
+  scope: 'All three parts, for every prime p and arbitrary (also infinite) abelian groups E and E'' in which px
+    = 0: the multiple kx depends only on k modulo p, there is exactly one vector space structure over the field
+    with p elements with the given addition and in it the residue of k acts as k, the subgroups are the subspaces,
+    the homomorphisms are the linear maps and the automorphisms are the invertible linear maps. The converse, that
+    every vector space over the field satisfies px = 0, is included as well, although the prose leaves it to an
+    exercise. The proof follows the prose: the axioms are the laws of multiples read modulo p, and uniqueness comes
+    from writing a residue as a sum of ones.'

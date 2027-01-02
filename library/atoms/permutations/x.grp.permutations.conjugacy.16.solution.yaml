@@ -30,11 +30,27 @@ references:
 - grp.permutations.s4-modulo-v4
 - grp.permutations.splitting-by-centraliser
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The solution writes $C_{S_n}(\sigma)$ and compares its order with that of $\langle\sigma\rangle$.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: The subgroup $\langle\sigma\rangle$ and the assertion that it consists of the powers of $\sigma$ use this definition.
+- atom: grp.permutations.centraliser-of-permutation
+  capability: apply
+  reason: The product formula $|C_{S_n}(\sigma)|=\prod_i i^{m_i}m_i!$ is the value supplied by that theorem.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The value $|\sigma|=lcm{i:m_i>0}$ comes from this theorem.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The notation $m_i$ for the number of cycles of length $i$, with fixed points counted as $1$'s, is the cycle type.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]].'
   related_uses:
-  - An inclusion of finite groups turned into equality by comparing orders is how Proof B of [[grp.permutations.centraliser-of-n-cycle]]
+  - An inclusion of finite groups turned into equality by comparing orders is how the conjugate-counting proof of [[grp.permutations.centraliser-of-n-cycle]]
     works, and how [[grp.permutations.s4-modulo-v4]] identifies a quotient. For $n \ge 2$, when $C_{S_n}(\sigma)
     = \langle\sigma\rangle$ and $\sigma$ is even, the centraliser lies in $A_n$, so no odd permutation
     commutes with $\sigma$ and its class splits in $A_n$ ([[grp.permutations.splitting-by-centraliser]],

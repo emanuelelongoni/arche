@@ -18,6 +18,22 @@ references:
 - grp.nilpotent.maximal-class-series
 - grp.pgroups.order-p-cubed
 - grp.zoo.heisenberg-p
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The division into classes $1$ and $2$ uses the definition of nilpotency class.
+- atom: grp.pgroups.order-p-cubed
+  capability: state
+  reason: It supplies the five groups of order $p^3$, in particular the three abelian and two non-abelian models.
+- atom: grp.nilpotent.class-bound-for-p-groups
+  capability: apply
+  reason: For $n=3$ it gives the bound $c\le 3-1=2$ on the class.
+- atom: grp.nilpotent.maximal-class-series
+  capability: apply
+  reason: A non-abelian group of order $p^3$ has class $2$, so maximal class, and the theorem gives $\lvert Z(G)\rvert=p$ and $G'=Z(G)$.
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: The Heisenberg group $U_3(\mathbb{F}_p)$ is one of the two models for odd $p$.
 relations:
 - relation: uses
   target: grp.pgroups.order-p-cubed

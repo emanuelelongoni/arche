@@ -15,12 +15,25 @@ body: |-
   $$f(a_1,\ldots,a_n)=\sum_{\sigma}a_{\sigma(1)1}\cdots a_{\sigma(n)n}\,f(e_{\sigma(1)},\ldots,e_{\sigma(n)}),$$
   where $\sigma$ runs through all maps from $\{1,\ldots,n\}$ to itself. If $\sigma$ is not injective, two columns are equal and the term is $0$. If $\sigma$ is a permutation, exchanging columns brings them into the order $e_1,\ldots,e_n$. Each exchange changes the sign, so the value is $\operatorname{sgn}(\sigma)f(e_1,\ldots,e_n)$.
 
-  *Step 2.* The determinant is alternating and multilinear, and it is $1$ at the identity matrix. Each product contains exactly one entry from each column, so it is linear in each. Let the columns $j$ and $k$ be equal, with $j\ne k$, and let $\tau$ exchange $j$ and $k$. The products for $\sigma$ and $\sigma\tau$ are equal and have opposite signs. So the terms cancel in pairs. For the identity matrix only $\sigma=1$ gives a product that is not $0$. $\blacksquare$
+  *Step 2.* The determinant is alternating and multilinear, and it is $1$ at the identity matrix. Each product contains exactly one entry from each column, so it is linear in each. Let the columns $j$ and $k$ be equal, with $j\ne k$, and let $\tau$ exchange $j$ and $k$. The products for $\sigma$ and $\sigma\tau$ are equal and have opposite signs. So the terms cancel in pairs. For the identity matrix every $\sigma\ne1$ gives a product with a factor $0$, and $\sigma=1$ gives $1$, also for $n=0$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/a-linear-algebra.md
   original: true
 references: []
 proves: lin.exterior.characterised
+techniques:
+- atom: tech.let-the-conditions-force-it
+  citation: The function $f$ is linear in each column and zero if two columns are equal. These conditions fix its
+    value at all matrices once the value at the identity matrix is given.
+  distance: 1
+  span:
+  - s1
+- atom: tech.pair-off-with-an-involution
+  citation: If the columns $j$ and $k$ are equal, each permutation $\sigma$ has the partner $\sigma\tau$, where
+    $\tau$ exchanges $j$ and $k$. The two products are equal with opposite signs and cancel.
+  distance: 1
+  span:
+  - s2
 requires:
 - atom: lin.exterior.determinant
   capability: apply

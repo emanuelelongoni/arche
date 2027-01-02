@@ -1,0 +1,55 @@
+id: set.order.crossed.proof
+kind: proof
+cluster: set-order
+status: draft
+title: No ranking turns two pairs round
+gist: For each i some ranking must put b_i before a_i, and no ranking can do this for two different i.
+body: |-
+  *The idea*
+
+  Each of the pairs $a_i,b_i$ needs a ranking in which it stands the other way round. Two such pairs in one ranking would give a circle.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let rankings be given that determine the order. As $a_i\not\le b_i$, there is one of them in which $b_i$ comes before $a_i$. Choose such a one for each $i$. If the same ranking were chosen for $i\ne j$, then in it $b_i$ comes before $a_i$, and $a_i$ is equal to $b_j$ or before it, because $a_i\le b_j$. Then $b_j$ comes before $a_j$, and $a_j$ is equal to $b_i$ or before it. So $b_i$ would come before itself. So $n$ different rankings have been chosen.
+
+  *Step 2.* Part (b) holds. Let the set have the elements $1,\ldots,n$. For a subset $A$ let $f_i(A)=1$ if $i\in A$, and $f_i(A)=0$ otherwise. Then $A\subseteq B$ holds if and only if $f_i(A)\le f_i(B)$ for all $i$. By [[set.order.scales]] the dimension is at most $n$. For the lower bound let $a_i=\{i\}$, and let $b_i$ be the set of all elements other than $i$. Then $a_i\subseteq b_j$ holds if and only if $i\ne j$, and (a) applies.
+
+  *Step 3.* Part (c) holds. Let $N=p_1^{e_1}\cdots p_n^{e_n}$ with different prime numbers $p_i$ and $e_i\ge1$. For a divisor $d$ let $f_i(d)$ be the exponent of $p_i$ in $d$. Then $d$ divides $d'$ if and only if $f_i(d)\le f_i(d')$ for all $i$. So the dimension is at most $n$. With $a_i=p_i^{e_i}$ and $b_i=N/p_i^{e_i}$ the number $a_i$ divides $b_j$ if and only if $i\ne j$, and (a) applies. $\blacksquare$
+
+  *Remarks*
+
+  Part (a) goes back to Dushnik and Miller, 1941, who defined the dimension of an order.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: set.order.crossed
+requires:
+- atom: set.order.scales
+  capability: apply
+  reason: One scale for each element or each prime number.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The lower bound
+- id: s2
+  output: Part (b) holds.
+  title: Subsets
+- id: s3
+  output: Part (c) holds.
+  title: Divisors
+lean:
+  path: lean/Arche/Lessons/Next/N8Order/Crossed.lean
+  declaration: Arche.Lessons.Next.N8Order.Crossed.crossed
+  scope: Parts (a), (b), (c) by the three steps of the prose. In (a) the rankings that determine the order may be
+    infinitely many, and n different ones among them are found; for k rankings this gives n ≤ k. In (b) and (c)
+    the upper bound comes from set.order.scales, with membership and the exponents of the primes as scales, and
+    the lower bound from (a) with the pairs of the prose. The historical remark is not formalised.

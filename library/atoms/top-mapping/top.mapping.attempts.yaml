@@ -1,0 +1,30 @@
+id: top.mapping.attempts
+kind: statement
+cluster: top-mapping
+status: draft
+title: Limits of attempts are solutions
+gist: Functions that nearly satisfy a differential equation have a subsequence that converges to a solution, and
+  if there is only one solution they all converge to it.
+body: |-
+  Let $J=[t_0,t_0+h]$ with $h>0$, let $B\subseteq\mathbb R^n$ be a closed ball with the centre $x_0$, and let $F:J\times B\to\mathbb R^n$ be continuous. A *solution* is a differentiable $x:J\to B$ with $x'(t)=F(t,x(t))$ for all $t$ and $x(t_0)=x_0$. Let $x_1,x_2,\dots:J\to B$ be continuous, and let $\varepsilon_1,\varepsilon_2,\dots$ be numbers with $\varepsilon_k\to0$ and
+  $$\Bigl|x_k(t)-x_0-\int_{t_0}^tF(s,x_k(s))\,ds\Bigr|\le\varepsilon_k\qquad\text{for all }t\in J.$$
+
+  (a) A subsequence of $x_1,x_2,\dots$ converges uniformly.
+
+  (b) If a subsequence converges uniformly, its limit is a solution.
+
+  (c) If there is only one solution, the whole sequence converges uniformly to it.
+
+  (d) The set of all solutions is compact for the greatest distance. So for each $t\in J$ the set of all values $x(t)$ of solutions is compact.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.picard
+  capability: read
+  reason: The integral equation that belongs to a differential equation with a start.
+relations:
+- relation: generalises
+  target: ana.contract.peano
+  reason: Any attempts will do, not only those with a delay. That attempts exist is not part of the statement.

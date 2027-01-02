@@ -1,0 +1,22 @@
+id: ana.orbit-means.strangers
+kind: statement
+cluster: ana-orbit-means
+status: draft
+title: Two weights that are strangers
+gist: If a motion keeps two different measures of total size one and cannot be divided for either, then some set
+  has the full measure for the one and the measure zero for the other.
+body: Let $T:X\to X$ be measurable, and let $\mu\ne\nu$ be two measures on the same measurable sets with $\mu(X)=\nu(X)=1$.
+  Let $T$ preserve both and be ergodic for both. Then there is a measurable set $E$ with $T^{-1}(E)=E$, $\mu(E)=1$
+  and $\nu(E)=0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.ergodic.birkhoff
+  capability: read
+  reason: Ergodic maps are defined there.
+relations:
+- relation: uses
+  target: ana.ergodic.birkhoff
+  reason: The averages along an orbit tell to which measure its start belongs.

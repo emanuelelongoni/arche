@@ -31,6 +31,31 @@ references:
 - grp.nilpotent.closure-properties
 - grp.nilpotent.maximal-class
 - grp.nilpotent.normal-meets-centre
+requires:
+- atom: grp.nilpotent.closure-properties
+  capability: apply
+  reason: It gives the class of $C_2 \times D_8$ as the larger factor class and bounds the class of subgroups and quotients.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It identifies the quotient of $C_2 \times D_8$ by $C_2 \times \lbrace e \rbrace$ with $D_8$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It restricts the order of a proper subgroup of $D_8$ to $1$, $2$, $4$ or $8$.
+- atom: grp.classification.order-8
+  capability: apply
+  reason: It lists the groups of order $8$, so apart from abelian groups only $D_4$ and $Q_8$ can occur.
+- atom: grp.nilpotent.normal-meets-centre
+  capability: apply
+  reason: It puts $r^4$ in every non-trivial normal subgroup $N$ of $D_8$.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: It makes $D_8/N$ a quotient of $D_8/\langle r^4 \rangle$.
+- atom: grp.classification.order-4
+  capability: read
+  reason: It supplies that every group of order $4$ is abelian, used for the subgroups and for $D_8/\langle r^2 \rangle$.
+- atom: grp.nilpotent.eg-groups-of-order-8-and-16
+  capability: apply
+  reason: It gives class $2$ for $D_4$ and $Q_8$, and for $D_8$ gives $Z(D_8)=\langle r^4\rangle$ and $\gamma_2(D_8)=\langle r^2\rangle$.
 annotations:
   technique_note:
   - None from the registry. Part (a) applies the closure theorem; part (b) bounds subgroups by their order

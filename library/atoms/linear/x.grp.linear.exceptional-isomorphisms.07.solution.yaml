@@ -15,11 +15,11 @@ source:
 solves: x.grp.linear.exceptional-isomorphisms.07
 techniques:
 - atom: tech.identify-by-a-faithful-action-and-order
-  citation: '[[tech.identify-by-a-faithful-action-and-order]] in (a) and (c); [[tech.show-normal-as-a-kernel]]
-    in (b).'
+  citation: '[[tech.identify-by-a-faithful-action-and-order]] in (a) and (c); [[tech.show-normal-as-a-kernel]] in
+    (b).'
 - atom: tech.show-normal-as-a-kernel
-  citation: '[[tech.identify-by-a-faithful-action-and-order]] in (a) and (c); [[tech.show-normal-as-a-kernel]]
-    in (b).'
+  citation: '[[tech.identify-by-a-faithful-action-and-order]] in (a) and (c); [[tech.show-normal-as-a-kernel]] in
+    (b).'
 references:
 - grp.products.affine-group
 - grp.linear.small-projective-groups-by-the-line
@@ -28,10 +28,49 @@ references:
 - grp.zoo.s4-cube.proof-act-on-the-four-diagonals
 - tech.identify-by-a-faithful-action-and-order
 - tech.show-normal-as-a-kernel
+requires:
+- atom: grp.linear.general-linear-group
+  capability: apply
+  reason: The closure formula $v\mapsto AA'v+(Ab'+b)$ and the inverse $v\mapsto A^{-1}v-A^{-1}b$ use $A\in GL_2(\mathbb F_2)$.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Composing $v\mapsto A'v+b'$ with $v\mapsto Av+b$ uses the additivity of the linear map $A$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The count $|\mathcal A|=|GL_2(\mathbb F_2)|\cdot 4=6\cdot 4=24$ uses the order of $GL_2(\mathbb F_2)$.
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: A group of $24$ permutations of four vectors is all of $S_4$, giving $\mathcal A\cong S_4$.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Part (b) uses that $(A,b)\mapsto A$ is a homomorphism from $\mathcal A$ onto $GL_2(\mathbb F_2)$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The kernel of $(A,b)\mapsto A$ is the set of maps $v\mapsto v+b$, so it is normal and has order $4$.
+- atom: ring.residues.classes
+  capability: apply
+  reason: The assertion that for $b\ne 0$ the map $v\mapsto v+b$ has order $2$ uses addition in the residue field $\mathbb F_2$.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: A fixed-point-free permutation of order $2$ on four vectors is a product of two disjoint transpositions, giving the subgroup $V$ of $S_4$.
+- atom: grp.linear.small-projective-groups-by-the-line
+  capability: apply
+  reason: It shows that $PGL_2(\mathbb F_3)$ acts faithfully on the four points of $P^1(\mathbb F_3)$ and is isomorphic to $S_4$.
+- atom: grp.zoo.s4-cube
+  capability: apply
+  reason: The rotations of a cube act on its four diagonals and form a group of order $24$, hence a copy of $S_4$.
+- atom: grp.homs.isomorphism-equivalence
+  capability: apply
+  reason: Being isomorphic is an equivalence relation, so the three groups isomorphic to $S_4$ are isomorphic to one another.
 annotations:
   technique_note:
-  - '[[tech.identify-by-a-faithful-action-and-order]] in (a) and (c); [[tech.show-normal-as-a-kernel]]
-    in (b).'
+  - '[[tech.identify-by-a-faithful-action-and-order]] in (a) and (c); [[tech.show-normal-as-a-kernel]] in (b).'
   related_uses:
-  - '[[grp.zoo.s4-cube.proof-act-on-the-four-diagonals]]; [[grp.permutations.s4-modulo-v4]], the same
-    quotient seen inside $S_4$; [[grp.products.affine-group]], the general affine group.'
+  - '[[grp.zoo.s4-cube.proof-act-on-the-four-diagonals]]; [[grp.permutations.s4-modulo-v4]], the same quotient seen
+    inside $S_4$; [[grp.products.affine-group]], the general affine group.'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B20.lean
+  declaration: Arche.Lessons.Sol.L4.B20.ex07
+  scope: 'All of (a), (b) and (c): the affine group is all permutations of the plane over F2 and is S4, the translations
+    are the Klein group with quotient GL2(F2) isomorphic to S3, and PGL2(F3) and the rotation group of the cube
+    are S4.'

@@ -1,0 +1,26 @@
+id: comb.pairs.both-sides
+kind: statement
+cluster: comb-pairs
+status: draft
+title: If each side can be served, both can
+gist: If one matching covers some points on one side and another matching covers some points on the other side,
+  then a third one covers all of them, for sets of any size.
+body: |-
+  Let $A$ and $B$ be disjoint sets, finite or infinite, and let $E\subseteq A\times B$. A *matching* in $E$ is a set of pairs in $E$ such that no two of them have a common element. Let $A_0\subseteq A$ and $B_0\subseteq B$. If some matching in $E$ covers all elements of $A_0$ and some matching in $E$ covers all elements of $B_0$, then some matching in $E$ covers all elements of $A_0\cup B_0$.
+
+  In particular, if there are injective maps $f:A\to B$ and $g:B\to A$, then there is a bijection from $A$ to $B$, and for each $a\in A$ it uses only $f(a)$ or an element $b$ with $g(b)=a$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.matchings.exchange
+  capability: compare
+  reason: For finite graphs its idea gives the same result.
+relations:
+- relation: generalises
+  target: set.size.schroeder-bernstein
+  reason: Two injective maps are two matchings, each of which covers one side.
+- relation: generalises
+  target: set.match.two-parts
+  reason: The two parts there consist of the pieces in which the one or the other matching is taken.

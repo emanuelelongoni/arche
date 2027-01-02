@@ -1,0 +1,43 @@
+id: ring.witt.integral.proof
+kind: proof
+cluster: fld-power
+status: draft
+title: Division by a polynomial with leading coefficient one
+gist: The polynomial is a quotient of two integer polynomials, and dividing by one with the leading coefficient
+  1 produces no fractions.
+body: |-
+  *The argument*
+
+  We use induction on $n$. For $n=1$ we have $\Phi_1=X-1$. Let $n>1$, and suppose that $\Phi_e$ has integer coefficients for every $e<n$.
+
+  *Step 1.* Let $Q$ be the product of the $\Phi_e$ over the divisors $e$ of $n$ with $1\le e<n$. Then $Q$ has integer coefficients and the leading coefficient $1$, and $X^n-1=Q\Phi_n$. The first claim is the assumption of the induction, since all $\Phi_e$ have the leading coefficient $1$. The equation is [[ring.witt.product]].
+
+  *Step 2.* The polynomial $\Phi_n$ has integer coefficients. Divide $X^n-1$ by $Q$ with remainder. Because the leading coefficient of $Q$ is $1$, this needs no fractions, and it gives $X^n-1=QA+R$ with $A,R\in\mathbb Z[X]$, where $R=0$ or $\deg R<\deg Q$. Over $\mathbb C$ we also have $X^n-1=Q\Phi_n+0$. Quotient and remainder are unique, so $\Phi_n=A$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.witt.integral
+requires:
+- atom: ring.witt.product
+  capability: apply
+  reason: The product over all divisors.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $Q$ be the product of the $\Phi_e$ over the divisors $e$ of $n$ with $1\le e<n$.
+  title: The other factors
+- id: s2
+  output: The polynomial $\Phi_n$ has integer coefficients.
+  title: The division
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N3Finite/Cyclotomic.lean
+  declaration: Arche.Lessons.Next.N3Finite.Cyclotomic.integral
+  scope: 'For every n > 0 there is a polynomial over the integers whose image over the complex numbers is Φ_n, with
+    the same definition of Φ_n. Strong induction as in the prose: division of X^n - 1 by the monic product Q of
+    the other factors over the integers, and uniqueness of quotient and remainder over the complex numbers. Mathlib''s
+    theorems on cyclotomic polynomials are not used.'

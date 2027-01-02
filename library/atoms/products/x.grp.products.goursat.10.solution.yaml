@@ -7,7 +7,7 @@ body: |-
 
   Each line uses the one before it: (d) introduces $a, a', b, b'$; (h) turns $aA_0 = a'A_0$ into a membership; (b) multiplies by the element (h) produced; (f) combines (b) with $(a', b') \in L$; (a) turns the membership of (f) back into an equality of cosets. Injectivity needs $\theta$ to be defined, so (g) and (c) come after (a), and (c) uses the element $(e, b^{-1} b')$ that (g) produced. The injectivity is proved directly from equal values, not through the kernel, because the lines do not show that $\theta$ is a homomorphism.
 
-  Line (e) is false and not needed. Its inference is wrong: normality of a subgroup never makes its elements commute with anything. Even when $A_0$ is normal in $G$ the line fails: take $G = S_3$, $H = 1$ and $L = G \times 1$, so that $A_0 = S_3$; with $a = (1\,2\,3)$ and $a' = (1\,2\,3)(1\,2)$ the element $(a^{-1} a', e) = ((1\,2), e)$ does not commute with $(a, e) = ((1\,2\,3), e)$. (Besides, $A_0$ is normal in $A$, not in general in $G$.) The proof never commutes the two elements. Line (i) is false: $L$ need not be a graph, since several $b$ can be paired with one $a$ (for example $(0, 0)$ and $(0, 2)$ in the subgroup $U$ of the pair); only their cosets modulo $B_0$ agree.
+  Line (e) is false and not needed. Its inference is wrong: that $A_0$ is normal does not by itself make its elements commute with others. Even when $A_0$ is normal in $G$ the line fails: take $G = S_3$, $H = 1$ and $L = G \times 1$, so that $A_0 = S_3$; with $a = (1\,2\,3)$ and $a' = (1\,2\,3)(1\,2)$ the element $(a^{-1} a', e) = ((1\,2), e)$ does not commute with $(a, e) = ((1\,2\,3), e)$. (Besides, $A_0$ is normal in $A$, not in general in $G$.) The proof never commutes the two elements. Line (i) is false: $L$ need not be a graph, since several $b$ can be paired with one $a$ (for example $(0, 0)$ and $(0, 2)$ in the subgroup $U$ of the pair); only their cosets modulo $B_0$ agree.
 source:
   path: lessons/groups/products/05-goursat.md
   first: 714
@@ -21,6 +21,28 @@ references:
 - grp.homs.first-isomorphism
 - grp.products.goursat.proof-graph-of-an-isomorphism
 - tech.check-well-definedness
+requires:
+- atom: grp.products.goursat-common-quotient
+  capability: read
+  reason: The solution reads the axis parts and the values of $\theta$ from the setup with $L \le G \times H$ and $A_0$, $B_0$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The ordering turns membership statements into equalities such as $bB_0 = b'B_0$ and $aA_0 = a'A_0$.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The products, inverses and commutations in the ordered lines and in the counterexamples are computed coordinatewise in $G \times H$.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: The lines conclude that products and inverses such as $(a, b)(a^{-1}a', e)$ lie in $L$ because $L$ is a subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The solution explains why line (e)'s appeal to normality of $A_0$ is wrong and notes that $A_0$ is normal in $A$, not generally in $G$.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The counterexample to line (e) takes $G = S_3$ and uses $a = (1\,2\,3)$ and $a' = (1\,2\,3)(1\,2)$.
+- atom: grp.products.pair-subgroups-of-two-small-grids
+  capability: read
+  reason: The counterexample to line (i) refers to the subgroup $U$ and the pairs $(0, 0)$ and $(0, 2)$ listed for the pair of small groups.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]].'

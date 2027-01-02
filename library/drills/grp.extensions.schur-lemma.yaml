@@ -1,0 +1,105 @@
+owner: grp.extensions.schur-lemma
+piles:
+- name: symmetric-laws
+  title: What the symmetry leaves over
+  show: 2
+  note: '*Take one symmetry after the other.* Each one kills some entries or makes some equal.'
+  items:
+  - id: grp.extensions.schur-lemma/only-the-turn
+    marks: {purpose: count-free-numbers, capability: apply, about: [grp.extensions.schur-lemma], needs: [], world: a plate without mirrors, load: 2}
+    form: numbers
+    question: A plate has the turns by multiples of $90^\circ$ as symmetries, but no mirror. A real $2 \times 2$ matrix $T$ commutes with these turns.
+    rows:
+    - How many free real numbers has $T$?
+    answer:
+    - 2
+    explanation: $T = a + bJ$ with the turn $J$ by $90^\circ$. The flow may be turned a little to one side. Over the real numbers the second half of the
+      lemma does not hold.
+    lean:
+      status: open
+      scope: To be written.
+  - id: grp.extensions.schur-lemma/rectangle
+    marks: {purpose: count-free-numbers, capability: apply, about: [grp.extensions.schur-lemma], needs: [], world: a plate like a rectangle, load: 1}
+    form: numbers
+    question: 'A plate has only the symmetries of a rectangle: $(x, y) \mapsto (\pm x, \pm y)$. A real $2 \times 2$ matrix commutes with them.'
+    rows:
+    - How many free real numbers has it?
+    answer:
+    - 2
+    explanation: It is diagonal, and the two entries are free. The plane falls into two lines on which the group acts differently.
+    lean:
+      status: open
+      scope: To be written.
+  - id: grp.extensions.schur-lemma/enough-symmetry
+    marks: {purpose: check-irreducible, capability: recognise, about: [grp.extensions.schur-lemma], needs: [], world: symmetries of the plane, load: 2}
+    form: choice
+    many: true
+    question: Which groups of symmetries force a real $2 \times 2$ matrix that commutes with them to be a number?
+    options:
+    - all symmetries of an equilateral triangle
+    - the three turns of an equilateral triangle
+    - the four symmetries of a rectangle
+    - all symmetries of a regular pentagon
+    notes:
+    - ''
+    - Do other turns commute with these?
+    - Which lines are kept?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: With the turns the matrix is $a + bJ$. A mirror $M$ gives $MJ = -JM$, so $b = 0$. The turns alone leave two free numbers, and the rectangle
+      does, too.
+    lean:
+      status: open
+      scope: To be written.
+- name: average
+  title: Use the average
+  show: 2
+  note: '*Only the trace counts.* The rest of the matrix is averaged away.'
+  items:
+  - id: grp.extensions.schur-lemma/know-the-average
+    marks: {purpose: use-the-trace, capability: apply, about: [grp.extensions.schur-lemma], needs: [], world: permutations of three things, load: 2}
+    form: numbers
+    question: A group with $6$ elements acts irreducibly on $\mathbb C^2$. Let $A = \begin{pmatrix} 5 & 7 \\ 2 & 1 \end{pmatrix}$. The average of all $\rho(g)A\rho(g)^{-1}$
+      is $\lambda$ times the identity.
+    rows:
+    - $\lambda$
+    answer:
+    - 3
+    explanation: The trace is $6$ and the dimension is $2$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: grp.extensions.schur-lemma/how-many-elements
+    marks: {purpose: count-dimensions, capability: apply, about: [grp.chars.group-algebra], needs: [], world: a group of matrices, load: 2}
+    form: numbers
+    question: A finite group acts irreducibly on $\mathbb C^5$. How many elements has the group at least, if one only uses that its matrices span the space
+      of all $5 \times 5$ matrices?
+    rows:
+    - at least
+    answer:
+    - 25
+    explanation: This space has the dimension $25$, and fewer matrices cannot span it.
+    lean:
+      status: open
+      scope: To be written.
+  - id: grp.extensions.schur-lemma/trace-zero
+    marks: {purpose: use-the-trace, capability: explain, about: [grp.extensions.schur-lemma], needs: [], world: a map with trace zero, load: 2}
+    form: choice
+    question: The average of all $\rho(g)A\rho(g)^{-1}$ over a finite group that acts irreducibly on $\mathbb C^d$ is zero. What follows for $A$?
+    options:
+    - The trace of $A$ is zero.
+    - $A = 0$.
+    - $A$ commutes with the group.
+    - $A$ has no inverse.
+    notes:
+    - ''
+    - Take a diagonal matrix with the entries $1$ and $-1$.
+    - Then the average would be $A$.
+    - Take a diagonal matrix with the entries $1$ and $-1$.
+    answer: 0
+    explanation: The average is $\frac{\operatorname{tr} A}d$ times the identity.
+    lean:
+      status: open
+      scope: To be written.

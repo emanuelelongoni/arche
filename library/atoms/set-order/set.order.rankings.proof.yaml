@@ -1,0 +1,51 @@
+id: set.order.rankings.proof
+kind: proof
+cluster: set-order
+status: draft
+title: One decision and all that follows from it
+gist: Putting one thing before another forces other decisions, and these never contradict each other.
+body: |-
+  *The idea*
+
+  One decides about one pair, and draws all the consequences at once.
+
+  *The argument*
+
+  *Step 1.* If $a$ and $b$ are incomparable in the order $\le$, there is a partial order that contains $\le$ and has $b$ before $a$. Write $x\le'y$ if $x\le y$, or if $x\le b$ and $a\le y$. This relation is reflexive. It is transitive: let $x\le'y\le'z$. If both are old, $x\le z$. If just one of them is new, transitivity of $\le$ gives $x\le b$ and $a\le z$. Both cannot be new, since then $a\le y\le b$. It is antisymmetric: let $x\le'y\le'x$. If both are old, $x=y$. If one of them is new, then by what was just said $x\le b$ and $a\le x$, so $a\le b$, which is false. And $b\le'a$ holds.
+
+  *Step 2.* Every partial order $\le$ on $X$ is contained in a total order. The partial orders on $X$ that contain $\le$ are ordered by inclusion, as sets of pairs. The union of a chain of them is again a partial order: each axiom speaks of at most three pairs, and these lie together in one member of the chain. So by [[grp.order.zorn]] there is a maximal one. By Step 1 no two elements are incomparable in it. For a finite set one applies Step 1 finitely often instead.
+
+  *Step 3.* The three statements hold. Statement (a) is Step 2. Let $x\not\le y$. If $y\le x$, then $y$ comes before $x$ in every ranking. Otherwise $x$ and $y$ are incomparable. By Step 1 there is an order that contains $\le$ and has $y$ before $x$, and a total order that contains it is a ranking as in (b). Statement (c) follows from (b). $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: set.order.rankings
+requires:
+- atom: grp.order.zorn
+  capability: apply
+  reason: The set of all orders that contain the given one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $a$ and $b$ are incomparable in the order $\le$, there is a partial order that contains $\le$ and has
+    $b$ before $a$.
+  title: One new pair
+- id: s2
+  output: Every partial order $\le$ on $X$ is contained in a total order.
+  title: A largest order
+- id: s3
+  output: The three statements hold.
+  title: The three statements
+lean:
+  path: lean/Arche/Lessons/Next/N8Order/Rankings.lean
+  declaration: Arche.Lessons.Next.N8Order.Rankings.rankings
+  scope: 'Parts (a), (b), (c) for every set with a partial order, given as a relation, by Steps 1 to 3 of the prose:
+    the order ≤'' with one new pair, the union of a chain of partial orders, a maximal one from Zorn''s lemma (cited
+    from Mathlib), and the two cases of (b). Mathlib''s theorem that extends a partial order to a total one is not
+    used. The way for finite sets, Step 1 finitely often without Zorn''s lemma, is the separate theorem `exists_ranking_finite`;
+    Lean''s logic contains choice, so that finite sets need no choice is not certified.'

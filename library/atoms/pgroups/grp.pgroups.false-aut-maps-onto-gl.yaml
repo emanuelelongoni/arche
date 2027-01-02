@@ -11,3 +11,16 @@ source:
   first: 605
   last: 613
 references: []
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The quotient $G/\Phi(G)$ in the claim is by the Frattini subgroup $\Phi(G)$.
+- atom: grp.pgroups.rank-of-p-group
+  capability: read
+  reason: The index $d$ in $GL_d(\mathbb{F}_p)$ is the least number of generators of $G$.
+- atom: grp.pgroups.aut-acts-on-frattini-quotient
+  capability: read
+  reason: The map $\rho$ is the action of $\operatorname{Aut}(G)$ on the Frattini quotient, with image in $GL_d(\mathbb{F}_p)$.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The claim asks whether $\rho$ is onto $GL_d(\mathbb{F}_p)$, the group of invertible linear maps of the quotient.

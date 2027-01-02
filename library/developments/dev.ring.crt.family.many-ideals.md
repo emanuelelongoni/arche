@@ -3,6 +3,9 @@ id: dev.ring.crt.family.many-ideals
 title: What do many coprime ideals give?
 status: draft
 commission: many-ideals in docs/proposals/levels/designs/split-ring.yaml
+mathematics: dev.ring.crt.family.many-ideals/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 purpose: >-
   For a reader who knows which pairs of remainders occur for two ideals: when the remainders for several ideals can be
   chosen freely, how to write down an element that has them, and what changes when the ideals are not coprime in pairs,
@@ -34,6 +37,8 @@ And still one can get $1$ from the three together, for $6 + 10 - 15 = 1$. With t
 :::write guess short | A guess
 Which condition on three numbers could make sure that all triples of remainders occur?
 :::
+
+::live ring-crt/three
 
 ::drills how-many-lists
 
@@ -114,6 +119,8 @@ $$1 = (i + c)(j + d) = ij + (id + cj + cd) .$$
 
 The bracket lies in $K$, so $1$ is in $IJ + K$. No two factors were exchanged, so the same proof works in every ring.
 
+::proofs two-proofs
+
 :::pause
 Both proofs rest on $1 \cdot 1 = 1$. Which of the two would you follow if you have solved three congruences, and then a fourth is added? And which if the moduli stay, and the remainders change every day?
 +++
@@ -138,7 +145,9 @@ $$a_1 u_1 M_1 + \dots + a_n u_n M_n$$
 and all the integers that differ from it by a multiple of $m$.
 :::
 
-Here $M_k$ is the product of the other moduli, so it is $0$ modulo each of them. It is coprime to $m_k$, and so some multiple of it is $1$ modulo $m_k$. Two solutions differ by a number that every $m_k$ divides, and then the product $m$ divides it as well. For $3$, $5$, $7$ the numbers $M_k$ are $35$, $21$, $15$. Of these $21$ and $15$ are right at once, and $35$ leaves $2$ when divided by $3$, so it has to be doubled.
+Here $M_k$ is the product of the other moduli, so it is $0$ modulo each of them. It is coprime to $m_k$, and so some multiple of it is $1$ modulo $m_k$. Two solutions differ by a number that every $m_k$ divides, and then the product $m$ divides it as well. For $3$, $5$, $7$ the numbers $M_k$ are $35$, $21$, $15$. Of these $21$ and $15$ are right at once. But $35$ leaves $2$ when divided by $3$, and its double $70$ leaves $1$.
+
+::live ring-crt/three show=weights
 
 ::drills work-it-out
 
@@ -187,12 +196,14 @@ For the primes up to any bound [there is such a number][^stairs], for example th
 [^stairs]: ![stairs]
   The remainders of $3$, $15$, $105$ and $1155$ modulo the first six primes. Dark dots mark the places where the remainder is the one we want, $1$ for the prime $2$ and $0$ for the others. In the other places stands the remainder itself. The band shows how far a number is right. Each goes one step further than the one before, and each fails at some later prime.
 
+::live ring-crt/every-prime
+
 And the missing list is no exception. It is known that the lists cannot be counted off one by one, while the integers can. So all lists are missing except those in a sequence.
 
 Infinitely many ideals can behave better. In the ring of all sequences of integers let $I_k$ consist of the sequences whose $k$-th entry is $0$. The remainder modulo $I_k$ is the $k$-th entry, and here every list occurs. Any two of these ideals are coprime as well: the sequence with a single $1$ in place $k$ lies in $I_j$ for $j \ne k$, and $1$ minus this sequence lies in $I_k$. So for infinitely many ideals coprimeness in pairs does not decide the question.
 
 :::recall guess
-Your guess was about three numbers. Does it say that any two of them are coprime? If it says less, try it on $6$, $10$ and $15$.
+Your guess was about three numbers. Does it say that any two of them are coprime? If it says less, try it on $6$, $10$ and $15$, and on $2$, $3$ and $4$.
 :::
 
 ::drills all-primes
@@ -200,7 +211,7 @@ Your guess was about three numbers. Does it say that any two of them are coprime
 ## What to take with you
 
 - To meet several conditions at once, look for elements that are $1$ in one place and $0$ in all the others. Combinations of these give a solution for every list, and two solutions differ by an element of the intersection.
-- Such an element can be found as a product, with one factor for each place where it has to be $0$.
+- For finitely many ideals, any two of them coprime, such an element can be found as a product, with one factor for each place where it has to be $0$.
 - For finitely many ideals every list of remainders occurs exactly when any two of the ideals are coprime. That the sum of all of them is the ring is not enough.
 - The theorem speaks of the intersection. In a commutative ring this is the product of the ideals, if any two of them are coprime.
 

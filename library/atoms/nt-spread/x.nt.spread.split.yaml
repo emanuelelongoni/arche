@@ -1,0 +1,29 @@
+id: x.nt.spread.split
+kind: problem
+cluster: nt-spread
+status: draft
+title: Splitting a product and adding the parts
+gist: Divide the first primes into two groups, multiply in each group, and look at the sum and the difference of
+  the two products.
+body: |-
+  Let $p_1<p_2<\cdots$ be the primes in order. Let $k\ge1$, and let $A$ and $B$ be positive integers with $AB=p_1p_2\cdots p_k$ and $A>B$.
+
+  (a) Prove that every prime divisor of $A+B$ and every prime divisor of $A-B$ is greater than $p_k$.
+
+  (b) Prove that each of the two numbers $A+B$ and $A-B$ is a prime if it is greater than $1$ and less than $p_{k+1}^2$.
+
+  (c) Which numbers $A+B$ and $A-B$ come from $2\cdot3\cdot5\cdot7=210$, and which of them are prime?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: A composite number has a prime divisor whose square is at most the number.
+exercises:
+- atom: nt.primes.infinite
+  capability: reconstruct
+cue: hinted
+difficulty:
+- idea

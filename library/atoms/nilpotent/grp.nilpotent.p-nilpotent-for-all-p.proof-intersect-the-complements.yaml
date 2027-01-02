@@ -24,20 +24,20 @@ source:
   last: 378
 cited_uses:
 - atom: grp.actions.cauchy
-  citation: '[[grp.nilpotent.subgroups-split-over-primes]], [[grp.cosets.lagrange]], [[grp.actions.cauchy]],
-    [[grp.sylow.normal-iff-unique]], [[grp.nilpotent.finite-characterisation]].'
+  citation: '[[grp.nilpotent.subgroups-split-over-primes]], [[grp.cosets.lagrange]], [[grp.actions.cauchy]], [[grp.sylow.normal-iff-unique]],
+    [[grp.nilpotent.finite-characterisation]].'
 - atom: grp.cosets.lagrange
-  citation: '[[grp.nilpotent.subgroups-split-over-primes]], [[grp.cosets.lagrange]], [[grp.actions.cauchy]],
-    [[grp.sylow.normal-iff-unique]], [[grp.nilpotent.finite-characterisation]].'
+  citation: '[[grp.nilpotent.subgroups-split-over-primes]], [[grp.cosets.lagrange]], [[grp.actions.cauchy]], [[grp.sylow.normal-iff-unique]],
+    [[grp.nilpotent.finite-characterisation]].'
 - atom: grp.nilpotent.finite-characterisation
-  citation: '[[grp.nilpotent.subgroups-split-over-primes]], [[grp.cosets.lagrange]], [[grp.actions.cauchy]],
-    [[grp.sylow.normal-iff-unique]], [[grp.nilpotent.finite-characterisation]].'
+  citation: '[[grp.nilpotent.subgroups-split-over-primes]], [[grp.cosets.lagrange]], [[grp.actions.cauchy]], [[grp.sylow.normal-iff-unique]],
+    [[grp.nilpotent.finite-characterisation]].'
 - atom: grp.nilpotent.subgroups-split-over-primes
-  citation: '[[grp.nilpotent.subgroups-split-over-primes]], [[grp.cosets.lagrange]], [[grp.actions.cauchy]],
-    [[grp.sylow.normal-iff-unique]], [[grp.nilpotent.finite-characterisation]].'
+  citation: '[[grp.nilpotent.subgroups-split-over-primes]], [[grp.cosets.lagrange]], [[grp.actions.cauchy]], [[grp.sylow.normal-iff-unique]],
+    [[grp.nilpotent.finite-characterisation]].'
 - atom: grp.sylow.normal-iff-unique
-  citation: '[[grp.nilpotent.subgroups-split-over-primes]], [[grp.cosets.lagrange]], [[grp.actions.cauchy]],
-    [[grp.sylow.normal-iff-unique]], [[grp.nilpotent.finite-characterisation]].'
+  citation: '[[grp.nilpotent.subgroups-split-over-primes]], [[grp.cosets.lagrange]], [[grp.actions.cauchy]], [[grp.sylow.normal-iff-unique]],
+    [[grp.nilpotent.finite-characterisation]].'
 proves: grp.nilpotent.p-nilpotent-for-all-p
 scope_review: reconciled
 references:
@@ -58,13 +58,17 @@ requires:
   reason: Normality of each Sylow subgroup is equivalent to nilpotence in the finite case.
 - atom: grp.nilpotent.subgroups-split-over-primes
   capability: apply
-  reason: In the nilpotent group, the prime-element and complementary sets are products of designated
-    Sylow factors.
+  reason: In the nilpotent group, the prime-element and complementary sets are products of designated Sylow factors.
 - atom: grp.actions.cauchy
   capability: apply
-  reason: A subgroup consisting of elements of one prime-power order can have no different prime divisor
-    in its order.
+  reason: A subgroup consisting of elements of one prime-power order can have no different prime divisor in its
+    order.
 - atom: grp.sylow.normal-iff-unique
   capability: apply
-  reason: The set of all elements of the chosen prime-power order contains every Sylow subgroup for that
-    prime and hence gives the unique normal one.
+  reason: The set of all elements of the chosen prime-power order contains every Sylow subgroup for that prime and
+    hence gives the unique normal one.
+lean:
+  path: lean/Arche/Lessons/Astra/NilpotentFiniteCharacterisation1/Complements.lean
+  declaration: Arche.Lessons.Astra.NilpotentFiniteCharacterisation1.Complements.complements
+  scope: All primes, including those outside the group order. Groups the remaining Sylows into one factor, uses
+    multiplicativity of element orders, intersects complements, then applies Cauchy and maximality to force uniqueness.

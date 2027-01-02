@@ -22,6 +22,19 @@ source:
 references:
 - grp.cosets.centraliser
 - grp.free.tree-of-reduced-words
+requires:
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The theorem determines the centraliser $C_F(g)$ of an element $g \ne e$ of a free group.
+- atom: grp.free.roots-in-free-groups
+  capability: state
+  reason: The element $r$ that generates the centraliser is the root of $g$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The centraliser is asserted to be infinite cyclic.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: Consequence 2 says that commuting is an equivalence relation on the elements other than $e$.
 relations:
 - relation: generalises
   target: grp.free.free-group-small-rank

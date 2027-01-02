@@ -21,3 +21,16 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.abelian.primary-component
+  capability: read
+  reason: The symbols $A_{p_i}$ in the hypotheses refer to the primary components, so the reader must know that their elements have prime-power order.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Several candidate lines speak of the order of $a_i$ dividing $n$ or being $1$, so the order of an element must be understood.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The line raising $a_1a_2\cdots a_m=e$ to a power explicitly uses that $A$ is abelian to distribute the power over the product.
+- atom: grp.foundations.laws-of-exponents
+  capability: read
+  reason: The candidate calculations with $a_1^{q_j}a_2^{q_j}\cdots a_m^{q_j}$ and with powers of $a_j$ use the laws of integer exponents.

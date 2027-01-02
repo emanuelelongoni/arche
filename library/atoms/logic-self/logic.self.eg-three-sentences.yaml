@@ -1,0 +1,58 @@
+id: logic.self.eg-three-sentences
+kind: example
+cluster: logic-self
+status: draft
+title: Three sentences that speak of their own proofs
+gist: '"I have no proof" is true and has no proof, "I have a proof" is true and has one, and "I have no proof with
+  a small number" is true, and all its proofs have large numbers.'
+body: |-
+  Let $T$, $\operatorname{th}$ and $\Box$ be as in [[logic.diagonal.second-incompleteness]], and let $T$ not prove $0=S0$. Truth means truth in $\mathbb N$. By [[logic.diagonal.fixed-point]] there are sentences $G$ and $H$ as follows.
+
+  *"I have no proof"*
+
+  Let $\mathrm{PA}$ prove $G\leftrightarrow\neg\Box G$. Then $T$ does not prove $G$. If it did, then $T$ would prove $\Box G$ by the first condition, and also $\neg\Box G$, so a contradiction would follow. So $\Box G$ is false, and $G$ is true.
+
+  *"I have a proof"*
+
+  Let $\mathrm{PA}$ prove $H\leftrightarrow\Box H$. Then $T$ proves $\Box H\to H$. By Löb's theorem $T$ proves $H$. So $\Box H$ is true, and $H$ is true. That a sentence praises itself does not by itself make it true. Here one needs a theorem.
+
+  *"I have no proof with a number below N"*
+
+  Now let $T=\mathrm{PA}$, and let $N$ be a large number, for example $10^{(10^{100})}$. The number of a sentence with this content can be found as before, where $N$ is written as a short term. So there is a sentence $L$ such that $\mathrm{PA}$ proves
+  $$L\leftrightarrow\forall p\,(p<N\to\operatorname{th}(p)\ne\ulcorner L\urcorner).$$
+  Suppose that $L$ has a proof with a number below $N$. All that $\mathrm{PA}$ proves is true, so $L$ is true. So $L$ has no such proof, a contradiction. So there is none, and $L$ is true. And $\mathrm{PA}$ proves $L$: for each of the finitely many numbers $p<N$ it can compute $\operatorname{th}(p)$ and see that it is not $\ulcorner L\urcorner$, and by [[logic.self.small-numbers]] (a) it proves that there are no other numbers below $N$. So $L$ has a proof, but each proof has a number of at least $N$. We have just convinced ourselves in a few lines that $L$ is true, and we used that $\mathrm{PA}$ proves only true sentences.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.second-incompleteness
+  capability: read
+  reason: The sentence that says that a sentence is provable, and its three rules.
+- atom: logic.diagonal.fixed-point
+  capability: apply
+  reason: Sentences that speak about themselves.
+- atom: logic.modal.loeb
+  capability: compare
+  reason: Löb's theorem.
+- atom: logic.self.small-numbers
+  capability: apply
+  reason: Which numbers arithmetic finds below a given one.
+relations:
+- relation: same-idea-as
+  target: x.logic.modal.sentences
+  reason: There such sentences are solved by calculation.
+parts:
+- id: i-have-no-proof
+  title: '"I have no proof"'
+- id: i-have-a-proof
+  title: '"I have a proof"'
+- id: i-have-no-proof-with-a-number-below-n
+  title: '"I have no proof with a number below N"'
+lean:
+  path: lean/Arche/Lessons/Next/N8Self/ThreeSentences.lean
+  declaration: Arche.Lessons.Next.N8Self.ThreeSentences.three_sentences
+  scope: 'The three sentences exist, and each sentence with the stated equivalence has the stated properties. Third
+    sentence: for T=PA and every closed term with value N; L is true, PA proves L, and each proof of L has a number
+    of at least N. The number 10^(10^100) is shown to be the value of a term with 125 signs. The comment that a
+    few lines convince us of L is not formalised.'

@@ -3,8 +3,7 @@ kind: proof
 cluster: ana-exchange
 status: draft
 title: The slopes come close at one pace
-gist: On a closed rectangle the derivative is uniformly continuous, so all difference quotients are close to it
-  for one small step.
+gist: On a closed bounded rectangle the continuous partial derivative is uniformly continuous, so one bound for the step makes the difference quotients close to it for all x.
 body: |-
   *The idea*
 
@@ -16,21 +15,27 @@ body: |-
 
   *Step 1.* For every $\varepsilon>0$ there is $\delta>0$ such that
   $$\Bigl|\frac{f(t+h,x)-f(t,x)}h-\partial_tf(t,x)\Bigr|\le\varepsilon$$
-  for all $x\in[a,b]$ and all $h\ne0$ with $|h|<\delta$ and $t+h\in J$. The function $\partial_tf$ is continuous on the closed bounded set $K\times[a,b]$, so it is uniformly continuous there. Choose $\delta$ such that $|\partial_tf(t',x)-\partial_tf(t,x)|\le\varepsilon$ for all $x\in[a,b]$ and all $t'\in K$ with $|t'-t|<\delta$, and so small that $t+h\in K$ for all $h$ in question. By the mean value theorem the difference quotient is $\partial_tf(t',x)$ for some $t'$ between $t$ and $t+h$. This $t'$ may depend on $x$, but $|t'-t|<\delta$ holds for all of them.
+  for all $x\in[a,b]$ and all $h\ne0$ with $|h|<\delta$ and $t+h\in J$. The function $\partial_tf$ is continuous on the closed bounded set $K\times[a,b]$, so it is uniformly continuous there. Choose $\delta$ such that $|\partial_tf(t',x)-\partial_tf(t,x)|\le\varepsilon$ for all $x\in[a,b]$ and all $t'\in K$ with $|t'-t|<\delta$, and so small that $t+h\in K$ for all $h$ in question. By the mean value theorem the difference quotient is $\partial_tf(t',x)$ for some $t'$ between $t$ and $t+h$. This $t'$ may depend on $x$ and $h$, but $|t'-t|<\delta$ holds for all of them.
 
-  *Step 2.* The function $F$ has the stated derivative at $t$. All functions of $x$ that occur are continuous, so they are integrable. For $h$ as in Step 1 the difference of $\frac{F(t+h)-F(t)}h$ and $\int_a^b\partial_tf(t,x)\,dx$ is the integral of the difference in Step 1. So it is at most $\varepsilon(b-a)$. $\blacksquare$
+  *Step 2.* The function $F$ has the stated derivative at $t$. For fixed $t$ and $h$ the functions $f(t,x)$, $f(t+h,x)$ and $\partial_tf(t,x)$ of $x$ are continuous, so they and the difference in Step 1 are integrable. For $h$ as in Step 1 the difference of $\frac{F(t+h)-F(t)}h$ and $\int_a^b\partial_tf(t,x)\,dx$ is the integral of the difference in Step 1. So its absolute value is at most $\varepsilon(b-a)$. $\blacksquare$
 source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
 proves: ana.exchange.parameter
+techniques:
+- atom: tech.exchange-the-order
+  citation: The derivative of $F$ is a limit of integrals of difference quotients. For small $h$ all these quotients
+    are within $\varepsilon$ of $\partial_tf$, for every $x$ at once, so the limit may be taken inside.
+  distance: 2
+  span: whole
 requires:
 - atom: ana.deriv.mean-value
   capability: apply
   reason: A difference quotient is a value of the derivative.
 - atom: ana.contract.compact
   capability: apply
-  reason: A continuous function on a closed bounded set is uniformly continuous.
+  reason: A closed bounded rectangle in the plane is compact, and a continuous function on it is uniformly continuous.
 - atom: ana.integral.rules
   capability: apply
   reason: A bound for the integrand bounds the integral.
@@ -41,8 +46,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: For every $\varepsilon>0$ there is $\delta>0$ such that $\Bigl|\frac{f(t+h,x)-f(t,x)}h-\partial_tf(t,x)\Bigr|\le\varepsilon$.
-  title: One small step for all points
+  output: For every $\varepsilon>0$ there is $\delta>0$ such that $\Bigl|\frac{f(t+h,x)-f(t,x)}h-\partial_tf(t,x)\Bigr|\le\varepsilon$ for all $x\in[a,b]$ and all $h\ne0$ with $|h|<\delta$ and $t+h\in J$.
+  title: One bound for the step for all points
 - id: s2
   output: The function $F$ has the stated derivative at $t$.
   title: The integrals

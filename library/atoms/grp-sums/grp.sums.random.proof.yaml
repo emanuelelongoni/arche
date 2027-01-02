@@ -1,0 +1,59 @@
+id: grp.sums.random.proof
+kind: proof
+cluster: grp-sums
+status: draft
+title: The columns must lie in one subgroup and generate it
+gist: Every subgroup of R^k with quotient M needs k generators, so random elements in it generate it with a probability
+  that does not depend on it.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $N$ be a subgroup of $R^k$ with $R^k/N\cong M$. As $p^{e-1}M=0$, the group $N$ contains $p^{e-1}R^k$, and this is the set of all elements of $R^k$ that are killed by $p$. So exactly $p^k$ elements of $N$ are killed by $p$. The map $x\mapsto px$ of $N$ has these as its kernel and $pN$ as its image. So $|N/pN|=p^k$, and $N/pN$ has the dimension $k$. By part (b) of [[grp.sums.surjections]], applied to $N$, among the $|N|^k$ lists of $k$ elements of $N$ the part
+  $$\prod_{i=0}^{k-1}(1-p^{i-k})=\prod_{i=1}^k(1-p^{-i})$$
+  generates $N$.
+
+  *Step 2.* The columns are $k$ independent elements of $R^k$, each with the same probability for all elements. All of them lie in $N$ with the probability $\left(\frac{|N|}{|R^k|}\right)^k=|M|^{-k}$. So they generate $N$ with the probability $|M|^{-k}\prod_{i=1}^k(1-p^{-i})$. The subgroups $N$ of $R^k$ with quotient isomorphic to $M$ correspond to those of $\mathbb Z^k$, because $p^eM=0$, so that each of the latter contains $p^e\mathbb Z^k$. By part (c) of [[grp.sums.surjections]] their number is $\frac{|M|^k}{|\operatorname{Aut}M|}\prod_{i=0}^{r-1}(1-p^{i-k})$, and the last product is $\prod_{i=k-r+1}^k(1-p^{-i})$. Multiplying the two gives the formula. For $r>k$ both sides are $0$.
+
+  *Step 3.* For fixed $r$ and $k\to\infty$ each of the $r$ factors with $i>k-r$ tends to $1$, and $\prod_{i=1}^k(1-p^{-i})$ tends to the infinite product, which is positive because $\sum p^{-i}$ is finite. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.sums.random
+requires:
+- atom: grp.sums.surjections
+  capability: apply
+  reason: It counts the subgroups and the lists that generate.
+relations:
+- relation: uses
+  target: grp.abelian.size-of-killed-subgroup
+  reason: In a finite abelian group the elements killed by p are as many as the classes modulo the multiples of
+    p.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $N$ be a subgroup of $R^k$ with $R^k/N\cong M$.
+  title: A subgroup with quotient M
+- id: s2
+  output: The columns are $k$ independent elements of $R^k$, each with the same probability for all elements.
+  title: The probability
+- id: s3
+  output: For fixed $r$ and $k\to\infty$ each of the $r$ factors with $i>k-r$ tends to $1$, and $\prod_{i=1}^k(1-p^{-i})$
+    tends to the infinite product, which is positive because $\sum p^{-i}$ is finite.
+  title: The limit
+hypotheses:
+- hypothesis: p^(e-1) M = 0
+  used_in:
+  - s1
+  note: So that each subgroup with quotient M contains all elements killed by p.
+lean:
+  path: lean/Arche/Lessons/Next/N2Sums/Random.lean
+  declaration: Arche.Lessons.Next.N2Sums.Random.random
+  scope: The probability is the number of k × k matrices over ZMod (p^e) whose cokernel is isomorphic to M, divided
+    by the number of all such matrices; independence of the entries is not formalised in the language of probability
+    theory. Proved are the formula for all k ≥ 0, the value 0 for k < r, the limit for k → ∞, and that the infinite
+    product converges and is positive. The steps are those of the prose, with grp.sums.surjections for the lists
+    that generate N and for the number of the N. The remarks of the statement for p = 2 (0.2887…, the trivial group
+    and Z/2, the factor 42 from 4 and 168 automorphisms) are the separate theorem random_two in the same file.

@@ -1,0 +1,25 @@
+id: top.orbits.what-maps-keep
+kind: statement
+cluster: top-orbits
+status: draft
+title: What a map of systems keeps
+gist: A map of systems can shorten tails and divide periods, and it can do nothing else to an orbit that repeats.
+body: |-
+  Let $h$ be a map of systems from $(X,T)$ to $(Y,S)$, and let $x\in X$.
+
+  (a) $h$ sends the orbit of $x$ onto the orbit of $h(x)$.
+
+  (b) Let $x$ be eventually periodic with a tail of the length $t$ and a cycle of the length $p$. Then $h(x)$ is eventually periodic, with a tail of a length at most $t$ and a cycle whose length divides $p$.
+
+  (c) If $h$ is injective, then $x$ is eventually periodic if and only if $h(x)$ is, and both lengths are the same for $x$ and $h(x)$. In particular a conjugacy gives for each $n\ge1$ a bijection between the points with $T^n(x)=x$ and those with $S^n(y)=y$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.orbits.map-of-systems
+  capability: read
+  reason: Know maps of systems.
+- atom: top.orbits.tail-and-cycle
+  capability: read
+  reason: Know the lengths of the tail and of the cycle.

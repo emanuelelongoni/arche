@@ -1,0 +1,26 @@
+id: x.nt.good-fractions.missing-digit
+kind: problem
+cluster: nt-good-fractions
+status: draft
+title: Numbers without a digit
+gist: Almost every number has every positive integer among its partial quotients.
+body: Let $j\ge1$ be an integer. Show that the set of all irrational numbers in $(0,1)$ for which $j$ does not occur
+  among the partial quotients $a_1,a_2,\ldots$ has Lebesgue measure $0$. You may use the formula for the distance
+  from the last convergent in the proof on the share of large digits.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.approx.continued-fraction
+  capability: read
+  reason: The question concerns irrational numbers whose partial quotients $a_1,a_2,\ldots$ omit a prescribed digit.
+- atom: ana.lebesgue.existence
+  capability: read
+  reason: The conclusion is that the set of such irrational numbers has Lebesgue measure $0$, so Lebesgue measure must be available.
+exercises:
+- atom: nt.good-fractions.shares
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

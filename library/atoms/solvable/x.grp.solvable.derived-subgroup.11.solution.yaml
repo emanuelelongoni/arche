@@ -25,6 +25,22 @@ references:
 - grp.solvable.false-abelianisation-is-a-subgroup
 - grp.solvable.solvable-group
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.solvable.derived-subgroup-functorial
+  capability: apply
+  reason: It gives $H' \le G'$ in part (a) and carries the image $K=f(G)$ to $K'$ in part (c).
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: It converts the vanishing of $H'$ into the assertion that $H$ is abelian and provides the same test for $V_4$.
+- atom: grp.solvable.eg-derived-subgroup-of-symmetric-groups
+  capability: apply
+  reason: It supplies the derived subgroups of $S_3$ and of $S_4$ used in part (b) and in the chain $S_4'=A_4$, $A_4'=V_4$.
+- atom: grp.solvable.perfect-group
+  capability: apply
+  reason: Part (c) begins with $G$ perfect and uses that fact when it evaluates $f(G')$ as $f(G)$.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The last step uses that $V_4$ is abelian in order to obtain $V_4'=\lbrace e\rbrace$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] in (b).'

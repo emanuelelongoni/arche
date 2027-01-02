@@ -13,3 +13,16 @@ source:
 refutes: grp.pgroups.false-frattini-inside-centre
 references:
 - grp.zoo.dn
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The witness works in the dihedral group $D_8$ with its generators $r$ and $s$.
+- atom: grp.nilpotent.eg-frattini-of-dihedral-groups
+  capability: apply
+  reason: The quoted value $\Phi(D_8)$ is read from the formula for the Frattini subgroup of a dihedral group.
+- atom: grp.zoo.dn-centre
+  capability: apply
+  reason: The quoted value $Z(D_8)$ is the centre of the dihedral group $D_8$.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The witness compares the Frattini subgroup $\Phi(D_8)$ with the centre.

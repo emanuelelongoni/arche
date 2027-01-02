@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof A of the theorem on generators of finite order: normal forms, and the surjection behind them.**
+  **Proof of the theorem on generators of finite order: normal forms, and the surjection behind them.**
 
   *Idea.* Every element is a product of powers of the generators, and each exponent only matters modulo the order of its generator. So there are at most $m_1 \cdots m_n$ possible shapes, and the surjection $\mu$ of [[grp.abelian.product-of-cyclics-covers]] shows that the count of shapes is a multiple of $|G|$.
 
@@ -58,3 +58,8 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: The index formula turns that quotient description into divisibility of group orders.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianGenerators1/Forms.lean
+  declaration: Arche.Lessons.Astra.AbelianGenerators1.Forms.certificate
+  scope: Reduce each integer exponent modulo its order. Count the bounded tuples, use the quotient by the multiplication
+    kernel for divisibility, and count the normal forms of each element exactly.

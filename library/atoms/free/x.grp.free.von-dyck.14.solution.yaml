@@ -26,11 +26,27 @@ references:
 - grp.free.tietze
 - grp.free.von-dyck
 - tech.define-on-generators-and-check-relations
+requires:
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: After the relators are checked, von Dyck's theorem gives the homomorphisms $\alpha \colon Q \to P$ and $\beta \colon P \to Q$.
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: The step $(y x y^{-1})^2 = x^{-2}$ uses that conjugation carries a power to the same power of the conjugate.
+- atom: grp.free.quaternion-presentation
+  capability: apply
+  reason: The order conclusion uses $Q \cong Q_8$ from the quaternion presentation, so $P$ has $8$ elements.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The group $Q_8$ in $Q \cong Q_8$ has order $8$, which gives the order of $P$.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Because the two composites fix the generators, the theorem that homomorphisms agreeing on a generating set are equal makes them identity maps.
 annotations:
   technique_note:
   - '[[tech.define-on-generators-and-check-relations]].'
   related_uses:
-  - The same pattern of proof is Proof B of [[grp.free.dihedral-presentation]] and the proof of statement
+  - The same pattern of proof is the two-homomorphisms proof of [[grp.free.dihedral-presentation]] and the proof of statement
     3 of [[grp.free.homs-out-of-a-presentation]]; [[grp.free.tietze]] turns it into a method. The relations
     $x y x = y$, $y x y = x$ say that each generator inverts the other under conjugation (as $y x y^{-1}
     = x^{-1}$ and $x y x^{-1} = y^{-1}$).

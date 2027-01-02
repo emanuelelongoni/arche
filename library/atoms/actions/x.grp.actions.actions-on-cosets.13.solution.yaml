@@ -22,6 +22,31 @@ references:
 - grp.actions.orbit-stabiliser.proof-count-fibres
 - grp.cosets.index-multiplicative
 - tech.fibres-are-cosets
+requires:
+- atom: grp.actions.equivariant-map
+  capability: apply
+  reason: The solution uses the defining equivariance condition both to move a value along an orbit and to compare fibres.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: Surjectivity in (a) and the equal fibre sizes in (b) use transitivity of the left action on $G/K$.
+- atom: grp.cosets.index
+  capability: apply
+  reason: The equalities $[G:K]=|G/K|$ and $[G:H]=[G:K]c$ use the index as the number of left cosets.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The counting in (b) adds the equal fibres and multiplies their common size by their number.
+- atom: grp.actions.maps-between-coset-spaces
+  capability: apply
+  reason: Part (c) uses that $a^{-1}Ha$ lies in $K$ when $f(H)=aK$, and that then $f(gH)=gaK$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The equation $f(gH)=aK$ is converted into membership of $g$ in $aKa^{-1}$ by the criterion for equal left cosets.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The second count of the fibre applies $[G:H]=[G:L][L:H]$ to the subgroup $L=aKa^{-1}$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: The conjugate subgroup $L=aKa^{-1}$ is a subgroup of $G$ and has the same index as $K$.
 annotations:
   technique_note:
   - '[[tech.fibres-are-cosets]].'

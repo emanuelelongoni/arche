@@ -2,9 +2,9 @@ id: grp.sylow.prime-power-factorial-test.proof-core-of-the-sylow.comparison
 kind: comparison
 cluster: sylow
 status: draft
-body: '**Comparing the two proofs.** Proof B is a restatement: the work was done in the previous lesson,
+body: '**Comparing the two proofs.** The core proof is a restatement: the work was done in the previous lesson,
   and the proof only checks that $(m-1)!$ and $m!$ carry the same power of $p$. It gives more than non-simplicity,
-  a normal $p$-subgroup of order at least $p^{k-e}$. Proof A uses no property of $S$ except its index:
+  a normal $p$-subgroup of order at least $p^{k-e}$. The coset-action proof uses no property of $S$ except its index:
   it works for any subgroup of order $p^k$ and index $m$, whether or not $p$ divides $m$ ([[grp.sylow.prime-power-subgroups]]
   provides one), and its variant with the point stabiliser adapts to the alternating group, where it gives
   $p^k \mid (m-1)!/2$ for a non-abelian simple group. For order $112 = 2^4 \cdot 7$ that refinement matters:
@@ -18,3 +18,19 @@ source_proof_group:
 - grp.sylow.prime-power-factorial-test.proof-core-of-the-sylow
 references:
 - grp.sylow.prime-power-subgroups
+requires:
+- atom: grp.sylow.prime-power-factorial-test.proof-core-of-the-sylow
+  capability: read
+  reason: This is the core proof whose extra normal $p$-subgroup conclusion and restatement character are compared.
+- atom: grp.sylow.prime-power-factorial-test.proof-act-on-cosets
+  capability: read
+  reason: This is the coset-action proof whose wider applicability to any subgroup of order $p^k$ and index $m$ is compared.
+- atom: grp.sylow.prime-power-subgroups
+  capability: read
+  reason: The comparison cites the availability of a subgroup of the required prime-power order.
+- atom: grp.actions.n-factorial
+  capability: read
+  reason: The proofs are compared by the factorials $(m-1)!$ and $m!$ that measure non-simplicity.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Both proofs conclude non-simplicity, and the point-stabiliser variant is stated for a non-abelian simple group.

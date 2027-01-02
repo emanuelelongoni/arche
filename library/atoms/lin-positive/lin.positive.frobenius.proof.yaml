@@ -1,0 +1,70 @@
+id: lin.positive.frobenius.proof
+kind: proof
+cluster: lin-positive
+status: draft
+title: A positive matrix that commutes with $A$
+gist: A power of $I+A$ has only positive entries, and its positive direction is kept by $A$ too.
+body: |-
+  *The idea*
+
+  Someone who may also rest can reach every place in at most $n-1$ steps. So $(I+A)^{n-1}$ has only positive entries. It commutes with $A$, so $A$ keeps its positive direction. Then the positive row $u$ turns inequalities between columns into inequalities between numbers.
+
+  *The argument*
+
+  *Step 1.* There are $\rho>0$ and a column $v$ with positive entries and $Av=\rho v$, and every complex $w$ with $Aw=\rho w$ is a multiple of $v$. Let $B=(I+A)^{n-1}$. Between two different places there is a path that visits no place twice, so its length is at most $n-1$, and from a place to itself there is the path of length $0$. By the binomial formula $B=\sum_k\binom{n-1}kA^k$, so all entries of $B$ are positive. By [[lin.positive.perron]] there are $\sigma>0$ and a positive column $v$ with $Bv=\sigma v$, and by [[lin.positive.perron-dominant]] every complex $w$ with $Bw=\sigma w$ is a multiple of $v$. As $BAv=ABv=\sigma Av$, there is $\rho$ with $Av=\rho v$. Since $A$ is irreducible, $Av$ has positive entries, so $\rho>0$. If $Aw=\rho w$, then $Bw=(1+\rho)^{n-1}w$. For $w=v$ this says $\sigma=(1+\rho)^{n-1}$. So $Bw=\sigma w$ for each such $w$, and $w$ is a multiple of $v$.
+
+  *Step 2.* There is a row $u$ with positive entries and $uA=\rho u$. The transpose of $A$ is irreducible. By the first step there are $\rho^\prime>0$ and a positive row $u$ with $uA=\rho^\prime u$. Then $\rho^\prime uv=uAv=\rho uv$, and $uv>0$. So $\rho^\prime=\rho$.
+
+  *Step 3.* Part (a) holds. Let $Az=\lambda z$ with $z\ne0$, and let $|z|$ be the column of the numbers $|z_i|$. Then $|\lambda||z_i|=\bigl|\sum_ja_{ij}z_j\bigr|\le\sum_ja_{ij}|z_j|$ for all $i$. Multiply by $u_i$ and add up: $|\lambda|\,u|z|\le uA|z|=\rho\,u|z|$. As $u|z|>0$, we get $|\lambda|\le\rho$.
+
+  *Step 4.* Part (b) holds. The first half is part of the first step. Let $H$ be the space of the complex columns $x$ with $ux=0$. If $x\in H$, then $uAx=\rho ux=0$, so $A$ maps $H$ to itself. As $uv>0$, each column is in exactly one way the sum of a multiple of $v$ and an element of $H$. So the characteristic polynomial of $A$ is $t-\rho$ times that of $A$ on $H$. If $\rho$ were a root of the second one, there would be $w\ne0$ in $H$ with $Aw=\rho w$. This $w$ would be a multiple of $v$, but no multiple of $v$ except $0$ lies in $H$.
+
+  *Step 5.* Part (c) holds. We have $\mu ux=uAx=\rho ux$ and $ux>0$. So $\mu=\rho$, and by (b) $x$ is a multiple of $v$. If $\rho_1$ is another number with a positive eigenvector, this says $\rho_1=\rho$. So $\rho$ depends only on $A$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/positive-matrices.yaml
+  original: true
+references: []
+proves: lin.positive.frobenius
+requires:
+- atom: lin.positive.perron
+  capability: apply
+  reason: Find a positive direction for a matrix with positive entries.
+- atom: lin.positive.perron-dominant
+  capability: apply
+  reason: Know that this direction is the only one for its eigenvalue.
+- atom: lin.positive.irreducible
+  capability: apply
+  reason: Pass from paths to positive entries.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are $\rho>0$ and a column $v$ with positive entries and $Av=\rho v$, and every complex $w$ with
+    $Aw=\rho w$ is a multiple of $v$.
+  title: The column
+- id: s2
+  output: There is a row $u$ with positive entries and $uA=\rho u$.
+  title: The row
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: Absolute values
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: A simple root
+  after:
+  - s1
+  - s2
+- id: s5
+  output: Part (c) holds.
+  title: Other positive columns
+  after:
+  - s1
+  - s2
+  - s4

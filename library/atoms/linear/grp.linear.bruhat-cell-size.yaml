@@ -20,6 +20,22 @@ source:
   first: 259
   last: 272
 references: []
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The groups $B$ and $T$ of upper triangular and diagonal matrices appear in every part.
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: read
+  reason: The cells and the intersection $B \cap P_w B P_w^{-1}$ are formed with the permutation matrix $P_w$.
+- atom: grp.permutations.inversions
+  capability: read
+  reason: The exponent $\ell(w)$ in the cell sizes counts the inversions of $w$.
+- atom: grp.cosets.double-coset
+  capability: read
+  reason: The set $B P_w B$ whose size is computed is a double coset.
+- atom: grp.linear.complete-flag
+  capability: read
+  reason: Part 3 interprets $\sum_w q^{\ell(w)}$ as the number of complete flags of $\mathbb{F}_q^n$.
 relations:
 - relation: uses
   target: grp.permutations.inversions

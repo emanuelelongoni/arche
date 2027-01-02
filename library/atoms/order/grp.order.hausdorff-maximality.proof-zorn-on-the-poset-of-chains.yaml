@@ -3,7 +3,7 @@ kind: proof
 cluster: order
 status: draft
 body: |-
-  **Proof B of Hausdorff's principle: Zorn's lemma on the chains.**
+  **Proof of Hausdorff's principle: Zorn's lemma on the chains.**
 
   *Idea.* A union of a chain of chains is a chain, so Zorn's lemma applies to the chains containing $C_0$.
 
@@ -34,3 +34,9 @@ requires:
 - atom: grp.order.zorn-for-set-families
   capability: apply
   reason: The family of chains containing C_0 is closed under unions of its chains.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/HausdorffMaximality.lean
+  declaration: Arche.Lessons.GroupProofs.Order.HausdorffMaximality.hausdorff_by_zorn
+  scope: 'The same principle by the second route: the family of chains containing the given one is closed under
+    unions of nested non-empty subfamilies, and Zorn''s lemma for families of sets, taken from Mathlib, gives a
+    maximal member. This member is then checked to be a maximal chain of the whole poset.'

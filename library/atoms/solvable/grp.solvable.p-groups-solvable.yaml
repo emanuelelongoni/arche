@@ -5,16 +5,29 @@ status: draft
 body: |-
   **Theorem (finite $p$-groups are solvable).** Let $p$ be a prime and $G$ a group of order $p^n$. Then $G$ is solvable. More precisely, $G$ has a series $G = G_0 > G_1 > \dots > G_n = 1$ in which each $G_{i+1}$ is normal in $G_i$ of index $p$; so every composition factor of $G$ has order $p$.
 
-  Finiteness is used: Proof A inducts on the order, and Proof B builds its chain in $n$ steps from a fact about finite $p$-groups. Without it the statement fails ([[grp.solvable.false-infinite-p-group-is-solvable]]).
+  Finiteness is used: the centre proof inducts on the order, and the chain proof builds its chain in $n$ steps from a fact about finite $p$-groups. Without it the statement fails ([[grp.solvable.false-infinite-p-group-is-solvable]]).
 source:
   path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
   first: 140
   last: 144
 references:
 - grp.solvable.false-infinite-p-group-is-solvable
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The claim is that a group of order $p^n$ is solvable.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The hypothesis is that the order of $G$ is a power of the prime $p$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Each term $G_{i+1}$ of the series has index $p$ in $G_i$.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The theorem concludes that every composition factor of $G$ has order $p$.
 relations:
 - relation: same-idea-as
   target: grp.nilpotent.p-groups-nilpotent
-  reason: Proof A inducts through the centre, taking G/Z(G) at each step; repeating the same step without
+  reason: The centre proof inducts through the centre, taking G/Z(G) at each step; repeating the same step without
     stopping gives the upper central series, which reaches G, and that is the proof that finite p-groups
     are nilpotent.

@@ -37,6 +37,25 @@ references:
 - grp.sylow.sylow-subgroup
 - tech.follow-a-sylow-into-subgroup-or-quotient
 - tech.show-normal-by-uniqueness
+requires:
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: The product $QN$ is a subgroup because $N$ is normal in $X$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The displayed equality for the size of $QN$ comes from the product formula for two subgroups.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The divisibility step rewrites the index of $Q$ through the intermediate subgroup $QN$.
+- atom: grp.sylow.sylow-subgroup
+  capability: recognise
+  reason: The reader must see that $Q \cap N$ is a Sylow $p$-subgroup of $N$ once its order is the full power of $p$ dividing $N$.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The written chain with normal steps is what allows the induction down from $G$ to $H$ to be set up.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Once the subnormal Sylow subgroup is shown to be the only Sylow subgroup, uniqueness makes it normal.
 annotations:
   technique_note:
   - '[[tech.follow-a-sylow-into-subgroup-or-quotient]], [[tech.show-normal-by-uniqueness]].'

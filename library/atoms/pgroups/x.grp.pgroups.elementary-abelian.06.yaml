@@ -20,3 +20,28 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Statements (a) and (b) concern abelian $p$-groups and the group $C_4\times C_2$, so the reader needs what a $p$-group is.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: (a) asserts that an abelian $p$-group is a vector space over $\mathbb{F}_p$ with its group operation as addition, so the vector-space axioms are needed.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: Statements (c) to (f) work with elementary abelian $p$-groups, so the defining property of such a group is needed.
+- atom: grp.products.complement
+  capability: read
+  reason: (b) asks whether $C_4\times C_2$ has a subgroup with no complement, so the reader needs the definition of a complement.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: (d) assumes a normal subgroup $N$ and uses its normality in forming the quotient $G/N$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: (c) and (d) speak of quotients of a group and of $G/N$, so the quotient-group construction is needed.
+- atom: grp.products.direct-product
+  capability: read
+  reason: (e) is about the direct product of two elementary abelian $p$-groups, and (b) uses $C_4\times C_2$, so the direct-product operation is needed.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: (f) asks whether two finite elementary abelian groups of the same order are isomorphic, so the meaning of a group isomorphism is needed.

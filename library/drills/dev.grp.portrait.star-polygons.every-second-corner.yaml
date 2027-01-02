@@ -1,0 +1,154 @@
+owner: dev.grp.portrait.star-polygons.every-second-corner
+piles:
+- name: two-lists
+  title: Same list or not
+  show: 2
+  place: after the bench with the names
+  note: '*Only the list counts.* Two figures have the same list if every permutation that carries joined corners to joined corners in the one does so in the other, and conversely.'
+  items:
+  - id: dev.grp.portrait.star-polygons.every-second-corner/orbits-of-pairs
+    marks:
+      purpose: orbits-on-pairs
+      capability: apply
+      about:
+      - grp.portrait.star-polygons
+      needs: []
+      world: polygons
+      load: 2
+      belief: The group knows only one family of pairs, the sides.
+    form: numbers
+    question: Into how many families does the group of the regular polygon divide the pairs of corners?
+    rows:
+    - for seven corners
+    - for eight corners
+    answer:
+    - 3
+    - 4
+    explanation: Two pairs are in the same family exactly if their corners are equally far apart round the circle. For seven corners the distances are $1, 2, 3$, for eight $1, 2, 3, 4$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.portrait.star-polygons.every-second-corner/hexagon-triangles
+    marks:
+      purpose: same-group-other-figure
+      capability: apply
+      about:
+      - grp.portrait.star-polygons
+      needs: []
+      world: hexagon
+      load: 3
+      belief: A figure with other lines has other symmetries.
+    form: yesno
+    question: Take the hexagon together with its three longest diagonals. Sides and diagonals count alike, as lines that join two corners. Are the twelve motions of the hexagon the only permutations of the corners that carry joined corners to joined corners?
+    answer: false
+    explanation: The twelve do, but there are more. Every corner is now joined to its two neighbours and to the opposite one. So the corners $0, 2, 4$ are joined to all of $1, 3, 5$. One may permute $0, 2, 4$ freely and leave the others alone.
+    lean:
+      status: open
+      scope: To be written.
+- name: smallest-turn
+  title: Follow the smallest turn
+  show: 2
+  place: after the pause on the endless row
+  note: '*Order and reach.* A turn that generates all turns must go to one that does the same.'
+  items:
+  - id: dev.grp.portrait.star-polygons.every-second-corner/count-renamings
+    marks:
+      purpose: count-relabellings-polygon
+      capability: apply
+      about:
+      - grp.portrait.polygon-relabellings
+      needs: []
+      world: polygons
+      load: 2
+      belief: Only the $2n$ motions keep the list.
+    form: numbers
+    question: How many renamings of the corners give the same list of motions?
+    rows:
+    - nine corners
+    - ten corners
+    - twelve corners
+    answer:
+    - 54
+    - 40
+    - 48
+    explanation: The number is $n\varphi(n)$, with $\varphi(9) = 6$, $\varphi(10) = 4$ and $\varphi(12) = 4$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.portrait.star-polygons.every-second-corner/which-maps-keep
+    marks:
+      purpose: which-relabel
+      capability: recognise
+      about:
+      - grp.portrait.polygon-relabellings
+      needs: []
+      world: nonagon
+      load: 3
+      belief: Multiplication by any number other than zero permutes the corners.
+    form: choice
+    many: true
+    question: Which maps of the nine corners of a regular nonagon keep the list of its motions?
+    options:
+    - $x \mapsto 2x + 5$
+    - $x \mapsto 3x + 1$
+    - $x \mapsto x^3$
+    - $x \mapsto 7 - 4x$
+    answer:
+    - 0
+    - 3
+    notes:
+    - ''
+    - It carries $0$ and $3$ to the same corner.
+    - It carries $0$ and $3$ to the same corner.
+    - ''
+    explanation: The multiplier must have an inverse modulo $9$, so it must not be divisible by $3$.
+    lean:
+      status: open
+      scope: To be written.
+- name: count-stars
+  title: Stars in one line
+  show: 2
+  place: after the theorem on the stars
+  note: '*Steps of one length.* The greatest common divisor of the step and the number of points must be $1$.'
+  items:
+  - id: dev.grp.portrait.star-polygons.every-second-corner/stars-eleven
+    marks:
+      purpose: count-star-polygons
+      capability: apply
+      about:
+      - grp.portrait.star-polygons
+      needs: []
+      world: polygons
+      load: 2
+      belief: Every step length from $2$ on gives a star.
+    form: numbers
+    question: How many closed trips along straight lines pass through each point exactly once and are kept by the turn by one step? Trips along the same lines count as one, and the regular polygon is not counted.
+    rows:
+    - eleven points
+    - ten points
+    - fourteen points
+    answer:
+    - 4
+    - 1
+    - 2
+    explanation: There are $\varphi(n)/2$ figures, and one of them is the polygon. $\varphi(11) = 10$, $\varphi(10) = 4$, $\varphi(14) = 6$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.portrait.star-polygons.every-second-corner/always-star
+    marks:
+      purpose: star-exists
+      capability: explain
+      about:
+      - grp.portrait.star-polygons
+      needs: []
+      world: polygons
+      load: 3
+      belief: For large even numbers of points there may be no star.
+    form: yesno
+    question: Is there, for every odd number $n \ge 5$ of points, a closed trip along straight lines, other than the regular polygon, that passes through each point exactly once and that the turn by one step carries to itself?
+    answer: true
+    explanation: Take steps of length two. As $n$ is odd, $2$ has an inverse modulo $n$, and as $n \ge 5$, $2$ is not $\pm1$.
+    lean:
+      status: open
+      scope: To be written.

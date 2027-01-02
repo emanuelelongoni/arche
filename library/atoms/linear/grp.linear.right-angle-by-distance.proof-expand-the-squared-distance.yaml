@@ -40,3 +40,11 @@ requires:
 - atom: grp.linear.positive-definite-inner-product
   capability: apply
   reason: Expand the squared length of the difference by bilinearity and symmetry and identify unit vectors.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinEuclidean/RightAngle.lean
+  declaration: Arche.Lessons.CertFour.LinEuclidean.RightAngle.rightAngle
+  scope: The plane is EuclideanSpace ℝ (Fin 2); an isometry is any map preserving the distance, assumed neither
+    linear nor bijective. The identity for d(x,y)², the equivalence a · b = 0 ⇔ d(a,b) = √2 for unit vectors, and
+    that an isometry fixing 0 sends perpendicular unit vectors to perpendicular unit vectors. The squared distance
+    is written as (x-y)·(x-y) and expanded by bilinearity and symmetry; Mathlib's law of cosines is not used. The
+    rest is read off as in the prose.

@@ -3,10 +3,8 @@ kind: comparison
 cluster: abelian
 status: draft
 body: '**Comparing the two proofs.** Both prove injectivity and then count, so by the standard of this
-  library they are one idea in two forms; they differ in where the separation of points comes from. Proof
-  A takes it from the extension theorem, Proof B from a decomposition of $G$. A third source is Proof
-  B of the orthogonality relations, which derives separation from $|\widehat{G}| = |G|$ alone. Neither
-  proof makes a choice in defining $\mathrm{ev}$; Proof B makes choices (a decomposition, generators)
+  library they are one idea in two forms; they differ in where the separation of points comes from. The point-separation proof takes it from the extension theorem, the decomposition proof from a decomposition of $G$. A third source is the image-sum proof of the orthogonality relations, which derives separation from $|\widehat{G}| = |G|$ alone. Neither
+  proof makes a choice in defining $\mathrm{ev}$; the decomposition proof makes choices (a decomposition, generators)
   only inside the argument, and the map it proves bijective does not depend on them. No proof of surjectivity
   that constructs a preimage of a given character of $\widehat{G}$ is offered here.'
 source:
@@ -17,3 +15,16 @@ source_proof_group:
 - grp.abelian.double-dual.proof-separate-and-count
 - grp.abelian.double-dual.proof-cyclic-factors
 references: []
+requires:
+- atom: grp.abelian.double-dual.proof-separate-and-count
+  capability: read
+  reason: The point-separation proof is the first proof compared, and the comparison describes where its separation of points comes from.
+- atom: grp.abelian.double-dual.proof-cyclic-factors
+  capability: read
+  reason: The decomposition proof is the second proof compared, and the comparison describes how it derives separation from a decomposition of $G$.
+- atom: grp.abelian.character-extension
+  capability: read
+  reason: The comparison says that the point-separation proof gets separation of points from the character extension theorem.
+- atom: grp.abelian.finite-structure
+  capability: read
+  reason: The comparison says that the decomposition proof works from a decomposition of $G$ into cyclic factors.

@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Proof of the theorem on normal subgroups around $N$.**
 
-  *Idea.* For part 1, do Proof A, but take the central element of order $p$ inside $N$; normal subgroups always meet the centre, so there is one. For part 2, work in $G/N$. For part 3, apply parts 1 and 2 repeatedly, and get centrality for free.
+  *Idea.* For part 1, do the central-subgroup proof, but take the central element of order $p$ inside $N$; normal subgroups always meet the centre, so there is one. For part 2, work in $G/N$. For part 3, apply parts 1 and 2 repeatedly, and get centrality for free.
 
   *Part 1.* We prove, by induction on $n$, that for every group $G$ of order $p^n$, every normal subgroup $N$ of order $p^k$ and every $0 \le j \le k$, there is a normal subgroup $M$ of $G$ with $M \subseteq N$ and $|M| = p^j$. If $j = 0$, take $M = \lbrace e \rbrace$; this covers $n = 0$. Let $j \ge 1$; then $k \ge 1$, so $N$ is a non-trivial normal subgroup and $n \ge 1$. By [[grp.pgroups.normal-meets-centre]], $N \cap Z(G)$ is not trivial. It is a subgroup, so a power of one of its non-identity elements is an element $z \in N \cap Z(G)$ of order $p$ ([[grp.foundations.order-of-power]]). The subgroup $Z = \langle z \rangle$ has order $p$, is normal in $G$ because $z$ is central, and lies in $N$.
 
@@ -49,15 +49,14 @@ references:
 - grp.pgroups.subgroups-of-every-order
 annotations:
   uses_note:
-  - '[[grp.pgroups.normal-meets-centre]], [[grp.foundations.order-of-power]], [[grp.homs.correspondence]],
-    [[grp.pgroups.subgroups-of-every-order]], [[grp.pgroups.normal-of-order-p-central]].'
+  - '[[grp.pgroups.normal-meets-centre]], [[grp.foundations.order-of-power]], [[grp.homs.correspondence]], [[grp.pgroups.subgroups-of-every-order]],
+    [[grp.pgroups.normal-of-order-p-central]].'
   packaging:
   - Part 1 by induction on $n$; part 2 directly; part 3 by iterating parts 1 and 2.
 requires:
 - atom: grp.pgroups.normal-meets-centre
   capability: apply
-  reason: The designated normal subgroup contains a nontrivial central element for the first induction
-    step.
+  reason: The designated normal subgroup contains a nontrivial central element for the first induction step.
 - atom: grp.foundations.order-of-power
   capability: apply
   reason: A power of that central element has order p.
@@ -69,5 +68,10 @@ requires:
   reason: Normal subgroups of the quotient provide the larger normal subgroups above N.
 - atom: grp.pgroups.normal-of-order-p-central
   capability: apply
-  reason: Adjacent normal factors in the constructed chain have order p and are central in their corresponding
-    quotients.
+  reason: Adjacent normal factors in the constructed chain have order p and are central in their corresponding quotients.
+lean:
+  path: lean/Arche/Lessons/Astra/PgroupsSubgroupsOfEveryOrder1/Around.lean
+  declaration: Arche.Lessons.Astra.PgroupsSubgroupsOfEveryOrder1.Around.certificate
+  scope: All three parts. Inducts below N by quotienting out a central subgroup of order p inside N. Lifts subgroups
+    from G/N above N. Extends a chain through N both ways and proves centrality of each factor by intersecting it
+    with the quotient centre. Includes both centrality formulations.

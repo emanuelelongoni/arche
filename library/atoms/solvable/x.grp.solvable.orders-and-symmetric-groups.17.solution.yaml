@@ -30,6 +30,34 @@ references:
 - grp.sylow.simple-168-first-facts
 - tech.assemble-from-normal-subgroup-and-quotient
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.solvable.orders-pq-p2q-pqr-solvable
+  capability: apply
+  reason: It settles $63$ as $p^2q$, $66$ and $165$ as $pqr$, and the quotients of orders $75$ and $12$.
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: They give $n_{11}=1$ for $88$, $n_{13}=1$ for $156$, and the allowed counts $n_7\in\{1,8\}$ for $168$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The argument repeatedly forms quotients by normal Sylow or index-two subgroups.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It turns a normal subgroup of order $11$ or $13$ into a quotient of order $8$ or $12$.
+- atom: grp.solvable.p-groups-solvable
+  capability: apply
+  reason: It makes the normal prime-order subgroup and the quotients of orders $8$ or $2$ solvable.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Its extension clause combines each normal subgroup and its solvable quotient to get solvability of the whole group.
+- atom: grp.solvable.burnside-paqb
+  capability: apply
+  reason: It settles order $96=2^5\cdot 3$ because that order involves only two primes.
+- atom: grp.classification.twice-odd-index-two
+  capability: apply
+  reason: For order $150=2\cdot 75$ it supplies the normal subgroup of index $2$ and order $75$.
+- atom: grp.solvable.false-nonsolvable-contains-a5.witness
+  capability: apply
+  reason: This witness is the non-solvable $GL_3(\mathbb F_2)$ of order $168$, so $168$ is the exceptional order.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]]; [[tech.assemble-from-normal-subgroup-and-quotient]].'

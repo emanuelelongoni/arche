@@ -14,3 +14,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $V_4\times C_3\times A_5$ is a direct product of three groups.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The question asks for the number of subnormal subgroups of $G$.
+- atom: grp.series.chief-series
+  capability: read
+  reason: The question asks for the number of chief series and for $\operatorname{cl}(G)$.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The question asks for the number of composition series and for $l(G)$.
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The Remak decompositions asked for are defined there.
+- atom: grp.series.characteristic-series
+  capability: read
+  reason: The question asks for $\operatorname{ch}(G)$.

@@ -2,13 +2,13 @@ id: grp.homs.butterfly-normality.proof-kernels-and-preimages.comparison
 kind: comparison
 cluster: homomorphisms
 status: draft
-body: '**Comparing the two proofs of the normality theorem.** They are different ideas. Proof A works
+body: '**Comparing the two proofs of the normality theorem.** They are different ideas. The direct proof works
   with elements and needs three closure facts about normal subgroups and normalisers; its key step is
   that $C$ normalises both $A_0$ and $A \cap B_0$, which is checked on the two kinds of factor of an element
-  of $L$. Proof B never conjugates anything: each normal subgroup is a kernel or the preimage of a normal
-  subgroup, and each subgroup is a preimage. Proof B shows more about the shape of the configuration:
+  of $L$. The kernel-and-preimage proof never conjugates anything: each normal subgroup is a kernel or the preimage of a normal
+  subgroup, and each subgroup is a preimage. The kernel-and-preimage proof shows more about the shape of the configuration:
   inside $A/A_0$ the left wing is the pair $P_0 \trianglelefteq P$, images of $A \cap B_0 \trianglelefteq
-  C$, which is the starting point of Proof B of the butterfly lemma. Proof A shows what is really needed:
+  C$, which is the starting point of the quotient-first proof of the butterfly lemma. The direct proof shows what is really needed:
   only that $C$ normalises $A_0$ and $B_0$ (Exercise 16).'
 source:
   path: lessons/groups/homomorphisms/08-butterfly.md
@@ -18,3 +18,22 @@ source_proof_group:
 - grp.homs.butterfly-normality.proof-conjugate-by-hand
 - grp.homs.butterfly-normality.proof-kernels-and-preimages
 references: []
+requires:
+- atom: grp.homs.butterfly-normality.proof-conjugate-by-hand
+  capability: read
+  reason: The comparison calls this the direct proof and follows its check on the two kinds of factor of an element of $L$.
+- atom: grp.homs.butterfly-normality.proof-kernels-and-preimages
+  capability: read
+  reason: The comparison describes this proof as working throughout with kernels and preimages.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The comparison speaks of normal subgroups and of the subgroup $A \cap B_0$ inside $C$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The direct proof has to show that $C$ normalises both $A_0$ and $A \cap B_0$.
+- atom: grp.homs.kernel-normal
+  capability: read
+  reason: The proof uses that the kernel of a homomorphism is a normal subgroup.
+- atom: grp.homs.preimage-of-subgroup
+  capability: read
+  reason: The same proof uses that each subgroup it meets is a preimage along a homomorphism.

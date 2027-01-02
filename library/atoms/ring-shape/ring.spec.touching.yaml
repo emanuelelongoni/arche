@@ -1,0 +1,33 @@
+id: ring.spec.touching
+kind: statement
+cluster: ring-shape
+status: draft
+title: When does a prime ideal touch a set of prime ideals?
+gist: A prime touches a set of primes if every element that is zero on the set is zero there, and this obeys the
+  rules of closure because primes are prime.
+body: |-
+  Let $R$ be a commutative ring with $1$ and $X=\operatorname{Spec}R$. For $A\subseteq X$ let $\bigcap A$ be the ideal of all elements that lie in every prime ideal of $A$, with $\bigcap\varnothing=R$. We say that $P\in X$ *touches* $A$ if $\bigcap A\subseteq P$. In other words, each element that is zero at all points of $A$ is zero at $P$. Let $c(A)$ be the set of all $P$ that touch $A$.
+
+  (a) The function $c$ obeys the four rules of [[top.nearness.kuratowski]]. So there is exactly one topology on $X$ in which $c(A)$ is the closure of $A$.
+
+  (b) Its closed sets are exactly the sets $V(I)=\{P:I\subseteq P\}$ for ideals $I$ of $R$. The sets $D(a)=\{P:a\notin P\}$ are open, every open set is a union of such sets, and $D(a)\cap D(b)=D(ab)$.
+
+  (c) $P$ touches the single point $Q$ if and only if $Q\subseteq P$. So $\{P\}$ is closed if and only if $P$ is a maximal ideal.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.prime
+  capability: read
+  reason: The points are the prime ideals of a commutative ring.
+- atom: top.nearness.kuratowski
+  capability: read
+  reason: Four rules on closure determine a topology.
+relations:
+- relation: uses
+  target: ring.spec.open
+  reason: The topology that comes out is the one defined there by basic open sets.
+- relation: illuminates
+  target: top.nearness.preorders
+  reason: For these spaces the preorder is inclusion read backwards.

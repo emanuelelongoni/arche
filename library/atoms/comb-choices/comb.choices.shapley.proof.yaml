@@ -20,6 +20,13 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: prob.finite.space
+  capability: read
+  reason: The proof chooses a random order with all orders equally likely, so it uses a finite probability space of player orders.
+- atom: prob.finite.expectation
+  capability: apply
+  reason: The value is the expected contribution $v(S\cup\{i\})-v(S)$ averaged over orders, and the verification of (4) uses that expectations add.
 proves: comb.choices.shapley
 parts:
 - id: idea
@@ -39,6 +46,13 @@ steps:
   title: All games
   after:
   - s2
+techniques:
+- atom: tech.telescope
+  citation: The players arrive one by one, and each is paid the change of $v$ at the arrival. In the sum of these
+    changes all values in between cancel, and $v(N)-v(\varnothing)=v(N)$ is left.
+  distance: 1
+  span:
+  - s1
 lean:
   path: lean/Arche/Lessons/Voting/Shapley.lean
   declaration: Arche.Lessons.Voting.Shapley.shapley

@@ -19,13 +19,17 @@ references:
 - grp.cosets.normality-on-generators
 annotations:
   technique_note:
-  - None from the registry. The step applies the hypothesis to the inverse of the element at hand, which
-    is available because the hypothesis is about every element of a group.
+  - None from the registry. The step applies the hypothesis to the inverse of the element at hand, which is available
+    because the hypothesis is about every element of a group.
   related_uses:
-  - The same use of $g^{-1}$ closes Proof A of [[grp.cosets.normality-on-generators]] (the set $M$ is
-    closed under inverses), and its absence is what breaks [[grp.cosets.false-one-sided-containment]]
-    and [[grp.cosets.false-generator-test-without-inverses]].
+  - The same use of $g^{-1}$ closes the normaliser proof of [[grp.cosets.normality-on-generators]] (the set $M$
+    is closed under inverses), and its absence is what breaks [[grp.cosets.false-one-sided-containment]] and [[grp.cosets.false-generator-test-without-inverses]].
 requires:
 - atom: grp.cosets.conjugation-preserves-structure
   capability: apply
   reason: 'Part 7: conjugating by g^{-1} and then by g is the identity on subsets.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B43.lean
+  declaration: Arche.Lessons.Sol.L1.B43.ns04
+  scope: The missing inclusion for x = g^-1, the equality and inclusion used after it, and the conclusion gHg^-1
+    = H.

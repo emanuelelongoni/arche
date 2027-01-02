@@ -5,7 +5,7 @@ status: draft
 body: |-
   $(\mathbb{Q}, +)$, by [[grp.foundations.q-no-maximal-subgroup]]. Another: the group of complex $2$-power roots of unity ([[grp.foundations.eg-chain-of-roots-of-unity]]), whose proper subgroups form a single increasing chain of finite subgroups (Exercise 16).
 
-  *Where the argument fails.* Proof A of [[grp.foundations.finitely-generated-has-maximal]] needs the union of a chain of proper subgroups to be proper. In $\mathbb{Q}$ the subgroups $\lbrace k / n! : k \in \mathbb{Z} \rbrace$, $n = 1, 2, 3, \dots$, form an increasing chain of proper subgroups whose union is $\mathbb{Q}$, since every rational $a/b$ with $b \ge 1$ equals $a (b!/b) / b!$. The step "finitely many generators lie in one member" has no generators to work with.
+  *Where the argument fails.* The Zorn proof of [[grp.foundations.finitely-generated-has-maximal]] needs the union of a chain of proper subgroups to be proper. In $\mathbb{Q}$ the subgroups $\lbrace k / n! : k \in \mathbb{Z} \rbrace$, $n = 1, 2, 3, \dots$, form an increasing chain of proper subgroups whose union is $\mathbb{Q}$, since every rational $a/b$ with $b \ge 1$ equals $a (b!/b) / b!$. The step "finitely many generators lie in one member" has no generators to work with.
 source:
   path: lessons/groups/foundations/09-subgroup-lattice.md
   first: 502
@@ -15,3 +15,13 @@ references:
 - grp.foundations.eg-chain-of-roots-of-unity
 - grp.foundations.finitely-generated-has-maximal
 - grp.foundations.q-no-maximal-subgroup
+requires:
+- atom: grp.foundations.q-no-maximal-subgroup
+  capability: apply
+  reason: The first witness is the theorem that $(\mathbb{Q}, +)$ has no maximal subgroup.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B03.lean
+  declaration: Arche.Lessons.Sol.L1.B03.every_group_has_maximal_subgroup_witness
+  scope: The rationals and the group of complex 2-power roots of unity have no maximal subgroup; the proper subgroups
+    of the latter are the strictly increasing finite groups of 2^k-th roots; the multiples of 1/n! form an increasing
+    chain of proper subgroups with union Q; the claim is false.

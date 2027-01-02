@@ -13,3 +13,22 @@ source:
   first: 463
   last: 469
 references: []
+requires:
+- atom: grp.linear.unitriangular-group
+  capability: read
+  reason: The theorem identifies the lower and upper central series of $U_n(F)$ with the levels $U_{n,k}$, and states that the derived subgroup is $U_{n,2}$ and the centre is $U_{n,n-1}$.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The identifications $\gamma_2=U^{(2)}$, $\gamma_3=U^{(3)}$ and $\gamma_4=1$ use the lower central series.
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: The upper chain $Z_1=U^{(3)}$, $Z_2=U^{(2)}$, $Z_3=U$ uses the upper central series.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The statements that the class is $2$ and $3$ use the definition of nilpotency class.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The claim that $\gamma_2$ of $U_3$ is the centre of the group uses the definition of centre.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The claim that $\gamma_2$ is both the derived subgroup and the centre uses the definition of the derived subgroup.

@@ -20,11 +20,39 @@ solves: x.grp.linear.gl-and-sl.06
 techniques: []
 references:
 - grp.linear.centre-of-gl
+requires:
+- atom: lin.pivot.product
+  capability: apply
+  reason: The rules $(A\Delta)_{ij}=a_{ij}d_j$ and $(\Delta A)_{ij}=d_ia_{ij}$ come from multiplying a matrix by a diagonal matrix.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: The condition $a_{ij}(d_j-d_i)=0$ is exactly the equation determining which matrices commute with $\Delta$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: apply
+  reason: In part (a) the commuting invertible matrices are identified as the diagonal group $T_n(F)$.
+- atom: lin.exterior.block-triangular
+  capability: apply
+  reason: In part (b) the surviving matrix has a $2\times2$ block and a $1\times1$ block, so its determinant is $\det(A')\cdot a_{33}$.
+- atom: grp.linear.general-linear-group
+  capability: apply
+  reason: Invertibility of the block matrix is equivalent to $A'\in GL_2(\mathbb{R})$ and $a_{33}\ne0$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Multiplication of the two blocks independently identifies the centraliser with $GL_2(\mathbb{R})\times GL_1(\mathbb{R})$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The block description is stated as an isomorphism to $GL_2(\mathbb{R})\times\mathbb{R}^\ast$.
 annotations:
   technique_note:
   - None from the registry. The centraliser is computed entry by entry from the definition.
   related_uses:
   - 'The same computation with $E_{ij}(1)$ in place of $\Delta$ is the first proof of [[grp.linear.centre-of-gl]]:
-    a matrix commuting with every elementary transvection is scalar. In the language of linear algebra,
-    (a) says that a matrix commuting with a diagonal matrix with distinct eigenvalues preserves each of
-    its eigenlines, and (b) that it preserves each eigenspace.'
+    a matrix commuting with every elementary transvection is scalar. In the language of linear algebra, (a) says
+    that a matrix commuting with a diagonal matrix with distinct eigenvalues preserves each of its eigenlines, and
+    (b) that it preserves each eigenspace.'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B23.lean
+  declaration: Arche.Lessons.Sol.L4.B23.solution06
+  scope: Over any field and any n, the centraliser of a diagonal matrix with distinct entries is the diagonal matrices;
+    for diag(1,1,2) over R it is described by its zero entries and is isomorphic to GL_2(R) x R^*; over F_3 it has
+    order 96.

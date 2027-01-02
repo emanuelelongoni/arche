@@ -22,3 +22,25 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The question concerns $|GL_n(\mathbb{F}_q)|$ and the invertible matrices whose columns are counted.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: The lines speak of a basis of $\mathbb{F}_q^n$ and of an $n$-tuple being a basis.
+- atom: grp.linear.linear-independence
+  capability: read
+  reason: Line E and line H use linearly independent tuples $v_1, \dots, v_i$ and the extension by a vector $v$.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: Lines H, A and D use the span of $v_1, \dots, v_i$.
+- atom: lin.further.basis-size
+  capability: read
+  reason: Line A speaks of the dimension of a span, which is the common size of its bases.
+- atom: grp.linear.determinant-laws
+  capability: read
+  reason: Line F concerns the determinant and its behaviour as a homomorphism on $GL_n(\mathbb{F}_q)$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Line F calls the determinant a homomorphism onto $\mathbb{F}_q^\ast$.

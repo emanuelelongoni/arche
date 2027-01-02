@@ -13,3 +13,13 @@ source:
   first: 420
   last: 426
 references: []
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: It defines the group $(\mathbb{Z}/13)^{\times}$ in which the powers of $2$ and the congruence $x^4\equiv1\pmod{13}$ are read.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It gives the subgroup of order $4$ as $\langle 2^{12/4}\rangle=\langle 8\rangle$ and identifies it with the solutions of $x^4\equiv1\pmod{13}$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The listing of the twelve powers shows that $2$ has order $12$, and later that the only element of order $2$ is $12$.

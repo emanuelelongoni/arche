@@ -22,3 +22,10 @@ relations:
   target: grp.linear.isometry-determined-by-three-points
   reason: Both say that an element of the group is determined by the images of three points, and both
     are proved by moving the points to a standard position and finding what fixes that position.
+requires:
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: It describes the action on the projective line by fractions.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The theorem says how strongly transitive the action is.

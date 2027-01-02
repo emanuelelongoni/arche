@@ -1,0 +1,70 @@
+id: ana.integrate.linear.proof
+kind: proof
+cluster: ana-integrate
+status: draft
+title: From steps to limits to signs
+gist: Additivity holds for simple functions, passes to increasing limits, and is freed from the signs by moving
+  terms.
+body: |-
+  *The idea*
+
+  The integral of $f\ge0$ is defined from below only, by simple functions $s\le f$. From this one sees at once that $\int f+\int g\le\int(f+g)$. The other inequality is not obvious, since a simple function below $f+g$ need not split into two. Limits help: $f$ and $g$ are limits of simple functions, and for these the claim is a finite sum.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds for simple functions. Let $s=\sum a_i1_{A_i}$ and $t=\sum b_j1_{B_j}$ with disjoint sets $A_i$ and disjoint sets $B_j$, where both kinds together fill $X$ (add the value $0$). On $A_i\cap B_j$ the sum has the value $a_i+b_j$. So $\int(s+t)=\sum_{i,j}(a_i+b_j)\mu(A_i\cap B_j)=\int s+\int t$, because $\mu(A_i)=\sum_j\mu(A_i\cap B_j)$. If some values on different sets are equal, one may unite these sets without changing the sum.
+
+  *Step 2.* Part (a) holds. Choose simple $s_n\uparrow f$ and $t_n\uparrow g$ by [[ana.integrate.measurable]]. Then $s_n+t_n\uparrow f+g$. Use the first step and [[ana.measure.monotone]] three times. Multiples go in the same way. The finite sums of the $f_n$ increase to $\sum f_n$. Use [[ana.measure.monotone]] once more.
+
+  *Step 3.* Part (b) holds. As $|af+bg|\le|a||f|+|b||g|$, the sum is integrable. Let $f$ and $g$ be real and $h=f+g$, and write $f=f^+-f^-$ with $f^\pm\ge0$, and so on. Then $h^++f^-+g^-=h^-+f^++g^+$. By (a) the integrals of both sides are equal sums of finite numbers. Move the terms back. For real $c\ge0$ use (a) for $f^\pm$, and for $c=-1$ the two parts change places. For complex functions the real and imaginary parts are added separately, and $\int if=i\int f$ follows from the definition.
+
+  *Step 4.* Part (c) holds. If $f\le g$, then $\int g-\int f=\int(g-f)\ge0$ by (b). For complex $f$ choose a number $w$ with $|w|=1$ and $w\int f=\bigl|\int f\bigr|$. Then $\bigl|\int f\bigr|=\int wf=\int\operatorname{Re}(wf)\le\int|f|$, because the number is real. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+proves: ana.integrate.linear
+requires:
+- atom: ana.integrate.linear
+  capability: read
+  reason: Know the claims.
+- atom: ana.integrate.measurable
+  capability: apply
+  reason: Approximate by simple functions.
+- atom: ana.measure.monotone
+  capability: apply
+  reason: Pass to the limit under the integral.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds for simple functions.
+  title: Finitely many values
+- id: s2
+  output: Part (a) holds.
+  title: Functions that are not negative
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Signs and complex values
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Order and size
+  after:
+  - s3
+hypotheses:
+- hypothesis: In (b) and (c) the functions are integrable, so that no difference of infinite values appears
+  used_in:
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Astra/AnaIntegrateAnalysis1/Linear.lean
+  declaration: Arche.Lessons.Astra.AnaIntegrateAnalysis1.Linear.linear
+  scope: All three parts. Uses Mathlib’s paired-fiber calculation and monotone step approximations, finite signed
+    rearrangement, real and imaginary parts and a unit rotation. Allows infinite nonnegative multipliers too.

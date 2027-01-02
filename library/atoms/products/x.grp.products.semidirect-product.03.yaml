@@ -18,3 +18,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The four statements concern elements and subgroups inside an arbitrary semidirect product $N \rtimes_\varphi H$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (a) asks whether $N$ and $H$ abelian forces the whole semidirect product to be abelian.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (b) asks whether the copy $\widehat H$ is a normal subgroup of $G$.

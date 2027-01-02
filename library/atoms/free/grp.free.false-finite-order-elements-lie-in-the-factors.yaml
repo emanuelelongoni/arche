@@ -11,3 +11,10 @@ source:
   first: 527
   last: 535
 references: []
+requires:
+- atom: grp.free.free-product
+  capability: read
+  reason: The claim quantifies over elements of the free product $G \ast H$ and asks whether they belong to either factor, so the construction of the free product is needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The claim speaks of an element of finite order in $G$ or in $H$, so the definition of the order of an element is required.

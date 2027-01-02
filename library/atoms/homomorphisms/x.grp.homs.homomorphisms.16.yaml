@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The hypothesis calls $\alpha$ an automorphism of $G$ and imposes $\alpha\circ\alpha=\mathrm{id}_G$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The claim that $G$ is abelian is one of the conclusions to be proved.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The conclusion that $|G|$ is odd concerns the order of the finite group $G$.

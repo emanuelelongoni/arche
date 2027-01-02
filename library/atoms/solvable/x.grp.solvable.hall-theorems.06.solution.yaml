@@ -22,6 +22,25 @@ references:
 - grp.sylow.frattini-argument
 - tech.frattini-argument
 - x.grp.solvable.hall-theorems.15
+requires:
+- atom: grp.solvable.hall-existence
+  capability: apply
+  reason: It is applied inside the solvable group $N$ to conjugate $gHg^{-1}$ to $H$ by some $x \in N$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: It gives $gHg^{-1} \le gNg^{-1}=N$ because $N$ is normal in $G$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: It gives that $gHg^{-1}$ is a subgroup of the same order as $H$.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: Line (A) reads $x^{-1}g \in N_G(H)$ as saying that $x^{-1}g$ normalises $H$.
+- atom: grp.cosets.product-set
+  capability: apply
+  reason: Line (D) puts $g = x \cdot x^{-1}g$ in the product $N\,N_G(H)$ to conclude $G = N\,N_G(H)$.
+- atom: grp.solvable.hall-subgroup
+  capability: apply
+  reason: It identifies a subgroup of order $|N|_\pi$ as a Hall $\pi$-subgroup of $N$.
 annotations:
   technique_note:
   - '[[tech.frattini-argument]].'

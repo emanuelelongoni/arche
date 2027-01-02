@@ -1,0 +1,31 @@
+id: alg.points.boolean-ring
+kind: statement
+cluster: alg-points
+status: draft
+title: Boolean algebras are rings
+gist: Boolean algebras and rings in which every element is its own square are the same thing, and the prime ideals
+  are the complements of the ultrafilters.
+body: |-
+  (a) Let $B$ be a Boolean algebra. With $a+b=(a\wedge b')\vee(a'\wedge b)$ and $ab=a\wedge b$ it is a commutative ring with $1$ in which $a^2=a$ for all $a$.
+
+  (b) Let $R$ be a ring with $1$ in which $a^2=a$ for all $a$. With $a\wedge b=ab$, $a\vee b=a+b+ab$ and $a'=1+a$ it is a Boolean algebra. The two constructions undo each other.
+
+  (c) Let $B$ be a Boolean algebra with $0\ne1$. A subset $P$ of $B$ is a prime ideal of the ring in (a) if and only if $B\setminus P$ is an ultrafilter.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.order.distributive-lattice
+  capability: read
+  reason: Boolean algebras.
+- atom: logic.models.boolean-ultrafilter
+  capability: read
+  reason: Ultrafilters.
+- atom: ring.noncomm.small-powers
+  capability: compare
+  reason: Rings with x² = x are commutative, and x + x = 0 in them.
+relations:
+- relation: illuminates
+  target: logic.models.stone
+  reason: The space of the ultrafilters is the spectrum of a ring.

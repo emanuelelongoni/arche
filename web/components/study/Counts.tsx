@@ -28,9 +28,9 @@ export function sylowCounts(n: number) {
 function verdict(n: number, rows: ReturnType<typeof sylowCounts>) {
   if (!rows.length) return "A group with one element is trivial.";
   if (rows.length === 1)
-    return rows[0].p === n ? `${n} is prime. The only group is the cyclic one, and it is simple.` : `${n} is a power of ${rows[0].p}. The centre is not trivial, and no such group is simple.`;
+    return rows[0].p === n ? `${n} is prime. The only group is the cyclic one, and it is simple.` : `${n} is a power of ${rows[0].p}. Some element of order ${rows[0].p} commutes with all the others. It generates a normal subgroup, and no such group is simple.`;
   const forced = rows.filter((r) => r.allowed.length === 1).map((r) => r.p);
-  if (!forced.length) return "Every prime has a second possibility. The counts alone do not decide.";
+  if (!forced.length) return "For each of these primes more than one number is left. No line alone forces a normal subgroup.";
   const primes = forced.length === 1 ? `${forced[0]}` : `${forced.slice(0, -1).join(", ")} and for ${forced[forced.length - 1]}`;
   return `For ${primes} only 1 is allowed. No group with ${n} elements is simple.`;
 }
@@ -79,7 +79,7 @@ export function Counts({ state, onChange }: { state?: Partial<CountsState>; onCh
             <tr>
               <th scope="col">prime</th>
               <th scope="col">order</th>
-              <th scope="col">how many there may be</th>
+              <th scope="col">what the two conditions leave</th>
             </tr>
           </thead>
           <tbody>

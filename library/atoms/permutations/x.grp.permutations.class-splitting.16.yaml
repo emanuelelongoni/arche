@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The two parts ask for the normal subgroups of $A_5$ and $A_4$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The question asks which subgroups of $A_5$ and $A_4$ are normal, so this definition is what is being tested.

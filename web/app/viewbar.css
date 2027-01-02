@@ -1,0 +1,57 @@
+/* The ways to look at the whole catalogue, in the line at the top of each of them. */
+.viewbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  font-size: 15.5px;
+  font-style: italic;
+  white-space: nowrap;
+}
+.viewbar a {
+  padding: 8px 11px;
+  border-radius: 999px;
+  color: var(--ink-3);
+  text-decoration: none;
+}
+.viewbar a:hover {
+  color: var(--ink);
+}
+.viewbar [aria-current] {
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--rule-strong);
+}
+/* Each view carries its controls immediately below the common masthead. */
+.page-tools .viewbar {
+  flex: 1;
+  height: 46px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.page-tools .viewbar a {
+  flex: none;
+}
+:is(.view, .crown) .page-tools {
+  position: absolute;
+  top: 65px;
+  z-index: 4;
+  inset-inline: 0;
+  background: color-mix(in srgb, var(--air) 95%, transparent);
+  border-bottom: 1px solid var(--rule);
+}
+.crown .side {
+  top: 122px;
+  max-height: calc(100% - 206px);
+}
+.crown .listing {
+  top: 118px;
+}
+.subject {
+  scroll-margin-top: 126px;
+}
+@media (max-width: 720px) {
+  .crown .side {
+    top: auto;
+    max-height: none;
+  }
+}

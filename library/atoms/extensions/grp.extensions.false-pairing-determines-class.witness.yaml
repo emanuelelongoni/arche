@@ -14,3 +14,16 @@ refutes: grp.extensions.false-pairing-determines-class
 references:
 - grp.extensions.central-extensions-of-c2-by-v4
 - grp.extensions.eg-cyclic-by-cyclic
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The witness speaks of two equivalence classes of extensions, so the definition of extension equivalence is needed.
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: At order $4$ the kernel and quotient are both $C_2$ and the extensions are central, so the definition of a central extension is needed.
+- atom: grp.extensions.commutator-pairing
+  capability: apply
+  reason: The witness uses that the pairing on the cyclic quotient $C_2$ is zero for every extension, which is the alternating property from this theorem.
+- atom: grp.extensions.eg-cyclic-by-cyclic
+  capability: apply
+  reason: This example supplies the two classes on $C_2$ by $C_2$, one with middle group $V_4$ and one with $C_4$.

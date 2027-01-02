@@ -16,3 +16,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.a4
+  capability: read
+  reason: The problem works in $A_4$ and uses its presentation as the even permutations on four points.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Cycle notation is needed to read $y_1,y_2,y_3$ and $c$ and to multiply the displayed permutations.
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: The notation $V\rtimes\langle c\rangle$ and the meaning of the action in the decomposition are supplied by that entry.

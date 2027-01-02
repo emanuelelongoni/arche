@@ -12,3 +12,13 @@ source:
   first: 165
   last: 170
 references: []
+requires:
+- atom: grp.homs.powers-near-one
+  capability: recognise
+  reason: The theorem takes its hypotheses from the lemma, and the classes $1+p$ and $5=1+2^2$ are checked against the lemma's cases.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The conclusion is about the order of descending classes modulo $p^e$, so the notion of the order of an element is required.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: Both classes lie in the multiplicative group $(\mathbb{Z}/p^e)^\times$, whose group structure makes their order meaningful.

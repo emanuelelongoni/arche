@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-powers-do" of the inquiry "division" in docs/proposals/levels (lane numbers of docs/commissions/first-readings)
 checks: dev.grp.cosets.fermat-euler.what-powers-do/checks/
 mathematics: dev.grp.cosets.fermat-euler.what-powers-do/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -18,6 +20,8 @@ Add the two jokers. Now the pack has $54$ cards, and it does not come back after
 What happens to one card? Count the places from the top, beginning with $0$. A card at the place $x$ in the upper half gets $x$ cards of the lower half before it, so it goes to $2x$. A card in the lower half stands at $x = 26 + y$ and goes to $2y + 1 = 2x - 51$. So in both halves it goes to $2x$ *modulo $51$*. After $k$ shuffles it is at $2^k x$ modulo $51$.
 
 The first and the last card never move. The card at the place $1$ is back if and only if $2^k \equiv 1 \pmod{51}$, and then [all the others are back too](/read/dev.grp.permutations.cycle-decomposition.eight-shuffles). And indeed $2^8 = 256 = 5 \cdot 51 + 1$. With $54$ cards the modulus is $53$.
+
+::live grp-cosets/shuffle
 
 :::write guess line
 Multiply by a number $a$ again and again, modulo $m$. Do you always come back to $1$? If so, what could the number of steps depend on? Guess in one line.
@@ -38,6 +42,8 @@ Suppose that $a^k \equiv 1$ with $k \ge 1$. Then $a \cdot a^{k-1} \equiv 1$. So 
 [^inverse]: [The page on remainders](/read/dev.nt.division.linear-congruence.what-remainders-keep) showed: there is an $x$ with $ax \equiv 1 \pmod m$ if and only if $a$ and $m$ are coprime. In this case $a$ may be cancelled in every congruence modulo $m$.
 
 The least $k \ge 1$ with $a^k \equiv 1 \pmod m$ is called the *order* of $a$ modulo $m$. The order of $2$ modulo $51$ is $8$. That it is $52$ modulo $53$ we shall see soon.
+
+::live grp-cosets/rounds
 
 ::drills returns
 
@@ -97,6 +103,8 @@ Euler's theorem gives *a* number of steps after which the powers are back. The f
 Let $k$ be the order of $a$ modulo $m$, and let $a^n \equiv 1$ with $n \ge 0$. Divide: $n = qk + r$ with $0 \le r < k$. Then $1 \equiv a^n = (a^k)^q a^r \equiv a^r$. But $k$ was the least positive exponent, so $r = 0$. So *the order divides every exponent $n$ with $a^n \equiv 1$*. In particular it divides $\varphi(m)$.
 
 This settles the pack with the jokers. The order of $2$ modulo the prime $53$ divides $52$. If it were smaller than $52$, it would divide $4$ or $26$. But $2^4 = 16$, and $2^{26} \equiv -1 \pmod{53}$. So it is $52$.
+
+::live grp-cosets/rounds show=all
 
 So for a base $a$ that is coprime to $m$, exponents may be replaced by others that are congruent modulo $\varphi(m)$. There are [two clocks][^two]: the bases live modulo $m$, and the exponents modulo $\varphi(m)$.
 
@@ -172,6 +180,8 @@ Now $341$. We have $2^{10} = 1024 = 3 \cdot 341 + 1$, so $2^{340} = (2^{10})^{34
 No, $341 = 11 \cdot 31$. If $n$ does not divide the base and fails the test, it is certainly not prime. If it passes, it need not be prime. With the base $3$ one gets $3^{340} \equiv 56 \pmod{341}$, so this base exposes the number. But $561 = 3 \cdot 11 \cdot 17$ passes the test [for every base that is coprime to it](/atom/grp.cosets.false-converse-of-fermat.witness).
 :::
 
+::live grp-cosets/fermat
+
 ::drills tests
 
 :::write whole-proof proof | Euler's theorem, with nothing in front of you
@@ -215,7 +225,7 @@ If $p$ divides $a$, then $a^{ed}$ and $a$ are both $0$ modulo $p$. If not, then 
 
 So the difference $a^{ed} - a$ is divisible by $p$ and by $q$. As these are different primes, it is divisible by $pq = n$.
 
-The numbers $n$ and $e$ may be known to everybody, so everybody can lock. Whoever knows $p$ and $q$ finds $d$ easily. If $p$ and $q$ are large and well chosen, nobody knows how to find $d$ from $n$ and $e$ in a reasonable time on the computers of today. That there is no way has not been proved.
+The numbers $n$ and $e$ may be known to everybody, so everybody can lock. Whoever knows $p$ and $q$ finds $d$ easily. If $p$ and $q$ are large, and the primes and the exponents are well chosen, nobody knows how to find $d$ from $n$ and $e$ in a reasonable time on the computers of today. That there is no way has not been proved.
 :::
 
 :::write shuffles proof | When all shuffles are needed

@@ -10,3 +10,22 @@ source:
   first: 160
   last: 162
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The group $G$ is assumed to be a finite $p$-group.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $N$ of order $p^2$ is assumed to be normal.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The first conclusion is that $N$ is abelian.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The theorem concerns the centraliser $C_G(N)$.
+- atom: grp.cosets.index
+  capability: read
+  reason: 'It states that the index $[G : C_G(N)]$ is $1$ or $p$.'
+- atom: grp.cosets.centre
+  capability: read
+  reason: The index is $1$ exactly when $N \le Z(G)$.

@@ -1,0 +1,247 @@
+owner: geo.affine.average
+piles:
+- name: sense
+  title: Point, shift, or nothing?
+  show: 3
+  place: ::drills sense
+  note: '*Move the zero.* A formula with points makes sense if the result does not notice that somebody has put the zero,
+    or the whole scale, in another place.'
+  items:
+  - id: geo.affine.average/which-make-sense
+    marks: {purpose: sum-of-weights, capability: recognise, about: [geo.affine.average, geo.affine.combination], needs: [],
+      world: line, load: 2, belief: Only equal weights make an average.}
+    form: choice
+    many: true
+    question: $x$, $y$ and $z$ are three moments, given as numbers on a time scale. Which formulas name the same moment
+      on every scale $t \mapsto at + b$ with $a \ne 0$?
+    options:
+    - $x + y$
+    - $2y - x$
+    - $x + y - z$
+    - $x - y$
+    - $\tfrac13 x + \tfrac23 z$
+    notes:
+    - The numbers in front add up to $2$.
+    - ''
+    - ''
+    - If one moves the zero, a moment gets another number. This difference does not.
+    - ''
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: The numbers in front must add up to $1$. For $x - y$ they add up to $0$. That is a length of time and not
+      a moment.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AveragePage.lean
+      declaration: Arche.Drills.Items.AveragePage.which_make_sense
+      scope: On all scales at + b with a not 0, options 1, 2 and 4 name the same moment and options 0 and 3 do not. A formula
+        lx + my + nz does so exactly when l + m + n = 1. The difference x - y does not change when the zero is moved, and
+        is multiplied by a on the scale at + b.
+  - id: geo.affine.average/which-c
+    marks: {purpose: sum-of-weights, capability: apply, about: [geo.affine.average, geo.affine.combination], needs: [],
+      world: plane, load: 1}
+    form: numbers
+    question: $P$, $Q$ and $R$ are points of the plane. For which number $c$ does $2P - 3Q + c\,R$ not depend on the choice
+      of the origin, as a point, and for which $c$ as a shift?
+    rows:
+    - A point for $c =$
+    - A shift for $c =$
+    answer:
+    - 2
+    - 1
+    explanation: 'A point needs the sum $1$: $2 - 3 + 2 = 1$. A shift needs the sum $0$: $2 - 3 + 1 = 0$. For all other
+      $c$ the result depends on where zero is.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AveragePage.lean
+      declaration: Arche.Drills.Items.AveragePage.which_c
+      scope: 'For points of any real affine space with more than one point: 2P - 3Q + cR is the same point for all origins
+        exactly for c = 2, and the same shift exactly for c = 1. For every other c any two different origins give different
+        results.'
+  - id: geo.affine.average/two-elements
+    marks: {purpose: sum-of-weights, capability: apply, about: [geo.affine.average, geo.affine.combination], needs: [],
+      world: F2, load: 2, belief: Weights are fractions between 0 and 1.}
+    form: yesno
+    question: The coordinates come from the field $\mathbb{F}_2 = \lbrace 0, 1 \rbrace$ with $1 + 1 = 0$. Is $P + Q + R$
+      an average of the points $P$, $Q$, $R$?
+    answer: true
+    explanation: The weights are $1, 1, 1$, and $1 + 1 + 1 = 1$ in this field. But $P + Q$ is no average, since $1 + 1 =
+      0$. It is the shift from $P$ to $Q$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AveragePage.lean
+      declaration: Arche.Drills.Items.AveragePage.two_elements
+      scope: In any affine space over the field with two elements, P + Q + R has weights with the sum 1 and is the same
+        point for every origin. P + Q has the sum 0, is a different point for any two different origins, and as a shift
+        is always the shift from P to Q.
+- name: use
+  title: Step by step
+  show: 4
+  place: ::drills use
+  note: '*Who carries which weight?* When several points are replaced by one, this one has to carry the weight of all of
+    them.'
+  items:
+  - id: geo.affine.average/two-classes
+    marks: {purpose: carry-the-weight, capability: apply, about: [geo.affine.average, geo.affine.grouping], needs: [], world: numbers,
+      load: 1, belief: The average of averages is the average.}
+    form: numbers
+    question: In a test a class of $10$ pupils has the average $4$, and a class of $30$ pupils has the average $8$.
+    rows:
+    - The average of all $40$ pupils
+    answer:
+    - 7
+    explanation: 'The first class carries the weight $\tfrac{10}{40}$ and the second $\tfrac{30}{40}$: $\tfrac14 \cdot 4
+      + \tfrac34 \cdot 8 = 7$. The average of the two averages would be $6$, as if the classes were equally large.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AveragePage.lean
+      declaration: Arche.Drills.Items.AveragePage.two_classes
+      scope: For all real results of 10 and of 30 pupils with the averages 4 and 8, the average of all 40 is 7, and the
+        classes carry the weights 10/40 and 30/40. The average of the two averages is 6.
+  - id: geo.affine.average/way-back
+    marks: {purpose: carry-the-weight, capability: apply, about: [geo.affine.average], needs: [], world: numbers, load: 2,
+      belief: Equal ways have equal weights.}
+    form: numbers
+    question: You drive to a town at $30$ kilometres per hour, and back on the same road at $60$.
+    rows:
+    - The average speed of the whole trip, in kilometres per hour
+    answer:
+    - 40
+    explanation: 'For the way there you need twice as long as for the way back. So the weights are $\tfrac23$ and $\tfrac13$:
+      $\tfrac23 \cdot 30 + \tfrac13 \cdot 60 = 40$. An average speed is the whole way divided by the whole time, and so
+      the weights are shares of the time.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AveragePage.lean
+      declaration: Arche.Drills.Items.AveragePage.way_back
+      scope: For every length of the road, the whole way divided by the whole time is 40. The way there takes twice as long,
+        and the shares of the time are 2/3 and 1/3. For any number of parts, the average speed is the average of the speeds
+        weighted with the shares of the time.
+  - id: geo.affine.average/three-corners
+    marks: {purpose: find-the-point, capability: apply, about: [geo.affine.average], needs: [], world: plane, load: 1}
+    form: numbers
+    question: $A = (0, 0)$, $B = (6, 0)$ and $C = (0, 9)$. Let $S = \tfrac13 A + \tfrac13 B + \tfrac13 C$ and $D = A + B
+      - C$.
+    rows:
+    - First coordinate of $S$
+    - Second coordinate of $S$
+    - First coordinate of $D$
+    - Second coordinate of $D$
+    answer:
+    - 2
+    - 3
+    - 6
+    - -9
+    explanation: '$S = (2, 3)$ and $D = (6, -9)$. In $S$ the pulls cancel: $(-2, -3) + (4, -3) + (-2, 6) = (0, 0)$. The
+      point $D$ is the corner opposite to $C$ in the parallelogram $C, A, D, B$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AveragePage.lean
+      declaration: Arche.Drills.Items.AveragePage.three_corners
+      scope: S = (2, 3) and D = (6, -9). The three pulls from S are as stated and add up to 0. C, A, D, B is a parallelogram
+        with C opposite to D, and A, B, C are not on one line.
+  - id: geo.affine.average/beyond
+    marks: {purpose: find-the-point, capability: explain, about: [geo.affine.average], needs: [], world: plane, load: 2,
+      belief: Averages lie between the points.}
+    form: choice
+    question: $A$ and $B$ are different points of the plane. Where does $\tfrac32 A - \tfrac12 B$ lie?
+    options:
+    - On the line $AB$, beyond $A$
+    - On the line $AB$, beyond $B$
+    - Between $A$ and $B$
+    - Not on the line $AB$
+    notes:
+    - ''
+    - There $B$ would need a weight above $1$.
+    - There both weights would be positive.
+    - The weights add up to $1$, so it is on the line.
+    answer: 0
+    explanation: 'It is $A + \tfrac12(A - B)$: go from $B$ to $A$, and half as far again. A negative weight pushes away.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AveragePage.lean
+      declaration: Arche.Drills.Items.AveragePage.beyond
+      scope: 'For different points A, B of any real affine space and any origin, the point is on the line AB, strictly beyond
+        A, not beyond B, and not between A and B. It is A + 1/2(A - B). The notes are proved for all weights with the sum
+        1: beyond B exactly when the weight of B is above 1, strictly between exactly when both are positive. That a negative
+        weight pushes away is an image.'
+- name: rules
+  title: Is it an average?
+  show: 3
+  place: ::drills rules
+  note: '![weightsigns]
+
+
+    *Seven regions.* The signs of the three weights, for $A$, $B$ and $C$ in this order. On the lines through the sides
+    at least one weight is $0$. Three minus signs never occur. Why?'
+  items:
+  - id: geo.affine.average/which-rules
+    marks: {purpose: respects-maps, capability: recognise, about: [geo.affine.average, geo.affine.map-averages], needs: [],
+      world: plane, load: 2, belief: Every construction with points is an average.}
+    form: choice
+    many: true
+    question: Which rules make a point out of any two points $P$, $Q$ of the plane in such a way that the result moves along
+      when both are moved by an affine map of the plane?
+    options:
+    - The point $P$ itself
+    - The third corner of the triangle with equal sides on $PQ$, to the left when one goes from $P$ to $Q$ (and $P$ itself
+      if $P = Q$)
+    - The point one third of the way from $P$ to $Q$
+    - The one of the two that is nearer to $(0, 0)$, and $P$ if they are equally near
+    notes:
+    - ''
+    - An affine map may turn a triangle with equal sides into one with unequal sides.
+    - ''
+    - A shift can move the farther one to $(0,0)$.
+    answer:
+    - 0
+    - 2
+    explanation: Such a rule must be $\lambda P + (1 - \lambda) Q$ with a fixed $\lambda$. The first has $\lambda = 1$,
+      the third $\lambda = \tfrac23$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AveragePage.lean
+      declaration: Arche.Drills.Items.AveragePage.which_rules
+      scope: In the real plane with coordinates, the rules of options 0 and 2 move along with every affine map, and those
+        of options 1 and 3 fail already for an affine map that can be undone. The rules that move along are exactly lP +
+        (1 - l)Q with a fixed l, and l is 1 and 2/3 for the two. Both notes are proved. For P = Q, where there is no triangle,
+        the third corner is taken to be P.
+  - id: geo.affine.average/the-larger
+    marks: {purpose: respects-maps, capability: explain, about: [geo.affine.average], needs: [], world: line, load: 1}
+    form: yesno
+    question: Are there two fixed weights $\lambda$ and $\mu$ such that for all real numbers $x$ and $y$ the larger of the
+      two is $\lambda x + \mu y$?
+    answer: false
+    explanation: For $x = 1$, $y = 0$ one needs $\lambda = 1$, and for $x = 0$, $y = 1$ one needs $\mu = 1$. But then $x
+      = y = 1$ gives $2$. On a scale that runs downwards the larger number belongs to the other point, so this rule does
+      not respect all scales.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AveragePage.lean
+      declaration: Arche.Drills.Items.AveragePage.the_larger
+      scope: No two fixed weights give the larger of any two real numbers. The three pairs of the explanation are proved
+        to force this. On a scale at + b with a below 0 the larger new number belongs to the smaller old one, so for different
+        numbers the rule does not name the same point.
+  - id: geo.affine.average/midpoints-only
+    marks: {purpose: which-weights, capability: explain, about: [geo.affine.average, geo.affine.flat-averages], needs: [],
+      world: line, load: 3, belief: Midpoints give everything.}
+    form: fault
+    question: 'Someone claims: *if a non-empty set $F$ of points of the real line contains the midpoint of any two of its
+      points, it contains every average with weights between $0$ and $1$.* Which is the first line that does not follow?'
+    lines:
+    - Let $P$ and $Q$ be in $F$. Then $\tfrac12 P + \tfrac12 Q$ is in $F$.
+    - 'Take midpoints again: $\tfrac34 P + \tfrac14 Q$ and $\tfrac14 P + \tfrac34 Q$ are in $F$, and so on.'
+    - So $(1 - t) P + t Q$ is in $F$ for every real number $t$ from $0$ to $1$.
+    - For more points go step by step. So every average with weights between $0$ and $1$ is in $F$.
+    answer: 2
+    explanation: Halving gives only the weights whose denominator is a power of $2$. The set of all these fractions, $\tfrac
+      m{2^k}$ with whole $m$, contains $0$ and $1$ and all its midpoints, but not $\tfrac13$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AveragePage.lean
+      declaration: Arche.Drills.Items.AveragePage.midpoints_only
+      scope: Lines 0 and 1 hold for every set with midpoints, and halving reaches every weight m/2^k from 0 to 1 and no
+        other. Line 2 is false for a non-empty set with midpoints, the fractions m/2^k, which do not contain 1/3. Line 3
+        follows from line 2 for every set. The claim itself is false.

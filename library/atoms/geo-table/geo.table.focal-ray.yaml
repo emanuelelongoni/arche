@@ -1,0 +1,25 @@
+id: geo.table.focal-ray
+kind: statement
+cluster: geo-table
+status: draft
+title: A ray through the foci tends to the long axis
+gist: A ray that starts in a focus passes through a focus after every reflection, and it comes closer and closer
+  to the long axis.
+body: |-
+  Let $S$ be an ellipse with the half axes $a>b>0$, the foci $F_1,F_2$ and $c=\sqrt{a^2-b^2}$. A ray starts in $F_1$ and makes the angle $\theta_0$ with the direction to $F_2$, where $0<\theta_0<\pi$. It is reflected by $S$ again and again. After $k$ reflections it passes through a focus. Let $\theta_k$ be the angle there between its direction and the direction to the other focus. Then
+  $$\tan\frac{\theta_k}2=\left(\frac{a+c}{a-c}\right)^k\tan\frac{\theta_0}2 .$$
+  So $\theta_k$ tends to $\pi$, and the lines of the ray tend to the long axis.
+
+  For $a=4$, $b=3$ and $\theta_0=90^\circ$ the lines make the angles $23.0^\circ$, $4.8^\circ$, $1.0^\circ$ and $0.2^\circ$ with the long axis after one, two, three and four reflections, up to rounding.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.conics.reflection
+  capability: read
+  reason: A ray from one focus goes to the other.
+relations:
+- relation: contrasts-with
+  target: geo.table.caustic
+  reason: Rays that pass through no focus stay away from the axis.

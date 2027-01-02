@@ -1,0 +1,21 @@
+id: top.sheets.false-no-fixed-points
+kind: refuted-claim
+cluster: top-sheets
+status: draft
+title: Is a quotient by an action without fixed points a covering?
+gist: False. The turns of a circle by the multiples of an irrational angle have no fixed points, and the space of
+  orbits has only two open sets.
+body: '**Claim (refuted).** Let a group $G$ act on a space $E$ by homeomorphisms, such that no element except $1$
+  has a fixed point. Then the map $E\to E/G$ to the space of orbits is a covering.'
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.coverings.covering
+  capability: read
+  reason: Coverings.
+relations:
+- relation: illuminates
+  target: top.coverings.free-quotient
+  reason: There each point needs a neighbourhood that is moved off itself.

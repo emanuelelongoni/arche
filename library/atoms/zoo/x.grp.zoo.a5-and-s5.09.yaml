@@ -15,3 +15,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: The proof fragment speaks of orbits of $H$ on the five points, so the orbit of a point must be understood.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: It justifies that the orbit sizes partition the five points and therefore add up to $5$.
+- atom: grp.actions.orbit-size-divides-group-order
+  capability: apply
+  reason: It gives that every orbit size divides the group order $12$, restricting the possible sizes to $1,2,3,4$.

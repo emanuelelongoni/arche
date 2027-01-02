@@ -23,3 +23,28 @@ references:
 - grp.foundations.subgroups-of-cyclic
 - grp.series.order-from-factors
 - grp.solvable.closure-properties
+requires:
+- atom: grp.series.poly-x
+  capability: read
+  reason: The example runs through several classes of groups and the corresponding poly-classes to which the theorem is applied.
+- atom: grp.series.series-with-factors-in-a-class
+  capability: apply
+  reason: For each class it checks closure under subgroups, quotients and extensions and draws the conclusion about poly-classes.
+- atom: grp.solvable.closure-properties
+  capability: state
+  reason: It states that subgroups, quotients and extensions of a solvable group are solvable.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Cyclic groups and infinite cyclic groups are checked as closed under subgroups using the subgroup structure of cyclic groups.
+- atom: grp.series.order-from-factors
+  capability: apply
+  reason: A poly-finite-$p$ group is shown to be a finite $p$-group by multiplying the orders of the factors.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The class of groups of order $1$ or a prime is closed under subgroups and quotients because orders divide the group order.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Several items compute quotient groups, including quotients of $S_3$ and of cyclic groups.
+- atom: grp.zoo.s3
+  capability: state
+  reason: The normal subgroups of $S_3$ are used both for failure under extensions and for closure under quotients.

@@ -25,6 +25,25 @@ references:
 - grp.pgroups.order-p-squared-classification
 - tech.count-elements-by-order
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Counting elements of order $1$, $p$ and $p^2$ uses the definition of the order of an element.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The formula $p^2 / \gcd(p^2, k)$ for the order of the element $k$ is the theorem on the order of a power.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Writing $C_{p^2}$ additively as the integers modulo $p^2$ relies on the cyclic group model.
+- atom: grp.products.direct-product
+  capability: read
+  reason: In $C_p\times C_p$ the equality $p\cdot(a,b)=(0,0)$ is computed componentwise in the direct product.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: The conclusion that every group of order $p^2$ is isomorphic to $C_{p^2}$ or to $C_p\times C_p$ is the classification theorem.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: The differing counts show that $C_{p^2}$ and $C_p\times C_p$ are not isomorphic because isomorphisms preserve element orders.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]], [[tech.distinguish-by-an-invariant]].'

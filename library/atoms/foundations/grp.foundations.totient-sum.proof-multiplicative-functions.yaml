@@ -3,7 +3,7 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof C of the totient identity: both sides are multiplicative.**
+  **Proof of the totient identity: both sides are multiplicative.**
 
   *Idea.* Reduce to prime powers with the multiplicativity of $\varphi$; for a prime power the sum telescopes.
 
@@ -26,11 +26,11 @@ source:
   last: 282
 cited_uses:
 - atom: grp.foundations.totient
-  citation: '[[grp.foundations.totient-multiplicative]] (whose proofs below do not use the totient identity),
-    [[grp.foundations.totient]], unique factorisation of integers.'
+  citation: '[[grp.foundations.totient-multiplicative]] (whose proofs below do not use the totient identity), [[grp.foundations.totient]],
+    unique factorisation of integers.'
 - atom: grp.foundations.totient-multiplicative
-  citation: '[[grp.foundations.totient-multiplicative]] (whose proofs below do not use the totient identity),
-    [[grp.foundations.totient]], unique factorisation of integers.'
+  citation: '[[grp.foundations.totient-multiplicative]] (whose proofs below do not use the totient identity), [[grp.foundations.totient]],
+    unique factorisation of integers.'
 proves: grp.foundations.totient-sum
 scope_review: reconciled
 references:
@@ -38,10 +38,21 @@ references:
 - grp.foundations.totient-multiplicative
 annotations:
   uses_note:
-  - '[[grp.foundations.totient-multiplicative]] (whose proofs below do not use the totient identity),
-    [[grp.foundations.totient]], unique factorisation of integers.'
+  - '[[grp.foundations.totient-multiplicative]] (whose proofs below do not use the totient identity), [[grp.foundations.totient]],
+    unique factorisation of integers.'
   packaging:
   - 'Direct: reduction to prime powers, then a telescoping sum.'
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: A divisor of n is a choice of one power of each prime, and $\varphi$ respects coprime products. So the
+    sum over the divisors is a product of sums, one for each prime of n.
+  distance: 1
+  span: whole
+- atom: tech.telescope
+  citation: For one prime p the summands are $\varphi(p^j)=p^j-p^{j-1}$. Adding them for j from 1 to k leaves $p^k-1$,
+    and with $\varphi(1)=1$ the sum is $p^k$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.totient-multiplicative
   capability: apply
@@ -49,3 +60,9 @@ requires:
 - atom: grp.foundations.totient
   capability: apply
   reason: Use the value of the totient at 1 for the empty product and the initial telescoping term.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/TotientIdentity.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.TotientIdentity.identity_by_multiplicativity
+  scope: The identity for every n at least 1, with the terms of the example n = 12. As in the prose, divisors are
+    named by their exponents, phi is multiplied out over the prime powers, the sum of products becomes a product
+    of sums, and each factor telescopes. The rules for phi come from the certificate of the proof by pairs of residues.

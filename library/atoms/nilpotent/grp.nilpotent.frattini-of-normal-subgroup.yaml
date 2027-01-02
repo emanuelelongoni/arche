@@ -15,3 +15,10 @@ source:
   last: 215
 references:
 - grp.nilpotent.false-frattini-monotone
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: Both hypotheses and conclusions concern the Frattini subgroups $\Phi(H)$, $\Phi(N)$ and $\Phi(G)$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroups $K$ and $N$ are required to be normal in $G$, which is the condition defined there.

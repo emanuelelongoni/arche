@@ -11,3 +11,16 @@ source:
   first: 428
   last: 436
 references: []
+requires:
+- atom: grp.homs.butterfly-configuration
+  capability: read
+  reason: The claim uses the wings, and a butterfly configuration defines the wing quotients $L/L_0$ and $R/R_0$ from the subgroups $L,L_0,R,R_0$.
+- atom: grp.homs.butterfly
+  capability: read
+  reason: The phrase the lemma says is an appeal to the butterfly lemma's conclusion about the two wing quotients rather than about the whole quotients.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The expressions $A/A_0$ and $B/B_0$ are quotients of groups, so the reader needs the quotient group construction to understand the claim.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The claim asserts that $L/L_0$ is isomorphic to $A/A_0$ and that $A/A_0$ is isomorphic to $B/B_0$, so it uses the notion of an isomorphism of groups.

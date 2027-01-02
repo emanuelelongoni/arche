@@ -21,6 +21,25 @@ references:
 - grp.pgroups.counting-subgroups-containing
 - grp.pgroups.normal-subgroups-around-a-normal-subgroup
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Because $N$ is normal, $G/N$ is a group of order $p^{n-j}$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It gives the bijection $K\mapsto K/N$ and the formula $|K/N|=|K|/p^j$.
+- atom: grp.pgroups.counting-subgroups
+  capability: apply
+  reason: Applied to $G/N$, it makes the number of subgroups of order $p^{k-j}$ equal to $1$ modulo $p$.
+- atom: grp.cosets.coset-multiplication-well-defined
+  capability: apply
+  reason: It explains that cosets of a non-normal subgroup $H$ do not form a group, so no quotient by $H$ is available.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The explanation uses $N_G(H)$ when it says subgroups containing $H$ need not lie in the normaliser of $H$.
+- atom: grp.pgroups.counting-subgroups-containing.proof-pairs-with-maximal-subgroups-containing-h
+  capability: read
+  reason: The alternative proof counts the pairs $(K,M)$ with $M$ maximal, so it avoids any quotient by $H$.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]].'

@@ -25,6 +25,19 @@ source:
   original: true
 references: []
 proves: nt.local-fields.hensel
+techniques:
+- atom: tech.linearise
+  citation: A change of $a_n$ by $h$ changes $f$ by $f'(a_n)h$ up to a multiple of $h^2$. The step $h$ is chosen
+    so that the linear part cancels the error, and the new error is divisible by $h^2$.
+  distance: 1
+  span:
+  - s1
+- atom: tech.iterate-until-it-settles
+  citation: An approximate root $a$ is replaced by $a-\frac{f(a)}{f'(a)}$ again and again. Each time $f(a)$ becomes
+    divisible by a higher power, so the results converge to an exact root.
+  distance: 1
+  span:
+  - s1
 requires:
 - atom: nt.local-fields.hensel
   capability: read

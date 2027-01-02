@@ -22,3 +22,13 @@ task:
   form: find-flaw
 references:
 - grp.linear.eg-diagonal-matrix-as-transvections
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: It defines $SL_2(F)$ and the determinant-one condition on the matrix $A$.
+- atom: grp.linear.transvections-generate
+  capability: read
+  reason: It supplies the elementary transvections $E_{ij}(a)$ whose products are the subject of the argument.
+- atom: grp.linear.eg-diagonal-matrix-as-transvections
+  capability: read
+  reason: Step 6 quotes the result that $\mathrm{diag}(a,a^{-1})$ is a product of four elementary transvections.

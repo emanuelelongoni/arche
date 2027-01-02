@@ -19,3 +19,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The definition of $\mathcal A$ uses $A\in GL_2(\mathbb F_2)$ and its action on $\mathbb F_2^2$.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: The maps $v\mapsto Av+b$ use addition in $\mathbb F_2^2$ and the vector-space laws over $\mathbb F_2$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Part (a) asks for an isomorphism with $S_4$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (b) asks which maps $v\mapsto v+b$ form a normal subgroup.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: Part (c) compares the group $\mathcal A$ with $PGL_2(\mathbb F_3)$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Parts (a) and (c) ask why these groups are isomorphic to one another.

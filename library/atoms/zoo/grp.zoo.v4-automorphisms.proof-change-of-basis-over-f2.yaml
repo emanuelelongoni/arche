@@ -3,7 +3,7 @@ kind: proof
 cluster: zoo
 status: draft
 body: |-
-  **Proof B of $\operatorname{Aut}(V_4) \cong S_3$: automorphisms are changes of basis over $\mathbb{F}_2$.**
+  **Proof of $\operatorname{Aut}(V_4) \cong S_3$: automorphisms are changes of basis over $\mathbb{F}_2$.**
 
   *Idea.* $V_4$ is the plane $\mathbb{F}_2^2$, its automorphisms are the invertible $2 \times 2$ matrices over $\mathbb{F}_2$, and these act faithfully on the three non-zero vectors.
 
@@ -33,3 +33,8 @@ requires:
 - atom: grp.zoo.elementary-abelian
   capability: apply
   reason: The three nonidentity elements become the three nonzero vectors of the binary plane.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooKleinFourAndElementaryAbelian1/Automorphisms.lean
+  declaration: Arche.Lessons.Astra.ZooKleinFourAndElementaryAbelian1.Automorphisms.basis
+  scope: Faithful action and ordered-basis count give the restriction isomorphism, unique extensions, matrix description
+    and all orders.

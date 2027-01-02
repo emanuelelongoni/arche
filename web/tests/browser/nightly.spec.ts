@@ -1,8 +1,10 @@
 import { execFile } from "node:child_process";
 import { writeFile } from "node:fs/promises";
+import { request as httpRequest } from "node:http";
 import { promisify } from "node:util";
-import { gunzipSync } from "node:zlib";
+import { gunzipSync, gzipSync } from "node:zlib";
 import { expect, test, type Page } from "@playwright/test";
+import { VERSION } from "../../lib/study/backup";
 import { board, device, drawn, settled, signIn, write } from "./account";
 
 const NEON = "http://localhost:3178";
@@ -24,6 +26,7 @@ test("the nightly copy is made for nobody but the schedule, holds everything, an
   await expect(drawn(pad)).toHaveCount(1);
   await settled(pad);
 
+  await sql("insert into study_editorial (id, reader, page, title, words) values (gen_random_uuid(), 'user-nightly', '/about', 'T', 'Of the night')");
   for (const [pathname, days] of [["nightly/old", 31], ["nightly/recent", 29]]) await fetch(`${NEON}/blob/older`, { method: "POST", body: JSON.stringify({ pathname, days }) });
   const made = await request.get("/api/nightly", { headers: secret });
   expect(made.status()).toBe(200);
@@ -40,6 +43,8 @@ test("the nightly copy is made for nobody but the schedule, holds everything, an
   await sql("create table study_readers (reader text primary key, version bigint not null, life bigint not null default 0)", [], "spare");
   await sql("create table study_papers (reader text not null references study_readers on delete cascade, id text not null, version bigint not null, body json, size int not null, stored timestamptz not null default now(), primary key (reader, id))", [], "spare");
   await sql("create table study_reviews (id uuid primary key default gen_random_uuid(), reader text not null, asked timestamptz not null default now(), exercise text, source text, remarks json, outcome text, disputed boolean not null default false, used json)", [], "spare");
+  await sql("create table study_editors (email text primary key, since timestamptz not null default now())", [], "spare");
+  await sql("create table study_editorial (id uuid primary key, reader text not null, page text not null, title text not null, spot json, words text not null, version text, made timestamptz not null default now(), changed timestamptz not null default now(), handed timestamptz, reply text, replied timestamptz, settled timestamptz)", [], "spare");
   const path = info.outputPath("copy.jsonl.gz");
   const back = (...more: string[]) => run("node", ["scripts/bring-back.mjs", path, ...more], { env: { ...process.env, DATABASE_URL: "postgresql://reader:none@db.test.invalid/spare", ARCHE_TEST_SQL: `${NEON}/sql` } });
   const all = "select id, version, body::text, size, stored from study_papers where reader = $1 order by id";
@@ -55,6 +60,7 @@ test("the nightly copy is made for nobody but the schedule, holds everything, an
   expect(was.length).toBeGreaterThan(0);
   const plain = (rows: string[][]) => rows.map(([id, version, body, size, at]) => [id, version, JSON.parse(body), size, Date.parse(at)]);
   expect(plain(is)).toEqual(plain(was));
+  expect(await sql("select reader from study_editorial where words = 'Of the night'", [], "spare")).toEqual([["user-new"]]);
   // Again changes nothing.
   await back("--write");
   expect(plain(await sql(all, ["user-new"], "spare"))).toEqual(plain(was));
@@ -90,7 +96,35 @@ for (const who of ["leaving", "stale"])
     await pad.getByRole("button", { name: "Delete my account" }).click();
     await pad.getByRole("button", { name: "Delete my account for good" }).click();
     await expect(pad.getByLabel("Your email address")).toBeVisible();
-    for (const table of ["study_readers", "study_papers", "study_reviews", "study_handwriting"]) expect(await sql(`select count(*) from ${table} where reader = $1`, [`user-${who}`])).toEqual([["0"]]);
+    for (const table of ["study_readers", "study_papers", "study_reviews", "study_handwriting", "study_assistants"]) expect(await sql(`select count(*) from ${table} where reader = $1`, [`user-${who}`])).toEqual([["0"]]);
     expect(await sql(`select count(*) from neon_auth."user" where id = $1`, [`user-${who}`])).toEqual([["0"]]);
     expect(await pad.evaluate(async () => (await indexedDB.databases()).map((d) => d.name).filter((n) => n !== "arche-study"))).toEqual([]);
+  });
+
+const TABLES = ["study_readers", "study_papers", "study_reviews", "study_handwriting", "study_assistants"];
+const rowsOf = async (who: string) => Promise.all(TABLES.map(async (t) => Number((await sql(`select count(*) from ${t} where reader = $1`, [who]))[0][0])));
+for (const when of ["while it is on its way", "from a device that has not heard of it"])
+  test(`nothing is added to an account that is deleted: ${when}`, async ({ browser, baseURL }) => {
+    const name = when.startsWith("while") ? "midway" : "elsewhere";
+    const pad = await device(browser);
+    await signIn(pad, name);
+    await board(pad);
+    await settled(pad);
+    const [id, body] = (await sql("select id, body::text from study_papers where reader = $1 and body is not null limit 1", [`user-${name}`]))[0];
+    const question = gzipSync(JSON.stringify({ reader: `user-${name}`, form: VERSION, since: 0, life: 0, send: [{ id, version: 0, paper: JSON.parse(body) }] }));
+    const cookie = (await pad.context().cookies()).map((c) => `${c.name}=${c.value}`).join("; ");
+    // The head of the request is enough for the sign-in check. The rest follows when the account is gone.
+    let status = 0;
+    const post = httpRequest(`${baseURL}/api/papers`, { method: "POST", headers: { cookie, "content-type": "application/octet-stream", "transfer-encoding": "chunked" } });
+    const answered = new Promise<void>((done, failed) => post.on("error", failed).on("response", (r) => ((status = r.statusCode!), r.resume().on("end", done))));
+    if (name === "midway") {
+      post.write(question.subarray(0, 10));
+      await pad.waitForTimeout(700);
+    }
+    const gone = await pad.evaluate((who) => fetch(`/api/account?reader=${who}`, { method: "DELETE" }).then((r) => r.status), `user-${name}`);
+    expect(gone).toBe(200);
+    post.end(name === "midway" ? question.subarray(10) : question);
+    await answered;
+    expect(status).toBe(401);
+    expect(await rowsOf(`user-${name}`)).toEqual(TABLES.map(() => 0));
   });

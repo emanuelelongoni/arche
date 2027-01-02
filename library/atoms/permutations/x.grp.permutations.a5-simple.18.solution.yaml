@@ -39,6 +39,22 @@ references:
 - grp.solvable.derived-subgroup
 - grp.solvable.sn-not-solvable
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: It gives the displayed identity carrying a commutator to the commutator of the two conjugates, so conjugation by any element of $S_5$ preserves the set of commutators.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: It ensures that once the set of commutators contains one element of a cycle type it contains every permutation of that type through conjugation in $S_5$.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The proof separates the commutators by cycle type and concludes that one computed representative spreads to all permutations of the same type.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: It gives that $A_5$ is normal in $S_5$, so the conjugates of elements of $A_5$ occurring in the displayed commutator identity remain in $A_5$.
+- atom: grp.permutations.a5-census
+  capability: apply
+  reason: The classification of elements of $A_5$ into the identity, $3$-cycles, double transpositions and five-cycles shows that the listed commutators exhaust all of $A_5$.
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]]: a statement about one element is carried to all

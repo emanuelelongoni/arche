@@ -21,3 +21,28 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: It defines the group $GL_2(\mathbb{F}_3)$ whose Sylow $3$-subgroup is at issue.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: It fixes the meaning of Sylow $3$-subgroup in the claim and in the argument.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: It fixes what it means for a Sylow $3$-subgroup of $GL_2(\mathbb{F}_3)$ to be normal.
+- atom: ring.divisors.matrices
+  capability: read
+  reason: It supplies the matrix arithmetic used in $N^3 = g^3 - 3g^2 + 3g - I$ and $g = I + N$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The argument speaks of an element $g$ of order $3$ and of $N$ with a vanishing power.
+- atom: lin.charpoly.nilpotent
+  capability: read
+  reason: It fixes the term nilpotent applied to the matrix $N$ in the argument.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: It fixes the term upper triangular and the group $U$ of matrices with rows $(1,b)$ and $(0,1)$.
+- atom: fld.finite.quoted-characteristic
+  capability: read
+  reason: It explains the statement $3 = 0$ in $\mathbb{F}_3$ used in the displayed expansion.

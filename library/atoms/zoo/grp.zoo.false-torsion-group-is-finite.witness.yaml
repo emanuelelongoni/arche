@@ -13,3 +13,16 @@ source:
 refutes: grp.zoo.false-torsion-group-is-finite
 references:
 - grp.zoo.q-mod-z-torsion
+requires:
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The witness is about the group $\mathbb{Q}/\mathbb{Z}$, so the reader needs its definition.
+- atom: grp.zoo.q-mod-z-torsion
+  capability: apply
+  reason: Its Part 1 shows that every element of $\mathbb{Q}/\mathbb{Z}$ has finite order.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B7.lean
+  declaration: Arche.Lessons.Sol.L8.B7.torsion_infinite
+  scope: Proves Q/Z and every Pruefer p-component are infinite torsion groups, the latter with all orders powers
+    of p, the bound by the product of the orders for finitely many commuting torsion elements of any group, that
+    Q/Z is not finitely generated, and falsity of the claim.

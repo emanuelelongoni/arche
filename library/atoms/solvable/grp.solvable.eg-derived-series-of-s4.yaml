@@ -21,3 +21,28 @@ source:
 references:
 - grp.solvable.eg-derived-subgroup-of-symmetric-groups
 - grp.solvable.sn-not-solvable
+requires:
+- atom: grp.solvable.derived-series
+  capability: apply
+  reason: The example computes $S_4'$, $A_4'$ and $V_4'$ in turn and reads off the derived length $3$.
+- atom: grp.solvable.solvable-group
+  capability: recognise
+  reason: You must see that a derived series reaching $1$ makes $S_4$ solvable.
+- atom: grp.solvable.commutator
+  capability: apply
+  reason: Explicit commutators such as $[(a\,b), (a\,c)] = (a\,b\,c)$ give the lower bounds for the derived subgroups.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The sign maps $S_4$ onto an abelian group with kernel $A_4$, which gives $S_4' \le A_4$.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: An abelian quotient by $A_4$ or by $V_4$ gives the upper bound for the derived subgroup.
+- atom: grp.permutations.an-generated-by-3-cycles
+  capability: apply
+  reason: Every $3$-cycle is a commutator, and this theorem turns that into $A_4 \le S_4'$.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: It supplies the subgroup $V_4$ of double transpositions, abelian and normal in $A_4$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugating $(1\,2)(3\,4)$ by $(1\,2\,3)$ relabels its points and produces the other two double transpositions.

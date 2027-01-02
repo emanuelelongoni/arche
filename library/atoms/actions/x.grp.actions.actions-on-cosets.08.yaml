@@ -24,3 +24,22 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.actions.coset-action
+  capability: read
+  reason: It supplies the action on each $G/H$ and the formula that the stabiliser of a coset $bL$ in $G/L$ is $bLb^{-1}$, used in lines B and C.
+- atom: grp.cosets.coset-equality
+  capability: read
+  reason: It gives the membership tests $g'^{-1}g\in H$ and $(g'a)^{-1}(ga)\in K$ that justify line F's well-definedness claim.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: It defines $H=aKa^{-1}$ as conjugacy of subgroups, the condition in lines D and E.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: It defines equivariant maps and isomorphisms of actions, so lines A, B, G and H can be read as stating equivariance and bijectivity.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: It says what the stabiliser of a point in an action is, so the equality of stabilisers asserted in line B has content.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: It fixes what it means for the two subgroups $H$ and $K$ to be isomorphic in the rejected line X.

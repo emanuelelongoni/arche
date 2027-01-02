@@ -16,6 +16,19 @@ references:
 - grp.abelian.lift-cosets-mod-exponent-element.proof-correct-by-a-power-of-u
 - grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order
 - grp.foundations.order-of-element
+requires:
+- atom: grp.foundations.exponent-of-group
+  capability: apply
+  reason: The step $b^E = e$ uses the definition of the exponent $E$ of $G$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The chain $u^{kE/n} = (u^k)^{E/n} = (b^n)^{E/n} = b^E = e$ uses the laws of exponents.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: From $u^{kE/n} = e$ and $|u| = E$ the solution infers $E \mid kE/n$ by the criterion for the order of an element.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The final computation $c^n = b^n u^{-k} = e$ uses commutativity, since $G$ is abelian.
 annotations:
   technique_note:
   - None from the registry. The step raises the given equation to the power $E/n$ and applies the definition

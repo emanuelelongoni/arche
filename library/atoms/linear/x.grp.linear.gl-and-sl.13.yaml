@@ -21,3 +21,28 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The quoted statements concern $B_n(F)$, $U_n(F)$, $T_n(F)$ and upper triangular matrices.
+- atom: lin.pivot.triangle
+  capability: read
+  reason: One quoted formula is $\det b=b_{11}\cdots b_{nn}$ for an upper triangular matrix.
+- atom: grp.products.direct-product
+  capability: read
+  reason: 'The target $(F^\ast)^n$ is the $n$-fold direct product, so $\delta(bc)=\delta(b)\delta(c)$ is checked coordinate by coordinate: the $i$-th entry is $(bc)_{ii}=b_{ii}c_{ii}$.'
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Several quoted statements speak of $\delta$ being a homomorphism, whose product condition must be understood.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: One quoted statement says that $T_n(F)$ is normal in $B_n(F)$, so normality is one of the claims to judge.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The conclusion forms the quotient $B_n(F)/U_n(F)$.
+- atom: grp.homs.first-isomorphism
+  capability: read
+  reason: The final quoted statement invokes the first isomorphism theorem to conclude $B_n(F)/U_n(F)\cong(F^\ast)^n$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The notation $B_n(F)/U_n(F)\cong(F^\ast)^n$ uses the notion of an isomorphism of groups.

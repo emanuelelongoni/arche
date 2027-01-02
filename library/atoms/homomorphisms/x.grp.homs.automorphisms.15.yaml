@@ -17,3 +17,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The maps $x \mapsto x^2$ and $x \mapsto x^3$ use the integer powers of an element.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Parts (a) and (b) speak of an automorphism and an endomorphism of $G$.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: Part (c) asks whether inversion is an inner automorphism in a non-trivial abelian group.

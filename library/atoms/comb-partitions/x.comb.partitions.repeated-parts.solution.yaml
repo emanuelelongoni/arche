@@ -18,6 +18,16 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: comb.partitions.series
+  capability: read
+  reason: The product over all parts and its cancellation are read as a formal power series calculation in $X$, so no convergence is involved.
+- atom: ring.seq.series.unit.geometric
+  capability: apply
+  reason: The rewrite $1+X^m+\cdots+X^{(d-1)m}=\frac{1-X^{dm}}{1-X^m}$ is the formal finite geometric identity used for each part $m$.
+- atom: nt.digits.expansion
+  capability: apply
+  reason: Writing $j=j_0+j_1d+j_2d^2+\cdots$ and reading it uniquely is what turns $j$ copies of $m$ into $j_a$ copies of $d^a m$.
 solves: x.comb.partitions.repeated-parts
 parts:
 - id: answer

@@ -23,3 +23,13 @@ source:
 references:
 - grp.order.false-nonempty-infima-suffice
 - grp.order.supremum
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: The whole statement is about subsets and bounds in a poset $P$.
+- atom: grp.order.supremum
+  capability: read
+  reason: Completeness asks every subset to have a supremum $\bigvee S$ and an infimum $\bigwedge S$.
+- atom: grp.order.lattice
+  capability: read
+  reason: Part 3 says that a complete lattice is in particular a lattice.

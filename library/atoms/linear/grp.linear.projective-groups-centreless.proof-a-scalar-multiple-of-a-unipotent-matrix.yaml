@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  **Proof A that the projective groups have trivial centre: a scalar multiple of a transvection.**
+  **Proof that the projective groups have trivial centre: a scalar multiple of a transvection.**
 
   *Idea.* If $g$ commutes with a transvection $x$ up to a scalar $c$, then $cx$ is conjugate to $x$. But $x$ has only the eigenvalue $1$ and $cx$ only the eigenvalue $c$, so $c = 1$: $g$ commutes with $x$ exactly, and the lemma applies.
 
@@ -16,11 +16,11 @@ source:
   last: 273
 cited_uses:
 - atom: grp.linear.centraliser-of-elementary-matrices
-  citation: '[[grp.linear.centraliser-of-elementary-matrices]], [[grp.linear.centre-of-gl]]; that conjugate
-    matrices have the same characteristic polynomial.'
+  citation: '[[grp.linear.centraliser-of-elementary-matrices]], [[grp.linear.centre-of-gl]]; that conjugate matrices
+    have the same characteristic polynomial.'
 - atom: grp.linear.centre-of-gl
-  citation: '[[grp.linear.centraliser-of-elementary-matrices]], [[grp.linear.centre-of-gl]]; that conjugate
-    matrices have the same characteristic polynomial.'
+  citation: '[[grp.linear.centraliser-of-elementary-matrices]], [[grp.linear.centre-of-gl]]; that conjugate matrices
+    have the same characteristic polynomial.'
 proves: grp.linear.projective-groups-centreless
 scope_review: reconciled
 references:
@@ -28,15 +28,15 @@ references:
 - grp.linear.centre-of-gl
 annotations:
   uses_note:
-  - '[[grp.linear.centraliser-of-elementary-matrices]], [[grp.linear.centre-of-gl]]; that conjugate matrices
-    have the same characteristic polynomial.'
+  - '[[grp.linear.centraliser-of-elementary-matrices]], [[grp.linear.centre-of-gl]]; that conjugate matrices have
+    the same characteristic polynomial.'
   packaging:
   - Direct.
 requires:
 - atom: grp.linear.determinant-laws
   capability: apply
-  reason: Keep the characteristic polynomial under conjugation and compare the triangular determinants of the
-    two matrices.
+  reason: Keep the characteristic polynomial under conjugation and compare the triangular determinants of the two
+    matrices.
 - atom: grp.linear.centraliser-of-elementary-matrices
   capability: apply
   reason: Make the element scalar after showing that it commutes exactly with all elementary transvections.
@@ -46,3 +46,8 @@ requires:
 - atom: grp.linear.projective-groups
   capability: interpret
   reason: Use centrality in each projective group to express the corresponding ordinary commutator as a scalar.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearCentresAndProjectiveGroups1/Triangular.lean
+  declaration: Arche.Lessons.Astra.LinearCentresAndProjectiveGroups1.Triangular.certificate
+  scope: The commutator implication by comparing triangular characteristic determinants at a field element t, then
+    t = 1, plus both quotient centres and degree one.

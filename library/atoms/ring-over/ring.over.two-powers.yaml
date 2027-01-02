@@ -1,0 +1,26 @@
+id: ring.over.two-powers
+kind: statement
+cluster: ring-over
+status: draft
+title: What two powers miss
+gist: From two coprime powers of t one recovers t as a fraction, and the number of missing powers is known.
+body: 'Let $K$ be a field, $a,b\ge1$ coprime integers, and $A=K[t^a,t^b]\subseteq K[t]$.
+
+
+  (a) The field of fractions of $A$ is $K(t)$, and the elements of $K(t)$ that are integral over $A$ are the polynomials
+  $K[t]$.
+
+
+  (b) The powers $t^n$ that do not lie in $A$ form a basis of $K[t]/A$. There are $\frac{(a-1)(b-1)}2$ of them,
+  and the largest is $t^{ab-a-b}$ if $a,b\ge2$.'
+source:
+  path: docs/proposals/levels/designs/integral.yaml
+  original: true
+references: []
+requires:
+- atom: ring.comm.ufd-closed
+  capability: read
+  reason: Know integrally closed domains.
+- atom: nt.division.coins
+  capability: read
+  reason: Know which amounts can be paid with two coins.

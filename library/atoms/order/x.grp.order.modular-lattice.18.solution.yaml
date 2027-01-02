@@ -26,6 +26,25 @@ references:
 - grp.pgroups.elementary-abelian-complements
 - tech.choose-an-extremal-object
 - x.grp.order.modular-lattice.12
+requires:
+- atom: grp.foundations.hasse-diagram
+  capability: read
+  reason: That $p$ is an atom and that $p \wedge (x \vee y)$ lies below an atom uses the definition of covering and $0$.
+- atom: grp.order.finite-poset-has-maximal
+  capability: apply
+  reason: The maximal choice of $y$ with $x \wedge y=0$ exists because the finite lattice has a maximal element satisfying the condition.
+- atom: grp.foundations.meet-and-join
+  capability: read
+  reason: Joins of atoms, least upper bounds, and the inequalities between meets and joins are all lattice bounds used in the contradiction argument.
+- atom: grp.order.modular-lattice
+  capability: apply
+  reason: The displayed application of (M) with $y \le x \vee y$ is the one place modularity is used.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: Every non-identity element of $E$ having order $p$ proves that the atoms are precisely the subgroups of order $p$ and that their join is $E$.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: Since $E$ is abelian the subgroups $H$ and $K$ permute, so $H \vee K=HK$ in part (b).
 annotations:
   technique_note:
   - '[[tech.choose-an-extremal-object]]: $y$ is chosen maximal among the joins of atoms that meet $x$

@@ -1,0 +1,18 @@
+id: top.most.false-one-bound
+kind: refuted-claim
+cluster: top-most
+status: draft
+title: Is there one bound for all points?
+gist: On the closed unit interval tents that get higher and narrower are bounded at each point, and no number bounds
+  them all.
+body: Let $X$ be a complete metric space that is also compact, and let $T$ be a set of continuous functions $X\to\mathbb
+  R$ such that for each $x\in X$ the numbers $f(x)$ with $f\in T$ are bounded. Then there is one number $c$ with
+  $|f(x)|\le c$ for all $f\in T$ and all $x\in X$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.most.one-bound
+  capability: read
+  reason: There one bound serves on some open set.

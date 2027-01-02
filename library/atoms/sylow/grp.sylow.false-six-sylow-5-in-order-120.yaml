@@ -5,7 +5,7 @@ status: draft
 body: |-
   **False statement: a group of order $120$ with exactly six Sylow $5$-subgroups is isomorphic to $S_5$.**
 
-  *Why it is tempting.* In order $60$ six Sylow $5$-subgroups pin the group down as $A_5$. $S_5$ has order $120$ and six Sylow $5$-subgroups, and Proof B seems to copy over with $S_6$ in place of $A_6$ (Exercise 12 shows that it does, when the action is faithful).
+  *Why it is tempting.* In order $60$ six Sylow $5$-subgroups pin the group down as $A_5$. $S_5$ has order $120$ and six Sylow $5$-subgroups, and the six-subgroups proof seems to copy over with $S_6$ in place of $A_6$ (Exercise 12 shows that it does, when the action is faithful).
 
   *Witnesses.* Three groups of order $120$ with $n_5 = 6$ that are pairwise not isomorphic:
 
@@ -21,6 +21,31 @@ source:
   first: 363
   last: 377
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The claim counts Sylow $5$-subgroups in a group of order $120$, so their defining property is required.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: It provides the count of the ambient matrix group from which the stated order $120$ of $SL_2(\mathbb{F}_5)$ follows.
+- atom: grp.linear.sl-normal-in-gl
+  capability: apply
+  reason: It identifies the special linear group as the determinant kernel with the nonzero field elements as quotient, which yields the stated order $120$.
+- atom: grp.linear.triangular-and-diagonal-subgroups
+  capability: apply
+  reason: It makes the upper unitriangular matrices a subgroup $U_2(\mathbb{F}_5)$ of order $5$; the lower unitriangular matrices are a second subgroup of order $5$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The count $n_5$ must divide $24$ and be $1$ modulo $5$, leaving only $1$ or $6$ once two subgroups have been found.
+- atom: grp.linear.two-by-two-trace-determinant-identity
+  capability: apply
+  reason: For $A\in SL_2(\mathbb{F}_5)$ with $A^2=I$ it gives $A^2-tA+I=0$, the equation used to show the only such matrices are $\pm I$.
+- atom: grp.zoo.s5-classes
+  capability: apply
+  reason: It counts the transpositions and double transpositions of $S_5$, giving the $25$ elements of order $2$ that $SL_2(\mathbb{F}_5)$ does not have.
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: An isomorphism preserves element orders, so the difference between $25$ elements of order $2$ in $S_5$ and exactly one in $SL_2(\mathbb{F}_5)$ prevents an isomorphism.
 relations:
 - relation: same-idea-as
   target: grp.linear.false-sl2-f5-is-s5

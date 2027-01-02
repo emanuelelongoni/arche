@@ -13,3 +13,13 @@ source:
 refutes: grp.series.false-max-n-passes-to-normal-subgroups
 references:
 - grp.series.eg-two-generator-group-of-maps-of-q
+requires:
+- atom: grp.series.eg-two-generator-group-of-maps-of-q
+  capability: apply
+  reason: It gives the group $G$, shows that it satisfies Max-n, and shows that its normal subgroup $A$ is not finitely generated.
+- atom: grp.series.chain-conditions
+  capability: state
+  reason: You need the difference between Max and Max-n, and that they agree for the abelian group $A$.
+- atom: grp.series.max-iff-subgroups-finitely-generated
+  capability: apply
+  reason: It turns the fact that $A$ is not finitely generated into the failure of Max for $A$.

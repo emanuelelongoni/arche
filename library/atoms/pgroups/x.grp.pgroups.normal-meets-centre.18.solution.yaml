@@ -47,6 +47,43 @@ references:
 - tech.do-linear-algebra-over-fp
 - tech.pin-down-a-map-by-generator-images
 - tech.take-a-self-centralising-normal-subgroup
+requires:
+- atom: grp.pgroups.maximal-normal-abelian-self-centralising
+  capability: apply
+  reason: It gives both the embedding of $G/A$ in $\mathrm{Aut}(A)$ and the converse criterion $C_G(A)=A$ used to prove that $A$ is maximal normal abelian.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: It gives the meaning of the condition $C_G(A)=A$ used at the end of the attainment argument.
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: It gives the three possibilities $C_{p^3}$, $C_{p^2}\times C_p$ and $C_p\times C_p\times C_p$ for the abelian group $A$ of order $p^3$.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: It makes $C_p^3$ a $3$-dimensional vector space over $\mathbb{F}_p$, so that its automorphisms are the invertible linear maps.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It gives $|\mathrm{Aut}(C_{p^3})|=p^3-p^2=p^2(p-1)$, whose $p$-part is $p^2$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: It counts ordered bases and yields $(p^3-1)(p^3-p)(p^3-p^2)$ automorphisms of $C_p^3$, with $p$-part $p^3$.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: It supplies the coordinate description of $C_{p^2}\times C_p$ by pairs $(i,j)$ and the product structure behind the other cyclic decompositions.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: It justifies that an automorphism of $C_{p^2}\times C_p$ is determined by the images $u',v'$ of $u,v$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It supports the order conclusions for $\langle u',v'\rangle$ and for the subgroup $G/A$ of $\mathrm{Aut}(A)$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: It makes $A$, the kernel of the homomorphism $(u,v)\mapsto u$, normal in the matrix group $G$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: apply
+  reason: It supplies the upper unitriangular $4\times4$ matrix group over $\mathbb{F}_p$ and the block description $(u,v)$ used to attain order $p^6$.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: It supplies the field $\mathbb{F}_p$ over which the vector space and the matrix groups are formed.
 annotations:
   technique_note:
   - '[[tech.take-a-self-centralising-normal-subgroup]], [[tech.do-linear-algebra-over-fp]], [[tech.pin-down-a-map-by-generator-images]],

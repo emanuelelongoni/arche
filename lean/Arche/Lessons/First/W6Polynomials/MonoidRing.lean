@@ -9,7 +9,7 @@ import Mathlib.Tactic
 # The ring of a monoid
 
 The ring `R[M]` is built here on the functions `M → R` of finite support, with the product of the
-text. Neither `R` nor `M` is commutative. Mathlib's `MonoidAlgebra` is only compared with it.
+text. Neither `R` nor `M` is assumed to be commutative. Mathlib's `MonoidAlgebra` is only compared with it.
 -/
 
 namespace Arche.Lessons.First.W6Polynomials.MonoidRing
@@ -138,7 +138,7 @@ noncomputable instance : Ring (MonRing R M) :=
     one_mul := one_mul'
     mul_one := mul_one' }
 
-/-! ### Step 2: the two inclusions -/
+/-! ### Step 2: the maps from `R` and from `M` -/
 
 /-- `r ↦ r · 1`. -/
 noncomputable def coeffs : R →+* MonRing R M where
@@ -214,7 +214,7 @@ theorem forced (φ : R →+* S) (μ : M → S) (Φ : MonRing R M →+* S) (hr : 
   rw [← coeffs_mul_powers, map_mul, hr, hm]
 
 /-- **ring.free.monoid.proof.** The first conjunct is the definition of the operations; then come
-the laws of a ring, the two inclusions, and the maps out with their formula. -/
+the laws of a ring, the maps from `R` and from `M` (the second injective if `1 ≠ 0`), and the maps out with their formula. -/
 theorem monoidRing (R M : Type*) [Ring R] [Monoid M] :
     -- the operations
     ((∀ (a b : MonRing R M) (m : M), (a + b) m = a m + b m) ∧
@@ -226,7 +226,7 @@ theorem monoidRing (R M : Type*) [Ring R] [Monoid M] :
       (∀ a b c : MonRing R M, a * b * c = a * (b * c)) ∧
       (∀ a b c : MonRing R M, a * (b + c) = a * b + a * c ∧ (a + b) * c = a * c + b * c) ∧
       (∀ a : MonRing R M, term 1 1 * a = a ∧ a * term 1 1 = a)) ∧
-    -- the two inclusions
+    -- the maps from `R` and from `M`
     (∃ (i : R →+* MonRing R M) (j : M →* MonRing R M),
       (∀ r, i r = term 1 r) ∧ (∀ m, j m = term m 1) ∧ Function.Injective i ∧
       ((1 : R) ≠ 0 → Function.Injective j) ∧
@@ -251,7 +251,7 @@ theorem monoidRing (R M : Type*) [Ring R] [Monoid M] :
 
 /-! ### Comparison with Mathlib -/
 
-/-- If `e` turns products into sums, `R[M]` is Mathlib's ring for the additive monoid `A`: the
+/-- If `e` is a bijection that turns products into sums, `R[M]` is Mathlib's ring for the additive monoid `A`: the
 coefficients stay the same. -/
 noncomputable def toAdditive {A : Type*} [AddMonoid A] (e : M ≃ A)
     (he : ∀ m n, e (m * n) = e m + e n) : MonRing R M ≃+* AddMonoidAlgebra R A :=

@@ -38,7 +38,10 @@ references:
 - grp.cosets.lagrange
 annotations:
   related_uses:
-  - 'For subgroups the hypothesis is very strong: if $|H| + |K| > |G|$ then one of them has more than $|G|/2$ elements, and a subgroup with more than half the elements is the whole group by [[grp.cosets.lagrange]]. The useful forms for subgroups are [[grp.cosets.intersection-lower-bound]] and [[grp.cosets.factorisation-iff-count]], which compare $|H| \cdot |K|$, not $|H| + |K|$, with $|G|$.'
+  - 'For subgroups the hypothesis is very strong: if $|H| + |K| > |G|$ then one of them has more than $|G|/2$ elements,
+    and a subgroup with more than half the elements is the whole group by [[grp.cosets.lagrange]]. The useful forms
+    for subgroups are [[grp.cosets.intersection-lower-bound]] and [[grp.cosets.factorisation-iff-count]], which
+    compare $|H| \cdot |K|$, not $|H| + |K|$, with $|G|$.'
 title: Forcing two translates to meet
 gist: The strict size bound gives coverage, but equality need not.
 steps:
@@ -69,3 +72,7 @@ requires:
 - atom: grp.permutations.cycle
   capability: read
   reason: The witness for (b) is A_3 inside S_3.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B45.lean
+  declaration: Arche.Lessons.Sol.L1.B45.prod11
+  scope: Part (a) for all finite groups and subsets, the A3 witness in S3, and the general index-2 subgroup witness.

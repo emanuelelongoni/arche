@@ -14,3 +14,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.foundations.involution
+  capability: read
+  reason: The question counts involutions, so the meaning of an element of order two is needed.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The question compares the centres of two groups of the same order, so the definition of the centre is used.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The two groups are required to be non-isomorphic of order $2m$, so the notion of an isomorphism between groups is needed.

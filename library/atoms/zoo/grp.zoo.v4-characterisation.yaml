@@ -9,6 +9,19 @@ source:
   first: 156
   last: 158
 references: []
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: It defines the group $V_4$ that the theorem characterises.
+- atom: grp.zoo.cn
+  capability: read
+  reason: It defines the cyclic group $C_4$, the other group of order $4$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis is that no element of the group has order $4$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The conclusion says that each group of order $4$ is isomorphic to exactly one of $C_4$ and $V_4$.
 relations:
 - relation: illuminates
   target: grp.classification.order-up-to-7

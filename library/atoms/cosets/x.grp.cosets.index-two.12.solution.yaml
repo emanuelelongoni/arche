@@ -13,11 +13,11 @@ source:
 solves: x.grp.cosets.index-two.12
 techniques:
 - atom: tech.compare-sizes-to-force-equality
-  citation: '[[tech.count-elements-by-order]], in (a): the elements are sorted by order to count those
-    forced into the subgroup. [[tech.compare-sizes-to-force-equality]], in (b).'
+  citation: '[[tech.count-elements-by-order]], in (a): the elements are sorted by order to count those forced into
+    the subgroup. [[tech.compare-sizes-to-force-equality]], in (b).'
 - atom: tech.count-elements-by-order
-  citation: '[[tech.count-elements-by-order]], in (a): the elements are sorted by order to count those
-    forced into the subgroup. [[tech.compare-sizes-to-force-equality]], in (b).'
+  citation: '[[tech.count-elements-by-order]], in (a): the elements are sorted by order to count those forced into
+    the subgroup. [[tech.compare-sizes-to-force-equality]], in (b).'
 references:
 - grp.cosets.false-even-order-has-index-two
 - grp.cosets.index-two-contains-squares
@@ -27,8 +27,8 @@ references:
 - tech.count-elements-by-order
 annotations:
   technique_note:
-  - '[[tech.count-elements-by-order]], in (a): the elements are sorted by order to count those forced
-    into the subgroup. [[tech.compare-sizes-to-force-equality]], in (b).'
+  - '[[tech.count-elements-by-order]], in (a): the elements are sorted by order to count those forced into the subgroup.
+    [[tech.compare-sizes-to-force-equality]], in (b).'
   related_uses:
   - The same count shows that $A_4$ has no subgroup of index $2$ ([[grp.cosets.false-even-order-has-index-two]])
     and that $SL_2(\mathbb{F}_3)$ has none (Exercise 14). Part (a) is a first step towards [[grp.permutations.a5-simple]].
@@ -39,3 +39,8 @@ requires:
 - atom: grp.permutations.an-generated-by-3-cycles
   capability: apply
   reason: The 3-cycles generate A_n.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B39.lean
+  declaration: Arche.Lessons.Sol.L1.B39.ex12
+  scope: The counts by order in A5, that A5 has no subgroup of index two, and that for every n at least 2 the subgroups
+    of index two of S_n are exactly A_n.

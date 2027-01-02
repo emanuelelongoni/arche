@@ -21,6 +21,19 @@ references:
 - grp.extensions.false-every-extension-splits
 - grp.extensions.order-kills-cohomology
 - tech.average-over-the-group
+requires:
+- atom: grp.extensions.order-kills-cohomology
+  capability: apply
+  reason: Item 2 gives $2f=dc$ for the factor set in the quotient of order $2$, which checks step 4.
+- atom: grp.extensions.factor-set
+  capability: apply
+  reason: Item 2 says that changing the section by $c'$ changes the factor set to $f-dc'$, which would justify step 6 from step 5.
+- atom: grp.extensions.two-cocycle
+  capability: apply
+  reason: The computation $(dc)(t,t)=c(t)+c(t)-c(e)$ uses the definition of the coboundary of a cochain.
+- atom: grp.extensions.split-iff-complement
+  capability: apply
+  reason: It supplies the final assertion of step 6 that a section with zero factor set has an image that is a complement.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against the statement it cites; the failing step is the

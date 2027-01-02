@@ -17,3 +17,16 @@ source:
   last: 472
 references:
 - grp.zoo.q-subgroup-classification
+requires:
+- atom: grp.zoo.q-subgroup-classification
+  capability: apply
+  reason: The classification turns the listed choices of $z$ and $m_p$ into subgroups of $\mathbb{Q}$.
+- atom: grp.zoo.q-subgroup-denominators
+  capability: read
+  reason: It gives the reduced denominator, least positive integer and the quantities $z_S$ and $D_S$ used throughout.
+- atom: grp.zoo.q-subgroup-exponent-sequence
+  capability: read
+  reason: It defines the sequence $m_p$, admissibility and sets such as $S_{3,M}$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The claims that none of the listed subgroups is cyclic and that only countably many subgroups of $\mathbb{Q}$ are cyclic use the definition of a cyclic group.

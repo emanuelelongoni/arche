@@ -1,0 +1,166 @@
+owner: top.compact.tietze
+piles:
+- name: does-it-extend
+  title: Does it extend?
+  show: 2
+  note: '*Closed set, real values, normal space.* If all three hold, an extension exists. If one fails, look for the reason
+    in this example.'
+  items:
+  - id: top.compact.tietze/extend-to-the-plane
+    marks:
+      purpose: decide-extension
+      capability: recognise
+      about:
+      - top.compact.tietze
+      needs: []
+      world: plane
+      load: 1
+      belief: An unbounded function cannot be extended.
+    form: choice
+    many: true
+    question: Which continuous functions extend to continuous real functions on the whole plane?
+    options:
+    - any continuous function on the circle
+    - the function $\frac1x$ on the set of all points with $x > 0$
+    - the function $\frac1x$ on the curve $xy = 1$
+    - the function $\frac x{|x|}$ on the set of all points with $x \ne 0$
+    notes:
+    - ''
+    - What happens near the line $x = 0$?
+    - ''
+    - Compare both sides of the line $x = 0$.
+    answer:
+    - 0
+    - 2
+    explanation: The circle and the curve $xy = 1$ are closed. On the curve, $\frac1x = y$, so the coordinate $y$ is an extension.
+      The other two sets are not closed, and there the values run away or jump.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.compact.tietze/angle
+    marks:
+      purpose: decide-extension
+      capability: recognise
+      about:
+      - top.compact.tietze
+      needs: []
+      world: circle
+      load: 1
+      belief: A bounded continuous function always extends.
+    form: yesno
+    question: On the circle without one point the angle is a continuous function with values between $0$ and $2 \pi$. Does
+      it extend to a continuous function on the whole circle?
+    answer: false
+    explanation: Near the missing point the angle is near $0$ on one side and near $2 \pi$ on the other. The circle without
+      a point is not closed in the circle.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.compact.tietze/compact-part
+    marks:
+      purpose: decide-extension
+      capability: apply
+      about:
+      - top.compact.tietze
+      needs: []
+      world: compact spaces
+      load: 1
+      belief: One needs a distance on the space.
+    form: yesno
+    question: $X$ is a compact Hausdorff space, and $K$ is a compact part of it. Does every continuous real function on $K$
+      extend to $X$?
+    answer: true
+    explanation: In a Hausdorff space compact parts are closed, and a compact Hausdorff space is normal.
+    lean:
+      status: open
+      scope: To be written.
+- name: size-of-an-extension
+  title: How large is the extension?
+  show: 2
+  note: '*One can cut off.* If the values on the closed set lie between two bounds, some extension stays between them. But
+    a careless one need not.'
+  items:
+  - id: top.compact.tietze/smallest-bound
+    marks:
+      purpose: bounds-of-extension
+      capability: apply
+      about:
+      - top.compact.tietze
+      needs: []
+      world: normal spaces
+      load: 1
+      belief: Extending costs a factor.
+    form: numbers
+    question: A continuous function on a nonempty closed set $A$ of a normal space has $-3$ as its least and $5$ as its greatest
+      value.
+    rows:
+    - What is the least possible value of $\sup |F|$ for an extension $F$?
+    - What is the least possible value of $\sup F - \inf F$?
+    answer:
+    - '5'
+    - '8'
+    explanation: The values $5$ and $-3$ occur on $A$, so one cannot do better. And one can cut off every extension at $-3$
+      and at $5$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.compact.tietze/keep-property
+    marks:
+      purpose: bounds-of-extension
+      capability: recognise
+      about:
+      - top.compact.tietze
+      needs: []
+      world: normal spaces
+      load: 2
+      belief: An extension keeps every property of the function.
+    form: choice
+    many: true
+    question: $f$ is continuous on the nonempty closed set $A$ of a normal space $X$. Which properties can an extension keep,
+      whatever $A$ and $X$ are?
+    options:
+    - all values are positive
+    - no two points have the same value
+    - all values lie strictly between $0$ and $1$
+    - all values are whole numbers
+    - $f$ is bounded
+    notes:
+    - ''
+    - Extend from two points to a plane.
+    - ''
+    - Look at the two ends of an interval.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: Positive numbers, and the open interval, can be stretched to the line and back by a homeomorphism. A function
+      on the plane cannot tell all points apart, for it cannot do so on a circle. From an interval there is no continuous
+      function to the whole numbers with two values.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.compact.tietze/stretch-back
+    marks:
+      purpose: bounded-extension
+      capability: reconstruct
+      about:
+      - top.compact.tietze
+      needs: []
+      world: normal spaces
+      load: 2
+      belief: Multiplying by a function that is small keeps the values inside.
+    form: fault
+    question: Let $f$ be continuous on the closed set $A$ with values strictly between $0$ and $1$. Someone looks for an extension
+      with values strictly between $0$ and $1$. Which is the first line that does not follow?
+    lines:
+    - By the theorem there is a continuous extension $F$ with values from $0$ to $1$, the ends included.
+    - Let $B$ be the set where $F$ is $0$ or $1$. It is closed and does not meet $A$.
+    - There is a continuous $u$ from $X$ to $[0, 1]$ that is $1$ on $A$ and $0$ on $B$.
+    - Then $u F$ is an extension of $f$ with values strictly between $0$ and $1$.
+    answer: 3
+    explanation: 'Where $u = 0$, the product is $0$, and this is not allowed. One should mix with the middle: $u F + (1 -
+      u) \frac12$ has the right values everywhere.'
+    lean:
+      status: open
+      scope: To be written.

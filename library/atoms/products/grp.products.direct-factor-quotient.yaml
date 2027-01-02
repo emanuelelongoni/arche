@@ -12,6 +12,19 @@ source:
   first: 204
   last: 209
 references: []
+requires:
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The hypothesis is that $G$ is the internal direct product of $H$ and $K$, which is why $g = hk$ defines $\pi_K$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part 1 says that $\pi_K$ is a surjective homomorphism with kernel $H$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The conclusion $G/H \cong K$ speaks of the group of cosets of $H$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part 2 says that a normal subgroup of the factor $H$ is normal in all of $G$.
 relations:
 - relation: contrasts-with
   target: grp.cosets.false-normality-transitive

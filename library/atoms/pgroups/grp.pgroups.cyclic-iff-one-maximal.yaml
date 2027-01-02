@@ -18,3 +18,16 @@ source:
   last: 214
 references:
 - grp.pgroups.false-cyclic-iff-one-maximal-in-general
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The theorem gives conditions for a finite $p$-group, or one of its quotients, to be cyclic.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: Conditions (b) and (d) speak of $\Phi(G)$ and of the maximal subgroups of $G$.
+- atom: grp.pgroups.rank-of-p-group
+  capability: read
+  reason: Condition (c) bounds the rank $d(G)$, the least number of generators.
+- atom: grp.solvable.abelianisation
+  capability: read
+  reason: Condition (e) asks that the abelianisation $G/G'$ be cyclic.

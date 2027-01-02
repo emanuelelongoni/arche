@@ -12,3 +12,13 @@ source:
   last: 518
 references:
 - grp.homs.normal-hall-characteristic
+requires:
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The false claim says that a subgroup of coprime order and index is characteristic, so the condition defining characteristic is needed.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The hypothesis speaks of the order of a subgroup, which this definition supplies for a finite group.
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis compares the order with the index, so the definition of the index of a subgroup is read here.

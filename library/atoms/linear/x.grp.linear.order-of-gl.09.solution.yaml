@@ -26,10 +26,27 @@ references:
 - grp.pgroups.burnside-basis
 - grp.pgroups.elementary-abelian-subgroup-count
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: It identifies the additive group $C_p^n$ with the vector space $\mathbb{F}_p^n$.
+- atom: lin.spaces.subspace-test
+  capability: read
+  reason: The argument shows that a subgroup of $C_p^n$ is closed under scalar multiplication and is therefore a subspace, and conversely.
+- atom: lin.coords.basis
+  capability: read
+  reason: A basis identifies a $k$-dimensional subspace with $p^k$ coordinate lists, so it has $p^k$ elements.
+- atom: grp.linear.counting-subspaces
+  capability: apply
+  reason: It evaluates the counts $\binom{3}{2}_2$, $\binom{4}{2}_3$ and the sum $\binom{4}{0}_2 + \binom{4}{1}_2 + \binom{4}{2}_2 + \binom{4}{3}_2 + \binom{4}{4}_2$.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]].'
   related_uses:
-  - The same identification gives the automorphisms in [[grp.linear.aut-of-elementary-abelian]] and the
-    subgroup count [[grp.pgroups.elementary-abelian-subgroup-count]]; the Burnside basis theorem [[grp.pgroups.burnside-basis]]
+  - The same identification gives the automorphisms in [[grp.linear.aut-of-elementary-abelian]] and the subgroup
+    count [[grp.pgroups.elementary-abelian-subgroup-count]]; the Burnside basis theorem [[grp.pgroups.burnside-basis]]
     uses it on the quotient of a $p$-group by its Frattini subgroup.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B27.lean
+  declaration: Arche.Lessons.Sol.L4.B27.ex09
+  scope: The three numbers 7, 130 and 67, with C_p^n taken as the additive group of F_p^n written multiplicatively.

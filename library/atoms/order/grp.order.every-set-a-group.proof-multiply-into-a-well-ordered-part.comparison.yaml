@@ -15,3 +15,22 @@ source_proof_group:
 - grp.order.every-set-a-group.proof-finite-subsets-under-symmetric-difference
 - grp.order.every-set-a-group.proof-multiply-into-a-well-ordered-part
 references: []
+requires:
+- atom: grp.order.every-set-a-group
+  capability: read
+  reason: The two proofs compared are the two directions of this theorem.
+- atom: grp.order.every-set-a-group.proof-finite-subsets-under-symmetric-difference
+  capability: read
+  reason: This is the proof of statement 1 that the comparison says needs real cardinal arithmetic.
+- atom: grp.order.every-set-a-group.proof-multiply-into-a-well-ordered-part
+  capability: read
+  reason: This is the proof of statement 2 that the comparison says needs Hartogs' lemma and the group axioms.
+- atom: grp.order.axiom-of-choice
+  capability: read
+  reason: The comparison identifies the equivalence with the axiom of choice that the two directions establish.
+- atom: set.size.hartogs
+  capability: read
+  reason: The comparison names Hartogs' lemma as the extra input of statement 2.
+- atom: grp.foundations.group
+  capability: read
+  reason: The comparison names the group axioms as part of what statement 2 needs.

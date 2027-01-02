@@ -1,0 +1,149 @@
+owner: dev.top.hyperbolic-dynamics.stable.who-comes-in
+piles:
+- name: manifold
+  title: Which points come in?
+  show: 2
+  place: after the stable manifold
+  note: '*The dimension:* count the eigenvalues inside the unit circle, each as often as it is a zero of the characteristic polynomial. *The direction:* $E^s$. *The shape:* from the map.'
+  items:
+  - id: dev.top.hyperbolic-dynamics.stable.who-comes-in/dimension
+    marks:
+      purpose: dimension-and-tangent
+      capability: apply
+      about:
+      - top.hyperbolic-dynamics.stable
+      needs: []
+      world: space
+      load: 1
+      belief: It is the plane of the eigenvectors itself.
+    form: choice
+    question: A continuously differentiable map of $\mathbb R^3$ keeps $0$ fixed and has there the matrix with the diagonal $\frac12, -\frac13, 4$ and zeros
+      elsewhere. What does the set $W$ of the points that stay near look like?
+    options:
+    - a curve that touches the third axis
+    - a piece of a surface that touches the plane of the first two axes
+    - the plane of the first two axes itself
+    - a full ball of three dimensions
+    notes:
+    - This is the local unstable curve. Its points stay near when one goes backwards. Forwards the points beside it can go out as well.
+    - ''
+    - It touches this plane, but it may be curved.
+    - Then all eigenvalues would lie inside.
+    answer: 1
+    explanation: Two eigenvalues lie inside the unit circle. So $W$ is a piece of a surface over the plane of the first two coordinates, and it touches
+      this plane.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.hyperbolic-dynamics.stable.who-comes-in/linear-case
+    marks:
+      purpose: when-it-is-flat
+      capability: apply
+      about:
+      - top.hyperbolic-dynamics.stable
+      needs: []
+      world: plane
+      load: 1
+      belief: A nonlinear map has a curved stable manifold.
+    form: yesno
+    question: 'For the step $(x, y) \mapsto \bigl(\frac x2 + y^3,\ 3y\bigr)$: is the set of the points that stay near $(0, 0)$ a piece of the line $y =
+      0$?'
+    answer: true
+    explanation: The second coordinate is tripled in each step. So only points with $y = 0$ can stay, and they come in. The term $y^3$ bends only the unstable manifold, the set of the points whose backward orbits tend to $(0, 0)$. It is $x = \frac2{53}y^3$. For let $w = x - \frac2{53}y^3$. A step turns $w$ into $\frac x2 + y^3 - \frac{54}{53}y^3 = \frac w2$. So backwards $w$ is doubled in each step, while $y$ is divided by three, and the past tends to $(0, 0)$ exactly if $w = 0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.hyperbolic-dynamics.stable.who-comes-in/formula-second
+    marks:
+      purpose: find-the-curve
+      capability: apply
+      about:
+      - top.hyperbolic-dynamics.stable
+      needs: []
+      world: plane
+      load: 2
+      belief: The curve is the same for each second factor.
+    form: numbers
+    question: Let $F(x, y) = \bigl(\frac x2,\ 3y + x^2\bigr)$. For which $c$ does $F$ carry the curve $y = c\,x^2$ into itself?
+    rows:
+    - $c$
+    answer:
+    - -4/11
+    explanation: $(x, cx^2)$ goes to $\bigl(\frac x2, (3c + 1)x^2\bigr)$. This lies on the curve if $3c + 1 = \frac c4$, so $\frac{11}4c = -1$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.hyperbolic-dynamics.stable.who-comes-in/future
+    marks:
+      purpose: from-the-future
+      capability: explain
+      about:
+      - top.hyperbolic-dynamics.stable
+      needs: []
+      world: sequences
+      load: 2
+      belief: It is a trick to save calculation.
+    form: choice
+    question: For the part in $E^u$ one computes $x_k^u$ from $x_{k+1}^u$. How does this help to make $T$ a contraction?
+    options:
+    - The unknown $x_{k+1}^u$ is multiplied by $A^{-1}$, which shrinks on $E^u$.
+    - The rest $\varphi$ disappears from the equation.
+    - The value $x_0^u$ is given in this way.
+    notes:
+    - ''
+    - It is still there, as the term $-A^{-1}\varphi^u(x_k)$. For two sequences with the distance $D$ these terms differ by at most $\lambda\varepsilon D$.
+    - It is what we look for.
+    answer: 0
+    explanation: On $E^u$ the map $A^{-1}$ makes every length at most $\lambda$ times as long. With the rest the factor is at most $\lambda(1 + \varepsilon)$, and this is at most $\lambda + \varepsilon < 1$. Solved for $x_{k+1}^u$ the same equation would multiply the unknown by $A$, which enlarges on $E^u$.
+    lean:
+      status: open
+      scope: To be written.
+- name: near
+  title: What the ball hides
+  show: 2
+  place: after the last remark
+  note: '*Read the definition of $W$ again.* All images have to stay in the ball.'
+  items:
+  - id: dev.top.hyperbolic-dynamics.stable.who-comes-in/return
+    marks:
+      purpose: read-the-definition
+      capability: explain
+      about:
+      - top.hyperbolic-dynamics.stable
+      needs: []
+      world: plane
+      load: 1
+      belief: The set $W$ contains all points that tend to $0$.
+    form: yesno
+    question: An orbit of a map with a saddle at $0$ tends to $0$. Must its first point lie in the local stable manifold $W$?
+    answer: false
+    explanation: It may start far away. For some maps it may also start in the ball, leave it and come back. But from some time on its points lie in $W$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.hyperbolic-dynamics.stable.who-comes-in/attracting-case
+    marks:
+      purpose: extreme-case
+      capability: explain
+      about:
+      - top.hyperbolic-dynamics.stable
+      needs: []
+      world: space
+      load: 2
+      belief: Then the theorem says nothing.
+    form: choice
+    question: Let $F$ satisfy the conditions of the theorem, and let $0 < |\mu| < 1$ for every eigenvalue $\mu$ of $A$. What is $W$, in every dimension?
+    options:
+    - The theorem does not apply, since there is no unstable space.
+    - only the point $0$
+    - the whole small ball
+    notes:
+    - One of the spaces may be $\{0\}$.
+    - What is $E^s$?
+    - ''
+    answer: 2
+    explanation: $E^u = \{0\}$ and $E^s$ is the whole space. So $g = 0$, $W$ is the whole ball in the fitting norm, and everything in it comes in with a
+      geometric rate. This is the theorem on eigenvalues again.
+    lean:
+      status: open
+      scope: To be written.

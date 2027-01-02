@@ -1,0 +1,57 @@
+id: comb.degrees.eg-two-networks
+kind: example
+cluster: comb-degrees
+status: draft
+title: Two networks with nine lines
+gist: Two graphs with six points in which every point has three neighbours have 81 and 75 spanning trees, although
+  each has 243 choices of neighbours.
+body: |-
+  *The two graphs*
+
+  In the first graph, $K_{3,3}$, there are three points on the left and three on the right, and all points on different sides are joined. The second graph, the prism, consists of the triangles $a_1a_2a_3$ and $b_1b_2b_3$ and the edges $a_1b_1$, $a_2b_2$, $a_3b_3$. Both have $6$ points and $9$ edges, and all degrees are $3$.
+
+  *Choices*
+
+  Leave out one point $r$. Each of the other five points chooses one of its three neighbours. There are $3^5=243$ choices. The spanning trees are the choices without a circle, by [[comb.degrees.first-steps]]. A choice cannot contain two different circles with a common point, because each point chooses only once. So only sets of circles without common points count. For such a set $C$ the number of choices that contain all circles in $C$ is $3^{5-m}$, where $m$ is the number of points on these circles. By [[comb.count.inclusion-exclusion]] the number of choices without a circle is the sum of $(-1)^{|C|}3^{5-m}$ over all such $C$. An edge between two of the five points gives one circle with two points. A cycle of the graph gives two circles, one for each direction.
+
+  *The graph $K_{3,3}$*
+
+  Two points $l_1,l_2$ on the left and three on the right remain, with $6$ edges between them. There are $6$ pairs of edges without a common point and $3$ cycles with four points. No circle has $3$ or $5$ points. So the number is
+  $$243-6\cdot27+6\cdot3-2\cdot3\cdot3=81 .$$
+
+  *The prism*
+
+  Let $r=a_1$. The five other points are joined by the $6$ edges $a_2a_3$, $a_2b_2$, $a_3b_3$, $b_1b_2$, $b_1b_3$, $b_2b_3$. There are $6$ pairs of edges without a common point, the triangle $b_1b_2b_3$, the cycle $a_2a_3b_3b_2$ with four points and the cycle $a_2a_3b_3b_1b_2$ with five. The triangle can occur together with the edge $a_2a_3$. So the number is
+  $$243-6\cdot27+6\cdot3-2\cdot9-2\cdot3+2\cdot1-2\cdot1=75 .$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.degrees.first-steps
+  capability: apply
+  reason: The spanning trees are the choices without a circle.
+- atom: comb.count.inclusion-exclusion
+  capability: apply
+  reason: The choices without a circle are counted by an alternating sum.
+relations:
+- relation: illuminates
+  target: comb.graphs.matrix-tree
+  reason: Two determinants with the same diagonal are written out term by term.
+parts:
+- id: the-two-graphs
+  title: The two graphs
+- id: choices
+  title: Choices
+- id: the-graph-k-3-3
+  title: The graph $K_{3,3}$
+- id: the-prism
+  title: The prism
+lean:
+  path: lean/Arche/Lessons/Next/N7Degrees/Steps.lean
+  declaration: Arche.Lessons.Next.N7Degrees.Steps.twoNetworks
+  scope: 'For K_{3,3} and the prism, with one point of the left side or of a triangle left out: 9 edges, all degrees
+    3, 243 choices, the sum of (-1)^|C| 3^(5-m) over the sets of circles without common points, the numbers of circles
+    and of disjoint pairs of circles by their number of points, and the values 81 and 75. The sum is derived from
+    the first-steps theorem and the certified inclusion and exclusion; the circles are represented by cyclic permutations
+    and listed by a finite check in the kernel instead of by inspection.'

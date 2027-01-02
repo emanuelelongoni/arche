@@ -22,3 +22,13 @@ relations:
   target: grp.abelian.divisible-group
   reason: In a divisible group every element is divisible by every n; in a direct sum of cyclic groups
     only 0 is. A group that is both is 0.
+requires:
+- atom: grp.abelian.sum-of-cyclic-groups
+  capability: read
+  reason: It defines these groups and their cyclic bases.
+- atom: grp.abelian.torsion-subgroup
+  capability: read
+  reason: The first part finds the torsion subgroup as a summand.
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: The other summand is free abelian.

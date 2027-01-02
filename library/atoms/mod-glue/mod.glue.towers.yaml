@@ -1,0 +1,32 @@
+id: mod.glue.towers
+kind: statement
+cluster: mod-glue
+status: draft
+title: When can three layers be built?
+gist: If the lower two and the upper two of three layers are given, a tower with all three exists exactly if one
+  element of the second extension group is 0.
+body: |-
+  Let $R$ be a commutative ring, and let
+  $$0\to A\to X\xrightarrow qB\to0,\qquad0\to B\to Y\to C\to0$$
+  be exact sequences of $R$-modules, with $A\subseteq X$. A *tower* for them is a module $E$ with a submodule $X$ and a surjective map $E\to C$ with the kernel $X$, such that the extension
+  $$0\to X/A\to E/A\to C\to0$$
+  of $C$ by $X/A=B$ is equivalent to $Y$. Let $\delta:\operatorname{Ext}^1(C,B)\to\operatorname{Ext}^2(C,A)$ be the connecting map for the first sequence.
+
+  (a) A tower exists if and only if $\delta$ sends the class of $Y$ to $0$.
+
+  (b) If there is an exact sequence $0\to K\to P\to C\to0$ with projective modules $K$ and $P$, a tower always exists. This holds for every finitely generated module $C$ over a principal ideal domain.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.extensions
+  capability: read
+  reason: Extensions and their classes.
+- atom: mod.homological.long
+  capability: read
+  reason: The connecting map from extensions to the second group.
+relations:
+- relation: illuminates
+  target: mod.homological.long
+  reason: What the connecting map from degree 1 to degree 2 says.

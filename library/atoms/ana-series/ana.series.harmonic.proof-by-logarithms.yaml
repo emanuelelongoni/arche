@@ -11,16 +11,22 @@ body: |-
 
   *The argument*
 
-  *Step 1.* For every $N\ge1$ we have $\sum_{n=1}^N\frac1n\ge\ln(N+1)$. By [[ana.ineq.exponential-tangent]] $1+\frac1n\le e^{1/n}$, so $\frac1n\ge\ln\frac{n+1}n=\ln(n+1)-\ln n$. Add over $n$ from $1$ to $N$; the right side collapses to $\ln(N+1)$. The logarithm is not bounded, so neither are the partial sums. $\blacksquare$
+  *Step 1.* For every $N\ge1$ we have $\sum_{n=1}^N\frac1n\ge\ln(N+1)$. By [[ana.ineq.exponential-tangent]] $1+\frac1n\le e^{1/n}$, so $\frac1n\ge\ln\frac{n+1}n=\ln(n+1)-\ln n$. Add over $n$ from $1$ to $N$; the right side collapses to $\ln(N+1)$. The logarithm passes every bound, so the partial sums do too. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
 references: []
 proves: ana.series.harmonic
+techniques:
+- atom: tech.telescope
+  citation: Each term $\frac1n$ is at least the difference $\ln(n+1)-\ln n$. The sum of these differences collapses
+    to $\ln(N+1)$, which is not bounded.
+  distance: 1
+  span: whole
 requires:
 - atom: ana.ineq.exponential-tangent
   capability: apply
-  reason: Compare a number with the logarithm of the next one.
+  reason: Compare $\frac1n$ with the growth of the logarithm from $n$ to $n+1$.
 parts:
 - id: idea
   title: The idea
@@ -31,7 +37,7 @@ steps:
   output: For every $N\ge1$ we have $\sum_{n=1}^N\frac1n\ge\ln(N+1)$.
   title: Compare each term
 hypotheses:
-- hypothesis: The logarithm is not bounded.
+- hypothesis: The numbers $\ln(N+1)$ have no upper bound.
   used_in:
   - s1
 lean:

@@ -21,6 +21,28 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: ana.deriv.derivative
+  capability: apply
+  reason: The proof differentiates $f$ repeatedly to discuss $f^{(k)}(0)$ and $f^{(k)}(1)$ and forms $F=f-f'+f''-\cdots+f^{(2n)}$.
+- atom: ana.deriv.chain
+  capability: apply
+  reason: The chain rule gives the symmetry of the higher derivatives from $f(1-x)=f(x)$, and the product rule turns $F+F'=f$ into $(Fe^x)'=fe^x$.
+- atom: ana.integral.riemann
+  capability: read
+  reason: The numbers $I_n=\int_0^1f(x)e^x\,dx$ are defined with the Riemann integral.
+- atom: ana.integral.continuous
+  capability: apply
+  reason: It ensures that the continuous integrands $f(x)e^x$ have the integrals $I_n$ used in the proof.
+- atom: ana.integral.fundamental-two
+  capability: apply
+  reason: It evaluates the integral of the derivative as $I_n=F(1)e-F(0)$.
+- atom: ana.integral.rules
+  capability: apply
+  reason: Positivity and comparison of integrals give $I_n>0$ and $I_n\le\frac e{n!}$.
+- atom: ana.line.archimedean
+  capability: apply
+  reason: It supplies the large $n$ for which $\frac e{n!}<\frac1q$, so that $qI_n<1$ contradicts integrality.
 proves: nt.approx.e
 parts:
 - id: idea
@@ -36,6 +58,12 @@ steps:
   title: The contradiction
   after:
   - s1
+techniques:
+- atom: tech.integer-between-zero-and-one
+  citation: The integral $I_n$ of $\frac{x^n(1-x)^n}{n!}e^x$ from $0$ to $1$ is $a_ne+b_n$ with integers. If $e=\frac
+    pq$, then $qI_n$ is a positive integer, but it is less than $1$ for large $n$.
+  distance: 2
+  span: whole
 lean:
   path: lean/Arche/Lessons/Transcendence/EIntegral.lean
   declaration: Arche.Lessons.Transcendence.EIntegral.irrationalE

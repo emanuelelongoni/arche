@@ -1,0 +1,35 @@
+id: prob.line.nested
+kind: statement
+cluster: prob-line
+status: draft
+title: Pythagoras decides between two models
+gist: The gain of a larger model is the squared length of one side of a right-angled triangle, and it is compared
+  with the noise in the other side.
+body: |-
+  Let $W_0\subset W\subset\mathbb R^n$ be subspaces of the dimensions $r_0<r<n$, with the orthogonal projections $P_0$ and $P$. Let $Y=\mu+\varepsilon$ with a fixed $\mu\in W$. Put
+  $$F=\frac{|PY-P_0Y|^2/(r-r_0)}{|Y-PY|^2/(n-r)}$$
+  if the denominator is not $0$.
+
+  (a) Always $|Y-P_0Y|^2=|Y-PY|^2+|PY-P_0Y|^2$.
+
+  (b) If the errors are equal and uncorrelated, the expectation of $\frac{|PY-P_0Y|^2}{r-r_0}$ is $\sigma^2+\frac{|\mu-P_0\mu|^2}{r-r_0}$, and that of $\frac{|Y-PY|^2}{n-r}$ is $\sigma^2$.
+
+  (c) If the errors are normal, the numerator and the denominator of $F$ are independent. If moreover $\mu\in W_0$, then $F$ has the $F$ law with $r-r_0$ and $n-r$ degrees of freedom.
+
+  (d) Let $a_0\in W$ with $a_0\ne0$, and let $W_0$ consist of all $w\in W$ with $a_0^{\mathsf T}w=0$. Then $r-r_0=1$, and with $s^2=\frac{|Y-PY|^2}{n-r}\ne0$
+  $$F=\Bigl(\frac{a_0^{\mathsf T}Y}{s|a_0|}\Bigr)^2.$$
+  This is the square of the quotient $T$ of [[prob.line.residual]] for the assumption that $a_0^{\mathsf T}\mu=0$.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+requires:
+- atom: prob.line.model
+  capability: read
+  reason: Know the errors and the projections.
+- atom: prob.line.laws
+  capability: read
+  reason: Know the F law.
+- atom: prob.line.residual
+  capability: read
+  reason: Know the quotient T.

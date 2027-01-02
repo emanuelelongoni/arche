@@ -1,0 +1,23 @@
+id: comb.disorder.shapes
+kind: statement
+cluster: comb-disorder
+status: draft
+title: Every finite shape in one colour
+gist: If the points of a grid are coloured with finitely many colours, every finite shape has an enlarged and shifted
+  copy of one colour.
+body: |-
+  (Gallai) Let $m\ge1$, let the points of $\mathbb Z^m$ be coloured with finitely many colours, and let $S\subseteq\mathbb Z^m$ be finite and not empty. There are $a\in\mathbb Z^m$ and a whole number $d\ge1$ such that all points $a+ds$ with $s\in S$ have the same colour.
+
+  In particular every colouring of $\mathbb Z^2$ with finitely many colours has four points of one colour that are the corners of a square with sides parallel to the axes.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.ramsey.hales-jewett
+  capability: compare
+  reason: The theorem on words is the source of this one.
+relations:
+- relation: generalises
+  target: comb.ramsey.van-der-waerden
+  reason: There the shape is a row of numbers.

@@ -26,6 +26,28 @@ references:
 - grp.homs.first-isomorphism
 - tech.act-on-cosets
 - tech.show-normal-as-a-kernel
+requires:
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: The set $X$ of left cosets is made into a $G$-set by the rule $g \cdot xH = gxH$.
+- atom: grp.actions.action
+  capability: apply
+  reason: An action of $G$ on $X$ gives the homomorphism to the group of permutations of $X$ used for $\rho$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Because $H$ has index $n$, the coset set satisfies $|X| = n$, which fixes the size used in the count.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The notation $N = \ker\rho$ is used, and $g \in N$ means that $g$ acts trivially on every coset.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The kernel $N$ of $\rho$ is normal in $G$, so the quotient $G/N$ can be formed.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The theorem identifies $G/N$ with the image of $\rho$, a subgroup of the permutation group.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem makes the order of that image divide the order $n!$ of the permutation group.
 annotations:
   technique_note:
   - '[[tech.act-on-cosets]]; [[tech.show-normal-as-a-kernel]].'

@@ -1,0 +1,32 @@
+id: ana.integrate.false-mean.witness
+kind: witness
+cluster: ana-integrate
+status: draft
+title: A block that runs over the interval again and again
+gist: A block of height one can become narrower at each round and still pass over each point in each round.
+body: |-
+  In the $k$-th round, $k=0,1,2,\ldots$, divide $[0,1]$ into $2^k$ closed intervals of the length $2^{-k}$, and take the functions that are $1$ on one of them and $0$ elsewhere, from left to right. Put all rounds one after the other. The integrals are $1,\frac12,\frac12,\frac14,\frac14,\frac14,\frac14,\ldots$ and tend to $0$. Each $x\in[0,1]$ is met in each round, so $f_n(x)=1$ for infinitely many $n$. From the round $k=2$ on, at most two of the at least four intervals contain $x$, so $f_n(x)=0$ also happens in each round. So $f_n(x)$ converges for no $x$.
+
+  *What is true*
+
+  Some subsequence converges to $0$ almost everywhere, by [[ana.integrate.in-measure]]. Here one can take the first function of each round. It tends to $0$ at each $x>0$.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+refutes: ana.integrate.false-mean
+requires:
+- atom: ana.integrate.false-mean
+  capability: read
+  reason: Test the claim on narrow blocks.
+- atom: ana.integrate.in-measure
+  capability: read
+  reason: Know what is true.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Astra/AnaIntegrateAnalysis2/Mean.lean
+  declaration: Arche.Lessons.Astra.AnaIntegrateAnalysis2.Mean.witness
+  scope: Closed dyadic blocks in successive rounds, with exact integrals tending to zero, divergence everywhere
+    on the interval, and convergence for the first block subsequence at every positive point and almost everywhere.

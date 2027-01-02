@@ -5,7 +5,8 @@ import Mathlib.Tactic
 # Limits and Cauchy sequences in a metric space
 
 Certifies `ana.near.limits.proof`. Each part puts a third point between two points and uses the
-triangle inequality. Mathlib only supplies the definitions, written out with `ε` and `N`.
+triangle inequality. Mathlib supplies the definitions, their form with `ε` and `N`, and elementary lemmas,
+for example that a finite set is bounded.
 -/
 
 namespace Arche.Lessons.First.W5Near.Limits
@@ -14,7 +15,7 @@ open Filter Topology
 
 variable {X : Type*} [MetricSpace X]
 
-/-- Step 1. A sequence has at most one limit: `d(p,q) ≤ d(p,xₙ) + d(xₙ,q) < 2ε` for every `ε`. -/
+/-- Step 1. A sequence has at most one limit: `d(p,q) ≤ d(p,xₙ) + d(xₙ,q) < 2ε` for every `ε > 0`. -/
 theorem one_limit {x : ℕ → X} {p q : X} (hp : Tendsto x atTop (𝓝 p))
     (hq : Tendsto x atTop (𝓝 q)) : p = q := by
   have small : ∀ ε > 0, dist p q < 2 * ε := by
@@ -44,7 +45,7 @@ theorem convergent_cauchy {x : ℕ → X} {p : X} (hp : Tendsto x atTop (𝓝 p)
   linarith
 
 /-- Step 3. The distances of a Cauchy sequence from a point are bounded: late members are within
-`1 + d(x_N,a)`, and the finitely many others have a largest distance. -/
+`1 + d(x_N,a)`, and the finitely many others, if there are any, have a common upper bound. -/
 theorem cauchy_bounded {x : ℕ → X} (hx : CauchySeq x) (a : X) : ∃ C, ∀ n, dist (x n) a ≤ C := by
   obtain ⟨N, hN⟩ := Metric.cauchySeq_iff.1 hx 1 one_pos
   have late : ∀ n ≥ N, dist (x n) a ≤ 1 + dist (x N) a := by

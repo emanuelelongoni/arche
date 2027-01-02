@@ -7,7 +7,7 @@ body: |-
 
   Step 3 says $\sigma(g) = gk$: the element $k$ stands on the right of $g$. The left translation $\lambda(k)$ is $g \mapsto kg$. So $\sigma$ is right multiplication by $k$, which is $\rho(k^{-1})$, and it equals $\lambda(k)$ only when $gk = kg$ for all $g$, that is, when $k$ is central. In $S_3$, where the centre is trivial, no right multiplication by $k \ne e$ is a left translation.
 
-  Steps 1 to 3 are correct, and they are Proof A of part 1 of [[grp.products.centraliser-of-regular-representation]]: the centraliser of $L$ is $R$. Step 5 is a correct deduction from step 4. The corrected conclusion is that the centraliser of $L$ is $R$, which is contained in $L$ exactly when $G$ is abelian.
+  Steps 1 to 3 are correct, and they are the image-of-the-identity proof of part 1 of [[grp.products.centraliser-of-regular-representation]]: the centraliser of $L$ is $R$. Step 5 is a correct deduction from step 4. The corrected conclusion is that the centraliser of $L$ is $R$, which is contained in $L$ exactly when $G$ is abelian.
 source:
   path: lessons/groups/products/11-holomorph.md
   first: 991
@@ -18,6 +18,19 @@ references:
 - grp.permutations.false-right-multiplication-is-a-homomorphism
 - grp.products.centraliser-of-regular-representation
 - grp.products.false-regular-self-centralising
+requires:
+- atom: grp.products.centraliser-of-regular-representation
+  capability: apply
+  reason: The solution cites part 1 to conclude that the centraliser of $L$ is $R$.
+- atom: grp.permutations.regular-representation
+  capability: apply
+  reason: The symbols $\lambda$ and $\rho$ for left and right translations are used when checking that $\sigma(g)=gk$ is $\rho(k^{-1})$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Equality of $\sigma(g)=gk$ with $\lambda(k)$ requires $gk=kg$ for all $g$, so $k$ must be central.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: In $S_3$ the centre is trivial, so no right multiplication by $k \ne e$ equals a left translation.
 annotations:
   technique_note:
   - None from the registry. The argument is read line by line, keeping track of the side on which each

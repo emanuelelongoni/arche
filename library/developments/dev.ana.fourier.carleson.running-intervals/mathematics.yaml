@@ -1,0 +1,61 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Good in the mean", the running intervals'
+  claim: >-
+    Let H_0 = 0 and H_k = 1 + 1/2 + ... + 1/k, and let f_k have the period 1 and be 1 on [H_{k-1}, H_k) and its shifts by whole numbers, and 0 elsewhere. Then the
+    integral of f_k over a period is 1/k, and for no real x does the sequence f_k(x) converge. For almost every x the sequence f_{2^j}(x), j = 1, 2, ..., tends to
+    0.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierCarlesonRunningIntervals1/Intervals.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierCarlesonRunningIntervals1.Intervals.certificate
+    scope: "Periodicity and integral for every positive k and every period, failure of convergence at every real point and dyadic convergence to zero Lebesgue almost everywhere on the whole line."
+- id: m2
+  place: '"Why is it so hard?"'
+  claim: >-
+    Let P map a finite sum of c_n e_n to the sum of its terms with n >= 0. For every finite sum f of waves and every N >= 0, S_N f = e_{-N} P(e_N f) - e_{N+1} P(e_{-N-1}
+    f).
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierCarlesonRunningIntervals1/Sums.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierCarlesonRunningIntervals1.Sums.projection
+    scope: "On the period-one circle the nonnegative projection keeps exactly the indicated terms of every finite polynomial. The two modulations give the symmetric partial Fourier sum pointwise for every N including zero."
+- id: m3
+  place: '"Why is it so hard?", exponent one'
+  claim: >-
+    For fixed N and M -> infinity, S_N F_M tends uniformly to D_N, where F_M is the sum of (1 - |n|/M) e_n over |n| < M. The integral of |F_M| over a period is 1.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierCarlesonRunningIntervals1/Sums.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierCarlesonRunningIntervals1.Sums.fejer_limit
+    scope: "For each fixed N the symmetric partial sums of the Fejér kernels converge uniformly to the Dirichlet kernel. Every positive M gives absolute integral one on the unit circle. The expansion lemma verifies the exact weights and strict cutoff."
+- id: m4
+  place: Problem "Hurry up"
+  claim: >-
+    Let g_k be measurable functions on [0,1] whose integrals of |g_k|^2 have a finite sum. Then g_k(x) -> 0 for almost every x. For every f of period 1 with an integrable
+    square there are N_1 < N_2 < ... with S_{N_k} f(x) -> f(x) for almost every x.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierCarlesonRunningIntervals1/Hurry.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierCarlesonRunningIntervals1.Hurry.certificate
+    scope: "Square-integral summability implies almost everywhere decay on [0,1]. Every complex L² function on the unit circle has a strictly increasing subsequence of symmetric partial sums converging to it almost everywhere via convergence in measure."
+- id: m5
+  place: Problem "Signs by coins"
+  claim: >-
+    Let r_1, r_2, ... be independent random variables that are 1 or -1 with probability 1/2 each, a_k real, s_n = r_1 a_1 + ... + r_n a_n. For t > 0 the probability
+    that max over n <= m of |s_n| is larger than t is at most (a_1^2 + ... + a_m^2)/t^2. If the sum of a_k^2 is finite, s_n converges with probability 1.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierCarlesonRunningIntervals1/Coins.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierCarlesonRunningIntervals1.Coins.signs_by_coins
+    scope: "Independent fair real signs with real coefficients satisfy the maximal bound and converge almost surely for square-summable coefficients. Numbering starts at zero so S n uses n+1 terms."
+- id: m6
+  place: 'The tool under "Good in the mean", other lengths'
+  claim: >-
+    Let l_k > 0, H_0 = 0 and H_k = l_1 + ... + l_k, and let the k-th interval consist of the classes modulo 1 of the points of [H_(k-1), H_k). For l_k = 1/k^2
+    every point of the circle lies in at least one and at most two of the intervals. For l_k = 2^-k every point of the circle lies in exactly one of them.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierCarlesonRunningIntervals3/Lengths.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierCarlesonRunningIntervals3.Lengths.certificate
+    scope: "For every real representative modulo one proves at least one hit and no three distinct hits for inverse squares, and exactly one hit for geometric halves. Index i denotes interval i+1, with the original half-open endpoints."

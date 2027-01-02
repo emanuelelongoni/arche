@@ -12,3 +12,10 @@ source:
   last: 416
 references:
 - grp.nilpotent.nilpotent-implies-solvable
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The false assertion starts with an arbitrary solvable group.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: It concludes that the solvable group is nilpotent.

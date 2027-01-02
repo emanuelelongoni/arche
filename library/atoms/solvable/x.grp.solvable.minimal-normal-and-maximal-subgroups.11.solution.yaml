@@ -7,7 +7,7 @@ body: |-
 
   *$C$ permutes the seven non-zero vectors in a single cycle:*
 
-  $$e_1 \mapsto e_2 \mapsto e_3 \mapsto e_1 + e_2 \mapsto e_2 + e_3 \mapsto e_1 + e_2 + e_3 \mapsto e_1 + e_3 \mapsto e_1 .$$
+  $$\begin{gathered}e_1 \mapsto e_2 \mapsto e_3 \mapsto e_1 + e_2 \mapsto e_2 + e_3 \\ \mapsto e_1 + e_2 + e_3 \mapsto e_1 + e_3 \mapsto e_1 .\end{gathered}$$
 
   (Each arrow applies $C$ linearly; for instance $C(e_1 + e_2 + e_3) = e_2 + e_3 + e_1 + e_2 = e_1 + e_3$.) So $C$ is invertible, $C^7 = I$, and $C^k \ne I$ for $0 < k < 7$.
 
@@ -35,6 +35,40 @@ references:
 - tech.build-a-semidirect-product
 - tech.do-linear-algebra-over-fp
 - tech.realise-inside-a-concrete-group
+requires:
+- atom: lin.maps.linear
+  capability: read
+  reason: The map $C$ with $C e_1 = e_2$, $C e_2 = e_3$, $C e_3 = e_1 + e_2$ is used linearly on $\mathbb{F}_2^3$.
+- atom: lin.bases.free
+  capability: apply
+  reason: It lets $C$ be defined by the prescribed values on the basis $e_1, e_2, e_3$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map sending $v \mapsto C^k v + b$ to $C^k$ is used as a homomorphism onto $\langle C \rangle$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: From $C^7 = I$ and $C^k \ne I$ for $0 < k < 7$, it makes $\langle C \rangle$ have order $7$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The kernel of that homomorphism is the translation group $T$, so $T \trianglelefteq G$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It identifies the quotient $G/T$ with the image $\langle C \rangle$ of order $7$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: With $|T| = 8$ and quotient order $7$, Lagrange's theorem gives $|G| = 56$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $G/T \cong C_7$ is used to see that $G$ is solvable.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: It makes $C_7$ abelian, so the quotient factor $G/T$ is abelian; the translation group $T$ is abelian directly from addition in $V$.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The last step checks solvability from the abelian factors $T$ and $G/T \cong C_7$.
+- atom: grp.solvable.minimal-normal-irreducible-action
+  capability: apply
+  reason: It turns a normal subgroup of $G$ inside $T$ into a subgroup $W$ of $V$ with $C W = W$.
 annotations:
   technique_note:
   - '[[tech.realise-inside-a-concrete-group]], [[tech.build-a-semidirect-product]], [[tech.do-linear-algebra-over-fp]].'

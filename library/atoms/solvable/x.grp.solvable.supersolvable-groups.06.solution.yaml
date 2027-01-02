@@ -22,6 +22,19 @@ references:
 - grp.solvable.p-groups-supersolvable
 - tech.search-the-small-groups-first
 - tech.take-a-minimal-counterexample
+requires:
+- atom: grp.zoo.a4
+  capability: read
+  reason: The answer names $A_4$ and uses its order $12$, so the definition and order of $A_4$ are needed.
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: The list of subgroups of $A_4$ gives the possible proper subgroup orders and shows that there is no subgroup of order $6$.
+- atom: grp.solvable.eg-a4-not-supersolvable
+  capability: apply
+  reason: The example states that $A_4$ is not supersolvable and that every group of smaller order is supersolvable.
+- atom: grp.solvable.p-groups-supersolvable
+  capability: apply
+  reason: Each proper subgroup has prime-power order, so the theorem that prime-power groups are supersolvable applies.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

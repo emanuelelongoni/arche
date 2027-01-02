@@ -3,7 +3,7 @@ kind: statement
 cluster: actions
 status: draft
 title: The stabiliser of a finite subset under translation
-gist: The elements that translate a finite subset onto itself form a subgroup whose order divides the size of the subset.
+gist: The elements that translate a finite non-empty subset onto itself form a subgroup whose order divides the size of the subset.
 body: |-
   *The stabiliser and the subset*
 
@@ -19,13 +19,13 @@ body: |-
 
   *What the hypotheses do*
 
-  The hypothesis that $S$ is finite is used to make $|K|$ and $|S|$ numbers. The word *translation* matters: under conjugation the stabiliser of a finite subset need not have order dividing its size ([[grp.actions.false-conjugation-stabiliser-divides-size]]). The stabiliser can be much smaller than $S$ ([[grp.actions.false-stabiliser-of-a-subset-has-its-size]]); when it has exactly $|S|$ elements, $S$ is a right coset of it ([[x.grp.actions.subgroups-and-subsets.09]]).
+  The hypothesis that $S$ is finite is used to make $|K|$ and $|S|$ numbers. The empty subset has to be excluded, because its stabiliser is all of $G$. The word *translation* matters: under conjugation the stabiliser of a finite subset need not have order dividing its size ([[grp.actions.false-conjugation-stabiliser-divides-size]]). The stabiliser can be much smaller than $S$ ([[grp.actions.false-stabiliser-of-a-subset-has-its-size]]); when it has exactly $|S|$ elements, $S$ is a right coset of it ([[x.grp.actions.subgroups-and-subsets.09]]).
 parts:
 - id: assertions
   title: The stabiliser and the subset
 - id: scope
   title: What the hypotheses do
-  reason: It says where finiteness enters, that conjugation in place of translation breaks the divisibility, and that the stabiliser may be far smaller than the subset.
+  reason: It says where finiteness enters, that conjugation in place of translation can break the divisibility, and that the stabiliser may be far smaller than the subset.
 source:
   path: lessons/groups/actions/07-subgroups-and-subsets.md
   first: 184

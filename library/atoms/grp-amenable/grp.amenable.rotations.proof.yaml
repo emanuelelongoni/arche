@@ -21,6 +21,16 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The proof multiplies the $3\times3$ matrices $A$ and $B$, writes their entries modulo $5$, and forms products such as $5A$.
+- atom: grp.free.free-group
+  capability: read
+  reason: The proof works with a nonempty reduced word $C_1C_2\cdots C_n$ in $A,A^{-1},B,B^{-1}$ and shows that it cannot be the identity.
+- atom: grp.free.basis-criterion
+  capability: apply
+  reason: The basis criterion turns the check that no nonempty reduced word gives the identity into the conclusion that the subgroup has basis $A,B$.
 proves: grp.amenable.rotations
 parts:
 - id: idea

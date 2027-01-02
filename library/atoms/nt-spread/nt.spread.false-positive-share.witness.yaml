@@ -1,0 +1,37 @@
+id: nt.spread.false-positive-share.witness
+kind: witness
+cluster: nt-spread
+status: draft
+title: The primes are rare and still too many
+gist: The primes have share zero, and their reciprocals pass every bound.
+body: |-
+  *The example*
+
+  Let $M$ be the set of all primes. By [[nt.spread.rare]] the number of primes up to $x$, divided by $x$, tends to $0$. By [[nt.primes.reciprocals]] the sums of their reciprocals are not bounded.
+
+  *What is true*
+
+  The converse holds. If the sums of the reciprocals of the elements of $M$ are bounded, then $M$ has share $0$. For given $\varepsilon>0$ leave out finitely many elements so that every finite sum over the others is less than $\varepsilon$. Each of the others that is at most $x$ contributes at least $\frac1x$ to such a sum. So there are fewer than $\varepsilon x$ of them.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: nt.spread.false-positive-share
+requires:
+- atom: nt.spread.rare
+  capability: apply
+  reason: The share of the primes is zero.
+- atom: nt.primes.reciprocals
+  capability: apply
+  reason: The reciprocals of the primes have no bounded sum.
+parts:
+- id: the-example
+  title: The example
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N5Primes/Shares.lean
+  declaration: Arche.Lessons.Next.N5Primes.Shares.false_positive_share
+  scope: The primes have share 0 and unbounded finite sums of reciprocals, so the claim is refuted. The converse
+    is proved for every set of positive integers with bounded finite sums, by leaving out a finite set and counting
+    the others, each of which contributes at least 1/x; the Lean proof uses ε/2 for each of the two parts.

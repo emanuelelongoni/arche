@@ -13,3 +13,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The statement is about groups whose composition factors are $C_p, C_p$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The candidate $C_{p^2}$ and the copies of $C_p$ appearing in the direct product and in the composition factors are cyclic groups, so their notation must be understood.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The second candidate is the direct product $C_p \times C_p$, whose operation must be understood.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The claim asks for isomorphism classes and says the two groups are not isomorphic.

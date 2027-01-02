@@ -23,3 +23,13 @@ source:
 references:
 - grp.nilpotent.false-jacobi-without-conjugates
 - grp.permutations.conjugacy-is-cycle-type
+requires:
+- atom: grp.nilpotent.hall-witt
+  capability: state
+  reason: The example evaluates the three factors of this identity, with its conventions $[a,b]=a^{-1}b^{-1}ab$ and $a^b=b^{-1}ab$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: All elements and commutators are written and multiplied in cycle notation.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Each conjugate $\tau^{-1}\sigma\tau$ is found by relabelling the entries in the cycles of $\sigma$.

@@ -5,7 +5,7 @@ status: draft
 body: |-
   $\mathbb{Z}/2 \times \mathbb{Z}/2$, of order $4$, has three subgroups of order $2$: $\lbrace (0,0), (1,0) \rbrace$, $\lbrace (0,0), (0,1) \rbrace$ and $\lbrace (0,0), (1,1) \rbrace$. This is the smallest witness, since every group of order less than $4$ is cyclic, by [[grp.zoo.order-two-forced]] and Exercise [[x.grp.zoo.cyclic-groups-and-integers.03]].
 
-  *Where the argument fails.* Proof A takes the least positive element of a subgroup and divides by it, which uses that the whole group is the multiples of one element. In $\mathbb{Z}/2 \times \mathbb{Z}/2$ there is no such element. The converse direction does hold: a finite group with at most one subgroup of each order is cyclic. Its proof counts elements by order as in [[grp.foundations.cyclic-by-counting]]: the elements of order $d$ all generate the one cyclic subgroup of order $d$, so there are at most $\varphi(d)$ of them, and the totient sum then forces an element whose order is the order of the group.
+  *Where the argument fails.* The least-element proof takes the least positive element of a subgroup and divides by it, which uses that the whole group is the multiples of one element. In $\mathbb{Z}/2 \times \mathbb{Z}/2$ there is no such element. The converse direction does hold: a finite group with at most one subgroup of each order is cyclic. Its proof counts elements by order as in [[grp.foundations.cyclic-by-counting]]: the elements of order $d$ all generate the one cyclic subgroup of order $d$, so there are at most $\varphi(d)$ of them, and the totient sum then forces an element whose order is the order of the group.
 source:
   path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
   first: 501
@@ -15,3 +15,16 @@ references:
 - grp.foundations.cyclic-by-counting
 - grp.zoo.order-two-forced
 - x.grp.zoo.cyclic-groups-and-integers.03
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The direct product explains the group $\mathbb{Z}/2 \times \mathbb{Z}/2$ and its componentwise product.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: It supplies $\mathbb{Z}/2$ as the cyclic additive group used as each factor of the counterexample.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The counterexample must be abelian, so the commuting condition is checked for $\mathbb{Z}/2 \times \mathbb{Z}/2$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The three displayed two-element sets have to be checked as subgroups of order $2$.

@@ -3,7 +3,7 @@ kind: proof
 cluster: zoo
 status: draft
 body: |-
-  **Proof A of the theorem on classes: centralisers from $S_4$.**
+  **Proof of the theorem on classes: centralisers from $S_4$.**
 
   *Idea.* In $S_4$ all eight 3-cycles are conjugate, so a 3-cycle has only three elements commuting with it; that makes its class in $A_4$ have $12 / 3 = 4$ elements, too few to hold all eight.
 
@@ -46,5 +46,9 @@ annotations:
 requires:
 - atom: grp.actions.class-equation
   capability: apply
-  reason: A centraliser determines the size of the conjugacy class; the singleton classes determine the
-    centre.
+  reason: A centraliser determines the size of the conjugacy class; the singleton classes determine the centre.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooAlternatingGroupA41/Classes.lean
+  declaration: Arche.Lessons.Astra.ZooAlternatingGroupA41.Classes.byCentralizers
+  scope: All element types and orders, explicit classes, inverses and fixed points, both centralizers, class equation
+    and trivial center via the three-cycle centralizer in S4.

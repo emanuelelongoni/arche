@@ -26,3 +26,28 @@ references:
 - grp.products.automorphisms-become-inner
 - grp.zoo.sl2-f3
 - x.tech.define-on-generators-and-check-relations.11
+requires:
+- atom: grp.zoo.q8-classes-and-centre
+  capability: read
+  reason: It gives the class of $i$ in $Q_8$ as ${i,-i}$, so $i$, $j$ and $k$ are not conjugate there.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: It supplies $j^2=-1=k^2$, $jk=i$ and $kj(-k)=-j$, which check the relators and give $\alpha(k)=i$.
+- atom: grp.zoo.q8-generators
+  capability: apply
+  reason: It gives the presentation $Q_8=\langle a,b \mid a^4, a^2=b^2, b a b^{-1}=a^{-1}\rangle$ and says that any two of $i,j,k$ generate $Q_8$.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Checking the relators at $a\mapsto j$, $b\mapsto k$ produces the homomorphism $\alpha:Q_8\to Q_8$ with $\alpha(i)=j$ and $\alpha(j)=k$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Because $\alpha$ is a surjective homomorphism of the finite group $Q_8$, it makes $\alpha$ an automorphism and provides the group $Aut(Q_8)$.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Since $i$ and $j$ generate $Q_8$ and $\alpha^3$ fixes them, it gives $\alpha^3=id$, so $\alpha$ has order $3$.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: The element $\alpha$ of order $3$ gives the homomorphism $C_3=\langle c\rangle\to Aut(Q_8)$ by $c\mapsto\alpha$.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: It builds $G=Q_8\rtimes C_3$ and gives the multiplication used in $(1,c)(i,e)(1,c)^{-1}=(j,e)$.

@@ -22,6 +22,13 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: geo.varieties.projective
+  capability: read
+  reason: Step 2 identifies the image by projective equations and Step 3 uses a hyperplane in projective space, so the definition of projective space and its closed sets is needed.
+- atom: geo.varieties.affine
+  capability: read
+  reason: Step 3 says that outside a hyperplane projective space is affine space and that the part of a closed set lying there is closed in the affine space.
 proves: geo.varieties.veronese
 parts:
 - id: idea

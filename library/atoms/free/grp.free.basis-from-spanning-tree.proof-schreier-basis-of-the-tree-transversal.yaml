@@ -3,7 +3,7 @@ kind: proof
 cluster: free
 status: draft
 body: |-
-  **Proof B of the theorem on a free basis from a spanning tree, for complete graphs: it is the Schreier basis.**
+  **Proof of the theorem on a free basis from a spanning tree, for complete graphs: it is the Schreier basis.**
 
   *Idea.* A complete folded graph is a coset graph, a spanning tree of it is a Schreier transversal, and the elements $g_e$ are the Schreier generators. The theorem of the previous lesson then applies.
 
@@ -48,15 +48,23 @@ requires:
   reason: Identify the complete folded graph with the right-coset graph of its subgroup.
 - atom: grp.free.spanning-tree
   capability: apply
-  reason: Take the tree labels as a Schreier transversal and use the orientation alternatives on tree
-    edges.
+  reason: Take the tree labels as a Schreier transversal and use the orientation alternatives on tree edges.
 - atom: grp.free.walks-in-folded-graphs
   capability: apply
   reason: Identify the last step of a tree walk from its starting vertex and letter.
 - atom: grp.free.schreier-basis
   capability: apply
-  reason: Identify the edge elements with the Schreier generators and use their reduced forms and free-basis
-    property.
+  reason: Identify the edge elements with the Schreier generators and use their reduced forms and free-basis property.
 - atom: grp.free.rank
   capability: apply
   reason: Identify the size of the free basis as the rank.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeGraphs1/TreeTransversal.lean
+  declaration: Arche.Lessons.GroupProofs.FreeGraphs1.TreeTransversal.basis_in_complete_graphs
+  scope: 'The statement for complete folded based X-graphs with a given spanning tree Y: e lies in Y exactly when
+    t_u x is a tree label, g_e is then 1, and for e outside Y the words are reduced as written and their values
+    are distinct and form a free basis of H, with |E| - |V| + 1 elements for a finite graph. The proof follows the
+    text: by the isomorphism with the coset graph the tree labels are a Schreier transversal, the g_e are the Schreier
+    generators, and the claim on t_u x is proved with the same two cases; the labels are transported to the cosets,
+    not the graph. The cited theorem on the Schreier basis is proved in SchreierBasis.lean of the same folder, by
+    rewriting elements of H in the Schreier generators and without spanning trees; the proof by edges outside the tree is not used.'

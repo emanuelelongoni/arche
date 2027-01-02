@@ -1,0 +1,220 @@
+owner: dev.lin.positive.direction.any-fraction
+piles:
+- name: ratio
+  title: Ratios are averaged
+  show: 2
+  note: '*Compare two columns by their ratios.* The new ratios are averages of the old ones.'
+  items:
+  - id: dev.lin.positive.direction.any-fraction/ratio-one-step
+    marks:
+      purpose: take-one-step
+      capability: apply
+      about:
+      - lin.positive.perron.proof-by-oscillation
+      needs: []
+      world: two columns
+      load: 1
+    form: numbers
+    question: The matrix $\begin{pmatrix}1 & 3\\ 1 & 1\end{pmatrix}$ acts on $x = (8, 2)$ and on $y = (1, 1)$. What are the ratios of the new coordinates?
+    rows:
+    - the upper ratio
+    - the lower ratio
+    answer:
+    - 3.5
+    - 5
+    explanation: The new columns are $(14, 10)$ and $(4, 2)$. So the ratios are $\frac{14}4 = 3.5$ and $\frac{10}2 = 5$. The old ones were $8$ and $2$.
+      The upper one is $\frac14 \cdot 8 + \frac34 \cdot 2$, the lower one $\frac12 \cdot 8 + \frac12 \cdot 2$. Both lie between $2$ and $8$. If you got
+      the entries $14$ and $10$, you have not yet compared with the other column.
+    lean: &id001
+      status: open
+      scope: To be written.
+  - id: dev.lin.positive.direction.any-fraction/ratio-zero
+    marks:
+      purpose: find-the-condition
+      capability: explain
+      about:
+      - lin.positive.perron.proof-by-oscillation
+      needs: []
+      world: a matrix with a zero
+      load: 2
+    form: choice
+    question: A square matrix has at least two rows. One of its entries is $0$, and all others are positive. Which step of the argument "the gap shrinks by the factor $1 - \frac\alpha\beta$"
+      fails?
+    options:
+    - The factor is $1$, because $\alpha = 0$.
+    - The new ratios may lie outside of the old interval.
+    - The new columns may have the entry $0$.
+    - The columns $x - my$ and $My - x$ may have negative entries.
+    notes:
+    - ''
+    - They are still averages. A weight may be $0$, but no weight is negative.
+    - Each row still has a positive entry, because the matrix has at least two columns.
+    - These columns do not depend on the matrix.
+    answer: 0
+    explanation: 'With $\alpha = 0$ the bound says only that the gap does not grow. This is true and of no use. It does not prove that the beginning is
+      remembered: for one zero among positive entries and at least three rows the square of the matrix has only positive entries, and one can argue with
+      two steps at a time. A failed proof is not a counterexample.'
+    lean: *id001
+  - id: dev.lin.positive.direction.any-fraction/ratio-negative
+    marks:
+      purpose: test-the-condition
+      capability: recognise
+      about:
+      - lin.positive.perron.proof-by-oscillation
+      needs: []
+      world: a matrix with a negative entry
+      load: 2
+    form: yesno
+    question: A matrix has the rows $(2, -1)$ and $(1, 1)$. Two positive columns are sent to two positive columns. Must the new ratios lie between the least
+      and the greatest of the old ones?
+    answer: false
+    explanation: Take $x = (3, 1)$ and $y = (1, 1)$ with the ratios $3$ and $1$. The new columns are $(5, 4)$ and $(1, 2)$, so the first ratio is now $5$.
+      The weights are $\frac21$ and $\frac{-1}1$. Their sum is $1$, but one of them is negative. So the "average" can leave the interval. The sum of the
+      weights alone does not make an average.
+    lean: *id001
+- name: limit
+  title: What remains
+  show: 2
+  note: '*Compare each column with the next one.* The ratios close in on the growth.'
+  items:
+  - id: dev.lin.positive.direction.any-fraction/limit-three
+    marks:
+      purpose: find-the-direction
+      capability: apply
+      about:
+      - lin.positive.perron
+      needs: []
+      world: a small matrix
+      load: 1
+    form: numbers
+    question: The matrix $\begin{pmatrix}2 & 1\\ 2 & 3\end{pmatrix}$ keeps one positive direction. What is the growth $\rho$, and what is the kept fraction
+      $\frac{x_2}{x_1}$?
+    rows:
+    - growth
+    - fraction
+    answer:
+    - 4
+    - 2
+    explanation: With $t = \frac{x_2}{x_1}$ the equations are $2 + t = \rho$ and $2 + 3t = \rho t$. So $2 + 3t = 2t + t^2$, which gives $t = 2$ or $t =
+      -1$. Only $t = 2$ is positive, and $\rho = 4$. The other solution belongs to the eigenvalue $1$. Whoever finds only $\rho = 1$ has taken the direction
+      with a minus sign.
+    lean: *id001
+  - id: dev.lin.positive.direction.any-fraction/limit-steps
+    marks:
+      purpose: count-the-steps
+      capability: apply
+      about:
+      - lin.positive.perron.proof-by-oscillation
+      needs: []
+      world: a matrix with entries 1 and 2
+      load: 2
+    form: numbers
+    question: All entries of a square matrix with a hundred rows are $1$ or $2$, and both occur. Use only the estimate that the new gap is at most $1 - \frac\alpha\beta$
+      times the old one. Which factor does it give? The first gap is positive. After how many steps does the estimate promise for the first time that the gap
+      is less than a thousandth of the first one?
+    rows:
+    - factor
+    - steps
+    answer:
+    - 0.5
+    - 10
+    explanation: Here $\alpha = 1$ and $\beta = 2$, so the factor is $1 - \frac12 = \frac12$. As $2^{10} = 1024$, ten steps are enough, and $2^9 = 512$
+      shows that the bound does not promise it earlier. The number of rows does not occur. One may expect that a large matrix needs more time to mix, but
+      each new coordinate hears of all old ones at once.
+    lean: *id001
+  - id: dev.lin.positive.direction.any-fraction/limit-sum
+    marks:
+      purpose: tell-apart
+      capability: recognise
+      about:
+      - lin.positive.perron
+      needs: []
+      world: the opening
+      load: 1
+    form: choice
+    question: The rule of the opening is applied a hundred times to $17, 3$ and to $34, 6$. How do the results differ?
+    options:
+    - The numbers of the second are exactly twice those of the first, and the fractions are equal.
+    - The numbers and the fractions are nearly equal, because the beginning is forgotten.
+    - The fractions differ a little, because the start was larger.
+    - The second numbers are larger, but one cannot say by how much.
+    notes:
+    - ''
+    - Only the direction forgets. The matrix sends twice a column to twice its image, in every step.
+    - $\frac{34}6 = \frac{17}3$. The rule sees the same fraction.
+    - One can. The map is linear.
+    answer: 0
+    explanation: The two columns have the same direction from the beginning, so their fractions are always equal. The factor $2$ remains for ever, because
+      the map is linear. "The beginning does not matter" is a sentence on directions. The size keeps a trace of the beginning.
+    lean: *id001
+- name: others
+  title: The other eigenvalues
+  show: 2
+  note: '*An average of points of a disc, with positive weights, lies on the border only if all the points are equal.*'
+  items:
+  - id: dev.lin.positive.direction.any-fraction/others-second
+    marks:
+      purpose: find-the-second
+      capability: apply
+      about:
+      - lin.positive.perron-dominant
+      needs: []
+      world: a matrix with two rows
+      load: 1
+    form: numbers
+    question: The matrix $\begin{pmatrix}2 & 1\\ 2 & 3\end{pmatrix}$ has the growth $4$ and keeps the fraction $\frac{x_2}{x_1} = 2$. What is its other eigenvalue?
+      Begin with another positive fraction. By which factor is its distance from $2$ multiplied in each step, in the long run?
+    rows:
+    - other eigenvalue
+    - factor
+    answer:
+    - 1
+    - 0.25
+    explanation: 'The sum of the eigenvalues is the trace $5$, so the other one is $1$. The part of the beginning that belongs to it is multiplied by $1$,
+      and the main part by $4$. So in the long run the error is multiplied by $\frac14$. One can check it: for $t = \frac{x_2}{x_1}$ the new
+      fraction $t'' = \frac{2 + 3t}{2 + t}$ satisfies $t'' - 2 = \frac{t - 2}{2 + t}$, and $2 + t$ tends to $4$. The difference $4 - 1$ would be the wrong thing to look
+      at: what counts is the quotient.'
+    lean: *id001
+  - id: dev.lin.positive.direction.any-fraction/others-negative-large
+    marks:
+      purpose: use-the-theorem
+      capability: recognise
+      about:
+      - lin.positive.perron-dominant
+      needs: []
+      world: a matrix with positive entries
+      load: 1
+    form: yesno
+    question: Can a matrix with three rows and only positive entries have the eigenvalues $5$, $-6$ and $2$?
+    answer: false
+    explanation: 'The Perron number is a positive eigenvalue, and it is larger than the absolute value of every other one. Here $6 > 5$. The trace $1$ would
+      still be positive, so the trace does not exclude it. The reason is the theorem. In units in which the kept vector is $(1, 1, 1)$, let $z_i$ be the greatest coordinate
+      of an eigenvector in absolute value. Then $\frac\lambda\rho$ is an average of the numbers $\frac{z_j}{z_i}$, and none of them has an absolute value above $1$.
+      So $-6$ would need $\rho \ge 6$.'
+    lean: *id001
+  - id: dev.lin.positive.direction.any-fraction/others-border
+    marks:
+      purpose: find-the-reason
+      capability: explain
+      about:
+      - lin.positive.perron-dominant.proof
+      needs: []
+      world: averages of complex numbers
+      load: 2
+    form: choice
+    question: A matrix $B$ has positive entries, and each row has the sum $1$. Why can $-1$ not be an eigenvalue?
+    options:
+    - A coordinate of greatest absolute value would be sent to its opposite, but an average with positive weights is on the border only if all points are equal.
+    - Because $B$ has no negative entry, so no eigenvalue is negative.
+    - Because the eigenvalues of $B$ have the sum $1$.
+    - Because $B$ is invertible.
+    notes:
+    - ''
+    - Negative eigenvalues are possible. The rows $(\frac14, \frac34)$ and $(\frac34, \frac14)$ give $-\frac12$.
+    - The sums of the rows are $1$. The sum of the eigenvalues is the trace.
+    - It need not be. And this would exclude $0$, not $-1$.
+    answer: 0
+    explanation: If $Bz = -z$ and $|z_i|$ is greatest, then $-z_i$ is an average of the $z_j$ with positive weights, and it lies on the border of the disc.
+      So all $z_j$ are $-z_i$, also $z_i$ itself. This gives $z_i = 0$. Two rows $(0, 1)$ and $(1, 0)$ have the eigenvalue $-1$, but there two weights are
+      $0$.
+    lean: *id001

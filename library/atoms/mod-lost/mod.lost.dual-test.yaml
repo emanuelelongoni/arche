@@ -1,0 +1,27 @@
+id: mod.lost.dual-test
+kind: statement
+cluster: mod-lost
+status: draft
+title: Maps to the fractions modulo 1 see everything
+gist: A sequence of abelian groups is exact exactly if the reversed sequence of the homomorphisms to Q/Z is exact.
+body: |-
+  For an abelian group $A$ let $A^*=\operatorname{Hom}(A,\mathbb Q/\mathbb Z)$, and for a homomorphism $f:A\to B$ let $f^*:B^*\to A^*$, $\chi\mapsto\chi f$.
+
+  (a) For every $a\ne0$ in $A$ there is $\chi\in A^*$ with $\chi(a)\ne0$.
+
+  (b) Homomorphisms $A\xrightarrow fB\xrightarrow gC$ form an exact sequence at $B$ if and only if $C^*\xrightarrow{g^*}B^*\xrightarrow{f^*}A^*$ is exact at $B^*$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.baer
+  capability: read
+  reason: Injective modules.
+- atom: mod.exact.sequence
+  capability: read
+  reason: Exact sequences.
+relations:
+- relation: contrasts-with
+  target: mod.exact.hom
+  reason: There one end may be lost. For maps to Q/Z nothing is lost, and nothing is hidden.

@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The condition in the statement is equality of cycle types of $\sigma$ and $\tau$.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: The question concerns the cyclic subgroups $\langle\sigma\rangle$ and $\langle\tau\rangle$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: It asks whether these cyclic subgroups are conjugate in $S_n$.

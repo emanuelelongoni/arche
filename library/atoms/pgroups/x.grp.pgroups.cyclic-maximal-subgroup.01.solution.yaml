@@ -29,6 +29,25 @@ references:
 - grp.homs.aut-of-cyclic
 - grp.pgroups.units-mod-prime-power
 - grp.zoo.units-mod-n
+requires:
+- atom: grp.pgroups.units-mod-prime-power
+  capability: apply
+  reason: Parts 2 and 3 give the involutions modulo $16$ and the elements of order $2$ and $3$ modulo $9$ and $27$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It rules out elements of order $3$ in the unit groups modulo $8$ and $16$, whose orders $4$ and $8$ are not divisible by $3$.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: It gives that the order of $2$ divides $18$ modulo $27$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It turns $2^6=64\equiv10$ and $2^9\equiv26$ into the statement that the order of $2$ divides neither $6$ nor $9$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It gives the orders of $2^3$, $2^2$, $2^4$, $2^9$, $2^6$ and $2^{12}$ used in the lists.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: It rules out cyclicity modulo $8$ and $16$, where no element reaches the unit-group orders $4$ and $8$.
 annotations:
   technique_note:
   - None from the registry. The solution computes powers and reads the rest off the theorem on units.

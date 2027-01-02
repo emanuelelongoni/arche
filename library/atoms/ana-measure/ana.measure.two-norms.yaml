@@ -1,0 +1,18 @@
+id: ana.measure.two-norms
+kind: statement
+cluster: ana-measure
+status: draft
+title: Two complete norms
+gist: If a vector space is complete for two norms and one is bounded by the other, they are equivalent.
+body: |-
+  (a) Let $V$ be a vector space over $\mathbb R$ or $\mathbb C$ that is complete for each of the norms $\|\cdot\|$ and $\|\cdot\|'$, and let $C$ be a number with $\|x\|'\le C\|x\|$ for all $x\in V$. Then there is $C'$ with $\|x\|\le C'\|x\|'$ for all $x\in V$.
+
+  (b) Let $\|\cdot\|'$ be a norm for which the space of the continuous functions $f:[0,1]\to\mathbb R$ is complete, and suppose that $\|f_n-f\|'\to0$ always implies $f_n(t)\to f(t)$ for every $t$. Then there are $C,C'>0$ with $\|f\|'\le C\max|f|$ and $\max|f|\le C'\|f\|'$ for all $f$.
+source:
+  path: docs/proposals/levels/designs/banach.yaml
+  original: true
+references: []
+requires:
+- atom: ana.measure.open-mapping
+  capability: state
+  reason: Know when an inverse map is continuous.

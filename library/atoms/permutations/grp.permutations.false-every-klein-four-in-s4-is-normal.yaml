@@ -11,3 +11,13 @@ source:
   first: 469
   last: 477
 references: []
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The claim asks for subgroups of $S_4$ isomorphic to the Klein four-group, so the reader needs the identity and the three nonidentity elements whose products define that group.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The claim speaks of a subgroup of $S_4$ isomorphic to the Klein four-group, so the reader needs the condition that an isomorphism preserves the group operation.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim asks whether every such subgroup is normal in $S_4$, so the reader needs the condition that every conjugate of each element stays in the subgroup.

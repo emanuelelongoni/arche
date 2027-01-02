@@ -41,6 +41,40 @@ references:
 - grp.pgroups.frattini-of-p-group
 - tech.do-linear-algebra-over-fp
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: For the abelian $2$-groups $C_8$ and $C_4 \times C_2$, the theorem gives $\Phi(A)=A^2$, which yields the displayed $\Phi$ in their rows.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The values $|GL_1(\mathbb{F}_2)| = 1$, $|GL_2(\mathbb{F}_2)| = 6$ and $|GL_3(\mathbb{F}_2)| = 168$ are read from the order formula.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: For $C_8$ the computation of $\mathrm{Aut}(C_8)$ as the unit group modulo $8$ of order $4$ uses the description of its automorphisms.
+- atom: grp.nilpotent.eg-aut-of-c2-x-c4
+  capability: apply
+  reason: The row for $C_4 \times C_2$ takes $|\mathrm{Aut}| = 8$ from this example.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: 'Every automorphism preserves element orders, which is why it maps $\Omega = \lbrace g : 2g = 0 \rbrace$ onto itself.'
+- atom: grp.pgroups.elementary-abelian-automorphisms
+  capability: apply
+  reason: For $C_2^3$ the equality $\mathrm{Aut} = GL_3(\mathbb{F}_2)$ uses the description of automorphisms of an elementary abelian group by invertible matrices.
+- atom: grp.zoo.d4-automorphisms
+  capability: apply
+  reason: The row for $D_4$ uses $|\mathrm{Aut}(D_4)| = 8$ and the possible images of $r$ and $s$ to see that the image on $P/\Phi$ has order $2$.
+- atom: grp.nilpotent.eg-q8-on-its-frattini-quotient
+  capability: apply
+  reason: The whole $Q_8$ row is delegated to this example of its automorphism group on the Frattini quotient.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The count of elements of order $8$ and of order $2$ in $C_8 \times C_2$ uses how the order of $(a, b)$ is read from its coordinates.
+- atom: grp.products.homs-out-of-product
+  capability: apply
+  reason: The assertion that all $16$ choices of images of $x$ and $y$ are automorphisms uses that maps out of $C_8 \times C_2$ are determined by maps on the two factors.
+- atom: grp.homs.homs-from-finite-cyclic
+  capability: apply
+  reason: Choosing the displayed image of order $8$ and of order $2$ defines homomorphisms from the two cyclic factors of $C_8 \times C_2$.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]], [[tech.do-linear-algebra-over-fp]].'

@@ -26,6 +26,22 @@ references:
 - grp.cosets.core
 - grp.nilpotent.frattini-subgroup
 - tech.combine-all-conjugates
+requires:
+- atom: grp.cosets.index
+  capability: apply
+  reason: The proof establishes $[G:f(L)]=[G:L]=n$, so the definition of index and the coset count are used.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The chain starts with $gL=g'L$ exactly when $g^{-1}g'\in L$, the criterion for equality of left cosets.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The third equivalence uses $f(g)^{-1}f(g')\in f(L)$ and the fact that $f$ respects inverses and products.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The hypothesis $f\in Aut(G)$ supplies injectivity, surjectivity and the inverse used throughout.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The equality $f(M)=M$ is exactly the condition needed for $M$ to be characteristic.
 annotations:
   technique_note:
   - '[[tech.combine-all-conjugates]]: $M$ is the intersection of a family of subgroups that every automorphism

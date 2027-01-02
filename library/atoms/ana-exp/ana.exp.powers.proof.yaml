@@ -1,0 +1,95 @@
+id: ana.exp.powers.proof
+kind: proof
+cluster: ana-exp
+status: draft
+title: From fractions to all numbers
+gist: The rule fixes the values at fractions, and the order leaves only one value for every other place.
+body: |-
+  *The idea*
+
+  The rule alone gives the values at all fractions. Between them there is no room, because near each place the values at a fraction below it and a fraction above it can be brought as close together as one likes.
+
+  *The argument*
+
+  *Step 1.* The rule fixes the values at the fractions. Let $f$ obey the rule with $f(1)=a$. Then $f(x)f(1-x)=a\ne0$, so $f(x)\ne0$, and $f(x)=f(\frac x2)^2>0$. From $f(0)=f(0)^2$ we get $f(0)=1$, and so $f(-x)=\frac1{f(x)}$. Hence $f(p)=a^p$ for every integer $p$, and $f(\frac pq)^q=f(p)=a^p$. A positive number $b$ has exactly one positive $q$-th root, for $t\mapsto t^q$ is continuous and strictly increasing for $t\ge0$, it is $0$ at $0$, and it is larger than $b$ at $1+b$. So $f(\frac pq)=(\sqrt[q]a)^p$.
+
+  *Step 2.* On the fractions there is such a function. For a fraction $r=\frac pq$ put $a^r=(\sqrt[q]a)^p$. This is the only positive number whose $q$-th power is $a^p$. If $r=\frac{p'}{q'}$ too, the $qq'$-th powers of both numbers are $a^{pq'}=a^{p'q}$, so they are equal. The numbers $a^ra^s$ and $a^{r+s}$ are positive and have the same power with the exponent $qq'$, if $q$ and $q'$ are denominators of $r$ and $s$. So they are equal. If $a>1$, then $a^r>1$ for $r>0$, hence $a^s=a^{s-r}a^r>a^r$ for $s>r$.
+
+  *Step 3.* For $a>1$ the values at the fractions leave no gap. By Bernoulli's inequality $a=\bigl(1+(\sqrt[n]a-1)\bigr)^n\ge1+n(\sqrt[n]a-1)$, so $0<\sqrt[n]a-1\le\frac{a-1}n$. Let $x$ be a real number and $m>x+1$ an integer. For every $n\ge1$ there are fractions $r<x<s$ with $s-r=\frac1n$. Then $a^s-a^r=a^r(\sqrt[n]a-1)\le a^m\,\frac{a-1}n$. So exactly one number lies above all $a^r$ with a fraction $r<x$ and below all $a^s$ with a fraction $s>x$. For a fraction $x$ it is $a^x$. Call it $a^x$ for all $x$. A monotone $f$ as in (a) has $f(0)=1<a=f(1)$, so it does not fall, and its value at $x$ must be this number.
+
+  *Step 4.* The function $x\mapsto a^x$ with $a>1$ increases strictly and obeys the rule. If $x<y$, take fractions with $x<r<s<y$. Then $a^x\le a^r<a^s\le a^y$. For the rule take fractions $r<x<s$ and $t<y<u$ with $s-r=u-t=\frac1n$. The numbers $a^xa^y$ and $a^{x+y}$ both lie between $a^{r+t}$ and $a^{s+u}$, whose quotient is $(\sqrt[n]a)^2$. So the quotient of the two numbers lies between $(\sqrt[n]a)^{-2}$ and $(\sqrt[n]a)^2$ for every $n$. By Step 3 it is $1$.
+
+  *Step 5.* For $a\le1$ there is exactly one such function too. If $a<1$, then $f$ is a function as in (a) for $a$ exactly if $\frac1f$ is one for $\frac1a>1$. If $a=1$, all values at fractions are $1$, and a monotone function with this property is constant. The constant $1$ obeys the rule.
+
+  *Step 6.* Part (b) holds. Let $a>1$. For $|h|\le\frac1n$ the number $a^h$ lies between $(\sqrt[n]a)^{-1}$ and $\sqrt[n]a$, so $a^h\to1$ for $h\to0$, and $a^{x+h}=a^xa^h\to a^x$. Since $a^n\ge1+n(a-1)$ grows beyond every bound and $a^{-n}$ tends to $0$, every positive number lies between two values, and it is a value by the intermediate value theorem. For $a<1$ use $\frac1a$.
+
+  *Step 7.* Parts (c) and (d) hold. A continuous function that obeys the rule has the values of Step 1 at the fractions, as $a^x$ has. Two continuous functions that agree at all fractions are equal, since every real number is a limit of fractions. This is (c). The function $x\mapsto a^xb^x$ is continuous, obeys the rule and has the value $ab$ at $1$. By (c) it is $(ab)^x$. For a fixed $x$ the function $y\mapsto a^{xy}$ is continuous, obeys the rule and has the value $a^x$ at $1$. So it is $(a^x)^y$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/growing.yaml
+  original: true
+references: []
+proves: ana.exp.powers
+requires:
+- atom: ana.line.supremum
+  capability: apply
+  reason: Find a number between the values at the smaller and at the larger fractions.
+- atom: ana.line.dense
+  capability: apply
+  reason: Between two real numbers there is a fraction.
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: A continuous function takes every value between two of its values.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The values at fractions
+  output: The rule fixes the values at the fractions.
+- id: s2
+  title: The fractions are enough to begin
+  output: On the fractions there is such a function.
+- id: s3
+  title: No gap
+  output: For $a>1$ the values at the fractions leave no gap.
+  after:
+  - s2
+- id: s4
+  title: The rule for all numbers
+  output: The function $x\mapsto a^x$ with $a>1$ increases strictly and obeys the rule.
+  after:
+  - s2
+  - s3
+- id: s5
+  title: Falling functions
+  output: For $a\le1$ there is exactly one such function too.
+  after:
+  - s1
+  - s3
+  - s4
+- id: s6
+  title: Every positive value
+  output: Part (b) holds.
+  after:
+  - s3
+  - s4
+- id: s7
+  title: Continuous instead of monotone
+  output: Parts (c) and (d) hold.
+  after:
+  - s1
+  - s6
+hypotheses:
+- hypothesis: f is monotone
+  used_in:
+  - s3
+  - s5
+  note: Only the uniqueness and the choice of the value at irrational places use it.
+- hypothesis: a > 0
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s5

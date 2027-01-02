@@ -3,9 +3,11 @@ id: dev.ring.splitting.finite.local-pieces
 title: What does a finite commutative ring fall into?
 status: draft
 commission: finite-rings in docs/proposals/levels/designs/split-ring.yaml
+raised: 2026-12-27
+mathematics-changed: no
 purpose: >-
   For a reader who knows how a central idempotent splits a ring: how to find the last pieces of a finite commutative
-  ring, why every element of such a piece is a unit or nilpotent, why there is only one way to come to the end, and
+  ring, why every element of such a piece is a unit or nilpotent, why every way of splitting comes to the same end, and
   what can happen in an infinite ring.
 assumes:
   - {atom: ring.split.product, capability: apply}
@@ -77,6 +79,8 @@ So in a finite ring every element has an idempotent among its powers $a^n$ with 
 
 ::drills powers-that-stop
 
+::live ring-splitting/circle
+
 ## What the pieces are called
 
 In $\mathbb{Z}/8$ the units are $1, 3, 5, 7$, and the even numbers are nilpotent. The even numbers form an ideal. It contains every other ideal except the whole ring, because an ideal with a unit in it contains $1$.
@@ -117,7 +121,7 @@ In the step from (b) to (c). We used that the powers of an element repeat. In th
 Let $R$ be a finite commutative ring. Then $R$ is a direct sum of finitely many ideals, each of which is a local ring. So it is isomorphic to a product of finitely many finite local rings. If $R$ is the zero ring, there are no pieces, and only then.
 :::
 
-We split until no piece has an idempotent besides its zero and its identity. By the step from (b) to (a), each piece is then local.
+The zero ring is the sum of no pieces. If $R$ is not the zero ring, we split until no piece has an idempotent besides its zero and its identity. No piece is the zero ring, so by the step from (b) to (a) each piece is then local.
 
 How many pieces are there? In a product of local rings a list is idempotent exactly when each of its entries is, and in a local ring only $0$ and $1$ are. So the idempotents are the lists of zeros and ones.
 
@@ -135,6 +139,8 @@ So four idempotents mean two pieces, and the eight idempotents modulo $30$ [tell
 ::drills count-idempotents
 
 One may split $\mathbb{Z}/30$ first with $21$, or first with $15$. Does one come to the same pieces in the end?
+
+::live ring-splitting/any-way
 
 :::atom ring.split.finite-unique | The same pieces, whatever the way
 Let $R$ be a commutative ring, and let $R = I_1 \oplus \dots \oplus I_m$ and $R = J_1 \oplus \dots \oplus J_n$ with ideals that are local rings. Then $m = n$, and the ideals $J_1, \dots, J_n$ are the ideals $I_1, \dots, I_m$, perhaps in another order.

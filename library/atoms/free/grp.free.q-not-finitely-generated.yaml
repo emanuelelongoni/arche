@@ -13,6 +13,19 @@ source:
   first: 144
   last: 150
 references: []
+requires:
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The theorem is about the additive group $\mathbb{Q}$.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Parts 1 and 2 speak of finitely generated subgroups and of $\mathbb{Q}$ being finitely generated.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The statement concerns subgroups of $\mathbb{Q}$ and defines maximal subgroups in terms of subgroups.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part 1 asserts that every finitely generated subgroup of $\mathbb{Q}$ is cyclic.
 relations:
 - relation: illuminates
   target: grp.zoo.q-not-finitely-generated

@@ -18,3 +18,16 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.linear.triangular-and-diagonal-subgroups
+  capability: read
+  reason: The group $U$ is the group of $4\times4$ upper unitriangular matrices over $\mathbb{F}_2$, one of the matrix subgroups described there.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: Parts (a) and (c) ask about the defect of subgroups.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The $j$-th term of the tower is obtained by repeatedly taking normalisers.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Parts (b) and (d) speak of cyclic subgroups.

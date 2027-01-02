@@ -20,3 +20,13 @@ source_proof_group:
 - grp.zoo.dn-normal-subgroups.proof-unions-of-classes
 - grp.zoo.dn-normal-subgroups.proof-test-the-list-on-generators
 references: []
+requires:
+- atom: grp.zoo.dn-normal-subgroups.proof-unions-of-classes
+  capability: read
+  reason: The comparison calls it Proof 1, which uses the classes and treats $n \le 2$ separately.
+- atom: grp.zoo.dn-normal-subgroups.proof-test-the-list-on-generators
+  capability: read
+  reason: The comparison calls it Proof 2, which tests the subgroup list on generators and runs for every $n \ge 1$.
+- atom: grp.zoo.dn-subgroups
+  capability: state
+  reason: The comparison refers to parts 2 and 3 of the subgroup theorem when it says that Proof 1 needs part 2 for the two kinds of subgroup and part 3 to count them.

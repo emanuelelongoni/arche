@@ -14,3 +14,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The question asks for the orders $|\mathrm{Aut}(D_n)|$ at five values of $n$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The quantity $|\mathrm{Aut}(D_n)|$ requires the notion of the automorphism group.
+- atom: grp.zoo.dn-automorphisms
+  capability: read
+  reason: The question's action of $\mathrm{Aut}(D_5)$ on $\mathbb{Z}/5$ is the one supplied by that theorem.
+- atom: grp.actions.action
+  capability: read
+  reason: The requirement that $\mathrm{Aut}(D_5)$ act on $\mathbb{Z}/5$ so as to carry ordered pairs uses the notion of a group action.

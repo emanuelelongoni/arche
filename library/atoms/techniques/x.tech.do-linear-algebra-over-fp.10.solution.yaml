@@ -28,6 +28,31 @@ references:
 - tech.do-linear-algebra-over-fp.eg-burnside-basis
 - tech.do-linear-algebra-over-fp.false-exponent-p-is-enough
 - tech.rule-out-cyclic-central-quotient
+requires:
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: The step in E that the centre is not trivial uses the theorem that a group of prime-power order has non-trivial centre.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: It supplies that the centre consists of elements commuting with everything, which is what the quoted step (A) uses to conclude abelianness.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The restriction in E to the two possible orders of the centre uses Lagrange's theorem for the subgroup $Z$ of $G$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The assertion in D that a quotient of prime order is cyclic uses the fact that every group of prime order is cyclic.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: The step from a cyclic quotient $G/Z$ to abelianness of $G$ is exactly this theorem.
+- atom: grp.classification.order-27-nonabelian-with-element-of-order-nine
+  capability: apply
+  reason: The counterexample $C_9 \rtimes C_3$ of order $27$ has an element of order $9$, refuting the claim in C.
+- atom: tech.do-linear-algebra-over-fp.eg-burnside-basis
+  capability: apply
+  reason: It gives $\Phi(G)=G'G^p$ for the finite $p$-group, so dimension $3$ for $G/\Phi(G)$ would force $\Phi(G)$ to be trivial and hence $G'=1$.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: If $G'$ were trivial, every commutator would be the identity and $G$ would be abelian, contradicting the hypothesis used to reject line (F).
 annotations:
   technique_note:
   - '[[tech.rule-out-cyclic-central-quotient]].'

@@ -13,3 +13,19 @@ source:
 refutes: grp.extensions.false-squares-of-lifts-additive
 references:
 - grp.extensions.commutator-pairing
+requires:
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: The quaternion group is presented as a central extension over its centre, so the definition of a central extension is needed.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The quotient elements $e_1$ and $e_2$ lie in $V_4$, whose addition is used to test additivity.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The witness works with the elements of order four in $Q_8$, whose definition is needed.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The squares of the elements over $e_1$ and $e_2$ and the square over the sum of $e_1$ and $e_2$ are read from the multiplication theorem for $Q_8$.
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: This theorem identifies the quotient of $Q_8$ by its centre with $V_4$, which justifies the two quotient images used in the witness.

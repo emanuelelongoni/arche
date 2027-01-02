@@ -25,6 +25,31 @@ references:
 - grp.linear.sl2-over-the-integers
 - grp.linear.transvections-generate
 - tech.check-on-generators
+requires:
+- atom: grp.linear.elementary-matrix-relations
+  capability: apply
+  reason: Part 1 gives $E_{12}(1)^k=E_{12}(k)$ and $E_{12}(1/k)^{-1}E_{12}(1/l)=E_{12}(1/l-1/k)$ used in (a) and (c).
+- atom: grp.linear.transvections-generate
+  capability: apply
+  reason: It says that the elementary transvections generate $SL_2(\mathbb F_p)$ in (a), and the same generation underlies (b).
+- atom: grp.linear.order-of-sl
+  capability: apply
+  reason: It gives the orders $60$, $720$, $6$ and $24$ and the quotient $p^2(p^4-1)/(p(p^2-1))$ used for the indices.
+- atom: grp.linear.special-linear-group
+  capability: apply
+  reason: The closure of determinant-one matrices over the prime field under products and inverses, with inverse rows $(d,-b),(-c,a)$, is the subgroup argument in (b).
+- atom: grp.linear.sl2-over-the-integers
+  capability: apply
+  reason: It shows that the subgroup in $SL_2(\mathbb Q)$ contains and is contained in $SL_2(\mathbb Z)$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It converts the finite orders $6$ in $60$ and $24$ in $720$ into the indices $10$ and $30$.
+- atom: grp.cosets.index
+  capability: apply
+  reason: The infinitely many matrices $E_{12}(1/k)$ lie in distinct cosets, so the index in (c) is infinite.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: It is the criterion that two elements lie in the same coset of $SL_2(\mathbb Z)$ exactly when their quotient lies in it, used to separate the matrices $E_{12}(1/k)$.
 annotations:
   technique_note:
   - '[[tech.check-on-generators]] in (b) and (c): a subgroup that contains the generators contains what

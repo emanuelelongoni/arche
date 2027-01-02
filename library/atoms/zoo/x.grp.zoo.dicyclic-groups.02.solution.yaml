@@ -18,9 +18,24 @@ references:
 - grp.sylow.order-pq
 - grp.zoo.dn
 - tech.rewrite-to-a-normal-form
+requires:
+- atom: grp.zoo.dicn
+  capability: apply
+  reason: The relations $ba^k = a^{-k}b$ and $b^2 = a^5$ of $\mathrm{Dic}_5$ rewrite each product in the required form.
+- atom: grp.zoo.dicn-uniqueness
+  capability: apply
+  reason: The answer $a^2b$, like the others, is the unique normal form of an element of $\mathrm{Dic}_5$.
+- atom: grp.foundations.identity-and-inverse-unique-right-inverse
+  capability: apply
+  reason: The solution finds $(a^7b)(a^kb) = a^{7-k+5}$, which is $e$ when $k \equiv 12 \equiv 2$ modulo $10$, and so takes $a^2b$ as the inverse.
 annotations:
   technique_note:
   - '[[tech.rewrite-to-a-normal-form]].'
   related_uses:
-  - Products in a dihedral group are computed the same way from $sr = r^{-1}s$ ([[grp.zoo.dn]]); so are
-    products in the groups of order $pq$ ([[grp.sylow.order-pq]]).
+  - Products in a dihedral group are computed the same way from $sr = r^{-1}s$ ([[grp.zoo.dn]]); so are products
+    in the groups of order $pq$ ([[grp.sylow.order-pq]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B13.lean
+  declaration: Arche.Lessons.Sol.L8.B13.dic5_products
+  scope: All four products in Dic_5 have the stated normal forms, a has order 10, b^2 = a^5, b a^k = a^-k b, and
+    (a^7 b)(a^k b) = 1 exactly for k = 2 among k below 10.

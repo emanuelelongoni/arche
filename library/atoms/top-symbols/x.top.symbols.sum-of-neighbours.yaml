@@ -1,0 +1,29 @@
+id: x.top.symbols.sum-of-neighbours
+kind: problem
+cluster: top-symbols
+status: draft
+title: A code that nobody can undo
+gist: Adding neighbours modulo two reaches every sequence, but no code with a window leads back, not even to one
+  of the sources.
+body: |-
+  Let $\varphi:\{0,1\}^{\mathbb Z}\to\{0,1\}^{\mathbb Z}$ be given by $\varphi(x)_i=x_i+x_{i+1}$ modulo $2$.
+
+  (a) Show that $\varphi$ is a block code and that every sequence has exactly two sources under $\varphi$.
+
+  (b) Show that there is no block code $\psi$ with $\varphi(\psi(y))=y$ for all $y$.
+
+  (c) One can choose a source $x$ of $y$ by asking for $x_0=0$. Which property of a block code does this choice lack?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.symbolic.hedlund
+  capability: apply
+  reason: Know that block codes are the continuous maps that commute with the shift.
+exercises:
+- atom: top.symbolic.hedlund
+  capability: apply
+cue: named
+difficulty:
+- idea

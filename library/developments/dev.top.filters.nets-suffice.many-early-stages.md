@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-does-one-converge-without-counting" of the inquiry "convergence" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.filters.nets-suffice.many-early-stages/checks/
 mathematics: dev.top.filters.nets-suffice.many-early-stages/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -43,7 +45,7 @@ A proof that uses the second breaks, and the numbers $2^{-n}$ show that the theo
 
 Something remains of the theorem. A convergent net of real numbers is bounded *from some stage on*.
 
-The third use is the interesting one. It is why sequences find so much on the line and [so little among the lamps][^lamps]. A list of demands can be met one after the other. If no list of demands is enough to take care of all the others, then counting is no help. But who says that we must count?
+The third use is the interesting one. It is why sequences find so much on the line and [so little among the lamps][^lamps]. A list of demands can be met one after the other. If no list of demands is enough to take care of all the others, then this way of choosing is closed, and there may be no sequence that does what we want. But who says that we must count?
 
 [^lamps]: A lamp for every real number. Pictures with countably many lamps on come as near as one likes to "all on", and no sequence of them converges to it. [What can sequences see?](/read/dev.top.filters.first-countable.a-lamp-for-every-number)
 
@@ -90,6 +92,8 @@ Let $(x_i)$ be a net in a space $X$. A point $x$ is a *cluster point* of the net
 :::
 
 To converge to $x$ means: *from some stage on, always* in $U$. To have the cluster point $x$ means: *after each stage, once more* in $U$. A net that converges to $x$ has the cluster point $x$, since any stage and the one from which on it stays in $U$ have a common later one.
+
+::live top-filters/own-return
 
 In the example one can leave out all the $-1$, and what remains converges to $1$. Is that always possible? Let us try it with any net and a cluster point $x$ of it. Take an open set $U$ around $x$. We keep the stages $i$ at which $x_i$ is in $U$, and leave out the others. After each stage there is one that we have kept. But now what remains is always in $U$, and that is all we know. For a smaller open set $V$ we should perhaps have kept fewer stages. If we ask for *all* open sets at once, perhaps no stage is left, for the net need never be exactly at $x$.
 
@@ -195,7 +199,7 @@ For the second part, compute the limit for fixed $m$ and $n \to \infty$, and the
 
 *Second part.* No. For fixed $m$ we have $\frac m{m + n} \to 0$ for $n \to \infty$. If the net converged to $L$, the first part would give $L = 0$. With the roles of $m$ and $n$ exchanged, the first part holds as well. For fixed $n$ we have $\frac m{m + n} \to 1$ for $m \to \infty$, so $L$ would be $1$. If one takes the two limits one after the other, the result depends on which comes first. That is why the net cannot converge.
 
-*Third part.* Let $a_{1n} = n$, and $a_{mn} = 0$ for $m \ge 2$. From the stage $(2, 1)$ on all values are $0$. As for the numbers $2^{-n}$ at all integers, infinitely many stages are not later than $(2, 1)$. If a net converges to $L$, take $(M, N)$ with $\lvert a_{mn} - L \rvert < 1$ from there on. For $m \ge M$ the sequence $a_{m1}, a_{m2}, \dots$ is then bounded, since only its first $N - 1$ members can lie farther away. So only finitely many of these sequences can be unbounded, but any finite number of them can.
+*Third part.* Let $a_{1n} = n$, and $a_{mn} = 0$ for $m \ge 2$. From the stage $(2, 1)$ on all values are $0$. As for the numbers $2^{-n}$ at all integers, infinitely many stages are not later than $(2, 1)$. If a net converges to $L$, take $(M, N)$ with $\lvert a_{mn} - L \rvert < 1$ from there on. For $m \ge M$ the sequence $a_{m1}, a_{m2}, \dots$ is then bounded, since only its first $N - 1$ members can lie farther away. So only finitely many of these sequences can be unbounded, but any finite number $k$ of them can: let $a_{mn} = n$ for $m \le k$, and $a_{mn} = 0$ for $m > k$. From the stage $(k + 1, 1)$ on all values are $0$.
 :::
 
 :::write divisors proof | A number, seen by its remainders

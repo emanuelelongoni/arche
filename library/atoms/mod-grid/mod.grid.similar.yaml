@@ -1,0 +1,25 @@
+id: mod.grid.similar
+kind: statement
+cluster: mod-grid
+status: draft
+title: One basis or two
+gist: Two matrices are similar over a ring exactly if t minus the one and t minus the other are equivalent over
+  the polynomials, where rows and columns may be changed independently.
+body: Let $R$ be a commutative ring with $1$, and let $A$ and $B$ be $n\times n$ matrices over $R$ with $n\ge1$.
+  There is an invertible matrix $P$ over $R$ with $PAP^{-1}=B$ if and only if there are invertible matrices $U$
+  and $V$ over $R[t]$ with $U(tI-A)V=tI-B$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.balance.linear
+  capability: read
+  reason: Modules and linear maps over a commutative ring.
+- atom: lin.annihilate.submodules
+  capability: read
+  reason: A space with an operator is a module over the polynomials.
+relations:
+- relation: illuminates
+  target: lin.annihilate.submodules
+  reason: Similar matrices are isomorphic modules over the polynomials, and here these modules are given by relations.

@@ -12,3 +12,10 @@ source:
   last: 413
 refutes: grp.order.false-order-of-a-coset
 references: []
+requires:
+- atom: grp.cosets.coset
+  capability: apply
+  reason: In $G = H = C_2$ the single coset $H$ contains the identity and the other element, so the reader needs the definition of a coset to see that both lie in one coset.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The witness tells the two elements of that coset apart by their orders, $1$ and $2$, so the reader needs the definition of the order of an element.

@@ -13,3 +13,16 @@ source:
 refutes: grp.abelian.false-quotient-type-determined
 references:
 - grp.abelian.subgroup-and-quotient-types
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group is $C_4 \times C_2$, with generators $x$ and $y$ of the two factors.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The subgroups $H = \langle x^2 \rangle$ and $K = \langle y \rangle$ are cyclic, and $G/K$ is shown to be cyclic while $G/H$ is not.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The two objects compared are the quotient groups $G/H$ and $G/K$.
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: It gives the order $4$ of the coset $xK$ and the bound $2$ on the orders in $G/H$.

@@ -17,6 +17,16 @@ references:
 - grp.permutations.an-simple
 - grp.permutations.normal-subgroups-of-sn
 - grp.series.composition-series
+requires:
+- atom: grp.permutations.normal-subgroups-of-sn
+  capability: apply
+  reason: The proof starts from the theorem listing the normal subgroups of $S_5$ as $1$, $A_5$ and $S_5$.
+- atom: grp.permutations.a5-simple
+  capability: apply
+  reason: To know that $A_5$ has only the normal subgroups $1$ and $A_5$, the proof uses simplicity of $A_5$.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The induction follows a subnormal chain and interprets its length as the defect.
 annotations:
   technique_note:
   - None from the registry. The solution walks down a chain using the known lists of normal subgroups.

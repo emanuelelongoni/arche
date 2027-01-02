@@ -13,6 +13,22 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: geo.convex.birkhoff
+  capability: read
+  reason: The comparison concerns the set of doubly stochastic matrices, permutation matrices and their decomposition.
+- atom: geo.convex.extreme
+  capability: read
+  reason: The first proof and its description use extreme points and the decomposition of a convex set into them.
+- atom: comb.order.regular
+  capability: read
+  reason: The final sentence about a regular bipartite graph splitting into matchings uses the regular bipartite graph notion and perfect-matching statement.
+- atom: comb.matchings.matching
+  capability: read
+  reason: The conclusion that a regular bipartite graph splits into matchings uses the definition of a matching.
+- atom: comb.graphs.bipartite
+  capability: read
+  reason: The graph in the final comparison is said to be bipartite, which requires the bipartite graph distinction.
 compares:
 - geo.convex.birkhoff.proof
 - geo.convex.birkhoff.proof-by-hall

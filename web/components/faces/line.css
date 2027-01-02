@@ -1,0 +1,79 @@
+.face[data-face="line"] {
+  --ground: #0b0a09;
+  --ink: #fff3e2;
+}
+.line :is(.line__large, .line__small) .katex {
+  color: #ff7a1a;
+}
+.line__of {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 40px;
+  margin: 0;
+  padding: max(1.4vw, 14px) var(--edge) 0;
+  font: 400 clamp(24px, 2.6vw, 44px) / 1.15 var(--serif);
+}
+.line__of a {
+  padding: 8px 0;
+}
+.line__of a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.line__large {
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0 var(--edge);
+  font: 400 min(62vh, 46vw) / 1.42 var(--serif);
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  cursor: grab;
+  user-select: none;
+  scrollbar-width: none;
+}
+.line__large:active {
+  cursor: grabbing;
+}
+.line__large:focus-visible {
+  outline-offset: -4px;
+}
+.line__large [data-w] {
+  position: relative;
+}
+.line__large .katex {
+  font-size: 1em;
+  letter-spacing: 0;
+}
+.line__large a {
+  text-decoration: underline;
+  text-decoration-thickness: 0.022em;
+  text-underline-offset: 0.12em;
+}
+.line__small {
+  padding: 2vh var(--edge) 1vh;
+  font: 400 clamp(18px, 1.7vw, 27px) / 1.5 var(--serif);
+}
+.line__small [data-w] {
+  position: relative;
+  opacity: 0.75;
+  cursor: pointer;
+}
+.line__small u {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.line__small .katex {
+  font-size: 1em;
+}
+.line__small .is-on {
+  opacity: 1;
+  background: #fff3e2;
+  color: #0b0a09;
+  box-shadow: 0 0 0 3px #fff3e2;
+}
+.line .line__small .is-on .katex {
+  color: #b34700;
+}

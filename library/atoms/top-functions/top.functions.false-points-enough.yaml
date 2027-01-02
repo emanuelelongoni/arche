@@ -1,0 +1,16 @@
+id: top.functions.false-points-enough
+kind: refuted-claim
+cluster: top-functions
+status: draft
+title: Is a space on which functions tell points apart a part of a cube?
+gist: The values of all functions may determine every point and still say that a sequence converges which does not.
+body: Let $X$ be a topological space such that for any two points $x\ne y$ there is a continuous function $f:X\to[0,1]$
+  with $f(x)\ne f(y)$. Then $X$ is homeomorphic to a subspace of a cube $[0,1]^I$ for some set $I$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.metrisation.completely-regular
+  capability: read
+  reason: There the functions tell points from closed sets.

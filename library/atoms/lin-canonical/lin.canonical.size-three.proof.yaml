@@ -1,0 +1,49 @@
+id: lin.canonical.size-three.proof
+kind: proof
+cluster: lin-canonical
+status: draft
+title: The list has at most one free place
+gist: The minimal polynomial is the last member of the list, and too little degree is left for a choice.
+body: |-
+  *The argument*
+
+  *Step 1.* If $B=P^{-1}AP$, then $A$ and $B$ have the same characteristic polynomial and the same minimal polynomial. We have $tI-B=P^{-1}(tI-A)P$, and $h(B)=P^{-1}h(A)P$ for every polynomial $h$.
+
+  *Step 2.* If $n\le3$, the list $f_1\mid\cdots\mid f_k$ of a matrix $A$ is determined by $\chi_A$ and $\mu_A$. By [[mod.pid.rational-form]] $f_k=\mu_A$ and $f_1\cdots f_k=\chi_A$, and no member is constant. If $\deg\mu_A=n$, the list is $\mu_A$ alone. If $\deg\mu_A=1$, all members divide $\mu_A$ and are equal to it, so the list consists of $n$ times $\mu_A$. In the remaining case $\deg\mu_A=2$ and $n=3$. The members before the last have degrees with the sum $1$, so there is only one, and it is $\chi_A/\mu_A$.
+
+  *Step 3.* If $A$ and $B$ have the same two polynomials and $n\le3$, they are similar. They have the same list by the second step, and so they are similar by [[mod.pid.rational-form]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: lin.canonical.size-three
+requires:
+- atom: mod.pid.rational-form
+  capability: apply
+  reason: Decide similarity by the list of polynomials, whose last member and product are known.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $B=P^{-1}AP$, then $A$ and $B$ have the same characteristic polynomial and the same minimal polynomial.
+  title: Similar matrices have the same polynomials
+- id: s2
+  output: If $n\le3$, the list $f_1\mid\cdots\mid f_k$ of a matrix $A$ is determined by $\chi_A$ and $\mu_A$.
+  title: The two polynomials determine the list
+- id: s3
+  output: If $A$ and $B$ have the same two polynomials and $n\le3$, they are similar.
+  title: The matrices are similar
+  after:
+  - s2
+hypotheses:
+- hypothesis: $n\le3$
+  used_in:
+  - s2
+  note: For $n=4$ the lists $t,t,t^2$ and $t^2,t^2$ have the same last member and the same product.
+lean:
+  path: lean/Arche/Lessons/Next/LinCanonical/SizeThree.lean
+  declaration: Arche.Lessons.Next.LinCanonical.SizeThree.sizeThree
+  scope: 'The equivalence is formalised for every field and 1≤n≤3 by the three steps of the text: conjugation of
+    polynomials in the matrix, the count of degrees that determines the list from the two polynomials, and similarity
+    of matrices with the same list. The rational canonical form is the certified theorem of the library.'

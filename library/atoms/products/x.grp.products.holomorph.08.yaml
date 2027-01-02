@@ -15,3 +15,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.holomorph
+  capability: read
+  reason: The subgroup $\widehat{K}$ is defined inside $\operatorname{Hol}(G)$ and its normality there is asked.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The question asks for the subgroups $K$ for which $\widehat{K}$ is normal in $\operatorname{Hol}(G)$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The first group to consider is $V_4$.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The factor $\mathbb{Z}/4$ is the additive group of residues modulo $4$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The second group is the direct product $\mathbb{Z}/4 \times \mathbb{Z}/2$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The third group is $D_4$.

@@ -45,21 +45,24 @@ annotations:
   uses_note:
   - '[[grp.free.free-product-normal-form]], [[grp.free.cyclically-reduced-sequence]].'
   packaging:
-  - 'Statement 1 by induction on length; the rest direct ([[tech.cyclically-reduce-first]]). It is the
-    proof [[grp.free.free-groups-torsion-free.proof-powers-of-a-cyclically-reduced-word]] with one new
-    case and one new outcome: a cyclically reduced element of length $1$ can have finite order. Only one
-    proof is given. A second, by letting $P$ act on a tree and showing that a finite subgroup fixes a
-    vertex, needs the tree of a free product, which this lesson does not build; the free-group version
-    of that idea is [[grp.free.free-groups-torsion-free.proof-finite-order-fixes-a-point-of-a-tree]].'
+  - 'Statement 1 by induction on length; the rest direct ([[tech.cyclically-reduce-first]]). It is the proof [[grp.free.free-groups-torsion-free.proof-powers-of-a-cyclically-reduced-word]]
+    with one new case and one new outcome: a cyclically reduced element of length $1$ can have finite order. Only
+    one proof is given. A second, by letting $P$ act on a tree and showing that a finite subgroup fixes a vertex,
+    needs the tree of a free product, which this lesson does not build; the free-group version of that idea is [[grp.free.free-groups-torsion-free.proof-finite-order-fixes-a-point-of-a-tree]].'
 requires:
 - atom: grp.free.cyclically-reduced-sequence
   capability: apply
-  reason: Use the definition to decide when shortening by conjugation has stopped and when powers concatenate
-    without reducing.
+  reason: Use the definition to decide when shortening by conjugation has stopped and when powers concatenate without
+    reducing.
 - atom: grp.free.free-product-reduced-sequences-form-group
   capability: apply
-  reason: Use the explicit group product to shorten a sequence, compare potential first terms and lengths
-    and determine when powers stay reduced.
+  reason: Use the explicit group product to shorten a sequence, compare potential first terms and lengths and determine
+    when powers stay reduced.
 - atom: grp.foundations.order-of-conjugate
   capability: apply
   reason: Preserve order in cyclic reduction and compare the original element with its one-term conjugate.
+lean:
+  path: lean/Arche/Lessons/Astra/FreeFreeProducts1/Torsion.lean
+  declaration: Arche.Lessons.Astra.FreeFreeProducts1.Torsion.certificate
+  scope: Cyclic shortening, exact power words and lengths, torsion and orders including identity, infinite order
+    across factors, infinity and trivial centre

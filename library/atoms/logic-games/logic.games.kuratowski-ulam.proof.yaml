@@ -21,6 +21,22 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: top.base.lists
+  capability: apply
+  reason: The proof uses the nonempty sets $V_1,V_2,\ldots$ of a countable basis of $Y$ and countable bases of $X$ and $Y$.
+- atom: top.base.dense
+  capability: apply
+  reason: It shows that each open set $G_n$ is dense by checking that it meets every nonempty open $U$.
+- atom: top.most.meagre
+  capability: apply
+  reason: The proof works throughout with nowhere dense sets, meagre sets and slices cut out by closed sets.
+- atom: top.built.product
+  capability: apply
+  reason: It uses closed slices $F_x$ in $X\times Y$ and decomposes open sets of the product into sets $U\times V$.
+- atom: set.size.countable-union
+  capability: apply
+  reason: The meagre set $A$ is contained in a countable union of closed sets, and $O$ is a countable union of sets $U\times V$.
 proves: logic.games.kuratowski-ulam
 parts:
 - id: idea

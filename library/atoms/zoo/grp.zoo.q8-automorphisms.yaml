@@ -14,8 +14,36 @@ source:
   first: 185
   last: 192
 references: []
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: It supplies the group $Q_8$ and the distinguished elements $A$, $B$, $C$ used in all four parts.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The theorem describes the automorphism group $\operatorname{Aut}(Q_8)$ and its order.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part 1 classifies the ordered pairs of elements of order $4$ with $y\ne\pm x$.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: Part 2 and part 3 separate the inner automorphisms from all automorphisms.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part 2 identifies the inner automorphism group with $Q_8/Z(Q_8)$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $Q_8/Z(Q_8)$ is the group compared with a Klein four-group.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Part 2 says that the inner automorphisms form a Klein four-group.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Parts 2 and 4 state isomorphism between $Q_8/Z(Q_8)$, a Klein four-group, and between $\operatorname{Aut}(Q_8)$ and $S_4$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part 3 speaks of a homomorphism onto $S_3$ and of its kernel, so the definitions of homomorphism and kernel are needed.
 relations:
 - relation: uses
   target: grp.zoo.gl2-f3
-  reason: Proof B realises Q_8 as a normal subgroup of GL_2(F_3), and conjugation gives Aut(Q_8) as GL_2(F_3)
+  reason: The matrix-conjugation proof realises Q_8 as a normal subgroup of GL_2(F_3), and conjugation gives Aut(Q_8) as GL_2(F_3)
     modulo its scalars.

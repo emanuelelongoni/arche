@@ -5,6 +5,8 @@ status: draft
 commission: the reading "once-for-all" of the inquiry "structures" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.alg.structures.first.once-for-all/checks/
 mathematics: dev.alg.structures.first.once-for-all/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -55,6 +57,8 @@ Look back at the proof and search for a law. Did we need brackets that can be mo
 :::
 
 ::drills over
+
+::live alg-structures/by-value
 
 ## Maps out of a quotient
 
@@ -131,6 +135,8 @@ For groups let $\alpha$ relate the elements of the same coset of a normal subgro
 
 ::drills part
 
+::live alg-structures/touched
+
 ## Dividing twice
 
 Three grades are too many for somebody who only wants to know: passed or not? One can glue "passed" and "good". [So one has divided twice][^twice], first the points into grades, and then the grades into two answers. One could have had it at once.
@@ -201,7 +207,7 @@ Which linear map is $0$ exactly on $U$? Into which space does it go?
 +++
 Let $f(p) = (p(1), p(2))$. This is a linear map from $V$ to $\mathbb{R}^2$. Two polynomials have the same image exactly when their difference lies in $U$. It is onto, for $p = 2 - x$ goes to $(1, 0)$ and $p = x - 1$ to $(0, 1)$. So $V/U \cong \mathbb{R}^2$, and the classes of $2 - x$ and $x - 1$ form a basis. To know a class is to know two values.
 
-For the second question take $f(p) = (p(1), p'(1))$. Here $1$ goes to $(1, 0)$ and $x - 1$ to $(0, 1)$. So the quotient is $\mathbb{R}^2$ again, with the classes of $1$ and $x - 1$ as a basis. [How the two questions belong together](/read/dev.ring.interpolation.crt.three-theorems).
+For the second question take $f(p) = (p(1), p'(1))$. Here $1$ goes to $(1, 0)$ and $x - 1$ to $(0, 1)$. So the quotient is $\mathbb{R}^2$ again, with the classes of $1$ and $x - 1$ as a basis. The two questions belong together. In the first, $U$ consists of the multiples of $(x - 1)(x - 2)$, and in the second of the multiples of $(x - 1)^2$. So both times a class is known from a remainder. [More about values as remainders](/read/dev.ring.interpolation.crt.three-theorems).
 :::
 
 :::write absolute proof | Find the quotient

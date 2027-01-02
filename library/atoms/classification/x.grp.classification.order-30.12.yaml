@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.classification.order-30
+  capability: read
+  reason: The question concerns the four groups of order $30$, which the classification of groups of order $30$ names.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Counting subgroups of order $6$ and of order $10$ requires the notion of a subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The final request asks which of those subgroups are normal, so normality is needed.

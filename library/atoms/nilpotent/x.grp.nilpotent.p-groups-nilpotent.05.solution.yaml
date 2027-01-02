@@ -36,6 +36,34 @@ references:
 - grp.pgroups.central-quotient-of-order-p-squared
 - grp.pgroups.order-p-squared
 - tech.pass-to-quotient-by-centre
+requires:
+- atom: grp.nilpotent.upper-central-series
+  capability: apply
+  reason: The opening step that the upper series of $G/Z(G)$ is $Z_{i+1}/Z(G)$ comes from this definition.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The proof forms the quotient $G/Z(G)$ and uses its order to infer the class of $G$.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: In part (a) the quotient $G/Z(G)$ has order $p^2$, hence is abelian.
+- atom: grp.nilpotent.class-bound-for-p-groups
+  capability: apply
+  reason: In part (b) the quotient has order $p^3$, so its class is at most $2$.
+- atom: grp.nilpotent.pair-d8-and-c2-x-d4
+  capability: apply
+  reason: This supplies the class $3$ example $D_8$ of order $16$ with centre of order $2$.
+- atom: grp.cosets.index
+  capability: apply
+  reason: The examples are checked to have index $8$ in their groups.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The constructed group is checked to have centre $\lbrace(0,z)\rbrace$ of order $8$.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: The conclusion $G'\le Z(G)$ together with non-abelianness shows that the constructed group has class $2$.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The two examples are presented as having class $3$ and class $2$.
 annotations:
   technique_note:
   - '[[tech.pass-to-quotient-by-centre]]: the class of $G$ is read from the class of $G/Z(G)$.'

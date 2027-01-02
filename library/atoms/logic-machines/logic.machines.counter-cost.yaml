@@ -1,0 +1,22 @@
+id: logic.machines.counter-cost
+kind: statement
+cluster: logic-machines
+status: draft
+title: What counting costs
+gist: A single step of a counter can change many digits, but on average fewer than two are changed.
+body: |-
+  Let $b\ge2$ and write numbers in base $b$. For $n\ge0$ let $s(n)$ be the sum of the digits of $n$, and for $n\ge1$ let $z(n)$ be the number of zeros at the end of $n$. A counter goes from $n-1$ to $n$ by changing digits, where the empty places in front count as zeros.
+
+  (a) From $n-1$ to $n$ exactly $z(n)+1$ digits change, and $s(n)=s(n-1)+1-(b-1)z(n)$.
+
+  (b) From $0$ to $n$ the counter changes altogether
+  $$n+\frac{n-s(n)}{b-1}$$
+  digits. For $n\ge1$ this is less than $\frac b{b-1}n\le2n$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: nt.division.exponent
+  capability: read
+  reason: For a prime base the number of zeros at the end is the exponent of this prime.

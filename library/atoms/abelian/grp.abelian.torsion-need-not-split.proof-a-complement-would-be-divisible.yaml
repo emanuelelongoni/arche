@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof A of the theorem on $P = \prod_p \mathbb{Z}/p\mathbb{Z}$ (a complement of $T$ would be divisible).**
+  **Proof of the theorem on $P = \prod_p \mathbb{Z}/p\mathbb{Z}$ (a complement of $T$ would be divisible).**
 
   *Idea.* Away from the coordinate $p$, every element of $P$ can be divided by $p$. So modulo the elements of finite support everything is divisible, while in $P$ itself nothing is divisible by every prime. A complement of $T$ would be a copy of $P/T$ inside $P$.
 
@@ -29,19 +29,19 @@ source:
 cited_uses:
 - atom: grp.abelian.properties-of-sums-of-cyclics
   citation: '[[grp.abelian.torsion-subgroup]] (part 2), [[grp.abelian.sum-of-cyclic-groups]], [[grp.abelian.properties-of-sums-of-cyclics]]
-    (part 1, for the last sentence), that there are infinitely many primes, and inverses modulo a prime.
-    In part 3 the element $y$ is given by a rule once $n''$ is taken to be the least positive inverse
-    of $n$ modulo $p$, so no choice is needed.'
+    (part 1, for the last sentence), that there are infinitely many primes, and inverses modulo a prime. In part
+    3 the element $y$ is given by a rule once $n''$ is taken to be the least positive inverse of $n$ modulo $p$,
+    so no choice is needed.'
 - atom: grp.abelian.sum-of-cyclic-groups
   citation: '[[grp.abelian.torsion-subgroup]] (part 2), [[grp.abelian.sum-of-cyclic-groups]], [[grp.abelian.properties-of-sums-of-cyclics]]
-    (part 1, for the last sentence), that there are infinitely many primes, and inverses modulo a prime.
-    In part 3 the element $y$ is given by a rule once $n''$ is taken to be the least positive inverse
-    of $n$ modulo $p$, so no choice is needed.'
+    (part 1, for the last sentence), that there are infinitely many primes, and inverses modulo a prime. In part
+    3 the element $y$ is given by a rule once $n''$ is taken to be the least positive inverse of $n$ modulo $p$,
+    so no choice is needed.'
 - atom: grp.abelian.torsion-subgroup
   citation: '[[grp.abelian.torsion-subgroup]] (part 2), [[grp.abelian.sum-of-cyclic-groups]], [[grp.abelian.properties-of-sums-of-cyclics]]
-    (part 1, for the last sentence), that there are infinitely many primes, and inverses modulo a prime.
-    In part 3 the element $y$ is given by a rule once $n''$ is taken to be the least positive inverse
-    of $n$ modulo $p$, so no choice is needed.'
+    (part 1, for the last sentence), that there are infinitely many primes, and inverses modulo a prime. In part
+    3 the element $y$ is given by a rule once $n''$ is taken to be the least positive inverse of $n$ modulo $p$,
+    so no choice is needed.'
 proves: grp.abelian.torsion-need-not-split
 scope_review: reconciled
 references:
@@ -51,9 +51,9 @@ references:
 annotations:
   uses_note:
   - '[[grp.abelian.torsion-subgroup]] (part 2), [[grp.abelian.sum-of-cyclic-groups]], [[grp.abelian.properties-of-sums-of-cyclics]]
-    (part 1, for the last sentence), that there are infinitely many primes, and inverses modulo a prime.
-    In part 3 the element $y$ is given by a rule once $n''$ is taken to be the least positive inverse
-    of $n$ modulo $p$, so no choice is needed.'
+    (part 1, for the last sentence), that there are infinitely many primes, and inverses modulo a prime. In part
+    3 the element $y$ is given by a rule once $n''$ is taken to be the least positive inverse of $n$ modulo $p$,
+    so no choice is needed.'
   packaging:
   - Parts 1 to 3 direct; parts 4 and 5 by contradiction.
 requires:
@@ -68,5 +68,11 @@ requires:
   reason: A sum of cyclic groups must have its torsion subgroup as a direct summand.
 - atom: grp.products.internal-direct-product
   capability: apply
-  reason: Any complement to torsion is isomorphic to the quotient, and a direct sum supplies a retraction
-    to its summand.
+  reason: Any complement to torsion is isomorphic to the quotient, and a direct sum supplies a retraction to its
+    summand.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianNotSumsOfCyclics2/Split.lean
+  declaration: Arche.Lessons.Astra.AbelianNotSumsOfCyclics2.Split.certificate
+  scope: All five parts by divisibility of the quotient and the prime-coordinate obstruction. Uses the internal
+    cyclic basis criterion and the two-factor product for a binary direct sum. Also excludes divisibility and finite
+    generation, the latter via uncountability.

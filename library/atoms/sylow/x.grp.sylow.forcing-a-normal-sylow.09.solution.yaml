@@ -25,6 +25,34 @@ references:
 - grp.sylow.p-core
 - tech.act-on-cosets
 - tech.compare-the-order-with-n-factorial
+requires:
+- atom: grp.sylow.p-core
+  capability: apply
+  reason: Every normal $3$-subgroup lies in every Sylow $3$-subgroup, so this gives only $K \le S$ and does not justify the equality $K=S$.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: Step (2) is identified as the action by left multiplication on the four cosets of $S$.
+- atom: grp.permutations.subgroups-of-a4
+  capability: apply
+  reason: In the group $C_3 \times A_4$, the Sylow $3$-subgroups are built using the four subgroups of order $3$ of $A_4$.
+- atom: grp.zoo.a4
+  capability: read
+  reason: The counterexample uses the group $A_4$ of order $12$ inside $C_3 \times A_4$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $G = C_3 \times A_4$ is formed as a direct product.
+- atom: grp.sylow.sylow-of-direct-product
+  capability: apply
+  reason: This identifies the Sylow $3$-subgroups of $C_3 \times A_4$ as the products $C_3 \times T$.
+- atom: grp.cosets.core
+  capability: apply
+  reason: The intersection of the conjugate subgroups is recognised as the core, giving the subgroup $C_3 \times \lbrace e \rbrace$ of order $3$.
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: read
+  reason: The construction uses the cyclic group $C_3$ as one factor of the example.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: The core of a subgroup of order $3$ in $A_4$ is trivial because $A_4$ has no normal subgroup of order $3$.
 annotations:
   technique_note:
   - '[[tech.compare-the-order-with-n-factorial]], [[tech.act-on-cosets]].'

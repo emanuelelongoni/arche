@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question asks about every Sylow subgroup of $G$, so the definition of a Sylow $p$-subgroup is needed.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The hypothesis that every abelian subgroup is cyclic and the conclusion that a Sylow subgroup is cyclic use the definition of a cyclic group.

@@ -64,6 +64,25 @@ theorem exists_projection (hV : Module.finrank ℝ V = 2) {B B' : X} (hB : B ≠
 
 end
 
+/-- The ray from the camera `(0, 0, 1)` to the point `(x, y, 0)` of the floor meets the picture
+plane, where the first coordinate is 1, only in `(1, y/x, 1 - 1/x)`. -/
+theorem picture {x : ℝ} (hx : x ≠ 0) (y : ℝ) (R : ℝ × ℝ × ℝ) :
+    R ∈ line ℝ ((0, 0, 1) : ℝ × ℝ × ℝ) (x, y, 0) ∧ R.1 = 1 ↔ R = (1, y / x, 1 - 1 / x) := by
+  constructor
+  · rintro ⟨⟨t, rfl⟩, h⟩
+    simp only [vsub_eq_sub, vadd_eq_add, Prod.fst_add, Prod.smul_fst, Prod.fst_sub, smul_eq_mul,
+      sub_zero, add_zero] at h
+    have ht : t = 1 / x := by rw [eq_div_iff hx, h]
+    subst ht
+    ext <;> simp [hx]
+    · ring
+    · ring
+  · rintro rfl
+    refine ⟨⟨1 / x, ?_⟩, rfl⟩
+    ext <;> simp [hx]
+    · ring
+    · ring
+
 /-- The claim `m1`. -/
 theorem certificate :
     -- let two lines `AA'` and `BB'` of a real plane be given, and a direction `d` parallel to
@@ -104,8 +123,22 @@ theorem certificate :
       (∀ R : ℝ × ℝ, R ∈ line ℝ (0, 0) ((1, 1 / 2) : ℝ × ℝ) ∧
         R ∈ line ℝ (2, 0) ((0, 2) : ℝ × ℝ) ↔ R = (4 / 3, 2 / 3)) ∧
       -- and `(4/3, 2/3)` is not the midpoint of `(2,0)` and `(1,1)`
-      ((4 / 3, 2 / 3) : ℝ × ℝ) ≠ average ![1 / 2, (1 / 2 : ℝ)] ![(2, 0), (1, 1)] 0) := by
-  constructor
+      ((4 / 3, 2 / 3) : ℝ × ℝ) ≠ average ![1 / 2, (1 / 2 : ℝ)] ![(2, 0), (1, 1)] 0) ∧
+    -- a camera nearby: it is at `(0, 0, 1)`, the floor is the plane `z = 0`, and the picture plane
+    -- is the plane `x = 1`. The picture of the point `(x, y, 0)` is `(1, y/x, 1 - 1/x)`
+    ((∀ x y : ℝ, x ≠ 0 → ∀ R : ℝ × ℝ × ℝ,
+        R ∈ line ℝ ((0, 0, 1) : ℝ × ℝ × ℝ) (x, y, 0) ∧ R.1 = 1 ↔ R = (1, y / x, 1 - 1 / x)) ∧
+      -- the rectangle on the floor with the corners `(1,0)`, `(2,0)`, `(1,1)`, `(2,1)` has a picture
+      -- with four corners `A'`, `B'`, `C'`, `D'`
+      ∃ A' B' C' D' : ℝ × ℝ × ℝ,
+        (∀ R, R ∈ line ℝ ((0, 0, 1) : ℝ × ℝ × ℝ) (1, 0, 0) ∧ R.1 = 1 ↔ R = A') ∧
+        (∀ R, R ∈ line ℝ ((0, 0, 1) : ℝ × ℝ × ℝ) (2, 0, 0) ∧ R.1 = 1 ↔ R = B') ∧
+        (∀ R, R ∈ line ℝ ((0, 0, 1) : ℝ × ℝ × ℝ) (1, 1, 0) ∧ R.1 = 1 ↔ R = C') ∧
+        (∀ R, R ∈ line ℝ ((0, 0, 1) : ℝ × ℝ × ℝ) (2, 1, 0) ∧ R.1 = 1 ↔ R = D') ∧
+        -- which is not a parallelogram, in whatever order one takes the corners
+        A' + D' ≠ B' + C' ∧ A' + B' ≠ C' + D' ∧ A' + C' ≠ B' + D') := by
+  refine ⟨?_, ?_, fun x y hx R => picture hx y R, _, _, _, _, picture one_ne_zero 0,
+    picture two_ne_zero 0, picture one_ne_zero 1, picture two_ne_zero 1, ?_, ?_, ?_⟩
   · intro V X _ _ _ hV A A' B B' d hA hB hdA hdB
     obtain ⟨f, hf, hfR⟩ := exists_projection hV hB hdB
     obtain ⟨g, -, hgR⟩ := exists_projection hV hA hdA
@@ -182,5 +215,8 @@ theorem certificate :
       simp only [average, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one] at h
       have := congrArg Prod.fst h
       norm_num at this
+  all_goals
+    intro h
+    norm_num [Prod.ext_iff] at h
 
 end Arche.Developments.ThreePoints.Claim1

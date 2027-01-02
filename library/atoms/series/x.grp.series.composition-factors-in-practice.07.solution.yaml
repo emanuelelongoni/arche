@@ -19,6 +19,19 @@ references:
 - grp.series.eg-s3-a4-s4
 - grp.series.minimal-normal-subgroup
 - grp.series.unique-composition-series
+requires:
+- atom: grp.series.unique-composition-series
+  capability: apply
+  reason: Part (b) gives uniqueness of the maximal normal subgroup, and part (c) makes any two minimal normal subgroups comparable.
+- atom: grp.series.subnormal-subgroup
+  capability: apply
+  reason: The argument uses that a normal subgroup is in particular subnormal, so the definition of subnormal subgroups is required.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: The normal subgroups of $A_4$, namely $1$, $V_4$ and $A_4$, show that $V_4$ is both its unique maximal and unique minimal normal subgroup.
+- atom: grp.series.eg-s3-a4-s4
+  capability: apply
+  reason: The example shows that $A_4$ has three composition series despite having only one maximal and one minimal normal subgroup.
 annotations:
   technique_note:
   - None from the registry. The solution reads off (b) and (c) of the criterion and tests it on a known

@@ -25,6 +25,25 @@ references:
 - grp.abelian.torsion-subgroup
 - grp.homs.isomorphism-invariants
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.homs.eg-standard-maps
+  capability: apply
+  reason: Part (a) uses $x\mapsto e^x$ as a homomorphism from $(\mathbb{R},+)$ to $(\mathbb{R}_{>0},\times)$ that is bijective with inverse the natural logarithm.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Parts (b) and (d) use that $-1$ has order $2$, that $i$ has order $4$, and that the corresponding orders do not occur in the other group.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Part (b) uses preservation of element orders, while part (c) uses that an isomorphism carries the property of being a square, written additively as being a double.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (c) uses the product-preserving equation for an isomorphism $f$ to obtain $f(x)=f(x/2)^2$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: The parity step from $p^2=2q^2$ to '$p$ even' needs Euclid's lemma for the divisor $2$.
+- atom: grp.foundations.eg-number-systems
+  capability: read
+  reason: The proof uses the additive groups of $\mathbb{Q}$ and $\mathbb{R}$ and the multiplicative groups $\mathbb{R}_{>0}$, $\mathbb{R}^{\times}$ and $\mathbb{C}^{\times}$ set out in this example.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]].'

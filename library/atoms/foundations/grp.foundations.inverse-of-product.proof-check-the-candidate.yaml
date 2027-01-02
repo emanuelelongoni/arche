@@ -24,8 +24,8 @@ source:
   last: 216
 cited_uses:
 - atom: grp.foundations.identity-and-inverse-unique
-  citation: '[[grp.foundations.identity-and-inverse-unique]], and for the last step that products may
-    be written without brackets (`grp.foundations.generalised-associativity`).'
+  citation: '[[grp.foundations.identity-and-inverse-unique]], and for the last step that products may be written
+    without brackets (`grp.foundations.generalised-associativity`).'
 proves: grp.foundations.inverse-of-product
 scope_review: reconciled
 references:
@@ -33,8 +33,8 @@ references:
 - grp.foundations.generalised-associativity
 annotations:
   uses_note:
-  - '[[grp.foundations.identity-and-inverse-unique]], and for the last step that products may be written
-    without brackets (`grp.foundations.generalised-associativity`).'
+  - '[[grp.foundations.identity-and-inverse-unique]], and for the last step that products may be written without
+    brackets (`grp.foundations.generalised-associativity`).'
   packaging:
   - Direct for two factors; induction on the number of factors.
 requires:
@@ -43,5 +43,11 @@ requires:
   reason: Identify a candidate inverse once its product on the left equals the identity.
 - atom: grp.foundations.generalised-associativity
   capability: apply
-  reason: Regroup the candidate product to cancel the middle inverse pair and pass from two factors to
-    any finite list.
+  reason: Regroup the candidate product to cancel the middle inverse pair and pass from two factors to any finite
+    list.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/InverseLaws.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.InverseLaws.inverse_of_product
+  scope: The inverse of an inverse, of a product of two factors, and of a product of any finite list, in any group;
+    the empty list is included as well. Candidates are checked to be left inverses, and the general case is the
+    induction of the prose, which splits off the last factor.

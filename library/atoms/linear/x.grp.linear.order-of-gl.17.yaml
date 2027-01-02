@@ -13,3 +13,10 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The elements to count belong to $GL_2(\mathbb{F}_q)$, so the general linear group must be understood.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question counts elements of order $2$, so the order of an element must be known.

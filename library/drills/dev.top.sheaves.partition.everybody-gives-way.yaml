@@ -1,0 +1,91 @@
+owner: dev.top.sheaves.partition.everybody-gives-way
+piles:
+- name: first-friend
+  title: What stands there now?
+  show: 1
+  place: after the question on what they agree
+  note: '*Adding more and more.* Where the direction of the place is $-45$, the first friend adds $360$, and where it is
+    $45$, nothing. In between the added number falls evenly, by $4$ for each degree.'
+  items:
+  - id: dev.top.sheaves.partition.everybody-gives-way/new-numbers
+    marks: {purpose: follow-the-correction, capability: apply, about: [top.sheaves.partition], needs: [], world: walking
+        around, load: 1, belief: 'The new numbers still agree with the direction, up to whole turns.'}
+    form: numbers
+    question: The first friend had written the numbers from $-75$ to $75$, the direction $x$ of each place. Now the first
+      friend adds to each number $0$ if $x \ge 45$, $360$ if $x \le -45$, and $4 \cdot (45 - x)$ in between. Which numbers
+      stand now at the places where before there stood $-30$, $0$ and $30$?
+    rows:
+    - where $-30$ stood
+    - where $0$ stood
+    - where $30$ stood
+    answer:
+    - 270
+    - 180
+    - 90
+    explanation: At $-30$ the friend adds $4 \cdot 75 = 300$ and gets $270$. At $0$ it is $0 + 180$, and at $30$ it is $30
+      + 4 \cdot 15 = 90$. So while the direction of the place goes from $-45$ to $45$, the new numbers go back from $315$
+      to $45$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopSheavesPartitionEverybodyGivesWay2/Numbers.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopSheavesPartitionEverybodyGivesWay2.Numbers.new_numbers
+      scope: "Checks all three readings and strict decrease from 315 to 45 on the middle arc."
+- name: which-sheaves
+  title: May one take averages?
+  show: 1
+  place: after the question about a third of a turn
+  note: '*Multiply by a weight.* Take a section over $U_k \cap U_i$, multiply it by $\chi_k$ and continue it by $0$. Is
+    the result a section of the same kind over $U_i$? Remember that the weights change from point to point.'
+  items:
+  - id: dev.top.sheaves.partition.everybody-gives-way/average-allowed
+    marks: {purpose: when-averages-work, capability: apply, about: [top.sheaves.partition], needs: [], world: functions
+        on a line, load: 2, belief: 'If sections can be added, one can take averages.'}
+    form: choice
+    many: true
+    question: Let $X$ be the real line, covered by two overlapping open rays, with continuous weights as in the text. For
+      which of these kinds of functions is the average of the differences always a function of the same kind?
+    options:
+    - continuous functions to $\mathbb{R}$
+    - continuous functions to $\mathbb{C}$
+    - functions to $\mathbb{R}$ that are constant near each point
+    - functions to $\mathbb{Z}$ that are constant near each point
+    - continuous functions to $\mathbb{R}$ with the value $0$ at the point $5$, if it is in their domain
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: Continuous functions to $\mathbb{R}$ or to $\mathbb{C}$ remain continuous if one multiplies by a continuous
+      weight, and also the value $0$ at a point remains. But a constant multiplied by a weight that changes is no longer
+      constant near each point, and it takes values that are not whole.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopSheavesPartitionEverybodyGivesWay2/Averages.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopSheavesPartitionEverybodyGivesWay2.Averages.certificate
+      scope: "Real and complex averages stay continuous and preserve vanishing at five. For two overlapping rays, constant integer differences yield an average neither locally constant nor integer valued."
+- name: two-sheets
+  title: Two sheets
+  show: 1
+  place: after the theorem on fractions
+  note: '*The recipe again.* The weights are $w_1 = -2$ and $w_2 = 3$, and their sum is $1$. Put $g_i = w_1s_{1i} + w_2s_{2i}$,
+    with $s_{11} = s_{22} = 0$ and $s_{21} = -s_{12}$.'
+  items:
+  - id: dev.top.sheaves.partition.everybody-gives-way/one-sixth
+    marks: {purpose: average-of-fractions, capability: apply, about: [top.choices.fractions], needs: [], world: fractions,
+      load: 2, belief: The weights have to be between 0 and 1.}
+    form: numbers
+    question: For $g_1$ the denominators that are powers of $2$ are allowed, and for $g_2$ the powers of $3$. Let $s_{12}
+      = \frac56$. Take the averages with the weights $-2$ for the first sheet and $3$ for the second. They are $g_1 = \frac
+      a2$ and $g_2 = \frac b3$, with $g_2 - g_1 = \frac56$. Which integers are $a$ and $b$?
+    rows:
+    - $a$
+    - $b$
+    answer:
+    - -5
+    - -5
+    explanation: We get $g_1 = 3 \cdot s_{21} = -\frac52$ and $g_2 = -2 \cdot s_{12} = -\frac53$. And $-\frac53 + \frac52
+      = \frac56$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopSheavesPartitionEverybodyGivesWay2/Numbers.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopSheavesPartitionEverybodyGivesWay2.Numbers.one_sixth
+      scope: "Checks both weighted averages, the difference 5/6 and the unique integer numerators −5 and −5."

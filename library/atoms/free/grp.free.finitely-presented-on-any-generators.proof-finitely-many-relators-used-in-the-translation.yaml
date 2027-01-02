@@ -63,8 +63,7 @@ annotations:
 requires:
 - atom: grp.free.consequence-of-relations
   capability: apply
-  reason: Find the finite set of relators occurring in a consequence expressing each relator or generator
-    translation.
+  reason: Find the finite set of relators occurring in a consequence expressing each relator or generator translation.
 - atom: grp.free.von-dyck
   capability: apply
   reason: Construct the comparison homomorphisms from the two compatible presentations.
@@ -73,5 +72,12 @@ requires:
   reason: Identify the composite with the original presentation isomorphism.
 - atom: grp.homs.injective-iff-trivial-kernel
   capability: apply
-  reason: Use surjectivity of the intermediate comparison and injectivity of the composite to eliminate
-    the kernel.
+  reason: Use surjectivity of the intermediate comparison and injectivity of the composite to eliminate the kernel.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreePresentations2/FinitelyManyRelators.lean
+  declaration: Arche.Lessons.GroupProofs.FreePresentations2.FinitelyManyRelators.finitely_many_relators
+  scope: 'X is finite, R is any set of words in X, and ⟨X; R⟩ is isomorphic to ⟨Y; S⟩ with Y and S finite; then
+    some finite R₀ ⊆ R has every word of R as a consequence and has the same normal closure as R. The proof is that
+    of the text: the finite set T₀ of translated words, the relators used for it, the maps q and φ, and the injectivity
+    of q. That a consequence uses finitely many relators is proved by induction over the normal closure; the example
+    showing that X must be finite is the separate theorem infinite_alphabet.'

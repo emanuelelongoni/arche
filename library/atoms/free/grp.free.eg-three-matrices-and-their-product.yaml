@@ -19,3 +19,13 @@ references:
 - grp.free.false-three-elements-rank-three
 - grp.free.sanov-subgroup
 - grp.free.universal-property
+requires:
+- atom: grp.free.sanov-subgroup
+  capability: apply
+  reason: It supplies the free pair $a = a_2$, $b = b_2$ and says $\Gamma = \langle a, b \rangle$ is free on $\lbrace a, b \rbrace$.
+- atom: grp.free.universal-property
+  capability: apply
+  reason: It produces the homomorphisms $\theta, \theta'$ with the prescribed images and says two homomorphisms agreeing on $a$ and $b$ are equal, which makes $\theta$ an automorphism.
+- atom: grp.free.free-group
+  capability: read
+  reason: The definition of a free basis shows that an automorphism of $\Gamma$ carries $a, b$ to another basis and that the non-empty reduced word $x\, y\, z^{-1}$ with value $I$ prevents $a, b, c$ from being a basis.

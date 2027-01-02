@@ -20,6 +20,16 @@ source:
 references:
 - grp.order.false-permuting-subgroups-normalise
 - grp.order.union-of-chain-of-subgroups
+requires:
+- atom: grp.foundations.join-of-subgroups
+  capability: read
+  reason: The theorem describes the elements of the join $\bigvee_i H_i$ of a family of subgroups.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Statements 3 and 4 compare the join with the product set $HK$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Statement 4 concludes that $H \vee K = HK$ when one of the two subgroups is normal in $G$.
 relations:
 - relation: same-idea-as
   target: grp.cosets.product-is-subgroup

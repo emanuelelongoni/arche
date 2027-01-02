@@ -24,6 +24,19 @@ source:
   path: docs/commissions/atoms-2026-12/b-number-theory.md
   original: true
 references: []
+requires:
+- atom: ring.multiple.derivative
+  capability: read
+  reason: The polynomial $f'(x)$ and the expansion $f(x+h)=f(x)+h f'(x)+h^2c$ use the formal derivative of a polynomial.
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: Expanding powers of $x+h$ to produce the remainder terms in the two displayed formulas uses the binomial theorem.
+- atom: nt.padic.numbers
+  capability: apply
+  reason: The proof works in the $p$-adic integers, forms a Cauchy sequence there, and takes its limit, so completeness and the bound on $p$-adic integers are used.
+- atom: nt.padic.ultrametric
+  capability: apply
+  reason: The estimates on $f'(x+h)$ and on successive Newton steps use the strong triangle inequality for the $p$-adic absolute value.
 proves: nt.padic.hensel
 parts:
 - id: idea

@@ -15,19 +15,45 @@ source:
 solves: x.grp.zoo.quaternion-group.08
 techniques:
 - atom: tech.let-the-group-act
-  citation: '[[tech.let-the-group-act]]: the embedding is read as an action, and the question becomes
-    one about stabilisers and the kernel.'
+  citation: '[[tech.let-the-group-act]]: the embedding is read as an action, and the question becomes one about
+    stabilisers and the kernel.'
 references:
 - grp.actions.n-factorial
 - grp.actions.orbit-stabiliser-finite-count
 - grp.zoo.q8-minimal-permutation-degree
 - grp.zoo.q8-subgroup-lattice
 - tech.let-the-group-act
+requires:
+- atom: grp.zoo.q8
+  capability: apply
+  reason: The quaternion group $Q_8$ has eight elements, as used when the orbit-stabiliser conclusion bounds the size of the set $X$.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: Step A applies the subgroup lattice to each stabiliser, so the fact supplied there about non-trivial subgroups of $Q_8$ is used.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Step B uses the finite orbit-stabiliser formula with trivial stabiliser to obtain the size of the orbit.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: The faithful-action setup and the contradiction in D use the definition of a faithful action, whereby no element other than the identity fixes every point.
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: Step A places an element in every point stabiliser and step B uses a trivial stabiliser, so the definition of point stabiliser is needed.
+- atom: grp.actions.orbit
+  capability: apply
+  reason: Step B speaks of the orbit of a point and its size, so the notion of orbit under the action is used.
 annotations:
   technique_note:
-  - '[[tech.let-the-group-act]]: the embedding is read as an action, and the question becomes one about
-    stabilisers and the kernel.'
+  - '[[tech.let-the-group-act]]: the embedding is read as an action, and the question becomes one about stabilisers
+    and the kernel.'
   related_uses:
-  - The same pattern, a normal subgroup inside every non-trivial stabiliser forcing a regular orbit, applies
-    to every group with a unique minimal subgroup, such as the cyclic $p$-groups and the generalised quaternion
-    groups; see [[grp.zoo.q8-minimal-permutation-degree]] and [[grp.actions.n-factorial]].
+  - The same pattern, a normal subgroup inside every non-trivial stabiliser forcing a regular orbit, applies to
+    every group with a unique minimal subgroup, such as the cyclic $p$-groups and the generalised quaternion groups;
+    see [[grp.zoo.q8-minimal-permutation-degree]] and [[grp.actions.n-factorial]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B26.lean
+  declaration: Arche.Lessons.Sol.L8.B26.sol08
+  scope: An injection into S_n gives a faithful action; for every faithful action on any set in Type the steps of
+    lines A, D, B and F hold, so there is no injective homomorphism from Q8 to S7; and the action on Q8 plus one
+    fixed point is faithful on 9 points, refuting line E. The order of the lines is reflected in these steps and
+    is not itself a formal statement.

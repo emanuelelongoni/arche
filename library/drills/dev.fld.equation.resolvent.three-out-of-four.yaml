@@ -1,0 +1,158 @@
+owner: dev.fld.equation.resolvent.three-out-of-four
+piles:
+- name: keep
+  title: Who keeps the expression?
+  show: 2
+  place: after the pause on the discriminant
+  note: '*The number of different expressions is the index of the group that keeps one of them.*'
+  items:
+  - id: dev.fld.equation.resolvent.three-out-of-four/count-expressions
+    marks:
+      purpose: index-of-keeper
+      capability: apply
+      about:
+      - fld.equation.resolvent
+      needs: []
+      world: four letters
+      load: 2
+      belief: An expression in four letters has 24 forms.
+    form: numbers
+    question: Let the coefficients lie in a field with $2\ne0$. How many different expressions arise by permuting four letters in $x_1x_2x_3$, in $x_1-x_2$ and in $(x_1-x_2)^2$?
+    rows:
+    - $x_1x_2x_3$
+    - $x_1-x_2$
+    - $(x_1-x_2)^2$
+    answer:
+    - 4
+    - 12
+    - 6
+    explanation: 'One chooses the letter that is left out, two letters in order, or two letters without order. There are $24$ permutations, but several of them give
+      the same expression. So one counts the forms, and not the permutations: $4$, $4\cdot3=12$ and $\frac{4\cdot3}2=6$.'
+    lean:
+      status: open
+  - id: dev.fld.equation.resolvent.three-out-of-four/four-turns
+    marks:
+      purpose: find-expression-for-group
+      capability: select
+      about:
+      - fld.equation.resolvent
+      needs: []
+      world: four letters
+      load: 3
+      belief: An expression kept by a cycle is kept by the whole square.
+    form: choice
+    question: Which expression is kept by the four powers of $1\to2\to3\to4\to1$ and by no other permutation?
+    options:
+    - $x_1x_2+x_2x_3+x_3x_4+x_4x_1$
+    - $x_1x_3+x_2x_4$
+    - $x_1x_2^2+x_2x_3^2+x_3x_4^2+x_4x_1^2$
+    notes:
+    - The exchange of $x_1$ and $x_3$ keeps it too.
+    - All eight symmetries of the square keep it.
+    - ''
+    answer: 2
+    explanation: The squares give each side of the square a direction. A reflection turns the direction round.
+    lean:
+      status: open
+  - id: dev.fld.equation.resolvent.three-out-of-four/degree-of-factor
+    marks:
+      purpose: factors-are-orbits
+      capability: apply
+      about:
+      - fld.equation.resolvent
+      needs: []
+      world: orbits
+      load: 2
+      belief: The polynomial of the values is irreducible if the equation is.
+    form: numbers
+    question: The group of an equation of degree $4$ consists of the four powers of $1\to2\to3\to4\to1$. The six sums $\alpha_i+\alpha_j$ with $i<j$ are different.
+      Which degrees have the irreducible factors of their polynomial? (Smaller one first.)
+    rows:
+    - first factor
+    - second factor
+    answer:
+    - 2
+    - 4
+    explanation: The two diagonals $\{1,3\}$ and $\{2,4\}$ form one orbit, and the four sides form the other one. Every root can be carried to every other one, and
+      this suggests that the six sums are one orbit too. But a rotation of the square never turns a side into a diagonal.
+    lean:
+      status: open
+- name: read
+  title: Read the answer
+  show: 2
+  place: after the sums of two roots
+  note: '*Does another expression have the same value?* If not, a value in the small field says that the group keeps the expression. If so, the group only permutes
+    the expressions with this value.'
+  items:
+  - id: dev.fld.equation.resolvent.three-out-of-four/value-zero
+    marks:
+      purpose: equal-values-mislead
+      capability: explain
+      about:
+      - fld.equation.false-rational-value
+      needs: []
+      world: roots with opposite signs
+      load: 2
+      belief: A rational value shows that the group keeps the expression.
+    form: fault
+    question: Over $\mathbb{Q}$ the polynomial $x^4-10x^2+1$ has the roots $\alpha_1=-\alpha_3$ and $\alpha_2=-\alpha_4$, all different. Which line contains the mistake?
+    lines:
+    - The value of $x_1+x_3$ is $0$.
+    - $0$ is rational, so each symmetry fixes this value.
+    - So each symmetry carries the set $\{\alpha_1,\alpha_3\}$ to itself.
+    answer: 2
+    explanation: $x_2+x_4$ has the value $0$ too. So one only knows that each symmetry keeps the two sets $\{\alpha_1,\alpha_3\}$ and $\{\alpha_2,\alpha_4\}$ or exchanges them. The roots are
+      $\pm\sqrt2\pm\sqrt3$. As $\sqrt2$ does not lie in $\mathbb{Q}(\sqrt3)$, there is a symmetry that changes only the sign of $\sqrt2$. It carries $\sqrt3+\sqrt2$ to $\sqrt3-\sqrt2$, so it exchanges the two sets.
+    lean:
+      status: open
+  - id: dev.fld.equation.resolvent.three-out-of-four/rational-pairing
+    marks:
+      purpose: value-in-field-gives-keeper
+      capability: apply
+      about:
+      - fld.equation.resolvent
+      needs: []
+      world: pairings
+      load: 2
+      belief: A rational value of a pairing says that the roots are rational.
+    form: choice
+    question: The four roots of a rational quartic are different, and $\alpha_1\alpha_2+\alpha_3\alpha_4$ is rational. What follows for the group?
+    options:
+    - It has at most $8$ elements.
+    - It has at most $2$ elements.
+    - It keeps the product $\alpha_1\alpha_2$.
+    - Nothing, since the values could be equal.
+    notes:
+    - ''
+    - ''
+    - It may exchange $\alpha_1\alpha_2$ and $\alpha_3\alpha_4$.
+    - For the three pairings the values are always different.
+    answer: 0
+    explanation: The group keeps the expression $x_1x_2+x_3x_4$, and exactly $8$ of the $24$ permutations do.
+    lean:
+      status: open
+  - id: dev.fld.equation.resolvent.three-out-of-four/what-symmetry-does
+    marks:
+      purpose: symmetry-moves-value
+      capability: reconstruct
+      about:
+      - fld.equation.resolvent
+      needs: []
+      world: the proof
+      load: 2
+      belief: A symmetry fixes the value of every expression.
+    form: choice
+    question: Let $\sigma$ be a symmetry with $\sigma(\alpha_1)=\alpha_2$, $\sigma(\alpha_2)=\alpha_3$ and $\sigma(\alpha_3)=\alpha_1$, and $v=\alpha_1^2\alpha_2$.
+      What is $\sigma(v)$, whatever the equation is?
+    options:
+    - $v$
+    - $\alpha_2^2\alpha_3$
+    - $\alpha_3^2\alpha_1$
+    notes:
+    - This would need $\alpha_1^2\alpha_2=\alpha_2^2\alpha_3$, which is not so in general.
+    - ''
+    - This is $\sigma^{-1}(v)$.
+    answer: 1
+    explanation: $\sigma$ respects products. So it can be applied to each root in the expression.
+    lean:
+      status: open

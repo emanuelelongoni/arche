@@ -26,7 +26,7 @@ body: |-
 
   In both groups the chain starts at the trivial subgroup, its first non-trivial term is the centre, of order $2$, and each term has index $2$ in the next. In $D_4$ the only normal subgroup of order $2$ is the centre; the same holds in $Q_8$, whose only element of order $2$ is $-1$.
 
-  Dividing $D_4$ by $\langle r^2 \rangle$ gives a group of order $4$ in which every element squares to the identity, since $x^2 \in \lbrace e, r^2 \rbrace$ for every $x \in D_4$. It is the Klein four-group. A group in which every element squares to the identity is abelian ([[grp.foundations.exponent-two-abelian]]); so if $a$ and $b$ are distinct non-identity elements of the quotient, then $ab$ is neither $e$ (else $b = a^{-1} = a$), nor $a$, nor $b$, and the quotient is $\lbrace e, a, b, ab \rbrace$ with $a^2 = b^2 = (ab)^2 = e$, which is $V_4$. The rest of the chain, $\langle r \rangle$ and $D_4$, is the preimage of a chain $\lbrace \bar e \rbrace < \langle \bar r \rangle < D_4 / \langle r^2 \rangle$ in that smaller group. So the chain is built by taking one central subgroup of order $p$, solving the same problem in a group of order $p^{n-1}$, and pulling the answer back. That is Proof A below.
+  Dividing $D_4$ by $\langle r^2 \rangle$ gives a group of order $4$ in which every element squares to the identity, since $x^2 \in \lbrace e, r^2 \rbrace$ for every $x \in D_4$. It is the Klein four-group. A group in which every element squares to the identity is abelian ([[grp.foundations.exponent-two-abelian]]); so if $a$ and $b$ are distinct non-identity elements of the quotient, then $ab$ is neither $e$ (else $b = a^{-1} = a$), nor $a$, nor $b$, and the quotient is $\lbrace e, a, b, ab \rbrace$ with $a^2 = b^2 = (ab)^2 = e$, which is $V_4$. The rest of the chain, $\langle r \rangle$ and $D_4$, is the preimage of a chain $\lbrace \bar e \rbrace < \langle \bar r \rangle < D_4 / \langle r^2 \rangle$ in that smaller group. So the chain is built by taking one central subgroup of order $p$, solving the same problem in a group of order $p^{n-1}$, and pulling the answer back. That is the central-subgroup proof below.
 
   In $A_4$ the construction has nowhere to start: the centre is trivial, and no subgroup of order $2$ or $3$ is normal, so there is no smaller quotient to pass to. The missing subgroup of order $6$ shows that something real is lost.
 
@@ -37,3 +37,28 @@ source:
   last: 121
 references:
 - grp.foundations.exponent-two-abelian
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The first case uses the elements and subgroups of $D_4$, with centre $\lbrace e,r^2\rbrace$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The second case uses the quaternion group $Q_8$ and its subgroups of orders $2$ and $4$.
+- atom: grp.zoo.a4
+  capability: read
+  reason: The third case uses $A_4$, its order $12$ and its subgroup $V$ of order $4$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The comparison states the centres of $D_4$, $Q_8$ and $A_4$ and uses them in the normal chains.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The comparison classifies the normal subgroups of the three groups and tests normality of their subgroups.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The chains use that $\langle r\rangle$ and $\langle i\rangle$ are normal because each has index $2$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The answer divides $D_4$ by the central subgroup $\langle r^2\rangle$ and works in the quotient of order $4$.
+- atom: grp.foundations.exponent-two-abelian
+  capability: apply
+  reason: The quotient of $D_4$ by its centre is shown to be abelian and hence $V_4$ using the theorem that $x^2=e$ for all $x$ forces commutativity.

@@ -13,6 +13,22 @@ source:
 references:
 - grp.foundations.units-of-a-monoid
 - grp.permutations.cycle-decomposition
+requires:
+- atom: grp.foundations.eg-maps-of-a-set-under-composition
+  capability: apply
+  reason: The argument starts from the monoid of all maps $X \to X$ under composition, with $\mathrm{id}_X$ as neutral element.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: The bijections are picked out as the elements of $\mathrm{Map}(X)$ that are invertible, meaning that they have an inverse on both sides.
+- atom: grp.foundations.units-of-a-monoid
+  capability: apply
+  reason: It gives at once that the invertible maps, the bijections of $X$, form the group $\mathrm{Sym}(X)$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The example shows that $S_3$ is not abelian by composing two transpositions in both orders.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The elements of $S_3$ that are multiplied, such as $(1\,2)$ and $(1\,2\,3)$, are written in cycle notation.
 relations:
 - relation: specialises
   target: grp.foundations.units-of-a-monoid

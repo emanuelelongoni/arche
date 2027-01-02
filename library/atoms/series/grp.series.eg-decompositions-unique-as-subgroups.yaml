@@ -19,3 +19,28 @@ references:
 - grp.series.decomposition-of-dihedral-groups
 - grp.series.remak-decompositions-and-central-automorphisms
 - grp.series.unique-decomposition-without-central-automorphisms
+requires:
+- atom: grp.products.centre-of-product
+  capability: state
+  reason: It gives trivial centre for each product from the trivial centres of $S_3$, $A_4$ and $A_5$.
+- atom: grp.series.decomposition-of-dihedral-groups
+  capability: state
+  reason: Part 3 shows that $S_3$ and $A_4$ are indecomposable.
+- atom: grp.permutations.a5-simple
+  capability: state
+  reason: '$A_5$ is indecomposable because it is simple.'
+- atom: grp.series.unique-decomposition-without-central-automorphisms
+  capability: apply
+  reason: This theorem makes the two coordinate subgroups the only indecomposable direct factors.
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The example asks for the only Remak decomposition, hence for the indecomposable direct factors.
+- atom: grp.zoo.s3-classes-and-trivial-centre
+  capability: state
+  reason: It supplies the trivial centre of $S_3$ needed for the centre formula.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: state
+  reason: It supplies the trivial centre of $A_4$ needed for the centre formula.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The argument that a simple non-abelian group has no nontrivial abelian quotient uses the definition of a simple group.

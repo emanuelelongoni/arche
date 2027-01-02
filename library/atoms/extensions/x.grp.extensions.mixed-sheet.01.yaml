@@ -20,3 +20,22 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: Parts (a) to (e) speak of extensions, their kernels, quotients, middle groups and equivalence, so the extension definitions are needed.
+- atom: grp.extensions.two-cocycle
+  capability: read
+  reason: Parts (d) and (e) work with an abelian group on which $Q$ acts by automorphisms, which is the notion of a $Q$-module.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Parts (a) and (e) say that middle groups are isomorphic to given groups.
+- atom: grp.products.complement
+  capability: read
+  reason: Parts (c) and (f) speak of a complement of a normal subgroup, so that notion is part of the questions.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (f) asks whether the centre of a matrix group has a complement.
+- atom: grp.zoo.gl2-f3
+  capability: read
+  reason: Part (f) concerns $GL_2(F_3)$, whose definition as the invertible two-by-two matrices is needed to follow the question.

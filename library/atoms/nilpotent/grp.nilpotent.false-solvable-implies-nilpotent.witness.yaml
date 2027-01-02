@@ -5,7 +5,7 @@ status: draft
 body: |-
   $S_3$, solvable with derived series $S_3 > A_3 > \lbrace e \rbrace$ and not nilpotent. It is the smallest non-nilpotent group: a group of order $1$, $2$, $3$ or $5$ is cyclic, and a group of order $4$ is abelian ([[grp.pgroups.order-p-squared]]), so every group of order less than $6$ has class at most $1$.
 
-  *Where the argument fails.* Proof A of the theorem uses only that the factors of a central series are abelian. The converse would need abelian factors to be central, which is the difference shown in [[grp.nilpotent.pair-q8-and-s3]].
+  *Where the argument fails.* The central-factor proof of the theorem uses only that the factors of a central series are abelian. The converse would need abelian factors to be central, which is the difference shown in [[grp.nilpotent.pair-q8-and-s3]].
 source:
   path: lessons/groups/nilpotent/02-nilpotent-groups.md
   first: 408
@@ -14,3 +14,16 @@ refutes: grp.nilpotent.false-solvable-implies-nilpotent
 references:
 - grp.nilpotent.pair-q8-and-s3
 - grp.pgroups.order-p-squared
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The displayed chain $S_3>A_3>\lbrace e\rbrace$ with abelian factors is checked against the definition of a solvable group.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The conclusion that $S_3$ is not nilpotent uses the central-series definition of nilpotency.
+- atom: grp.nilpotent.finite-characterisation
+  capability: recognise
+  reason: The criterion on Sylow subgroups shows that $S_3$ fails to be nilpotent.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The middle term $A_3$ in $S_3>A_3>\lbrace e\rbrace$ is the alternating subgroup of $S_3$.

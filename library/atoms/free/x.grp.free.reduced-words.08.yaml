@@ -21,3 +21,10 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The steps speak of $\mu_1\le w$, removal sequences, first steps and inverse pairs $P_1,P_2$.
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The argument uses $\ell(w)$, subwords and places when it says that $P_1$ remains a subword of $w_2$ in its places.

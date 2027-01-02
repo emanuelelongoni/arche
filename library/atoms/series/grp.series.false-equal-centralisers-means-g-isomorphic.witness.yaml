@@ -16,3 +16,16 @@ source:
   last: 539
 refutes: grp.series.false-equal-centralisers-means-g-isomorphic
 references: []
+requires:
+- atom: grp.series.chief-series
+  capability: state
+  reason: The witness must show that the factors $M/1$ and $N/1$ are chief factors that are not $G$-isomorphic, so the exact condition on $\varphi$ matters.
+- atom: grp.series.centraliser-of-a-chief-factor
+  capability: apply
+  reason: You compute $C_G(M)$ and $C_G(N)$ and find that both are $MN$.
+- atom: grp.series.minimal-normal-subgroup
+  capability: recognise
+  reason: A normal subgroup of prime order $5$ is seen to be minimal normal.
+- atom: grp.series.chief-iff-minimal-normal-factors
+  capability: apply
+  reason: It turns the minimal normality of $M$ and $N$ into the statement that $M/1$ and $N/1$ are chief factors.

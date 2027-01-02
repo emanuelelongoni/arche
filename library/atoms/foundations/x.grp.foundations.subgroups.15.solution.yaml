@@ -36,12 +36,39 @@ references:
 - grp.foundations.false-never-union-of-three
 - grp.foundations.union-of-two-subgroups
 - grp.foundations.union-of-two-subgroups.proof-pick-one-from-each-difference
+requires:
+- atom: grp.foundations.union-of-two-subgroups
+  capability: apply
+  reason: If $A\subseteq B\cup C$, then $G=B\cup C$ would be a union of two proper subgroups, which the theorem says is impossible.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: The argument uses that $A,B,C$ are subgroups, hence contain $x$ exactly when they contain $x^{-1}$, are closed under products, and have inverses available.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The equality $(u^{-1}c)(v^{-1}c)^{-1}=u^{-1}c\,c^{-1}v=u^{-1}v$ expands the inverse of a product.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: It gives $\langle i\rangle=\lbrace\pm1,\pm i\rbrace$ and the analogous power sets for $j$ and $k$ in $Q_8$.
+- atom: grp.zoo.q8
+  capability: apply
+  reason: Part (d) works in the quaternion group $Q_8$, whose elements are $\pm1,\pm i,\pm j,\pm k$.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The products giving the squares and the set $j\langle i\rangle=\lbrace\pm j,\pm k\rbrace$ come from the multiplication rule in $Q_8$.
+- atom: grp.cosets.left-cosets-partition
+  capability: apply
+  reason: The distinct left cosets of a subgroup partition $G$, so two left cosets with a common element are equal.
 annotations:
   technique_note:
   - 'None from the registry. The solution repeats the move of [[grp.foundations.union-of-two-subgroups.proof-pick-one-from-each-difference]]:
     take elements from two of the differences and see which subgroup their product can lie in.'
   related_uses:
-  - The same conclusions hold for $V_4$ and $D_4$ in [[grp.foundations.false-never-union-of-three]]. Going
-    further, $D$ is a normal subgroup of index $4$ and the quotient by it is a copy of $V_4$; that needs
-    quotient groups ([[grp.cosets.quotient-group]]) and is not proved here. Exercise 18 uses (b) and (c)
-    to find the groups with exactly five subgroups.
+  - The same conclusions hold for $V_4$ and $D_4$ in [[grp.foundations.false-never-union-of-three]]. Going further,
+    $D$ is a normal subgroup of index $4$ and the quotient by it is a copy of $V_4$; that needs quotient groups
+    ([[grp.cosets.quotient-group]]) and is not proved here. Exercise 18 uses (b) and (c) to find the groups with
+    exactly five subgroups.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B29.lean
+  declaration: Arche.Lessons.Sol.L1.B29.subgroups15_all
+  scope: Parts (a) to (c) for every group, with two left cosets stated as index 2, and part (d), the check on the
+    quaternion group of order 8, with i = a 1, j = xa 0, k = plus or minus xa 1.

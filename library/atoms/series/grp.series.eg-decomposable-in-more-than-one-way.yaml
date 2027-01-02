@@ -16,3 +16,16 @@ source:
   last: 570
 references:
 - grp.series.decomposition-of-dihedral-groups
+requires:
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The example compares the different Remak decompositions of one group.
+- atom: grp.products.direct-factor
+  capability: recognise
+  reason: You need to see that two subgroups of $V_4$ of order $2$ are complementary direct factors.
+- atom: grp.series.decomposition-of-dihedral-groups
+  capability: apply
+  reason: Part 2 of this theorem gives the two decompositions of $D_6$.
+- atom: grp.series.eg-remak-decompositions-of-three-abelian-groups
+  capability: apply
+  reason: It finds the four decompositions of $C_2 \times C_4$, which are only quoted here.

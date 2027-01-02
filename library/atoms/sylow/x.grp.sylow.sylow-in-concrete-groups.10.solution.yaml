@@ -23,6 +23,34 @@ references:
 - grp.sylow.eg-a5
 - grp.sylow.elements-of-order-p
 - grp.sylow.first-facts
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The first sentence uses that every element of a $p$-group has order a power of $p$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element of order $p^c$ generates a cyclic subgroup of order $p^c$.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: Part (a) puts every $p$-subgroup inside some Sylow $p$-subgroup.
+- atom: grp.zoo.a5
+  capability: read
+  reason: The orders occurring in $A_5$ are read off as $1,2,3,5$ from its element types.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The product of a $2$-cycle and a disjoint $3$-cycle has order $6$.
+- atom: lin.pivot.product
+  capability: read
+  reason: Computing the powers of the matrix $u$ with rows $(1,1)$ and $(0,1)$ uses the row rule for a matrix product.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The matrices and their negatives are computed over the field of three elements.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The laws of exponents combine the commuting scalar factors as $(-u)^m=(-1)^m u^m$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The criterion turns $u^m=I$ into $3\mid m$ and therefore shows that $-u$ has order $6$.
 annotations:
   technique_note:
   - None from the registry. Each part reads element orders.

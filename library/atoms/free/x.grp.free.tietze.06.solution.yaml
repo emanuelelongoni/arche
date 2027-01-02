@@ -44,6 +44,31 @@ references:
 - tech.distinguish-by-an-invariant
 - tech.pin-down-a-map-by-generator-images
 - x.grp.free.tietze.03
+requires:
+- atom: grp.free.invariants-from-presentations
+  capability: apply
+  reason: The theorem distinguishes the groups in (a) by the number of homomorphisms to $C_2$ and those in (c) by the number of homomorphisms to $S_3$.
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: The counts are made by assigning images to the generators that satisfy the displayed relators.
+- atom: grp.cosets.normal-closure
+  capability: apply
+  reason: Replacing $abab$ by its conjugate $baba$ in (b) leaves the normal closure unchanged.
+- atom: grp.free.dihedral-presentation
+  capability: apply
+  reason: With $n = 3$, statement 1 and statement 2 show that both groups in (b) are $D_3$.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: In $S_3$ the identity and three transpositions square to $e$, while the two 3-cycles square to one another.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: A transposition satisfies $t^2 = e$, and a 3-cycle $c$ has order $3$, so $c^3 = e$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: From $c^3 = e$ one gets $c^2 = c^{-1}$, and the stated values $c^5 = c^{-1}$ and $b^5 = b$ follow by exponent arithmetic.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The target $C_2$ in (a) is cyclic, so its relations can be written additively as in $2x + y = x + 2y$ and $2x + 2y = 2x + 2y$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]], [[tech.abelianise]] in (a); [[tech.change-the-presentation]]

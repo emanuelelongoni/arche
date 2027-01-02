@@ -17,12 +17,25 @@ source:
 references:
 - grp.abelian.eg-characters-of-c4
 - grp.abelian.false-dual-isomorphic-infinite
+requires:
+- atom: grp.abelian.character
+  capability: read
+  reason: The theorem compares $G$ with its dual group $\widehat G$ of characters.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The formulas use the $n$-torsion subgroups $G[n]$, $\widehat G[n]$ and the subgroup $G^n$ of $n$-th powers.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: A consequence in the claim counts the elements of each order $d$ in $G$ and in $\widehat G$.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: The claim $\widehat G\cong G$ is an isomorphism, and its non-uniqueness is described through automorphisms of $G$.
 relations:
 - relation: uses
   target: grp.abelian.p-group-product-of-cyclics
-  reason: Proof A writes G as an internal direct product of cyclic subgroups and computes the dual factor
+  reason: The factor-by-factor proof writes G as an internal direct product of cyclic subgroups and computes the dual factor
     by factor.
 - relation: uses
   target: grp.abelian.isomorphism-criterion
-  reason: Proof B shows |dual(G)[n]| = |G[n]| for every n and concludes by the criterion that equal counts
+  reason: The character-counting proof shows |dual(G)[n]| = |G[n]| for every n and concludes by the criterion that equal counts
     of solutions of x^n = e give isomorphic finite abelian groups.

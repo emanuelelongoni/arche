@@ -12,8 +12,8 @@ Certificate for the claim `m2` of `dev.ana.exchange.limits.syrup-and-water`, sta
 open Filter Topology Set
 open Arche.Lessons.First.W5Exchange.FalseLimits
 
-/-- For `0 ≤ x ≤ 1` the powers become smaller, so the first `n` with `xⁿ < c` is found by looking at
-`n` and at the number before it. -/
+/-- For `0 ≤ x ≤ 1` the powers never rise, so if `xᵏ` is not yet below `c` and `xᵏ⁺¹` is, then `k + 1`
+is the least `n` with `xⁿ < c`. -/
 theorem least {x c : ℝ} (h0 : 0 ≤ x) (h1 : x ≤ 1) {k : ℕ} (before : c ≤ x ^ k)
     (now : x ^ (k + 1) < c) : IsLeast {n : ℕ | x ^ n < c} (k + 1) := by
   refine ⟨now, fun n hn => ?_⟩

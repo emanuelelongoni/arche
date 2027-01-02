@@ -34,6 +34,25 @@ references:
 - tech.rule-out-cyclic-central-quotient
 - x.grp.actions.class-equation.06
 - x.grp.actions.class-equation.07
+requires:
+- atom: grp.actions.class-equation
+  capability: apply
+  reason: In a class equation the number of terms equal to $1$ is $|Z(G)|$, which decides the cases with no solution.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: It shows that a non-abelian group cannot have a cyclic quotient $G/Z(G)$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A group of prime order is cyclic, so an index of the centre equal to a prime would force $G$ to be abelian.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It converts the listed total order and the order of the centre into an index, such as the index $2$ in cases (c), (d) and (e).
+- atom: grp.zoo.dn-conjugacy-classes
+  capability: apply
+  reason: This gives the conjugacy classes of $D_4$ and $D_5$ listed in the answer.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: In $S_4$ the conjugacy classes are the cycle types, giving the classes $e$, three double transpositions, six transpositions, six $4$-cycles and eight $3$-cycles.
 annotations:
   technique_note:
   - '[[tech.rule-out-cyclic-central-quotient]]: (c), (d) and (e) each give a centre of prime index.'

@@ -27,6 +27,22 @@ references:
 - grp.pgroups.order-p-cubed
 - grp.zoo.heisenberg-p
 - tech.ask-for-the-converse
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The conclusion is that $G$ is abelian, and the witness is checked by producing two elements whose products differ.
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: The group $H$ used as witness is the Heisenberg group of order $27$, whose definition is supplied by that entry.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: Matrix multiplication lets the product $(I + N)^3$ be expanded and lets $(I + E_{12})(I + E_{23})$ be compared with the reverse product.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: apply
+  reason: The description of upper triangular matrices is what makes $N^3 = 0$ available for a strictly upper triangular $N$.
+- atom: ring.characteristic.values
+  capability: apply
+  reason: In the residue ring modulo 3 the characteristic is 3, so the terms $3N$ and $3N^2$ vanish in the expansion.
 annotations:
   technique_note:
   - '[[tech.ask-for-the-converse]]: the converse fails, a witness is found, and an extra hypothesis repairs

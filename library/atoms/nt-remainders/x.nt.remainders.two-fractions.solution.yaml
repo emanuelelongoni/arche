@@ -1,0 +1,56 @@
+id: x.nt.remainders.two-fractions.solution
+kind: solution
+cluster: nt-remainders
+status: draft
+title: Share out the primes of the modulus
+gist: Each prime power in the modulus is given to a factor whose coefficient it does not meet, and a common prime
+  of both coefficients makes every value one.
+body: |-
+  *The answer*
+
+  The condition is that no prime divides both $a$ and $b$.
+
+  *The argument*
+
+  *Step 1.* If a prime $\ell$ divides $a$ and $b$, then $f$ has no root modulo $\ell$. For every integer $x$ we have $f(x)\equiv(-1)(-1)=1\pmod\ell$.
+
+  *Step 2.* If $a$ and $b$ are coprime, every $m\ge1$ is a product $m=uv$ of coprime numbers such that $a$ and $u$ are coprime and $b$ and $v$ are coprime. Let $v$ be the product of the prime powers in $m$ whose primes divide $a$, and let $u$ be the product of the others. The primes in $v$ divide $a$, so they do not divide $b$.
+
+  *Step 3.* If $a$ and $b$ are coprime, then $f$ has a root modulo every $m\ge1$. Take $m=uv$ as in the second step. There are integers $s$ and $t$ with $as\equiv1\pmod u$ and $bt\equiv1\pmod v$ [[nt.division.linear-congruence]]. By [[grp.products.crt-congruences]] there is an integer $x$ with $x\equiv s\pmod u$ and $x\equiv t\pmod v$. Then $u$ divides $ax-1$ and $v$ divides $bx-1$. So $m=uv$ divides $f(x)$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.nt.remainders.two-fractions
+requires:
+- atom: grp.products.crt-congruences
+  capability: apply
+  reason: Two remainders for coprime moduli belong to one integer.
+- atom: nt.division.linear-congruence
+  capability: apply
+  reason: A number that is coprime to the modulus has an inverse.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If a prime $\ell$ divides $a$ and $b$, then $f$ has no root modulo $\ell$.
+  title: A common prime
+- id: s2
+  output: If $a$ and $b$ are coprime, every $m\ge1$ is a product $m=uv$ of coprime numbers such that $a$ and $u$
+    are coprime and $b$ and $v$ are coprime.
+  title: Split the modulus
+- id: s3
+  output: If $a$ and $b$ are coprime, then $f$ has a root modulo every $m\ge1$.
+  title: The common root
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N5Remainders/EveryModulus.lean
+  declaration: Arche.Lessons.Next.N5Remainders.EveryModulus.two_fractions
+  scope: 'For integers a, b ≥ 2 the polynomial (aX-1)(bX-1) has no integer root, and it has a root modulo every
+    m ≥ 1 if and only if a and b are coprime, which is shown to mean that no prime divides both. The proof has the
+    three steps of the prose: the value 1 modulo a common prime divisor, the factorisation m = uv that shares out
+    the prime powers of m, and the Chinese remainder theorem.'

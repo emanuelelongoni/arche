@@ -46,8 +46,8 @@ theorem halves {r : ℚ} (hr : 0 < r) : |step 2 r ^ 2 - 2| ≤ |r ^ 2 - 2| / 2 :
   norm_num
   nlinarith [abs_nonneg (r ^ 2 - 2)]
 
-/-- Going on with the step from both crowds: after `n` steps from 1 and from 2, one is still in the
-crowd, and the squares are close to 2. -/
+/-- For every `n` there are fractions in both crowds whose squares are close to 2. The proof takes
+`n` steps from 1 and from 2. -/
 theorem go_on (n : ℕ) : ∃ l ∈ L, ∃ u ∈ U, 1 ≤ l ∧ 2 - l ^ 2 ≤ 2 / 2 ^ n ∧ u ^ 2 - 2 ≤ 2 / 2 ^ n := by
   induction n with
   | zero =>
@@ -90,7 +90,7 @@ theorem certificate :
     -- so the lower crowd is a nonempty set of fractions with a fraction as an upper bound, and has no
     -- least one among the fractions
     (L.Nonempty ∧ BddAbove L ∧ ¬ ∃ s : ℚ, IsLUB L s) ∧
-    -- the gap has no width
+    -- the gap has no width: any positive fraction `e` is undercut
     (∀ e : ℚ, 0 < e → ∃ l ∈ L, ∃ u ∈ U, u - l < e) := by
   have first : ¬ ∃ u, IsLeast U u := by
     rintro ⟨u, hu, h⟩

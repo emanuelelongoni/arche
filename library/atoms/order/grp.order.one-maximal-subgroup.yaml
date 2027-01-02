@@ -22,3 +22,19 @@ references:
 - grp.order.subgroups-form-a-chain
 - x.grp.order.poset.11
 - x.grp.order.zorn.09
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The definition of a maximal subgroup gives the notion in statement 1 and in the assertion that the maximal subgroup has index $p$.
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: The subgroup lattice supplies $\operatorname{Sub}(G)$ as the ordered set whose being a chain is statement 3.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The definition of a chain explains what it means that $\operatorname{Sub}(G)$ is a chain.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The definition of a cyclic group supplies the class in statement 4 and the finite cyclic group $C_n$ in the last sentence.
+- atom: grp.cosets.index
+  capability: read
+  reason: The definition of the index of a subgroup is needed for the assertion that the maximal subgroup has index $p$.

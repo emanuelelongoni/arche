@@ -1,0 +1,54 @@
+id: geo.circles.invariant.proof
+kind: proof
+cluster: geo-circles
+status: draft
+title: Both radii and both centres get their factors
+gist: Seen from the centre of the inversion each circle is stretched by one number, and the two numbers can be taken
+  out of the expression.
+body: |-
+  *The idea*
+
+  Seen from the centre of the inversion, the centre of a circle and its radius are multiplied by the same number, up to a sign. So one can calculate the new number and take these factors out.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $\varrho$ be the radius of the inversion, and let $u=c-o$, $u'=c'-o$, $P=|u|^2-s^2$ and $P'=|u'|^2-s'^2$. These two numbers are not $0$, and $P<0$ exactly if $o$ lies inside $K$. By [[geo.inversion.circles]] the images have the radii $\frac{\varrho^2s}{|P|}$ and $\frac{\varrho^2s'}{|P'|}$, and seen from $o$ their centres are $\frac{\varrho^2u}P$ and $\frac{\varrho^2u'}{P'}$. For every two circles the square of the first radius plus the square of the second minus the square of the distance of the centres is $2u\cdot u'-P-P'$, because $\delta^2=|u|^2+|u'|^2-2u\cdot u'$. For the images the same expression, with $s^2-|u|^2=-P$ in each place, is
+  $$\varrho^4\left(\frac{s^2-|u|^2}{P^2}+\frac{s'^2-|u'|^2}{P'^2}+\frac{2u\cdot u'}{PP'}\right)=\frac{\varrho^4}{PP'}\bigl(2u\cdot u'-P'-P\bigr).$$
+  Divide by twice the product of the new radii, $\frac{2\varrho^4ss'}{|P||P'|}$. The result is $\frac{|P||P'|}{PP'}\,g(K,K')$.
+
+  *Step 2.* Part (b) holds. The formula follows from $2ss'(g-1)=(s-s')^2-\delta^2$ and $2ss'(g+1)=(s+s')^2-\delta^2$, if one multiplies the two equations. So $g\le1$ means $\delta\ge|s-s'|$, and $g\ge-1$ means $\delta\le s+s'$. If $\delta=0$, then $s\ne s'$ and $g>1$, and the circles have no common point. Let $\delta>0$, and choose coordinates with $c=(0,0)$ and $c'=(\delta,0)$. The common points $(x,y)$ satisfy $x^2+y^2=s^2$ and $2\delta x=\delta^2+s^2-s'^2$. So $x$ is known, and
+  $$4\delta^2y^2=4\delta^2s^2-(\delta^2+s^2-s'^2)^2=\bigl(\delta^2-(s-s')^2\bigr)\bigl((s+s')^2-\delta^2\bigr)=4s^2s'^2(1-g^2).$$
+  This gives two values of $y$, one or none, as claimed. If $g>1$, then $\delta<|s-s'|$. For $s>s'$ a point at a distance at most $s'$ from $c'$ has a distance less than $s$ from $c$, so $K'$ lies inside $K$. For $s<s'$ exchange the circles. If $g<-1$, then $\delta>s+s'$, and the two closed discs have no common point.
+
+  *Step 3.* Part (c) holds. The segments from $p$ to the centres have the lengths $s$ and $s'$. By the cosine rule $\delta^2=s^2+s'^2-2ss'\cos\theta$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.circles.invariant
+requires:
+- atom: geo.inversion.circles
+  capability: apply
+  reason: It gives the centre and the radius of the image of a circle.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The inversion
+- id: s2
+  output: Part (b) holds.
+  title: Crossing, touching, missing
+- id: s3
+  output: Part (c) holds.
+  title: The angle
+lean:
+  path: lean/Arche/Lessons/Next/N10Circles/Invariant.lean
+  declaration: Arche.Lessons.Next.N10Circles.Invariant.invariant
+  scope: All of (a), (b) and (c), by the steps of the prose, for circles given by centre and positive radius in
+    the complex plane; in (a) the new circles are the images of the sets of points of K and K' under the inversion,
+    and it is proved that these sets determine them. The image of one circle is taken from geo.inversion.circles,
+    as in the prose.

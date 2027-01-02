@@ -22,6 +22,28 @@ references:
 - grp.pgroups.normalisers-grow
 - grp.zoo.d4
 - grp.zoo.q8
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The answer computes, for each subgroup $H$, the elements $g$ that carry $H$ to itself by conjugation.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Subgroups contained in the centre or equal to it are normal, so their normaliser is the whole group.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Every subgroup of index $2$ in $D_4$ or $Q_8$ is normal and hence has normaliser the whole group.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: The list of all ten subgroups of $D_4$ over which the normalisers are computed comes from this theorem.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: The six subgroups of $Q_8$ are the ones whose normalisers are listed.
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: The centre of $Q_8$ is $\lbrace I,-I\rbrace$, so $\langle -1\rangle$ is central and its normaliser is all of $Q_8$.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The conjugation computations use $s r^{-j}=r^j s$ and the normal forms $r^js$ in $D_4$.
 annotations:
   technique_note:
   - None from the registry. Each normaliser is computed from the definition, using the formula for conjugating

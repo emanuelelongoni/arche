@@ -11,3 +11,13 @@ source:
   first: 409
   last: 417
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The claimed group is the direct product $S_3 \times C_2$, so the reader needs the definition of the external direct product.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Calling it a sixth group means a further isomorphism class of groups of order twelve, so the definition of isomorphic groups is needed.
+- atom: grp.classification.order-12-five-distinct
+  capability: read
+  reason: The phrase sixth group refers to the five pairwise nonisomorphic groups of order twelve that this theorem names and distinguishes.

@@ -12,3 +12,22 @@ source:
   last: 495
 refutes: grp.zoo.false-same-class-sizes-means-isomorphic
 references: []
+requires:
+- atom: grp.zoo.dic3-data-sheet
+  capability: apply
+  reason: The data sheet gives the dicyclic group its class sizes $1, 1, 2, 2, 3, 3$ and its single element of order $2$.
+- atom: grp.zoo.dn-conjugacy-classes
+  capability: apply
+  reason: For $D_6$ it gives the class sizes $1, 1, 2, 2, 3, 3$, matching those of the first group.
+- atom: grp.zoo.dn-involutions
+  capability: apply
+  reason: For $D_6$ it counts $7$ elements of order $2$, while the first group has only $1$.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: An isomorphism would preserve how many elements have order $2$, so the counts $1$ and $7$ rule out an isomorphism.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B6.lean
+  declaration: Arche.Lessons.Sol.L8.B6.class_sizes
+  scope: The class sizes of Dic3, D6, Q8 and D4, their numbers of elements of order 2, that neither pair is isomorphic,
+    the negation of the claim, and for every n that the elements a^i b are conjugated alike in Dic_n and D_2n and
+    square to a^n and to 1. The closing remark that class sizes do not record powers is left out.

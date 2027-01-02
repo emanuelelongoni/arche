@@ -32,6 +32,34 @@ references:
 - grp.permutations.generators-of-sn
 - tech.define-on-generators-and-check-relations
 - tech.detect-in-a-concrete-model
+requires:
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Checking the relators for the adjacent transpositions produces the homomorphism $\pi\colon W\to S_4$.
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: The adjacent transpositions generate $S_4$, so the homomorphism $\pi$ is onto.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The products of transpositions and the $3$-cycle $(1\,2\,4)$ are calculated in cycle notation.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The $3$-cycles $(1\,2\,3)$ and $(2\,3\,4)$ have order $3$, and the double transposition $(1\,2)(3\,4)$ has order $2$.
+- atom: grp.free.false-far-commutation-is-automatic.witness
+  capability: apply
+  reason: The plane maps $\sigma_i$ of the witness give the homomorphism $\mu$ with which $(s_1s_3)^2$ is shown not to be the identity.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The images of products and powers under $\pi$ and $\mu$ are computed from the images of the generators, and the identity maps to the identity.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The conclusion that $(s_1s_3)^2$ and $g^3$ lie in $\ker\pi$ uses the definition of the kernel.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: An element is shown to have infinite order because none of its positive powers is the identity.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Since $g$ has infinite order, its power $g^3$ also has infinite order.
 annotations:
   technique_note:
   - '[[tech.define-on-generators-and-check-relations]], [[tech.detect-in-a-concrete-model]].'

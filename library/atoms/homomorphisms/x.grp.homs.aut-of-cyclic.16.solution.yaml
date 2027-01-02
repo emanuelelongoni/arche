@@ -7,7 +7,7 @@ body: |-
 
   *$n$ in the list.* By [[grp.homs.cyclic-unit-groups]], $G$ is cyclic. As $n \ge 3$, $-1 \not\equiv 1$ has order $2$, and a cyclic group has at most one element of order $2$ ([[grp.foundations.subgroups-of-cyclic]]). So $V = \lbrace 1, -1 \rbrace$ and $\Pi \equiv -1$.
 
-  *$n$ not in the list.* By Proof A of [[grp.homs.cyclic-unit-groups]], $G$ has two different elements $v, w$ of order $2$. Then $W = \lbrace 1, v, w, vw \rbrace$ is a subgroup of $V$ of order $4$ (it is closed under products, as each element squares to $1$ and $G$ is abelian; and $vw \ne 1, v, w$ because $v \ne w$ and $v, w \ne 1$). The cosets of $W$ partition $V$ ([[grp.cosets.coset]]). For a coset $xW$ with $x \in V$, the product of its four elements is $x^4 \cdot v \cdot w \cdot vw = x^4 v^2 w^2 = 1$. So the product over $V$, a product of the products over its cosets, is $1$, and $\Pi \equiv 1$. $\blacksquare$
+  *$n$ not in the list.* By the involution-counting proof of [[grp.homs.cyclic-unit-groups]], $G$ has two different elements $v, w$ of order $2$. Then $W = \lbrace 1, v, w, vw \rbrace$ is a subgroup of $V$ of order $4$ (it is closed under products, as each element squares to $1$ and $G$ is abelian; and $vw \ne 1, v, w$ because $v \ne w$ and $v, w \ne 1$). The cosets of $W$ partition $V$ ([[grp.cosets.coset]]). For a coset $xW$ with $x \in V$, the product of its four elements is $x^4 \cdot v \cdot w \cdot vw = x^4 v^2 w^2 = 1$. So the product over $V$, a product of the products over its cosets, is $1$, and $\Pi \equiv 1$. $\blacksquare$
 
   For example, modulo $8$: $1 \cdot 3 \cdot 5 \cdot 7 = 105 = 13 \cdot 8 + 1$; modulo $9$: $1 \cdot 2 \cdot 4 \cdot 5 \cdot 7 \cdot 8 = 2240 = 249 \cdot 9 - 1$.
 source:
@@ -22,6 +22,28 @@ references:
 - grp.foundations.subgroups-of-cyclic
 - grp.homs.cyclic-unit-groups
 - tech.pair-off-with-an-involution
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: The proof identifies $G$ as the finite abelian group of units modulo $n$, in which products such as $(xy)^2=x^2y^2$ are computed.
+- atom: grp.abelian.product-of-all-elements
+  capability: apply
+  reason: The theorem replaces the product of all elements of $G$ by the product of the elements of order $2$.
+- atom: grp.homs.cyclic-unit-groups
+  capability: apply
+  reason: For $n$ equal to $4$, a prime power or twice an odd prime power the cyclicity of $G$ gives the one involution, and for the remaining $n$ the same theorem is used through its proof.
+- atom: grp.homs.cyclic-unit-groups.proof-count-involutions
+  capability: apply
+  reason: For $n$ not on that list the existence of two different order-two elements $v$ and $w$ is taken from the involution-counting proof of the cyclicity criterion.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A cyclic group has at most one element of order $2$, so in the cyclic case $V$ must be the pair consisting of $1$ and $-1$.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The checks that $V$ and $W$ are subgroups use the criterion for being a subgroup.
+- atom: grp.cosets.coset-partitions
+  capability: apply
+  reason: The distinct cosets of $W$ partition $V$, so the product over $V$ is the product of the products over its coset blocks.
 annotations:
   technique_note:
   - None from the registry. The solution quotes the theorem on the product of all elements and splits

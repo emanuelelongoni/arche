@@ -32,32 +32,25 @@ source:
 cited_uses:
 - atom: grp.foundations.subgroups-of-cyclic
   citation: '[[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.third-isomorphism]],
-    [[grp.homs.correspondence]], [[grp.foundations.subgroups-of-cyclic]], [[grp.products.direct-product]],
-    [[grp.solvable.solvable-equivalent-definitions]].'
+    [[grp.homs.correspondence]], [[grp.foundations.subgroups-of-cyclic]], [[grp.products.direct-product]], [[grp.solvable.solvable-equivalent-definitions]].'
 - atom: grp.homs.correspondence
   citation: '[[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.third-isomorphism]],
-    [[grp.homs.correspondence]], [[grp.foundations.subgroups-of-cyclic]], [[grp.products.direct-product]],
-    [[grp.solvable.solvable-equivalent-definitions]].'
+    [[grp.homs.correspondence]], [[grp.foundations.subgroups-of-cyclic]], [[grp.products.direct-product]], [[grp.solvable.solvable-equivalent-definitions]].'
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.third-isomorphism]],
-    [[grp.homs.correspondence]], [[grp.foundations.subgroups-of-cyclic]], [[grp.products.direct-product]],
-    [[grp.solvable.solvable-equivalent-definitions]].'
+    [[grp.homs.correspondence]], [[grp.foundations.subgroups-of-cyclic]], [[grp.products.direct-product]], [[grp.solvable.solvable-equivalent-definitions]].'
 - atom: grp.homs.quotient-universal-property
   citation: '[[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.third-isomorphism]],
-    [[grp.homs.correspondence]], [[grp.foundations.subgroups-of-cyclic]], [[grp.products.direct-product]],
-    [[grp.solvable.solvable-equivalent-definitions]].'
+    [[grp.homs.correspondence]], [[grp.foundations.subgroups-of-cyclic]], [[grp.products.direct-product]], [[grp.solvable.solvable-equivalent-definitions]].'
 - atom: grp.homs.third-isomorphism
   citation: '[[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.third-isomorphism]],
-    [[grp.homs.correspondence]], [[grp.foundations.subgroups-of-cyclic]], [[grp.products.direct-product]],
-    [[grp.solvable.solvable-equivalent-definitions]].'
+    [[grp.homs.correspondence]], [[grp.foundations.subgroups-of-cyclic]], [[grp.products.direct-product]], [[grp.solvable.solvable-equivalent-definitions]].'
 - atom: grp.products.direct-product
   citation: '[[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.third-isomorphism]],
-    [[grp.homs.correspondence]], [[grp.foundations.subgroups-of-cyclic]], [[grp.products.direct-product]],
-    [[grp.solvable.solvable-equivalent-definitions]].'
+    [[grp.homs.correspondence]], [[grp.foundations.subgroups-of-cyclic]], [[grp.products.direct-product]], [[grp.solvable.solvable-equivalent-definitions]].'
 - atom: grp.solvable.solvable-equivalent-definitions
   citation: '[[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.third-isomorphism]],
-    [[grp.homs.correspondence]], [[grp.foundations.subgroups-of-cyclic]], [[grp.products.direct-product]],
-    [[grp.solvable.solvable-equivalent-definitions]].'
+    [[grp.homs.correspondence]], [[grp.foundations.subgroups-of-cyclic]], [[grp.products.direct-product]], [[grp.solvable.solvable-equivalent-definitions]].'
 proves: grp.solvable.supersolvable-closure
 scope_review: reconciled
 references:
@@ -71,9 +64,8 @@ references:
 - grp.solvable.solvable-equivalent-definitions
 annotations:
   uses_note:
-  - '[[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.third-isomorphism]],
-    [[grp.homs.correspondence]], [[grp.foundations.subgroups-of-cyclic]], [[grp.products.direct-product]],
-    [[grp.solvable.solvable-equivalent-definitions]].'
+  - '[[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.third-isomorphism]], [[grp.homs.correspondence]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.products.direct-product]], [[grp.solvable.solvable-equivalent-definitions]].'
   packaging:
   - Direct, part by part; part 3 by induction on the number of factors.
 requires:
@@ -82,8 +74,8 @@ requires:
   reason: Check that the constructed chains have cyclic factors and every term is normal in the ambient group.
 - atom: grp.homs.first-isomorphism
   capability: apply
-  reason: Identify factors of the intersected chain as subgroups of the original cyclic factors and identify
-    factors of a product chain by projection.
+  reason: Identify factors of the intersected chain as subgroups of the original cyclic factors and identify factors
+    of a product chain by projection.
 - atom: grp.foundations.subgroups-of-cyclic
   capability: apply
   reason: Retain cyclicity for the factors of the intersected chain.
@@ -102,3 +94,12 @@ requires:
 - atom: grp.solvable.derived-length-and-abelian-series
   capability: apply
   reason: Infer solvability from a normal series with abelian factors.
+lean:
+  path: lean/Arche/Lessons/Solvable/SupersolvableClosure.lean
+  declaration: Arche.Lessons.Solvable.SupersolvableClosure.supersolvable_closure
+  scope: 'All five parts, for groups that may be infinite, with a supersolvable group defined by a normal series
+    with cyclic factors: subgroups, images and quotients, products of finitely many groups (indexed by 1 to m, also
+    m = 0), extensions with a cyclic normal subgroup, and solvability. The series and the homomorphisms between
+    the factors are those of the text. In part 5 the terms of the derived series are shown directly to lie in the
+    terms of the series, where the text cites the equivalence of definitions. The remarks after the theorem and
+    the second proof for finite quotients at the end of the text are not formalised.'

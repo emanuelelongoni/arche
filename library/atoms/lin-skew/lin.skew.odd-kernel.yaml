@@ -1,0 +1,24 @@
+id: lin.skew.odd-kernel
+kind: statement
+cluster: lin-skew
+status: draft
+title: What an odd alternating matrix sends to zero
+gist: Leave out one index after the other, and the Pfaffians that remain solve the homogeneous system.
+body: 'Let $A$ be an alternating matrix over a commutative ring with an odd number $n$ of rows. For $i=1,\ldots,n$
+  let $A_i$ be $A$ without the row $i$ and the column $i$, and let $p_i=(-1)^{i+1}\operatorname{Pf}(A_i)$. Then
+  $Ap=0$ for the column $p$ with the entries $p_1,\ldots,p_n$.
+
+
+  If the ring is a field and $p\ne0$, then $A$ has the rank $n-1$, and the solutions of $Ax=0$ are the multiples
+  of $p$.
+
+
+  For $n=3$ this is $p=(a_{23},-a_{13},a_{12})$.'
+source:
+  path: docs/proposals/levels/designs/symplectic.yaml
+  original: true
+references: []
+requires:
+- atom: comb.matchings.pfaffian
+  capability: read
+  reason: Know the Pfaffian.

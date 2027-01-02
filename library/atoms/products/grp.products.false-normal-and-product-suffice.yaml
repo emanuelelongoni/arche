@@ -11,3 +11,16 @@ source:
   first: 436
   last: 444
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis that $H$ and $K$ are normal uses the definition of a normal subgroup.
+- atom: grp.cosets.factorisation
+  capability: read
+  reason: The condition $HK = G$ says that the two subgroups factorise the group in the sense defined there.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The proposed map has domain $H \times K$, the direct product of the two subgroups.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The assertion that $(h, k) \mapsto hk$ is an isomorphism uses the definition of isomorphism of groups.

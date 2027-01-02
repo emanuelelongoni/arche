@@ -17,6 +17,13 @@ source:
 refutes: grp.homs.false-union-of-cosets-is-subgroup
 references:
 - x.grp.homs.kernels-and-projections.13
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The set $U=4\mathbb{Z}\cup(1+4\mathbb{Z})$ is built from the coset $1+4\mathbb{Z}$ of the subgroup $4\mathbb{Z}$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The observation that $1\in U$ but $1+1=2\notin U$ refutes the closure required for $U$ to be a subgroup.
 relations:
 - relation: uses
   target: x.grp.homs.kernels-and-projections.13

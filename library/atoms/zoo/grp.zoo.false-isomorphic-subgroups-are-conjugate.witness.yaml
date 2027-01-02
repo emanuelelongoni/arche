@@ -13,3 +13,27 @@ source:
 refutes: grp.zoo.false-isomorphic-subgroups-are-conjugate
 references:
 - grp.permutations.aut-of-sn
+requires:
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: The group $V$ is the normal four-group used in the witness, so its normality is supplied by that theorem.
+- atom: grp.zoo.v4
+  capability: recognise
+  reason: The witness identifies both $V$ and $K$ as copies of $V_4$, and the multiplication of $V_4$ explains why the listed permutations form a Klein four-group.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: To see that $K$ is a subgroup, the check of products and inverses uses the subgroup tests.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The step from $V$ normal to the assertion that its only conjugate is $V$ uses the defining condition of a normal subgroup.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: The conclusion that $V$ and $K$ are not conjugate uses how conjugates of a subgroup are obtained by conjugation.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The witness says that $V$ and $K$ are both isomorphic to $V_4$, so the notion of an isomorphism of groups is needed.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B3.lean
+  declaration: Arche.Lessons.Sol.L8.B3.isomorphic_not_conjugate
+  scope: Both witnesses in S_4, the negation of the claim, normality of V and not of K, and that no automorphism
+    carries V to K (proved from normality). The cited fact that every automorphism of S_4 is inner is left out.

@@ -14,3 +14,13 @@ refutes: grp.products.false-subdirect-of-simple-is-everything
 references:
 - grp.products.false-subdirect-is-everything
 - grp.products.subdirect-is-fibre-product
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The first counterexample is the diagonal inside $C_2 \times C_2$, whose subgroup and properness are read from the direct product.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The witness needs that $C_2$ is simple, which is the hypothesis of the refuted statement.
+- atom: grp.products.subdirect-product
+  capability: read
+  reason: The diagonal of $C_2 \times C_2$ must be recognised as a subgroup projecting onto both factors.

@@ -19,3 +19,22 @@ source:
   first: 275
   last: 287
 references: []
+requires:
+- atom: grp.extensions.derived-exponent-divides-index
+  capability: apply
+  reason: The statement that the exponent of $G'$ divides $n$ in every row is the exponent theorem applied in the table.
+- atom: grp.extensions.commutators-depend-on-cosets
+  capability: apply
+  reason: The bound $(n - 1)^2 + 1$ on the number of commutators uses the fact that a commutator depends only on the two cosets of the centre.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The column headed $G'$ and row entries such as $A_3$ and $V_4$ concern the derived subgroup of $G$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The table counts commutators, so the reader needs the notion of a commutator of two elements.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The final column asks for the exponent of $G'$, and the first paragraph compares it with $n$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: 'The index $n = [G : Z(G)]$ in the table is formed with the centre of $G$.'

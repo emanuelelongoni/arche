@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof B of part 3: separate points in the quotient.**
+  **Proof of part 3: separate points in the quotient.**
 
   *Idea.* An element outside $H$ is not the identity in $G/H$, so a character of $G/H$ sees it; pulled back to $G$, that character lies in $H^\perp$ and is not $1$ at the element.
 
@@ -16,14 +16,14 @@ source:
   last: 505
 cited_uses:
 - atom: grp.abelian.character-extension
-  citation: '[[grp.abelian.character-extension]] (part 4, for the quotient $G/H$ and, in the second paragraph,
-    for the quotient $\widehat{G}/X$), [[grp.abelian.double-dual]], [[grp.homs.quotient-universal-property]].'
+  citation: '[[grp.abelian.character-extension]] (part 4, for the quotient $G/H$ and, in the second paragraph, for
+    the quotient $\widehat{G}/X$), [[grp.abelian.double-dual]], [[grp.homs.quotient-universal-property]].'
 - atom: grp.abelian.double-dual
-  citation: '[[grp.abelian.character-extension]] (part 4, for the quotient $G/H$ and, in the second paragraph,
-    for the quotient $\widehat{G}/X$), [[grp.abelian.double-dual]], [[grp.homs.quotient-universal-property]].'
+  citation: '[[grp.abelian.character-extension]] (part 4, for the quotient $G/H$ and, in the second paragraph, for
+    the quotient $\widehat{G}/X$), [[grp.abelian.double-dual]], [[grp.homs.quotient-universal-property]].'
 - atom: grp.homs.quotient-universal-property
-  citation: '[[grp.abelian.character-extension]] (part 4, for the quotient $G/H$ and, in the second paragraph,
-    for the quotient $\widehat{G}/X$), [[grp.abelian.double-dual]], [[grp.homs.quotient-universal-property]].'
+  citation: '[[grp.abelian.character-extension]] (part 4, for the quotient $G/H$ and, in the second paragraph, for
+    the quotient $\widehat{G}/X$), [[grp.abelian.double-dual]], [[grp.homs.quotient-universal-property]].'
 proves: grp.abelian.double-annihilator
 scope_review: reconciled
 references:
@@ -32,8 +32,8 @@ references:
 - grp.homs.quotient-universal-property
 annotations:
   uses_note:
-  - '[[grp.abelian.character-extension]] (part 4, for the quotient $G/H$ and, in the second paragraph,
-    for the quotient $\widehat{G}/X$), [[grp.abelian.double-dual]], [[grp.homs.quotient-universal-property]].'
+  - '[[grp.abelian.character-extension]] (part 4, for the quotient $G/H$ and, in the second paragraph, for the quotient
+    $\widehat{G}/X$), [[grp.abelian.double-dual]], [[grp.homs.quotient-universal-property]].'
   packaging:
   - 'Contrapositive: an element outside $H$ is shown to lie outside $(H^\perp)_\perp$.'
 requires:
@@ -45,5 +45,12 @@ requires:
   reason: Evaluation identifies annihilating characters of the dual with elements in the reverse annihilator.
 - atom: grp.cosets.quotient-group
   capability: apply
-  reason: An element outside H gives a nonidentity coset, and composing with the quotient projection gives
-    a character of G.
+  reason: An element outside H gives a nonidentity coset, and composing with the quotient projection gives a character
+    of G.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbDual/AnnihilatorSeparate.lean
+  declaration: Arche.Lessons.CertFour.AbDual.AnnihilatorSeparate.doubleAnnihilator
+  scope: 'For finite abelian G: (H^⊥)_⊥ = H for every subgroup H, and (X_⊥)^⊥ = X for every subgroup X of the dual.
+    As in the atom: for g outside H a character of G/H that is not 1 at gH is pulled back to G; the second equality
+    applies the first to the dual group and identifies the double dual with G by evaluation. No counting of annihilators
+    is used. H^⊥ is Shared.perp, X_⊥ is Shared.coperp, the dual is G →* ℂˣ with Mathlib''s pointwise group structure.'

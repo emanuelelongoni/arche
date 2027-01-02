@@ -27,9 +27,9 @@ annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'
   related_uses:
-  - The witness is the one of [[grp.cosets.false-left-transversal-is-right-transversal]]. A set that is
-    a left and a right transversal at once exists for every subgroup of a finite group; that is a theme
-    of the lesson on cosets ([[lesson.grp.cosets.cosets]]).
+  - The witness is the one of [[grp.cosets.false-left-transversal-is-right-transversal]]. A set that is a left and
+    a right transversal at once exists for every subgroup of a finite group; that is a theme of the lesson on cosets
+    ([[lesson.grp.cosets.cosets]]).
 requires:
 - atom: grp.permutations.symmetric-group
   capability: read
@@ -37,3 +37,8 @@ requires:
 - atom: grp.permutations.cycle
   capability: read
   reason: The witness is in S_3.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B53.lean
+  declaration: Arche.Lessons.Sol.L1.B53.transversal_products
+  scope: (a) is refuted by the witness in S3 with its four products; (b) is proved for every group, subgroup and
+    left transversal. The remark on the order of factors in the transversal-product theorem is left out.

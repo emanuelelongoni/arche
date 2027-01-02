@@ -30,13 +30,32 @@ references:
 - grp.permutations.order-of-sn
 - grp.permutations.sign-formulas
 - tech.count-by-successive-choices
+requires:
+- atom: grp.permutations.sign-formulas
+  capability: apply
+  reason: Step 2 uses $sgn(\sigma) = (-1)^{n - c(\sigma)}$, the cycle formula for the sign.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Step 1 cuts $n$ out of its cycle and inserts it after $p$, so the cycle structure of a permutation is used.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: Cutting $n$ out of its cycle and inserting it after $p$ uses the disjoint cycle decomposition of a permutation.
+- atom: grp.permutations.even-and-odd
+  capability: apply
+  reason: At $x = 1$ the left side is read as the number of even permutations minus the number of odd ones.
 annotations:
   packaging:
   - Induction on $n$, through a map $S_n \to S_{n-1}$ all of whose fibres have $n$ elements; then a substitution.
   technique_note:
   - '[[tech.count-by-successive-choices]].'
   related_uses:
-  - Choosing a permutation one point at a time, with a known number of options at each step, is also how
-    $|S_n| = n!$ is counted in [[grp.permutations.order-of-sn]]; Exercise 12 gives the half-even statement
-    for every subgroup containing an odd permutation; the coefficients of $y(y+1)\cdots(y+n-1)$ count
-    permutations by their number of cycles.
+  - Choosing a permutation one point at a time, with a known number of options at each step, is also how $|S_n|
+    = n!$ is counted in [[grp.permutations.order-of-sn]]; Exercise 12 gives the half-even statement for every subgroup
+    containing an odd permutation; the coefficients of $y(y+1)\cdots(y+n-1)$ count permutations by their number
+    of cycles.
+lean:
+  path: lean/Arche/Lessons/Sol/First/B01.lean
+  declaration: Arche.Lessons.Sol.First.B01.sign_20
+  scope: The polynomial identity over the integers, with c the number of orbits (fixed points included), and for
+    n at least 2 that even and odd permutations are equal in number, each half of n factorial. Proved by induction
+    using Mathlib's splitting off of the point 0, not through the unsigned count in y.

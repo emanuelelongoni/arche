@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The question assumes $M$ and $N$ are normal subgroups of $G$, so normality must be understood.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotients $G/M$, $G/N$ and $G/(M\cap N)$ are part of the statement, so quotient groups must be understood.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The word solvable applied to $G/M$, $G/N$ and the resulting quotient requires the definition of a solvable group.

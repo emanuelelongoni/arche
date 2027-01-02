@@ -17,11 +17,11 @@ source:
 solves: x.grp.linear.iwasawa.09
 techniques:
 - atom: tech.act-on-cosets
-  citation: '[[tech.act-on-cosets]]; [[tech.list-the-possible-kernels]] (the kernel is a normal subgroup
-    of a simple group).'
+  citation: '[[tech.act-on-cosets]]; [[tech.list-the-possible-kernels]] (the kernel is a normal subgroup of a simple
+    group).'
 - atom: tech.list-the-possible-kernels
-  citation: '[[tech.act-on-cosets]]; [[tech.list-the-possible-kernels]] (the kernel is a normal subgroup
-    of a simple group).'
+  citation: '[[tech.act-on-cosets]]; [[tech.list-the-possible-kernels]] (the kernel is a normal subgroup of a simple
+    group).'
 references:
 - grp.actions.coset-action
 - grp.actions.n-factorial
@@ -32,11 +32,47 @@ references:
 - grp.permutations.an-has-no-subgroup-of-index-two
 - tech.act-on-cosets
 - tech.list-the-possible-kernels
+requires:
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: The action by left multiplication on the cosets $G/H$ has stabiliser $H$ and is transitive.
+- atom: grp.cosets.core
+  capability: apply
+  reason: The kernel of the coset action is the intersection of the conjugates of $H$, a normal subgroup inside $H$.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: Since $G$ is simple and $H\ne G$, the normal kernel inside $H$ must be trivial.
+- atom: grp.foundations.maximal-subgroup
+  capability: apply
+  reason: By definition a maximal subgroup is not $G$, so the coset set has at least two points.
+- atom: grp.linear.primitive-iff-maximal-stabiliser
+  capability: apply
+  reason: Statement 4 says that a transitive action with maximal point stabiliser $H$ is primitive.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: A faithful action on $n$ points gives an injective homomorphism into the group of permutations of those points.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The group of permutations of an $n$-element set has order $n!$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem turns the injection into the divisibility $|G|$ divides $n!$.
+- atom: grp.linear.a5-by-iwasawa
+  capability: apply
+  reason: The solution uses the theorem that $A_5$ is simple.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The alternating-group definition gives that $A_5$ has order $60$.
 annotations:
   technique_note:
-  - '[[tech.act-on-cosets]]; [[tech.list-the-possible-kernels]] (the kernel is a normal subgroup of a
-    simple group).'
+  - '[[tech.act-on-cosets]]; [[tech.list-the-possible-kernels]] (the kernel is a normal subgroup of a simple group).'
   related_uses:
-  - '[[grp.actions.n-factorial]] is statement (b) for arbitrary groups, with the core in place of the
-    trivial group; [[grp.permutations.an-has-no-subgroup-of-index-two]]; the embedding of $PSL_2(\mathbb{F}_9)$
-    in $A_6$ in [[grp.linear.psl2-f9-is-a6]] starts from a subgroup of index $6$ in the same way.'
+  - '[[grp.actions.n-factorial]] is statement (b) for arbitrary groups, with the core in place of the trivial group;
+    [[grp.permutations.an-has-no-subgroup-of-index-two]]; the embedding of $PSL_2(\mathbb{F}_9)$ in $A_6$ in [[grp.linear.psl2-f9-is-a6]]
+    starts from a subgroup of index $6$ in the same way.'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B25.lean
+  declaration: Arche.Lessons.Sol.L4.B25.maximalOfSimple
+  scope: Parts (a), (b) and (c) through the action on the cosets of H, with H of finite non-zero index; also the
+    closing remark that faithfulness, transitivity and divisibility of n! hold for every proper subgroup of finite
+    index.

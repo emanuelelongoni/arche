@@ -19,6 +19,16 @@ source:
   path: docs/commissions/atoms-2026-12/l-missing-computation.md
   original: true
 references: []
+requires:
+- atom: logic.interactive.proof
+  capability: apply
+  reason: The proof treats the conversation of a verifier with a prover, and after fixing earlier messages regards the current prover as a prover for one conversation.
+- atom: prob.finite.space
+  capability: apply
+  reason: It considers the events $A_i$ that the first $i$ conversations are accepted and their probabilities $P(A_i)$.
+- atom: prob.independence.definition
+  capability: apply
+  reason: After fixing the random choices of the first conversations, the verifier's choices in the next one remain independent, and its acceptance probability is at most $\varepsilon$.
 proves: logic.interactive.repetition
 parts:
 - id: idea

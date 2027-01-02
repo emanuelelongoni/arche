@@ -1,0 +1,43 @@
+id: prob.independence.subgroups.proof
+kind: proof
+cluster: prob-independence
+status: draft
+title: The product formula, read as a chance
+gist: Independence compares two sizes, and the product formula says that these are the sizes of the product set
+  and of the group.
+body: |-
+  *The argument*
+
+  *Step 1.* The events are independent if and only if $HK=G$. Independence means $\frac{|H\cap K|}{|G|}=\frac{|H|}{|G|}\cdot\frac{|K|}{|G|}$, that is, $|G|=\frac{|H|\,|K|}{|H\cap K|}$. By [[grp.cosets.product-formula]] the right side is $|HK|$. A subset of the finite set $G$ is equal to $G$ exactly if it has as many elements.
+
+  *Step 2.* If the two indices have no common divisor except $1$, then the events are independent. By [[grp.cosets.index-multiplicative]] the index $[G:H\cap K]$ is a multiple of $[G:H]$ and of $[G:K]$, and so of their product. So $\frac{|H\cap K|}{|G|}\le\frac{|H|}{|G|}\cdot\frac{|K|}{|G|}$, which means $|HK|\ge|G|$. Hence $HK=G$, and the first step applies. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.independence.subgroups
+requires:
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: It gives the number of elements of $HK$.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The index of $H\cap K$ is a multiple of both indices.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The events are independent if and only if $HK=G$.
+  title: The product fills the group
+- id: s2
+  output: If the two indices have no common divisor except $1$, then the events are independent.
+  title: Indices without a common divisor
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N12Independence/Subgroups.lean
+  declaration: Arche.Lessons.Next.N12Independence.Subgroups.subgroups
+  scope: Parts (a) and (b) for any two subgroups of a finite group. Step 1 uses the product formula and compares
+    the sizes of HK and G; step 2 uses the tower law for the index, gets |HK| ≥ |G| and applies step 1, as in the
+    prose. Nothing is left out.

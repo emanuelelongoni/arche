@@ -19,12 +19,34 @@ references:
 - grp.homs.eg-units-table
 - grp.homs.units-mod-n-decomposition
 - grp.zoo.false-all-proper-subgroups-cyclic-means-cyclic
+requires:
+- atom: grp.homs.cyclic-unit-groups
+  capability: apply
+  reason: Part (a) uses the classification to write $n$ as $1$, $2$, $4$, $p^e$ or $2p^e$, and then checks the divisors.
+- atom: grp.homs.units-mod-n-decomposition
+  capability: apply
+  reason: The alternate proof uses decomposition with coprime moduli $d$ and $P$ to produce a unit $x$ with $x\equiv u$ modulo $d$ and $x\equiv1$ modulo $P$.
+- atom: grp.homs.units-mod-power-of-two
+  capability: apply
+  reason: For the witness $n=8$, the description $(\mathbb{Z}/8)^\times\cong V_4$ comes from the theorem on units modulo a power of $2$.
+- atom: grp.zoo.v4
+  capability: recognise
+  reason: Recognising $(\mathbb{Z}/8)^\times$ as the Klein four-group and hence as not cyclic uses the definition of $V_4$.
+- atom: grp.foundations.cyclic-group
+  capability: apply
+  reason: The alternate proof's statement that the image of a cyclic group is cyclic uses the description of a cyclic group by a generator.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The reduction is a homomorphism, and its image is cyclic because a homomorphism carries powers of a generator to powers of its image.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: The final step that $x$ being coprime to $n$ makes it a unit modulo $n$ uses the criterion for units modulo a modulus.
 annotations:
   technique_note:
   - None from the registry. Part (a) reads the list of the criterion; part (b) is settled by the first
     non-cyclic case of the table.
   related_uses:
   - The second argument for part (a), that a homomorphic image of a cyclic group is cyclic, is the first
-    step of Proof B of [[grp.homs.cyclic-unit-groups]]; part (b) asks whether a property of all proper
+    step of the cyclic-factor proof of [[grp.homs.cyclic-unit-groups]]; part (b) asks whether a property of all proper
     pieces passes to the whole, as [[grp.zoo.false-all-proper-subgroups-cyclic-means-cyclic]] does for
     subgroups.

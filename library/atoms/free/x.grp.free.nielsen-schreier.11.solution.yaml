@@ -14,6 +14,25 @@ solves: x.grp.free.nielsen-schreier.11
 techniques: []
 references:
 - grp.free.false-any-transversal-gives-a-basis
+requires:
+- atom: grp.free.schreier-basis
+  capability: read
+  reason: 'Its hypothesis identifies the missing condition in step 4: the transversal must be a Schreier transversal, not merely a right transversal.'
+- atom: grp.free.schreier-transversal
+  capability: read
+  reason: A Schreier transversal must be closed under prefixes, and the prefixes $a$ and $a^2$ of $a^3$ are not in $T$.
+- atom: grp.free.schreier-lemma
+  capability: read
+  reason: Schreier's lemma requires only a right transversal containing $e$, which explains why steps 1 to 3 remain correct.
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The prefixes $a$ and $a^2$ of $a^3$, and the word $\epsilon\cdot a\cdot(a^3)^{-1}$, are word-theoretic objects used in the diagnosis.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The final observation is that $\epsilon\cdot a\cdot(a^3)^{-1}$ is not reduced as written, so its middle letter can cancel.
+- atom: grp.free.basis-criterion
+  capability: apply
+  reason: The identity $a^4\cdot a^{-2}\cdot a^{-2}=e$ is a nontrivial relation among the four proposed elements, so they are not a free basis.
 annotations:
   technique_note:
   - None from the registry. The solution checks each hypothesis of the theorem quoted against the data.

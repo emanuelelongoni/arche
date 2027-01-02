@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  **Proof A of statements 1 and 2 on normal subgroups: the orbits of $N$ are blocks.**
+  **Proof of statements 1 and 2 on normal subgroups: the orbits of $N$ are blocks.**
 
   *Idea.* Because $gN = Ng$, an element $g$ carries the orbit of $x$ under $N$ onto the orbit of $g \cdot x$. So the orbits of $N$ are permuted by $G$, which makes each of them a block ([[tech.use-orbits-of-a-normal-subgroup-as-blocks]]).
 
@@ -37,8 +37,8 @@ references:
 - tech.use-orbits-of-a-normal-subgroup-as-blocks
 annotations:
   uses_note:
-  - '[[grp.actions.orbits-partition]], [[grp.permutations.block]], [[grp.permutations.primitive-group]];
-    normality of $N$ in the form $gN = Ng$.'
+  - '[[grp.actions.orbits-partition]], [[grp.permutations.block]], [[grp.permutations.primitive-group]]; normality
+    of $N$ in the form $gN = Ng$.'
   packaging:
   - Direct.
 requires:
@@ -72,3 +72,12 @@ steps:
   after:
   - carry
   - dichotomy
+lean:
+  path: lean/Arche/Lessons/CertFour/LinIwasawa/NormalSubgroups.lean
+  declaration: Arche.Lessons.CertFour.LinIwasawa.NormalSubgroups.byOrbits
+  scope: 'For N normal in G: g(N·x) = N·(g·x) for all g and x; in a transitive action every N-orbit is a block;
+    in a primitive action N lies in the kernel (the elements fixing every point) or is transitive. Primitive (own
+    structure in Shared.lean: at least two points, transitive, and the blocks are exactly the singletons and the
+    full set, a block being a nonempty B with each gB equal to B or disjoint from it). Steps as in the atom; Mathlib
+    supplies that two orbits are equal or disjoint, its theorem that orbits of normal subgroups are blocks is not
+    used.'

@@ -17,3 +17,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The sets $G^n$ and the condition $\chi^n=1$ use powers and torsion notation for $G$.
+- atom: grp.abelian.character
+  capability: read
+  reason: The quantifiers range over $\chi\in\widehat{G}$, so characters and the dual group are needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (b) speaks of characters of order exactly $n$.
+- atom: grp.zoo.units-mod-n
+  capability: read
+  reason: Part (c) asks whether $10$ is a square in $(\mathbb{Z}/13)^\times$.

@@ -13,3 +13,17 @@ source:
 refutes: grp.linear.false-three-fixed-lines-means-identity-matrix
 references:
 - grp.linear.kernel-on-lines
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The witness is the matrix $-I$ in $GL_2(\mathbb{F}_3)$ and its difference from $I$.
+- atom: grp.linear.projective-line-action
+  capability: apply
+  reason: It is because $-I$ fixes every point of $P^1(\mathbb{F}_3)$ that all four points of the line are fixed.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B13.lean
+  declaration: Arche.Lessons.Sol.L4.B13.threeFixedLines
+  scope: -I in GL_2(F_3) is not I and fixes all four points of the projective line, aI with a unit a other than
+    1 does so over any field, the matrices of GL_2(F) fixing three distinct lines are exactly the non-zero scalars,
+    which are trivial only when F has two elements, and the claim is refuted. Lines are written as spans of non-zero
+    vectors that g maps to multiples of themselves.

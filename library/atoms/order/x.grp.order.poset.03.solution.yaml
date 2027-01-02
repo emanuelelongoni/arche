@@ -28,6 +28,28 @@ references:
 - grp.zoo.a4
 - grp.zoo.d4
 - grp.zoo.q8
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It describes the subgroups of $C_n$ by order and containment, which gives the maximal and minimal subgroups in part (a).
+- atom: grp.order.maximal-and-greatest
+  capability: apply
+  reason: It is the criterion used to pass from several maximal or minimal subgroups to the absence of a greatest or least one.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It shows that a subgroup of $A_4$ strictly containing $V$ has order dividing $12$ and divisible by $4$, hence equals $A_4$.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: Maximality and minimality are checked by seeing whether a strictly larger or smaller subgroup exists, and greatest and least are the corresponding extremal notions.
+- atom: grp.zoo.a4
+  capability: read
+  reason: It supplies the subgroups of $A_4$, including the absence of a subgroup of order $6$, which the maximality argument uses.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: It lists all ten subgroups of $D_4$ and their containments, from which the three maximal and five minimal non-trivial subgroups are read off.
+- atom: grp.foundations.eg-diagrams-of-z8-and-q8
+  capability: apply
+  reason: It lists the six subgroups of $Q_8$ and shows every non-trivial subgroup contains $\langle -1 \rangle$, giving the three maximal subgroups and the least non-trivial one.
 annotations:
   technique_note:
   - None from the registry. The groups are given, and the solution lists their subgroups and reads the

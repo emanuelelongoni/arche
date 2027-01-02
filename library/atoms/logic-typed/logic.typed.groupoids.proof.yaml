@@ -19,6 +19,13 @@ source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
+requires:
+- atom: cat.maps.groupoid
+  capability: read
+  reason: It treats $E$ as a groupoid and composes the arrows $(\operatorname{id}_x,q)$ and $(u,v)$ by the groupoid laws.
+- atom: grp.foundations.group
+  capability: read
+  reason: Step 4 uses the associative product, neutral element and inverses of a group to read it as a groupoid with one object and $\operatorname{refl}_*$ as the identity.
 proves: logic.typed.groupoids
 steps:
 - id: s1
@@ -38,6 +45,14 @@ steps:
 - id: s4
   output: Statement (b) holds.
   title: A group as an example
+techniques:
+- atom: tech.let-the-conditions-force-it
+  citation: The arrow $(\operatorname{id}_x,q)$ leads from the triple $(x,x,\operatorname{id}_x)$ to $(x,y,q)$.
+    The value at the first is given, so the value at the second is forced.
+  distance: 1
+  span:
+  - s1
+  - s3
 lean:
   path: lean/Arche/Lessons/First/W1Types/Groupoids.lean
   declaration: Arche.Lessons.First.W1Types.Groupoids.groupoids

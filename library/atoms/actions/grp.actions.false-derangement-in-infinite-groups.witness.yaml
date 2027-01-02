@@ -14,3 +14,25 @@ refutes: grp.actions.false-derangement-in-infinite-groups
 references:
 - grp.actions.false-no-group-is-a-union-of-conjugates
 - grp.actions.union-of-conjugates
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The witness takes $G$ to be the general linear group of invertible complex $2$ by $2$ matrices.
+- atom: grp.linear.projective-space-action
+  capability: read
+  reason: The lines through the origin of a two-dimensional complex vector space, with the natural action by invertible matrices, supply the set on which $G$ acts.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The witness first proves that the action is transitive, meaning that any line is carried to any other.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The counterexample says that every group element fixes at least one line.
+- atom: lin.turn.eigen
+  capability: read
+  reason: An eigenvector of a matrix is what supplies a line that the matrix carries to itself.
+- atom: lin.charpoly.polynomials
+  capability: read
+  reason: The argument uses the characteristic polynomial of the matrix, which here has degree $2$.
+- atom: lin.channels.closed
+  capability: apply
+  reason: The quoted fact that every non-constant complex polynomial has a root supplies a complex root of this characteristic polynomial.

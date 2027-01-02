@@ -24,12 +24,28 @@ references:
 - grp.classification.order-up-to-15
 - grp.foundations.commuting-coprime-orders
 - tech.eliminate-from-a-complete-list
+requires:
+- atom: grp.classification.order-12
+  capability: apply
+  reason: The classification supplies the five groups and the row information that reduces each case to one of them.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: It shows that the commuting elements $y^2$ of order $2$ and $x$ of order $3$ give an element $x y^2$ of order $6$ in the dicyclic group.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: It justifies that having an element of order $6$ passes from a group to every isomorphic group, so its absence selects the remaining row.
+- atom: grp.classification.dic3-two-presentations
+  capability: apply
+  reason: The presentation gives the normal form $x^i y^j$ and the relation $y^2 x y^{-2} = x^4 = x$ used in the dicyclic row.
+- atom: grp.zoo.dicn-element-orders
+  capability: apply
+  reason: It shows that every element of a dicyclic group outside the cyclic subgroup of order $2n$ has order $4$; for $n=3$ this gives the six elements with $j$ odd in the dicyclic group of order $12$.
 annotations:
   technique_note:
   - '[[tech.eliminate-from-a-complete-list]]: with the complete list in hand, each part computes invariants
     (an element of order $6$, the shape of a Sylow $2$-subgroup, the number of elements of order $2$)
     until one candidate is left.'
   related_uses:
-  - 'Part (a) can be proved without the list: Step 1 of Proof B finds an element of order $6$ in every
+  - 'Part (a) can be proved without the list: Step 1 of the order-6 proof finds an element of order $6$ in every
     group of order $12$ with a normal subgroup of order $3$. The lesson on the full list up to order $15$
     recognises groups from partial data in this way throughout ([[grp.classification.order-up-to-15]]).'

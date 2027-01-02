@@ -7,19 +7,41 @@ gist: A Cauchy sequence stands for the limit it ought to have.
 body: |-
   *The idea*
 
-  This is how Cantor constructed the real numbers from the rational ones. A missing limit is described by a sequence that ought to tend to it. Two sequences describe the same limit if their distance tends to $0$.
+  This is the idea by which Cantor constructed the real numbers from the rational ones. (Here the real numbers are known already, because the distances are real numbers.) A missing limit is described by a Cauchy sequence that ought to tend to it. Two Cauchy sequences describe the same limit if the distance of their $n$th terms tends to $0$. The constant sequences describe the points that are there already.
 
   *The argument*
 
-  *Step 1.* The classes of Cauchy sequences in $X$ form a metric space $Y$, where $(x_n)$ and $(y_n)$ are equivalent if $d(x_n,y_n)\to0$, and the distance of their classes is $\lim d(x_n,y_n)$. The limit exists, because $|d(x_n,y_n)-d(x_m,y_m)|\le d(x_n,x_m)+d(y_n,y_m)$, so the numbers form a Cauchy sequence in $\mathbb R$. The triangle inequality holds for all $n$ and so in the limit. It also shows that equivalent sequences give the same distances. The distance is $0$ only for equivalent sequences.
+  *Step 1.* The classes of Cauchy sequences in $X$ form a metric space $Y$, where $(x_n)$ and $(y_n)$ are equivalent if $d(x_n,y_n)\to0$, and the distance of their classes is $\lim d(x_n,y_n)$. The limit exists, because $|d(x_n,y_n)-d(x_m,y_m)|\le d(x_n,x_m)+d(y_n,y_m)$, so the numbers form a Cauchy sequence in $\mathbb R$. The limit is nonnegative and symmetric, and $0$ for a sequence and itself. The triangle inequality holds for all $n$ and so in the limit. So two sequences that are equivalent to a third one are equivalent to each other, and equivalent sequences have the same distances from every other one. By definition the limit is $0$ only for equivalent sequences, that is, for equal classes.
 
-  *Step 2.* The map $i$ that sends $x$ to the class of $x,x,x,\ldots$ preserves distances and has a dense image. Let $\xi$ be the class of $(x_n)$. The distance of $\xi$ from $i(x_m)$ is $\lim_nd(x_n,x_m)$, which is small for large $m$.
+  *Step 2.* The map $i$ that sends $x$ to the class of $x,x,x,\ldots$ preserves distances and has a dense image. Let $\xi$ be the class of $(x_n)$. The distance of $\xi$ from $i(x_m)$ is $\lim_nd(x_n,x_m)$. For $\varepsilon>0$ let $d(x_n,x_m)<\varepsilon$ for all $m,n\ge N$. Then this limit is at most $\varepsilon$ for $m\ge N$.
 
-  *Step 3.* The space $Y$ is complete. Let $\xi_1,\xi_2,\ldots$ be a Cauchy sequence in $Y$. By the second step choose $x_k\in X$ with $d(\xi_k,i(x_k))<\frac1k$. Then $d(x_k,x_m)\le\frac1k+d(\xi_k,\xi_m)+\frac1m$, so $(x_k)$ is a Cauchy sequence in $X$. Let $\xi$ be its class. Then $d(\xi_k,\xi)\le\frac1k+d(i(x_k),\xi)\to0$. $\blacksquare$
+  *Step 3.* The space $Y$ is complete. Let $\xi_1,\xi_2,\ldots$ be any Cauchy sequence in $Y$. By the second step choose $x_k\in X$ with $d(\xi_k,i(x_k))<\frac1k$. Then $d(x_k,x_m)\le\frac1k+d(\xi_k,\xi_m)+\frac1m$, so $(x_k)$ is a Cauchy sequence in $X$. Let $\xi$ be its class. Then $d(\xi_k,\xi)\le\frac1k+d(i(x_k),\xi)\to0$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
 references: []
+requires:
+- atom: cat.quotients.classes
+  capability: read
+  reason: The space $Y$ is built from the classes of Cauchy sequences under the equivalence $d(x_n,y_n)\to0$.
+- atom: top.base.metric
+  capability: read
+  reason: The metric axioms are checked for the distance $\lim d(x_n,y_n)$ on $Y$, using the triangle inequality of the metric on $X$.
+- atom: top.baire.sequences
+  capability: read
+  reason: The construction uses Cauchy sequences in $X$ and the relation between convergence and being Cauchy.
+- atom: ana.near.limits
+  capability: apply
+  reason: The limit property is needed to pass $|d(x_n,y_n)-d(x_m,y_m)|\le d(x_n,x_m)+d(y_n,y_m)$ to the limit and to check that equivalent sequences give the same distances.
+- atom: ana.line.cauchy
+  capability: apply
+  reason: The sequence $d(x_n,y_n)$ is Cauchy in $\mathbb R$, and Cauchy's criterion supplies its limit.
+- atom: top.baire.complete
+  capability: read
+  reason: The target property of $Y$ is completeness, namely that every Cauchy sequence such as $\xi_1,\xi_2,\ldots$ has a limit.
+- atom: top.base.dense
+  capability: read
+  reason: The proof chooses $x_k\in X$ with $d(\xi_k,i(x_k))<\frac1k$, which uses the density of $i(X)$.
 proves: top.compact.completion
 parts:
 - id: idea
@@ -41,6 +63,11 @@ steps:
   title: Completeness
   after:
   - s2
+techniques:
+- atom: tech.make-it-from-its-descriptions
+  citation: A missing limit is described by a Cauchy sequence that ought to tend to it. Cauchy sequences for which the distance of the $n$th terms tends to 0 describe the same limit, and their classes are taken as the points. The classes of constant sequences are the old points.
+  distance: 1
+  span: whole
 lean:
   path: lean/Arche/Lessons/CompactSpaces/Completion.lean
   declaration: Arche.Lessons.CompactSpaces.Completion.bySequences

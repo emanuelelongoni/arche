@@ -21,11 +21,11 @@ source:
 solves: x.grp.linear.iwasawa.12
 techniques:
 - atom: tech.act-on-normal-subgroup-by-automorphisms
-  citation: '[[tech.pass-through-a-characteristic-subgroup]] (the centre of $N$ is preserved by $G_x$);
-    [[tech.act-on-normal-subgroup-by-automorphisms]] ($G_x$ acting on $N$ by conjugation).'
+  citation: '[[tech.pass-through-a-characteristic-subgroup]] (the centre of $N$ is preserved by $G_x$); [[tech.act-on-normal-subgroup-by-automorphisms]]
+    ($G_x$ acting on $N$ by conjugation).'
 - atom: tech.pass-through-a-characteristic-subgroup
-  citation: '[[tech.pass-through-a-characteristic-subgroup]] (the centre of $N$ is preserved by $G_x$);
-    [[tech.act-on-normal-subgroup-by-automorphisms]] ($G_x$ acting on $N$ by conjugation).'
+  citation: '[[tech.pass-through-a-characteristic-subgroup]] (the centre of $N$ is preserved by $G_x$); [[tech.act-on-normal-subgroup-by-automorphisms]]
+    ($G_x$ acting on $N$ by conjugation).'
 references:
 - grp.actions.cauchy
 - grp.linear.affine-general-linear-two-transitive
@@ -35,11 +35,54 @@ references:
 - grp.products.affine-group
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.pass-through-a-characteristic-subgroup
+requires:
+- atom: grp.actions.regular-criteria
+  capability: apply
+  reason: Since $N$ acts regularly, the orbit map $n\mapsto n\cdot x$ gives the bijection $\varphi$.
+- atom: grp.actions.action
+  capability: apply
+  reason: The action laws and $s\in G_x$ give $s \cdot \varphi(n) = (sns^{-1}) \cdot (s\cdot x) = \varphi(sns^{-1})$.
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: For $s\in G_x$ one has $s\cdot x=x$, which is used when the pair $(x,\varphi(m))$ is carried to $(x,\varphi(n))$.
+- atom: grp.permutations.k-transitive
+  capability: apply
+  reason: '$2$-transitivity sends the pair $(x,\varphi(m))$ to $(x,\varphi(n))$ by some $s$ fixing $x$.'
+- atom: grp.foundations.order-of-conjugate
+  capability: apply
+  reason: Conjugate elements have the same order, so all elements of $N\setminus\lbrace e\rbrace$ have one order.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Cauchy's theorem produces an element of order $p$ and shows that no second prime divides $|N|$.
+- atom: grp.pgroups.p-group-iff-prime-power-order
+  capability: apply
+  reason: Having no prime divisor of $|N|$ other than $p$ makes the finite group $N$ a $p$-group.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: A non-trivial finite $p$-group has non-trivial centre $Z(N)$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: '$Z(N)$ denotes the centre of $N$, the elements commuting with every element of $N$.'
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Conjugation by $s\in G_x$ is an automorphism of the normal subgroup $N$.
+- atom: grp.homs.centre-characteristic
+  capability: apply
+  reason: An automorphism maps the centre $Z(N)$ onto itself, so every conjugate $szs^{-1}$ also lies in $Z(N)$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The restriction of conjugation by $s$ to $N$ relies on the normality of $N$ in $G$.
 annotations:
   technique_note:
   - '[[tech.pass-through-a-characteristic-subgroup]] (the centre of $N$ is preserved by $G_x$); [[tech.act-on-normal-subgroup-by-automorphisms]]
     ($G_x$ acting on $N$ by conjugation).'
   related_uses:
-  - Exercise 11(c) reaches the same conclusion from "abelian" in place of "$2$-transitive"; elementary
-    abelian groups are [[grp.pgroups.elementary-abelian]]; the model is the translation subgroup of $AGL_n(\mathbb{F}_p)$
-    ([[grp.products.affine-group]]), a group that is $2$-transitive by [[grp.linear.affine-general-linear-two-transitive]].
+  - Exercise 11(c) reaches the same conclusion from "abelian" in place of "$2$-transitive"; elementary abelian groups
+    are [[grp.pgroups.elementary-abelian]]; the model is the translation subgroup of $AGL_n(\mathbb{F}_p)$ ([[grp.products.affine-group]]),
+    a group that is $2$-transitive by [[grp.linear.affine-general-linear-two-transitive]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B25.lean
+  declaration: Arche.Lessons.Sol.L4.B25.regularNormalOfTwoTransitive
+  scope: 'For a finite group acting 2-transitively on at least two points with a regular normal subgroup N: N is
+    abelian, all its non-identity elements have the same prime order p, and both N and X have order a power of p.
+    The affine instances are left out.'

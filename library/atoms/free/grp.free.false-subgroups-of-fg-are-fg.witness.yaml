@@ -14,3 +14,7 @@ refutes: grp.free.false-subgroups-of-fg-are-fg
 references:
 - grp.free.fg-subgroup-not-fg.proof-dyadic-translations
 - grp.free.schreier-lemma
+requires:
+- atom: grp.free.fg-subgroup-not-fg.proof-dyadic-translations
+  capability: apply
+  reason: This proof supplies the two-generated group $G=\langle u \mapsto 2u,\ u \mapsto u+1\rangle$ and its normal subgroup $N$ of dyadic translations with $G/N \cong \mathbb{Z}$.

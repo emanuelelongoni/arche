@@ -1,0 +1,41 @@
+id: lin.skew.half.proof
+kind: proof
+cluster: lin-skew
+status: draft
+title: A vector never sees itself
+gist: The perpendicular space is as large as it should be, and any vector in it may be added.
+body: '*The argument*
+
+
+  Let $U^\perp=\{v\in V:b(v,u)=0\text{ for all }u\in U\}$.
+
+
+  *Step 1.* We have $\dim U^\perp=2n-\dim U$. The map $V\to U^*$ that sends $v$ to $u\mapsto b(v,u)$ is surjective:
+  every linear map on $U$ extends to $V$, and there it is $b(v,\cdot)$ for some $v$, by [[lin.nearest.gram]](d).
+  Its kernel is $U^\perp$.
+
+
+  *Step 2.* The claims hold. The assumption says $U\subseteq U^\perp$. So $\dim U\le2n-\dim U$. If $\dim U<n$, there
+  is an $x\in U^\perp$ that is not in $U$. Since $b(x,x)=0$, the form is $0$ on $U+Kx$ too. Go on until the dimension
+  is $n$. $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/symplectic.yaml
+  original: true
+references: []
+proves: lin.skew.half
+requires:
+- atom: lin.nearest.gram
+  capability: apply
+  reason: Know that every linear map is given by a vector.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\dim U^\perp=2n-\dim U$.
+  title: The perpendicular space
+- id: s2
+  output: The claims hold.
+  title: Enlarge
+  after:
+  - s1

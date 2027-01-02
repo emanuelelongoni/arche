@@ -46,17 +46,17 @@ source:
 solves: x.grp.linear.iwasawa.15
 techniques:
 - atom: tech.blocks-are-unions-of-suborbits
-  citation: '[[tech.blocks-are-unions-of-suborbits]] for (a) to (c); [[tech.iwasawa-criterion]] for (d);
-    [[tech.write-generators-as-commutators]] and [[tech.reach-a-known-generating-set]] inside (d).'
+  citation: '[[tech.blocks-are-unions-of-suborbits]] for (a) to (c); [[tech.iwasawa-criterion]] for (d); [[tech.write-generators-as-commutators]]
+    and [[tech.reach-a-known-generating-set]] inside (d).'
 - atom: tech.iwasawa-criterion
-  citation: '[[tech.blocks-are-unions-of-suborbits]] for (a) to (c); [[tech.iwasawa-criterion]] for (d);
-    [[tech.write-generators-as-commutators]] and [[tech.reach-a-known-generating-set]] inside (d).'
+  citation: '[[tech.blocks-are-unions-of-suborbits]] for (a) to (c); [[tech.iwasawa-criterion]] for (d); [[tech.write-generators-as-commutators]]
+    and [[tech.reach-a-known-generating-set]] inside (d).'
 - atom: tech.reach-a-known-generating-set
-  citation: '[[tech.blocks-are-unions-of-suborbits]] for (a) to (c); [[tech.iwasawa-criterion]] for (d);
-    [[tech.write-generators-as-commutators]] and [[tech.reach-a-known-generating-set]] inside (d).'
+  citation: '[[tech.blocks-are-unions-of-suborbits]] for (a) to (c); [[tech.iwasawa-criterion]] for (d); [[tech.write-generators-as-commutators]]
+    and [[tech.reach-a-known-generating-set]] inside (d).'
 - atom: tech.write-generators-as-commutators
-  citation: '[[tech.blocks-are-unions-of-suborbits]] for (a) to (c); [[tech.iwasawa-criterion]] for (d);
-    [[tech.write-generators-as-commutators]] and [[tech.reach-a-known-generating-set]] inside (d).'
+  citation: '[[tech.blocks-are-unions-of-suborbits]] for (a) to (c); [[tech.iwasawa-criterion]] for (d); [[tech.write-generators-as-commutators]]
+    and [[tech.reach-a-known-generating-set]] inside (d).'
 references:
 - grp.linear.psl-simple
 - grp.permutations.an-generated-by-3-cycles
@@ -67,12 +67,62 @@ references:
 - tech.reach-a-known-generating-set
 - tech.write-generators-as-commutators
 - x.grp.linear.projective-space.14
+requires:
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: apply
+  reason: A block is a nonempty subset such that every translate equals it or is disjoint from it; this is used throughout parts (a), (c) and (e).
+- atom: grp.actions.orbit
+  capability: apply
+  reason: A set invariant under $G_x$ is a union of orbits of $G_x$, and the sets $O_j$ are the orbits of $H$.
+- atom: grp.actions.induced-actions
+  capability: apply
+  reason: Elements of $A_n$ act on three-element subsets by sending $T$ to $g(T)$, so $g$ sends $S$ to $g(S)$.
+- atom: grp.actions.transitive-action
+  capability: apply
+  reason: The proof shows that $A_n$ is transitive on the three-element subsets and uses transitivity for an arbitrary block.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: If the chosen permutation $\sigma$ is odd, multiplying it by a transposition makes it even without disturbing $S$ and $T$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The conjugation identity $h(1\,2\,3)h^{-1} = (h(1)\,h(2)\,h(3))$ identifies the conjugates of $A$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The subgroup $A=\langle(1\,2\,3)\rangle$ is abelian because cyclic groups are abelian.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Conjugating the displayed $3$-cycle by $h\in H$ produces an element of $A$, which shows $A\trianglelefteq H$.
+- atom: grp.permutations.an-generated-by-3-cycles
+  capability: apply
+  reason: The conjugates of $A$ contain all $3$-cycles, and the $3$-cycles generate $A_n$.
+- atom: grp.solvable.an-perfect
+  capability: apply
+  reason: The quoted $3$-cycle identity shows that $A_n'$ contains all $3$-cycles, so $A_n'=A_n$.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: The direct check that no non-identity $g$ fixes every three-element subset shows that the kernel $K$ is trivial.
+- atom: grp.linear.iwasawa
+  capability: apply
+  reason: The criterion is applied to the primitive action of $A_n$ with $K=\lbrace e\rbrace$ and $A_n'=A_n$.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: The conclusion that the only normal subgroups are $\lbrace e\rbrace$ and $A_n$ is exactly the definition of a simple group.
 annotations:
   technique_note:
   - '[[tech.blocks-are-unions-of-suborbits]] for (a) to (c); [[tech.iwasawa-criterion]] for (d); [[tech.write-generators-as-commutators]]
     and [[tech.reach-a-known-generating-set]] inside (d).'
   related_uses:
   - The same method proves that $GL_4(\mathbb{F}_q)$ is primitive on lines in [[x.grp.linear.projective-space.14]],
-    with dimensions of intersections in place of sizes; the standard proofs of [[grp.permutations.an-simple]]
-    go by induction on $n$ or by shrinking the support of a permutation; the criterion applied to transvections
-    in place of $3$-cycles is [[grp.linear.psl-simple]].
+    with dimensions of intersections in place of sizes; the standard proofs of [[grp.permutations.an-simple]] go
+    by induction on $n$ or by shrinking the support of a permutation; the criterion applied to transvections in
+    place of $3$-cycles is [[grp.linear.psl-simple]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B26.lean
+  declaration: Arche.Lessons.Sol.L4.B26.iwasawa_15_all
+  scope: 'Part (a) for any group action. Parts (b), (c), (d) for every n at least 7 and any 3-set S: orbits of the
+    stabiliser are given by the size of the intersection, all four occur, the action is primitive and faithful,
+    A_n is perfect and simple. Primitivity and simplicity are taken from Mathlib, not from the table and the criterion.
+    The commutator identity for five distinct points. The group generated by the 3-cycle lies in the stabiliser
+    of its three points, is abelian, is normalised by that stabiliser, and its conjugates generate A_n. Part (e):
+    for n = 6 a 3-set and its complement form a non-trivial block, so the action is not primitive, and the only
+    3-set disjoint from T is its complement. The table of part (c) is not reproduced.'

@@ -23,6 +23,10 @@ references:
 - grp.order.knaster-tarski.proof-meet-of-the-pre-fixed-points
 - tech.define-the-smallest-such-object
 - tech.double-inclusion
+requires:
+- atom: grp.order.order-preserving-map
+  capability: apply
+  reason: Applying $f$ to $f(m) \le m$ to get $f(f(m)) \le f(m)$ is the order-preserving property used in the missing step.
 annotations:
   technique_note:
   - '[[tech.double-inclusion]]: $f(m) = m$ is proved as $f(m) \le m$ and $m \le f(m)$. [[tech.define-the-smallest-such-object]]:
@@ -30,3 +34,8 @@ annotations:
   related_uses:
   - '[[grp.order.knaster-tarski.proof-meet-of-the-pre-fixed-points]] is this proof; [[grp.order.false-fixed-point-without-hypotheses]]
     shows step 3 failing for a map that is not order-preserving.'
+lean:
+  path: lean/Arche/Lessons/Sol/First/B05.lean
+  declaration: Arche.Lessons.Sol.First.B05.latticeMissingStep
+  scope: 'For every complete lattice and order-preserving map: the missing step 3 (f(f(m)) <= f(m), so f(m) is pre-fixed),
+    that step 4 then holds, and that f(m) = m.'

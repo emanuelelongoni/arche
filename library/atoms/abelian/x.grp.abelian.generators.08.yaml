@@ -3,7 +3,7 @@ kind: problem
 cluster: abelian
 status: draft
 body: |-
-  In Proof A of the theorem on subgroups, $E$ is the set of integers $j$ such that $a\, x_n^j \in H$ for some $a \in G_{n-1}$. Supply the missing equation, and the reason for it, in this proof that $E$ is closed under addition.
+  In the last-generator proof of the theorem on subgroups, $E$ is the set of integers $j$ such that $a\, x_n^j \in H$ for some $a \in G_{n-1}$. Supply the missing equation, and the reason for it, in this proof that $E$ is closed under addition.
 
   > Let $j, j' \in E$, say $a\, x_n^j \in H$ and $b\, x_n^{j'} \in H$ with $a, b \in G_{n-1}$. Then $\underline{\qquad\qquad}$, and this element lies in $H$, with $ab \in G_{n-1}$. So $j + j' \in E$.
 source:
@@ -15,3 +15,16 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.abelian.subgroups-of-n-generated.proof-exponents-of-last-generator
+  capability: read
+  reason: The question refers to the last-generator proof and to $G_{n-1}$ and $x_n$, which are introduced in that proof entry.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The missing identity has to move $b$ past $x_n^j$, so the reader needs the meaning of commuting elements in an abelian group.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The claims that the product lies in $H$ and that $ab \in G_{n-1}$ use closure of a subgroup under products.
+- atom: grp.foundations.laws-of-exponents
+  capability: read
+  reason: Combining $x_n^j$ and $x_n^{j'}$ into $x_n^{j+j'}$ uses the laws of exponents.

@@ -1,0 +1,72 @@
+id: ring.quadratic.no-size.proof
+kind: proof
+cluster: ring-gaussian
+status: draft
+title: Three classes are too few
+gist: A nonunit of least size would leave at most three classes, so its norm would be at most three. That is too
+  small, except for the square root of −3, where unique factorisation fails.
+body: |-
+  *The argument*
+
+  Let $N(z)=|z|^2$. It has positive integers as values on nonzero elements of $R$. If $uv=1$, then $N(u)N(v)=1$, so units have norm $1$.
+
+  *Step 1.* Let $n\ge4$ or $m\ge15$. If $z\in R$ is not real, then $N(z)>3$. Indeed the imaginary part of $z$ is a nonzero multiple of $\sqrt n$ or of $\frac{\sqrt m}2$, so $N(z)\ge4$ or $N(z)\ge\frac{15}4$. The real elements of $R$ are the integers. So the only elements with $N(z)\le3$ are $0$, $1$ and $-1$. In particular the units are $1$ and $-1$.
+
+  *Step 2.* In this case suppose that $R$ is a Euclidean domain. It is not a field, since $2$ is not a unit. By [[ring.euclid.side-minimum]] there is an element $z\ne0$, not a unit, such that each class modulo $z$ contains $0$ or a unit. So there are at most three classes, those of $0$, $1$ and $-1$. By [[ring.quadratic.residue-count]] we get $N(z)\le3$. By Step 1 the element $z$ is $0$, $1$ or $-1$, a contradiction.
+
+  *Step 3.* Let $n=3$ and $u=i\sqrt3$. Here $N(u)=3$, and Step 2 does not apply. But $2\cdot2=(1+u)(1-u)$. All four factors have the norm $4$. They are irreducible, since a factor that is neither a unit nor associated to them would have the norm $2$, and $x^2+3y^2=2$ has no solution in integers. An element of norm $1$ is $\pm1$, so $2$ is not associated to $1+u$ or $1-u$. So factorisation in $R$ is not unique. By [[ring.euclid.generator]] and [[ring.factors.pid-unique]] the ring is not Euclidean.
+
+  *Step 4.* For $n=1,2$ the squared absolute value is a Euclidean norm by [[ring.quadratic.division]], and for $m=3,7,11$ by [[ring.quadratic.discs]]. All other values are treated in Steps 2 and 3. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.quadratic.no-size
+requires:
+- atom: ring.euclid.side-minimum
+  capability: apply
+  reason: In a Euclidean domain that is not a field, some nonzero nonunit z has zero or a unit in each class modulo
+    z.
+- atom: ring.quadratic.residue-count
+  capability: apply
+  reason: The number of classes modulo z is the norm of z.
+- atom: ring.quadratic.division
+  capability: apply
+  reason: For n equal to 1 or 2 the squared absolute value allows division.
+- atom: ring.quadratic.discs
+  capability: apply
+  reason: For m equal to 3, 7 or 11 the squared absolute value allows division.
+- atom: ring.factors.pid-unique
+  capability: apply
+  reason: A Euclidean ring has unique factorisation.
+- atom: ring.euclid.generator
+  capability: apply
+  reason: In a Euclidean ring every ideal has one generator.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $n\ge4$ or $m\ge15$.
+  title: Small elements
+- id: s2
+  output: In this case suppose that $R$ is a Euclidean domain.
+  title: Three classes
+  after:
+  - s1
+- id: s3
+  output: Let $n=3$ and $u=i\sqrt3$.
+  title: The ring with the square root of −3
+- id: s4
+  output: For $n=1,2$ the squared absolute value is a Euclidean norm by [[ring.quadratic.division]], and for $m=3,7,11$
+    by [[ring.quadratic.discs]].
+  title: The five rings
+lean:
+  path: lean/Arche/Lessons/Next/N1Gaussian/NoSize.lean
+  declaration: Arche.Lessons.Next.N1Gaussian.NoSize.no_size
+  scope: 'Everything, for an arbitrary function with the two properties of ring.euclid.norm: neither family of rings
+    is Euclidean for n >= 3 and m >= 15, exactly the rings with n = 1, 2 and m = 3, 7, 11 are Euclidean domains,
+    and for these the squared absolute value is a Euclidean norm. It follows the four steps of the prose: small
+    elements, three classes against the count N(z), the two factorisations of 4 for n = 3, and the classification.
+    The rings are rings of integer pairs; Discs.lean and Shared.lean identify them with subrings of the complex
+    numbers. The two cases of Step 1 are treated together by 4N(z) >= 15 for z not real.'

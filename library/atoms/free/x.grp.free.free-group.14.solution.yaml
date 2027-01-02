@@ -31,6 +31,31 @@ references:
 - grp.free.nielsen-schreier
 - tech.check-on-generators
 - tech.extend-from-a-free-basis
+requires:
+- atom: grp.order.axiom-of-choice
+  capability: apply
+  reason: Part (a) chooses an element $h_x$ in each fibre of the surjection for all $x$ in $X$ at once.
+- atom: grp.free.free-group
+  capability: apply
+  reason: Its universal property supplies the section in part (a), the surjection in part (c), and the transfer of a free basis in part (d).
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Part (b) uses the product rule for homomorphisms to get the displayed equation $2k = s(1 + 1) = s(0) = 0$.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: Part (a) needs the composite of the two homomorphisms to be a homomorphism for comparison with the identity.
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: Part (b) uses the cyclic group $C_2$ written as residues modulo $2$ and the corresponding surjection from the integers.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Part (c) uses that the image of the injective homomorphism is a subgroup of the free group.
+- atom: grp.homs.isomorphic-groups
+  capability: apply
+  reason: Parts (c) and (d) use the definition of an isomorphism to turn an injective homomorphism onto its image into an isomorphism.
+- atom: grp.free.nielsen-schreier
+  capability: apply
+  reason: Part (d) applies the given fact that a subgroup of a free group is again free.
 annotations:
   technique_note:
   - '[[tech.extend-from-a-free-basis]] in (a) and (c); [[tech.check-on-generators]] in (a).'

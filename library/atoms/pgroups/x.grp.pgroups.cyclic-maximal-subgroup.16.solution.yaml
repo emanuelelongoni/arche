@@ -54,6 +54,28 @@ references:
 - tech.count-elements-by-order
 - tech.partition-and-compare-sizes
 - tech.tabulate-and-guess
+requires:
+- atom: grp.pgroups.two-groups-of-maximal-class-data
+  capability: apply
+  reason: It gives the numbers of involutions $2^{n-1}+1$, $1$, $2^{n-2}+1$ and $3$ that form the row of subgroups of order $2$.
+- atom: x.grp.pgroups.cyclic-maximal-subgroup.05.solution
+  capability: apply
+  reason: It gives the numbers of elements of order $4$, namely $2$, $2^{n-1}+2$, $2^{n-2}+2$ and $4$, which are then halved.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: It bounds $V\cap\langle x\rangle$ below by two elements from $\lvert V\langle x\rangle\rvert\le2^n$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: It ensures that $\lbrace e,z,g,zg\rbrace$ is a copy of $V_4$ when $g$ is an outside involution.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: Each cyclic subgroup of order $4$ has two generators, so the number of them is half the number of elements of order $4$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It gives the unique subgroup of order $4$ inside $\langle x\rangle$ and the one involution of $\langle x\rangle$.
+- atom: grp.pgroups.counting-subgroups
+  capability: recognise
+  reason: The common oddness of $17,1,9,3$ and $9,9,9,3$ is an instance of this congruence modulo $p$ for subgroup counts.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]]. [[tech.count-elements-by-order]]: cyclic subgroups are counted through

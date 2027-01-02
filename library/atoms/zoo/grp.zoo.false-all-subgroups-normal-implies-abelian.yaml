@@ -11,3 +11,13 @@ source:
   first: 407
   last: 415
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The conclusion says the group is abelian, so the commuting condition is part of the assertion.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis says every subgroup is normal, so the defining conjugation condition for normality is needed.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The statement quantifies over subgroups of the group, so the notion of a subgroup is used.

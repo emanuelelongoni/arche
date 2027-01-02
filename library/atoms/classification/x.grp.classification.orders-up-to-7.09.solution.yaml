@@ -17,6 +17,31 @@ techniques: []
 references:
 - grp.actions.cauchy
 - grp.classification.largest-order-dichotomy
+requires:
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: Line A's use of the divisibility of element orders by $6$ is what lets the proof order the lines.
+- atom: grp.foundations.involution
+  capability: apply
+  reason: Line C uses $x^{-1}=x$ for every $x$; for $x\ne e$ this is the defining property of an involution, and $e^{-1}=e$ as well.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: Line D's closed set $\lbrace e,x,y,xy\rbrace$ is a subgroup by the finite subgroup test.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Line E contradicts Lagrange's theorem because $4$ does not divide $6$.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: If $g$ has order $6$, the formula gives the order of $g^2$ as $6/\gcd(2,6)=3$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Line Y is refuted by a subgroup of $S_3$ that is not normal, witnessed by a conjugate outside it.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The witness computes $(1\,3)(1\,2)(1\,3)^{-1}=(2\,3)$ by conjugation of permutations.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The counterexample to Y uses the subgroup $\lbrace e,(1\,2)\rbrace$ of $S_3$ and its conjugate.
 annotations:
   technique_note:
   - None from the registry. The proof supposes the opposite, uses the rule that groups in which every

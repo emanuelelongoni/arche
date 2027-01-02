@@ -27,6 +27,25 @@ references:
 - grp.sylow.order-pq
 - tech.act-on-cosets
 - tech.compare-the-order-with-n-factorial
+requires:
+- atom: grp.actions.smallest-prime-index
+  capability: state
+  reason: The cited theorem requires $3$ to be the smallest prime dividing $|G|$, but $|G|=12$ is even, so the hypothesis fails.
+- atom: grp.zoo.dn
+  capability: apply
+  reason: The counterexample uses $D_6$ with the subgroup $K=\lbrace e,r^3,s,r^3s\rbrace$ of index $3$.
+- atom: grp.zoo.dn-normal-subgroups
+  capability: apply
+  reason: The normal subgroups of $D_6$ show that no normal subgroup larger than $\lbrace e,r^3\rbrace$ lies inside $K$.
+- atom: grp.cosets.core
+  capability: apply
+  reason: The core of $K$ is $\lbrace e,r^3\rbrace$, the intersection of its conjugates.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The deduction that $[H:N]$ is $1$ or $2$ relies on the index multiplication quoted in the argument.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Since the index $[H:N]$ is $1$ or $2$ and the order in question is $4$, $|N|$ is $4$ or $2$.
 annotations:
   technique_note:
   - 'None from the registry for finding the flaw: each step is tested against the hypotheses of the statement

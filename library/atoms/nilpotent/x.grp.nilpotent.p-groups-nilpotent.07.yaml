@@ -21,3 +21,22 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Line B uses that $G$ is a non-trivial finite $p$-group.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The proof is about bounding the nilpotency class and line G mentions nilpotency.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Lines B and C use the centre $Z(G)$ and its order $p^k$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Line D forms the quotient $G/Z(G)$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Line G speaks of a subgroup of index $p$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Line G claims that a subgroup of index $p$ is normal.

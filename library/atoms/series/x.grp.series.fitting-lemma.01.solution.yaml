@@ -29,6 +29,22 @@ techniques: []
 references:
 - grp.products.cyclic-coprime-splitting
 - grp.series.eg-power-maps-on-cyclic-groups
+requires:
+- atom: grp.series.eg-power-maps-on-cyclic-groups
+  capability: apply
+  reason: The formula used throughout is that $f^m(x)=x^{k^m}$, together with the resulting kernel and image description for the power map on $C_n$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The solution locates the kernel as the subgroup of order $d$ by the generator $\langle g^{n/d}\rangle$.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The table reports kernels and images of the powers of $f$, so the vocabulary of kernel and image of a homomorphism is used.
+- atom: grp.series.normal-endomorphism
+  capability: read
+  reason: The cases $(36,6)$ and $(35,6)$ describe $f$ as nilpotent and as an automorphism, for which the lesson's nilpotent endomorphism notion is needed.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The case $(35,6)$ says $f$ is an automorphism, so the notion of a bijective endomorphism is used.
 annotations:
   technique_note:
   - None from the registry. Each line computes the orders of the kernels from a greatest common divisor.

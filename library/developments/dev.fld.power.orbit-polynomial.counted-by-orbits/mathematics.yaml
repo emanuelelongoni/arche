@@ -1,0 +1,36 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: Modulo 2, X^8-X is the product of X, X+1, X^3+X+1, X^3+X^2+1, and X^64-X is the product of all irreducible polynomials of degrees 1, 2, 3, 6, each
+    once. Nine of them have degree 6.
+  lean:
+    status: open
+    scope: To be written.
+- id: m2
+  place: '"Counting rings", the bound and its note'
+  claim: Let N_n be the number of monic irreducible polynomials of degree n >= 2 over a field with q elements. Then q^n - 2 q^(n/2) <= n N_n <= q^n. For
+    q = 2 the values for n = 1,...,6 and 12 are 2, 1, 2, 3, 6, 9, 335, and N_20 = 52377.
+  lean:
+    status: open
+    scope: To be written.
+- id: m3
+  place: '"A count that needs no field"'
+  claim: For a field with q elements, count the pairs (f, P^k) with f monic of degree n, P monic irreducible, k >= 1 and P^k dividing f, and give each pair the weight deg P. The total weight is n q^n = sum over m = 1..n of q^(n-m) S_m
+    with S_m the sum of d N_d over the divisors d of m, and hence S_n = q^n for all n >= 1. So N_n >= 1 for all n. If P and Q are monic irreducible of degree n, then Q has n roots in F[X]/(P), and F[X]/(P) and F[X]/(Q) are isomorphic over F, by the count of roots alone.
+  lean:
+    status: open
+    scope: To be written.
+- id: m4
+  place: Problem "How to test a polynomial"
+  claim: A monic f of degree n >= 1 over a field with q elements is irreducible exactly if f divides X^(q^n)-X and for each prime divisor r of n, f and
+    X^(q^(n/r))-X are coprime. Over F_2 the polynomial X^4+X+1 is irreducible and X^4+X^2+1 = (X^2+X+1)^2.
+  lean:
+    status: open
+    scope: To be written.
+- id: m5
+  place: Problem "How many tries?"
+  claim: For a field with q elements and n >= 2, N_n >= q^n/(2n). So independent uniform random monic polynomials of degree n contain an irreducible one
+    after at most 2n tries on average. N_n = 1 exactly for q = n = 2.
+  lean:
+    status: open
+    scope: To be written.

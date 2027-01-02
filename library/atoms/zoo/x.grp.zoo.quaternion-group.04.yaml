@@ -17,3 +17,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: Parts (a) and (c) concern subgroups and the multiplication of $Q_8$, so its definition is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The three assertions use the condition that every subgroup is normal, so the definition of a normal subgroup is required.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Parts (b) and (c) assert or deny that a group is abelian, so the definition of commuting elements and abelian groups is used.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (c) asks whether such a group is isomorphic to $Q_8$, so the notion of isomorphism between groups is needed.

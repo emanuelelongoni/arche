@@ -1,0 +1,91 @@
+/* The tools of the readings on groups of matrices. */
+.coins {
+  display: grid;
+  gap: 5px;
+  width: max-content;
+  margin: 4px auto 0;
+  align-content: start;
+  min-height: 292px;
+}
+.coins button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font: inherit;
+  font-size: 19px;
+  font-feature-settings: "lnum";
+  color: var(--ink-3);
+  background: var(--air);
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.coins button[aria-pressed="true"] {
+  color: var(--air);
+  background: var(--canopy);
+  border-color: var(--canopy);
+}
+.coins i {
+  height: 8px;
+  border-radius: 4px;
+}
+.coins i[data-on="true"] {
+  background: var(--other);
+}
+.lamps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 26px;
+  margin: 0 0 14px;
+}
+.lamps label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  gap: 8px;
+}
+.lamps input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--canopy);
+}
+.slidemoves {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 6px 10px;
+  margin: 0 0 14px;
+}
+.slidemoves button {
+  min-height: 44px;
+  padding: 4px 16px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--air-2);
+  border: 0;
+  border-radius: 22px;
+  box-shadow: 0 1px 3px rgba(33, 51, 40, 0.18);
+  cursor: pointer;
+}
+.slidemoves button:disabled {
+  opacity: 0.45;
+}
+.art .slab {
+  fill: var(--moss-soft);
+}
+.art .thin {
+  fill: none;
+  stroke: var(--ink-5);
+  stroke-width: 1;
+}
+.art .thin--warm {
+  stroke: var(--other);
+}
+.art .lamp {
+  stroke: var(--canopy);
+  stroke-width: 1.6;
+  fill: var(--field);
+}
+.art .lamp[data-on="true"] {
+  fill: var(--canopy);
+}

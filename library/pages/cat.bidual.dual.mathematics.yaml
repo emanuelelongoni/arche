@@ -1,0 +1,86 @@
+# What the page states in its own words and no atom was found to hold. Certificates are left to GPT-6.3 Astra (R16).
+- id: hill
+  place: the opening
+  claim: 'For the height 2x + y on ℝ² the step (1, 2) climbs 4, and (2, 1) is, among the steps (x, y) with x² + y² = 5, the one with the greatest climb. On
+    the map (x, y) ↦ (2x, y) the height is x′ + y′, the direction (2, 1) is printed as (4, 1), and (4, 1) is not perpendicular to
+    the line x′ + y′ = 0.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsCatBidualDual2/Duality.lean
+    declaration: Arche.Lessons.Astra.ClaimsCatBidualDual2.Duality.hill
+    scope: "Exact gain and unique maximizing step, transformed height and direction, and a tangent vector witnessing failure of perpendicularity."
+- id: arrow
+  place: the claim
+  claim: 'Let M be an invertible real n × n matrix. (aM⁻¹)ᵀ = M aᵀ for every row a if and only if MᵀM = I, and MᵀM = I if and only if
+    Mx · My = x · y for all columns x, y.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsCatBidualDual2/Arrow.lean
+    declaration: Arche.Lessons.Astra.ClaimsCatBidualDual2.Arrow.certificate
+    scope: "Both equivalences for arbitrary invertible real square matrices, with row and column vectors represented by their entries."
+- id: pairing
+  place: the claim
+  claim: 'Let V, W be vector spaces of finite dimension over a field K and [w, v] ∈ K linear in w and in v. If [w, v] = 0 for all v only
+    for w = 0, and [w, v] = 0 for all w only for v = 0, then w ↦ [w, ·] is an isomorphism W → V*, v ↦ [·, v] is an isomorphism V → W*,
+    and dim V = dim W.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsCatBidualDual2/Duality.lean
+    declaration: Arche.Lessons.Astra.ClaimsCatBidualDual2.Duality.pairing
+    scope: "Both induced linear maps are bijective and the finite dimensions agree over an arbitrary field."
+- id: pairing-infinite
+  place: after the claim
+  claim: 'On the space of the lists over a field K with only finitely many entries other than 0, [w, v] = Σ w_i v_i satisfies both conditions of the
+    claim, but no w has [w, v] = Σ v_i for all v.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsCatBidualDual2/Lists.lean
+    declaration: Arche.Lessons.Astra.ClaimsCatBidualDual2.Lists.pairingInfinite
+    scope: "The bilinear coordinate pairing separates both variables but misses the linear total sum on finitely supported lists."
+- id: table
+  place: the table
+  claim: '(1) For every linear functional f on the real functions on a finite set X there is exactly one a : X → ℝ with f(u) = Σ a(x)u(x). (2) For every linear map f to
+    F₂ from the subsets of a finite set, with the symmetric difference as sum, there is exactly one subset B with f(A) = |A ∩ B| mod 2.
+    (3) For every linear functional f on the lists over a field K with only finitely many entries other than 0 there is exactly one list (a_0, a_1, …), with no
+    condition, such that f(x) = Σ a_i x_i, and every list gives a functional.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsCatBidualDual2/Lists.lean
+    declaration: Arche.Lessons.Astra.ClaimsCatBidualDual2.Lists.table
+    scope: "All three uniqueness results and existence for every unrestricted coefficient list. Subsets use finite sets and linearity over F₂ is additivity for symmetric difference."
+- id: product-zero
+  place: the pause in "How one uses it"
+  claim: If f, g are linear functionals on a vector space over a field and f(v)g(v) = 0 for all v, then f = 0 or g = 0.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsCatBidualDual2/Duality.lean
+    declaration: Arche.Lessons.Astra.ClaimsCatBidualDual2.Duality.vanish
+    scope: "If the pointwise product of two linear forms vanishes then one form vanishes, over every field."
+- id: not-a-combination
+  place: How one uses it
+  claim: 'Over ℚ (and ℝ) (3, 1, 1) is not a combination of (1, 1, 0) and (1, 0, 1), since x − y − z is 0 at these two and 1 at (3, 1, 1).'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsCatBidualDual2/Duality.lean
+    declaration: Arche.Lessons.Astra.ClaimsCatBidualDual2.Duality.both
+    scope: "The separating functional takes the three specified values and excludes all two-vector combinations over both the rationals and reals."
+- id: kept
+  place: problem
+  claim: '(1) Let T be a linear operator on a vector space V of finite dimension over a field. There is a functional f ≠ 0 with f ∘ T = f if and only
+    if there is v ≠ 0 with Tv = v. (2) If p is a real n × n matrix, n ≥ 1, with Σ_i p_ij = 1 for each j, there is v ≠ 0 in ℝⁿ with pv = v.
+    (3) On the real lists with only finitely many entries other than 0 the shift S(x_0, x_1, …) = (0, x_0, x_1, …) keeps the sum of
+    the entries, and Sx = x only for x = 0.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsCatBidualDual2/Fixed.lean
+    declaration: Arche.Lessons.Astra.ClaimsCatBidualDual2.Fixed.kept
+    scope: "Fixed forms and vectors in finite dimension, column sums one, and the shift with invariant sum but no nonzero fixed vector."
+- id: more-questions
+  place: problem
+  claim: 'Let V be the space of the real polynomials and f_s(p) = p(s). (1) The f_s, s ∈ ℝ, are linearly independent in V*. (2) No countable set
+    spans V*. (3) V and V* are not isomorphic.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsCatBidualDual2/Fixed.lean
+    declaration: Arche.Lessons.Astra.ClaimsCatBidualDual2.Fixed.more_questions
+    scope: "Real polynomial evaluations are independent, no countable set spans the dual, and no linear isomorphism exists."

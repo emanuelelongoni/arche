@@ -12,3 +12,13 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: The sets considered carry an order, here a total one, with its strict relation $a<b$.
+- atom: set.size.same-size
+  capability: read
+  reason: The theorem concerns countable sets, that is, a condition on their size.
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: The conclusion is that two such ordered sets are isomorphic as ordered sets.

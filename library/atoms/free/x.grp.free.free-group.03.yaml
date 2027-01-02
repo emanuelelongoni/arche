@@ -13,3 +13,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The domains $F_3$ and $F_2$ are free groups on three and two generators.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The problem asks for homomorphisms and surjective homomorphisms into the listed groups.
+- atom: grp.zoo.cn
+  capability: read
+  reason: It supplies the cyclic groups $C_2$ and $C_3$ used as the targets in parts (a) and (b).
+- atom: grp.zoo.v4
+  capability: read
+  reason: Part (c) counts maps into $V_4$, whose elements and multiplication are fixed there.
+- atom: grp.zoo.s3
+  capability: read
+  reason: Part (d) counts maps into $S_3$, the group of permutations of three points described there.

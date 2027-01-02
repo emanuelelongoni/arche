@@ -3,7 +3,7 @@ kind: proof
 cluster: series
 status: draft
 body: |-
-  **Proof B for cyclic groups (the count): choose the top factor, then recurse.**
+  **Proof for cyclic groups (the count): choose the top factor, then recurse.**
 
   *Idea.* The second term of a composition series of $C_n$ is a subgroup of prime index $p$, and what follows is a composition series of $C_{n/p}$. This gives a recursion for the number, and the multinomial coefficient satisfies the same recursion.
 
@@ -34,9 +34,18 @@ annotations:
 requires:
 - atom: grp.homs.simple-abelian-iff-cyclic-prime-order
   capability: apply
-  reason: Force a prime index for the first step of a composition series and recognise every prime-index step
-    as simple.
+  reason: Force a prime index for the first step of a composition series and recognise every prime-index step as
+    simple.
 - atom: grp.foundations.subgroups-of-cyclic
   capability: apply
-  reason: Use the unique cyclic subgroup at each prime index to turn the first choice into the recurrence over
-    prime divisors.
+  reason: Use the unique cyclic subgroup at each prime index to turn the first choice into the recurrence over prime
+    divisors.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/CyclicCompositionSeries.lean
+  declaration: Arche.Lessons.GroupSeries.CyclicCompositionSeries.count_by_recursion
+  scope: 'The full claim of the proposition that this proof proves: the number of composition series of a finite
+    cyclic group is the multinomial coefficient (an equation of rational numbers), and the trivial group has exactly
+    one, of length zero. It follows the prose: the second term is the subgroup of index p for a prime p dividing
+    n, the series with that second term correspond to the composition series of the subgroup, and the multinomial
+    coefficients satisfy the same recursion. The induction runs on the number of prime factors counted with multiplicity
+    instead of on n, and the recursion is written without fractions.'

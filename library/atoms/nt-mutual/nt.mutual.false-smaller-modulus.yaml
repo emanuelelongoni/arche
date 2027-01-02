@@ -1,0 +1,16 @@
+id: nt.mutual.false-smaller-modulus
+kind: refuted-claim
+cluster: nt-mutual
+status: draft
+title: Is the remainder modulo a enough?
+gist: It is claimed that two primes with the same remainder on division by a give the same answer for a.
+body: Let $a\ge1$ be an integer, and let $p$ and $q$ be odd primes that do not divide $a$. If $p\equiv q\pmod a$,
+  then $a$ is a square modulo $p$ if and only if it is a square modulo $q$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.mutual.euler-form
+  capability: compare
+  reason: The theorem there asks for the remainder modulo 4a.

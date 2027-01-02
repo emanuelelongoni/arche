@@ -17,3 +17,13 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The groups $D_n$ whose homomorphisms are counted are the dihedral groups for $n \ge 1$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The target of the homomorphisms counted by $h(n)$ is $S_3$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The number $h(n)$ is defined by counting homomorphisms from $D_n$ to $S_3$.

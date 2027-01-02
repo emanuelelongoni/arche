@@ -19,15 +19,14 @@ references:
 - grp.cosets.false-conjugate-into-is-equal
 - grp.cosets.normal-subgroup.proof-cycle-of-implications
 title: Integer translations conjugated by doubling
-gist: Doubling carries the translations of the rationals by integers onto those by even integers, a proper
-  subgroup.
+gist: Doubling carries the translations of the rationals by integers onto those by even integers, a proper subgroup.
 parts:
 - id: witness
   title: The witness
 - id: failure
   title: Where the argument fails
-  reason: The proof that inclusion gives equality applies the inclusion at the inverse of g as well, and
-    here that second inclusion is false.
+  reason: The proof that inclusion gives equality applies the inclusion at the inverse of g as well, and here that
+    second inclusion is false.
 requires:
 - atom: grp.cosets.conjugate-subgroup
   capability: apply
@@ -38,5 +37,10 @@ requires:
 relations:
 - relation: uses
   target: grp.cosets.normal-subgroup.proof-cycle-of-implications
-  reason: Its step from condition 2 to condition 1 is the argument that fails for one g, and its remarks
-    show that a finite H cannot be a witness.
+  reason: Its step from condition 2 to condition 1 is the argument that fails for one g, and its remarks show that
+    a finite H cannot be a witness.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B32.lean
+  declaration: Arche.Lessons.Sol.L1.B32.one_sided_containment_witness
+  scope: The affine group of Q with the computations for doubling and integer translations, that a finite H cannot
+    be a witness, that inclusion for all g is equivalent to equality for all g, and the negation of the claim.

@@ -22,3 +22,22 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The hypothesis and the ordering argument use a maximal subgroup $M$ of $G$ and its properness.
+- atom: grp.order.maximal-subgroup-exists
+  capability: apply
+  reason: The existence of a maximal subgroup containing the proper subgroup $N_G(P)$ in the finite group $G$ is used here.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normality of $M$ in $G$ is used when conjugates of $P$ and of $M$ are compared.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The argument moves a Sylow $p$-subgroup $P$ between $G$ and $M$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The subgroup $N_G(P)$ is the proper subgroup being enlarged to $M$ and is then used to recover elements of $M$.
+- atom: grp.sylow.conjugacy
+  capability: read
+  reason: Inside $M$, two Sylow $p$-subgroups are conjugate, which is the quoted conjugacy step.

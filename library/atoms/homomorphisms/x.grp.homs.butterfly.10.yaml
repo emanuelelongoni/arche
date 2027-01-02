@@ -20,3 +20,22 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.homs.butterfly-configuration
+  capability: read
+  reason: The quoted proof uses the subgroups $L = A_0 C$, $L_0$, $C$ and $K$ of a butterfly configuration.
+- atom: grp.homs.butterfly-normality
+  capability: read
+  reason: Step (i) quotes part 3 for $L$ being a group and part 2 for $K \trianglelefteq C$.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The proof writes every element of $L = A_0 C$ as a product $ax$ with $a \in A_0$ and $x \in C$, which is the set product of subgroups.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: 'The map $\varphi : L \to C/K$ is defined by $\varphi(ax) = xK$, so the quotient group by the normal subgroup $K$ and its cosets are needed.'
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Steps (iii) to (v) concern the homomorphism $\varphi$, its kernel and its image, so these notions must be known.
+- atom: grp.homs.first-isomorphism
+  capability: read
+  reason: Step (vi) concludes $L_0 \trianglelefteq L$ and $L/L_0 \cong C/K$ by the first isomorphism theorem.

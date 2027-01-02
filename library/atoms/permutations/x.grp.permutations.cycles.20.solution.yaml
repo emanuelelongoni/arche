@@ -27,6 +27,19 @@ references:
 - grp.permutations.eg-cycles-s3-and-s4-by-shape
 - tech.count-by-successive-choices
 - tech.tabulate-and-guess
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The proof writes the cycle through $1$ as $(1\ \ a_2\ \dots\ a_k)$ and separates the remaining points.
+- atom: grp.permutations.eg-cycles-s3-and-s4-by-shape
+  capability: state
+  reason: Part (a) counts the permutations of $S_4$ having $1$ in cycles of each length from the listed cycle shapes.
+- atom: comb.tally.maps
+  capability: apply
+  reason: The possible sequences of points after $1$ are counted as $(n-1)(n-2)\cdots(n-k+1)$, and the remaining points are then permuted.
+- atom: prob.chance.discrete
+  capability: apply
+  reason: Part (d) turns the counts $N(n,k)=(n-1)!$ out of $n!$ equally likely outcomes into the probabilities $1/n$.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.count-by-successive-choices]] in (c).'

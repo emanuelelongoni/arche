@@ -2,11 +2,11 @@ id: grp.permutations.embeds-in-alternating-and-linear-groups.proof-double-the-po
 kind: comparison
 cluster: permutations
 status: draft
-body: '**Comparing the two proofs.** Proof A spends only two new points but needs the sign as a homomorphism
-  and a correction that depends on it. Proof B spends $n$ new points and needs only that a permutation
-  and its copy have the same sign. Proof B generalises without change: a group acting faithfully on a
+body: '**Comparing the two proofs.** The proof spends only two new points but needs the sign as a homomorphism
+  and a correction that depends on it. The proof spends $n$ new points and needs only that a permutation
+  and its copy have the same sign. The proof generalises without change: a group acting faithfully on a
   finite set $Y$ acts faithfully on $Y \times \lbrace 1, 2 \rbrace$ by even permutations, with no case
-  split. Proof A is the economical one: it shows that $S_n$, the largest group of degree $n$, already
+  split. The proof is the economical one: it shows that $S_n$, the largest group of degree $n$, already
   sits in $A_{n+2}$.'
 source:
   path: lessons/groups/permutations/07-cayley.md
@@ -16,3 +16,19 @@ source_proof_group:
 - grp.permutations.embeds-in-alternating-and-linear-groups.proof-pad-with-a-transposition-and-use-permutation-matrices
 - grp.permutations.embeds-in-alternating-and-linear-groups.proof-double-the-points
 references: []
+requires:
+- atom: grp.permutations.embeds-in-alternating-and-linear-groups.proof-pad-with-a-transposition-and-use-permutation-matrices
+  capability: read
+  reason: The comparison contrasts this proof's spending two new points and its use of the sign as a homomorphism.
+- atom: grp.permutations.embeds-in-alternating-and-linear-groups.proof-double-the-points
+  capability: read
+  reason: The comparison contrasts this proof's spending $n$ new points and needing agreement of the signs of a permutation and its copy.
+- atom: grp.permutations.sign
+  capability: read
+  reason: The first proof is described as needing the sign as a homomorphism.
+- atom: grp.permutations.faithful-representation
+  capability: read
+  reason: The generalisation is about a group acting faithfully on $Y$ and on $Y\times\lbrace 1,2\rbrace$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The economical proof is said to place $S_n$ inside $A_{n+2}$ and to use even permutations.

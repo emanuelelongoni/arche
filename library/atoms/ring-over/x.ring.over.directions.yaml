@@ -1,0 +1,31 @@
+id: x.ring.over.directions
+kind: problem
+cluster: ring-over
+status: draft
+title: In how many directions is a point missed?
+gist: If the highest terms are not zero in a direction, the projection in this direction is complete.
+body: 'Let $K$ be an algebraically closed field and $f\in K[x,y]$ a polynomial of degree $n\ge1$. Let $F$ be the
+  sum of its terms of degree $n$. For $c\in K$ look at the curve $f=0$ along the lines $x-cy=u$: the point $(x,y)$
+  gets the shadow $u=x-cy$.
+
+
+  (a) Show that $y$ is integral over $K[u]$ in $K[x,y]/(f)$ if $F(c,1)\ne0$. Conclude that every $u\in K$ is the
+  shadow of at least one and at most $n$ points.
+
+
+  (b) Show that at most $n$ numbers $c$ satisfy $F(c,1)=0$. Find them for $x^3+y^3=1$ and $K=\mathbb C$. Is a point
+  missed there?'
+source:
+  path: docs/proposals/levels/designs/integral.yaml
+  original: true
+references: []
+requires:
+- atom: ring.over.point-above
+  capability: read
+  reason: Know that no point is missed under an integral extension.
+exercises:
+- atom: ring.comm.integral
+  capability: apply
+cue: named
+difficulty:
+- length

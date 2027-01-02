@@ -23,6 +23,10 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: top.knots.diagram
+  capability: read
+  reason: The arcs, crossings and local moves of a diagram determine how the colours at the ends extend through each move.
 proves: top.knots.colouring
 parts:
 - id: idea
@@ -36,6 +40,12 @@ steps:
 - id: s2
   output: This holds for the move III.
   title: The third move
+techniques:
+- atom: tech.find-an-invariant-of-the-moves
+  citation: The moves are Reidemeister's three changes of a diagram. In each of them the colours outside the small
+    disc determine those inside, so the number of colourings stays the same.
+  distance: 1
+  span: whole
 lean:
   path: lean/Arche/Lessons/Knots/Colouring.lean
   declaration: Arche.Lessons.Knots.Colouring.certificate

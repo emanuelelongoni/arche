@@ -18,6 +18,16 @@ references:
 - grp.foundations.false-phi-d-elements-in-any-group
 - grp.foundations.subgroups-of-cyclic
 - x.grp.foundations.order-of-power.09
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The theorem concerns a group $G = \langle g \rangle$ all of whose elements are powers $g^k$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The theorem says which powers $g^k$ have order $d$ and how many there are.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The number of elements of order $d$ is given by Euler's function $\varphi(d)$.
 relations:
 - relation: specialises
   target: grp.foundations.elements-of-order-d-multiple-of-phi

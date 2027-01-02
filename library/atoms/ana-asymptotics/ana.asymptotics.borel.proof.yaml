@@ -1,0 +1,69 @@
+id: ana.asymptotics.borel.proof
+kind: proof
+cluster: ana-asymptotics
+status: draft
+title: Let each term begin late
+gist: Each term is switched on only when it has become small, so that at every place only finitely many are at work.
+body: |-
+  *The idea*
+
+  The series may converge nowhere. But at a given $\lambda$ one need not add all its terms. Switch the $k$th term on only for $\lambda$ so large that the term is tiny.
+
+  *The argument*
+
+  *Step 1.* There is an infinitely often differentiable function $\chi:\mathbb R\to[0,1]$ with $\chi(s)=0$ for $s\le1$ and $\chi(s)=1$ for $s\ge2$. Let $\beta(s)=e^{-1/s}$ for $s>0$ and $\beta(s)=0$ for $s\le0$. This function is infinitely often differentiable. For $s>0$ each derivative is a polynomial in $\frac1s$ times $e^{-1/s}$, and this tends to $0$ for $s\to0$. Put $\chi(s)=\frac{\beta(s-1)}{\beta(s-1)+\beta(2-s)}$. The denominator is never $0$.
+
+  *Step 2.* The function
+  $$F(\lambda)=\sum_{k\ge0}c_k\lambda^{-k}\chi\Bigl(\frac\lambda{\rho_k}\Bigr),\qquad\rho_k=k+1+2^k|c_k|,$$
+  is infinitely often differentiable. The $k$th term is $0$ for $\lambda\le\rho_k$, and $\rho_k>k$. So on every bounded interval only finitely many terms are not $0$.
+
+  *Step 3.* For $k\ge1$ and all $\lambda>0$ the $k$th term is at most $2^{-k}\lambda^{-(k-1)}$ in absolute value. It is $0$ unless $\lambda>\rho_k\ge2^k|c_k|$. In that case $|c_k|\lambda^{-k}\le\frac{|c_k|}{\rho_k}\lambda^{-(k-1)}\le2^{-k}\lambda^{-(k-1)}$.
+
+  *Step 4.* The expansion holds. Fix $N$, and let $\lambda\ge1$ be at least $2\rho_k$ for all $k\le N$. Then the first $N+1$ terms are $c_k\lambda^{-k}$ exactly. So by the third step
+  $$\Bigl|F(\lambda)-\sum_{k<N}c_k\lambda^{-k}\Bigr|\le|c_N|\lambda^{-N}+\sum_{k>N}2^{-k}\lambda^{-(k-1)}\le(|c_N|+1)\lambda^{-N}.$$
+  So the remainder after $N$ terms is of the size of the next power, for every $N$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/large-parameter.yaml
+  original: true
+references: []
+proves: ana.asymptotics.borel
+requires:
+- atom: ana.asymptotics.expansion
+  capability: apply
+  reason: Bound the remainder after each number of terms.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: A soft switch
+  output: There is a smooth function that is 0 up to 1 and 1 from 2 on.
+- id: s2
+  title: The function
+  output: F is infinitely often differentiable.
+  after:
+  - s1
+- id: s3
+  title: Late terms are small
+  output: For k at least 1 the kth term is at most 2^(-k) λ^(-(k-1)) in absolute value.
+  after:
+  - s2
+- id: s4
+  title: The remainder
+  output: The expansion holds.
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: The numbers c_k are given
+  used_in:
+  - s2
+techniques:
+- atom: tech.split-into-few-and-small
+  citation: For a fixed $N$ the terms up to $c_N$ are finitely many, and from some moment on each is switched on fully.
+    The later ones together are at most $\lambda^{-N}$, because each was made to wait.
+  distance: 2
+  span:
+  - s4

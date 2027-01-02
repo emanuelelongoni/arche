@@ -1,0 +1,31 @@
+id: logic.compact.votes
+kind: statement
+cluster: logic-compact
+status: draft
+title: Which majorities respect "and" and "not"
+gist: If the winning sets of voters are to respect "and" and "not" for every set of voters, they form an ultrafilter,
+  and with finitely many voters one of them decides alone.
+body: |-
+  Let $I$ be a nonempty set, the set of voters, and let $\mathcal D$ be a family of subsets of $I$, the winning sets. Suppose that for all $A,B\subseteq I$
+
+  (1) $A\cap B\in\mathcal D$ if and only if $A\in\mathcal D$ and $B\in\mathcal D$,
+
+  (2) $I\setminus A\in\mathcal D$ if and only if $A\notin\mathcal D$.
+
+  (a) Then $\mathcal D$ is an ultrafilter. Conversely every ultrafilter on $I$ satisfies (1) and (2).
+
+  (b) If $I$ is finite, there is a voter $d\in I$ such that $\mathcal D$ consists of all sets that contain $d$.
+
+  *What the rules mean.* Each voter calls a sentence true or false, and a sentence wins if the set of those who call it true is in $\mathcal D$. By (1) "$\varphi$ and $\psi$" wins exactly if both sentences win. By (2) "not $\varphi$" wins exactly if $\varphi$ does not. The majority of three voters violates (1). The rules are asked for all sets of voters, also for those that are not the supporters of any sentence.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.compact.ultrafilter
+  capability: compare
+  reason: The definition of an ultrafilter.
+relations:
+- relation: illuminates
+  target: comb.choices.arrow.proof-by-decisive-sets
+  reason: There the strong groups of voters satisfy the same rules.

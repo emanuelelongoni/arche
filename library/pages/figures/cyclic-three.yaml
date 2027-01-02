@@ -1,0 +1,61 @@
+# How the three proofs about the subgroups of a cyclic group hang together. The format is that of web/lib/proofmap.ts.
+alt: >-
+  Three proofs about a subgroup H of a cyclic group. Ground: division with remainder. Two stems rise from it. Left, the smallest step:
+  the least m ≥ 1 with gᵐ in H divides all exponents that occur. Right, the whole numbers: the exponents form a subgroup of ℤ, so they are the multiples
+  of some m. Both lead to one room: H consists of the powers of one gᵐ. From there two ways lead to the second part of the theorem, one subgroup for
+  each divisor of n. On the left one counts: H has n/m elements, so its size tells m. On the right H is the set of all solutions of
+  xᵈ = e. This way also uses Lagrange's theorem.
+caption: 'Two ways lead to the room in the middle, and two lead on from it. The proof by counting solutions begins only there.'
+height: {wide: 860, narrow: 960}
+ground: {wide: 716, narrow: 812}
+rooms:
+  goal:
+    text: '$H$ is cyclic. If $|G| = n$, there is one $H$ for each divisor of $n$'
+    wide: [50, 56, 48, 90]
+    narrow: [50, 56, 84, 92]
+    tone: goal
+  size:
+    text: '$H$ has $n/m$ elements,<br>so its size tells $m$'
+    wide: [17, 226, 31, 96]
+    narrow: [19, 236, 36, 130]
+  solutions:
+    text: 'If $H$ has $d$ elements, they are all solutions of $x^d = e$'
+    wide: [79, 226, 33, 100]
+    narrow: [77, 236, 43, 130]
+  lagrange:
+    text: '*Lagrange''s theorem*: $d$ divides $n$'
+    wide: [88, 392, 23, 88]
+    narrow: [83, 420, 32, 110]
+  cyclic:
+    text: '$H$ consists of the powers of one $g^m$.<br>If $|G| = n$, this $m$ divides $n$'
+    wide: [45, 402, 50, 98]
+    narrow: [31, 420, 56, 126]
+    tone: shared
+  step:
+    text: 'The least $m \ge 1$ with ${g^m \in H}$ divides every $k$ with ${g^k \in H}$'
+    wide: [20, 580, 35, 106]
+    narrow: [25, 632, 47, 148]
+  whole:
+    text: 'The $k$ with ${g^k \in H}$ form a subgroup of $\mathbb{Z}$, so they are some $m\mathbb{Z}$'
+    wide: [72, 580, 38, 106]
+    narrow: [76, 632, 45, 148]
+  divide:
+    text: 'division with remainder:<br>$k = qm + r$ with $0 \le r < m$'
+    wide: [46, 772, 46, 92]
+    narrow: [50, 870, 86, 96]
+    tone: ground
+struts:
+  - [size, goal, 14, -24]
+  - [solutions, goal, 14, 24]
+  - [cyclic, goal, 13, [6, 34]]
+  - [cyclic, size, 14, -16]
+  - [cyclic, solutions, 14, 10]
+  - [lagrange, solutions, 13]
+  - [step, cyclic, 14, [-16, 20]]
+  - [whole, cyclic, 14, 16]
+  - [divide, step, 14, -20]
+  - [divide, whole, 14, 20]
+routes:
+  - {text: smallest step, wide: [16, 494], narrow: [13, 520]}
+  - {text: whole numbers, wide: [74, 494], narrow: [82, 520]}
+  - {text: solutions, wide: [83, 134], narrow: [86, 138]}

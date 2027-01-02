@@ -24,6 +24,25 @@ references:
 - grp.extensions.false-power-map-with-abelian-subgroup
 - grp.solvable.power-of-product-with-central-commutator
 - tech.compute-with-central-commutators
+requires:
+- atom: grp.linear.heisenberg-over-the-integers
+  capability: apply
+  reason: The generators $x$ and $y$ and the central element $z$ come from the integer Heisenberg group, and the computation uses $[y, x] = z^{-1} = z$ of order $2$.
+- atom: grp.solvable.power-of-product-with-central-commutator
+  capability: apply
+  reason: The displayed formula $(gh)^k = g^k h^k [h, g]^{k(k-1)/2}$ is the criterion used for every pair $g, h$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The proof writes commutators such as $[g, h]$ and $[h, g]$ and asks when a power of one is the identity.
+- atom: grp.cosets.centre
+  capability: read
+  reason: It uses that the two possible commutators are central and therefore commute with $g$ and with $h$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The condition $[h, g]^{k(k-1)/2} = e$ becomes a parity condition on $k(k-1)/2$ because the element $z$ has order $2$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The conclusion turns on when the map $g \mapsto g^k$ preserves products, which is what being a homomorphism requires.
 annotations:
   technique_note:
   - '[[tech.compute-with-central-commutators]].'

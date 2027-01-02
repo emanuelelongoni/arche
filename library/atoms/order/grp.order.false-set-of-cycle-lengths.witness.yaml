@@ -12,3 +12,13 @@ source:
   last: 433
 refutes: grp.order.false-set-of-cycle-lengths
 references: []
+requires:
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The witness lists the cycle lengths of the two permutations as 2,1,1,1 and 2,2,1, counting each fixed point as a cycle of length 1.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The witness concludes that the two permutations are not conjugate, so the reader needs the notion of conjugate permutations.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The witness separates the two permutations by parity, since the first is odd and the second is even while conjugate permutations have the same sign.

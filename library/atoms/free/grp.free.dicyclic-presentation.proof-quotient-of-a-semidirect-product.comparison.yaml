@@ -3,10 +3,10 @@ kind: comparison
 cluster: free
 status: draft
 body: '**Comparing the two proofs.** They have the same upper bound and differ only in the model, so they
-  are one idea with two models. Proof A''s model is concrete: matrices that can be multiplied, and a place
-  for the group inside the unit quaternions. Proof B''s model uses nothing outside group theory and explains
+  are one idea with two models. The quaternion proof''s model is concrete: matrices that can be multiplied, and a place
+  for the group inside the unit quaternions. The semidirect-quotient proof''s model uses nothing outside group theory and explains
   the presentation: it is the presentation of $C_{2n} \rtimes C_4$ with one relator added that identifies
-  $a^n$ with $b^2$. Proof B also shows what is lost: $K$ is a semidirect product, but its quotient $\mathrm{Dic}_n$
+  $a^n$ with $b^2$. The semidirect-quotient proof also shows what is lost: $K$ is a semidirect product, but its quotient $\mathrm{Dic}_n$
   is not one of a group of order $n$ by a group of order $4$ when $n$ is even ([[grp.zoo.dicn-small-and-odd-cases]],
   part 4), so [[grp.free.product-presentations]] could not have produced this presentation directly.'
 source:
@@ -19,3 +19,16 @@ source_proof_group:
 references:
 - grp.free.product-presentations
 - grp.zoo.dicn-small-and-odd-cases
+requires:
+- atom: grp.free.dicyclic-presentation.proof-model-in-the-unit-quaternions
+  capability: apply
+  reason: The comparison identifies this as the quaternion proof, whose model consists of matrices that can be multiplied inside the unit quaternions.
+- atom: grp.free.dicyclic-presentation.proof-quotient-of-a-semidirect-product
+  capability: apply
+  reason: The comparison identifies this as the semidirect-quotient proof, whose model explains the presentation as a quotient of a semidirect product.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The comparison says the second model is the presentation of $C_{2n} \rtimes C_4$ with one relator added, so the semidirect product in that notation must be understood.
+- atom: grp.free.presentation
+  capability: read
+  reason: The comparison speaks of one relator added to a presentation that identifies $a^n$ with $b^2$, so presentation and relator are used.

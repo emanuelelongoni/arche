@@ -19,3 +19,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.extraspecial-group
+  capability: read
+  reason: '$G$ is extraspecial of order $p^{1+2n}$, and $Z$ is its centre.'
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Parts (a) and (b) assert that every nontrivial normal subgroup contains $Z$ and every subgroup containing $Z$ is normal.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (c) considers the quotients $G/N$ for every nontrivial normal subgroup $N$.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: Part (c) asks that each quotient $G/N$ be elementary abelian.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: The count in part (c) is over the vector subspaces of $\mathbb{F}_p^{2n}$.
+- atom: grp.pgroups.extraspecial-symplectic-form
+  capability: read
+  reason: Its description of the elementary abelian quotient identifies the subspaces to be counted.

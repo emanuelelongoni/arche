@@ -15,6 +15,13 @@ source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
+requires:
+- atom: logic.typed.types
+  capability: read
+  reason: The proof replaces each term constructor, such as $\lambda x.t$, pairs, $\operatorname{inl}$, $\operatorname{inr}$ and $\operatorname{case}$, by its typing rule.
+- atom: logic.lambda.kripke
+  capability: state
+  reason: It matches each typing rule with the corresponding intuitionistic rule for assumptions, $\land$, $\lor$, $\to$ and $\bot$.
 proves: logic.typed.proofs
 steps:
 - id: s1
@@ -27,6 +34,14 @@ steps:
   output: The statements (a) and (b) are equivalent.
   title: Both directions
   after:
+  - s1
+  - s2
+techniques:
+- atom: tech.follow-the-way-it-is-built
+  citation: Terms and deductions are both made by a few rules. Rule by rule, a way of forming a term becomes a step
+    of a deduction, and the last step of a deduction tells how to form its term from earlier ones.
+  distance: 1
+  span:
   - s1
   - s2
 lean:

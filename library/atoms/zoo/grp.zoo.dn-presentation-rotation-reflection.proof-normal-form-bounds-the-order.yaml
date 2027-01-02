@@ -57,8 +57,8 @@ references:
 - tech.rewrite-to-a-normal-form
 annotations:
   uses_note:
-  - '[[grp.zoo.dn-normal-form]], [[grp.foundations.generated-subgroup]], [[grp.homs.first-isomorphism]],
-    [[grp.cosets.lagrange]], [[grp.cosets.coset]].'
+  - '[[grp.zoo.dn-normal-form]], [[grp.foundations.generated-subgroup]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]],
+    [[grp.cosets.coset]].'
   packaging:
   - Direct; part 4 by contradiction.
 requires:
@@ -68,3 +68,9 @@ requires:
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: Identifies the quotient by the kernel with the generated group.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooDihedralGroups1/Presentation.lean
+  declaration: Arche.Lessons.Astra.ZooDihedralGroups1.Presentation.normal_form
+  scope: For arbitrary generated groups the signed forms are closed under products and inverses and yield the size
+    bound. Their multiplication gives the unique surjection, quotient, order criterion and automatic exclusion for
+    n at least three.

@@ -1,0 +1,26 @@
+id: x.comb.colours.easy-first
+kind: problem
+cluster: comb-colours
+status: draft
+title: The easy ones first
+gist: Show that a tree can need as many colours as one likes if its vertices are coloured in the order of increasing
+  degree.
+body: |-
+  Let $T_1$ be a single vertex, its *root*. For $k\ge2$ let $T_k$ consist of a root and one copy of each of $T_1,\ldots,T_{k-1}$, where the new root is joined to the roots of the copies.
+
+  (a) How many vertices does $T_k$ have, and is it a tree?
+
+  (b) The vertices of $T_k$ are to be coloured with $1,2,3,\ldots$ one after another. Each one gets the smallest number that none of its coloured neighbours has. Show that the vertices can be put in an order in which the degrees never decrease and in which the root gets the colour $k$.
+
+  (c) How many colours does $T_k$ need?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.colours.order
+  capability: compare
+  reason: There the vertices with few neighbours are put last.
+cue: named
+difficulty:
+- idea

@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The group $B$ is specified by the presentation $\langle x, y \mid xyx = yxy \rangle$.
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: The question asks whether $z$ commutes with every element of $B$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question asks that $z$ have infinite order.

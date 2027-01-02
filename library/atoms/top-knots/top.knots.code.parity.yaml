@@ -15,6 +15,13 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: geo.between.convex
+  capability: read
+  reason: The statement and proof work with segments of positive length and with the inner points of one of them.
+- atom: top.nearness.neighbourhood
+  capability: read
+  reason: Claim (a) says that $\pi$ is constant near each point of $\mathbb R^2\setminus|Z|$, so the proof uses the neighbourhood meaning of being locally constant.
 relations:
 - relation: illuminates
   target: top.knots.code.faces

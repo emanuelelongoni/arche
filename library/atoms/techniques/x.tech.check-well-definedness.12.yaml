@@ -17,3 +17,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: Each factor $\mathbb{Z}/m_i$ is the cyclic additive group of residues modulo $m_i$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The direct product $\mathbb{Z}/m_1\times\dots\times\mathbb{Z}/m_k$ is built from tuples with componentwise addition.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The question assumes an isomorphism between two such products and asks what its existence forces.

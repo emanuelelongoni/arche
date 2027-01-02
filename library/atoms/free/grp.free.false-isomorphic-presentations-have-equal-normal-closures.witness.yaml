@@ -14,3 +14,13 @@ refutes: grp.free.false-isomorphic-presentations-have-equal-normal-closures
 references:
 - grp.free.eg-normal-closure-of-a-in-f2
 - grp.free.tietze
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The witness compares the presentations $\langle a, b \mid a \rangle$ and $\langle a, b \mid b \rangle$ and their relators.
+- atom: grp.free.eg-normal-closure-of-a-in-f2
+  capability: apply
+  reason: That example makes $\langle a, b \mid a \rangle$ infinite cyclic and computes its normal closure, while exchanging $a$ and $b$ gives $\langle\!\langle b \rangle\!\rangle = \ker \sigma_a$ with $\sigma_a(a) = 1$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The witness uses $\langle\!\langle b \rangle\!\rangle = \ker \sigma_a$ and excludes $a$ because $\sigma_a(a) = 1$, so the definition of the kernel of a homomorphism is needed.

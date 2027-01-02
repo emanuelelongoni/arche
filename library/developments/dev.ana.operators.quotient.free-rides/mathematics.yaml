@@ -107,22 +107,24 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
-  place: Problem 'What remains of a list'
-  claim: >
-    Let x be a bounded real sequence, s_N = sup over n > N of |x_n|. The s_N converge to some L >= 0, the distance of x
-    from the null sequences is L, and there is a null sequence u with sup|x_n - u_n| = L. If x converges to a, then L =
-    |a|. On the convergent sequences x -> lim x_n is linear, onto the real numbers, and its kernel is the null sequences.
+  place: '''When the beginning does not matter'', the length of a class; problem ''What remains of a list'''
+  claim: >-
+    Let x be a bounded real sequence, s_N = sup over n > N of |x_n|. The s_N converge to some L >= 0, the distance of x from the null sequences is L, and
+    there is a null sequence u with sup|x_n - u_n| = L. For every eps > 0 infinitely many |x_n| are larger than L - eps, and from some place on all |x_n|
+    are smaller than L + eps. So L is the greatest number t such that for every eps > 0 infinitely many |x_n| are closer than eps to t. If x converges to
+    a, then L = |a|. On the convergent sequences x -> lim x_n is linear, onto the real numbers, and its kernel is the null sequences.
   lean:
     path: lean/Arche/Developments/FreeRides/Claim7.lean
     declaration: Arche.Developments.FreeRides.Claim7.certificate
-    scope: 'All parts of the claim, by the lemmas of the certificate of the atom x.ana.operators.far-from-zero. The entries
-      are numbered from 0. It is also proved that the s_N do not rise, and part 3 of the problem: the limit gives a linear
-      bijection from the convergent sequences divided by the null sequences onto the real numbers, and it keeps lengths.'
+    scope: 'All parts of the claim, by the lemmas of the certificate of the atom x.ana.operators.far-from-zero. The entries are numbered from 0. It is also
+      proved that every bounded list is a point of the space used, and that every convergent list of real numbers is a member of the subspace of the convergent
+      sequences used. It is also proved that the s_N do not rise, and part 3 of the problem: the limit gives a linear bijection from the convergent sequences
+      divided by the null sequences onto the real numbers, and it keeps lengths.'
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m8
   place: Problem 'A class without a shortest vector'

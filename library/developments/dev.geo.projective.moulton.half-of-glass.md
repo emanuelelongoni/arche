@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-pappus-desargues-know-about" of the inquiry "projective" in docs/proposals/levels, lane geometry of docs/commissions/first-readings/README.md
 checks: dev.geo.projective.moulton.half-of-glass/checks/
 mathematics: dev.geo.projective.moulton.half-of-glass/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -39,6 +41,8 @@ All rules on points and lines that we have used to define a plane are true here.
 
 ::drills glass
 
+::live geo-projective/through-two
+
 ## One bend is enough
 
 Look at the theorem of Desargues, which we have proved [with three sums](/read/dev.geo.infinity.duality.off-the-paper) in every projective space over a field. Two triangles $ABC$ and $A'B'C'$ are seen from a point $O$: three different lines through $O$ contain $A$ and $A'$, $B$ and $B'$, and $C$ and $C'$, where $O, A, A'$ are different, and also $O, B, B'$ and $O, C, C'$. Then the common points of $AB$ and $A'B'$, of $BC$ and $B'C'$, and of $CA$ and $C'A'$ lie on one line.
@@ -72,9 +76,11 @@ In the usual plane the three points lie on the straight line $y = \frac72 - \fra
 Take the points of $\mathbb R^2$. As lines take the vertical lines and, for all real numbers $m$ and $b$, the graphs of the functions that are $b + mx$ everywhere if $m \ge 0$, and $b + mx$ for $x \le 0$ and $b + 2mx$ for $x > 0$ if $m < 0$. This is an affine plane. The theorem of Desargues is false in it and in the projective plane that belongs to it.
 :::
 
-Forest Ray Moulton found this plane in 1902. Now think of what it means. Could one give new names $[x : y : z]$ to the points of the glass plane, with numbers from some field, so that its lines get equations $ax + by + cz = 0$? No, for then the theorem would be true. *No field has the numbers for this plane.* The bend at the axis was only our way to describe it. What one sees without any description is the figure that does not close.
+Forest Ray Moulton [found this plane](https://archive.org/details/sim_american-mathematical-society-transactions_1902-04_3_2) in 1902. Now think of what it means. Could one give new names $[x : y : z]$ to the points of the glass plane, with numbers from some field, so that its lines get equations $ax + by + cz = 0$? No, for then the theorem would be true. *No field has the numbers for this plane.* The bend at the axis was only our way to describe it. What one sees without any description is the figure that does not close.
 
 ::drills bend
+
+::live geo-projective/moving-glass
 
 ## What the proof has used
 
@@ -134,6 +140,8 @@ We have $A = (1, 0)$, $B = (i, 0)$, $C = (ji, 0) = (-k, 0)$ and $C' = (0, 1)$, $
 One may also begin with the figures and look for the numbers. This is a longer way, and we go it [with nine card players](/read/dev.geo.affine.coordinates.nine-players). There the numbers of a plane come out of the figures of Desargues.
 
 ::drills order
+
+::live geo-projective/two-orders
 
 ## A figure that knows one sum
 

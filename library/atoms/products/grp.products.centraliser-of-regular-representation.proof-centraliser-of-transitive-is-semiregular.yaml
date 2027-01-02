@@ -3,7 +3,7 @@ kind: proof
 cluster: products
 status: draft
 body: |-
-  **Proof B of part 1: a permutation that commutes with a transitive group and fixes a point is the identity.**
+  **Proof of part 1: a permutation that commutes with a transitive group and fixes a point is the identity.**
 
   *Idea.* If $\sigma$ commutes with a transitive group $T$ and fixes one point, it fixes every point, because the fixed point can be carried anywhere by $T$. So an element of the centraliser is known once its value at one point is known, and the right translations already realise every possible value at $e$.
 
@@ -43,3 +43,10 @@ requires:
 - atom: grp.cosets.centraliser
   capability: apply
   reason: Correct a commuting permutation by another member of the centraliser.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsDirect2/TranslationCentralisers.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsDirect2.TranslationCentralisers.translation_centralisers
+  scope: For any group G, finite or infinite, the centraliser in Sym(G) of the left translations is the group of
+    right translations x to x g^(-1), and conversely. As in the text, it rests on the lemma that a permutation commuting
+    with a transitive group and fixing a point is the identity, applied to the quotient of a commuting permutation
+    by the translation with the same value at the identity. The closing remark on a count for finite G is not formalised.

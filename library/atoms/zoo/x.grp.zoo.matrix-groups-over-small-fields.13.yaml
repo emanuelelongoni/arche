@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The question concerns $GL_3(\mathbb{F}_2)$, whose definition supplies the group of invertible matrices over $\mathbb{F}_2$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question asks for the elements of order $2$, and their description in terms of $N = g + I$.

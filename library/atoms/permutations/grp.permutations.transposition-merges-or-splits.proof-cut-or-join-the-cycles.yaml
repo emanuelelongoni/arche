@@ -20,14 +20,11 @@ source:
   last: 331
 cited_uses:
 - atom: grp.permutations.conjugation-relabels
-  citation: '[[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]],
-    [[grp.permutations.conjugation-relabels]].'
+  citation: '[[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.conjugation-relabels]].'
 - atom: grp.permutations.cycle-decomposition
-  citation: '[[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]],
-    [[grp.permutations.conjugation-relabels]].'
+  citation: '[[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.conjugation-relabels]].'
 - atom: grp.permutations.disjoint-permutations-commute
-  citation: '[[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]],
-    [[grp.permutations.conjugation-relabels]].'
+  citation: '[[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.conjugation-relabels]].'
 proves: grp.permutations.transposition-merges-or-splits
 scope_review: reconciled
 references:
@@ -42,11 +39,19 @@ annotations:
 requires:
 - atom: grp.permutations.cycle-decomposition
   capability: apply
-  reason: Isolate the one or two cycles containing the moved points and read their replacement in the
-    product.
+  reason: Isolate the one or two cycles containing the moved points and read their replacement in the product.
 - atom: grp.permutations.cycle
   capability: apply
   reason: Trace the arrows changed by first applying the transposition.
 - atom: grp.permutations.conjugation-relabels
   capability: apply
   reason: Transfer the cycle count from right multiplication to its conjugate under the transposition.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermCycles/MergeSplit.lean
+  declaration: Arche.Lessons.CertFour.PermCycles.MergeSplit.cutOrJoinTheCycles
+  scope: 'For σ in S_n and a ≠ b, with the number of cycles defined as the number of orbits: if a and b lie in one
+    cycle, σ(a b) and (a b)σ have one cycle more than σ, otherwise one fewer; and both displayed formulas hold for
+    all lists x and y such that all the points named are distinct (List.formPerm, the identity for one entry). The
+    proof reads off the two products point by point, splits off from σ the cycles through a and b, and counts by
+    the identity: number of cycles plus the sum of (length - 1) is n, where the prose compares the lists of cycles
+    directly. Left multiplication is a conjugate of right multiplication.'

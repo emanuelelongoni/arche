@@ -17,18 +17,33 @@ source:
 solves: x.grp.foundations.coprime-orders.12
 techniques:
 - atom: tech.choose-an-extremal-object
-  citation: '[[tech.choose-an-extremal-object]]: an element of largest order is chosen, and an element
-    whose order did not divide it would produce a larger one.'
+  citation: '[[tech.choose-an-extremal-object]]: an element of largest order is chosen, and an element whose order
+    did not divide it would produce a larger one.'
 references:
 - grp.abelian.exponent
 - grp.abelian.finite-subgroup-of-field-cyclic
 - grp.foundations.element-of-lcm-order
 - grp.foundations.exponent-and-element-orders
 - tech.choose-an-extremal-object
+requires:
+- atom: grp.foundations.exponent-and-element-orders
+  capability: apply
+  reason: The opening step takes from it that only finitely many element orders occur and that $\exp(G)$ is their least common multiple.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Because $G$ is abelian, $h$ and $x$ commute, which is exactly the hypothesis needed for the next theorem.
+- atom: grp.foundations.element-of-lcm-order
+  capability: apply
+  reason: It is applied to the commuting elements $h$ and $x$ to obtain an element whose order is $\operatorname{lcm}(M,k)$.
 annotations:
   technique_note:
-  - '[[tech.choose-an-extremal-object]]: an element of largest order is chosen, and an element whose order
-    did not divide it would produce a larger one.'
+  - '[[tech.choose-an-extremal-object]]: an element of largest order is chosen, and an element whose order did not
+    divide it would produce a larger one.'
   related_uses:
-  - '[[grp.abelian.exponent]], which is this statement; Proof B of [[grp.foundations.element-of-lcm-order]];
+  - '[[grp.abelian.exponent]], which is this statement; the largest-order proof of [[grp.foundations.element-of-lcm-order]];
     [[grp.abelian.finite-subgroup-of-field-cyclic]], where the element of largest order is shown to generate.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B47.lean
+  declaration: Arche.Lessons.Sol.L1.B47.coprimeOrders12
+  scope: In any abelian group of finite exponent some element has order equal to the exponent and every order divides
+    it, and S3 shows commutativity is used.

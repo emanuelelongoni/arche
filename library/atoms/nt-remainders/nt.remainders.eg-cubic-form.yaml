@@ -1,0 +1,49 @@
+id: nt.remainders.eg-cubic-form
+kind: example
+cluster: nt-remainders
+status: draft
+title: A cubic form modulo seven
+gist: A cubic form in three variables that is known from the cube root of two has no zero modulo seven except the
+  origin.
+body: |-
+  *The extension*
+
+  Modulo $7$ the cubes are $0$, $1$ and $-1$. So $X^3-2$ has no root modulo $7$. A polynomial of degree $3$ without a root is irreducible. So $L=(\mathbb Z/7)[X]/(X^3-2)$ is a field, an extension of degree $3$ with the basis $1,\theta,\theta^2$, where $\theta$ is the class of $X$ and $\theta^3=2$.
+
+  *The form*
+
+  Let $a=x+y\theta+z\theta^2$. Then $a\theta=2z+x\theta+y\theta^2$ and $a\theta^2=2y+2z\theta+x\theta^2$. The matrix of multiplication by $a$ and its determinant are
+  $$\begin{pmatrix}x&2z&2y\\y&x&2z\\z&y&x\end{pmatrix},\qquad \nu(x,y,z)=x^3+2y^3+4z^3-6xyz.$$
+
+  *What it says*
+
+  By [[nt.remainders.norm-form]] the congruence $x^3+2y^3+4z^3\equiv6xyz\pmod7$ holds only if $7$ divides $x$, $y$ and $z$. The degree is $3$ and there are $3$ variables. A cubic form in four variables always has another zero [[nt.modular.chevalley-warning]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.remainders.norm-form
+  capability: apply
+  reason: The form is the determinant of multiplication in an extension of degree three.
+relations:
+- relation: illuminates
+  target: nt.remainders.norm-form
+  reason: The form is written down for a field with seven elements.
+- relation: contrasts-with
+  target: nt.modular.chevalley-warning
+  reason: A cubic form in one variable more always has another zero.
+parts:
+- id: the-extension
+  title: The extension
+- id: the-form
+  title: The form
+- id: what-it-says
+  title: What it says
+lean:
+  path: lean/Arche/Lessons/Next/N5Remainders/Forms.lean
+  declaration: Arche.Lessons.Next.N5Remainders.Forms.cubicForm
+  scope: The cubes modulo 7, the irreducibility of X^3 - 2, the field L with the basis 1, θ, θ² and θ³ = 2, the
+    products aθ and aθ², the matrix, its determinant x³ + 2y³ + 4z³ - 6xyz, and the conclusion for integers x, y,
+    z by the certified norm form. The last remark is proved for cubic forms in four variables over every finite
+    field, by the certified theorem of Chevalley.

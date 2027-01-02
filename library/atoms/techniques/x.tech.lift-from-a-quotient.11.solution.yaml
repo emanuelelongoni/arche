@@ -24,6 +24,31 @@ references:
 - grp.pgroups.maximal-subgroups-containing-a-subgroup
 - tech.lift-from-a-quotient
 - tech.lift-from-a-quotient.eg-maximal-subgroups-of-a-p-group
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: apply
+  reason: It identifies $\Phi(G)$ and $\Phi(G/N)$ as intersections of maximal subgroups, which lets the reader check what lines 6, 1 and 5 assert about them.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Line 4 is true because the product $\Phi(G)N$ is a subgroup whenever $N$ is normal.
+- atom: grp.foundations.finitely-generated-has-maximal
+  capability: apply
+  reason: Line 3 needs a maximal subgroup of the finite nontrivial group $G/N$, and the maximal-subgroup theorem supplies one.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The preimage $M$ in line 3 and the verification of maximality in line 8 use the correspondence between subgroups of $G/N$ and subgroups of $G$ above $N$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Line 8 uses maximality to rule out a subgroup strictly between $M$ and $G$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient $G/N$, the notation $M/N$, and the images in the quotient are formed in the quotient group.
+- atom: grp.zoo.affine-group-of-fp
+  capability: apply
+  reason: The counterexample uses the order-$20$ affine group of the field with five elements, its translation subgroup of order $5$, and the point stabilisers of order $4$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It shows that the cyclic quotient of order $4$ has a unique maximal subgroup, so its Frattini subgroup has order $2$.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]].'

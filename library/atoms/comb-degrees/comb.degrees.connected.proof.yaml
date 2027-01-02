@@ -1,0 +1,40 @@
+id: comb.degrees.connected.proof
+kind: proof
+cluster: comb-degrees
+status: draft
+title: Bring both to the same form
+gist: Exchanges bring one vertex in both graphs to the same neighbours, and then the vertex is removed.
+body: |-
+  *The argument*
+
+  *Step 1.* If an exchange leads from $G$ to $G'$, then an exchange leads from $G'$ to $G$. If $ab$ and $cd$ were replaced by $ac$ and $bd$, then replace $ac$ and $bd$ by $ab$ and $cd$.
+
+  *Step 2.* The claim holds for all graphs, by induction on the number $n$ of vertices. For $n=0$ there is nothing to show. For $n\ge1$ choose a vertex $v$ and a list of the other vertices in which the degrees do not increase. The list serves for both graphs. By [[comb.degrees.exchange]] exchanges lead from $G$ to $G'$ and from $H$ to $H'$ such that $v$ has the same neighbours in $G'$ and $H'$. Remove $v$ from both. The remaining graphs have the same degree at each vertex, so by induction exchanges lead from one to the other. The same exchanges are possible with $v$ present, since they do not touch the edges at $v$. So one gets from $G$ to $G'$, then to $H'$, and by the first step to $H$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.degrees.connected
+requires:
+- atom: comb.degrees.exchange
+  capability: apply
+  reason: Both graphs are brought to the same form at one vertex.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If an exchange leads from $G$ to $G'$, then an exchange leads from $G'$ to $G$.
+  title: Back again
+- id: s2
+  output: The claim holds for all graphs, by induction on the number $n$ of vertices.
+  title: One vertex less
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N7Degrees/Exchange.lean
+  declaration: Arche.Lessons.Next.N7Degrees.Exchange.connected
+  scope: 'For any two graphs on one finite set of vertices with the same degree at each vertex, finitely many exchanges
+    lead from one to the other. The proof is that of the prose: an exchange can be taken back, and induction on
+    the number of vertices, where comb.degrees.exchange gives one vertex the same neighbours in both graphs and
+    the exchanges of the smaller graphs are carried out with this vertex present.'

@@ -3,9 +3,9 @@ kind: comparison
 cluster: series
 status: draft
 body: |-
-  **Comparing the two proofs.** Proof A needs no existence theorem; with the series $G > 1$ (or the series of length $0$ when $G = 1$) it proves existence again. Proof B needs existence first, but only for the factors, and it never uses the length bound for $G$. Their ideas differ: Proof A is a global count that forces a process to stop; Proof B is local, gap by gap.
+  **Comparing the two proofs.** The insertion proof needs no existence theorem; with the series $G > 1$ (or the series of length $0$ when $G = 1$) it proves existence again. The splicing proof needs existence first, but only for the factors, and it never uses the length bound for $G$. Their ideas differ: the insertion proof is a global count that forces a process to stop; the splicing proof is local, gap by gap.
 
-  Proof B shows something Proof A hides: by the correspondence theorem, the composition series that refine a given series are exactly those obtained by choosing a composition series of each factor $G_i / G_{i+1}$ independently. So the number of composition series refining $G = G_0 > \cdots > G_n = 1$ is the product, over $i$, of the number of composition series of $G_i / G_{i+1}$. Proof B also generalises in a different direction: it shows that a group $G$ with a normal subgroup $N$ such that $N$ and $G/N$ both have composition series has one, finite or not (Exercise 6(d) and Exercise 16 use this). Proof A generalises to any group in which the lengths of series without repeated terms are bounded.
+  The splicing proof shows something the insertion proof hides: by the correspondence theorem, the composition series that refine a given series are exactly those obtained by choosing a composition series of each factor $G_i / G_{i+1}$ independently. So the number of composition series refining $G = G_0 > \cdots > G_n = 1$ is the product, over $i$, of the number of composition series of $G_i / G_{i+1}$. The splicing proof also generalises in a different direction: it shows that a group $G$ with a normal subgroup $N$ such that $N$ and $G/N$ both have composition series has one, finite or not (Exercise 6(d) and Exercise 16 use this). The insertion proof generalises to any group in which the lengths of series without repeated terms are bounded.
 source:
   path: lessons/groups/series/03-composition-series.md
   first: 301
@@ -14,3 +14,22 @@ source_proof_group:
 - grp.series.composition-series-through-a-normal-subgroup.proof-refine-until-the-length-bound
 - grp.series.composition-series-through-a-normal-subgroup.proof-splice-composition-series-of-the-factors
 references: []
+requires:
+- atom: grp.series.composition-series-through-a-normal-subgroup.proof-refine-until-the-length-bound
+  capability: reconstruct
+  reason: The comparison says this insertion proof is a global count that forces a process to stop and needs no existence theorem.
+- atom: grp.series.composition-series-through-a-normal-subgroup.proof-splice-composition-series-of-the-factors
+  capability: reconstruct
+  reason: The comparison says this splicing proof works gap by gap and needs existence only for the factors.
+- atom: grp.series.refinement
+  capability: read
+  reason: The comparison speaks of composition series refining a given series.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The choice in each gap is a composition series of the corresponding factor.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The characterisation of refinements by independent choices in the factors comes from the correspondence theorem.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The factors are the quotient groups $G_i/G_{i+1}$ whose composition series are chosen.

@@ -13,3 +13,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.rank-of-p-group
+  capability: read
+  reason: The hypothesis and conclusion use the rank $d=d(G)$ of the finite $p$-group.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The claimed subgroups satisfy $G/N\cong C_p^k$, so the quotient group $G/N$ is needed.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $C_p^k$ is a direct product of $k$ cyclic groups of order $p$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The notation $C_p$ denotes a cyclic group of order $p$.

@@ -18,6 +18,40 @@ references:
 - grp.pgroups.normalisers-grow
 - grp.sylow.first-facts
 - grp.sylow.normal-iff-unique
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The example treats $D_4$ as a $2$-group and its reflection subgroup as a $p$-subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normality is refuted by exhibiting a conjugate different from the subgroup, and abelian groups are said to have every subgroup normal.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: An abelian group has every subgroup normal, so the witness must be non-abelian.
+- atom: grp.zoo.smallest-nonabelian-group
+  capability: apply
+  reason: The theorem that six is the least order of a non-abelian group eliminates the orders below $6$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The remaining prime order below $8$ gives a cyclic group.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Cyclic groups are abelian, removing that remaining prime-order case below $8$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem restricts the order of a subgroup of a group of order $6$ to the listed divisors.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: A subgroup of order $3$ in a group of order $6$ has index $2$ and is therefore normal.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: A subgroup of order $2$ in a group of order $6$ has the full power of $2$ and is Sylow.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Since that Sylow $2$-subgroup is not normal, the number $n_2(G)$ cannot be $1$.
+- atom: grp.sylow.counting
+  capability: read
+  reason: The notation $n_2(G)$ used in the conclusion denotes the number of Sylow $2$-subgroups.
 annotations:
   technique_note:
   - None from the registry. The example comes from a $p$-group, where $n_p = 1$ for nothing more than

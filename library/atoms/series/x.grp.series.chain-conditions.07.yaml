@@ -19,3 +19,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The products $HN$ and $KN$ in the displayed line are subset products as defined there.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis $N\trianglelefteq G$ uses this definition of a normal subgroup.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Part (c) asks for an example in $V_4$, whose elements are given there.

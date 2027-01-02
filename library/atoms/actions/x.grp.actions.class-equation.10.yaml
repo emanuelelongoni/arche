@@ -20,3 +20,19 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The quoted argument begins with a normal subgroup $N$ and uses its invariance under conjugation.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Step (2) describes the fixed points as the elements of $N\cap Z(G)$.
+- atom: grp.actions.conjugation-action-properties
+  capability: read
+  reason: The quoted steps use that the orbits of conjugation are the conjugacy classes and that fixed points are central elements.
+- atom: grp.actions.orbit-equation
+  capability: read
+  reason: Step (3) sorts $N$ into fixed points and orbits with more than one element, adding up their sizes.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: read
+  reason: To judge the faulty claim in step (4), the reader needs that an orbit size divides the order of the acting group, not of the acted-on set.

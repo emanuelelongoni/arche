@@ -20,6 +20,31 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: top.dynamics.system
+  capability: read
+  reason: The proof uses the dynamical system $(X,T)$ together with its orbits and closed invariant subsets.
+- atom: grp.order.zorn
+  capability: apply
+  reason: Zorn's lemma supplies the minimal nonempty closed invariant set below $X$.
+- atom: top.tube.fip
+  capability: apply
+  reason: Compactness gives a common point for the chain of nonempty closed sets because every finite subfamily has nonempty intersection.
+- atom: top.nearness.closure-interior
+  capability: read
+  reason: The closure of the orbit is used as the smallest closed set containing that orbit.
+- atom: top.nearness.continuous-closure
+  capability: apply
+  reason: Because $T$ is continuous, a point touching the orbit is sent to a point touching $T$ of the orbit, so the closure of the orbit is invariant.
+- atom: top.sep.cut
+  capability: apply
+  reason: A minimal closed set $M$ inside the compact space $X$ is compact.
+- atom: top.trace.extrema
+  capability: apply
+  reason: Since $M$ is compact and $T$ is continuous, the image $T(M)$ is compact.
+- atom: top.sep.closed
+  capability: apply
+  reason: In the Hausdorff space $X$, the compact subset $T(M)$ is closed, which makes it a closed invariant subset of $M$.
 proves: top.dynamics.minimal
 parts:
 - id: idea
@@ -36,6 +61,13 @@ steps:
 - id: s3
   output: Part (c) holds.
   title: The image
+techniques:
+- atom: tech.take-a-maximal-object-by-zorn
+  citation: The nonempty closed sets that $T$ maps into themselves are ordered downwards. By compactness the intersection
+    of a chain is again one of them. So there is a set that contains no smaller one.
+  distance: 1
+  span:
+  - s1
 lean:
   path: lean/Arche/Lessons/Dynamics/Minimal.lean
   declaration: Arche.Lessons.Dynamics.Minimal.minimalSets

@@ -19,3 +19,22 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (a) asks to show that the elements $(0,w)$ are central, so the notion of the centre of a group is needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (a) asks that every element have order dividing $4$, so the order of an element must be understood.
+- atom: grp.classification.order-8
+  capability: read
+  reason: Part (b) asks which groups of order $8$ arise as $G(\beta)$, so the classification of the groups of order $8$ is needed.
+- atom: grp.pgroups.order-16-list
+  capability: read
+  reason: Part (b) asks which groups of order $16$ arise, so the list of the groups of order $16$ is needed.
+- atom: grp.abelian.number-of-abelian-groups
+  capability: read
+  reason: Part (c) compares the count of $\beta$ with the number of abelian groups of order $2^k$, which is given by the theorem on the number of abelian groups of a given order.
+- atom: grp.classification.eg-census-of-small-groups
+  capability: read
+  reason: Part (c) compares with $\operatorname{gnu}(2^k)$ for $k \le 5$, so the census giving these numbers for small orders is needed.

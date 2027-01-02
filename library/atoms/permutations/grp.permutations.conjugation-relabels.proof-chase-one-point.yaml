@@ -44,6 +44,12 @@ annotations:
   - '[[grp.permutations.cycle]], [[grp.cosets.conjugation-preserves-structure]], [[grp.permutations.cycle-decomposition]].'
   packaging:
   - 'Direct: evaluate at every point.'
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: If $c$ sends $a$ to $b$, then $\sigma c \sigma^{-1}$ sends $\sigma(a)$ to $\sigma(b)$. So the conjugate
+    of a cycle is the same cycle with $\sigma$ applied to each entry.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.permutations.cycle
   capability: apply
@@ -54,3 +60,8 @@ requires:
 - atom: grp.permutations.cycle-decomposition
   capability: apply
   reason: Recognise the relabelled, still disjoint cycles as the new decomposition.
+lean:
+  path: lean/Arche/Lessons/Astra/PermutationsConjugacy1/Relabel.lean
+  declaration: Arche.Lessons.Astra.PermutationsConjugacy1.Relabel.chase
+  scope: Entry-by-entry conjugation, ordered products, preservation of disjoint cycle decompositions and both moved
+    and full cycle types including fixed points.

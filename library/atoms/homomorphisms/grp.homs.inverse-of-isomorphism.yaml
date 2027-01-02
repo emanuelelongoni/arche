@@ -12,6 +12,16 @@ source:
   first: 143
   last: 148
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The proposition asks when the inverse of a homomorphism $f$ again preserves products.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Both parts conclude that a certain map, $f^{-1}$ or $f_0 \colon G \to f(G)$, is an isomorphism.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The second part claims that the image $f(G)$ of an injective homomorphism is a subgroup of $H$.
 relations:
 - relation: contrasts-with
   target: grp.order.order-isomorphism

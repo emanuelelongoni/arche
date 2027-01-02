@@ -15,3 +15,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.cyclically-reduced-word
+  capability: read
+  reason: The question asks for the cyclic reduction $c$ and the conjugating part $u$, which that entry defines for a word.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: In part (d) the displayed word contains $b b^{-1}$, so the reader must know how an inverse pair is deleted to obtain a reduced word before taking its cyclic reduction.

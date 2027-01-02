@@ -9,6 +9,8 @@ purpose: >-
   when each is normal. The reader proves this, and then learns the one move that decides it in practice:
   conjugate a Sylow subgroup away, and bring it back from inside. The same move gives subgroups that are
   their own normalisers, the description of finite nilpotent groups, and the Frattini argument.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.sylow.conjugacy, capability: apply}
   - {atom: grp.sylow.normal-iff-unique, capability: apply}
@@ -62,6 +64,8 @@ A Sylow subgroup is normal exactly when it is the only one for its prime. So the
 
 ::drills the-parts
 
+::live grp-sylow/own-grid
+
 :::pause
 Suppose that in a finite group any two elements commute whenever their orders have no common factor. Is the group the product of its Sylow subgroups?
 +++
@@ -93,7 +97,7 @@ Let $P$ be a Sylow subgroup of a finite group $G$, and let $H$ be a subgroup tha
 
 So if some Sylow subgroup is not normal, there are proper subgroups that are their own normalisers, and one of them is *maximal*, that is, a proper subgroup with no other proper subgroup above it: take a maximal subgroup that contains $M$. Turn this round. If every maximal subgroup is normal, or if every proper subgroup is smaller than its normaliser, then all Sylow subgroups are normal, and $G$ is their product.
 
-And in a product it is so. In a group whose order is a power of a prime, every proper subgroup is smaller than its normaliser. When the orders of the $P_i$ have no common factors, a subgroup of $P_1 \times \dots \times P_k$ is [a product of subgroups of the factors][^split], and [its normaliser is larger][^grow] in at least one of them. So in a product every proper subgroup is smaller than its normaliser. In particular the normaliser of a maximal subgroup is the whole group, and the maximal subgroup is normal.
+And in a product it is so. In a group whose order is a power of a prime, every proper subgroup is smaller than its normaliser. When the orders of the $P_i$ have no common factors, a subgroup of $P_1 \times \dots \times P_k$ is [a product of subgroups of the factors][^split]. If it is proper, then at least one of these is proper in its factor, and there [its normaliser is larger][^grow]. So in a product every proper subgroup is smaller than its normaliser. In particular the normaliser of a maximal subgroup is the whole group, and the maximal subgroup is normal.
 
 [^grow]: ![grow]
   On the left the eight symmetries of a square: from the two elements $e$ and $s$, where $s$ is a reflection, one climbs from normaliser to normaliser up to the whole group. On the right $S_3$: the subgroup $\lbrace e, (1\,2) \rbrace$ is its own normaliser, and the climb never reaches the whole group. The numbers are the orders.
@@ -115,6 +119,8 @@ Such a group is called *nilpotent*.
 The word has a definition of its own, by a chain of subgroups that starts at the centre, and it applies to infinite groups too. For finite groups it comes to this.
 
 ::drills five-tests
+
+::live grp-sylow/climb show=all
 
 ## The same move in a normal subgroup
 

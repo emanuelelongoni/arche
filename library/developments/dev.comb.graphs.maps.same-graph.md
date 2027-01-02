@@ -5,6 +5,8 @@ status: draft
 commission: the reading "when-same-graph" of the inquiry "graph-means" in docs/proposals/levels
 checks: dev.comb.graphs.maps.same-graph/checks/
 mathematics: dev.comb.graphs.maps.same-graph/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -64,6 +66,10 @@ It is [false](/atom/comb.walks.false-bijective). Take two points without a line,
 *If you know groups.* There a bijective map that respects the products [is enough](/read/dev.grp.homs.isomorphism.what-is-kept). A product is a *value*: if it goes to the right place, nothing is left open. To be neighbours is a *condition*, and it may hold in $H$ and fail in $G$. For continuous maps the situation is [similar](/read/dev.top.nearness.homeomorphism-tests.the-same-space).
 :::
 
+Such a map need not be guessed. One can lay the points of one graph on those of the other, and exchange them until the lines fit.
+
+::live comb-graphs/overlay
+
 ::drills matching
 
 ## How does one see that two graphs differ?
@@ -85,6 +91,8 @@ Do the degrees say everything? Try graphs in which all degrees are $2$.
 :::
 
 Take [a hexagon, and two separate triangles][^six]. In both graphs there are six vertices, and all have the degree $2$. But an isomorphism sends three mutual neighbours to three mutual neighbours, and the hexagon has no triangle. There is a second reason. In the hexagon one can go from each vertex to each other one, always from neighbour to neighbour. An isomorphism preserves such ways, and in the second graph there is none from one triangle to the other.
+
+::proofs triangle-ways
 
 [^six]: ![six]
   Six vertices of degree $2$, twice.
@@ -113,6 +121,8 @@ where the copies are the graphs on $1, \dots, n$ that are isomorphic to $G$. Amo
 
 ::drills names
 
+::live comb-graphs/own show=copies
+
 ## Back to the missing lines
 
 :::recall guess
@@ -129,6 +139,10 @@ How does one find such graphs for $n = 8$, $12$, $100$? By [blowing up the zigza
 
 [^blow]: ![blow]
   Eight points. The two inner sets are cliques, the two outer ones are independent. Neighbouring sets are joined completely.
+
+Draw a graph of your own, and look at the lines that are missing.
+
+::live comb-graphs/own show=missing
 
 :::write whole-proof proof | A figure and its missing lines
 Prove the theorem: a graph with $n \ge 1$ vertices that is isomorphic to its complement exists exactly if $n$ or $n - 1$ is divisible by $4$.

@@ -49,8 +49,8 @@ references:
 - grp.series.chief-series
 annotations:
   uses_note:
-  - '[[grp.nilpotent.normal-meets-centre]], [[grp.nilpotent.closure-properties]], [[grp.series.chief-series]],
-    [[grp.homs.correspondence]], [[grp.foundations.order-of-power]], [[grp.nilpotent.p-groups-nilpotent]].'
+  - '[[grp.nilpotent.normal-meets-centre]], [[grp.nilpotent.closure-properties]], [[grp.series.chief-series]], [[grp.homs.correspondence]],
+    [[grp.foundations.order-of-power]], [[grp.nilpotent.p-groups-nilpotent]].'
   packaging:
   - A cycle of implications, each direct.
 requires:
@@ -65,8 +65,15 @@ requires:
   reason: A minimal nontrivial normal subgroup of that quotient meets its centre and is therefore central.
 - atom: grp.homs.correspondence
   capability: apply
-  reason: Normal subgroups of the quotient correspond to normal subgroups of the group containing its
-    kernel.
+  reason: Normal subgroups of the quotient correspond to normal subgroups of the group containing its kernel.
 - atom: grp.nilpotent.nilpotent-group
   capability: apply
   reason: A chief series with central factors is a central series witnessing nilpotence.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/ChiefFactorsCentral.lean
+  declaration: Arche.Lessons.Nilpotent.ChiefFactorsCentral.minimal_normal_meets_centre
+  scope: 'The whole theorem for a finite group: the two descriptions of a central chief factor, the equivalence
+    of the three conditions, the prime order of every chief factor of a nilpotent group, and the case of a p-group.
+    The proof follows the text, and it includes proofs that a finite group has a chief series and that consecutive
+    terms of a chief series form a chief factor; that a non-trivial normal subgroup of a nilpotent group meets the
+    centre, and that finite p-groups are nilpotent, are taken from Mathlib.'

@@ -1,0 +1,175 @@
+owner: dev.top.fixed.slow.hundred-times-as-many
+piles:
+- name: speed
+  title: Find the ruler
+  show: 2
+  place: after the theorem on slow arrival
+  note: '*Read off $q$ and $c$.* What is lost in one step is about $c\,x^{q+1}$. Then what a step adds to $u = x^{-q}$ tends to $qc$ along an orbit that tends to $0$ from the right.'
+  items:
+  - id: dev.top.fixed.slow.hundred-times-as-many/constants
+    marks:
+      purpose: read-off-the-speed
+      capability: apply
+      about:
+      - top.fixed.slow
+      needs: []
+      world: half-line
+      load: 1
+      belief: Only the exponent matters.
+    form: numbers
+    question: For $f(x) = x - 2x^2$ the numbers $n\,x_n$ have a limit along each orbit that tends to $0$ from the right. For $g(x) = x - 2x^3$ the numbers
+      $n\,x_n^2$ have one. Which limits?
+    rows:
+    - $f$
+    - $g$
+    answer:
+    - 1/2
+    - 1/4
+    explanation: For $f$ we have $q = 1$, $c = 2$, and what a step adds to $\frac1x$ tends to $2$. For $g$ we have $q = 2$, $c = 2$, and what a step adds to $\frac1{x^2}$ tends to
+      $4$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.slow.hundred-times-as-many/taylor
+    marks:
+      purpose: first-lost-term
+      capability: apply
+      about:
+      - top.fixed.slow
+      needs: []
+      world: half-line
+      load: 2
+      belief: All functions with the slope one behave like the sine.
+    form: choice
+    question: Along the orbits of $\ln(1 + x)$ that start at some $x > 0$, how large is $x_n$ for large $n$, about?
+    options:
+    - $\sqrt{\frac3n}$
+    - $\frac2n$
+    - $\frac1{2n}$
+    - $2^{-n}$
+    notes:
+    - That is the sine, where the first lost term has the power three.
+    - ''
+    - The ruler grows by nearly $\frac12$ in the long run. What does this say for $\frac1u$?
+    - The slope is $1$, not $\frac12$.
+    answer: 1
+    explanation: $\ln(1 + x) = x - \frac{x^2}2 + \cdots$, so $q = 1$ and $c = \frac12$. For $x > 0$ we have $0 < \ln(1 + x) < x$. So the orbit falls and stays positive, and its limit is a fixed point, which can only be $0$. Thus the theorem applies. The ruler $\frac1x$ grows by nearly $\frac12$ in the long run, and $\frac n2 x_n \to 1$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.slow.hundred-times-as-many/order
+    marks:
+      purpose: compare-speeds
+      capability: recognise
+      about:
+      - top.fixed.slow
+      needs: []
+      world: half-line
+      load: 2
+      belief: Taking away a tenth is slower than taking away a power.
+    form: choice
+    question: Three orbits tend to $0$ from the right under $x - x^2$, $x - x^4$ and $\frac{9}{10}x$. Which is the smallest after very many steps, and which
+      is the largest?
+    options:
+    - smallest for $x - x^4$, largest for $\frac9{10}x$
+    - smallest for $x - x^2$, largest for $x - x^4$
+    - smallest for $\frac9{10}x$, largest for $x - x^4$
+    notes:
+    - For $0 < x < 1$, is $x^4$ larger or smaller than $x^2$?
+    - What does $0.9^n$ do against $\frac1n$?
+    - ''
+    answer: 2
+    explanation: The first two are about $\frac1n$ and $\bigl(\frac1{3n}\bigr)^{1/3}$ in the long run, and the third is exactly $0.9^n$ times its start. For every fixed $A > 0$ the number $0.9^n$ is smaller than $\frac An$ and than $A\bigl(\frac1{3n}\bigr)^{1/3}$ from some $n$ on. A step
+      that takes away less, like $x^4$, is slower.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.slow.hundred-times-as-many/flaw-side
+    marks:
+      purpose: one-sided-theorem
+      capability: explain
+      about:
+      - top.fixed.slow
+      needs: []
+      world: line
+      load: 2
+      belief: One may put any sign for $c$.
+    form: choice
+    question: '"For $f(x) = x + x^2$ the theorem with $q = 1$ and $c = -1$ gives $n\,x_n \to -1$." The result is right for starts between $-1$ and $0$.
+      How can one justify it?'
+    options:
+    - It cannot be right, the point $0$ repels.
+    - Use the theorem for $y = -x$.
+    - The theorem allows negative $c$.
+    notes:
+    - It repels only on the right.
+    - ''
+    - Read the first line of the theorem.
+    answer: 1
+    explanation: Put $y = -x$. Then the step becomes $y \mapsto y - y^2$ on the positive numbers, with $c = 1$. For $0 < y < 1$ we have $0 < y - y^2 < y$, so the orbit falls and tends to the only fixed point $0$. So $n\,y_n \to 1$, that is $n\,x_n \to -1$. The theorem itself asks
+      for $c > 0$ and for positive points.
+    lean:
+      status: open
+      scope: To be written.
+- name: cost
+  title: What does accuracy cost?
+  show: 2
+  place: after the cost of a digit
+  note: '*Turn $x_n \approx (qcn)^{-1/q}$ round* and ask for $n$.'
+  items:
+  - id: dev.top.fixed.slow.hundred-times-as-many/presses
+    marks:
+      purpose: steps-for-accuracy
+      capability: apply
+      about:
+      - top.fixed.slow
+      needs: []
+      world: half-line
+      load: 1
+      belief: Ten times the accuracy costs ten times the presses.
+    form: numbers
+    question: About how many presses of the sine key are needed from $1$ until the number is below $\frac1{100}$? Give the round number that the theorem
+      suggests.
+    rows:
+    - presses
+    answer:
+    - 30000
+    explanation: From $\sqrt{\frac3n} = \frac1{100}$ we get $n = 3 \cdot 100^2 = 30\,000$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.slow.hundred-times-as-many/forgotten
+    marks:
+      purpose: sense-of-forgetting
+      capability: explain
+      about:
+      - top.fixed.slow
+      needs: []
+      world: half-line
+      load: 1
+      belief: A different start keeps a different factor.
+    form: yesno
+    question: For the step $x - x^2$ let $x_n$ and $y_n$ be the orbits of $\frac12$ and of $\frac14$. Does $\frac{x_n}{y_n}$ tend to $1$?
+    answer: true
+    explanation: 'For $0 < x < 1$ we have $0 < x - x^2 < x$, so both orbits stay positive and tend to the only fixed point $0$. By the theorem both $n\,x_n$ and $n\,y_n$ tend to $1$, so the quotient does so too. Here it is easy to see directly: $\frac14$ is the second point of
+      the orbit of $\frac12$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.slow.hundred-times-as-many/halving-remembers
+    marks:
+      purpose: geometric-remembers
+      capability: recognise
+      about:
+      - top.fixed.slow
+      needs: []
+      world: half-line
+      load: 1
+      belief: Every convergent process forgets its start in this sense.
+    form: yesno
+    question: 'And for the step $\frac x2$: does the quotient of the orbits of $\frac12$ and of $\frac14$ tend to $1$?'
+    answer: false
+    explanation: It is $2$ at each time, because after $n$ steps each point is $2^{-n}$ times its start. So under $x \mapsto ax$ with $0 < a < 1$ two positive orbits keep their quotient for ever. The slow motion of the last question forgets it.
+    lean:
+      status: open
+      scope: To be written.

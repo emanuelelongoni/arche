@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The question is whether a free group $F$ can be the direct product $A \times B$, so what $F$ is must be known.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The assertion is about an isomorphism between $F$ and $A \times B$, so the definition of isomorphic groups is needed.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $A \times B$ and its nontrivial factors are the object built in this definition, so its multiplication must be understood.

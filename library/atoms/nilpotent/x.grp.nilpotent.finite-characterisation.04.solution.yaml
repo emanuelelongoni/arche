@@ -27,6 +27,28 @@ references:
 - grp.nilpotent.coprime-orders-commute
 - tech.compute-order-as-lcm
 - tech.squeeze-by-coprime-divisibility
+requires:
+- atom: grp.nilpotent.coprime-orders-commute
+  capability: apply
+  reason: For a nilpotent group it gives $xy=yx$ when $|x|$ and $|y|$ are coprime.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It justifies that $(xy)^j=e$ forces $m$ and $n$ to divide $j$, and that $|xy|=mn$ once every exponent is a multiple of $mn$.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: The intersection $\langle x\rangle\cap\langle y\rangle$ has order dividing both $m$ and $n$, so coprimality makes it trivial.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: It identifies the orders of $\langle x\rangle$, $\langle y\rangle$ and $\langle xy\rangle$ with the orders of their generators.
+- atom: grp.foundations.generated-by-commuting
+  capability: apply
+  reason: Because $x$ and $y$ commute, it gives $\langle x,y\rangle=\lbrace x^i y^j\rbrace$ when comparing the generated subgroups.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The equality $\langle x, y \rangle = \langle xy \rangle$ shows that the subgroup is cyclic in this sense.
+- atom: grp.zoo.s3
+  capability: read
+  reason: It supplies $S_3$ and the permutations $(1\,2)$, $(1\,2\,3)$ and $(2\,3)$ whose orders and product refute part (b).
 annotations:
   technique_note:
   - '[[tech.compute-order-as-lcm]], [[tech.squeeze-by-coprime-divisibility]].'

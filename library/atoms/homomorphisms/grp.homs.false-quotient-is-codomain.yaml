@@ -16,6 +16,19 @@ source:
   last: 497
 references:
 - grp.homs.first-isomorphism
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: 'The claim begins with a homomorphism $f : G \to H$ and forms its kernel, so the reader needs the meaning of a homomorphism and of $\ker f$.'
+- atom: grp.homs.kernel-normal
+  capability: read
+  reason: The quotient $G/\ker f$ is a quotient group only because $\ker f$ is normal, so the fact that kernels are normal is used.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The assertion writes the quotient group $G/\ker f$, so the reader must know how the cosets of a normal subgroup form a quotient group.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The conclusion $G/\ker f \cong H$ asserts that two groups are isomorphic, so the definition of an isomorphism of groups is required.
 title: The quotient by the kernel need not be the codomain
 gist: The quotient by the kernel is a copy of the image, which may be smaller than the target group.
 parts:

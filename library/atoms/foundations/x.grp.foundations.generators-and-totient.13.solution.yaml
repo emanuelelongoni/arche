@@ -26,6 +26,16 @@ references:
 - grp.foundations.totient-multiplicative
 - grp.homs.aut-of-cyclic
 - x.grp.foundations.cyclic-groups.07
+requires:
+- atom: grp.foundations.totient
+  capability: read
+  reason: The solution finds all $n$ with a given value of $\varphi(n)$, so you must know what $\varphi$ counts.
+- atom: grp.foundations.totient-multiplicative
+  capability: apply
+  reason: Multiplicativity and the formula $\varphi(p^k) = p^{k-1}(p-1)$ give both the bound on the primes dividing $n$ and each value in the case list.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: Each candidate $n$ is written as a product of powers of distinct primes before $\varphi(n)$ is computed factor by factor.
 annotations:
   technique_note:
   - None from the registry. Multiplicativity turns the equation into a finite search over prime powers.
@@ -33,3 +43,8 @@ annotations:
   - '[[grp.foundations.false-totient-injective]], which these lists illustrate; [[x.grp.foundations.cyclic-groups.07]],
     where the cyclic groups with $1$, $2$ or $4$ generators are found the same way; [[grp.homs.aut-of-cyclic]],
     since $\varphi(n) = m$ asks which cyclic groups have exactly $m$ automorphisms.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B20.lean
+  declaration: Arche.Lessons.Sol.L1.B20.totient_values
+  scope: For all n at least 1 the complete solution sets of phi(n)=1, 2, 4, 6, 8, no solution for 14, and 1 is the
+    only odd value. The search uses a finite divisibility bound in place of the case analysis.

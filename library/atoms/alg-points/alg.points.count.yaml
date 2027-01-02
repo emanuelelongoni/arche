@@ -1,0 +1,33 @@
+id: alg.points.count
+kind: statement
+cluster: alg-points
+status: draft
+title: Counting three at a time
+gist: A strict measure with the formula for two elements exists only on modular lattices, and the formula for three
+  elements, as one knows it from sets, holds exactly on the distributive ones.
+body: |-
+  Let $L$ be a lattice and $d:L\to\mathbb R$ a map such that $x<y$ implies $d(x)<d(y)$ and
+  $$d(x)+d(y)=d(x\wedge y)+d(x\vee y)\qquad\text{for all }x,y\in L.$$
+
+  (a) $L$ is modular.
+
+  (b) $L$ is distributive if and only if for all $x,y,z\in L$
+  $$d(x\vee y\vee z)=d(x)+d(y)+d(z)-d(x\wedge y)-d(x\wedge z)-d(y\wedge z)+d(x\wedge y\wedge z).$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.order.modular-lattice
+  capability: read
+  reason: Modular lattices.
+- atom: grp.order.distributive-lattice
+  capability: read
+  reason: Distributive lattices.
+relations:
+- relation: illuminates
+  target: grp.order.modular-lattice-rank-identity
+  reason: There the length of chains is such a measure.
+- relation: illuminates
+  target: lin.dimension.false-three-subspaces
+  reason: Why the formula for three subspaces fails.

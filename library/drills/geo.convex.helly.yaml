@@ -1,0 +1,188 @@
+owner: geo.convex.helly
+piles:
+- name: test
+  title: Is the test enough?
+  show: 2
+  note: '*What is the space of the unknowns?* Its dimension plus one is the number to test at a time. Then see whether each set is convex, and whether there
+    are finitely many.'
+  items:
+  - id: geo.convex.helly/three-unknowns
+    marks: {purpose: count-the-dimension, capability: apply, about: [geo.convex.helly], needs: [], world: linear inequalities, load: 1, belief: The number
+        to test at a time is the number of conditions minus one.}
+    form: choice
+    question: Two hundred linear inequalities in three unknowns are given, and any four of them have a common solution. What follows?
+    options:
+    - All two hundred have a common solution.
+    - At least fifty of them have a common solution, but perhaps not all.
+    - Nothing, since any four are only a small part of them.
+    - All have a common solution only if there are at most five of them.
+    notes:
+    - ''
+    - Do you need more than the theorem?
+    - What is $n$ here?
+    - The number of sets does not matter, as long as it is finite.
+    answer: 0
+    explanation: The solutions of each inequality form a convex set in $\mathbb{R}^3$. Here $n + 1 = 4$, so the theorem gives a common solution of all.
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.convex.helly/polynomial-through-bars
+    marks: {purpose: look-in-the-space-of-answers, capability: apply, about: [geo.convex.helly], needs: [], world: functions of one variable, load: 3, belief: 'The
+        sets lie in the plane, so one has to test three at a time.'}
+    form: choice
+    question: Thirty vertical bars stand in the plane, at thirty different places $x_1, \dots, x_{30}$ of the horizontal axis. You look for a function $f(x)
+      = ax^2 + bx + c$ whose graph meets all of them. How many bars do you have to test at a time?
+    options:
+    - $4$
+    - $3$
+    - $2$
+    - no number below $30$ is enough
+    notes:
+    - ''
+    - Through any three bars there is always such a graph. Would it then always work?
+    - Any two bars are met even by a line.
+    - Which numbers do you look for, and what does one bar say about them?
+    answer: 0
+    explanation: The unknown is $(a, b, c)$, a point of $\mathbb{R}^3$. One bar says $u \le ax^2 + bx + c \le v$ for its fixed $x$. This is a convex set
+      of points $(a, b, c)$. So four at a time decide. Three at a time say nothing, for any three points at different places lie on such a graph.
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.convex.helly/which-hypothesis
+    marks: {purpose: check-the-hypotheses, capability: recognise, about: [geo.convex.helly], needs: [], world: families of sets, load: 2, belief: Closed
+        is enough for infinitely many sets.}
+    form: choice
+    many: true
+    question: For which families does it follow that all sets have a common point, if any three of them have one?
+    options:
+    - finitely many open discs in the plane
+    - infinitely many closed discs in the plane
+    - infinitely many closed half-planes
+    - finitely many circles in the plane, without their insides
+    notes:
+    - ''
+    - ''
+    - Take $x \ge k$ for $k = 1, 2, \dots$
+    - A circle is not convex. Can you find four circles, any three of which have a common point, while all four have none?
+    answer:
+    - 0
+    - 1
+    explanation: For finitely many sets convex is enough. For infinitely many the sets must be compact as well, and closed discs are. The half-planes $x
+      \ge k$ have no common point. Four points, no three on a line and not all on one circle, give four circles through three of them each. Any three of
+      these circles share one of the points. Two different circles meet in at most two points, so a point on all four would be one of the four points. But
+      one of the circles leaves it out.
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.convex.helly/what-the-blame-says
+    marks: {purpose: few-are-to-blame, capability: explain, about: [geo.convex.helly], needs: [], world: linear inequalities in the plane, load: 2, belief: 'One
+        triple is to blame, and the others are innocent.'}
+    form: choice
+    many: true
+    question: A system of $100$ linear inequalities in two unknowns has no solution. Which statements are always true?
+    options:
+    - Some three of them, or fewer, have no common solution.
+    - If one removes one well-chosen inequality, the rest has a solution.
+    - If one has found three inequalities without a common solution, every solvable part of the system leaves out at least one of these three.
+    - Every inequality belongs to three without a common solution.
+    notes:
+    - ''
+    - What if $x \le 0$, $x \ge 1$, $y \le 0$ and $y \ge 1$ are all among them?
+    - ''
+    - Take the three conditions $x \ge 4$, $y \ge 5$, $x + y \le 8$, and as all the others $y \ge 0$.
+    answer:
+    - 0
+    - 2
+    explanation: 'The first is the theorem. The second is wrong, since there can be two contradictions that have nothing to do with each other. The third
+      is clear, because a part that contains all three has no solution. The fourth is wrong: next to $x \ge 4$, $y \ge 5$ and $x + y \le 8$ the condition
+      $y \ge 0$ is innocent, for with any two of the three it can be satisfied.'
+    lean:
+      status: open
+      scope: To be written.
+- name: proofs
+  title: Inside the two proofs
+  show: 2
+  note: '*What does each point lie in?* Write next to every point the sets that surely contain it. Both proofs are then almost read off.'
+  items:
+  - id: geo.convex.helly/which-sets-contain-z
+    marks: {purpose: write-without-each, capability: apply, about: [geo.convex.helly.proof-by-radon], needs: [], world: four sets in the plane, load: 2}
+    form: choice
+    question: In the plane, $x_1$ lies in $C_2, C_3, C_4$, $x_2$ in $C_1, C_3, C_4$, $x_3$ in $C_1, C_2, C_4$ and $x_4$ in $C_1, C_2, C_3$. The segments
+      $x_1x_3$ and $x_2x_4$ cross in $z$. Why is $z$ in $C_1$?
+    options:
+    - because $x_2$ and $x_4$ are in $C_1$
+    - because $x_1$ and $x_3$ are in $C_1$
+    - because $x_3$ is in $C_1$, and $z$ is nearer to it than to $x_1$
+    - because three of the four points are in $C_1$
+    notes:
+    - ''
+    - Is $x_1$ in $C_1$?
+    - Nothing is known about distances, and they would not help.
+    - This is true, but the hull of three of the points need not contain a point only because it lies in the hull of all four.
+    answer: 0
+    explanation: $C_1$ is convex and contains $x_2$ and $x_4$, so it contains the segment between them, and $z$ is on it.
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.convex.helly/only-from-four
+    marks: {purpose: read-a-proof, capability: explain, about: [geo.convex.helly.proof-by-radon], needs: [], world: sets in the plane, load: 3, belief: From
+        three at a time one gets four at a time only for the four sets one began with.}
+    form: choice
+    question: 'We know: if any three of *four* convex sets in the plane have a common point, all four do. Now there are five sets, $C_1, \dots, C_5$, and
+      any three have a common point. How does one go on?'
+    options:
+    - Put $C_4 \cap C_5$ in place of these two. The four sets $C_1, C_2, C_3, C_4 \cap C_5$ are convex, and any three of them have a common point.
+    - Leave out $C_5$. The other four have a common point, and it lies in $C_5$, too.
+    - Use Radon's theorem in a space with one more dimension.
+    - Take the middle of the common points of all the triples.
+    notes:
+    - ''
+    - Why should this point lie in $C_5$?
+    - The sets lie in the plane, and this does not change.
+    - A set need not contain the common points of triples to which it does not belong.
+    answer: 0
+    explanation: 'Any three of the new sets have a common point: if $C_4 \cap C_5$ is not among them, by assumption, and otherwise one asks for a common
+      point of four of the old sets, which there is by the case of four. So the case of four can be used once more.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.convex.helly/greatest-distance
+    marks: {purpose: stand-at-the-best-place, capability: apply, about: [geo.convex.helly.proof-by-a-smallest-distance], needs: [], world: three points
+        of the plane, load: 2, belief: The best place is the mean of the three points.}
+    form: numbers
+    question: Let the three sets be the single points $(0, 0)$, $(8, 0)$ and $(4, 2)$. Find the place $x$ whose greatest distance to the three sets is smallest.
+    rows:
+    - the first coordinate of $x$
+    - the second coordinate of $x$
+    - the greatest distance
+    answer:
+    - 4
+    - 0
+    - 4
+    explanation: The points $(0, 0)$ and $(8, 0)$ are $8$ apart, so the greatest distance is at least $4$, and only the middle $(4, 0)$ gives $4$ for these
+      two. There the third point has the distance $2$. So two sets are to blame, not three, and $x$ is an average of their two points.
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.convex.helly/fault-of-closeness
+    marks: {purpose: find-the-step, capability: explain, about: [geo.convex.helly.proof-by-a-smallest-distance], needs: [], world: sets that are not compact,
+      load: 2, belief: A greatest distance always has a smallest value.}
+    form: choice
+    question: 'The proof with the best place is tried on the two sets $A = \{(x, y) : y \le 0\}$ and $B = \{(x, y) : x > 0,\ xy \ge 1\}$. They are closed
+      and convex and have no common point. What goes wrong first?'
+    options:
+    - There is no best place.
+    - There is a best place, but $\delta = 0$ there.
+    - At the best place the nearest points do not exist.
+    - The point $x$ is not an average of the nearest points.
+    notes:
+    - ''
+    - Then this place would lie in both sets, as they are closed.
+    - In a closed convex set there is always a nearest point.
+    - For this there would first have to be a best place $x$.
+    answer: 0
+    explanation: Far to the right the two sets come as near to each other as one likes. The greatest of the two distances can be made smaller than any positive
+      number, but it is never $0$. So it has no smallest value.
+    lean:
+      status: open
+      scope: To be written.

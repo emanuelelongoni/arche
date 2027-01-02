@@ -18,3 +18,10 @@ relations:
   target: grp.homs.injective-iff-trivial-kernel
   reason: The injectivity half of both proofs shows that the kernel of θ is trivial, pushing an element
     of it into the kernel of π, then into ι(N), where ι' detects it.
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: It defines extensions and the morphisms between them.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The conclusion is that the middle groups are isomorphic.

@@ -10,6 +10,19 @@ source:
   first: 184
   last: 186
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The classification is of abelian groups, so the commutativity condition defining them belongs to the statement.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors $C_{p^3}$ and $C_p$ are cyclic groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The middle possibility $C_{p^2}\times C_p$ is a direct product.
+- atom: grp.abelian.exponent-of-a-group
+  capability: read
+  reason: The final sentence names the exponents $p^3$, $p^2$ and $p$ of the three groups.
 relations:
 - relation: specialises
   target: grp.abelian.finite-structure

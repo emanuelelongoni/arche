@@ -13,7 +13,7 @@ body: |-
 
   *$n = 12$.* The values $\gcd(k, 12)$ for $k = 1, \dots, 12$ are $1, 2, 3, 4, 1, 6, 1, 4, 3, 2, 1, 12$, with sum $40$. On the right, for $d = 1, 2, 3, 4, 6, 12$: $1 \cdot 4 + 2 \cdot 2 + 3 \cdot 2 + 4 \cdot 2 + 6 \cdot 1 + 12 \cdot 1 = 4 + 4 + 6 + 8 + 6 + 12 = 40$.
 
-  *The totient identity.* Counting the partition without weights, $n = \sum_{d \mid n} |A_d| = \sum_{d \mid n} \varphi(n/d)$. As $d$ runs over the divisors of $n$, so does $n/d$, each once; so this is $\sum_{e \mid n} \varphi(e) = n$. The class $A_d$ consists of the $k$ for which $k/n$ has denominator $n/d$ in lowest terms, so this is Proof B of [[grp.foundations.totient-sum]] once more.
+  *The totient identity.* Counting the partition without weights, $n = \sum_{d \mid n} |A_d| = \sum_{d \mid n} \varphi(n/d)$. As $d$ runs over the divisors of $n$, so does $n/d$, each once; so this is $\sum_{e \mid n} \varphi(e) = n$. The class $A_d$ consists of the $k$ for which $k/n$ has denominator $n/d$ in lowest terms, so this is the fraction proof of [[grp.foundations.totient-sum]] once more.
 source:
   path: lessons/groups/foundations/12-generators-and-totient.md
   first: 770
@@ -21,16 +21,27 @@ source:
 solves: x.grp.foundations.generators-and-totient.14
 techniques:
 - atom: tech.count-two-ways
-  citation: '[[tech.count-two-ways]]: the sum is taken once term by term and once grouped by the value
-    of $\gcd(k, n)$.'
+  citation: '[[tech.count-two-ways]]: the sum is taken once term by term and once grouped by the value of $\gcd(k,
+    n)$.'
 references:
 - grp.actions.orbit-counting
 - grp.foundations.totient-sum
 - tech.count-two-ways
+requires:
+- atom: grp.foundations.totient
+  capability: apply
+  reason: It makes $\varphi(n/d)$ the number of $j$ with $1 \le j \le n/d$ and $\gcd(j, n/d) = 1$, which gives $|A_d| = \varphi(n/d)$.
+- atom: ring.gcd.scale
+  capability: apply
+  reason: It scales the gcd, giving $\gcd(dj, n) = \gcd(dj, d \cdot n/d) = d \gcd(j, n/d)$.
 annotations:
   technique_note:
-  - '[[tech.count-two-ways]]: the sum is taken once term by term and once grouped by the value of $\gcd(k,
-    n)$.'
+  - '[[tech.count-two-ways]]: the sum is taken once term by term and once grouped by the value of $\gcd(k, n)$.'
   related_uses:
-  - Proof B of [[grp.foundations.totient-sum]]; Exercise 9; [[grp.actions.orbit-counting]], where the
+  - The fraction proof of [[grp.foundations.totient-sum]]; Exercise 9; [[grp.actions.orbit-counting]], where the
     number of orbits of the rotations of a necklace is computed by a sum of the same shape.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B20.lean
+  declaration: Arche.Lessons.Sol.L1.B20.gcd_sum
+  scope: For all n at least 1 the class sizes phi(n/d), the gcd sum identity and the totient identity; both sides
+    are 40 for n=12.

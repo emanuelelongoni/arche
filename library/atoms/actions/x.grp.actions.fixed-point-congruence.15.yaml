@@ -15,3 +15,22 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Part (b) asks for a conjecture about non-trivial $p$-groups, so the reader needs the meaning of a group of prime-power order and its $p$-subgroups.
+- atom: grp.zoo.cn
+  capability: read
+  reason: Part (a) counts subgroups of the cyclic groups $C_8$, $C_9$ and $C_3$, so their generators and orders must be known.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The groups $C_4 \times C_2$, $C_2 \times C_2 \times C_2$ and $C_3 \times C_3$ are direct products, whose coordinate operation is used in the count.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (a) counts subgroups of order $2$ in $D_4$, so the rotations and reflections of the symmetry group of the square must be available.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (a) counts subgroups of order $2$ in $Q_8$, so the elements and orders of the quaternion group are needed.
+- atom: grp.pgroups.order-p-cubed-models
+  capability: read
+  reason: The two non-abelian groups of order $27$ in part (a) are the non-abelian members of this list of order $p^3$ groups, so their presentations are needed for the count.

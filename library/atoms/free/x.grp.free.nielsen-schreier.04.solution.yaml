@@ -28,6 +28,25 @@ references:
 - grp.free.schreier-basis
 - tech.extend-from-a-free-basis
 - tech.rewrite-along-a-transversal
+requires:
+- atom: grp.free.schreier-transversal
+  capability: recognise
+  reason: 'The set $T=\lbrace a^n : n \in \mathbb{Z} \rbrace$ is recognised as a Schreier transversal because it has one word of each exponent sum and is closed under prefixes.'
+- atom: grp.free.schreier-basis
+  capability: apply
+  reason: The theorem shows that the elements $d_n=a^n b\,a^{-(n+1)}$, $n \in \mathbb{Z}$, form a free basis of $H$.
+- atom: grp.free.free-group
+  capability: apply
+  reason: The reduced-word description makes the $d_n$ pairwise different, and the free basis allows a homomorphism $H \to C_2$ with prescribed values on the $d_n$.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: 'Any product of finitely many $d_n^{\pm1}$ lies in the subgroup $\langle d_n : n \in I \rangle$ for a finite set $I$.'
+- atom: grp.free.finitely-generated-group
+  capability: apply
+  reason: The separating homomorphism shows that no finite set generates $H$, so $H$ is not finitely generated.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: A homomorphism $H \to C_2$ that sends $d_k$ to the generator and the other basis elements to the identity is trivial on their subgroup because it preserves products, inverses and the identity.
 annotations:
   technique_note:
   - '[[tech.rewrite-along-a-transversal]]; [[tech.extend-from-a-free-basis]] for the homomorphism to $C_2$.'

@@ -19,9 +19,15 @@ techniques:
 references:
 - grp.permutations.count-by-cycle-type
 - tech.count-by-successive-choices
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The uniqueness of writing an $n$-cycle with $1$ first and the normal form used for cycles are facts about cycles as defined there.
+- atom: comb.tally.maps
+  capability: apply
+  reason: It justifies counting the lists by successive choices, which is the step attributed to (C).
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]], in line (C).'
   related_uses:
-  - The general count of permutations of a given type ([[grp.permutations.count-by-cycle-type]], Proof
-    B) uses the same normal form for each cycle; the divided count of line E is Proof A of the same theorem.
+  - The general count of permutations of a given type ([[grp.permutations.count-by-cycle-type]], the cycle-choosing proof) uses the same normal form for each cycle; the divided count of line E is the template proof of the same theorem.

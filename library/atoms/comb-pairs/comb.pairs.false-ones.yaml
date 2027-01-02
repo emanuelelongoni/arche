@@ -1,0 +1,22 @@
+id: comb.pairs.false-ones
+kind: refuted-claim
+cluster: comb-pairs
+status: draft
+title: Does a table of ones see a perfect matching?
+gist: It is claimed that a graph has a perfect matching exactly if the determinant of its table of neighbours is
+  not zero.
+body: Let $G$ be a graph with the vertices $1,\ldots,n$. Let $A$ be the real matrix with the entry $1$ at the place
+  $(i,j)$ if $i$ and $j$ are neighbours, and $0$ otherwise. Then $G$ has a perfect matching if and only if $\det
+  A\ne0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.matchings.matching
+  capability: read
+  reason: Perfect matchings are defined there.
+relations:
+- relation: contrasts-with
+  target: comb.matchings.tutte-matrix
+  reason: There signs and variables make the statement true.

@@ -3,7 +3,7 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof C of part 2: a subgroup of order $d$ is trapped in the set of solutions of $x^d = e$.**
+  **Proof of part 2: a subgroup of order $d$ is trapped in the set of solutions of $x^d = e$.**
 
   *Idea.* A subgroup of order $d$ is cyclic, so all its elements satisfy $x^d = e$. The whole group has only $\gcd(d, n)$ such elements, at most $d$. A set of $d$ elements inside a set of at most $d$ elements fills it.
 
@@ -20,13 +20,13 @@ source:
   last: 253
 cited_uses:
 - atom: grp.foundations.laws-of-exponents
-  citation: Part 1 (by Proof A or Proof B), [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.laws-of-exponents]],
+  citation: Part 1 (by the division proof or the pull-back proof), [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.laws-of-exponents]],
     [[grp.foundations.roots-of-identity-among-powers]].
 - atom: grp.foundations.order-of-cyclic-group
-  citation: Part 1 (by Proof A or Proof B), [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.laws-of-exponents]],
+  citation: Part 1 (by the division proof or the pull-back proof), [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.laws-of-exponents]],
     [[grp.foundations.roots-of-identity-among-powers]].
 - atom: grp.foundations.roots-of-identity-among-powers
-  citation: Part 1 (by Proof A or Proof B), [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.laws-of-exponents]],
+  citation: Part 1 (by the division proof or the pull-back proof), [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.laws-of-exponents]],
     [[grp.foundations.roots-of-identity-among-powers]].
 proves: grp.foundations.finite-cyclic-subgroups-by-order
 scope_review: reconciled
@@ -36,15 +36,21 @@ references:
 - grp.foundations.roots-of-identity-among-powers
 annotations:
   uses_note:
-  - Part 1 (by Proof A or Proof B), [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.laws-of-exponents]],
+  - Part 1 (by the division proof or the pull-back proof), [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.laws-of-exponents]],
     [[grp.foundations.roots-of-identity-among-powers]].
   packaging:
   - 'Direct: an inclusion of finite sets, made an equality by counting.'
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: A subgroup H of order d lies in the set of solutions of $x^d=e$. That set has at most d elements, so
+    H is all of it. Hence there is at most one subgroup of order d.
+  distance: 1
+  span: whole
 relations:
 - relation: same-idea-as
   target: grp.foundations.cyclic-by-counting
-  reason: Both turn the bound 'x^d = e has at most d solutions' into a statement about subgroups; Proof
-    C uses it to show a subgroup of order d is unique, the counting criterion to show the group is cyclic.
+  reason: Both turn the bound 'x^d = e has at most d solutions' into a statement about subgroups; the solution-counting
+    proof uses it to show a subgroup of order d is unique, the counting criterion to show the group is cyclic.
 requires:
 - atom: grp.foundations.subgroups-of-cyclic-are-cyclic
   capability: apply
@@ -61,3 +67,9 @@ requires:
 - atom: tech.compare-sizes-to-force-equality
   capability: apply
   reason: Identify the subgroup with the common solution set by comparing their sizes.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/SubgroupsOfCyclicGroups.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.SubgroupsOfCyclicGroups.subgroups_by_solutions
+  scope: 'The full finite classification: orders of subgroups divide n, and for each positive divisor d the powers
+    of g^(n/d), which are the solutions of x^d = 1, form the only subgroup of order d. As in the prose, a subgroup
+    of order d lies in the set of solutions, which has gcd(d,n) elements and so at most d, and therefore fills it.'

@@ -26,6 +26,31 @@ references:
 - grp.products.cyclic-coprime-splitting
 - grp.series.indecomposability-criteria
 - tech.bezout-on-exponents
+requires:
+- atom: grp.zoo.q-and-q-mod-z
+  capability: apply
+  reason: The calculations use fractions in $\mathbb{Q}$ and the identity $b \cdot \overline{a/b} = \overline{a} = 0$ in $\mathbb{Q}/\mathbb{Z}$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The subgroups $A$ and $B$ are selected by the orders of their elements being powers of $2$ or odd.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: From $mx = 0$ and $ny = 0$ it gives the divisibility of the orders that makes the sum and inverse remain in $A$ or $B$.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Closure under sums and negatives is checked so that $A$ and $B$ are subgroups of $\mathbb{Q}/\mathbb{Z}$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Every subgroup of the abelian group $A$ is normal, as required by the first indecomposability criterion.
+- atom: grp.series.indecomposability-criteria
+  capability: apply
+  reason: Two non-zero subgroups of $A$ have non-zero intersection, so criterion 1 makes $A$ indecomposable.
+- atom: nt.division.euclid
+  capability: apply
+  reason: Bézout's identity gives integers $u$ and $v$ with $u 2^k + v m = 1$ because $2^k$ and $m$ are coprime.
+- atom: grp.series.indecomposable-group
+  capability: apply
+  reason: The decomposition $\mathbb{Q}/\mathbb{Z} = A \oplus B$ with both summands non-zero shows that the group is decomposable.
 annotations:
   technique_note:
   - '(a) None from the registry: it exhibits a common element and applies the first criterion. (b) [[tech.bezout-on-exponents]]:

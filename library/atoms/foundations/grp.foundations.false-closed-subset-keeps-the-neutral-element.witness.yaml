@@ -14,3 +14,19 @@ refutes: grp.foundations.false-closed-subset-keeps-the-neutral-element
 references:
 - grp.foundations.closed-subset
 - grp.foundations.subgroup
+requires:
+- atom: grp.foundations.monoid
+  capability: read
+  reason: The witness works inside the monoid $(\mathbb{Z}, +)$ and calls the positive integers a closed subset, so it needs what a monoid is.
+- atom: grp.foundations.closed-subset
+  capability: read
+  reason: The positive integers are claimed to be closed under addition, so the condition for a subset to be closed under an operation is used.
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: The step $1 + e = 1$ ruling out an element neutral for the subset uses the definition of a neutral element.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B01.lean
+  declaration: Arche.Lessons.Sol.L1.B01.closed_subset_loses_neutral
+  scope: The positive integers are closed under addition, lack 0 and have no neutral element of their own; a subset
+    containing 1 has a neutral element, a non-empty subset closed under products and inverses contains 1, and a
+    closed subset of the integers under multiplication has a neutral element different from 1.

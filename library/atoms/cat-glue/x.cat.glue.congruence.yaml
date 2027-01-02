@@ -1,0 +1,26 @@
+id: x.cat.glue.congruence
+kind: problem
+cluster: cat-glue
+status: draft
+title: The pairs that 2 = 5 gives in one step
+gist: Write down the pairs that one equation gives by adding, and see why the integers need no chain and the natural
+  numbers do.
+body: |-
+  (a) Let $R$ be the set of all pairs $(2a+c,5a+c)$ with $a,c\in\mathbb N$. Show that $R$ is a submonoid of $\mathbb N\times\mathbb N$, contains all $(n,n)$, and is the image of two homomorphisms with a common section.
+
+  (b) Which of the pairs $(2,5)$, $(5,2)$, $(2,8)$ lie in $R$? Join $2$ and $8$ by a chain.
+
+  (c) Let $S$ be the set of the same pairs with $a,c\in\mathbb Z$. Describe $S$ by a condition on the difference of the entries. Why is no chain needed?
+
+  (d) Let $\sim$ be any congruence on a monoid $M$. Find two homomorphisms with a common section whose pairs are exactly the pairs $(m,n)$ with $m\sim n$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.glue.reflexive
+  capability: apply
+  reason: The theorem says what the pairs generate.
+cue: named
+difficulty:
+- coordination

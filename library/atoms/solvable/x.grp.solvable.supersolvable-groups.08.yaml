@@ -20,3 +20,19 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: The quoted argument uses normal series with cyclic factors in steps (1), (3) and (6), so the definition of supersolvability is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Steps (2) and (5) turn on subgroups being normal in $G$ or in $N$, so normality is used.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Step (1) works with the quotient $G/N$ and its normal series, so quotient groups must be understood.
+- atom: grp.homs.correspondence
+  capability: read
+  reason: Step (2) explicitly quotes the correspondence theorem to pass from $X_i/N$ to $X_i$.
+- atom: grp.homs.third-isomorphism
+  capability: read
+  reason: Step (2) explicitly quotes the third isomorphism theorem for the cyclic factors $X_i/X_{i+1}$.

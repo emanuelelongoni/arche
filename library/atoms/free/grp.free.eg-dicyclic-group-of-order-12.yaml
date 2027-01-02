@@ -21,3 +21,28 @@ references:
 - grp.free.dicyclic-presentation
 - grp.free.product-presentations
 - grp.zoo.dicn-small-and-odd-cases
+requires:
+- atom: grp.free.dicyclic-presentation
+  capability: apply
+  reason: Taking $n=3$ in the presentation gives $G$ with relations $a^6$, $a^3b^{-2}$ and $bab^{-1}a$ and the twelve normal forms $a^ib^j$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The classification of the elements by orders $1,2,3,4,6$ uses the order of an element of $G$.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The matrix model multiplies the displayed matrices $A$ and $B$ and their powers.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The element $z=x^3y^2$ in $K$ is asserted to be central of order $2$, which uses the centre of a group.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient model forms the quotient of $K$ by the subgroup with elements $e$ and $z$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The claim that the subgroups of orders $3$ and $4$ meet only in $e$ uses the fact that a subgroup order divides the group order.
+- atom: grp.zoo.dicn-small-and-odd-cases
+  capability: apply
+  reason: The relation $bcb^{-1}=c^{-1}$ for the case $n=3$ is taken from part 3 of the theorem on small and odd dicyclic cases.
+- atom: grp.free.product-presentations
+  capability: apply
+  reason: The presentation with relations $c^3$, $b^4$ and $bcb^{-1}=c^{-1}$ is produced by the theorem on presentations of semidirect products.

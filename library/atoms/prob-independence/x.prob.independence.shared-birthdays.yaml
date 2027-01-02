@@ -1,0 +1,35 @@
+id: x.prob.independence.shared-birthdays
+kind: problem
+cluster: prob-independence
+status: draft
+title: Counting pairs with the same birthday
+gist: The coincidences of birthdays are independent in pairs, and this is enough for the variance of their number.
+body: |-
+  Let $k\ge3$ people have birthdays that are independent and uniform among $n\ge2$ days. For two persons $i<j$ let $C_{ij}$ be the event that they have the same birthday.
+
+  (a) Show that $C_{ij}$ has the probability $\frac1n$, and that any two of these events are independent.
+
+  (b) Show that $C_{12},C_{13},C_{23}$ are not independent.
+
+  (c) Let $Z$ be the number of pairs with the same birthday. Calculate $E(Z)$ and $\operatorname{Var}(Z)$.
+
+  (d) For $n=365$ and $k=23$ the mean is $\frac{253}{365}\approx0.69$. Does it follow that the chance of at least one pair is at least $\frac12$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.independence.definition
+  capability: apply
+  reason: Three events are tested for independence and for independence in pairs.
+- atom: prob.finite.expectation
+  capability: apply
+  reason: Means are added always, and variances for variables that are independent in pairs.
+exercises:
+- atom: prob.finite.expectation
+  capability: apply
+- atom: prob.independence.blocks
+  capability: apply
+cue: named
+difficulty:
+- idea

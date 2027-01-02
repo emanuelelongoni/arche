@@ -35,11 +35,17 @@ annotations:
 requires:
 - atom: grp.cosets.dedekind-group
   capability: apply
-  reason: Normality of each cyclic subgroup makes every inner automorphism send each element to a power
-    of itself.
+  reason: Normality of each cyclic subgroup makes every inner automorphism send each element to a power of itself.
 - atom: grp.homs.inner-automorphisms
   capability: apply
   reason: Composing the conjugations gives the inner automorphism group.
 - atom: grp.nilpotent.class-two-inner-automorphisms
   capability: apply
   reason: An abelian inner automorphism group implies nilpotency class at most two.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/DedekindGroupsClass.lean
+  declaration: Arche.Lessons.Nilpotent.DedekindGroupsClass.power_automorphisms_commute
+  scope: 'A group, finite or not, in which every subgroup is normal is nilpotent of class at most 2. The proof follows
+    the prose: inner automorphisms are power automorphisms, two power automorphisms commute, so Inn(G) is abelian,
+    and the certified theorem on the class of Inn(G) concludes. The classification of Hamiltonian groups, which
+    the statement quotes without proof, and its remarks on D_4 and Q_8 are not formalised.'

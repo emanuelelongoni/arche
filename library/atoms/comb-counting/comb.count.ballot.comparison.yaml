@@ -1,0 +1,22 @@
+id: comb.count.ballot.comparison
+kind: comparison
+cluster: comb-counting
+status: draft
+title: Turn the circle or read backwards
+gist: One proof counts the good starting places on each circle, and the other one shows why only the shares of the
+  votes matter.
+body: |-
+  The proof [[comb.count.ballot.proof]] places the votes on a circle and counts from how many starts the first candidate stays ahead. It finds the number exactly for every single circle, and not only on average over all orders. So it can be used for counting problems, for example for rows of brackets.
+
+  The proof [[comb.count.ballot.proof-by-a-fair-game]] counts nothing. It explains why the answer depends only on the share $\frac{a-b}{a+b}$: this is the value of a fair game at its beginning. It uses only that all orders of the votes are equally likely.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+compares:
+- comb.count.ballot.proof
+- comb.count.ballot.proof-by-a-fair-game
+requires:
+- atom: comb.count.ballot
+  capability: read
+  reason: Both proofs show this theorem.

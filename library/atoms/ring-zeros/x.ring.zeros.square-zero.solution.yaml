@@ -1,0 +1,62 @@
+id: x.ring.zeros.square-zero.solution
+kind: solution
+cluster: ring-zeros
+status: draft
+title: The third power
+gist: The trace is not a combination of the equations, its square neither, but its cube is.
+body: '*The answer*
+
+
+  (b) $k=3$. (c) The ideal $(a+d,\,ad-bc)$.
+
+
+  *The argument*
+
+
+  *Step 1.* Part (a) holds. Let $A^2=0$. If $t\ne0$, then $b=c=0$, so $a^2=d^2=0$ and $t=0$, a contradiction. All
+  elements of $J$ other than $0$ have only terms of degree at least $2$. So $t\notin J$.
+
+
+  *Step 2.* $t^2\notin J$. The elements of degree $2$ in $J$ are the combinations of the four generators with coefficients
+  in $K$. The term $ad$ does not occur in any of them. But $t^2=a^2+2ad+d^2$ with $2\ne0$.
+
+
+  *Step 3.* $t^3\in J$. We calculate modulo $J$. From $a^2-d^2\in J$ we get $ta\equiv td$, so $t^2=ta+td\equiv2ta$,
+  and $t^3\equiv2t^2a\equiv4ta^2\equiv-4tbc\equiv0$, because $tb\in J$.
+
+
+  *Step 4.* Part (c) holds. By Step 3 $t\in\sqrt J$. Also $ad-bc=\,ta-(a^2+bc)$ lies in $\sqrt J$. Conversely $A^2=tA-\det(A)I$
+  shows that all generators of $J$ lie in $(t,\det)$. So $\sqrt J=\sqrt{(t,\det)}=(t,\det)$, because a prime ideal
+  contains with a power also the element. Now let $f\in K[a,b,c,d]$ vanish at all these matrices over the algebraic closure $\bar K$. By
+  [[geo.vanish.strong]] some power $f^k$ is a combination of the four generators with coefficients in $\bar K[a,b,c,d]$. Take a $K$-linear map
+  $\bar K\to K$ that sends $1$ to $1$, and apply it to all coefficients of these factors. The generators and $f^k$ have coefficients in $K$, so this gives a
+  combination with factors in $K[a,b,c,d]$. Hence $f^k\in J$ and $f\in\sqrt J$. Conversely each element of $\sqrt J$ vanishes at all these matrices. $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/nullstellensatz.yaml
+  original: true
+references: []
+solves: x.ring.zeros.square-zero
+requires:
+- atom: geo.vanish.strong
+  capability: apply
+  reason: Find all polynomials that vanish.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The trace vanishes
+- id: s2
+  output: $t^2\notin J$.
+  title: The square is not enough
+- id: s3
+  output: $t^3\in J$.
+  title: The cube is enough
+- id: s4
+  output: Part (c) holds.
+  title: All polynomials
+  after:
+  - s3

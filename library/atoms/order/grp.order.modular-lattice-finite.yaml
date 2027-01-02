@@ -8,6 +8,19 @@ source:
   last: 230
 body: In a finite group, a sublattice of the subgroup lattice in which every two members permute is modular.
 references: []
+requires:
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: The statement concerns a sublattice of the subgroup lattice and the order inherited there.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: read
+  reason: The hypothesis describes a sublattice of a lattice, so the notion of sublattice must be understood.
+- atom: grp.cosets.permutable-subgroups
+  capability: read
+  reason: The condition that every two members of the sublattice permute is defined for subgroups.
+- atom: grp.order.modular-lattice
+  capability: read
+  reason: The conclusion that the sublattice is modular uses the defining modular identity.
 relations:
 - relation: specialises
   target: grp.order.modular-lattice

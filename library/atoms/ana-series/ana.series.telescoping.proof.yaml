@@ -3,11 +3,11 @@ kind: proof
 cluster: ana-series
 status: draft
 title: Only the ends remain
-gist: The partial sum is the first number minus the last one.
+gist: The sum of the first N differences is the first number of the sequence minus the one with the number N + 1.
 body: |-
   *The idea*
 
-  In $(b_1-b_2)+(b_2-b_3)+(b_3-b_4)$ every number except the first and the last occurs once with each sign.
+  In $(b_1-b_2)+(b_2-b_3)+(b_3-b_4)$ the terms $b_2$ and $b_3$ occur once with each sign. Only $b_1$ and $-b_4$ are left.
 
   *The argument*
 
@@ -19,6 +19,12 @@ source:
   original: true
 references: []
 proves: ana.series.telescoping
+techniques:
+- atom: tech.telescope
+  citation: In $(b_1-b_2)+(b_2-b_3)+\cdots+(b_N-b_{N+1})$ each $b_j$ with $2\le j\le N$ occurs once with each sign.
+    Only $b_1-b_{N+1}$ remains.
+  distance: 1
+  span: whole
 requires:
 - atom: ana.series.sum
   capability: apply

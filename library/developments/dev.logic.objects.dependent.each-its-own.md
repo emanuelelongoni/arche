@@ -5,6 +5,8 @@ status: draft
 commission: the reading "dependent" of the inquiry "proof-objects" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.logic.objects.dependent.each-its-own/checks/
 mathematics: dev.logic.objects.dependent.each-its-own/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -55,7 +57,7 @@ $$\prod_{n} \; \sum_{p} \; (n < p) \times \operatorname{Prime}(p) .$$
 
 (Here and below, $n$, $p$ and $q$ run over the natural numbers.) What is an element $h$ of this type? A function. Feed it with $n$. It returns a pair, and the first member of this pair is a number $p$. The rest is a proof that $p$ is prime and larger than $n$. So whoever has proved the sentence in this way has written a program that finds large primes.
 
-And Euclid's proof can be read in this way. *Given $n$, let $p$ be the smallest divisor of $1 \cdot 2 \cdots n + 1$ that is larger than $1$.* Such a divisor is prime, for a divisor of $p$ between $1$ and $p$ would also divide the number, and be smaller. And it is not one of the numbers $2, \dots, n$, for these leave the remainder $1$. Run it:
+And [Euclid's proof](https://mathcs.clarku.edu/~djoyce/java/elements/bookIX/propIX20.html), slightly changed, can be read in this way. (Euclid adds $1$ to the least common multiple of some given primes.) *Given $n$, let $p$ be the smallest divisor of $1 \cdot 2 \cdots n + 1$ that is larger than $1$.* Such a divisor is prime, for a divisor of $p$ between $1$ and $p$ would also divide the number, and be smaller. And it is not one of the numbers $2, \dots, n$, for these leave the remainder $1$. Run it:
 
 | $n$ | $1 \cdot 2 \cdots n + 1$ | $p$ |
 |:-:|:-:|:-:|
@@ -75,6 +77,8 @@ A type can promise as much as one likes. The more it promises, the more its elem
 :::
 
 ::drills families
+
+::live log-objects/run-the-proof
 
 ## Moving things about
 
@@ -123,7 +127,7 @@ Because more is being assumed. For sets, "for every $x$ there is a $y$" says onl
 
 The fourth law had only one direction. What about the other one? *Not every $x$ has the property $B$. So there is an $x$ that does not have it.* In everyday mathematics we use this without thinking. Here one would have to make an example $x$. But out of what? What we have is a function that turns a proof for all $x$ into something impossible. In it there is no $x$ to be found.
 
-Is this only a lack of imagination? Suppose that there were such a function for all types. Take the empty type $\mathbf{0}$ for every $B(x)$. Then "not every $x$ has the property" is just $\neg\neg A$, and an example is an element of $A$. So we would have a way from $\neg\neg A$ to $A$ for every type $A$. But $\neg\neg(P + \neg P)$ [has an element](/read/dev.logic.objects.evidence.name-the-numbers): the merchant had it in his box. We would get one of $P + \neg P$ for every $P$, and for a basic type there is none. (We saw this for terms without $\prod$ and $\sum$. It stays true with them, but this we only quote.)
+Is this only a lack of imagination? Suppose that there were such a function for all types. Take the empty type $\mathbf{0}$ for every $B(x)$. Then "not every $x$ has the property" is just $\neg\neg A$, and an example is an element of $A$. So we would have a way from $\neg\neg A$ to $A$ for every type $A$. But $\neg\neg(P + \neg P)$ [has an element](/read/dev.logic.objects.evidence.name-the-numbers): it was the merchant's trick. We would get one of $P + \neg P$ for every $P$, and for a basic type there is none. (We saw this for terms without $\prod$ and $\sum$. It stays true with them, but this we only quote.)
 
 So everything hangs on "this or not this". Let us look at a case of it in which one can see what is asked.
 
@@ -149,6 +153,8 @@ So there are two readings of "for every $s$, this or that". One says that each $
 Not all sentences of this form are lost. For every number $n$ one can find out whether it is prime: try the divisors. For every sequence one can find out whether there is a $1$ among the first thousand members. *This* is what an element of $\prod_x (B(x) + \neg B(x))$ is: a procedure that decides $B$.
 
 ::drills answers
+
+::live log-objects/reading-machine
 
 :::recall guess
 Each answer lies in its own type $L(n)$, and the function in $\prod_n L(n)$. All the lists together, each with its length, form $\sum_n L(n)$.

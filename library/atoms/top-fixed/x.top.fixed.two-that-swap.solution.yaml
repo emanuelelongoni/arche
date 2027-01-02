@@ -1,0 +1,61 @@
+id: x.top.fixed.two-that-swap.solution
+kind: solution
+cluster: top-fixed
+status: draft
+title: The height stands still only on the axes
+gist: On the limit set the sum of the squares is constant, which forces it onto the two axes, and only four points
+  there have the right distance.
+body: |-
+  *The argument*
+
+  Let $V(x,y)=x^2+y^2$. Then
+  $$V(F(x,y))=\frac{y^2}{(1+x^2)^2}+\frac{x^2}{(1+y^2)^2}\le V(x,y),$$
+  with equality exactly if $xy=0$.
+
+  *Step 1.* $(0,0)$ is stable. It is a fixed point, and [[top.fixed.watching]] (a) applies with a closed disc as $K$.
+
+  *Step 2.* $(0,0)$ is not attracting. For $a\ne0$ we have $F(a,0)=(0,a)$ and $F(0,a)=(a,0)$. So $(a,0)$ lies on a cycle with two points, however small $a$ is.
+
+  *Step 3.* The limit set of $z$ lies in $\{(\pm\varrho,0),(0,\pm\varrho)\}$ for some $\varrho\ge0$. The disc $D$ of all points $w$ with $V(w)\le V(z)$ is compact, and $F$ maps it into itself. The numbers $V(F^n(z))$ do not increase, so they have a limit, which we write as $\varrho^2$. By continuity $V=\varrho^2$ on the limit set $\omega(z)$. By [[top.orbits.limit-set-basics]] $F$ maps $\omega(z)$ into itself. So for $w\in\omega(z)$ we have $V(F(w))=V(w)$, and $w$ lies on one of the axes.
+
+  *Step 4.* The orbit approaches the origin or a cycle with two points. By Step 3 $\omega(z)$ is finite. By [[top.orbits.finite-limit-set]] there is $q\in\omega(z)$ with $|F^n(z)-F^n(q)|\to0$. By the calculation of Step 2 $F^2(q)=q$ for every point $q$ on the axes. If $q$ is not the origin, $F(q)\ne q$. $\blacksquare$
+
+  *Remarks*
+
+  Both cases occur for points that are not on the axes. For $x=y$ both coordinates stay equal and follow $x\mapsto\frac x{1+x^2}$, so they tend to $0$. For the start $(2,\frac14)$ the points $(x,y)$ at the even times satisfy $0\le y\le\frac14$ and $\frac54+\frac52y\le x\le2$. This holds at the beginning, and a calculation shows that two steps keep it. So $x\ge\frac54$ at all even times, and the orbit approaches a cycle with two points.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.fixed.two-that-swap
+requires:
+- atom: top.fixed.watching
+  capability: apply
+  reason: The sum of the squares does not increase.
+- atom: top.orbits.limit-set-basics
+  capability: apply
+  reason: In a compact set the limit set is not empty and is mapped into itself.
+- atom: top.orbits.finite-limit-set
+  capability: apply
+  reason: A finite limit set is a cycle that the orbit approaches.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: $(0,0)$ is stable.
+- id: s2
+  output: $(0,0)$ is not attracting.
+- id: s3
+  output: The limit set of $z$ lies in $\{(\pm\varrho,0),(0,\pm\varrho)\}$ for some $\varrho\ge0$.
+- id: s4
+  output: The orbit approaches the origin or a cycle with two points.
+lean:
+  path: lean/Arche/Lessons/Next/N14Fixed/TwoThatSwap.lean
+  declaration: Arche.Lessons.Next.N14Fixed.TwoThatSwap.two_that_swap
+  scope: All of (a), (b), (c) in the Euclidean plane, and that q is the origin or F(q)≠q. Steps 2 to 4 follow the
+    prose, with the certified limit set theorems applied on the compact disc; Step 1 uses directly that the norm
+    does not increase, instead of citing top.fixed.watching. The remarks are the separate theorems remark_diagonal
+    and remark_cycle; the latter proves the second case, for which the prose gives no reason, with the start (2,1/4).

@@ -3,12 +3,11 @@ kind: comparison
 cluster: series
 status: draft
 body: '**Comparing the two proofs.** Both rest on one fact: the normal closure is the smallest normal
-  subgroup containing $H$. So by the standard of this library they are one idea in two packagings. Proof
-  A walks down a fixed chain and compares it with the closure series step by step; it shows directly that
-  the closure series is the fastest-descending chain of normal steps, which is statement 3. Proof B fixes
+  subgroup containing $H$. So by the standard of this library they are one idea in two packagings. The term-by-term proof walks down a fixed chain and compares it with the closure series step by step; it shows directly that
+  the closure series is the fastest-descending chain of normal steps, which is statement 3. The defect-induction proof fixes
   nothing but the defect, and lets the ambient group change; its monotonicity lemma (a smaller ambient
-  group gives a smaller closure series) is useful on its own. Proof A proves every statement of the theorem;
-  Proof B proves only the forward half of statement 4, and does not reach statement 3.'
+  group gives a smaller closure series) is useful on its own. The term-by-term proof proves every statement of the theorem;
+  the defect-induction proof proves only the forward half of statement 4, and does not reach statement 3.'
 source:
   path: lessons/groups/series/01-subnormal-series.md
   first: 201
@@ -17,3 +16,19 @@ source_proof_group:
 - grp.series.normal-closure-series.proof-descend-at-least-as-fast
 - grp.series.normal-closure-series.proof-induct-on-defect
 references: []
+requires:
+- atom: grp.series.normal-closure-series.proof-descend-at-least-as-fast
+  capability: read
+  reason: The term-by-term proof is the one the comparison says walks down a fixed chain and reaches statement 3.
+- atom: grp.series.normal-closure-series.proof-induct-on-defect
+  capability: read
+  reason: The defect-induction proof is the one the comparison says changes the ambient group and proves only the forward half of statement 4.
+- atom: grp.cosets.normal-closure
+  capability: read
+  reason: Both proofs are said to rest on the fact that the normal closure is the smallest normal subgroup containing $H$.
+- atom: grp.series.normal-closure-series
+  capability: state
+  reason: The comparison names statements 3 and 4 of this theorem, so its exact statement is needed.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The proof by induction varies the defect of a subnormal subgroup, so the reader needs the definition of defect.

@@ -1,0 +1,69 @@
+id: alg.corners.finite-members.proof
+kind: proof
+cluster: alg-corners
+status: draft
+title: Repair Birkhoff's proof with finitely many letters
+gist: For each n a finite list of identities describes the free algebra on n letters of the first n members, and
+  an algebra that satisfies one of these lists with enough letters is an image of it.
+body: |-
+  *The argument*
+
+  *Step 1.* (b) implies (a). In an algebra with one element all identities hold. If all but finitely many hold in $A$, they also hold in its subalgebras and images. If all but finitely many hold in $A$ and all but finitely many in $B$, then all but finitely many hold in both, and these hold in $A\times B$ [[alg.laws.preserved]].
+
+  *Step 2.* Let (a) hold. There are only countably many finite algebras up to isomorphism, because a signature with finitely many symbols admits finitely many algebras on $\{1,\dots,k\}$ for each $k$. So there is a sequence $A_1,A_2,\dots$ of members in which each member occurs up to isomorphism. Let $P_n=A_1\times\dots\times A_n$, and let $F_n$ be the free algebra of $\{P_n\}$ on $x_1,\dots,x_n$. By [[alg.laws.term-operations]] it is finite and isomorphic to a subalgebra of a product of finitely many copies of $P_n$. So $F_n$ belongs to $\mathcal P$.
+
+  *Step 3.* For each element $c$ of $F_n$ choose a term $t_c$ in $x_1,\dots,x_n$ that represents it. Let $E_n$ be the following finite set of identities: $x_i\approx t_c$ for $i=1,\dots,n$, where $c$ is the class of $x_i$, and
+  $$s(t_{c_1},\dots,t_{c_k})\approx t_c\quad\text{with }c=s(c_1,\dots,c_k)$$
+  for all symbols $s$, with $k$ places, and all $c_1,\dots,c_k\in F_n$. In each of them both sides represent the same element of $F_n$. So they hold in $P_n$, and also in its images $A_1,\dots,A_n$. Write the sets $E_1,E_2,\dots$ one after the other as a sequence.
+
+  *Step 4.* If $A$ belongs to $\mathcal P$, then $A\cong A_m$ for some $m$, and $E_n$ holds in $A$ for all $n\ge m$. So only finitely many identities of the sequence can fail in $A$.
+
+  *Step 5.* Let $A$ be a finite algebra in which all but finitely many identities of the sequence hold. Choose $n$ at least as large as the number of elements of $A$ and such that $E_n$ holds in $A$. Choose $a_1,\dots,a_n$ such that each element of $A$ occurs among them. Let $f:F_n\to A$ send $c$ to the value of $t_c$ at $a_1,\dots,a_n$. By the second kind of identities in $E_n$ it is a homomorphism, and by the first kind each $a_i$ is a value. So $A$ is an image of $F_n$, and it belongs to $\mathcal P$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: alg.corners.finite-members
+requires:
+- atom: alg.laws.term-operations
+  capability: apply
+  reason: A finite algebra has a finite free algebra on n letters.
+- atom: alg.universal.free
+  capability: apply
+  reason: The free algebra lies in a product.
+- atom: alg.laws.preserved
+  capability: apply
+  reason: Laws pass to parts, images and products.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (b) implies (a).
+  title: A list defines such a class
+- id: s2
+  output: Let (a) hold.
+  title: The first n members
+- id: s3
+  output: For each element $c$ of $F_n$ choose a term $t_c$ in $x_1,\dots,x_n$ that represents it.
+  title: The list for n
+  after:
+  - s2
+- id: s4
+  output: If $A$ belongs to $\mathcal P$, then $A\cong A_m$ for some $m$, and $E_n$ holds in $A$ for all $n\ge m$.
+  title: Members obey from some point on
+  after:
+  - s3
+- id: s5
+  output: Let $A$ be a finite algebra in which all but finitely many identities of the sequence hold.
+  title: Whoever obeys is a member
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N9Corners/FiniteMembers.lean
+  declaration: Arche.Lessons.Next.N9Corners.FiniteMembers.finite_members
+  scope: 'The whole equivalence for a signature with finitely many symbols, by the five steps of the prose: a sequence
+    of members up to isomorphism, the products P_n, the finite free algebras F_n, the finite sets E_n and the image
+    of F_n. Indices start at 0, so F_n has n+1 letters. The sets E_n are put into one sequence by some enumeration
+    of their disjoint union, not one after the other; this does not change which identities fail only finitely often.
+    Signature and algebras lie in one universe.'

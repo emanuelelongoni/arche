@@ -10,6 +10,13 @@ source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
+requires:
+- atom: nt.whole.number-field
+  capability: read
+  reason: The claim concerns a number field $K$ and whether an element $\alpha\in K$ is one of its whole numbers.
+- atom: nt.whole.norm
+  capability: read
+  reason: The hypothesis speaks of the norm $N(\alpha)$ over $\mathbb Q$ and whether it is an integer.
 relations:
 - relation: contrasts-with
   target: nt.whole.norm-integral

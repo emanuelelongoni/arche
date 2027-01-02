@@ -1,0 +1,59 @@
+id: grp.rows.columns.proof
+kind: proof
+cluster: grp-rows
+status: draft
+title: One map with two traces
+gist: Multiply the group algebra by a on the left and by the inverse of b on the right, and compute the trace once
+  on the elements of the group and once on the matrix blocks.
+body: |-
+  *The argument*
+
+  Let $T:\mathbb C[G]\to\mathbb C[G]$ be the linear map $T(x)=axb^{-1}$.
+
+  *Step 1.* The map $T$ permutes the basis $G$. So its trace is the number of $g\in G$ with $agb^{-1}=g$, that is, with $a=gbg^{-1}$. If $a$ and $b$ are not conjugate, this number is $0$. If $a=hbh^{-1}$, the elements $g$ with $gbg^{-1}=hbh^{-1}$ are those with $gh^{-1}\in C_G(a)$, and there are $|C_G(a)|$ of them.
+
+  *Step 2.* Let $\rho_\chi$ be a representation on $V_\chi$ with the character $\chi$. The map
+  $$\mathbb C[G]\to\prod_\chi\operatorname{End}(V_\chi),\qquad x\mapsto(\rho_\chi(x))_\chi$$
+  is a homomorphism of algebras. It is injective: if $x$ acts as $0$ on every irreducible representation, it acts as $0$ on every representation by [[grp.extensions.complete-reducibility]], and in particular on $\mathbb C[G]$, so $x=x\cdot e=0$. Both sides have the same dimension by [[grp.chars.group-algebra]], so the map is an isomorphism. It carries $T$ to the maps $X\mapsto\rho_\chi(a)X\rho_\chi(b)^{-1}$ on the blocks. If $A$ and $B$ are matrices of the same size, then $X\mapsto AXB$ sends the matrix unit $E_{ij}$ to a matrix with the entry $A_{ii}B_{jj}$ at the place $(i,j)$, so it has the trace $\operatorname{tr}A\cdot\operatorname{tr}B$. Therefore
+  $$\operatorname{tr}T=\sum_\chi\chi(a)\chi(b^{-1})=\sum_\chi\chi(a)\overline{\chi(b)}$$
+  by [[grp.extensions.character-values]]. Compare with Step 1. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.rows.columns
+requires:
+- atom: grp.chars.group-algebra
+  capability: apply
+  reason: The group algebra is the product of the matrix algebras of the irreducible representations.
+- atom: grp.extensions.character-values
+  capability: apply
+  reason: The value at the inverse is the complex conjugate.
+- atom: grp.extensions.complete-reducibility
+  capability: apply
+  reason: What acts as zero on all irreducible representations acts as zero on all.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $T$ permutes the basis $G$.
+  title: On the group
+- id: s2
+  output: Let $\rho_\chi$ be a representation on $V_\chi$ with the character $\chi$.
+  title: On the blocks
+hypotheses:
+- hypothesis: G is finite
+  used_in:
+  - s1
+  - s2
+  note: The group algebra has finite dimension, so that there is a trace.
+lean:
+  path: lean/Arche/Lessons/Next/N11Rows/Columns.lean
+  declaration: Arche.Lessons.Next.N11Rows.Columns.columns
+  scope: 'For a finite group G and any complete list of irreducible complex representations, the sum of χ(a) times
+    the conjugate of χ(b) is |C_G(a)| if a and b are conjugate, and 0 otherwise. The proof takes the trace of x
+    ↦ axb⁻¹ twice, as in Steps 1 and 2: by fixed elements of the basis G, and on the blocks through the isomorphism
+    with the product of the algebras End(V_χ) and the matrix units. The equality of the dimensions is taken from
+    the sum of the squares of the degrees in the certificate of grp.extensions.permutation-character, not from that
+    of grp.chars.group-algebra, which the prose cites for the same fact.'

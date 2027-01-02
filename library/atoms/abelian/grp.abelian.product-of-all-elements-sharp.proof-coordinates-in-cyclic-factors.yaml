@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof B: compute the product coordinate by coordinate.**
+  **Proof: compute the product coordinate by coordinate.**
 
   *Idea.* Write $G$ as a product of cyclic groups. In each coordinate the exponents $0, 1, \dots, n - 1$ each occur equally often, so the product of all elements has an exponent that can be written down, and it is a matter of arithmetic when that exponent kills the coordinate.
 
@@ -29,7 +29,7 @@ body: |-
 
 
 
-  *Comparing the proofs.* The two ideas differ. Proof A uses no structure theory: it needs only that $G[2]$ is a subgroup, and two pairings, by $x \mapsto x^{-1}$ on $G$ and by $x \mapsto sx$ on $G[2]$. It shows more than it set out to: the argument for the parity of $m$ proves that a finite group in which every element has square $e$, and which has more than two elements, has order divisible by $4$. Proof B rests on the existence of a decomposition into cyclic groups, which is the hard half of the structure theorem, and in return it locates the product: it is $z_i^{n_i/2}$ for the one factor of even order. Proof B also explains the three cases in the terms of lesson 06: the product is not $e$ exactly when the $2$-primary component of $G$ is cyclic and not trivial. The computation of Proof B gives other sums and products as well; for example, the sum of all the classes modulo $n$ is the class of $n(n-1)/2$, which is $0$ for odd $n$ and $n/2$ for even $n$. Proof A is the one that survives in other settings: the same translation argument shows that the sum of all the vectors of a finite vector space over the field with two elements is $0$ as soon as the space has more than two vectors.
+  *Comparing the proofs.* The two ideas differ. The pairing proof uses no structure theory: it needs only that $G[2]$ is a subgroup, and two pairings, by $x \mapsto x^{-1}$ on $G$ and by $x \mapsto sx$ on $G[2]$. It shows more than it set out to: the argument for the parity of $m$ proves that a finite group in which every element has square $e$, and which has more than two elements, has order divisible by $4$. The coordinate proof rests on the existence of a decomposition into cyclic groups, which is the hard half of the structure theorem, and in return it locates the product: it is $z_i^{n_i/2}$ for the one factor of even order. The coordinate proof also explains the three cases in the terms of lesson 06: the product is not $e$ exactly when the $2$-primary component of $G$ is cyclic and not trivial. The computation of the coordinate proof gives other sums and products as well; for example, the sum of all the classes modulo $n$ is the class of $n(n-1)/2$, which is $0$ for odd $n$ and $n/2$ for even $n$. The pairing proof is the one that survives in other settings: the same translation argument shows that the sum of all the vectors of a finite vector space over the field with two elements is $0$ as soon as the space has more than two vectors.
 source:
   path: lessons/groups/abelian/13-mixed-sheet.md
   first: 180
@@ -56,3 +56,11 @@ requires:
 - atom: grp.abelian.size-of-killed-subgroup
   capability: apply
   reason: Each even cyclic factor contributes a factor of two to the size of the subgroup killed by two.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbDual/ProductSharp.lean
+  declaration: Arche.Lessons.CertFour.AbDual.ProductSharp.byCoordinates
+  scope: 'The same Shared.SharpProductStatement. As in the atom: in a cyclic decomposition the i-th coordinate of
+    P is u_i to the power M_i n_i(n_i − 1)/2 with M_i the product of the other orders; it is 1 if n_i is odd or
+    M_i even, and u_i^(n_i/2) if n_i is even and M_i odd; the cases are told apart by card(G[2]) = 2^k. Mathlib''s
+    structure theorem supplies the decomposition. The comparison of the two proofs and the remarks on Q_8 are left
+    out.'

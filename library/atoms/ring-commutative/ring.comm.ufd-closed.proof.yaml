@@ -36,3 +36,10 @@ lean:
   declaration: Arche.Lessons.CommutativeRings.UfdClosed.certificate
   scope: Clearing the denominator in a monic equation forces it to divide the numerator power, and reducedness excludes
     every prime divisor. The companion theorem rational specializes the conclusion to integers in the rationals.
+requires:
+- atom: ring.factors.decomposition
+  capability: apply
+  reason: Unique factorisation allows a fraction without a common prime factor.
+- atom: ring.comm.integral
+  capability: read
+  reason: The fraction satisfies a monic equation.

@@ -1,0 +1,53 @@
+id: comb.series.backwards.proof
+kind: proof
+cluster: comb-series
+status: draft
+title: The missing part of a zero sum
+gist: The recurrence says that a certain sum is zero for every n, and the two sides of zero see the two halves of
+  this sum.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. The recurrence gives $a_r,a_{r+1},\ldots$ one after another. Since $c_r\ne0$, it can be solved for $a_{n-r}$, and this gives $a_{-1},a_{-2},\ldots$ one after another.
+
+  *Step 2.* Let $q_0=1$ and $q_i=-c_i$ for $1\le i\le r$, and let $P=\sum p_nX^n$, with $p_n=0$ for $n<0$ and $n\ge r$. For each integer $n\le r$ we have $\sum_{i>n}q_ia_{n-i}=-p_n$, where $0\le i\le r$. The recurrence says that $\sum_{i=0}^rq_ia_{n-i}=0$. The part of this sum with $i\le n$ is the coefficient of $X^n$ in $Q\cdot\sum_{n\ge0}a_nX^n=P$.
+
+  *Step 3.* Part (b) holds. Let $P^*=X^rP(1/X)$ and $Q^*=X^rQ(1/X)=\sum_iq_iX^{r-i}$. These are polynomials, and the constant coefficient of $Q^*$ is $q_r=-c_r$. Let $B=\sum_{n\ge1}a_{-n}X^n$. For $m\ge0$ the coefficient of $X^m$ in $Q^*B$ is the sum of $q_ia_{-j}$ over all $i$ and $j\ge1$ with $r-i+j=m$. With $n=r-m$ this is the sum of $q_ia_{n-i}$ over $i>n$. By the second step it is $-p_{r-m}$, the coefficient of $X^m$ in $-P^*$. So $Q^*B=-P^*$. $\blacksquare$
+
+  *Remarks*
+
+  If one adds up the whole sequence in both directions, the two halves $\frac PQ$ and $-\frac PQ$ seem to cancel. For $a_n=1$ this would say that $\cdots+X^{-2}+X^{-1}+1+X+X^2+\cdots$ is $0$. A series that is infinite in both directions can be multiplied by the polynomial $1-X$, and the product is $0$. But one cannot conclude that the series is $0$, since $1-X$ has no inverse for such series.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.series.backwards
+requires:
+- atom: comb.partitions.recurrence
+  capability: apply
+  reason: The forward half is a fraction with the denominator Q.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Forwards and backwards
+- id: s2
+  output: Let $q_0=1$ and $q_i=-c_i$ for $1\le i\le r$, and let $P=\sum p_nX^n$, with $p_n=0$ for $n<0$ and $n\ge
+    r$.
+  title: The two halves
+- id: s3
+  output: Part (b) holds.
+  title: The fraction
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N7Series/Backwards.lean
+  declaration: Arche.Lessons.Next.N7Series.Backwards.backwards
+  scope: Both parts, over any field and for every r >= 1. Part (a) builds one sequence forwards and one backwards;
+    part (b) follows the three steps (the part of the zero sum with i > n is -p_n, then Q*B = -P*) and is stated
+    in the field of Laurent series, together with the polynomials X^r P(1/X) and X^r Q(1/X) and the constant coefficient
+    -c_r. The remark on series that are infinite in both directions is not formalised.

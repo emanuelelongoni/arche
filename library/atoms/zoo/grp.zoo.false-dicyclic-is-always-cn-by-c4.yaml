@@ -11,3 +11,13 @@ source:
   first: 469
   last: 477
 references: []
+requires:
+- atom: grp.zoo.dicn
+  capability: read
+  reason: The statement is about every dicyclic group of order $4n$, so the definition of a dicyclic group is needed.
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: The expression $C_n \rtimes C_4$ is read through the internal semidirect decomposition described there.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors $C_n$ and $C_4$ are cyclic groups, so their notation must be understood.

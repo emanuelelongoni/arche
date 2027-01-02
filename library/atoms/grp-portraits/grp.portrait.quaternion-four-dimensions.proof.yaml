@@ -1,0 +1,59 @@
+id: grp.portrait.quaternion-four-dimensions.proof
+kind: proof
+cluster: grp-portraits
+status: draft
+title: One vector is carried to four perpendicular directions
+gist: A vector that the central element reverses is carried by the group to four vectors at right angles.
+body: |-
+  *Step 1.* If a group of isometries of $\mathbb R^m$ is isomorphic to $Q_8$, then there is an injective homomorphism from $Q_8$ to the group of orthogonal $m\times m$ matrices. An isometry of $\mathbb R^m$ has the form $v\mapsto Mv+w$ with an orthogonal matrix $M$ and a vector $w$ ([[geo.motions.isometry]]), so it respects averages. The average of the eight images of one point is therefore fixed by the whole group. With this point as origin all eight isometries are orthogonal maps.
+
+  *Step 2.* Let $z,a,b$ be the orthogonal matrices that belong to $-I$, $A$, $B$. There is a unit vector $v$ with $zv=-v$. Since the homomorphism is injective, $z$ is not the identity matrix, and there is a vector $u$ with $zu\ne u$. From $z^2=1$ we get $z(u-zu)=zu-u=-(u-zu)$. So $u-zu$, divided by its length, is such a vector.
+
+  *Step 3.* The four vectors $v$, $av$, $bv$, $abv$ are unit vectors, and any two of them are perpendicular. The matrix $z$ commutes with $a$ and $b$, so $z$ reverses all four vectors. In $Q_8$ one has $A^2=B^2=(AB)^2=-I$ and $BA=(-I)AB$. So for each of the three matrices $c=a,b,ab$ and each of the four vectors $w$ we get $c^2w=zw=-w$. As $c$ is orthogonal, $\langle w,cw\rangle=\langle cw,c^2w\rangle=-\langle cw,w\rangle$, and hence $\langle w,cw\rangle=0$. With $w=v$ this says that $v$ is perpendicular to $av$, $bv$ and $abv$. With $w=bv$ and $c=a$ it says that $bv$ is perpendicular to $abv$. With $w=av$ and $c=b$ it says that $av$ is perpendicular to $bav=zabv=-abv$. Finally $\langle av,bv\rangle=\langle a^2v,abv\rangle=-\langle v,abv\rangle=0$. Four perpendicular unit vectors are linearly independent, so $m\ge4$. This proves (a).
+
+  *Step 4.* The following matrices $a$ and $b$ are orthogonal and generate a group isomorphic to $Q_8$. Let $a$ carry $e_1,e_2,e_3,e_4$ to $e_2,-e_1,e_4,-e_3$ and let $b$ carry them to $e_3,-e_4,-e_1,e_2$. On the four unit vectors one checks that $a^2=b^2=-1$, and that $ab$ carries them to $e_4,e_3,-e_2,-e_1$ and $ba$ to $-e_4,-e_3,e_2,e_1$. So $ba=-ab$ and $(ab)^2=-a^2b^2=-1$. The eight matrices $\pm1,\pm a,\pm b,\pm ab$ are therefore multiplied by the same rules as $\pm I,\pm A,\pm B,\pm C$ ([[grp.zoo.q8-multiplication]]), and they form a group. They carry $e_1$ to $\pm e_1,\pm e_2,\pm e_3,\pm e_4$, so they are different. This proves (b). $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.portrait.quaternion-four-dimensions
+requires:
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The relations $A^2=B^2=C^2=-I$ and $AB=C=-BA$.
+- atom: geo.motions.isometry
+  capability: apply
+  reason: A map that keeps distances is an orthogonal map followed by a shift.
+steps:
+- id: s1
+  output: If a group of isometries of $\mathbb R^m$ is isomorphic to $Q_8$, then there is an injective homomorphism
+    from $Q_8$ to the group of orthogonal $m\times m$ matrices.
+  title: A common fixed point
+- id: s2
+  output: Let $z,a,b$ be the orthogonal matrices that belong to $-I$, $A$, $B$.
+  title: A vector that is reversed
+  after:
+  - s1
+- id: s3
+  output: The four vectors $v$, $av$, $bv$, $abv$ are unit vectors, and any two of them are perpendicular.
+  title: Four right angles
+  after:
+  - s2
+- id: s4
+  output: The following matrices $a$ and $b$ are orthogonal and generate a group isomorphic to $Q_8$.
+  title: Four dimensions
+  after:
+  - s3
+hypotheses:
+- hypothesis: $m\le3$
+  used_in:
+  - s3
+  note: Four perpendicular unit vectors do not fit into fewer than four dimensions.
+lean:
+  path: lean/Arche/Lessons/Next/N11Portraits/QuaternionBody.lean
+  declaration: Arche.Lessons.Next.N11Portraits.QuaternionBody.quaternionFourDimensions
+  scope: 'Both parts, by the four steps of the prose: (a) for every m ≤ 3 no subgroup of the isometry group of Euclidean
+    m-space is isomorphic to Q_8; (b) a subgroup of the orthogonal 4×4 matrices is isomorphic to Q_8 and M ↦ Me_1
+    is a bijection from it onto the eight different vectors ±e_1, …, ±e_4. Q_8 is Mathlib''s QuaternionGroup 2,
+    and the separate theorem matrixModel in the same file identifies it with the eight complex matrices ±I, ±A,
+    ±B, ±C; that a bijective isometry has the form v ↦ Mv + w is taken from Mathlib (Mazur-Ulam).'

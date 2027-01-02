@@ -1,0 +1,27 @@
+id: x.cat.glue.two-groups
+kind: problem
+cluster: cat-glue
+status: draft
+title: What is left of both?
+gist: Glue two finite cyclic groups at their generators, do the same for rings, and find what gluing with a trivial
+  group does.
+body: |-
+  (a) Let $m,n\ge1$. Glue $\mathbb Z/m$ and $\mathbb Z/n$ along $\mathbb Z$, that is, take the pushout among groups of the two projections from $\mathbb Z$. Show that the result is $\mathbb Z/d$, where $d$ is the greatest common divisor of $m$ and $n$. What is left of $\mathbb Z/2$ and $\mathbb Z/3$?
+
+  (b) Show that the pushout of the same maps among commutative rings is the ring $\mathbb Z/d$.
+
+  (c) Let $f:Z\to X$ be a homomorphism of groups, and glue $X$ and the trivial group along $Z$. Show that the result is $X$ modulo the smallest normal subgroup that contains $f(Z)$.
+
+  (d) What is left of $S_3$ if it is glued to the trivial group along $\{e,(1\,2)\}$? And if it is glued to the trivial group along $A_3$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.pushouts.groups
+  capability: apply
+  reason: Homomorphisms from the result are pairs that agree on the seam.
+cue: hinted
+difficulty:
+- idea
+- coordination

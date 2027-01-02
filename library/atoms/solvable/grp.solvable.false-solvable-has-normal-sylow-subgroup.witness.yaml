@@ -15,3 +15,13 @@ references:
 - grp.sylow.normal-iff-unique
 - grp.sylow.order-p2q
 - grp.sylow.order-pq
+requires:
+- atom: grp.solvable.sn-not-solvable
+  capability: apply
+  reason: The witness needs $S_4$ to be solvable, which this theorem provides for symmetric groups in degree at most four.
+- atom: grp.zoo.s4-sylow-subgroups
+  capability: apply
+  reason: The witness counts three Sylow $2$-subgroups and four Sylow $3$-subgroups of $S_4$, and this theorem gives those numbers.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The witness concludes that neither kind is normal because it is not the only subgroup of its kind, which is the criterion proved there.

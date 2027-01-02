@@ -23,6 +23,28 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: The argument speaks of left ideals such as $L=Aq$ and of two-sided ideals and uses that an ideal containing $1$ is all of $A$.
+- atom: ring.ideals.kernel
+  capability: apply
+  reason: The elements acting as $0$ on $L$ and on $A/L$ form a kernel, hence a two-sided ideal that does not contain $1$.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: The construction of $1,i,j,ij$ among $2\times2$ matrices uses associativity of matrix multiplication.
+- atom: ring.quadratic.matrices
+  capability: apply
+  reason: The algebra of matrices has divisors of zero, which gives the step from (3) to (1).
+- atom: lin.dimension.quotient
+  capability: apply
+  reason: The quotient $A/L$ loses the dimension of $L$, so the dimensions of $L$ and $A/L$ add up to $\dim A=4$.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: The injective action of the four-dimensional algebra $A$ on $L$ and on $A/L$ forces both spaces to have dimension at least two.
+- atom: lin.dimension.injective-iff-surjective
+  capability: apply
+  reason: The embedding into $\operatorname{End}_K(L)$ becomes an isomorphism once source and target both have dimension four.
 proves: geo.quaternions.general
 parts:
 - id: idea

@@ -14,3 +14,10 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The question asks for the sequences of indices of the two chains.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: A step that cannot be refined by any subgroup means there is no subgroup strictly between its two terms, which is the local maximality notion.

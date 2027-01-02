@@ -21,6 +21,13 @@ references:
 - grp.series.false-indecomposable-means-normal-subgroups-meet
 - grp.series.false-one-maximal-normal-subgroup-means-indecomposable
 - grp.series.minimal-normal-subgroup-exists
+requires:
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: Each of the three conditions is claimed to force $G$ to be indecomposable.
+- atom: grp.homs.maximal-normal-subgroup
+  capability: read
+  reason: The third condition asks that the finite group $G$ have exactly one maximal normal subgroup.
 relations:
 - relation: uses
   target: grp.homs.maximal-normal-subgroup

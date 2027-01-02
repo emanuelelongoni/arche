@@ -23,3 +23,16 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.products.complement
+  capability: read
+  reason: The assertion to be proved asks that every subgroup $H$ of $A$ have a complement $K$.
+- atom: grp.cosets.product-formula
+  capability: read
+  reason: The lines compare $|K\langle a\rangle|$ with $p|K|$ and relate $|H||K|$ to $|A|$ through subgroup products and intersections.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: Line D concludes $A=H\times K$, which is the internal direct product or direct-factor condition.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: Line Y quotes Lagrange's theorem when it claims that $|A|=|H|\cdot|K|$ forces $HK=A$.

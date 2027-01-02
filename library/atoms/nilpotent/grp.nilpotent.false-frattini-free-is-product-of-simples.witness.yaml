@@ -12,3 +12,19 @@ source:
   last: 513
 refutes: grp.nilpotent.false-frattini-free-is-product-of-simples
 references: []
+requires:
+- atom: grp.nilpotent.pair-c12-and-s3
+  capability: apply
+  reason: Case 2 of this comparison gives the trivial Frattini subgroup of $S_3$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The witness shows $S_3$ is not simple because $A_3$ is a normal subgroup, which uses the definition of a simple group.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: The witness needs the conjugacy classes of $S_3$ to determine that its only normal subgroups are $\lbrace e\rbrace$, $A_3$ and $S_3$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The witness's list of normal subgroups uses the definition of a normal subgroup.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The definition of an internal direct product says that two non-trivial direct factors of $S_3$ would be normal subgroups meeting only in the identity.

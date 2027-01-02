@@ -1,0 +1,34 @@
+id: grp.rows.surfaces
+kind: statement
+cluster: grp-rows
+status: draft
+title: Characters count the maps from the group of a surface
+gist: The number of homomorphisms from the fundamental group of a closed surface to a finite group is a sum over
+  the irreducible characters, in which for crosscaps the averages over the squares enter as well as the degrees.
+body: |-
+  Let $G$ be a finite group. Let $\chi$ run through its irreducible complex characters, and let $\nu(\chi)=\frac1{|G|}\sum_{x\in G}\chi(x^2)$.
+
+  (a) For $g\ge1$ the number of $(x_1,y_1,\dots,x_g,y_g)\in G^{2g}$ with $\prod_{i=1}^gx_iy_ix_i^{-1}y_i^{-1}=e$ is
+  $$|G|\sum_\chi\Bigl(\frac{|G|}{\chi(e)}\Bigr)^{2g-2} .$$
+
+  (b) For $k\ge1$ the number of $(x_1,\dots,x_k)\in G^k$ with $x_1^2x_2^2\cdots x_k^2=e$ is
+  $$|G|^{k-1}\sum_\chi\nu(\chi)^k\,\chi(e)^{2-k} .$$
+
+  These are the numbers of homomorphisms to $G$ from the fundamental group of the sphere with $g$ handles, and of the sphere with $k$ crosscaps. (Frobenius, Schur, Mednykh)
+
+  *Example.* For the symmetry group $D_4$ of a square and for the quaternion group $Q_8$ the numbers in (a) agree for all $g$, and those in (b) agree for all even $k$. For $k=3$ they are $288$ and $224$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.chars.commutators
+  capability: read
+  reason: The case of one commutator.
+- atom: grp.chars.square-roots
+  capability: read
+  reason: The numbers one, zero and minus one that belong to the squares.
+relations:
+- relation: generalises
+  target: grp.chars.commutators
+  reason: For g = 1 and the identity this is the number of commuting pairs.

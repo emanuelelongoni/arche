@@ -31,6 +31,25 @@ references:
 - grp.series.operator-isomorphism-theorems
 - tech.factor-through-the-quotient
 - tech.list-the-possible-kernels
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Equality of cosets $xN=yN$ and the product $xN \cdot yN = xyN$ are used to check well-definedness and multiplicativity of $\bar f$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: It gives $f(x^{-1}y)=f(x)^{-1}f(y)$ in the well-definedness check and preserves the products used for the induced map.
+- atom: grp.series.operator-isomorphism-theorems
+  capability: apply
+  reason: Parts 1 and 2 supply that kernels are normal $W$-subgroups and the quotient operators used in $w(xN)=w(x)N$.
+- atom: grp.series.operator-group
+  capability: apply
+  reason: A bijective $W$-homomorphism is a $W$-isomorphism whose inverse is again a $W$-homomorphism.
+- atom: grp.series.operator-composition-series
+  capability: read
+  reason: In (b), $W$-simple means that the only normal $W$-subgroups of $S$ are $1$ and $S$.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: It turns the trivial kernel checked in (c) into injectivity of $\bar f$.
 annotations:
   technique_note:
   - '[[tech.factor-through-the-quotient]] (parts (a) and (c)); [[tech.list-the-possible-kernels]] (part

@@ -13,3 +13,10 @@ source:
 refutes: grp.homs.false-image-of-intersection
 references:
 - grp.homs.image-preimage-set-rules
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The four elements $e,a,b,ab$ with $a^2=b^2=e$ and $ab=ba$ give the group on which $f$ is defined and make $A=\langle a\rangle$ and $B=\langle b\rangle$ intersect only in $e$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map sending $e,ab$ to $e$ and $a,b$ to $c$ must be checked to be a homomorphism before it can refute the identity.

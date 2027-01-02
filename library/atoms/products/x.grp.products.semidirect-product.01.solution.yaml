@@ -19,6 +19,19 @@ references:
 - grp.products.semidirect-inverse-and-powers
 - grp.products.semidirect-product-is-a-group
 - grp.zoo.d4
+requires:
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: The products and the reduction modulo the two coordinates use the displayed twisted multiplication law.
+- atom: grp.products.semidirect-product-is-a-group
+  capability: apply
+  reason: It supplies the inverse formula $(3,1)^{-1}=(\varphi_2(-3),2)$ and the corresponding inverses in part (b).
+- atom: grp.products.semidirect-inverse-and-powers
+  capability: apply
+  reason: The power formula gives $(3,1)^3=(3+2\cdot3+4\cdot3,3)=(0,0)$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: From $(3,1)^3=(0,0)$ and $(3,1)\ne(0,0)$ it follows that the order divides the prime $3$, hence equals $3$.
 annotations:
   technique_note:
   - None from the registry. Each answer is read off from the product rule, the inverse formula or the

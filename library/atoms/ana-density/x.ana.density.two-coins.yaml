@@ -1,0 +1,33 @@
+id: x.ana.density.two-coins
+kind: problem
+cluster: ana-density
+status: draft
+title: A fair coin and a loaded one
+gist: Compare two coins after finitely many throws and after infinitely many.
+body: |-
+  Let $\Omega$ be the set of all sequences $(\omega_1,\omega_2,\ldots)$ of zeros and ones. Let $0<p<1$ and $p\ne\frac12$. Let $P$ and $Q$ be probability measures on $\Omega$ for which the $\omega_k$ are independent random variables, and $\omega_k=1$ has the probability $\frac12$ for $P$ and $p$ for $Q$.
+
+  (a) Fix $n$ and look at events that depend on the first $n$ throws only. Find the density $L_n$ of $Q$ with respect to $P$ for these events.
+
+  (b) Show that $P$ and $Q$ are singular to each other on the events of the whole sequence.
+
+  (c) Show that $L_n\to0$ almost surely for $P$, although $\int L_n\,dP=1$ for each $n$.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+requires:
+- atom: ana.measure.strong-law
+  capability: read
+  reason: Know the strong law of large numbers.
+- atom: ana.density.decomposition
+  capability: read
+  reason: Know what singular means.
+exercises:
+- atom: ana.measure.strong-law
+  capability: apply
+- atom: ana.density.decomposition
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'A root splits off a factor'
+  ask: 'Why can a polynomial $p \ne 0$ of degree $n$ have at most $n$ roots, and which property of the ring guarantees this for every such $p$?'
+  say: 'For a root $a$ one has $p = (X - a)g$ over every commutative ring. If $b$ is another root, then $(b - a)g(b) = 0$. If in the ring $1 \ne 0$ and a product is $0$ only if a factor is, then $b$ is a root of $g$. The degree has gone down by one, since $Xg$ begins one power higher than $g$. One stops when no root is left, so there are at most $n$ steps. With $2 \cdot 4 = 0$ this fails: $X^2 - 1$ has four roots modulo $8$.'
+- part: 'Any values at all'
+  ask: 'How do you find a polynomial over a field with prescribed values at $n \ge 1$ different places, and why is there only one of degree less than $n$?'
+  say: 'For each place make a polynomial that is $1$ there and $0$ at the others: multiply the factors for the zeros, and divide this product by its own value at the place, which is not $0$ because the places are different. For $n = 1$ the product is $1$. Each such polynomial has degree $n - 1$. Multiply each of these polynomials by the value prescribed at its place, and add. The difference of two solutions of degree less than $n$ would have at least $n$ roots, so it is $0$.'
+- part: 'All the values, on a clock with a prime number of hours'
+  ask: 'Over a field with $q$ elements, when do two polynomials have the same value at every element, and why?'
+  say: 'Exactly when their difference is a multiple of $X^q - X$. This polynomial is the product of all $X - a$, so its multiples are $0$ everywhere. Conversely, from a polynomial $f$ that is $0$ everywhere one can split off the factors $X - a$ one after the other. For if $f = (X - a)g$ and $b \ne a$, then $(b - a)g(b) = 0$, so $g(b) = 0$.'
+- part: 'Where every function has a polynomial'
+  ask: 'Let $R$ be a commutative ring with $1 \ne 0$. Why does it have to be a field, if some polynomial has the value $1$ at $0$ and $0$ at every other element?'
+  say: 'The difference $p(a) - p(0)$ is a multiple of $a$. If $p(0) = 1$ and $p(a) = 0$, then $-1 = aB$ for some $B$, so $-B$ is an inverse of $a$. This holds for every $a \ne 0$. As $p$ has only finitely many roots in a field, $R$ is also finite.'

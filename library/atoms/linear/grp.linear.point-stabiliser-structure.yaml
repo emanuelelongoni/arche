@@ -24,6 +24,31 @@ source:
   last: 180
 references:
 - grp.linear.transvection
+requires:
+- atom: grp.linear.projective-space-action
+  capability: read
+  reason: The group $P$ is the stabiliser of the point $\langle e_1 \rangle$ of projective space, on which $g$ acts by $\langle v \rangle \mapsto \langle gv \rangle$.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The theorem describes the stabiliser of $\langle e_1 \rangle$ and then of every other point $g \cdot \langle e_1 \rangle$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map $P \to F^\ast \times GL_{n-1}(F)$ is asserted to be a surjective homomorphism with kernel $Q$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The theorem identifies the quotient $P/Q$ with $F^\ast \times GL_{n-1}(F)$.
+- atom: grp.products.complement
+  capability: read
+  reason: The matrices of $P$ with $u = 0$ are said to form a complement to $Q$ in $P$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The target of the map on $P$ is the direct product $F^\ast \times GL_{n-1}(F)$, with componentwise multiplication.
+- atom: grp.linear.transvection
+  capability: read
+  reason: The non-identity elements of $Q$ are described as the transvections with direction $\langle e_1 \rangle$.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The theorem concludes that $Q$ lies inside $SL_n(F)$.
 relations:
 - relation: illuminates
   target: grp.linear.iwasawa

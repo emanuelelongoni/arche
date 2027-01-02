@@ -16,3 +16,23 @@ refutes: tech.compute-with-central-commutators.false-odd-exponent-without-centra
 references:
 - grp.classification.order-up-to-7
 - grp.solvable.false-power-of-product-without-centrality
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The witness is $S_3$, with the elements $x=(1\,2)$ and $y=(1\,3)$.
+- atom: grp.permutations.commutators-in-sn
+  capability: apply
+  reason: The fact that every commutator of $S_3$ is an even permutation comes from the theorem on commutators in $S_n$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The identities $(xy)^3=e$ and $x^3y^3=xy$ read the orders of $x$, $y$ and $xy$ from their cycle lengths.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Seeing that the power map fails at the two displayed values uses the defining product rule for a homomorphism.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B38.lean
+  declaration: Arche.Lessons.Sol.L8.B38.odd_exponent_witness
+  scope: In the symmetric group on three letters every commutator has order dividing 3 while the cube map is not
+    multiplicative, with the stated permutations, trivial centre and collection factor; the false claim is negated.
+    Groups of order below 6 are commutative, a non-commutative group of order 6 is the symmetric group, and in commutative
+    groups power maps are homomorphisms.

@@ -25,6 +25,14 @@ source:
   original: true
 references: []
 proves: ring.cancel.one-shift
+techniques:
+- atom: tech.kill-all-but-one
+  citation: In a relation $\sum c_{ij}b^ia^j=0$ let $j_0$ be the least $j$ that occurs. Multiplying by $b^{j_0}e$
+    on the right and by $ea^{i_0}$ on the left makes all terms $0$ but one, and $c_{i_0j_0}e=0$ is left.
+  distance: 1
+  span:
+  - s1
+  - s2
 requires:
 - atom: ring.cancel.many-inverses
   capability: apply

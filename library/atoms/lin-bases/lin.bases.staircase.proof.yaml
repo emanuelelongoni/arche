@@ -21,6 +21,19 @@ source:
   original: true
 references: []
 proves: lin.bases.staircase
+techniques:
+- atom: tech.split-off-one-piece
+  citation: A multiple of $p_n$ is subtracted from a polynomial of degree $n$ so that the highest term disappears.
+    What is left has a smaller degree, and the induction takes over.
+  distance: 1
+  span:
+  - s1
+- atom: tech.choose-an-extremal-object
+  citation: In a relation $c_0p_0+\cdots+c_mp_m=0$ the greatest index $k$ with $c_k\ne0$ is taken. The power $x^k$
+    then occurs in $p_k$ and in no earlier polynomial, so it cannot cancel.
+  distance: 2
+  span:
+  - s2
 requires:
 - atom: lin.coords.basis
   capability: apply

@@ -24,6 +24,16 @@ references:
 - grp.homs.first-isomorphism
 - x.grp.homs.first-isomorphism.17
 - grp.homs.first-isomorphism.proof-check-the-induced-map
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The first witness is a homomorphism from the trivial group to $C_2$, so the reader needs the notion of a homomorphism and of its kernel.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient by the kernel of that homomorphism has one element, which is read through the construction of quotient groups.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: An isomorphism preserves the number of elements, so a quotient with one element cannot be isomorphic to the two-element group $C_2$.
 title: A homomorphism that misses half of its target
 gist: An injective homomorphism from a group of order two into a group of order four has a quotient of
   two elements and a target of four.

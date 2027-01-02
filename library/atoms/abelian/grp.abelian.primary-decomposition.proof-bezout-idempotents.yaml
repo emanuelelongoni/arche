@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof A of the primary decomposition: one Bezout identity for all the primes.**
+  **Proof of the primary decomposition: one Bezout identity for all the primes.**
 
   *Idea.* The numbers $q_i = n / p_i^{e_i}$ have no common prime factor, so $1 = \sum_i c_i q_i$. Raising $a$ to both sides splits $a$ into the pieces $a^{c_i q_i}$, and the $q_i$-th powers then separate the pieces.
 
@@ -34,14 +34,14 @@ source:
   last: 252
 cited_uses:
 - atom: grp.abelian.primary-component
-  citation: '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.abelian.primary-component]];
-    for part 2 also unique factorisation of integers.'
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.abelian.primary-component]]; for
+    part 2 also unique factorisation of integers.'
 - atom: grp.cosets.lagrange
-  citation: '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.abelian.primary-component]];
-    for part 2 also unique factorisation of integers.'
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.abelian.primary-component]]; for
+    part 2 also unique factorisation of integers.'
 - atom: grp.foundations.order-of-element
-  citation: '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.abelian.primary-component]];
-    for part 2 also unique factorisation of integers.'
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.abelian.primary-component]]; for
+    part 2 also unique factorisation of integers.'
 proves: grp.abelian.primary-decomposition
 scope_review: reconciled
 references:
@@ -50,10 +50,16 @@ references:
 - grp.foundations.order-of-element
 annotations:
   uses_note:
-  - '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.abelian.primary-component]];
-    for part 2 also unique factorisation of integers.'
+  - '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.abelian.primary-component]]; for part
+    2 also unique factorisation of integers.'
   packaging:
   - Direct; existence and uniqueness separately.
+techniques:
+- atom: tech.split-the-one
+  citation: The numbers $q_i=n/p_i^{e_i}$ have no common prime factor, so $1=\sum c_iq_i$. Then $a$ is the product
+    of the powers $a^{c_iq_i}$, and the order of each is a power of one prime.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.abelian.primary-component-properties
   capability: apply
@@ -70,3 +76,8 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: The orders of the elements of a finite group divide its order.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianPrimaryDecomposition1/Bezout.lean
+  declaration: Arche.Lessons.Astra.AbelianPrimaryDecomposition1.Bezout.certificate
+  scope: All four parts including arbitrary torsion, using the product of the other orders for uniqueness in both
+    cases.

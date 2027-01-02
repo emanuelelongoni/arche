@@ -16,3 +16,10 @@ task:
   form: compute
 references:
 - grp.free.eg-kernel-onto-c3
+requires:
+- atom: grp.free.eg-kernel-onto-c3
+  capability: read
+  reason: The group $K$, its free basis $u=ba^{-1}$, $v=aba^{-2}$, $w=a^3$, $z=a^2b$, and the test for belonging to $K$ come from this example.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The question asks for expressions as reduced words in the basis $u,v,w,z$.

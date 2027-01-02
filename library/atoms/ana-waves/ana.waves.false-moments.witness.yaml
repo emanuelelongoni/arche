@@ -1,0 +1,42 @@
+id: ana.waves.false-moments.witness
+kind: witness
+cluster: ana-waves
+status: draft
+title: A sine of a fourth root
+gist: A fourth power of a complex number is real, and so every integral of the family vanishes.
+body: |-
+  Let $f(x)=e^{-s}\sin s$ with $s=x^{1/4}$. This function is continuous and not $0$. As $e^{-s}$ falls faster than every power of $s$, the integrals of $x^n|f(x)|$ are finite.
+
+  *The integrals*
+
+  Substitute $x=s^4$, $dx=4s^3ds$. As $e^{-s}\sin s$ is the imaginary part of $e^{-(1-i)s}$,
+  $$\int_0^\infty x^nf(x)\,dx=4\operatorname{Im}\int_0^\infty s^{4n+3}e^{-(1-i)s}\,ds=4\operatorname{Im}\frac{(4n+3)!}{(1-i)^{4n+4}}.$$
+  The second equation is integration by parts, repeated $4n+3$ times: for a complex $w$ with positive real part $\int_0^\infty s^me^{-ws}ds=\frac{m!}{w^{m+1}}$. Now $(1-i)^2=-2i$ and $(1-i)^4=-4$. So $(1-i)^{4n+4}=(-4)^{n+1}$ is real, and the imaginary part is $0$.
+
+  *What is true*
+
+  On a closed bounded interval the claim holds: by [[ana.integral.weierstrass]] there are polynomials $p$ that are uniformly close to $f$, so $\int f^2$ is as close as one likes to $\int fp=0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: ana.waves.false-moments
+requires:
+- atom: ana.waves.false-moments
+  capability: read
+  reason: Find a function that all powers miss.
+- atom: ana.integral.parts
+  capability: apply
+  reason: Reduce the power step by step.
+parts:
+- id: the-integrals
+  title: The integrals
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/CxWaves/FalseMoments.lean
+  declaration: Arche.Lessons.Next.CxWaves.FalseMoments.witness
+  scope: 'The claim, stated for functions of which only the values on [0, ∞) matter, is false: the function of the
+    witness is continuous and not zero, every x^n|f| is integrable, and all integrals of x^n f vanish, with the substitution,
+    the formula m!/w^(m+1) for every w with positive real part and the value (-4)^(n+1) proved. Also proves the claim
+    on every closed interval [a, b] with a < b by polynomial approximation.'

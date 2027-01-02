@@ -1,0 +1,156 @@
+owner: prob.mixing.forgets
+piles:
+- name: pairs
+  title: Draw the pairs
+  show: 2
+  note: '*Only the arrows count here.*'
+  items:
+  - id: prob.mixing.forgets/pairs-four
+    marks:
+      purpose: use-the-bound
+      capability: apply
+      about:
+      - prob.mixing.forgets
+      needs: []
+      world: four places
+      load: 1
+    form: numbers
+    question: Two walkers on four places have not been able to meet at any time up to $m$. For which least $m$ does the claim on this page tell you that
+      they never can?
+    rows:
+    - m
+    answer:
+    - 6
+    explanation: With four places there are $\frac{4 \cdot 3}2 = 6$ pairs of different places. A meeting that is possible at all is possible after at most
+      $6$ steps. So whoever has looked at the times up to $6$ may stop. One might say $12$, because each walker has a name. But if the two exchange their
+      places, the rest of the two ways can be exchanged, too, and nothing is lost. (The claim is not sharp here. A computer that tries all drawings of arrows
+      finds that $5$ steps are enough for four places.)
+    lean:
+      status: open
+      scope: To be written.
+  - id: prob.mixing.forgets/pairs-chances
+    marks:
+      purpose: see-what-matters
+      capability: explain
+      about:
+      - prob.mixing.forgets
+      needs: []
+      world: other chances, the same arrows
+      load: 1
+    form: yesno
+    question: In a walk all chances that are not $0$ are changed, but none of them becomes $0$, and no zero is changed. Can this decide whether the start
+      is forgotten?
+    answer: false
+    explanation: The condition only asks whether two ways of the same length lead to one place. A way is possible if each of its arrows has a positive chance,
+      however small. So the drawing of the arrows decides. One might think that a very small chance is nearly the same as none. This is right for the speed,
+      which can become as slow as one likes, but not for the question whether.
+    lean:
+      status: open
+      scope: To be written.
+  - id: prob.mixing.forgets/pairs-trap
+    marks:
+      purpose: test-the-condition
+      capability: recognise
+      about:
+      - prob.mixing.forgets
+      needs: []
+      world: two traps
+      load: 1
+    form: choice
+    question: A walk has two traps, places that one never leaves. From every other place one can get to both. Is the start forgotten?
+    options:
+    - No, two walkers who begin in the two traps never meet
+    - Yes, because in the end everybody sits in a trap
+    - Yes, two walkers from other places can always meet
+    - It depends on the chances
+    notes:
+    - ''
+    - This is true, but in which trap depends on the start.
+    - For these starts it is right. But the condition speaks of all pairs of starts, and the traps are starts, too.
+    - The arrows alone decide.
+    answer: 0
+    explanation: 'The pair of the two traps goes only to itself, so these two walkers never stand at one place. After any time one can say for sure which
+      of the two traps was the start. With only one trap everything would be forgotten, because all walkers end there. So "everybody ends in a trap" is
+      not enough: it must be the same one.'
+    lean:
+      status: open
+      scope: To be written.
+- name: eigen
+  title: Read the eigenvalues
+  show: 2
+  note: '*Leave out one 1. What is left?*'
+  items:
+  - id: prob.mixing.forgets/eigen-ring
+    marks:
+      purpose: read-a-list
+      capability: apply
+      about:
+      - prob.mixing.forgets
+      needs: []
+      world: a ring with four places
+      load: 1
+    form: choice
+    question: The eigenvalues of a walk are $1, 0, 0, -1$. What does this say?
+    options:
+    - The start is never quite forgotten
+    - The start is forgotten, because $1$ occurs only once
+    - The start is forgotten after two steps, because of the zeros
+    - There are two stationary distributions
+    notes:
+    - ''
+    - This says only that there is one stationary distribution. The absolute value of $-1$ is $1$, too.
+    - The zeros belong to memories that are gone at once. One other memory is left.
+    - For this $1$ would have to occur twice.
+    answer: 0
+    explanation: The number $-1$ has the absolute value $1$, so its memory does not fade. It only changes its sign in each step. These are the eigenvalues
+      of the walk on a ring with four places, and there one can always say whether the walker is an even or an odd number of steps away from the start.
+      The distribution that stays is still the only one.
+    lean:
+      status: open
+      scope: To be written.
+  - id: prob.mixing.forgets/eigen-trace
+    marks:
+      purpose: find-the-rest
+      capability: apply
+      about:
+      - prob.mixing.forgets
+      needs: []
+      world: two places
+      load: 1
+    form: numbers
+    question: From the first of two places one goes to the second one with the chance $0.3$, and from the second one to the first with the chance $0.2$.
+      Otherwise one stays. What is the second eigenvalue? And how large is the difference between the two starts after $2$ steps?
+    rows:
+    - second eigenvalue
+    - difference after 2 steps
+    answer:
+    - '0.5'
+    - '0.25'
+    explanation: The diagonal is $0.7$ and $0.8$. The trace $1.5$ is the sum of the eigenvalues, and one of them is $1$. So the other one is $0.5$. The
+      rows with the sum $0$ are the multiples of $(1, -1)$, and each step multiplies them by $0.5$. After two steps the difference is $0.25$. With two places
+      the rate is exact in each step and not only in the long run.
+    lean:
+      status: open
+      scope: To be written.
+  - id: prob.mixing.forgets/eigen-gone
+    marks:
+      purpose: use-the-dimension
+      capability: explain
+      about:
+      - prob.mixing.forgets
+      needs: []
+      world: five places
+      load: 1
+    form: numbers
+    question: In a walk with $5$ places nothing at all is left of the start after $100$ steps. After how many steps at the latest was this so for the first
+      time?
+    rows:
+    - steps
+    answer:
+    - 4
+    explanation: The differences of two starts lie in a space of dimension $4$, the rows with the sum $0$. If the matrix is $0$ there after $100$ steps,
+      all its eigenvalues on this space are $0$. Then its fourth power is already $0$ there. The number $5$ of the places is not the right one, since one
+      eigenvalue $1$ belongs to what remains and takes one dimension away.
+    lean:
+      status: open
+      scope: To be written.

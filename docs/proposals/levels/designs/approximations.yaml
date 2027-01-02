@@ -23,7 +23,7 @@ readings:
     needs:
       division/reached-from-two: Euclid's algorithm, and that it finds the greatest common divisor as a combination.
     helps:
-      determinant/why-there-only-one-alternating: The determinant of a product of matrices, for matrices with two rows.
+      determinant/why-there-only-one-alternating: The number $p_nq_{n-1}-p_{n-1}q_n$ is a determinant with two columns. Each new digit adds a multiple of one column to the other and exchanges the two. The first changes nothing and the second only the sign, so the value is always $1$ or $-1$.
     atoms: [nt.digits.euclid, nt.digits.matrix]
     shows:
       terms: [nt.digits.finite]
@@ -104,9 +104,9 @@ readings:
     leads:
       hasse/what-p-adic-number: The field of $p$-adic numbers, and all ways to measure the size of a fraction.
       hasse/when-approximate-root-become-root: The digit by digit solution, as a theorem on every polynomial.
-      completion/what-completion: The same construction for a ring and an ideal in place of the integers and $p$. Power series are the case of a variable.
+      completion/what-completion: A $p$-adic integer is a sequence of remainders modulo $p, p^2, p^3, \dots$ that fit together. With a commutative ring and the powers of an ideal in their place one gets a completion. For polynomials and the ideal of $x$ these are the power series.
       opens/what-open-sets-keep: Two $p$-adic integers are close if many of their last digits agree. A set given by the last $n$ digits is open there, and so is its complement.
-      split-ring/idempotent: A number equal to its square takes a ring apart into two factors. In base ten the factors are the 2-adic and the 5-adic integers.
+      split-ring/idempotent: In a commutative ring an element other than $0$ and $1$ that equals its square takes the ring apart into two factors. For digits in base ten $\ldots90625$ is such a number, and the factors are the 2-adic and the 5-adic integers.
     note: >-
       Calculate first, in base ten, as in school. The definition by remainders comes after the reader has seen why a rule for the last $n$ digits is enough: the last $n$ digits of a sum and of a product depend only on the last $n$ digits. The picture is the tree with $p$ branches at each point, whose endless paths are the $p$-adic integers; two numbers are
       close if their paths part late. For $x=p^vu$ with a unit $u$ the size $p^{-v}$ measures this, and it is defined in this way before any field is mentioned. Of the example on one third show the search for the digits, and check it by $3x=1$; the series is a look back once convergence is explained. The square root of 2 is found by hand, and the theorem on simple roots is named at the end, without its proof, as the general rule.

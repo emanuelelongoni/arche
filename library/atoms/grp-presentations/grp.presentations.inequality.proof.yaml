@@ -26,6 +26,28 @@ source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
 references: []
+requires:
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The words and their length index the basis of $F$ and the spanning set $F_n$.
+- atom: ring.ideals.elements
+  capability: apply
+  reason: The generated ideal $J$ consists of sums of products of its generators on both sides, which yields the terms $ufv$ spanning $J_n$.
+- atom: lin.spaces.quotient
+  capability: read
+  reason: The algebra $A=F/J$ and its degree part are vector-space quotients by the subspaces $J_n$.
+- atom: lin.dimension.quotient
+  capability: apply
+  reason: The choice of $B_n$ gives $\dim B_n=a_n$, and the inequality uses $a_n=d^n-\dim J_n$.
+- atom: lin.dimension.complement
+  capability: apply
+  reason: A complement $B_n$ of $J_n$ is chosen so that $F_n=J_n\oplus B_n$.
+- atom: lin.maps.direct
+  capability: read
+  reason: The decomposition $F_n=J_n\oplus B_n$ uses the meaning of a direct sum of two complementary subspaces.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: The proof uses spanning, linear independence and dimension for the word basis and for the products in $J_{n-1}F_1$.
 proves: grp.presentations.inequality
 parts:
 - id: idea

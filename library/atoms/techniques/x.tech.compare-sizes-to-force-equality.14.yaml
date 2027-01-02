@@ -25,3 +25,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis that every element of $G$ has finite order uses the order of an element.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Line (2) concludes that $H = \langle g \rangle$ is finite because $g$ has finite order.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Line (4) uses that a homomorphism carries powers, namely $\varphi(g^k) = \varphi(g)^k$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: Line (5) states that an injective map from the finite set $H$ to itself is surjective.

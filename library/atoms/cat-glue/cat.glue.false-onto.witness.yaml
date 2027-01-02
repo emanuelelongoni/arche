@@ -1,0 +1,39 @@
+id: cat.glue.false-onto.witness
+kind: witness
+cluster: cat-glue
+status: draft
+title: Three arrows become infinitely many
+gist: After the ends of an arrow have been made equal, the arrow has composites that did not exist before.
+body: |-
+  *The argument*
+
+  *Step 1.* The coequaliser of [[cat.glue.loop]] (a) is not surjective on arrows. The category $\mathbf 2$ has three arrows, the two identities and $a$. They go to $0$, $0$ and $1$ in $(\mathbb N,+)$. The arrow $2$ is not a value.
+
+  *Step 2.* For groups and monoids the set of the values of a homomorphism is closed under the operation, and so it is again a group or a monoid. A coequaliser passes through it, and since it is the best solution, it is this smaller group or monoid already. The set $\{0,1\}$ of the values here is not closed. The arrow $a$ cannot be composed with itself in $\mathbf 2$, because it does not end where it begins. In the quotient it can, and $1+1=2$ is new. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: cat.glue.false-onto
+requires:
+- atom: cat.glue.loop
+  capability: apply
+  reason: The coequaliser is computed there.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The coequaliser of [[cat.glue.loop]] (a) is not surjective on arrows.
+  title: Too few arrows
+- id: s2
+  output: For groups and monoids the set of the values of a homomorphism is closed under the operation, and so it
+    is again a group or a monoid.
+  title: Where the reason for groups breaks
+lean:
+  path: lean/Arche/Lessons/Next/N6Glue/FalseOnto.lean
+  declaration: Arche.Lessons.Next.N6Glue.FalseOnto.falseOnto
+  scope: 'The claim, for small categories with objects and arrows in the lowest universe, is refuted by the coequaliser
+    of cat.glue.loop (a): the three arrows go to 0, 0 and 1, the set of values is {0, 1}, and 2 is not a value.
+    Step 2 is included: the values of a homomorphism of monoids or groups are closed under the operation (and inverses),
+    {0, 1} is not, 2 has no arrow from 1 to 0, and the value of a composed with itself is 2.'

@@ -1,0 +1,63 @@
+id: fld.adjoin.all-roots.proof
+kind: proof
+cluster: fld-adjoin
+status: draft
+title: The first root costs n, the next n minus one
+gist: Adjoin one root formally, divide by its linear factor over the new ring, and go on with the quotient, which
+  is again monic.
+body: |-
+  *The idea*
+
+  For a field one would have to know whether the quotient by a linear factor stays irreducible. A ring does not ask. There every step has its full price.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. A map of $R$-algebras from $R[x_1,\dots,x_n]$ to $S$ is a free choice of the images $s_i$ of the $x_i$. It sends the ideal $I$ to $0$ exactly if the coefficients of $f-\prod(X-s_i)$ are $0$ in $S$.
+
+  *Step 2.* The ring $R_1=R[x]/(f(x))$ has the basis $1,x,\dots,x^{n-1}$ over $R$, and over $R_1$ we have $f=(X-x)f_1$ with a monic polynomial $f_1$ of degree $n-1$. Both follow from division with remainder by a monic polynomial [[ring.poly.division]]. The first uses division by $f$, and the second division by $X-x$, where the remainder is the value $f(x)=0$.
+
+  *Step 3.* For $n\ge2$ the ring $A$ is the ring $A_1$ of all roots of $f_1$ over $R_1$, with $x_1$ corresponding to $x$ and $x_2,\dots,x_n$ to the roots of $f_1$. Let $S$ be an $R$-algebra. A map from $A_1$ to $S$ consists of an element $s_1$ with $f(s_1)=0$, which makes $S$ an algebra over $R_1$, and of elements $s_2,\dots,s_n$ with $f_1=(X-s_2)\cdots(X-s_n)$ in $S[X]$. Multiplying by $X-s_1$ gives $f=(X-s_1)\cdots(X-s_n)$. Conversely this equation gives $f(s_1)=0$, and $X-s_1$ can be cancelled, because it is monic. So $A$ and $A_1$ have the same maps to every $S$, given by the same lists. Taking $S=A$ and $S=A_1$ we get two maps between $A$ and $A_1$ that send the letters to the corresponding letters, so they are inverse to each other.
+
+  *Step 4.* Part (b) holds. Use induction on $n$. For $n=1$ we have $A=R$, and the only product is $1$. For $n\ge2$ the ring $A=A_1$ has over $R_1$ the basis of the products $x_2^{k_2}\cdots x_n^{k_n}$ with $k_i\le n-i$, by induction. The ring $R_1$ has over $R$ the basis $x_1^{k_1}$ with $k_1\le n-1$. The products of the two bases form a basis of $A$ over $R$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.adjoin.all-roots
+requires:
+- atom: ring.poly.division
+  capability: apply
+  reason: Division by a monic polynomial works over every commutative ring and gives the powers below the degree
+    as a basis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Maps out of the ring
+- id: s2
+  output: The ring $R_1=R[x]/(f(x))$ has the basis $1,x,\dots,x^{n-1}$ over $R$, and over $R_1$ we have $f=(X-x)f_1$
+    with a monic polynomial $f_1$ of degree $n-1$.
+  title: The first root
+- id: s3
+  output: For $n\ge2$ the ring $A$ is the ring $A_1$ of all roots of $f_1$ over $R_1$, with $x_1$ corresponding
+    to $x$ and $x_2,\dots,x_n$ to the roots of $f_1$.
+  title: The other roots
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: The basis
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N3Adjoin/AllRoots.lean
+  declaration: Arche.Lessons.Next.N3Adjoin.AllRoots.allRoots
+  scope: 'Both parts for every commutative ring, every monic f of degree n ≥ 1 and the ring given by the letters
+    and the coefficient equations: the bijection between algebra maps and lists of roots, and the basis of the n!
+    power products. The proof follows the four steps of the prose, with letters numbered from 0; Mathlib supplies
+    division by a monic polynomial and the basis of R[x]/(f).'

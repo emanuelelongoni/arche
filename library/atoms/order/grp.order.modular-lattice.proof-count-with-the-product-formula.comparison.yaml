@@ -3,11 +3,11 @@ kind: comparison
 cluster: order
 status: draft
 body: '**Comparing the two proofs.** Both use the hypothesis in one place only, to replace joins by products.
-  After that, Proof A follows one element through the product and works for every group, finite or not;
-  it is the proof that carries over to modules and to any setting where a join is a sum. Proof B needs
+  After that, the Dedekind proof follows one element through the product and works for every group, finite or not;
+  it is the proof that carries over to modules and to any setting where a join is a sum. The counting proof needs
   finiteness and never looks at an element: it shows that $A \le B$ cannot be told apart by $K$, which
   is exactly the cancellation of the pentagon criterion ([[grp.order.pentagon-criterion]], statement 2),
-  and lets counting finish. So the two proofs are two different ideas, and Proof B shows in advance why
+  and lets counting finish. So the two proofs are two different ideas, and the counting proof shows in advance why
   cancellation and modularity are the same thing.'
 source:
   path: lessons/groups/order/12-modular-lattice.md
@@ -18,3 +18,16 @@ source_proof_group:
 - grp.order.modular-lattice.proof-count-with-the-product-formula
 references:
 - grp.order.pentagon-criterion
+requires:
+- atom: grp.order.modular-lattice.proof-dedekind-law-for-products
+  capability: read
+  reason: The Dedekind proof is one of the two arguments compared and follows one element through a product.
+- atom: grp.order.modular-lattice.proof-count-with-the-product-formula
+  capability: read
+  reason: The counting proof is the other argument, using the product formula and finiteness instead of following an element.
+- atom: grp.order.pentagon-criterion
+  capability: read
+  reason: The comparison identifies the counting argument's cancellation with statement 2 of the pentagon criterion.
+- atom: grp.order.modular-lattice
+  capability: read
+  reason: The comparison concerns the theorem on modular lattices and the replacement of a join by a product.

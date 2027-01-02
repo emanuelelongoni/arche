@@ -24,11 +24,30 @@ references:
 - grp.linear.euclidean-group-decomposition
 - grp.linear.o2-rotations-and-reflections
 - grp.linear.translations-normal-in-euclidean-group
+requires:
+- atom: grp.linear.plane-isometry
+  capability: apply
+  reason: The proof works with a translation $t_a$ and an element $s\in O_2$, both as isometries of the plane, so their definitions and group operation are needed.
+- atom: grp.linear.o2-rotations-and-reflections
+  capability: apply
+  reason: The key identity $s\,t_a=t_{s(a)}\,s$ is proved using that an isometry $s$ fixing the origin is linear.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: The consequence that $\mathrm{Trans}_2\,O_2$ is a subgroup uses that $HK=KH$ exactly when $HK$ is a subgroup.
+- atom: grp.linear.euclidean-group-decomposition
+  capability: apply
+  reason: The final identification with $E_2$ uses that every plane isometry is a translation followed by an element of $O_2$.
 annotations:
   technique_note:
-  - None from the registry. The solution moves a translation past an element of $O_2$ using the additivity
-    of that element.
+  - None from the registry. The solution moves a translation past an element of $O_2$ using the additivity of that
+    element.
   related_uses:
-  - The identity is part 1 of [[grp.linear.translations-normal-in-euclidean-group]] in another form; the
-    same move, moving a normal factor past the other one, shows that a product $HN$ with $N$ normal is
-    a subgroup, and it gives the multiplication of the affine group ([[grp.products.affine-group]]).
+  - The identity is part 1 of [[grp.linear.translations-normal-in-euclidean-group]] in another form; the same move,
+    moving a normal factor past the other one, shows that a product $HN$ with $N$ normal is a subgroup, and it gives
+    the multiplication of the affine group ([[grp.products.affine-group]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B29.lean
+  declaration: Arche.Lessons.Sol.L4.B29.iso06
+  scope: 'Proved: the key identity both ways, the equality of the two products, the example, and that the product
+    is a subgroup equal to E_2. The subgroup property is derived from the equality of the two products, and the
+    identification with E_2 is proved separately.'

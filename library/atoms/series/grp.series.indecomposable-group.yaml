@@ -35,3 +35,13 @@ relations:
   reason: In an abelian group every subgroup is normal and an internal direct product of two subgroups
     is an internal direct sum, so the definition here, read for an abelian group, is the definition given
     there.
+requires:
+- atom: grp.products.internal-direct-product
+  capability: read
+  reason: A decomposable group is the internal direct product of two subgroups.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: An indecomposable group has only the two obvious direct factors.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The last form uses the external product.

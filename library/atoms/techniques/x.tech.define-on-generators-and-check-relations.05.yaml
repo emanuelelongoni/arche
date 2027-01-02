@@ -19,3 +19,13 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.zoo.a4
+  capability: read
+  reason: The argument is about the alternating group $A_4$ and the specific permutations $a = (1\,2)(3\,4)$ and $b = (1\,2\,3)$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: To read the notation $a = (1\,2)(3\,4)$ and $b = (1\,2\,3)$ the reader needs cycles of permutations.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The argument claims existence of a homomorphism $\varphi \colon A_4 \to \lbrace 1, -1 \rbrace$, so the preservation of group products must be understood.

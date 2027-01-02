@@ -25,6 +25,16 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: lin.turn.fields
+  capability: read
+  reason: The proof computes with the complex numbers $a,b,c,d$, their conjugates, moduli and the transformed points $z'=\frac1{\bar z}$.
+- atom: lin.nearest.cauchy-schwarz
+  capability: apply
+  reason: It gives the triangle inequality for complex numbers, which yields $|b'-d'|\le|b'-c'|+|c'-d'|$.
+- atom: ana.cont.injective-monotone
+  capability: apply
+  reason: Read on the circle without $0$ as an interval, the continuous injective inversion preserves the order of $b',c',d'$ up to reversal, so $c'$ lies between $b'$ and $d'$.
 proves: geo.plane.ptolemy
 parts:
 - id: idea
@@ -45,6 +55,12 @@ steps:
   title: Points on a circle
   after:
   - s2
+techniques:
+- atom: tech.send-it-through-a-map
+  citation: The inversion with its centre at $a$ is applied to the points $b,c,d$. Ptolemy's inequality for four
+    points becomes the triangle inequality for the three images.
+  distance: 2
+  span: whole
 lean:
   path: lean/Arche/Lessons/PlaneGeometry/Ptolemy.lean
   declaration: Arche.Lessons.PlaneGeometry.Ptolemy.inversion

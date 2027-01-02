@@ -30,6 +30,31 @@ references:
 - grp.permutations.generators-of-sn
 - tech.check-on-generators
 - tech.conjugate-by-relabelling
+requires:
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The listed conjugates of the double transpositions are obtained by applying the conjugating permutation to the entries of each cycle.
+- atom: grp.cosets.normaliser-universal-property
+  capability: apply
+  reason: It states that the normaliser $N_G(V)$ is a subgroup of $S_4$ and that $V$ is normal in $S_4$ exactly when $N_G(V)=S_4$.
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: The normaliser contains those two displayed permutations and is therefore all of $S_4$ because they generate $S_4$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The number of cosets of $V$ in $A_4$ is computed from the orders of the group and subgroup by Lagrange's theorem.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The order $12$ used in that coset count comes from $A_4$ being the alternating group in $S_4$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The equality for the inverse coset uses that $V$ is normal, so left and right cosets coincide.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The inverse of the displayed coset is computed by the rule for the inverse of a product together with normality of $V$.
+- atom: grp.permutations.eg-class-splitting-a4
+  capability: apply
+  reason: The two cosets of $3$-cycles are identified as the two classes of $A_4$, and $V$ as a union of classes, by the cited example.
 annotations:
   technique_note:
   - '[[tech.conjugate-by-relabelling]], [[tech.check-on-generators]].'

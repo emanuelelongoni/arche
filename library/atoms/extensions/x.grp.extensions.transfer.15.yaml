@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.index-two-subgroup
+  capability: read
+  reason: The question asks for a subgroup of index $2$, so the meaning of that index is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup sought must be normal, so the condition of normality must be understood.

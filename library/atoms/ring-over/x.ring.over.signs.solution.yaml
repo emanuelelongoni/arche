@@ -1,0 +1,56 @@
+id: x.ring.over.signs.solution
+kind: solution
+cluster: ring-over
+status: draft
+title: A cone and its other half
+gist: The equation of the invariants is enough over a closed field, and over the reals a sign is needed too.
+body: '*The answer*
+
+
+  (b) From one point exactly for $(0,0,0)$. (c) Those with $u\ge0$ and $w\ge0$. The others come from points $(ix,iy)$
+  with real $x,y$.
+
+
+  *The argument*
+
+
+  *Step 1.* Part (a) holds. The action multiplies a monomial of degree $m$ by $(-1)^m$. As $1+1\ne0$, a polynomial
+  is invariant exactly if all its monomials have even degree. A monomial $x^iy^j$ with $i+j$ even is a product of
+  $x^2$, $xy$ and $y^2$.
+
+
+  *Step 2.* Part (b) holds. Clearly $x^2y^2=(xy)^2$. Conversely let $uw=v^2$. If $u\ne0$, choose $x$ with $x^2=u$,
+  and $y=\frac vx$. Then $y^2=\frac{v^2}u=w$. If $u=0$, then $v=0$. Take $x=0$ and $y$ with $y^2=w$. The points
+  with the same invariants form an orbit by [[ring.over.orbits]]. It is $\{(x,y),(-x,-y)\}$, and this is one point
+  only for $(0,0)$.
+
+
+  *Step 3.* Part (c) holds. Real squares are not negative. If $u,w\ge0$, the construction above gives real numbers.
+  Otherwise $uw=v^2\ge0$ shows that $u,w\le0$. Then $(-u,-v,-w)$ comes from a real point $(x,y)$, and $(u,v,w)$
+  comes from $(ix,iy)$. $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/integral.yaml
+  original: true
+references: []
+solves: x.ring.over.signs
+requires:
+- atom: ring.over.orbits
+  capability: apply
+  reason: Know that equal invariants mean one orbit.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Even degrees
+- id: s2
+  output: Part (b) holds.
+  title: The equation is enough
+- id: s3
+  output: Part (c) holds.
+  title: Real points
+  after:
+  - s2

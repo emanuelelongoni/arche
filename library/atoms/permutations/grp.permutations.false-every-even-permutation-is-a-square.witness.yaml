@@ -13,3 +13,19 @@ source:
 refutes: grp.permutations.false-every-even-permutation-is-a-square
 references:
 - grp.permutations.squares-in-sn
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The witness writes $\sigma=(1 2 3 4)(5 6)$ in $S_6$, so cycle notation and cycle lengths are used.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The witness states that $\sigma$ is even, so the definition of even permutations is needed.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: The reason that a product of two cycles of even length is even uses the sign of a cycle.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The step from two even-length cycles to an even product uses that the sign is multiplicative.
+- atom: grp.permutations.squares-in-sn
+  capability: apply
+  reason: The proof that $\sigma$ is not a square is the criterion that each even length must occur an even number of times, while $\sigma$ has one cycle of length $4$.

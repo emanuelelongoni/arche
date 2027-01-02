@@ -9,6 +9,16 @@ source:
   first: 255
   last: 265
 references: []
+requires:
+- atom: grp.order.interval-and-down-set
+  capability: read
+  reason: The definition of the interval $[a, b]$ supplies the ambient interval in which the chains are taken.
+- atom: grp.order.modular-lattice
+  capability: read
+  reason: The definition of a modular lattice gives the hypothesis on $L$ under which the bound on chains in $[a, b]$ is claimed.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The definition of a chain and of its length explains the $n+1$ elements and the length $n$ in the statement.
 relations:
 - relation: specialises
   target: grp.order.modular-chain-lengths

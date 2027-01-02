@@ -14,3 +14,13 @@ source:
   last: 365
 references:
 - grp.series.splicing-series
+requires:
+- atom: grp.series.splicing-series
+  capability: apply
+  reason: The chain $S_4 \ge A_4 \ge V_4 \ge T \ge 1$ is produced by splicing a series of $S_4/V_4$ onto a series of $V_4$, and part 3 explains why it is not normal in $S_4$.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The example distinguishes a subnormal series from a normal series and reads its factors $C_2, C_3, C_2, C_2$ against that distinction.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: The construction starts from $N = V_4 \trianglelefteq S_4$ and therefore uses that $V_4$ is normal in $S_4$.

@@ -17,3 +17,10 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The missing line is to be filled using the axiom of an action for $g \cdot (h \cdot x)$.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The set $O = G \cdot x$ is the orbit of $x$ in the displayed argument.

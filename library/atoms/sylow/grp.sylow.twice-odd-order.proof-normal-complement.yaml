@@ -3,13 +3,13 @@ kind: proof
 cluster: sylow
 status: draft
 body: |-
-  **Proof B of the theorem on order twice an odd number: a normal complement to a Sylow $2$-subgroup.**
+  **Proof of the theorem on order twice an odd number: a normal complement to a Sylow $2$-subgroup.**
 
   *Idea.* A Sylow $2$-subgroup of order $2$ is central in its own normaliser, and Burnside's normal complement theorem then supplies a normal subgroup of order $k$.
 
   Since $2$ divides $|G|$ exactly once, a Sylow $2$-subgroup $P = \lbrace e, t \rbrace$ has order $2$. If $g \in N_G(P)$ then $g t g^{-1}$ lies in $P$ and is not $e$, so $g t g^{-1} = t$. Hence every element of $N_G(P)$ commutes with every element of $P$, that is, $P$ lies in the centre of $N_G(P)$. By Burnside's normal complement theorem ([[grp.extensions.burnside-normal-complement]]), $G$ has a normal subgroup $N$ with $N \cap P = \lbrace e \rbrace$ and $NP = G$; so $|N| = 2k/2 = k$ and $N$ has index $2$.
 
-  The image of an element of odd order $r$ in $G/N$, a group of order $2$, has order dividing both $r$ and $2$, so it is trivial: $N$ contains every element of odd order. Its own elements have odd order, by [[grp.cosets.lagrange]]. Uniqueness follows as in Proof A, and so does the last sentence. $\blacksquare$
+  The image of an element of odd order $r$ in $G/N$, a group of order $2$, has order dividing both $r$ and $2$, so it is trivial: $N$ contains every element of odd order. Its own elements have odd order, by [[grp.cosets.lagrange]]. Uniqueness follows as in the parity proof, and so does the last sentence. $\blacksquare$
 source:
   path: lessons/groups/sylow/09-no-simple-below-60.md
   first: 265
@@ -44,5 +44,13 @@ requires:
   reason: The two complementary subgroups have product order 2k, so the normal complement has order k.
 - atom: grp.cosets.lagrange
   capability: apply
-  reason: An odd-order element has trivial image modulo the complement and every element inside the complement
-    has odd order.
+  reason: An odd-order element has trivial image modulo the complement and every element inside the complement has
+    odd order.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/OrderTwiceOdd.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.OrderTwiceOdd.by_normal_complement
+  scope: 'A group of order 2k, k odd, has exactly one subgroup of index 2; it is normal, its elements are those
+    of odd order, and for k > 1 the group is not simple. It follows the prose: a Sylow 2-subgroup is central in
+    its normaliser, and Burnside''s normal complement theorem, taken from Mathlib, gives the subgroup. The index
+    2 is read off from the complement directly instead of from the order k. The remark that k must be odd is not
+    included.'

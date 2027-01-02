@@ -12,3 +12,13 @@ source:
   last: 457
 refutes: grp.order.false-supremum-independent-of-ambient
 references: []
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The witness chooses the subgroups $H = {e, a}$ and $K = {e, b}$ of $V_4$ and uses that $ab$ is outside their union.
+- atom: grp.order.supremum
+  capability: read
+  reason: The example compares the least upper bound of $H$ and $K$ in two ambient posets, so the definition of supremum is needed.
+- atom: grp.order.eg-power-set-lattice
+  capability: apply
+  reason: In the poset of all subsets the supremum of $H$ and $K$ is the union $H \cup K$, which has three elements.

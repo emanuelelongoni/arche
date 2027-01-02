@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The problem defines an extension $E = (\mathbb{Z}/9, \iota, \pi)$ and asks for its self-equivalences, so the definition of extension and equivalence is needed.
+- atom: grp.zoo.cn
+  capability: read
+  reason: The domain and codomain $\mathbb{Z}/9$ and $\mathbb{Z}/3$ are the cyclic groups of residues modulo $9$ and $3$.

@@ -17,3 +17,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Parts (a) and (b) ask for the classes of the relation conjugate on subgroups, so its definition is needed.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The other classes asked for are the isomorphism classes of subgroups, so the definition of isomorphic groups is needed.
+- atom: grp.order.partition
+  capability: read
+  reason: It defines what it means for one partition to refine another, which is what part (c) asks to establish.

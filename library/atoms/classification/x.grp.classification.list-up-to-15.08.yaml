@@ -12,3 +12,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Finding $Aut(S_3)$ and $Aut(D_4)$ requires the definition of the automorphism group.
+- atom: grp.classification.order-up-to-15
+  capability: read
+  reason: The phrase on the list refers to the classification of the groups of order at most $15$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The object $S_3$ whose automorphisms are asked for is defined there.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The object $D_4$ whose automorphisms are asked for is defined there.

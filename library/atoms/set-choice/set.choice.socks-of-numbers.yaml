@@ -1,0 +1,23 @@
+id: set.choice.socks-of-numbers
+kind: statement
+cluster: set-choice
+status: draft
+title: Socks made of real numbers
+gist: Choosing one of each two mirror-image classes of numbers already gives a set without a length.
+body: |-
+  For a real number $x$ let $x+\mathbb Q$ be the set of all numbers $x+q$ with rational $q$. If $x$ is irrational, the two sets $x+\mathbb Q$ and $-x+\mathbb Q$ are different, and each is the mirror image of the other. Call them a *pair*.
+
+  (a) The axiom of choice, even only for families of sets with two elements, gives a set $A$ of real numbers that is a union of such classes and contains exactly one class from each pair.
+
+  (b) No such set $A$ is Lebesgue measurable, that is, no such $A$ differs from a Borel set only by a subset of a Borel set of length $0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.size.vitali
+  capability: compare
+  reason: There one number is chosen from each class.
+- atom: ana.measure.space
+  capability: read
+  reason: Borel sets and their length.

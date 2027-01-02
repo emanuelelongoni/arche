@@ -24,6 +24,28 @@ references:
 - tech.count-fixed-points-mod-p
 - tech.count-fixed-points-mod-p.eg-fixed-coset-of-a-sylow
 - tech.interpret-the-fixed-points
+requires:
+- atom: grp.actions.coset-action
+  capability: read
+  reason: The action used is left multiplication on the left cosets of $H$, written $x\cdot gH=xgH$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The set acted on by $P$ has size $[G:H]$.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: Since $P$ is a $p$-group acting on the $[G:H]$ cosets, the number of fixed cosets is congruent to $[G:H]$ modulo $p$.
+- atom: grp.actions.cosets-fixed-by-a-subgroup
+  capability: apply
+  reason: A coset $gH$ is fixed by $P$ exactly when $g^{-1}Pg\le H$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: The conjugate $g^{-1}Pg$ has the same order $|P|$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The equality $|H|=|G|/[G:H]$ shows that the same power of $p$ is the largest one dividing $|H|$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The definition identifies $|P|$ as the largest power of $p$ dividing $|G|$ and makes $g^{-1}Pg$ a Sylow $p$-subgroup of $H$.
 annotations:
   technique_note:
   - '[[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]].'

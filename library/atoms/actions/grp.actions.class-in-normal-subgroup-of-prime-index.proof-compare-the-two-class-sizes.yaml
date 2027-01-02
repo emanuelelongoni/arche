@@ -3,7 +3,7 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof B of the prime-index theorem, for finite $G$: compare the two class sizes.**
+  **Proof of the prime-index theorem, for finite $G$: compare the two class sizes.**
 
   *Idea.* $|\mathrm{cl}_G(x)| = |G|/|C_G(x)|$ and $|\mathrm{cl}_H(x)| = |H|/|C_H(x)|$, and $|G| = p|H|$. So the whole question is whether $|C_G(x)|$ is $p\,|C_H(x)|$ or $|C_H(x)|$.
 
@@ -55,9 +55,8 @@ annotations:
     [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.normal-subgroup-orbits-equal-size]].'
   packaging:
   - Direct, in two cases; in (a) an inclusion between finite sets of equal size ([[tech.compare-sizes-to-force-equality]]).
-    In (b) the conjugation action of $G$ on its elements is cut down to the orbit $\mathrm{cl}_G(x)$ and
-    then to the subgroup $H$, whose orbits there are the classes of $H$ ([[tech.act-by-conjugation-on-elements]],
-    [[tech.restrict-the-action-to-a-subgroup]]).
+    In (b) the conjugation action of $G$ on its elements is cut down to the orbit $\mathrm{cl}_G(x)$ and then to
+    the subgroup $H$, whose orbits there are the classes of $H$ ([[tech.act-by-conjugation-on-elements]], [[tech.restrict-the-action-to-a-subgroup]]).
 requires:
 - atom: grp.actions.conjugation-action-properties
   capability: apply
@@ -80,3 +79,9 @@ requires:
 - atom: grp.actions.normal-subgroup-orbit-sizes
   capability: apply
   reason: Use equal orbit sizes to turn the ratio of conjugacy class sizes into a number of class pieces.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/PrimeIndexClasses.lean
+  declaration: Arche.Lessons.Catalogue.Actions.PrimeIndexClasses.prime_index_finite
+  scope: The statement for finite G, both cases. The size of each class is the order of the group divided by that
+    of the centraliser; case (a) uses the order of HC and the product formula, case (b) divides the two class sizes,
+    as in the prose. The centraliser in H is written as the intersection of C_G(x) with H.

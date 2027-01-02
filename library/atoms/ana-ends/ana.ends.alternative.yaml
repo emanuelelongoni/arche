@@ -1,0 +1,25 @@
+id: ana.ends.alternative
+kind: statement
+cluster: ana-ends
+status: draft
+title: When something can stand by itself
+gist: If the rope can keep a shape without a load, some loads have no answer, and all others have infinitely many.
+body: |-
+  Let $L$ and a condition at each end be as in [[ana.ends.problem]]. Suppose that there is an admissible $y\ne0$ with $Ly=0$.
+
+  (a) Every admissible $u$ with $Lu=0$ is a multiple of $y$.
+
+  (b) Let $f$ be continuous on $[a,b]$. There is an admissible $u$ with $Lu=f$ if and only if
+  $$\int_a^bf\,y\,dx=0.$$
+  In this case the solutions are the functions $u+ty$ with $t\in\mathbb C$, for one of them $u$.
+source:
+  path: docs/proposals/levels/designs/two-ends.yaml
+  original: true
+references: []
+requires:
+- atom: ana.ends.problem
+  capability: read
+  reason: Know admissible functions.
+- atom: ana.ends.green
+  capability: read
+  reason: Know the case in which nothing stands by itself.

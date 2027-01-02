@@ -16,3 +16,19 @@ source:
   last: 398
 references:
 - grp.permutations.eg-cayley-minimal-degrees
+requires:
+- atom: grp.permutations.regular-representation
+  capability: read
+  reason: The permutations $\lambda(g)$ are the left translations of the regular representation of $Q_8$.
+- atom: grp.permutations.cycle-type-of-a-translation
+  capability: apply
+  reason: Left multiplication by an element of order $4$ gives two $4$-cycles, and by $-1$ gives four transpositions, as the cycle type of a translation gives.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: The parity of these cycles shows that every $\lambda(g)$ is even.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Since all $\lambda(g)$ are even, the image of $Q_8$ lies in $A_8$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The computed $\lambda(i),\lambda(j),\lambda(k),\lambda(-1)$ are written as products of cycles.

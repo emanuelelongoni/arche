@@ -1,0 +1,52 @@
+id: ring.artinian.zero-product.proof
+kind: proof
+cluster: ring-climb
+status: draft
+title: A smallest product, and an element that multiplies itself away
+gist: A smallest product of maximal ideals is equal to its square and lies in every maximal ideal, and then no element
+  can survive multiplication by it.
+body: |-
+  *The argument*
+
+  *Step 1.* Among all products of finitely many maximal ideals there is one, $I$, with $MI=I$ for all maximal ideals $M$, with $I\subseteq M$ for all of them, and with $I^2=I$. The family is not empty, since it contains the empty product $R$. By [[ring.chains.minimal]] it has a member $I$ inside which no other member lies. The products $MI$ and $I^2$ are members inside $I$, so they are equal to $I$. And $I=MI\subseteq M$.
+
+  *Step 2.* If $I\ne0$, there are $a\neq0$ in $R$ and $b\in I$ with $a=ab$. The family of all ideals $J$ with $JI\ne0$ contains $R$. Let $J$ be a member inside which no other lies. As $JI\neq0$, there is $a\in J$ with $aI\ne0$. Then $(a)$ belongs to the family and lies in $J$, so $J=(a)$. The ideal $aI$ lies in $(a)$, and $(aI)I=aI^2=aI\neq0$. So $aI$ belongs to the family as well, and $aI=(a)$. So $a=ab$ for some $b\in I$. As $aI\neq0$, we have $a\ne0$.
+
+  *Step 3.* We have $I=0$. Otherwise take $a$ and $b$ from Step 2. By Step 1 $b$ lies in every maximal ideal, so $1-b$ lies in none. By [[ring.maximal.above]] $1-b$ is a unit. From $a(1-b)=0$ we get $a=0$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.artinian.zero-product
+requires:
+- atom: ring.chains.minimal
+  capability: apply
+  reason: In an Artinian ring each nonempty family of ideals has a smallest member in the sense that no other member
+    lies inside it.
+- atom: ring.maximal.above
+  capability: apply
+  reason: An element that lies in no maximal ideal is a unit.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Among all products of finitely many maximal ideals there is one, $I$, with $MI=I$ for all maximal ideals
+    $M$, with $I\subseteq M$ for all of them, and with $I^2=I$.
+  title: A smallest product
+- id: s2
+  output: If $I\ne0$, there are $a\neq0$ in $R$ and $b\in I$ with $a=ab$.
+  title: An element with a = ab
+  after:
+  - s1
+- id: s3
+  output: We have $I=0$.
+  title: The product is zero
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N9Climb/ArtinianRings.lean
+  declaration: Arche.Lessons.Next.N9Climb.ArtinianRings.zero_product
+  scope: 'The full statement, with the empty product R and the remark that it is 0 only if R = 0. The three steps
+    follow the prose: a minimal product I with MI = I and I^2 = I, an element a = ab with b in I from a minimal
+    ideal J with JI not 0, and the unit 1-b.'

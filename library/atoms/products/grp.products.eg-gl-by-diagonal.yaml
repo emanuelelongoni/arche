@@ -18,3 +18,16 @@ references:
 - grp.linear.sl-normal-in-gl
 - grp.products.semidirect-relabel-factors
 - x.grp.products.internal-semidirect-product.09
+requires:
+- atom: grp.linear.sl-normal-in-gl
+  capability: apply
+  reason: The theorem supplies the normality of $SL_n(F)$ as the kernel of the determinant.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The determinant rules give $\det d_a=a$ and $\det(A\, d_{\det A}^{-1})=1$ in the displayed factorisation.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: Normality of $SL_n(F)$, the trivial intersection $D\cap SL_n(F)=\{I\}$ and the displayed factorisation recognise the internal semidirect product $GL_n(F)=SL_n(F)\rtimes D$.
+- atom: grp.products.semidirect-relabel-factors
+  capability: apply
+  reason: Relabelling $D$ as $F^\ast$ through $d_a\mapsto a$ gives the second isomorphism $GL_n(F)=SL_n(F)\rtimes F^\ast$.

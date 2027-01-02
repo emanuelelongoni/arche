@@ -35,7 +35,7 @@ body: |-
 
   The groups are not isomorphic. In Case 1 the class $3$ has order $4$, so the first subgroup is cyclic and the whole group is cyclic. In Case 2 every one of $1, 8, 13, 20$ squares to $1$, so there is no element of order $4$ at all. The split is the same; the pieces differ.
 
-  There is a rule. In Case 1, $4x$ is the piece of order dividing $3$ and $9x$ is the piece of order dividing $4$: $4 \cdot 7 = 28 \equiv 4$ and $9 \cdot 7 = 63 \equiv 3$, and $4x + 9x = 13x \equiv x$. In Case 2 the same exponents work multiplicatively: $x^4$ is the piece of order dividing $3$ and $x^9$ is the piece of order dividing $4$, since $x^4 x^9 = x^{13} = x$ because $x^{12} = 1$. For $x = 2$: $2^4 = 16$ and $2^9 = 512 \equiv 8$. The numbers $4$ and $9$ are a multiple of $4$ and a multiple of $3$ with $4 + 9 \equiv 1 \pmod{12}$; Proof A below explains why such a rule always exists.
+  There is a rule. In Case 1, $4x$ is the piece of order dividing $3$ and $9x$ is the piece of order dividing $4$: $4 \cdot 7 = 28 \equiv 4$ and $9 \cdot 7 = 63 \equiv 3$, and $4x + 9x = 13x \equiv x$. In Case 2 the same exponents work multiplicatively: $x^4$ is the piece of order dividing $3$ and $x^9$ is the piece of order dividing $4$, since $x^4 x^9 = x^{13} = x$ because $x^{12} = 1$. For $x = 2$: $2^4 = 16$ and $2^9 = 512 \equiv 8$. The numbers $4$ and $9$ are a multiple of $4$ and a multiple of $3$ with $4 + 9 \equiv 1 \pmod{12}$; the Bézout proof below explains why such a rule always exists.
 
   </details>
 source:
@@ -43,3 +43,22 @@ source:
   first: 70
   last: 106
 references: []
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: Case 2 uses the group of classes modulo $21$ prime to $21$ under multiplication, whose twelve elements are listed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The pieces are described as elements whose order divides $4$ or $3$, and the non-isomorphism is detected by the order of the class $3$ and by the absence of elements of order $4$.
+- atom: grp.products.internal-direct-product
+  capability: recognise
+  reason: Each table shows that every element is built in exactly one way from the subgroup of order $4$ and the subgroup of order $3$, so the group is their internal direct product.
+- atom: grp.products.crt
+  capability: apply
+  reason: In Case 1 the cyclic piece of order $4$ and the cyclic piece of order $3$ combine to make the whole group of order $12$ cyclic.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: Case 1 has an element of order $4$ and Case 2 has none, so no isomorphism can exist between the groups.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The question whether the groups are cyclic and the contrast between cyclic and non-cyclic pieces use the definition of a cyclic group.

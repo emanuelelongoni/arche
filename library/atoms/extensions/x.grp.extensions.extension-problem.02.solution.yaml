@@ -19,6 +19,16 @@ references:
 - grp.cosets.quotient-group
 - grp.extensions.transfer
 - tech.check-well-definedness
+requires:
+- atom: grp.extensions.extension
+  capability: apply
+  reason: Because $\iota$ is a homomorphism and injective, $\iota(m)\iota(n)\iota(m)^{-1} = \iota(mnm^{-1})$ and cancellation of $\iota$ is valid.
+- atom: grp.extensions.outer-action
+  capability: apply
+  reason: The defining equation of $\kappa_g$ rewrites $g\,\iota(mnm^{-1})\,g^{-1}$ as $\iota(\kappa_g(mnm^{-1}))$.
+- atom: grp.homs.conjugation-automorphism
+  capability: read
+  reason: The formula $c_m(n)=m n m^{-1}$ that identifies the displayed middle term is the definition of the conjugation map $c_m$ given there.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]]: two lifts of one element of $Q$ give automorphisms that agree up

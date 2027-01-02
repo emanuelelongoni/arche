@@ -1,0 +1,22 @@
+id: prob.averages.lead-changes
+kind: statement
+cluster: prob-averages
+status: draft
+title: The lead changes for ever
+gist: Almost surely heads and tails are level infinitely often, and each side leads by any given number infinitely
+  often.
+body: A fair coin is tossed for ever. Let $D_n$ be the number of heads minus the number of tails among the first
+  $n$ tosses. Then almost surely the sequence $D_1,D_2,\ldots$ takes each integer as a value infinitely often. In
+  particular $D_n=0$ for infinitely many $n$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.chance.endless
+  capability: read
+  reason: The chances of endless fair tossing.
+relations:
+- relation: illuminates
+  target: prob.averages.lead
+  reason: A lead is not paid back on average, and still it is almost surely lost at some time.

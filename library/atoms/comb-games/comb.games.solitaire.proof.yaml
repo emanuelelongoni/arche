@@ -25,6 +25,16 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The invariant takes values in the four-element group $V=\{0,a,b,c\}$ with $x+x=0$ and $a+b=c$, and uses its addition table.
+- atom: nt.division.congruence
+  capability: apply
+  reason: The two colourings are defined by the remainders of $x+y$ and $x-y$ modulo $3$, so consecutive points receive the three colours, and congruence arithmetic gives the final divisibility conditions.
+- atom: nt.division.cancel
+  capability: apply
+  reason: From $2x\equiv0$ modulo $3$, cancellation of the factor $2$ yields that $x$ is divisible by $3$, and likewise for $y$.
 proves: comb.games.solitaire
 parts:
 - id: idea
@@ -49,6 +59,12 @@ steps:
   after:
   - s1
   - s2
+techniques:
+- atom: tech.find-an-invariant-of-the-moves
+  citation: Three neighbours in a line have the colours $a,b,c$ with $a+b=c$ in a group of order four. So a jump
+    does not change the sum of the colours of all pegs, and this sum tells where the last peg can be.
+  distance: 1
+  span: whole
 lean:
   path: lean/Arche/Lessons/Games/Solitaire.lean
   declaration: Arche.Lessons.Games.Solitaire.solitaire

@@ -25,6 +25,16 @@ references:
 - grp.pgroups.false-q8-is-split
 - tech.rule-out-a-complement-by-element-orders
 - x.grp.pgroups.cyclic-maximal-subgroup.07
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: A subgroup $H \ne \{e\}$ of a $p$-group is again a nontrivial $p$-group, so Cauchy's theorem applies to it.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Cauchy's theorem supplies a subgroup of order $p$ first inside a nontrivial subgroup $H$ and then in $G$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: If $P_1 \ne P_2$ both have order $p$, Lagrange forces $P_1 \cap P_2$ to have order $1$.
 annotations:
   technique_note:
   - '[[tech.rule-out-a-complement-by-element-orders]] in (b): every non-trivial subgroup already contains

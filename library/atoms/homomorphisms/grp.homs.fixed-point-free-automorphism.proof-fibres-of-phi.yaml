@@ -3,11 +3,11 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof B of part 1: the fibres of $\varphi$ are cosets.**
+  **Proof of part 1: the fibres of $\varphi$ are cosets.**
 
   *Idea.* Drop the hypothesis and describe the fibres of $\varphi(a) = a^{-1} f(a)$ for any automorphism $f$: they are the right cosets of the subgroup of fixed points of $f$. Then $\varphi$ takes as many values as there are such cosets, and when only $e$ is fixed that is $|G|$.
 
-  Let $f$ be any automorphism of a group $G$, finite or not, and let $F = \lbrace x \in G : f(x) = x \rbrace$. $F$ is a subgroup ([[grp.foundations.subgroup]]): $f(e) = e$; if $f(x) = x$ and $f(y) = y$ then $f(xy^{-1}) = f(x)f(y)^{-1} = xy^{-1}$. The computation of Proof A, which uses no finiteness, shows, for $a, b \in G$,
+  Let $f$ be any automorphism of a group $G$, finite or not, and let $F = \lbrace x \in G : f(x) = x \rbrace$. $F$ is a subgroup ([[grp.foundations.subgroup]]): $f(e) = e$; if $f(x) = x$ and $f(y) = y$ then $f(xy^{-1}) = f(x)f(y)^{-1} = xy^{-1}$. The computation of the injectivity proof, which uses no finiteness, shows, for $a, b \in G$,
 
   $$\varphi(a) = \varphi(b) \iff b a^{-1} = f(b a^{-1}) \iff b a^{-1} \in F \iff b \in F a .$$
 
@@ -34,9 +34,15 @@ requires:
   reason: Check by the identity and quotient test that the fixed points form a subgroup.
 - atom: grp.homs.hom-preserves-structure
   capability: apply
-  reason: Move inverses and products through the automorphism to recognise equality of twisted products as
-    a fixed-point condition.
+  reason: Move inverses and products through the automorphism to recognise equality of twisted products as a fixed-point
+    condition.
 - atom: grp.cosets.coset
   capability: apply
-  reason: Identify the fibres as right cosets of the subgroup of fixed points and count them in the finite
-    case.
+  reason: Identify the fibres as right cosets of the subgroup of fixed points and count them in the finite case.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/AgreementAndTwistedDifference.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.AgreementAndTwistedDifference.twisted_bijective_by_fibres
+  scope: For a finite group and an automorphism f fixing only the identity, the map sending a to the product of
+    its inverse and f(a) is a bijection. Lemmas in the same file show, for any automorphism of any group, that the
+    fibres are the right cosets of the subgroup of fixed points and that the number of values is its index; with
+    a trivial subgroup this gives as many values as elements.

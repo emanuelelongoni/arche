@@ -40,6 +40,16 @@ references:
 - tech.distinguish-by-an-invariant
 - tech.distinguish-by-an-invariant.eg-divisibility-in-groups-of-fractions
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.homs.isomorphic-groups
+  capability: apply
+  reason: An isomorphism $\varphi\colon G\to H$ carries $pG$ onto $pH$, so the set of primes with $pG=G$ is unchanged.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: Unique factorisation gives $m=\prod p^{\alpha_p}$ and shows that if a prime $p$ divides $m^k$ then it already divides $m$.
+- atom: nt.division.exponents
+  capability: apply
+  reason: The exponent criterion for divisibility turns $e\beta_p\ge\alpha_p$ into $m\mid n^e$ and then $m^k\mid n^{ek}$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]] for "only if"; [[tech.transport-structure-along-an-isomorphism]]

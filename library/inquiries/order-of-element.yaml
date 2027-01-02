@@ -1,0 +1,37 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: three-orders
+  title: Any three orders
+  question: |-
+    Let $a$ and $b$ be elements of a group with the finite orders $l$ and $m$, and let $ab$ have the order $n$, which may be infinite. Only in part 1 must $a$ and $b$ commute, and only in part 2 they must not.
+
+    1. Let $a$ and $b$ commute. What must be true of $l$, $m$ and $n$? Find all $n$ that are possible for $l = 4$ and $m = 6$.
+    2. Now let them not commute. Let a program take permutations of up to seven points at random, and collect which triples $(l, m, n)$ occur. Which triples of numbers greater than $1$ are missing? For some of them find out why: your sample was too small, seven points are too few, or there is no such pair in any group.
+    3. Take $l = m = 2$. Which $n$ are possible, and what do $a$ and $b$ generate? Find an example in the plane for each $n$, and one where the order of $ab$ is infinite.
+    4. Draw a triangle on a sphere, in the plane, or in the hyperbolic plane if you know it. Let $r_1$, $r_2$, $r_3$ be the reflections in its three sides, $a = r_1r_2$ and $b = r_2r_3$. What kind of motion are $a$ and $b$, and what is $ab$? Let the angle between the first two sides be $\pi/l$, between the second and the third $\pi/m$, and between the first and the third $\pi/n$, with integers $l, m, n \ge 2$, so $n$ is finite here. For which $(l, m, n)$ is there such a triangle in the plane?
+    5. Let again $l, m, n \ge 2$ be finite, and ask only for $a^l = b^m = (ab)^n = e$. Which group is given by two generators and just these relations, and what has it to do with every other pair that satisfies them? For $(2, 3, 3)$, $(2, 3, 4)$ and $(2, 3, 5)$ look at solids. What happens for $(2, 3, 6)$?
+  good:
+  - "Part 1 has a condition that is necessary, and it is said whether it is enough."
+  - "The table from part 2 says how many pairs were tried."
+  - "In part 4 it is shown with a drawing why $ab$ is a turn, and about which point."
+  note: |-
+    To test part 1, look for elements in $C_4 \times C_6$ and in $C_{12}$. Can the order of $ab$ be smaller than $12$? Take the fourth and the sixth power of $ab$. To test part 2, let your program go through all pairs of elements with the orders $2$ and $3$ on seven points. Does the triple $(2, 3, 7)$ occur? Did your random sample find it?
+  why: |-
+    *Commuting is a strong word.* If two elements commute, their orders say much about the order of the product. How much do they still say if the two do not commute?
+- id: every-cube-is-one
+  title: If every cube is the identity
+  question: |-
+    If $x^2 = e$ for all $x$ in a group, the group is commutative. What does $x^3 = e$ for all $x$ force?
+
+    1. Find a group in which it holds and that is not commutative. Look among the upper triangular matrices with three rows and ones on the diagonal, over a field with three elements.
+    2. Show that in every such group $x$ commutes with each $yxy^{-1}$. Begin with $(xy)^3 = e$ and $(xy^{-1})^3 = e$.
+    3. Suppose that two elements generate the group. What do their commutators commute with? Show that the group has at most $27$ elements.
+    4. Make a table for the laws $x^2 = e$ and $x^3 = e$: how large can a group be that $d$ elements generate? For which $d$ can you prove a bound?
+    5. What would you ask about $x^4 = e$, and about $x^5 = e$? Try to find out what is known, and write down for each statement whether you have proved it, read a proof of it, or only read that it is true.
+  good:
+  - "The example in part 1 is checked for all its elements at once, by a formula."
+  - "The bound in part 3 comes from a normal form for the elements."
+  - "The three kinds of knowledge in part 5 are kept apart."
+  note: |-
+    Two facts, quoted: a group with two generators in which $x^4 = e$ always holds has at most $2^{12}$ elements. William Burnside proved this in 1902, as C. Adelmann and E. Gerbracht write in their paper on [Burnside's letters to Fricke](https://arxiv.org/abs/0712.4296). For two generators and $x^5 = e$ it is an open question whether the group must be finite. This is a part of a question that Burnside asked in 1902. The sources for it are named in the statement on [exponents for which the group is finite](/atom/grp.free.burnside-small-exponents).
+  why: |-
+    *One law, and what follows.* The law is short. How much it forces cannot be seen from its length.

@@ -19,3 +19,25 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The argument is set in $D_4$ and names the elements $r$, $r^2$ and $s$ together with their products.
+- atom: grp.cosets.index
+  capability: read
+  reason: Step 1 asserts that $K$ has index $2$ in $D_4$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Several steps assert normality of subgroups and the final claim concerns normality in $D_4$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Steps 2, 3 and 4 rely on whether $K$ is abelian and on what abelianness implies for conjugations and subgroups.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Steps 4 and 5 assert that subgroups of abelian groups are characteristic and that an automorphism preserves the subgroup.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: Step 4 claims that every automorphism of a group is a conjugation, which is exactly the distinction between automorphisms and inner automorphisms.
+- atom: grp.homs.conjugation-automorphism
+  capability: read
+  reason: Step 5 uses that conjugation by an element restricts to an automorphism of a subgroup preserved by conjugation.

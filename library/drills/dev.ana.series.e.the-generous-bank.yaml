@@ -6,7 +6,7 @@ piles:
   place: after "nobody becomes as rich"
   note: '*Make the factors equal.* Two products of positive numbers are easy to compare if they have equally many factors
     and the same sum, and in one of them all factors are equal. If one factor too few is there, put in a $1$. The product
-    stays the same.'
+    stays the same. The sum grows by $1$, so compare the sums after this.'
   items:
   - id: dev.ana.series.e.the-generous-bank/largest-product
     marks: {purpose: equal-factors, capability: apply, about: [ana.ineq.amgm], needs: [], world: numbers, load: 2, belief: The
@@ -19,7 +19,7 @@ piles:
     answer:
     - 1024
     - 64
-    explanation: With a fixed sum the product is largest if all the numbers are equal. Ten numbers with the sum $20$ have
+    explanation: If it is fixed how many positive numbers there are, and what their sum is, the product is largest if all the numbers are equal. Ten numbers with the sum $20$ have
       the mean $2$, so the product is at most $2^{10} = 1024$. Three numbers with the sum $12$ have the mean $4$, so it
       is at most $4^3 = 64$.
     lean:
@@ -62,8 +62,7 @@ piles:
   title: A limit in every term
   show: 2
   place: after "inequality of Bernoulli"
-  note: '*Is there one ceiling for all $n$?* Look for numbers that do not depend on $n$, that are at least as large as the
-    sizes of the terms, and that have a finite sum. Then nothing can get lost far out.'
+  note: '*Is there one ceiling for all $n$?* Ask how much the terms far out can still make together. Is this as small as you like, for all $n$ at once, if one only goes far enough out?'
   items:
   - id: dev.ana.series.e.the-generous-bank/limit-of-a-heap
     marks: {purpose: one-term-in-the-limit, capability: apply, about: [ana.series.e-limit], needs: [], world: numbers, load: 2,
@@ -82,7 +81,7 @@ piles:
       status: certified
       path: lean/Arche/Drills/Items/TheGenerousBank.lean
       declaration: Arche.Drills.Items.TheGenerousBank.limit_of_a_heap
-      scope: The first expression tends to 1/N exactly for N = 24 and the second exactly for N = 8, among all real N. The
+      scope: The first expression tends to 1/N exactly for N = 24 and the second exactly for N = 8, among all real N. (N = 0 is no exception, since Lean sets 1/0 = 0.) The
         formula for the binomial coefficient, the limit 1 of the product divided by n^4, and the other form of the second
         expression are proved as well.
   - id: dev.ana.series.e.the-generous-bank/nothing-gets-lost
@@ -90,7 +89,7 @@ piles:
       belief: 'If every term goes to 0, the sum does too.'}
     form: choice
     many: true
-    question: For every $n$ and every $k = 1, \dots, n$ let $a_{n,k} \ge 0$ be a number. If $k$ stays the same and $n$ grows,
+    question: For every $n \ge 1$ and every $k = 1, \dots, n$ let $a_{n,k} \ge 0$ be a number. If $k$ stays the same and $n$ grows,
       $a_{n,k}$ goes to $0$. Which further condition is enough for $a_{n,1} + a_{n,2} + \cdots + a_{n,n}$ to go to $0$ as
       well?
     options:
@@ -107,8 +106,8 @@ piles:
     - 1
     - 3
     explanation: If $a_{n,k} \le \frac1{2^k}$, all the terms after the place $m$ are together at most $\frac1{2^m}$, for
-      every $n$, and the first $m$ terms go to $0$ together. If all terms after the place $100$ are $0$, there are at most
-      $100$ terms that go to $0$. For the other two take $a_{n,k} = \frac1n$. This is at most $\frac1k$, because $k \le
+      every $n$, and the first $m$ terms go to $0$ together. If all terms after the place $100$ are $0$, only the first
+      $100$ places count, and the terms there go to $0$ together. For the other two take $a_{n,k} = \frac1n$. This is at most $\frac1k$, because $k \le
       n$, and it is at most $1$. But the sum is always $1$.
     lean:
       status: certified
@@ -123,7 +122,7 @@ piles:
   show: 2
   place: after "Not a fraction"
   note: '*Compare with the denominator.* Up to a certain term the sum is a fraction. How large is its denominator, and how
-    much is missing after this term? What counts is the product of the two.'
+    much is missing after this term? What counts is the product of the two. If the supposed fraction has this denominator too, the product would have to be a whole number.'
   items:
   - id: dev.ana.series.e.the-generous-bank/how-many-terms
     marks: {purpose: bound-what-is-missing, capability: apply, about: [ana.series.e-limit], needs: [], world: numbers, load: 2,
@@ -138,7 +137,7 @@ piles:
     - 6
     - 8
     explanation: $5! \cdot 5 = 600$ and $6! \cdot 6 = 4320$, so for $\frac1{1000}$ one needs $m = 6$. $7! \cdot 7 = 35\,280$
-      and $8! \cdot 8 = 322\,560$, so for $\frac1{100\,000}$ one needs $m = 8$. From $m = 6$ to $m = 8$ there are only two
+      and $8! \cdot 8 = 322\,560$, so for $\frac1{100\,000}$ one needs $m = 8$. (If $m$ grows, $m! \cdot m$ always grows.) From $m = 6$ to $m = 8$ there are only two
       more terms, and the bound becomes more than seventy times smaller.
     lean:
       status: certified
@@ -168,7 +167,7 @@ piles:
     - 2
     explanation: The first is $3(e - 1)$ and the last is $e - 1 - 1 - \frac12$. If one of them were a fraction, $e$ would
       be one too. In the second $\frac1{k(k + 1)} = \frac1k - \frac1{k + 1}$, in the third $\frac k{(k + 1)!} = \frac1{k!}
-      - \frac1{(k + 1)!}$. In both sums everything cancels but the first $1$, and the value is $1$.
+      - \frac1{(k + 1)!}$. In the partial sums everything cancels but the first $1$ and a last term that goes to $0$. So both values are $1$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/TheGenerousBank.lean
@@ -181,13 +180,13 @@ piles:
   show: 2
   place: after "equality only for"
   note: '*Count the payments.* In $\left(1 + \frac xn\right)^n$ the number of factors must fit the size of $\frac xn$. If
-    there are twice as many factors, two years have passed.'
+    $\frac xn$ stays the same and there are twice as many factors, two years have passed.'
   items:
   - id: dev.ana.series.e.the-generous-bank/which-power
     marks: {purpose: other-rates, capability: apply, about: [ana.series.compound-interest], needs: [], world: numbers, load: 2,
       belief: The limit is always e.}
     form: numbers
-    question: If $n$ grows, the expression goes to $e^N$. What is $N$?
+    question: If $n$ grows, the expression goes to $e^N$. Which real number is $N$?
     rows:
     - $\left(1 + \dfrac1{2n}\right)^{6n}$
     - $\left(1 + \dfrac3n\right)^{2n}$
@@ -224,7 +223,7 @@ piles:
     - 2
     - 3
     explanation: 'In $1 + t \le e^t$ put $t = -x$ for the first and $t = x^2$ for the last. The third holds because $x <
-      1 + x \le e^x$. The second fails for $x = -3$: on the left stands $4$, on the right $e^{-6}$. From $a \le b$ follows
+      1 + x \le e^x$. The second fails for $x = -3$: on the left stands $4$, on the right $e^{-6}$, which is less than $1$. From $a \le b$ follows
       $a^2 \le b^2$ if $a \ge 0$. If $a$ is negative, this can fail.'
     lean:
       status: certified

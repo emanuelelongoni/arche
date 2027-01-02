@@ -1,0 +1,36 @@
+id: comb.colours.false-polynomial-knows.witness
+kind: witness
+cluster: comb-colours
+status: draft
+title: A path and a star
+gist: All trees with the same number of vertices have equally many colourings.
+body: |-
+  *The example*
+
+  Take the path with four vertices and the star, in which one vertex is joined to three others. Both are trees. By [[comb.graphs.chromatic-polynomial]] both have $q(q-1)^3$ colourings with $q$ colours. In the star some vertex has three neighbours, and in the path none has. So no bijection carries the one to the other.
+
+  *Where the argument breaks*
+
+  For a tree one colours the vertices one after another, beginning anywhere and always going on to a neighbour of a coloured vertex. Each new vertex has exactly one coloured neighbour, wherever it hangs. So the number of colourings does not see the shape of the tree.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: comb.colours.false-polynomial-knows
+requires:
+- atom: comb.graphs.chromatic-polynomial
+  capability: apply
+  reason: Its part (b) gives the polynomial of every tree.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/Next/N7Colours/Puzzle.lean
+  declaration: Arche.Lessons.Next.N7Colours.Puzzle.pathAndStar
+  scope: 'The claim is refuted by the path and the star with four vertices: both are trees, both have q(q-1)^3 colourings
+    by part (b) of the certified theorem on the chromatic polynomial, and a bijection would give some vertex of
+    the path three neighbours. The reason is included for every tree: a new vertex with a neighbour in a connected
+    set of coloured vertices has exactly one neighbour in it. The count q(q-1)^(n-1) itself is taken from the cited
+    theorem and not derived again from this remark.'

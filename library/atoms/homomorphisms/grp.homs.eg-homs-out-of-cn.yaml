@@ -13,3 +13,16 @@ source:
 references:
 - grp.homs.homs-from-cyclic
 - grp.homs.homs-from-cyclic.proof-factor-through-z-mod-n
+requires:
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: The bijection between homomorphisms $C_n \to H$ and elements $h$ with $h^n=e$ is this theorem.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The example takes $C_n=\langle a\rangle$ to be cyclic of order $n$ and later uses $C_4$ and $C_6$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The count of elements $h\in S_3$ with $h^4=e$ uses the elements and orders in this data sheet.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The two $3$-cycles are excluded because an element satisfying $h^4=e$ has order dividing $4$.

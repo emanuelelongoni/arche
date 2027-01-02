@@ -1,0 +1,30 @@
+id: ana.recurrence.boole
+kind: statement
+cluster: ana-recurrence
+status: draft
+title: Subtract the reciprocal
+gist: The map that subtracts from a number its reciprocal keeps the length on the infinite line, and yet every start
+  comes back to the middle.
+body: |-
+  (Boole's map) Let $T:\mathbb R\to\mathbb R$ with $T(x)=x-\frac1x$ for $x\ne0$ and $T(0)=0$. Let $A=[-1,1]$.
+
+  (a) The map $T$ preserves length.
+
+  (b) For every $x\in\mathbb R$ there is $n\ge1$ with $T^n(x)\in A$.
+
+  (c) For $x\in A$ with $x\ne0$ we have $r_A(x)\ge\frac1{2x^2}-\frac12$. So the integral of $r_A$ over $A$ is infinite.
+
+  (d) If $B\subseteq\mathbb R$ is a Borel set, then almost every point of $B$ returns to $B$ infinitely often.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.recurrence.words
+  capability: read
+  reason: It defines the return time and says what it means to keep a measure.
+relations:
+- relation: illuminates
+  target: ana.measure.false-recurrence
+  reason: There a map of the line that keeps length loses every point. Here such a map brings almost every point
+    back.

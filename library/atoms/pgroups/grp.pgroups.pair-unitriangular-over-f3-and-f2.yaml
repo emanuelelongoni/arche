@@ -43,3 +43,25 @@ references:
 - grp.foundations.exponent-two-abelian
 - grp.pgroups.order-p-cubed
 - grp.zoo.d4
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The answer identifies the centre as the elements $(0,0,c)$ in both cases.
+- atom: grp.abelian.exponent-of-a-group
+  capability: read
+  reason: The answer refers to exponent $p$ for odd $p$ and exponent $4$ when $p=2$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The calculation lists the orders $1$, $2$, $3$ and $4$ of the elements of the two groups.
+- atom: comb.count.binomial-theorem
+  capability: read
+  reason: The computation of $g^p$ from $I+N$ uses the binomial expansion because $I$ and $N$ commute.
+- atom: grp.zoo.d4
+  capability: recognise
+  reason: The orders $4$ and $2$, together with $vuv^{-1}=u^{-1}$, identify the order-$8$ example as $D_4$.
+- atom: grp.foundations.exponent-two-abelian
+  capability: apply
+  reason: The answer uses that a group in which every element squares to $e$ is abelian, so no non-abelian order-$8$ group has exponent $2$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The two cases are the upper unitriangular groups $U_3(\mathbb F_3)$ and $U_3(\mathbb F_2)$ defined there.

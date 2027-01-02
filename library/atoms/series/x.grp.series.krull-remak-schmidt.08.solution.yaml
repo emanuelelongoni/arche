@@ -46,6 +46,25 @@ references:
 - grp.series.cancellation-and-roots
 - tech.count-elements-by-order
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.products.homs-out-of-product
+  capability: apply
+  reason: It describes a homomorphism from the product $V_4$ as a pair of homomorphisms from its two factors with commuting images.
+- atom: grp.products.maps-into-product
+  capability: apply
+  reason: It turns a homomorphism into a product into a pair of maps into the factors, so the counts multiply.
+- atom: grp.homs.homs-from-finite-cyclic
+  capability: apply
+  reason: It says a homomorphism from a finite cyclic group is fixed by the image of a generator with the required order, which gives the $C_2$ and $C_4$ counts.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: It identifies $V_4$ as the product of two order-two subgroups used in the pair count.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: It gives the elements, their orders and the multiplication rule of $D_4$, from which the power and commuting-pair counts are obtained.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: It gives the multiplication and element orders of $Q_8$ needed for the corresponding power and commuting-pair counts.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]]: homomorphisms from a cyclic group are counted as solutions of $x^d
@@ -53,4 +72,4 @@ annotations:
     by isomorphism.'
   related_uses:
   - '[[grp.products.cancellation.proof-divide-the-hom-counts]]; [[grp.products.eg-hom-counts-of-cyclic-products]];
-    Proof B of [[grp.series.cancellation-and-roots]].'
+    the homomorphism-counting proof of [[grp.series.cancellation-and-roots]].'

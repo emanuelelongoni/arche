@@ -18,3 +18,16 @@ source:
   last: 435
 references:
 - grp.order.isomorphism-invariants
+requires:
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: An automorphism of $(\mathbb{Z},\le)$ is an order isomorphism of this ordered set with itself.
+- atom: grp.order.covering-and-hasse
+  capability: read
+  reason: The definition of covering identifies $m+1$ as the only element covering $m$ in $\mathbb{Z}$.
+- atom: grp.order.isomorphism-invariants
+  capability: apply
+  reason: Statement 3 carries the cover relation, so $f(m+1)$ covers $f(m)$ and therefore $f(m+1)=f(m)+1$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The assignment $c \mapsto (m \mapsto m+c)$ is checked as an isomorphism from the additive group $\mathbb{Z}$ onto the group of order automorphisms of $\mathbb{Z}$.

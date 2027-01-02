@@ -1,0 +1,45 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: the opening
+  claim: The equation x^2 + y^2 = 3z^2 + 21w^2 has only the solution zero in Q_3, and a solution other than zero in R and in Q_p for every prime p other
+    than 3.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevNtQuadraticHasseMinkowskiOneNewPrime1/Opening.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevNtQuadraticHasseMinkowskiOneNewPrime1.Opening.certificate
+    scope: "Only zero solves the displayed four-variable equation over Q₃, by rescaling w by a square root of 7 and applying the anisotropic form for −1. Gives nonzero points over the reals, Q₂ and every other odd completion."
+- id: m2
+  place: '"What each place demands"'
+  claim: 'Let t be other than 0. At p = 3: both x^2+y^2 and 3z^2+7w^2 take the value t in Q_3 iff t is a square in Q_3. At p = 7: both take the value t
+    in Q_7 iff t is 3 times a square. At p = 2: both take the value t in Q_2 iff t is 2 or 10 times a square. In R: iff t > 0. None of 1, 2, 3, 6, 7, 14,
+    21, 42 satisfies all of these conditions.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevNtQuadraticHasseMinkowskiOneNewPrime1/LocalValues.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevNtQuadraticHasseMinkowskiOneNewPrime1.LocalValues.certificate
+    scope: "All four equivalences for every nonzero t in the indicated completion and exclusion of all eight listed integers. Uses Hilbert symbol formulas for necessity and explicit witnesses at two."
+- id: m3
+  place: '"One new prime"'
+  claim: Let l be a prime with l = 1 mod 4, l = 2 mod 3 and l = 3, 5 or 6 mod 7. Then x^2 + y^2 = 2l s^2 and 3z^2 + 7w^2 = 2l s^2 both have a solution other
+    than zero in Q. The smallest such primes are 5 and 17. 3^2+1^2 = 10 = 3+7.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevNtQuadraticHasseMinkowskiOneNewPrime1/Prime.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevNtQuadraticHasseMinkowskiOneNewPrime1.Prime.certificate
+    scope: "For every prime in the prescribed residue classes, solves both ternary equations over the rationals via the local tests and the last-place theorem. Proves that 5 and 17 are exactly the qualifying primes through 17 and checks the numerical equalities."
+- id: m4
+  place: '"Five and more", the example'
+  claim: There are integers x, y, z, u, w, not all 0, with 3x^2 + 5y^2 + 7z^2 + 1001u^2 = 2027w^2.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevNtQuadraticHasseMinkowskiOneNewPrime1/Example.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevNtQuadraticHasseMinkowskiOneNewPrime1.Example.certificate
+    scope: "Exhibits the nonzero integer tuple (3,20,0,0,1) and checks the five-variable equality."
+- id: m5
+  place: '"Three squares"'
+  claim: A positive integer n is a sum of three squares of rational numbers if and only if n is not of the form 4^k(8m+7) with integers k, m >= 0.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevNtQuadraticHasseMinkowskiOneNewPrime1/ThreeSquares.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevNtQuadraticHasseMinkowskiOneNewPrime1.ThreeSquares.certificate
+    scope: "For every positive integer n, proves representation by three rational squares iff n is not 4^k(8m+7) for nonnegative k and m. Uses the 2-adic obstruction modulo eight and the existing Hasse–Minkowski sufficiency proof."

@@ -12,13 +12,23 @@ source:
   last: 151
 references:
 - grp.nilpotent.eg-stability-group-of-a-flag
+requires:
+- atom: grp.nilpotent.stability-group
+  capability: read
+  reason: The object $\mathrm{St}(\mathcal{G})$ and the $n$-step chain $\mathcal{G}$ are defined there.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The conclusion gives a bound on the nilpotency class of $\mathrm{St}(\mathcal{G})$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis that the chain is normal uses normality of subgroups.
 relations:
 - relation: generalises
   target: grp.nilpotent.unitriangular-nilpotent
   reason: The upper unitriangular group U_n(F_p) is the stability group of the complete flag in F_p^n,
-    so the theorem gives its class bound n - 1; the subgroups A_j of Proof B are then the subgroups of
+    so the theorem gives its class bound n - 1; the subgroups A_j of the filtration proof are then the subgroups of
     matrices whose first j - 1 superdiagonals vanish.
 - relation: uses
   target: grp.nilpotent.three-subgroups-lemma
-  reason: The induction step of Proof A is one application of the lemma in the semidirect product of G
+  reason: The induction step of the commutator proof is one application of the lemma in the semidirect product of G
     by the stability group.

@@ -1,0 +1,29 @@
+.who {
+  display: grid;
+  grid-template-columns: 3.2em repeat(var(--n), minmax(0, 60px));
+  gap: 6px;
+  align-items: center;
+}
+.who__task {
+  text-align: center;
+  color: var(--ink-3);
+}
+.who button {
+  height: 46px;
+  padding: 0;
+  font: inherit;
+  font-feature-settings: "lnum";
+  color: var(--ink-4);
+  background: none;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-md);
+  cursor: pointer;
+}
+.who button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--air-2);
+}
+.who button[data-now] {
+  color: var(--air);
+  background: var(--canopy);
+}

@@ -15,20 +15,29 @@ source:
 solves: x.grp.zoo.dihedral-groups.05
 techniques:
 - atom: tech.detect-in-a-concrete-model
-  citation: '[[tech.detect-in-a-concrete-model]]: the elements are shown to be different by computing
-    their images in a group of permutations.'
+  citation: '[[tech.detect-in-a-concrete-model]]: the elements are shown to be different by computing their images
+    in a group of permutations.'
 references:
 - grp.free.free-group
 - grp.zoo.dn
 - grp.zoo.dn-presentation-rotation-reflection.proof-map-onto-the-polygon-group
 - grp.zoo.q8
 - tech.detect-in-a-concrete-model
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The definition gives $\rho(v_x)=v_{x+1}$ and $\sigma(v_x)=v_{-x}$, from which the maps $\pi_{\rho^k}$ and $\pi_{\sigma\rho^k}$ are computed.
 annotations:
   technique_note:
-  - '[[tech.detect-in-a-concrete-model]]: the elements are shown to be different by computing their images
-    in a group of permutations.'
+  - '[[tech.detect-in-a-concrete-model]]: the elements are shown to be different by computing their images in a
+    group of permutations.'
   related_uses:
-  - The lower bound in [[grp.zoo.dn-presentation-rotation-reflection.proof-map-onto-the-polygon-group]];
-    the proof that the eight elements of the quaternion group are distinct, by matrices ([[grp.zoo.q8]]);
-    the proof that a free group on two letters is not abelian, by mapping it onto a non-abelian group
-    ([[grp.free.free-group]]).
+  - The lower bound in [[grp.zoo.dn-presentation-rotation-reflection.proof-map-onto-the-polygon-group]]; the proof
+    that the eight elements of the quaternion group are distinct, by matrices ([[grp.zoo.q8]]); the proof that a
+    free group on two letters is not abelian, by mapping it onto a non-abelian group ([[grp.free.free-group]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B17.lean
+  declaration: Arche.Lessons.Sol.L8.B17.dn05
+  scope: For n at least 3 the 2n maps of Z/n are distinct and so are the 2n elements of the polygon's symmetry group,
+    via the action on vertex labels; for n = 2 the list has two maps, and DihedralGroup 2 has order 4 and no faithful
+    action on two labels.

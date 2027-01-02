@@ -1,0 +1,46 @@
+id: top.orbits.false-every-step.witness
+kind: witness
+cluster: top-orbits
+status: draft
+title: Turning the line round
+gist: The way from a point to its mirror image leads through zero, and nobody who arrives at zero can leave it.
+body: |-
+  *The example*
+
+  Let $T(x)=-x$. It is its own inverse, and it is continuous.
+
+  *Why it refutes the claim*
+
+  Suppose that $\varphi$ is a flow on $\mathbb R$ with $\varphi_1=T$. The function $t\mapsto\varphi_t(1)$ is continuous, with the value $1$ at $t=0$ and $-1$ at $t=1$. So there is $s$ with $\varphi_s(1)=0$. Now
+  $$\varphi_s(-1)=\varphi_s(\varphi_1(1))=\varphi_1(\varphi_s(1))=T(0)=0=\varphi_s(1).$$
+  But $\varphi_s$ is injective, because $\varphi_{-s}$ is its inverse, and $1\ne-1$. This is a contradiction.
+
+  *Where the argument breaks*
+
+  One would like to move each point on the straight way from $x$ to $-x$. All these ways pass through $0$ at the same time, and there the points can no longer be told apart. In the plane there is room. Turning the plane about the origin is a flow, and halfway through a full turn every point is at its mirror image.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: top.orbits.false-every-step
+requires:
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: A continuous path from a positive to a negative number passes through zero.
+- atom: top.orbits.flow
+  capability: apply
+  reason: Use the rule for sums of times.
+parts:
+- id: the-example
+  title: The example
+- id: why-it-refutes-the-claim
+  title: Why it refutes the claim
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/Next/N14Orbits/FalseEveryStep.lean
+  declaration: Arche.Lessons.Next.N14Orbits.FalseEveryStep.false_every_step
+  scope: 'The negation of the claim, with the homeomorphism x -> -x of the line, its own inverse, as the counterexample;
+    the proof is that of the prose, by the intermediate value theorem and the injectivity of the flow at a fixed
+    time. Also formalised: the straight ways from x to -x are all at 0 at the time 1/2, and in the plane z -> -z
+    is the time-one map of the flow that turns by the angle pi t.'

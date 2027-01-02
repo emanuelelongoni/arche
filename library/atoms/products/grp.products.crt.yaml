@@ -20,6 +20,19 @@ source:
   first: 143
   last: 154
 references: []
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The map $\theta$ goes between the additive groups of residue classes $\mathbb{Z}/mn$, $\mathbb{Z}/m$ and $\mathbb{Z}/n$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The target $\mathbb{Z}/m \times \mathbb{Z}/n$ of $\theta$ is a direct product with componentwise addition.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: Part (b) says exactly when the homomorphism $\theta$ is an isomorphism.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: One of the equivalent conditions is that $\mathbb{Z}/m \times \mathbb{Z}/n$ is cyclic.
 relations:
 - relation: uses
   target: grp.products.order-in-product
@@ -31,5 +44,5 @@ relations:
     coprime orders m and n, and its order mn is what that theorem gives.
 - relation: uses
   target: grp.products.order-in-product
-  reason: Proof A decides whether Z/m x Z/n is cyclic from the order lcm(m, n) of (1, 1), which is given
+  reason: The order proof decides whether Z/m x Z/n is cyclic from the order lcm(m, n) of (1, 1), which is given
     by that theorem.

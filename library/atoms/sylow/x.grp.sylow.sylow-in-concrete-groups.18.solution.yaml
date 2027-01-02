@@ -29,9 +29,43 @@ references:
 - grp.sylow.binomial-congruence
 - grp.sylow.sylow-of-sn
 - tech.compute-order-by-orbit-and-stabiliser
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Transitivity on the $m$-element subsets uses that all bijections of the $n$ points are available in $S_n$.
+- atom: grp.actions.induced-actions
+  capability: read
+  reason: The first step uses the action of $S_n$ on the $m$-element subsets, with $Y$ as the stabiliser of one subset.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: The orbit-stabiliser index formula gives the index equal to the number of subsets of size $m$.
+- atom: comb.count.binomial
+  capability: apply
+  reason: The index is the binomial coefficient counting $m$-element subsets.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Since $P \le Y \le S_n$, the tower law gives $[S_n:P]=[S_n:Y][Y:P]$, so $[S_n:Y]$ divides $[S_n:P]$.
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: This shows that $[S_n:P]$ is prime to $p$ and identifies subgroups of full $p$-power order as Sylow.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The converse uses $|Y|=n!/[S_n:Y]$ to compare the $p$-part of $Y$ with that of $n!$.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The factor $n!$ in the order calculation is the order of $S_n$.
+- atom: grp.sylow.existence
+  capability: apply
+  reason: The converse needs a Sylow $p$-subgroup of $Y$ to exist before its order can be checked.
+- atom: grp.sylow.sylow-of-sn
+  capability: apply
+  reason: The formula for the exponent of $p$ in the binomial coefficient comes from the theorem on Sylow subgroups of symmetric groups.
+- atom: nt.division.exponents
+  capability: apply
+  reason: The calculation with the exponent of $p$ in factorials and in the binomial coefficient uses the arithmetic of prime exponents.
 annotations:
   technique_note:
   - '[[tech.compute-order-by-orbit-and-stabiliser]].'
   related_uses:
   - Part (a) is the general fact that a subgroup contains a Sylow $p$-subgroup exactly when its index
-    is prime to $p$, used in Proof B of [[grp.sylow.sylow-of-sn]]; the congruence behind it is [[grp.sylow.binomial-congruence]].
+    is prime to $p$, used in the block proof of [[grp.sylow.sylow-of-sn]]; the congruence behind it is [[grp.sylow.binomial-congruence]].

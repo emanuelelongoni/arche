@@ -14,3 +14,26 @@ refutes: grp.linear.false-psl-equals-pgl
 references:
 - grp.linear.projective-groups
 - grp.linear.psl-inside-pgl
+requires:
+- atom: grp.linear.projective-groups
+  capability: apply
+  reason: The order formulas give $|PSL_2(\mathbb{F}_3)|=24/2=12$ and $|PGL_2(\mathbb{F}_3)|=48/2=24$, so the groups have different sizes.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: This theorem supplies the value $|GL_2(\mathbb{F}_3)|=48$ used in the numerator for $PGL_2(\mathbb{F}_3)$.
+- atom: grp.linear.order-of-sl
+  capability: apply
+  reason: This theorem supplies the value $|SL_2(\mathbb{F}_3)|=24$ used in the numerator for $PSL_2(\mathbb{F}_3)$.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The concrete check uses that $s\in SL_2(\mathbb{F}_3)$ means $\det s=1$.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The determinant computation in the witness uses that every matrix $s\cdot cI$ with $s\in SL_2(\mathbb{F}_3)$ has determinant $c^2=1$, while $\det\mathrm{diag}(2,1)=2$.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B11.lean
+  declaration: Arche.Lessons.Sol.L4.B11.psl_not_pgl
+  scope: PSL2(F3) has order 12 and PGL2(F3) order 24, the class of diag(2,1) is not in the image of SL2, and every
+    s times cI has determinant 1; over every finite field and n at least 1 the image of SL_n in PGL_n has index
+    gcd(n,q-1) and is everything exactly when that gcd is 1. The remark on n-th roots of the determinant is left
+    out.

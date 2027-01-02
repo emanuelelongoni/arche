@@ -9,3 +9,13 @@ source:
   first: 487
   last: 512
 references: []
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The hypothesis and conclusion concern a subnormal subgroup of defect $d$, so its definition fixes $H$ and the defect.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $N$ is assumed normal in $G$, so the statement uses the definition of a normal subgroup.
+- atom: grp.cosets.subgroup-times-normal
+  capability: read
+  reason: The object $HN$ must be read as the product of the subgroup $H$ with the normal subgroup $N$, which is a subgroup.

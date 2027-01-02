@@ -35,8 +35,16 @@ annotations:
 requires:
 - atom: grp.homs.correspondence
   capability: apply
-  reason: Transfer the interval of normal subgroups above M to the normal subgroup lattice of the quotient
-    while preserving both strict inequalities.
+  reason: Transfer the interval of normal subgroups above M to the normal subgroup lattice of the quotient while
+    preserving both strict inequalities.
 - atom: grp.homs.simple-group
   capability: interpret
   reason: Identify simplicity as nontriviality with no normal subgroup strictly between the two extremal subgroups.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/NormalSubgroupsAndAutomorphisms.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.NormalSubgroupsAndAutomorphisms.maximal_normal_subgroups
+  scope: The equivalence of part 1 for any group, and both sentences of part 2 for finite groups. As in the prose,
+    preimages match the normal subgroups strictly between M and G with those strictly between the trivial subgroup
+    and G/M, and part 2 takes a member of largest order above N. The basic facts on images and preimages under the
+    projection come from Mathlib; the closing remarks on other classes of groups and on maximal subgroups are left
+    out.

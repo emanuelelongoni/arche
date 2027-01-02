@@ -29,6 +29,34 @@ references:
 - grp.homs.quotient-universal-property
 - tech.extend-a-homomorphism-one-element-at-a-time
 - tech.fibres-are-cosets
+requires:
+- atom: grp.zoo.circle
+  capability: apply
+  reason: The roots-of-unity and circle facts show that $\overline{t}\mapsto e^{2\pi i t}$ is well defined, injective and has as image all roots of unity.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: For $N=|G|$ the order of every element divides $N$, so $\chi(g)^N=\chi(Ng)=1$ in the surjectivity argument.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The equality $\chi(g)^N=\chi(Ng)=1$ uses that a homomorphism respects powers and sends the identity to $1$.
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The definition of $\mathbb{Q}/\mathbb{Z}$ supplies the classes $\overline{t}$ used to define the homomorphisms $f$ and their extensions.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $G/H$ is used to count the homomorphisms that vanish on $H$.
+- atom: grp.abelian.homomorphisms-into-divisible-extend
+  capability: apply
+  reason: Since $\mathbb{Q}/\mathbb{Z}$ is divisible, every homomorphism $H \to \mathbb{Q}/\mathbb{Z}$ extends to $G$, so the restriction map is surjective in (b).
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: The kernel of restriction consists of homomorphisms vanishing on $H$, which correspond to homomorphisms $G/H \to \mathbb{Q}/\mathbb{Z}$.
+- atom: grp.abelian.dual-group
+  capability: apply
+  reason: The dual-group theorem gives $|\widehat{G/H}|=|G/H|=[G:H]$ for the finite abelian group $G/H$.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: The extensions of a fixed homomorphism $f_0$ form a fibre of the restriction map, hence a coset of its kernel, so their number is the size of that kernel.
 annotations:
   technique_note:
   - '[[tech.extend-a-homomorphism-one-element-at-a-time]]; [[tech.fibres-are-cosets]] for the count.'

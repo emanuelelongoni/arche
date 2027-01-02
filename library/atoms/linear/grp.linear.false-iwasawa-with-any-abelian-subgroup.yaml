@@ -17,3 +17,34 @@ source:
   first: 520
   last: 530
 references: []
+requires:
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: read
+  reason: The false claim begins with an action of $G$ that is primitive.
+- atom: grp.actions.kernel-of-transitive-action
+  capability: read
+  reason: The kernel $K$ in the claim and the value $K = \lbrace e \rbrace$ in the witness both use the kernel of an action.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The hypothesis and the witness concern the stabiliser of a point and the subgroup $S_3$ fixing $4$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion quantifies over normal subgroups, and the witness uses that $V_4$ is normal while $A$ is not normal in $S_3$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The conclusion mentions $G'$, and the witness compares it with $S_4' = A_4$.
+- atom: grp.solvable.perfect-group
+  capability: read
+  reason: The second conclusion of the claim is stated under the assumption that the group is perfect.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The conclusion that $G/K$ is simple uses the quotient group by the kernel.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The conclusion says that $G/K$ is simple, and the witness shows that the conclusion fails for $S_4$.
+- atom: grp.linear.eg-s4-on-four-points
+  capability: apply
+  reason: The first witness needs the natural action of $S_4$ on $\lbrace 1, 2, 3, 4 \rbrace$ to be faithful and primitive.
+- atom: grp.permutations.transposition-graph
+  capability: apply
+  reason: The six conjugates of $(1\,2)$ are the transpositions and generate $S_4$.

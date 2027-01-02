@@ -17,6 +17,22 @@ source:
   first: 163
   last: 173
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Statements 1 to 3 are claimed for a finite $p$-group.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $A$ is chosen among the normal subgroups of $G$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: '$A$ is maximal among the normal subgroups that are abelian.'
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The main statement is $C_G(A) = A$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Statement 2 embeds $G/A$ into $\mathrm{Aut}(A)$.
 relations:
 - relation: uses
   target: grp.pgroups.normal-meets-centre

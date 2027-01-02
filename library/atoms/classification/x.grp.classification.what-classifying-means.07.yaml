@@ -17,3 +17,16 @@ task:
   form: prove
 references:
 - grp.classification.standard-invariants
+requires:
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The first group is the additive group $\mathbb{Q}$, and the second is built from it.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $\mathbb{Q}\times\mathbb{Q}$ is the direct product in which pairs are added coordinatewise.
+- atom: grp.classification.standard-invariants
+  capability: state
+  reason: Part (a) asks that the two groups agree on each of the five invariants stated in that theorem.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (b) asks to show that $\mathbb{Q}$ and $\mathbb{Q}\times\mathbb{Q}$ are not isomorphic.

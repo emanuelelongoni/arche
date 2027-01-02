@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: It fixes the symmetric group $S_7$ whose Sylow $7$-subgroups are being counted.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: It fixes what a Sylow $7$-subgroup of $S_7$ is.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: It fixes the normalisers whose order is asked for.

@@ -28,10 +28,36 @@ references:
 - grp.permutations.sign
 - grp.zoo.s3
 - tech.act-on-itself-by-translation
+requires:
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The products in part (a) are read from the multiplication table of $S_3$, including $b a^i=a^{-i}b$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The proof measures the length of every cycle of $\lambda_g$ by the order $|g|$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The proof discusses the cycle of $\lambda_g$ through $x$, its points and its length.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: The sign formula $(-1)^{|g|-1}$ for a cycle is used to decide when $\lambda_g$ is odd.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The sign of a product of disjoint cycles is the product of their signs, so $\lambda_b$ with three transpositions is odd.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The answer to (c) uses that $A_6$ consists of the even permutations, so an odd $\lambda_b$ keeps the image outside $A_6$.
 annotations:
   technique_note:
-  - '[[tech.act-on-itself-by-translation]]: the group permutes its own elements by left multiplication,
-    and the action has no fixed points.'
+  - '[[tech.act-on-itself-by-translation]]: the group permutes its own elements by left multiplication, and the
+    action has no fixed points.'
   related_uses:
-  - The proof of Cayley's theorem ([[grp.permutations.cayley]]); the parity argument in (c) shows that
-    a group of order $2m$ with $m$ odd has a normal subgroup of index $2$ ([[grp.permutations.sign]]).
+  - The proof of Cayley's theorem ([[grp.permutations.cayley]]); the parity argument in (c) shows that a group of
+    order $2m$ with $m$ odd has a normal subgroup of index $2$ ([[grp.permutations.sign]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B32.lean
+  declaration: Arche.Lessons.Sol.L8.B32.s3_12
+  scope: The permutations lambda_a and lambda_b, the cycle types of all lambda_g, the statement for every finite
+    group (cycles are right cosets of length |g|, |G|/|g| of them, parity criterion), lambda_b odd so the image
+    is not in A_6, that lambda is an injective homomorphism, no fixed points and 6 of 720. The pointer to Cayley's
+    theorem and the related use about index 2 subgroups are left out.

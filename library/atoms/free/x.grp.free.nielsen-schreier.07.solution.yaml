@@ -33,6 +33,22 @@ references:
 - grp.free.eg-kernel-onto-s3
 - grp.free.symmetric-group-presentation
 - tech.rewrite-along-a-transversal
+requires:
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The six elements $e,\sigma,\tau,\sigma\tau,\tau\sigma,\sigma\tau\sigma$ and the products used in the table are read off from $S_3$.
+- atom: grp.free.schreier-transversal
+  capability: recognise
+  reason: The set $T=\lbrace \epsilon,a,b,ab,ba,aba \rbrace$ is recognised as a Schreier transversal because it has one word for each element of $S_3$ and is prefix-closed.
+- atom: grp.free.schreier-basis
+  capability: apply
+  reason: The subsequent table of $\gamma(t,a)$ and $\gamma(t,b)$ uses the Schreier-basis definition and yields the seven free-basis elements.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: The six distinct images under $\varphi$ show that the six elements of $T$ lie in the six distinct cosets of the kernel.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Simplifying the displayed expressions such as $bab\,(aba)^{-1}$ uses the formula for the inverse of a product.
 annotations:
   technique_note:
   - '[[tech.rewrite-along-a-transversal]].'

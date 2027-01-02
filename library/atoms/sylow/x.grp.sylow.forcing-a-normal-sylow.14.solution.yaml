@@ -56,6 +56,37 @@ references:
 - tech.realise-inside-a-concrete-group
 - tech.tabulate-and-guess
 - tech.use-the-smallest-prime-divisor
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The counting condition on the index $4p + 1$ is what gives $n_p \in \lbrace 1, 4p + 1 \rbrace$ and the lists used at $105$.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: Two subgroups of prime order meet in $\lbrace e \rbrace$, which supports the counts $21 \cdot 4 = 84$ and $15 \cdot 6 = 90$.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: It is what makes $NR$ a subgroup of order $35$ once one of $P_5$ and $P_7$ is normal.
+- atom: grp.actions.smallest-prime-index
+  capability: apply
+  reason: The subgroup $NR$ has index $3$, the smallest prime dividing $105$, so the theorem makes it normal.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: It says every Sylow $5$-subgroup of $G$ is a conjugate of $P_5$, hence lies in the normal subgroup $NR$.
+- atom: grp.sylow.arithmetic-condition
+  capability: read
+  reason: The assertion that order $35$ is forced at $5$ and at $7$ uses the definition of an order being forced at a prime.
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: It supplies the cyclic conclusion for order $35$ and the existence of a non-abelian group of order $pq$ with $n_p = q$.
+- atom: grp.sylow.affine-group-of-order-pq
+  capability: recognise
+  reason: The maps $x \mapsto ax + b$ modulo $13$ with $a \in \lbrace 1, 3, 9 \rbrace$ are the affine group case used to get $n_3 = 13$.
+- atom: grp.foundations.finite-cyclic-subgroups-by-order
+  capability: apply
+  reason: It supplies the unique subgroups behind $n_2 = 1$ in $C_{18}$ and $n_3 = 1$ in $C_{39}$.
+- atom: grp.zoo.dn-involutions
+  capability: apply
+  reason: It identifies the elements of order $2$ in $D_9$ as the nine reflections, which gives $n_2 = 9$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], [[tech.realise-inside-a-concrete-group]] (part (c)), [[tech.count-elements-until-no-room]],

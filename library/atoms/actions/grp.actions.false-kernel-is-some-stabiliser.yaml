@@ -12,3 +12,10 @@ source:
   last: 304
 references:
 - grp.actions.kernel-is-intersection-of-stabilisers
+requires:
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The assertion speaks of the kernel of an action, so the reader must know the kernel of the permutation representation attached to the action.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: It compares that kernel with the stabiliser of a point, so the point-stabiliser notion must be understood.

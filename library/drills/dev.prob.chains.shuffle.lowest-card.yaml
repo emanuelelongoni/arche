@@ -1,0 +1,112 @@
+owner: dev.prob.chains.shuffle.lowest-card
+piles:
+- name: distance
+  title: The worst bet
+  show: 2
+  note: '*Look for the event with the largest difference.* It collects all places at which the first heap is higher.'
+  items:
+  - id: dev.prob.chains.shuffle.lowest-card/dice
+    marks: {purpose: find-the-distance, capability: apply, about: [prob.mixing.distance], needs: [], world: a loaded die, load: 1}
+    form: numbers
+    question: A loaded die shows six with the chance $\frac12$ and each other number with the chance $\frac1{10}$. What is its distance from a fair die?
+    rows:
+    - distance
+    answer:
+    - 1/3
+    explanation: 'The worst event is "six": $\frac12 - \frac16 = \frac13$. The five other numbers are each too rare by $\frac16 - \frac1{10} = \frac1{15}$,
+      together by $\frac13$ again. So half of the sum of all differences is $\frac13$. If one adds all six differences without the factor $\frac12$, one
+      counts the same surplus twice, once where it is and once where it is missing.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chains.shuffle.lowest-card/half
+    marks: {purpose: find-the-reason, capability: explain, about: [prob.mixing.distance.proof], needs: [], world: two heaps, load: 2}
+    form: choice
+    question: Two distributions on the same places have the distance $0.3$. What does this say about two walkers, one for each distribution?
+    options:
+    - They can be connected in such a way that they are at different places in only $30$ percent of all cases, and it cannot be less.
+    - They are at different places in $30$ percent of all cases, however they are connected.
+    - They are at the same place in $30$ percent of all cases.
+    - The distance says nothing about two walkers.
+    notes:
+    - ''
+    - If they are independent, they are at different places much more often in general.
+    - One can connect them such that they are at the same place in $70$ percent of all cases, and not more often. With a bad connection it can be any smaller
+      part that the two distributions allow.
+    - The least chance to be different is equal to the distance.
+    answer: 0
+    explanation: The two heaps have $0.7$ in common. For this part both walkers can stand at the same place. The rest of one heap lies at other places than
+      the rest of the other one, so there they must differ. A connection that is chosen badly gives only a bound from above. This is why one tries to find
+      a clever one.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chains.shuffle.lowest-card/event
+    marks: {purpose: use-the-definition, capability: recognise, about: [prob.mixing.distance], needs: [], world: a shuffled deck, load: 1}
+    form: yesno
+    question: Somebody brings $52$ cards into an order by some method with chance that we do not know. Every single order of $52$ cards has a chance that differs from $\frac1{52!}$ by less than $10^{-60}$. Does it follow
+      that the deck is nearly random?
+    answer: false
+    explanation: There are more than $10^{67}$ orders. So a tiny difference for each one can add up to a large one for an event. For example the chance
+      could be $0$ for half of all orders and twice the right one for the others. Each difference would be $\frac1{52!} < 10^{-67}$, and still the distance
+      would be $\frac12$. So one must look at sets of orders and not at single ones.
+    lean:
+      status: open
+      scope: To be written.
+- name: red
+  title: The red card
+  show: 2
+  note: '*Below the red card there is only chance.* Above it there is still history.'
+  items:
+  - id: dev.prob.chains.shuffle.lowest-card/small-deck
+    marks: {purpose: calculate-the-wait, capability: apply, about: [prob.chains.shuffle.proof], needs: [], world: a deck of four cards, load: 1}
+    form: numbers
+    question: A deck has $4$ cards. How many moves does it take on average until the order is exactly random, by the argument with the red card? Give the
+      number of moves up to and including the one in which the red card is moved.
+    rows:
+    - moves
+    answer:
+    - 25/3
+    explanation: The first card comes below the red one with the chance $\frac14$, so one waits $4$ moves on average. For the next ones it is $\frac42$
+      and $\frac43$ moves. Then the red card is at the top, and one more move is needed. In all $4 + 2 + \frac43 + 1 = \frac{25}3$. One may think that four
+      cards need four moves. But most of the first moves put a card above the red one.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chains.shuffle.lowest-card/stop
+    marks: {purpose: find-the-flaw, capability: explain, about: [prob.chains.shuffle.proof], needs: [], world: a deck of cards, load: 2}
+    form: choice
+    question: Somebody wants to stop at the moment at which the red card comes to the top, before it is moved. What is wrong with the order at this moment?
+    options:
+    - The red card is at the top with certainty. Everything else is random.
+    - The cards below the red one still remember their old order.
+    - The moment depends on chance, and this is never allowed.
+    - Nothing is wrong.
+    notes:
+    - ''
+    - Each of them was put at a random place among those below the red card. Their order is perfectly random.
+    - It is allowed if the order is perfectly random for every value of this moment. Here it is not, but one move later it is.
+    - In a random deck the red card is at the top only with the chance $\frac1n$.
+    answer: 0
+    explanation: 'A single event shows it: "the red card is at the top" has the chance $1$ instead of $\frac1n$. So the distance is $1 - \frac1n$, nearly
+      the greatest possible. One more move repairs everything, because it puts the red card at any place with the same chance. So here the last small step
+      matters more than all the others together.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chains.shuffle.lowest-card/album
+    marks: {purpose: use-the-bound, capability: apply, about: [prob.chains.shuffle], needs: [], world: a deck of 100 cards, load: 2}
+    form: numbers
+    question: What is the smallest whole number $k$ of moves for which the theorem, with $k \ge n\log n + cn$, promises that no chance is wrong by more than
+      $e^{-3}$, about $5$ percent, for $n = 100$ cards? Take $\log 100 \approx 4.6052$.
+    rows:
+    - moves
+    answer:
+    - 761
+    explanation: 'We need $e^{-c} = e^{-3}$, so $c = 3$, and $k \ge 100 \cdot 4.6052 + 300 = 760.52$. The next whole number is
+      $761$. This is more than seven moves for each card. After the first part, about $460$ moves, the bound is only $1$ and promises nothing. The $300$
+      further moves bring it down to $e^{-3}$, and $300$ more would bring it to $e^{-6}$. It never becomes $0$, because a card can be missed for any
+      number of moves.'
+    lean:
+      status: open
+      scope: To be written.

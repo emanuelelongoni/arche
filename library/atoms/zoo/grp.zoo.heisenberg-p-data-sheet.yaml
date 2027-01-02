@@ -15,6 +15,25 @@ source:
   first: 245
   last: 253
 references: []
+requires:
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: The theorem describes the group $H_p$ of matrices $U(a,b,c)$ and its multiplication rule.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: Part 1 gives the formula for the commutator of two elements of $H_p$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part 2 determines the centre $Z(H_p)$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Part 3 determines the derived subgroup $H_p'$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part 4 identifies the quotient $H_p / Z_0$ with $C_p \times C_p$.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: Part 5 describes and counts the conjugacy classes of $H_p$.
 relations:
 - relation: illuminates
   target: grp.pgroups.order-p-cubed

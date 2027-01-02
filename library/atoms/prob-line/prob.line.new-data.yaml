@@ -1,0 +1,26 @@
+id: prob.line.new-data
+kind: statement
+cluster: prob-line
+status: draft
+title: Fitting is not predicting
+gist: A larger model never fits the old data worse, but on new data each further dimension costs the variance of
+  the noise, and it is worth this only if the squared bias falls by more.
+body: |-
+  Let $\mu\in\mathbb R^n$ be any fixed vector, and let $Y=\mu+\varepsilon$ and $Y'=\mu+\varepsilon'$, where the $2n$ errors $\varepsilon_1,\ldots,\varepsilon_n,\varepsilon'_1,\ldots,\varepsilon'_n$ have the mean $0$, the same variance $\sigma^2$, and are uncorrelated. Let $P$ be the orthogonal projection onto a subspace $W\subseteq\mathbb R^n$ of the dimension $r$. The vector $\mu$ need not lie in $W$.
+
+  (a) On the data that were used for the fit, $E|Y-PY|^2=|\mu-P\mu|^2+(n-r)\sigma^2$.
+
+  (b) On new data at the same places, $E|Y'-PY|^2=|\mu-P\mu|^2+(n+r)\sigma^2$.
+
+  (c) Let $W_0\subset W$ be a subspace of the dimension $r_0<r$ with the projection $P_0$. The smaller model predicts better, that is, $E|Y'-P_0Y|^2<E|Y'-PY|^2$, if and only if
+  $$|P\mu-P_0\mu|^2<(r-r_0)\sigma^2.$$
+
+  By (a) and (b) the error on new data is on average larger than the residual sum of squares by $2r\sigma^2$. This is $0$ only for $r=0$ or $\sigma=0$. If $\sigma^2$ is known, $|Y-PY|^2+2r\sigma^2$ has the right expectation. This is the idea behind a criterion of Colin Mallows for the choice of a model.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+requires:
+- atom: prob.line.model
+  capability: read
+  reason: Know the errors and the projections.

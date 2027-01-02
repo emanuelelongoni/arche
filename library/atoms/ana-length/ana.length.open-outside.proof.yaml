@@ -1,0 +1,79 @@
+id: ana.length.open-outside.proof
+kind: proof
+cluster: ana-length
+status: draft
+title: Make the boxes of a cover open
+gist: A cheap cover by boxes becomes an open set, and complements turn the outside into the inside.
+body: |-
+  *The idea*
+
+  A cover by boxes that costs little more than $\lambda^*(A)$ is almost an open set. That the excess lies outside $A$ and does not count twice is what measurability says.
+
+  *The argument*
+
+  *Step 1.* (1) implies (2). Let first $\lambda^*(A)<\infty$. Choose boxes that cover $A$ with a total volume below $\lambda^*(A)+\frac\varepsilon2$, and enlarge the $k$-th box to an open box whose volume is greater by less than $2^{-k-1}\varepsilon$. The union $O$ is open, and $\lambda^*(O)<\lambda^*(A)+\varepsilon$. Use $O$ as test set: $\lambda^*(O)=\lambda^*(A)+\lambda^*(O\setminus A)$. So $\lambda^*(O\setminus A)<\varepsilon$. In general divide $A$ into the measurable parts $A_j=\{x\in A:j-1\le|x|<j\}$ for $j\ge1$, choose $O_j$ for $A_j$ and $2^{-j}\varepsilon$, and let $O=\bigcup O_j$. Then $O\setminus A\subseteq\bigcup(O_j\setminus A_j)$.
+
+  *Step 2.* (1) implies (3). With $A$ also $\mathbb R^n\setminus A$ is measurable. Choose an open $O\supseteq\mathbb R^n\setminus A$ with $\lambda^*(O\cap A)<\varepsilon$ by the first step, and let $K=\mathbb R^n\setminus O$. Then $K\subseteq A$ and $A\setminus K=O\cap A$.
+
+  *Step 3.* (1) implies (4). Let $C$ be the intersection of open sets $O_m\supseteq A$ with $\lambda^*(O_m\setminus A)<\frac1m$, and $B$ the union of closed sets $K_m\subseteq A$ with $\lambda^*(A\setminus K_m)<\frac1m$. Then $\lambda^*(C\setminus B)\le\lambda^*(C\setminus A)+\lambda^*(A\setminus B)=0$.
+
+  *Step 4.* Each of (2), (3) and (4) implies (1). By [[ana.lebesgue.caratheodory]] a set of outer measure $0$ is measurable, and by [[ana.lebesgue.existence]] Borel sets are. If (2) holds, let $C$ be the intersection of the $O_m$ as in the third step. Then $C\setminus A$ has the outer measure $0$, and $A=C\setminus(C\setminus A)$. If (3) holds, let $B$ be the union of the $K_m$. Then $A=B\cup(A\setminus B)$, and $\lambda^*(A\setminus B)=0$. If (4) holds, $A=B\cup(A\setminus B)$ and $A\setminus B\subseteq C\setminus B$. $\blacksquare$
+
+  *Remarks*
+
+  For every set $A$ of finite outer measure, measurable or not, there are open $O\supseteq A$ with $\lambda^*(O)<\lambda^*(A)+\varepsilon$. This does not say that $\lambda^*(O\setminus A)$ is small. For a set that is not measurable it cannot be made small.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+proves: ana.length.open-outside
+requires:
+- atom: ana.length.open-outside
+  capability: read
+  reason: Know the four conditions.
+- atom: ana.lebesgue.existence
+  capability: apply
+  reason: Cover by boxes, and know that Borel sets are measurable.
+- atom: ana.lebesgue.caratheodory
+  capability: apply
+  reason: Sets of outer measure zero are measurable, and measurable sets are closed under the usual operations.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: (1) implies (2).
+  title: An open set outside
+- id: s2
+  output: (1) implies (3).
+  title: A closed set inside
+  after:
+  - s1
+- id: s3
+  output: (1) implies (4).
+  title: Two Borel sets
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Each of (2), (3) and (4) implies (1).
+  title: Back to all test sets
+hypotheses:
+- hypothesis: A is measurable
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The outer measure comes from covers by boxes
+  used_in:
+  - s1
+  - s4
+lean:
+  path: lean/Arche/Lessons/Astra/AnaLengthAnalysis1/OpenOutside.lean
+  declaration: Arche.Lessons.Astra.AnaLengthAnalysis1.OpenOutside.certificate
+  scope: All four criteria for the box-cover outer measure on real coordinate space. Enlarge boxes, exhaust by closed
+    balls, take complements and form countable Borel hulls.

@@ -1,0 +1,51 @@
+id: ring.climb.false-common-partner.witness
+kind: witness
+cluster: ring-climb
+status: draft
+title: Sequences with finitely many ones
+gist: Each sequence with finitely many ones is killed by the sequence that is one elsewhere, and only the zero sequence
+  kills all of them.
+body: |-
+  *The example*
+
+  Let $R$ be the ring of all sequences of elements of $\mathbb Z/2$, with sums and products entry by entry, and $I$ the ideal of the sequences with only finitely many entries $1$.
+
+  *The argument*
+
+  *Step 1.* For $a\in I$ the sequence $b=1-a$ is not $0$, and $ab=0$. In each entry $a(1-a)=0$, and $1-a$ has infinitely many entries $1$.
+
+  *Step 2.* If $ab=0$ for all $a\in I$, then $b=0$. Let $a$ be the sequence whose only entry $1$ is at the place $n$. Then $ab=0$ says that $b$ is $0$ at the place $n$. $\blacksquare$
+
+  *What is true*
+
+  If $R$ is Noetherian, the claim holds, even for ideals that act on a finitely generated module [[ring.depth.associated]]. This $R$ is not Noetherian, since $I$ has no finite list of generators.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: ring.climb.false-common-partner
+requires:
+- atom: ring.depth.associated
+  capability: compare
+  reason: In a Noetherian ring the claim is true.
+parts:
+- id: the-example
+  title: The example
+- id: argument
+  title: The argument
+- id: what-is-true
+  title: What is true
+steps:
+- id: s1
+  output: For $a\in I$ the sequence $b=1-a$ is not $0$, and $ab=0$.
+  title: Each element is killed
+- id: s2
+  output: If $ab=0$ for all $a\in I$, then $b=0$.
+  title: Nothing kills all
+lean:
+  path: lean/Arche/Lessons/Next/N9Climb/CommonPartner.lean
+  declaration: Arche.Lessons.Next.N9Climb.CommonPartner.false_common_partner
+  scope: 'The refuted claim is written out for commutative rings in the lowest universe and disproved by the sequences
+    over Z/2, with the two steps as separate parts. The remark is proved too: I is not finitely generated, the ring
+    is not Noetherian, and the claim holds over Noetherian rings, also for finitely generated modules, by the certificate
+    of ring.depth.associated.'

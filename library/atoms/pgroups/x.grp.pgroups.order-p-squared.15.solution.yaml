@@ -33,6 +33,31 @@ references:
 - tech.count-by-successive-choices
 - tech.do-linear-algebra-over-fp
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The solution speaks of endomorphisms and automorphisms of $V$ and of $C_{p^2}$.
+- atom: grp.pgroups.eg-order-p-squared-lines-in-the-plane
+  capability: apply
+  reason: It identifies $V = C_p \times C_p$ with the plane $\mathbb{F}_p^2$.
+- atom: lin.maps.extension
+  capability: apply
+  reason: Every ordered pair of images $f(e_1), f(e_2)$ determines a linear map.
+- atom: lin.bases.map-on-basis
+  capability: apply
+  reason: Such a map is invertible exactly when $f(e_1), f(e_2)$ is a basis.
+- atom: lin.coords.basis
+  capability: read
+  reason: The count uses ordered bases of the plane and the vectors outside the line through $f(e_1)$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Part (c) uses that $x \mapsto kx$ is an automorphism exactly when $k$ is prime to $p$, giving $p^2 - p$ automorphisms.
+- atom: grp.homs.automorphisms-permute-classes
+  capability: apply
+  reason: An automorphism preserves orders, so it cannot carry an element of order $p$ to one of order $p^2$.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Part (c) concludes that there are exactly two orbits on the elements other than the identity.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]], [[tech.count-by-successive-choices]], [[tech.pin-down-a-map-by-generator-images]].'

@@ -29,6 +29,22 @@ references:
 - tech.abelianise
 - tech.conjugate-by-relabelling
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: It gives that the conjugate of the fixed transposition by $g$ is any chosen transposition.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The product rule for a homomorphism is used on products and powers in $S_n$ and on the chosen $g$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: It supplies the value at the identity and the relation between the value at an inverse and the inverse value.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Commutativity of $A$ makes the conjugate of the value $u$ equal to $u$.
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: It expresses every permutation as a product of transpositions.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]], [[tech.conjugate-by-relabelling]].'

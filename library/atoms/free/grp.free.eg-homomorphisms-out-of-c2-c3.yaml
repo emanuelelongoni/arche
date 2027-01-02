@@ -16,3 +16,22 @@ references:
 - grp.free.dihedral-presentation
 - grp.free.free-product-factors-embed
 - grp.homs.d3-is-s3
+requires:
+- atom: grp.free.free-product
+  capability: read
+  reason: A homomorphism out of $C_2\ast C_3$ is determined by the images of $a$ and $b$, subject only to $x^2=e$ and $y^3=e$.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: The element $z^5$ generates $C_6$ by the criterion for generators of a cyclic group.
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: The transposition $(1\,2)$ and the $3$-cycle $(1\,2\,3)$ generate $S_3$, so the induced map is onto.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Products such as $(1\,2)(1\,2\,3)=(2\,3)$ and $(1\,2)(1\,2\,3)(1\,2)(1\,3\,2)=(1\,2\,3)$ are computed with cycle notation.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The statements that $(2\,3)$ has order $2$ and that $[a,b]$ has infinite order use the definition of order.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The notation $C_n$ for a cyclic group of order $n$ is defined there, so $C_2$, $C_3$ and $C_6=\langle z\rangle$ are the cyclic groups of those orders.

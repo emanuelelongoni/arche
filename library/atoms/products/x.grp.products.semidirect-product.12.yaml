@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The group is the specific semidirect product of $C_7$ by $C_3$ with twist $2$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Both factor groups $C_7$ and $C_3$ and the target groups are cyclic.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question asks for homomorphisms onto $C_3$ and rules out homomorphisms onto $C_7$.

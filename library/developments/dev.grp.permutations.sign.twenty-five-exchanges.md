@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-sign" of the inquiry "cycles" in docs/proposals/levels (issue 1572)
 checks: dev.grp.permutations.sign.twenty-five-exchanges/checks/
 mathematics: dev.grp.permutations.sign.twenty-five-exchanges/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -31,7 +33,7 @@ $$(1\,2\,3) = (1\,3)(1\,2) .$$
 
 [^recall]: Every permutation of finitely many points is a [product of disjoint cycles](/read/dev.grp.permutations.cycle-decomposition.eight-shuffles), in one way only up to the order of the cycles. In a product the factor on the right acts first. When we count cycles, a point that stays where it is counts as a cycle of length $1$.
 
-Follow the points. $1$ goes to $2$, and the other factor leaves $2$ alone. $2$ goes to $1$ and then to $3$. And $3$ waits until the last step, which sends it to $1$. A longer cycle goes in the same way: in the first line below all points but one pass through $a_1$, and in the second $a_k$ is handed down, step by step, to $a_1$.
+Follow the points. $1$ goes to $2$, and the other factor leaves $2$ alone. $2$ goes to $1$ and then to $3$. And $3$ waits until the last step, which sends it to $1$. A longer cycle goes in the same way: in the first product below the points $a_2, \dots, a_{k-1}$ come to $a_1$ one after the other and go on, and $a_k$ comes last and stays, and in the second product $a_k$ is handed down, step by step, to $a_1$.
 
 :::atom grp.permutations.cycle-as-transpositions | A cycle as a product of exchanges
 For different points $a_1, \dots, a_k$ with $k \ge 2$,
@@ -49,7 +51,7 @@ Is $n - c$ then *the* number of exchanges of a permutation? No: $(1\,3) = (1\,2)
 
 ## Something about exchanges must be used
 
-For other steps the hope is false. Let the only allowed step be $(1\,2\,3)$, which moves three books round. Do it three times, and everything is back. Three is odd. So the proof has to use something that is true of exchanges and not of every step.
+For some other steps the hope is false. Let the only allowed step be $(1\,2\,3)$, which moves three books round. Do it three times, and everything is back. Three is odd. So the proof has to use something that is true of exchanges and not of every step.
 
 What does one exchange do to the books? Let $\sigma$ send each place to the number of the book that stands there. Now exchange the books in the places $a$ and $b$. Then $a$ goes to where $b$ went before, and $b$ to where $a$ went. All other places go where they went. This is the permutation $\sigma\,(a\,b)$, where $(a\,b)$ acts first. So each new exchange is written on the right.
 
@@ -69,6 +71,8 @@ Let $\sigma$ be a permutation of finitely many points, and $a \ne b$. If $a$ and
 So here is something to watch. **Each exchange changes the number of cycles by exactly one.**
 
 ::drills circles
+
+::live grp-permutations/exchanges
 
 ## Even stays even
 
@@ -145,6 +149,8 @@ There is a third way, which watches a sign and not a number. [Let the permutatio
 
 ::drills counters
 
+::live grp-permutations/exchanges show=crossings
+
 ## Fifteen tiles
 
 In a frame of four by four cells lie $15$ tiles, and one cell is empty. A move shifts a neighbouring tile into the empty cell. All tiles lie in order, and the empty cell is at the lower right, except that [the tiles $14$ and $15$ have changed places][^board]. Can you put this right?
@@ -163,6 +169,8 @@ So the moves together are an even permutation of the sixteen things. But to exch
 :::
 
 The sign can only forbid. It does not say that whatever it allows can be done. For this puzzle [everything that it allows can be done](/atom/comb.games.fifteen): every even rearrangement of the tiles, with the empty cell in its old place, can be reached. But this is another theorem, and it needs another proof.
+
+::live grp-permutations/fifteen
 
 ::drills fifteen
 

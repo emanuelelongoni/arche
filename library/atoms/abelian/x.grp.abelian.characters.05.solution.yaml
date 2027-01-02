@@ -24,9 +24,28 @@ references:
 - grp.abelian.dual-of-product
 - grp.abelian.size-of-killed-subgroup
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.abelian.character
+  capability: apply
+  reason: The computation uses that a character is multiplicative and that the value-by-value product defines the group $\widehat{G}$.
+- atom: grp.abelian.dual-of-product
+  capability: apply
+  reason: It gives that a character of $G$ is determined by its restrictions to the two generated cyclic subgroups, with value at a product equal to the product of the two restricted values.
+- atom: grp.abelian.dual-of-cyclic
+  capability: apply
+  reason: It restricts $\alpha(a)$ to $\{1,-1\}$ and $\beta(b)$ to $\{1,i,-1,-i\}$.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The order of $\chi_{s,t}$ is the least common multiple of the order of $s$ in $\mathbb{Z}/2$ and of $t$ in $\mathbb{Z}/4$.
+- atom: grp.products.internal-direct-product-equivalents
+  capability: apply
+  reason: Every $\chi_{s,t}$ is $\chi_{1,0}^s\chi_{0,1}^t$ in exactly one way, so $\widehat{G}$ is the internal direct product of the cyclic subgroups they generate.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The ranges $s\in\{0,1\}$ and $t\in\{0,1,2,3\}$ are multiplied to count the eight characters.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]].'
   related_uses:
-  - Reading the characters of a product off the characters of its factors is Proof A of [[grp.abelian.dual-group]];
+  - Reading the characters of a product off the characters of its factors is the factor-by-factor proof of [[grp.abelian.dual-group]];
     the same coordinatewise description of a product of cyclic groups gives the counts in [[grp.abelian.size-of-killed-subgroup]].

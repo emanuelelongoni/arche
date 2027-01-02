@@ -11,6 +11,28 @@ source:
   first: 248
   last: 250
 references: []
+requires:
+- atom: grp.zoo.gl2-f3
+  capability: read
+  reason: The theorem is about the map $\pi$ on $GL_2(\mathbb{F}_3)$ defined there.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The claim is that $\pi$ is a homomorphism and names its kernel and image.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The conclusion concerns the quotient $GL_2(\mathbb{F}_3)/\lbrace \pm I \rbrace$.
+- atom: grp.zoo.sl2-f3
+  capability: read
+  reason: Part of the claim is about the image of the subgroup $SL_2(\mathbb{F}_3)$.
+- atom: grp.zoo.sl2-f3-quaternion-subgroup
+  capability: read
+  reason: The group $Q$ mapped onto $V$ is the quaternion subgroup of $SL_2(\mathbb{F}_3)$.
+- atom: grp.zoo.a4
+  capability: read
+  reason: The image of $SL_2(\mathbb{F}_3)$ is stated to be the alternating group $A_4$.
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: The image of $Q$ is the normal subgroup $V$ of $S_4$ of order $4$ described there.
 relations:
 - relation: specialises
   target: grp.linear.kernel-on-lines

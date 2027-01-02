@@ -3,11 +3,11 @@ kind: proof
 cluster: classification
 status: draft
 body: |-
-  **Proof B of part 1: separate the abelian groups from the others first.**
+  **Proof of part 1: separate the abelian groups from the others first.**
 
-  *Idea.* In an abelian group every $s_d$ divides the order. Almost every non-abelian group of the list has some $s_d$ that does not, so its order statistics cannot be those of an abelian group. What is left is a comparison of abelian groups with abelian groups and of non-abelian groups with non-abelian groups, and there are few of each.
+  *Idea.* For a finite group $G$ and $d \ge 1$ let $s_d(G)$ be the number of solutions of $x^d = e$ in $G$. It is the sum of the numbers of elements of order $j$ for all divisors $j$ of $d$. In a finite abelian group every $s_d$ divides the order. Every non-abelian group of the list except $Q_8$ has some $s_d$ that does not, so its order statistics cannot be those of an abelian group. $Q_8$ is compared with the three abelian groups of order $8$ directly. What is left is a comparison of abelian groups with abelian groups and of non-abelian groups with non-abelian groups, and there are few of each.
 
-  *Non-abelian against abelian.* By [[grp.classification.solutions-of-x-to-the-d-in-abelian]], if $H$ is abelian then $s_d(H)$ divides $|H|$ for every $d$. The numbers $s_d$ are determined by the order statistics, so a group $G$ with some $s_d(G)$ not dividing $|G|$ has order statistics different from those of every abelian group of its order. For seven of the eight non-abelian groups of the list there is such a $d$:
+  *Non-abelian against abelian.* By [[grp.classification.solutions-of-x-to-the-d-in-abelian]], if $H$ is finite and abelian then $s_d(H)$ divides $|H|$ for every $d$. The numbers $s_d$ are determined by the order statistics, so a group $G$ with some $s_d(G)$ not dividing $|G|$ has order statistics different from those of every abelian group of its order. For seven of the eight non-abelian groups of the list there is such a $d$:
 
   | Group | Order | $d$ | $s_d$ | Solutions of $x^d = e$ |
   |---|---|---|---|---|
@@ -25,7 +25,7 @@ body: |-
 
   *Non-abelian against non-abelian.* Only orders $8$ and $12$ have two or more non-abelian groups. At order $8$, $D_4$ has five elements of order $2$ and $Q_8$ has one. At order $12$, $A_4$, $D_6$, $\mathrm{Dic}_3$ have three, seven and one.
 
-  Every pair of different groups of one order falls under one of the three headings, so part 1 is proved. $\blacksquare$
+  Every pair of different groups of the list that have the same order falls under one of the three headings, so part 1 is proved. $\blacksquare$
 source:
   path: lessons/groups/classification/07-list-up-to-15.md
   first: 247
@@ -48,16 +48,21 @@ references:
 - grp.classification.standard-invariants
 annotations:
   uses_note:
-  - '[[grp.classification.solutions-of-x-to-the-d-in-abelian]], [[grp.classification.eg-table-up-to-15]]
-    (the values of $s_d$ and the counts of elements of order $2$), [[grp.classification.standard-invariants]].'
+  - '[[grp.classification.solutions-of-x-to-the-d-in-abelian]], [[grp.classification.eg-table-up-to-15]] (the values
+    of $s_d$ and the counts of elements of order $2$), [[grp.classification.standard-invariants]].'
   packaging:
   - Direct, by cases on whether each of the two groups is abelian.
 requires:
 - atom: grp.classification.solutions-of-x-to-the-d-in-abelian
   capability: apply
-  reason: Use the divisibility of the number of roots of the identity to separate most nonabelian models from
-    all abelian ones of their orders.
+  reason: Use the divisibility of the number of roots of the identity to separate most nonabelian models from all
+    abelian ones of their orders.
 - atom: grp.classification.eg-table-up-to-15
   capability: apply
-  reason: Compare the root counts of Q_8 with the abelian models and the remaining same-order pairs by their
-    element orders.
+  reason: Compare the root counts of Q_8 with the abelian models and the remaining same-order pairs by their element
+    orders.
+lean:
+  path: lean/Arche/Lessons/Astra/ClassificationListUpTo1/Test.lean
+  declaration: Arche.Lessons.Astra.ClassificationListUpTo1.Test.certificate
+  scope: Part one as linked. Uses divisibility of root counts on the twenty abelian models, seven explicit violations,
+    and the second and fourth powers for Q8. Compares abelian pairs by largest order and nonabelian pairs by involutions.

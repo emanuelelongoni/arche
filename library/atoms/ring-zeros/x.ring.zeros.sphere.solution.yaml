@@ -1,0 +1,42 @@
+id: x.ring.zeros.sphere.solution
+kind: solution
+cluster: ring-zeros
+status: draft
+title: Insert a line
+gist: A line through a point lies in the sphere if two equations for its direction hold.
+body: '*The answer*
+
+
+  (b) Two lines, $s\mapsto(1,s,is)$ and $s\mapsto(1,s,-is)$.
+
+
+  *The argument*
+
+
+  *Step 1.* Part (a) holds. For all $x,y\in\mathbb C$ there is a $z$ with $z^2=1-x^2-y^2$. So a polynomial that
+  vanishes at all these pairs vanishes on $\mathbb C^2$, and it is $0$. The equation is monic in $z$.
+
+
+  *Step 2.* Part (b) holds. Let the line be $s\mapsto(1,0,0)+s(a,b,c)$. Then $(1+sa)^2+s^2b^2+s^2c^2=1$ for all
+  $s$, so $2a=0$ and $a^2+b^2+c^2=0$. So $a=0$ and $c=\pm ib$, with $b\ne0$. We may take $b=1$. $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/nullstellensatz.yaml
+  original: true
+references: []
+solves: x.ring.zeros.sphere
+requires:
+- atom: ring.comm.normalisation
+  capability: read
+  reason: Know what free elements are.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Two free coordinates
+- id: s2
+  output: Part (b) holds.
+  title: Two lines

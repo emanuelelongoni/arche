@@ -10,6 +10,16 @@ source:
   first: 191
   last: 193
 references: []
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The theorem produces a composition series of the finite group $G$ with prescribed terms.
+- atom: grp.series.refinement
+  capability: read
+  reason: It says that a given series has a refinement, that is, further terms can be inserted.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The series refined is a subnormal series, and the last sentence is about subnormal subgroups.
 relations:
 - relation: specialises
   target: grp.series.refine-to-composition-series

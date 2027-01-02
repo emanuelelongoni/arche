@@ -19,3 +19,19 @@ source:
   last: 188
 references:
 - grp.sylow.false-converse-of-higher-power-congruence
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: A Sylow $p$-subgroup $S$ acts on the set $\operatorname{Syl}_p(G)$ of all of them.
+- atom: grp.sylow.sylow-theorems
+  capability: read
+  reason: The conclusion is a congruence for $n_p$, the number of Sylow $p$-subgroups of $G$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: The action of $S$ on $\operatorname{Syl}_p(G)$ is conjugation of subgroups.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Part 1 computes the size of the orbit of a Sylow subgroup $R$.
+- atom: grp.cosets.index
+  capability: read
+  reason: 'Orbit sizes and the hypothesis of part 2 are expressed by the index $[S : S \cap R]$.'

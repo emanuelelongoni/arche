@@ -3,7 +3,7 @@ kind: proof
 cluster: nilpotent
 status: draft
 body: |-
-  **Proof A that normal subgroups meet the centre: commute $N$ down.**
+  **Proof that normal subgroups meet the centre: commute $N$ down.**
 
   *Idea.* Commute $N$ with $G$ again and again. The chain stays inside $N$, because $N$ is normal, and it stays inside the lower central series, so it reaches $\lbrace e \rbrace$. Its last non-trivial term commutes with everything.
 
@@ -32,20 +32,22 @@ annotations:
   uses_note:
   - '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]].'
   packaging:
-  - 'Direct: two inductions on $k$, then the last non-trivial term of a chain that ends at $\lbrace e
-    \rbrace$.'
+  - 'Direct: two inductions on $k$, then the last non-trivial term of a chain that ends at $\lbrace e \rbrace$.'
 requires:
 - atom: grp.nilpotent.lower-central-series-properties
   capability: apply
-  reason: Successive commutators lie in each successive lower term of the group, so eventually become
-    trivial.
+  reason: Successive commutators lie in each successive lower term of the group, so eventually become trivial.
 - atom: grp.nilpotent.commutator-subgroup-basics
   capability: apply
-  reason: Normality keeps all the iterated commutators inside N, and the final nontrivial term centralises
-    G.
+  reason: Normality keeps all the iterated commutators inside N, and the final nontrivial term centralises G.
 - atom: grp.nilpotent.nilpotent-group
   capability: apply
   reason: The lower central series terminates for a nilpotent group.
 - atom: grp.cosets.lagrange
   capability: apply
   reason: A nontrivial intersection with a normal subgroup of prime order equals that subgroup.
+lean:
+  path: lean/Arche/Lessons/Astra/NilpotentNilpotentGroups1/Centre.lean
+  declaration: Arche.Lessons.Astra.NilpotentNilpotentGroups1.Centre.commuteDown
+  scope: For every nilpotent group, the last nontrivial iterated commutator of N with G lies in N and the centre.
+    Includes both corollaries and allows infinite G.

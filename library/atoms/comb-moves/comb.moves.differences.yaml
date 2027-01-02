@@ -1,0 +1,28 @@
+id: comb.moves.differences
+kind: statement
+cluster: comb-moves
+status: draft
+title: A sequence and the left edge of its table of differences
+gist: A sequence is put together from binomial coefficients, and the multipliers are the first entries in the rows
+  of repeated differences.
+body: |-
+  Let $A$ be an abelian group. For a sequence $f=(f(0),f(1),f(2),\ldots)$ in $A$ let $\Delta f$ be the sequence of its *differences* $f(n+1)-f(n)$, and let $\Delta^0f=f$ and $\Delta^{k+1}f=\Delta(\Delta^kf)$.
+
+  (a) Let $f$ and $g$ be sequences in $A$. Then
+  $$f(n)=\sum_{k=0}^n\binom nk\,g(k)\ \text{ for all }n\ge0\quad\Longleftrightarrow\quad g(k)=\sum_{j=0}^k(-1)^{k-j}\binom kj\,f(j)\ \text{ for all }k\ge0 .$$
+
+  (b) If this is so, then $g(k)=(\Delta^kf)(0)$ for all $k\ge0$.
+
+  (c) If this is so, then $f(0)+f(1)+\cdots+f(n-1)=\displaystyle\sum_{k=0}^{n-1}\binom n{k+1}\,g(k)$ for all $n\ge0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.count.binomial
+  capability: read
+  reason: Binomial coefficients are used in the statement.
+relations:
+- relation: illuminates
+  target: nt.padic-analysis.mahler
+  reason: For continuous functions on the p-adic integers the same formula holds with an infinite series that converges.

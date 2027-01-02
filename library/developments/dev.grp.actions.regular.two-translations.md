@@ -6,6 +6,9 @@ commission: translations in docs/proposals/levels/designs/coset-actions.yaml
 purpose: >-
   For a reader who knows Cayley's theorem: how the left translations sit among all permutations of the group, how to
   recognise a regular action, and why the left and the right translations are exactly what commutes with each other.
+mathematics: dev.grp.actions.regular.two-translations/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: grp.permutations.cayley, capability: apply}
   - {atom: grp.actions.stabiliser, capability: apply}
@@ -66,6 +69,8 @@ In the table, $\lambda(g)$ is the row of $g$, and $\rho(g)$ is the column of $g^
 
 ::drills two-copies
 
+::live grp-actions/two-sides
+
 For $S_3$ the two subgroups have [only one permutation in common][^copies], because only $e$ commutes with all elements.
 
 [^copies]: ![two-copies]
@@ -91,9 +96,9 @@ Let $G$ act transitively on $X$, and let $x$ be a point. The following say the s
 If $G$ is finite, they also say the same as $|G| = |X|$.
 :::
 
-Here is the reason. We have $g \cdot x = h \cdot x$ exactly when $h^{-1}g$ leaves $x$ in its place. So the map in the third line is injective exactly when only $e$ does this, and it reaches all points because the action is transitive.
+Here is the reason. We have $g \cdot x = h \cdot x$ exactly when $h^{-1}g$ leaves $x$ in its place. So the map in the third line is injective exactly when only $e$ does this, and it reaches all points because the action is transitive. If $G$ is finite, a map from $G$ onto $X$ is a bijection exactly when $|G| = |X|$. The count can also replace transitivity: if only $e$ leaves any point in its place, the map is injective, and if also $|X| = |G|$ is finite, it reaches all points.
 
-The word *transitive* must not be forgotten.
+But without either condition the count proves nothing.
 
 :::atom grp.actions.false-equal-sizes-means-regular | Is it enough to count?
 *"If a finite group $G$ acts on a set with $|G|$ points, and only $e$ moves nothing, then the action is regular."*

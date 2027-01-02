@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: What a move is
+  ask: What is a braid move, and why does it not change the value of a word?
+  say: For two walls $s \ne t$ it replaces $sts\cdots$ by $tst\cdots$, each with $m$ letters, where $m$ is the order of $st$. Both are equal because $(st)^m = e$ and $s^2 = t^2 = e$.
+- part: Two first letters
+  ask: Why are two shortest words for one element connected by braid moves?
+  say: By induction on the number of letters. If both begin with the same letter, take it away, connect the shorter words, and put it back. If they begin with $s \ne t$, both walls separate $C$ from $wC$, and then so do all $m$ mirrors around their edge. So there are shortest words $sts\cdots x$ and $tst\cdots x$ with the same end. One braid move connects these two, and each of them has the same first letter as one of the given words.
+- part: Words that are too long
+  ask: How does one bring a word to a shortest one?
+  say: By braid moves and by cancelling equal neighbours. If a word is not shortest, some sequence of braid moves brings two equal letters together. One finds it by listing all words that braid moves reach. The word never has to become longer.
+- part: All relations
+  ask: Which relations describe a finite group of mirrors?
+  say: $s^2 = e$ for each wall $s$ of a room and $(st)^{m} = e$ for each two walls, where $\frac{180^\circ}m$ is the angle between them.

@@ -37,6 +37,25 @@ references:
 - tech.find-a-central-element-in-a-normal-subgroup
 - tech.lift-from-a-quotient
 - tech.translate-into-commutator-language
+requires:
+- atom: grp.pgroups.extraspecial-group
+  capability: read
+  reason: The definition supplies that $G$ has order $p^{1+2n}$, that $Z$ has order $p$ and that $G'=Z$.
+- atom: grp.pgroups.normal-meets-centre
+  capability: apply
+  reason: Part (a) uses that every non-trivial normal subgroup of a finite $p$-group meets the centre, giving $N\cap Z\ne\lbrace e\rbrace$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Because $Z$ has prime order, Lagrange forces the non-trivial subgroup $N\cap Z$ to be all of $Z$.
+- atom: grp.solvable.commutator
+  capability: apply
+  reason: Part (b) rewrites $g s g^{-1}$ as $[g,s]\,s$ and uses $[g,s]\in G'=Z$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Part (c) uses the correspondence between subgroups of $G/Z$ and subgroups of $G$ containing $Z$.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: The quotient $G/Z\cong\mathbb{F}_p^{2n}$ has subspaces for its subgroups, and passing to $G/N$ keeps the elementary abelian property.
 annotations:
   technique_note:
   - '[[tech.find-a-central-element-in-a-normal-subgroup]] for (a); [[tech.translate-into-commutator-language]]

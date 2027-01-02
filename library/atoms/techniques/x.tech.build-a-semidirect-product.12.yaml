@@ -13,3 +13,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The hypothesis says that $G$ is non-abelian, so commutativity is one of the given conditions.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The target is the semidirect product $Z/7 \rtimes C_3$ with a specified action of the second factor.
+- atom: grp.zoo.cn-automorphisms
+  capability: read
+  reason: It defines the automorphism $\mu_2$ of $Z/7$ that the generator of $C_3$ must induce.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The acting group $C_3$ is cyclic and is specified by its generator.

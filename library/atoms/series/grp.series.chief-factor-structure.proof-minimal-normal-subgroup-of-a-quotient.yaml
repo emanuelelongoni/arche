@@ -74,24 +74,23 @@ references:
 - tech.work-in-a-quotient
 annotations:
   uses_note:
-  - '[[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.abelian-or-centreless-minimal-normal]],
-    [[grp.series.minimal-normal-subgroup]], [[grp.products.internal-product-of-many]], [[grp.cosets.normal-intersection-and-product]],
-    [[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]], [[grp.series.jordan-holder]].'
+  - '[[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.abelian-or-centreless-minimal-normal]], [[grp.series.minimal-normal-subgroup]],
+    [[grp.products.internal-product-of-many]], [[grp.cosets.normal-intersection-and-product]], [[grp.homs.second-isomorphism]],
+    [[grp.homs.third-isomorphism]], [[grp.series.jordan-holder]].'
   packaging:
-  - 'Direct. The move in part 1 is [[tech.work-in-a-quotient]]. No second proof with a different idea
-    was found for part 1: every route passes through the structure of minimal normal subgroups, which
-    has three proofs of its own in [[grp.series.minimal-normal-subgroup]]. For part 2 there is a second
-    packaging: a finite group has a composition series through any subnormal series without repeated terms
-    ([[grp.series.composition-series-through-a-normal-subgroup]]), and the factors between $G_i$ and $G_{i+1}$
-    are the composition factors of $S_i^{k_i}$, which are $k_i$ copies of $S_i$ by [[grp.series.composition-factors-of-products]].'
+  - 'Direct. The move in part 1 is [[tech.work-in-a-quotient]]. No second proof with a different idea was found
+    for part 1: every route passes through the structure of minimal normal subgroups, which has three proofs of
+    its own in [[grp.series.minimal-normal-subgroup]]. For part 2 there is a second packaging: a finite group has
+    a composition series through any subnormal series without repeated terms ([[grp.series.composition-series-through-a-normal-subgroup]]),
+    and the factors between $G_i$ and $G_{i+1}$ are the composition factors of $S_i^{k_i}$, which are $k_i$ copies
+    of $S_i$ by [[grp.series.composition-factors-of-products]].'
 requires:
 - atom: grp.series.chief-iff-minimal-normal-factors
   capability: apply
   reason: Recognise each finite chief factor as a minimal normal subgroup of the corresponding quotient.
 - atom: grp.series.abelian-or-centreless-minimal-normal
   capability: apply
-  reason: Transfer both cases and their conjugation properties through the action of the quotient on the chief
-    factor.
+  reason: Transfer both cases and their conjugation properties through the action of the quotient on the chief factor.
 - atom: grp.products.internal-product-of-many
   capability: apply
   reason: Build a chain by adding one simple direct factor at a time with trivial intersection.
@@ -106,5 +105,17 @@ requires:
   reason: Identify relative factors of the lifted chain with those of the product chain.
 - atom: grp.series.jordan-holder
   capability: apply
-  reason: Read the composition multiplicities and length from the constructed composition series of the group
-    and of each chief factor.
+  reason: Read the composition multiplicities and length from the constructed composition series of the group and
+    of each chief factor.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/ChiefFactorStructure.lean
+  declaration: Arche.Lessons.GroupSeries.ChiefFactorStructure.chief_factor_structure
+  scope: 'All three parts: the two cases for a finite chief factor of an arbitrary group, with the linear action,
+    the list of minimal normal subgroups and the transitive permutation; for a chief series of a finite group and
+    any decomposition of its factors, the refinement to a composition series with its blocks of factors; and the
+    composition factors and length of the group and of each chief factor, with the independence of the decomposition.
+    It follows the prose: minimal normal subgroups of G/K, the chain of partial products with the second isomorphism
+    theorem, the lift to G, and Jordan-Hölder. Of the cited theorems, the isomorphism of a finite minimal normal
+    subgroup with a power of a simple group is taken from the TauCeti library, the abelian case and Jordan-Hölder
+    from earlier certificates, and the description of case (B) is proved in the file. The closing remarks on infinite
+    factors and on solvable groups belong to other atoms and are not formalised.'

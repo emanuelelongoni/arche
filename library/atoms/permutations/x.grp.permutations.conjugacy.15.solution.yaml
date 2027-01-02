@@ -29,6 +29,28 @@ references:
 - grp.permutations.conjugacy-is-cycle-type
 - grp.permutations.normal-subgroups-of-s4
 - tech.build-normal-subgroups-from-classes
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The opening criterion that a normal subgroup is a union of conjugacy classes comes from the definition of normality.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: It says that in $S_4$ the conjugacy classes are the cycle types, which is used to recognise the class of type $2,2$.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Part (a) proves $V$ is a subgroup by checking closure under products and that each element is its own inverse.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Parts (b) and (c) relabel by $(2 3)$ and $(1 2)$ to produce conjugates outside the proposed subset.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: Part (c) tests membership against the powers in $\langle(1 2 3 4)\rangle$.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The proof refers to the class of type $2,2$ and to unions of classes, which use cycle type.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Part (d) excludes the $9$-element set because $9$ does not divide $24$.
 annotations:
   technique_note:
   - '[[tech.build-normal-subgroups-from-classes]].'

@@ -6,7 +6,7 @@ set_option autoImplicit false
 namespace Arche.Developments.DoValuesDecide.Claim6
 
 /-!
-Certificate for the claim `m6` of `dev.ring.free.values.do-values-decide`, stated in the section "Where every function is a polynomial".
+Certificate for the claim `m6` of `dev.ring.free.values.do-values-decide`, stated in the section "Where every function has a polynomial".
 On an infinite field the function that is `1` at `0` and `0` elsewhere is not given by a polynomial.
 -/
 

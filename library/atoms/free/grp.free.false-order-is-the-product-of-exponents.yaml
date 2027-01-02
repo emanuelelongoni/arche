@@ -18,3 +18,13 @@ references:
 - grp.free.false-count-of-normal-forms-is-the-order
 - grp.free.false-relation-exponent-is-the-order
 - grp.free.metacyclic-presentation
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The claim evaluates the order of the group given by the presentation $\langle a, b \mid a^m, b^n, b a b^{-1} a^{-t} \rangle$.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The assertion that the presented group has order $mn$ uses the definition of the order of a group.
+- atom: grp.free.cyclic-and-abelian-presentations
+  capability: apply
+  reason: After the first witness derives $a = e$, the theorem on cyclic presentations identifies the remaining cyclic group as having order $3$.

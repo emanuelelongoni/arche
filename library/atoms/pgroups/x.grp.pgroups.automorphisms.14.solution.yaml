@@ -28,6 +28,37 @@ references:
 - grp.pgroups.eg-aut-of-q8-on-elements-of-order-4
 - grp.zoo.s4
 - tech.identify-by-a-faithful-action-and-order
+requires:
+- atom: grp.pgroups.aut-of-small-p-groups
+  capability: apply
+  reason: Part 5 gives $Aut(Q_8) \cong S_4$, which converts the problem into counting permutations in $S_4$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It gives the order of each permutation in $S_4$ as the least common multiple of its cycle lengths.
+- atom: grp.permutations.eg-conjugacy-classes-of-s4
+  capability: apply
+  reason: The example supplies the five class sizes $1,6,3,8,6$ and the corresponding cycle types in $S_4$.
+- atom: grp.permutations.normal-iff-union-of-classes
+  capability: apply
+  reason: It is used to say that a normal subgroup of $S_4$ must be a union of conjugacy classes.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The explicit inner automorphisms are the conjugations by $i$, $j$ and $k$.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: The theorem identifies $Inn(Q_8)$ with a normal subgroup of $Aut(Q_8)$ of order determined by the central quotient.
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: It gives the centre and central quotient of $Q_8$, hence that $Inn(Q_8)$ has order $4$ and every non-identity element has order $2$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The explicit maps on $i$, $j$ and $k$ are checked using the multiplication of the quaternion group.
+- atom: grp.pgroups.eg-aut-of-q8-on-elements-of-order-4
+  capability: apply
+  reason: The alternative check uses the notation $f(u_m)=\varepsilon_m u_{\pi(m)}$ and the relation $\varepsilon_1\varepsilon_2\varepsilon_3=sgn(\pi)$.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: It distinguishes the sign of a transposition from that of a $3$-cycle in the sign-pattern count.
 annotations:
   technique_note:
   - '[[tech.identify-by-a-faithful-action-and-order]]: once the group is known to be $S_4$, the orders

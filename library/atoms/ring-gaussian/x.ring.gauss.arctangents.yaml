@@ -1,0 +1,25 @@
+id: x.ring.gauss.arctangents
+kind: problem
+cluster: ring-gaussian
+status: draft
+title: Which formulas for π/4 can there be?
+gist: Find all whole-number combinations of two given arctangents that are multiples of an eighth of a turn.
+body: |-
+  Let $\alpha=\arctan\frac12$, $\beta=\arctan\frac13$ and $\gamma=\arctan\frac17$. These are the angles of $2+i$, $3+i$ and $7+i$.
+
+  (a) Show Euler's formula $\alpha+\beta=\frac\pi4$. Then find all pairs of integers $(m,n)$ for which $m\alpha+n\beta$ is a whole multiple of $\frac\pi4$.
+
+  (b) Do the same for $m\beta+n\gamma$. For which pair is this exactly $\frac\pi4$?
+
+  (c) Is there a formula $m\alpha+n\arctan\frac14=\frac\pi4$ with integers $m,n$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.gauss.directions
+  capability: apply
+  reason: A direction has one exponent for each prime number that is 1 modulo 4.
+cue: named
+difficulty:
+- idea

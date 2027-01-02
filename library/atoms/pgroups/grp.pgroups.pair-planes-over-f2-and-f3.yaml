@@ -33,3 +33,22 @@ references:
 - grp.pgroups.elementary-abelian
 - grp.pgroups.elementary-abelian-automorphisms
 - grp.pgroups.elementary-abelian-subgroup-count
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The first case treats $V_4=C_2\times C_2$ and its three subgroups of order $2$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The second case treats $C_3\times C_3$ as pairs of residues modulo $3$ added componentwise.
+- atom: grp.pgroups.elementary-abelian
+  capability: read
+  reason: The two groups are read as the vector spaces $\mathbb{F}_2^2$ and $\mathbb{F}_3^2$ over their prime fields.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: An automorphism is determined by the images of $(1,0)$ and $(0,1)$ in both planes.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The automorphisms are described as invertible $2\times2$ matrices over $\mathbb{F}_2$ and $\mathbb{F}_3$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The image of the $48$ automorphisms on the four lines has size $48/2=24$ by the first isomorphism theorem.

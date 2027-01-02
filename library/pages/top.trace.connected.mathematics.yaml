@@ -1,0 +1,96 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: lamp
+  place: When does the lamp go on?
+  claim: 'Let a ≤ b be real numbers and P a property of points of [a, b] such that each point of [a, b] has an ε > 0 for
+    which all points of [a, b] nearer than ε to it agree with it about P. Then all points of [a, b] agree about P. If a
+    < b and the lamp is off at a, on at b, and changes once (off at t and on at u imply t < u), then exactly one of these
+    holds: there is a last moment without light, there is a first moment with light.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ConnectedSpaces.lean
+    declaration: Arche.Drills.Claims.ConnectedSpaces.lamp
+    scope: The whole claim, for every property of the points of [a, b], a = b included in the first part. In the second
+      part it is proved that one of the two moments exists and that not both do.
+- id: table
+  place: the table
+  claim: Every interval of the real line is connected. The numbers x with 9 ≤ x ≤ 12 or 14 ≤ x ≤ 18 are not connected. The
+    fractions are not connected; those below √2 and those above are two open parts. The line without a point is not connected;
+    the plane without a point is connected; the plane without a line is not. The real 2 × 2 matrices with an inverse are
+    not connected. A space with two points in which exactly the empty set, one single point and the whole are open is connected.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ConnectedSpaces.lean
+    declaration: Arche.Drills.Claims.ConnectedSpaces.table
+    scope: The whole claim, line by line, with the definition of the page. For the fractions, the line without a point,
+      the plane without a line and the invertible matrices the two open parts named in the table are proved to be such parts.
+      The plane is the set of pairs of real numbers, a line is given by ax + by = c with a, b not both 0, and that a two-point
+      space of the kind described exists is proved too.
+- id: move
+  place: The move it allows
+  claim: In an open connected subset U of the plane any two points can be joined by a path in U. A subset of a connected
+    space that is not empty and whose complement and itself are open is the whole space.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ConnectedSpaces.lean
+    declaration: Arche.Drills.Claims.ConnectedSpaces.move
+    scope: The whole claim. A path in U is a continuous map from [0, 1] to the plane all of whose values lie in U. The second
+      sentence is proved for every connected space. Connected is defined in the words of the page and allows the empty space.
+- id: chains
+  place: 'Connected means: with every kind of stones'
+  claim: 'For a space X are equivalent: (a) X is not the union of two disjoint non-empty open sets; (b) for every family
+    of open sets that covers X and any two points x, y of X there are finitely many sets U_1, …, U_n (n ≥ 1) of the family
+    with x in U_1, y in U_n and U_k ∩ U_{k+1} non-empty for 1 ≤ k < n.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ConnectedSpaces.lean
+    declaration: Arche.Drills.Claims.ConnectedSpaces.chains
+    scope: The whole claim, for every space, the empty one included, and for families of any size. The definition of connected
+      is written out in the words of the page.
+- id: rivals
+  place: the second table
+  claim: A space is not the union of two disjoint non-empty subsets exactly if it has at most one point. A space with a
+    point is covered by two non-empty open sets. A space is the union of two disjoint non-empty open sets exactly if it
+    is the union of two disjoint non-empty closed sets. If the fractions are divided into two non-empty parts, then for
+    every ε > 0 there are a point of the one and a point of the other whose distance is less than ε. A path connected space
+    is connected.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ConnectedSpaces.lean
+    declaration: Arche.Drills.Claims.ConnectedSpaces.rivals
+    scope: The whole claim. It is also proved that only a space with a point is covered by two non-empty open sets. A path
+      is a continuous map from [0, 1] to the space, and the empty space counts as path connected and as connected.
+- id: wall
+  place: the curve and the wall
+  claim: Let K consist of the points (x, sin(1/x)) with 0 < x ≤ 1 and the points (0, y) with −1 ≤ y ≤ 1. K is connected.
+    No path in K leads from a point with x = 0 to a point with x > 0.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ConnectedSpaces.lean
+    declaration: Arche.Drills.Claims.ConnectedSpaces.wall
+    scope: The whole claim, for the set K written out as in the claim. No continuous map from [0, 1] to the plane with all
+      values in K begins at any point with x = 0 and ends at any point with x > 0.
+- id: neighbours
+  place: Its neighbours
+  claim: A space is connected exactly if every continuous map to {0, 1} with all sets open takes at most one value, and
+    exactly if ∅ and X are the only sets that are open and closed. A subset of the real line is connected exactly if with
+    any two of its points it contains all numbers between them. In a graph with a vertex, one can go from each vertex to
+    each other along edges exactly if for every division of the vertices into two non-empty parts there is an edge between
+    the parts. X is connected exactly if 0 and 1 are the only continuous functions e from X to R with e² = e. The numbers
+    x ≠ 0 are not connected. A continuous real function on a connected space takes with two values every value between them.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ConnectedSpaces.lean
+    declaration: Arche.Drills.Claims.ConnectedSpaces.neighbours
+    scope: The whole claim, for all spaces, all sets of real numbers and all graphs without loops and multiple edges, infinite
+      graphs included. The space {0, 1} is a set of two elements in which every subset is open, and going along edges means
+      that there is a walk in the graph.
+- id: problems
+  place: Problems
+  claim: (1) If T is a continuous real function on the unit circle, there is a point x with T(x) = T(−x). (2) If X and Y
+    are connected, so is X × Y. (3) There is no bijection from the line to the plane that is continuous in both directions.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ConnectedSpaces.lean
+    declaration: Arche.Drills.Claims.ConnectedSpaces.problems
+    scope: The whole claim. The circle is the set of points of the plane with x² + y² = 1, and the opposite point is the
+      negative. The product is proved for any two spaces with the product topology, the empty space included.

@@ -1,0 +1,34 @@
+id: x.mod.glue.sum
+kind: problem
+cluster: mod-glue
+status: draft
+title: Add two rules
+gist: Add two extensions in which an element of finite order appears and see it disappear, find the order of a class,
+  and see that the number of elements of C kills every class.
+body: |-
+  (a) Add to $\mathbb Z$ an element $x$ with $6x=2$, and in a second copy an element $y$ with $6y=3$. Form the sum of the two extensions of $\mathbb Z/6$ by $\mathbb Z$. Which rule does the class of $(x,y)$ satisfy? Which elements have a finite order?
+
+  (b) The first extension is added to itself again and again. When does it split for the first time?
+
+  (c) Let $C$ be a finite abelian group with $n$ elements and $A$ any abelian group. Show that $n$ times every class of extensions of $C$ by $A$ is $0$.
+
+  (d) Let $E$ be an extension of $C$ by $A$, with $A\subseteq E$ and the projection $p$. Show that $E$ with the inclusion $a\mapsto-a$ and the same projection represents the negative of its class.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.homological.baer-sum
+  capability: apply
+  reason: The sum of two extensions by pairs.
+- atom: mod.glue.move
+  capability: apply
+  reason: Multiples of a class.
+exercises:
+- atom: mod.homological.baer-sum
+  capability: apply
+- atom: mod.glue.move
+  capability: apply
+cue: named
+difficulty:
+- coordination

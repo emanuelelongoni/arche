@@ -43,3 +43,16 @@ references:
 - grp.permutations.generators-of-sn
 - grp.permutations.minimal-transposition-length
 - lesson.grp.permutations.sign
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The row $3\ 1\ 4\ 2$ is also the cycle $(1\,3\,4\,2)$, so the cycle notation is needed to follow both cases.
+- atom: grp.permutations.generators-of-sn
+  capability: read
+  reason: The comparison says the sorting suggests that $s_1, s_2, s_3$ already generate $S_4$, which is part (iii), and the splitting of a cycle suggests part (i), that every permutation is a product of transpositions.
+- atom: grp.permutations.minimal-transposition-length
+  capability: apply
+  reason: The finding that the least number of factors is three in both cases, four points minus one cycle, is this theorem, that the least number of transpositions is $n - c(\sigma)$.
+- atom: grp.permutations.adjacent-length-is-inversions
+  capability: apply
+  reason: The claim that no shorter sorting exists, three swaps for the three pairs of entries in the wrong order, is this theorem on the least number of adjacent transpositions.

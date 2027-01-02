@@ -15,3 +15,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.order.join-of-subgroups
+  capability: read
+  reason: The equality being tested uses the join $H\vee(K\cap L)$ of subgroups.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Parts (a), (b) and (c) impose normality on one or more of the subgroups.
+- atom: grp.cosets.permutable-subgroups
+  capability: read
+  reason: Parts (d) and (e) ask about subgroup permutability.

@@ -18,3 +18,28 @@ source:
   first: 438
   last: 449
 references: []
+requires:
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: The table is an instance of the injection from the normaliser quotient into $\operatorname{Aut}(H)$ stated by the N/C theorem.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The elements $r$ and $s$ and the relations of $D_4$ are used to find the centralisers.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The columns $C_{D_4}(H)$ compute centralisers in $D_4$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The columns $N_{D_4}(H)$ compute normalisers of the four subgroups.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The first row uses that $\operatorname{Aut}(C_4)$ has order $2$ and that $s$ acts by inversion.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: The last row uses $\operatorname{Aut}(K_1) \cong S_3$ and the permutation induced by $r$.
+- atom: grp.zoo.v4-characterisation
+  capability: apply
+  reason: The subgroup $K_1$ is a four-group because it has order $4$ and no element of order $4$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroup $K_1$ is normal because it has index $2$.

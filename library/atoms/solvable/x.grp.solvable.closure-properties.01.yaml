@@ -14,3 +14,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The question asks for derived lengths, so the derived series and derived length must be understood.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $D_4/\langle r^2\rangle$ in the question requires the quotient group construction.
+- atom: grp.solvable.closure-properties
+  capability: read
+  reason: The final request is to check the answers against the inequalities of the closure theorem, whose statement must be known.

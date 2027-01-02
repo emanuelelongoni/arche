@@ -14,3 +14,13 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: lin.coords.basis
+  capability: read
+  reason: A lattice is formed from a basis $v_1,\ldots,v_n$ of $\mathbb R^n$, so you need to know what makes such a list a basis.
+- atom: lin.bases.matrix-laws
+  capability: read
+  reason: The criterion $W=VU$ is an equation with a matrix product, which you must be able to form.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: Both the condition $\det U=\pm1$ and the covolume $|\det V|$ are stated with determinants.

@@ -1,0 +1,23 @@
+id: geo.cauchy.arm-any-chain
+kind: statement
+cluster: geo-cauchy
+status: draft
+title: The arm lemma for an arbitrary second chain
+gist: Only the first polygon has to be convex. The opened chain need not be convex, and it may lie in
+  a sphere of any dimension.
+body: |-
+  Let $p_1,\ldots,p_n$ be a convex spherical polygon, $n\ge3$, with the angles $\alpha_i$. Let $E$ be a Euclidean space of any dimension, and let $p'_1,\ldots,p'_n$ be unit vectors in $E$ with $|p'_ip'_{i+1}|=|p_ip_{i+1}|$ for $1\le i\le n-1$. Here $|xy|\in[0,\pi]$ is the angle between the vectors $x$ and $y$. The given lengths lie strictly between $0$ and $\pi$, so the great arcs between neighbours are determined. For $2\le i\le n-1$ let $\alpha'_i\in[0,\pi]$ be the angle at $p'_i$ between the great arcs to $p'_{i-1}$ and to $p'_{i+1}$.
+
+  If $\alpha_i\le\alpha'_i$ for $2\le i\le n-1$, then
+  $$|p_1p_n|\le|p'_1p'_n|,$$
+  with equality only if $\alpha_i=\alpha'_i$ for $2\le i\le n-1$.
+
+  So the points $p'_1,\ldots,p'_n$ need not form a convex polygon, and they need not lie on a sphere of dimension $2$.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-second-lane.md
+  original: true
+references: []
+requires:
+- atom: geo.cauchy.polygon
+  capability: read
+  reason: Know convex spherical polygons and their angles.

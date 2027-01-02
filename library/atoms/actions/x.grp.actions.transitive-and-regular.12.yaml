@@ -16,3 +16,13 @@ task:
   form: compute
 references:
 - grp.actions.eg-cube-rotations
+requires:
+- atom: grp.actions.eg-cube-rotations
+  capability: read
+  reason: It defines the group of $24$ rotations of the cube that acts on the vertices and edges.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The question asks whether every vertex-edge pair can be carried to every other.
+- atom: grp.actions.regular-action
+  capability: read
+  reason: The question asks whether the action on vertex-edge pairs is regular, that is transitive and free.

@@ -32,6 +32,34 @@ references:
 - grp.linear.order-of-gl
 - grp.zoo.units-mod-n
 - tech.count-by-successive-choices
+requires:
+- atom: grp.zoo.units-mod-n
+  capability: apply
+  reason: The lists of units $1,2,3,4$ and products such as $3^2=9$ are read off in the group of units modulo $n$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The displayed lists of powers show that $2$ has order $4$ or order $6$, so the group is cyclic.
+- atom: grp.classification.order-complete-on-cyclic
+  capability: apply
+  reason: Once the powers show a cyclic group of order $4$ or $6$, the names $C_4$ and $C_6$ use that the order determines a cyclic group.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: Parts (c) and (e) conclude that a group of order $4$ with no element of order $4$ is $V_4$.
+- atom: grp.classification.order-6
+  capability: apply
+  reason: Part (f) concludes from the six invertible matrices being non-abelian that the group is $S_3$.
+- atom: grp.linear.ordered-bases-are-a-torsor
+  capability: apply
+  reason: Counting the invertible matrices column by column uses how the columns of an invertible matrix form a basis of the plane.
+- atom: lin.pivot.product
+  capability: apply
+  reason: The products $AB$ and $BA$ are computed by combining the rows of $B$ according to the rows of $A$, and the rows of $A$ according to the rows of $B$.
+- atom: grp.linear.general-linear-group
+  capability: apply
+  reason: Part (f) works inside the group of invertible matrices and multiplies its elements.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: To call the matrix group non-abelian the reader must know that abelian means all elements commute.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]] in (f). The other parts compute the order of one element, or

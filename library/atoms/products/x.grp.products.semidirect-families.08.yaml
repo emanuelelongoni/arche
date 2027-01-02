@@ -17,3 +17,28 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.generalised-dihedral
+  capability: read
+  reason: The group in part (a) is defined as $\operatorname{Dih}(C_3\times C_3)$, so the generalised dihedral construction is needed.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The abelian group $C_3\times C_3$ occurring in the definition is an external direct product.
+- atom: grp.zoo.dn
+  capability: read
+  reason: Part (b) asks for data about the dihedral group $D_9$, so its definition must be known.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The question asks for $|G|$ and compares groups of the same order.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question asks for the number of elements of each order.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The centre of each group is one of the requested data.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The sizes of the conjugacy classes are requested.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (c) asks whether $G$ and $D_9$ are isomorphic.

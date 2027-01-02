@@ -1,0 +1,25 @@
+id: top.orbits.tail-and-cycle
+kind: statement
+cluster: top-orbits
+status: draft
+title: A tail and a cycle
+gist: An orbit that ever repeats consists of a tail that is walked once and a cycle that is walked for ever.
+body: |-
+  Let $T:X\to X$ be a map of a set to itself and $x\in X$. Exactly one of the following is true.
+
+  (a) The points $T^n(x)$ with $n\ge0$ are all different.
+
+  (b) There are integers $t\ge0$ and $p\ge1$ such that for all integers $0\le i<j$
+  $$T^i(x)=T^j(x)\quad\text{if and only if}\quad i\ge t\ \text{and}\ p\mid j-i.$$
+
+  In case (b) the numbers $t$ and $p$ are determined by $x$, and the orbit has exactly $t+p$ points. We call $t$ the *length of the tail* and $p$ the *length of the cycle* of $x$. The point $x$ is eventually periodic exactly in case (b), and it is periodic exactly if also $t=0$. Then $p$ is its least period.
+
+  (c) If $X$ has only finitely many points, say $N$, then every point is in case (b), with $t+p\le N$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.orbits.system
+  capability: read
+  reason: Know orbits and least periods.

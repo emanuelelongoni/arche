@@ -3,7 +3,7 @@ kind: solution
 cluster: techniques
 status: draft
 body: |-
-  *How the choice could be made.* A count modulo $p$ is wanted, the Sylow subgroups form a set whose size is known modulo $p$ (Problem 2), and a $p$-group, $Q$, can act on it by conjugation. The question is then whether the fixed points are exactly the Sylow subgroups containing $Q$.
+  *How the choice could be made.* A count modulo $p$ is wanted, the Sylow subgroups form a set whose size is known modulo $p$ ([[grp.sylow.counting]]), and a $p$-group, $Q$, can act on it by conjugation. The question is then whether the fixed points are exactly the Sylow subgroups containing $Q$.
 
   Let $\Omega$ be the set of Sylow $p$-subgroups of $G$, so $|\Omega| \equiv 1 \pmod p$ by [[grp.sylow.counting]]. Let $Q$ act on $\Omega$ by conjugation. Since $Q$ is a $p$-group, $|\operatorname{Fix}_Q(\Omega)| \equiv |\Omega| \equiv 1 \pmod p$. It remains to show that $R \in \Omega$ is fixed by $Q$ exactly when $Q \le R$.
 
@@ -11,7 +11,7 @@ body: |-
 
   Taking $Q = \lbrace e \rbrace$ recovers $n_p \equiv 1$; taking $Q$ a Sylow subgroup gives $1$, since a Sylow subgroup lies in no Sylow subgroup but itself. In $S_4$ with $p = 2$: $\langle (1\,2) \rangle$ lies in one of the three Sylow $2$-subgroups, and $\langle (1\,2)(3\,4) \rangle$ in all three.
 
-  The argument needs $R$ to be a Sylow subgroup; with $p$-subgroups of a smaller order in place of Sylow subgroups the identification of the fixed points fails (the third false statement above).
+  The argument needs $R$ to be a Sylow subgroup; with $p$-subgroups of a smaller order in place of Sylow subgroups the identification of the fixed points fails ([[tech.count-fixed-points-mod-p.false-only-itself-is-fixed]]).
 source:
   path: lessons/techniques/count-fixed-points-mod-p.md
   first: 506
@@ -28,7 +28,30 @@ references:
 - grp.sylow.counting
 - grp.sylow.counting.proof-orbit-stabiliser-on-sylows
 - tech.count-fixed-points-mod-p
+- tech.count-fixed-points-mod-p.false-only-itself-is-fixed
 - tech.interpret-the-fixed-points
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The set $\Omega$ of Sylow $p$-subgroups has size congruent to $1$ modulo $p$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: The subgroup $Q$ acts on the Sylow subgroups in $\Omega$ by conjugation.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: Since $Q$ is a $p$-group, the number of fixed Sylow subgroups is congruent to $|\Omega|$ modulo $p$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: A Sylow subgroup $R$ is fixed by $Q$ exactly when $Q\le N_G(R)$.
+- atom: grp.cosets.normalising-product
+  capability: apply
+  reason: Since $R$ is normal in $N_G(R)$ and $Q\le N_G(R)$, the product $QR$ is a subgroup.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The order of $QR$ is $|Q||R|/|Q\cap R|$.
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: Every Sylow $p$-subgroup $R$ of $G$ has order the largest power of $p$ dividing $|G|$, so the $p$-subgroup $QR$ containing $R$ equals $R$.
 annotations:
   technique_note:
   - '[[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]].'

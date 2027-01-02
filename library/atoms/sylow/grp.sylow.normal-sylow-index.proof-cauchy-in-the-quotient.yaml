@@ -3,7 +3,7 @@ kind: proof
 cluster: sylow
 status: draft
 body: |-
-  **Proof A of the index theorem: pull a subgroup of order $p$ back from $G/N$.**
+  **Proof of the index theorem: pull a subgroup of order $p$ back from $G/N$.**
 
   *Idea.* If $p$ divided $|G/N|$, the quotient would have a subgroup of order $p$, and its preimage in $G$ would be a $p$-subgroup strictly larger than $N$.
 
@@ -43,3 +43,9 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: The order of the preimage is p times the order of the kernel and so is a power of p.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/NormalSylowFullOrder.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.NormalSylowFullOrder.by_a_subgroup_of_the_quotient
+  scope: A Sylow p-subgroup N, meaning a maximal p-subgroup, that is normal has index prime to p and order p^n.
+    The proof pulls a subgroup of order p of G/N back to a p-subgroup of order p times that of N, against maximality;
+    the second conclusion follows by comparing powers of p.

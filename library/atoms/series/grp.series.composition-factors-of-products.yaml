@@ -10,3 +10,13 @@ source:
   first: 208
   last: 210
 references: []
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The theorem says that $G \times H$ has a composition series exactly when both $G$ and $H$ have one.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The formulas add the multiplicities $m_S$ and the composition lengths $l$ of $G$ and $H$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group whose composition factors are computed is the direct product $G \times H$.

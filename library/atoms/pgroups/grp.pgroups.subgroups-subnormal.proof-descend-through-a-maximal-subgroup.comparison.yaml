@@ -2,10 +2,10 @@ id: grp.pgroups.subgroups-subnormal.proof-descend-through-a-maximal-subgroup.com
 kind: comparison
 cluster: pgroups
 status: draft
-body: '**Comparing the two proofs.** Proof A rests on the theorem on normalisers directly. Proof B rests
-  on [[grp.pgroups.maximal-subgroups]], which follows from the theorem on normalisers by Proof A of that
-  theorem, or from the non-trivial centre by its Proof B, without normalisers. They build different chains.
-  Proof A starts at $H$ and chooses $H_1$ inside $N_G(H)$, so the first step is controlled. Proof B starts
+body: '**Comparing the two proofs.** The climbing proof rests on the theorem on normalisers directly. The descending proof rests
+  on [[grp.pgroups.maximal-subgroups]], which follows from the theorem on normalisers by the climbing proof of that
+  theorem, or from the non-trivial centre by its descending proof, without normalisers. They build different chains.
+  The climbing proof starts at $H$ and chooses $H_1$ inside $N_G(H)$, so the first step is controlled. The descending proof starts
   at $G$ and chooses $H_{n-k-1}$ normal in $G$, so the last step is controlled. A third route, used for
   all nilpotent groups, multiplies $H$ by the terms $Z_i$ of the upper central series: each $H Z_i$ is
   normal in $H Z_{i+1}$ ([[grp.nilpotent.subgroups-subnormal]]). It gives a chain with at most $c$ strict
@@ -26,3 +26,22 @@ source_proof_group:
 references:
 - grp.nilpotent.subgroups-subnormal
 - grp.pgroups.maximal-subgroups
+requires:
+- atom: grp.pgroups.subgroups-subnormal.proof-climb-inside-the-normaliser
+  capability: read
+  reason: The comparison contrasts this proof, which starts at $H$ and climbs inside the normaliser, with descending from $G$.
+- atom: grp.pgroups.subgroups-subnormal.proof-descend-through-a-maximal-subgroup
+  capability: read
+  reason: The comparison contrasts this proof, which starts at $G$ and takes a maximal subgroup normal in $G$ as the last step before $G$.
+- atom: grp.pgroups.normalisers-grow
+  capability: apply
+  reason: The climbing proof rests directly on the theorem that a proper subgroup of a $p$-group is strictly smaller than its normaliser.
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: The descending proof rests on the theorem determining maximal subgroups of a finite $p$-group.
+- atom: grp.nilpotent.subgroups-subnormal
+  capability: read
+  reason: The third route compared multiplies $H$ by the terms of the upper central series to obtain a subnormal chain.
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: The third route and its example use the terms $Z_i$ of the upper central series.

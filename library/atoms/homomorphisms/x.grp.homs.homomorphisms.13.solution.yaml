@@ -26,6 +26,22 @@ references:
 - grp.homs.kernel-image-subgroups
 - tech.fibres-are-cosets
 - tech.squeeze-by-coprime-divisibility
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The proof uses the kernel, the image and the fibres of $f$ throughout, so the homomorphism definition is applied.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: Part (a) counts the kernel's elements in each fibre, which is the result that the fibres are cosets of the kernel.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Part (b) uses that the image of $f$ is a subgroup of $H$ before Lagrange's theorem can be applied.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Part (b) concludes by Lagrange's theorem that the order of the image divides the order of $H$.
+- atom: grp.foundations.order-of-group
+  capability: apply
+  reason: The equalities in parts (a) and (b) concern the orders of $G$, $H$ and the image, so the order of finite groups is used.
 annotations:
   technique_note:
   - '[[tech.fibres-are-cosets]] in (a); [[tech.squeeze-by-coprime-divisibility]] in (c).'

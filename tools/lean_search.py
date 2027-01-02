@@ -187,7 +187,7 @@ def scout(ids: list[str], bases: dict, n: int) -> None:
         if not atom:
             sys.exit(f"no atom {key}")
         print(f"\n# {key}: {atom.get('title', '')}")
-        used = [r["atom"] for r in atom.get("requires") or []] + re.findall(r"\[\[([\w.-]+)\]\]", atom.get("body", ""))
+        used = [r["atom"] for r in atom.get("requires") or []] + re.findall(r"\[\[([\w.-]+)(?:\|[^\]]+)?\]\]", atom.get("body", ""))
         target = atom.get("proves")
         for need in dict.fromkeys(used):
             for holder in [need, *proofs.get(need, [])]:

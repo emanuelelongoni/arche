@@ -30,6 +30,22 @@ references:
 - grp.free.free-group-acts-freely-on-its-tree
 - tech.act-on-itself-by-translation
 - tech.let-the-group-act
+requires:
+- atom: grp.free.free-action-on-a-tree
+  capability: read
+  reason: It supplies the graph, subtree, automorphism and tree notions verified for the edges $\lbrace g,ga\rbrace$.
+- atom: grp.foundations.translations-are-bijections
+  capability: apply
+  reason: The bijectivity of left and right translations gives the cancellations $hg=g\Rightarrow h=e$, $gaa=g\Rightarrow a^2=e$, and $ga\ne g$.
+- atom: grp.free.free-action-implies-free
+  capability: apply
+  reason: With the free action on the tree and the single-vertex subtree $D=\lbrace e\rbrace$ meeting each orbit once, its statement 3 makes $A$ a free basis.
+- atom: grp.free.basis-criterion
+  capability: apply
+  reason: When $A$ is a free basis it produces the isomorphism $\theta\colon F(A)\to G$ that is the identity on $A$.
+- atom: grp.free.free-group-acts-freely-on-its-tree
+  capability: apply
+  reason: Statement 1 says that in $F(A)$ the sets $\lbrace w,wa\rbrace$ are different for different pairs and are the edges of the tree of reduced words.
 annotations:
   technique_note:
   - '[[tech.act-on-itself-by-translation]] and [[tech.let-the-group-act]]: the group acts on its own Cayley

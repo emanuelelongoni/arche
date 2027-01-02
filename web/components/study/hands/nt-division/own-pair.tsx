@@ -90,7 +90,7 @@ export default function OwnPair({ show = "steps" }: { show?: "steps" | "books" }
       <p>Pull the corner of the rectangle. Its sides are your two numbers.</p>
       {pick}
       <div className="duo">
-        <svg ref={svg} viewBox={`-14 -14 ${A * S + 60} ${B * S + 50}`} className="art" role="group" aria-label={b ? `A rectangle of ${a} by ${b}, cut into squares; the smallest has the side ${d}` : `A line of length ${a}`}>
+        <svg ref={svg} viewBox={`-14 -14 ${A * S + 60} ${B * S + 50}`} className="art" role="group" aria-label={a === b ? `A square with the side ${a}` : b ? `A rectangle of ${a} by ${b}, cut into squares; the smallest has the side ${d}` : `A line of length ${a}`}>
           {b > 0 ? <Cut a={a} b={b} width={a * S} height={b * S} /> : <path className="goal" d={`M0 0H${a * S}`} />}
           <text x={a * S + 34} y={Math.max(6, (b * S) / 2 + 6)} className="cap">
             {b}
@@ -101,7 +101,7 @@ export default function OwnPair({ show = "steps" }: { show?: "steps" | "books" }
           <Grip svg={svg} x={a * S} y={b * S} now={a} min={1} max={A} says={`${a} by ${b}`} kind="a" label="The corner of the rectangle" move={(x, y) => put(x / S, y / S)} nudge={(k, upright) => (upright ? put(a, b - k) : put(a + k, b))} />
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "17em" } as React.CSSProperties}>
-          <p className="big">{b ? `Reached: ${d === 1 ? "every integer" : `the multiples of ${d}`}.` : `Reached: the multiples of ${a}.`}</p>
+          <p className="big">{`Reached: ${d === 1 ? "every integer" : `the multiples of ${d}`}.`}</p>
           {steps.map((s, i) => (
             <div key={i} style={{ fontFeatureSettings: '"lnum"' }}>
               {s.a} = {s.q} · {s.b} + {s.r}

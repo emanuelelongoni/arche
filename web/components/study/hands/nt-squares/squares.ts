@@ -36,18 +36,25 @@ export function factors(n: number): [number, number][] {
   return n > 1 ? [...out, [n, 1]] : out;
 }
 
-/** The smallest n ≥ 0 with n + i + 1 ≡ q modulo q² for the i-th prime q. */
-export function spoil(primes: number[]): number {
-  let [n, m] = [0, 1];
-  primes.forEach((q, i) => {
-    while (mod(n + i + 1, q * q) !== q) n += m;
-    m *= q * q;
-  });
-  return n;
+/** A crossing (a, b) with a ≥ b ≥ 0 and a² + b² = s, the one with the largest a. */
+export function crossing(s: number): [number, number] | null {
+  if (s > 0 && [3, 7, 11, 19, 23].some((q) => times(s, q) % 2)) return null;
+  for (let a = Math.floor(Math.sqrt(s)); 2 * a * a >= s; a--) {
+    const b = Math.sqrt(s - a * a);
+    if (Number.isInteger(b)) return [a, b];
+  }
+  return null;
 }
-/** The smallest n ≥ 1 for which none of n + 1, …, n + k is a sum of two squares. */
-export function firstGap(k: number): number {
-  for (let n = 1, run = 0; ; n++) if ((run = twoSquares(n) ? 0 : run + 1) === k) return n - k;
+/** Around a circle with the odd diameter m the square of the diameter can grow to a crossing only by 3, 7, 11, … Where it has grown by t, the circle meets this crossing. */
+export const meets = (m: number, t: number) => crossing((m * m + t) / 4);
+export function lost(m: number): number {
+  for (let t = 3; ; t += 4) if (meets(m, t)) return t;
+}
+/** The first crossing outside that circle in the column x ≤ m/2: its height, and by how much the square of the diameter has grown there. */
+export function climb(m: number, x: number): { y: number; t: number } {
+  let y = Math.floor(Math.sqrt(Math.max(0, (m * m) / 4 - x * x)));
+  while (4 * (x * x + y * y) < m * m) y++;
+  return { y, t: 4 * (x * x + y * y) - m * m };
 }
 
 type Z = [number, number];

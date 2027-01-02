@@ -52,14 +52,51 @@ if reading("dev.grp.self.translations.move-from-outside"):
             for k in range(4):
                 f.line(*spot(at[k]), *spot(at[(k + 1) % 4]), "l")
             f.dot(*spot(at[1]), "a")
-    with Fig("star", 124) as f:
-        for cx, a in ((66, 1), (190, 2)):
-            pts = [place(a * i % 5, 5, cx, 64, 42) for i in range(5)]
+    with Fig("larger", 128) as f:
+        # the square in the octagon with its two kinds of axes, the pentagon in the decagon with its one kind
+        for cx, n in ((62, 4), (194, 5)):
+            big, small = [place(i, 2 * n, cx, 64, 50) for i in range(2 * n)], [place(i, n, cx, 64, 50) for i in range(n)]
+            for i in range(2 * n):
+                f.line(*big[i], *big[(i + 1) % (2 * n)], "h")
+            for i in range(n):
+                # an axis for each half step; of the square's axes every second one goes through corners
+                p, q = place(i, 2 * n, cx, 64, 60), place(i + n, 2 * n, cx, 64, 60)
+                f.raw(f'<path class="x" d="M{df.n1(p[0])} {df.n1(p[1])}L{df.n1(q[0])} {df.n1(q[1])}"' + (' style="stroke-dasharray:3 4"' if n == 4 and i % 2 else "") + "/>")
+            for i in range(n):
+                f.line(*small[i], *small[(i + 1) % n], "l")
+            for p in small:
+                f.dot(*p, "a", 3.4)
+    with Fig("same", 138) as f:
+        for cx, names in ((62, "0 1 2 3 4".split()), (194, ["_e_", "_r_", "_r_²", "_r_³", "_r_⁴"])):
+            pts = [place(i, 5, cx, 72, 42) for i in range(5)]
+            f.loop(*pts[0])
+            for i in range(1, 5):
+                f.arrow(*pts[i], *pts[2 * i % 5], 0, cut=(7, 7))
             for i in range(5):
-                f.line(*pts[i], *pts[(i + 1) % 5], "l")
-            for i in range(5):
-                f.dot(*pts[i], "a"); X, Y = place(a * i % 5, 5, cx, 64, 55); f.text(X, Y + 5, str(i), size=13)
-        f.arrow(116, 64, 140, 64, 0, cut=(0, 0))
+                f.dot(*pts[i], "a"); X, Y = place(i, 5, cx, 72, 58); f.text(X + (14 if i == 0 else 0), Y + (9 if i == 0 else 5), names[i], size=13)
+    with Fig("tetrahedron", 168) as f:
+        # every second corner of a cube, e on top; the half turns are those about the three coordinate axes
+        P = {"_e_": (1, 1, 1), "_a_": (1, -1, -1), "_b_": (-1, 1, -1), "_c_": (-1, -1, 1)}
+        turn, tip = math.radians(12), math.radians(17)
+        def see(p):
+            x, y, z = p
+            u, v, w = (x - y) / 2 ** .5, (x + y - 2 * z) / 6 ** .5, (x + y + z) / 3 ** .5
+            u, v = u * math.cos(turn) - v * math.sin(turn), u * math.sin(turn) + v * math.cos(turn)
+            return 128 + 52 * u, 104 - 52 * (w * math.cos(tip) - v * math.sin(tip)), v * math.cos(tip) + w * math.sin(tip)
+        back = min(("_a_", "_b_", "_c_"), key=lambda n: see(P[n])[2])
+        names = list(P)
+        for i, m in enumerate(names):
+            for n in names[i + 1:]:
+                (x, y, _), (X, Y, _) = see(P[m]), see(P[n])
+                hidden = back in (m, n)
+                f.raw(f'<path class="l" d="M{df.n1(x)} {df.n1(y)}L{df.n1(X)} {df.n1(Y)}"' + (' style="stroke-dasharray:3 4"' if hidden else "") + "/>")
+        for i in range(3):
+            p, q = (see([k * 1.5 if j == i else 0 for j in range(3)]) for k in (1, -1))
+            f.line(*p[:2], *q[:2], "x")
+            for k in (1, -1): f.dot(*see([k if j == i else 0 for j in range(3)])[:2], "a", 2)
+        for n in names:
+            x, y, _ = see(P[n]); f.dot(x, y, "a")
+            f.text(x + (0 if n == "_e_" else 14 if x > 128 else -14), y + {"_e_": -11, "_c_": -3}.get(n, 12), n)
 
 if reading("dev.grp.homs.characteristic-in-normal.without-pointing"):
     with Fig("fold", 196) as f:

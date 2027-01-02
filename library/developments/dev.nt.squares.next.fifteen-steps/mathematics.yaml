@@ -1,34 +1,190 @@
 # The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
 - id: step-fifteen
   place: The opening
-  claim: No integer $n$ with $1493 < n < 1508$ is a sum of two squares, while $1493 = 38^2+7^2$ and $1508 = 38^2+8^2$. The largest difference of neighbouring
-    sums of two squares up to $2000000$ is $48$, from $1853866$ to $1853914$.
+  claim: No integer $n$ with $1493 < n < 1508$ is a sum of two squares, while $1493 = 38^2+7^2$ and $1508 = 38^2+8^2$. So no point with integer coordinates
+    lies strictly between the circles around $0$ with the radii $\sqrt{1493}$ and $\sqrt{1508}$, and the area between them is $15\pi$.
   lean:
     status: open
     scope: To be written.
-- id: spoiled-pair
-  place: To spoil many neighbours
-  claim: The integers $n$ with $n+1 \equiv 3$ modulo $9$ and $n+2 \equiv 7$ modulo $49$ are those with $n \equiv 299$ modulo $441$. For them neither $n+1$
-    nor $n+2$ is a sum of two squares.
+- id: chances
+  place: You against the paper
+  claim: >-
+    Let $m \ge 1$ be odd and $a, b$ integers with $4(a^2+b^2) > m^2$. Then $4(a^2+b^2) = m^2 + 4j - 1$ for an integer $j \ge 1$. No integers satisfy
+    $4(a^2+b^2) = m^2$. A circle around $0$ with the diameter $D$, where $D^2 = m^2+t$, contains a point with integer coordinates exactly if
+    $\frac{m^2+t}4$ is a sum of two squares of integers.
   lean:
     status: open
     scope: To be written.
-- id: any-length
-  place: As many as one likes
-  claim: For each $k \ge 1$ there are infinitely many positive integers $n$ such that none of $n+1, \dots, n+k$ is a sum of two squares of integers.
+- id: first-hits
+  place: You against the paper, the question after the tool; Luck or design; The trap at 27
+  claim: >-
+    For odd $m$ let $f(m)$ be the smallest $t \in \{3, 7, 11, \dots\}$ such that $\frac{m^2+t}4$ is a sum of two squares. Then $f(3)=7$, $f(9)=19$,
+    $f(21)=11$, $f(73)=35$, $f(207)=63$, $f(231)=19$, $f(4389)=27$, $f(100947)=27$ and $f(302841)=31$.
   lean:
     status: open
     scope: To be written.
-- id: infinitely-many-bad-primes
-  place: The footnote on the primes
-  claim: There are infinitely many primes that are $3$ modulo $4$.
+- id: rows
+  place: Luck or design, the question and its answer
+  claim: >-
+    For $t \in \{3, 7, \dots, 63\}$ no $\frac{(mc)^2+t}4$ with $c \in \{1, 3, \dots, 23\}$ is a sum of two squares exactly if: for $m = 207$, $t \in \{3,
+    15, 23, 27, 39, 51\}$; for $m = 21$, $t \in \{3, 7, 15, 35, 39, 51, 63\}$. For $m = 209$ and $t = 15$ none of them is a sum of two squares, and
+    $\frac{(209 \cdot 25)^2+15}4$ is one.
+  lean:
+    status: open
+    scope: To be written.
+- id: hands-on
+  place: Why some chances always pass
+  claim: >-
+    Let $d \ge 1$ and $c$ be integers and $m = dc$. Then $m^2+d = d(dc^2+1)$, and each prime factor of $d$ occurs in $m^2+d$ exactly as often as in $d$.
+  lean:
+    status: open
+    scope: To be written.
+- id: own-prime
+  place: Why some chances always pass, the last question
+  claim: >-
+    Each positive integer $d \equiv 3$ modulo $4$ has a prime factor $q \equiv 3$ modulo $4$ that occurs in it an odd number of times.
+  lean:
+    status: open
+    scope: To be written.
+- id: guarded-circle
+  place: Why some chances always pass
+  claim: >-
+    Let $k \ge 1$, let $m \ge 1$ be odd and divisible by $3, 7, \dots, 4k-1$, and let $n = \frac{m^2-1}4$. Then none of $n+1, \dots, n+k$ is a sum of two
+    squares of integers. There are infinitely many such $m$.
+  lean:
+    status: open
+    scope: To be written.
+- id: row-zero
+  place: Why some chances always pass, the question on the factor 0 and the paragraph after it; The trap at 27, with its note
+  claim: >-
+    None of the numbers $3, 7, 11, \dots$ is a sum of two squares of integers, and $0$ is the only integer that is divisible by all of them. Let $k \ge 1$
+    and let $m$ be divisible by $3, 7, \dots, 4k-1$. Then for each $t \in \{3, 7, \dots, 4k-1\}$ each prime $q \equiv 3$ modulo $4$ that occurs in $t$ an odd
+    number of times occurs in $m^2+t$ exactly as often as in $t$.
+  lean:
+    status: open
+    scope: To be written.
+- id: million-squares
+  place: Why some chances always pass, after the guess
+  claim: >-
+    Let $m$ be odd and divisible by all numbers $4j-1$ with $1 \le j \le 318310$. Then the numbers $\frac{m^2-1}4 + j$ with $1 \le j \le 318310$ are no
+    sums of two squares. So no point with integer coordinates lies strictly between the circles around $0$ with the diameters $m$ and $\sqrt{m^2+1273243}$,
+    and the area between them is $\frac{1273243}4\pi > 10^6$.
+  lean:
+    status: open
+    scope: To be written.
+- id: inside
+  place: Problem "Lonely numbers", the first hint
+  claim: >-
+    Let $m \ge 1$ be odd and $4(a^2+b^2) < m^2$ with integers $a, b$. Then $m^2 - 4(a^2+b^2) \in \{1, 5, 9, \dots\}$. In $1, 5, 9, 13, 17$ no prime that
+    is $3$ modulo $4$ occurs an odd number of times.
+  lean:
+    status: open
+    scope: To be written.
+- id: safe-rule
+  place: The trap at 27
+  claim: >-
+    Let $m, d$ be positive integers and $q$ a prime that is $3$ modulo $4$. Let $q$ occur in $d$ exactly $e$ times with $e$ odd, and in $m^2$ more than
+    $e$ times. Then $q$ occurs in $m^2+d$ exactly $e$ times. If moreover $m$ is odd and $d \equiv 3$ modulo $4$, then $\frac{m^2+d}4$ is no sum of two
+    squares. If $3$ divides $m$ and $9$ does not, then $3$ occurs in $m^2+27$ exactly twice.
+  lean:
+    status: open
+    scope: To be written.
+- id: two-digits
+  place: What a chance costs
+  claim: >-
+    There is a $K$ such that for each $k \ge K$ there is an odd $m < 100^k$ that is divisible by $3, 7, \dots, 4k-1$.
+  lean:
+    status: open
+    scope: To be written.
+- id: quarter-of-the-digits
+  place: What a chance costs
+  claim: >-
+    There are infinitely many pairs $s < t$ of neighbouring sums of two squares, $s \ge 1$, such that $t - s$ is larger than a quarter of the number of
+    decimal digits of $s$.
+  lean:
+    status: open
+    scope: To be written.
+- id: fourteen-chances
+  place: What a chance costs, with its note
+  claim: >-
+    For $m = 18973291491 = 3^2 \cdot 7 \cdot 11 \cdot 19 \cdot 23 \cdot 31 \cdot 43 \cdot 47$ none of the numbers $\frac{m^2+4j-1}4$ with $1 \le j \le 14$
+    is a sum of two squares. The product $3 \cdot 7 \cdot 11 \cdots 55$ of the numbers $4j-1$ with $1 \le j \le 14$ has $19$ digits.
+  lean:
+    status: open
+    scope: To be written.
+- id: last-column
+  place: The paper strikes back
+  claim: >-
+    Let $m = 2h+1$ with an integer $h \ge 0$, and let $y$ be the smallest integer $\ge 0$ with $y^2 > h$. Then $4(h^2+y^2) = m^2 + 4j - 1$ with $j =
+    y^2-h$ and $1 \le j \le 2\sqrt h+1 = \sqrt{2m-2}+1$. So at most $\sqrt{2m}$ of the numbers $\frac{m^2+4i-1}4$ with $i \ge 1$ come before the first sum of two squares among them. For $m = 9$ one has $j = 5$, and no $\frac{81+4i-1}4$ with $1 \le i \le 4$ is a sum of two
+    squares.
   lean:
     status: open
     scope: To be written.
 - id: promise
-  place: A promise in three lines
-  claim: For each integer $n \ge 1$ let $x^2$ be the largest square $\le n$ and $y^2$ the smallest square $\ge n - x^2$, both squares of integers. Then $n \le x^2+y^2 < n + 2\sqrt2\sqrt[4]n +
-    1$.
+  place: The paper strikes back, the last question
+  claim: >-
+    For each integer $n \ge 1$ let $x^2$ be the largest square $\le n$ and $y^2$ the smallest square $\ge n-x^2$, both squares of integers. Then $n \le
+    x^2+y^2 < n + 2\sqrt2\sqrt[4]n + 1$.
+  lean:
+    status: open
+    scope: To be written.
+- id: way-of-the-earth
+  place: Both on one circle, the question and its answer
+  claim: >-
+    Let $m = 30224453345163 = 3^5 \cdot 7 \cdot 11 \cdot 19 \cdot 23 \cdot 31 \cdot 43 \cdot 47 \cdot 59$. The smallest $j \ge 1$ for which
+    $\frac{m^2+4j-1}4$ is a sum of two squares is $27$. The first $16$ of these numbers fail by the rule of the trap. With $h = \frac{m-1}2$ and the smallest $y$ with $y^2 > h$ one has $y^2-h = 1955444$. Moreover $\frac12\left(\sqrt{m^2+107}-m\right) <
+    10^{-12}$.
+  lean:
+    status: open
+    scope: To be written.
+- id: hundred-digits
+  place: Both on one circle, the first paragraph
+  claim: >-
+    There is an odd $m$ with exactly $100$ decimal digits such that none of the numbers $\frac{m^2+4j-1}4$ with $1 \le j \le 116$ is a sum of two squares, by the rule of the trap.
+    For each odd $m$ with $100$ digits one of these numbers with $j \le \sqrt{2m}+1$ is a sum of two squares, and $\sqrt{2m}+1 < 10^{51}$.
+  lean:
+    status: open
+    scope: To be written.
+- id: thin-rings
+  place: Both on one circle, the last paragraph
+  claim: >-
+    Let $m \ge 1$ be odd, and let $w$ be the largest number such that no point with integer coordinates has a distance from $0$ strictly between $\frac
+    m2$ and $\frac m2+w$. Then the ring between these radii has an area of at most $\pi(\sqrt{2m}+1)$, and $w \le \frac{\sqrt{2m}+1}m$.
+  lean:
+    status: open
+    scope: To be written.
+- id: columns-of-207
+  place: The paper strikes back, the answer on the best column
+  claim: >-
+    For $m = 207$ the first integer $y \ge 0$ with $4(102^2+y^2) > m^2$ gives $4(102^2+y^2) = m^2+63$, and $15$ of the numbers $3, 7, 11, \dots$ are
+    smaller than $63$. The first $y \ge 0$ with $4(103^2+y^2) > m^2$ gives $m^2+71$, and $17$ of them are smaller than $71$.
+  lean:
+    status: open
+    scope: To be written.
+- id: longest-to-ten-billion
+  place: What nobody knows, the paragraph on the coin, with its note
+  claim: >-
+    Exactly $1637624157$ integers $s$ with $0 \le s \le 10^{10}$ are sums of two squares. The largest difference of neighbouring ones among them is $105$,
+    from $6067500388$ on. With $p = 0.1637624157$ the number $1637624157\,(1-p)^\ell$ is smaller than $1$ for all integers $\ell \ge 119$ and not for
+    $\ell = 118$. Each difference of neighbouring sums of two squares up to $10^{10}$ is smaller than $900$, by the theorem of the last column. For $m =
+    100947$ one has $\frac{m^2-1}4 < 10^{10}$, and the rule of the trap makes the first $6$ chances pass.
+  lean:
+    status: open
+    scope: To be written.
+- id: miss-of-a-column
+  place: What nobody knows, the paragraph on the missing proof
+  claim: >-
+    Let $n \ge 1$ and $x \ge 0$ be integers with $x^2 \le n$, and $y$ the smallest integer $\ge 0$ with $x^2+y^2 \ge n$. Then $0 \le x^2+y^2-n \le 2\sqrt
+    n+1$.
+  lean:
+    status: open
+    scope: To be written.
+- id: twenty-and-1493
+  place: What nobody knows, the last paragraph
+  claim: >-
+    The sums of two squares $20$ and $25$ are neighbours, and so are $1493$ and $1508$. If $1 \le s < t \le 10^8$ are neighbouring sums of two squares,
+    then $\frac{t-s}{\sqrt[4]s} \le \frac{15}{\sqrt[4]{1493}}$, and $2.413 < \frac{15}{\sqrt[4]{1493}} < 2.414$, $2.364 < \frac5{\sqrt[4]{20}} < 2.365$.
   lean:
     status: open
     scope: To be written.

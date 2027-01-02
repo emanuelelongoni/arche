@@ -107,16 +107,38 @@
   width: 3px;
   background: var(--other);
 }
-.stretch path {
+.carried path {
+  fill: none;
   stroke: var(--canopy);
   stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.55;
 }
-.stretch circle {
+.carried[data-even] path {
+  opacity: 1;
+}
+.carried g {
+  cursor: pointer;
+}
+.carried circle {
+  fill: var(--air);
+  stroke: var(--canopy);
+  stroke-width: 2;
+}
+.carried g[aria-pressed="true"] circle {
   fill: var(--canopy);
 }
-.page .plate .stretch text {
+.page .plate .carried text {
   font-size: 20px;
   text-anchor: middle;
+}
+.page .plate .carried .carried__place {
+  font-size: 14px;
+  opacity: 0.6;
+}
+.page .plate .carried g[aria-pressed="true"] text {
+  fill: var(--air);
 }
 .names-cube path {
   fill: var(--air);

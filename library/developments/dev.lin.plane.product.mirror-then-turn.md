@@ -140,7 +140,7 @@ The two letters at the beginning have shown it. But were they an exception, or i
 
 ::live lin-plane/moves
 
-If the order does not matter, we say that two tables *can be exchanged*. In these cases one sees why.
+They were no exception, but there is no simple rule either. For many pairs the order matters, and for many it does not. If it does not matter, we say that the two tables *can be exchanged*. In these cases one sees why.
 
 - Half a turn multiplies every arrow by $-1$, and enlarging multiplies it by $\frac32$. Every linear map respects multiples. So these two can be exchanged with everything.
 - The stretch and the mirror work along the axes. Each of the two directions has its own factors, and for numbers the order is indifferent.

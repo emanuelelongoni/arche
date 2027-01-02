@@ -21,11 +21,51 @@ test("the primes that are 3 modulo 4 explain the empty numbers", async ({ page }
   await expect(plate).toContainText("Every empty number is struck, and no filled one.");
 });
 
-test("another order of the primes gives another number", async ({ page }) => {
+test("the paper hits, and a built-in number helps", async ({ page }) => {
   const plate = await at(page, "next.fifteen-steps");
-  await expect(plate).toContainText("n = 299");
-  await plate.getByRole("button", { name: "Exchange the primes 3 and 7" }).click();
-  await expect(plate).toContainText("n = 55");
+  const until = plate.getByRole("button", { name: "until the paper hits" });
+  await until.click();
+  await expect(plate).toContainText("Lost at 7: 4 = 2² + 0². The crossing 2 to the right and 0 above lies on the circle.");
+  await plate.getByRole("button", { name: "7", exact: true }).click();
+  await expect(plate).toContainText("Nothing is opened yet.");
+  await plate.getByRole("button", { name: "to the next chance" }).click();
+  await expect(plate).toContainText("At 3 the circle meets no crossing, for 111 is not a sum of two squares.");
+  await until.click();
+  await expect(plate).toContainText("Lost at 11: 113 = 8² + 7².");
+  await expect(plate).toContainText("21 lost at 11, 3 lost at 7.");
+});
+
+test("twelve rows show what luck was, also for the reader's own diameter", async ({ page }) => {
+  const game = await at(page, "next.fifteen-steps");
+  const rows = page.locator(".plate").nth(1);
+  await expect(rows).not.toContainText("3, 15, 23");
+  await rows.getByRole("button", { name: "compare" }).click();
+  await expect(rows).toContainText("In all 12 rows these chances pass: 3, 15, 23, 27, 39, 51.");
+  await rows.getByRole("button", { name: "24 more rows" }).click();
+  await expect(rows).toContainText("In all 36 rows these chances pass: 3, 15, 23, 27, 39, 51.");
+  await game.getByRole("button", { name: "13", exact: true }).click();
+  await game.getByRole("button", { name: "until the paper hits" }).click();
+  await rows.getByRole("button", { name: "39, yours" }).click();
+  await rows.getByRole("button", { name: "compare" }).click();
+  await expect(rows).toContainText("these chances pass: 3, 15, 39, 51.");
+  const columns = page.locator(".plate").nth(2);
+  await columns.getByRole("button", { name: "39, yours" }).click();
+  await game.getByRole("button", { name: "7", exact: true }).click();
+  await game.getByRole("button", { name: "until the paper hits" }).click();
+  for (const plate of [rows, columns]) {
+    await expect(plate.getByRole("button", { name: "273, yours" })).toHaveAttribute("aria-pressed", "false");
+    await expect(plate.getByRole("button", { name: "39", exact: true })).toHaveAttribute("aria-pressed", "true");
+  }
+});
+
+test("the paper finds the last columns", async ({ page }) => {
+  await at(page, "next.fifteen-steps");
+  const plate = page.locator(".plate").nth(2);
+  await plate.getByRole("slider", { name: "Column" }).focus();
+  await page.keyboard.press("End");
+  await expect(plate).toContainText("In the column 103 the first crossing outside has the height 11. There the paper hits at 71, after 17 chances.");
+  await plate.getByRole("button", { name: "go there" }).click();
+  await expect(plate).toContainText("hits at 63, after 15 chances.");
 });
 
 test("the switches reach new points of the circle", async ({ page }) => {

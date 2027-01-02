@@ -7,9 +7,19 @@ In the style of tools/reading_figures_fields.py.
 """
 import math
 
-from reading_figures_fields import box, circle, dot, path, save, text
+from reading_figures_fields import ROOT, box, circle, dot, path, save, sup, text
 
 ME = "dev.nt.squares."
+SAVE = save
+
+
+def save(reading, name, height, parts, width=256):
+    SAVE(reading, name, height, parts)
+    if width != 256:
+        f = ROOT / "library/developments" / reading / "figures" / f"{name}.svg"
+        f.write_text(f.read_text(encoding="utf-8").replace('viewBox="0 0 256 ', f'viewBox="0 0 {width} ', 1), encoding="utf-8")
+
+
 is_sum = lambda n: any(math.isqrt(n - x * x) ** 2 == n - x * x for x in range(math.isqrt(n) + 1))
 
 
@@ -41,17 +51,140 @@ def square():
 def ring():
     # The part of the ring between the radii sqrt(1493) and sqrt(1508) with x from 24 to 34, and the crossings near it.
     u, x0, y0 = 21, 24, 20
-    at = lambda x, y: (18 + u * (x - x0), 208 - 0.98 * u * (y - y0))
-    out = []
-    for n, cls in ((1493, "l"), (1508, "l")):
-        pts = [at(x0 + t / 8, math.sqrt(n - (x0 + t / 8) ** 2)) for t in range(0, 85) if y0 <= math.sqrt(n - (x0 + t / 8) ** 2) <= y0 + 9.8]
-        out.append(path(cls, *pts))
+    at = lambda x, y: (18 + u * (x - x0), 208 - u * (y - y0))
+    arc = lambda n: [at(x0 + t / 8, math.sqrt(n - (x0 + t / 8) ** 2)) for t in range(0, 85) if y0 <= math.sqrt(n - (x0 + t / 8) ** 2) <= y0 + 9.8]
+    inner, outer = arc(1493), arc(1508)
+    out = ['<path class="wash" d="M' + "L".join(f"{x:.1f} {y:.1f}" for x, y in inner + outer[::-1]) + 'Z"/>', path("l", *inner), path("l", *outer)]
     for x in range(x0, x0 + 11):
         for y in range(y0, y0 + 10):
             n = x * x + y * y
             assert not 1493 < n < 1508
             out.append(dot("a" if n in (1493, 1508) else "c", *at(x, y), 3.4 if n in (1493, 1508) else 1.9))
     save(ME + "next.fifteen-steps", "ring", 220, out)
+
+
+def middle_of_two():
+    # The circle with the diameter 9 cuts the line to the right between two crossings. The first crossings outside are (5, 0) and (4, 3).
+    u, x0, y0 = 30, 20, 176
+    at = lambda x, y: (x0 + u * x, y0 - u * y)
+    arc = lambda r: [at(r * math.cos(k * math.pi / 120), r * math.sin(k * math.pi / 120)) for k in range(61)]
+    out = ['<path class="wash" d="M' + "L".join(f"{x:.1f} {y:.1f}" for x, y in arc(4.5) + arc(5)[::-1]) + 'Z"/>', path("l", *arc(4.5)), path("h", *arc(5)), path("h", at(0, 0), at(7, 0))]
+    for x in range(8):
+        for y in range(6):
+            n = x * x + y * y
+            assert not 81 < 4 * n < 100
+            out.append(dot("a" if n == 25 else "c", *at(x, y), 3.6 if n == 25 else 2.2))
+    save(ME + "next.fifteen-steps", "middle", 186, out)
+
+
+def sum_of_two(n):
+    """The same as is_sum for numbers of up to thirty digits, by their prime factors."""
+    small = [q for q in range(2, 2000) if all(q % r for r in range(2, math.isqrt(q) + 1))]
+
+    def prime(n):
+        d, s = n - 1, 0
+        while d % 2 == 0:
+            d, s = d // 2, s + 1
+        for a in small[:13]:
+            x = pow(a, d, n)
+            if x not in (1, n - 1) and all((x := x * x % n) != n - 1 for _ in range(s - 1)):
+                return False
+        return True
+
+    def split(n):
+        if n == 1:
+            return []
+        if n < 2000**2 or prime(n):
+            return [n]
+        for c in range(1, 99):
+            x = y = 2
+            d = 1
+            while d == 1:
+                prod = 1
+                for _ in range(200):
+                    x = (x * x + c) % n
+                    y = (y * y + c) % n
+                    y = (y * y + c) % n
+                    if x == y:
+                        break
+                    prod = prod * (x - y) % n
+                d = math.gcd(prod, n)
+                if x == y and d == 1:
+                    d = n
+            if d < n:
+                return split(d) + split(n // d)
+        raise ValueError(n)
+
+    for q in small:
+        e = 0
+        while n % q == 0:
+            n, e = n // q, e + 1
+        if q % 4 == 3 and e % 2:
+            return False
+    if n % 4 == 3:
+        return False
+    rest = split(n)
+    return all(q % 4 == 1 or rest.count(q) % 2 == 0 for q in rest)
+
+
+def chance(m):
+    """The number of the first chance at which the circle with the odd diameter m meets a crossing."""
+    return next(j for j in range(1, 10**4) if sum_of_two((m * m + 4 * j - 1) // 4))
+
+
+def both():
+    # Diameter and number of the chance at which the paper hits, both on logarithmic scales.
+    fx, fy = (lambda m: 72 + 44 * math.log10(m)), (lambda j: 366 - 47 * math.log10(j))
+    end, orbit = 10**14, 30224453345163
+    column = lambda m: math.sqrt(2 * m - 2) + 1
+    line = [(fx(10 ** (k / 10)), fy(column(10 ** (k / 10)))) for k in range(141)]
+    out = ['<path class="wash" d="M' + "L".join(f"{x:.1f} {y:.1f}" for x, y in line + [(fx(1), line[-1][1])]) + 'Z"/>', path("l", *line)]
+    # Diameters that are safe by their factors for the first k chances, the smallest ones by the rule of the text.
+    need = lambda m, t: any(q % 4 == 3 and all(q % r for r in range(2, math.isqrt(q) + 1)) and (e := power(t, q)) % 2 and 2 * power(m, q) > e for q in range(3, t + 1, 4) if t % q == 0)
+    safe, m = [], 1
+    for q in (3, 7, 11, 19, 23, 3, 31, 43, 47, 59, 67):
+        m *= q
+        k = next(k for k in range(1, 99) if not need(m, 4 * k - 1)) - 1
+        safe.append((m, k))
+    stairs, low = [], fy(1)
+    for m, k in safe:
+        stairs += [(fx(m), low), (fx(m), fy(k))]
+        low = fy(k)
+    out.append(path("l", (fx(1), fy(1)), *stairs, (fx(end), low)))
+    diameters = sorted({int(10 ** (i / 9)) // 2 * 2 + 1 for i in range(14 * 9)})
+    assert len(diameters) == 121
+    for m in diameters:
+        j = chance(m)
+        assert j <= column(m) + 1e-9
+        out.append(dot("c", fx(m), fy(j), 3))
+    assert chance(orbit) == 27
+    out.append(dot("a", fx(orbit), fy(27), 6))
+    big = lambda e: f'<tspan dy="-9" font-size="17">{e}</tspan>'
+    out += [path("h", (fx(1), fy(1) + 10), (fx(end), fy(1) + 10)), path("h", (fx(1) - 10, fy(1)), (fx(1) - 10, fy(10**7)))]
+    for e in (1, 5, 10, 14):
+        out.append(text(fx(10**e), fy(1) + 36, "10" + (big(e) if e > 1 else ""), size=24))
+    for e in (1, 3, 5, 7):
+        out.append(text(fx(1) - 16, fy(10**e) + 8, "10" + (big(e) if e > 1 else ""), anchor="end", size=24))
+    save(ME + "next.fifteen-steps", "both", 410, out, 720)
+
+
+def power(n, q):
+    return 0 if n % q else 1 + power(n // q, q)
+
+
+def column():
+    # The same ring to the right of the centre, and the column 38, which goes from the inner circle to the outer one in one step.
+    u, x0, top = 21, 33, 9.8
+    at = lambda x, y: (18 + u * (x - x0), 212 - u * y)
+    arc = lambda n: [at(math.sqrt(n - (top * t / 60) ** 2), top * t / 60) for t in range(61)]
+    inner, outer = arc(1493), arc(1508)
+    out = ['<path class="wash" d="M' + "L".join(f"{x:.1f} {y:.1f}" for x, y in inner + outer[::-1]) + 'Z"/>', path("h", at(38, 0), at(38, top)), path("l", *inner), path("l", *outer)]
+    for x in range(x0, x0 + 11):
+        for y in range(10):
+            n = x * x + y * y
+            assert not 1493 < n < 1508
+            out.append(dot("a" if n in (1493, 1508) else "c", *at(x, y), 3.4 if n in (1493, 1508) else 1.9))
+    save(ME + "next.fifteen-steps", "column", 224, out)
 
 
 def ways():
@@ -131,5 +264,5 @@ def middle():
 
 
 if __name__ == "__main__":
-    for f in (stairs, square, ring, ways, disc, line, pairs, seven, middle):
+    for f in (stairs, square, ring, middle_of_two, both, column, ways, disc, line, pairs, seven, middle):
         f()

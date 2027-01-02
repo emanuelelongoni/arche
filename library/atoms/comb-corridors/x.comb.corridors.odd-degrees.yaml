@@ -1,0 +1,26 @@
+id: x.comb.corridors.odd-degrees
+kind: problem
+cluster: comb-corridors
+status: draft
+title: Is three special?
+gist: Find out which degrees the vertices may have so that the Hamilton cycles through an edge still come in pairs.
+body: |-
+  Let $G$ be a finite graph with at least three vertices and $uv$ an edge.
+
+  (a) Suppose that every vertex except perhaps $u$ and $v$ has an odd degree. Show that the number of Hamilton cycles that contain $uv$ is even.
+
+  (b) Find a graph with a Hamilton cycle in which all degrees are even and the claim of (a) is false.
+source:
+  path: docs/commissions/trust-2026-12/11-hard-questions.md
+  original: true
+references: []
+requires:
+- atom: comb.corridors.second-cycle
+  capability: read
+  reason: Know the argument for the degree three.
+exercises:
+- atom: comb.corridors.second-cycle
+  capability: reconstruct
+cue: hinted
+difficulty:
+- idea

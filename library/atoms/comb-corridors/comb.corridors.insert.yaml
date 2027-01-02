@@ -1,0 +1,27 @@
+id: comb.corridors.insert
+kind: statement
+cluster: comb-corridors
+status: draft
+title: A piece in the place of a vertex
+gist: If a vertex is replaced by a suitable piece, the walk through doors stays the same outside, and only its visits
+  to the piece become longer.
+body: |-
+  A *piece* $K$ is either a single vertex, which counts as each of its three *ports* $a,b,c$, or a connected graph with three different vertices $a,b,c$ of degree $2$, its ports, in which all other vertices have degree $3$. A *crossing* of $K$ between two different ports is a path from one to the other through all vertices of $K$, where the direction does not count. For a single vertex it is the vertex itself. The piece is *exact* if there is exactly one crossing between any two of the ports.
+
+  Let $G$ be a graph in which every vertex has degree $3$, and let $k$ be a vertex with the neighbours $l_a,l_b,l_c$. Let $G'$ be the graph in which $k$ is taken away, an exact piece $K$ is put in, and each port $p$ of $K$ is joined to $l_p$. Let $uv$ be an edge of $G$ with $u\ne k$. If $v=k$, let $uv$ stand in $G'$ for the edge between $u$ and the port that is joined to it.
+
+  (a) Hamilton cycles of $G$ become Hamilton cycles of $G'$ if $k$ is replaced by the crossing between the ports through which the cycle enters and leaves. This is a bijection. In the same way the rooms of $G$ whose end is not $k$ correspond to the rooms of $G'$ whose end is not in $K$.
+
+  (b) There are integers $t_p\ge1$ and $s_p\ge0$ for $p\in\{a,b,c\}$ that depend only on $K$ and have the following property. Let a walk in $G$ lead from a room $P$ to a room $Q$, and let neither end be $k$. Then the walk in $G'$ from the corresponding room $P'$, which begins over the same edge, leads to $Q'$. Its number of steps is the sum of
+
+  - $1$ for each step of the walk in $G$ over an edge $wx$ with $x\ne k$,
+  - $t_p$ for each step over an edge $wk$, if the old path comes to $k$ from $l_p$,
+  - $s_p$ for each room of the walk with the end $k$, if its path comes to $k$ from $l_p$.
+source:
+  path: docs/commissions/trust-2026-12/11-hard-questions.md
+  original: true
+references: []
+requires:
+- atom: comb.corridors.rooms
+  capability: read
+  reason: Know rooms, doors and steps.

@@ -1,0 +1,90 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'The section "How long is it?"'
+  claim: >-
+    Let G be a finite simple graph with N >= 4 vertices, all of degree 3, and let uv be an edge. There are at most 2^(N-2) paths through all vertices of G
+    whose first two vertices are u and v, in this order.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevCombCorridorsLongTheSecondRound1/Bound.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevCombCorridorsLongTheSecondRound1.Bound.certificate
+    scope: "A finite cubic simple graph on N vertices has at most 2^(N-2) Hamilton paths with the specified ordered first edge, and every room in the count visits all N vertices."
+- id: m2
+  place: 'The section "How long is it?" and the tool "walk"'
+  claim: >-
+    In the graph of the cube, for every edge uv and in both directions, exactly four Hamilton cycles contain uv, and each walk through doors that begins in a room with one door
+    ends after exactly two steps.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevCombCorridorsLongTheSecondRound1/Examples.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevCombCorridorsLongTheSecondRound1.Examples.cube_certificate
+    scope: "For each oriented cube edge there are exactly four Hamilton cycles counted by undirected edge set. Every room with one door is a closing path and its forced walk stops at a different closing path after two doors."
+- id: m3
+  place: 'The sections "How long is it?" and "Nets within nets", and the tool "walk"'
+  claim: >-
+    Let G_n be the graph of the proof of comb.corridors.long, with u and the port a joined by the fixed edge. The walk from one of the two Hamilton cycles that contain
+    this edge to the other one has exactly 1, 10, 34, 99, 275 steps for n = 0, 1, 2, 3, 4. For n = 1, 2, 3, 4 the rooms of the walk whose ends lie in the innermost copy of K_1
+    form 1, 3, 9, 26 blocks of consecutive rooms.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevCombCorridorsLongTheSecondRound1/Nested.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevCombCorridorsLongTheSecondRound1.Nested.certificate
+    scope: "For n = 0 through 4, precisely the two displayed undirected Hamilton cycles contain ua. Both forced walks stop at the opposite cycle after 1, 10, 34, 99, 275 steps respectively. Counting starts of maximal blocks of rooms ending in the innermost seven vertices gives 1, 3, 9, 26 at positive depths."
+- id: m4
+  place: 'The problem "Never exactly two"'
+  claim: >-
+    Let G be a finite simple graph in which every vertex has degree 3. If G has a Hamilton cycle, then it has at least three different ones.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevCombCorridorsLongTheSecondRound1/Three.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevCombCorridorsLongTheSecondRound1.Three.certificate
+    scope: "For any finite cubic simple graph, nonemptiness of the set of Hamilton cycles implies cardinality at least three. Counts undirected edge sets. Uses the proved odd-degree parity theorem twice, the second time on a road missing from the second cycle."
+- id: m5
+  place: 'The section "Nets within nets"'
+  claim: >-
+    Let K_n be the pieces of the proof of comb.corridors.long, with K_1 inserted at its vertex k so that D is joined to the port a. For n >= 1 let t_n be the number t_a, and s_n the
+    number s_c, of comb.corridors.insert for K_n. Then t_(n+1) = 8 + 2 t_n + s_n for every n >= 1. Here t_1, t_2, t_3, t_4 = 10, 34, 99, 275 and s_1, s_2, s_3 = 6, 23, 69.
+  lean:
+    status: open
+    scope: To be written.
+- id: m6
+  place: 'The problem "The smallest piece"'
+  claim: >-
+    A triangle with the ports A, B, C is a piece with exactly one crossing between any two ports, and t_p = 3 for each port p. On the way from the crossing A, C, B to the crossing A, B, C,
+    for a path that comes to the piece at A, the edge that comes in leads from the end of the path to C, then to A, then to B.
+  lean:
+    status: open
+    scope: To be written.
+- id: m7
+  place: 'The section "And with four roads?"'
+  claim: >-
+    Let G be a finite simple graph in which every vertex has degree 4, and let uv be an edge. Define rooms and doors as for degree 3. A room has two doors if its end is a neighbour of u,
+    and three doors otherwise. So the number of rooms that do not close to a Hamilton cycle is even.
+  lean:
+    status: open
+    scope: To be written.
+- id: m8
+  place: 'The guess in the section "Nets within nets"'
+  claim: >-
+    For n = 20 the number 6n + 4 is 124, and 2^n exceeds one million. For every exponent d there is an n_0 such that 2^n > (6n + 4)^d for all n >= n_0.
+  lean:
+    status: open
+    scope: To be written.
+- id: m9
+  place: 'The section "The same trip, backwards" and the tool "walk"'
+  claim: >-
+    Let n >= 1, let G_n be the graph of the proof of comb.corridors.long, with outer vertices u, w, z joined to the ports a, b, c of K_n, and let H be the Hamilton cycle that uses
+    the edges ua, uz, zw, wb. Fix the edge uz. The walk that begins in the room that goes around H from u over z has exactly 3n + 1 steps. It ends at the Hamilton cycle that does not
+    contain ua. The walk that begins in the room that goes around the same H from u over a has at least 2^n steps. For n = 100 the graph has 604 vertices and the numbers are 301 and at least 2^100 > 10^30.
+    For n = 1 the four rooms before the last are, in the piece, BEkFCDA, BADCFkE, BADCFEk, BADkEFC.
+  lean:
+    status: open
+    scope: To be written.
+- id: m10
+  place: 'The section "The same trip, backwards"'
+  claim: >-
+    Let G_n be the graph of m9, and let C be the Hamilton cycle that uses ua, the crossing of K_n from a to c, cz, zw and wu. Over all edges xy of C and both orders of x and y, the shortest
+    walk from the room that goes around C from x over y to the other end of its corridor has exactly 9, 19, 33, 2101 steps for n = 2, 3, 4, 12, where the graph has 16, 22, 28, 76 vertices.
+  lean:
+    status: open
+    scope: To be written. Computed by trying all walks.

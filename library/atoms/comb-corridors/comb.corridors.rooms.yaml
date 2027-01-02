@@ -1,0 +1,41 @@
+id: comb.corridors.rooms
+kind: definition
+cluster: comb-corridors
+status: draft
+title: Rooms and doors between paths
+gist: A path through all vertices that begins with a given edge can be bent at its end into another such path.
+body: |-
+  Let $G$ be a graph in which every vertex has degree $3$, and let $uv$ be an edge of $G$. Let $N$ be the number of vertices.
+
+  A *room* is a path $p_1,p_2,\ldots,p_N$ through all vertices of $G$ with $p_1=u$ and $p_2=v$. Its *end* is $p_N$.
+
+  Let $w=p_N$ be the end of a room, and let $x$ be a neighbour of $w$ with $x\ne p_{N-1}$ and $x\ne u$. So $x=p_i$ with $2\le i\le N-2$. The *door over $wx$* leads from this room to the room
+  $$p_1,\ldots,p_i,\;p_N,p_{N-1},\ldots,p_{i+1}.$$
+  One goes along the path to $x$, jumps from there to the old end, and walks back. The edge $wx$ comes in, and the edge $p_ip_{i+1}$ goes out. The new end is $p_{i+1}$.
+
+  *A door leads back*
+
+  In the new room $x$ is a neighbour of the end $p_{i+1}$ and not the vertex before it. The door over $p_{i+1}x$ leads back to the first room. So a door joins two rooms, and it can be used in both directions.
+
+  *A walk through doors*
+
+  A walk goes from room to room. It never goes back through the door through which it has just come. A *step* is the use of one door.
+
+  *Hamilton cycles*
+
+  A *Hamilton cycle* is a cycle through all vertices. If the end $w$ of a room is a neighbour of $u$, the room and the edge $wu$ form a Hamilton cycle that contains $uv$. Two Hamilton cycles are the same if they have the same edges.
+source:
+  path: docs/commissions/trust-2026-12/11-hard-questions.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Know graphs, degrees, paths and cycles.
+parts:
+- id: back
+  title: A door leads back
+- id: walk
+  title: A walk through doors
+- id: hamilton
+  title: Hamilton cycles

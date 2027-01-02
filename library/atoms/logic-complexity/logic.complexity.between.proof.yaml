@@ -1,0 +1,115 @@
+id: logic.complexity.between.proof
+kind: proof
+cluster: logic-complexity
+status: draft
+title: Punch long holes into a hard problem
+gist: Keep the hard problem on some lengths and delete it on others, and change over only when one more fast method has
+  been caught in an error.
+body: |-
+  *The idea*
+
+  Let us keep the words of $S$ of some lengths and throw away those of all other lengths. If we keep enough, the rest is too hard for $\mathbf P$. If we throw away enough, the rest is too poor to translate $S$ into it. Both must succeed against infinitely many machines. So we go in turns: keep everything until the next fast machine has made an error, then keep nothing until the next fast translation has made an error, and so on. The errors are looked for so slowly that it is easy to know at which turn we are.
+
+  *The argument*
+
+  *Step 1.* There are machines $U$ and $V$ that stop for all $(i,z)$ with $i\in\mathbb N$ and a word $z$, such that the following holds. $U$ gives the answer yes or no. The sets $A_i$ of the words $z$ for which it says yes are exactly the problems in $\mathbf P$. $V$ gives a word $G_i(z)$, and the functions $G_i$ are exactly those that can be computed in polynomial time. To see this let $i$ describe a machine and a constant $C$. Let $U$ and $V$ imitate this machine on $z$ for at most $C(|z|+1)^C$ of its steps. If it has not stopped by then, the answer is no, or the empty word. For a fixed $i$ this takes polynomial time. A bound $C(n+1)^k$ becomes one of this form if $C$ and $k$ are both replaced by the larger one.
+
+  *Step 2.* Let $D$ be a machine that decides $S$. We define numbers $f(0),f(1),\ldots$ and a problem $L$. The problem is
+  $$L=\{x\in S:\ f(|x|)\text{ is even}\}.$$
+  So the numbers $f(0),\ldots,f(n-1)$ determine which words with fewer than $n$ letters belong to $L$. Let $f(0)=0$. Let $n\ge1$, and let $r=f(n-1)$. We look through all words $z$ with $2^{|z|}\le n$. These words have fewer than $n$ letters.
+
+  - If $r=2i$, then $z$ is an *error* if $U$ stops on $(i,z)$ and $D$ stops on $z$ after at most $n$ steps each, and exactly one of $z\in A_i$ and $z\in L$ holds.
+  - If $r=2i+1$, then $z$ is an *error* if $V$ stops on $(i,z)$ after at most $n$ steps with a word $y=G_i(z)$ of fewer than $n$ letters, $D$ stops on $z$ and on $y$ after at most $n$ steps each, and exactly one of $z\in S$ and $y\in L$ holds.
+
+  If an error is found, let $f(n)=r+1$. Otherwise let $f(n)=r$.
+
+  *Step 3.* From $x$ one can compute $f(|x|)$ in polynomial time. Let $n=|x|$. One computes $f(0),\ldots,f(n)$ one after the other and keeps them in a list. For the number $f(m)$ there are fewer than $2m$ words $z$ to look at. For each of them at most three machines are run for at most $m$ steps, and one entry is looked up in the list. As $r\le m$, the number $i$ is short. So the time for all numbers together is at most a polynomial in $n$.
+
+  *Step 4.* Part (a) holds, and if $S\in\mathbf{NP}$, then $L\in\mathbf{NP}$. As $S\notin\mathbf P$, there is a word $y_0\notin S$. Let $g(x)=x$ if $f(|x|)$ is even, and $g(x)=y_0$ otherwise. By Step 3 this is a reduction of $L$ to $S$. If $S\in\mathbf{NP}$, then a certificate for $g(x)$ serves as a certificate for $x$. Its length is bounded by a polynomial in $|g(x)|$, and so by one in $|x|$.
+
+  *Step 5.* The sequence $f$ takes every value in $\mathbb N$. It begins with $0$, and in each step it stays or rises by $1$. Suppose that it does not take every value. Then there are $r$ and $n_0$ with $f(n)=r$ for all $n\ge n_0$, and no error is found for any $n>n_0$. Each word $z$ is looked at for all large $n$, and for large $n$ the machines have enough time.
+
+  First let $r=2i$. As no error is found, $L=A_i$, so $L\in\mathbf P$. But $f(n)$ is even for $n\ge n_0$, so $S$ and $L$ differ in at most the finitely many words with fewer than $n_0$ letters. So $S\in\mathbf P$, a contradiction.
+
+  Now let $r=2i+1$. Then $L$ contains only words with fewer than $n_0$ letters. It is finite, so $L\in\mathbf P$. As no error is found, $z\in S$ holds exactly if $G_i(z)\in L$, for every $z$. So $S\le L$, and $S\in\mathbf P$ by [[logic.complexity.np-facts]] (b). This is a contradiction again.
+
+  *Step 6.* Parts (b) and (c) hold. Suppose that $L\in\mathbf P$. Then $L=A_i$ for some $i$ by Step 1. By Step 5 there is an $n$ with $f(n-1)=2i$ and $f(n)=2i+1$. So an error was found, a word $z$ that belongs to exactly one of $A_i$ and $L$. This is a contradiction. Suppose that $S\le L$. Then some $G_i$ is a reduction of $S$ to $L$. There is an $n$ with $f(n-1)=2i+1$ and $f(n)=2i+2$, and so a word $z$ for which exactly one of $z\in S$ and $G_i(z)\in L$ holds. This is a contradiction. $\blacksquare$
+
+  *Remarks*
+
+  The problem $L$ is made for its purpose, and nobody would ask for it otherwise. The theorem does not say that a problem which people have met, such as the question whether two graphs are the same up to the names of the vertices, lies in between.
+
+  The proof never uses that the problems in $\mathbf{NP}$ have certificates. It needs a list of all fast methods, and that a finite change does not make a problem hard.
+source:
+  path: docs/commissions/trust-2026-12/11-hard-questions.md
+  original: true
+references: []
+proves: logic.complexity.between
+requires:
+- atom: logic.complexity.np-facts
+  capability: apply
+  reason: A problem that can be reduced to a problem in P is in P.
+- atom: logic.complexity.machine
+  capability: apply
+  reason: The steps of a machine are counted and can be cut off.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Lists of all fast methods
+  output: There are machines $U$ and $V$ that stop for all $(i,z)$ with $i\in\mathbb N$ and a word $z$, such that the
+    following holds. $U$ gives the answer yes or no.
+- id: s2
+  title: The turns
+  output: The numbers $f(0),f(1),\ldots$ and the problem $L$ of the words $x\in S$ with even $f(|x|)$ are defined, and
+    $f$ rises exactly when an error is found.
+  after:
+  - s1
+- id: s3
+  title: The turns are easy to follow
+  output: From $x$ one can compute $f(|x|)$ in polynomial time.
+  after:
+  - s2
+- id: s4
+  title: A translation into the old problem
+  output: Part (a) holds, and if $S\in\mathbf{NP}$, then $L\in\mathbf{NP}$.
+  after:
+  - s3
+- id: s5
+  title: Every turn ends
+  output: The sequence $f$ takes every value in $\mathbb N$.
+  after:
+  - s1
+  - s2
+- id: s6
+  title: No fast method is right
+  output: Parts (b) and (c) hold.
+  after:
+  - s1
+  - s5
+hypotheses:
+- hypothesis: S is not in P
+  used_in:
+  - s4
+  - s5
+- hypothesis: Some machine decides S
+  used_in:
+  - s2
+  - s3
+- hypothesis: S belongs to NP
+  used_in:
+  - s4
+  note: Used only for the claim that L belongs to NP.
+techniques:
+- atom: tech.differ-from-each-on-the-list
+  citation: There are two lists, that of the fast deciding machines and that of the fast translations. The turn with
+    the number $2i$ is reserved for an error of the first kind, the next one for an error of the second kind.
+  distance: 2
+  span:
+  - s1
+  - s6

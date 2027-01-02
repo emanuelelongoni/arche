@@ -1,0 +1,28 @@
+id: prob.sharing.gain
+kind: statement
+cluster: prob-sharing
+status: draft
+title: What the shares must weigh together
+gist: Where a group becomes allowed, the weight of its shares jumps by at least one whole secret.
+body: |-
+  Let a method for a rule $\Gamma$ be given, and let $f(A)=\frac{H(X_A)}{H(S)}$. For all groups $A,B\subseteq P$ the following holds.
+
+  (a) $f(\varnothing)=0$, and $A\subseteq B$ implies $f(A)\le f(B)$, and $f(A)+f(B)\ge f(A\cup B)+f(A\cap B)$.
+
+  (b) If $A\subseteq B$, and $B$ is allowed and $A$ is not, then $f(B)\ge f(A)+1$.
+
+  (c) If $A$ and $B$ are allowed and $A\cap B$ is not, then $f(A)+f(B)\ge f(A\cup B)+f(A\cap B)+1$.
+
+  (d) If $A$ is not allowed, but $A\cup\{p\}$ is, then $f(p)\ge1$. So whoever is needed at least once has a share that is at least as long as the secret.
+source:
+  path: docs/commissions/trust-2026-12/11-hard-questions.md
+  original: true
+references: []
+requires:
+- atom: prob.sharing.scheme
+  capability: read
+  reason: Know methods and the function f.
+relations:
+- relation: generalises
+  target: prob.codes.secrecy
+  reason: That a cipher which betrays nothing needs as many keys as messages is the same thought as (d), counted in keys.

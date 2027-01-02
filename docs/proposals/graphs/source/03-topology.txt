@@ -1,0 +1,112 @@
+@ topology/pointless | Spaces without points | Begin with what can be observed, and let the points come last. This is the door from logic into topology, and from topology into analysis.
+# observations | B | c | What can be affirmed after a finite time? | open set as observable property, frame, Sierpiński space, specialisation order
+< sentences.1 opens.1
+- finite-evidence | Why may one join infinitely many observations, but not meet them? | The observable properties are closed under all unions and finite intersections ;; Open sets are the maps to the space with two points and three open sets ;; A continuous map is one that pulls observations back to observations | opens.2
+- logic-of-opens | Which logic speaks of open sets? | Geometric logic has finite "and", arbitrary "or" and "there is" ;; The models of a propositional geometric theory are the points of a space | sentences.3
+- more-information | When does one point tell more than another? | Every space carries a preorder in which x ≤ y if y has every observable property of x ;; For Hausdorff spaces this order is equality ;; Scott's topology makes the continuous maps of domains the monotone maps that keep directed suprema | order-laws.1
+# locales | M | c | How much of topology needs no points? | locale, frame, sober space
+< observations.2 adjoint-order.4
+- opens-first | When can a space be recovered from its open sets? | Frames and spaces are joined by an adjunction, and the sober spaces are those that return unharmed ;; Every Hausdorff space is sober | forgetting.4
+- compact-without-choice | Which theorems lose their need for choice? | The product of compact locales is compact without the axiom of choice ;; For spaces the same theorem is equivalent to choice | compact.4 choice.4
+- line-as-theory | How can the real line be a list of sentences? | The theory of cuts "q is below x", "x is below r" has the real numbers as its models ;; The locale of reals has the real line as its space of points ;; The unit interval is compact as a locale without choice or excluded middle | ^ locales.1 numbers.5
+- dense-parts-meet | What is a part of a space if it need not have points? | The intersection of all dense sublocales of a locale is dense ;; So the rationals and the irrationals meet in a part without points | ^ locales.1 baire.1
+# line-from-spaces | B | c | What is new on the line for someone who already knows spaces? | Analysis I after topology: order topology, compactness and connectedness of the interval
+< compact.1 connected.1 opens.1
+- line-is-a-space | Which one fact about the line does topology not give? | The open intervals are a base of the line ;; An ordered set with the order topology is connected exactly when it has suprema of bounded sets and no gaps between neighbours | without-distance.3 line-gaps.1
+- interval-compact | Why is the closed interval compact, and why does one need it only once? | A closed bounded interval is compact because suprema exist ;; A subset of n-space is compact exactly when it is closed and bounded
+- three-theorems-one-line | How do the theorems of a first course become one line each? | The image of a compact space is compact, which gives the extreme values ;; The image of a connected space is connected, which gives the intermediate values ;; A continuous map from a compact metric space is uniformly continuous
+- limits-at-once | What becomes of ε, of sequences and of series? | The limit of a sequence is a continuous extension to one added point ;; For metric spaces sequences decide closure and compactness ;; A uniform limit of continuous functions is continuous, because the bounded ones form a closed part of a complete space | convergence.1 compact.6 nearness.3
+- what-stays-to-learn | What must still be learned with the hands? | The derivative, estimates and rates of convergence are not topological: a homeomorphism of the line need not be differentiable ;; Two metrics with the same open sets may disagree about which sequences are Cauchy | nearness.1
+@ topology/classifying-t | Questions answered by maps | Count maps into one well-chosen space, and a theory of cohomology appears.
+# represented | M | c | When is a question about a space answered by maps into one fixed space? | Eilenberg–Mac Lane space, Brown representability, classifying space
+< cohomology.1 fibrations.2 arrows-first.1
+- space-for-cohomology | Which space knows all cohomology classes? | For cell complexes, degree n cohomology with coefficients in A is the set of homotopy classes of maps to K(A,n) ;; K(ℤ,1) is the circle and K(ℤ,2) is infinite complex projective space
+- brown | Which functors are represented by a space? | Brown: a contravariant functor on connected pointed cell complexes that respects wedges and gluing is represented by a cell complex
+- classifying-groups | What does the classifying space of a group know? | Principal G-bundles over a cell complex are the homotopy classes of maps to BG ;; For a discrete group the cohomology of BG is the cohomology of the group | ^ represented.1 bundles.2 higher-cohomology.1
+# generalised | M | c | What else can count holes? | spectrum, generalised cohomology
+< ~represented.2 suspend-for-ever.1
+- axioms-without-dimension | What remains if one of the axioms is dropped? | Ordinary cohomology is determined by the axioms of Eilenberg and Steenrod ;; Without the dimension axiom there are K-theory, cobordism and stable homotopy | homology.5
+- spectra | What represents a whole theory at once? | A cohomology theory on cell complexes is represented by a spectrum ;; In the stable world cofibre sequences are fibre sequences
+- page-by-page | How is such a theory computed? | The Atiyah–Hirzebruch spectral sequence begins with ordinary cohomology and ends with the generalised one | fibre-pages.1
+# fibre-pages | M | c | How is the whole computed from base and fibre? | Serre and Leray spectral sequences
+< spectral-sequences.1 fibrations.2
+- serre | What does a fibration do to cohomology? | For a fibration with simply connected base the cohomology of base and fibre converges to that of the total space ;; The cohomology ring of complex projective space follows from the circle bundle over it
+- leray | What does any map do to sheaves? | Leray's spectral sequence begins with the cohomology of the higher direct images ;; If the fibres have no cohomology, the base and the total space agree | ^ spectral-sequences.1 sheaves.4
+- finite-homotopy | Why are the homotopy groups of spheres finite, with few exceptions? | Serre: π_k of the n-sphere is finite except for k = n and, for even n, k = 2n−1 | ^ fibre-pages.1
+# recognition | D | - | How does one recognise that a space is a space of loops? | operad, loop space, recognition principle
+< interchange.2 ~fibre-pages.1
+- products-up-to-path | How associative is the composition of loops? | Stasheff: a connected space of the homotopy type of a cell complex is a loop space exactly when it has an A∞ structure ;; The laws are ruled by polytopes, the associahedra | partitions.1
+- operads | How are all operations of one kind held together? | The little cubes act on iterated loop spaces ;; May: a connected space with an action of the little n-cubes is an n-fold loop space
+# chromatic | D | - | Which prime numbers and heights does homotopy see? | complex cobordism, formal group, chromatic filtration
+< generalised.2 local-global.3
+- quillen-formal | Why does a formal group stand behind complex cobordism? | Quillen: the coefficient ring of complex cobordism carries the universal formal group law ;; Lazard: that ring is a polynomial ring in infinitely many variables
+- heights | How are the layers numbered? | Over a separably closed field of characteristic p formal groups of dimension one are classified by their height ;; The nilpotence theorem: a self-map of a finite spectrum is nilpotent when complex cobordism sees nothing of it
+# rational | M | - | What is left of homotopy when torsion is ignored? | rational homotopy theory, Sullivan model
+< fibrations.4 cohomology.3
+- forms-know | How do differential forms know the homotopy groups? | Sullivan: simply connected spaces of finite type are described up to rational homotopy by free graded algebras with a differential ;; The rational homotopy groups are read off from the generators of the minimal model
+- elliptic-or-not | How fast do homotopy groups grow? | For a simply connected finite complex the rational homotopy groups vanish from some degree on, or their total size grows exponentially
+@ topology/k-theory-t | Bundles as numbers | Vector bundles can be added. Subtract them too, and a cohomology theory appears that solved old problems in a page.
+# k-theory | M | c | What can be proved by subtracting vector bundles? | topological K-theory, Bott periodicity, Adams operations
+< bundles.2 ~k0.2
+- subtracting | What does it mean to subtract a bundle? | On a compact Hausdorff space every vector bundle is a summand of a trivial one ;; K-theory is the universal group of the bundles under sum
+- bott | Why does complex K-theory repeat after two steps, and real after eight? | Bott periodicity: the infinite unitary group is its own double loop space ;; The real version has period eight, as have the Clifford algebras | clifford.2 morse.3
+- hopf-invariant | Why are there division algebras only in dimensions 1, 2, 4 and 8? | Adams: a map from the sphere of dimension 2n−1 to that of dimension n has Hopf invariant one only for n = 1, 2, 4, 8 ;; With K-theory the proof is one comparison of Adams operations | cohomology.1 clifford.3
+# index-theorem | D | c | How does analysis count what topology fixes? | Atiyah–Singer index theorem, Dirac operator
+< ~k-theory.2 compact-operators.3 harmonic-forms.1 ~chern.2
+- symbol-to-index | Why can the index not depend on details? | The index of a Fredholm operator is constant under small and under compact changes ;; The index of an elliptic operator depends only on its symbol, as a class in K-theory | pseudodiff.2
+- theorem | What does the theorem of Atiyah and Singer say? | The analytic index of an elliptic operator equals its topological index ;; The theorems of Gauss and Bonnet, Hirzebruch's signature and Riemann and Roch are cases | chern.2 k-theory.1 inside-surface.4 riemann-surfaces.3
+- heat-proof | How does heat prove it? | The difference of traces of two heat kernels does not depend on time ;; For large times it is the index, for small times an integral of curvature | heat-wave.2
+- families | What is the index of a whole family? | The index of a family of elliptic operators is a class in the K-theory of the base | ^ index-theorem.2
+# chern | M | c | How is a twist measured by curvature? | characteristic classes, Chern–Weil theory
+< bundles.3 ~connections.2
+- universal-classes | Where do all characteristic classes come from? | The cohomology ring of the infinite Grassmannian is a polynomial ring in the Chern classes ;; The splitting principle reduces identities to sums of line bundles | grassmann.1
+- from-curvature | Why does the integral not depend on the connection? | Chern–Weil: an invariant polynomial in the curvature is a closed form whose class does not depend on the connection ;; The theorem of Gauss, Bonnet and Chern | connections.2
+- obstructions | What can they forbid? | The Stiefel–Whitney classes show that real projective space of dimension n = 2^k does not immerse in Euclidean space of dimension 2n−2 ;; A manifold is orientable exactly when the first class vanishes
+@ topology/manifolds-t | Manifolds | When two manifolds are the same, and why dimension four is strange.
+# cobordism | M | - | When do two manifolds together bound a third? | cobordism, Thom, signature, topological field theory
+< manifolds.4 generalised.1
+- thom | How is a question about manifolds made into one about homotopy? | Thom: cobordism groups are homotopy groups of Thom spectra ;; Two closed manifolds are unoriented cobordant exactly when their Stiefel–Whitney numbers agree | chern.3
+- signature | What does every boundary satisfy? | The signature of a closed oriented manifold vanishes if it bounds ;; Hirzebruch: it is a combination of Pontryagin numbers | quadratic.2
+- field-theories | How does cutting a surface become multiplication? | Two-dimensional topological field theories are commutative Frobenius algebras ;; The cobordism hypothesis: a fully extended framed theory is determined by its value at a point, a fully dualisable object | ^ surfaces.1 monoidal.2
+# exotic | M | - | When are two manifolds the same, and does smoothness matter? | h-cobordism, exotic sphere, surgery
+< morse.3 ~cobordism.2
+- h-cobordism | How are two manifolds shown to be the same without a map? | Smale: a simply connected h-cobordism of dimension at least six is a product ;; So homotopy spheres of dimension at least five are spheres, as topological manifolds
+- milnor | How can a sphere be smooth in a strange way? | Milnor: there are manifolds homeomorphic but not diffeomorphic to the 7-sphere ;; Kervaire and Milnor: in dimension seven there are 28 oriented smooth spheres | ^ cobordism.2 quadratic.2
+- surgery | When is a space that behaves like a manifold one? | Surgery replaces a sphere times a disc by a disc times a sphere ;; The obstruction to finishing lies in an L-group of the fundamental group | ^ exotic.1 cobordism.1 witt.1
+# four-dim | D | - | Why is dimension four unlike all others? | intersection form, Freedman, Donaldson, Seiberg–Witten
+< exotic.1 connections.3
+- forms-of-four | What does the intersection form decide? | Freedman: closed simply connected topological four-manifolds are classified by their form and one further bit
+- gauge-obstruction | How did physics forbid smooth structures? | Donaldson: a definite form of a smooth closed simply connected four-manifold is diagonal over the integers ;; So there are topological four-manifolds without smooth structure, and four-space has uncountably many smooth structures
+# geometrisation | D | c | Along which pieces does a three-dimensional space carry a geometry? | Thurston geometrisation, hyperbolic 3-manifold, Mostow rigidity
+< three-dim.2 hyperbolic.3 van-kampen.1
+- cut-along-tori | What is cut after the spheres? | A prime closed orientable three-manifold has a family of incompressible tori, unique up to isotopy if minimal, that cuts it into simple and Seifert pieces
+- eight-geometries | Which geometries are there in dimension three? | Thurston: there are eight homogeneous model geometries with compact quotients ;; Perelman proved that every closed orientable three-manifold is cut by spheres and tori into geometric pieces | ricci-flow.3
+- knots-are-hyperbolic | What does the space around a knot look like? | Thurston: a knot complement is hyperbolic unless the knot is a torus knot or a satellite ;; Mostow: a complete hyperbolic structure of finite volume in dimension at least three is determined by the fundamental group, so volume is an invariant | knots.4
+- dehn-filling | How many exceptions are there? | Lickorish and Wallace: every closed orientable three-manifold arises by surgery on a link in the sphere ;; All but finitely many fillings of a hyperbolic knot complement are hyperbolic
+# surface-symmetries | M | c | What are the symmetries of a surface, up to deformation? | mapping class group, Teichmüller space
+< surfaces.2 braids.2 hyperbolic.4
+- dehn-twists | What generates them? | The mapping class group of a closed orientable surface is generated by finitely many Dehn twists ;; For the torus it is SL₂(ℤ) | integer-matrices.1
+- three-kinds | What can a symmetry do if it is repeated for ever? | Nielsen and Thurston: every mapping class is periodic, reducible or pseudo-Anosov ;; A pseudo-Anosov map stretches one foliation and shrinks another by the same factor | hyperbolic-dyn.1
+- space-of-shapes | How many shapes has a surface? | The Teichmüller space of a closed surface of genus g ≥ 2 is a cell of dimension 6g−6 ;; The mapping class group acts on it with finite stabilisers, and the quotient is the moduli space | ^ surfaces.2 hyperbolic.4
+# flexible | M | - | What can be done when only the obvious obstruction counts? | h-principle, sphere eversion, immersion theory
+< loops-first.2 manifolds.3
+- turning-a-sphere | Can a sphere be turned inside out? | Whitney and Graustein: closed plane curves are regularly homotopic exactly when they turn equally often ;; Smale: the sphere in space can be turned inside out through immersions | curves.2
+- convex-integration | How does wiggling solve an equation? | Nash and Kuiper: a surface can be isometrically embedded once differentiably in an arbitrarily small ball ;; Gromov's principle: for many conditions a formal solution can be deformed to a real one
+# foliations | D | - | How can a space be made of leaves? | foliation, holonomy, Reeb, Godbillon–Vey
+< manifolds.2 ~connections.1
+- frobenius-integrability | When do planes fit together to surfaces? | Frobenius: a field of planes is tangent to a foliation exactly when it is closed under the bracket
+- reeb | What can a leaf not avoid? | Novikov: every foliation of codimension one of the three-sphere has a compact leaf ;; The leaves of an irrational flow on a torus are dense | ^ manifolds.2 circle.1
+@ topology/sheaf-operations | Sheaves at work | Six operations on sheaves, and the spaces with singularities that need them.
+# six-operations | D | c | Which dualities are all cases of one? | six functors, Verdier duality
+< sheaves.5 derived-world.2 cohomology.2
+- pushing-and-pulling | What can a map do to sheaves? | Every map between locally compact spaces gives two adjoint pairs of derived functors ;; Base change: pushing with compact supports commutes with pulling back
+- verdier | How does Poincaré duality become a statement about one map? | Verdier: the functor of pushing with compact supports has a right adjoint ;; For the map from a manifold to a point this is Poincaré duality
+- perverse | Which sheaves behave like functions on a singular space? | Perverse sheaves form an abelian category in which every object has finite length ;; Intersection cohomology restores Poincaré duality on spaces with singularities of even codimension | triangulated.2
+# knots-categorified | D | - | What does a polynomial forget that a complex keeps? | Khovanov homology, categorification
+< knots.2 complexes.3
+- khovanov | How does a complex replace the Jones polynomial? | The graded Euler characteristic of Khovanov homology is the Jones polynomial ;; Kronheimer and Mrowka: it detects the unknot
+- slice | Which knots bound a disc in four dimensions? | Rasmussen's number from Khovanov homology gives a proof of Milnor's conjecture on torus knots without gauge theory
+# counting-measure | M | - | What if size may be negative? | Euler calculus, valuations, magnitude
+< euler.1 tame.1
+- euler-integral | How does one integrate against the Euler characteristic? | On tame sets the Euler characteristic is additive, so one can integrate against it ;; Sensors that only count what they see can count targets in the plane
+- hadwiger | Which notions of size are there? | Hadwiger: the continuous additive measures of convex bodies that are invariant under motions form a space of dimension n+1 | isoperimetric.3

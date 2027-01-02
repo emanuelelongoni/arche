@@ -1,0 +1,73 @@
+@ numbers/class-field-t | Abelian extensions | The first half of a great dictionary: what a field knows from within about its abelian extensions.
+# class-field | M | c | Which extensions are governed by congruences? | class field theory, Artin reciprocity, Hilbert class field
+< frobenius.1 adeles.1 local-global.2 galois-cohomology.1
+- kronecker-weber | Why do roots of unity give all abelian extensions of the rationals? | Kronecker and Weber: every finite abelian extension of ℚ lies in a cyclotomic field ;; So splitting of primes in it depends on p modulo n | cyclotomic.1
+- reciprocity-map | What is the general law of reciprocity? | Artin: the idele class group of a number field maps onto the abelianised Galois group, sending each local prime element to Frobenius where the extension is unramified ;; Quadratic reciprocity is a case | reciprocity.7
+- class-group-as-galois | Why is the class group a Galois group? | The largest abelian extension that is unramified everywhere has the class group as its group ;; Every ideal becomes principal in it | ideals.3
+# imaginary-multiplication | D | - | Which special values generate abelian extensions? | complex multiplication, j-invariant, Heegner
+< class-field.3 elliptic-curves.1 modular-forms.3
+- j-values | Why is e^{π√163} nearly an integer? | For an imaginary quadratic field the value of j generates its Hilbert class field ;; The field of √−163 has class number one, so j is an integer there | binary-forms.2
+@ numbers/langlands-t | The great dictionary | Representations of Galois groups on one side, waves on arithmetic quotients on the other.
+# l-functions | M | c | How does one put an object into a function? | L-function, Euler product, functional equation, Tate's thesis
+< zeta-fields.1 adeles.3 progressions.1
+- tate | Where does the functional equation come from? | Tate: the zeta integrals over the ideles satisfy a functional equation by Poisson summation ;; The local factors, with the one at infinity, are integrals | harmonic-groups.3
+- artin | What does a representation of a Galois group give? | Artin's L-functions are products over primes of characteristic polynomials of Frobenius ;; Brauer: they are meromorphic on the whole plane ;; That they have no poles for nontrivial irreducible representations is open in general | ^ induction.3 frobenius.3
+# automorphic | D | c | What is a modular form, if groups come first? | automorphic representation, Hecke operator, strong approximation
+< modular-forms.4 l-functions.1 unitary.2 buildings.2
+- from-plane-to-group | How does a function on the half-plane become one on a group? | Modular forms are functions on GL₂(ℚ)\GL₂(𝔸) ;; Hecke operators are averages over neighbours in the trees of the primes
+- factor-over-places | Why does a representation fall into local ones? | Flath: an irreducible admissible representation of the adelic group is a restricted tensor product over all places ;; At almost every prime it is given by a class in the dual group (Satake) | group-schemes.2
+# langlands | D | c | Why should waves and Galois groups know the same numbers? | Langlands programme, modularity, functoriality
+< automorphic.2 galois-reps.2 class-field.2
+- dimension-one | Why is class field theory the first case? | For GL₁ the correspondence is Artin's reciprocity ;; For function fields and GL_n it is a theorem of Drinfeld (n = 2) and Lafforgue
+- modularity | What did Wiles prove? | Wiles, Taylor and others: every elliptic curve over ℚ has the L-function of a modular form ;; With Ribet's theorem there is no nontrivial solution of Fermat's equation for exponent at least three | ^ galois-reps.2 modular-forms.4 elliptic-curves.4
+- functoriality | What does one group know of another? | Maps between dual groups should carry automorphic representations from one group to another (open in general) ;; The symmetric powers would imply Ramanujan's conjecture for Maass forms | ^ langlands.1
+- geometric | What becomes of it over a curve? | Over the function field of a curve automorphic functions become sheaves on the stack of bundles ;; For a rank one local system the sheaf lives on the Jacobian | moduli.3 d-modules.3 abelian-varieties.2
+# galois-reps | D | c | What does a Galois group do to the points of an equation? | Galois representation, Tate module, p-adic Hodge theory
+< elliptic-curves.2 ~etale.2 infinite-galois.3
+- torsion-points | What do the points of order a power of ℓ show? | The points of ℓ-power order of an elliptic curve give a two-dimensional representation ;; The trace of Frobenius is p+1 minus the number of points
+- from-geometry | Which representations come from equations? | The étale cohomology of a smooth variety is unramified outside finitely many primes ;; Fontaine and Mazur conjecture a converse
+- at-p | What happens at the prime itself? | Tate and Faltings: p-adic étale cohomology splits into pieces of Hodge type after enlarging the coefficients | ^ galois-reps.1 harmonic-forms.2
+# perfectoid | D | c | How can characteristic zero be tilted into characteristic p? | perfectoid space, tilting, Fargues–Fontaine curve
+< ~galois-reps.3 witt-vectors.1 adic.2
+- tilting-fields | Why do two fields of different characteristic have the same Galois group? | Fontaine and Wintenberger: ℚ_p with all p-power roots of p added and 𝔽_p((t)) with all p-power roots of t added have the same absolute Galois group ;; Scholze: tilting is an equivalence for perfectoid algebras over a perfectoid field
+- spaces | What is gained by making a space infinitely ramified? | Every rigid space has locally a covering by perfectoid ones in the pro-étale topology ;; The comparison theorem of p-adic Hodge theory for proper smooth rigid spaces follows | condensed.2
+# adic | D | c | What is geometry over the p-adic numbers? | rigid space, Berkovich space, adic space
+< padic-analysis.2 valuations.1 schemes.2
+- too-many-pieces | Why does gluing fail if one takes the topology literally? | The p-adic unit disc is totally disconnected, so there are too many locally analytic functions ;; Tate admits only finite coverings by rational parts
+- more-points | Which points were missing? | Berkovich's line is a tree-like compact space in which the disc is path connected ;; Huber's points are valuations of all ranks | spectrum.1 tropical.1
+@ numbers/rational-points-t | Rational points | How many solutions, how large, and how to find them.
+# rational-points | D | - | Why has a curve of high genus only finitely many rational points? | Mordell, Faltings, height, Chabauty
+< elliptic-curves.3 ~abelian-varieties.2 riemann-surfaces.3
+- genus-decides | What does the shape of the complex curve decide about fractions? | Genus 0: none or infinitely many; genus 1: a finitely generated group; genus at least 2: finitely many (Faltings)
+- chabauty | How can one find them all? | Chabauty: if the rank is less than the genus, p-adic integrals bound the number of points ;; Coleman made the bound explicit | ^ abelian-varieties.2 padic-analysis.2
+# bsd | D | - | Can an analytic function know the rank of a group? | Birch and Swinnerton-Dyer, Selmer group
+< l-functions.1 elliptic-curves.3 ~langlands.2
+- rank-and-zero | What is conjectured? | The order of the zero at s = 1 should be the rank (open) ;; Gross, Zagier and Kolyvagin prove it if the order is 0 or 1 ;; A congruent number is the area of a right triangle with rational sides, and Tunnell's criterion for it rests on the conjecture in one direction | diophantine.1
+# iwasawa | D | - | How do class numbers grow in a tower? | Iwasawa theory, p-adic L-function
+< cyclotomic.2 padic-analysis.3 pid-modules.4
+- tower | Why is the growth so regular? | Iwasawa: in a ℤ_p-extension the exponent of p in the class number is μpⁿ + λn + ν for large n ;; Kummer: p divides the class number of the p-th cyclotomic field exactly when it divides a numerator of a Bernoulli number B₂, …, B_{p−3}
+@ numbers/analytic-deep | Counting with analysis | Circle method, equidistribution and randomness among the primes.
+# circle-method | M | - | In how many ways is a number a sum of powers? | Hardy–Littlewood circle method, Waring, Vinogradov
+< sums-squares.5 gauss-sums.1 uncertainty.1
+- major-minor | Where on the circle does the answer sit? | Near fractions with small denominators the sum is large and gives the main term ;; Every sufficiently large odd number is a sum of three primes (Vinogradov), and every odd number above five is (Helfgott)
+# zeros-and-chance | D | - | Why do the zeros of zeta look like eigenvalues? | pair correlation, random matrix, Montgomery
+< pnt.1 concentration.3
+- repulsion | Why do two zeros avoid each other? | Montgomery: assuming Riemann's hypothesis the pair correlation of zeros agrees in a range with that of random Hermitian matrices ;; For function fields Katz and Sarnak prove such laws | ~etale.3
+# homogeneous | D | - | How do flows on spaces of lattices solve equations? | Ratner's theorem, Oppenheim conjecture
+< lattices-flow.1 ergodic.1 ~rigidity.1
+- oppenheim | Which values does a form with irrational coefficients take? | Margulis: an indefinite quadratic form in at least three variables that is not a multiple of a rational one takes values near every real number at integer points ;; Ratner: closures of unipotent orbits are orbits of closed subgroups
+# structure-randomness | D | - | Why do primes contain long progressions? | Green–Tao, higher Fourier analysis, Furstenberg correspondence
+< additive.1 return.1 turan.3
+- primes-dense-in-random | How are the primes dense if they have density zero? | Green and Tao: the primes contain arithmetic progressions of every length ;; The transference principle replaces a dense set by a dense part of a random-looking one
+# class-statistics | D | - | How are class groups distributed? | Cohen–Lenstra heuristics, arithmetic statistics
+< ideals.3 binary-forms.2 fg-abelian.8
+- weight-by-symmetry | Why is a group with many symmetries rarer? | The model of Cohen and Lenstra gives each finite abelian p-group a chance proportional to 1/|Aut| ;; Davenport and Heilbronn prove the average for 3-torsion in quadratic fields
+- bhargava | How are number fields counted? | Bhargava counts quartic and quintic fields by lattice points in spaces of forms | ^ binary-forms.2 lattice-points.3
+# heights | M | - | How complicated is a number? | height, Mahler measure, Baker, arithmetic dynamics
+< thue.1 places-for-a-field.1
+- finitely-many-small | Why are there finitely many numbers of bounded degree and height? | Northcott's theorem ;; A rational map of degree at least two over a number field has finitely many preperiodic rational points | return.1
+- logarithms | How close can two powers be? | Baker: linear forms in logarithms of algebraic numbers are not too small ;; Tijdeman: x^p − y^q = 1 has finitely many solutions; Mihăilescu: only 9 − 8 | irrational.5
+# lattices-and-codes | M | - | Why are dimensions eight and twenty-four special? | theta series, E₈, Viazovska
+< packing.2 modular-forms.3 uncertainty.1
+- theta-of-lattice | What does an even unimodular lattice force? | Its theta series is a modular form, so its dimension is a multiple of 8 ;; In dimension 8 the theta series is the Eisenstein series of weight 4, so E₈ has 240 shortest vectors
+- magic-function | Which function proves that E₈ is densest? | Cohn and Elkies: a function with given signs of itself and its transform bounds the density ;; Viazovska found it in dimension 8 with modular forms

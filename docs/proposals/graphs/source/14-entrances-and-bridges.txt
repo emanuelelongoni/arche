@@ -1,0 +1,76 @@
+% Light first pages for live inquiries whose first page is dear, and pages where one picture turns into another.
++ knots
+- three-crayons | Can three crayons tell a knot from a circle? | A diagram is coloured if at each crossing the three arcs have one colour or three ;; The number of colourings does not change under the moves of Reidemeister ;; The trefoil has nine colourings and the circle three, so the trefoil is knotted | ^ counting-means.2 division.3
+- loops-around | Which loops are there around a knot? | The group that the crossings define is the fundamental group of the space around the knot, by the theorem of van Kampen (Wirtinger) ;; A colouring with three colours is a homomorphism of this group to the symmetric group on three letters | ^ knots.1 van-kampen.1
++ coverings
+- unrolled | What is a circle, unrolled? | The line is wound on the circle so that numbers with a whole difference meet ;; Each path on the circle is the shadow of exactly one path on the line with a given beginning ;; A closed path has a whole number of turns, and a deformation does not change it | ^ nearness.1 continuity.2
++ inside-surface
+- globe | What do the angles of a triangle on a globe add up to? | On a sphere of radius r the area of a triangle is r² times the excess of its angle sum over π (Girard) ;; So no map of a country on a flat sheet keeps all distances | ^ tables.3
+- flat-map | What may a flat map of a country keep? | The map of Mercator keeps angles, and the map of Lambert keeps areas ;; A map that keeps both keeps the length of every path, so there is none | ^ inside-surface/globe growing.3 best-linear.1
++ manifolds
+- one-derivative | Why are gradient, rotation and divergence one operation? | In space they are the exterior derivative on forms of degree 0, 1 and 2, once a length and an orientation are chosen ;; That two of them in a row give zero is the rule dd = 0 ;; The theorems of Green, Stokes and Gauss are one theorem | ^ manifolds.4 ~flux.2 ~flux.3
++ dimension-top
+- tiles | Can a floor be tiled with small tiles so that nowhere three meet? | If a square is covered by finitely many closed sets and none of them meets two opposite sides, then three of them have a common point ;; A segment can be covered by arbitrarily short pieces of which no three meet, so the square is not a deformed segment | ^ counting-means.3 compact.1
++ choice
+- circle-in-pieces | Can a circle be cut into countably many pieces that are turns of one another? | With the axiom of choice it can (Vitali) ;; So no length that is countably additive and unchanged by turns is defined for all parts of the circle | ^ maps.3 maps.5 sizes.1
++ fourier-series
+- mixture | How does one read a single tone out of a mixture? | For a finite sum of waves each share is the mean of the sum against its wave ;; The mean square of the sum is the sum of the squares of the shares | ^ growing.3 riemann-integral.2
+% Each of these opens a live inquiry whose cheapest page asked for about fifty others or more.
++ exponential
+- tiny-turns | What do very many very small turns make? | If J is the quarter turn of the plane, then (1 + tJ/n)ⁿ tends to the turn by the angle t ;; Since J² = −1, the series of exp(tJ) falls into cosine and sine | ^ tables.2 growing.3
++ radicals
+- cubic-by-hand | How does one find a root of x³ = px + q by hand? | If x = u + v with 3uv = p and u³ + v³ = q, then x is a root, and u³ and v³ are the roots of z² − qz + p³/27 ;; For x³ = 15x + 4 the way leads through the square root of −121 and ends at 4 (Bombelli) | ^
++ nonstandard
+- smaller-than-all | Is there a field with a positive number below every 1/n? | The rational functions in t, ordered by their sign just to the right of 0, are an ordered field in which t is such a number ;; For a polynomial f the quotient (f(a + t) − f(a))/t differs from the slope of f at a by an infinitesimal | ^ polynomial-choices.1
++ morse
+- island | How many peaks, passes and pits has an island? | On an island in the shape of a disc, with a shore that falls to the sea, with no lakes below the sea and only ordinary critical points, peaks minus passes plus pits make one ;; One sees it by raising the water and counting pieces and holes | ^ best-linear.1
++ three-dim
+- two-doughnuts | How do two solid doughnuts make a sphere? | The points of ℂ² with |z|² + |w|² = 1 fall into the part with |z| ≤ |w| and the part with |w| ≤ |z|, and each is a solid torus ;; The circles that bound a disc in the one run once round the hole of the other | ^ gluing-spaces.1 growing.3
++ high-dim
+- crust | Where is the volume of a ball in many dimensions? | The share of the ball of radius 1 that lies within ε of the border is 1 − (1 − ε)ⁿ, which tends to 1 ;; The volume of the unit ball itself tends to 0 | ^ determinant.3 growing.1
++ harmonic-forms
+- laziest-flow | Which flow round a ring costs least? | Among the flows in a flat ring without turning and with a given circulation, the one that runs in circles with a speed proportional to 1/r has the least energy ;; It is also the only one among them that has no sources and does not cross the border | ^ flux.2
++ conformal
+- half-plane | How is a half-plane carried onto a disc? | The map z ↦ (z − i)/(z + i) carries the upper half-plane onto the unit disc ;; A holomorphic map keeps angles wherever its derivative is not zero | ^ holomorphic.1
++ fourier-transform
+- bell | Which curve is its own transform? | The function exp(−πx²) is its own Fourier transform ;; If a function is made narrower by a factor, its transform becomes wider by the same factor | ^ growing.3 riemann-integral.2
++ compact-operators
+- finitely-many-terms | When is an integral equation only a system of linear equations? | If K(x, y) is a finite sum of products a(x)b(y), then f = g + ∫K(x, y)f(y)dy is a finite linear system for the numbers ∫bf ;; So either it has a solution for every g, or the equation with g = 0 has a solution that is not zero | ^ elimination.2 riemann-integral.2
++ operator-algebras
+- finite-space | Does the algebra of functions on a finite set know the points? | The algebra maps from ℂⁿ to ℂ are the n evaluations at the points ;; Maps between finite sets are the same as maps of these algebras the other way round ;; The algebra of n by n matrices has no such map if n > 1 | ^ split-ring.2 tables.2
++ control
+- one-push | Can one push at a time steer many numbers? | If each step sends x to Ax + ub with a number u of our choice, then all vectors of an n-dimensional space can be reached from 0 exactly if b, Ab, …, Aⁿ⁻¹b span it ;; If n steps do not suffice, more do not help | ^ dimension.2 tables.2
++ optimise
+- long-valley | Why is a long narrow valley slow to descend? | On a bowl ½Σλᵢxᵢ² each step of length h along the slope multiplies the coordinate xᵢ by 1 − hλᵢ ;; With the best fixed step the worst factor is (L − m)/(L + m), where L and m are the largest and the smallest λᵢ | ^ tables.1 growing.1
++ gauss-sums
+- root-of-p | How are roots of unity added so that a square root of p comes out? | For an odd prime p let g be the sum of the p-th roots of unity ζᵃ, with a plus sign if a is a square modulo p and a minus sign if not ;; Then g² is p if p leaves the remainder 1 modulo 4, and −p if it leaves 3 | ^ cyclic.4 growing.3
++ progressions
+- modulo-four | Are there infinitely many primes of both kinds modulo four? | A number of the form 4N − 1 has a prime divisor of the form 4k + 3, and this gives infinitely many ;; Each odd prime divisor of x² + 1 has the form 4k + 1, and this gives infinitely many of the other kind | ^ primes-first.1 order-of-element.2
++ zeta-fields
+- gaussian-count | In how many ways is a number a sum of two squares? | The number of ways to write n ≥ 1 as a sum of two squares of integers, with order and signs, is four times the number of its divisors 4k + 1 minus those 4k + 3 ;; So the series that counts Gaussian integers up to units by their norm is the product of ζ(s) and the series 1 − 3⁻ˢ + 5⁻ˢ − … | ^ gaussian.1
++ adeles
+- all-sizes | What do all the sizes of one fraction multiply to? | For a rational number that is not zero, the product of its usual absolute value and all its p-adic ones is 1 ;; A rational number is whole exactly if none of its p-adic absolute values exceeds 1 | ^ approximations.3
++ gaussian-vectors
+- round-target | Which independent errors look the same in all directions? | If two independent coordinates have a continuous positive density and the joint law does not change under rotations, then both are normal with mean 0 and the same variance | ^ independence.1 riemann-integral.2
++ ergodic
+- leading-digit | How often does a power of two begin with a seven? | The leading digit of 2ⁿ depends only on the fractional part of n·log₁₀2 ;; Since log₁₀2 is irrational, the share of the powers that begin with 7 tends to log₁₀(8/7) | ^ spread.1
++ entropy-dyn
+- allowed-words | How many words does a rule allow? | If the letters that may follow each letter are fixed by a matrix A of zeros and ones, then the number of words with n + 1 letters is the sum of the entries of Aⁿ ;; If all entries of some power of A are positive, the logarithm of this number, divided by n, tends to the logarithm of the largest eigenvalue | ^ positive-matrices.1
++ hyperbolic-dyn
+- doubling | What does doubling an angle do to what one knows? | Doubling an angle moves its binary digits one place ;; So an error in the n-th digit is an error in the first after n − 1 steps ;; Points that come back are dense, and so are points whose orbit is dense | ^ nearness.1 ~symbols.1
++ convince
+- two-balls | How does one convince someone who sees no colours that two balls differ? | The balls are swapped or not behind the back, n times with independent fair coins, and each time one must say which happened ;; If the balls do not differ, all answers are right with probability 2⁻ⁿ, and if they do, the one who is convinced still does not learn which ball is red | ^ independence.1
++ k0
+- two-rooms | When is a summand of a free module not free? | Over the ring of integers modulo 6 the free module of rank 1 is the sum of a part with two elements and a part with three ;; A free module with finitely many generators has 6ⁿ elements, so neither part is free | ^ split-ring.2 ring-actions.3
++ weights
+- diagonal-eyes | What do diagonal matrices see in a representation? | Under the diagonal matrices ℂ³ falls into three lines, each with its own rule, called a weight ;; In ℂ³ ⊗ ℂ³ weights are added, and the space is the sum of a symmetric part of dimension 6 and an alternating part of dimension 3 | ^ tensors.1 invariant.4
++ nullstellensatz
+- one-unknown | When have two polynomials no common root? | Two polynomials over ℂ in one unknown have no common root exactly if af + bg = 1 for some polynomials a and b ;; For two unknowns the ideal of X and Y has one common zero and no single generator | ^ unique-factorisation.3
++ syzygies
+- three-letters | Which relations hold between x, y and z? | All relations ax + by + cz = 0 between the three variables come from the three that say that two of them commute ;; These three have one relation among themselves, and then the chain stops | ^ ring-actions.3 polynomial-choices.1
++ points-and-holes
+- count-projective | What do the number of points and the shape of projective space share? | Over the field with q elements projective n-space has 1 + q + … + qⁿ points ;; Over ℂ it is built from one cell in each of the dimensions 0, 2, …, 2n | ^ adding-scaling.2 gluing-spaces.1
++ tensor-symmetry
+- two-and-three | What is every square table the sum of? | Every square matrix over a field in which 2 is not zero is in one way a symmetric one plus an alternating one, and X ↦ gXgᵀ keeps both kinds ;; For three factors there is more: n³ is the sum of the dimension of the symmetric tensors, that of the alternating ones and twice n(n² − 1)/3 | ^ tensors.1
++ lattices
+- and-as-greatest | What have "and", the intersection and the greatest common divisor in common? | Each is the greatest thing below both of two given ones: for the order "implies", for "lies in" and for "divides" ;; "Or", the union and the least common multiple are the same with the order turned round | ^ two-orders.1 division.1

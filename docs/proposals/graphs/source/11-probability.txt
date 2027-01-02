@@ -1,0 +1,49 @@
+@ probability/foundations-p | Chance, built on measure | Why Kolmogorov's axioms are enough.
+# kolmogorov | M | c | How is chance built on measure? | probability space, conditional expectation, extension theorem
+< measure.1 limit-integral.2 independence.1
+- axioms | What did Kolmogorov's axioms settle? | Random variables are measurable functions and expectation is an integral ;; Kolmogorov: consistent finite-dimensional laws on the line come from one process | chance-means.4
+- condition-on-zero | How can one condition on an event of chance zero? | The conditional expectation exists by Radon and Nikodym ;; For square-integrable variables it is a projection ;; Conditioning on an event of chance zero depends on how it is approached (Borel's paradox) | averages.2 nearest.3
+@ probability/random-geometry | Random matrices, curves and surfaces | Universal shapes that chance draws.
+# random-matrices | M | - | What do the eigenvalues of a large random matrix do? | Wigner semicircle, Tracy–Widom, universality
+< concentration.3 characters.6 orthogonal-polys.1
+- repel | Why do eigenvalues repel each other? | For Gaussian Hermitian matrices the joint density contains the square of Vandermonde's determinant ;; The correlations are determinants
+- edge | What happens at the edge? | The largest eigenvalue fluctuates by the law of Tracy and Widom ;; So does the longest increasing subsequence of a random permutation (Baik, Deift and Johansson) | tableaux.1
+# free-probability | D | - | What is independence when variables do not commute? | free independence, free convolution
+< concentration.3 ~factors.1 noncrossing.1
+- free-sum | What is the spectrum of a sum? | Voiculescu: independent large random matrices become free ;; The R-transform adds, and the semicircle plays the part of the bell curve
+# noncrossing | B | - | What is counted by partitions without crossings? | noncrossing partition, Catalan, cumulant
+< orders-first.1 count-first.4
+- lattice-nc | Why do crossings matter? | The partitions of n points on a circle without crossings are counted by Catalan numbers and form a self-dual lattice ;; Its Möbius function gives free cumulants
+# random-curves | D | - | Which random curves do not change under conformal maps? | Schramm–Loewner evolution, conformal invariance
+< conformal.5 brownian.4 thresholds.2
+- sle | How is a curve drawn by one Brownian motion? | Schramm: conformal invariance and a Markov property leave one parameter κ ;; For κ ≤ 4 the curve is simple, for κ ≥ 8 it fills space
+- cardy | What is the chance of crossing? | Smirnov: crossing probabilities of critical percolation on the triangular lattice converge to a conformally invariant limit
+# growth | D | - | How does a random front grow? | KPZ universality, last-passage percolation
+< random-matrices.2 jumps.1 rough-paths.2
+- corner-growth | Why do heights fluctuate like a cube root? | Johansson: in the corner growth model with geometric or exponential weights the fluctuations are of order n^{1/3}, with the law of Tracy and Widom
+# random-trees | M | - | What does a large random tree look like? | Galton–Watson tree, continuum random tree
+< brownian.5 fair-games.6
+- continuum-tree | What is a tree with a continuum of branch points? | Aldous: uniform random trees, rescaled, converge to a tree coded by a Brownian excursion | comparison.2
+@ probability/inference-t | Learning from data | What may be concluded, and how well.
+# causes | B | - | When does a correlation show a cause? | causal inference, graphical model, intervention
+< independence.2 statistics.1
+- graphs-of-cause | What does a graph say about independence? | In a causal graph the separation of vertices implies conditional independence ;; Simpson's paradox: a trend in every group may turn round in the whole
+- intervene | How is doing different from seeing? | The rule of adjustment computes the effect of an intervention if all common causes are seen ;; Different graphs may have the same independences
+# how-good-possible | M | - | How good can any estimator be? | minimax risk, Le Cam, Fano
+< statistics.4 entropy.3
+- bounds | What stops us? | Le Cam and Fano bound the risk by the distance of laws
+# many-guesses | B | - | What if one tests ten thousand hypotheses? | multiple testing, false discovery rate
+< statistics.2
+- false-discoveries | How many of the discoveries are false? | Benjamini and Hochberg's procedure keeps the expected share of false discoveries below a level, for independent tests
+# machines-that-fit | M | - | What can a network of simple units learn? | kernel method, neural network, approximation, bandit
+< learning.1 optimise.2 function-limits.2
+- universal | What can one hidden layer represent? | Cybenko, Leshno and others: with a continuous activation that is not a polynomial one hidden layer approximates every continuous function on a compact set
+- kernels | How does one learn in infinitely many dimensions? | Positive definite kernels are scalar products in a Hilbert space ;; The best regularised function is a combination of kernels at the data | ^ nearest.5
+- explore | How long should one try the unknown? | In the problem of several slot machines regret need only grow like the logarithm of time (Lai and Robbins) | ^ rare.1
+# hidden-motion | M | - | How does one follow what one sees only through noise? | Kalman filter, hidden Markov model, time series
+< gaussian-vectors.1 chains.1 control.1
+- kalman | How does one correct a prediction? | For linear Gaussian systems the best estimate obeys a recursion with one gain matrix
+- hidden-chain | Which path is most likely? | Viterbi's algorithm finds it in time linear in the length | ^ chains.1 algorithms.5
+# extremes | M | - | What does the largest of many values look like? | extreme value theory, records
+< rare.1 bell.1
+- three-laws | Why are there only three laws? | Fisher, Tippett and Gnedenko: normalised maxima can converge only to the laws of Gumbel, Fréchet or Weibull

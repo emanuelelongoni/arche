@@ -1,0 +1,57 @@
+@ dynamics/shapes-of-motion | Long motions | Stability, heavenly bodies, and motions with much symmetry.
+# three-bodies | M | c | Is the solar system stable? | three-body problem, Poincaré, homoclinic tangle
+< plane-flow.1 phase-space.1 hyperbolic-dyn.1
+- tangle | What did Poincaré find in his own mistake? | Where stable and unstable curves of a saddle cross transversally once, they cross infinitely often ;; A transverse homoclinic point implies a horseshoe (Smale)
+- last-theorem | Which fixed points does area force? | Poincaré and Birkhoff: an area-preserving twist of a ring that turns the borders in opposite directions has at least two fixed points ;; Poincaré's recurrence | ^ phase-space.1 return.1
+# billiards | M | - | Where does a ball on a table go? | billiards, translation surface, interval exchange
+< circle.1 return.1 rotations.3
+- polygons | How is a polygon unfolded to a surface? | If all angles are rational multiples of π the billiard is a straight flow on a closed surface ;; In almost every direction it is uniquely ergodic (Kerckhoff, Masur and Smillie) | surfaces.1
+- dispersing | What do round obstacles do? | Sinai: billiards with convex obstacles on a torus are ergodic | ergodic.1
+# zooming | D | - | Why does one number appear in all these systems? | renormalisation, Feigenbaum constant, universality
+< interval.1 contraction.1 complex-dyn.4
+- feigenbaum | Why is the ratio of period doublings always the same? | The doubling operator on maps has a hyperbolic fixed point with one expanding direction (Lanford's proof by computer) ;; Its eigenvalue is the ratio 4.669…
+# thermodynamic | M | - | How does one choose among infinitely many invariant measures? | Gibbs measure, pressure, transfer operator
+< entropy-dyn.1 symbols.1 positive-matrices.1
+- pressure | Which measure balances disorder and reward? | On a mixing shift of finite type every Hölder function has one equilibrium state ;; It is found from the leading eigenvector of a transfer operator
+# networks-in-step | B | - | When do many clocks begin to agree? | synchronisation, Kuramoto, epidemic, population model
+< first-equations.1 spectra.2
+- kuramoto | How strong must the coupling be? | In Kuramoto's model with infinitely many oscillators and a symmetric law with one peak, order appears above the coupling 2/(πg(0))
+- epidemic | When does a disease spread? | In the simplest model it spreads exactly when one case infects more than one other on average ;; The final size solves an equation with an exponential | fair-games.6
+# cellular | B | - | What can a row of cells with one rule do? | cellular automaton, Game of Life, Garden of Eden
+< symbols.1 little-machine.1
+- garden | When are there patterns without a past? | Moore and Myhill: on the grid a rule is onto exactly when no two patterns that differ at finitely many cells have the same image ;; For groups this fails exactly outside the amenable ones (Bartholdi) | amenable.2
+@ computation/meaning | What a program means | Semantics, types and proofs about programs.
+# denotation | M | - | What is the meaning of a program that may not end? | domain theory, denotational semantics, fixed point
+< observations.3 little-machine.1 functions-objects.1
+- recursion-as-fixed-point | What does a definition mean that mentions itself? | In a domain every continuous map has a least fixed point, the limit of its finite approximations
+- models-of-lambda | Is there a set that contains its own functions? | Scott: there is a nontrivial domain isomorphic to the space of its continuous self-maps ;; For sets Cantor forbids it | proofs-programs.1
+- adequacy | When do meaning and behaviour agree? | For the typed language PCF a program of type number has a defined meaning exactly when it ends ;; Full abstraction fails for the model of domains
+# correct-programs | B | - | How does one prove that a program does what it should? | Hoare logic, invariant, model checking, temporal logic
+< algorithms.1 sentences.5 modal.1
+- invariants | What does one write beside a loop? | Hoare's rules are sound, and complete relative to the truths of the data
+- exhaust | Can a machine check all behaviours? | Whether a finite system satisfies a formula of linear temporal logic is decided by automata on infinite words | finite-memory.3
+# agree | M | - | How do many machines agree if some fail? | consensus, Byzantine generals, impossibility
+< convince.1 little-machine.1
+- byzantine | How many liars can be borne? | Without signatures agreement needs more than three times as many machines as liars (Lamport, Shostak and Pease)
+- impossible | Why can one slow machine spoil everything? | Fischer, Lynch and Paterson: without a bound on delays no deterministic protocol reaches agreement if one machine may stop ;; Herlihy and Shavit: solvability is a question on connectedness of complexes | homology.1
+@ computation/information-c | Short descriptions | How much is in a string, and how fast it can be handled.
+# shortest-program | B | - | How much is in a string? | Kolmogorov complexity, randomness, incompressibility
+< one-argument.2 entropy.1
+- incompressible | Why are most strings random? | Fewer than one string in 2^c can be shortened by more than c bits ;; The complexity of a string is not computable
+- chaitin | Which truths about randomness cannot be proved? | Chaitin: a consistent theory proves the statement "K(x) > n" only for n below a bound | one-argument.3
+# parameters | M | - | Where does the difficulty of a problem sit? | parameterised complexity, kernelisation, treewidth
+< hard.1 minors.2
+- small-parameter | What if only one number is large? | Covering the edges of a graph with k vertices is easy for small k ;; Courcelle: every property definable in monadic second-order logic is decided in linear time on graphs of bounded treewidth | ~definable.1
+# online | B | - | How well can one decide without knowing the future? | online algorithm, competitive ratio, streaming
+< algorithms.1 coins-help.1
+- rent-or-buy | When should one buy skis? | The best deterministic rule pays at most twice the best price, and chance lowers the factor to e/(e−1)
+- small-memory | What can be counted without remembering? | The number of distinct elements of a stream is estimated within a factor in logarithmic memory
+# quantum-errors | M | - | How can one protect what one may not look at? | quantum error correction, stabiliser code, toric code
+< quantum-comp.1 noisy.1 symplectic.1
+- stabiliser | How does a symplectic form make a code? | Commuting Pauli operators with a common eigenspace form a stabiliser code, an isotropic subspace over the field with two elements ;; Five qubits are the least that protect one against any single error
+- toric | What has a code to do with holes? | In Kitaev's code on a torus the encoded qubits are the homology of the surface | homology.2
+
++ small-divisors
+< circle.1 ~complex-dyn.4 ~phase-space.2 implicit.1
+- siegel | When can a turning motion be straightened although small numbers stand below the line? | Siegel: near a fixed point with multiplier e^{2πiα} a holomorphic map is conjugate to a rotation if α is badly approximable | continued.1
+- kam | Which regular motions survive a small disturbance? | Kolmogorov, Arnold and Moser: under a nondegeneracy condition most invariant tori of an integrable system survive a small perturbation ;; For the standard map these are invariant curves | phase-space.2 ~three-bodies.2

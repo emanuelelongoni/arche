@@ -14,3 +14,22 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $N$ is assumed normal in $G$, so that $PN/N$ can be compared with a Sylow $p$-subgroup of the group $G/N$.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The element $P$ is assumed to be a $p$-subgroup of $G$.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: read
+  reason: The hypothesis that $P \cap N$ is a Sylow $p$-subgroup uses the intersection of the subgroups $P$ and $N$.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The expression $PN/N$ uses the product set $PN$ before passing to the quotient.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The hypothesis speaks of the Sylow subgroup $PN/N$ of the quotient $G/N$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Sylow $p$-subgroups of $N$, of $G/N$ and of $G$ are the objects compared in the question.

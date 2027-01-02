@@ -27,6 +27,40 @@ references:
 - grp.pgroups.extraspecial-central-product-decomposition.proof-split-off-a-hyperbolic-pair
 - tech.compare-sizes-to-force-equality
 - tech.map-into-a-product-by-components
+requires:
+- atom: grp.pgroups.extraspecial-group
+  capability: apply
+  reason: It supplies that the centre is also the derived subgroup of prime order, so the nonzero commutator generates $Z$ and every commutator lies in $Z$.
+- atom: grp.pgroups.extraspecial-symplectic-form
+  capability: apply
+  reason: The commutator form makes the two generating cosets independent and gives the centraliser hyperplanes used for the map into $Z$.
+- atom: grp.pgroups.non-abelian-order-p-cubed-shape
+  capability: apply
+  reason: For the non-abelian group $H$ of order $p^3$, its centre has order $p$, so the centre containing $Z$ is forced to be $Z$.
+- atom: grp.pgroups.class-two-identities
+  capability: apply
+  reason: They make the commutator-valued maps homomorphisms and turn the single-commutator kernel into the centraliser of $xy$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The argument uses $[x,g]$, $[y,g]$ and $[xy,g]$ in comparing the kernels.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The subset $C$ and the centraliser of $xy$ are identified with kernels.
+- atom: grp.cosets.index
+  capability: read
+  reason: The proof compares the two bounds on the index of $C$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The first isomorphism theorem bounds the index of each kernel by the size of the corresponding commutator image.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The assertion C is used with $|H| = p^3$ and $|H \cap C| = p$ to fill the group from the lower bound on its size.
+- atom: grp.pgroups.extraspecial-classes
+  capability: apply
+  reason: It gives that the centraliser of $xy$ has index $p$, showing the kernel of the single-commutator map is larger than $C$.
+- atom: x.grp.pgroups.extraspecial.05.solution
+  capability: apply
+  reason: It supplies that $H$ and $C$, since they contain $Z = G'$, are normal, while $H\cap C = Z$ rules out the direct product claimed in E.
 annotations:
   technique_note:
   - '[[tech.map-into-a-product-by-components]] (line D: the kernel of the pair of maps is the intersection

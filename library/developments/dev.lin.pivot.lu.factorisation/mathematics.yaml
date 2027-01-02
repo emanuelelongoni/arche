@@ -1,0 +1,72 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Three factors", the last paragraph'
+  claim: >-
+    Let A = LU over a field, where L and U are n by n, L is lower triangular with ones on the
+    diagonal and U is upper triangular. This is the only such way to write A if and only if the
+    first n - 1 diagonal entries of U are all different from 0.
+  lean:
+    path: lean/Arche/Developments/Factorisation/Claim1.lean
+    declaration: Arche.Developments.Factorisation.Claim1.certificate
+    scope: >-
+      For every field, every size n and every factorisation A = LU with L lower triangular with ones
+      on the diagonal and U upper triangular: every such pair for A equals (L, U) if and only if the
+      first n - 1 diagonal entries of U are different from 0. A need not be invertible. Nothing is
+      left out.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Three factors", the pause on symmetric matrices, and the zero matrix'
+  claim: >-
+    Let A = LDU be an invertible n by n matrix over a field, where D is diagonal, L is lower and U
+    is upper triangular, both with ones on the diagonal. If A is symmetric, then U is the transpose
+    of L. For n at least 2 the zero matrix can be written in more than one way as LDU of this kind,
+    although all its leading principal minors are 0.
+  lean:
+    path: lean/Arche/Developments/Factorisation/Claim2.lean
+    declaration: Arche.Developments.Factorisation.Claim2.certificate
+    scope: >-
+      For every field and every size n: if A = LDU is invertible and symmetric, then U is the
+      transpose of L. The zero matrix is L times 0 times U for all L and U of the two shapes, for n
+      at least 2 in more than one way, and its leading principal minors are all 0. Nothing is left
+      out.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Where it breaks down", the pause on blocks, and the pause on t'
+  claim: >-
+    Subtracting a multiple of a higher row of a square matrix over a field from a lower row leaves
+    the determinant of the block in the first k rows and columns as it is, for every k. The matrix
+    with the rows (1, 2, 1), (2, t, 3), (1, 1, 1) over a field has the determinant 1 for every t,
+    and it has an LU factorisation if and only if t is not 4.
+  lean:
+    path: lean/Arche/Developments/Factorisation/Claim3.lean
+    declaration: Arche.Developments.Factorisation.Claim3.certificate
+    scope: >-
+      For every field, every size n and every k: subtracting a multiple of a row from a lower row
+      leaves the determinant of the block in the first k rows and columns as it is. The matrix with
+      the parameter t has the determinant 1 and the corner determinants 1, t - 4, 1, and it has an
+      LU factorisation if and only if t is not 4. Nothing is left out.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"With additions alone", the exchange made of additions'
+  claim: >-
+    For rows r and s of any length over a field, the steps (r, s), (r + s, s), (r + s, -r), (s, -r)
+    are additions of a multiple of one row to the other. Let 1 be different from -1 in the field and
+    let A be an invertible square matrix. Then adding multiples of rows to other rows, however
+    often, never turns A into A with two different rows exchanged.
+  lean:
+    path: lean/Arche/Developments/Factorisation/Claim4.lean
+    declaration: Arche.Developments.Factorisation.Claim4.certificate
+    scope: >-
+      For rows of any length over a field, each of the three steps from (r, s) to (s, -r) adds a
+      multiple of one row of the pair to the other. If 1 is different from -1 in the field, no
+      number of additions of multiples of rows to other rows turns an invertible square matrix into
+      the same matrix with two different rows exchanged. Nothing is left out.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

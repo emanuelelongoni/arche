@@ -25,9 +25,27 @@ references:
 - grp.permutations.cycle-decomposition
 - grp.permutations.order-from-cycle-type
 - tech.compute-order-as-lcm
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The sets $A$ and $B$ are the sets of points moved by $\sigma$ and $\tau$, and the pointwise argument uses the definition of fixed and moved points.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: The proof works with the subgroups $\langle \sigma \rangle$ and $\langle \tau \rangle$ and their intersection, so it needs that powers of an element form the generated subgroup.
+- atom: grp.foundations.order-of-commuting-product
+  capability: apply
+  reason: It is applied to the commuting elements $\sigma$ and $\tau$ whose cyclic subgroups share only $e$, yielding $|\sigma\tau|=\operatorname{lcm}(|\sigma|,|\tau|)$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It converts the lengths of the two cycles into $|\sigma|=k$ and $|\tau|=l$ in the final formula.
 annotations:
   technique_note:
   - '[[tech.compute-order-as-lcm]].'
   related_uses:
-  - '[[grp.permutations.order-from-cycle-type]], which extends this to any number of disjoint cycles;
-    [[grp.permutations.cycle-decomposition]]; Exercise 14.'
+  - '[[grp.permutations.order-from-cycle-type]], which extends this to any number of disjoint cycles; [[grp.permutations.cycle-decomposition]];
+    Exercise 14.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B48.lean
+  declaration: Arche.Lessons.Sol.L1.B48.disjoint_cycles_order
+  scope: Disjoint cycles in the symmetric group of any finite set commute, their cyclic groups meet trivially and
+    the product has order the lcm of the lengths; also the order 4 of the example (1234)(56).

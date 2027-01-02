@@ -17,3 +17,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (a) compares the product in a direct product with the product in a semidirect product.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: Part (a) compares the product in a direct product with the product in a semidirect product.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (a) asks when the identity map is an isomorphism and part (b) asks whether the groups are nevertheless isomorphic.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Part (b) takes $N=S_3$ and the transposition interchanging $1$ and $2$.
+- atom: grp.homs.conjugation-automorphism
+  capability: read
+  reason: Part (b) defines the action on $N$ by conjugation by that transposition.

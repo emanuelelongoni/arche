@@ -9,7 +9,7 @@ body: |-
 
   *Order $175 = 5^2 \cdot 7$.* The number of subgroups of order $7$ divides $25$ and is $1$ modulo $7$; of $1, 5, 25$, only $1$, as $25 = 21 + 4$. The number of subgroups of order $25$ divides $7$ and is $1$ modulo $5$; $7 \equiv 2$, so it is $1$. As before $G$ is the direct product of an abelian group of order $25$ and $C_7$: $C_{175}$ or $C_{35} \times C_5$.
 
-  For each order the two groups differ, since only the first has an element of order $99$, or $175$.
+  For each order the two groups differ. The first has an element of order $99$, or $175$. In the second the order of each element divides $33$, or $35$.
 source:
   path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
   first: 699
@@ -27,6 +27,31 @@ references:
 - grp.sylow.order-pq
 - tech.narrow-the-sylow-count
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: The counts $n_{11}=1$, $n_9=1$, $n_7=1$ and $n_{25}=1$ come from divisibility and congruence to $1$ modulo a prime.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: Subgroups of coprime orders $9$ and $11$, or $25$ and $7$, meet only in the identity.
+- atom: grp.cosets.trivial-intersection-product-size
+  capability: apply
+  reason: Trivial intersection gives $|PQ|=|P||Q|=99$ and similarly $|PQ|=175$.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: With $P$ and $Q$ normal, meeting trivially and giving all $99$ or $175$ elements, $G$ is the internal direct product $P\times Q$.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: The subgroup of order $9$ is $C_9$ or $C_3\times C_3$, and the subgroup of order $25$ is $C_{25}$ or $C_5\times C_5$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The subgroups of prime orders $11$ and $7$ are cyclic, namely $C_{11}$ and $C_7$.
+- atom: grp.products.crt
+  capability: apply
+  reason: The passages $C_9\times C_{11}\cong C_{99}$ and $C_3\times C_3\times C_{11}\cong C_{33}\times C_3$ use coprime cyclic factors.
+- atom: grp.products.product-abelian-iff
+  capability: apply
+  reason: A product of the abelian factors $P$ and $Q$ is abelian, so $G$ is abelian.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], [[tech.recognise-a-product-from-inside]].'

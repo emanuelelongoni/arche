@@ -21,9 +21,21 @@ references:
 - grp.zoo.q8
 - tech.show-normal-by-uniqueness
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.foundations.order-of-conjugate
+  capability: apply
+  reason: The proposition gives that $x t x^{-1}$ has the same order as $t$, so the conjugate is an involution too.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The definition explains why the conclusion that $x t x^{-1}$ has the same order as the involution $t$ makes $x t x^{-1}$ the unique involution.
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]].'
   related_uses:
   - The same move shows that a subgroup which is the only one of its order is normal ([[tech.show-normal-by-uniqueness]],
     [[grp.sylow.normal-iff-unique]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B24.lean
+  declaration: Arche.Lessons.Sol.L1.B24.order_11
+  scope: In every group with exactly one involution it is central, and the three example families (nonzero reals,
+    quaternion group, even residues) each have exactly the stated involution.

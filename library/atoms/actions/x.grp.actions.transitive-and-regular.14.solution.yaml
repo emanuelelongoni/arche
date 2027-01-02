@@ -24,11 +24,39 @@ references:
 - grp.actions.stabilisers-conjugate
 - grp.cosets.dedekind-group
 - grp.zoo.q8
+requires:
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Part (a) uses that a subgroup contains the square $h^2$ of each of its elements.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Part (b) shows $Q_8$ is not abelian by comparing $ij=k$ with $ji=-k$.
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: The proof considers the point stabilisers $G_x$ and $G_y$ of the action.
+- atom: grp.actions.stabiliser-is-subgroup
+  capability: apply
+  reason: Part (b) applies part (a) to the point stabiliser, which is a subgroup of $Q_8$.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: Transitivity gives $y=g\cdot x$, and conjugation gives $G_y=gG_xg^{-1}$.
+- atom: grp.actions.transitive-action
+  capability: apply
+  reason: Transitivity supplies an element $g$ carrying $x$ to any chosen $y$.
+- atom: grp.actions.regular-criteria
+  capability: apply
+  reason: Once $G_x$ is trivial in part (b), part 2 of the criterion makes the action regular.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: Faithfulness is contradicted when the non-identity element $-1$ fixes every point.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: In part (c), a point with trivial stabiliser has an orbit of $8$ points, so $|X|$ is at least $8$.
 annotations:
   technique_note:
   - None from the registry. The solution finds one element that lies in every non-trivial subgroup, so
     in every non-trivial stabiliser, and that element is in the kernel.
   related_uses:
-  - In $Q_8$ every subgroup is normal ([[grp.zoo.q8]], [[grp.cosets.dedekind-group]]), so Proof A of [[grp.actions.abelian-faithful-transitive-is-regular]]
+  - In $Q_8$ every subgroup is normal ([[grp.zoo.q8]], [[grp.cosets.dedekind-group]]), so the stabiliser proof of [[grp.actions.abelian-faithful-transitive-is-regular]]
     gives (b) directly. A faithful action on $n$ points is an embedding into $S_n$, which is the use made
     of actions in [[grp.actions.n-factorial]].

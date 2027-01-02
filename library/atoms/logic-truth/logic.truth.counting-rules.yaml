@@ -1,0 +1,25 @@
+id: logic.truth.counting-rules
+kind: definition
+cluster: logic-truth
+status: draft
+title: Rules for calculating with natural numbers
+gist: A short list of sentences says how to add, multiply and compare, and none of them speaks of induction.
+body: |-
+  The language has the constants $0$ and $1$, the function symbols $+$ and $\cdot$, and the relation symbol $<$. The *counting rules* are the following sentences, each with "for all $x,y,z$" in front.
+
+  1. $x+y=y+x$, $\ (x+y)+z=x+(y+z)$, $\ x+0=x$.
+  2. $x\cdot y=y\cdot x$, $\ (x\cdot y)\cdot z=x\cdot(y\cdot z)$, $\ x\cdot1=x$, $\ x\cdot0=0$, $\ x\cdot(y+z)=x\cdot y+x\cdot z$.
+  3. $\neg\,x<x$. If $x<y$ and $y<z$, then $x<z$. And $x<y$ or $x=y$ or $y<x$.
+  4. If $x<y$, then $x+z<y+z$. If $x<y$ and $0<z$, then $x\cdot z<y\cdot z$.
+  5. If $x<y$, there is $z$ with $x+z=y$.
+  6. $0<1$, and $x=0$ or $x=1$ or $1<x$.
+
+  They are true in $\mathbb N$. The last rule says that nothing lies below $1$ except $0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.sentences.language
+  capability: read
+  reason: Sentences in a language with 0, 1, +, · and <.

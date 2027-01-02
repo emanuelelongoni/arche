@@ -16,3 +16,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis in (a) says $H$ is a normal subgroup of $G$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The same hypothesis says $H$ has index $2$ in $G$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Part (a) imposes a condition on $|C_G(x)|$, so the centraliser of $x$ must be understood.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: Both parts speak of conjugacy classes and of an element conjugate to its inverse.

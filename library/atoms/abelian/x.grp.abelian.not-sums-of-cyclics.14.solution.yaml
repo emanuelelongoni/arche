@@ -38,6 +38,31 @@ references:
 - tech.distinguish-by-an-invariant
 - tech.study-the-nth-power-map
 - tech.work-in-a-quotient
+requires:
+- atom: grp.products.infinite-direct-product
+  capability: apply
+  reason: Coordinates can be taken separately, so $x = 2^k y^{(k)}$ gives $x_n = 2^n y^{(n)}_n = 0$ at the $n$-th coordinate.
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: In $\mathbb{Z}/2^n\mathbb{Z}$ multiples of $2^n$ vanish and the generator $1$ has order $2^n$, which the proof uses for its coordinate.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The displayed coordinate has order $2^{n - \lfloor n/2 \rfloor}$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: If $mx = 0$, then each coordinate order would have to divide $m$.
+- atom: grp.abelian.torsion-subgroup
+  capability: apply
+  reason: A sequence killed by $2^N$, or zero at every coordinate $n \ge 2k$, lies in $T$ by the definition of the torsion subgroup.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The equations are read in the quotient group $G/T$ through the cosets $x+T$ and $y+T$.
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: Writing $G=T \oplus C$ makes $C$ a direct factor with $C \cap T = 0$.
+- atom: grp.abelian.torsion-need-not-split.proof-a-complement-would-be-divisible
+  capability: apply
+  reason: The map $c \mapsto c+T$ from $C$ to $G/T$ is the quoted isomorphism from the earlier complement argument.
 annotations:
   technique_note:
   - '[[tech.work-in-a-quotient]] (divide modulo $T$), [[tech.distinguish-by-an-invariant]] (the elements

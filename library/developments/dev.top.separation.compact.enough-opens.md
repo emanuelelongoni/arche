@@ -5,6 +5,8 @@ status: draft
 commission: the reading "when-there-enough-opens-tell" of the inquiry "opens" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.separation.compact.enough-opens/checks/
 mathematics: dev.top.separation.compact.enough-opens/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -114,6 +116,8 @@ Let $X$ be a Hausdorff space, $K$ a compact subset and $x$ a point outside $K$. 
 
 The proof is our first attempt, repaired. Choose $U_y$ and $V_y$ for each $y$ in $K$. The sets $V_y$ cover $K$, so [finitely many of them][^finitely], say for $y_1, \dots, y_n$, cover $K$ as well. Let $V$ be the union of these, and $U$ the intersection of $U_{y_1}, \dots, U_{y_n}$. Now $U$ is open. (If $K$ is empty, no pair is needed, and $U$ is the whole space.)
 
+::live top-separation/own-cover
+
 [^finitely]: ![finitely]
   Three pairs are enough. A circle around $x$ has to avoid only its partner on the right. What lies in all three avoids them all.
 
@@ -183,7 +187,7 @@ Now $V_1(x) \cap \dots \cap V_n(x)$ and $V_1(y) \cap \dots \cap V_n(y)$ have a c
 +++
 Suppose that $x \ne y$ and that any open set around $x$ meets any open set around $y$. Let $U_n = V_1(x) \cap \dots \cap V_n(x)$ and $W_n = V_1(y) \cap \dots \cap V_n(y)$. These are open, so there is a point $z_n$ in $U_n \cap W_n$. An open set around $x$ contains some $V_k(x)$, and so it contains $z_n$ for all $n \ge k$. Hence $z_n$ converges to $x$. In the same way it converges to $y$. This contradicts the assumption.
 
-Without the lists the statement is false. Call a set of real numbers open if it is empty or if one can list the numbers that are missing from it, in a finite or infinite sequence. Let a sequence converge to $x$. Take away from the line all its terms that are different from $x$. What remains is an open set around $x$, so from some place on all terms are $x$. Hence there is only one limit. But two non-empty open sets always have a common point, for otherwise every real number would be missing from one of them, and the real numbers could be listed.
+Without the lists the statement is false. Call a set of real numbers open if it is empty or if one can list the numbers that are missing from it, in a finite or infinite sequence. This is a topology: a union of non-empty sets of this kind leaves out no more than each of them, the intersection of two leaves out what is on one of two lists, and two lists make one if one takes their terms by turns. Let a sequence converge to $x$. Take away from the line all its terms that are different from $x$. What remains is an open set around $x$, so from some place on all terms are $x$. Hence there is only one limit. But two non-empty open sets always have a common point, for otherwise every real number would be missing from one of them, and the real numbers could be listed.
 :::
 
 :::write polynomials proof | What polynomials can see
@@ -209,5 +213,5 @@ A map is continuous if the points that it sends into a closed set always form a 
 
 Let $F$ be closed in $X$. Then $F$ is compact. So is $f(F)$: if open sets $V_i$ cover it, let $W_i$ be the open set of all points that $f$ sends into $V_i$. The $W_i$ cover $F$, finitely many of them do, and the $V_i$ that belong to them cover $f(F)$. A compact set in a Hausdorff space is closed.
 
-Let $f(t) = (\cos 2\pi t, \sin 2\pi t)$. It goes round the circle once. The points $f(1 - \tfrac1n)$ converge to $(1, 0) = f(0)$, but the numbers $1 - \tfrac1n$ do not converge to $0$. A continuous map sends convergent sequences to convergent ones, so the inverse is not continuous. The circle is Hausdorff. What fails is that the interval without its end $1$ is not compact: it is covered by the sets of all $t < 1 - \tfrac1n$, which are open in it, and not by finitely many of them.
+Let $f(t) = (\cos 2\pi t, \sin 2\pi t)$. It goes round the circle once. The points $f(1 - \tfrac1n)$ converge to $(1, 0) = f(0)$, but the numbers $1 - \tfrac1n$ do not converge to $0$. If a sequence converges to $p$, a continuous map sends it to a sequence that converges to the value at $p$. So a continuous inverse would make the numbers $1 - \tfrac1n$ converge to $0$, and the inverse is not continuous. The circle is Hausdorff. What fails is that the interval without its end $1$ is not compact: it is covered by the sets of all $t < 1 - \tfrac1n$, which are open in it, and not by finitely many of them.
 :::

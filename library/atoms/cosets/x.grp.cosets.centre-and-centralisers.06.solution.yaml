@@ -17,9 +17,17 @@ techniques: []
 references:
 - grp.cosets.centraliser.proof-subgroup-test
 - grp.cosets.centre-from-generators.proof-induction-on-word-length
+requires:
+- atom: grp.foundations.group
+  capability: apply
+  reason: The simplifications of $z^{-1}(zg)$ and of $(z^{-1}gz)z^{-1}$ use associativity and the laws $z^{-1}z=e$ and $zz^{-1}=e$ that hold in every group.
 annotations:
   technique_note:
   - None from the registry. The step multiplies an equation on both sides by an inverse and cancels.
   related_uses:
   - The same step shows that a centraliser is closed under inverses in [[grp.cosets.centraliser.proof-subgroup-test]],
     and that $z$ commutes with $s^{-1}$ in [[grp.cosets.centre-from-generators.proof-induction-on-word-length]].
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B34.lean
+  declaration: Arche.Lessons.Sol.L1.B34.centreInvStep
+  scope: In every group the missing equation and the following step. The rule for marking answers is left out.

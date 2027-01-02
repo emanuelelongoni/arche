@@ -3,7 +3,7 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof A: split off $-1$.**
+  **Proof: split off $-1$.**
 
   *Idea.* The powers of $5$ are all $1$ modulo $4$ and $-1$ is not, so $\pm 5^i$ gives twice as many units as $\langle 5 \rangle$ has elements, which is all of them.
 
@@ -46,10 +46,21 @@ references:
 - grp.products.internal-direct-product
 annotations:
   uses_note:
-  - '[[grp.homs.order-of-one-plus-p]], [[grp.homs.powers-near-one]], [[grp.products.internal-direct-product]],
-    [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-of-element]], [[grp.cosets.euler-phi]].'
+  - '[[grp.homs.order-of-one-plus-p]], [[grp.homs.powers-near-one]], [[grp.products.internal-direct-product]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.foundations.order-of-element]], [[grp.cosets.euler-phi]].'
   packaging:
   - Direct; the count of part 2 compares sizes.
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: The elements $\pm5^i$ with $0\le i<2^{e-2}$ are shown to be different. There are $2^{e-1}$ of them,
+    as many as there are units modulo $2^e$, so they are all the units.
+  distance: 1
+  span: whole
+- atom: tech.send-it-through-a-map
+  citation: The units are reduced modulo 4. There every power of 5 becomes 1 and −1 becomes 3, so −1 is not a power
+    of 5 and the sign in $\pm5^i$ can be read off.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.homs.order-of-one-plus-p
   capability: apply
@@ -69,3 +80,11 @@ requires:
 - atom: grp.foundations.subgroups-of-cyclic
   capability: apply
   reason: Use uniqueness of a subgroup of order two to rule out cyclicity when there are three involutions.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/UnitsModuloPowersOfTwo.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.UnitsModuloPowersOfTwo.units_mod_power_of_two
+  scope: 'All three parts: the moduli 2 and 4, and for e ≥ 3 the unique form ±5^i, the internal direct product with
+    the orders of both factors, the isomorphism with C_2 × C_(2^(e-2)), the exponent bound, the four distinct square
+    roots of 1, and noncyclicity. The Lean follows the prose through reduction modulo 4, the count of the classes
+    and the two different subgroups of order 2. The order of 5 modulo 2^e, cited in the prose, is taken from Mathlib,
+    and the formula for 5^(2^k) is proved by induction.'

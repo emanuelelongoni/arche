@@ -30,6 +30,31 @@ references:
 - grp.pgroups.elementary-abelian-automorphisms
 - grp.pgroups.order-p-squared
 - tech.shear-by-a-central-homomorphism
+requires:
+- atom: grp.pgroups.rank-of-p-group
+  capability: apply
+  reason: The proof writes $d=d(G)$, and the subgroup $K$ in part 4 has order at least $p^d$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: In the cyclic case $\lvert\operatorname{Aut}(G)\rvert=p^{n-1}(p-1)$, and for $C_{p^2}$ it gives $p(p-1)$.
+- atom: grp.pgroups.elementary-abelian-automorphisms
+  capability: apply
+  reason: In the elementary abelian case and for $C_p\times C_p$ the text invokes this theorem's description of the automorphisms of $C_p^n$.
+- atom: grp.pgroups.cyclic-iff-one-maximal
+  capability: apply
+  reason: If $d=1$ then $G$ is cyclic, which forces $d\ge2$ in the third case.
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: A $p$-group that is not elementary abelian has non-trivial $\Phi(G)$.
+- atom: grp.pgroups.central-shear-automorphisms
+  capability: apply
+  reason: Part 4 supplies a subgroup $K$ of $\operatorname{Aut}(G)$ of order at least $p^d$ when $d\ge2$ and $\Phi(G)\ne1$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of the subgroup $K$ divides $\lvert\operatorname{Aut}(G)\rvert$.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: The groups of order $p^2$ are $C_{p^2}$ and $C_p\times C_p$, for which the automorphism orders are computed.
 annotations:
   technique_note:
   - '[[tech.shear-by-a-central-homomorphism]] (Case 3 rests on the $p^d$ shears); the split into cases
@@ -37,4 +62,4 @@ annotations:
   related_uses:
   - Part 2 of [[grp.pgroups.automorphism-of-order-p]] gets $p^2$ from inner automorphisms when $G$ is
     not abelian; the argument here does not need to know whether $G$ is abelian. The shears reappear as
-    the kernel $L$ in Proof B of [[grp.pgroups.aut-acts-on-frattini-quotient]].
+    the kernel $L$ in the central-layer proof of [[grp.pgroups.aut-acts-on-frattini-quotient]].

@@ -17,3 +17,13 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The question concerns the invertible $2$ by $2$ matrices over the field with $p$ elements acting on column vectors, so the general linear group must be known.
+- atom: grp.linear.projective-space-action
+  capability: read
+  reason: The lines through the origin are the one-dimensional subspaces, and the question counts the orbits of the matrix group on them and on pairs of them.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Part (a) asks for the number of orbits of the matrix group on vectors, on lines and on ordered pairs of lines.

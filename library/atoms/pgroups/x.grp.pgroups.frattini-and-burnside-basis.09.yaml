@@ -14,3 +14,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: All three statements concern a finite $p$-group $G$.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: Every assertion is about the Frattini subgroup $\Phi(G)$.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: Part (a) characterises trivial $\Phi(G)$ by saying that $G$ is elementary abelian.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Part (b) identifies $\Phi(G)$ with the derived subgroup $G'$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (c) assumes that $G$ is abelian before computing $\Phi(G)$.

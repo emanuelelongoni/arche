@@ -27,9 +27,33 @@ references:
 - grp.zoo.q8-versus-d4
 - grp.zoo.sl2-f3-quaternion-subgroup
 - tech.count-elements-by-order
+requires:
+- atom: grp.zoo.gl2-f3
+  capability: apply
+  reason: The ambient group $GL_2(\mathbb{F}_3)$ and the element $d$ used in the monomial subgroup are supplied by that definition.
+- atom: grp.zoo.d4-recognition
+  capability: apply
+  reason: The monomial subgroup is identified as $D_4$ by exhibiting $a$ of order $4$, $d\notin\langle a\rangle$ of order $2$, and $ad= \begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix}\ne da$.
+- atom: grp.zoo.sl2-f3-quaternion-subgroup
+  capability: apply
+  reason: This theorem gives the eight-element subgroup $Q=\lbrace \pm I,\pm a,\pm b,\pm c\rbrace$ of $SL_2(\mathbb{F}_3)$ which is isomorphic to $Q_8$.
+- atom: grp.zoo.gl2-f3-data-sheet
+  capability: apply
+  reason: The data sheet puts every element of order $2$ other than $-I$ in the class of $d$, so $x$ is conjugate to a diagonal matrix with entries $1$ and $-1$.
+- atom: grp.zoo.elementary-abelian
+  capability: apply
+  reason: If $C_2 \times C_2 \times C_2$ embedded, its image $E$ would have seven commuting elements of order $2$, which is the elementary abelian $2$-group property used in the contradiction.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'
   related_uses:
-  - The same monomial subgroup is the normaliser of the diagonal subgroup in [[grp.linear.monomial-group]];
-    [[grp.zoo.q8-versus-d4]] tells $D_4$ and $Q_8$ apart by the same count of involutions.
+  - The same monomial subgroup is the normaliser of the diagonal subgroup in [[grp.linear.monomial-group]]; [[grp.zoo.q8-versus-d4]]
+    tells $D_4$ and $Q_8$ apart by the same count of involutions.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B25.lean
+  declaration: Arche.Lessons.Sol.L8.B25.gl23_subgroups
+  scope: 'GL_2(F_3) contains a copy of D_4, equal to the set of invertible matrices with exactly two zero entries,
+    with five elements of order 2 and two of order 4 counted in D_4; it contains Q = {±I, ±a, ±b, ±c} as a copy
+    of Q_8, every copy of Q_8 is Q, and it has no copy of C_2^3. Left out: the marking note''s count of the subgroups
+    of order 8 (seven, three of them cyclic, three copies of D_4, one Q) and its description of the three copies
+    of D_4.'

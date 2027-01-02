@@ -23,6 +23,13 @@ source:
   original: true
 references: []
 proves: lin.svd.least-squares
+techniques:
+- atom: tech.a-square-is-never-negative
+  citation: With $c$ the foot of the perpendicular from $b$, the squared error is $\|Ay-c\|^2+\|d\|^2$. The first
+    square is at least $0$, and it is $0$ exactly for $Ay=c$.
+  distance: 1
+  span:
+  - s1
 requires:
 - atom: lin.spectral.orthonormal-basis
   capability: apply

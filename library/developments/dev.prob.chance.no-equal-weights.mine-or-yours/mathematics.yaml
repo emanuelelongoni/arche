@@ -1,0 +1,49 @@
+# The mathematics that the text states in its own words and that no atom holds (R16). The certificates are still to be written.
+- id: finite-game
+  place: '"Both of us are sure"'
+  claim: Let n >= 1 and let (a, b) be uniform on {1, ..., n}^2. Then P(b > a) = 1/2 - 1/(2n), and for 1 <= k <= n the share of the b with b > k is 1 - k/n. For fixed k this tends to 1 for n to infinity.
+  lean:
+    status: open
+    scope: To be written.
+- id: finite-orbit
+  place: '"Shifts"'
+  claim: Let a group act on a countable set. There is a countably additive probability on all subsets that the group leaves unchanged if and only if there is a finite orbit.
+  lean:
+    status: open
+    scope: To be written.
+- id: shift-shares
+  place: '"But half of all numbers are even"'
+  claim: If a set A of positive integers has the share s (the limit of |A cap {1, ..., n}|/n), then A + a has the share s for every integer a >= 0. The multiples of d >= 1 have the share 1/d.
+  lean:
+    status: open
+    scope: To be written.
+- id: envelopes
+  place: The problem "The other envelope"
+  claim: Let w_k >= 0, k >= 0, with the sum 1. The pair (2^k, 2^(k+1)) is prepared with the chance w_k, and then, whatever the pair is, one of its two members is given with the chance 1/2 each. The given amount is 2^k and the other one larger with the chance w_k/2, and for k >= 1 the given amount is 2^k and the other one smaller with the chance w_(k-1)/2. These are not equal for all k >= 1. For w_k = 2^(-k-1) the mean gain from changing, on the event that the given amount is 2^k, is 0 for every k >= 1.
+  lean:
+    status: open
+    scope: To be written.
+- id: slow-envelopes
+  place: The last remark in the problem "The other envelope"
+  claim: For w_k = (1/3)(2/3)^k, k >= 0, the weights have the sum 1, the mean gain from changing on the event that the given amount is 2^k is positive for every k >= 0, and the mean of the given amount is infinite.
+  lean:
+    status: open
+    scope: To be written.
+- id: whatever-i-see
+  place: '"Who is right?", the second paragraph'
+  claim: Let a and b be independent random variables with positive whole values and a countably additive probability P. Then P(b > a) = sum_k P(a = k) P(b > k). If P(b > k) = 1 for every k with P(a = k) > 0, then P(b > a) = 1. So it cannot be that also P(a > k) = 1 for every k with P(b = k) > 0.
+  lean:
+    status: open
+    scope: To be written.
+- id: first-head-game
+  place: '"Heaps that halve", the pause'
+  claim: Let b be the number of independent tosses of a fair coin until the first head. Then P(b > k) = 2^(-k) and P(b < k) = 1 - 2^(-(k-1)) for every k >= 1. For k = 1 these are 1/2 and 0, for k = 2 they are 1/4 and 1/2.
+  lean:
+    status: open
+    scope: To be written.
+- id: two-cards
+  place: '"A game that does exist", and the tool there'
+  claim: Let a < b be positive whole numbers. One of them, called c, is chosen with the chance 1/2 each, and T is a random positive whole number independent of this choice. Guess that the other number is larger if c <= T, and that it is smaller if c > T. The guess is right with the chance 1/2 + P(a <= T < b)/2. If T has a positive chance for every positive whole number, this is above 1/2 for all a < b, and conversely. For P(T = n) = 2^(-n) the chance is 1/2 + 2^(-a) - 2^(-b).
+  lean:
+    status: open
+    scope: To be written.

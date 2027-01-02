@@ -19,3 +19,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (a) assumes $G$ abelian, and part (b) uses the condition $ga=ag$ for commuting elements.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The sets in part (a) are defined using $g^n$ for an arbitrary integer $n$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Each part asks to show that a specified subset is a subgroup of a group.
+- atom: grp.foundations.eg-invertible-matrices
+  capability: read
+  reason: Part (c) asks about the invertible upper triangular matrices inside $GL_2(\mathbb{R})$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: Part (d) tests the two constructions on the symmetric group $S_3$.

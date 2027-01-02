@@ -23,9 +23,33 @@ references:
 - grp.foundations.subgroup-lattice-of-cyclic
 - grp.foundations.subgroups-of-cyclic
 - lesson.grp.foundations.subgroup-lattice
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The nine subgroups and their orders are read from the correspondence between subgroups and divisors of $36$.
+- atom: grp.foundations.subgroup-lattice-of-cyclic
+  capability: apply
+  reason: The covering relations, the grid, the intersection and join formulas, and the divisibility of orders along a chain all come from the subgroup lattice theorem.
+- atom: grp.foundations.hasse-diagram
+  capability: apply
+  reason: The covers in the divisor diagram give the $3\times3$ grid of the Hasse diagram.
+- atom: grp.foundations.maximal-subgroup
+  capability: apply
+  reason: The maximal subgroups are the two covered by $G$, and the minimal ones are those covering $\{e\}$.
+- atom: nt.division.exponents
+  capability: apply
+  reason: Each strict step spends at least one prime factor, and $36=2^2\cdot3^2$ has only four prime factors counted with multiplicity.
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: A strict quotient of subgroup orders is greater than one and so contributes at least one prime factor.
 annotations:
   technique_note:
   - None from the registry. The lattice is read off from the divisors of $36$.
   related_uses:
-  - '[[grp.foundations.eg-subgroups-of-c24]]; chains in the lattice of $\mathbb{Z}/n$ in general are counted
-    in an exercise of [[lesson.grp.foundations.subgroup-lattice]].'
+  - '[[grp.foundations.eg-subgroups-of-c24]]; chains in the lattice of $\mathbb{Z}/n$ in general are counted in
+    an exercise of [[lesson.grp.foundations.subgroup-lattice]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B50.lean
+  declaration: Arche.Lessons.Sol.L1.B50.subgroupsOfCyclic07
+  scope: All four parts are proved for every cyclic group of order 36, with the grid shape given as an order isomorphism
+    from the product of two three element chains to the subgroup lattice.

@@ -66,7 +66,7 @@ A statement may stand in several readings. Its home is the first reading on a sp
 | [Probability](pages/probability.md) | 4 | 18 | 56 | 1 |
 | [Dynamics](pages/dynamics.md) | 3 | 13 | 28 | 9 |
 | [Computation](pages/computation.md) | 3 | 10 | 26 | 7 |
-| [Mathematics of nature](pages/physics.md) | 3 | 8 | 16 | 4 |
+| [Mathematics of nature](pages/physics.md) | 11 | 73 | 229 | 226 |
 
 ## How the levels worked on one another
 

@@ -3,7 +3,7 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof A of the theorem on the index of the centre: a quotient of prime order is cyclic.**
+  **Proof of the theorem on the index of the centre: a quotient of prime order is cyclic.**
 
   *Idea.* A quotient of prime order is cyclic, and a cyclic quotient by the centre is trivial. A non-cyclic group of order $4$ is a four-group. In order $pq$ the only divisors are $1$, $p$, $q$ and $pq$.
 
@@ -46,6 +46,12 @@ annotations:
     [[grp.cosets.centre]], [[grp.cosets.lagrange]].'
   packaging:
   - Part 1 by contradiction; parts 2 and 3 by elimination of cases.
+techniques:
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: If the centre had prime index, $G/Z(G)$ would be cyclic. A cyclic quotient by the centre is trivial,
+    so its order would be $1$ and not a prime.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.cosets.prime-order-cyclic
   capability: apply
@@ -62,3 +68,11 @@ requires:
 - atom: grp.cosets.centre
   capability: apply
   reason: Part 3 says the centre is the whole group only when G is abelian.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/IndexOfTheCentre.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.IndexOfTheCentre.index_of_centre_by_cyclic_quotient
+  scope: 'All three parts, with infinite index kept apart from finite index, and with p and q equal or not. It follows
+    the prose: a quotient of prime order is cyclic, elements of a non-cyclic group of order 4 have order 2, and
+    in order pq the four divisors are gone through. Two cited theorems come from Mathlib: a group of prime order
+    is cyclic, and a group with cyclic quotient by the centre is abelian. The remark that part 3 is empty for p
+    = q is left out.'

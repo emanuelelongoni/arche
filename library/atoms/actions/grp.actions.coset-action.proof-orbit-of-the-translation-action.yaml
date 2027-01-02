@@ -19,7 +19,9 @@ body: |-
 
   *Step 5.* For $y \in G$, $yH = H$ exactly when $y \in H$. Stay with sets. If $yH = H$ then $y = ye \in H$, and if $y \in H$ then $yH \subseteq H$ by closure and $H = y(y^{-1}H) \subseteq yH$.
 
-  *Step 6.* The stabiliser of $aH$ is $aHa^{-1}$. Now $g(aH) = aH$ as sets exactly when $a^{-1}gaH = H$, since multiplying a subset on the left by $a^{-1}$ or by $a$ undoes the other; by Step 5 this says $a^{-1}ga \in H$, that is $g \in aHa^{-1}$. So the stabiliser of $aH$ is $aHa^{-1}$. $\blacksquare$
+  *Step 6.* The stabiliser of $aH$ is $aHa^{-1}$. Now $g(aH) = aH$ as sets exactly when $a^{-1}gaH = H$, since multiplying a subset on the left by $a^{-1}$ or by $a$ undoes the other; by Step 5 this says $a^{-1}ga \in H$, that is $g \in aHa^{-1}$. So the stabiliser of $aH$ is $aHa^{-1}$.
+
+  This proves the first four parts. If the index $n = [G : H]$ is finite, number the cosets from $1$ to $n$. Then the permutations of $G/H$ become the elements of $S_n$, and by Step 4 the action becomes a homomorphism $G \to S_n$. $\blacksquare$
 
   *Remarks*
 
@@ -63,6 +65,14 @@ annotations:
     which turns "this is an action" into part 2).'
   packaging:
   - 'Direct: restriction of a known action to an orbit.'
+techniques:
+- atom: tech.enlarge-the-problem
+  citation: $G$ first acts on all subsets of $G$ by translation. There the cosets of $H$ are simply the orbit of
+    the subset $H$, so no representative is chosen and nothing needs to be checked about it.
+  distance: 2
+  span:
+  - s1
+  - s3
 requires:
 - atom: grp.actions.subset-actions-preserve-size
   capability: apply

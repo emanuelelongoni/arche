@@ -11,3 +11,10 @@ source:
   first: 620
   last: 628
 references: []
+requires:
+- atom: grp.zoo.dihedral-presentation-and-images
+  capability: read
+  reason: The statement uses $D_{2n}$ and $D_n$ for all $n \ge 1$, so the presentation defining the dihedral groups in that range is used.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The claimed isomorphism is with $D_n \times C_2$, so the external direct product is used.

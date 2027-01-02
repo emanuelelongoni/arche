@@ -49,9 +49,15 @@ requires:
   reason: The prime-power unit group has the stated structure and cardinality.
 - atom: grp.pgroups.elementary-abelian-automorphisms
   capability: apply
-  reason: The rank-two elementary abelian group has the automorphism group and order of its invertible
-    matrix group.
+  reason: The rank-two elementary abelian group has the automorphism group and order of its invertible matrix group.
 - atom: grp.homs.aut-of-v4
   capability: apply
-  reason: In characteristic two the automorphism group of the Klein four group is the symmetric group
-    on three points.
+  reason: In characteristic two the automorphism group of the Klein four group is the symmetric group on three points.
+lean:
+  path: lean/Arche/Lessons/PGroups/AutOfCyclicAndRankTwo.lean
+  declaration: Arche.Lessons.PGroups.AutOfCyclicAndRankTwo.cyclic_and_rank_two
+  scope: 'The whole claim, for every prime p, every cyclic group with p^n elements and n at least 1 (the isomorphism
+    from the units sends k to the k-th power map), and for the product of two copies of Z/p. The prose is a chain
+    of citations: the automorphisms of a cyclic group, the structure of the units modulo a prime power and the order
+    of the general linear group are taken from Mathlib, the matrices of automorphisms from an earlier file of the
+    library, and the case of the Klein four group is proved by the action on its three involutions.'

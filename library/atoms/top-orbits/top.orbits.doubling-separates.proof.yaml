@@ -1,0 +1,48 @@
+id: top.orbits.doubling-separates.proof
+kind: proof
+cluster: top-orbits
+status: draft
+title: A small error doubles exactly
+gist: As long as two points are near each other, their distance doubles, and it cannot do this for ever.
+body: |-
+  *The argument*
+
+  *Step 1.* If $d(x,y)\le\frac14$, then $d(D(x),D(y))=2d(x,y)$. There are an integer $m$ and a real number $r$ with $x-y=m+r$ and $|r|=d(x,y)$. Then $2x-2y=2m+2r$ with $|2r|\le\frac12$. A number $2r$ with $|2r|\le\frac12$ has the distance $|2r|$ from the nearest integer.
+
+  *Step 2.* If $x\ne y$, there is $n\ge0$ with $d(D^n(x),D^n(y))\ge\frac14$. Otherwise Step 1 could be used at every time, and $d(D^n(x),D^n(y))=2^nd(x,y)$ for all $n$. As $d(x,y)>0$, this grows beyond $\frac14$. For sensitive dependence take $c=\frac14$. Near every $x$ there is a point $y\ne x$.
+
+  *Step 3.* For real $x$ and $m\ge0$ let $k$ be an integer nearest to $2^mx$, and let $y=\frac k{2^m}$. Then $d(x,y)\le2^{-(m+1)}$ and $D^m(y)=0$. We have $|2^mx-k|\le\frac12$ and $2^my=k$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.orbits.doubling-separates
+requires:
+- atom: top.orbits.sensitive
+  capability: read
+  reason: Know what has to be shown.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $d(x,y)\le\frac14$, then $d(D(x),D(y))=2d(x,y)$.
+  title: Small distances double
+- id: s2
+  output: If $x\ne y$, there is $n\ge0$ with $d(D^n(x),D^n(y))\ge\frac14$.
+  title: They become large
+  after:
+  - s1
+- id: s3
+  output: For real $x$ and $m\ge0$ let $k$ be an integer nearest to $2^mx$, and let $y=\frac k{2^m}$.
+  title: Fractions with a power of two
+hypotheses:
+- hypothesis: $x\ne y$
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N14Orbits/DoublingSeparates.lean
+  declaration: Arche.Lessons.Next.N14Orbits.DoublingSeparates.doubling_separates
+  scope: Parts (a), (b) with sensitive dependence for c = 1/4, and (c), on Mathlib's circle UnitAddCircle; that
+    its distance is the distance of x-y to the nearest integer, and at most 1/2, is part of the theorem. The three
+    steps are those of the prose.

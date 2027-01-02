@@ -1,0 +1,24 @@
+id: geo.circles.closing-number
+kind: statement
+cluster: geo-circles
+status: draft
+title: How many beads close a ring
+gist: One number that is computed from two radii and the distance of the centres decides after how many steps a
+  ring of beads closes.
+body: |-
+  Let $K$ and $L$ be circles with the radii $R$ and $r$ and the distance $\delta$ of their centres, such that the closed disc of $L$ lies in the open disc of $K$. Put
+  $$g=\frac{R^2+r^2-\delta^2}{2Rr}.$$
+  Then $g>1$. For $n\ge1$ the chains of beads between $K$ and $L$ satisfy $B_n=B_0$ if and only if there is an integer $q$ with $0<q<\frac n2$ and
+  $$g=1+2\tan^2\frac{\pi q}n,\qquad\text{that is,}\qquad(R-r)^2-\delta^2=4Rr\tan^2\frac{\pi q}n .$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.inversion.steiner
+  capability: read
+  reason: It defines beads and chains and says that closing does not depend on the first bead.
+relations:
+- relation: generalises
+  target: geo.inversion.steiner
+  reason: The condition for circles with one centre is extended to any two circles, one inside the other.

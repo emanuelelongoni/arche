@@ -19,3 +19,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The equivalence compares the condition that $G$ is abelian with identities for all $a,b\in G$, so the definition of commuting elements and an abelian group is used.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: The equations use $(ab)^{-1}=a^{-1}b^{-1}$, so the reader needs the definition of inverses in a monoid or group.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The expressions $(ab)^2=a^2b^2$ require the definition of integer powers of a group element.

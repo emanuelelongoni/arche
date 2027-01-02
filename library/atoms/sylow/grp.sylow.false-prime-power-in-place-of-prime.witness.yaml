@@ -15,3 +15,22 @@ references:
 - grp.actions.fixed-point-congruence
 - grp.permutations.a4-no-subgroup-of-order-6
 - grp.solvable.hall-existence
+requires:
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: 'It lists the three subgroups of $D_4$ of order $4$: one cyclic subgroup and two copies of $V_4$.'
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Order-$4$ subgroups of $D_4$ of order $8$ have index $2$, so each is normal by the index-two theorem.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Distinct normal subgroups cannot be conjugate, because normality fixes every subgroup under conjugation.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: There are only the cyclic group and $V_4$ of order $4$, so the one cyclic subgroup and the copies of $V_4$ are not all isomorphic.
+- atom: grp.sylow.conjugacy
+  capability: state
+  reason: The failed conjugacy assertion is that the analogous subgroups of the Sylow theorem are all conjugate, so its statement must be compared with this example.
+- atom: grp.sylow.counting
+  capability: state
+  reason: The failed congruence is the Sylow count being $1$ modulo the prime in its place; here the number $3$ is not $1$ modulo $4$.

@@ -18,6 +18,22 @@ references:
 - grp.products.false-centre-has-complement
 - grp.products.false-d2n-is-dn-times-c2
 - grp.products.pair-c4-and-s3-over-c2
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The list of elements of $D_n$ and the orders of the rotation and reflection are used to compare $r^m$ with the elements of $N$.
+- atom: grp.zoo.dn-centre
+  capability: apply
+  reason: Step 3 is confirmed by the statement that $r^2$ is central in $D_4$.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: Step 2 identifies $C_2\rtimes_{-1}C_2$ and compares it with $C_2\times C_2$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The conclusion of step 2 describes the copy of $C_2\times C_2$ inside $D_4$.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Step 5 uses the equivalence between an internal direct product and an isomorphism from the external product $N \times Z$ obtained by multiplication.
 annotations:
   technique_note:
   - None from the registry. The proof is read line by line against the smallest case.

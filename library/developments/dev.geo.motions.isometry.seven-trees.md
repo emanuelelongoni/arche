@@ -5,6 +5,8 @@ status: draft
 commission: the reading "which-maps-keep-distances" of the inquiry "plane-motions" in docs/proposals/levels, lane geometry of docs/commissions/first-readings/README.md
 checks: dev.geo.motions.isometry.seven-trees/checks/
 mathematics: dev.geo.motions.isometry.seven-trees/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -21,7 +23,7 @@ Does this always work? And may one have to turn a sheet over? Guess in one line.
 
 ## What the list knows
 
-A distance is the length of a vector. In an affine space alone one can say that a vector is twice another one, but not that two vectors in different directions have the same length. For this one needs one thing more, *an inner product*.
+A distance is the length of a vector. In an affine space alone one can say that a vector is twice another one, but not that two vectors in different directions have the same length. For this one needs something more. We take *an inner product*.
 
 :::atom geo.motions.space | Euclidean spaces
 An *inner product* on a real vector space $V$ assigns to any two vectors a real number $v \cdot w$, with three laws: $v \cdot w = w \cdot v$, the number $v \cdot w$ is linear in $v$, and $v \cdot v > 0$ for $v \neq 0$. The *length* of $v$ is $|v| = \sqrt{v \cdot v}$.
@@ -93,6 +95,8 @@ If one multiplies out $x \cdot x$, one gets a sum of inner products of $g(v + w)
 
 In the same way $g(\lambda v) - \lambda g(v)$ has the length $0$. So $g$ is linear, and $f$ is affine.
 
+::proofs two-proofs
+
 What did the two proofs see?
 
 | | No detours | The length of an error |
@@ -116,6 +120,8 @@ From $(-1, 1)$ to $(1, 1)$ the king can go by way of $(0, 0)$, of $(0, 1)$ or of
   The road $t \mapsto (t, |t|)$ on the king's board. From each of the three points in the middle the king needs one move to $(-1, 1)$ and one to $(1, 1)$.
 
 ::drills keep
+
+::live geo-moves/king
 
 ## One mirror for each tree
 
@@ -176,6 +182,8 @@ So Ben's plan can be laid on Anna's. And *may* one have to turn a sheet over? Ye
 
 ::drills count
 
+::live geo-moves/own-mirrors
+
 ## A list with a hole
 
 It rained on Ben's list. Of four trees $A, B, C, D$ he can read only the four sides $|AB|$, $|BC|$, $|CD|$, $|DA|$, and each is $5$. Now he can draw a square. He can also draw [a square that was pushed over][^pushed], with the corners $(0, 0)$, $(5, 0)$, $(8, 4)$ and $(3, 4)$. All its sides are $5$ long. But the diagonals differ. *The theorem wants all distances, and four sides are not all.* For a triangle the sides are all.
@@ -204,7 +212,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - Lengths contain the inner product, and so also the angles.
 - To show that two vectors are equal, compute the length of their difference.
-- Distances know what lies between. A map that keeps them keeps averages.
+- In a Euclidean space distances know what lies between. A map between Euclidean spaces that keeps them keeps averages. For the king this fails.
 - The mirror between a point and its goal goes through all points that are equally far from both. So one can put one point after another in its place.
 - A picture with a missing distance may bend.
 :::
@@ -243,5 +251,5 @@ In the fifth part, show that the three vectors from one tree to the others are i
    $$\Bigl|\sum_i t_i v_i\Bigr|^2 = t_1^2 + t_2^2 + t_3^2 + t_1t_2 + t_1t_3 + t_2t_3 .$$
    This is half of $(t_1 + t_2)^2 + (t_1 + t_3)^2 + (t_2 + t_3)^2$. It is $0$ only if all three sums are $0$, and then all $t_i$ are $0$. So the three vectors are independent, and there is no room for them in a plane. In space there is: take the points $(1,0,0)$, $(0,1,0)$, $(0,0,1)$ and $(1,1,1)$, whose distances are all $\sqrt 2$, and divide all coordinates by $\sqrt 2$.
 
-A road map is a *graph*: places, and roads that join some of them. The length of the shortest way is a distance, too, and it obeys the law of part 1. But we have seen that such distances need not come from any inner product. The test of part 3 finds this out by calculation.
+A road map is a *graph*: places, and roads that join some of them. If one can get from every place to every other, the length of the shortest way is a distance, too, and it obeys the law of part 1. But we have seen that such distances need not come from any inner product. The test of part 3 can find this out by calculation.
 :::

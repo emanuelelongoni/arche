@@ -9,7 +9,7 @@ body: |-
 
   To see that the method is broken and not just this count, run the same argument at order $12$: there $n_3 \in \lbrace 1, 4 \rbrace$, and "$4 \times 3 = 12$ elements fill the group" would prove that every group of order $12$ has one subgroup of order $3$. But $A_4$ has four, holding $1 + 4 \times 2 = 9$ elements, and its three involutions fill the rest.
 
-  The conclusion holds for order $30$ for another reason: the subgroup of order $3$ is characteristic in the normal cyclic subgroup of order $15$ ([[x.grp.classification.order-30.04]]). The correct count, $20$ elements of order $3$ together with $24$ of order $5$, only shows that $n_3 = 1$ or $n_5 = 1$ (Proof A of [[grp.classification.order-30]]).
+  The conclusion holds for order $30$ for another reason: the subgroup of order $3$ is characteristic in the normal cyclic subgroup of order $15$ ([[x.grp.classification.order-30.04]]). The correct count, $20$ elements of order $3$ together with $24$ of order $5$, only shows that $n_3 = 1$ or $n_5 = 1$ (the counting proof of [[grp.classification.order-30]]).
 source:
   path: lessons/groups/classification/09-order-30.md
   first: 482
@@ -24,6 +24,19 @@ references:
 - grp.sylow.no-simple-below-60
 - tech.count-elements-until-no-room
 - x.grp.classification.order-30.04
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: It gives $n_3 \in \lbrace 1, 4 \rbrace$ for a group of order $12$ in the comparison argument.
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: It supplies the four subgroups of order $3$ and the three subgroups of order $2$ in $A_4$ that refute the raw count.
+- atom: x.grp.classification.order-30.04.solution
+  capability: apply
+  reason: The solution there establishes that the subgroup of order $3$ is normal in a group of order $30$, which is the true conclusion.
+- atom: grp.classification.order-30.proof-by-counting
+  capability: apply
+  reason: The corrected count of elements of orders $3$ and $5$ yields only that one of those Sylow subgroups is normal.
 annotations:
   technique_note:
   - '[[tech.count-elements-until-no-room]].'

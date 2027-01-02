@@ -11,3 +11,16 @@ source:
   first: 508
   last: 516
 references: []
+requires:
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The hypothesis compares the cycle type of the two permutations.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: It defines the group $A_n$ in which the conjugacy is asserted.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The two permutations are required to be even, so the meaning of even is used.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Being conjugate in $A_n$ is conjugation by an element of that group, so the definition of conjugate elements is used.

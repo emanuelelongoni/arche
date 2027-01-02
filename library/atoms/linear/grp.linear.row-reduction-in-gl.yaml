@@ -11,3 +11,13 @@ source:
   first: 167
   last: 169
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The statement concerns every $A\in GL_n(F)$ and the diagonal matrix $\mathrm{diag}(1,\dots,1,\det A)$ in that group.
+- atom: grp.linear.transvection
+  capability: read
+  reason: The factors $X$ in the decomposition are products of elementary transvections as defined there.
+- atom: grp.linear.determinant-laws
+  capability: read
+  reason: The entry $\det A$ appearing in the diagonal matrix and the notation $d\in F^\ast$ come from the determinant on square matrices.

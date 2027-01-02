@@ -14,3 +14,16 @@ refutes: grp.homs.false-automorphism-extends
 references:
 - grp.homs.aut-of-v4
 - grp.homs.automorphisms-permute-classes
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The counterexample uses $D_4$ with its rotation $r$, reflection $s$ and the subgroup $W$ formed by $e$, $r^2$, $s$ and $r^2 s$.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: In $D_4$ the centre $Z(D_4)$ contains $r^2$ but not $s$, so $r^2$ is central while $s$ is not.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: The exchange of $r^2$ and $s$ fixing $r^2 s$ is an automorphism of the copy $W$ of $V_4$.
+- atom: grp.homs.automorphisms-permute-classes
+  capability: apply
+  reason: An automorphism of $D_4$ maps $Z(D_4)$ onto itself, so every automorphism must fix $r^2$ and cannot extend the map on $W$.

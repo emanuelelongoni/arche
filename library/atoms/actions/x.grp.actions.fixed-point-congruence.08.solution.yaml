@@ -25,6 +25,31 @@ references:
 - tech.act-by-conjugation-on-elements
 - tech.count-fixed-points-mod-p
 - tech.interpret-the-fixed-points
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: D is accepted as setting up the action on $N$, so the definition of an action is used to recognize it.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: It is what makes line D define an action of $G$ on $N$ and keeps the conjugates inside $N$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Line B identifies the fixed points as $N \cap Z(G)$, and the final counterexample compares the centre with the whole group.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The identification of the fixed points of the conjugation action is the link between lines B and F.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: Line F gets the congruence of $|N \cap Z(G)|$ with $|N|$ modulo $p$ from it.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Line C fails because abelian only says that elements of $N$ commute with one another, not with every element of $G$.
+- atom: grp.cosets.lagrange
+  capability: state
+  reason: Line G is rejected because Lagrange's theorem only gives that $|Z(G)|$ divides $p^n$, not that it equals $p$.
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: It supplies an abelian group of order $p^2$ whose centre is the whole group, making line G false in general.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-elements]], [[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]].'

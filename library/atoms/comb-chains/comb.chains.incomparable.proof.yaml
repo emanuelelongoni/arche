@@ -1,0 +1,50 @@
+id: comb.chains.incomparable.proof
+kind: proof
+cluster: comb-chains
+status: draft
+title: A colour is a chain
+gist: Elements of one colour are pairwise comparable, so colourings are coverings by chains, and Dilworth's theorem
+  compares them with antichains.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. In a colouring of $G$ the elements of one colour are pairwise comparable, so they form a chain. Conversely from a covering of $P$ by $c$ chains one gets a colouring with at most $c$ colours, if each element gets the number of one chain that contains it. So the least number of colours is the least number of chains that cover $P$. The sets of vertices that are pairwise joined are the antichains. Now use [[comb.order.dilworth]].
+
+  *Step 2.* Part (b) holds. In a cycle with at least four vertices no three vertices are pairwise joined. If $G$ were such a cycle with an odd number of vertices, two colours would be enough by (a). This contradicts [[comb.graphs.bipartite]]. $\blacksquare$
+
+  *Remarks*
+
+  The cycle with four vertices does occur: let $a<c$ and $b<d$ be the only relations between different elements. Then $a,b,c,d$ is a cycle of incomparable neighbours.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.chains.incomparable
+requires:
+- atom: comb.order.dilworth
+  capability: apply
+  reason: Chains that cover are compared with antichains.
+- atom: comb.graphs.bipartite
+  capability: apply
+  reason: A graph with an odd cycle cannot be coloured with two colours.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Colours and chains
+- id: s2
+  output: Part (b) holds.
+  title: Odd cycles
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N7Chains/Dilworth.lean
+  declaration: Arche.Lessons.Next.N7Chains.Dilworth.incomparable
+  scope: Part (a) for every finite order, with a colouring turned into a covering by chains and back, and with the
+    certified theorem of Dilworth. Part (b) says that the graph is not isomorphic to the cycle with 2m+1 >= 5 vertices;
+    it follows from (a), from the absence of triangles in longer cycles and from the certified theorem on two colours
+    and odd cycles. The remark on the cycle with four vertices is included.

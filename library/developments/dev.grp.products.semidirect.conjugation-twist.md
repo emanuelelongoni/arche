@@ -7,6 +7,8 @@ checks: dev.grp.products.semidirect.conjugation-twist/checks/
 purpose: >-
   For a reader who can write the elements of a group as nh with h in a complement: how such elements multiply, how the
   rule becomes a construction of new groups, how to recognise its results, and when the twist can be removed.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.products.semidirect-unique-factorisation, capability: apply}
   - {atom: grp.products.complement, capability: apply}
@@ -47,6 +49,8 @@ So the element $h$ does something to $n'$: it conjugates it. Let us write $\varp
 :::recall guess
 Did you ask for this, or for something that gives it?
 :::
+
+::live grp-products/coords
 
 Does one need $G$ at all? Let $N$ and $H$ be two groups that have nothing to do with one another, and choose for each $h$ a map $\varphi_h \colon N \to N$. On the pairs $(n, h)$ define a product by the same rule:
 
@@ -138,7 +142,7 @@ Let $f \colon G \to G$ be a homomorphism with $f \circ f = f$. Then the kernel $
 [^collapse]: ![collapse]
   The columns are the cosets of $N$. The dark dots are $H$. It is drawn once more below, and $f$ carries each column to its one element of $H$.
 
-Here is why. Write $g = \bigl(g\,f(g)^{-1}\bigr)\,f(g)$. Since $f(f(g)) = f(g)$, the first factor lies in the kernel, and the second in $H$. And if $f(x)$ lies in the kernel, then $f(x) = f(f(x)) = e$.
+Here is why. Write $g = \bigl(g\,f(g)^{-1}\bigr)\,f(g)$. Since $f(f(g)) = f(g)$, the first factor lies in the kernel, and the second in $H$. And if $f(x)$ lies in the kernel, then $f(x) = f(f(x)) = e$. Conversely, let $H$ be a complement of a normal subgroup $N$. The map $nh \mapsto h$ respects products, since $nh \cdot n'h'$ is an element of $N$ times $hh'$. Doing it twice is the same as doing it once, its kernel is $N$ and its image is $H$. There is no other such map: $f$ fixes every element of its image, so $f(nh) = f(h) = h$.
 
 :::pause
 The invertible upper triangular matrices of a given size over a field form a group. Replace in each of them all entries above the diagonal by $0$. Is this such a map? What are $N$ and $H$?
@@ -159,7 +163,7 @@ The map $(n, h) \mapsto nh$ still is a homomorphism onto the group. But it is no
 ## When there is no twist
 
 [^prisms]: ![prisms]
-  The pairs $(x, j)$, with $x$ modulo $3$ and $j$ modulo $2$. The outer triangle has $j = 0$, the inner one $j = 1$. An arrow leads from each pair to its product with $(1, 0)$ on the right. A pale line joins $(x, 0)$ and $(x, 1)$. On the left the generator of $\mathbb{Z}/2$ inverts $\mathbb{Z}/3$, on the right it does nothing.
+  The pairs $(x, j)$, with $x$ modulo $3$ and $j$ modulo $2$. The outer triangle has $j = 0$, the inner one $j = 1$. An arrow leads from each pair to its product with $(1, 0)$ on the right. A faint line joins $(x, 0)$ and $(x, 1)$. On the left the generator of $\mathbb{Z}/2$ inverts $\mathbb{Z}/3$, on the right it does nothing.
 
 If all $\varphi_h$ are the identity, the rule is $(n, h)(n', h') = (nn', hh')$. This is the direct product. A twist [can make a different group][^prisms] from the same two parts. How does one see the direct product in a group $G$ with a normal subgroup $N$ and a complement $H$?
 
@@ -205,7 +209,7 @@ We had chosen the wrong complement. The twist belongs to the choice of $N$ and $
 Let $t \colon H \to N$ be a homomorphism, and let $h$ act on $N$ as conjugation by $t(h)$. Then $N \rtimes_\varphi H$ is isomorphic to $N \times H$. The elements $(t(h)^{-1},\ h)$ form a normal complement of $\widehat{N}$.
 :::
 
-For $(t(h)^{-1}, h)$ acts on $\widehat{N}$ as $t(h)^{-1}t(h) = e$ does, so it commutes with $\widehat{N}$. In particular $(t(h)^{-1}, h)(t(k)^{-1}, k) = (t(k)^{-1}t(h)^{-1},\ hk) = (t(hk)^{-1},\ hk)$, and so these elements form a subgroup.
+For $(t(h)^{-1}, h)$ acts on $\widehat{N}$ as $t(h)^{-1}t(h) = e$ does, so it commutes with $\widehat{N}$. In particular $(t(h)^{-1}, h)(t(k)^{-1}, k) = (t(k)^{-1}t(h)^{-1},\ hk) = (t(hk)^{-1},\ hk)$, and so these elements form a subgroup. It is a complement of $\widehat{N}$, because $(n, h) = (n\,t(h),\ e)\,(t(h)^{-1},\ h)$, and $(t(h)^{-1}, h)$ lies in $\widehat{N}$ only if $h = e$. Since it commutes with $\widehat{N}$, it is normal.
 
 Here it matters that $t$ is a homomorphism. It is not enough that each $\varphi_h$ is conjugation by some element of $N$.
 

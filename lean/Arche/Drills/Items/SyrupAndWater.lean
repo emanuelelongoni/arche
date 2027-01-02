@@ -336,10 +336,10 @@ noncomputable def jump (x : Icc (0 : ℝ) 1) : ℝ := if x = 1 then 1 else 0
 
 /-- Drill `dev.ana.exchange.limits.syrup-and-water/who-first`. The order "first `n`, then `δ`, then `x`"
 proves the theorem, for all metric spaces: one `n` serves for all points, then one `δ` serves for this map
-`fₙ`, and every `x` closer than `δ` to `a` has `f x` close to `f a`. The other two orders are refuted with
+`fₙ`, and every `x` closer than `δ` to `a` has `f x` close to `f a`. What a merely pointwise limit allows is shown with
 the continuous functions `xⁿ` on `0 ≤ x ≤ 1` and `a = 1`. There each point `x` has its own good `n`, and this
-`n` its own `δ`, and yet the limit is not continuous at `a`. And no `δ` that is chosen before `n` serves
-for all these maps, not even for all from some place on. -/
+`n` its own `δ`, and yet the limit is not continuous at `a`. And at the error `1/2` no `δ` that is chosen before `n` serves
+for all these maps, not even for all from some place on. (This does not say that a uniform limit has no other proof.) -/
 theorem who_first :
     (∀ (X Y : Type*) [MetricSpace X] [MetricSpace Y] (f : ℕ → X → Y) (g : X → Y) (a : X),
       TendstoUniformly f g atTop → (∀ n, ContinuousAt (f n) a) →
@@ -418,7 +418,7 @@ noncomputable def dust (n : ℕ) (x : ℝ) : ℝ := if Irrational x then 0 else 
 /-- Drill `dev.ana.exchange.limits.syrup-and-water/better-limit`. Yes: there are functions on the real line
 none of which is continuous at any point, which converge uniformly to a function that is continuous
 everywhere. The example of the explanation is one: the function that is `1/n` at the fractions and `0`
-elsewhere takes both values in every ball around every point, its jumps are not larger than `1/n`, and the
+elsewhere takes both values in every ball around every point, two of its values differ by at most `1/n`, and the
 uniform limit is `0`. In the other direction, a uniform limit of continuous functions is always
 continuous. -/
 theorem better_limit :

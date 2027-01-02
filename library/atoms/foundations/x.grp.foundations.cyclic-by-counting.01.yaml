@@ -14,3 +14,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The question is about the groups $(\mathbb{Z}/9)^\times$, $(\mathbb{Z}/12)^\times$ and $(\mathbb{Z}/16)^\times$, so the group of invertible residue classes is needed.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The equations $x^d=1$ use powers in these groups, so integer-power notation must be understood.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The question asks to decide which of the three groups are cyclic and to give a generator of each cyclic one.

@@ -22,7 +22,7 @@
     axioms: [propext, Classical.choice, Quot.sound]
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
-  place: '"Where there are more ideals than points"'
+  place: '"Is finiteness needed?"'
   claim: >-
     For a field K, the sequences in K that are 0 from some place on form an ideal of the ring of all sequences. It is not the whole ring and has no common zero. A maximal ideal that contains it exists, and none such is the ideal of the sequences that are 0 at n, for any n.
     In the ring of continuous real functions on 0 < t <= 1, those that are 0 for all t below some positive number form an ideal that is not the whole ring and has no common zero.
@@ -36,7 +36,7 @@
 - id: m4
   place: '"Not only the points", and the problem "Homomorphisms are maps"'
   claim: >-
-    The only ring homomorphism from R to R is the identity. Let I and L be intervals with both their ends. For each ring homomorphism from C(L) to C(I) there is exactly one continuous map u from I to L such that it sends g to g(u(t)). If C(I) and C(L) are isomorphic as rings, there is a homeomorphism from I to L.
+    The only ring homomorphism from R to R is the identity. Let I and L be intervals with both their ends. For each ring homomorphism from C(L) to C(I) there is exactly one continuous map u from I to L such that it sends each g in C(L) to the function g(u(t)). Ring homomorphisms send 1 to 1. If C(I) and C(L) are isomorphic as rings, there is a homeomorphism from I to L.
   lean:
     path: lean/Arche/Developments/ASpaceFromItsRing/Claim4.lean
     declaration: Arche.Developments.ASpaceFromItsRing.Claim4.certificate
@@ -59,11 +59,22 @@
   place: 'Problem "Which points do the polynomials see?"'
   claim: >-
     X - 2 and X^2 + 1 have no zero with 0 <= t <= 1 and no inverse in R[X]. The polynomials that are 0 at 2, and those that are 0 at i, form maximal ideals of R[X], and neither is the ideal of the polynomials that are 0 at a point x of the interval.
-    Let A be the localization of R[X] at the polynomials without a zero in the interval. Each maximal ideal of A consists of the fractions that are 0 at one point of the interval.
+    Let A be the localization of R[X] at the polynomials without a zero in the interval. For each maximal ideal of A there is exactly one point x of the interval such that the ideal consists of all fractions that are 0 at x.
   lean:
     path: lean/Arche/Developments/ASpaceFromItsRing/Claim6.lean
     declaration: Arche.Developments.ASpaceFromItsRing.Claim6.certificate
     scope: "X - 2 and X² + 1 have no zero in the interval and no inverse in ℝ[X]. The polynomials that are 0 at 2, and those that are 0 at i, form maximal ideals, and neither is the ideal of a point of the interval. In the localization of ℝ[X] at the polynomials without a zero in the interval, for each maximal ideal there is exactly one point x of the interval such that it consists of the fractions that are 0 at x, and each point gives a maximal ideal."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: '"Not only the points", the margin on prime ideals'
+  claim: >-
+    In the ring of all real sequences there is a maximal ideal M that contains every sequence that is 0 from some place on. For each such M, the continuous real functions f on 0 <= t <= 1 for which the sequence f(1), f(1/2), f(1/3), ... lies in M form a prime ideal. It is not the ideal of the functions that are 0 at x, for any point x, and it is not maximal.
+  lean:
+    path: lean/Arche/Developments/ASpaceFromItsRing/Claim7.lean
+    declaration: Arche.Developments.ASpaceFromItsRing.Claim7.certificate
+    scope: "A maximal ideal N of the ring of all real sequences that contains every sequence that is 0 from some place on exists. For every such N there is an ideal P of the ring of the continuous real functions on 0 ≤ t ≤ 1 that consists of the f whose sequence f(1/(n + 1)), n = 0, 1, 2, …, lies in N. It is prime, it is none of the ideals of the functions that are 0 at a point, and it is not maximal."
     status: certified
     axioms: [propext, Classical.choice, Quot.sound]
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

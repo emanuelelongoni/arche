@@ -7,7 +7,7 @@ body: |-
 
   Step (4) then follows: $|G_i/G_{i+1}| = |G_i|/|G_{i+1}| = 60$ with $|G_i| \le 60$ forces $|G_i| = 60$ and $|G_{i+1}| = 1$. Step (2) uses part (b) of [[grp.solvable.nonsolvable-section-criterion]]; the missing step uses [[grp.sylow.no-simple-below-60]] and [[grp.cosets.lagrange]].
 
-  This is a second proof of [[grp.solvable.smallest-nonsolvable-group]]. The proof in the Proofs section splits $G$ along a normal subgroup; this one looks at its composition factors, as Proof A on orders below $60$ does.
+  This is a second proof of [[grp.solvable.smallest-nonsolvable-group]]. The proof in the Proofs section splits $G$ along a normal subgroup; this one looks at its composition factors, as the composition-factor proof on orders below $60$ does.
 source:
   path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
   first: 645
@@ -20,9 +20,25 @@ references:
 - grp.solvable.order-below-60-solvable
 - grp.solvable.smallest-nonsolvable-group
 - grp.sylow.no-simple-below-60
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It shows that the order of $G_i/G_{i+1}$ divides $|G_i|$ and that this divides $|G|=60$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: It gives $|G_i/G_{i+1}|=|G_i|/|G_{i+1}|$, which forces $|G_i|=60$ and $|G_{i+1}|=1$.
+- atom: grp.sylow.no-simple-below-60
+  capability: apply
+  reason: It rules out every order below $60$ for the non-abelian simple factor $G_i/G_{i+1}$, leaving $60$.
+- atom: grp.solvable.nonsolvable-section-criterion
+  capability: apply
+  reason: Its part (b) is what makes a non-solvable $G$ have a composition factor that is non-abelian simple.
+- atom: grp.series.composition-series
+  capability: read
+  reason: It fixes the notation $G_i$ and the factors $G_i/G_{i+1}$ of the composition series used in the missing step.
 annotations:
   technique_note:
   - None from the registry. The step combines Lagrange's theorem with the Sylow cluster's list of small
     simple groups.
   related_uses:
-  - Proof A of [[grp.solvable.order-below-60-solvable]]; Exercise 16.
+  - The composition-factor proof of [[grp.solvable.order-below-60-solvable]]; Exercise 16.

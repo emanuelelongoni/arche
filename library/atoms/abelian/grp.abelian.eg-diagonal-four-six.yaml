@@ -3,14 +3,30 @@ kind: example
 cluster: abelian
 status: draft
 body: |-
-  **Example (a diagonal matrix that is not yet in Smith normal form).** The matrix with diagonal entries $4, 6$ is diagonal, but $4$ does not divide $6$. Proof A goes on: add row 2 to row 1, subtract column 1 from column 2, exchange the columns, subtract $2$ times column 1 from column 2, subtract $3$ times row 1 from row 2, and multiply row 2 by $-1$:
+  **Example (a diagonal matrix that is not yet in Smith normal form).** The matrix with diagonal entries $4, 6$ is diagonal, but $4$ does not divide $6$. The smallest-entry proof goes on: add row 2 to row 1, subtract column 1 from column 2, exchange the columns, subtract $2$ times column 1 from column 2, subtract $3$ times row 1 from row 2, and multiply row 2 by $-1$:
 
   $$\begin{pmatrix} 4 & 0 \\ 0 & 6 \end{pmatrix} \to \begin{pmatrix} 4 & 6 \\ 0 & 6 \end{pmatrix} \to \begin{pmatrix} 4 & 2 \\ 0 & 6 \end{pmatrix} \to \begin{pmatrix} 2 & 4 \\ 6 & 0 \end{pmatrix} \to \begin{pmatrix} 2 & 0 \\ 6 & -12 \end{pmatrix} \to \begin{pmatrix} 2 & 0 \\ 0 & -12 \end{pmatrix} \to \begin{pmatrix} 2 & 0 \\ 0 & 12 \end{pmatrix}.$$
 
-  The first step is Step 3 of Proof A: the entry $6$, not divisible by the corner, is brought into row 1, and the next step leaves the remainder $2 < 4$. So $C_4 \times C_6 \cong C_2 \times C_{12}$, which is the passage from elementary divisors $4, 2, 3$ to invariant factors $2, 12$ in lesson 07 ([[grp.abelian.invariant-factors]]), done by matrices. Both groups have $1$ element of order $1$, $3$ of order $2$, $2$ of order $3$, $4$ of order $4$, $6$ of order $6$ and $8$ of order $12$.
+  The first step is Step 3 of the smallest-entry proof: the entry $6$, not divisible by the corner, is brought into row 1, and the next step leaves the remainder $2 < 4$. So $C_4 \times C_6 \cong C_2 \times C_{12}$, which is the passage from elementary divisors $4, 2, 3$ to invariant factors $2, 12$ in lesson 07 ([[grp.abelian.invariant-factors]]), done by matrices. Both groups have $1$ element of order $1$, $3$ of order $2$, $2$ of order $3$, $4$ of order $4$, $6$ of order $6$ and $8$ of order $12$.
 source:
   path: lessons/groups/abelian/10-smith-normal-form.md
   first: 615
   last: 621
 references:
 - grp.abelian.invariant-factors
+requires:
+- atom: grp.abelian.relation-matrix
+  capability: read
+  reason: The diagonal matrix with entries $4,6$ is the relation matrix that presents $C_4\times C_6$.
+- atom: grp.abelian.smith-normal-form.proof-smallest-entry-to-the-corner
+  capability: apply
+  reason: The row and column operations, including the step with remainder $2<4$, are the steps of the smallest-entry proof run on $\begin{pmatrix}4&0\\0&6\end{pmatrix}$.
+- atom: grp.abelian.quotient-from-the-diagonal
+  capability: apply
+  reason: Reading the quotient from the diagonal gives $C_4\times C_6\cong C_2\times C_{12}$ once the matrix is $\begin{pmatrix}2&0\\0&12\end{pmatrix}$.
+- atom: grp.abelian.invariant-factors
+  capability: apply
+  reason: The passage from the elementary divisors $4,2,3$ to the invariant factors $2,12$ is the theorem on invariant factors.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The numbers of elements of order $1,2,3,4,6,12$ in $C_2\times C_{12}$ are counted with the order of an element in a product.

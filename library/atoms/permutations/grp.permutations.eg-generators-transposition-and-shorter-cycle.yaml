@@ -12,3 +12,16 @@ source:
   last: 395
 references:
 - grp.permutations.generators-of-sn
+requires:
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: The theorem says that $(1\,2),(1\,3),(1\,4),(1\,5)$ generate $S_5$, and the closing sentence identifies the result as its fifth case.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The conjugates $\delta(1\,2)\delta^{-1}=(1\,3)$ and its powers are computed by relabelling a transposition by $\delta$.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The argument puts the conjugates into $\langle (1\,2),\delta\rangle$ and concludes that this generated subgroup is all of $S_5$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The action of $\delta=(2\,3\,4\,5)$ and of its powers is carried out in cycle notation.

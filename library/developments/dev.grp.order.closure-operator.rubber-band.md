@@ -5,6 +5,8 @@ status: draft
 commission: the reading "smallest-closed-set" of the inquiry "two-orders" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.grp.order.closure-operator.rubber-band/checks/
 mathematics: dev.grp.order.closure-operator.rubber-band/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -27,7 +29,7 @@ Let us call the sets of some family *closed*. It may be the convex sets, the sub
 
 There is only one candidate. A set that lies in all closed sets around $A$ lies in their intersection. And if it is itself one of them, then it contains their intersection. So it *is* the intersection. This one contains $A$, and it is contained in each closed set around $A$. There is just one question left: *is it closed?*
 
-For convex sets it is. If two points lie in each of the sets, so does the segment between them. For discs it is not. Two discs that overlap, neither inside the other, have a lens in common, and a lens is no disc.
+For convex sets it is. If two points lie in each of the sets, so does the segment between them. For discs it need not be. Two discs that overlap, neither inside the other, have a lens in common, and a lens is no disc. Take this lens for $A$. The two discs are among the discs around it, so the intersection of all of them is the lens again.
 
 :::atom grp.order.intersection-structure | Families closed under intersection
 Let $\mathcal F$ be a family of subsets of $X$ such that $X$ belongs to $\mathcal F$, and the intersection of any members of $\mathcal F$, finitely or infinitely many, belongs to $\mathcal F$. Its members are called *closed*.
@@ -51,6 +53,8 @@ Is this what convex sets can do and discs cannot?
 :::
 
 Conversely, let there be a smallest closed set around *every* set. Then the intersection $D$ of any closed sets is closed: the smallest closed set around $D$ lies in each of them, so it lies in $D$, and so it is $D$. *Smallest closed sets exist for all sets exactly when intersections of closed sets are closed*, if we count $X$ as the intersection of no sets.
+
+::live grp-order/own-family
 
 ::drills family
 
@@ -103,6 +107,8 @@ Take two nails $p$ and $q$. Each point alone is a convex set. The union $\{p, q\
 [^joins]: ![joins]
   Three nails. Closing two of them gives a segment, closing all three gives the triangle.
 
+::live grp-order/nails
+
 :::atom grp.order.false-closure-of-union | Too much to hope for
 *"For every closure operator $c(A \cup B) = c(A) \cup c(B)$."*
 
@@ -114,6 +120,8 @@ One inclusion is always true. Which one, and why?
 +++
 $c(A) \cup c(B) \subseteq c(A \cup B)$. For $A \subseteq A \cup B$ gives $c(A) \subseteq c(A \cup B)$, and the same holds for $B$.
 :::
+
+::live grp-order/own-family show=union
 
 There are closures for which the equality holds. Closing a set of real numbers by [adding all limits of sequences](/read/dev.ana.near.limits.distances-alone) is one of them: if a sequence in $A \cup B$ converges, then infinitely many of its members lie in $A$, or infinitely many in $B$, and these alone already have the same limit. (It is a closure, for a limit of limits is itself a limit of elements of $A$: there are elements of $A$ as close to it as one likes.) The closures of topology are those with this equality and with $c(\varnothing) = \varnothing$. In algebra it is usually the other way round. *What is interesting is what $A$ and $B$ make together and neither of them alone.*
 
@@ -176,5 +184,5 @@ For the first part, let $j = k n k n$, which is $k i$. Show $j j = j$ for all se
    Now look at $k i k i B$. Since $i(k i B) \subseteq k i B$, closing gives $k i k i B \subseteq k k i B = k i B$. In the other direction $iB \subseteq k i B$, so $iB = i i B \subseteq i k i B$, and closing gives $k i B \subseteq k i k i B$. So $k i k i B = k i B$, that is $k n k n\, k n k n B = k n k n B$. Put $B = n k A$, so $nB = kA$ and $k n B = k k A = kA$. On the left one gets $k n k n k n k A$, and on the right $k n k A$.
 2. Two complements after each other cancel, and closing twice is the same as closing once. So one has only to consider words in which $k$ and $n$ alternate. By the first part a word that contains $knknknk$ can be made shorter. What is left are the words without it:
    $$\begin{aligned} & A,\ kA,\ nkA,\ knkA, \\ & nknkA,\ knknkA,\ nknknkA, \\ & nA,\ knA,\ nknA,\ knknA, \\ & nknknA,\ knknknA,\ nknknknA . \end{aligned}$$
-   These are at most $14$ different sets. On the real line, with the limits of sequences added, all fourteen can be different. One such $A$ consists of the numbers between $0$ and $1$, those between $1$ and $2$, the number $3$, and the fractions between $4$ and $5$. Kuratowski found this in 1922. But the proof has used nothing about the line.
+   These are at most $14$ different sets. On the real line, with the limits of sequences added, all fourteen can be different. One such $A$ consists of the numbers between $0$ and $1$, those between $1$ and $2$, the number $3$, and the fractions between $4$ and $5$. Kuratowski [published the theorem on the fourteen sets](https://eudml.org/doc/213290) in 1922. But the proof has used nothing about the line.
 :::

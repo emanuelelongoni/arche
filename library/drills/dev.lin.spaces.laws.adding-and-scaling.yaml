@@ -3,7 +3,7 @@ piles:
 - name: two-lists
   title: Two lists instead of all
   show: 2
-  place: after "It works for all."
+  place: after "What matters is that all the others can be made of them."
   note: '*What goes along?* If a claim is an equation, and both sides respect sums and multiples, two lists speak for all
     others. If not, they may be bad witnesses. Look at the claim first, and only then at the numbers.'
   items:
@@ -91,9 +91,7 @@ piles:
       status: certified
       path: lean/Arche/Drills/Items/AddingAndScaling.lean
       declaration: Arche.Drills.Items.AddingAndScaling.sets_as_functions
-      scope: The three sums have 2, 0 and 1 elements; they are {1, 4}, the empty set and {5}. For subsets of any set, a
-        sum of finitely many has the value 1 exactly at the elements that lie in an odd number of them, and every subset
-        is its own negative.
+      scope: The three sums have 2, 0 and 1 elements; they are {1, 4}, the empty set and {5}. For finite subsets of any set, a sum of finitely many has the value 1 exactly at the elements that lie in an odd number of them, and every finite subset is its own negative.
 - name: closed
   title: Closed or not
   show: 2
@@ -184,16 +182,17 @@ piles:
   title: What the addition allows
   show: 2
   place: before "Fewer scalars"
-  note: '*Nobody can choose this.* However a field may scale the elements, twice $v$ is $v + v$ and three times $v$ is $v
-    + v + v$. See what that demands.'
+  note: '*Follow one multiple.* Twice $v$ is $v + v$ and three times $v$ is $v + v + v$, whatever the field. Follow one of
+    these through the group. Does it send everything to $0$, or hit every element exactly once? If so, try the next. One
+    failure is enough to say no.'
   items:
   - id: dev.lin.spaces.laws.adding-and-scaling/which-can-be-scaled
     marks: {purpose: scale-a-group, capability: explain, about: [lin.spaces.false-every-group], needs: [], world: finite
         commutative groups, load: 3, belief: With a clever definition every commutative group becomes a vector space.}
     form: choice
     many: true
-    question: These commutative groups are written with addition. For which of them are there a field $K$ and a scaling
-      that make the group, with this addition, a vector space over $K$?
+    question: Here are four commutative groups, written with addition. You may choose a field and say how it scales, but
+      the addition stays as it is. Which of the groups can be made a vector space in this way?
     options:
     - The remainders on division by $5$
     - The remainders on division by $6$
@@ -201,32 +200,39 @@ piles:
     - The pairs of remainders on division by $3$, added place by place
     notes:
     - ''
-    - What is $2$ times the remainder $3$?
-    - What is $3$ times the remainder $3$?
+    - Double the remainder $3$. Then double the remainder $1$.
+    - Take the remainder $3$ three times. Then take the remainder $1$ three times.
     - ''
     answer:
     - 0
     - 3
-    explanation: 'The remainders by $5$ are a field, and so a space over themselves. The pairs are the columns with two
-      entries over the field with three elements. In any field let $2 = 1 + 1$ and $3 = 1 + 1 + 1$, so that $2v = v + v$
-      and $3v = v + v + v$. Now let $v$ be the remainder $1$ in one of the other two groups. By $6$: $2(3v) = 6v = 0$ and
-      $3v \neq 0$, so $2 = 0$ in the field. But then $2v = 0$, which is false. By $9$: $3(3v) = 0$ and $3v \neq 0$, so $3
-      = 0$ in the field, and then $3v = 0$, which is false.'
+    explanation: |-
+      *Two of them can.* The remainders by $5$ are a field, and so a space over themselves. The pairs are the columns with two entries over the field with three elements.
+
+      ![doubling-five-six]
+
+      *Two of them cannot.* The picture shows doubling, on the left by $5$ and on the right by $6$. By $6$ it sends $1$ to $2$, so not everything goes to $0$. But it hits $0$ twice, from $0$ and from $3$. In a vector space the scalar $2 = 1 + 1$ is $0$ in the field and sends everything to $0$, or one can divide by it, and it hits every vector exactly once. Here neither is true.
+
+      By $9$ doubling hits every remainder exactly once, and nothing is wrong yet. But take three times $v$. It sends $1$ to $3$, and both $0$ and $3$ to $0$. So it fails in the same way.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/AddingAndScaling.lean
       declaration: Arche.Drills.Items.AddingAndScaling.which_can_be_scaled
       scope: A field and a scaling exist for the remainders by 5 and for the pairs of remainders by 3. For the remainders
-        by 6 and by 9 no field and no scaling exist, whatever the field, by the steps of the explanation.
+        by 6 and by 9 no field and no scaling exist, whatever the field. The proof goes another way than the explanation. By 6, 2 times 3 is 0, so 2 = 0
+        in the field, against 1 + 1 not being 0, and by 9 the same with 3. That a scalar is 0 or hits every vector exactly
+        once, and that doubling by 9 does so, is not part of this theorem.
   - id: dev.lin.spaces.laws.adding-and-scaling/scale-the-integers
     marks: {purpose: scale-a-group, capability: explain, about: [lin.spaces.false-every-group], needs: [], world: integers,
       load: 2, belief: The whole numbers are the simplest vector space.}
     form: yesno
-    question: Take the whole numbers $\dots, -1, 0, 1, 2, \dots$ with their usual addition. Is there any field that can
-      scale them, so that they become a vector space?
+    question: Keep the usual addition of the whole numbers $\dots, -1, 0, 1, 2, \dots$. Is there a field that can scale
+      them, so that they become a vector space?
     answer: false
-    explanation: Let $2$ be the element $1 + 1$ of the field. If $2 \neq 0$, then $w = 2^{-1} \cdot 1$ would be a whole
-      number with $w + w = 1$. If $2 = 0$, then $1 + 1 = 0$ among the whole numbers. Both are false.
+    explanation: |-
+      Look at doubling. It sends $1$ to $1 + 1 = 2$, so it does not send everything to $0$. So the scalar $2$ would not be $0$ in the field, and doubling would have to hit every whole number. But it never hits $1$: no whole number $w$ has $w + w = 1$.
+
+      Whole numbers can be multiplied by whole numbers, and all the rules hold. So it is tempting to say yes. But the whole numbers are not a field, for one cannot divide by $2$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/AddingAndScaling.lean

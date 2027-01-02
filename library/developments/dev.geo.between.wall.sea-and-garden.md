@@ -5,6 +5,8 @@ status: draft
 commission: the reading "when-does-wall-fit" of the inquiry "positive-weights" in docs/proposals/levels, lane geometry of docs/commissions/first-readings/README.md
 checks: dev.geo.between.wall.sea-and-garden/checks/
 mathematics: dev.geo.between.wall.sea-and-garden/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -38,7 +40,7 @@ We begin with something that needs less. Let us paint *every* point of the space
 
 Such a painting always exists, in every dimension, and not only over the real numbers: it is enough that the numbers form an [ordered field][^ordered], as the rational numbers do.
 
-[^ordered]: A field with an order such that sums and products of positive numbers are positive. Without an order there is no "between".
+[^ordered]: A field with a total order such that $a < b$ always gives $a + c < b + c$, and such that products of positive numbers are positive. Without an order there is no "between".
 
 :::atom geo.between.partition | Two convex sets divide the whole space
 Let $A$ and $B$ be convex sets without a common point in an affine space $X$ over an ordered field. Then there is a convex set $C$ that contains $A$ and has no common point with $B$, such that the rest $X \setminus C$ is convex, too.
@@ -138,6 +140,8 @@ In the second case $M$ is closed. For let $b_k - a_k$ converge to $z$. As $B$ is
 
 ::drills nearest
 
+::live geo-between/fence
+
 ## Take one thing away
 
 The proof used several things. Does it need them? We begin with the finite dimension.
@@ -150,7 +154,7 @@ No. Suppose that $f(p) = l(p) + c$ with a linear $l$, and $f(0) = c \le 0$, and 
 One can still paint the space in two convex colours. But the border is no wall.
 :::
 
-Here is the whole list. For each thing that was used there is an example where the theorem fails without it, or at least the step.
+That the sets are convex and have no common point was used, too. Without the first, think again of the point in the middle of a circle in the plane. Without the second, think of two lines in the plane that cross. Here are the other things. For each of them there is an example where the theorem fails without it, or at least the step.
 
 | What was used | Where | Without it |
 |---|---|---|

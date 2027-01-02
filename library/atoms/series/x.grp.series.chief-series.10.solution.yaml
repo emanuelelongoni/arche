@@ -46,6 +46,49 @@ references:
 - tech.do-linear-algebra-over-fp
 - tech.lift-from-a-quotient
 - tech.trap-a-commutator-in-two-normal-subgroups
+requires:
+- atom: x.grp.series.chief-series.07.solution
+  capability: apply
+  reason: The cited Exercise 7 gives that chief series of a group of prime-power order have prime-order factors and length equal to the exponent, producing the chains of orders $8,4,2$ here.
+- atom: grp.zoo.elementary-abelian-subgroup-count
+  capability: apply
+  reason: This count gives the $p+1$ subgroups of order $p$ in part (a) and the seven and three subgroups used in $C_2^3$ and its quotients.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: In an abelian group every subgroup is normal, which is used for the abelian group of order $p^2$ and for every subgroup of $C_2^3$.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The passage between subgroup orders and indices in the quotient arguments uses the tower law for the index.
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: The formulas $Z(G)=\langle r^2\rangle\times\langle z\rangle$ and the derived subgroup of $G$ come from the theorem on centres and commutators of a product.
+- atom: grp.zoo.d4-quotient-by-centre
+  capability: apply
+  reason: The data $Z(D_4)=D_4'=\langle r^2\rangle$ and the quotient $D_4/R$ come from this theorem for $D_4$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: A normal subgroup of order $2$ must lie in $Z(G)$, which uses the definition of the centre.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality is used when $B$ normal in $G$ forces the commutator into $B$ and when the normal subgroups are classified.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: The commutator $xgx^{-1}g^{-1}$ lies in $G'$ by the definition of the derived subgroup.
+- atom: grp.solvable.commutator-trivial-iff-commute
+  capability: apply
+  reason: A commutator equal to the identity means the two elements commute, which places $B$ inside $Z(G)$.
+- atom: grp.homs.quotient-of-product
+  capability: apply
+  reason: The isomorphisms $G/R\cong(D_4/R)\times C_2$ and $G/Z(G)\cong C_2^2$ use the quotient of a product by a product of normal subgroups.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The subgroups of the quotients correspond under the correspondence theorem to the normal subgroups of $G$ containing $R$ or $Z(G)$.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: A subgroup of index $2$ has abelian quotient, so it must contain $G'=R$.
+- atom: grp.pgroups.elementary-abelian-classification
+  capability: apply
+  reason: The quotients $C_2^3/(B/R)$ and $G/Z(G)$ are identified as $C_2^2$ by the classification of finite elementary abelian groups.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]]; [[tech.trap-a-commutator-in-two-normal-subgroups]] to force

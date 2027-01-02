@@ -12,3 +12,13 @@ source:
   last: 664
 refutes: grp.series.false-any-isomorphic-factor-can-be-exchanged
 references: []
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The witness lives in $V_4$ with its three subgroups $\langle a \rangle$, $\langle b \rangle$ and $\langle ab \rangle$ of order $2$.
+- atom: grp.products.internal-direct-product
+  capability: recognise
+  reason: You must see that $\langle a \rangle \times \langle b \rangle$ is a direct decomposition of $V_4$ while $\langle b \rangle \times \langle b \rangle$ is not, since $K_1 L = \langle b \rangle$.
+- atom: grp.series.indecomposable-group
+  capability: recognise
+  reason: The claim requires each factor to be indecomposable, which holds for these subgroups of order $2$.

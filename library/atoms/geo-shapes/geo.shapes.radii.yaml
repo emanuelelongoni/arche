@@ -1,0 +1,28 @@
+id: geo.shapes.radii
+kind: statement
+cluster: geo-shapes
+status: draft
+title: Which two radii belong to a triangle
+gist: The incentre cuts a chord of the circumcircle into two pieces whose product is twice the product of the two
+  radii, and every pair of radii with a ratio of at least two occurs.
+body: |-
+  (a) Let a triangle with a corner $A$ have the circumcentre $O$, the circumradius $R$, the incentre $I$ and the inradius $r$. Let $I_A$ be the excentre opposite $A$ and $r_A$ its exradius, and let $M\ne A$ be the second point of the line $AI$ on the circumcircle. Then
+  $$|AI|\cdot|IM|=R^2-|OI|^2=2Rr,\qquad|AI_A|\cdot|I_AM|=|OI_A|^2-R^2=2Rr_A .$$
+
+  (b) Let $R,r>0$. There is a triangle with the circumradius $R$ and the inradius $r$ if and only if $R\ge2r$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.triangles.centres
+  capability: read
+  reason: It names the two circles, their centres and their radii.
+- atom: geo.shapes.arcs
+  capability: compare
+  reason: The chord through a corner and the incentre ends in the midpoint of an arc.
+relations:
+- relation: illuminates
+  target: geo.triangles.euler-distance
+  reason: The same formula from a chord, together with the converse, that no other condition on the two radii is
+    needed.

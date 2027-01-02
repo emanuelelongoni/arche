@@ -1,9 +1,34 @@
 import { expect, test, type Page } from "@playwright/test";
+import { device, settled, signIn } from "./account";
 
 const heading = (page: Page) => page.locator("main h1");
 const at = async (page: Page, time: string) => page.clock.install({ time: new Date(time) });
 
 test.use({ timezoneId: "Europe/Rome", viewport: { width: 1280, height: 800 } });
+
+test("the daily address follows local time, including the calendar, story bookmarks and midnight", async ({ page }) => {
+  await signIn(page, "calendar");
+  await at(page, "2026-12-27T23:58:00+01:00");
+  const catalogues: string[] = [];
+  page.on("request", (r) => { if (r.url().endsWith("/way-data.json")) catalogues.push(r.url()); });
+  await page.goto("/#story");
+  await expect(page).toHaveURL("/day#story");
+  await expect(page.locator(".story h2")).toBeInViewport();
+  expect(catalogues).toHaveLength(0);
+  await page.getByRole("button", { name: "Close the story" }).click();
+  await expect(page).toHaveURL("/day");
+  await page.getByRole("link", { name: /The day before/ }).click();
+  await expect(page).toHaveURL("/day/2026-12-26");
+  await expect(page.getByRole("link", { name: /The day after/ })).toHaveAttribute("href", "/day");
+  await page.getByRole("button", { name: "Saturday 26 December" }).click();
+  await page.getByRole("link", { name: /Sunday 27 December/ }).click();
+  await expect(page).toHaveURL("/day");
+  await expect(heading(page)).toHaveText(/Every window/);
+  await page.clock.fastForward("03:00");
+  await expect(heading(page)).toHaveText(/The black triangle/);
+  await page.getByRole("link", { name: "Archē, to the front page" }).click();
+  await expect(page.locator("#main canvas[role]")).toBeVisible();
+});
 
 test("the page turns at midnight where the reader is, but not under their hands", async ({ page }) => {
   await at(page, "2026-12-27T23:58:00+01:00");
@@ -50,26 +75,25 @@ test("whoever wants their own work first gets it, where they were, and still fin
   await expect(page.getByRole("link", { name: "The page of the day" })).toBeVisible();
 });
 
-test("the choice goes with the account", async ({ browser }) => {
-  const device = async () => {
-    const page = await (await browser.newContext()).newPage();
-    await page.goto("/account");
-    await page.getByLabel("Your email address").fill("door@example.org");
-    await page.getByRole("button", { name: "Send me a code" }).click();
-    await page.getByLabel(/The code we sent/).fill("123456");
-    await page.getByRole("button", { name: "Sign in" }).click();
-    await expect(page.getByText("You are signed in as")).toBeVisible();
-    return page;
-  };
-  const mac = await device();
+test("a guest preference can still follow an account but cannot hide the daily picture or replace Find your way", async ({ browser }) => {
+  const mac = await device(browser);
+  await mac.goto("/read/dev.grp.cosets.lagrange.equal-cosets");
+  await expect.poll(() => mac.evaluate(() => localStorage.getItem("arche-trail"))).toBeTruthy();
   await mac.goto("/");
-  await mac.getByLabel("My own work first").check();
-  await mac.goto("/desk");
-  await expect(mac.locator(".standing")).toHaveAttribute("data-state", "same");
-  const pad = await device();
+  await mac.getByLabel("Only my own work").check();
+  await expect.poll(() => mac.evaluate(() => localStorage.getItem("arche-opens-owed"))).toBeNull();
+  await signIn(mac, "door");
+  await mac.getByRole("button", { name: "Move it into my account" }).click();
+  await expect(mac.getByText("It is in your account now.")).toBeVisible();
+  await settled(mac);
+  const pad = await device(browser);
+  await signIn(pad, "door");
+  await pad.goto("/day");
+  await expect(pad.locator("html")).toHaveAttribute("data-door", "only");
+  await expect(pad.locator(".stage h1")).toBeVisible();
   await pad.goto("/");
-  await expect(pad.getByLabel("My own work first")).toBeChecked();
-  await expect(pad.getByText("Nothing is begun yet")).toBeVisible();
+  await expect(pad.locator("#main h1")).toHaveText("What do you want to understand?");
+  await expect(pad.locator(".door")).toHaveCount(0);
 });
 
 test("an old address of the crown leads to the map", async ({ page }) => {
@@ -84,7 +108,8 @@ test("anything can be reached by its name from any page", async ({ page }) => {
   await box.getByRole("searchbox").fill("Lagrange");
   await box.getByRole("link", { name: /Lagrange/ }).first().click();
   await expect(box).toHaveCount(0);
-  await expect(page).not.toHaveURL(/lagrange\.equal-cosets$/);
+  // The first page of an atom that a fresh server opens takes several seconds on a slow machine.
+  await expect(page).not.toHaveURL(/lagrange\.equal-cosets$/, { timeout: 20_000 });
 });
 
 test("the days fit on a phone", async ({ page }) => {
@@ -129,7 +154,7 @@ test("the first day tells its story, and what can be tried in it works", async (
 test("the story opens on a press, at its own address too, and closes again", async ({ page }) => {
   await at(page, "2026-12-26T10:00:00");
   await page.goto("/");
-  await expect(page.locator(".day-ways")).toBeVisible();
+  await expect(page.locator(".face")).toBeVisible();
   await expect(page.locator(".story")).toHaveCount(0);
   await page.getByRole("link", { name: "Read the story" }).click();
   await expect(page.locator(".story h2")).toBeInViewport();
@@ -299,28 +324,22 @@ test("the story opens also for somebody who presses before the page has woken up
   }
 });
 
-test("a choice is kept in the account though its page is left before anything could be stored", async ({ browser }) => {
-  const page = await (await browser.newContext()).newPage();
-  await page.goto("/account");
-  await page.getByLabel("Your email address").fill("hurry@example.org");
-  await page.getByRole("button", { name: "Send me a code" }).click();
-  await page.getByLabel(/The code we sent/).fill("123456");
-  await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page.getByText("You are signed in as")).toBeVisible();
+test("a guest choice is kept even when the page is left before anything could be stored", async ({ page }) => {
+  await page.goto("/read/dev.grp.cosets.lagrange.equal-cosets");
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("arche-trail"))).toBeTruthy();
   // On the front page the browser's own store never opens.
   await page.addInitScript(() => {
     if (location.pathname === "/") indexedDB.open = () => ({}) as IDBOpenDBRequest;
   });
   await page.goto("/");
-  await page.getByLabel("My own work first").check();
+  await page.getByLabel("Only my own work").check();
   await page.goto("/desk");
-  await expect(page.locator(".standing")).toHaveAttribute("data-state", "same");
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("arche-opens-owed"))).toBeNull();
   const kept = await page.evaluate(async () => {
-    const name = (await indexedDB.databases()).map((d) => d.name!).find((n) => n.startsWith("arche-study."))!;
-    const db = await new Promise<IDBDatabase>((yes) => (((r) => (r.onsuccess = () => yes(r.result)))(indexedDB.open(name))));
+    const db = await new Promise<IDBDatabase>((yes) => (((r) => (r.onsuccess = () => yes(r.result)))(indexedDB.open("arche-study"))));
     return new Promise((yes) => ((r) => (r.onsuccess = () => yes(r.result?.kind)))(db.transaction("papers").objectStore("papers").get("set:door")));
   });
-  expect(kept).toBe("work");
+  expect(kept).toBe("only");
 });
 
 test("the page loses its bar of chocolate to whoever follows its advice, and wins when it begins", async ({ page }) => {

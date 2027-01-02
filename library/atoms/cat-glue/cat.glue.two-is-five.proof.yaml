@@ -1,0 +1,63 @@
+id: cat.glue.two-is-five.proof
+kind: proof
+cluster: cat-glue
+status: draft
+title: One map that keeps apart what need not be equal
+gist: What the request forces is shown by calculation, and that nothing more is forced is shown by one allowed map.
+body: |-
+  *The argument*
+
+  *Step 1.* Among sets only $2$ and $5$ become equal. By [[cat.forks.coequaliser]] the coequaliser is the set of classes for the smallest equivalence relation with $2\sim5$. Its only class with more than one element is $\{2,5\}$.
+
+  *Step 2.* Among partial orders exactly $2,3,4,5$ become equal. Let $k$ be a monotone map into a partial order with $k(2)=k(5)$. Then $k(2)\le k(3)\le k(4)\le k(5)=k(2)$, so all four values are equal. Let $Q$ be the set of the numbers $0,1,2,6,7,8,\dots$ with the order by size, and let $q:\mathbb N\to Q$ send $3,4,5$ to $2$ and leave the others alone. Then $q$ is monotone, and $k=u\circ q$ for exactly one map $u$, the restriction of $k$ to $Q$, which is monotone.
+
+  *Step 3.* Among monoids there are the five classes in (c). By [[cat.cocomplete.monoids]] the coequaliser is the quotient by the smallest congruence with $2n\approx5n$ for all $n$, and for this $2\approx5$ is enough, by repeated addition. Adding $c$ gives $2+c\approx5+c$. So all numbers from $2$ on that differ by a multiple of $3$ are related, and there are at most five classes. Conversely send $n$ to the pair of $\min(n,2)$ and the class of $n$ modulo $3$. In the first entry let the sum of $i,j\in\{0,1,2\}$ be $\min(i+j,2)$. This is an associative operation, and the map is a homomorphism. It has the same value at $2$ and $5$, and five different values at $0,1,2,3,4$. So the five classes are different.
+
+  *Step 4.* Among groups the answer is $\mathbb Z/3$. The group $\mathbb Z$ is abelian. By [[cat.cocomplete.abelian]] the coequaliser, also among all groups, is $\mathbb Z$ modulo the set of all $2n-5n=-3n$. $\blacksquare$
+
+  *Remarks*
+
+  Among monoids one cannot conclude $0=3$ from $2=5$, because $2$ cannot be subtracted. The remainders in the division $1:148$ show the five classes. They are $1,10,100,112,84,100,112,84,\dots$, two before the circle and three on it, since the first five are different and $10^5$ has the same remainder as $10^2$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: cat.glue.two-is-five
+requires:
+- atom: cat.forks.coequaliser
+  capability: apply
+  reason: Coequalisers of sets are sets of classes.
+- atom: cat.cocomplete.monoids
+  capability: apply
+  reason: The coequaliser of monoids is the quotient by the smallest congruence.
+- atom: cat.cocomplete.abelian
+  capability: apply
+  reason: The coequaliser of abelian groups is the quotient by an image.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Among sets only $2$ and $5$ become equal.
+  title: Sets
+- id: s2
+  output: Among partial orders exactly $2,3,4,5$ become equal.
+  title: Orders
+- id: s3
+  output: Among monoids there are the five classes in (c).
+  title: Monoids
+- id: s4
+  output: Among groups the answer is $\mathbb Z/3$.
+  title: Groups
+lean:
+  path: lean/Arche/Lessons/Next/N6Glue/TwoIsFive.lean
+  declaration: Arche.Lessons.Next.N6Glue.TwoIsFive.twoIsFive
+  scope: 'Parts (a) to (d), each as a map with the universal property of the coequaliser for test objects in any
+    universe, together with the classes it leaves: the generated equivalence relation for sets, the ordered set
+    Q of the prose for partial orders, the quotient by the smallest congruence with 2n ≈ 5n for monoids, and ℤ modulo
+    the numbers 2n - 5n, isomorphic to ℤ/3, among all groups. The five classes are separated by the pair of min(n,2)
+    and n modulo 3, as in the prose. Monoids and groups are written additively but need not be commutative. The
+    remark is included: 0 and 3 stay different, and 10^m and 10^n have the same remainder modulo 148 exactly if
+    m and n are in the same class.'

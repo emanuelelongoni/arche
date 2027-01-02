@@ -20,6 +20,19 @@ source:
   original: true
 references: []
 proves: mod.sequences.ends
+techniques:
+- atom: tech.factor-through-the-quotient
+  citation: Each $c\in C$ is $g(b)$ for some $b$, and two choices of $b$ differ by an element of $f(A)$. As $h$
+    kills $f(A)$, the value $h(b)$ depends only on $c$ and gives a map on $C$.
+  distance: 1
+  span:
+  - s4
+- atom: tech.let-the-conditions-force-it
+  citation: The condition $f\bar h=h$ says that $\bar h(m)$ is an element that $f$ sends to $h(m)$. There is exactly
+    one, because $h(m)$ lies in $f(A)$ and $f$ is injective.
+  distance: 2
+  span:
+  - s3
 requires:
 - atom: mod.exact.sequence
   capability: apply

@@ -13,3 +13,22 @@ source:
 references:
 - grp.zoo.f20
 - grp.zoo.f20-data-sheet
+requires:
+- atom: grp.zoo.f20
+  capability: read
+  reason: The group is the group $F_{20}$ of maps $x\mapsto cx+k$ of $\mathbb{F}_5$ with $c\in\mathbb{F}_5^\ast$ and $k\in\mathbb{F}_5$.
+- atom: grp.linear.iwasawa
+  capability: apply
+  reason: The criterion gives that every normal subgroup of $F_{20}$ other than $\lbrace e\rbrace$ contains the derived subgroup.
+- atom: grp.linear.two-transitive-action-is-primitive
+  capability: apply
+  reason: The $2$-transitive action is primitive, as the criterion requires.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Because the normal subgroup $M$ contains the maximal subgroup $G_0$ and $G_0$ is not normal, $M$ must be $G$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The subgroup $G'$ proved to equal the five translations $T$ is the derived subgroup.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The subgroups containing $T$ correspond to the subgroups of $G/T \cong C_4$, of orders $1,2,4$; these give orders $5,10,20$, and with $\lbrace e \rbrace$ there are four normal subgroups.

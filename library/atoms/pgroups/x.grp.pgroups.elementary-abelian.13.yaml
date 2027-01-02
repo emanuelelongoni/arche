@@ -14,3 +14,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The hypothesis says some automorphism of $G$ sends $x$ to $y$, so the definition of an automorphism of a group is needed.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: Both directions concern proving that $G$ is elementary abelian or using that property, so the definition of an elementary abelian group is needed.

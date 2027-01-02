@@ -34,10 +34,27 @@ techniques: []
 references:
 - grp.permutations.classes-of-small-an
 - grp.permutations.count-by-cycle-type
+- grp.permutations.eg-alternating-a5-by-type
+requires:
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The table and the counting formula use a type with $m_i$ cycles of length $i$, so cycle type must be understood.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: It defines what it means for a permutation to be even or odd, which is the property the selected cycle types must have.
+- atom: grp.permutations.sign-formulas
+  capability: apply
+  reason: It supplies the criterion from the signs of the cycle lengths that makes exactly those listed types even.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: The displayed formula $6! / \prod i^{m_i} m_i!$ is exactly the count used for each of the five nonidentity types.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The total $6! / 2 = 360$ used in the final check is the order of $A_6$ as the even permutations of $S_6$.
 annotations:
   technique_note:
   - None from the registry. The parity of each type is read off from the cycle lengths and the counts
     come from a formula of another lesson.
   related_uses:
   - The same table with the classes that split is the class equation of $A_6$ in [[grp.permutations.classes-of-small-an]];
-    the table for $S_5$ is the example of $A_5$ by type above.
+    the types in $A_5$ are counted in [[grp.permutations.eg-alternating-a5-by-type]].

@@ -33,8 +33,29 @@ references:
 - grp.sylow.order-pq
 - grp.zoo.c7-c3
 - tech.count-elements-by-order
+requires:
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The first step restricts the order of every element of a group of order $pq$ to $1,p,q,pq$.
+- atom: grp.foundations.elements-of-order-d-multiple-of-phi
+  capability: apply
+  reason: It writes the number of elements of order $p$ as $\varphi(p)=p-1$ times the number of cyclic subgroups of order $p$.
+- atom: grp.foundations.totient
+  capability: read
+  reason: It identifies $\varphi(p)$ and $\varphi(q)$ with $p-1$ and $q-1$ in the count.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Once an element of order $pq$ is found, its powers fill the group, so $G$ is cyclic.
+- atom: grp.foundations.cyclic-iff-unique-subgroups
+  capability: apply
+  reason: 'The second solution applies its criterion: at most one cyclic subgroup of every order dividing $pq$ implies cyclic.'
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'
   related_uses:
   - '[[grp.sylow.order-pq]]; [[grp.sylow.no-room-for-a-second-sylow]]; [[grp.foundations.eg-q8-and-a4-by-cyclic-subgroups]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B48.lean
+  declaration: Arche.Lessons.Sol.L1.B48.order_pq_cyclic_by_counting
+  scope: Parts (a) and (b), every group of order 15 is cyclic, and a group of order 21 with seven subgroups of order
+    3. The second solution is not reproduced separately.

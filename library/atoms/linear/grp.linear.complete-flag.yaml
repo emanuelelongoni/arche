@@ -17,3 +17,19 @@ source:
   first: 181
   last: 189
 references: []
+requires:
+- atom: lin.systems.rank
+  capability: read
+  reason: A complete flag is a chain of subspaces $W_k$ with $\dim W_k = k$.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: The standard flag and adapted bases are described by spans $\langle v_1, \dots, v_k \rangle$.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: A flag is described through a basis $v_1, \dots, v_n$ of $F^n$ adapted to it.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The matrices $g \in GL_n(F)$ are what carry one flag to another.
+- atom: grp.actions.action
+  capability: read
+  reason: The rule $g \cdot \mathcal{W} = (gW_1, \dots, gW_{n-1})$ is asserted to be a left action.

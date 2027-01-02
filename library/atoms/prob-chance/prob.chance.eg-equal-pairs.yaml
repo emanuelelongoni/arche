@@ -1,0 +1,40 @@
+id: prob.chance.eg-equal-pairs
+kind: example
+cluster: prob-chance
+status: draft
+title: Tosses that agree in pairs
+gist: A set of endless sequences that cannot be listed, and whose chance is zero all the same.
+body: |-
+  Toss a fair coin for ever. Let $A$ be the event that the first toss agrees with the second one, the third with the fourth, and so on, so $x_{2k-1}=x_{2k}$ for all $k\ge1$.
+
+  *Its chance*
+
+  For $m\ge1$ let $A_m$ be the event that the first $m$ pairs agree. Of the $4^m$ words of length $2m$ exactly $2^m$ have this property, since one may choose one letter for each pair. So $P(A_m)=2^{-m}$ by [[prob.chance.endless]]. The set $A$ is the intersection of the events $A_m$. So it is an event, and $P(A)\le2^{-m}$ for every $m$. This leaves only $P(A)=0$.
+
+  *Its size*
+
+  Write each letter of a sequence twice, so that $x_1,x_2,\ldots$ becomes $x_1,x_1,x_2,x_2,\ldots$. This matches the set of all sequences with $A$. So $A$ is as large as the set of all sequences, and it is not countable.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.chance.endless
+  capability: apply
+  reason: The chance of a set is bounded by the chances of the beginnings that it allows.
+relations:
+- relation: illuminates
+  target: prob.chance.endless
+  reason: Countable sets have the chance zero, and here is a larger set that has it too.
+parts:
+- id: its-chance
+  title: Its chance
+- id: its-size
+  title: Its size
+lean:
+  path: lean/Arche/Lessons/Next/N12Chance/EqualPairs.lean
+  declaration: Arche.Lessons.Next.N12Chance.EqualPairs.equal_pairs
+  scope: The whole example, on the space of endless tossing built for prob.chance.endless. The 2^m words of length
+    2m that agree in pairs are counted by one letter for each pair, the chance 2^-m of the first m pairs bounds
+    the chance of A, which is therefore 0, and writing each letter twice is a bijection of the set of all sequences
+    onto A, so that A is not countable. The places are numbered from 0.

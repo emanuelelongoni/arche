@@ -7,7 +7,7 @@ body: |-
 
   (a) Find $s_d$ for every divisor $d$ of the order, for $S_3$, $Q_8$, $A_4$ and $S_4$.
   (b) State a conjecture.
-  (c) Suppose $4$ divides $|G|$. Let the cyclic group of order $4$ rotate the $4$-tuples with product $e$, as in Proof A. Count the fixed points and the orbits of each size, and find what this proves about $s_4$. Why does it fall short of your conjecture?
+  (c) Suppose $4$ divides $|G|$. Let the cyclic group of order $4$ rotate the $4$-tuples with product $e$, as in the rotation proof. Count the fixed points and the orbits of each size, and find what this proves about $s_4$. Why does it fall short of your conjecture?
 source:
   path: lessons/groups/actions/09-cauchy.md
   first: 958
@@ -17,3 +17,22 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The definition of $s_d$ uses divisors $d$ of the group order $|G|$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: It supplies the six permutations of $S_3$ whose powers in $x^d = e$ are to be counted.
+- atom: grp.zoo.q8
+  capability: read
+  reason: It supplies the quaternion group $Q_8$ whose elements are to be tested in $x^d = e$.
+- atom: grp.zoo.a4
+  capability: read
+  reason: It supplies the alternating group $A_4$ on which the counts $s_d$ for divisors of its order are requested.
+- atom: grp.zoo.s4
+  capability: read
+  reason: It supplies the symmetric group $S_4$ whose elements are to be tested in $x^d = e$.
+- atom: grp.actions.rotation-of-tuples-with-product-e
+  capability: read
+  reason: It is the rotation construction of the $4$-tuples with product $e$ to which part (c) refers.

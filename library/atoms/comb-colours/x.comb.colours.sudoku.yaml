@@ -1,0 +1,22 @@
+id: x.comb.colours.sudoku
+kind: problem
+cluster: comb-colours
+status: draft
+title: How many digits must a Sudoku show?
+gist: Show that a Sudoku with exactly one solution shows at least eight different digits, and prove the same for
+  every graph.
+body: |-
+  (a) In a Sudoku the $81$ cells of a square with $9$ rows and $9$ columns are filled with the digits $1,\ldots,9$. No digit may occur twice in a row, in a column or in one of the nine blocks with $3\times3$ cells. Some cells are filled in advance. Show that at least eight different digits occur among these if there is exactly one solution.
+
+  (b) Let some vertices of a finite graph have colours, let at least one vertex be free, and let $q\ge1$ colours be allowed. If the colouring can be completed in exactly one way, how many different colours are at least given?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.colours.puzzle
+  capability: compare
+  reason: A Sudoku is a colouring of a graph with 81 vertices that is to be completed.
+cue: unnamed
+difficulty:
+- idea

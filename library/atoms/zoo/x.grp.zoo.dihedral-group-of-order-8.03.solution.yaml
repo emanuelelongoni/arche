@@ -22,9 +22,39 @@ references:
 - grp.classification.order-8
 - grp.zoo.q8
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: If $D_4 = H \times K$ internally, the solution uses that $|H||K| = 8$ and that elements of $H$ commute with elements of $K$.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: The argument that groups of order $2$ and $4$ are abelian, and later that every group of order at most $4$ is abelian, uses the classification of groups of order $4$ as $C_4$ or $V_4$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Groups of prime order in the argument, such as order $2$, are cyclic by this corollary.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The solution passes from 'cyclic of prime order' to 'abelian', which uses that cyclic groups are abelian.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Part (b) begins with a proper subgroup of $D_4$ having order $1$, $2$ or $4$ by Lagrange's theorem.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: The failure of commutativity is witnessed by $rs \ne sr$, and the elements $r$ and $r^3$ come from the description of $D_4$.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: The count that $D_4$ has the two elements $r$ and $r^3$ of order $4$ comes from the orders of the elements of $D_4$.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: This theorem gives $A^2=B^2=C^2=-I$ and $(-X)^2=X^2$, so the six elements $\pm A,\pm B,\pm C$ square to $-I$ and have order $4$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]] in (c).'
   related_uses:
   - The five groups of order $8$ are told apart by their element-order counts in [[grp.classification.order-8]];
     the comparison of $D_4$ with $Q_8$ is made in full in [[grp.zoo.q8]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B15.lean
+  declaration: Arche.Lessons.Sol.L8.B15.true_or_false
+  scope: D_4 is not the internal direct product of two proper non-trivial subgroups, every proper subgroup of D_4
+    is abelian, D_4 and Q_8 have 2 and 6 elements of order 4 and 5 and 1 of order 2, and they are not isomorphic.

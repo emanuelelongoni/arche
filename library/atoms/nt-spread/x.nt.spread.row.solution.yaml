@@ -1,0 +1,72 @@
+id: x.nt.spread.row.solution
+kind: solution
+cluster: nt-spread
+status: draft
+title: Choose each digit freely below the digit of n
+gist: An entry is not divisible by the prime exactly if every digit of the lower number is at most the digit of
+  the upper one at the same place.
+body: |-
+  *The answer*
+
+  (a) If $n_0,\ldots,n_r$ are the digits of $n$ in base $p$, there are $(n_0+1)(n_1+1)\cdots(n_r+1)$ of them.
+
+  (b) For $n=ap^k-1$ with $1\le a\le p-1$ and $k\ge0$. As $n\ge1$, the case $a=1$, $k=0$ does not occur.
+
+  (c) For $n=p^k$ with $k\ge0$. For $n=1$ there is nothing between the first and the last.
+
+  *The argument*
+
+  *Step 1.* Let $0\le m\le n$. The prime $p$ does not divide $\binom nm$ if and only if every digit of $m$ is at most the digit of $n$ at the same place. By [[nt.primes.kummer]] $p$ does not divide it exactly if adding $m$ and $n-m$ in base $p$ gives no carry. If there is no carry, the digits add up place by place, so each digit of $m$ is at most that of $n$. If the digits of $m$ are at most those of $n$, then the differences of the digits are the digits of $n-m$, and nothing is carried.
+
+  *Step 2.* Exactly $(n_0+1)(n_1+1)\cdots(n_r+1)$ of the numbers $\binom nm$ with $0\le m\le n$ are not divisible by $p$. By the first step one has to choose digits $m_i$ with $0\le m_i\le n_i$. The choices are independent, and each choice gives a number $m\le n$.
+
+  *Step 3.* No entry of the row is divisible by $p$ exactly if $n=ap^k-1$ with $1\le a\le p-1$ and $k\ge0$. Let $r$ be the place of the leading digit $n_r\ge1$. The number $n$ itself is allowed as $m$. Suppose that some digit $n_i$ with $i<r$ is less than $p-1$. Then $m=(n_i+1)p^i$ is less than $n$, and its digit at the place $i$ is larger than $n_i$. So $p$ divides $\binom nm$. Hence all digits after the leading one are $p-1$, and $n+1=(n_r+1)p^r$. With $a=n_r+1\le p$ this is the stated form, where for $a=p$ one writes $p\cdot p^r=1\cdot p^{r+1}$. Conversely let $n+1=ap^k$ with $1\le a\le p-1$. The last $k$ digits of $n$ are $p-1$, and before them stands the single digit $a-1$, or nothing if $a=1$. So every $m\le n$ has digits that are at most those of $n$.
+
+  *Step 4.* All entries except the first and the last are divisible by $p$ exactly if $n=p^k$ with $k\ge0$. The first and the last entry are $1$, and for $n\ge1$ they are two entries. So the condition is that the product in the second step is $2$. This holds exactly if one digit of $n$ is $1$ and all others are $0$. $\blacksquare$
+
+  *Remarks*
+
+  For $p=2$ the answer to (b) is that all entries are odd exactly in the rows $n=2^k-1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.nt.spread.row
+requires:
+- atom: nt.primes.kummer
+  capability: apply
+  reason: The exponent of the prime is the number of carries.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $0\le m\le n$.
+  title: No carry means smaller digits
+- id: s2
+  output: Exactly $(n_0+1)(n_1+1)\cdots(n_r+1)$ of the numbers $\binom nm$ with $0\le m\le n$ are not divisible
+    by $p$.
+  title: Part (a)
+  after:
+  - s1
+- id: s3
+  output: No entry of the row is divisible by $p$ exactly if $n=ap^k-1$ with $1\le a\le p-1$ and $k\ge0$.
+  title: Part (b)
+  after:
+  - s2
+- id: s4
+  output: All entries except the first and the last are divisible by $p$ exactly if $n=p^k$ with $k\ge0$.
+  title: Part (c)
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N5Primes/Rows.lean
+  declaration: Arche.Lessons.Next.N5Primes.Rows.rows
+  scope: The three answers for every prime p and every n at least 1, with the digits of n as Mathlib's list of digits,
+    and the remark on p = 2. The steps are those of the prose, with Kummer's theorem imported from its certificate.
+    In step 1, that small digits give no carry is shown by induction on the place and not by first writing down
+    the digits of n - m.

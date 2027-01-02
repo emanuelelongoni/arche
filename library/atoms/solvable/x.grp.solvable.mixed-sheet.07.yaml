@@ -13,3 +13,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question counts homomorphisms from five groups to $C_6$, so the notion of a homomorphism is required.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The target group $C_6$ is cyclic, so the definition of a cyclic group must be available.
+- atom: grp.zoo.sl2-f3
+  capability: read
+  reason: One of the source groups is $SL_2(\mathbb{F}_3)$.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: Another source group is $GL_2(\mathbb{F}_3)$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The last source group is $Q_8$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: It defines the dihedral group $D_6$ as the symmetry group of the regular hexagon.

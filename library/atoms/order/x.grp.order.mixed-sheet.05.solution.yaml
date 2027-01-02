@@ -31,6 +31,25 @@ references:
 - grp.order.well-defined-map
 - tech.check-well-definedness
 - x.grp.order.well-defined-map.01
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Parts (d) and (g) rewrite $\sigma H=\tau H$ as $\sigma^{-1}\tau\in H$.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: In (d), equal cosets have $\operatorname{sgn}(\sigma)=\operatorname{sgn}(\tau)$ because the sign is a homomorphism with kernel $A_3$.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: Part (d) uses that $A_3$ is normal and that its two cosets form the quotient group $S_3/A_3$.
+- atom: grp.cosets.coset-multiplication-well-defined
+  capability: apply
+  reason: The induced map in (d) is a homomorphism because cosets of the normal subgroup $A_3$ multiply as in the quotient group.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Part (f) lists the conjugacy classes of $S_4$ by cycle type.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: Part (f) assigns orders $1,2,2,3,4$ to those cycle types by taking the lcm of their cycle lengths.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]]: in each part, two representatives of one class are compared.'

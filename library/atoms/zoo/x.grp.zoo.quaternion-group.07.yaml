@@ -15,3 +15,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The argument concerns elements $x,y$ of $Q_8$, so its definition supplies the ambient group of order $8$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis says that $x$ and $y$ have order $4$, so the definition of the order of an element is needed.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The missing step must compare the subgroups $\langle x\rangle$ and $\langle x,y\rangle$, so the definition of a generated subgroup is needed.

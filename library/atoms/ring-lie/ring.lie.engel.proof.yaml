@@ -54,3 +54,10 @@ lean:
   scope: A maximal proper subalgebra acts on the quotient and its common kernel is stable under the remaining generator.
     Lifting a quotient basis gives strict triangularity, then the numbered basis bounds the upper central series
     by the dimension.
+requires:
+- atom: ring.lie.algebra
+  capability: read
+  reason: It defines the subalgebras, ideals and representations of the argument.
+- atom: lin.spaces.quotient
+  capability: read
+  reason: The induction uses the action on a quotient space.

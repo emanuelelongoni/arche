@@ -1,0 +1,16 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: A rule for products
+  ask: What is the rule for products, and why does it have two forms?
+  say: $(a^2+b^2)(c^2+d^2) = (ac+bd)^2 + (ad-bc)^2$. With $-d$ for $d$ one gets $(ac-bd)^2 + (ad+bc)^2$.
+- part: Dividing by multiplying
+  ask: How can one remove the factor $m$ from $mp = x^2 + y^2$ by multiplying?
+  say: Multiply by $u^2 + v^2$ with $u \equiv x$ and $v \equiv y$ modulo $m$. Then both numbers of the product are divisible by $m$, and $m^2$ can be cancelled.
+- part: The smallest remainders
+  ask: Why does the multiple become smaller?
+  say: The remainders are at most $\frac m2$ in size, so $u^2 + v^2 \le \frac{m^2}2$. The new multiple is at most $\frac m2$.
+- part: Why it cannot stop too early
+  ask: In the step from $mp$ with $1 < m < p$, where does one need that $m$ is smaller than $p$?
+  say: If $m$ divided $x$ and $y$, then $m$ would divide $p$. For $1 < m < p$ this cannot be. For $m = 1$ one has arrived.
+- part: Where the same steps lead up
+  ask: Why does the descent fail for $x^2 + 5y^2$?
+  say: The estimate gives only $\frac{m^2}4 + 5\frac{m^2}4$, more than $m^2$. For $3$ the step from the multiple $2$ leads up to $3$.

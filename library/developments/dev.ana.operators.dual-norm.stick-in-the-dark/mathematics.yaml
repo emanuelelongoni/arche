@@ -140,21 +140,24 @@
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m9
   place: Problem 'How far away is a subspace?'
-  claim: >
-    H a closed subspace of a real normed space V, x outside of H, d the greatest lower bound of |x - h|, h in H. Every f
-    with |f| <= 1 that is 0 on H has |f(x)| <= d, some such f has f(x) = d. If |x - h| = |f(x)| for some h in H and some
-    such f, then |x - h| = d and |f(x)| is the largest value.
+  claim: >-
+    H a closed subspace of a real normed space V, x outside of H, d the greatest lower bound of |x - h|, h in H. Every f with |f| <= 1 that is 0 on H has
+    |f(x)| <= d, some such f has f(x) = d. If |x - h| = |f(x)| for some h in H and some such f, then |x - h| = d and |f(x)| is the largest value. The distance
+    need not be reached: in the real null sequences with the largest size of an entry as length, which is a complete space, there are a closed subspace
+    H and a point x outside of H such that to each point of H there is another point of H that is nearer to x.
   lean:
     path: lean/Arche/Developments/StickInTheDark/Claim9.lean
     declaration: Arche.Developments.StickInTheDark.Claim9.certificate
-    scope: All parts of the claim, for every real normed space and every closed subspace, by the argument of the page with
-      the space V/H. Also d > 0. The space V/H and the measurement on it come from the certificates of ana.operators.quotient
-      and ana.operators.dual-norm.
+    scope: All parts of the claim, for every real normed space and every closed subspace, by the argument of the page with the space V/H. Also d > 0. The
+      space V/H and the measurement on it come from the certificates of ana.operators.quotient and ana.operators.dual-norm. The example without a nearest
+      point is the kernel of f(x) = x_1/2 + x_2/4 + ... and the point (1, 0, 0, ...), at the distance 1/2; it is taken from the certificate of m8 of dev.ana.operators.quotient.free-rides.
+      The statement gives the subspace and the point as existing and does not name them. That in the plane or in any finite dimension there is a nearest
+      point is not part of the statement.
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m10
   place: Problem 'What all measurements agree on'
@@ -172,4 +175,24 @@
     - propext
     - Classical.choice
     - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m11
+  place: '''One direction at a time'', why a sequence of steps is not enough'
+  claim: >-
+    Let V be a real normed space without a finite basis. For every vector x, all directions y_1, y_2, ... and every n, some vector of V is not in the span
+    of x, y_1, ..., y_n. On the space of the real null sequences, with the largest size of an entry as length, no increasing sequence of subspaces with
+    finite bases covers the whole space. So for every x and every infinite sequence y_1, y_2, ... of directions there is a null sequence that lies in none
+    of the spans of x, y_1, ..., y_n.
+  lean:
+    path: lean/Arche/Developments/StickInTheDark/Claim11.lean
+    declaration: Arche.Developments.StickInTheDark.Claim11.certificate
+    scope: 'All parts of the claim, by Baire''s theorem from Mathlib: a complete space is not a countable union of closed sets without interior points.
+      The lemma behind it holds for every complete real normed space without a finite basis. That the null sequences have no finite basis is proved with
+      the functional that does not reach its norm. The certificate does not say anything about Hahn and Banach, nor that in some other spaces without a
+      finite basis (such as the finite lists) an infinite sequence of steps is enough.'
+    status: certified
+    axioms:
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

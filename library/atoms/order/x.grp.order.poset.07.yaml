@@ -22,3 +22,13 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The listed steps test subgroups through closure under products and inverses and through their identity.
+- atom: grp.foundations.subgroup-identity
+  capability: read
+  reason: It shows that every subgroup contains the identity, so the claim that a proper subgroup omits it is false.
+- atom: grp.order.supremum
+  capability: read
+  reason: Line G speaks of the union as the supremum among subgroups, so the notion of supremum is needed.

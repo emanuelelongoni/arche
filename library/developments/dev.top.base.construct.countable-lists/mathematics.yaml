@@ -28,8 +28,7 @@
   lean:
     path: lean/Arche/Developments/CountableLists/Claim2.lean
     declaration: Arche.Developments.CountableLists.Claim2.certificate
-    scope: The whole claim, for intervals with ends a < b. The remark that balls with rational centre and radius are not
-      needed is not a mathematical statement and is left out; the proof uses only intervals with rational ends.
+    scope: The whole claim, for intervals with ends a < b.
     status: certified
     axioms:
     - propext
@@ -97,3 +96,13 @@
     - Classical.choice
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"From points to sets", the ball with two tasks'
+  claim: Let d be a distance, d(x, a) = t, r > 0 and e > 0. If t < r, then x lies in B(a, r). If t + r <= e, then B(a, r)
+    is contained in B(x, e). If t < r and 2r <= e, both hold. In the plane with the Euclidean distance B(a, r) is contained
+    in B(x, e) only if t + r <= e, and B(a, e) is contained in B(x, e) only if a = x.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopBaseConstructCountableLists1/Balls.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopBaseConstructCountableLists1.Balls.certificate
+    scope: "All three metric implications and both planar necessary conditions, using the complex plane with its Euclidean metric. The boundary argument includes coincident centers and equality of the radius sum with the outer radius."

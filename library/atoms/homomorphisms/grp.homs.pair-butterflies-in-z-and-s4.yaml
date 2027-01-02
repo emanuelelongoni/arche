@@ -45,3 +45,25 @@ references:
 - grp.cosets.index-two-normal
 - grp.cosets.lagrange
 - grp.foundations.lattice-of-z
+requires:
+- atom: grp.foundations.lattice-of-z
+  capability: apply
+  reason: In the integers, the intersections and sums of the subgroups $m\mathbb{Z}$ are found as least common multiples and greatest common divisors.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: In $S_4$ the subgroups such as $A_0(A \cap B)$ are products of one subgroup with another.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The elements of $A$, $B$ and their subgroups in $S_4$ are written in cycle notation.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: It shows that $V_4$ is normal in $A$ and that $B_0$ is normal in $B$, each having index $2$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of $A \cap B_0$ divides both $8$ and $3$, so that subgroup is trivial.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Each case builds three quotient groups and compares their cosets.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Sending an element of $A \cap B$ to its coset is onto with kernel $(A_0 \cap B)(A \cap B_0)$, which gives the isomorphisms from the middle quotient.

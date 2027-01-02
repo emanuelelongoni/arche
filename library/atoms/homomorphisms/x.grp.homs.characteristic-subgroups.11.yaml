@@ -18,3 +18,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The four claims ask whether specified subgroups are characteristic.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The settings $G=A\times B$ and $G\times G$ use the direct product.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Part (b) says that $A$ and $B$ are finite of coprime orders, so group order is needed.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (c) starts with an abelian group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (c) speaks of elements of finite order.

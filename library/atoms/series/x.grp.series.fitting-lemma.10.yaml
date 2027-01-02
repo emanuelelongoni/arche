@@ -18,3 +18,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (a) begins with an abelian group, and the addition and commutativity of endomorphisms use that setting.
+- atom: grp.series.sum-of-endomorphisms
+  capability: read
+  reason: Part (a) explicitly uses the sum of endomorphisms introduced in this lesson.
+- atom: ring.divisors.ring
+  capability: read
+  reason: Part (a) asks that the operations form a ring with identity, so the ring axioms must be known.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Parts (b) to (d) use the cyclic groups $C_{p^k}$ and $C_6$.
+- atom: grp.series.normal-endomorphism
+  capability: read
+  reason: Part (c) and part (d) speak of nilpotent endomorphisms.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Part (c) and part (d) speak of automorphisms of a cyclic group.

@@ -19,18 +19,25 @@ techniques:
 - atom: tech.argue-one-prime-at-a-time
   citation: '[[tech.argue-one-prime-at-a-time]] in (b) and (c): each congruence is split into its prime-power
     parts, the parts for each prime are compared, and the system is reassembled. Part (a) builds the idempotents
-    of Proof C of [[grp.products.crt]], a move this registry does not yet record.'
+    of the explicit-inverse proof of [[grp.products.crt]], a move this registry does not yet record.'
 references:
 - grp.abelian.primary-decomposition
 - grp.products.crt
 - grp.products.crt-congruences
 - grp.products.eg-solve-by-idempotents
 - tech.argue-one-prime-at-a-time
+requires:
+- atom: grp.products.crt-congruences
+  capability: apply
+  reason: The Chinese remainder theorem explains why the constructed residue gives the whole class modulo $180$ and why the reduced system in part (b) gives one class modulo $30$.
+- atom: nt.division.congruence
+  capability: apply
+  reason: Combining the residues $45$, $100$ and $36$ and splitting the congruences modulo $10$ and $15$ uses that congruence is respected by sums and products.
 annotations:
   technique_note:
   - '[[tech.argue-one-prime-at-a-time]] in (b) and (c): each congruence is split into its prime-power
     parts, the parts for each prime are compared, and the system is reassembled. Part (a) builds the idempotents
-    of Proof C of [[grp.products.crt]], a move this registry does not yet record.'
+    of the explicit-inverse proof of [[grp.products.crt]], a move this registry does not yet record.'
   related_uses:
   - '[[grp.products.eg-solve-by-idempotents]]; Exercise 11, which proves the pattern of (b) and (c) in
     general; [[grp.abelian.primary-decomposition]].'

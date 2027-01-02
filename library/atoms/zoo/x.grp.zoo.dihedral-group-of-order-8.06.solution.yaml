@@ -17,11 +17,35 @@ references:
 - grp.cosets.quotient-group
 - grp.homs.homomorphism
 - grp.zoo.d4-quotient-by-centre
+requires:
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: The correction uses that the order of $gN$ in $G/N$ is the least $k \ge 1$ with $g^k \in N$, so $(rZ)^2 = r^2 Z = Z$ gives order $2$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The identity $(rZ)^2 = r^2 Z$ is the multiplication of cosets in the quotient group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The words 'the order of $r$' and 'order $2$' use the definition of the order of an element.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The facts $r^2 \in Z(D_4)$ and that $D_4$ is not abelian come from the description of $D_4$.
+- atom: grp.zoo.d4-quotient-by-centre
+  capability: apply
+  reason: The conclusion uses that $D_4 / Z(D_4) \cong V_4$.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: The remark that the quotient could not be cyclic because a group whose central quotient is cyclic is abelian uses this theorem.
 annotations:
   technique_note:
-  - None from the registry. Each step is tested against the definition of the order of an element in a
-    quotient.
+  - None from the registry. Each step is tested against the definition of the order of an element in a quotient.
   related_uses:
-  - The same slip turns up in any computation in a quotient group ([[grp.cosets.quotient-group]]); the
-    correct statement, that the order of $gN$ divides the order of $g$, is the case of a homomorphism
-    $G \to G/N$ of the fact that orders can only drop under homomorphisms ([[grp.homs.homomorphism]]).
+  - The same slip turns up in any computation in a quotient group ([[grp.cosets.quotient-group]]); the correct statement,
+    that the order of $gN$ divides the order of $g$, is the case of a homomorphism $G \to G/N$ of the fact that
+    orders can only drop under homomorphisms ([[grp.homs.homomorphism]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B16.lean
+  declaration: Arche.Lessons.Sol.L8.B16.wrongStepIsThree
+  scope: Steps (1) and (4) hold and step (3) fails because rZ has order 2; for any group the powers criterion and
+    the divisibility of the order of gN; the quotient is not cyclic, is isomorphic to C2 x C2, and D4 is not abelian.
+    Also the general fact that a cyclic central quotient forces a group to be abelian.

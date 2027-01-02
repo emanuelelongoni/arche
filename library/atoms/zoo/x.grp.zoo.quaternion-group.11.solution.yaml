@@ -23,10 +23,34 @@ techniques: []
 references:
 - grp.cosets.dedekind-group
 - grp.zoo.q8-hamiltonian
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The computation $(g, u)(x, t)(g, u)^{-1} = (g x g^{-1}, t)$ uses the componentwise product and inverse in the direct product.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The lemma and both conclusions test normality by requiring that $gHg^{-1}$ or the listed conjugates stay inside the subgroup.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: The cyclic subgroups $\langle (x,t)\rangle$ and $\langle (A,1)\rangle$ are treated as the sets of their powers in the calculation.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The element $(A,1)$ is shown to have order $4$ by listing its powers before its generated subgroup is formed.
+- atom: grp.zoo.q8-hamiltonian
+  capability: apply
+  reason: It says $gxg^{-1}$ is $x$ or $x^{-1}$ for every $g,x\in Q_8$, which is the split in the $C_2$ calculation.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The value $(BAB^{-1},1)=(-A,1)$ and the orders of $\pm A$ come from the multiplication of $Q_8$.
 annotations:
   technique_note:
-  - None from the registry. The solution reduces normality of all subgroups to normality of cyclic ones
-    and then conjugates by components.
+  - None from the registry. The solution reduces normality of all subgroups to normality of cyclic ones and then
+    conjugates by components.
   related_uses:
-  - The same reduction to cyclic subgroups is Proof B of [[grp.zoo.q8-hamiltonian]]. The full classification
+  - The same reduction to cyclic subgroups is the conjugate proof of [[grp.zoo.q8-hamiltonian]]. The full classification
     of finite Hamiltonian groups, $Q_8 \times C_2^m \times$ (abelian of odd order), belongs with [[grp.cosets.dedekind-group]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B26.lean
+  declaration: Arche.Lessons.Sol.L8.B26.sol11
+  scope: The lemma for every group in Type; every subgroup of Q8 x C2 is normal, the group has order 16 and is non-abelian;
+    in Q8 x C4 the cyclic subgroup of (A,1) has the four listed elements and is not normal, with the listed conjugate.

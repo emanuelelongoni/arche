@@ -1,0 +1,20 @@
+id: ana.measure.missing-coefficients
+kind: statement
+cluster: ana-measure
+status: draft
+title: Not every null sequence belongs to a function
+gist: Some sequence with limit 0 is not the sequence of Fourier coefficients of any integrable function.
+body: |-
+  For a measurable function $f:\mathbb R\to\mathbb C$ with period $1$ and $\int_0^1|f|<\infty$ let $\hat f(n)=\int_0^1f(x)e^{-2\pi inx}\,dx$ for $n\in\mathbb Z$.
+
+  (a) (Riemann and Lebesgue) $\hat f(n)\to0$ for $|n|\to\infty$.
+
+  (b) There are complex numbers $c_n$, $n\in\mathbb Z$, with $c_n\to0$ for $|n|\to\infty$ such that no such $f$ has $\hat f(n)=c_n$ for all $n$.
+source:
+  path: docs/proposals/levels/designs/banach.yaml
+  original: true
+references: []
+requires:
+- atom: ana.fourier.divergence
+  capability: read
+  reason: Know the partial sums of a Fourier series.

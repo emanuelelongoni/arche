@@ -1,0 +1,59 @@
+id: mod.grid.certificate.proof
+kind: proof
+cluster: mod-grid
+status: draft
+title: A row of the elimination, divided by what could not be divided out
+gist: In the diagonal form the obstacle is an entry that does not divide its right side, or a zero row with a right
+  side other than 0, and a fraction of the same row of the matrix that did the elimination is the certificate.
+body: |-
+  *The argument*
+
+  Let $PAQ=D$ be a diagonal form with invertible $P,Q$, with the nonzero entries $a_1,\dots,a_r$ and $a_i\mid a_{i+1}$. Let $p_i$ be the rows of $P$ and $c=Pb$. With $x=Qy$ the system $Ax=b$ becomes $Dy=c$, that is, $a_iy_i=c_i$ for $i\le r$ and $0=c_i$ for $i>r$.
+
+  *Step 1.* If $Ax=b$ with $x\in R^n$, then both conditions hold, since $ub=(uA)x$.
+
+  *Step 2.* If both conditions hold, there is a solution. For $i\le r$ let $u=\frac1{a_i}p_i$. Then $uA=\frac1{a_i}p_iA$ is $\frac1{a_i}$ times the row $i$ of $DQ^{-1}$, so it is the row $i$ of $Q^{-1}$, and its entries lie in $R$. By condition 2 $\frac{c_i}{a_i}=ub\in R$. For $i>r$ we have $p_iA=0$, so $c_i=p_ib=0$ by condition 1. So $Dy=c$ has a solution in $R^n$.
+
+  *Step 3.* If $R$ is not a field, then condition 2 implies $c_i=0$ for $i>r$. Otherwise take $q\in R$ that is neither $0$ nor a unit, and $u=\frac1{qc_i}p_i$. Then $uA=0$, and $ub=\frac1q\notin R$, against condition 2. In Step 2 condition 1 was used only here.
+
+  *Step 4.* Part (c) holds. As $Ax=b$ has a solution in $K^n$, we have $c_i=0$ for $i>r$. Let $Ax-b$ be divisible by $a_r$, and $y=Q^{-1}x$. Then $a_iy_i-c_i$ is divisible by $a_r$, hence by $a_i$, for $i\le r$. So $a_i\mid c_i$, and $Dy=c$ has a solution. $\blacksquare$
+
+  *Remarks*
+
+  Over a field condition 2 says nothing. So in (b) the condition on $R$ is needed.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: mod.grid.certificate
+requires:
+- atom: mod.pid.smith
+  capability: apply
+  reason: The diagonal form of the matrix.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $Ax=b$ with $x\in R^n$, then both conditions hold, since $ub=(uA)x$.
+  title: A solution excludes certificates
+- id: s2
+  output: If both conditions hold, there is a solution.
+  title: Rows that give the certificate
+- id: s3
+  output: If $R$ is not a field, then condition 2 implies $c_i=0$ for $i>r$.
+  title: Condition 2 alone
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: One modulus
+lean:
+  path: lean/Arche/Lessons/Next/N9Grid/Certificate.lean
+  declaration: Arche.Lessons.Next.N9Grid.Certificate.certificate
+  scope: Parts (a), (b) and (c), for every field of fractions K of R, by the four steps of the prose with the rows
+    p_i/a_i and p_i/(q c_i) as certificates. In (c) the diagonal form is an arbitrary one whose entries are numbered
+    from 0, r is the number of its nonzero entries, and r > 0 is proved from A ≠ 0; (b) is stated as an equivalence.
+    The closing remark on fields is the separate theorem Certificate.remark, with the equation 0x = 1 as the example.

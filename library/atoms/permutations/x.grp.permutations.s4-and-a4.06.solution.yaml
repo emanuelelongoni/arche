@@ -3,7 +3,7 @@ kind: solution
 cluster: permutations
 status: draft
 body: |-
-  **Answer.** (a) $\varphi((1\,3)) = \varphi((1\,2\,3\,4)) = \varphi((2\,4)) = (\pi_1\,\pi_3)$, and $\varphi((1\,4\,2)) = (\pi_1\,\pi_3\,\pi_2)$. (b) Six subgroups: $V$ (order $4$, corresponding to $\lbrace e \rbrace$); $V \cup (1\,2)V$, $V \cup (1\,3)V$, $V \cup (2\,3)V$ (order $8$, corresponding to $\langle (\pi_2\,\pi_3) \rangle$, $\langle (\pi_1\,\pi_3) \rangle$, $\langle (\pi_1\,\pi_2) \rangle$); $A_4$ (order $12$, corresponding to $\langle (\pi_1\,\pi_2\,\pi_3) \rangle$); $S_4$ (corresponding to $\operatorname{Sym}(\Pi)$).
+  **Answer.** (a) $\varphi((1\,3)) = \varphi((1\,2\,3\,4)) = \varphi((2\,4)) = (\pi_1\,\pi_3)$, and $\varphi((1\,4\,2)) = (\pi_1\,\pi_3\,\pi_2)$. (b) Six subgroups: $V$ (order $4$, corresponding to $\lbrace e \rbrace$); $V \cup (1\,2)V$, $V \cup (1\,3)V$, $V \cup (2\,3)V$ (order $8$, corresponding to $\langle (\pi_2\,\pi_3) \rangle$, $\langle (\pi_1\,\pi_3) \rangle$, $\langle (\pi_1\,\pi_2) \rangle$); $A_4$ (order $12$, corresponding to $\langle (\pi_1\,\pi_2\,\pi_3) \rangle$); $S_4$ (order $24$, corresponding to $\operatorname{Sym}(\Pi)$).
 
   (a) $(1\,3)$ carries $\pi_1 = 12 \mid 34$ to $32 \mid 14 = \pi_3$, $\pi_3 = 14 \mid 23$ to $34 \mid 21 = \pi_1$, and $\pi_2 = 13 \mid 24$ to $31 \mid 24 = \pi_2$. The elements $(1\,2\,3\,4)$ and $(2\,4)$ lie in the same coset $(1\,3)V$ ([[grp.permutations.eg-cosets-of-v-in-s4]]), and elements of one coset of the kernel have the same image, so they also give $(\pi_1\,\pi_3)$. For $(1\,4\,2)$: $\pi_1 = 12 \mid 34 \mapsto 41 \mid 32 = \pi_3$, $\pi_3 = 14 \mid 23 \mapsto 42 \mid 13 = \pi_2$, $\pi_2 = 13 \mid 24 \mapsto 43 \mid 12 = \pi_1$; so $\pi_1 \mapsto \pi_3 \mapsto \pi_2 \mapsto \pi_1$.
 
@@ -21,6 +21,25 @@ references:
 - grp.permutations.eg-cosets-of-v-in-s4
 - grp.permutations.s4-modulo-v4
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.permutations.eg-cosets-of-v-in-s4
+  capability: apply
+  reason: The table gives the cosets of $V$ that represent the images of the listed permutations and the stabilisers used in the second part.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: Two elements in the same coset of the kernel have the same image, so the other elements of that coset give the same permutation.
+- atom: grp.permutations.s4-modulo-v4
+  capability: apply
+  reason: The map in the question is onto with kernel $V$ by the theorem identifying the quotient by $V$ with the pairing action.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The subgroups of $S_4$ containing $V$ correspond to the subgroups of the image under the correspondence theorem.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: The six subgroups of the copy of $S_3$ on the three pairings are listed by the subgroup theorem for $S_3$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Cycle notation on the pairings and on the points is used throughout the computations.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]].'

@@ -12,3 +12,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.template
+  capability: read
+  reason: The bracket $[\, a \mid \lvert a \rvert = m,\ a^n = e \,]$ is a template whose fitting groups are sought.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The condition $\lvert a \rvert = m$ in the template uses the order of an element.

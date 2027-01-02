@@ -15,3 +15,13 @@ references:
 - grp.classification.order-up-to-7
 - grp.cosets.false-distributive-law-for-products
 - grp.order.eg-diamonds-among-normal-subgroups
+requires:
+- atom: grp.order.subgroup-lattice
+  capability: apply
+  reason: The computation takes meets in $\operatorname{Sub}(V_4)$ as intersections and joins as generated subgroups.
+- atom: grp.order.eg-diamonds-among-normal-subgroups
+  capability: apply
+  reason: It shows that $\operatorname{Sub}(V_4)$ is the diamond $M_3$, which gives all the meets and joins used.
+- atom: grp.order.distributive-lattice
+  capability: apply
+  reason: The witness is that the two sides of the distributive law differ for $\langle a \rangle$, $\langle b \rangle$ and $\langle ab \rangle$.

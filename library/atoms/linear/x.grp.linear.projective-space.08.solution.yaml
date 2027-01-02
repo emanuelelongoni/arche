@@ -13,8 +13,8 @@ source:
 solves: x.grp.linear.projective-space.08
 techniques:
 - atom: tech.count-orbits-by-averaging
-  citation: '[[tech.count-orbits-by-averaging]], read backwards: the number of orbits is known and the
-    sum of fixed points is wanted.'
+  citation: '[[tech.count-orbits-by-averaging]], read backwards: the number of orbits is known and the sum of fixed
+    points is wanted.'
 references:
 - grp.actions.derangement-exists
 - grp.actions.orbit-counting
@@ -22,11 +22,30 @@ references:
 - grp.linear.sl-two-transitive-on-points
 - tech.count-orbits-by-averaging
 - x.grp.linear.projective-line.09
+requires:
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: It converts the sums of $\mathrm{fix}(g)$ and $\mathrm{fix}(g)^2$ into the numbers of orbits on $X$ and on $X\times X$.
+- atom: grp.permutations.k-transitive
+  capability: read
+  reason: The definition of $2$-transitivity is used to see that the pairs of distinct points form one orbit and that the action is transitive.
+- atom: grp.linear.sl-two-transitive-on-points
+  capability: apply
+  reason: Since $GL_3(\mathbb F_2)=SL_3(\mathbb F_2)$, it makes the action on the seven projective points $2$-transitive.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: It evaluates $|GL_3(\mathbb F_2)|=(8-1)(8-2)(8-4)=168$, which is needed for the counts in (b).
 annotations:
   technique_note:
-  - '[[tech.count-orbits-by-averaging]], read backwards: the number of orbits is known and the sum of
-    fixed points is wanted.'
+  - '[[tech.count-orbits-by-averaging]], read backwards: the number of orbits is known and the sum of fixed points
+    is wanted.'
   related_uses:
-  - The second formula is [[grp.actions.orbits-on-pairs]]; the same check is made for $PGL_2(\mathbb{F}_q)$
-    on the projective line in [[x.grp.linear.projective-line.09]]; an element fixing no point exists in
-    every transitive action on more than one point ([[grp.actions.derangement-exists]]).
+  - The second formula is [[grp.actions.orbits-on-pairs]]; the same check is made for $PGL_2(\mathbb{F}_q)$ on the
+    projective line in [[x.grp.linear.projective-line.09]]; an element fixing no point exists in every transitive
+    action on more than one point ([[grp.actions.derangement-exists]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B34.lean
+  declaration: Arche.Lessons.Sol.L4.B34.s08
+  scope: Part (a) for every finite group acting 2-transitively on a finite set with at least two elements, and the
+    numbers of elements of GL_3(F_2) fixing 7, 3, 1 and 0 nonzero vectors (1, 21, 98, 48) with group order 168.
+    The counts in (b) are found by exhaustive computation rather than from (a).

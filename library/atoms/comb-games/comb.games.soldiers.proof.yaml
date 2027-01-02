@@ -25,6 +25,16 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: comb.games.solitaire
+  capability: read
+  reason: The proof uses the legal peg-solitaire jump from a point over its neighbour to the third point and the resulting change of pegs.
+- atom: ana.series.sum
+  capability: read
+  reason: The total weight of all points with $y\le0$ is evaluated as the infinite sum $\sum_{k\ge5}w^k\Bigl(1+2\sum_{x\ge1}w^x\Bigr)$.
+- atom: ana.series.ratio-root
+  capability: apply
+  reason: Because $0<w<1$, the ratio test justifies the convergence of the geometric series over the points below the line.
 proves: comb.games.soldiers
 parts:
 - id: idea
@@ -50,6 +60,12 @@ hypotheses:
 - hypothesis: There are finitely many pegs.
   used_in:
   - s3
+techniques:
+- atom: tech.find-an-invariant-of-the-moves
+  citation: Each point has a weight, and no jump makes the sum over all pegs larger. Finitely many pegs below the
+    line weigh less than $1$ together, and a peg on the goal alone weighs $1$.
+  distance: 1
+  span: whole
 lean:
   path: lean/Arche/Lessons/Games/Soldiers.lean
   declaration: Arche.Lessons.Games.Soldiers.soldiers

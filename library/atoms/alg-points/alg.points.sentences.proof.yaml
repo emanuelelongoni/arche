@@ -1,0 +1,65 @@
+id: alg.points.sentences.proof
+kind: proof
+cluster: alg-points
+status: draft
+title: Four rules make a lattice
+gist: The four rules after the deduction theorem say that "or" is a supremum and "not" turns the order round, and
+  in every Boolean algebra the axioms have the value 1.
+body: |-
+  *The argument*
+
+  The letters (a) to (d) in this proof mean the parts of [[logic.models.deduction]], if they are not called parts of the claim. By (a) $\vdash A\to B$ is the same as $A\vdash B$.
+
+  *Step 1.* The relation $A\vdash B$ is reflexive and transitive. So the classes are ordered by $[A]\le[B]$ if $A\vdash B$. By (c) $A\vdash B$ implies $\neg B\vdash\neg A$, and by (b) $\neg\neg A$ is equivalent to $A$. So $[A]\mapsto[\neg A]$ is well defined, turns the order round and is its own inverse. If $\vdash A$, then $B\vdash A$ for all $B$, so $[A]$ is the greatest element. Conversely, if $[A]$ is the greatest element, then $p\to p\vdash A$. Since $\vdash p\to p$, also $\vdash A$.
+
+  *Step 2.* $[A\vee B]$ is the supremum of $[A]$ and $[B]$. By (b) $A\vdash\neg\neg A$ and $\neg\neg A\vdash\neg A\to B$, so $A\vdash A\vee B$. By the first axiom $B\vdash\neg A\to B$. Let $A\vdash C$ and $B\vdash C$. From $\neg A\to B$ and $B\to C$ one derives $\neg A\to C$. With $A\to C$ and (d) one gets $C$. So $A\vee B\vdash C$. Next, $A\to\neg B$ and $\neg\neg A\to\neg B$ are equivalent, and the second one is $\neg A\vee\neg B$. So $[A\wedge B]$ is the image of the supremum of $[\neg A]$ and $[\neg B]$ under the map of Step 1, and this is the infimum of $[A]$ and $[B]$.
+
+  *Step 3.* The lattice is distributive. By (c) and (b) $A,B\vdash\neg(A\to\neg B)$, that is, $A,B\vdash A\wedge B$. Let $D$ be $(A\wedge B)\vee(A\wedge C)$. Then $A,B\vdash D$ and $A,C\vdash D$. So from $A$ and $B\vee C$, which is $\neg B\to C$, one derives $\neg B\to D$ and $B\to D$, and by (d) $D$. So $[A]\wedge([B]\vee[C])\le[D]$. The other inequality holds in every lattice. Finally $A\vee\neg A$ is $\neg A\to\neg A$, which can be derived. So $[A]\vee[A]'=1$, and with the map of Step 1 $[A]\wedge[A]'=0$. This is part (a) of the claim.
+
+  *Step 4.* Let $f:P\to B$ be a map to a Boolean algebra. Define $e(A)\in B$ by $e(p)=f(p)$, $e(\neg A)=e(A)'$ and $e(A\to C)=e(A)'\vee e(C)$. Note that $x'\vee y=1$ says $x\le y$. With $a=e(A)$, $b=e(B)$ and $c=e(C)$ the axioms have the value $1$. For the first one $a\le b'\vee a$. For the second one $a'\vee b'\vee c\le(a\wedge b')\vee a'\vee c$, and both sides are equal. For the third one $a\vee b'\le b'\vee a$. If $e(A)=1$ and $e(A\to C)=1$, then $e(C)=1$. So all formulas that can be derived have the value $1$, and $A\vdash C$ implies $e(A)\le e(C)$. So $[A]\mapsto e(A)$ is well defined. It respects complements. The class of $A\vee C$ goes to $e(A)''\vee e(C)=e(A)\vee e(C)$, and $\wedge$ is expressed by the other two. The classes of the letters generate $\mathcal L$, since $[A\to C]=[A]'\vee[C]$. So the homomorphism is unique. This is part (b) of the claim.
+
+  *Step 5.* For $B=\{0,1\}$ the maps $f$ are the valuations, and $e(A)=1$ says that $A$ is true. In particular $0\ne1$ in $\mathcal L$. If $F$ is an ultrafilter, the map that is $1$ on $F$ and $0$ outside is a homomorphism $\mathcal L\to\{0,1\}$, and conversely each homomorphism $\varphi$ gives the ultrafilter $\varphi^{-1}(1)$. So by part (b) the ultrafilters correspond to the valuations, and $[A]\in F$ says that $A$ is true for $v_F$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: alg.points.sentences
+requires:
+- atom: logic.models.deduction
+  capability: apply
+  reason: The deduction theorem and the four rules.
+- atom: grp.order.distributive-lattice
+  capability: apply
+  reason: Boolean algebras.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The relation $A\vdash B$ is reflexive and transitive.
+  title: An order
+- id: s2
+  output: $[A\vee B]$ is the supremum of $[A]$ and $[B]$.
+  title: Suprema and infima
+  after:
+  - s1
+- id: s3
+  output: The lattice is distributive.
+  title: Boolean
+  after:
+  - s2
+- id: s4
+  output: Let $f:P\to B$ be a map to a Boolean algebra.
+  title: Values in a Boolean algebra
+- id: s5
+  output: For $B=\{0,1\}$ the maps $f$ are the valuations, and $e(A)=1$ says that $A$ is true.
+  title: Ultrafilters
+  after:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Next/N9Points/Sentences.lean
+  declaration: Arche.Lessons.Next.N9Points.Sentences.sentences
+  scope: All three parts for any set of letters that is not empty, in the five steps of the prose; 0 and 1 are different
+    in the algebra is included. The rules (b), (c), (d) of logic.models.deduction are carried over from its certificate,
+    whose letters are the natural numbers, by putting formulas for the letters; its part (a) is proved again for
+    any letters. A derivation is an inductive relation, as in that certificate, not a list of lines.

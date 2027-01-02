@@ -17,3 +17,10 @@ references:
 - grp.foundations.finite-group-is-torsion
 - grp.foundations.order-of-element
 - grp.zoo.units-mod-n
+requires:
+- atom: grp.zoo.units-mod-n
+  capability: read
+  reason: The residues coprime to $15$ are identified as a group of order $8$ under multiplication by the unit-group construction.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: For $2,7,8,13$ the fact that their order divides $4$ comes from the criterion in the definition of the order of an element.

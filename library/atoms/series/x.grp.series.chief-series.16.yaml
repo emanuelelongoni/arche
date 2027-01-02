@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $P$ is assumed normal in $G$, so the normality condition belongs to the question.
+- atom: grp.series.chief-series
+  capability: read
+  reason: The claim is about every chief factor $H/K$ of $G$, so the definition of chief factors is needed.
+- atom: grp.series.centraliser-of-a-chief-factor
+  capability: read
+  reason: The conclusion $P\le C_G(H/K)$ uses the centraliser of a chief factor, whose definition is given there.

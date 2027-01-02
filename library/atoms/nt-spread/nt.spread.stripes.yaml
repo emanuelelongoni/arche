@@ -1,0 +1,24 @@
+id: nt.spread.stripes
+kind: statement
+cluster: nt-spread
+status: draft
+title: The large primes in the middle binomial coefficient
+gist: A prime above the square root of 2n divides the middle binomial coefficient or not according to the parity
+  of one quotient.
+body: |-
+  Let $n\ge1$ be an integer and let $p$ be a prime with $p^2>2n$. Then the exponent of $p$ in $\binom{2n}n$ is $1$ if $\bigl\lfloor\frac{2n}p\bigr\rfloor$ is odd, and $0$ if it is even.
+
+  In other words, such a prime divides $\binom{2n}n$ exactly if there is an integer $k\ge1$ with
+  $$\frac nk<p\le\frac{2n}{2k-1}.$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.division.exponent
+  capability: read
+  reason: The exponent of a prime in a number is what is determined.
+relations:
+- relation: generalises
+  target: nt.primes.central-binomial
+  reason: Part (d) there is the case in which the quotient is two.

@@ -18,6 +18,16 @@ references:
 - grp.homs.false-aut-of-product
 - grp.products.aut-of-coprime-product
 - grp.products.false-automorphisms-preserve-factors
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The theorem compares $\operatorname{Aut}(G) \times \operatorname{Aut}(H)$ with $\operatorname{Aut}(G \times H)$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The automorphisms $\alpha \times \beta$ act on the direct product $G \times H$ entry by entry.
+- atom: grp.products.factors-in-product
+  capability: read
+  reason: Part 2 is a condition on the images of the subgroups $G \times 1$ and $1 \times H$.
 relations:
 - relation: illuminates
   target: grp.homs.false-aut-of-product

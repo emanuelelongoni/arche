@@ -20,3 +20,22 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: All six parts concern maps from or to the free groups $F(a,b)$ and $F(a,b,c)$.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: The phrases maps onto and quotient require surjective homomorphisms to be understood.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Part (b) asks whether $F(a,b)$ maps onto $S_n$ for every $n\ge1$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (d) asks whether $F(a,b,c)$ is isomorphic to a subgroup of $F(a,b)$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Parts (e) and (f) concern $\mathbb{Z}\times\mathbb{Z}$ and $\mathbb{Z}\times\mathbb{Z}\times\mathbb{Z}$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Parts (e) and (f) ask whether the displayed direct products are quotients of $F(a,b)$.

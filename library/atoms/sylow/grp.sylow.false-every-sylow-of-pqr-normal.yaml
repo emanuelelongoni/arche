@@ -13,3 +13,10 @@ source:
 references:
 - grp.sylow.order-30
 - grp.sylow.order-pqr
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The assertion quantifies over every Sylow subgroup of a group of order $pqr$, so the notion of a Sylow subgroup is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The assertion says each Sylow subgroup is normal, which requires the definition of a normal subgroup.

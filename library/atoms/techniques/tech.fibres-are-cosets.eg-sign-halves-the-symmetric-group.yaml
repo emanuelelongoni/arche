@@ -20,3 +20,13 @@ references:
 - grp.homs.order-of-image-finite-domain
 - grp.permutations.alternating-group
 - grp.permutations.sign
+requires:
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: A permutation is even exactly when its sign is $1$, so the fibre over $1$ is the alternating group.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The sign map from $S_n$ to the two values $1$ and $-1$ is a homomorphism, and a transposition has value $-1$, making it onto.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: It turns the two fibres of the sign map into a coset of $A_n$ equal to $A_n$ and the other coset represented by a transposition.

@@ -7,6 +7,8 @@ purpose: >-
   For a reader who knows cosets and Lagrange's theorem: how one chosen element in each coset gives every element of the
   group two coordinates, how such choices multiply along a chain of subgroups, and what keeps the coordinates from
   multiplying as the elements do.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.cosets.coset-equality, capability: apply}
   - {atom: grp.cosets.left-cosets-partition, capability: apply}
@@ -51,6 +53,8 @@ A set $T \subseteq G$ is a left transversal of $H$ exactly when every $g$ in $G$
 So the definition asks for just what is needed: one point in each coset means one name for each element. We have shown one half. For the other half, suppose that every $g$ has exactly one name $th$. The names tell us that $g$ lies in $tH$, so each coset contains some $t$. And if $t$ and $t'$ lie in the same coset, then $t' = th$ for some $h$. So $t'$ has the names $t' \cdot e$ and $t \cdot h$, and they must agree. Hence $t = t'$.
 
 One may always choose. If there are infinitely many cosets and no rule picks the points, one needs the axiom of choice for it. For the integers there is a rule, and it is division with remainder.
+
+::live grp-cosets/own-points groups=s3,z12,d4z
 
 ::drills two-names
 
@@ -110,7 +114,7 @@ $$(1\,2\,3\,4) = (1\,4)(1\,3)(1\,2) .$$
 There are $4 \cdot 3 \cdot 2 = 24$ such products, as many as there are permutations. And we have learned on the way that a permutation of four things needs at most three transpositions. To find them we put $4$ right first, then $3$, then $2$. So this is a way to [sort][^sort].
 
 [^sort]: ![sort]
-  Four choices, then three, then two. The dark path is $(1\,2\,3\,4)$.
+  Four choices, then three, then two. The strong path is $(1\,2\,3\,4)$.
 
 ::drills three-factors
 
@@ -151,7 +155,7 @@ This is what you guessed about the clock.
 :::pause no
 Is there a transversal of $60\mathbb{Z}$ in $\mathbb{Z}$ that is a subgroup? You may pick any sixty numbers, one from each coset.
 +++
-A transversal has sixty elements, and a subgroup of $\mathbb{Z}$ with an element $x \neq 0$ contains all multiples of $x$, which are infinitely many. So there is no way to tell the time without carrying.
+A transversal has sixty elements, so it contains some $x \neq 0$. If the sum of two of its elements were always one of them, it would contain $x, 2x, 3x, \dots$, which are infinitely many. So no transversal is a subgroup, and there is no way to tell the time without carrying.
 :::
 
 Sometimes there is one. For a subgroup of index $2$ it is easy to find out.
@@ -164,10 +168,12 @@ Let $N$ be a subgroup of index $2$ in $G$. The transversals of $N$ that are subg
 - In $S_3$ with $N = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ there are three, one for each transposition.
 :::
 
-For a transversal that is a subgroup must contain $e$, which is the point it has in $N$, and one $x$ outside $N$. Then $x^2$ is $e$ or $x$, and $x^2 = x$ would mean $x = e$. In [$\mathbb{Z}/4$][^four] each element outside $N$ gives $2$ when it is doubled.
+For a transversal that is a subgroup must contain $e$, which is the point it has in $N$, and one $x$ outside $N$. Then $x^2$ is $e$ or $x$, and $x^2 = x$ would mean $x = e$. So $x^2 = e$. Conversely, if $x \notin N$ and $x^2 = e$, then $\lbrace e, x \rbrace$ is a subgroup with one point in each of the two cosets. In [$\mathbb{Z}/4$][^four] each element outside $N$ gives $2$ when it is doubled.
 
 [^four]: ![four]
   Two cosets in each group, the subgroup $N$ on the left. An arc joins $x$ to $x^2$, or to $2x$ if we write a sum. A dark dot outside $N$ goes to the neutral element.
+
+::live grp-cosets/own-points show=carry groups=z12,z8,z4,z6,s3,a3
 
 ::drills without-carrying
 
@@ -193,10 +199,12 @@ $$T = \lbrace e, (1\,3), (1\,3\,2) \rbrace .$$
 This $T$ contains one element of each left coset of $H$. But $(1\,3)$ and $(1\,3\,2)$ lie in the same right coset, $H(1\,3) = \lbrace (1\,3), (1\,3\,2) \rbrace$, and no element of $T$ lies in the right coset $\lbrace (2\,3), (1\,2\,3) \rbrace$.
 :::
 
-The number of cosets is the same on both sides, but [the cosets themselves differ][^sides]. With some care one point can serve for both: $\lbrace e, (1\,3), (2\,3) \rbrace$ is a transversal on the left and on the right. What one can always do is to invert. If $g^{-1} = th$, then $g = h^{-1}t^{-1}$. So the inverses of the points in a left transversal form a right transversal.
+The number of cosets is the same on both sides, but [the cosets themselves can differ][^sides], as here. With some care one point can serve for both: $\lbrace e, (1\,3), (2\,3) \rbrace$ is a transversal on the left and on the right. What one can always do is to invert. If $g^{-1} = th$, then $g = h^{-1}t^{-1}$. So the inverses of the points in a left transversal form a right transversal.
 
 [^sides]: ![sides]
   The four elements of $S_3$ outside $H$. The rows are left cosets, the columns right cosets. The dark dots are those of $T$: one in each row, but both in one column.
+
+::live grp-cosets/own-points show=sides groups=s3,d4s,z12
 
 ::drills both-sides
 

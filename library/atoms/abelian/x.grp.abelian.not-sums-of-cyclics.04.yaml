@@ -15,3 +15,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.infinite-direct-product
+  capability: read
+  reason: The question works in $P=\prod_p\mathbb{Z}/p\mathbb{Z}$ with coordinatewise operations.
+- atom: grp.products.support
+  capability: read
+  reason: It asks for the support of $x-10y$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It asks for the order of $x-10y$.

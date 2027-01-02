@@ -20,3 +20,23 @@ refutes: grp.foundations.false-group-needs-ambient-identity
 references:
 - grp.foundations.subgroup-identity
 - grp.foundations.units-of-a-monoid
+requires:
+- atom: ring.residues.classes
+  capability: read
+  reason: The witness computes products such as $2 \cdot 2 = 4$ modulo $10$, so multiplication of residue classes modulo $10$ is used.
+- atom: grp.foundations.group
+  capability: read
+  reason: The witness checks closure, associativity, a neutral element and inverses before concluding that the four residues form a group with identity $6$.
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: The witness verifies that $6$ is neutral by $6x \equiv x$ for each of the four residues, so the definition of a neutral element is used.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: The witness uses $2 \cdot 8 \equiv 4 \cdot 4 \equiv 6 \cdot 6 \equiv 6$ to give each element an inverse, so the definition of a two-sided inverse is used.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B04.lean
+  declaration: Arche.Lessons.Sol.L1.B04.group_needs_ambient_identity_witness
+  scope: The residues 2, 4, 6, 8 mod 10 and the real 2 by 2 matrices with all entries equal and non-zero are groups
+    not containing the identity, with the stated products, identities and inverses. Groups inside a monoid containing
+    its identity are exactly the images of subgroups of its units, and the false claim is refuted; the recap of
+    the cancellation proof is left out.

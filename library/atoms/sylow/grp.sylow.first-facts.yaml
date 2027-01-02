@@ -3,7 +3,7 @@ kind: statement
 cluster: sylow
 status: draft
 title: First facts from maximality
-gist: Four properties of maximal $p$-subgroups that need no counting and no group action.
+gist: Four properties of maximal $p$-subgroups that need no count of orbits.
 body: |-
   *The four facts*
 
@@ -19,13 +19,13 @@ body: |-
 
   *What they use and what they leave open*
 
-  Part (a) uses that $G$ is finite; see [[grp.sylow.false-maximal-p-subgroups-in-infinite-groups]]. Part (c) does not say that subgroups of order $p^n$ exist; that is the theorem [[grp.sylow.existence]].
+  Part (a) uses that $G$ is finite: among the $p$-subgroups that contain the given one, one of maximal order can be chosen. No $p$-subgroup properly contains it, but there can be several of this order, and no largest one. For this choice it is enough that the orders of these subgroups are finite and bounded. In an infinite group (a) can fail if only finite subgroups of order a power of $p$ are admitted; see [[grp.sylow.false-maximal-p-subgroups-in-infinite-groups]]. Part (c) is only an implication and does not say that subgroups of order $p^n$ exist; that is the theorem [[grp.sylow.existence]].
 parts:
 - id: facts
   title: The four facts
 - id: scope
   title: What they use and what they leave open
-  reason: The first fact fails for infinite groups, and the third is empty until a subgroup of order $p^n$ is known to exist.
+  reason: The proof of the first fact chooses a subgroup of maximal order, which a finite group allows, and the third is empty until a subgroup of order $p^n$ is known to exist.
 source:
   path: lessons/groups/sylow/01-sylow-subgroups.md
   first: 129
@@ -40,7 +40,7 @@ requires:
 relations:
 - relation: contrasts-with
   target: grp.sylow.false-maximal-p-subgroups-in-infinite-groups
-  reason: That claim drops finiteness from part (a), and an infinite group can have a $p$-subgroup inside no maximal one.
+  reason: That claim drops finiteness of the group from part (a) and still admits only finite subgroups of order a power of $p$. Then an infinite group can have such a subgroup that lies in no maximal one.
 - relation: illuminates
   target: grp.sylow.existence
   reason: Part (c) makes any subgroup of order $p^n$ a Sylow $p$-subgroup, and that theorem supplies one.

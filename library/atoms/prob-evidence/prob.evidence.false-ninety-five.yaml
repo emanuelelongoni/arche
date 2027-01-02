@@ -1,0 +1,17 @@
+id: prob.evidence.false-ninety-five
+kind: refuted-claim
+cluster: prob-evidence
+status: draft
+title: Does the interval contain the truth with this chance, once it has been computed?
+gist: It is tempting to carry the chance of the method over to the single result.
+body: Let $C$ be a confidence set of the level $1-\alpha$, and let $D$ be a set of observations with $P_\theta(X\in
+  D)>0$ for all $\theta$. Then $P_\theta\bigl(\theta\in C(X)\mid X\in D\bigr)\ge1-\alpha$ for all $\theta$. So the
+  level holds also for somebody who has already seen that the observation lies in $D$.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+requires:
+- atom: prob.evidence.confidence
+  capability: read
+  reason: Know what the level of a confidence set promises.

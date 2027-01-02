@@ -14,3 +14,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The set $\mathrm{Hom}(G,H)$ consists of homomorphisms, so the definition of a homomorphism is needed.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The statement and the requested counterexample turn on whether one of the finite groups is abelian.

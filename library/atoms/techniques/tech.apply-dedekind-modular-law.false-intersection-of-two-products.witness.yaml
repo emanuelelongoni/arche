@@ -13,3 +13,16 @@ source:
 refutes: tech.apply-dedekind-modular-law.false-intersection-of-two-products
 references:
 - grp.homs.false-butterfly-denominator
+requires:
+- atom: grp.zoo.v4
+  capability: apply
+  reason: Its structure of $V_4$ gives $HN=KN=V_4$ and $(H\cap K)N=N$ for $H=\langle a\rangle$, $K=\langle b\rangle$ and $N=\langle ab\rangle$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: It makes $N=\langle ab\rangle$ a normal subgroup of $V_4$, as the hypothesis of the refuted claim requires.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B35.lean
+  declaration: Arche.Lessons.Sol.L8.B35.intersection_of_products
+  scope: The V4 computation, the failing step and the falsity of the claim are proved, as is the identity in every
+    group of order below 4 and every cyclic group of order 4. That V4 is the only other group of order 4 and the
+    pointer to the butterfly lemma are not stated.

@@ -21,3 +21,22 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The proof under construction ends with an isomorphism from $(\mathbb{Z},+)$ to the cyclic subgroup $\langle g\rangle$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis is that $g$ has infinite order, while the finite line mentions $g^n=e$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The map is defined by $\varepsilon(k)=g^k$, so powers with integer exponents are used throughout.
+- atom: grp.foundations.laws-of-exponents
+  capability: read
+  reason: Line B uses $g^{j+k}=g^j g^k$ when it checks that $\varepsilon$ respects addition.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Line E concludes that $\varepsilon$ is an isomorphism, so the definition of an isomorphism is needed.
+- atom: grp.foundations.distinct-powers
+  capability: read
+  reason: Line D uses that the powers of an element of infinite order are pairwise different.

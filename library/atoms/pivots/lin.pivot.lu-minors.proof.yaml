@@ -25,6 +25,14 @@ source:
   original: true
 references: []
 proves: lin.pivot.lu-minors
+techniques:
+- atom: tech.find-an-invariant-of-the-moves
+  citation: Subtracting multiples of a row from lower rows changes no leading principal minor. In the triangular
+    matrix at the end these minors are products of pivots, so $A$ already shows the pivots.
+  distance: 1
+  span:
+  - s1
+  - s2
 requires:
 - atom: lin.pivot.product
   capability: apply

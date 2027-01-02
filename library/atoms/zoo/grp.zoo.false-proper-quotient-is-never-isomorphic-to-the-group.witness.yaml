@@ -13,3 +13,13 @@ source:
 refutes: grp.zoo.false-proper-quotient-is-never-isomorphic-to-the-group
 references:
 - grp.zoo.pruefer-group-subgroups
+requires:
+- atom: grp.zoo.pruefer-group-subgroups
+  capability: apply
+  reason: Part 4 states that the quotient $G/L_1$ of the Prüfer group by the subgroup of order $p$ is isomorphic to $G$, giving the required proper quotient.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B5.lean
+  declaration: Arche.Lessons.Sol.L8.B5.properQuotientWitness
+  scope: For every prime p, multiplication by p on the Prufer group (inside Q/Z) is surjective with kernel <1/p>
+    of order p and the quotient is isomorphic to the group; the same for the circle and n-th powers for every n
+    >= 1; surjective endomorphisms of finite groups are injective; the claim is false.

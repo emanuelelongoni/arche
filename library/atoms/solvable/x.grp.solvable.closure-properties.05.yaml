@@ -12,3 +12,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.solvable.solvable-radical
+  capability: read
+  reason: The question asks for the solvable radical of each group, so that subgroup must be understood.
+- atom: grp.solvable.solvable-residual
+  capability: read
+  reason: The question asks for the solvable residual of each group, so that subgroup must be understood.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The groups $S_5$ and $S_4$ in the question are symmetric groups, so their definition is needed.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The group $A_5$ in $S_4 \times A_5$ is the alternating group, so one must know how it is defined.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $S_4 \times A_5$ is a direct product, so the reader must know how its elements and product are formed.

@@ -12,3 +12,10 @@ source:
   last: 471
 references:
 - grp.order.subgroups-of-cyclic-as-divisors
+requires:
+- atom: grp.foundations.order-isomorphism
+  capability: read
+  reason: It defines an order isomorphism, which the claim tests for preserving normal subgroups and orders.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: It says when a subgroup is normal, the first property that the order isomorphism is claimed to carry across.

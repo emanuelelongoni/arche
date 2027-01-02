@@ -21,6 +21,16 @@ references:
 - grp.products.q8-is-no-product
 - tech.build-a-semidirect-product.false-every-extension-splits
 - tech.rule-out-a-complement-by-element-orders
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: It defines $Q_8$ by its eight complex matrices and gives the notation $1,-1,i,-i,j,-j,k,-k$ for them.
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: An internal semidirect product of proper subgroups $N$ and $H$ requires $N \cap H = \lbrace 1 \rbrace$ and $|N||H|=8$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Every non-trivial subgroup $K$ contains the square of any $g \ne 1$ it contains, so it contains $-1$.
 annotations:
   technique_note:
   - '[[tech.rule-out-a-complement-by-element-orders]].'

@@ -47,7 +47,7 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
-  place: '"The last sentence of the theorem has an amusing consequence"'
+  place: '"The last sentence of this statement has an amusing consequence"'
   claim: >-
     For every algebra on the set of real numbers with countably many operations and every countable (in particular finite) set S of real numbers, the subalgebra generated
     by S is countable, so it is not the set of all real numbers.
@@ -95,3 +95,14 @@
     - Classical.choice
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: 'The tool with the formula as a tree'
+  claim: 'Consider formulas that are built from numbers with the two-place symbols + and * and the one-place change of sign. If each number has the
+    value 1 and each symbol gives the sum of the values of its arguments plus 1, the value is the number of all symbols and numbers in the formula.
+    With the largest of the values plus 1 it is the number of levels of the tree. With the sum alone it is the number of places at which a number
+    stands.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAlgLawsUniqueReadingOpenPlaces1/Tree.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAlgLawsUniqueReadingOpenPlaces1.Tree.certificate
+    scope: "All formulas on arbitrary number labels with addition, multiplication and unary negation. Compares the evaluations with prefix word length, cardinality of the set of occupied levels and number of number occurrences, including repetitions."

@@ -1,0 +1,30 @@
+id: x.ring.climb.hidden-point
+kind: problem
+cluster: ring-climb
+status: draft
+title: The hidden point
+gist: Decompose an ideal of integer polynomials in two ways, and say what everybody has to find.
+body: |-
+  Let $I=(X^2,5X)$ in $\mathbb Z[X]$.
+
+  (a) Show that $I=(X)\cap(5,X^2)$ and that both ideals are primary.
+
+  (b) Show that also $I=(X)\cap(X+5,X^2)$, and that $(X+5,X^2)\neq(5,X^2)$.
+
+  (c) Which prime ideals does everybody find who writes $I$ as a minimal intersection of primary ideals? Which of the components does everybody find?
+
+  (d) In $\mathbb Z[X]/I$ we have $5X=0$, but neither $5$ nor $X$ is $0$. Where is $5$ zero, and where is $X$ not zero?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.primary.decomposition
+  capability: apply
+  reason: Which parts of a decomposition are determined by the ideal.
+exercises:
+- atom: ring.primary.decomposition
+  capability: apply
+cue: named
+difficulty:
+- coordination

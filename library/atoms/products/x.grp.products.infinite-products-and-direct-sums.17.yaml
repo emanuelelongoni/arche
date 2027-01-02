@@ -17,3 +17,25 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Part (a) asks whether $A$ is a vector space over the field $\mathbb{F}_2$.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: Parts (b) and (c) ask about a basis $B \subseteq A$.
+- atom: grp.products.internal-direct-sum
+  capability: read
+  reason: Part (b) asks for $A$ as the internal direct sum of the subgroups $\langle b \rangle$.
+- atom: grp.products.direct-sum
+  capability: read
+  reason: Part (b) concludes that $A \cong \bigoplus_{b \in B} C_2$.
+- atom: grp.products.infinite-direct-product
+  capability: read
+  reason: Part (d) applies the result to $\prod_{k \in \mathbb{N}} C_2$.
+- atom: grp.order.axiom-of-choice
+  capability: read
+  reason: Part (c) asks exactly where the axiom of choice enters the proof that a basis exists.
+- atom: set.size.same-size
+  capability: read
+  reason: Part (d) asks to show that $B$ must be uncountable.

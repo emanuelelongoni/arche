@@ -1,0 +1,26 @@
+id: fld.layers.matrix
+kind: statement
+cluster: fld-layers
+status: draft
+title: Separable means diagonal in a larger field
+gist: The multiplication by an algebraic element has a diagonal matrix over some larger field exactly if the element
+  is separable.
+body: |-
+  Let $a$ be algebraic over a field $K$ and let $A$ be the matrix of the multiplication by $a$ on $K(a)$, for any basis of $K(a)$ over $K$. The following are equivalent.
+
+  1. The element $a$ is separable over $K$.
+  2. There are an extension $\Omega$ of $K$ and an invertible matrix $P$ over $\Omega$ such that $P^{-1}AP$ is diagonal.
+
+  For example, over $K=\mathbb F_2(t)$ the matrix with the rows $(0,t)$ and $(1,0)$ belongs to a root of $X^2-t$. It is diagonal over no larger field, although its characteristic polynomial $X^2-t$ is irreducible over $K$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.embeddings.separable
+  capability: read
+  reason: Separable elements have minimal polynomials without multiple roots.
+relations:
+- relation: illuminates
+  target: fld.extensions.multiplication
+  reason: The matrix of multiplication was used there to find equations, and here its eigenvectors are asked for.

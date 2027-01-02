@@ -1,0 +1,20 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Four in eight
+  ask: Why does a field with $8$ elements contain no field with $4$ elements?
+  say: 'The three nonzero elements would be a group inside a group with $7$ elements. Or: the large field would be a vector space over the small one, and
+    $8$ is not a power of $4$. In general, if a field with $p^n$ elements has a subfield with $p^d$ elements, $p$ a prime, then $d$ divides $n$.'
+- part: An equation is a journey
+  ask: In a field with $64$ elements, why does $x^{16}=x$ have the same solutions as $x^4=x$?
+  say: The first equation says that $x$ is back after four steps of squaring. Everybody is back after six. So $x$ is back after two, and $x^4=x$. Conversely, who is back after two steps is back after four.
+- part: The solutions, counted
+  ask: Let $K$ have $q^n$ elements and contain a field with $q$ elements. How many solutions has $x^{q^m}=x$ in $K$, and what do they form?
+  say: $q^g$ with $g=\gcd(m,n)$, and they form a subfield. For $g$ dividing $n$ the polynomial $X^{q^g}-X$ divides $X^{q^n}-X$, so it has as many roots
+    in $K$ as its degree allows.
+- part: Every divisor, once
+  ask: Which subfields has a field with $p^n$ elements, for a prime $p$?
+  say: One with $p^d$ elements for each divisor $d$ of $n$, and no others. It is the set of solutions of $x^{p^d}=x$. The one for $a$ lies in the one for
+    $b$ exactly if $a$ divides $b$.
+- part: All the symmetries
+  ask: Let $K$ have $q^n$ elements and contain the field $F$ with $q$ elements. Why has $K$ no more than $n$ symmetries over $F$, and which are they?
+  say: The nonzero elements of $K$ are the powers of one element $c$. A symmetry is known by the image of $c$, and this is one of the at most $n$ roots
+    of a polynomial of degree at most $n$ over $F$ with the root $c$. The powers of $x\mapsto x^q$ are $n$ different ones.

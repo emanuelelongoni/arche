@@ -1,0 +1,32 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Two walkers
+  ask: Why compare two walkers with each other, and not one walker with the goal?
+  say: 'The goal is what we are looking for. Two walkers can be compared before anybody knows a solution. The step is a
+    contraction if one factor $q < 1$ serves for every pair: $d(Tx, Ty) \le q\,d(x, y)$.'
+- part: At most one solution
+  ask: Why can there not be two fixed points?
+  say: 'Their distance would stay as it is, and it would also shrink to at most $q$ times itself. Only the distance $0$
+    does both.'
+- part: Will the walk arrive?
+  ask: Which second walker shows that the steps become shorter? And why is that not enough?
+  say: 'The walker who is one step ahead. It gives $d(x_n, x_{n+1}) \le q^n c$. But short steps can lead far. What counts
+    is that all steps still to come add up to at most $\frac{q^n c}{1-q}$, which tends to $0$.'
+- part: The place may be missing
+  ask: The walk settles. What can still go wrong?
+  say: 'The place where it settles may be missing, as $\frac{1 + \sqrt5}2$ is among the fractions. A space where this never
+    happens is *complete*.'
+- part: Arrived
+  ask: 'The walk converges to $p$. How does one see that $T$ leaves $p$ alone?'
+  say: 'Follow the walk one step later. The places $Tx_n$ converge to $Tp$, because $d(Tx_n, Tp) \le q\,d(x_n, p)$. They
+    are places of the same walk, so they converge to $p$ too. A sequence has only one limit.'
+- part: Must one factor do for all?
+  ask: Suppose only that every two points come closer. What is lost, and which step shows it?
+  say: 'One factor for the whole walk is lost, and with it the bound on all that is still to come. The step $x + \frac1x$
+    on the numbers $x \ge 1$ brings any two different points closer and has no fixed point.'
+- part: 'A second proof: those who hardly move'
+  ask: What does the second proof give that the first does not?
+  say: 'A judgement on any point $y$, however it was found: $d(y, p) \le \frac{d(y, Ty)}{1 - q}$.'
+- part: Points that are not numbers
+  ask: What was needed so that functions could be walkers?
+  say: 'A distance between two of them, and that the space is complete. The walk then finds the one continuous function
+    with $f(t) = 1 + \int_0^t f(s)\,ds$ for $0 \le t \le \tfrac12$.'

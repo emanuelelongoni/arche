@@ -14,3 +14,10 @@ refutes: grp.products.false-automorphisms-preserve-factors
 references:
 - grp.products.aut-of-product-factorwise
 - grp.products.eg-aut-of-s3-times-c2
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The swap $(x, y) \mapsto (y, x)$ is an automorphism of $C_2 \times C_2$, so the direct product structure is used.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: To see that the swap refutes the claim, one must know that an automorphism is a bijective homomorphism of the product.

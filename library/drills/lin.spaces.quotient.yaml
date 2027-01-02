@@ -1,0 +1,241 @@
+owner: lin.spaces.quotient
+piles:
+- name: sense
+  title: The same, or not?
+  show: 3
+  place: ::drills sense
+  note: '*Look at the difference.* Two vectors count as one when their difference lies in the subspace. Nothing else has
+    to be compared.'
+  items:
+  - id: lin.spaces.quotient/same-worth
+    marks: {purpose: same-coset, capability: recognise, about: [lin.spaces.quotient], needs: [], world: market, load: 1}
+    form: choice
+    many: true
+    question: One can exchange a loaf for $4$ apples and a cheese for $3$ loaves, in both directions, and any part of them
+      in the same ratio. The vector $(x, y, z)$ stands for $x$ apples, $y$ loaves and $z$ cheeses. Negative numbers are
+      debts. Which baskets can be exchanged for one cheese, $(0, 0, 1)$?
+    options:
+    - $(12, 0, 0)$
+    - $(4, 2, 0)$
+    - $(3, 1, 0)$
+    - $(-12, 3, 1)$
+    notes:
+    - ''
+    - ''
+    - Exchange everything for apples first.
+    - 'Debts count too: the $3$ loaves pay for the $12$ apples.'
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: A cheese is $3$ loaves, that is, $12$ apples. The baskets are worth $12$, $4 + 8 = 12$, $3 + 4 = 7$ and
+      $-12 + 12 + 12 = 12$ apples.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuotientPage.lean
+      declaration: Arche.Drills.Items.QuotientPage.same_worth
+      scope: With W the span of (4, -1, 0) and (0, 3, -1) in R^3, the first, second and fourth basket differ from (0, 0,
+        1) by a vector of W, and the third does not. Two baskets can be exchanged exactly when x + 4y + 12z is the same
+        for both, and the worths 12, 12, 7, 12 and that of the cheese are proved. That exchanging in this market means adding
+        vectors of W is left to judgement.
+  - id: lin.spaces.quotient/which-descend
+    marks: {purpose: does-it-descend, capability: recognise, about: [lin.spaces.quotient, lin.spaces.quotient-operations],
+      needs: [], world: plane, load: 1, belief: Only linear expressions make sense on a quotient.}
+    form: choice
+    many: true
+    question: In the plane, two points count as one if they have the same second coordinate $y$. Which of these have the
+      same value for all points that count as one with $(x, y)$?
+    options:
+    - $y^2$
+    - $x + y$
+    - The distance of the point from the line $y = 0$
+    - The distance of the point from $(0, 0)$
+    notes:
+    - ''
+    - The points $(0, 1)$ and $(1, 1)$ count as one, but the sums are $1$ and $2$.
+    - ''
+    - The points $(0, 1)$ and $(1, 1)$ count as one. Are they equally far from $(0, 0)$?
+    answer:
+    - 0
+    - 2
+    explanation: Among points that count as one, $y$ is fixed and $x$ is arbitrary. So what is allowed is what can be calculated
+      from $y$ alone. It need not be linear.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuotientPage.lean
+      declaration: Arche.Drills.Items.QuotientPage.which_descend
+      scope: In the plane with its usual distance, y^2 and the distance from the line y = 0 have the same value at any two
+        points with the same y; x + y and the distance from (0, 0) do not, because of the points (0, 1) and (1, 1). A real
+        function on the plane depends only on the class exactly when it can be calculated from y alone, and y^2 is not linear.
+  - id: lin.spaces.quotient/is-a-coset-a-subspace
+    marks: {purpose: a-class-is-one-element, capability: explain, about: [lin.spaces.quotient], needs: [], world: any, load: 1,
+      belief: Cosets are subspaces.}
+    form: yesno
+    question: Let $W$ be a subspace of $V$, and let $v$ be a vector of $V$ that does not lie in $W$. Is the coset $v + W$
+      a subspace of $V$?
+    answer: false
+    explanation: 'It does not contain $0$: from $v + w = 0$ would follow $v = -w \in W$. The coset is a single *element*
+      of the space $V/W$. It is not itself a space of vectors.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuotientPage.lean
+      declaration: Arche.Drills.Items.QuotientPage.is_a_coset_a_subspace
+      scope: 'For every vector space over any field, every subspace W and every v outside W: v + W does not contain 0 and
+        is not a subspace. It is the set of all vectors that go to one element of V/W.'
+- name: use
+  title: Find the map
+  show: 3
+  place: ::drills use
+  note: '*What survives?* Ask what can still be said about a vector when the subspace does not count. The answer is a linear
+    map, and its kernel should be the subspace, neither more nor less.'
+  items:
+  - id: lin.spaces.quotient/tangent
+    marks: {purpose: name-a-coset, capability: apply, about: [lin.spaces.quotient, lin.dimension.quotient], needs: [], world: polynomials,
+      load: 3}
+    form: numbers
+    question: Let $V$ be the space of the real polynomials of degree at most $5$, with $0$ among them, and $W$ the subspace
+      of the multiples of $(x - 1)^2$ in it. The coset of $x^3$ contains exactly one polynomial of the form $a + bx$.
+    rows:
+    - $\dim W$
+    - $\dim V/W$
+    - $a$
+    - $b$
+    answer:
+    - 4
+    - 2
+    - -2
+    - 3
+    explanation: The multiples are $(x - 1)^2 q$ with $q$ of degree at most $3$, so $\dim W = 4$ and $\dim V/W = 6 - 4 =
+      2$. Write $x = 1 + (x - 1)$. Then $x^3 = 1 + 3(x - 1) + 3(x - 1)^2 + (x - 1)^3$, and the last two terms lie in $W$.
+      What remains is $1 + 3(x - 1) = -2 + 3x$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuotientPage.lean
+      declaration: Arche.Drills.Items.QuotientPage.tangent
+      scope: 'For the real polynomials of degree at most 5: the multiples of (x - 1)^2 form a space of dimension 4, the
+        quotient has dimension 2, and a + bx lies in the coset of x^3 exactly for a = -2 and b = 3. The multiples are the
+        products with q of degree at most 3, and two polynomials are in the same coset exactly when they have the same value
+        and the same derivative at 1.'
+  - id: lin.spaces.quotient/right-kernel
+    marks: {purpose: find-the-map, capability: recognise, about: [lin.spaces.quotient, lin.spaces.isomorphism], needs: [],
+      world: functions, load: 1, belief: What is thrown away is what remains.}
+    form: choice
+    question: Let $V$ be the space of all functions from $\mathbb{R}$ to $\mathbb{R}$, and $W$ the subspace of those that
+      are $0$ at every point of $[0, 1]$. Which of these linear maps on $V$ has exactly the kernel $W$, so that its image
+      is a copy of $V/W$?
+    options:
+    - $f$ goes to the pair $(f(0), f(1))$
+    - $f$ goes to the function that it is on $[0, 1]$
+    - $f$ goes to the function that it is outside $[0, 1]$
+    notes:
+    - 'The kernel is too large: a function may be $0$ at both ends and not between them.'
+    - ''
+    - This forgets the other part. Its kernel consists of the functions that are $0$ outside $[0, 1]$.
+    answer: 1
+    explanation: A function goes to $0$ under the second map exactly when it is $0$ on all of $[0, 1]$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuotientPage.lean
+      declaration: Arche.Drills.Items.QuotientPage.right_kernel
+      scope: 'For all functions from R to R: looking at [0, 1] has exactly the kernel W, and V/W is isomorphic to its image,
+        which is the space of all functions on [0, 1]. The kernel of f -> (f(0), f(1)) is strictly larger than W, and the
+        kernel of looking outside [0, 1] consists of the functions that are 0 there and is not W.'
+  - id: lin.spaces.quotient/symmetric-does-not-count
+    marks: {purpose: find-the-map, capability: apply, about: [lin.spaces.quotient, lin.dimension.quotient], needs: [], world: matrices,
+      load: 2}
+    form: numbers
+    question: Let $V$ be the space of the real $3$ by $3$ matrices, and $W$ the subspace of the symmetric ones, that is,
+      those with $A^{\mathsf T} = A$. Here $A^{\mathsf T}$ is $A$, mirrored in its diagonal.
+    rows:
+    - $\dim W$
+    - $\dim V/W$
+    answer:
+    - 6
+    - 3
+    explanation: 'A symmetric matrix is known from its diagonal and the entries above it: $3 + 3 = 6$ numbers. So $9 - 6
+      = 3$ remain. What survives of $A$ is $A - A^{\mathsf T}$, and this is known from its $3$ entries above the diagonal.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuotientPage.lean
+      declaration: Arche.Drills.Items.QuotientPage.symmetric_does_not_count
+      scope: The symmetric real 3 by 3 matrices have dimension 6 and the quotient has dimension 3. Any 6 numbers on and
+        above the diagonal belong to exactly one symmetric matrix. Two matrices are in the same coset exactly when A - A^T
+        is the same for both, and for this its 3 entries above the diagonal are enough.
+- name: rules
+  title: What one can choose
+  show: 3
+  place: ::drills rules
+  note: '*Two levels.* A linear map that carries $W$ into $W$ does something inside $W$ and something to the cosets. Look
+    at the two separately, and then at the whole map.'
+  items:
+  - id: lin.spaces.quotient/which-coin
+    marks: {purpose: choose-a-complement, capability: recognise, about: [lin.spaces.quotient], needs: [], world: market,
+      load: 2, belief: Only a single good can be a coin.}
+    form: choice
+    many: true
+    question: One can exchange a loaf for $4$ apples and a cheese for $3$ loaves, in both directions, and any part of them
+      in the same ratio. The vector $(x, y, z)$ stands for $x$ apples, $y$ loaves and $z$ cheeses. Negative numbers are
+      debts. Which baskets $b$ can serve as a coin, that is, can every basket be exchanged for exactly one multiple of $b$?
+    options:
+    - $(1, 0, 0)$
+    - $(1, 1, 1)$
+    - $(4, -1, 0)$
+    - $(-8, -1, 1)$
+    notes:
+    - ''
+    - ''
+    - It is worth as much as the empty basket. So all its multiples are worth $0$.
+    - Exchange everything for apples.
+    answer:
+    - 0
+    - 1
+    explanation: In apples the baskets are worth $1$, $1 + 4 + 12 = 17$, $4 - 4 = 0$ and $-8 - 4 + 12 = 0$. A basket is
+      a coin exactly when it is not worth $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuotientPage.lean
+      declaration: Arche.Drills.Items.QuotientPage.which_coin
+      scope: With W the span of (4, -1, 0) and (0, 3, -1) in R^3, the first two baskets are coins in the sense of the question
+        and the last two are not. A basket is a coin exactly when x + 4y + 12z is not 0, and the four worths 1, 17, 0, 0
+        are proved. That exchanging in this market means adding vectors of W is left to judgement.
+  - id: lin.spaces.quotient/identity-on-both
+    marks: {purpose: two-levels, capability: explain, about: [lin.spaces.quotient, lin.invariant.subspace], needs: [], world: plane,
+      load: 2, belief: A map is known from what it does on a subspace and on the quotient.}
+    form: yesno
+    question: 'Let $W$ be a subspace of $V$. A linear map $f : V \to V$ satisfies $f(w) = w$ for every $w \in W$, and $f(v)$
+      lies in $v + W$ for every $v \in V$. Must $f$ be the identity?'
+    answer: false
+    explanation: In the plane let $W$ be the line $y = 0$ and $f(x, y) = (x + y, y)$. Each point moves only along its coset,
+      and those of $W$ do not move. But $f(0, 1) = (1, 1)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuotientPage.lean
+      declaration: Arche.Drills.Items.QuotientPage.identity_on_both
+      scope: 'Over any field it is false that such a map must be the identity: in the plane, with W the line y = 0, the
+        map f(x, y) = (x + y, y) leaves each vector of W where it is and sends each v into v + W, and f(0, 1) = (1, 1).'
+  - id: lin.spaces.quotient/two-determinants
+    marks: {purpose: two-levels, capability: apply, about: [lin.spaces.quotient, lin.invariant.subspace], needs: [determinants],
+      world: matrices, load: 2}
+    form: numbers
+    question: Let $f(x, y, z) = (2x + 7z,\ 3y - z,\ 5z)$ on $\mathbb{R}^3$, and let $W$ be the plane $z = 0$. Then $f$ carries
+      $W$ into itself, so it also acts on $\mathbb{R}^3/W$, by $v + W \mapsto f(v) + W$. This space has dimension $1$, so
+      there $f$ multiplies by a number.
+    rows:
+    - Determinant of $f$ on $W$
+    - The number by which $f$ multiplies on $\mathbb{R}^3/W$
+    - Determinant of $f$
+    answer:
+    - 6
+    - 5
+    - 30
+    explanation: On $W$ it is $(x, y) \mapsto (2x, 3y)$, with the determinant $6$. A coset is known from its $z$, and $z$
+      goes to $5z$. The determinant on the whole space is the product $6 \cdot 5 = 30$. The numbers $7$ and $-1$ do not
+      matter for it.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuotientPage.lean
+      declaration: Arche.Drills.Items.QuotientPage.two_determinants
+      scope: The map carries the plane z = 0 into itself and has the determinant 6 on it; the quotient has dimension 1,
+        and 5 is the only number by which f multiplies there; the determinant of f is 30. With any real numbers in place
+        of 7 and -1 the determinant is 30 too. That the determinant is a product for every map with an invariant subspace
+        is not proved here.

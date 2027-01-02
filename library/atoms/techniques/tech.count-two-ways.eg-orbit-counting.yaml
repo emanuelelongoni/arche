@@ -9,7 +9,7 @@ body: |-
 
   $$\sum_{g \in G} |\operatorname{fix}(g)| = |G| \cdot (\text{number of orbits}).$$
 
-  Problem 2 is the case of $S_n$ acting on $\lbrace 1, \dots, n \rbrace$, which has one orbit.
+  One case is that of $S_n$ acting on $\lbrace 1, \dots, n \rbrace$, which has one orbit.
 
   *Example.* $S_3$ acts on the $9$ ordered pairs $(i, j)$ of elements of $\lbrace 1, 2, 3 \rbrace$ by $\sigma \cdot (i, j) = (\sigma(i), \sigma(j))$. The identity fixes all $9$. A transposition $(a\,b)$ fixes only the pair $(c, c)$, where $c$ is the third point. A three-cycle fixes no pair. The sum is $9 + 3 \times 1 + 2 \times 0 = 12 = 6 \times 2$, so there are two orbits: the pairs with $i = j$ and the pairs with $i \ne j$.
 source:
@@ -18,3 +18,19 @@ source:
   last: 146
 references:
 - grp.actions.orbit-counting
+requires:
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Sorting the set $F$ by $g$ produces the sum $\sum_{g\in G}|\operatorname{fix}(g)|$.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The second count uses the orbit $G\cdot x$ and then groups the points of $X$ into orbits.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: It gives $|G_x|=|G|/|G\cdot x|$, so each point of an orbit $O$ contributes $|G|/|O|$ to the second sum.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: Grouping the points by orbit is legitimate because the orbits partition $X$, so each orbit contributes $|G|$ in all.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: In the $S_3$ example, transpositions and three-cycles and the pairs they fix are read using the cycle and fixed-point notation.

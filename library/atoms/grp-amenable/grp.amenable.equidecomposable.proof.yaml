@@ -20,6 +20,13 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The proof writes the motion of a point as $sx$ and uses the inverse $S^{-1}$ and products in $S$ to show that inverse and composition of piecewise motions are piecewise motions.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: Part (a) asserts that equidecomposition is an equivalence relation, and the proof verifies the three defining properties through inverse, composition and restriction.
 proves: grp.amenable.equidecomposable
 parts:
 - id: idea

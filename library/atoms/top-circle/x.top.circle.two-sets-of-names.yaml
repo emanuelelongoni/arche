@@ -1,0 +1,29 @@
+id: x.top.circle.two-sets-of-names
+kind: problem
+cluster: top-circle
+status: draft
+title: Two sets of names for one map
+gist: A certain map of the circle without fixed points is undone by its second step, and two sets of names that
+  differ by more than a rotation both turn it into the half turn.
+body: |-
+  Let $k(x)=x+\frac1{10}\sin2\pi x$. This is a strictly increasing continuous function of $\mathbb R$ onto $\mathbb R$ with $k(x+1)=k(x)+1$. Let $F(x)=k^{-1}\bigl(k(x)+\frac12\bigr)$, and let $f$ be the map of the circle that $F$ gives.
+
+  (a) Show that $f^2$ is the identity and that $f$ has no fixed point.
+
+  (b) Let $h(x)=\frac12\bigl(x+F(x)\bigr)-\frac14$. Show that $h$ and $k$ both turn $f$ into the half turn: $h(F(x))=h(x)+\frac12$ and $k(F(x))=k(x)+\frac12$.
+
+  (c) Show that $h-k$ is not constant. Why can this not happen for a map with an irrational rotation number?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.circle.finite-order
+  capability: apply
+  reason: Use the average of the names.
+exercises:
+- atom: top.circle.finite-order
+  capability: apply
+cue: named
+difficulty:
+- coordination

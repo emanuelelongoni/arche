@@ -27,6 +27,31 @@ references:
 - grp.products.semidirect-centre
 - tech.shear-the-complement
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: The multiplication in the semidirect product produces $((1\,2\,3),c)^2=((1\,2\,3)\cdot\tau(1\,2\,3)\tau^{-1},e)$, whose value makes the order $2$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The computations $(1\,2\,3)\cdot\tau(1\,2\,3)\tau^{-1}$, $(1\,2\,3)(1\,2)=(1\,3)$ and the orders $3$ and $2$ are computations in $S_3$.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The order in $S_3\times C_2$ is quoted as $\operatorname{lcm}(3,2)=6$.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: Since $H$ has order $2$ and the displayed calculation has $\tau\tau=e$, the rule $t(c)=\tau$ defines a homomorphism $H\to S_3$.
+- atom: grp.products.inner-action-gives-direct-product
+  capability: apply
+  reason: The theorem on actions by conjugation through a homomorphism gives the isomorphism $\theta(n,h)=(n\,t(h),h)$.
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: The centre of $S_3\times C_2$ is $Z(S_3)\times C_2=\lbrace(e,e),(e,c)\rbrace$.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: The last display uses that $Z(S_3)$ is trivial.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Since $\theta$ is an isomorphism, the centre of $G$ is the preimage of the centre of $S_3\times C_2$, which gives $\lbrace(e,e),(\tau,c)\rbrace$.
 annotations:
   technique_note:
   - '[[tech.shear-the-complement]]; [[tech.transport-structure-along-an-isomorphism]] in (c).'

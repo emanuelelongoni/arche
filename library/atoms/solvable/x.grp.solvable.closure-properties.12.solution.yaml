@@ -25,6 +25,34 @@ references:
 - grp.solvable.minimal-normal-elementary-abelian
 - tech.assemble-from-normal-subgroup-and-quotient
 - tech.induct-on-the-order
+requires:
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: The quotient $Q=G/N$ is solvable by part 2 and the final extension to $G$ by part 3 of the closure theorem.
+- atom: grp.solvable.derived-series
+  capability: apply
+  reason: The term $A=Q^{(d-1)}$ and the equation $A'=Q^{(d)}=1$ use the derived series and derived length.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: That $A'=1$ makes $A$ abelian is the abelian quotient criterion applied inside $Q$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The assertion that $A$ is normal in $Q$ uses the criterion that a subgroup is normal when every conjugate stays inside it, applied to the conjugations.
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: The formula $g[x,y]g^{-1}=[gxg^{-1},gyg^{-1}]$ and its induction on the terms $Q^{(i)}$ use the commutator identities.
+- atom: grp.solvable.solvable-group
+  capability: apply
+  reason: The trivial group and the abelian subgroup $A$ are solvable, which is read from the definition of a solvable group.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The description of normal subgroups of $G/A$ as $M/A$ with $A\le M\trianglelefteq G$ is the correspondence theorem.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: The isomorphism $(G/A)/(M/A)\cong G/M$ is the third isomorphism theorem.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: The transport of the non-trivial abelian normal subgroup from $G/M$ to $(G/A)/(M/A)$ along the isomorphism uses what an isomorphism preserves.
 annotations:
   technique_note:
   - '[[tech.induct-on-the-order]], [[tech.assemble-from-normal-subgroup-and-quotient]].'

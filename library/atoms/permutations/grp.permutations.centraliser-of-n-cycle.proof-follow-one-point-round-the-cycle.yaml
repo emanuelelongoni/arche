@@ -3,7 +3,7 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  **Proof A of the long-cycle theorem: one point decides everything.**
+  **Proof of the long-cycle theorem: one point decides everything.**
 
   *Idea.* If $\gamma$ commutes with an $n$-cycle $\alpha$, then knowing $\gamma$ at one point gives $\gamma$ at the next point of the cycle, and so on round the cycle.
 
@@ -36,5 +36,9 @@ requires:
   reason: Follow the powers of the long cycle from one specified point to every listed point.
 - atom: grp.cosets.centraliser
   capability: apply
-  reason: Move the commuting permutation across powers of the cycle and use the resulting fixed-point
-    constraint.
+  reason: Move the commuting permutation across powers of the cycle and use the resulting fixed-point constraint.
+lean:
+  path: lean/Arche/Lessons/Astra/PermutationsConjugacy1/Cycle.lean
+  declaration: Arche.Lessons.Astra.PermutationsConjugacy1.Cycle.follow_one_point
+  scope: Follows one moved point around its orbit and fixes the unique remaining point if present. Proves equality
+    with the powers and both orders, including degree one and the exception in degree two.

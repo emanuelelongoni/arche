@@ -34,6 +34,28 @@ references:
 - grp.sylow.frattini-argument
 - tech.let-the-group-act
 - tech.restrict-the-action-to-a-subgroup
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality is used to keep the $G$-class of $x$ in $H$ and to let $g h g^{-1}$ run over $H$.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: The stabiliser computation identifies $g \cdot [x]_H = [x]_H$ with membership in $H\,C_G(x)$.
+- atom: grp.actions.action
+  capability: apply
+  reason: The proof defines $g \cdot [y]_H = g [y]_H g^{-1}$ and checks that this gives an action on $\mathcal{P}$.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: The solution uses that $H\,C_G(x)$ is a subgroup because $H$ is normal.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: 'The count $|\mathcal{P}| = [G : H\,C_G(x)]$ is exactly the orbit-stabiliser formula applied to the transitive action.'
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: In the specialization to a subgroup of index two, the proof uses that such a subgroup is normal before applying the count.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: 'The final divisibility uses $[G : H] = [G : H\,C_G(x)] \cdot [H\,C_G(x) : H]$.'
 annotations:
   packaging:
   - 'Direct: an action, its orbit and its stabiliser.'

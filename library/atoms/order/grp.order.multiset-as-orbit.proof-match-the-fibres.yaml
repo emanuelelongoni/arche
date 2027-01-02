@@ -3,7 +3,7 @@ kind: proof
 cluster: order
 status: draft
 body: |-
-  **Proof A of the theorem on multisets: match the fibres.**
+  **Proof of the theorem on multisets: match the fibres.**
 
   *Idea.* $\mu_a(x)$ is the size of the set of positions at which $a$ has the entry $x$. Two tuples with equal multiplicities have position sets of equal sizes over each value, and a bijection chosen value by value is the reordering.
 
@@ -22,11 +22,9 @@ source:
   last: 232
 cited_uses:
 - atom: grp.order.family
-  citation: '[[grp.order.multiset]], [[grp.order.family]]; the count of $n$-element subsets of a finite
-    set.'
+  citation: '[[grp.order.multiset]], [[grp.order.family]]; the count of $n$-element subsets of a finite set.'
 - atom: grp.order.multiset
-  citation: '[[grp.order.multiset]], [[grp.order.family]]; the count of $n$-element subsets of a finite
-    set.'
+  citation: '[[grp.order.multiset]], [[grp.order.family]]; the count of $n$-element subsets of a finite set.'
 proves: grp.order.multiset-as-orbit
 scope_review: reconciled
 references:
@@ -44,3 +42,11 @@ requires:
 - atom: grp.order.multiset
   capability: apply
   reason: The multiplicity function gives the number of occurrences of each value.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/MultisetsAsOrbits.lean
+  declaration: Arche.Lessons.GroupProofs.Order.MultisetsAsOrbits.multisets_by_fibres
+  scope: The formula and the law of the action, the criterion for two tuples to lie in one orbit, the bijection
+    from orbits to multisets of size n, and the count, for any set X and any n including 0; a multiset is a function
+    to the natural numbers with finite support. As in the prose, the reordering is put together from bijections
+    between fibres, and the count goes through rows of n stars and k - 1 bars, written and read back by explicit
+    functions. The number of n-element subsets of a finite set comes from Mathlib.

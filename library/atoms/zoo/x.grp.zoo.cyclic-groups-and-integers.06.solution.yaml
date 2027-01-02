@@ -15,18 +15,28 @@ source:
 solves: x.grp.zoo.cyclic-groups-and-integers.06
 techniques:
 - atom: tech.take-least-exponent-and-divide
-  citation: '[[tech.take-least-exponent-and-divide]]: the least positive element of $H$ divides every
-    element, because the remainder lies in $H$ and is smaller.'
+  citation: '[[tech.take-least-exponent-and-divide]]: the least positive element of $H$ divides every element, because
+    the remainder lies in $H$ and is smaller.'
 references:
 - grp.abelian.subgroups-of-free-abelian
 - grp.foundations.order-of-element
 - grp.zoo.cn-subgroup-lattice.proof-least-positive-element
 - tech.take-least-exponent-and-divide
+requires:
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Deciding which lines belong uses closure of a subgroup under addition and negatives, so $h\in H$ gives $2h\in H$ in line d and $qn\in H$ is what line a needs.
 annotations:
   technique_note:
-  - '[[tech.take-least-exponent-and-divide]]: the least positive element of $H$ divides every element,
-    because the remainder lies in $H$ and is smaller.'
+  - '[[tech.take-least-exponent-and-divide]]: the least positive element of $H$ divides every element, because the
+    remainder lies in $H$ and is smaller.'
   related_uses:
-  - '[[grp.zoo.cn-subgroup-lattice.proof-least-positive-element]], where the same division is made inside
-    $\mathbb{Z}/n$; [[grp.foundations.order-of-element]], where $g^k = e$ forces the order of $g$ to divide
-    $k$; [[grp.abelian.subgroups-of-free-abelian]].'
+  - '[[grp.zoo.cn-subgroup-lattice.proof-least-positive-element]], where the same division is made inside $\mathbb{Z}/n$;
+    [[grp.foundations.order-of-element]], where $g^k = e$ forces the order of $g$ to divide $k$; [[grp.abelian.subgroups-of-free-abelian]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B12.lean
+  declaration: Arche.Lessons.Sol.L8.B12.subgroups_of_int_lines
+  scope: Every subgroup of Z is nZ with n at least 0, by the least positive element argument of the lines, and the
+    reasons against lines d and i are proved. The two accepted orders are exactly the orders of the seven lines
+    meeting the precedence constraints as the answer states them; that these constraints are the logical dependencies
+    of the prose lines is not certified.

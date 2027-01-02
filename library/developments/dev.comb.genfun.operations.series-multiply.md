@@ -5,6 +5,8 @@ status: draft
 commission: the reading "when-series-multiply" of the inquiry "series-memory" in docs/proposals/levels
 checks: dev.comb.genfun.operations.series-multiply/checks/
 mathematics: dev.comb.genfun.operations.series-multiply/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -37,6 +39,8 @@ So let us write a die as the sum of $X^z$ over the numbers $z$ on its faces. The
 What is $X$? Not an unknown number that we want to find. Its powers are pegs, and on each of them hangs a coefficient. Nobody has to put anything in the place of $X$.
 
 ::drills read-a-product
+
+::live comb-genfun/dice
 
 ## An endless polynomial
 
@@ -131,6 +135,8 @@ $$a_n - a_{n-1} - a_{n-2} = 0 .$$
 
 The pegs $1$ and $X$ say $a_0 = 1$ and $a_1 - a_0 = 0$. From then on each number is the sum of the two before it: $1, 1, 2, 3, 5, 8, 13, \dots$. One could have seen this directly, by asking for the last coin in the row. But here the rule did not have to be discovered. *The rule stands in the denominator.*
 
+::live comb-genfun/coins
+
 ::drills inverses
 
 ## Back to the dice
@@ -146,6 +152,8 @@ $$\begin{aligned} & X + X^2 + \cdots + X^6 \\ & \quad = X\,(1 + X)\,(1 + X + X^2
 The four factors are irreducible. For $X$ and $1 + X$ this is clear. The first and the last coefficient of $1 \pm X + X^2$ are $1$, so a proper factor would be $X - z$ or $z - X$ with a whole number $z$, and then $1 \pm z + z^2 = 0$. But $z + z^2$ and $z^2 - z$ are always even.
 
 In the square each of the four occurs twice, and they are to be shared out between $A$ and $B$. Not every way is allowed. A die has six faces, so the coefficients of $A$ add up to $6$, that is, $A(1) = 6$. *Now* we put a number for $X$, which one may do with polynomials. At $1$ the four factors have the values $1, 2, 3, 1$, so there is no minus sign in front, and $A$ needs $1 + X$ exactly once and $1 + X + X^2$ exactly once, and so does $B$. All numbers are to be at least $1$, so each die has at least one factor $X$, and hence exactly one. Only the last factor is still free. It costs nothing, since its value at $1$ is $1$. Either each die gets one of them, and both are ordinary. Or one die gets both:
+
+::live comb-genfun/share
 
 $$\begin{aligned} X(1 + X)(1 + X + X^2) &= X + 2X^2 + 2X^3 + X^4 , \\ X(1 + X)(1 + X + X^2)&(1 - X + X^2)^2 \\ = X + X^3 + X^4 &+ X^5 + X^6 + X^8 . \end{aligned}$$
 
@@ -185,7 +193,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - A product of sums runs through all pairs. The exponents are added, and so the size of a pair is the sum of the two sizes.
 - To find a series, say how the objects are built: either, both, any number.
 - Before you string objects together, check that none of them has the size $0$.
-- A denominator is a rule that computes the later coefficients from earlier ones. The numerator says how they begin.
+- A denominator is a rule that computes the later coefficients from earlier ones. The equations at the first pegs say how they begin.
 - If a question has become a question about products, try to factor.
 - If a finite family has the polynomial $A$, then $A(1)$ is the number of its objects.
 :::
@@ -209,13 +217,13 @@ Show that
 
 $$\begin{aligned} (1 + X)&(1 + X^2)(1 + X^4) \cdots (1 + X^{2^k}) \\ &= 1 + X + X^2 + \dots + X^{2^{k+1} - 1} \end{aligned}$$
 
-for every $k \ge 0$. In how many ways is a whole number a sum of *different* powers of two?
+for every $k \ge 0$. In how many ways is a whole number $n \ge 0$ a sum of *different* powers of two? The sum may be empty, and then it is $0$.
 +++ hint
 Multiply both sides by $1 - X$. What is $(1 - X)(1 + X)$?
 +++
 Multiply the left side by $1 - X$. Since $(1 - X)(1 + X) = 1 - X^2$, and $(1 - X^2)(1 + X^2) = 1 - X^4$, and so on, the factors disappear one after another, and $1 - X^{2^{k+1}}$ is left. The right side multiplied by $1 - X$ gives the same. Since $1 - X$ has an inverse among the power series, the two sides are equal.
 
-To multiply out the left side one takes from each bracket $1$ or a power $X^{2^i}$, with $i$ from $0$ to $k$. So the coefficient of $X^n$ says in how many ways $n$ is a sum of *different* numbers from $1, 2, 4, \dots, 2^k$. The right side says: every $n$ from $0$ to $2^{k+1} - 1$ in exactly one way. This is why every number can be written with the digits $0$ and $1$, and only in one way, apart from zeros in front.
+To multiply out the left side one takes from each bracket $1$ or a power $X^{2^i}$, with $i$ from $0$ to $k$. So the coefficient of $X^n$ says in how many ways $n$ is a sum of *different* numbers from $1, 2, 4, \dots, 2^k$. The right side says: every $n$ from $0$ to $2^{k+1} - 1$ in exactly one way. For a given $n \ge 0$ choose $k$ with $n < 2^{k+1}$. The powers after $2^k$ are larger than $n$ and cannot occur in a sum for $n$. So every $n \ge 0$ is such a sum in exactly one way. This is why it can be written with the digits $0$ and $1$, and only in one way, apart from zeros in front.
 :::
 
 :::write fair proof | All sums equally likely?

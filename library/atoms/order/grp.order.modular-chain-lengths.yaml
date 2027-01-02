@@ -20,6 +20,25 @@ references:
 - grp.order.chains-and-antichains
 - grp.order.eg-chains-in-a4
 - grp.order.false-equal-chain-lengths-imply-modular
+requires:
+- atom: grp.order.modular-lattice
+  capability: read
+  reason: The definition of a modular lattice gives the hypothesis on $L$ for all three statements.
+- atom: grp.order.interval-and-down-set
+  capability: read
+  reason: The definition of the interval $[a, b]$ supplies the interval whose maximal chains from $a$ to $b$ are compared.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The definition of a chain and its length explains the notation $a = x_0 < x_1 < \cdots < x_n = b$ and the length $n$.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: The definition of maximal elements and of a least element explains maximality among chains and the element $0$ in statement 3.
+- atom: grp.order.covering-and-hasse
+  capability: read
+  reason: The definition of covering gives the meaning of the condition $x_{i - 1} \lessdot x_i$ for every $i$.
+- atom: grp.order.lattice
+  capability: read
+  reason: The lattice operations $x \wedge y$ and $x \vee y$ are what occurs in the identity $d(x) + d(y) = d(x \wedge y) + d(x \vee y)$.
 relations:
 - relation: same-idea-as
   target: grp.series.schreier-refinement

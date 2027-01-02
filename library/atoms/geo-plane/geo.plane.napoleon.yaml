@@ -12,3 +12,10 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: lin.turn.fields
+  capability: read
+  reason: The proof works with complex numbers for the points of the plane, so the complex number field is needed.
+- atom: grp.zoo.circle
+  capability: read
+  reason: The number $\omega=e^{2\pi i/3}$ is a cube root of unity on the unit circle.

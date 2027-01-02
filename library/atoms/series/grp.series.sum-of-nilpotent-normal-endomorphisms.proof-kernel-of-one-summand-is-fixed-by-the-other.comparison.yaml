@@ -3,12 +3,12 @@ kind: comparison
 cluster: series
 status: draft
 body: '**Comparing the two.** Both proofs divide by $h$ and both need the dichotomy three times: for $h$,
-  and to see that $a$ and $b$ are nilpotent. After that they differ. Proof A uses both nilpotencies and
+  and to see that $a$ and $b$ are nilpotent. After that they differ. The expansion proof uses both nilpotencies and
   the fact that $a$ and $b$ commute, and it is the argument that shows, in any ring, that the sum of two
-  commuting nilpotent elements is nilpotent. Proof B uses that $a$ is nilpotent and that $b$ is not injective,
+  commuting nilpotent elements is nilpotent. The fixed-kernel proof uses that $a$ is nilpotent and that $b$ is not injective,
   and nothing about commuting; it is the argument that shows that $1 - a$ is invertible when $a$ is nilpotent.
-  Proof B is shorter and proves more along the way: for any two endomorphisms of any group with $a + b
-  = \mathrm{id}$ and $a$ nilpotent, $b$ is injective. Proof A is the one that a reader who knows rings
+  The fixed-kernel proof is shorter and proves more along the way: for any two endomorphisms of any group with $a + b
+  = \mathrm{id}$ and $a$ nilpotent, $b$ is injective. The expansion proof is the one that a reader who knows rings
   will recognise. Neither removes the hypothesis that $G$ is indecomposable, which enters through the
   dichotomy; in $V_4$ the theorem fails.'
 source:
@@ -19,3 +19,16 @@ source_proof_group:
 - grp.series.sum-of-nilpotent-normal-endomorphisms.proof-commuting-nilpotents-and-the-binomial-theorem
 - grp.series.sum-of-nilpotent-normal-endomorphisms.proof-kernel-of-one-summand-is-fixed-by-the-other
 references: []
+requires:
+- atom: grp.series.sum-of-nilpotent-normal-endomorphisms.proof-commuting-nilpotents-and-the-binomial-theorem
+  capability: read
+  reason: The comparison says this expansion proof uses the commutativity of $a$ and $b$, both nilpotencies and the binomial expansion.
+- atom: grp.series.sum-of-nilpotent-normal-endomorphisms.proof-kernel-of-one-summand-is-fixed-by-the-other
+  capability: read
+  reason: The comparison says this proof uses that $a$ is nilpotent and that $b$ is not injective, without using commutativity.
+- atom: grp.series.indecomposable-normal-endomorphisms
+  capability: read
+  reason: Both proofs are said to need the dichotomy three times, for $h$ and to see that $a$ and $b$ are nilpotent.
+- atom: grp.series.normal-endomorphism
+  capability: read
+  reason: The nilpotent and normal endomorphisms whose sum is studied are the objects fixed by this definition.

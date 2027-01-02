@@ -29,3 +29,16 @@ relations:
   target: grp.extensions.factor-set
   reason: The central extensions of A by Q are the extensions with abelian kernel whose action is trivial,
     so their classes are H^2(Q, A) for the trivial action.
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: A central extension is an extension with a condition.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The condition is that the kernel lies in the centre.
+- atom: grp.extensions.outer-action
+  capability: state
+  reason: It gives the action on the kernel, which is trivial here.
+- atom: grp.extensions.factor-set
+  capability: state
+  reason: It describes the extensions with a given action by cocycles.

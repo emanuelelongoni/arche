@@ -5,6 +5,8 @@ status: draft
 commission: the reading "one-object-answers" of the inquiry "best-solution" in docs/proposals/levels, lane categories of docs/commissions/first-readings/README.md
 checks: dev.cat.universal.represented.ask-one-group/checks/
 mathematics: dev.cat.universal.represented.ask-one-group/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -36,6 +38,8 @@ So [the commuting pairs in $B$ are the homomorphisms][^copy] from $\mathbb{Z} \t
   On the left $\mathbb{Z} \times \mathbb{Z}$ with the full dot for $(1, 0)$ and the empty one for $(0, 1)$. Each arrow is a homomorphism, and each box on the right a group with the images of the two. In the lowest one the two images are equal.
 
 [^eighteen]: The neutral element commutes with all $6$ elements. Each of the three exchanges commutes with $2$, itself and the neutral element. Each of the two rotations commutes with the $3$ rotations, the neutral element among them. Together $6 + 6 + 6$.
+
+::live cat-universal/pair
 
 ## What is a question?
 
@@ -78,7 +82,7 @@ Suppose that $x$ in $X$ is a universal answer. Which group do you ask, to refute
 For example this one. The order of $x$ is some number $n$. Then every copy $h(x)$ satisfies $h(x)^n = e$ with the same $n$. But in $\mathbb{Z}/(n + 1)$ the element $1$ has the order $n + 1$. So it is no copy of $x$.
 :::
 
-For each fixed $n$ the question for the $b$ with $b^n = e$ has a universal answer. But no single group is enough for all $n$ together. The $n$ may differ from element to element, while the order of $x$ would fix one $n$ for all copies.
+For each fixed $n$ the question for the $b$ with $b^n = e$ has a universal answer. But no single element of a single group is enough for all $n$ together. The $n$ may differ from element to element, while the order of $x$ would fix one $n$ for all copies.
 
 ## The question becomes an object
 

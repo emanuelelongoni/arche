@@ -15,3 +15,28 @@ source:
   first: 388
   last: 396
 references: []
+requires:
+- atom: grp.series.operator-group
+  capability: read
+  reason: The three cases regard $V_4$ or $K$ as a group with $A_4$, $S_4$ or $D_4$ acting as operators.
+- atom: grp.series.operator-composition-series
+  capability: read
+  reason: The assertions that $V_4$ is $A_4$-simple and that $K>\langle r^2\rangle>1$ is the only $D_4$-composition series use the notions of $W$-subgroups and $W$-composition series.
+- atom: grp.products.eg-a4
+  capability: read
+  reason: The assertion that the $A_4$-subgroups of $V_4$ are only $1$ and $V_4$ uses the explicit conjugation action of $A_4$ on the three involutions of $V_4$ shown there.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The step that $S_4$ contains $A_4$, so an $S_4$-invariant subgroup is already $A_4$-invariant, needs the identification of $A_4$ inside $S_4$.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: read
+  reason: The subgroup $K=\lbrace e,r^2,s,r^2s\rbrace$, its normality in $D_4$, the subgroup $\langle r^2\rangle$ and the subgroups of $K$ are read from the subgroup description of $D_4$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The statement that $\langle r^2\rangle$ is fixed by every conjugation because it is the centre of $D_4$ uses the definition of the centre.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The factor $K/\langle r^2\rangle$ and the remark that $s$ and $r^2s$ lie in the same coset of $\langle r^2\rangle$ use quotient-group cosets.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The assertion that $K$ is a normal subgroup of $D_4$ uses the normality condition for the subgroup.

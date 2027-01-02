@@ -27,6 +27,19 @@ references:
 - grp.series.central-automorphism
 - grp.series.eg-central-homomorphism-added-to-the-identity
 - grp.series.normal-endomorphism-properties
+requires:
+- atom: grp.series.normal-endomorphism-properties
+  capability: apply
+  reason: Part 3 of this theorem converts $g^{-1}\alpha(g) \in Z(G)$ into normality of $\alpha$, and gives the implication in the other direction when $\alpha$ is surjective.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The condition $g^{-1}\alpha(g) \in Z(G)$ and the step moving $z(g)$ past $h^{-1}$ use that central elements commute with everything.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: It turns $g^{-1}\alpha(g) \in Z(G)$ into equality of the cosets $\alpha(g) Z(G)$ and $g Z(G)$.
+- atom: grp.series.sum-of-endomorphisms
+  capability: apply
+  reason: It supplies the meaning of the sum $\mathrm{id} + z$ and justifies it because the image of $z$ is central.
 annotations:
   technique_note:
   - None from the registry. The equivalences apply part 3 of the theorem on properties, and the last part

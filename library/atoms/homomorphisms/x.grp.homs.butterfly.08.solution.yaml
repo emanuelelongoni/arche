@@ -18,10 +18,17 @@ references:
 - grp.cosets.dedekind-law
 - grp.homs.butterfly-body-meets-wings
 - grp.homs.eg-butterfly-two-sylows-in-s4
+requires:
+- atom: grp.homs.eg-butterfly-two-sylows-in-s4
+  capability: apply
+  reason: Its first configuration, with $A_0 = \lbrace e, (1\,4)(2\,3) \rbrace$ and $B_0 = \lbrace e \rbrace$, is the case where $x = (1\,4)(2\,3)$ lies in $C \cap L_0$ with $a = x$ and $y = e$ but $a \notin B_0$, refuting line (U).
+- atom: grp.cosets.permutable-subgroups
+  capability: apply
+  reason: Line (V) is true because $A_0$ normal in $A$ permutes with the subgroup $A \cap B_0$ of $A$, so the product can be taken in either order.
 annotations:
   technique_note:
   - 'None from the registry. The proof is a direct element chase: an equation solved for one factor, which
     is then placed in a subgroup.'
   related_uses:
-  - This chase is Proof B of [[grp.homs.butterfly-body-meets-wings]], and it is also the proof of Dedekind's
+  - This chase is the element-chasing proof of [[grp.homs.butterfly-body-meets-wings]], and it is also the proof of Dedekind's
     law ([[grp.cosets.dedekind-law]]).

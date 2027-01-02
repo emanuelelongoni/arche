@@ -12,3 +12,13 @@ source:
   last: 421
 references:
 - grp.linear.transvections-conjugate
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The claim asks about conjugacy inside $SL_2(F)$.
+- atom: grp.linear.transvection
+  capability: read
+  reason: The class of maps whose conjugacy is in question is the transvections.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The word conjugate in $SL_2(F)$ uses the definition of conjugate elements in a group.

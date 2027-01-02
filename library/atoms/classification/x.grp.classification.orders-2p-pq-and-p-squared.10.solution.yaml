@@ -28,6 +28,25 @@ references:
 - grp.pgroups.order-p-cubed
 - grp.zoo.heisenberg-p
 - tech.rule-out-cyclic-central-quotient
+requires:
+- atom: lin.pivot.product
+  capability: apply
+  reason: The product formula for the matrices $[x,y,z]$ is obtained from the row rule for multiplying matrices.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The computation of the central elements of $H$ uses the definition of the centre.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The statement that $H/Z(H)$ has order $9$ uses the order of a quotient group.
+- atom: grp.classification.eg-order-9
+  capability: apply
+  reason: The explicit link identifies the possible groups of order $9$ as $C_9$ or $C_3 \times C_3$.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: It is invoked to rule out the cyclic case for $H/Z(H)$ by forcing $H$ to be abelian.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The second way applies the first isomorphism theorem to the map sending $[x,y,z]$ to $(x,y)$ with kernel $Z(H)$.
 annotations:
   technique_note:
   - '[[tech.rule-out-cyclic-central-quotient]].'

@@ -30,10 +30,40 @@ references:
 - grp.homs.aut-of-cyclic
 - grp.pgroups.elementary-abelian
 - tech.argue-one-prime-at-a-time
+requires:
+- atom: grp.abelian.primary-decomposition
+  capability: apply
+  reason: Writing every $a\in A$ as $a=a_1\cdots a_m$ with $a_i\in A_{p_i}$, and using its uniqueness, is the primary decomposition.
+- atom: grp.abelian.primary-component
+  capability: read
+  reason: The subgroups $A_{p_i}$ used throughout the proof are the primary components for the primes $p_i$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The proof studies restrictions of automorphisms and assembles them into an automorphism of a direct product.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The map $\Phi(\sigma)=(\sigma_1,\dots,\sigma_m)$ takes values in the external direct product of the automorphism groups.
+- atom: x.grp.abelian.primary-decomposition.10.solution
+  capability: apply
+  reason: The invariance $\sigma(A_{p_i})=A_{p_i}$ and the construction from component maps are taken from Exercise 10(b) and Exercise 10(c).
+- atom: x.grp.abelian.primary-decomposition.12.solution
+  capability: apply
+  reason: The identification of the $2$-component as a Klein four-group and the $3$-component as cyclic of order $3$ is taken from Exercise 12 with the factors exchanged.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The count begins with the Klein four-group $\lbrace e,s,t,st\rbrace$, whose non-identity elements are the three elements of order $2$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The numbers $6\cdot2=12$ and $2\cdot2=4$ use the count of automorphisms of a cyclic group according to the choices of a generator image.
 annotations:
   technique_note:
   - '[[tech.argue-one-prime-at-a-time]].'
   related_uses:
-  - The automorphism group of a finite nilpotent group splits over its Sylow subgroups in the same way.
-    The automorphism group of an elementary abelian group of order $p^k$ is a general linear group ([[grp.pgroups.elementary-abelian]]),
+  - The automorphism group of a finite nilpotent group splits over its Sylow subgroups in the same way. The automorphism
+    group of an elementary abelian group of order $p^k$ is a general linear group ([[grp.pgroups.elementary-abelian]]),
     which is where the $6$ for the Klein four-group comes from.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B3.lean
+  declaration: Arche.Lessons.Sol.L4.B3.exercise13
+  scope: (a) as an isomorphism with the product over the prime divisors of the order, (b) the counts 12 and 4, the
+    extension of permutations of the Klein four-group, and the units modulo 12.

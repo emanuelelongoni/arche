@@ -15,6 +15,31 @@ source:
   first: 188
   last: 196
 references: []
+requires:
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The claim is that $G$ is isomorphic to exactly one of the four listed groups.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The subgroup of order $15$ is asserted to be cyclic, and $C_{30}$ is in the list.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup of order $15$ is asserted to be normal.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The groups $C_5 \times S_3$ and $C_3 \times D_5$ are direct products.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The list contains the dihedral groups $D_{15}$ and $D_5$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The factor $S_3$ appears in $C_5 \times S_3$.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The action $b a b^{-1} = a^t$ is described for an involution $b$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The theorem gives the order of the centre in each of the four cases.
 relations:
 - relation: specialises
   target: grp.classification.twice-odd-with-cyclic-half
@@ -22,7 +47,7 @@ relations:
     = 1 modulo 15 give the four groups.
 - relation: uses
   target: grp.classification.twice-odd-index-two
-  reason: Proof B on order 30 takes the subgroup of order 15, and its uniqueness, from it; Proof A finds
+  reason: The index-2 proof on order 30 takes the subgroup of order 15, and its uniqueness, from it; the counting proof finds
     both by Sylow counting and by squares, and uses the theorem only through part 1 of the theorem on
     a cyclic half.
 - relation: contrasts-with

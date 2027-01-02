@@ -5,7 +5,7 @@ status: draft
 body: |-
   The quaternion group $Q_8$ ([[grp.zoo.q8]]) with $n = 4$, $a = i$, $b = j$: $i$ has order $4$, $j \notin \langle i \rangle$, and $j i j^{-1} = -i = i^{-1}$. But $Q_8$ has one element of order $2$, and $D_4$ has five.
 
-  *The step that fails.* In Proof B the map $\beta(j) = s^j$ from $\mathbb{Z}/2$ is well defined because $s^2 = e$. Here $b^2 = j^2 = -1 \ne 1$, so $b$ has order $4$ and there is no homomorphism $\mathbb{Z}/2 \to G$ sending the generator to $b$. From $b \notin \langle a \rangle$ and the index $2$ one gets only $b^2 \in \langle a \rangle$. If $b$ is assumed to have order $2$, the statement is true ([[grp.classification.dihedral-from-inverting-involution]]).
+  *The step that fails.* In the external-product proof the map $\beta(j) = s^j$ from $\mathbb{Z}/2$ is well defined because $s^2 = e$. Here $b^2 = j^2 = -1 \ne 1$, so $b$ has order $4$ and there is no homomorphism $\mathbb{Z}/2 \to G$ sending the generator to $b$. From $b \notin \langle a \rangle$ and the index $2$ one gets only $b^2 \in \langle a \rangle$. If $b$ is assumed to have order $2$, the statement is true ([[grp.classification.dihedral-from-inverting-involution]]).
 source:
   path: lessons/groups/products/10-semidirect-families.md
   first: 647
@@ -14,3 +14,19 @@ refutes: grp.products.false-inverting-element-gives-dihedral
 references:
 - grp.classification.dihedral-from-inverting-involution
 - grp.zoo.q8
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The witness is the quaternion group $Q_8$ with its elements $i$ and $j$.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: It gives $i$ order $4$ and $j i j^{-1} = -i = i^{-1}$, while $j \notin \langle i \rangle$, and shows that $Q_8$ has one element of order $2$.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: It is the subgroup $\langle i \rangle$ used to verify that $j \notin \langle i \rangle$.
+- atom: grp.zoo.dn-involutions
+  capability: apply
+  reason: For $n = 4$ it counts the five elements of order $2$ in $D_4$.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: An isomorphism preserves element orders, so the counts one and five of elements of order $2$ distinguish $Q_8$ from $D_4$.

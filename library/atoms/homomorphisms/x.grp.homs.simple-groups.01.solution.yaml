@@ -26,6 +26,22 @@ references:
 - grp.homs.maximal-normal-subgroup
 - grp.homs.simple-group
 - grp.series.composition-series
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: It gives the definition whose clause is not trivial decides parts (a) and (e).
+- atom: grp.cosets.prime-order-cyclic
+  capability: read
+  reason: It states that the only subgroups of a group of prime order are the trivial subgroup and the group itself, which settles part (b).
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: It shows that $A_3$ is normal in $S_3$ because its index is $2$.
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: It identifies $2\mathbb{Z}$ as a proper nontrivial subgroup of $(\mathbb{Z}, +)$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: It makes $2\mathbb{Z}$ normal because the additive group of integers is abelian.
 annotations:
   technique_note:
   - None from the registry. Each part reads off the definition, using Lagrange's theorem in (b) and the

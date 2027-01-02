@@ -24,6 +24,19 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The proof uses words, their lengths, the empty word $\varepsilon$, prefixes and concatenation in $w_{n_k}=av_k$.
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: The step where infinitely many words over the finite alphabet share a first letter applies part (b) to the finitely many possible initial letters.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: Step 3 speaks of the minimal elements of a set of words for the order $\le$.
+- atom: set.size.countable-subset
+  capability: apply
+  reason: To pass from infinitely many minimal words to a sequence of distinct ones, the proof uses that every infinite set contains a list.
 proves: logic.automata.higman
 parts:
 - id: idea
@@ -47,6 +60,12 @@ hypotheses:
 - hypothesis: The alphabet is finite.
   used_in:
   - s2
+techniques:
+- atom: tech.take-a-minimal-counterexample
+  citation: In a bad sequence no word arises from a later one by deleting letters. One with words as short as possible,
+    one after another, is chosen. Removing a common first letter gives a smaller bad sequence.
+  distance: 2
+  span: whole
 lean:
   path: lean/Arche/Lessons/Automata/Higman.lean
   declaration: Arche.Lessons.Automata.Higman.higman

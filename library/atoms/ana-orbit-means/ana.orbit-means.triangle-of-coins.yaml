@@ -1,0 +1,32 @@
+id: ana.orbit-means.triangle-of-coins
+kind: statement
+cluster: ana-orbit-means
+status: draft
+title: Any two far places forget each other, and three do not
+gist: Below each pair of neighbouring coins write whether they differ, row after row. Any two windows that are far
+  apart become independent, but three single places determine each other at arbitrarily large distances.
+body: |-
+  (Ledrappier's example, on a half plane) Let $c(i,0)$ for $i\in\mathbb Z$ be independent, each $0$ or $1$ with the chance $\frac12$. For $j\ge0$ let
+  $$c(i,j+1)=c(i,j)+c(i+1,j)\quad\text{modulo }2.$$
+  For $a\in\mathbb Z$ and $b\ge0$ let $E$ moved by $(a,b)$ be the event that one gets if in the description of $E$ each $c(i,j)$ is replaced by $c(i+a,j+b)$.
+
+  (a) An event and the moved event have the same chance. In each row the $c(i,j)$ are independent, and each is $0$ or $1$ with the chance $\frac12$.
+
+  (b) For all events $E$ and $F$ that are described by the $c(i,j)$ the chance that $E$ moved by $(a,b)$ and $F$ both occur tends to $P(E)P(F)$ if $(a,b)$ leaves every finite set.
+
+  (c) For all $n\ge0$, $i\in\mathbb Z$ and $j\ge0$ we have $c(i,j+2^n)=c(i,j)+c(i+2^n,j)$ modulo $2$. So the chance that these three are all $0$ is $\frac14$, and not $\frac18$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.false-pairwise
+  capability: read
+  reason: Three events of which any two are independent.
+- atom: ana.ergodic.mixing
+  capability: read
+  reason: Mixing for one map, whose definition is transferred to moves in the half plane.
+relations:
+- relation: generalises
+  target: prob.finite.false-pairwise
+  reason: The three coins there return here at every distance, in a law that is the same at all places.

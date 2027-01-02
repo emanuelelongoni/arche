@@ -13,3 +13,10 @@ source:
 refutes: grp.series.false-abelian-with-operator-composition-series-is-finite
 references:
 - grp.series.abelian-composition-series
+requires:
+- atom: grp.series.operator-group
+  capability: read
+  reason: The witness makes the additive group $Q$ a group with operator set $W = Q$ and considers its $W$-subgroups.
+- atom: grp.series.operator-composition-series
+  capability: read
+  reason: The chain $Q > 0$ is claimed to be a $W$-composition series because $Q$ is $W$-simple.

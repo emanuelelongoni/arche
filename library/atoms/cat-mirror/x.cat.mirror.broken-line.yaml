@@ -1,0 +1,28 @@
+id: x.cat.mirror.broken-line
+kind: problem
+cluster: cat-mirror
+status: draft
+title: The line that does not turn
+gist: Prove a fact from an extra axiom, turn the proof round line by line, and find the line at which it is no longer
+  valid for sets.
+body: |-
+  Consider categories that satisfy the axiom (E): every arrow whose target is an initial object is an isomorphism.
+
+  (a) Show that the category of sets satisfies (E).
+
+  (b) Prove: if (E) holds and there is an arrow from $X$ to an initial object, then $X$ is initial.
+
+  (c) Turn the sentence in (b), without the condition (E), round. Is it true for sets?
+
+  (d) Turn the proof of (b) round line by line. Which line is no longer justified in the category of sets?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.mirror.closed-classes
+  capability: compare
+  reason: One axiom is added whose mirror image is not available.
+cue: hinted
+difficulty:
+- idea

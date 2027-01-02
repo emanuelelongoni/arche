@@ -15,6 +15,13 @@ techniques: []
 references:
 - grp.permutations.eg-cycles-doubling-mod-6
 - grp.permutations.eg-cycles-products-right-to-left
+requires:
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The corrected values $\sigma(1) = 2$, $\sigma(2) = 3$ and $\sigma(3) = 1$ give $\sigma = (1\,2\,3)$ through the cycle definition.
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: The rejection of a function with steps (1) and (2) both giving $3$ uses that a permutation, and a product of permutations, is injective.
 annotations:
   technique_note:
   - None from the registry. Each step is checked against the convention, and the outcome against injectivity.

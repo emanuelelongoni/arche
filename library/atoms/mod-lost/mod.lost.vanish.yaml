@@ -1,0 +1,27 @@
+id: mod.lost.vanish
+kind: statement
+cluster: mod-lost
+status: draft
+title: When is a sum of tensors zero?
+gist: A sum of pure tensors is zero exactly if the right factors are combinations of common elements so that the
+  left factors cancel, where further left factors with the right factor 0 may be added.
+body: |-
+  Let $R$ be a commutative ring with $1$, let $B$ and $M$ be $R$-modules, $b_1,\dots,b_n\in B$ and $m_1,\dots,m_n\in M$. Then
+  $$b_1\otimes m_1+\dots+b_n\otimes m_n=0\quad\text{in }B\otimes_RM$$
+  if and only if there are further elements $b_{n+1},\dots,b_{n+p}\in B$ with $p\ge0$, elements $z_1,\dots,z_q\in M$ and scalars $c_{ij}\in R$ such that, with $m_i=0$ for $i>n$,
+  $$m_i=\sum_{j=1}^qc_{ij}z_j\ \text{ for }1\le i\le n+p,\qquad\sum_{i=1}^{n+p}c_{ij}b_i=0\ \text{ for }1\le j\le q .$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.tensor.product
+  capability: read
+  reason: The construction of the tensor product.
+- atom: mod.exact.tensor
+  capability: read
+  reason: What the tensor product keeps of an exact sequence.
+relations:
+- relation: illuminates
+  target: mod.scalars.false-inclusion
+  reason: The further elements may lie in the larger module only. There a sum becomes zero that was not zero before.

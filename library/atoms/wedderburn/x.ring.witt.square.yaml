@@ -16,6 +16,22 @@ source:
   part: intact
 references:
 - A.xIII.2.11
+requires:
+- atom: ring.witt.division-literal
+  capability: read
+  reason: The hypothesis that $R$ is a division ring is spelled out by the inverse condition on every nonzero element.
+- atom: ring.witt.field
+  capability: read
+  reason: A commutative division ring is a field, which is the conclusion sought for $R$.
+- atom: ring.witt.centre-subring
+  capability: read
+  reason: The centre $C$ is the subring of elements of $R$ commuting with all of $R$, and under the noncommutativity assumption it is proper.
+- atom: ring.witt.centraliser-subring
+  capability: read
+  reason: For $r \notin C$, the ring centraliser of $r$ is the subring containing the elements that commute with $r$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange leaves only the trivial subgroup order and the orders $p$ and $p^2$ for a subring of the ring $R$.
 task:
   parts:
   - x.ring.witt.square.centre

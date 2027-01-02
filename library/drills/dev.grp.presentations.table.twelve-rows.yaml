@@ -1,0 +1,240 @@
+owner: dev.grp.presentations.table.twelve-rows
+piles:
+- name: fill
+  title: Fill the table
+  show: 2
+  place: after the closed list
+  note: '*Read the rules as walks.* Each rule must lead from every row back to it.'
+  items:
+  - id: dev.grp.presentations.table.twelve-rows/three-rows
+    marks:
+      purpose: three-rows
+      capability: apply
+      about:
+      - grp.presentations.table
+      needs: []
+      world: six elements
+      load: 1
+      belief: An entry follows because all other numbers are used up.
+    form: numbers
+    question: Let $G = \langle a, b \mid a^2, \; b^3, \; (ab)^2 \rangle$, and let $H$ consist of the powers of $ab$. Make
+      the table as above.
+    rows:
+    - To which row does $a$ lead from row $3$?
+    - How many rows has the closed table?
+    - How many elements has $G$?
+    answer:
+    - '3'
+    - '3'
+    - '6'
+    explanation: After two inventions the only gap is $a$ in row $3$. As $a$ permutes the rows and exchanges $1$ and $2$,
+      only $3$ would be left, but one has to see that it is forced. Follow $(ab)^2$ from the row $3$ backwards. The letter
+      $b$ leads to $3$ from $1$, $a$ leads to $1$ from $2$, and $b$ leads to $2$ from $3$. So $a$ leads from $3$ to $3$. In
+      the finished table $a$ exchanges $1$ and $2$, and $b$ leads from $1$ to $3$, to $2$ and back to $1$. These two permutations
+      obey all three rules, so the rows are different cosets. As $ab$ moves the row $3$, it is not $e$, so $H$ has two elements.
+      There are three cosets with two elements each.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.presentations.table.twelve-rows/why-forced
+    marks:
+      purpose: why-forced
+      capability: apply
+      about:
+      - grp.presentations.table
+      needs: []
+      world: tables
+      load: 1
+      belief: Each new letter needs a new row.
+    form: choice
+    many: true
+    question: In a table the rule $b^3 = e$ holds, and $b$ leads from $4$ to $9$ and from $9$ to $6$. What follows?
+    options:
+    - $b$ leads from $6$ to $4$.
+    - $b$ leads from $6$ to a new row.
+    - $b$ leads from $4$ to $6$.
+    - $b^{-1}$ leads from $4$ to $6$.
+    notes:
+    - ''
+    - Where must three steps end?
+    - One letter leads from a row to only one row.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: Three steps with $b$ lead back to the beginning. So the third step leads from $6$ to $4$, and going back
+      from $4$ one comes to $6$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.presentations.table.twelve-rows/no-gap-bound
+    marks:
+      purpose: no-gap-bound
+      capability: explain
+      about:
+      - grp.free.coset-count-bound
+      needs: []
+      world: tables
+      load: 1
+      belief: Without checking that the rows are different, a table proves nothing.
+    form: yesno
+    question: A table has $20$ rows and no gap, and all its entries are true. The subgroup $H$ has $3$ elements. Has the group
+      at most $60$ elements?
+    answer: true
+    explanation: The list of the $20$ rows is closed, so it contains all right cosets. Some of the rows may be the same coset.
+      So there are at most $20$ cosets with $3$ elements each.
+    lean:
+      status: open
+      scope: To be written.
+- name: trust
+  title: What does the table prove?
+  show: 2
+  place: after the warning
+  note: '*Three questions for each table.* Are the entries true? Can every row be reached from the first? And do all rules close in every row, and the words of $H$ at row $1$?'
+  items:
+  - id: dev.grp.presentations.table.twelve-rows/guessed-table
+    marks:
+      purpose: guessed-table
+      capability: explain
+      about:
+      - grp.free.false-closed-coset-table-gives-the-index
+      needs: []
+      world: tables
+      load: 2
+      belief: A table in which everything closes gives the number of cosets.
+    form: choice
+    many: true
+    question: Somebody guesses a table with $8$ rows for a group $G$ and a subgroup $H$. Each letter permutes the rows, every
+      row can be reached from the first, all rules close everywhere, and the words of $H$ close at row $1$. What is proved?
+    options:
+    - $H$ has at least $8$ right cosets.
+    - $H$ has at most $8$ right cosets.
+    - $G$ moves the $8$ rows by permutations.
+    - $G$ has at least $8$ times as many elements as $H$, and exactly that many if $G$ is finite.
+    notes:
+    - ''
+    - Think of the whole numbers and the table with one row.
+    - ''
+    - The second half needs true entries.
+    answer:
+    - 0
+    - 2
+    explanation: The rules hold for the permutations, so $G$ moves the rows. All elements of $H$ leave the row $1$ where it
+      is, so two elements of the same coset lead from $1$ to the same row. As all $8$ rows are reached, there are at least
+      $8$ cosets. For "at most" the entries must be true. For example, let $G$ be cyclic with $16$ elements, let $H$ have
+      one element, and let the generator lead round through $8$ rows. Then all rules close, but there are $16$ cosets, and
+      $G$ has $16$ times as many elements as $H$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.presentations.table.twelve-rows/collapse-late
+    marks:
+      purpose: collapse-late
+      capability: reconstruct
+      about:
+      - grp.free.false-closed-coset-table-gives-the-index
+      needs: []
+      world: two elements
+      load: 1
+      belief: Every row that has been invented is a further coset.
+    form: fault
+    question: The rules are $a^2$, $a^3$ and $b^2$, and $H$ has one element. Somebody argues that the group has at least three
+      elements. Which is the first line that does not follow?
+    lines:
+    - Row $1$ is $H$. Let row $2$ be $Ha$.
+    - Let row $3$ be $Hb$.
+    - The rules $a^2$ and $b^2$ hold, so $a$ leads from $2$ to $1$ and $b$ from $3$ to $1$.
+    - The three rows are three different elements of the group.
+    answer: 3
+    explanation: The rule $a^3$ leads $1 \to 2 \to 1 \to 2$ and must end in $1$. So the rows $1$ and $2$ are the same, and
+      $a = e$. Only $e$ and $b$ are left. In a table with gaps rows may still fall together. That two of them are different
+      has to be shown, for example by a model. Here $a \mapsto e$, $b \mapsto (1\,2)$ shows that $1$ and $3$ are different.
+      So the group has exactly two elements.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.presentations.table.twelve-rows/long-table
+    marks:
+      purpose: long-table
+      capability: recognise
+      about:
+      - grp.free.coset-enumeration-terminates
+      - grp.free.false-every-coset-enumeration-stops
+      needs: []
+      world: tables
+      load: 1
+      belief: A table that has not closed after very many steps will never close.
+    form: yesno
+    question: Somebody has used a million rows, and the table is still open. Does it follow that the group is infinite?
+    answer: false
+    explanation: It does not even follow that it is large. The table can close later, and many rows can fall together before
+      that. If the number of cosets is finite and the lists of letters, rules and words of $H$ are finite, it does close,
+      if every gap is filled at some time, and if every rule from every row that remains and every word of $H$ from row $1$
+      is followed again and again, until it closes, fills in an entry or shows that two rows are the same. But this does not
+      say when.
+    lean:
+      status: open
+      scope: To be written.
+- name: shelf
+  title: Neighbours change places
+  show: 2
+  place: after the ten books
+  note: '*Follow the last book.* The coset is known if one knows where it stands.'
+  items:
+  - id: dev.grp.presentations.table.twelve-rows/shelf-cosets
+    marks:
+      purpose: shelf-cosets
+      capability: apply
+      about:
+      - grp.free.symmetric-group-presentation
+      needs: []
+      world: shelf
+      load: 1
+      belief: Every letter that occurs in the word of a coset moves the coset.
+    form: numbers
+    question: Take ten books, and let $K_k = H s_9 \cdots s_k$ as above.
+    rows:
+    - $K_4s_4 = K_m$ with $m = {}$
+    - $K_4s_3 = K_m$ with $m = {}$
+    - $K_4s_8 = K_m$ with $m = {}$
+    answer:
+    - '5'
+    - '3'
+    - '4'
+    explanation: The letter $s_k$ exchanges $K_k$ and $K_{k+1}$. So $s_4$ leads from $K_4$ to $K_5$, and $s_3$ from $K_4$
+      to $K_3$. The letter $s_8$ concerns the places $8$ and $9$, and leaves $K_4$ where it is.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.presentations.table.twelve-rows/shelf-follow
+    marks:
+      purpose: shelf-follow
+      capability: explain
+      about:
+      - grp.free.symmetric-group-presentation
+      needs: []
+      world: shelf
+      load: 2
+      belief: To know that a rule follows, one must have calculated it.
+    form: choice
+    many: true
+    question: Which rules hold for the exchanges $s_1, \dots, s_9$ of neighbours and so follow from the three kinds?
+    options:
+    - $(s_1s_2s_3)^4 = e$
+    - $s_1s_3 = s_3s_2$
+    - $s_1s_2s_3s_2s_1 = s_3s_2s_1s_2s_3$
+    - $(s_1s_2)^2 = e$
+    notes:
+    - ''
+    - Which books does each side move?
+    - ''
+    - What is the order of a cycle of three points?
+    answer:
+    - 0
+    - 2
+    explanation: The product $s_1s_2s_3$ is a cycle of four places, so its fourth power is $e$. Both sides of the third rule
+      exchange the places $1$ and $4$. As the three kinds of rules are a presentation, every rule that holds for the exchanges
+      follows from them. One need not look for the calculation.
+    lean:
+      status: open
+      scope: To be written.

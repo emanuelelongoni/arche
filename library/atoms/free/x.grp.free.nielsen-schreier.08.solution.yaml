@@ -27,6 +27,22 @@ references:
 - grp.free.nielsen-schreier.proof-nielsen-reduction
 - grp.free.universal-property
 - tech.mutually-inverse-homs
+requires:
+- atom: grp.free.eg-even-length-subgroup
+  capability: apply
+  reason: The example supplies the free basis $u=ba^{-1}$, $v=a^2$, $w=ab$ of the subgroup $E$ of even-length words.
+- atom: grp.free.basis-criterion
+  capability: apply
+  reason: The basis criterion turns the homomorphism $\varphi\colon F(x,y,z)\to E$ sending $x,y,z$ to $u,v,w$ into an isomorphism and is used again for the final basis test.
+- atom: grp.free.universal-property
+  capability: apply
+  reason: The endomorphisms $\alpha$ and $\beta$ are defined by their values on $x,y,z$, and uniqueness shows that fixing $x,y,z$ makes them identity homomorphisms.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: To conclude that $\alpha$ has inverse $\beta$, the composites $\alpha\circ\beta$ and $\beta\circ\alpha$ are homomorphisms to which uniqueness applies.
+- atom: grp.homs.isomorphic-groups
+  capability: apply
+  reason: Once $\alpha$ is bijective and $\varphi$ is an isomorphism, the composite $\varphi\circ\alpha$ is an isomorphism $F(x,y,z)\to E$.
 annotations:
   technique_note:
   - '[[tech.mutually-inverse-homs]] (proposed in the cluster''s `proposals.yaml`), to see that the change

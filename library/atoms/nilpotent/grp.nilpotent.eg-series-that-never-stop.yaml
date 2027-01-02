@@ -14,3 +14,22 @@ source:
   last: 376
 references:
 - grp.nilpotent.series-of-products
+requires:
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The computation of $\gamma_2=\langle r^2\rangle$ and $\gamma_{i+1}=\langle r^{2^i}\rangle$ is about the lower central series.
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: The second half computes the terms $Z_i(P)$ of the upper central series.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The proof that $Z(D_\infty)=1$ uses the definition of the centre.
+- atom: grp.nilpotent.series-of-products
+  capability: apply
+  reason: It gives $Z_i(P)=\bigoplus_k Z_i(D_{2^k})$ for the restricted product.
+- atom: grp.nilpotent.dihedral-nilpotent
+  capability: apply
+  reason: It gives that $D_{2^k}$ has class $k$, so each $D_{2^k}$ is of maximal class.
+- atom: grp.products.direct-sum
+  capability: read
+  reason: The group $P=\bigoplus_{k\ge1}D_{2^k}$ is a restricted direct product in the sense of the direct sum construction.

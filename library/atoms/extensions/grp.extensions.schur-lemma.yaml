@@ -16,3 +16,10 @@ source:
 references:
 - grp.extensions.false-schur-scalar-in-infinite-dimension
 - grp.extensions.false-schur-scalar-over-any-field
+requires:
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: It defines irreducible representations and the homomorphisms between them.
+- atom: lin.turn.eigen
+  capability: read
+  reason: The number in the second part is an eigenvalue.

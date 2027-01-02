@@ -13,3 +13,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.modular-group
+  capability: read
+  reason: The question is about maximal subgroups of $M=M_{p^n}$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The question asks for the maximal subgroups of $M$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: It asks how many of those maximal subgroups are cyclic.
+- atom: grp.cosets.centre
+  capability: read
+  reason: It asks that different maximal subgroups meet in $Z(M)$.

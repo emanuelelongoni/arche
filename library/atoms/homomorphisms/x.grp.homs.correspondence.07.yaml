@@ -19,3 +19,19 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis is that $N$ is normal in $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The subgroup $\mathcal{S}$ is taken in the quotient group $G/N$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Step 1 uses that $x\in xN$ and that elements represent cosets of $N$.
+- atom: grp.cosets.left-cosets-partition
+  capability: read
+  reason: Step 1 states that the cosets of $N$ partition $G$.
+- atom: grp.foundations.subgroup-tests
+  capability: read
+  reason: Step 5 quotes the subgroup test using steps 2, 3 and 4 for identity, products and inverses.

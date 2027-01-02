@@ -56,25 +56,31 @@
 - id: m4
   place: '"Read it again": the table and the pause'
   claim: >-
-    The partner construction in a projective plane over a field, by the right column of the table, under the partner conditions: the line through X and the point
-    b' meet c' goes through l meet m. And the converse of the theorem of Desargues as in the pause: for lines a,b,c and a',b',c' whose points a meet a', b meet b',
-    c meet c' are three different points on a line o that is none of the six sides, the lines joining corresponding corners go through one point (the sides of each
-    triple not through one point). State it also in the affine plane for l parallel to m: the constructed line is the parallel through X, if X and b' meet c' are
-    affine points.
+    The partner construction in a projective plane over a field, by the right column of the table, under the partner conditions: the line through X and
+    the point b' meet c' goes through l meet m. And the converse of the theorem of Desargues as in the pause: for lines a,b,c and a',b',c' whose points
+    a meet a', b meet b', c meet c' are three different points on a line o that is none of the six sides, the lines joining corresponding corners go through
+    one point (the sides of each triple not through one point). State it also in the affine plane for l parallel to m: the constructed line is the parallel
+    through X, if X and b' meet c' are affine points. The conditions of the page are enough: let l and m be different lines and X a point on neither of
+    them, and let the six steps be done. If a, b, c do not go through one point, nor a', b', c', and o is none of these six lines and does not go through
+    X, then o goes through none of the points b meet l, c meet m and the two second points, and the line through X and b' meet c' goes through l meet m.
+    Conversely, if o goes through none of these four points and not through X, the conditions of the page hold.
   lean:
     path: lean/Arche/Developments/OffThePaper/Claim4.lean
     declaration: Arche.Developments.OffThePaper.Claim4.certificate
-    scope: 'All parts of the claim, in every projective plane over a field. The conditions on the choices are written out: X lies on neither l nor m, b and c are
-      different, the second points on l and m are not the first ones and are different from each other, and o goes through none of the points X, b meet l, c meet
-      m and the two second points; that every joining line and every common point in the six steps is then determined is proved, and one example over the rational
-      numbers shows that the conditions can be met. The converse of the theorem of Desargues is proved for the sides, without needing the condition that the sides
-      of a triple do not go through one point. For parallel l and m the drawing is made in the projective completion of the affine plane, so auxiliary points may
-      lie at infinity; the last line is the parallel through X even if b'' and c'' meet at infinity.'
+    scope: 'All parts of the claim, in every projective plane over a field. The conditions on the choices are written out: X lies on neither l nor m, b
+      and c are different, the second points on l and m are not the first ones and are different from each other, and o goes through none of the points
+      X, b meet l, c meet m and the two second points; that every joining line and every common point in the six steps is then determined is proved, and
+      one example over the rational numbers shows that the conditions can be met. The converse of the theorem of Desargues is proved for the sides, without
+      needing the condition that the sides of a triple do not go through one point. For parallel l and m the drawing is made in the projective completion
+      of the affine plane, so auxiliary points may lie at infinity; the last line is the parallel through X even if b'' and c'' meet at infinity. The conditions
+      as the page states them (a, b, c not through one point, nor a'', b'', c''; o none of the six lines and not through X) are proved to be equivalent
+      to these conditions on o, for every drawing that follows the six steps; the steps themselves contain that b and c are different and that the second
+      points on l and m are different from the first ones and from each other.'
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: '"What must be known first" and its pause'
@@ -96,19 +102,21 @@
 - id: m6
   place: Problem "How a program finds a straight line"
   claim: >-
-    Over R: (u,v) lies on y = m0 x + c0 iff (m0,c0) lies on the line c = v - u m; so points lie on a common non-vertical line iff their lines have a common point.
-    y = 2x+1 contains (0,1),(1,3),(2,5),(4,9) and not (3,1), no line contains all five and no other line contains four; the four partner lines meet in (2,1). Two
-    points with the same u and different v have parallel lines; no vertical line of the second sheet is a partner line. v > m0 u + c0 iff c0 < v - u m0. k different
-    points on a non-vertical line give k(k-1)/2 pairs of lines, all with the same common point.
+    Over R: (u,v) lies on y = m0 x + c0 iff (m0,c0) lies on the line c = v - u m; so points lie on a common non-vertical line iff their lines have a common
+    point. y = 2x+1 contains (0,1),(1,3),(2,5),(4,9) and not (3,1), no line contains all five and no other line contains four; the four partner lines meet
+    in (2,1). Two points with the same u and different v have parallel lines; no vertical line of the second sheet is a partner line. v > m0 u + c0 iff
+    c0 < v - u m0. k different points on a non-vertical line give k(k-1)/2 pairs of lines, all with the same common point. Every line other than y = 2x+1,
+    vertical or not, contains at most one of the four points (0,1), (1,3), (2,5), (4,9), and so at most two of the five.
   lean:
     path: lean/Arche/Developments/OffThePaper/Claim6.lean
     declaration: Arche.Developments.OffThePaper.Claim6.certificate
-    scope: All parts of the claim, with the real numbers as coordinates on both sheets. That no line contains all five points and no other line contains four is proved
-      for all lines, vertical ones included. For question 5 the pairs are the two-element sets of partner lines of the k points; the other points of the photograph
-      do not occur in the theorem.
+    scope: All parts of the claim, with the real numbers as coordinates on both sheets. That no line contains all five points and no other line contains
+      four is proved for all lines, vertical ones included. For question 5 the pairs are the two-element sets of partner lines of the k points; the other
+      points of the photograph do not occur in the theorem. That every other line contains at most one of the four points and at most two of the five is
+      also proved for all lines, vertical ones included.
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

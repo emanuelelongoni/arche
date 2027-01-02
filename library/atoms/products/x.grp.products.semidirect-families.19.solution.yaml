@@ -49,6 +49,31 @@ references:
 - tech.act-by-conjugation-on-subgroups
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: ring.residues.prime-field
+  capability: apply
+  reason: The identification of powers of $\tau$ with translations and the step $g(k\cdot1)=g(0)+ka$ use the arithmetic and generation of $\mathbb{F}_p$.
+- atom: grp.products.affine-group
+  capability: apply
+  reason: The translations, the group $\operatorname{Aff}(\mathbb{F}_p)$ and its order $p(p-1)$ are taken from the affine group.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: The counting proof uses the conjugation action on subgroups, whose stabiliser of $C$ is $N_{S_p}(C)$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The order of the normaliser is computed from the orbit size of $C$ and the orbit–stabiliser formula.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: An element of order $p$ in $S_p$ is identified as a $p$-cycle from the least common multiple of its cycle lengths.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The count of $(p-1)!$ $p$-cycles writes a cycle starting from a fixed point.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Any two $p$-cycles are conjugate, so the subgroups of order $p$ form one orbit under conjugation.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A subgroup of order $p$ is cyclic and two distinct such subgroups meet only in $e$.
 annotations:
   technique_note:
   - 'First solution: [[tech.act-on-normal-subgroup-by-automorphisms]], in that $g$ is pinned down by the

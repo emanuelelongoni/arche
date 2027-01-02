@@ -16,6 +16,19 @@ source:
   last: 273
 references:
 - grp.foundations.units-of-a-monoid
+requires:
+- atom: grp.foundations.monoid
+  capability: recognise
+  reason: The example checks that the non-zero integers under multiplication satisfy the definition of a monoid.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: Showing that $1$ and $-1$ are the only invertible elements, and that $2$ has no inverse, uses the definition of an inverse in a monoid.
+- atom: grp.foundations.units-of-a-monoid
+  capability: apply
+  reason: The conclusion that the set with elements $1$ and $-1$ is a group under multiplication is the theorem on the units of a monoid.
+- atom: grp.foundations.group
+  capability: recognise
+  reason: The final claim that the whole monoid is not a group uses the requirement that every element of a group have an inverse.
 relations:
 - relation: example-of
   target: grp.foundations.monoid

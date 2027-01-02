@@ -1,0 +1,98 @@
+owner: dev.prob.chance.one-coin.three-friends
+piles:
+- name: imitate
+  title: Make a chance
+  show: 2
+  note: '*How many results are equally likely, and how many of them do you need?* If the count does not work out, use some of them and begin again with the rest.'
+  items:
+  - id: dev.prob.chance.one-coin.three-friends/which
+    marks: {purpose: bounded-tosses, capability: recognise, about: [prob.chance.one-coin], needs: [], world: a fair coin, load: 1}
+    form: choice
+    many: true
+    question: 'Which of these chances can one make with a fair coin and *at most ten* tosses?'
+    options:
+    - '$\frac38$'
+    - '$\frac15$'
+    - '$\frac{341}{1024}$'
+    - '$0.3$'
+    notes:
+    - 'Three tosses are enough: say yes for three of the eight words.'
+    - '$1024$ is not divisible by $5$.'
+    - 'It is not $\frac13$, but it is very close.'
+    - '$0.3 = \frac3{10}$, and $10$ contains the factor $5$. Few digits in our decimal system do not help here.'
+    answer:
+    - 0
+    - 2
+    explanation: 'With at most ten tosses the chances are $\frac a{1024}$ with a whole number $a$. So a fraction in lowest terms works exactly if its denominator is one of $1, 2, 4, \dots, 1024$. One can come as close to $\frac15$ and $\frac3{10}$ as one likes with more tosses. To hit them exactly one must be ready to go on without a bound.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chance.one-coin.three-friends/five
+    marks: {purpose: begin-again, capability: apply, about: [prob.chance.tail-sum], needs: [], world: five friends and a coin, load: 2}
+    form: numbers
+    question: 'Five friends choose one of them with a fair coin. They toss three times. Five of the eight results stand for the friends, and with each of the other three results they begin again, with three new tosses. What is the chance of each friend, and how many tosses do they need on average?'
+    rows:
+    - chance
+    - tosses
+    answer:
+    - 1/5
+    - 24/5
+    explanation: 'In each round every friend has the same chance $\frac18$, so all five end with the same one. A round fails with the chance $\frac38$. So there are $1 + \frac38 + \left(\frac38\right)^2 + \cdots = \frac85$ rounds on average, and $3 \cdot \frac85 = \frac{24}5$ tosses. It is tempting to think that the beginning again favours somebody. But a round that failed says nothing about the friends.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chance.one-coin.three-friends/digits
+    marks: {purpose: read-the-digits, capability: apply, about: [prob.chance.one-coin.proof], needs: [], world: binary digits, load: 2}
+    form: choice
+    question: 'You imitate the chance $p = \frac57$ by comparing tosses with its binary digits, $1$ for heads and $0$ for tails. The digits are $1, 0, 1, 1, 0, 1, \dots$, with a period of three. The tosses are heads, tails, tails. What happens?'
+    options:
+    - 'You stop now and say yes.'
+    - 'You stop now and say no.'
+    - 'You stopped already after the second toss.'
+    - 'You go on.'
+    notes:
+    - ''
+    - 'The digit is $1$ and the toss is $0$. So the dart lies in the left half, while $p$ lies in the right one. It is to the left of $p$.'
+    - 'The second toss is $0$, and so is the second digit. There was no difference yet.'
+    - 'The third digit is $1$, and the toss shows $0$. This is a difference.'
+    answer: 0
+    explanation: 'The tosses $1, 0$ agree with the digits, and the third one does not. The digit there is $1$, so the answer is yes. In numbers: after $1, 0, 0$ the dart lies between $\frac12$ and $\frac58$, and all of this is to the left of $\frac57 \approx 0.714$.'
+    lean:
+      status: open
+      scope: To be written.
+- name: bent
+  title: Trust as little as possible
+  show: 2
+  note: '*What exactly do you assume?* The trick needs very little. But the little that it needs, it needs completely.'
+  items:
+  - id: dev.prob.chance.one-coin.three-friends/three-tosses
+    marks: {purpose: equal-words, capability: apply, about: [prob.chance.fair-from-unfair], needs: [], world: a bent coin, load: 2}
+    form: choice
+    question: 'A bent coin shows heads with an unknown chance $p$, $0 < p < 1$, and its tosses are independent. *Three* people want to choose one of them, each with the same chance. They toss three times. Which rule is fair for every $p$, if all other results mean "begin again"?'
+    options:
+    - '$HTT$, $THT$, $TTH$ stand for the three people.'
+    - '$HTT$, $THH$, $HTH$ stand for the three people.'
+    - '$HHH$, $HTH$, $TTT$ stand for the three people.'
+    - 'There is no such rule, because $3$ does not divide $2^n$.'
+    notes:
+    - ''
+    - 'The first of these has one heads, the others have two. The chances are $pq^2$ and $p^2q$, which differ if $p \ne \frac12$.'
+    - 'These have three, two and no heads, and so three different chances in general.'
+    - 'This speaks about a fair coin and a number of tosses that is bounded in advance. Here one may begin again.'
+    answer: 0
+    explanation: 'Words with the same number of heads are equally likely, whatever $p$ is. Three tosses with exactly one heads have three such words, each with the chance $pq^2$. One could also use the words with two heads. So a symmetry, the exchange of the places, does the work, and nobody needs to know $p$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chance.one-coin.three-friends/tosses
+    marks: {purpose: begin-again, capability: apply, about: [prob.chance.fair-from-unfair], needs: [], world: a bent coin, load: 1}
+    form: numbers
+    question: 'A coin shows heads with the chance $\frac15$, independently each time. You toss in rounds of two until a round shows two different results. How many tosses do you need on average?'
+    rows:
+    - tosses
+    answer:
+    - 25/4
+    explanation: 'A round has two different results with the chance $2 \cdot \frac15 \cdot \frac45 = \frac8{25}$. So there are $\frac{25}8$ rounds on average, and $\frac{25}4$ tosses. This is $\frac1{pq}$. A fair coin would need $4$.'
+    lean:
+      status: open
+      scope: To be written.

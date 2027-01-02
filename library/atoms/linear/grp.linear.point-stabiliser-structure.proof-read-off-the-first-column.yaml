@@ -28,33 +28,26 @@ source:
   last: 286
 cited_uses:
 - atom: grp.actions.stabilisers-conjugate
-  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.complement]],
-    [[grp.linear.transvection]], [[grp.linear.transvection-properties]], [[grp.linear.conjugacy-of-transvections]],
-    [[grp.actions.stabilisers-conjugate]].'
+  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.complement]], [[grp.linear.transvection]],
+    [[grp.linear.transvection-properties]], [[grp.linear.conjugacy-of-transvections]], [[grp.actions.stabilisers-conjugate]].'
 - atom: grp.homs.first-isomorphism
-  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.complement]],
-    [[grp.linear.transvection]], [[grp.linear.transvection-properties]], [[grp.linear.conjugacy-of-transvections]],
-    [[grp.actions.stabilisers-conjugate]].'
+  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.complement]], [[grp.linear.transvection]],
+    [[grp.linear.transvection-properties]], [[grp.linear.conjugacy-of-transvections]], [[grp.actions.stabilisers-conjugate]].'
 - atom: grp.homs.kernel-normal
-  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.complement]],
-    [[grp.linear.transvection]], [[grp.linear.transvection-properties]], [[grp.linear.conjugacy-of-transvections]],
-    [[grp.actions.stabilisers-conjugate]].'
+  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.complement]], [[grp.linear.transvection]],
+    [[grp.linear.transvection-properties]], [[grp.linear.conjugacy-of-transvections]], [[grp.actions.stabilisers-conjugate]].'
 - atom: grp.linear.conjugacy-of-transvections
-  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.complement]],
-    [[grp.linear.transvection]], [[grp.linear.transvection-properties]], [[grp.linear.conjugacy-of-transvections]],
-    [[grp.actions.stabilisers-conjugate]].'
+  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.complement]], [[grp.linear.transvection]],
+    [[grp.linear.transvection-properties]], [[grp.linear.conjugacy-of-transvections]], [[grp.actions.stabilisers-conjugate]].'
 - atom: grp.linear.transvection
-  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.complement]],
-    [[grp.linear.transvection]], [[grp.linear.transvection-properties]], [[grp.linear.conjugacy-of-transvections]],
-    [[grp.actions.stabilisers-conjugate]].'
+  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.complement]], [[grp.linear.transvection]],
+    [[grp.linear.transvection-properties]], [[grp.linear.conjugacy-of-transvections]], [[grp.actions.stabilisers-conjugate]].'
 - atom: grp.linear.transvection-properties
-  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.complement]],
-    [[grp.linear.transvection]], [[grp.linear.transvection-properties]], [[grp.linear.conjugacy-of-transvections]],
-    [[grp.actions.stabilisers-conjugate]].'
+  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.complement]], [[grp.linear.transvection]],
+    [[grp.linear.transvection-properties]], [[grp.linear.conjugacy-of-transvections]], [[grp.actions.stabilisers-conjugate]].'
 - atom: grp.products.complement
-  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.complement]],
-    [[grp.linear.transvection]], [[grp.linear.transvection-properties]], [[grp.linear.conjugacy-of-transvections]],
-    [[grp.actions.stabilisers-conjugate]].'
+  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.complement]], [[grp.linear.transvection]],
+    [[grp.linear.transvection-properties]], [[grp.linear.conjugacy-of-transvections]], [[grp.actions.stabilisers-conjugate]].'
 proves: grp.linear.point-stabiliser-structure
 scope_review: reconciled
 references:
@@ -70,13 +63,12 @@ annotations:
   - '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.complement]], [[grp.linear.transvection]],
     [[grp.linear.transvection-properties]], [[grp.linear.conjugacy-of-transvections]], [[grp.actions.stabilisers-conjugate]].'
   packaging:
-  - Direct. Normality of $Q$ is shown by exhibiting it as a kernel; statement 3 shows it a second time
-    by a conjugation formula, which is the same computation $(\ast)$ and not a second idea.
+  - Direct. Normality of $Q$ is shown by exhibiting it as a kernel; statement 3 shows it a second time by a conjugation
+    formula, which is the same computation $(\ast)$ and not a second idea.
 requires:
 - atom: grp.linear.determinant-laws
   capability: apply
-  reason: Compute determinant from the diagonal blocks and put the row-addition subgroup in the special linear
-    group.
+  reason: Compute determinant from the diagonal blocks and put the row-addition subgroup in the special linear group.
 - atom: grp.homs.kernel-normal
   capability: apply
   reason: Make the subgroup of row additions normal as the kernel of the block projection.
@@ -95,3 +87,8 @@ requires:
 - atom: grp.linear.conjugacy-of-transvections
   capability: apply
   reason: Identify the translated row-addition subgroup intrinsically by its common transvection direction.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearProjectiveSpace1/Stabiliser.lean
+  declaration: Arche.Lessons.Astra.LinearProjectiveSpace1.Stabiliser.certificate
+  scope: All six parts including the kernel, complement, conjugation, transvections at arbitrary points and finite
+    counts. Uses dimension n+1 with the first coordinate indexed by Unit and the remaining coordinates by Fin n.

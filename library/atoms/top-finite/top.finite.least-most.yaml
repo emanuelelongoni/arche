@@ -1,0 +1,25 @@
+id: top.finite.least-most
+kind: statement
+cluster: top-finite
+status: draft
+title: Between one new point and all ultrafilters
+gist: Every compact Hausdorff space around a dense infinite discrete space lies between the one with a single new
+  point and the space of ultrafilters.
+body: |-
+  Let $D$ be an infinite set, regarded as a discrete space. Let $D^*=D\cup\{\infty\}$ be the space with one new point, and $\beta D$ the space of all ultrafilters on $D$, in which $D$ is contained by sending $x$ to the ultrafilter of all sets with the element $x$.
+
+  Let $Y$ be a compact Hausdorff space that contains $D$ as a dense subspace. There is exactly one continuous map $\beta D\to Y$ and exactly one continuous map $Y\to D^*$ that leave the points of $D$ fixed. Both are surjective.
+
+  In particular every such $Y$ has at least one new point, and at most as many as $\beta D$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.metrisation.ultrafilters
+  capability: read
+  reason: The space of ultrafilters contains the discrete space as a dense part, and every map to a compact Hausdorff
+    space extends to it.
+- atom: top.finite.new-point
+  capability: read
+  reason: The space with one new point.

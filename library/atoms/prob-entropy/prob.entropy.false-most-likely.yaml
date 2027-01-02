@@ -1,0 +1,17 @@
+id: prob.entropy.false-most-likely
+kind: refuted-claim
+cluster: prob-entropy
+status: draft
+title: The most likely row is typical
+gist: It is false that the most likely of all rows has about the chance that a typical row has.
+body: Let $X_1,X_2,\ldots$ be independent random variables with the same distribution on a finite set, let $H$ be
+  the entropy of $X_1$, and let $\varepsilon>0$. For all large $n$ the most likely row of $n$ values has a chance
+  between $2^{-n(H+\varepsilon)}$ and $2^{-n(H-\varepsilon)}$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.entropy.typical
+  capability: read
+  reason: Typical sequences.

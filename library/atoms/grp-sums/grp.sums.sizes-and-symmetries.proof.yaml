@@ -1,0 +1,62 @@
+id: grp.sums.sizes-and-symmetries.proof
+kind: proof
+cluster: grp-sums
+status: draft
+title: The subgroups of the lattice counted in two ways
+gist: Count the subgroups of index p^n in Z^k once by their quotients and once by triangular bases, divide by p^(nk),
+  and let k grow.
+body: |-
+  *The argument*
+
+  *Step 1.* Fix $n$. The subgroups of index $p^n$ in $\mathbb Z^k$ are those whose quotient is one of the finitely many groups $M$ with $p^n$ elements. Let $r(M)$ be the dimension of $M/pM$. Count them by [[grp.sums.surjections]] and by [[grp.sums.count-lattices]], and divide by $p^{nk}$. This gives
+  $$\sum_{|M|=p^n}\frac1{|\operatorname{Aut}M|}\prod_{i=0}^{r(M)-1}(1-p^{i-k})=\text{the coefficient of }y^n\text{ in }\prod_{j=1}^k\frac1{1-p^{-j}y},$$
+  since $x=p^{-k}y$ turns $\prod_{i=0}^{k-1}\frac1{1-p^ix}$ into the product on the right.
+
+  *Step 2.* Let $c_k(n)$ be this coefficient and $C_k(y)$ the product. We have $(1-p^{-1}y)\,C_k(y)=(1-p^{-k-1}y)\,C_k(p^{-1}y)$. Comparing the coefficients of $y^n$ for $n\ge1$ gives
+  $$c_k(n)-p^{-1}c_k(n-1)=p^{-n}c_k(n)-p^{-k-n}c_k(n-1),$$
+  that is, $c_k(n)=\frac{p^{-1}-p^{-k-n}}{1-p^{-n}}\,c_k(n-1)$. As $c_k(0)=1$, for $k\to\infty$ the number $c_k(n)$ tends to $\prod_{i=1}^n\frac{p^{-1}}{1-p^{-i}}=\prod_{i=1}^n\frac{p^{i-1}}{p^i-1}$. The left side of Step 1 tends to $\sum_{|M|=p^n}\frac1{|\operatorname{Aut}M|}$. This proves (a).
+
+  *Step 3.* The coefficient $c_k(n)$ is the sum of $p^{-(j_1+\dots+j_n)}$ over all $1\le j_1\le\dots\le j_n\le k$. So it grows with $k$, and its limit $c(n)$ is the sum over all $1\le j_1\le\dots\le j_n$. All terms are positive, so they may be added in any order. Adding over all $n$ gives
+  $$\sum_nc(n)=\prod_{j\ge1}\big(1+p^{-j}+p^{-2j}+\cdots\big)=\prod_{j\ge1}\frac1{1-p^{-j}},$$
+  because a list $j_1\le\dots\le j_n$ says how often each $j$ occurs, and the product is finite. This is the first equation of (b).
+
+  *Step 4.* The abelian groups with $p^n$ elements correspond to the partitions $\lambda$ of $n$. A partition says how often each part $i\ge1$ occurs, say $m_i$ times, and $n=\sum_iim_i$. So $\sum_M\frac1{|M|}=\sum_\lambda p^{-\sum im_i}=\prod_{i\ge1}(1+p^{-i}+p^{-2i}+\cdots)$, which is the same product. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.sums.sizes-and-symmetries
+requires:
+- atom: grp.sums.surjections
+  capability: apply
+  reason: The subgroups are counted by their quotients.
+- atom: grp.sums.count-lattices
+  capability: apply
+  reason: The same subgroups are counted by a product of series.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Fix $n$.
+  title: Two counts
+- id: s2
+  output: Let $c_k(n)$ be this coefficient and $C_k(y)$ the product.
+  title: The coefficients
+- id: s3
+  output: The coefficient $c_k(n)$ is the sum of $p^{-(j_1+\dots+j_n)}$ over all $1\le j_1\le\dots\le j_n\le k$.
+  title: The first sum
+- id: s4
+  output: The abelian groups with $p^n$ elements correspond to the partitions $\lambda$ of $n$.
+  title: The second sum
+lean:
+  path: lean/Arche/Lessons/Next/N2Sums/Sizes.lean
+  declaration: Arche.Lessons.Next.N2Sums.Sizes.sizes_and_symmetries
+  scope: 'Parts (a) and (b), the convergence of all sums and of the product, and the remark that the limits of the
+    probabilities have the sum 1. The classes are represented by the groups Z/p^κ1 × Z/p^κ2 × ⋯ for the partitions
+    κ of n, and the theorem states that every abelian group with p^n elements is isomorphic to exactly one of them;
+    this classification is taken from TauCeti. The steps are those of the prose: the two counts by the certified
+    theorems for grp.sums.surjections and grp.sums.count-lattices, the functional equation and the limit of c_k(n),
+    the sum over all lists, and the partitions by multiplicities; Steps 2 and 3 for the power series are in Weights.lean.
+    The remarks for p = 2 (3.4627…, the terms for the orders 1, 2, 4, 8) are the separate theorem sizes_two in the
+    same file.'

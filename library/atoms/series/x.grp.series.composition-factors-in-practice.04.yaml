@@ -12,3 +12,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The claim to be proved counts the composition series of $C_{p^2} \times C_p$, so that notion must be understood.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors $C_{p^2}$ and $C_p$ in the statement are cyclic groups, whose definition is given there.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $C_{p^2} \times C_p$ is an external direct product, whose elements and operation must be understood.

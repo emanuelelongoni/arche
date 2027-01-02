@@ -1,0 +1,22 @@
+id: ana.orbit-means.arcs-uniformly
+kind: statement
+cluster: ana-orbit-means
+status: draft
+title: Every arc, at the same speed for all starts
+gist: Under an irrational rotation the share of time in an arc tends to its length, and one number of steps is enough
+  for all starts at once.
+body: |-
+  Let $\alpha$ be irrational, and let $J$ be an arc of $\mathbb R/\mathbb Z$ with the length $|J|$. For $\varepsilon>0$ there is $n_0$ such that for all $n\ge n_0$ and all $x\in\mathbb R/\mathbb Z$
+  $$\Bigl|\frac1n\#\{k:0\le k<n,\ x+k\alpha\in J\}-|J|\Bigr|\le\varepsilon.$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.ergodic.invariant-mean
+  capability: read
+  reason: It says what a uniquely ergodic system is.
+relations:
+- relation: generalises
+  target: nt.approx.equidistribution
+  reason: There the orbit of one start is studied. Here the speed is the same for all starts.

@@ -16,6 +16,16 @@ source:
 references:
 - grp.classification.false-order-statistics-complete
 - grp.classification.order-up-to-15
+requires:
+- atom: grp.classification.order-statistics
+  capability: read
+  reason: Both parts speak of the order statistics of a finite group, so their definition is needed.
+- atom: grp.classification.order-up-to-15
+  capability: apply
+  reason: Part 1 refers to the exact list of the $28$ groups and part 2 uses the completeness half telling that every group of order at most $15$ is isomorphic to one on the list.
+- atom: grp.classification.standard-invariants
+  capability: apply
+  reason: To pass from the listed groups to arbitrary groups of order at most $15$, the argument uses that an isomorphism carries the element orders, and hence the order statistics, across.
 relations:
 - relation: contrasts-with
   target: grp.classification.false-order-statistics-complete

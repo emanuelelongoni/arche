@@ -33,6 +33,28 @@ references:
 - tech.build-a-semidirect-product
 - tech.build-a-semidirect-product.eg-order-p-cubed
 - tech.define-on-generators-and-check-relations
+requires:
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: The construction is carried out in the cyclic group $\mathbb{Z}/p^2$, whose order and powers are those of cyclic residues.
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: The binomial expansion verifies that the chosen $t$ has its $p$-th power congruent to $1$ modulo $p^2$.
+- atom: grp.homs.existence-of-homs-from-cyclic
+  capability: apply
+  reason: It supplies the homomorphism out of the cyclic group of order $p$ once the chosen power map has the required order.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The constructed group is a semidirect product, and the final example $(\mathbb{Z}/p)^2 \rtimes C_p$ uses the same construction.
+- atom: grp.products.semidirect-abelian-iff
+  capability: apply
+  reason: It justifies why the nontrivial action in the construction gives the required non-abelian product.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The final check that a cyclic subgroup of order $p^2$ exists uses the definition of element order.
+- atom: grp.zoo.cn-automorphisms
+  capability: apply
+  reason: It defines $\mu_t$ on $\mathbb{Z}/p^2$ and gives the composition rule $\mu_t^p=\mu_{t^p}$ used in the order and nontriviality checks.
 annotations:
   technique_note:
   - '[[tech.build-a-semidirect-product]], with [[tech.define-on-generators-and-check-relations]] for line

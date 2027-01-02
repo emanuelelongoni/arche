@@ -18,3 +18,25 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.products.holomorph
+  capability: read
+  reason: All four statements concern $\operatorname{Hol}(G)$ and its subgroup $\widehat{A}=\lbrace(e,a)\rbrace$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Statement (a) begins with the hypothesis that $Z(G)$ is trivial.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: Statement (a) speaks of inner automorphisms, which are exactly the conjugations by elements of the group.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Statement (b) uses both $G \times H$ and the product $\operatorname{Hol}(G) \times \operatorname{Hol}(H)$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Statement (b) claims that the two holomorphs are isomorphic.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Statement (c) assumes that $\operatorname{Hol}(G)$ is abelian.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Statement (d) assumes that $\widehat{A}$ is normal in $\operatorname{Hol}(G)$.

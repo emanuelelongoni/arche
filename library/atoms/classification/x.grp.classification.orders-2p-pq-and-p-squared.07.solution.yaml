@@ -35,6 +35,31 @@ references:
 - grp.free.von-dyck
 - tech.compare-sizes-to-force-equality
 - tech.define-on-generators-and-check-relations
+requires:
+- atom: grp.classification.twist-congruence
+  capability: apply
+  reason: Conjugation by $b$ is a homomorphism, so the twist congruence yields $a=a^{t^3}$ from $b^3=e$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The reductions such as $a=(a^7)^3(a^5)^{-4}=e$, and the replacement of inverses by powers, use the laws of exponents.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: The maps $a\mapsto0$, $b\mapsto1$ and the maps into $\mathbb{Z}/21$ and the affine model define homomorphisms through von Dyck's theorem.
+- atom: grp.classification.eg-affine-model
+  capability: apply
+  reason: For $t=2,4$ the group $A_U$ of the affine model provides the quotient of $\Gamma_t$ of order $21$.
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: The lower bound for $t=1$ works in $\mathbb{Z}/21$, whose group structure and order are supplied there.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: A surjective homomorphism between groups of order $21$ is a bijection and hence an isomorphism, using the terminology defined there.
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: The final name $C_7\rtimes C_3$ uses the semidirect product notation defined there.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The names $C_{21}$, $C_3$ and $C_7$ denote cyclic groups, as defined in that entry.
 annotations:
   technique_note:
   - '[[tech.define-on-generators-and-check-relations]], [[tech.compare-sizes-to-force-equality]].'

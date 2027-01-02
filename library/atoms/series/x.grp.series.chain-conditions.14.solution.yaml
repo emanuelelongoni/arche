@@ -42,6 +42,37 @@ references:
 - tech.induct-along-a-series
 - tech.lift-from-a-quotient
 - x.grp.order.chains-and-antichains.15
+requires:
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: The proof that a cyclic group satisfies Max uses that a cyclic group is finite or isomorphic to $\mathbb{Z}$.
+- atom: grp.series.chain-conditions-closure
+  capability: apply
+  reason: The proof passes Max and Min between subgroups, quotients and extensions, including the extension step for $G/C_1$.
+- atom: grp.series.max-iff-subgroups-finitely-generated
+  capability: apply
+  reason: It uses the theorem to infer from Max that each quotient $Q_i = G_i/G_{i+1}$ is finitely generated.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Part (a) uses that in the abelian factor $Q_i$ every subgroup $Y_{j-1}$ is normal in $Y_j$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Part (a) uses the inverse-image bijection of the correspondence theorem to pass from the $Y_j$ to the subgroups $X_j$, and part 5 for $X_{j-1} \trianglelefteq X_j$ and $X_j/X_{j-1} \cong Y_j/Y_{j-1}$.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Part (a) introduces $Q_i = \langle y_1, \dots, y_k \rangle$, and part (b) uses that its elements are products of these generators and their inverses.
+- atom: grp.series.max-and-min-are-independent
+  capability: apply
+  reason: Part (a) uses part 1 that $\mathbb{Z}$ satisfies Max, and part (b) uses part 3 to see that each $y_j$ has finite order $d_j$.
+- atom: grp.series.order-from-factors
+  capability: apply
+  reason: Parts (b) and (c) use that a finite group obtained from finite factors has order the product of their orders.
+- atom: grp.series.refine-to-composition-series
+  capability: apply
+  reason: Part (c) uses part 2 twice to give $G_i$ and then its quotient $Q_i$ composition series.
+- atom: grp.series.abelian-composition-series
+  capability: apply
+  reason: Part (c) uses that an abelian group with a composition series is finite, so every $Q_i$ is finite.
 annotations:
   technique_note:
   - '[[tech.induct-along-a-series]]; [[tech.lift-from-a-quotient]], to carry the series of $Q_i$ back

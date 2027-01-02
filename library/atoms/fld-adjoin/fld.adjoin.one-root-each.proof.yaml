@@ -1,0 +1,87 @@
+id: fld.adjoin.one-root-each.proof
+kind: proof
+cluster: fld-adjoin
+status: draft
+title: Finitely many maps cannot share the elements
+gist: Each element of a splitting field is sent into E by one of finitely many embeddings, and a vector space over
+  an infinite field is not a union of finitely many smaller subspaces, so one embedding sends everything into E.
+body: |-
+  *The idea*
+
+  Let $f$ be a polynomial over $K$ with the splitting field $L$. For a single number that generates $L$ the assumption would put a copy of $L$ into $E$ at once. Without such a number one looks at all elements of $L$ together. Each of them has a copy in $E$, but perhaps under different maps. There are only finitely many maps.
+
+  *The argument*
+
+  Let $f$ be a nonconstant polynomial over $K$, let $L$ be a splitting field of $f$ over $K$, and let $\Omega$ be a splitting field of $f$ over $E$. Let $\sigma_1,\dots,\sigma_r$ be the embeddings of $L$ into $\Omega$ over $K$. There are finitely many, since each root of $f$ goes to a root of $f$.
+
+  *Step 1.* For each $\theta\in L$ there is an $i$ with $\sigma_i(\theta)\in E$. The minimal polynomial of $\theta$ over $K$ has a root $\theta'$ in $E$ by assumption. So there is an embedding $K(\theta)\to E\subseteq\Omega$ over $K$ with $\theta\mapsto\theta'$. The field $L$ is generated over $K(\theta)$ by roots of $f$, and $f$ splits over $\Omega$. By [[fld.embeddings.extend]] the embedding extends to $L\to\Omega$. This is one of the $\sigma_i$.
+
+  *Step 2.* If $K$ is infinite, then $\sigma_i(L)\subseteq E$ for some $i$. The sets $V_i=\{\theta\in L:\sigma_i(\theta)\in E\}$ are subspaces of $L$ over $K$. By the first step their union is $L$. By [[lin.dimension.union]] one of them is $L$.
+
+  *Step 3.* If $K$ is finite, then $\sigma_i(L)\subseteq E$ for some $i$. The field $L$ has finite degree over $K$, so it is finite. By [[grp.abelian.finite-subgroup-of-field-cyclic]] its nonzero elements are the powers of one element $\theta$, so $L=K(\theta)$. For this $\theta$ take $i$ as in the first step. Then $\sigma_i(L)=K(\sigma_i(\theta))\subseteq E$.
+
+  *Step 4.* Every nonconstant polynomial $f$ over $K$ is a product of factors of degree $1$ over $E$. With $i$ as in the second or the third step, the factorisation of $f$ over $L$ is carried by $\sigma_i$ to a factorisation over $\sigma_i(L)\subseteq E$.
+
+  *Step 5.* Every nonconstant polynomial $g$ over $E$ is a product of factors of degree $1$ over $E$. It is enough that an irreducible $g$ has a root in $E$. Let $\beta$ be a root of $g$ in some extension of $E$. The coefficients of $g$ are algebraic over $K$, so $\beta$ is algebraic over $K$ [[fld.extensions.transitive]]. Its minimal polynomial over $K$ has, by the fourth step, all its roots in $E$. So $\beta\in E$. $\blacksquare$
+
+  *Remarks*
+
+  The word each in the assumption matters. The field $\mathbb Q(\sqrt[3]2)$ contains one root of $X^3-2$ and not the others. But a field with a root of every polynomial also contains a root of $X^6+108$, and this one brings all roots of $X^3-2$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.adjoin.one-root-each
+requires:
+- atom: fld.embeddings.extend
+  capability: apply
+  reason: An embedding of the field of one element extends to a splitting field.
+- atom: lin.dimension.union
+  capability: apply
+  reason: Finitely many proper subspaces do not fill a space over an infinite field.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: For a finite field one element generates everything.
+- atom: fld.extensions.transitive
+  capability: apply
+  reason: What is algebraic over an algebraic extension is algebraic over the small field.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For each $\theta\in L$ there is an $i$ with $\sigma_i(\theta)\in E$.
+  title: Each element has an embedding
+- id: s2
+  output: If $K$ is infinite, then $\sigma_i(L)\subseteq E$ for some $i$.
+  title: One embedding for all elements, infinite fields
+  after:
+  - s1
+- id: s3
+  output: If $K$ is finite, then $\sigma_i(L)\subseteq E$ for some $i$.
+  title: One embedding for all elements, finite fields
+  after:
+  - s1
+- id: s4
+  output: Every nonconstant polynomial $f$ over $K$ is a product of factors of degree $1$ over $E$.
+  title: Polynomials over the small field split
+  after:
+  - s2
+  - s3
+- id: s5
+  output: Every nonconstant polynomial $g$ over $E$ is a product of factors of degree $1$ over $E$.
+  title: Polynomials over the large field split
+  after:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Next/N3Adjoin/OneRootEach.lean
+  declaration: Arche.Lessons.Next.N3Adjoin.OneRootEach.one_root_each
+  scope: If E/K is algebraic and every nonconstant polynomial over K has a root in E, every nonconstant polynomial
+    over E is a product of factors of degree 1 and E is an algebraic closure of K. The five steps of the prose,
+    with the finitely many embeddings of a splitting field L into Ω, the union of subspaces for infinite K and a
+    generator of the nonzero elements for finite K. Mathlib supplies the extension of an embedding to a splitting
+    field and the theorem on unions of subspaces. The remark on X³-2 and X⁶+108 is not formalised.

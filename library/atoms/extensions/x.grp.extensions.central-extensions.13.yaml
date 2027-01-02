@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The quotient in the claim is taken by $Z(G)$, so the centre is the subgroup being divided out.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The group $G/Z(G)$ and its isomorphism with $C_p \times C_p$ are stated by the question.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The order of the derived subgroup $G'$ is what has to be proved to be $p$.

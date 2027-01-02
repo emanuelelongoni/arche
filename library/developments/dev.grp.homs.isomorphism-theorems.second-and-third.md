@@ -8,6 +8,8 @@ purpose: >-
   For a reader who knows the first isomorphism theorem and the subgroups of a quotient: the second and the third
   isomorphism theorem, each as the first one for a well chosen map, and what is left of the second when no subgroup is
   normal.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.homs.first-isomorphism, capability: apply}
   - {atom: grp.homs.correspondence, capability: apply}
@@ -122,6 +124,8 @@ is a bijection from the left cosets of $H \cap K$ in $H$ to the left cosets of $
 
 So the equal numbers in the diamond come from this matching, and they need no normal subgroup, only that $HK$ is a subgroup. If it is not, one still counts [the left cosets of $K$ in the set $HK$][^matching]. If $K$ is normal, both sides are groups, and the matching respects their multiplication. That is what the theorem adds.
 
+::live grp-foundations/two-subgroups show=diamond
+
 :::recall guess
 Two things were mixed in the opening example, a matching of cosets and an isomorphism of groups. Did you keep them apart?
 :::
@@ -169,7 +173,7 @@ In the example $M + N = 2\mathbb{Z}$, and what is left is $\mathbb{Z}/2\mathbb{Z
 
 ## One theorem
 
-We have used the first isomorphism theorem twice. Each time the work was to find the map. In fact both maps can be made from the projection onto $G/N$. For the third theorem let $N \le M$ again, with both normal in $G$. Then $M/N$ is normal in $G/N$ by the correspondence of subgroups, and one can project a second time.
+We have used the first isomorphism theorem twice. Each time the work was to find the map. In fact both theorems follow from maps that are made from the projection onto $G/N$. For the third theorem let $N \le M$ again, with both normal in $G$. Then $M/N$ is normal in $G/N$ by the correspondence of subgroups, and one can project a second time.
 
 ::drills one-map
 

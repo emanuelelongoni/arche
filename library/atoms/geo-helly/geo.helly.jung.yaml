@@ -1,0 +1,20 @@
+id: geo.helly.jung
+kind: statement
+cluster: geo-helly
+status: draft
+title: How large a ball does a cloud need?
+gist: If no two points are farther apart than d, a ball with a radius a little over 0.7 times d covers them in every
+  dimension.
+body: |-
+  (Jung) Let $n\ge1$, and let $S\subseteq\mathbb R^n$ be a set, not empty, such that any two of its points have a distance of at most $d$. Then $S$ lies in a closed ball with the radius
+  $$d\,\sqrt{\frac n{2n+2}}<\frac d{\sqrt2}\qquad(d>0).$$
+
+  If $S$ consists of $n+1$ points with all distances equal to $d$, no smaller ball contains it.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.helly.smallest-ball
+  capability: read
+  reason: It describes the smallest ball.

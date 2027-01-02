@@ -3,7 +3,7 @@ kind: solution
 cluster: techniques
 status: draft
 body: |-
-  *How the choice could be made.* Take $a$ of largest order $m$. If every element order divided $m$, all $|G|$ elements would solve $x^m = e$, so $|G| \le m$ and $G = \langle a \rangle$. But that divisibility is Problem 1, which needs $G$ abelian, and the first false statement shows it can fail otherwise. Nothing in the hypothesis lets two elements be multiplied with control of the order, so the improvement step is not available. The hypothesis is a bound on numbers of solutions; that points to sorting the elements by their orders and counting.
+  *How the choice could be made.* Take $a$ of largest order $m$. If every element order divided $m$, all $|G|$ elements would solve $x^m = e$, so $|G| \le m$ and $G = \langle a \rangle$. But the proof of that divisibility needs elements to commute, as they do in an abelian $G$, and [[tech.choose-an-extremal-object.false-largest-order-is-exponent]] shows that it can fail otherwise. Nothing in the hypothesis lets two elements be multiplied with control of the order, so the improvement step is not available. The hypothesis is a bound on numbers of solutions; that points to sorting the elements by their orders and counting.
 
   For each divisor $d$ of $|G|$ let $\psi(d)$ be the number of elements of order $d$; every element order divides $|G|$ ([[grp.cosets.lagrange]]), so $\sum_{d} \psi(d) = |G|$, the sum over the divisors of $|G|$. If $\psi(d) \ge 1$, take $g$ of order $d$. The $d$ elements of $\langle g \rangle$ all satisfy $x^d = e$, so by the hypothesis they are all the solutions; every element of order $d$ is one of them, and $\langle g \rangle$ has exactly $\varphi(d)$ elements of order $d$ ([[grp.zoo.cn-generators]]). So $\psi(d)$ is $0$ or $\varphi(d)$, and in either case $\psi(d) \le \varphi(d)$. Now
 
@@ -25,7 +25,30 @@ references:
 - grp.foundations.cyclic-by-counting
 - grp.foundations.totient-sum
 - grp.zoo.cn-generators
+- tech.choose-an-extremal-object.false-largest-order-is-exponent
 - tech.count-elements-by-order
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: For each divisor $d$ the argument counts elements of order $d$ and observes that $\langle g\rangle$ has $d$ elements, so the definition of the order of an element is used.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Every element order divides $|G|$, so the numbers $\psi(d)$ are indexed by the divisors of $|G|$ and sum to $|G|$.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: The cyclic subgroup $\langle g\rangle$ of order $d$ is a copy of $\mathbb{Z}/d$, so the count in $\mathbb{Z}/d$ applies.
+- atom: grp.zoo.cn-generators
+  capability: apply
+  reason: It gives that $\langle g\rangle$ has exactly $\varphi(d)$ elements of order $d$, so $\psi(d)$ is either $0$ or $\varphi(d)$.
+- atom: grp.cosets.euler-phi
+  capability: read
+  reason: The symbol $\varphi(d)$ denotes the number of residues coprime to $d$, and its value is used in the inequalities and in $\varphi(|G|)\ge 1$.
+- atom: grp.foundations.totient-sum
+  capability: apply
+  reason: The identity $\sum_{d\mid |G|}\varphi(d)=|G|$ turns $\psi(d)\le\varphi(d)$ into the equality squeeze.
+- atom: grp.foundations.cyclic-group
+  capability: apply
+  reason: The proof ends by showing that $G$ is cyclic, which this definition identifies as $G=\langle g\rangle$ for one element $g$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

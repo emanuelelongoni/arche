@@ -10,3 +10,10 @@ cluster: foundations
 status: draft
 references:
 - grp.foundations.closed-subset
+requires:
+- atom: grp.foundations.closed-subset
+  capability: read
+  reason: The theorem concerns a subset closed under all operations of an algebraic structure.
+- atom: grp.foundations.algebraic-structure
+  capability: read
+  reason: It asserts that every identity of an algebraic structure is inherited under the restricted operations.

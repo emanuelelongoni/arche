@@ -23,3 +23,28 @@ references:
 - grp.free.presentation-recognition
 - grp.zoo.dn-derived-subgroup-and-quotients
 - grp.zoo.q8-versus-d4
+requires:
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: Statement 3 presents the largest abelian quotient by adding the commutators, and statement 2 turns the relators into the equations $nh=0$, $2k=0$ and $2h+2k=0$.
+- atom: grp.free.presentation-recognition
+  capability: apply
+  reason: The maps into $C_g\times C_2$ and into $V_4$ satisfy the relators and give distinct values to all normal forms, so recognition yields $A\cong C_g\times C_2$ and $Q_8/Q_8'\cong V_4$.
+- atom: grp.free.dihedral-presentation
+  capability: read
+  reason: The presentation $\langle r,s\mid r^n,s^2,srsr\rangle$ identifies the group $D_n$ whose largest abelian quotient is computed.
+- atom: grp.free.quaternion-presentation
+  capability: read
+  reason: The presentation $\langle a,b\mid a^4,a^2b^{-2},bab^{-1}a\rangle$ identifies $Q_8$ before the commutators are added.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The notation $D_n'$ and $Q_8'$ denotes the commutator subgroup whose quotient is the largest abelian quotient.
+- atom: nt.division.euclid
+  capability: apply
+  reason: The equation $g=2u+nv$ for $g=\gcd(n,2)$ is Bézout's identity supplied by Euclid's algorithm.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The step from $r^2=e$ and $r^n=e$ to $r^g=e$, and the reduction to $r^i s^j$, uses the laws of integer exponents.
+- atom: grp.products.product-of-structures
+  capability: read
+  reason: The model groups $C_g\times C_2$ and $V_4=C_2\times C_2$ use the product group with componentwise multiplication.

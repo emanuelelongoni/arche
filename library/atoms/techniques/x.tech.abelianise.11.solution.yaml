@@ -28,6 +28,31 @@ references:
 - tech.abelianise
 - tech.abelianise.eg-rank-of-a-free-group
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.solvable.derived-subgroup-functorial
+  capability: apply
+  reason: Statement 4 gives $(Q_8\times D_4)'=Q_8'\times D_4'$, the first step in finding the abelianisation.
+- atom: grp.solvable.eg-derived-subgroup-of-q8
+  capability: apply
+  reason: The example shows $Q_8^{\mathrm{ab}}\cong V_4$, one factor of the abelianisation.
+- atom: grp.solvable.eg-derived-subgroup-of-dihedral-groups
+  capability: apply
+  reason: The dihedral example shows $D_4^{\mathrm{ab}}\cong V_4$, the other factor of the abelianisation.
+- atom: grp.solvable.abelianisation
+  capability: read
+  reason: The notation $(Q_8\times D_4)^{\mathrm{ab}}$ uses the quotient by the derived subgroup.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The group $V_4$ is the Klein four-group whose product with itself has order $16$ and gives elements of order at most $2$.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: The theorem identifies $V_4\times V_4$ with a vector space of dimension $4$ over $\mathbb{F}_2$.
+- atom: grp.free.fg-quotients-and-extensions
+  capability: apply
+  reason: The theorem on quotients of finitely generated groups shows that if $k$ elements generate $Q_8\times D_4$, their images generate the abelianisation.
+- atom: lin.bases.finite-selection
+  capability: apply
+  reason: A spanning list of $k$ vectors in a space of dimension $4$ contains a basis, so $k\ge4$.
 annotations:
   technique_note:
   - '[[tech.abelianise]] and [[tech.do-linear-algebra-over-fp]].'

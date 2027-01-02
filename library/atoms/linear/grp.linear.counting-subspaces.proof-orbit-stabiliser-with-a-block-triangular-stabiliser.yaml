@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  **Proof B of the count of subspaces: one orbit, and a block triangular stabiliser.**
+  **Proof of the count of subspaces: one orbit, and a block triangular stabiliser.**
 
   *Idea.* $GL_n$ moves any $k$-dimensional subspace to any other, and the matrices fixing $\langle e_1, \dots, e_k \rangle$ are the block upper triangular ones, whose order can be read off their blocks.
 
@@ -64,3 +64,12 @@ requires:
 - atom: grp.linear.count-independent-tuples
   capability: apply
   reason: Identify the quotient of the two independent-tuple counts with the same product.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinBasics/CountSubspaces.lean
+  declaration: Arche.Lessons.CertFour.LinBasics.CountSubspaces.byOrbit
+  scope: 'The same statement Counting for 0 <= k <= n. As in the atom: GL_n(F) is transitive on k-dimensional subspaces
+    (certificate of regular-action-on-bases), the stabiliser of <e_1..e_k> consists of the invertible matrices with
+    zero lower left block, in bijection with GL_k x GL_{n-k} x the k by n-k matrices by the determinant of a block
+    triangular matrix (Mathlib), and orbit-stabiliser gives the last expression; the product comes from the second
+    form of the order of GL_n (its orbit proof) with the identity of exponents, and the quotient N_q(n,k)/N_q(k,k) by
+    cancelling q^i. The cases k = 0 and k = n are not treated apart.'

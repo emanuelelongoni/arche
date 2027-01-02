@@ -49,5 +49,13 @@ requires:
   reason: The cosets of the symplectic family form a basis, making reduced words unique modulo the centre.
 - atom: grp.pgroups.class-two-identities
   capability: apply
-  reason: Swapping the generators within each pair contributes central commutator factors to the collected
-    product.
+  reason: Swapping the generators within each pair contributes central commutator factors to the collected product.
+lean:
+  path: lean/Arche/Lessons/PGroups/ExtraspecialNormalForm.lean
+  declaration: Arche.Lessons.PGroups.ExtraspecialNormalForm.normalForm
+  scope: 'All three parts, for an extraspecial group of order p^(1+2n) with a given symplectic family: existence
+    and uniqueness of the data, exactly one word with exponents from 0 to p-1 for each element, the product rule
+    and the reductions for all integer exponents, and the isomorphism between two groups whose families have the
+    same data. The words are products in the stated order, and the steps are those of the prose. That a symplectic
+    family gives a basis of G/Z(G), which the prose cites, is proved in ExtraspecialSymplecticForm.lean; the existence
+    of a symplectic family is not part of this claim.'

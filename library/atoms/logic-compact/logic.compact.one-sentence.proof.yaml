@@ -1,0 +1,40 @@
+id: logic.compact.one-sentence.proof
+kind: proof
+cluster: logic-compact
+status: draft
+title: Finitely many reasons for a contradiction
+gist: The two lists contradict each other, so finite parts of them do, and the finite part of the first list says
+  everything.
+body: |-
+  *The argument*
+
+  *Step 1.* If (a) holds with the sentence $\varphi$, then (b) holds with $T=\{\varphi\}$ and $T'=\{\neg\varphi\}$.
+
+  *Step 2.* If (b) holds, then (a) holds. No structure is a model of $T\cup T'$. By [[logic.models.compactness]] there are finite sets $T_0\subseteq T$ and $T_0'\subseteq T'$ such that no structure is a model of $T_0\cup T_0'$. Let $\varphi$ be the conjunction of the sentences in $T_0$, or $\neg\bot$ if $T_0$ is empty. If $M$ is in $K$, it is a model of $T$, and $\varphi$ is true in $M$. If $M$ is not in $K$, it is a model of $T'$, so of $T_0'$. So it is not a model of $T_0$, and $\varphi$ is false in $M$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.compact.one-sentence
+requires:
+- atom: logic.models.compactness
+  capability: apply
+  reason: A set without a model has a finite part without a model.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If (a) holds with the sentence $\varphi$, then (b) holds with $T=\{\varphi\}$ and $T'=\{\neg\varphi\}$.
+  title: From one sentence to two lists
+- id: s2
+  output: If (b) holds, then (a) holds.
+  title: From two lists to one sentence
+lean:
+  path: lean/Arche/Lessons/Next/N8Compact/OneSentence.lean
+  declaration: Arche.Lessons.Next.N8Compact.OneSentence.one_sentence
+  scope: 'Both steps, for a language of any size; the compactness theorem is taken from Mathlib. Structures are
+    non-empty, and K is a property of the structures whose elements form a set in one fixed universe, large enough
+    for the language. The example of the statement is included: the infinite sets are the models of the sentences
+    "at least n elements", the finite non-empty sets are not the models of any set of sentences, and no single sentence
+    says "infinite".'

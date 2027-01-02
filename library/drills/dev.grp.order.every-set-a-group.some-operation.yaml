@@ -156,7 +156,7 @@ piles:
     - 0
     - 1
     explanation: 'If $xw = xw''$, multiply by $x^{-1}$ from the left. And $x = v_xw_x^{-1}$. But $v_x = xw_x$ is equal to
-      $w_xx$ only if $x$ and $w_x$ commute, and in some groups there are elements that do not. And $x$ need not lie in $W$:
+      $w_xx$ only if $x$ and $w_x$ commute. This can fail. If $xw \neq wx$ in $Y$, let $W = \lbrace w, xw \rbrace$ with $w$ as the least element. Then $w_x = w$. And $x$ need not lie in $W$:
       in the integers under addition let $W = \lbrace 1, 2, 3, \dots \rbrace$ and $x = -1$. There $w_x = 2$ and $v_x = 1$.'
     lean:
       status: certified

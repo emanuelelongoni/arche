@@ -20,6 +20,13 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: The proof considers components after deleting vertices and checks neighbours of $x,y,z$ in a component, so it uses the graph notions of edge, neighbour and component.
+- atom: comb.minors.minor
+  capability: apply
+  reason: The proof works with the contraction $G/e$ and the vertex $v_e$ obtained by contracting $e=xy$.
 proves: comb.minors.three-connected
 parts:
 - id: idea

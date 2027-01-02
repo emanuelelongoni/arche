@@ -19,3 +19,19 @@ source:
   first: 287
   last: 299
 references: []
+requires:
+- atom: grp.order.lattice
+  capability: read
+  reason: All the statements are about a lattice $L$, with $\wedge$ and $\vee$.
+- atom: grp.order.distributive-lattice
+  capability: read
+  reason: Condition 1 is exactly the definition of a distributive lattice, and the more precise conclusion begins with failure of distributivity.
+- atom: grp.order.modular-lattice
+  capability: read
+  reason: The more precise conclusion assumes $L$ is modular before producing the five elements.
+- atom: grp.order.pentagon-criterion
+  capability: read
+  reason: The lattice $N_5$ appearing in condition 3 is the pentagon defined there.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: read
+  reason: The phrases sublattice isomorphic to $N_5$ or to $M_3$ use the notion of sublattice and lattice isomorphism.

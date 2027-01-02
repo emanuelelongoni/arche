@@ -19,3 +19,22 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Part (a) asks for the order of a subgroup image and for an index in a finite matrix group.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The map starts on $GL_2(\mathbb{F}_p)$, which is the general linear group in size $2$ over the field with $p$ elements.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The questions involve the image of $SL_2(\mathbb{F}_p)$ under the quotient map.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The target $PGL_2(\mathbb{F}_p)$ and the quotient map by scalar matrices are the projective general linear group.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (a) asks for the index of $\pi(SL_2(\mathbb{F}_p))$ inside $PGL_2(\mathbb{F}_p)$.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: Part (c) asks to describe membership by the determinant of $A$.

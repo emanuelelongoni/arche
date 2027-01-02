@@ -14,3 +14,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The group in the question is $GL_3(\mathbb{F}_2)$, so the reader must know the general linear group of invertible matrices over a field.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The problem states that $G$ is a simple group, which tells the reader what restriction the stated simplicity puts on its normal subgroups.
+- atom: grp.solvable.p-complement
+  capability: read
+  reason: The question asks whether $G$ has a $p$-complement for each of $p = 2, 3, 7$, so the notion of a $p$-complement must be known.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: The question asks in how many conjugacy classes the $p$-complements lie, so conjugation of subgroups must be understood.

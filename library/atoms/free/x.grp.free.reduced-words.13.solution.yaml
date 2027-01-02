@@ -19,6 +19,19 @@ references:
 - grp.free.reduced-product-length
 - grp.permutations.sign
 - tech.track-a-parity-invariant
+requires:
+- atom: grp.free.reduced-product-length
+  capability: apply
+  reason: The formula $\ell(\rho(uv))=\ell(u)+\ell(v)-2\ell(c)$ gives the parity in the even case and the length $3+3-2=4$ in the counterexample.
+- atom: grp.free.words-over-an-alphabet
+  capability: apply
+  reason: The argument compares parities of lengths and uses words of length $3$ in the counterexample.
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: A word is reduced if no two neighbouring letters are formal inverses, and this is checked for $u^{-1}$.
+- atom: grp.free.word
+  capability: apply
+  reason: The inverse word $u^{-1}$ is formed by inverting and reversing the letters of $u$, and the solution argues from those inverted pairs.
 annotations:
   technique_note:
   - '[[tech.track-a-parity-invariant]]: the parity of the length of a reduced word is carried through

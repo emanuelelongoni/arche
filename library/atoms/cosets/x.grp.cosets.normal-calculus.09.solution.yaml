@@ -25,9 +25,9 @@ annotations:
   technique_note:
   - '[[tech.multiply-by-a-normal-subgroup]].'
   related_uses:
-  - 'Part (a) is the count behind [[grp.homs.second-isomorphism]]. Applied to a subgroup $H$ of order
-    $|N|$ when $|N|$ is coprime to $[G : N]$, part (b) gives $H = N$: such an $N$ is the only subgroup
-    of its order, as in [[grp.cosets.normal-coprime-index-unique]].'
+  - 'Part (a) is the count behind [[grp.homs.second-isomorphism]]. Applied to a subgroup $H$ of order $|N|$ when
+    $|N|$ is coprime to $[G : N]$, part (b) gives $H = N$: such an $N$ is the only subgroup of its order, as in
+    [[grp.cosets.normal-coprime-index-unique]].'
 requires:
 - atom: grp.cosets.subgroup-times-normal
   capability: apply
@@ -41,3 +41,7 @@ requires:
 - atom: grp.cosets.index-multiplicative
   capability: apply
   reason: The tower law for N, HN, G.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B42.lean
+  declaration: Arche.Lessons.Sol.L1.B42.normal_calculus_09
+  scope: Both parts for every group, with (a) as a bijection of coset spaces that covers infinite indices.

@@ -1,0 +1,32 @@
+id: x.top.orbits.equation-of-degree-eight
+kind: problem
+cluster: top-orbits
+status: draft
+title: An equation of degree eight
+gist: An equation that asks for points returning after three steps is solved by passing to a system where returning
+  is easy.
+body: |-
+  Let $c(t)=2t^2-1$. The equation $c(c(c(t)))=t$ is a polynomial equation of degree $8$.
+
+  (a) Show that $h(x)=\cos2\pi x$ is a map of systems from the circle $\mathbb R/\mathbb Z$ with $D(x)=2x$ to the interval $[-1,1]$ with $c$.
+
+  (b) Find all real solutions of the equation.
+
+  (c) Which solutions are fixed points of $c$, and how do the others fall into cycles?
+
+  *Hint for (b).* When do $8\theta$ and $\theta$ have the same cosine?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.orbits.map-of-systems
+  capability: apply
+  reason: Look for a map from a system whose steps are simpler.
+exercises:
+- atom: top.orbits.what-maps-keep
+  capability: select
+cue: hinted
+difficulty:
+- idea
+- coordination

@@ -12,3 +12,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The hypothesis concerns the index $[G:Z(G)]$ of the centre.
+- atom: grp.cosets.index
+  capability: read
+  reason: The value $4$ in the hypothesis is the index of $Z(G)$ in $G$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The conclusion is about the order of the derived subgroup $G'$.

@@ -1,0 +1,33 @@
+# How the two proofs of the reading hang together (web/lib/proofmap.ts). A strut from below says that the statement above
+# uses the one below.
+alt: >-
+  Two proofs that any two products of X and Y agree, drawn as two stems on one ground. The left one goes there and back, and compares the
+  result with the identity. The right one sees a product as a terminal object among all competitors. Both stand on the same sentence: from
+  every competitor there is exactly one arrow into a product.
+caption: 'Both proofs stand on the same sentence. The left one reads it for $P$ and $Q$ and looks at the projections. The right one puts them into the word *competitor*, and need not look at them again.'
+height: {wide: 560, narrow: 640}
+ground: {wide: 416, narrow: 490}
+rooms:
+  goal:
+    text: 'Between two products there is<br>exactly one isomorphism that<br>keeps the projections'
+    wide: [50, 62, 48, 100]
+    narrow: [50, 60, 84, 100]
+    tone: goal
+  back:
+    text: '**There and back**<br>$g \circ f$ keeps the<br>projections, and so<br>does $1_P$'
+    wide: [24, 246, 34, 130]
+    narrow: [22, 264, 42, 146]
+  terminal:
+    text: '**One word for it**<br>a product is a<br>terminal object<br>of competitors'
+    wide: [76, 246, 34, 130]
+    narrow: [78, 264, 42, 146]
+  ground:
+    text: 'From every competitor there is<br>an arrow into a product that keeps<br>the projections, and only one'
+    wide: [50, 490, 56, 110]
+    narrow: [50, 566, 86, 116]
+    tone: ground
+struts:
+  - [back, goal, 14, -20]
+  - [terminal, goal, 14, 20]
+  - [ground, back, 14, -20]
+  - [ground, terminal, 14, 20]

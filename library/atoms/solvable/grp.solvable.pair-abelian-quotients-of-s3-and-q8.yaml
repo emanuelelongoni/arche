@@ -41,3 +41,37 @@ source:
   last: 125
 references:
 - grp.solvable.false-derived-subgroup-is-set-of-commutators
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: Case 1 works with the elements and subgroups of $S_3$, for which this data sheet gives the group and its generators.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Case 2 uses the eight elements and the multiplication of $Q_8$ to list its subgroups and commutators, so the definition of $Q_8$ is needed.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The list of subgroups of $S_3$ uses that the order of a subgroup divides $6$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Subgroups of index $2$, such as $A_3$ and the order-$4$ subgroups of $Q_8$, are declared normal by the index-two theorem.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Both cases determine the normal subgroups by checking normality, so the notion of normal subgroup is required.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The entry forms and compares quotients such as $S_3/A_3$ and $Q_8/\lbrace \pm 1 \rbrace$, so the quotient group construction is used.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: The assertion that a group of order $4$ in which every element has order at most $2$ is abelian uses the theorem on groups of prime-square order.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The computations use $[x,y]=xyx^{-1}y^{-1}$ and the commutator $[a,b]$, so the commutator operation must be defined.
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: The final calculation $f([(1\,2),(1\,3)]) = [f(1\,2), f(1\,3)] = e$ uses that a homomorphism sends commutators to commutators.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: The final explanation says $G/N$ is abelian exactly when $N$ contains every commutator, which is the abelian quotient criterion.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The step that a commutator in $S_3$ is again a $3$-cycle uses the fact that the sign of a commutator is $+1$.

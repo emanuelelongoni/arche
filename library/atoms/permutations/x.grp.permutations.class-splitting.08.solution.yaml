@@ -21,6 +21,25 @@ techniques: []
 references:
 - grp.permutations.conjugate-to-inverse-in-an
 - grp.permutations.eg-class-splitting-a4
+requires:
+- atom: grp.permutations.conjugate-to-inverse-in-an
+  capability: apply
+  reason: The solution uses the theorem's criterion that failure of conjugacy to the inverse occurs exactly for odd, pairwise distinct parts with an odd number congruent to $3 \pmod 4$.
+- atom: grp.permutations.centraliser-of-n-cycle
+  capability: apply
+  reason: For $x = (1\,2\,3\,4\,5\,6\,7)$ the centraliser in $S_7$ is $\langle x\rangle$.
+- atom: grp.permutations.conjugators-of-one-parity
+  capability: apply
+  reason: Once one conjugator to $x^{-1}$ is odd and the centraliser is even, this theorem shows that every conjugator is odd.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The reversal $(2\,7)(3\,6)(4\,5)$ is checked as carrying $x$ to $(1\,7\,6\,5\,4\,3\,2) = x^{-1}$ by relabelling the cycle.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: The powers of the odd $7$-cycle are even, so the centraliser $\langle x\rangle$ contains only even permutations.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The product $(2\,7)(3\,6)(4\,5)$ of three transpositions is odd by the sign homomorphism.
 annotations:
   technique_note:
   - None from the registry. The criterion of the theorem on inverses is applied to the few types with

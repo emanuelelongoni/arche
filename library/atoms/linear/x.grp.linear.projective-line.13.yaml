@@ -6,7 +6,7 @@ body: |-
   The following argument claims that $PSL_2(\mathbb{F}_q)$ is $3$-transitive on $P^1(\mathbb{F}_q)$ for every $q$. Exactly one step is wrong. Which, and why?
 
   > Let $(L_1, L_2, L_3)$ and $(M_1, M_2, M_3)$ be ordered triples of distinct points.
-  > (1) Choose $v_1 \in L_1$, $v_2 \in L_2$ spanning these lines with $v_1 + v_2$ spanning $L_3$, and $u_1 \in M_1$, $u_2 \in M_2$ spanning these lines with $u_1 + u_2$ spanning $M_3$. This can be done as in Proof B of sharp $3$-transitivity.
+  > (1) Choose $v_1 \in L_1$, $v_2 \in L_2$ spanning these lines with $v_1 + v_2$ spanning $L_3$, and $u_1 \in M_1$, $u_2 \in M_2$ spanning these lines with $u_1 + u_2$ spanning $M_3$. This can be done as in the basis-rescaling proof of sharp $3$-transitivity.
   > (2) Let $A$ be the matrix with $A v_1 = u_1$ and $A v_2 = u_2$; it exists and is invertible since both pairs are bases.
   > (3) $A$ sends $L_1$ to $M_1$, $L_2$ to $M_2$, and $L_3 = \langle v_1 + v_2 \rangle$ to $\langle u_1 + u_2 \rangle = M_3$.
   > (4) Let $\delta = \det A$, and let $A'$ be the matrix with $A' v_1 = \delta^{-1} u_1$ and $A' v_2 = u_2$. Then $\det A' = \delta^{-1} \det A = 1$.
@@ -22,3 +22,25 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.permutations.k-transitive
+  capability: read
+  reason: The claim under examination is that $PSL_2(\mathbb{F}_q)$ is $3$-transitive on ordered triples of distinct points.
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The points $L_i$ and $M_i$ are lines in $P^1(\mathbb{F}_q)$, so carrying $L_i$ to $M_i$ is the action on the projective line.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The group discussed is the projective image $PSL_2(\mathbb{F}_q)$ of the determinant-one matrices.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The final step claims $A'\in SL_2(\mathbb{F}_q)$ from $\det A'=1$, so the defining condition of the special linear group is used.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Step (4) uses $\det A'=\delta^{-1}\det A=1$ when one basis vector is rescaled.
+- atom: grp.linear.ordered-bases-are-a-torsor
+  capability: apply
+  reason: Step (2) asserts that the matrix $A$ with $Av_1=u_1$ and $Av_2=u_2$ exists and is invertible because $v_1,v_2$ and $u_1,u_2$ are bases.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: Relations such as $L_3=\langle v_1+v_2\rangle$ and $M_3=\langle u_1+u_2\rangle$ are statements about spans of single vectors.

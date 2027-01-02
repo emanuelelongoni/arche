@@ -17,3 +17,22 @@ source:
   last: 418
 references:
 - grp.nilpotent.converse-of-lagrange
+requires:
+- atom: grp.nilpotent.p-groups-nilpotent
+  capability: apply
+  reason: It makes the factors $C_9$ and $D_4$ nilpotent before they are combined.
+- atom: grp.nilpotent.closure-properties
+  capability: apply
+  reason: It makes the finite product $G=C_9\times D_4$ nilpotent.
+- atom: grp.nilpotent.converse-of-lagrange
+  capability: apply
+  reason: The construction of one normal subgroup of each divisor of $72$ follows its proof.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It supplies the subgroups of $C_9$ of orders $1,3,9$ used as the factors $A$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: It makes every subgroup $A$ of the abelian group $C_9$ normal.
+- atom: grp.cosets.eg-normal-subgroup-lattices
+  capability: state
+  reason: It lists the normal subgroups of $D_4$ of orders $1,2,4,8$ used as the factors $B$.

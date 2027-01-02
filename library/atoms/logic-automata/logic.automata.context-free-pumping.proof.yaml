@@ -22,6 +22,13 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: logic.automata.grammar
+  capability: apply
+  reason: The proof reads a word off a derivation tree and bounds its number of letters using the number of variables and the length of the right side of each rule, so it uses the grammar's variables and productions.
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: Among the last $m+1$ variables on the chosen path some variable occurs twice, which is the pigeonhole principle applied to the $m$ variables.
 proves: logic.automata.context-free-pumping
 parts:
 - id: idea
@@ -43,6 +50,13 @@ steps:
   title: The two conditions
   after:
   - s1
+  - s2
+techniques:
+- atom: tech.more-things-than-places
+  citation: On a long path of the derivation tree there are $m+1$ variables, but the grammar has only $m$. So one
+    variable stands below itself, and the part between the two places can be repeated.
+  distance: 2
+  span:
   - s2
 lean:
   path: lean/Arche/Lessons/Automata/ContextFree.lean

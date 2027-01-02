@@ -20,3 +20,25 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.homs.maximal-normal-subgroup
+  capability: read
+  reason: Parts (a) and (e) speak of maximal normal subgroups and simple quotients, whose definitions are set out here.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Parts (b), (d) and (f) use maximal and minimal subgroups, whose definitions are collected here.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (b) asks about prime index, so the index of a subgroup must be understood.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Part (e) asks for a simple quotient, so the meaning of a simple group is needed for that quotient.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Part (e) is restricted to finitely generated groups, whose meaning is given there.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: Part (f) speaks of a chain of proper subgroups, so the definition of a chain in a poset is needed.
+- atom: grp.foundations.poset
+  capability: read
+  reason: Part (f) requires an upper bound of every chain that remains a proper subgroup, so the notion of an upper bound in a partial order is used.

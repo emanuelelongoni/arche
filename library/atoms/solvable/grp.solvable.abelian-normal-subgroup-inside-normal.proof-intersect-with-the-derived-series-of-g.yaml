@@ -3,7 +3,7 @@ kind: proof
 cluster: solvable
 status: draft
 body: |-
-  **Proof B: cut $N$ by the derived series of $G$.**
+  **Proof: cut $N$ by the derived series of $G$.**
 
   *Idea.* Intersect $N$ with the terms of the derived series of $G$ and take the last non-trivial intersection: its commutators lie in $N$ and in the next term of the series, whose intersection with $N$ is trivial.
 
@@ -11,7 +11,7 @@ body: |-
 
 
 
-  *Comparing the proofs.* The two ideas differ: A looks only at $N$, B at how $N$ sits in a series of $G$. Proof A gives a subgroup that is characteristic in $N$, which Exercise 20 needs, and it works whenever $N$ is solvable, even if $G$ is not. Proof B gives a subgroup of the form $N \cap G^{(i)}$, and it works for any series $G = G_0 \ge G_1 \ge \dots \ge G_m = 1$ of normal subgroups of $G$ with abelian factors in place of the derived series, since only $G_i' \le G_{i+1}$ was used. The two subgroups can differ: in $G = S_3 \times C_3$ with $N = A_3 \times C_3$, which is abelian, Proof A returns $N$ itself, while $G' = A_3 \times 1$ and $G'' = 1$, so Proof B returns $A_3 \times 1$. For finite $G$ a third route is to take a minimal normal subgroup of $G$ inside $N$, which is elementary abelian ([[grp.solvable.minimal-normal-elementary-abelian]]); it needs finiteness, and its subgroup need not be characteristic in $N$ (Exercise 20).
+  *Comparing the proofs.* The two ideas differ: the last-term proof looks only at $N$, the cutting proof at how $N$ sits in a series of $G$. The last-term proof gives a subgroup that is characteristic in $N$, which Exercise 20 needs, and it works whenever $N$ is solvable, even if $G$ is not. The cutting proof gives a subgroup of the form $N \cap G^{(i)}$, and it works for any series $G = G_0 \ge G_1 \ge \dots \ge G_m = 1$ of normal subgroups of $G$ with abelian factors in place of the derived series, since only $G_i' \le G_{i+1}$ was used. The two subgroups can differ: in $G = S_3 \times C_3$ with $N = A_3 \times C_3$, which is abelian, the last-term proof returns $N$ itself, while $G' = A_3 \times 1$ and $G'' = 1$, so the cutting proof returns $A_3 \times 1$. For finite $G$ a third route is to take a minimal normal subgroup of $G$ inside $N$, which is elementary abelian ([[grp.solvable.minimal-normal-elementary-abelian]]); it needs finiteness, and its subgroup need not be characteristic in $N$ (Exercise 20).
 source:
   path: lessons/groups/solvable/10-mixed-sheet.md
   first: 135
@@ -35,8 +35,7 @@ annotations:
 requires:
 - atom: grp.solvable.derived-series
   capability: interpret
-  reason: Choose the last point at which the descending derived series still has nontrivial intersection with
-    N.
+  reason: Choose the last point at which the descending derived series still has nontrivial intersection with N.
 - atom: grp.solvable.derived-series-fully-invariant
   capability: apply
   reason: Ensure each derived term is normal in G.
@@ -46,3 +45,10 @@ requires:
 - atom: grp.solvable.commutator-trivial-iff-commute
   capability: apply
   reason: Infer abelianness once commutators lie in the following trivial intersection.
+lean:
+  path: lean/Arche/Lessons/Solvable/AbelianNormalInside.lean
+  declaration: Arche.Lessons.Solvable.AbelianNormalInside.abelian_normal_from_ambient
+  scope: 'For solvable G and a non-trivial normal subgroup N: a largest index i with a non-trivial intersection
+    of N and the i-th derived term exists, and for that index the intersection is non-trivial, abelian, normal in
+    G and contained in N. The proof is that of the text, with normality of the derived terms from Mathlib; the comparison
+    with the other proof and its example are not formalised.'

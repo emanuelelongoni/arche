@@ -15,3 +15,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.free.free-product
+  capability: read
+  reason: The domain $G \ast H$ and the existence of $\pi$ on both factors require the universal property of the free product.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The target $G \times H$ and the values $(g,e)$ and $(e,h)$ use the definition of the direct product.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map $\pi$ is called a homomorphism and the question asks about its kernel.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (a) speaks of an element of finite order, and part (b) uses groups whose elements have order at most $2$.

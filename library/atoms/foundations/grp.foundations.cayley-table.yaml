@@ -13,6 +13,10 @@ source:
 references:
 - grp.foundations.eg-table-with-no-identity
 - grp.foundations.false-latin-square-is-a-group-table
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: Each entry of the table is the product of two elements of the group.
 relations:
 - relation: contrasts-with
   target: grp.foundations.false-latin-square-is-a-group-table

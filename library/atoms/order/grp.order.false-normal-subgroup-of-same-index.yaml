@@ -13,3 +13,10 @@ source:
 references:
 - grp.cosets.index-two-normal
 - grp.order.finite-index-sublattice
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The claim speaks of a subgroup of index $n$ and of a normal subgroup of the same index $n$, so the reader needs the definition of the index of a subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup to be found inside is normal in the whole group, so the reader needs the definition of a normal subgroup.

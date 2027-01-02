@@ -22,9 +22,9 @@ source:
 solves: x.grp.foundations.cyclic-by-counting.18
 techniques:
 - atom: tech.argue-one-prime-at-a-time
-  citation: '[[tech.argue-one-prime-at-a-time]]. The registry records the move for a group split into
-    its parts for each prime; here it is the modulus that is split, and the count is made for each prime
-    power and the results multiplied.'
+  citation: '[[tech.argue-one-prime-at-a-time]]. The registry records the move for a group split into its parts
+    for each prime; here it is the modulus that is split, and the count is made for each prime power and the results
+    multiplied.'
 references:
 - grp.foundations.cyclic-by-counting
 - grp.foundations.false-prime-exponents-suffice
@@ -33,11 +33,35 @@ references:
 - grp.products.crt
 - grp.products.crt-units
 - tech.argue-one-prime-at-a-time
+requires:
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: For odd $p$ it makes $p^k$ dividing $(x-1)(x+1)$ force $p^k$ to divide one factor, and it combines the coprime divisibilities of $x^2-1$ modulo $n_1$ and $n_2$ into divisibility modulo $n_1n_2$.
+- atom: grp.products.crt
+  capability: apply
+  reason: It identifies each class modulo $n$ with a pair of classes modulo $n_1$ and $n_2$, which leads to $s(n)=s(n_1)s(n_2)$.
+- atom: comb.tally.rules
+  capability: apply
+  reason: Counting the pairs made of one solution modulo $n_1$ and one modulo $n_2$ multiplies the two counts and gives $s(n)=s(n_1)s(n_2)$.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: It justifies decomposing $n$ uniquely into prime powers, which is used to pass from the product formula to the dependence on the factorisation of $n$.
+- atom: grp.foundations.cyclic-by-counting
+  capability: apply
+  reason: Part (d) invokes the implication from 1 to 3 to infer from $s(n)>2$ that $(\mathbb{Z}/n)^\times$ is not cyclic.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: It supports the observation that a solution of $x^2 \equiv 1 \pmod n$ is a unit, so the count is $|R_2((\mathbb{Z}/n)^\times)|$.
 annotations:
   technique_note:
-  - '[[tech.argue-one-prime-at-a-time]]. The registry records the move for a group split into its parts
-    for each prime; here it is the modulus that is split, and the count is made for each prime power and
-    the results multiplied.'
+  - '[[tech.argue-one-prime-at-a-time]]. The registry records the move for a group split into its parts for each
+    prime; here it is the modulus that is split, and the count is made for each prime power and the results multiplied.'
   related_uses:
-  - '[[grp.products.crt-units]]; [[grp.foundations.totient-multiplicative.proof-residue-pairs]], where
-    the same correspondence counts the units; Exercise 6.'
+  - '[[grp.products.crt-units]]; [[grp.foundations.totient-multiplicative.proof-residue-pairs]], where the same
+    correspondence counts the units; Exercise 6.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B14.lean
+  declaration: Arche.Lessons.Sol.L1.B14.squareRootsOfOne
+  scope: The solutions and counts mod 8, 12, 15, 24; s(p^k) for odd primes and powers of 2; multiplicativity and
+    the formula for s(n); the list of n with s(n) at most 2, the equality of s(n) with the number of unit square
+    roots of 1, and that the unit group is cyclic exactly for those n.

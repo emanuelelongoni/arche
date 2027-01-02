@@ -34,6 +34,34 @@ references:
 - grp.sylow.order-pqr
 - tech.build-a-semidirect-product
 - tech.tabulate-and-guess
+requires:
+- atom: grp.extensions.cyclic-numbers
+  capability: apply
+  reason: The opening reduction from square-free order to a Z-group uses the theorem on orders with only cyclic groups.
+- atom: grp.extensions.z-group-isomorphism
+  capability: apply
+  reason: The correspondence between the groups and triples $(m, n, H)$ with $mn = N$ and $H \le (\mathbb{Z}/m)^\times$ is the classification used in every count.
+- atom: grp.zoo.units-mod-n
+  capability: read
+  reason: The group $(\mathbb{Z}/m)^\times$ and the factors $(\mathbb{Z}/q)^\times$ in the case split are groups of invertible residues modulo $m$ and $q$.
+- atom: grp.products.crt-units
+  capability: apply
+  reason: The factorisations $(\mathbb{Z}/q)^\times \times (\mathbb{Z}/s)^\times$ and the split of $H$ across primes of $m$ use the decomposition of unit groups along coprime factors.
+- atom: grp.products.cyclic-coprime-splitting
+  capability: apply
+  reason: The statement that $H$ is a product of subgroups $H_t$ of prime orders $t$ dividing $n$ uses the splitting of a cyclic group along coprime factors.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: The cyclic group $(\mathbb{Z}/q)^\times$ of prime modulus and the existence of its subgroup of order $p$ use the theorem that finite multiplicative groups of fields are cyclic.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The counts use that a cyclic group has a subgroup of order $p$ exactly when $p \mid q - 1$, and similarly for the other prime order subgroups.
+- atom: grp.products.subgroups-of-cp-squared
+  capability: apply
+  reason: The count $(p-1)[p\mid q-1][p\mid s-1]$ in the case $m=qs$ uses that $C_p\times C_p$ has $p+1$ subgroups of order $p$.
+- atom: grp.zoo.elementary-abelian-line-count
+  capability: apply
+  reason: The extension to more primes uses $(t^c - 1)/(t - 1)$ subgroups of order $t$ in $C_t^c$.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.build-a-semidirect-product]].'

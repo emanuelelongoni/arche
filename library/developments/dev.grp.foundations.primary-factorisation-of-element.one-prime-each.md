@@ -5,8 +5,10 @@ status: draft
 commission: pieces in docs/proposals/levels/designs/order-of-element.yaml
 purpose: >-
   For a reader who knows the order of a product of commuting elements: why every element of finite order is in one way
-  only a product of commuting elements of prime power order, how to find these pieces as powers of it, and why they
+  only a product of commuting elements whose orders are powers of different primes, how to find these pieces as powers of it, and why they
   must commute.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.foundations.commuting-coprime-orders, capability: apply}
   - {atom: grp.foundations.order-of-commuting-product, capability: apply}
@@ -24,7 +26,7 @@ $g^3g^2 = g^5$ is not $g$. But $g^3g^4 = g^7 = g$. So a [half turn and two third
 :::
 
 [^turn]: ![turn]
-  A half turn, and then two thirds of a turn. The dark arrow is the half turn, the red one the two thirds. In the end one has gone round once and a sixth more.
+  A half turn, and then two thirds of a turn. The outer arrow is the half turn, the red one the two thirds. In the end one has gone round once and a sixth more.
 
 So $g$ has two pieces, $x = g^3$ of order $2$ and $y = g^4$ of order $3$. They commute, for they are powers of the same element.
 
@@ -81,6 +83,8 @@ In the first column stand the exponents that are divisible by $5$. They give the
 [^grid]: ![grid]
   The exponents modulo $15$, with the remainders modulo $3$ on the left and modulo $5$ on top. In the shaded places at least one of the two remainders is $0$.
 
+::live grp-foundations/own-pieces show=table
+
 :::pause
 Read the pieces of $g$ from the table. And those of $g^2$?
 +++
@@ -102,7 +106,7 @@ Here $(1\,3)$ has order $2$, and $(1\,2\,3)(4\,5\,6)$ has order $3$.
 :::
 
 [^other]: ![other]
-  Read from top to bottom. First each number moves on in its circle of three, then $1$ and $3$ change places. In the end $1$ and $2$ are exchanged. The pale lines belong to $4$, $5$ and $6$.
+  Read from top to bottom. First each number moves on in its circle of three, then $1$ and $3$ change places. In the end $1$ and $2$ are exchanged. The faint lines belong to $4$, $5$ and $6$.
 
 :::pause
 Check this product. Which is the first equation in the proof that is no longer true?
@@ -120,13 +124,13 @@ Let $g$ have order $4$, and take $m = n = 2$. If $x$ and $y$ commute and have or
 
 To *cut* an element is to write it as a product of two commuting elements of smaller orders. So an element of order $4$ cannot be cut into pieces of orders $2$ and $2$. The same holds in general. If $x$ and $y$ commute and have the orders $m$ and $n$, the order of $xy$ divides $\operatorname{lcm}(m, n)$. If $m$ and $n$ have a common divisor greater than $1$, this is less than $mn$.
 
-So one can cut $g$ between different primes, but not within the powers of one prime.
-
 :::pause no
 Can an element of order $8$ be a product of two commuting elements of orders $2$ and $4$?
 +++
 The order of such a product divides $\operatorname{lcm}(2, 4) = 4$.
 :::
+
+So one can cut $g$ between different primes. But if $|g|$ is a power of one prime, one cannot cut $g$ at all. For if $g = xy$ with commuting $x$ and $y$ of orders $m$ and $n$, then $|g|$ divides $\operatorname{lcm}(m, n)$. As $|g|$ is a power of a prime, it divides $m$ or $n$. So one of the two orders is not smaller.
 
 ::drills what-can-be-cut
 
@@ -161,6 +165,8 @@ For instance, $3$ has order $30$ in the group of the residues $1, \ldots, 30$ mo
 [^thirty]: ![thirty]
   The exponents modulo $30$ on a circle. The arrows point to half a turn, a third and a fifth of a turn. Added, they make one whole turn and one step, and that is the exponent $1$ (light dot).
 
+::live grp-foundations/own-pieces
+
 ::drills three-pieces
 
 ## What this is good for
@@ -180,7 +186,7 @@ So such questions can be asked for one prime at a time. This is similar to the f
 ## What to take with you
 
 - To show that something is unique, suppose that you have it, and calculate it from what is given. Often this also shows how to find it.
-- To pick one piece from a product of commuting elements whose orders are coprime, choose an exponent that is $0$ for the others and $1$ for this one, modulo the orders.
+- To pick one piece from a product of commuting elements, where no two of the orders have a common divisor greater than $1$, choose an exponent that is $0$ for the others and $1$ for this one, modulo the orders.
 - Different primes can be separated. Powers of the same prime cannot be separated in this way.
 - If a proof uses that two elements commute, look for an example without it. You will see what the assumption is for.
 

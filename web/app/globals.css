@@ -1,23 +1,37 @@
 /* The reader. Tokens and base styles come from design/; this file adds what the pages need. */
 
 :root {
-  --font-display: var(--loaded-macron), var(--loaded-serif), "STIX Two Text", Georgia, serif;
-  --font-body: var(--loaded-macron), var(--loaded-serif), "STIX Two Text", Georgia, serif;
+  --font-display: "Newsreader Cut", "Newsreader Fallback", "STIX Two Text", Georgia, serif;
+  --font-body: "Newsreader Cut", "Newsreader Fallback", "STIX Two Text", Georgia, serif;
   --font-mono: var(--loaded-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-hand: var(--loaded-hand), "Bradley Hand", "Segoe Print", cursive;
-  --redpen: #b8261c;
-  /* Light through the crown: an idea or a question that goes through several subjects. */
-  --sun: #c08a2b;
-  --sun-soft: #f7ecd3;
-  /* The ends between which the green of the crown turns; its middle is --canopy. */
-  --leaf-warm: #8f9a3a;
-  --leaf-cool: #3f7a6e;
   /* New here: long reading. */
   --measure: 34rem;
   --fs-read: 19px;
   --lh-read: 1.62;
 }
 
+:root,
+.light-now,
+.light-day,
+[data-light="night"] :is(.plate, .fig)[data-said~="shade"]:not(.light-day, .light-day *) {
+  --redpen: #b8261c;
+  /* The second walker on a plate and the second colour in a figure, beside the green of the first. */
+  --other: #b9671a;
+  --other-soft: #f3cf9f;
+  --field: #eef3e4;
+  /* Light through the crown: an idea or a question that goes through several subjects. */
+  --sun: #c08a2b;
+  --sun-soft: #f7ecd3;
+  /* The ends between which the green of the crown turns; its middle is --canopy. */
+  --leaf-warm: #8f9a3a;
+  --leaf-cool: #3f7a6e;
+}
+
+/* The clouds over the land stand still while the search lies over it. */
+html:has(.going[open], .going-veil) {
+  --drift: paused;
+}
 html {
   scroll-padding-top: 84px;
   -webkit-text-size-adjust: 100%;
@@ -376,6 +390,17 @@ html {
   font-size: 14.5px;
   color: var(--ink-3);
 }
+.side .side__list .side__where {
+  font-size: inherit;
+  font-style: italic;
+  color: var(--ink-3);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--rule-strong);
+}
+.side .side__list .side__where:hover {
+  color: var(--canopy);
+}
 .side__list--leaves li {
   display: flex;
   gap: 11px;
@@ -540,9 +565,6 @@ summary::marker {
     gap: 12px;
   }
   .crumbs__last {
-    display: none;
-  }
-  .crown .top__all {
     display: none;
   }
   .levels button {
@@ -843,6 +865,19 @@ summary::marker {
 }
 .lean p {
   margin: 4px 0 0;
+}
+.lean pre {
+  margin: 10px 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  background: var(--air-2);
+  border-radius: var(--r-md);
+}
+.lean pre code {
+  font-size: 13px;
 }
 
 .unwritten {
@@ -1146,48 +1181,15 @@ summary::marker {
   }
 }
 
-/* ── All subjects ────────────────────────────────────────────────────────────────────────── */
-.page--subjects {
-  max-width: 1040px;
-}
-.page--subjects .page__head {
-  margin-bottom: 28px;
-}
 .subjects {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 20px;
   font-style: italic;
 }
-.subjects a,
-.subject a {
+.subjects a {
   text-decoration: none;
 }
-.subjects a:hover,
-.subject a:hover {
+.subjects a:hover {
   text-decoration: underline;
-}
-.subject {
-  margin-top: 44px;
-  scroll-margin-top: 80px;
-}
-.subject ul {
-  list-style: none;
-  margin: 14px 0 0;
-  padding: 14px 0 0;
-  border-top: var(--hairline) solid var(--rule-strong);
-  columns: 3 230px;
-  column-gap: 36px;
-}
-.subject li {
-  margin: 0;
-  padding: 4px 0;
-  line-height: 1.35;
-  break-inside: avoid;
-}
-/* On a phone the list and the search lead there. */
-@media (max-width: 720px) {
-  .top__all {
-    display: none;
-  }
 }

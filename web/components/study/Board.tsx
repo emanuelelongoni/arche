@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Mark } from "../Mark";
+import { Header } from "../Mark";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { boundsOf } from "../../lib/study/ink";
 import { boardSpace, type Matrix, type Space } from "../../lib/study/space";
@@ -61,9 +61,8 @@ export function Board({ id }: { id: string }) {
   const above = papers?.find((p) => p.id === up);
   return (
     <main className="board">
-      <header className="top">
+      <Header>
         <Link href="/desk" className="top__home" aria-label="To your desk">
-          <Mark />
           <span>Your desk</span>
         </Link>
         <nav className="crumbs" aria-label="Where you are">
@@ -75,7 +74,7 @@ export function Board({ id }: { id: string }) {
           )}
           {paper && <input className="board__title" value={paper.title} aria-label="The name of this whiteboard" onChange={(e) => change((p) => ({ ...p, title: e.target.value }))} onFocus={(e) => e.target.select()} onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()} />}
         </nav>
-      </header>
+      </Header>
       <div ref={stage} className="board__stage" data-ground="">
         {set && paper && <Layer key={paperId} id={paperId} title={paper.title} space={set.space} host={set.host} board />}
       </div>

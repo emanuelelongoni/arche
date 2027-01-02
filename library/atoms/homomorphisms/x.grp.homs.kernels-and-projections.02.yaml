@@ -17,3 +17,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The problem works inside $D_4$ with $r=(1\,2\,3\,4)$ and $s=(2\,4)$, and needs its group multiplication to form cosets.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: It defines the quotient $D_4/N$ whose elements are the cosets occurring as images.
+- atom: grp.homs.canonical-projection
+  capability: read
+  reason: It defines the projection $\pi:D_4\to D_4/N$ sending an element to its coset.
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: The question asks for the image of each subgroup under $\pi$ and for subgroups with a common image.

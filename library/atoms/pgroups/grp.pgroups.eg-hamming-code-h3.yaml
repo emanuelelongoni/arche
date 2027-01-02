@@ -30,3 +30,10 @@ source:
   last: 506
 references:
 - grp.pgroups.hamming-code
+requires:
+- atom: grp.pgroups.hamming-code
+  capability: apply
+  reason: The statement that the construction gives $2^4=16$ codewords is the count from part 1 of the Hamming-code theorem.
+- atom: grp.pgroups.linear-code
+  capability: read
+  reason: The check matrix $M_3$, the syndrome condition $s(x)=0$, and the resulting codewords are read as a binary linear code.

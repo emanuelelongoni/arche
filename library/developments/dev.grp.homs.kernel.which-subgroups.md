@@ -7,6 +7,8 @@ checks: dev.grp.homs.kernel.which-subgroups/checks/
 purpose: >-
   For a reader who knows what a homomorphism and a quotient group are: the kernel, how it determines every other
   fibre, why it is normal, and why every normal subgroup is a kernel.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.homs.homomorphism, capability: apply}
   - {atom: grp.cosets.quotient-group, capability: apply}
@@ -74,7 +76,9 @@ The sign has two fibres on $S_3$. One is the kernel $\lbrace e, (1\,2\,3), (1\,3
 The kernel is only one of the fibres. But it knows all the others, for they are [its translates][^fibres]. It does not say which elements of the group of values are reached. It says which elements of $G$ are sent to the same place. And that each fibre is a left coset and a right coset of the kernel gives a second reason for the kernel to be normal. The first reason takes one element of the kernel and calculates a conjugate. The second conjugates nothing. It describes one set, the elements with the same value as $a$, in two ways.
 
 [^fibres]: ![fibres]
-  The map $x \mapsto 8x$ from $\mathbb{Z}/12$ to itself takes three values. Above each value stand the elements that go there. The kernel is the dark column.
+  The map $x \mapsto 8x$ from $\mathbb{Z}/12$ to itself takes three values. Above each value stand the elements that go there. The kernel is the left column.
+
+::live grp-homs/own-map
 
 ::drills one-fibre
 
@@ -124,6 +128,8 @@ A subgroup of $G$ is normal exactly when it is the kernel of a homomorphism from
 :::recall guess
 Compare your list with this one: a subgroup, and normal. Was something missing, or was something on it that follows from the rest?
 :::
+
+::live grp-homs/wish
 
 Normal subgroups are usually met when one tries to multiply cosets. Here they have turned up from a different question. When several questions lead to the same condition, it is a good sign that the condition deserves a name.
 

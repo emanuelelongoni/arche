@@ -1,0 +1,25 @@
+id: nt.good-fractions.same-end
+kind: statement
+cluster: nt-good-fractions
+status: draft
+title: Numbers with the same end
+gist: Two irrational numbers have the same digits from some place on exactly if an integer matrix with determinant
+  one or minus one carries one to the other.
+body: |-
+  (Serret) Let $\alpha$ and $\beta$ be irrational, with the numbers $\alpha_r$ and $\beta_s$ of [[nt.approx.continued-fraction]]. The following are equivalent.
+
+  (i) There are $r,s\ge0$ with $\alpha_r=\beta_s$. In other words, from these places on the partial quotients are the same.
+
+  (ii) There are integers $a,b,c,d$ with $ad-bc=\pm1$ and $\beta=\dfrac{a\alpha+b}{c\alpha+d}$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.approx.continued-fraction
+  capability: read
+  reason: The statement is about the numbers that remain after k digits.
+relations:
+- relation: contrasts-with
+  target: nt.units.periodic
+  reason: Periodic digits are the case in which a number has the same end as itself, moved.

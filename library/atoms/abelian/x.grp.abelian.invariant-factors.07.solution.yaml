@@ -27,6 +27,25 @@ references:
 - grp.abelian.generators-and-invariant-factors
 - grp.zoo.units-mod-n
 - tech.argue-one-prime-at-a-time
+requires:
+- atom: grp.homs.units-mod-n-decomposition
+  capability: apply
+  reason: The opening isomorphism for coprime factors, between the unit group modulo $mn$ and the product of the unit groups modulo $m$ and $n$, is supplied by the decomposition of unit groups.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: For a prime, the text uses that its unit group is cyclic of order one less than the prime.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: The checks that $2$ has order $6$ modulo $9$ and order $20$ modulo $25$ use that its order divides $6$ and $20$, respectively.
+- atom: grp.abelian.invariant-factors
+  capability: apply
+  reason: The prime powers are collected into invariant factors, producing $6, 6$, $2, 20$ and $2, 2, 12$.
+- atom: grp.abelian.elementary-divisors
+  capability: read
+  reason: The intermediate prime-power lists, such as $2, 3, 2, 3$ and $2, 4, 2, 3$, are the elementary divisors.
+- atom: grp.abelian.generators-and-invariant-factors
+  capability: apply
+  reason: The final sentence uses that the number of generators is the number of invariant factors.
 annotations:
   technique_note:
   - '[[tech.argue-one-prime-at-a-time]].'

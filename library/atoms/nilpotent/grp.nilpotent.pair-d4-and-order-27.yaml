@@ -36,3 +36,22 @@ source:
 references:
 - grp.nilpotent.class-two-identities
 - grp.nilpotent.power-map-in-class-two
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: Case 1 works with the generators $r$ and $s$ of $D_4$ and their commutation relations.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: Case 2 works in the additive group $\mathbb{Z}/9$ when describing the maps $z\mapsto uz+b$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: Both cases form the commutator $c=[y,x]$ of two elements, written in the entry as $y^{-1}x^{-1}yx$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The correction factor is shown to be central in both groups.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The comparison closes by noting that both groups have class $2$ and that this determines the correction factors.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The orders $9$ and $3$ of $x$ and $y$ in the second case are used in the powers comparison.

@@ -19,7 +19,7 @@ body: |-
 
   The four factors are $w^{-1}$, the conjugate of $w$ by $d$, the conjugate of $w^{-1}$ by $xd$, and the conjugate of $w$ by $x$.
 
-  This is Proof B run on $g = w$: here $t = 0$, $c = 1$, $g_1 = w$ already, $a = 3$, $a^2 = 2$, and $a^{-4} - 1 = 2 - 1 = 1$.
+  This is the transvection proof run on $g = w$: here $t = 0$, $c = 1$, $g_1 = w$ already, $a = 3$, $a^2 = 2$, and $a^{-4} - 1 = 2 - 1 = 1$.
 
   (c) Let $N \trianglelefteq S$ with $w \in N$. By (b), $E_{12}(1) \in N$, so $E_{12}(m) = E_{12}(1)^m \in N$ for $m = 0, \dots, 6$, which are all the $E_{12}(z)$. Then $E_{21}(-z) = wE_{12}(z)w^{-1} \in N$ for all $z$. The elementary transvections generate $S$ ([[grp.linear.transvections-generate]]), so $N = S$.
 source:
@@ -40,10 +40,40 @@ references:
 - grp.permutations.an-simple
 - tech.catch-one-generator-and-conjugate
 - tech.commutate-to-shrink-support
+requires:
+- atom: grp.linear.elementary-matrix-relations
+  capability: apply
+  reason: Statement 4 gives $[\mathrm{diag}(d_1,d_2),E_{12}(y)]=E_{12}((d_1d_2^{-1}-1)y)$, and the product relation gives $E_{12}(m)=E_{12}(1)^m$ for $m=0,\dots,6$.
+- atom: ring.residues.classes
+  capability: apply
+  reason: Arithmetic in $\mathbb{F}_7$, such as $4^{-1}=2$ and $3\cdot5^{-1}=3\cdot3=2$, uses the residue-class operations modulo $7$.
+- atom: grp.solvable.commutator
+  capability: apply
+  reason: The equalities $[g,x]=g\cdot(xg^{-1}x^{-1})$ and $[u,x]=u\cdot xu^{-1}x^{-1}$ are commutator expansions used to factor $E_{12}(1)$.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The check $\det d=15=1$ uses the determinant-one condition defining $S=SL_2(\mathbb{F}_7)$.
+- atom: lin.pivot.product
+  capability: apply
+  reason: The row rule for a matrix product multiplies $dwd^{-1}$ and $w^{-1}\cdot dwd^{-1}$ to yield the displayed value of $u$.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Inverting the product gives $u^{-1}=dw^{-1}d^{-1}\cdot w$, the expression used in $[u,x]=u\cdot xu^{-1}x^{-1}$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Because $N$ is normal and contains $w$, it contains the conjugates of $w$ and $w^{-1}$ in the four-factor expression for $E_{12}(1)$.
+- atom: grp.linear.transvections-generate
+  capability: apply
+  reason: Once every $E_{12}(z)$ and hence every $E_{21}(-z)$ lies in $N$, the theorem that elementary transvections generate $S$ gives $N=S$.
 annotations:
   technique_note:
   - '[[tech.commutate-to-shrink-support]]; [[tech.catch-one-generator-and-conjugate]].'
   related_uses:
-  - '[[grp.linear.psl-simple.proof-a-normal-subgroup-of-sl2-contains-a-transvection]]; for permutations
-    the same two moves prove [[grp.permutations.an-simple]], with a $3$-cycle in place of a transvection;
-    [[grp.linear.sl-perfect]] uses the commutator of (a).'
+  - '[[grp.linear.psl-simple.proof-a-normal-subgroup-of-sl2-contains-a-transvection]]; for permutations the same
+    two moves prove [[grp.permutations.an-simple]], with a $3$-cycle in place of a transvection; [[grp.linear.sl-perfect]]
+    uses the commutator of (a).'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B36.lean
+  declaration: Arche.Lessons.Sol.L4.B36.ex07
+  scope: All computations of (a), (b) and (c) over F7, with uniqueness of y. The general diagonal commutator formula
+    and the comparison with the transvection proof (values of t, c, g1, a) are left out.

@@ -1,0 +1,50 @@
+id: x.comb.chains.common-core.solution
+kind: solution
+cluster: comb-chains
+status: draft
+title: One term with a weight
+gist: All terms with at least two sets are the core, with signs that add up to n - 1.
+body: |-
+  *The answer*
+
+  $|X|-|A_1|-\cdots-|A_n|+(n-1)|D|$ elements. There are $2^n-n-1$ such terms. Each of them is $|D|$ up to the sign, and their sum is $(n-1)|D|$.
+
+  *The argument*
+
+  *Step 1.* The number is $|X|-\sum_i|A_i|+(n-1)|D|$. By [[comb.count.inclusion-exclusion]] it is the sum of $(-1)^{|I|}|A_I|$ over all $I\subseteq\{1,\ldots,n\}$. For $|I|\ge2$ the set $A_I$ is $D$. The signs of all $I$ add up to $0$ by [[comb.count.even-odd]]. The empty set contributes $1$ and the sets with one element contribute $-n$. So the signs of the $2^n-n-1$ others add up to $n-1$.
+
+  *Step 2.* The number $n-1$ is the weight in the order that consists of $D$, above it $A_1,\ldots,A_n$, and above them $X$, taken as $n+2$ different places even if some of the sets are equal. Each $x\in X$ belongs to exactly one place: to $D$ if it lies in $D$, to $A_i$ if it lies in $A_i$ and not in $D$, and to $X$ if it lies in no $A_i$. The number of the elements that belong to places at or below a given one is the size of the set at this place. By [[comb.chains.eg-workshop]] the size of $D$ enters with the weight $n-1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.comb.chains.common-core
+requires:
+- atom: comb.count.inclusion-exclusion
+  capability: apply
+  reason: The number of elements outside all sets is an alternating sum.
+- atom: comb.count.even-odd
+  capability: apply
+  reason: The signs of all subsets add up to zero.
+- atom: comb.chains.eg-workshop
+  capability: apply
+  reason: The least element of this order has the weight n - 1.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number is $|X|-\sum_i|A_i|+(n-1)|D|$.
+  title: Collect equal terms
+- id: s2
+  output: The number $n-1$ is the weight in the order that consists of $D$, above it $A_1,\ldots,A_n$, and above
+    them $X$, taken as $n+2$ different places even if some of the sets are equal.
+  title: The same from the order
+lean:
+  path: lean/Arche/Lessons/Next/N7Chains/Weights.lean
+  declaration: Arche.Lessons.Next.N7Chains.Weights.commonCore
+  scope: 'The number of elements, the number 2^n-n-1 of terms with |D|, the sum n-1 of their signs and their total,
+    from the certified inclusion and exclusion. The second step is included: the n+2 places, the place of each element,
+    the sizes of the sets as totals, and the weight n-1 of D.'

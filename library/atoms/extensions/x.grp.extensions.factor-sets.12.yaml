@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.extensions.two-cocycle
+  capability: read
+  reason: The question asks for $H^2$ and its individual classes, so the module and cohomology definitions are required.
+- atom: grp.extensions.extension
+  capability: read
+  reason: Each class is to be identified by its middle group, which is the middle term of an extension.

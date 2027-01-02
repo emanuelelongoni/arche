@@ -27,6 +27,28 @@ references:
 - grp.products.complement
 - grp.zoo.d4
 - tech.count-by-successive-choices
+requires:
+- atom: grp.zoo.d4
+  capability: apply
+  reason: The solution takes from $D_4$ that every element is $r^i$ or $r^i s$, and uses the relation $sr=r^{-1}s$ to compute the cosets and their products.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The solution computes the left coset $\lbrace r^i,r^i s\rbrace$ and the right coset $\lbrace r^i,r^{-i}s\rbrace$.
+- atom: grp.cosets.transversal
+  capability: read
+  reason: The transversal is used as choosing one element from each of the $4$ left cosets and as a set that meets every right coset once.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The count $2^4=16$ is obtained by multiplying the $2$ choices in each of the $4$ left cosets.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The closing proof uses that subgroup elements are closed under inverses when it writes $G=G^{-1}=H^{-1}T^{-1}=HT$.
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: The step from $G=TH$ to $G=G^{-1}=H^{-1}T^{-1}=HT$ uses the law for inverting a product of subsets.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The last argument reads $Ht=Ht'$ through $t't^{-1} \in H \cap T$ and forces $t=t'$.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]].'

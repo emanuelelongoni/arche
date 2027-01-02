@@ -12,6 +12,20 @@ source:
   part: cocycle.proof
 references:
 - arche.sections.change
+techniques:
+- atom: tech.choose-a-section-and-measure-its-failure
+  citation: The section $s$ need not respect products. The error $s(x)s(y)s(xy)^{-1}$ projects to 1, so it is a
+    unique element $f(x,y)$ of the kernel $A$.
+  distance: 1
+  span:
+  - extract
+- atom: tech.evaluate-a-product-two-ways
+  citation: The product $s(x)s(y)s(z)$ is worked out with the first pair replaced first and then with the last pair
+    replaced first. Both are a correction times $s(xyz)$, so the corrections are equal.
+  distance: 1
+  span:
+  - first
+  - cancel
 requires:
 - atom: grp.extensions.extension
   capability: read

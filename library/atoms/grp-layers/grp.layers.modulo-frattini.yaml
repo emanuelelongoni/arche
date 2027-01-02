@@ -1,0 +1,20 @@
+id: grp.layers.modulo-frattini
+kind: statement
+cluster: grp-layers
+status: draft
+title: Supersolvable modulo the Frattini subgroup
+gist: A finite group is supersolvable if its quotient by the intersection of its maximal subgroups is.
+body: Let $G$ be a finite group and let $\Phi(G)$ be the intersection of all its maximal subgroups. If $G/\Phi(G)$
+  is supersolvable, then $G$ is supersolvable. (Huppert)
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: Groups with normal layers of prime order.
+relations:
+- relation: uses
+  target: grp.solvable.huppert-converse
+  reason: It follows from this theorem.

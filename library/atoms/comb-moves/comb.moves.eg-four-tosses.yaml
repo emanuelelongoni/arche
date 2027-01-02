@@ -1,0 +1,31 @@
+id: comb.moves.eg-four-tosses
+kind: example
+cluster: comb-moves
+status: draft
+title: Four tosses, level at the end or not
+gist: If the game must end level, no time, half the time and all the time below zero are equally frequent. If it
+  may end anywhere, the extremes are more frequent than the middle.
+body: |-
+  Write $+$ for a step up and $-$ for a step down. For two steps of each kind the numbers of steps below zero are
+  $$\begin{array}{c|c|c|c|c|c}++--&+-+-&+--+&-++-&-+-+&--++\\\hline0&0&2&2&4&4\end{array}$$
+  So $0$, $2$ and $4$ occur twice each, and $\frac13\binom42=2$. This is [[comb.moves.time-behind]] for $n=2$.
+
+  Now let the path end anywhere. Among all $16$ sequences of four steps the numbers $0$, $2$ and $4$ of steps below zero occur $6$, $4$ and $6$ times. For example $0$ belongs to the sequences that never go below zero, $++++$, $+++-$, $++-+$, $+-++$, $++--$ and $+-+-$. Exchanging the two kinds of steps turns these into the six with $4$. The other four have $2$ steps below zero. So a game that may end anywhere is even less likely to divide the time fairly.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.moves.time-behind
+  capability: read
+  reason: It gives the numbers for the sequences that end at zero.
+relations:
+- relation: illuminates
+  target: comb.moves.time-behind
+  reason: The case of two steps up and two steps down, with all six sequences.
+lean:
+  path: lean/Arche/Lessons/Next/N7Moves/TimeBehind.lean
+  declaration: Arche.Lessons.Next.N7Moves.TimeBehind.fourTosses
+  scope: The table of the six paths is computed, and the counts 2, 2, 2 are taken from comb.moves.time-behind for
+    n = 2. For all sixteen sequences the counts 6, 4, 6, the list of the six that never go below zero, the exchange
+    of the two kinds of steps, and the comparison 4/16 < 2/6 are computed.

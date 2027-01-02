@@ -26,3 +26,10 @@ relations:
   target: grp.abelian.primary-decomposition-unique
   reason: The primary components are determined as subgroups; the cyclic factors inside them are determined
     only through their orders (grp.abelian.false-cyclic-decomposition-unique-as-subgroups).
+requires:
+- atom: grp.products.internal-product-of-many
+  capability: read
+  reason: The theorem compares two decompositions of this kind.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The number of factors is read from the sizes of these subgroups.

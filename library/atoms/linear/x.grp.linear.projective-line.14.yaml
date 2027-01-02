@@ -23,3 +23,16 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: lin.coords.basis
+  capability: read
+  reason: Lines A and C speak of the vectors $v_1,v_2$ forming a basis of $F^2$ and of the coefficients $\alpha,\beta$ in that basis.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: Lines E and G work with vectors still spanning $L_1,L_2$ and with $v_1+v_2$ spanning $L_3$.
+- atom: grp.linear.ordered-bases-are-a-torsor
+  capability: read
+  reason: Line G asserts that the matrix with $Av_1=u_1$ and $Av_2=u_2$ exists, is invertible, and carries the lines to their targets.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: Line H mentions $\det A$ and division by a square root of it.

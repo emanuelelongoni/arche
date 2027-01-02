@@ -13,3 +13,16 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The problem asks for the least $n$ such that $S_n$ contains a copy of $\mathrm{Dic}_3$, so the symmetric group $S_n$ must be known.
+- atom: grp.zoo.dic3
+  capability: read
+  reason: The group $\mathrm{Dic}_3$ whose copy is sought is defined as the dicyclic group of order $12$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The question asks for a subgroup of $S_n$, so the notion of subgroup is required.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The subgroup sought must be isomorphic to $\mathrm{Dic}_3$, so the definition of isomorphism is needed.

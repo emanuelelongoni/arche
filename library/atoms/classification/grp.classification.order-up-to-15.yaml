@@ -24,11 +24,41 @@ source:
   first: 153
   last: 170
 references: []
+requires:
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The theorem says that each group of order at most $15$ is isomorphic to one listed group and that no two listed groups are isomorphic.
+- atom: grp.classification.order-statistics
+  capability: read
+  reason: The table and the closing sequence use $\operatorname{gnu}(n)$, the number of groups of order $n$ up to isomorphism.
+- atom: grp.zoo.cn
+  capability: read
+  reason: The cyclic groups $C_n$ occur in the list at every order.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The list contains the products $C_4 \times C_2$, $C_2^3$, $C_3 \times C_3$ and $C_6 \times C_2$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The four-group $V_4$ is one of the two groups of order $4$ in the list.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The group $S_3$ is one of the two groups of order $6$ in the list.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The dihedral groups $D_4$, $D_5$, $D_6$ and $D_7$ appear in the list.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The quaternion group $Q_8$ is one of the five groups of order $8$.
+- atom: grp.zoo.a4
+  capability: read
+  reason: The alternating group $A_4$ is one of the five groups of order $12$.
+- atom: grp.zoo.dic3
+  capability: read
+  reason: The dicyclic group $\mathrm{Dic}_3$ is one of the five groups of order $12$.
 relations:
 - relation: illuminates
   target: grp.classification.false-order-statistics-complete
-  reason: Forward reference. The list of the 28 groups of order at most 15 shows that the order statistics
-    separate any two groups of the same order below 16, so that no witness is smaller than C_4 x C_4 and
+  reason: Forward reference. The list of the 28 groups of order at most 15 shows that the order statistics separate any two groups of the same order below 16 that are not isomorphic, so that no witness is smaller than C_4 x C_4 and
     C_2 x Q_8.
 - relation: illuminates
   target: grp.classification.eg-a4-not-d6

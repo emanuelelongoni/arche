@@ -26,9 +26,34 @@ references:
 - grp.sylow.simple-of-order-60
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.sylow.simple-of-order-60
+  capability: apply
+  reason: The starting point that a group of order $60$ not isomorphic to $A_5$ is not simple comes from this theorem.
+- atom: grp.sylow.order-60-several-sylow-5
+  capability: apply
+  reason: A non-simple group of order $60$ is given a normal subgroup $P$ of order $5$ by this result.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The group $\mathrm{Aut}(P)$ has order $4$ for the subgroup $P$ of order $5$, which is the automorphism count for a cyclic group.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The assertion that the image of $T$ has order dividing both $3$ and $4$ uses the first isomorphism theorem together with Lagrange's theorem.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The divisibility of $|N_G(T)|$ by $15$, and the conclusion that $n_3$ divides $4$, use the order-index relation for subgroups of the finite group.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The proof has $P$ and $T$ contained in $N_G(T)$ and then computes $n_3$ as the index of this normaliser.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The relation $n_3=[G:N_G(T)]$ and the restriction $n_3\in\{1,4\}$ come from the Sylow counting theorem.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The construction of the automorphisms $x\mapsto txt^{-1}$ of $P$ for every $t\in T$ uses that $P$ is a normal subgroup.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.narrow-the-sylow-count]].'
   related_uses:
   - The same move, conjugation on a normal subgroup of prime order with a small automorphism group, is
-    Proof B of [[grp.sylow.order-pqr]] and the semidirect-product proof [[grp.sylow.order-pq.proof-semidirect-and-aut-of-cyclic]].
+    the normal-complement proof of [[grp.sylow.order-pqr]] and the semidirect-product proof [[grp.sylow.order-pq.proof-semidirect-and-aut-of-cyclic]].

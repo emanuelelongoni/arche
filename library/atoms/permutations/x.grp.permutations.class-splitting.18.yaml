@@ -18,3 +18,19 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The element $x=(1\,2\,\dots\,p)$ is written as a $p$-cycle, so the question works with cycle notation and fixed points.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Parts (b) and (d) ask for conjugacy inside $A_p$, the group of even permutations, and part (c) for its normaliser.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The question asks when $x^k$ is conjugate to $x$ in $S_p$ or $A_p$, so conjugacy by a group element is used throughout.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Part (c) asks for the orders of the normalisers of $\langle x\rangle$ in $S_p$ and in $A_p$.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: The subgroup $\langle x\rangle$ whose normaliser is asked for consists of the powers of $x$.

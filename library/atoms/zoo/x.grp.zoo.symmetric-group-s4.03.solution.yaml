@@ -17,11 +17,22 @@ references:
 - grp.zoo.a4
 - grp.zoo.s4-cycle-types
 - grp.zoo.s5
+requires:
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: The proof writes any non-identity $\sigma\in S_4$ as a product of disjoint cycles of length at least $2$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The proof reads the lengths of those disjoint cycles and counts how many points they need.
 annotations:
   technique_note:
-  - None from the registry. The solution reads the claim off the disjoint cycle decomposition by bounding
-    the total length.
+  - None from the registry. The solution reads the claim off the disjoint cycle decomposition by bounding the total
+    length.
   related_uses:
-  - The cycle types of [[grp.zoo.s4-cycle-types]]; the same bound in $S_5$ leaves the types $2$, $3$,
-    $4$, $5$, $2+2$, $3+2$ ([[grp.zoo.s5]]); [[grp.zoo.a4]], whose non-identity elements are $3$-cycles
-    and double transpositions.
+  - The cycle types of [[grp.zoo.s4-cycle-types]]; the same bound in $S_5$ leaves the types $2$, $3$, $4$, $5$,
+    $2+2$, $3+2$ ([[grp.zoo.s5]]); [[grp.zoo.a4]], whose non-identity elements are $3$-cycles and double transpositions.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B33.lean
+  declaration: Arche.Lessons.Sol.L8.B33.cycleOrTwoTranspositions
+  scope: Every non-identity element of S4 is a cycle or a product of two transpositions on four distinct points.
+    Proved by a finite check rather than by bounding cycle lengths.

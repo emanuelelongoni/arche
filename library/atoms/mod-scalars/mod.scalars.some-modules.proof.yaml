@@ -1,0 +1,49 @@
+id: mod.scalars.some-modules.proof
+kind: proof
+cluster: mod-scalars
+status: draft
+title: Ask each quotient of the ring
+gist: The value at the class of one in the quotient by an ideal decides what happens to every element that this
+  ideal kills.
+body: |-
+  *The argument*
+
+  *Step 1.* The elements $r_I=t_{R/I}(1+I)$ satisfy $t_M(m)=r_Im$ whenever $Im=0$, and no other family does. If $Im=0$, then $I$ lies in the annihilator of $m$, so $\varphi(x+I)=xm$ defines a linear map $\varphi:R/I\to M$. Both modules are in $\mathcal C$. So
+  $$t_M(m)=t_M(\varphi(1+I))=\varphi(t_{R/I}(1+I))=\varphi(r_I)=r_Im .$$
+  If $(r_I')$ is another family with this property, then for $M=R/I$ and $m=1+I$ we get $r_I'=t_{R/I}(1+I)=r_I$.
+
+  *Step 2.* For $I\subseteq J$ in $\mathcal F$ the map $R/I\to R/J$ sends $r_I$ to $r_J$. This map $\pi$ is linear and $\pi(1+I)=1+J$. So $\pi(r_I)=\pi(t_{R/I}(1+I))=t_{R/J}(1+J)=r_J$.
+
+  *Step 3.* Let $(r_I)$ be a family that fits together. Then $t_M(m)=r_Im$ for any $I\in\mathcal F$ with $Im=0$ is well defined, additive, and respects linear maps. If $I$ and $J$ both kill $m$, so does $K=I\cap J\in\mathcal F$. As $r_K$ goes to $r_I$ and to $r_J$, we have $r_Im=r_Km=r_Jm$. If $I$ kills $m$ and $J$ kills $n$, then $K=I\cap J$ kills $m$, $n$ and $m+n$. So $t_M(m+n)=r_K(m+n)=r_Km+r_Kn=t_M(m)+t_M(n)$. If $f:M\to N$ is linear and $Im=0$, then $If(m)=0$, and $f(t_M(m))=f(r_Im)=r_If(m)=t_N(f(m))$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: mod.scalars.some-modules
+requires:
+- atom: mod.first.cyclic
+  capability: apply
+  reason: A module element killed by an ideal is the image of the class of one under a linear map from the quotient.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The elements $r_I=t_{R/I}(1+I)$ satisfy $t_M(m)=r_Im$ whenever $Im=0$, and no other family does.
+  title: The values at the classes of one
+- id: s2
+  output: For $I\subseteq J$ in $\mathcal F$ the map $R/I\to R/J$ sends $r_I$ to $r_J$.
+  title: The values fit together
+  after:
+  - s1
+- id: s3
+  output: Let $(r_I)$ be a family that fits together.
+  title: A family gives rules
+lean:
+  path: lean/Arche/Lessons/Next/N9Scalars/SomeModules.lean
+  declaration: Arche.Lessons.Next.N9Scalars.SomeModules.some_modules
+  scope: 'Both parts, for a class of modules given as an arbitrary predicate on the R-modules of the universe of
+    R, and maps of sets t_M on the modules of the class. The three steps follow the prose: r_I is the value of t
+    at 1+I, moved along x+I -> xm; the values fit along R/I -> R/J; conversely independence of I and additivity
+    are read off at the intersection of I and J. The product r_I m is defined as the value at r_I of the linear
+    map x+I -> xm.'

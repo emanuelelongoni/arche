@@ -10,5 +10,12 @@ source:
 references:
 - A.xVII.5.16
 - x.ring.witt.primitive
+requires:
+- atom: ring.seq.roman
+  capability: read
+  reason: A subring of $R$ inherits both operations and both constants, as required when comparing $R$ with its division subrings.
+- atom: ring.witt.division-literal
+  capability: read
+  reason: The inverse condition determines which subrings count as division subrings of $R$.
 task:
   context: x.ring.witt.primitive

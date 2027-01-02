@@ -1,0 +1,46 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: (0 1; 0 0) has no square root over any field. The operator e2 -> e1, e1 -> 0, e3 -> 0 is the square of e2 -> e3 -> e1 -> 0.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalSquaresAFewZeros1/Opening.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalSquaresAFewZeros1.Opening.m1
+    scope: "Over every field nilpotency and kernel stabilization exclude a 2 by 2 root. The explicit 3 by 3 chain squares to the enlarged matrix."
+- id: m2
+  place: '"Steps of length two"'
+  claim: The square of a nilpotent operator with one chain of length m has chains of lengths ceil(m/2) and floor(m/2) (the second only for m >= 2). A nilpotent
+    operator is a square exactly if its chains, after adding some suitable number of empty ones, can be put into pairs whose lengths differ by at most one.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalSquaresAFewZeros1/Pairing.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalSquaresAFewZeros1.Pairing.m2
+    scope: "Full finite-dimensional nilpotent criterion over any field. Chain lengths are specified by counts at every positive threshold. Each positive pair total splits into ceiling and floor halves with a zero half representing an empty chain."
+- id: m3
+  place: '"Where one may divide"'
+  claim: If M is nilpotent on a complex space of finite dimension and l is not 0, then l(1 + M) is a square; a root is k times the binomial series of (1
+    + x)^(1/2) at M, with k^2 = l.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalSquaresAFewZeros1/Binomial.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalSquaresAFewZeros1.Binomial.m3
+    scope: "For any complex vector space and any scalar, constructs a square root and proves the binomial formula for every scalar root and every truncation with zero remaining powers."
+- id: m4
+  place: The problem "Which shuffles are done twice?"
+  claim: A permutation of a finite set is the square of a permutation of this set if and only if for every even m it has an even number of cycles of length
+    m.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalSquaresAFewZeros1/Perm.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalSquaresAFewZeros1.Perm.m4
+    scope: "Full finite permutation equivalence including length zero. Uses existing cycle counts and the construction by odd powers and interleaving even cycles."
+- id: m5
+  place: >-
+    The instrument that joins chains
+  claim: >-
+    Let T be a nilpotent operator on a space V of finite dimension, c_j = rank T^(j-1) - rank T^j, and suppose that c_j = c_(j+1) is odd for some j >= 2. Then for every space Z of finite dimension the operator on V + Z (direct sum) that is T on V and 0 on Z is not a square.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalSquaresAFewZeros3/Zeros.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalSquaresAFewZeros3.Zeros.certificate
+    scope: "Over any field an equal odd pair of successive rank drops starting at index at least two rules out a square root after adding any finite-dimensional zero block."

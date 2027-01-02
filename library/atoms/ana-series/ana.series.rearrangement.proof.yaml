@@ -11,14 +11,21 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The rearranged series converges absolutely. Each partial sum of $\sum|a_{\sigma(n)}|$ adds finitely many different numbers $|a_k|$, so it is at most $\sum|a_k|$.
+  *Step 1.* The rearranged series converges absolutely. Each partial sum of $\sum|a_{\sigma(n)}|$ adds the numbers $|a_k|$ for finitely many different indices $k$, so it is at most $\sum|a_k|$.
 
-  *Step 2.* The two sums agree. Let $\varepsilon>0$, and choose $N$ with $\sum_{k>N}|a_k|<\varepsilon$. Choose $M$ such that $1,\ldots,N$ are among $\sigma(1),\ldots,\sigma(M)$. For $m\ge M$ and $m\ge N$ the difference of $\sum_{n=1}^ma_{\sigma(n)}$ and $\sum_{k=1}^ma_k$ contains only terms $\pm a_k$ with $k>N$, each at most once, since $a_1,\ldots,a_N$ cancel and equal terms cancel. So its absolute value is less than $\varepsilon$. $\blacksquare$
+  *Step 2.* The two sums agree. Let $\varepsilon>0$, and choose $N$ with $\sum_{k>N}|a_k|<\varepsilon$. Choose $M$ such that $1,\ldots,N$ are among $\sigma(1),\ldots,\sigma(M)$. For $m\ge M$ and $m\ge N$ the difference of $\sum_{n=1}^ma_{\sigma(n)}$ and $\sum_{k=1}^ma_k$ contains only terms $\pm a_k$ with $k>N$, each at most once, since $a_1,\ldots,a_N$ cancel, and so does every other term whose index occurs in both sums. So its absolute value is less than $\varepsilon$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
 references: []
 proves: ana.series.rearrangement
+techniques:
+- atom: tech.split-into-few-and-small
+  citation: The terms after $a_N$ have absolute values with a sum below $\varepsilon$. The first $N$ terms are finitely
+    many, so from some place on both orders have used them, and they cancel.
+  distance: 1
+  span:
+  - s2
 requires:
 - atom: ana.series.comparison-test
   capability: apply

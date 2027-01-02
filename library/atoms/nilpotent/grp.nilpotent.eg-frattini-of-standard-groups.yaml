@@ -23,3 +23,22 @@ references:
 - grp.zoo.cn-subgroup-lattice
 - grp.zoo.d4-subgroup-lattice
 - grp.zoo.q8-subgroup-lattice
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: Every formula for $\Phi(\mathbb{Z}/n)$, $\Phi(E)$, $\Phi(D_4)$ and $\Phi(Q_8)$ uses the Frattini subgroup as the intersection of maximal subgroups.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The classifications of the $\langle p\rangle$ and of the order-$4$ subgroups use what it means for a subgroup to be maximal.
+- atom: grp.zoo.cn-subgroup-lattice
+  capability: apply
+  reason: The maximal subgroups of $\mathbb{Z}/n$ are read from $\langle d\rangle\le\langle d'\rangle$ exactly when $d'$ divides $d$.
+- atom: grp.cosets.prime-index-maximal
+  capability: apply
+  reason: The coordinate-zero subgroup of index $p$ is maximal by the prime-index theorem.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: The three maximal subgroups of $D_4$ and their intersection are identified from the subgroups of $D_4$ listed there.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: The maximal subgroups $\langle i\rangle$, $\langle j\rangle$, $\langle k\rangle$ and their intersection use this subgroup list.

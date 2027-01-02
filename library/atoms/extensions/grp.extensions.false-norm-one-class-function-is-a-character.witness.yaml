@@ -12,3 +12,13 @@ source:
   last: 728
 refutes: grp.extensions.false-norm-one-class-function-is-a-character
 references: []
+requires:
+- atom: grp.extensions.character
+  capability: read
+  reason: The witness evaluates the inner product of a class function and uses that the value at the identity of a character is its degree.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: The class sizes of $S_3$ given there make the average of the squares equal to $1$, as the witness states.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The class function is $-\operatorname{sgn}$, and its values $-1,1,-1$ come from the signs of $e$, $(1\,2)$ and $(1\,2\,3)$.

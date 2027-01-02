@@ -27,6 +27,31 @@ references:
 - tech.find-a-central-element-in-a-normal-subgroup
 - tech.translate-into-commutator-language
 - tech.work-in-a-quotient
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: It shows that each generator $n^{-1}(g^{-1}ng)$ is a product of two elements of $N$, hence lies in $N$.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: It ensures that a subgroup containing every commutator contains the subgroup $[N,G]$ they generate.
+- atom: grp.pgroups.normal-meets-centre
+  capability: apply
+  reason: It gives $Z_0=N\cap Z(G)\ne1$, which supplies the central subgroup used in the induction.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It shows that $\bar N=\pi(N)$ is a normal subgroup of $\bar G$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: It provides the quotient groups $G/Z_0$ and $\bar G=\pi(G)$ to which the induction hypothesis is applied.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It relates $|\bar N|$ to $|N|$, so that $Z_0\ne1$ gives $|\bar N|<|N|$.
+- atom: grp.pgroups.p-group-iff-prime-power-order
+  capability: apply
+  reason: It shows that the quotient $\bar G$ of prime-power order is again a finite $p$-group, as the induction hypothesis requires.
+- atom: grp.foundations.check-on-generators
+  capability: apply
+  reason: It turns $\pi([n,g])=[\pi(n),\pi(g)]$ into the equality $\pi([N,G])=[\bar N,\bar G]$.
 annotations:
   packaging:
   - Strong induction on $|N|$, with the main theorem supplying the central subgroup to divide by.

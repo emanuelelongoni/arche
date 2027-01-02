@@ -12,3 +12,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question counts homomorphisms from the group $G$ to $C_{21}$.
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: read
+  reason: The symbol $C_{21}$ denotes the cyclic group of order $21$ receiving those homomorphisms.

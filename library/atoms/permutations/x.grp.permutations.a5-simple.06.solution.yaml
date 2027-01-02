@@ -22,6 +22,28 @@ references:
 - grp.permutations.eg-a5-where-the-proofs-stop-for-a4
 - grp.permutations.eg-class-splitting-a4
 - grp.permutations.false-a4-is-simple
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The solution checks step (2) and uses that normality puts the conjugate $g x g^{-1}$ in $N$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The solution verifies that step (3) is correct by applying $g$ to the entries of $x$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The solution says steps (1), (2) and (3) are true, and step (2) depends on $A_4$ being the even permutations.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: The solution says step (2) is true because the three-cycle $g$ is even.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: The solution uses that $V$ is a subgroup and a normal subgroup of $A_4$, both to keep the product in $V$ and to show that $A_4$ is not simple.
+- atom: grp.permutations.eg-class-splitting-a4
+  capability: apply
+  reason: The solution verifies step (5) with the two classes of four three-cycles and the fact that the inverse of one lies in the other.
+- atom: grp.permutations.an-generated-by-3-cycles
+  capability: apply
+  reason: The solution quotes this theorem as the reason step (6) is correct.
 annotations:
   technique_note:
   - None from the registry. Each step is recomputed or checked against the statement it cites.

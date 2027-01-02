@@ -1,0 +1,23 @@
+id: comb.moves.subsets
+kind: statement
+cluster: comb-moves
+status: draft
+title: Undoing a sum over all parts
+gist: If the value of each set is the sum of the values that another function gives to its subsets, then alternating
+  sums over the subsets give the other function back.
+body: |-
+  Let $S$ be a finite set, and let $f$ and $g$ be functions from the set of all subsets of $S$ to an abelian group. Then
+  $$f(A)=\sum_{B\subseteq A}g(B)\ \text{ for all }A\subseteq S\quad\Longleftrightarrow\quad g(A)=\sum_{B\subseteq A}(-1)^{|A|-|B|}f(B)\ \text{ for all }A\subseteq S .$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.count.even-odd
+  capability: read
+  reason: Signs of subsets are used in the statement.
+relations:
+- relation: specialises
+  target: comb.order.mobius
+  reason: The subsets of a finite set are ordered by inclusion, and in this order the numbers of the general theorem
+    are the signs.

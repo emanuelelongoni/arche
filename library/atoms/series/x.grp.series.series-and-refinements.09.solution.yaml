@@ -25,6 +25,28 @@ references:
 - grp.solvable.closure-properties
 - tech.assemble-from-normal-subgroup-and-quotient
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.series.poly-x
+  capability: read
+  reason: The distinction between a valid class of groups and one assumed closed under subgroups rests on the definition of a class of groups.
+- atom: grp.series.subnormal-subgroup
+  capability: apply
+  reason: The assembled chain is asserted to be a subnormal series with all factors in $\mathcal{X}$, which uses the definition of a subnormal series.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The explanation of how the $M_i$ are obtained from the subgroups $Q_i$ of $G/N$ uses the matching of subgroups under the quotient map.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The isomorphism between the factors produced by the map used there comes from the first isomorphism theorem.
+- atom: grp.series.series-with-factors-in-a-class
+  capability: apply
+  reason: Part 3 of the theorem on poly-$\mathcal{X}$ groups shows that closure under subgroups is not needed for an arbitrary class.
+- atom: grp.zoo.d4-normality-not-transitive
+  capability: apply
+  reason: The rejection of the claim that a normal subgroup of a normal subgroup is normal uses the failure of transitivity of normality.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: The explanation that $\pi$ maps $M_i$ onto $Q_i$ uses that the quotient projection is surjective with kernel $N$.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]], [[tech.assemble-from-normal-subgroup-and-quotient]].'

@@ -17,3 +17,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.fano-plane
+  capability: read
+  reason: The question asks for a bijection to the Fano plane and uses its lines.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Parts (b) and (c) work in $S_7$ and with permutations of the seven-element set.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Part (c) asks to prove that the normaliser of $K$ in $S_7$ is $K$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Part (c) asks for the number of subgroups of $S_7$ conjugate to $K$.

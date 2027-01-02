@@ -1,0 +1,18 @@
+id: cat.sides.false-return
+kind: refuted-claim
+cluster: cat-sides
+status: draft
+title: Is each the best undoing of the other?
+gist: It is claimed that if g is the best undoing of f, then f is the best undoing of g.
+body: |-
+  Let $f,g:\mathbb Z\to\mathbb Z$ be monotone maps with $f(x)\le y\iff x\le g(y)$ for all integers $x,y$. Then also $g(y)\le x\iff y\le f(x)$ for all integers $x,y$.
+
+  *Why it is tempting.* For the two maps that belong to a table of what fits what, the two sides stand alike, and each map answers the other. There one of the two orders has been turned round. Here both maps keep the order, and the signs no longer match.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.adjunction.posets
+  capability: read
+  reason: The hypothesis is an adjunction between orders.

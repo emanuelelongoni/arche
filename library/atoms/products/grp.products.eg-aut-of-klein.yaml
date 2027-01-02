@@ -15,3 +15,10 @@ source:
 references:
 - grp.homs.aut-of-v4
 - grp.products.aut-of-elementary-abelian
+requires:
+- atom: grp.products.aut-of-elementary-abelian
+  capability: apply
+  reason: Setting $p=n=2$ gives $\operatorname{Aut}(C_2\times C_2)\cong GL_2(\mathbb{F}_2)$ and its order $(4-1)(4-2)=6$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The example identifies the whole automorphism group of $C_2\times C_2$ with the symmetric group $S_3$.

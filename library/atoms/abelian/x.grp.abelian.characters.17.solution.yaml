@@ -34,6 +34,37 @@ references:
 - grp.zoo.units-mod-n
 - tech.pin-down-a-map-by-generator-images
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.abelian.character
+  capability: read
+  reason: The calculations use that every $\chi\in\widehat{G}$ is a homomorphism, so $\chi(x^{k'})=\chi(x)^{k'}$.
+- atom: grp.abelian.dual-of-cyclic
+  capability: apply
+  reason: It identifies $\widehat{C_n}$ and is used when the isomorphism $\varphi$ sends $g$ to a generator $\chi$ of the dual.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It gives the automorphisms $\alpha_k(x)=x^k$ for $k$ prime to $n$ and their inverses $\alpha_{k'}$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The equalities $\varphi(\alpha_k(g))=\chi^k$ and $\chi(x^{k'})=\chi(x)^{k'}$ use that homomorphisms preserve powers.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Because both sides are homomorphisms in $x$, compatibility at the generator $x=g$ is enough.
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: The element $\chi=\varphi(g)$ has the same order $n$ as $g$, so $\chi^k=\chi^{k'}$ is equivalent to $k\equiv k'\pmod n$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Since $\chi$ has order $n$, the equality $\chi^k=\chi^{k'}$ gives $\chi^{k-k'}=e$ and hence $k\equiv k'\pmod n$.
+- atom: grp.products.crt
+  capability: apply
+  reason: It supplies the integer $k$ with $k\equiv u\pmod q$ and $k\equiv1\pmod r$ when $q$ and $r$ are coprime.
+- atom: grp.abelian.double-dual
+  capability: apply
+  reason: In part (c) the map $\mathrm{ev}_x$ is the evaluation used to prove $\alpha^{**}(\mathrm{ev}_x)=\mathrm{ev}_{\alpha(x)}$.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: The case distinction for $n$ not dividing $24$ and the decomposition $n=qr$ use the prime factorisation of the integer $n$.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]], [[tech.transport-structure-along-an-isomorphism]].'

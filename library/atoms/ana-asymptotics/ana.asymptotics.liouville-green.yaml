@@ -1,0 +1,25 @@
+id: ana.asymptotics.liouville-green
+kind: statement
+cluster: ana-asymptotics
+status: draft
+title: A fast oscillation whose stiffness changes slowly
+gist: If the stiffness of an oscillator changes slowly, its amplitude goes like one over the
+  fourth root of the stiffness, and its energy like the frequency.
+body: |-
+  Let $q:[0,1]\to(0,\infty)$ be twice continuously differentiable, and let $S(t)=\int_0^t\sqrt{q(\tau)}\,d\tau$. There are constants $C$ and $\Lambda$, which depend only on $q$, such that for every $\lambda\ge\Lambda$ and every real solution $u$ of
+  $$u''+\lambda^2q(t)\,u=0\qquad\text{on }[0,1]$$
+  the following holds.
+
+  (a) There are $B\ge0$ and $\theta$ with
+  $$\Bigl|u(t)-B\,q(t)^{-1/4}\cos\bigl(\lambda S(t)+\theta\bigr)\Bigr|\le\frac{CB}\lambda\qquad\text{for all }t\in[0,1].$$
+
+  (b) If $u$ is not the function $0$, the energy $E(t)=\frac12u'(t)^2+\frac12\lambda^2q(t)u(t)^2$ satisfies
+  $$\Bigl|\frac{E(t)}{\sqrt{q(t)}}\Big/\frac{E(0)}{\sqrt{q(0)}}-1\Bigr|\le\frac C\lambda\qquad\text{for all }t\in[0,1].$$
+source:
+  path: docs/proposals/levels/designs/large-parameter.yaml
+  original: true
+references: []
+requires:
+- atom: ana.ode.variation
+  capability: state
+  reason: Know how a source changes the solution of a linear equation.

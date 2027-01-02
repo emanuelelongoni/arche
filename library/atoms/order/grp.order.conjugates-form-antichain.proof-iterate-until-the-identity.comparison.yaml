@@ -2,11 +2,10 @@ id: grp.order.conjugates-form-antichain.proof-iterate-until-the-identity.compari
 kind: comparison
 cluster: order
 status: draft
-body: '**Comparing the two proofs.** These are two ideas. Proof A counts: it needs a finite number (the
-  order of $H$, or its index) to compare, and then works for every $g$. Proof B never counts: it works
-  for every subgroup $H$, finite or not, but needs $g$ to have finite order. Proof A shows something Proof
-  B hides: conjugate subgroups have the same order and the same index, so a strict inclusion between conjugates
-  can only happen when both are infinite and of infinite index. Proof B shows something Proof A hides:
+body: '**Comparing the two proofs.** These are two ideas. The size proof counts: it needs a finite number (the
+  order of $H$, or its index) to compare, and then works for every $g$. The iteration proof never counts: it works
+  for every subgroup $H$, finite or not, but needs $g$ to have finite order. The size proof shows something the iteration proof hides: conjugate subgroups have the same order and the same index, so a strict inclusion between conjugates
+  can only happen when both are infinite and of infinite index. The iteration proof shows something the size proof hides:
   its induction shows that the set $S = \lbrace g : gHg^{-1} \subseteq H \rbrace$ is closed under powers
   $g^k$ with $k \ge 0$, and the same one-line argument shows that $S$ is closed under products ([[grp.order.eg-conjugating-into-is-a-monoid]]),
   so only inverses can fail. Neither generalises the other, and the witness [[grp.order.false-conjugate-inside-is-equal]]
@@ -21,3 +20,22 @@ source_proof_group:
 references:
 - grp.order.eg-conjugating-into-is-a-monoid
 - grp.order.false-conjugate-inside-is-equal
+requires:
+- atom: grp.order.conjugates-form-antichain.proof-same-size-or-same-index
+  capability: reconstruct
+  reason: It is the size proof that compares the order or index of conjugate subgroups.
+- atom: grp.order.conjugates-form-antichain.proof-iterate-until-the-identity
+  capability: reconstruct
+  reason: It is the iteration proof that uses the finite order of $g$ and closure under powers.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The comparison uses that conjugate subgroups have the same order and the same index.
+- atom: grp.cosets.index
+  capability: read
+  reason: The size proof works only when the order or the index is finite.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The iteration proof requires $g$ to have finite order.
+- atom: grp.order.eg-conjugating-into-is-a-monoid
+  capability: apply
+  reason: The comparison quotes this example to show that the set of elements conjugating into $H$ is closed under products.

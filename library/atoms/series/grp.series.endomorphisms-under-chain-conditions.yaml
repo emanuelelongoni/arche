@@ -18,6 +18,22 @@ source:
 references:
 - grp.series.false-endomorphism-theorem-with-the-conditions-exchanged
 - grp.series.false-injective-endomorphism-is-surjective-under-min-sn
+requires:
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: Max-n and Min are the chain conditions on normal subgroups and on subgroups named in the statement.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: The theorem concerns a homomorphism $f:G\to G$ that is surjective, injective, or an automorphism.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The equivalent formulation uses a normal subgroup $N\ne1$ and its quotient $G/N$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The reformulation speaks of $G$ not being isomorphic to the quotient $G/N$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The last reformulation says that $G$ is not isomorphic to $G/N$ or to a proper subgroup of itself.
 relations:
 - relation: illuminates
   target: grp.series.fitting-lemma

@@ -4,7 +4,7 @@ cluster: actions
 status: draft
 proves: grp.actions.stabiliser-of-subset-under-translation
 title: The subset is a union of right cosets of its stabiliser
-gist: Each element of the subset brings its whole right coset of the stabiliser with it, and the cosets are disjoint blocks of one size.
+gist: Each element of the subset brings its whole right coset of the stabiliser with it, and the distinct cosets are disjoint blocks of one size.
 body: |-
   *The idea*
 
@@ -86,6 +86,13 @@ annotations:
   - '[[grp.actions.action-on-subsets]], [[grp.actions.stabiliser]], [[grp.cosets.coset]].'
   packaging:
   - 'Direct: a partition into equal pieces.'
+techniques:
+- atom: tech.partition-and-compare-sizes
+  citation: With each element $s$ the set $S$ contains the whole right coset $Ks$ of its stabiliser $K$. Any two of these cosets are equal or disjoint, and all have $|K|$ elements, so $|K|$ divides $|S|$.
+  distance: 1
+  span:
+  - s2
+  - s4
 requires:
 - atom: grp.actions.stabiliser-of-subset-under-translation
   capability: read
@@ -101,7 +108,7 @@ requires:
   reason: It makes $K$ a subgroup, so that its right cosets are defined.
 - atom: grp.actions.stabiliser
   capability: apply
-  reason: Recognise K as a subgroup and use its elements preserving S to force Ks into S.
+  reason: Identify the elements of K as those that carry S to itself, which forces Ks into S.
 - atom: grp.cosets.right-cosets-partition
   capability: apply
   reason: Two right cosets of $K$ are equal or disjoint, so the cosets inside $S$ cut it into disjoint blocks.

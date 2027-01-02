@@ -18,3 +18,22 @@ source:
   last: 197
 references:
 - grp.solvable.false-supersolvable-closed-under-extensions
+requires:
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: Each part says when supersolvability, a normal series with cyclic factors, is inherited or what it implies.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: 'Part 2 concerns the image $f(G)$ of a homomorphism $f : G \to K$.'
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part 3 concerns a direct product $G_1 \times \dots \times G_m$ of supersolvable groups.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Parts 2 and 4 speak of the supersolvability of a quotient $G/N$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part 4 needs the normal subgroup $N$ to be cyclic, and this hypothesis cannot be weakened to supersolvable.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Part 5 says that every supersolvable group is solvable.

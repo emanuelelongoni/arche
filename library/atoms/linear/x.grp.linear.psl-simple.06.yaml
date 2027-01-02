@@ -3,7 +3,7 @@ kind: problem
 cluster: linear
 status: draft
 body: |-
-  Let $(n, F)$ be not exceptional, $S = SL_n(F)$, and let $N$ be a normal subgroup of $GL_n(F)$. The lines below, in the right order and with two of them removed, prove that $N$ is contained in $Z(GL_n(F))$ or contains $S$. Give the order, and say which two lines do not belong and why.
+  Let $(n, F)$ be not exceptional, $S = SL_n(F)$, and let $N$ be a normal subgroup of $GL_n(F)$. The lines below, in the right order and with two of them removed, prove that $N$ is contained in $Z(GL_n(F))$ or contains $S$. Give such an order, and say which two lines do not belong and why.
 
   - (A) So $[g, h]$ lies in $N \cap S$, which is contained in $Z(S)$: it is a scalar matrix.
   - (B) Since $N$ is normal in $GL_n(F)$, we have $N \cap S = N$.
@@ -22,3 +22,25 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The argument is about $S = SL_n(F)$ and normal subgroups of $GL_n(F)$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Lines (B) and (E) speak of normal subgroups, and $N$ is assumed normal in $GL_n(F)$.
+- atom: grp.linear.centre-of-gl
+  capability: read
+  reason: Lines (A), (C) and (F) use $Z(S)$ and scalar matrices, and line (H) uses a scalar of determinant $1$.
+- atom: grp.linear.normal-subgroups-of-sl-and-gl
+  capability: read
+  reason: Line (C) quotes the theorem for $S$ that $N \cap S$ is either $S$ or contained in $Z(S)$.
+- atom: grp.linear.determinant-laws
+  capability: read
+  reason: Line (D) asserts that $[g, h]$ has determinant $1$, and line (H) uses the determinant of a scalar matrix.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: Lines (A), (D) and (F) use the commutator $[g,h]=g h g^{-1} h^{-1}$ of two group elements.
+- atom: grp.linear.psl-simple
+  capability: read
+  reason: 'It says which pairs are exceptional: $n = 2$ and $F$ with $2$ or $3$ elements.'

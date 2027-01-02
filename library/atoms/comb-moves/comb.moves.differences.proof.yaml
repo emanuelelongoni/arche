@@ -1,0 +1,71 @@
+id: comb.moves.differences.proof
+kind: proof
+cluster: comb-moves
+status: draft
+title: The shift is one more than the difference
+gist: Shifting a sequence is the identity plus taking differences, so powers of either are given by the binomial
+  theorem in terms of the other.
+body: |-
+  *The idea*
+
+  Let $E$ be the map that forgets the first term of a sequence and moves the others one place forward. Then $\Delta=E-1$ and $E=1+\Delta$.
+
+  *The argument*
+
+  *Step 1.* For every sequence $f$ in $A$ and all $n,k\ge0$ we have
+  $$f(n)=\sum_{k=0}^n\binom nk(\Delta^kf)(0),\qquad(\Delta^kf)(0)=\sum_{j=0}^k(-1)^{k-j}\binom kjf(j).$$
+  The additive maps from the group of all sequences to itself form a ring. In it $(Ef)(n)=f(n+1)$ defines an element $E$, and $\Delta=E-1$. The elements $1$, $E$ and $\Delta$ commute. By [[comb.count.binomial-theorem]] $E^n=(\Delta+1)^n=\sum_k\binom nk\Delta^k$ and $\Delta^k=(E-1)^k=\sum_j\binom kj(-1)^{k-j}E^j$. Apply both sides to $f$ and take the term with the number $0$. Here $(E^jf)(0)=f(j)$.
+
+  *Step 2.* If $g(k)=\sum_j(-1)^{k-j}\binom kjf(j)$ for all $k$, then $g(k)=(\Delta^kf)(0)$ for all $k$, and $f(n)=\sum_k\binom nkg(k)$ for all $n$. Both claims are the first step.
+
+  *Step 3.* If $f(n)=\sum_k\binom nkg(k)$ for all $n$, then $g(k)=(\Delta^kf)(0)$ for all $k$, and so $g(k)=\sum_j(-1)^{k-j}\binom kjf(j)$. The equation for $n$ reads $f(n)=g(n)+\sum_{k<n}\binom nkg(k)$. So it determines $g(n)$ from $f(n)$ and the terms $g(k)$ with $k<n$, and there is only one sequence $g$ with this property. By the first step the sequence of the $(\Delta^kf)(0)$ has it. This proves (a) and (b).
+
+  *Step 4.* Part (c) holds. By (a) the sum is
+  $$\sum_{j=0}^{n-1}\sum_{k=0}^{j}\binom jkg(k)=\sum_{k=0}^{n-1}\Bigl(\sum_{j=k}^{n-1}\binom jk\Bigr)g(k),$$
+  and the inner sum is $\binom n{k+1}$ by part (c) of [[comb.count.pascal]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.moves.differences
+requires:
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: The powers of a sum of two commuting maps are multiplied out.
+- atom: comb.count.pascal
+  capability: apply
+  reason: Binomial coefficients with one lower index are added up.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every sequence $f$ in $A$ and all $n,k\ge0$ we have $f(n)=\sum_{k=0}^n\binom nk(\Delta^kf)(0),\qquad(\Delta^kf)(0)=\sum_{j=0}^k(-1)^{k-j}\binom
+    kjf(j)$.
+  title: Two maps
+- id: s2
+  output: If $g(k)=\sum_j(-1)^{k-j}\binom kjf(j)$ for all $k$, then $g(k)=(\Delta^kf)(0)$ for all $k$, and $f(n)=\sum_k\binom
+    nkg(k)$ for all $n$.
+  title: From f to g and back
+  after:
+  - s1
+- id: s3
+  output: If $f(n)=\sum_k\binom nkg(k)$ for all $n$, then $g(k)=(\Delta^kf)(0)$ for all $k$, and so $g(k)=\sum_j(-1)^{k-j}\binom
+    kjf(j)$.
+  title: The other direction
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Sums
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N7Moves/Differences.lean
+  declaration: Arche.Lessons.Next.N7Moves.Differences.differences
+  scope: Parts (a), (b) and (c) for sequences in any abelian group. The binomial theorem is applied to E = Δ + 1
+    and Δ = E - 1 in the ring of additive maps from the group of sequences to itself, then g is determined term
+    by term, then the sums are exchanged with part (c) of Pascal's triangle. The integer coefficients act on the
+    group. Nothing is left out.

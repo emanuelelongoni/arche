@@ -2,12 +2,11 @@ id: grp.nilpotent.primes-of-frattini-quotient.proof-complement-a-sylow-subgroup-
 kind: proof
 cluster: nilpotent
 status: draft
-body: Let $p$ divide $|G|$ and suppose $p$ does not divide $|G/\Phi(G)|$. Then a Sylow $p$-subgroup $P$
-  of $\Phi(G)$ has the full $p$-power order in $G$. It is characteristic in $\Phi(G)$, since the finite
-  group $\Phi(G)$ is nilpotent by [[grp.nilpotent.frattini-nilpotent]] and has a unique Sylow $p$-subgroup.
-  Thus $P$ is a normal Hall subgroup of $G$. By [[grp.solvable.schur-zassenhaus]], take a complement $H$
-  of $P$. Then $G=PH=\Phi(G)H$. By [[grp.nilpotent.frattini-supplement]], $H=G$, contradicting $P\ne1$
-  and $H\cap P=1$.
+body: Let $p$ divide $|G|$ and suppose $p$ does not divide $|G/\Phi(G)|$. Then a Sylow $p$-subgroup $P$ of $\Phi(G)$
+  has the full $p$-power order in $G$. It is characteristic in $\Phi(G)$, since the finite group $\Phi(G)$ is nilpotent
+  by [[grp.nilpotent.frattini-nilpotent]] and has a unique Sylow $p$-subgroup. Thus $P$ is a normal Hall subgroup
+  of $G$. By [[grp.solvable.schur-zassenhaus]], take a complement $H$ of $P$. Then $G=PH=\Phi(G)H$. By [[grp.nilpotent.frattini-supplement]],
+  $H=G$, contradicting $P\ne1$ and $H\cap P=1$.
 source:
   path: migration/source/blueprint/grp.nilpotent.yaml
 references:
@@ -34,3 +33,8 @@ requires:
 - atom: grp.nilpotent.frattini-supplement
   capability: apply
   reason: A complement contained in a proper subgroup cannot supplement the Frattini subgroup.
+lean:
+  path: lean/Arche/Lessons/Astra/NilpotentGrpNilpotent1/Primes.lean
+  declaration: Arche.Lessons.Astra.NilpotentGrpNilpotent1.Primes.certificate
+  scope: Every prime dividing the finite group order survives in the Frattini quotient. Uses a characteristic Sylow
+    subgroup of the Frattini subgroup, Schur–Zassenhaus and the supplement argument.

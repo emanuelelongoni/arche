@@ -21,3 +21,25 @@ references:
 - grp.products.count-semidirect-products
 - grp.products.generalised-dihedral
 - grp.products.unique-nontrivial-action-of-prime
+requires:
+- atom: grp.products.aut-of-elementary-abelian
+  capability: apply
+  reason: The example uses $\operatorname{Aut}(N) = GL_2(\mathbb{F}_3)$ for $N = \mathbb{F}_3^2$.
+- atom: grp.products.unique-nontrivial-action-of-prime
+  capability: apply
+  reason: The example uses this theorem to classify the non-trivial actions of $C_2$ by conjugacy classes of subgroups of order $2$.
+- atom: grp.products.count-semidirect-products
+  capability: apply
+  reason: The orbit count together with coprimality of $9$ and $2$ gives exactly three groups of the form $(C_3 \times C_3) \rtimes C_2$.
+- atom: grp.products.generalised-dihedral
+  capability: apply
+  reason: For $A = -I$ the example identifies the resulting group as the generalised dihedral group of $N$.
+- atom: lin.turn.similarity
+  capability: read
+  reason: The classification of the possible matrices uses that two matrices are conjugate when they represent the same operator in different bases.
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: The stated centres of $C_3 \times (C_3 \rtimes_{-1} C_2) \cong C_3 \times S_3$ and of the abelian product are read from the product decomposition.
+- atom: lin.invariant.multiplicity
+  capability: read
+  reason: The decomposition $v=v_+ + v_-$ splits $\mathbb{F}_3^2$ into the eigenspaces of $A$ for the eigenvalues $1$ and $-1$.

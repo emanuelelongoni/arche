@@ -3,7 +3,7 @@ kind: witness
 cluster: classification
 status: draft
 body: |-
-  There is none to give; the statement claims existence, and no such group exists. If $n_3 = 4$, the four subgroups of order $3$ hold $8$ elements of order $3$, and the remaining $4$ elements are only enough for one subgroup of order $4$ (Step 2 of Proof A of the theorem on the normal Sylow subgroup).
+  There is none to give; the statement claims existence, and no such group exists. If $n_3 = 4$, the four subgroups of order $3$ hold $8$ elements of order $3$, and the remaining $4$ elements are only enough for one subgroup of order $4$ (Step 2 of the four-subgroups proof of the theorem on the normal Sylow subgroup).
 
   *Where the argument fails.* At "nothing links one count to the other". The congruences do not, but the two kinds of subgroup compete for the same twelve elements.
 source:
@@ -12,3 +12,16 @@ source:
   last: 550
 refutes: grp.classification.false-neither-sylow-normal
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The argument uses the number $n_3$ of Sylow $3$-subgroups, so the meaning of Sylow subgroup is needed.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: The theorem on elements of prime order says different order $3$ subgroups meet only in the identity, so the four of them hold $8$ elements of order $3$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The elements counted are those of order $3$, so the notion of element order is needed.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: An element of order $3$ cannot lie in a subgroup of order $4$, so the remaining $4$ elements are all that a subgroup of order $4$ can use.

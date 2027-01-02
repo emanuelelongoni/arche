@@ -16,3 +16,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Checking the hypotheses of the butterfly lemma requires the notion of a normal subgroup for $A_0$ and $B_0$.
+- atom: grp.homs.butterfly-configuration
+  capability: read
+  reason: The six subgroups of the butterfly configuration give the objects to be listed.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The isomorphism $C/K \to L/L_0$ involves quotient groups.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The question asks for an isomorphism $C/K \to L/L_0$ to be given explicitly.

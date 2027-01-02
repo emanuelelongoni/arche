@@ -1,0 +1,30 @@
+id: grp.layers.orders
+kind: statement
+cluster: grp-layers
+status: draft
+title: Orders that allow only solvable groups
+gist: All groups with n elements are solvable if and only if no non-abelian simple group has an order that divides
+  n.
+body: |-
+  Let $n\ge1$. The following are equivalent.
+
+  (a) Every group with $n$ elements is solvable.
+
+  (b) No non-abelian simple group has an order that divides $n$.
+
+  For example, there is a group with $120$ elements that is not solvable, although no simple group has $120$ elements.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.solvable.solvable-orders-reduce-to-simple
+  capability: compare
+  reason: The same for a set of numbers that contains all divisors of its members.
+relations:
+- relation: contrasts-with
+  target: grp.solvable.false-reduction-without-divisor-closure
+  reason: It is not enough that no simple group has n elements.
+- relation: implies-in-context
+  target: grp.solvable.order-below-60-solvable
+  reason: The smallest order of a non-abelian simple group is 60.

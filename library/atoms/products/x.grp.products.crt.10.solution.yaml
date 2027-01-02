@@ -15,6 +15,31 @@ techniques: []
 references:
 - grp.products.crt.proof-kernel-and-counting
 - grp.products.false-crt-without-coprime
+requires:
+- atom: grp.foundations.lattice-of-z
+  capability: apply
+  reason: The correction uses that divisibility by both $2$ and $4$ gives divisibility only by their least common multiple $4$, not by $8$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: The solution explains that two divisors of $x$ multiply to a divisor only when they are coprime, so it uses Euclid's lemma.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The concrete computation of the kernel of the map as the residues corresponding to $0$ and $4$ uses the kernel of a homomorphism.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: It uses that every element of the product of the residue groups modulo $2$ and modulo $4$ has order dividing the least common multiple $4$.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: The conclusion that the groups are not isomorphic follows from the different possible orders, $8$ on one side and at most $4$ on the other.
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: The element $1$ modulo $8$ has order $8$ because the residue group modulo $8$ is cyclic of order $8$.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Saying that step 4 is correct uses that a homomorphism with trivial kernel is injective.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: Saying that step 5 is correct uses that an injective map between two groups of $8$ elements is a bijection.
 annotations:
   technique_note:
   - None from the registry. The flaw is the confusion of "divisible by each" with "divisible by the product", which

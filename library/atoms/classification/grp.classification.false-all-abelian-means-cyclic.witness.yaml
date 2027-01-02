@@ -14,3 +14,10 @@ refutes: grp.classification.false-all-abelian-means-cyclic
 references:
 - grp.classification.cyclic-orders.proof-minimal-counterexample
 - grp.classification.eg-order-45-and-75
+requires:
+- atom: grp.classification.order-4
+  capability: apply
+  reason: The classification of groups of order $4$ accounts for both groups of that order and shows that both are abelian.
+- atom: grp.zoo.v4-data
+  capability: apply
+  reason: The data for $V_4$ give this group and justify the witness's claim that $V_4$ is not cyclic.

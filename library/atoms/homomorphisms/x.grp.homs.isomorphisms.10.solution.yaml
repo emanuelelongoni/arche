@@ -29,6 +29,37 @@ references:
 - grp.permutations.conjugacy-is-cycle-type
 - grp.permutations.false-every-klein-four-in-s4-is-normal
 - grp.permutations.normal-subgroups-of-s4
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The examples are written with cycles such as $(1\,2)(3\,4)$ and transpositions such as $(1\,2)$, whose products are computed from cycle notation.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: The elements $(1\,2)$ and $(3\,4)$ of $W$ commute because they move disjoint points.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The proof shows that $V$ and $W$ are subgroups by checking that they are closed under products and inverses.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The maps sending the three elements of order $2$ to $a$, $b$ and $ab$ use the multiplication of the Klein four-group $V_4$.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Conjugacy shows that a conjugate of a product of two disjoint transpositions is again such a product, and that the conjugates of a transposition are all six transpositions.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normality is tested through conjugates, and $(2\,3)(1\,2)(2\,3)^{-1}=(1\,3)\notin W$ shows $W$ is not normal.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: The exhaustive argument uses that the normal subgroups of $S_4$ are $\lbrace e\rbrace$, $V$, $A_4$ and $S_4$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: A subgroup of $S_4$ with $12$ elements has index $2$, hence is normal and therefore equal to $A_4$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: The argument uses that an isomorphic subgroup has the same number of elements as $V$, namely $4$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The map sending the three elements of order $2$ to $a$, $b$ and $ab$ is checked to be an isomorphism.
 annotations:
   technique_note:
   - None from the registry. The two subgroups are found by listing small subgroups of $S_4$ and testing

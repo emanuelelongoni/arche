@@ -1,0 +1,19 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'What time is it?'
+  ask: 'A quantity depends only on the time of day. How does one say, with the line of time alone, that it depends on it continuously?'
+  say: 'It is a function $f$ on the line with $f(t + 1) = f(t)$ for all $t$. The function on the clock is to be called continuous exactly when $f$ is. This wish decides which sets of the clock are open.'
+- part: The open sets of a glued space
+  ask: 'When is a set of classes open? What does an open set around the point look like that comes from the two ends of $[0, 1]$?'
+  say: 'If all points in these classes together form an open set of the old space. So an open set around the glued point has behind it all numbers near $0$ and all numbers near $1$. That is how this point gets neighbours on both sides.'
+- part: Maps out of a glued space
+  ask: 'How does one give a continuous map on a glued space, without ever looking at the glued space?'
+  say: 'One gives a continuous map on the old space that takes the same value at equivalent points. It comes from exactly one map on the classes, and this map is continuous. Every continuous map on the glued space arises in this way. For groups and rings the same theorem holds with homomorphisms.'
+- part: 'Is it really the circle?'
+  ask: 'A continuous map from $X$ onto $Z$ takes the same value exactly at glued points. When is the glued space the same as $Z$? Why is this not true for $[0, 1)$ and the circle?'
+  say: 'If a set $V$ in $Z$ is open whenever the points sent into it form an open set. This is always so if $X$ is compact and $Z$ is Hausdorff, because closed sets then go to closed sets. The interval $[0, 1)$ is not compact, and the way back from the circle tears it.'
+- part: A square with arrows
+  ask: 'Glue opposite sides of a square. How does one see that the result is a product of two circles?'
+  say: 'Wind each coordinate round a circle, $f(x, y) = (e(x), e(y))$. This map is continuous, reaches everything, and takes the same value exactly at glued points. The square is compact and the product of two circles is Hausdorff. So the glued square is homeomorphic to it.'
+- part: Side by side
+  ask: 'What must one do before one can glue points of two different spaces? What is a continuous map out of the result?'
+  say: 'One puts the spaces side by side, in a disjoint union: a set is open there if its part in each piece is open. A continuous map out of the glued space is then a continuous map on each piece, with equal values at glued points.'

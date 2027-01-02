@@ -1,0 +1,50 @@
+id: x.top.orbits.two-photographs.solution
+kind: solution
+cluster: top-orbits
+status: draft
+title: Two incommensurable returns are one too many
+gist: The times of return contain all differences, and these are arbitrarily small unless the times have a common
+  measure.
+body: |-
+  *Answer*
+
+  (a) It rests. (b) Exactly the numbers $\frac1{3k}$ with $k=1,2,3,\ldots$ (c) Yes, infinitely often.
+
+  *The argument*
+
+  Let $G$ be the set of the times $t$ with $\varphi_t(x)=x$. By [[top.orbits.three-orbits]] $G$ is $\mathbb R$, or $p\mathbb Z$ with $p>0$, or $\lbrace0\rbrace$.
+
+  *Step 1.* If $1$ and $\sqrt2$ are in $G$, then $G=\mathbb R$, and $x$ is fixed. Otherwise $G=p\mathbb Z$ with $1=ap$ and $\sqrt2=bp$ for integers $a,b\ge1$. Then $\sqrt2=\frac ba$ would be rational.
+
+  *Step 2.* If $1$ and $\frac53$ are in $G$ and $x$ is not fixed, then the least period is $\frac1{3k}$ with an integer $k\ge1$, and all these numbers occur. The group $G$ contains $2\cdot\frac53-3\cdot1=\frac13$. So $G=p\mathbb Z$ with $\frac13=kp$. Conversely the flow $\varphi_t(u)=u+3kt$ on $\mathbb R/\mathbb Z$ has the least period $\frac1{3k}$, and $1$ and $\frac53$ are multiples of it.
+
+  *Step 3.* In (c) the point $x$ comes to $z$ again, infinitely often. It is at $y$ at two different times. So $G$ is not $\lbrace0\rbrace$, and it is not $\mathbb R$ because $x$ is also at $z\ne y$. So $G=p\mathbb Z$ with $p>0$, and after each time $p$ the point is at $z$ again. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.orbits.two-photographs
+requires:
+- atom: top.orbits.three-orbits
+  capability: apply
+  reason: The times of return are all numbers, the multiples of one number, or only zero.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $1$ and $\sqrt2$ are in $G$, then $G=\mathbb R$, and $x$ is fixed.
+- id: s2
+  output: If $1$ and $\frac53$ are in $G$ and $x$ is not fixed, then the least period is $\frac1{3k}$ with an integer
+    $k\ge1$, and all these numbers occur.
+- id: s3
+  output: In (c) the point $x$ comes to $z$ again, infinitely often.
+lean:
+  path: lean/Arche/Lessons/Next/N14Orbits/TwoPhotographs.lean
+  declaration: Arche.Lessons.Next.N14Orbits.TwoPhotographs.two_photographs
+  scope: 'All three answers, for a flow on a Hausdorff space: (a) the point is fixed; (b) the least positive time
+    of return is 1/(3k) with an integer k >= 1, and for each k >= 1 the flow u + 3kt on R/Z has a point that is
+    not fixed, is back at the times 1 and 5/3 and has this least period; (c) the set of later times at which the
+    point is at z again is infinite. The steps are those of the prose and use the theorem on three kinds of orbits.'

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "why-products-unique-what-sense" of the inquiry "uniqueness" in docs/proposals/levels, lane categories of docs/commissions/first-readings/README.md
 checks: dev.cat.families.regroup.brackets/checks/
 mathematics: dev.cat.families.regroup.brackets/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -109,6 +111,8 @@ This is the right by which one leaves the brackets out. The two objects need not
 [^brackets]: ![brackets]
   Above the whole entry, hollow the pair inside it, below the answers. The three answers are the same.
 
+::live cat-families/two-calendars
+
 The order does not matter either. For $X \times Y$ with $q$ as its first and $p$ as its second projection is [a product of $Y$ and $X$](/atom/cat.products.order). So it is isomorphic to $Y \times X$, by $\langle q, p \rangle$.
 
 :::pause
@@ -133,7 +137,7 @@ An object $P$, without any projection, such that for every object $S$ there is e
 An object is a product of no factors if and only if it is terminal.
 :::
 
-This fits a convention that is known from numbers: an empty product is $1$. For [the number of elements of a product of finite sets is the product of the numbers][^one]. And in the category of subsets of a set $M$, with an arrow for each inclusion, the product is the intersection. The intersection of no subsets is then $M$, the greatest one.
+This fits a convention that is known from numbers: an empty product is $1$. For [the number of elements of a product of finitely many finite sets is the product of the numbers][^one]. And in the category of subsets of a set $M$, with an arrow for each inclusion, the product is the intersection. The intersection of no subsets is then $M$, the greatest one.
 
 [^one]: One asks no question. So all possible answers agree, and there is one way to answer.
 
@@ -202,7 +206,7 @@ These sentences make sense in every category with finite products. Among topolog
 :::write out-of proof | And the arrows that go out?
 An arrow *into* $X \times Y$ is a pair of arrows. Let $X$ have $2$ elements, $Y$ have $3$, and $W$ have $2$. How many maps $X \times Y \to W$ are there, and how many pairs of a map $X \to W$ and a map $Y \to W$? Is a map out of $X \times Y$ the same as a pair of maps out of $X$ and $Y$?
 +++
-There are $2^6 = 64$ maps from $X \times Y$ to $W$. There are $2^2 = 4$ maps from $X$ and $2^3 = 8$ maps from $Y$, together $32$ pairs. So a map out of a product is not a pair of maps out of the factors. A function of two arguments can let them work together, as the sum and the product of two numbers do. The definition of a product describes the arrows into it, and says nothing direct about those out of it.
+There are $2^6 = 64$ maps from $X \times Y$ to $W$. There are $2^2 = 4$ maps from $X$ and $2^3 = 8$ maps from $Y$, together $32$ pairs. So in general a map out of a product is not given by a pair of maps out of the factors. A function of two arguments can let them work together, as the sum and the product of two numbers do. The definition of a product describes the arrows into it, and says nothing direct about those out of it.
 :::
 
 :::write projections proof | A projection that reaches nothing

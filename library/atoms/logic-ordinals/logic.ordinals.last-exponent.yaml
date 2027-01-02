@@ -1,0 +1,24 @@
+id: logic.ordinals.last-exponent
+kind: statement
+cluster: logic-ordinals
+status: draft
+title: The last exponent counts the rounds
+gist: In a line of ordinals an ordinal survives as many rounds as the last exponent of its normal form says.
+body: |-
+  Let $\gamma$ be an ordinal, and let $X$ be the set of all ordinals $\beta\le\gamma$. For $A\subseteq X$ call $\beta\in A$ *isolated in* $A$ if $\beta=0$, or if there is $\delta<\beta$ such that no element of $A$ lies strictly between $\delta$ and $\beta$. Let $X_0=X$, let $X_{\xi+1}$ be $X_\xi$ without its isolated elements, and let $X_\xi$ be the intersection of all earlier sets if $\xi$ is a limit ordinal.
+
+  For every $\xi\ge1$ the set $X_\xi$ consists of the $\beta\in X$ with $\beta>0$ whose last exponent in the normal form is at least $\xi$.
+
+  *Example.* The first round erases $0$ and all ordinals of the form $\delta+1$. The second one erases $\omega,\omega\cdot2,\omega\cdot3,\ldots$ and all $\delta+\omega$, and it leaves $\omega^2$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.sets.normal-form
+  capability: read
+  reason: Every ordinal is a sum of powers of omega with falling exponents.
+relations:
+- relation: same-idea-as
+  target: logic.ordinals.erasing
+  reason: Here points of a line of ordinals are erased, and one looks only to the left.

@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question asks for a normal Sylow $2$-subgroup or a normal Sylow $3$-subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The desired conclusion is that one of these Sylow subgroups is normal.

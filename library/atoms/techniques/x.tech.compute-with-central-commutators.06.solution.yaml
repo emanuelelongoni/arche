@@ -25,6 +25,19 @@ references:
 - grp.zoo.dic3-power-formula
 - grp.zoo.dicn-element-orders
 - tech.rewrite-to-a-normal-form
+requires:
+- atom: grp.zoo.dic3
+  capability: apply
+  reason: The relations $b^2 = a^3$ and $b a b^{-1} = a^{-1}$ determine the multiplication and the moving rule $b a^k = a^{-k} b$.
+- atom: grp.solvable.commutator
+  capability: apply
+  reason: The commutator is computed as $[b,a] = b a b^{-1} a^{-1} = a^{-2}$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The powers $a^k$ have orders dividing $6$, and $(a^k b)^2 = a^3$ with $a^3$ of order $2$ makes every $a^k b$ have order $4$.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: The order of $a^k$ is $6/\gcd(k,6)$, which gives the counts of elements of orders $3$ and $6$.
 annotations:
   technique_note:
   - None from the registry. The solution computes in the normal form $a^k$, $a^k b$ with the rule $b a^k

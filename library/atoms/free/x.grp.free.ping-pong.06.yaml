@@ -19,3 +19,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The statement concerns a group acting on $\Omega$ and the inclusions $g^n\cdot B\subseteq A$ and $h^n\cdot A\subseteq B$ for $n\ne0$.
+- atom: grp.free.word
+  capability: read
+  reason: It speaks of words in $x,y$ and of their value $\underline{w}$ at $(g,h)$.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The cases distinguish blocks of a reduced word and use that $xwx^{-1}$ and $w^{-1}$ are reduced.

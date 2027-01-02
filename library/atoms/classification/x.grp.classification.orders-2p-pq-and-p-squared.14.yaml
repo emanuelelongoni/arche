@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.sylow.order-pq
+  capability: read
+  reason: The question speaks of the non-abelian group of order $pq$, whose existence and uniqueness are given there.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The question asks for conjugacy classes and their sizes.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The notation $C_7 \rtimes C_3$ uses the semidirect product.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The question asks for the number of conjugacy classes of $D_q$.

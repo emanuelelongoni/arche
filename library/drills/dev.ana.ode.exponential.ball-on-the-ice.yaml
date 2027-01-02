@@ -1,0 +1,105 @@
+owner: dev.ana.ode.exponential.ball-on-the-ice
+piles:
+- name: solve
+  title: Following a law
+  show: 2
+  place: before "What the exponential keeps"
+  note: '*First the eigenvalues.* If there is only one complex
+    eigenvalue $\lambda$, take out the factor $e^{\lambda t}$. Then $A - \lambda$ is nilpotent, and its series stops.
+    If there are enough eigenvectors, split the start into them, and let each part move by itself.'
+  items:
+  - id: dev.ana.ode.exponential.ball-on-the-ice/one-eigenvalue
+    marks: {purpose: solve-with-one-eigenvalue, capability: apply, about: [ana.ode.exponential], needs: [], world: linear
+        laws, load: 2}
+    form: numbers
+    question: Let $A = \begin{pmatrix} 3 & 1 \\ -1 & 1 \end{pmatrix}$. The solution of $u^\prime = Au$ with $u(0) = (1,
+      0)$ is $e^{\lambda t}(1 + bt,\ dt)$. Find $\lambda$, $b$ and $d$.
+    rows:
+    - $\lambda$
+    - $b$
+    - $d$
+    answer:
+    - 2
+    - 1
+    - -1
+    explanation: The characteristic polynomial is $X^2 - 4X + 4 = (X - 2)^2$, so $\lambda = 2$. Then $(A - 2)(1, 0) = (1,
+      -1)$ and $(A - 2)^2 = 0$. So the solution is $e^{2t}\bigl((1, 0) + t(1, -1)\bigr)$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeExponentialBallOnTheIce2/One.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeExponentialBallOnTheIce2.One.one_eigenvalue
+      scope: "Characteristic polynomial, nilpotent part and action, unique solution and unique real parameters in the given form."
+  - id: dev.ana.ode.exponential.ball-on-the-ice/which-can-occur
+    marks: {purpose: functions-in-solutions, capability: explain, about: [ana.ode.exponential], needs: [], world: linear
+        laws, load: 2, belief: Solutions of linear laws are sums of exponentials without powers of t.}
+    form: choice
+    many: true
+    question: Which functions of $t$ can be a component of a solution of $u^\prime = Au$, with some real square matrix $A$
+      that does not depend on $t$?
+    options:
+    - $t^2$
+    - $\dfrac1{1 + t}$, for $t \ge 0$
+    - $t\cos3t$
+    - $e^{t^2}$
+    - $\cos^2t$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The components are sums of $t^ke^{\alpha t}\cos\beta t$ and $t^ke^{\alpha t}\sin\beta t$. The first is
+      such a function with $\alpha = \beta = 0$. The third is one with $k = 1$, $\alpha = 0$ and $\beta = 3$. And $\cos^2t
+      = \frac12 + \frac12\cos2t$. Each of the three really occurs, because the functions $1, t, t^2$, or $\cos3t, \sin3t, t\cos3t, t\sin3t$, or $1, \cos^2t, \sin2t$ have derivatives that are fixed sums of multiples of the same functions. The other two are no such sums. A sum of this kind is given on the whole line by one convergent
+      power series. So if $(1 + t)y(t) = 1$ held for all $t \ge 0$, it would hold for all $t$, but at $t = -1$ it says $0
+      = 1$. And in absolute value every such sum stays below some $Ce^{ct}$ for $t \ge 0$, while $e^{t^2}$ outgrows each of these.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeExponentialBallOnTheIce2/Which.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeExponentialBallOnTheIce2.Which.certificate
+      scope: "All five answer choices for components of real constant matrix solutions. Tests equality to the reciprocal only on the nonnegative half-line. Uses analytic continuation and a growth bound for the exclusions."
+- name: volume
+  title: Volume from the trace
+  show: 2
+  place: before the last proof
+  note: '*Add the diagonal.* For a real matrix the sum $s$ of the entries on the diagonal gives the factor $e^{st}$ for areas
+    and volumes. It says nothing about single directions: one may grow while another one shrinks faster.'
+  items:
+  - id: dev.ana.ode.exponential.ball-on-the-ice/triple
+    marks: {purpose: volume-from-trace, capability: apply, about: [ana.ode.determinant], needs: [], world: linear laws,
+      load: 1}
+    form: numbers
+    question: Let $A = \begin{pmatrix} 1 & 7 & 0 \\ 2 & -4 & 5 \\ 3 & 0 & 1 \end{pmatrix}$. By which factor does the volume
+      of a set change if every point moves for the time $t$ by the law $u^\prime = Au$? Write the factor as $e^{ct}$.
+    rows:
+    - $c$
+    answer:
+    - -2
+    explanation: $c$ is the trace, $1 - 4 + 1 = -2$. So for $t > 0$ every set with a finite volume that is not $0$ becomes smaller. The other entries do not matter.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeExponentialBallOnTheIce2/Triple.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeExponentialBallOnTheIce2.Triple.triple
+      scope: "Unique real flow, determinant, volume scaling for arbitrary sets, and factor below one for positive time."
+  - id: dev.ana.ode.exponential.ball-on-the-ice/negative-trace
+    marks: {purpose: what-negative-trace-says, capability: explain, about: [ana.ode.determinant, ana.ode.exponential], needs: [],
+      world: linear laws, load: 2, belief: 'If all areas shrink, every solution tends to zero.'}
+    form: choice
+    many: true
+    question: Let $A$ be a real $2$ by $2$ matrix with trace $-2$. Which conclusions are right for the law $u^\prime = Au$?
+    options:
+    - After the time $1$ every triangle has a smaller area.
+    - Every solution tends to $0$ for $t \to \infty$.
+    - $e^{tA}$ is a reflection for no real $t$.
+    - Some solution other than $0$ tends to $0$ for $t \to \infty$.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The factor for areas is $e^{-2t}$. The determinant of $e^{tA}$ is positive, so it is never a reflection.
+      The eigenvalues have the sum $-2$. If they are real, one is at most $-1$, and along its eigenvector the solution tends
+      to $0$. If they are not real, both have the real part $-1$, and all solutions tend to $0$. The diagonal matrix with
+      the entries $1$ and $-3$ shows that not every solution must tend to $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeExponentialBallOnTheIce2/Negative.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeExponentialBallOnTheIce2.Negative.negative_trace
+      scope: "All four options. Triangle means positive area and reflection is excluded by determinant. Explicit growing counterexample and existence of a nonzero decaying real solution."

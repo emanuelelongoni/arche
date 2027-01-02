@@ -1,0 +1,36 @@
+# Two proofs that the three centres lie on one line (web/lib/proofmap.ts). A strut from below says that the statement above uses the one below.
+alt: >-
+  Two proofs about the line of the three centres, drawn as two stems. The left one tests the sum of the corners and stands on equal lengths.
+  The right one shrinks the triangle to that of the middles and stands on the circumcentre.
+caption: 'The left proof guesses a point and tests it. The right one gets it from another point.'
+height: {wide: 560, narrow: 700}
+ground: {wide: 410, narrow: 530}
+rooms:
+  goal:
+    text: '**Three centres on one line**<br>$H - O = 3(G - O)$'
+    wide: [50, 56, 46, 84]
+    narrow: [50, 54, 80, 84]
+    tone: goal
+  add:
+    text: '**Add the corners**<br>$a + b + c$ is on<br>all three altitudes'
+    wide: [23, 232, 38, 104]
+    narrow: [25, 240, 46, 130]
+  shrink:
+    text: '**Shrink towards $G$**<br>altitudes become<br>the lines through $O$'
+    wide: [77, 232, 38, 104]
+    narrow: [75, 240, 46, 130]
+  equal:
+    text: '**Equal lengths**<br>$\langle b + c, b - c\rangle = 0$'
+    wide: [23, 484, 38, 112]
+    narrow: [25, 612, 46, 140]
+    tone: ground
+  parallel:
+    text: '**A map with factor $-\frac12$**<br>keeps the directions<br>of lines'
+    wide: [77, 484, 40, 112]
+    narrow: [75, 612, 47, 140]
+    tone: ground
+struts:
+  - [add, goal, 14, -20]
+  - [shrink, goal, 14, 20]
+  - [equal, add, 13, 0]
+  - [parallel, shrink, 13, 0]

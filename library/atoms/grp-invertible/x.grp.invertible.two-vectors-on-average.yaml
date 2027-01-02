@@ -1,0 +1,32 @@
+id: x.grp.invertible.two-vectors-on-average
+kind: problem
+cluster: grp-invertible
+status: draft
+title: How many vectors stay where they are?
+gist: One asks for the average number of vectors fixed by an invertible matrix over a finite field, and for the
+  average number of vectors that an arbitrary matrix sends to zero.
+body: |-
+  Let $F$ be a field with $q$ elements and $n\ge1$.
+
+  (a) Let $n=2$ and $q=2$. For each of the six invertible matrices $g$, count the vectors $v\in F^2$ with $gv=v$. What is the average?
+
+  (b) What is the average number of vectors $v\in F^n$ with $gv=v$, taken over all invertible $n\times n$ matrices $g$ over $F$?
+
+  (c) Now take the average over all $n\times n$ matrices $m$ over $F$, invertible or not. How many vectors $v$ with $mv=0$ are there on average?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.linear.ordered-bases-are-a-torsor
+  capability: apply
+  reason: An invertible matrix is known from the basis to which it carries the standard basis.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: The average number of fixed points is the number of orbits.
+exercises:
+- atom: grp.linear.ordered-bases-are-a-torsor
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

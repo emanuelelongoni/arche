@@ -1,0 +1,65 @@
+id: x.ana.recurrence.two-poles.solution
+kind: solution
+cluster: ana-recurrence
+status: draft
+title: Three roots with a fixed sum
+gist: The three points that are sent to c are the roots of a polynomial whose second coefficient is minus c.
+body: |-
+  *The answer*
+
+  The preimages of $c$ are the three roots of $y^3-cy^2-3y+c$, one in each of the three parts of the line without $\pm1$. Outside $[-2,2]$ the absolute value falls in each step.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. On each of the intervals $(-\infty,-1)$, $(-1,1)$ and $(1,\infty)$ the three functions $y$, $-\frac1{y-1}$ and $-\frac1{y+1}$ are continuous and strictly increasing. So $T$ is. At the left end of each interval $T$ tends to $-\infty$, and at the right end to $\infty$. So $c$ has exactly one preimage in each of them. For $y\ne\pm1$ the equation $T(y)=c$ says $(y-c)(y^2-1)=2y$, that is $y^3-cy^2-3y+c=0$. So the three preimages are the three roots of this polynomial, and their sum is $c$.
+
+  *Step 2.* Part (b) holds. Let $y_1(c)<y_2(c)<y_3(c)$ be the preimages. Each $y_i$ is strictly increasing in $c$, as the inverse of a strictly increasing function. So for $a<b$ the set $T^{-1}([a,b])$ consists, up to the points $\pm1$, of the three disjoint intervals from $y_i(a)$ to $y_i(b)$. Their lengths have the sum $b-a$. As for Boole's map one passes from closed intervals to all Borel sets: for $M>0$ the measures $B\mapsto|T^{-1}(B\cap[-M,M])|$ and $B\mapsto|B\cap[-M,M]|$ are finite and agree on closed intervals, single points, the empty set and the whole line. By [[ana.measure.generator]] they agree on all Borel sets. Let $M\to\infty$.
+
+  *Step 3.* Every orbit visits $[-2,2]$. We have $T(x)=x\Bigl(1-\frac2{x^2-1}\Bigr)$. For $|x|>2$ the bracket lies between $\frac13$ and $1$. So $T(x)$ has the sign of $x$, and
+  $$|x|-|T(x)|=\frac{2|x|}{x^2-1}>\frac2{|x|}.$$
+  As long as an orbit is outside $[-2,2]$, its absolute value falls, so each step takes away more than $\frac2{|x|}$, where $x$ is the start. This can happen only finitely often.
+
+  *Step 4.* Part (c) holds. The window $[-2,2]$ has the length $4$, and every point visits it. Use [[ana.recurrence.criterion]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ana.recurrence.two-poles
+requires:
+- atom: ana.measure.generator
+  capability: apply
+  reason: Two finite measures that agree on intervals agree on all Borel sets.
+- atom: ana.recurrence.criterion
+  capability: apply
+  reason: A window of finite measure that almost every point visits makes almost every point of every set return.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Three preimages
+- id: s2
+  output: Part (b) holds.
+  title: Length is preserved
+  after:
+  - s1
+- id: s3
+  output: Every orbit visits $[-2,2]$.
+  title: Every orbit comes to the window
+- id: s4
+  output: Part (c) holds.
+  title: Almost every point returns
+  after:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N14Return/TwoPoles.lean
+  declaration: Arche.Lessons.Next.N14Return.TwoPoles.twoPoles
+  scope: All three parts, by the four steps of the prose. The three branches are strictly increasing, continuous
+    and tend to ∓∞ at the ends of their intervals; the three preimages are the roots of y³ - cy² - 3y + c, whose
+    factorization and sum are proved. Length is carried from closed intervals to Borel sets with Archē's certificate
+    of ana.measure.generator, every orbit visits [-2,2] because each step takes away more than 2/|x|, and (c) uses
+    the certificate of ana.recurrence.criterion.

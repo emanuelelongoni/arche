@@ -7,6 +7,8 @@ purpose: >-
   For a reader who has compared the cosets of two subgroups with those of their intersection: how the index behaves along
   a chain and across several subgroups, why coprime indices leave no room for loss, and where finitely many and infinitely
   many subgroups part.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.cosets.index, capability: apply}
   - {atom: grp.cosets.index-multiplicative, capability: apply}
@@ -57,9 +59,11 @@ The pair $0$ modulo $4$ and $1$ modulo $6$ does not occur, for such a number wou
 [^grids]: ![grids]
   On the left the remainders modulo $4$ (rows) and $6$ (columns), on the right those modulo $3$ and $4$. A dark dot is a pair that occurs.
 
+::live grp-cosets/residues m=4 n=6 x=9
+
 ::drills pairs-of-answers
 
-We have equality exactly when every pair of answers occurs, and this is the case exactly when $HK = G$. To check it one must know the elements of $HK$. Is there a test that uses only the two indices?
+We have equality exactly when every pair of answers occurs, and this is the case exactly when $HK = G$. To check it directly, one looks at $HK$ or at $H \cap K$. Is there a test that uses only the two indices?
 
 ## Coprime indices
 
@@ -134,6 +138,8 @@ A coset $gD$ determines the list $(gH_1, \dots, gH_r)$. If $g$ and $g'$ give the
 
 For the second proof, take the intersection of the first two. It has finite index, at most $[G : H_1]\,[G : H_2]$. Intersect it with $H_3$, and so on. After $r - 1$ steps we are done.
 :::
+
+::proofs lists-and-steps
 
 The two proofs do not show the same thing. The first one describes a coset of $D$ by a list, and this description works for infinitely many subgroups as well. The second one takes finitely many steps.
 

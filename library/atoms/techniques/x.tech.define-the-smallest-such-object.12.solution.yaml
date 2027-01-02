@@ -27,6 +27,19 @@ references:
 - grp.order.closure-operator
 - grp.order.galois-closure
 - tech.define-the-smallest-such-object
+requires:
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Parts (a)-(c) use that $C(X)$ consists of the elements commuting with every element of $X$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugating $(1\,2)$ by a permutation gives the transposition on the renamed two points, so fixing it means preserving $\lbrace 1,2 \rbrace$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The elements $(1\,2)$ and $(3\,4)$ are cycles whose products and commutation with other permutations are checked.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The calculation concludes that the listed group of order $4$ is abelian, so all its elements commute with one another.
 annotations:
   technique_note:
   - '[[tech.define-the-smallest-such-object]].'

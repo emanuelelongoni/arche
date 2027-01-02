@@ -1,0 +1,34 @@
+id: comb.pairs.false-stuck.witness
+kind: witness
+cluster: comb-pairs
+status: draft
+title: The middle edge of a path
+gist: On a path with three edges the middle edge alone cannot be extended, but the two outer edges are better.
+body: |-
+  *The example*
+
+  Let $G$ be the path with the vertices $1,2,3,4$ and the edges $12$, $23$, $34$. The matching $\{23\}$ cannot be extended, because the two other edges have an end in common with $23$. But $\{12,34\}$ is a matching with two edges.
+
+  *What is true*
+
+  If no edge can be added to $M$, then $M$ has at least half as many edges as a maximum matching $N$. Every edge of $N$ has an end that is covered by $M$, since otherwise it could be added to $M$ or belongs to $M$, and in both cases this is a contradiction. The edges of $N$ have no common ends. So $|N|$ is at most the number $2|M|$ of vertices that $M$ covers.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: comb.pairs.false-stuck
+requires:
+- atom: comb.matchings.matching
+  capability: apply
+  reason: The two matchings are compared by their numbers of edges.
+parts:
+- id: the-example
+  title: The example
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N7Pairs/Konig.lean
+  declaration: Arche.Lessons.Next.N7Pairs.Konig.stuck
+  scope: 'The claim is refuted by the path with four vertices. The part "What is true" is proved for every finite
+    simple graph and any second matching N, so for a maximum one: each edge of N has an end covered by M, M covers
+    exactly 2|M| vertices, and |N|<=2|M|. Graphs with loops or parallel edges are not treated.'

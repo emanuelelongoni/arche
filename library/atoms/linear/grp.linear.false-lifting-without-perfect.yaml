@@ -12,3 +12,16 @@ source:
   last: 626
 references:
 - grp.linear.normal-subgroups-of-sl-and-gl
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The hypothesis says that $Z$ is a central subgroup of $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The statement is about the quotient group $G/Z$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The quotient $G/Z$ is assumed to be simple.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion describes every normal subgroup of $G$ as contained in $Z$ or equal to $G$.

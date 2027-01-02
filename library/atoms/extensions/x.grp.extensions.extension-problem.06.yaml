@@ -13,3 +13,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: Both $N$ and $G/N$ are required to be nilpotent while $G$ is not, so the definition of nilpotent group is essential.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $N$ is assumed normal.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $G/N$ is one of the two nilpotent groups.

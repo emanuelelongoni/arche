@@ -5,10 +5,10 @@ status: draft
 body: |-
   **Order: E, C, G, D, A, F.** Lines B and H do not belong.
 
-  - (B) is false in general: $N$ need not lie in $S$. For example $N = GL_n(F)$, or the group of scalar matrices when $F$ has a scalar $a$ with $a^n \ne 1$.
+  - (B) is false in general: $N$ need not lie in $S$. For example $N = GL_n(F)$ when $F$ has more than two elements, or the group of scalar matrices when $F$ has a scalar $a$ with $a^n \ne 1$.
   - (H) is false in general: a scalar matrix $aI$ has determinant $a^n$, which is $1$ for every $n$-th root of unity $a$. For instance in $GL_2(\mathbb{F}_5)$ the matrix $g = \mathrm{diag}(1, -1)$ and $h$ with rows $(0, 1)$, $(-1, 0)$ have $[g, h] = -I$. The proof does not need (H): line (F) handles commutators that are scalar without being $I$.
 
-  The order is forced: (C) needs (E); (G) and (D) open the two cases of (C); (A) uses both facts of (D); (F) uses (A) for every $h$.
+  (C) needs (E); (G) and (D) open the two cases of (C); (A) uses both facts of (D); (F) uses (A) for every $h$. Only (G) can be moved: it settles the first case by itself, so it may stand anywhere after (C), for instance at the end.
 source:
   path: lessons/groups/linear/10-psl-simple.md
   first: 751
@@ -23,6 +23,25 @@ references:
 - grp.linear.projective-groups-centreless
 - grp.zoo.s5-normal-subgroups-and-subgroups
 - tech.work-in-a-quotient
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The entry defines $GL_n(F)$, the group in which $N$ is taken to be normal.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The entry supplies $S=SL_n(F)$ as the determinant-one matrices, which is used in forming $N\cap S$ and in the conclusion that $N\ge S$.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: The entry identifies $Z(S)$ with the scalar matrices, so a commutator in $Z(S)$ is scalar and a scalar matrix $g$ gives $N\le Z(GL_n(F))$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The formula $[g,h]=g\cdot(hg^{-1}h^{-1})$ is what shows that a commutator of $g\in N$ and $h\in S$ lies in $N$ and has determinant $1$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normality makes $N\cap S$ a normal subgroup of $S$ and lets $N$ contain the conjugates appearing in $[g,h]$.
+- atom: grp.linear.normal-subgroups-of-sl-and-gl
+  capability: apply
+  reason: The theorem for $S$ gives that $N\cap S=S$ or $N\cap S\le Z(S)$, which separates the two cases in the ordered list.
 annotations:
   technique_note:
   - '[[tech.work-in-a-quotient]] in the form "up to scalars": the commutator is controlled only modulo

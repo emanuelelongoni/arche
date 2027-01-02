@@ -1,0 +1,21 @@
+id: grp.quiet.orders-multiply
+kind: statement
+cluster: grp-quiet
+status: draft
+title: Orders that multiply
+gist: A finite group is nilpotent exactly if the order of xy is the product of the orders of x and y whenever these
+  have no common prime.
+body: |-
+  Let $G$ be a finite group and let $o(x)$ be the order of $x$. The group $G$ is nilpotent if and only if
+  $$o(xy)=o(x)\,o(y)\quad\text{for all }x,y\in G\text{ whose orders have no common prime factor.}$$
+  (Baumslag and Wiegold, $2014$)
+
+  It is not assumed that such elements commute. This is part of the conclusion. For a single pair the conclusion is false. In $C_3\times S_3$ with $C_3=\langle c\rangle$ let $x=(c,(1\,2\,3))$ and $y=(e,(1\,2))$. Then $o(x)=3$, $o(y)=2$ and $o(xy)=6$, but $xy\ne yx$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.nilpotent.finite-characterisation
+  capability: compare
+  reason: Other descriptions of the finite nilpotent groups.

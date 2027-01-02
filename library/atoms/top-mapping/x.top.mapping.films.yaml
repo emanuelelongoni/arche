@@ -1,0 +1,27 @@
+id: x.top.mapping.films
+kind: problem
+cluster: top-mapping
+status: draft
+title: Which of these pictures move continuously?
+gist: Translates of one function move continuously for the greatest distance on the line exactly if the function
+  is uniformly continuous.
+body: |-
+  Let $\varphi:\mathbb R\to\mathbb R$ be a continuous function, and for $t\in\mathbb R$ let $\varphi_t(x)=\varphi(x+t)$.
+
+  (a) Show that $t\mapsto\varphi_t$ is continuous, if the functions $\varphi_t$ are considered on $[0,1]$ only and compared by their greatest distance there.
+
+  (b) Let $\varphi$ be bounded. Compare now the functions $\varphi_t$ on the whole line, by $\sup_{x\in\mathbb R}|\varphi_t(x)-\varphi_s(x)|$. For which $\varphi$ is $t\mapsto\varphi_t$ continuous?
+
+  (c) Let $g:[0,1]\times[0,1]\to\mathbb R$ be continuous. Show that $\int_0^1g(x,t)\,dx$ is a continuous function of $t$. Is this still true if one knows only that $g(x,t)$ is continuous in $x$ for each $t$ and continuous in $t$ for each $x$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.mapping.compact-films
+  capability: read
+  reason: A film over a compact space is a path of maps.
+exercises:
+- atom: top.mapping.compact-films
+  capability: apply
+cue: hinted

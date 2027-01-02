@@ -23,6 +23,31 @@ references:
 - grp.linear.iwasawa
 - grp.linear.iwasawa-with-solvable-subgroup
 - grp.linear.sl-perfect
+requires:
+- atom: grp.solvable.perfect-group
+  capability: read
+  reason: The claim requires the affine permutation group $G$ to be perfect, and the witness verifies this using $H \le G'$ and $T \le G'$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The normal subgroup $T$ of order $16$ shows the group $G$ is not simple.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The witness calls $T$ a normal subgroup of $G$, so the meaning of normality is used when checking that simplicity fails.
+- atom: grp.permutations.k-transitive
+  capability: read
+  reason: The claim concerns a $2$-transitive action, and the witness checks transitivity on ordered pairs of points of $V$.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The claim requires the action to be faithful, and the witness says $G$ is faithful by construction.
+- atom: grp.linear.affine-group-with-linear-part
+  capability: read
+  reason: The maps $v \mapsto hv + t$ with $h \in H$ and $t \in V$ form the permutation group $G$.
+- atom: grp.linear.sl-perfect
+  capability: apply
+  reason: The subgroup $H = SL_2(\mathbb{F}_4)$ is perfect, which is used to obtain $H \le G'$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The computation $[h, \tau_t] = \tau_{ht}\tau_t^{-1}$ produces non-identity translations and places $T$ in $G'$.
 relations:
 - relation: contrasts-with
   target: grp.linear.iwasawa

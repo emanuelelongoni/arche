@@ -21,6 +21,40 @@ techniques: []
 references:
 - grp.solvable.eg-derived-series-of-dihedral-groups
 - grp.zoo.dn
+requires:
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The answer and proof work with the derived lengths of $D_4$, of its subgroup and of its quotient.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The proof works with the first and second derived subgroups of $D_4$ and with the derived subgroup of the rotation subgroup.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroup $\langle r\rangle$ is normal because it has index $2$ in $D_4$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The quotient of order $2$ is cyclic by the theorem on groups of prime order.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The proof calls the cyclic subgroup $\langle r\rangle$ abelian and also uses that a cyclic group of prime order is abelian.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: The proof bounds the derived subgroup of $D_4$ by $\langle r\rangle$ using the criterion for an abelian quotient.
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: The subgroup $\langle r^2\rangle$ is normal because it is said to be the centre of $D_4$.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: The quotient of order $4$ in which every element squares to the identity is identified as $V_4$ and hence abelian by the classification of groups of order $4$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The assertion that the quotient $D_4/\langle r^2\rangle$ has order $4$ uses Lagrange's theorem to get its order from the group and subgroup orders.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: The numerical check uses the closure theorem's inequalities for subgroups, quotients and extensions.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $D_4/\langle r^2\rangle$ and its order are used throughout the verification.
 annotations:
   technique_note:
   - None from the registry. Each derived length is read off from (F1) and the definition.

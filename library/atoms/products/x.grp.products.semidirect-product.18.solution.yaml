@@ -51,6 +51,43 @@ references:
 - grp.products.crt-units
 - tech.distinguish-by-an-invariant
 - tech.tabulate-and-guess
+requires:
+- atom: grp.products.semidirect-abelian-iff
+  capability: apply
+  reason: It shows the product is non-abelian as soon as $t\not\equiv1$.
+- atom: grp.products.semidirect-inverse-and-powers
+  capability: apply
+  reason: It supplies $(1,1)^2=(1+t,0)$ and $(x,1)^2=((1+t)x,0)$ used in the order counts.
+- atom: grp.zoo.dn
+  capability: read
+  reason: It gives the $n$ rotations and $n$ reflections of $D_n$, with reflections of order $2$, used in the contradiction.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: An isomorphism preserves element orders and carries centres, so the distinct involution counts and centre orders rule out isomorphisms.
+- atom: grp.products.crt
+  capability: apply
+  reason: It splits $\mathbb{Z}/12$ as $\mathbb{Z}/3\times\mathbb{Z}/4$ and separates the coprime factors used in the maps.
+- atom: grp.products.eg-dihedral
+  capability: apply
+  reason: It identifies $C_3\rtimes_{-1}C_2$ with $S_3$ and $C_4\rtimes_{-1}C_2$ with $D_4$.
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: It computes $Z(S_3\times C_4)=1\times C_4$ and $Z(C_3\times D_4)\cong C_3\times C_2$ from the factors.
+- atom: grp.zoo.dn-centre
+  capability: apply
+  reason: It gives the centre orders of $D_{12}$, $D_3$, $D_4$ and $D_5$ that distinguish the four groups.
+- atom: grp.products.crt-congruences
+  capability: apply
+  reason: It reduces $t^2\equiv1\pmod n$ to the same congruence modulo each prime-power factor of $n$.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: It supplies the prime-power decomposition $n=2^e p_1^{f_1}\cdots p_r^{f_r}$ with distinct odd primes.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: As $p$ cannot divide both $t-1$ and $t+1$, it makes $p^f$ divide one of the two factors.
+- atom: comb.tally.rules
+  capability: apply
+  reason: It turns the independent choices of solutions modulo the prime powers into the product count $2^r$ times $1$, $2$ or at least $4$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]], in (a) (an element of order greater than $2$ outside the cyclic

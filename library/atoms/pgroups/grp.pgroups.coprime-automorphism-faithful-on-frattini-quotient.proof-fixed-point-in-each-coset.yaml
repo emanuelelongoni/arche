@@ -3,7 +3,7 @@ kind: proof
 cluster: pgroups
 status: draft
 body: |-
-  **Proof B: an automorphism of prime order $q \ne p$ fixes a point in each coset of $\Phi$.**
+  **Proof: an automorphism of prime order $q \ne p$ fixes a point in each coset of $\Phi$.**
 
   *Idea.* Each coset of $\Phi$ has $p$-power size and is mapped to itself, so an automorphism of prime order $q \ne p$ fixes one of its points. The fixed points form a subgroup that reaches every coset of $\Phi$, and such a subgroup is $G$.
 
@@ -34,13 +34,19 @@ annotations:
 requires:
 - atom: grp.actions.fixed-point-congruence
   capability: apply
-  reason: A prime-order automorphism of order q distinct from p fixes an element in each invariant coset
-    since its p-power size is nonzero modulo q.
+  reason: A prime-order automorphism of order q distinct from p fixes an element in each invariant coset since its
+    p-power size is nonzero modulo q.
 - atom: grp.pgroups.burnside-basis
   capability: apply
-  reason: Fixed points meeting every Frattini coset generate the whole group and hence the automorphism
-    is trivial.
+  reason: Fixed points meeting every Frattini coset generate the whole group and hence the automorphism is trivial.
 - atom: grp.foundations.order-of-power
   capability: apply
-  reason: A nonidentity automorphism of coprime order has a nonidentity power of prime order distinct
-    from p.
+  reason: A nonidentity automorphism of coprime order has a nonidentity power of prime order distinct from p.
+lean:
+  path: lean/Arche/Lessons/PGroups/CoprimeAutomorphisms.lean
+  declaration: Arche.Lessons.PGroups.CoprimeAutomorphisms.fixed_point_in_each_coset
+  scope: 'Both forms for every prime p and every finite p-group. The first follows the prose: a power of prime order
+    q of the automorphism fixes a point in each coset of Phi(G) by the fixed-point congruence modulo q, and the
+    fixed points form a subgroup that is all of G. This proof in the prose treats only the first form; in Lean the
+    second form is deduced from it by applying it to a quotient of two elements of A with the same image. The closing
+    remark that the hypotheses cannot be weakened is not formalised.'

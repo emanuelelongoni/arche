@@ -17,3 +17,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The first two assertions are about a finite $p$-group $G$.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Each assertion asks whether the listed elements generate $G$ or the indicated quotient.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The statements use the quotients $G/G'$ and $G/Z(G)$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The subgroup $G'$ appearing in (a) and (c) is the derived subgroup of $G$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The subgroup $Z(G)$ and the quotient $G/Z(G)$ appear in (b).

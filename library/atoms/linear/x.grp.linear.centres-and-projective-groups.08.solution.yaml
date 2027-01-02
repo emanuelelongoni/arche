@@ -27,10 +27,35 @@ references:
 - grp.linear.psl2-two-transitive
 - grp.linear.sl-normal-in-gl
 - tech.identify-a-quotient-by-a-surjection
+requires:
+- atom: grp.linear.psl-inside-pgl
+  capability: apply
+  reason: It identifies $PGL_2(F)/\pi(SL_2(F))$ with $F^\ast/(F^\ast)^2$.
+- atom: ana.line.square-root
+  capability: apply
+  reason: It gives the real square root used to show that the positive reals are exactly the squares.
+- atom: grp.zoo.circle
+  capability: apply
+  reason: The polar form $re^{i\theta}$ and the root $\sqrt{r}\,e^{i\theta/2}$ use the circle group's exponential parametrisation.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: It gives the unique decomposition $a = \pm \prod_p p^{e_p}$ with only finitely many $e_p$ nonzero.
+- atom: nt.primes.infinite
+  capability: apply
+  reason: It makes the parity family of primes infinite, so $\mathbb{Q}^\ast/(\mathbb{Q}^\ast)^2$ is infinite.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: It makes $\mathbb{F}_q^\ast$ cyclic of order $q - 1$, yielding the order $\gcd(2, q - 1)$.
 annotations:
   technique_note:
   - '[[tech.identify-a-quotient-by-a-surjection]].'
   related_uses:
-  - The same group $F^\ast/(F^\ast)^2$ counts the orbits of $PSL_2(F)$ on ordered triples of distinct
-    points of the projective line ([[grp.linear.psl2-two-transitive]]). The quotient $GL_n(F)/SL_n(F)
-    \cong F^\ast$ of [[grp.linear.sl-normal-in-gl]] was found by the same move.
+  - The same group $F^\ast/(F^\ast)^2$ counts the orbits of $PSL_2(F)$ on ordered triples of distinct points of
+    the projective line ([[grp.linear.psl2-two-transitive]]). The quotient $GL_n(F)/SL_n(F) \cong F^\ast$ of [[grp.linear.sl-normal-in-gl]]
+    was found by the same move.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B18.lean
+  declaration: Arche.Lessons.Sol.L4.B18.sol08
+  scope: 'For PGL_2(F)/pi(SL_2(F)): order 2 over R, order 1 over C, infinite over Q with every non-identity element
+    of order 2 and the classes of diag(p,1), p prime, distinct, and order 2 or 1 over a finite field of odd or even
+    size. The isomorphisms with F*/(F*)^2 and, over Q, with sign and exponent parities are not stated.'

@@ -18,3 +18,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Each part speaks of subgroups of $\mathbb{Z}^2$, so that definition is needed.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Parts (a), (b) and (c) ask whether subgroups are isomorphic to given groups, so the notion of isomorphism is needed.
+- atom: grp.abelian.rank-of-free-abelian
+  capability: read
+  reason: Parts (c) and (d) speak of subgroups of rank $2$, so rank is required.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (d) compares the indices of two subgroups, so the index definition is needed.

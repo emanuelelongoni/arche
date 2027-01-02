@@ -26,3 +26,22 @@ source:
 references:
 - grp.permutations.eg-class-splitting-a4
 - grp.permutations.s4-modulo-v4
+requires:
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: The subgroup $V$ and the elements $d_1, d_2, d_3$ in the table are the Klein four-group and its three non-identity elements.
+- atom: grp.permutations.s4-modulo-v4
+  capability: apply
+  reason: The naming of the six left cosets by their element fixing $4$ and their action on the pairings comes from this theorem.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The row entries such as $(1\,2)V$ are left cosets and are described as $s v$ for $v=e,d_1,d_2,d_3$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The subgroup $A_4$ and its place in the chain $\lbrace e\rbrace < V < A_4 < S_4$ require the alternating group.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotients $A_4/V$ and $S_4/A_4$, their orders and their being abelian are considered as quotient groups.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The quotients $A_4/V$ and $S_4/A_4$ have prime orders $3$ and $2$, so they are cyclic by the result on groups of prime order.

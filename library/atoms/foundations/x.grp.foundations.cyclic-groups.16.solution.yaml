@@ -15,23 +15,39 @@ source:
 solves: x.grp.foundations.cyclic-groups.16
 techniques:
 - atom: tech.distinguish-by-an-invariant
-  citation: '[[tech.distinguish-by-an-invariant]] in (b): being divisible by $2$ is preserved by isomorphisms.
-    [[tech.transport-structure-along-an-isomorphism]]: in (b) the equation $x = y + y$ is carried across
-    $f$ to $2 = f(y)^2$.'
+  citation: '[[tech.distinguish-by-an-invariant]] in (b): being divisible by $2$ is preserved by isomorphisms. [[tech.transport-structure-along-an-isomorphism]]:
+    in (b) the equation $x = y + y$ is carried across $f$ to $2 = f(y)^2$.'
 - atom: tech.transport-structure-along-an-isomorphism
-  citation: '[[tech.distinguish-by-an-invariant]] in (b): being divisible by $2$ is preserved by isomorphisms.
-    [[tech.transport-structure-along-an-isomorphism]]: in (b) the equation $x = y + y$ is carried across
-    $f$ to $2 = f(y)^2$.'
+  citation: '[[tech.distinguish-by-an-invariant]] in (b): being divisible by $2$ is preserved by isomorphisms. [[tech.transport-structure-along-an-isomorphism]]:
+    in (b) the equation $x = y + y$ is carried across $f$ to $2 = f(y)^2$.'
 references:
 - grp.abelian.divisible-group
 - grp.foundations.false-same-order-isomorphic
 - grp.foundations.q-no-maximal-subgroup
 - tech.distinguish-by-an-invariant
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.foundations.eg-number-systems
+  capability: apply
+  reason: The proof uses the additive groups of $\mathbb{Q}$ and $\mathbb{R}$ and the multiplicative group of non-zero rationals, in which the positive rationals are multiplied, and the group of positive reals.
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: 'The definition of an isomorphism is used both to check $exp(a + b) = exp(a) exp(b)$ and to suppose that $f : \mathbb{Q} \to \mathbb{Q}_{>0}$ preserves sums as products.'
+- atom: grp.homs.eg-standard-maps
+  capability: apply
+  reason: The exponential with the rule $exp(a + b) = exp(a) exp(b)$ is the standard homomorphism from the additive reals to the positive reals.
+- atom: nt.approx.root-two
+  capability: apply
+  reason: The obstruction in part (b) uses that $2$ has no rational square root.
 annotations:
   technique_note:
-  - '[[tech.distinguish-by-an-invariant]] in (b): being divisible by $2$ is preserved by isomorphisms.
-    [[tech.transport-structure-along-an-isomorphism]]: in (b) the equation $x = y + y$ is carried across
-    $f$ to $2 = f(y)^2$.'
+  - '[[tech.distinguish-by-an-invariant]] in (b): being divisible by $2$ is preserved by isomorphisms. [[tech.transport-structure-along-an-isomorphism]]:
+    in (b) the equation $x = y + y$ is carried across $f$ to $2 = f(y)^2$.'
   related_uses:
   - '[[grp.foundations.false-same-order-isomorphic]]; [[grp.abelian.divisible-group]]; [[grp.foundations.q-no-maximal-subgroup]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B15.lean
+  declaration: Arche.Lessons.Sol.L1.B15.solution16
+  scope: The exponential is an isomorphism from the additive reals to the positive reals under multiplication, and
+    there is no isomorphism from the additive rationals to the positive rationals under multiplication. The closing
+    remark on why copying the exponential fails is left out.

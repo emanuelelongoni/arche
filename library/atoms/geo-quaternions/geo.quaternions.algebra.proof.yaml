@@ -24,6 +24,19 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: The complex $2\times2$ matrices used to construct $1,i,j,k$ form an associative ring, giving the associative multiplication on $\mathbb H$.
+- atom: lin.rail.inner
+  capability: read
+  reason: Part (b) uses the inner product of vectors in $\mathbb R^3$ on pure quaternions.
+- atom: lin.wedge.eg-cross
+  capability: read
+  reason: The same part uses the vector product of $\mathbb R^3$ as the second term of the multiplication of pure quaternions.
+- atom: lin.maps.agreement
+  capability: apply
+  reason: The identities are checked only on $1,i,j,k$ because linearity and bilinearity make the values there determine both sides.
 proves: geo.quaternions.algebra
 parts:
 - id: idea
@@ -48,6 +61,14 @@ steps:
   output: Part (c) holds.
   title: Square roots of minus one
   after:
+  - s2
+  - s3
+techniques:
+- atom: tech.check-on-generators
+  citation: Both sides of $\overline{pq}=\bar q\,\bar p$ are linear in $p$ and in $q$. So the rule is checked only
+    for $1,i,j,k$, where the table of products shows it.
+  distance: 2
+  span:
   - s2
   - s3
 lean:

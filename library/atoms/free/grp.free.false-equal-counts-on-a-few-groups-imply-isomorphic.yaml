@@ -23,3 +23,19 @@ references:
 - grp.free.higman-relations-no-finite-quotients
 - grp.zoo.q-and-q-mod-z
 - x.grp.free.tietze.17
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The first witness uses the presentations $\langle r, s \mid r^4, s^2, srsr \rangle$ and $\langle a, b \mid a^4, a^2b^{-2}, bab^{-1}a \rangle$ for $D_4$ and $Q_8$.
+- atom: grp.solvable.abelianisation
+  capability: read
+  reason: The claim and first witness speak of the largest abelian quotient of these groups, which is the abelianisation defined there.
+- atom: grp.free.eg-largest-abelian-quotients
+  capability: apply
+  reason: The quoted value $V_4$ for both largest abelian quotients is given by this example.
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: The counts $4$, $1$ and $10$ into $C_2$, $C_3$ and $S_3$ are obtained by counting relator solutions, as this theorem allows.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: The conclusion that the groups are not isomorphic because $D_4$ has five elements of order $2$ and $Q_8$ one uses this preservation theorem.

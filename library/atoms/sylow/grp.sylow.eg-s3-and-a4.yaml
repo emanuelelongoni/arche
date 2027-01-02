@@ -22,3 +22,25 @@ references:
 - grp.sylow.first-facts
 - grp.sylow.normal-iff-unique
 - x.grp.sylow.sylow-subgroups.17
+requires:
+- atom: grp.zoo.a4
+  capability: read
+  reason: The Sylow subgroups are found inside $A_4$, using its twelve elements, among them eight $3$-cycles and the subgroup $V$.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: A subgroup whose order is the full power of $p$ in the group order is recognised as Sylow by part (c).
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Normality of $A_3$ in $S_3$ and of $V$ in $A_4$ gives $n_p = 1$, and $n_2(S_3)=3$ shows that no subgroup of order $2$ is normal.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: '$A_3$ is normal in $S_3$ because it has index $2$.'
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugation keeps the cycle type, which shows that $V$ is normal in $A_4$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Each subgroup of order $3$ is cyclic with two elements of order $3$, which gives $n_3(A_4) = 8/2$.
+- atom: grp.sylow.p-core
+  capability: read
+  reason: The last paragraph computes the $p$-cores $O_2$ and $O_3$ of $S_3$ and $A_4$.

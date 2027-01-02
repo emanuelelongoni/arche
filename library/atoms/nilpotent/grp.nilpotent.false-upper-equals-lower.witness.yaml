@@ -19,3 +19,22 @@ references:
 - grp.classification.order-up-to-7
 - grp.nilpotent.eg-where-the-series-stall
 - grp.nilpotent.series-of-products
+requires:
+- atom: grp.nilpotent.upper-central-series
+  capability: apply
+  reason: The calculation needs the upper-central terms $Z_1$ and $Z_2$ for $G = C_2 \times D_4$.
+- atom: grp.nilpotent.lower-central-series
+  capability: apply
+  reason: The calculation needs the lower-central terms $\gamma_2$ and $\gamma_3$ for the same direct product.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $C_2 \times D_4$ is an external direct product whose terms are being computed coordinatewise.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The direct factor $C_2$ is the cyclic group whose upper and lower terms enter the product calculation.
+- atom: grp.nilpotent.series-of-products
+  capability: apply
+  reason: This theorem converts the series of $C_2$ and of $D_4$ into $Z_1$, $Z_2$, $\gamma_2$ and $\gamma_3$ of their product.
+- atom: grp.nilpotent.pair-d4-and-s3
+  capability: apply
+  reason: The series of $D_4$ used in the calculation are the values worked out in the pair calculation.

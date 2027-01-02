@@ -1,0 +1,43 @@
+# Two proofs of Maschke's theorem (web/lib/proofmap.ts). A strut from below says that the statement above uses the one below.
+alt: >-
+  Two proofs of Maschke's theorem, drawn as two stems. The left one averages a projection and stands on dividing by the order of the group. The
+  right one averages a scalar product and stands on positive numbers. Both use that multiplication permutes the elements of the group.
+caption: 'Both proofs average a choice. They differ in what they choose, and in what makes the average good.'
+height: {wide: 560, narrow: 700}
+ground: {wide: 410, narrow: 530}
+rooms:
+  goal:
+    text: '**A kept complement**<br>for every kept subspace'
+    wide: [50, 56, 46, 84]
+    narrow: [50, 54, 80, 84]
+    tone: goal
+  project:
+    text: '**A projection**<br>that commutes with the group'
+    wide: [23, 232, 42, 92]
+    narrow: [25, 240, 47, 120]
+  angles:
+    text: '**A scalar product**<br>that the group keeps'
+    wide: [77, 232, 40, 92]
+    narrow: [75, 240, 46, 120]
+  divide:
+    text: '**Dividing**<br>by $\lvert G\rvert$'
+    wide: [17, 484, 25, 112]
+    narrow: [17, 612, 30, 140]
+    tone: ground
+  permute:
+    text: '**$hg$ runs through**<br>the whole group'
+    wide: [50, 484, 31, 112]
+    narrow: [50, 612, 34, 140]
+    tone: ground
+  positive:
+    text: '**Positive sums**<br>are positive'
+    wide: [83, 484, 27, 112]
+    narrow: [83, 612, 30, 140]
+    tone: ground
+struts:
+  - [project, goal, 14, -20]
+  - [angles, goal, 14, 20]
+  - [divide, project, 13, 0]
+  - [permute, project, 12, -14]
+  - [permute, angles, 12, 14]
+  - [positive, angles, 13, 0]

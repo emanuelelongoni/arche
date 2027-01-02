@@ -23,3 +23,19 @@ source:
 references:
 - grp.series.eg-decomposable-in-more-than-one-way
 - grp.series.krull-remak-schmidt
+requires:
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: Every stated decomposition is a Remak decomposition, and the argument says that coordinate subgroups and the constructed subgroup are indecomposable.
+- atom: grp.series.indecomposable-cyclic-groups
+  capability: apply
+  reason: The decomposition of $C_{12}$ and its uniqueness use the theorem on cyclic groups, and the indecomposability of $C_2$ and $C_4$ also comes from it.
+- atom: grp.series.decomposition-of-dihedral-groups
+  capability: apply
+  reason: The decomposition $D_6 = \langle r^2, s \rangle \times \langle r^3 \rangle$ and the indecomposability of $S_3$ come from this theorem on dihedral groups and the listed small groups.
+- atom: grp.products.internal-direct-product
+  capability: recognise
+  reason: To conclude $C_6 \times S_3 = (C_6 \times 1) \times T$, the example uses that $T$ is normal, meets $C_6 \times 1$ only in the identity, and $|T| \cdot 6 = 36$.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The subgroup $T$ is built from whether $\sigma$ is even or odd, and normality is checked because $\tau\sigma\tau^{-1}$ has the parity of $\sigma$.

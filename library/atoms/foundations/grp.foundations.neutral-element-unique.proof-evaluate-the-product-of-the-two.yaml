@@ -29,7 +29,25 @@ annotations:
   - '[[grp.foundations.neutral-element]] and nothing else; associativity is not used.'
   packaging:
   - Direct.
+techniques:
+- atom: tech.evaluate-a-product-two-ways
+  citation: A left neutral $l$ and a right neutral $r$ are put into one product $l*r$. Because of $l$ it equals
+    $r$, and because of $r$ it equals $l$.
+  distance: 1
+  span: whole
+- atom: tech.compute-one-thing-in-two-ways
+  citation: The one element $l*r$ is read twice. As $l$ is left neutral it is $r$, and as $r$ is right neutral it
+    is $l$, so $l=r$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.neutral-element
   capability: apply
   reason: Evaluate the same product using the left neutral law and the right neutral law.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/ExponentsAndOneSidedAxioms.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.ExponentsAndOneSidedAxioms.neutralElementUnique
+  scope: 'The whole proposition for an arbitrary binary operation, with no associativity: a left and a right neutral
+    element are equal, there is at most one two-sided one, and in the second case it is the only left, right and
+    two-sided neutral element. The product of l and r is evaluated twice, as in the prose. The closing remark on
+    naming monoids has no formal content beyond the first consequence.'

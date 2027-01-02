@@ -16,3 +16,13 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The groups $U_2(\mathbb{F}_p)$ and $U_3(\mathbb{F}_p)$ are the upper unitriangular groups of that definition.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: '$\mathbb{F}_p$ is the prime residue field used in the calculations of element orders.'
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Both parts ask for the order of elements of $U_2(\mathbb{F}_p)$ and $U_3(\mathbb{F}_p)$.

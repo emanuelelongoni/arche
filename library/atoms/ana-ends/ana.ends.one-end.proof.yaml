@@ -1,0 +1,54 @@
+id: ana.ends.one-end.proof
+kind: proof
+cluster: ana-ends
+status: draft
+title: Integrate twice
+gist: Two integrations turn the equation into one of Volterra, which has exactly one solution.
+body: |-
+  *The argument*
+
+  *Step 1.* The claim holds for $c=a$ and real data. A function $u$ is a solution exactly if it is continuous and $p(x)u'(x)=p(a)B+\int_a^x(qu-f)\,ds$ with $u(a)=A$. Divide by $p$ and integrate once more. This is the same as
+  $$u(x)=g(x)+\int_a^xK(x,s)u(s)\,ds,\qquad K(x,s)=q(s)\int_s^x\frac{dr}{p(r)},$$
+  where $g(x)=A+\int_a^x\frac1{p(r)}\bigl(p(a)B-\int_a^rf\bigr)dr$. For the inner integral over $s\le r\le x$ the order of integration was exchanged. The functions $g$ and $K$ are continuous. By [[ana.contract.volterra]] there is exactly one continuous $u$. By its equation $pu'$ has a continuous derivative, and so has $u'$, since $p$ has one and is not $0$.
+
+  *Step 2.* The claim holds in general. For complex data solve for the real and the imaginary parts. For $c=b$ replace $x$ by $a+b-x$. For $a<c<b$ solve on $[a,c]$ and on $[c,b]$. The two pieces have the same value and slope at $c$, and by the equation the same second derivative.
+
+  *Step 3.* The dimensions are right. For $f=0$ the map $u\mapsto(u(a),u'(a))$ is linear, and it is a bijection to $\mathbb C^2$ by the second step. The condition describes a line in $\mathbb C^2$. If $\alpha,\beta$ are real, the solution with $u(a)=-\beta$ and $u'(a)=\alpha$ is real, satisfies the condition and is not $0$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/two-ends.yaml
+  original: true
+references: []
+proves: ana.ends.one-end
+requires:
+- atom: ana.ends.one-end
+  capability: read
+  reason: Know the claim.
+- atom: ana.contract.volterra
+  capability: apply
+  reason: Solve the integral equation.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The claim holds for $c=a$ and real data.
+  title: From the left end
+- id: s2
+  output: The claim holds in general.
+  title: From any point
+  after:
+  - s1
+- id: s3
+  output: The dimensions are right.
+  title: Count the solutions
+  after:
+  - s2
+hypotheses:
+- hypothesis: $p$ is positive
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Astra/AnaEndsTwoEnds2/Initial.lean
+  declaration: Arche.Lessons.Astra.AnaEndsTwoEnds2.Initial.certificate
+  scope: Complex IVP anywhere, continuous second derivative, linear bijective initial coordinates, one-dimensional
+    constraint in these coordinates and nonzero real witness. Volterra construction and ODE uniqueness.

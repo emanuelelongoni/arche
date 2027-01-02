@@ -39,3 +39,13 @@ references:
 - grp.free.tietze
 - grp.free.tietze-moves-preserve-the-group
 - grp.free.trefoil-two-presentations
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: All four groups are given by generators and relators, and the computations use the relations of $B$, $T$, $K$ and $L$ to rewrite words.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The expansions $b^{-1} a = (xy)^{-1}(xyx)$ and $a^{-1} b^2 = (xyx)^{-1}(xy)(xy) = x^{-1}y^{-1}x^{-1}\,x\,y\,x\,y$ use the rule for the inverse of a product.
+- atom: grp.free.tietze-moves-preserve-the-group
+  capability: apply
+  reason: The summary says each of the four kinds of step keeps the group, and this theorem is the stated common justification.

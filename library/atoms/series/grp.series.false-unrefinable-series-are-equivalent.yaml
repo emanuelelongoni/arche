@@ -12,3 +12,10 @@ source:
   last: 513
 references:
 - grp.series.composition-iff-unrefinable
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The claim is about two subnormal series that cannot be properly refined, so the definition of subnormal series is required.
+- atom: grp.series.refinement
+  capability: read
+  reason: The claim uses proper refinement and equivalence of subnormal series, both defined through refinement of series.

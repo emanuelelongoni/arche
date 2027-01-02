@@ -1,0 +1,29 @@
+id: fld.radical.real-by-real
+kind: statement
+cluster: fld-radicals
+status: draft
+title: Real radicals do no more than square roots
+gist: If all roots of an irreducible equation are real and one of them can be written with real radicals of any
+  order, then all of them can be written with real square roots.
+body: |-
+  Let $K$ be a subfield of $\mathbb R$, let $f$ be an irreducible polynomial over $K$ whose complex roots are all real, and let $L\subseteq\mathbb R$ be the splitting field of $f$ over $K$. The following are equivalent.
+
+  (a) There are fields $K=K_0\subseteq K_1\subseteq\cdots\subseteq K_m\subseteq\mathbb R$ with $K_i=K_{i-1}(a_i)$ and $a_i^{n_i}\in K_{i-1}$ for some $n_i\ge1$, such that $K_m$ contains a root of $f$.
+
+  (b) The degree $[L:K]$ is a power of $2$.
+
+  (c) There are fields $K=L_0\subseteq L_1\subseteq\cdots\subseteq L_k=L$ in which $L_i$ arises from $L_{i-1}$ by adjoining the square root of a positive element of $L_{i-1}$.
+
+  So if the degree of $f$ is not a power of $2$, no root of $f$ can be written with real radicals.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.correspondence
+  capability: read
+  reason: Fields and subgroups.
+relations:
+- relation: generalises
+  target: fld.inverse-galois.casus
+  reason: A cubic is the case of degree three, where the group has three or six elements.

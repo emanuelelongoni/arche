@@ -42,19 +42,17 @@ references:
 - grp.solvable.derived-subgroup
 annotations:
   uses_note:
-  - '[[grp.free.von-dyck]], [[grp.foundations.check-on-generators]], [[grp.solvable.derived-subgroup]],
-    [[grp.homs.quotient-universal-property]].'
+  - '[[grp.free.von-dyck]], [[grp.foundations.check-on-generators]], [[grp.solvable.derived-subgroup]], [[grp.homs.quotient-universal-property]].'
   packaging:
   - Direct; statement 3 by mutually inverse homomorphisms.
 requires:
 - atom: grp.free.von-dyck
   capability: apply
-  reason: Identify permissible generator assignments, uniqueness, and which of the resulting homomorphisms
-    are surjective.
+  reason: Identify permissible generator assignments, uniqueness, and which of the resulting homomorphisms are surjective.
 - atom: grp.foundations.abelian-group
   capability: apply
-  reason: Regroup a word by its exponent sums in an abelian target and identify a group with commuting
-    generators as abelian.
+  reason: Regroup a word by its exponent sums in an abelian target and identify a group with commuting generators
+    as abelian.
 - atom: grp.solvable.derived-subgroup
   capability: apply
   reason: Put the derived subgroup inside the kernel of every map to an abelian group.
@@ -66,5 +64,9 @@ requires:
   reason: Pass the homomorphism to the abelianisation.
 - atom: grp.homs.determined-on-generators
   capability: apply
-  reason: Make the two maps from commuting-generator presentation and abelianisation inverse by checking
-    the generators.
+  reason: Make the two maps from commuting-generator presentation and abelianisation inverse by checking the generators.
+lean:
+  path: lean/Arche/Lessons/Astra/FreeVonDyck1/Homs.lean
+  declaration: Arche.Lessons.Astra.FreeVonDyck1.Homs.certificate
+  scope: Restriction bijection and onto criterion, integer exponent equations for additive targets, commuting presentation
+    and projection with derived kernel and quotient isomorphism.

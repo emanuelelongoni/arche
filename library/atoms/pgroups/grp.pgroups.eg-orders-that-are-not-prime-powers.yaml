@@ -7,7 +7,7 @@ body: |-
 
   - *Composite orders.* $A_4$, of order $12$, has no subgroup of order $6$ ([[grp.zoo.a4-subgroup-lattice]]), and $S_4$ has four ([[grp.zoo.s4-subgroups]]). For an order that is not a prime power no congruence of this kind holds: $4$ is $0$ modulo $2$, and $0$ is $0$ modulo both $2$ and $3$.
   - *Prime power orders in groups that are not $p$-groups.* $S_4$ has $9$ subgroups of order $2$, $7$ of order $4$, $3$ of order $8$ and $4$ of order $3$; $A_4$ has $3$ of order $2$, $1$ of order $4$ and $4$ of order $3$ ([[grp.zoo.s4-subgroups]], [[grp.zoo.a4-subgroup-lattice]]). Each is $1$ modulo the prime. For order $p$ this is [[grp.pgroups.counting-elements-of-order-p]], and for the largest power of $p$ it is the Sylow count [[grp.sylow.counting]]. That it holds for every power of $p$ dividing $|G|$, in every finite group, is a theorem of Frobenius that this library does not prove; Exercise 18 explores it.
-  - *Normal subgroups need the $p$-group.* $S_3$ has three subgroups of order $2$ (odd, as [[grp.pgroups.counting-elements-of-order-p]] says), and none of them is normal: conjugating $(1\,2)$ by $(1\,3)$ gives $(2\,3)$. So $\nu_1 = 0$ for $p = 2$, and [[grp.pgroups.counting-normal-subgroups]] fails when the hypothesis that $|G|$ is a power of $p$ is dropped. The conjugation step of Proof B breaks as well: here $s_1 = 3$ and $\nu_1 = 0$ are not congruent modulo $2$, because the three subgroups of order $2$ form one orbit of conjugation, of size $3$, prime to $2$.
+  - *Normal subgroups need the $p$-group.* $S_3$ has three subgroups of order $2$ (odd, as [[grp.pgroups.counting-elements-of-order-p]] says), and none of them is normal: conjugating $(1\,2)$ by $(1\,3)$ gives $(2\,3)$. So $\nu_1 = 0$ for $p = 2$, and [[grp.pgroups.counting-normal-subgroups]] fails when the hypothesis that $|G|$ is a power of $p$ is dropped. The conjugation step of the conjugation proof breaks as well: here $s_1 = 3$ and $\nu_1 = 0$ are not congruent modulo $2$, because the three subgroups of order $2$ form one orbit of conjugation, of size $3$, prime to $2$.
 source:
   path: lessons/groups/pgroups/08-counting-subgroups.md
   first: 341
@@ -18,3 +18,22 @@ references:
 - grp.sylow.counting
 - grp.zoo.a4-subgroup-lattice
 - grp.zoo.s4-subgroups
+requires:
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: It supplies the assertion that $A_4$ has no subgroup of order $6$ and its counts $3$, $1$ and $4$ of subgroups of orders $2$, $4$ and $3$.
+- atom: grp.zoo.s4-subgroups
+  capability: apply
+  reason: It gives the counts $9$, $7$, $3$ and $4$ of subgroups of $S_4$ of orders $2$, $4$, $8$ and $3$ and the four subgroups of order $6$.
+- atom: grp.pgroups.counting-elements-of-order-p
+  capability: apply
+  reason: It gives the congruence modulo $p$ for subgroups of order $p$ and hence the parity of the three subgroups of order $2$ in $S_3$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: For the largest power of $p$ it gives the Sylow count congruence illustrated by the same subgroup numbers.
+- atom: grp.pgroups.counting-normal-subgroups
+  capability: apply
+  reason: 'The example shows its $p$-group hypothesis cannot be dropped: here $s_1=3$ and $\nu_1=0$ are not congruent modulo $2$.'
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: It relabels $(1\,2)$ as $(2\,3)$ under conjugation by $(1\,3)$, and applying the same formula to the other two transpositions moves each of the three subgroups of order $2$, so none is normal.

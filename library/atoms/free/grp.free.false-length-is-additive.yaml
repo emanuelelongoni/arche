@@ -11,3 +11,13 @@ source:
   first: 464
   last: 472
 references: []
+requires:
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The claim uses the length $\ell(u)$ of words, so the reader needs the definition of the length of a word.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The claim is restricted to reduced words $u$ and $v$, so the definition of a reduced word is needed.
+- atom: grp.free.reduced-words
+  capability: read
+  reason: The phrase the reduced form of $uv$ needs the fact that a word has a unique reduced form.

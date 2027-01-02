@@ -47,5 +47,12 @@ requires:
   reason: Use inverses of letters and reverse their order to compute the formal word inverse.
 - atom: grp.foundations.monoid
   capability: apply
-  reason: Recognise the associative operation with an identity and use the definition of an invertible
-    element.
+  reason: Recognise the associative operation with an identity and use the definition of an invertible element.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeWords2/WordMonoid.lean
+  declaration: Arche.Lessons.GroupProofs.FreeWords2.WordMonoid.word_monoid
+  scope: All five statements, for words as lists over any set and, in the last one, over the letters x and their
+    formal inverses. Associativity and cancellation are proved by comparing the letters in each place, non-commutativity
+    by the first letter and the statement on invertible elements by the length, as in the text. For cancellation
+    on the right the places are counted from the left, once the lengths are known to agree, and not from the right-hand
+    end.

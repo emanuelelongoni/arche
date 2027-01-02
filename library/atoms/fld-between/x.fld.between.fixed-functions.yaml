@@ -1,0 +1,29 @@
+id: x.fld.between.fixed-functions
+kind: problem
+cluster: fld-between
+status: draft
+title: Functions that two substitutions leave alone
+gist: Fixed fields are found from their degree and an orbit sum, and orbit sums that vanish are met.
+body: |-
+  (a) Let $L=\mathbb Q(x)$, let $\sigma$ be the substitution $x\mapsto-x$ and $\tau$ the substitution $x\mapsto\frac1x$. Find a generator over $\mathbb Q$ for the field that $\sigma$ fixes, for the field that $\tau$ fixes, and for the field that both fix.
+
+  (b) Let $T(a)$ be the sum of the images of $a$ under all automorphisms in the group. What is $T(x)$ in the third case?
+
+  (c) Let $L$ be the field with four elements and $G$ its group of automorphisms. For which $a$ is $T(a)=1$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.artin
+  capability: apply
+  reason: The degree over the fixed field is the order of the group.
+- atom: fld.between.orbit-sum
+  capability: apply
+  reason: Orbit sums give fixed elements.
+exercises:
+- atom: fld.galois.artin
+  capability: apply
+cue: named
+difficulty:
+- idea

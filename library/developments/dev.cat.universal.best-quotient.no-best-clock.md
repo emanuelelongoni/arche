@@ -5,6 +5,8 @@ status: draft
 commission: the reading "no-best" of the inquiry "best-solution" in docs/proposals/levels, lane categories of docs/commissions/first-readings/README.md
 checks: dev.cat.universal.best-quotient.no-best-clock/checks/
 mathematics: dev.cat.universal.best-quotient.no-best-clock/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -65,6 +67,10 @@ The second point is a problem at the end, for subgroups. For products it goes in
 
 Now look at the finite groups again. Subgroups of finite groups are finite, and so are products of two, or of a hundred. But *an infinite product* of groups with at least two elements is infinite. By the second and the third point, then, some group has no best finite quotient. For $\mathbb{Z}$ the $M$ are the $n\mathbb{Z}$ with $n \ge 1$, and their intersection contains only $0$. All clocks together forget nothing of an integer. The image of $\mathbb{Z}$ in the product of all clocks is $\mathbb{Z}$ itself, and this is no clock.
 
+::proofs one-more-hour
+
+::live cat-universal/clocks
+
 ::drills conditions
 
 ## What an equation can do
@@ -115,7 +121,7 @@ For the first one try $\mathbb{Z}/2 \times \mathbb{Z}/2$, and count its homomorp
 1. Not every group has one. Let $V = \mathbb{Z}/2 \times \mathbb{Z}/2$, and suppose that $u : V \to X$ is universal, with $X$ cyclic. Then there are as many homomorphisms from $V$ to the cyclic group $\mathbb{Z}/2$ as from $X$ to it. From $V$ there are at least three, the two projections and the one that sends everything to $0$. But a homomorphism from the cyclic group $X$ is known by the image of one generator, so there are at most two. That is a contradiction.
 2. Every group has one. The condition holds in each subgroup if it holds in the group. And if an element of a product has finite order, so has each of its entries. So each entry is neutral, and so is the element.
 
-The second condition is not an equation. It says: *if* $x^n = e$ for some $n \ge 1$, *then* $x = e$. A sentence of this kind, "if these equations hold, then that one holds", required of all elements, still passes to subgroups and products.
+The second condition is not an equation. It says: *if* $x^n = e$ for some $n \ge 1$, *then* $x = e$. A sentence of this kind, "if these equations hold, then that one holds", required of all elements, still passes to subgroups and products. In a subgroup one calculates as in the group. And if the first equations hold in a product, they hold in each place, so the last one holds in each place too.
 :::
 
 :::write subgroup proof | What a surjective arrow needs

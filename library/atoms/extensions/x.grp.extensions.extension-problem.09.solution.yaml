@@ -21,6 +21,16 @@ references:
 - grp.extensions.false-isomorphic-middle-groups-equivalent
 - grp.homs.aut-of-cyclic
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: To see that replacing $\pi$ by $-\pi$ still gives an extension and to test equivalence, the solution uses the defining maps and conditions of an extension.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The proof treats $-\pi$ as a surjective homomorphism and compares its kernel with $n\mathbb{Z}$, so the kernel terminology is needed.
+- atom: grp.zoo.z-automorphisms
+  capability: apply
+  reason: The statement that every homomorphism $\theta\colon\mathbb{Z}\to\mathbb{Z}$ has the form $x\mapsto kx$ is the classification of homomorphisms out of $\mathbb{Z}$.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]].'

@@ -13,3 +13,21 @@ source:
 refutes: grp.zoo.false-elements-of-simple-groups-are-conjugate-to-their-inverses
 references:
 - grp.zoo.psl2-f7-classes-and-simplicity
+requires:
+- atom: grp.zoo.psl2-f7-classes-and-simplicity
+  capability: apply
+  reason: It states that the elements of order $7$ form two classes and that $t$ and $t^{-1}$ lie in different ones.
+- atom: grp.homs.simple-abelian-iff-cyclic-prime-order
+  capability: apply
+  reason: A simple abelian group would be cyclic of prime order, so $PSL_2(\mathbb{F}_7)$ is non-abelian.
+- atom: grp.cosets.conjugate
+  capability: apply
+  reason: Different conjugacy classes mean that $t$ and $t^{-1}$ are not conjugate.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B1.lean
+  declaration: Arche.Lessons.Sol.L8.B1.elements_not_conjugate_to_inverses
+  scope: PSL_2(F_7) is simple, non-abelian, and the class of the upper unitriangular matrix has order 7 and is not
+    conjugate to its inverse, so the claim is false. Also the SL_2 shape of a conjugating matrix over any field,
+    the lack of a square root of -1 mod 7, the traces 2 and -2, and for p congruent to 1 mod 4 a square root and
+    a conjugator in SL_2(F_p). The isomorphism PSL_2(F_5) with A_5 and the class list cited from another atom are
+    not restated.

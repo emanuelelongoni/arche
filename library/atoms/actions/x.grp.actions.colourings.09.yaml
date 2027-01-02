@@ -14,3 +14,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The same colourings are identified by the eight symmetries of a square, which are the elements of this group and act on the board cells.
+- atom: grp.actions.colouring-action
+  capability: read
+  reason: The colourings of the cells are functions to the two colours, and the question asks for their classes under the square symmetries.

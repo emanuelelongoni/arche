@@ -13,6 +13,13 @@ source:
 references:
 - grp.products.cancellation
 - grp.products.cancellation-forms-equivalent
+requires:
+- atom: grp.products.cancellable
+  capability: read
+  reason: The quoted phrase that every group is cancellable names the property defined for groups in direct products, and the displayed condition spells it out.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The condition compares $A \times G$ with $B \times H$, so the definition of the direct product is used.
 relations:
 - relation: same-idea-as
   target: grp.series.false-cancellation-in-all-groups

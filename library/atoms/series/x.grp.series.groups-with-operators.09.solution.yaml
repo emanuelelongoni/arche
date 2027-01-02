@@ -36,6 +36,34 @@ references:
 - tech.pin-down-a-map-by-generator-images
 - tech.search-the-small-groups-first
 - x.grp.series.groups-with-operators.01
+requires:
+- atom: grp.homs.characteristic-subgroup
+  capability: apply
+  reason: The subgroups are sorted by whether every automorphism maps them into themselves.
+- atom: grp.homs.fully-invariant-subgroup
+  capability: apply
+  reason: The smallest of the three classes consists of the subgroups that every endomorphism maps into itself.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: Endomorphisms of $D_4$ are built by choosing images of $r$ and $s$ that satisfy the defining relations.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: It provides the ten subgroups of $D_4$ and which of them are normal.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: Part (b) checks each group of order less than $8$ in turn, using the complete list.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A cyclic group has one subgroup of each order dividing its order, which makes every subgroup of it fully invariant.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: It gives that the normal subgroups of $S_3$ are $1$, $A_3$ and $S_3$.
+- atom: grp.classification.order-8
+  capability: apply
+  reason: The claim about $D_4$ among the groups of order $8$ goes through all five of them.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: The check for $Q_8$ starts from the list of its six subgroups.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]] (the endomorphisms of $D_4$ by the images of $r$ and

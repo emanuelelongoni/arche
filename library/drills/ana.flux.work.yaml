@@ -1,0 +1,97 @@
+owner: ana.flux.work
+piles:
+- name: recognise
+  title: Has it a height?
+  show: 2
+  place: after the table of settings
+  note: '*One closed way with a gain is enough to say no.* To say yes, find the function.'
+  items:
+  - id: ana.flux.work/rates
+    marks:
+      purpose: cycle-condition
+      capability: apply
+      about:
+      - ana.flux.work
+      needs: []
+      world: money
+      load: 1
+      belief: It can be chosen freely.
+    form: numbers
+    question: One euro buys $1.2$ dollars, and one dollar buys $150$ yen. How many yen must one euro buy, if no round brings a gain or a loss?
+    answer: 180
+    explanation: The way over the dollar gives $1.2 \cdot 150$. In logarithms the rates must add up to $0$ on the closed way.
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.flux.work/which-gradient
+    marks:
+      purpose: recognise-a-gradient
+      capability: recognise
+      about:
+      - ana.flux.work
+      needs: []
+      world: plane
+      load: 1
+      belief: Each field with a simple formula is one.
+    form: choice
+    question: Which of these fields on the plane are gradients?
+    many: true
+    options:
+    - $(x, y)$
+    - $(y, -x)$
+    - $(xy, xy)$
+    - $(y\,e^{xy}, x\,e^{xy})$
+    notes:
+    - ''
+    - Go round the origin.
+    - Compare the derivatives.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: They are the gradients of $\frac{x^2 + y^2}2$ and of $e^{xy}$. For the others the test with the derivatives fails.
+    lean:
+      status: open
+      scope: To be written.
+- name: potential
+  title: Use the height
+  show: 2
+  place: after the field on a body
+  note: '*Find $f$ once, and every work is a difference.*'
+  items:
+  - id: ana.flux.work/speed
+    marks:
+      purpose: energy-and-speed
+      capability: apply
+      about:
+      - ana.flux.work
+      needs: []
+      world: plane
+      load: 1
+      belief: One must know the way.
+    form: numbers
+    question: A body with the mass $2$ starts at rest at $(0, 0)$. The force on it is the gradient of $f(x, y) = 8x + xy$. How fast is it when it passes
+      through $(2, 0)$, if it does?
+    answer: 4
+    explanation: The work is $f(2, 0) - f(0, 0) = 16$, and this is $\frac m2v^2 = v^2$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.flux.work/back-again
+    marks:
+      purpose: round-with-a-gain
+      capability: explain
+      about:
+      - ana.flux.work
+      needs: []
+      world: plane
+      load: 1
+      belief: It depends on where the circle lies.
+    form: yesno
+    question: A force on the plane without the origin does the work $5$ on one circle round the origin. Can its work be $0$ on every way that starts and
+      ends at $(1, 0)$?
+    answer: false
+    explanation: Go from $(1, 0)$ to the circle, once round and back on the same way. The ways there and back cancel, and $5$ is left.
+    lean:
+      status: open
+      scope: To be written.

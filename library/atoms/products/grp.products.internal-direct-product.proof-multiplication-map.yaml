@@ -3,7 +3,7 @@ kind: proof
 cluster: products
 status: draft
 body: |-
-  **Proof A of the recognition theorem: the multiplication map.**
+  **Proof of the recognition theorem: the multiplication map.**
 
   *Idea.* Because $H$ and $K$ commute elementwise, $(h, k) \mapsto hk$ is a homomorphism; its kernel is a copy of $H \cap K$ and its image is $HK$.
 
@@ -46,6 +46,14 @@ annotations:
     [[grp.homs.homomorphism]].'
   packaging:
   - 'Direct: an explicit map, checked to be a homomorphism, injective and surjective.'
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: In $A \times B$ the two coordinate subgroups are normal, meet in the identity and fill the group. The
+    isomorphism $\theta$ carries all three facts to their images $H$ and $K$ in $G$.
+  distance: 1
+  span:
+  - coordinate-factors
+  - transport
 requires:
 - atom: grp.products.normal-trivial-intersection-commute
   capability: apply

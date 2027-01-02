@@ -19,3 +19,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Parts (a) and (c) ask for a normal subgroup, while part (b) contrasts this with an arbitrary subgroup.
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis fixes the index of $K$, and each part asks for a subgroup of a specified index.

@@ -20,6 +20,10 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: The proof uses walks, closed walks, cycles, components and neighbours, and shortens an odd closed walk to an odd cycle.
 proves: comb.graphs.bipartite
 parts:
 - id: idea
@@ -37,6 +41,19 @@ steps:
   output: If there is no odd cycle, there is a colouring.
   title: The colouring
   after:
+  - s2
+techniques:
+- atom: tech.let-the-conditions-force-it
+  citation: Neighbours must differ, so the colour of one vertex forces the colours along every walk. A vertex gets
+    its colour from the parity of a walk to it, and without odd cycles no two walks disagree.
+  distance: 1
+  span:
+  - s3
+- atom: tech.choose-an-extremal-object
+  citation: Among the closed walks of odd length a shortest one is taken. If it met a vertex twice, it would fall
+    into two closed walks, and one of them would be odd and shorter. So it is a cycle.
+  distance: 1
+  span:
   - s2
 lean:
   path: lean/Arche/Lessons/Graphs/Bipartite.lean

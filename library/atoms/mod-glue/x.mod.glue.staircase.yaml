@@ -1,0 +1,32 @@
+id: x.mod.glue.staircase
+kind: problem
+cluster: mod-glue
+status: draft
+title: Staircases
+gist: Find the middle group for each homomorphism from Z/6 to the fractions modulo 1, compute all six terms for
+  groups of order two, and decide by an extension whether a map lifts.
+body: |-
+  (a) Let $\chi:\mathbb Z/6\to\mathbb Q/\mathbb Z$ send $k$ to the class of $\frac{ak}6$. Find $\ker\chi$ and the middle group $E_\chi$ for $a=0,1,2,3$. Which rule $6x=\dots$ belongs to $\chi$?
+
+  (b) Find all maps in the sequence of six terms for $M=\mathbb Z/2$ and $0\to\mathbb Z/2\to\mathbb Z/4\to\mathbb Z/2\to0$.
+
+  (c) Let $f:\mathbb Z/4\to\mathbb Z/2$ be the reduction. Can it be lifted along $\mathbb Z/8\to\mathbb Z/2$? Along $\mathbb Z/4\to\mathbb Z/2$? What are the two extensions of pairs?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.glue.characters
+  capability: apply
+  reason: Extensions by the integers.
+- atom: mod.glue.six
+  capability: apply
+  reason: The six terms.
+exercises:
+- atom: mod.glue.characters
+  capability: apply
+- atom: mod.glue.six
+  capability: apply
+cue: named
+difficulty:
+- length

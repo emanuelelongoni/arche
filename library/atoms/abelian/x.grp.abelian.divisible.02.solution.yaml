@@ -28,6 +28,16 @@ references:
 - grp.products.crt
 - tech.argue-one-prime-at-a-time
 - tech.bezout-on-exponents
+requires:
+- atom: grp.abelian.torsion-primary-decomposition
+  capability: apply
+  reason: It decomposes the element $x=\overline{17/90}$ of order $90=2\cdot9\cdot5$ into its primary components and ensures the three fractions are unique.
+- atom: grp.abelian.torsion-primary-decomposition.proof-bezout-on-the-order
+  capability: apply
+  reason: The proof gives the component formula using $q_1=45$, $q_2=10$ and $q_3=18$, so $45x$, $-80x$ and $36x$ are the required summands.
+- atom: grp.zoo.q-mod-z-torsion
+  capability: apply
+  reason: It establishes that $\overline{17/90}$ has order $90$ in $\mathbb{Q}/\mathbb{Z}$, which fixes the primes $2$, $3$ and $5$ and the three $q_i$.
 annotations:
   technique_note:
   - '[[tech.bezout-on-exponents]], [[tech.argue-one-prime-at-a-time]].'

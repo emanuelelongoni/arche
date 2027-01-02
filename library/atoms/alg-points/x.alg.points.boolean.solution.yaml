@@ -1,0 +1,50 @@
+id: x.alg.points.boolean.solution
+kind: solution
+cluster: alg-points
+status: draft
+title: One point more
+gist: Besides the numbers there is one more point, the algebra is countable and infinite, and the additional point
+  goes to itself.
+body: |-
+  *The answer*
+
+  (a) For each $n\in\mathbb N$ the set $F_n$ of the $U\in B$ with $n\in U$, and the set $F_\infty$ of all $U$ with a finite complement. (c) $F_n\mapsto F_{g(n)}$ and $F_\infty\mapsto F_\infty$.
+
+  *The argument*
+
+  *Step 1.* These are ultrafilters. Let $F$ be any ultrafilter. If $F$ contains a finite set, choose one $U\in F$ with the smallest number of elements. It is not empty. If it had two different elements $m$ and $n$, then $\{m\}$ or its complement would belong to $F$, and $\{m\}$ or $U\setminus\{m\}$ would be a smaller set in $F$. So $U=\{n\}$, and $F$ contains all sets with $n$. So $F_n\subseteq F$, and two ultrafilters that contain each other are equal. If $F$ contains no finite set, it contains all sets with a finite complement, and $F=F_\infty$.
+
+  *Step 2.* There are countably many finite sets of numbers, so $B$ is countable, and it is infinite. The set of all subsets of a finite set is finite, and that of an infinite set is not countable.
+
+  *Step 3.* If $U$ is finite, so is $g^{-1}(U)$. If $U$ has a finite complement, the complement of $g^{-1}(U)$ is the inverse image of this one, so it is finite. Inverse images respect unions, intersections and complements. The map that belongs to it by [[alg.points.stone-round]] sends $F$ to the set of the $U$ with $g^{-1}(U)\in F$. For $F_n$ this says $g(n)\in U$. For $F_\infty$ it says that the complement of $g^{-1}(U)$ is finite. This holds if the complement of $U$ is finite, and so $F_\infty$ is contained in the image and equal to it. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.alg.points.boolean
+requires:
+- atom: alg.points.stone-round
+  capability: apply
+  reason: The map that belongs to a homomorphism.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: These are ultrafilters.
+  title: The points
+- id: s2
+  output: There are countably many finite sets of numbers, so $B$ is countable, and it is infinite.
+  title: Countable
+- id: s3
+  output: If $U$ is finite, so is $g^{-1}(U)$.
+  title: The map
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N9Points/Stone.lean
+  declaration: Arche.Lessons.Next.N9Points.Stone.boolean_solution
+  scope: All three parts by the steps of the prose; it is added that the ultrafilters F_n and F_infinity are different
+    from each other. In (b) an isomorphism is one of ordered sets, which is the same as one of Boolean algebras.

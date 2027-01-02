@@ -20,9 +20,13 @@ references:
 - grp.homs.units-mod-power-of-two
 - grp.sylow.sylow-of-gl
 - tech.expand-one-plus-nilpotent-binomially
+requires:
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The repaired conclusion that the class of $3$ has order $2^{e-2}$ modulo $2^e$ identifies the least positive exponent giving $1$.
 annotations:
   technique_note:
   - '[[tech.expand-one-plus-nilpotent-binomially]].'
   related_uses:
-  - The same expansion, done correctly, is the proof of [[grp.homs.powers-near-one]] and Proof B of [[grp.homs.units-mod-power-of-two]];
+  - The same expansion, done correctly, is the proof of [[grp.homs.powers-near-one]] and the repeated-squaring proof of [[grp.homs.units-mod-power-of-two]];
     for matrices it gives the order of a unitriangular matrix ([[grp.sylow.sylow-of-gl]]).

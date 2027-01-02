@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The group $A$ is assumed to be abelian.
+- atom: grp.foundations.additive-and-multiplicative-notation
+  capability: read
+  reason: The group is written additively, so expressions such as $ma$ and $mn\cdot a$ are read in additive notation.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The conclusion $A=A[m]\oplus A[n]$ internally is an internal direct-product statement for the two subgroups.

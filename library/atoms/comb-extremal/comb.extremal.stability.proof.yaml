@@ -19,6 +19,16 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: The proof chooses a vertex of greatest degree $\Delta$, its neighbour set $A$, and counts the edges within $B$ and incident with $B$.
+- atom: comb.walks.names
+  capability: read
+  reason: After removing the edges within $B$, every edge joins $A$ and $B$, which is the two-part form that makes the remaining graph bipartite.
+- atom: ana.ineq.amgm-two
+  capability: apply
+  reason: The estimate $(n-\Delta)\Delta\le\frac{n^2}4$ is the two-number product bound of this inequality.
 proves: comb.extremal.stability
 parts:
 - id: idea

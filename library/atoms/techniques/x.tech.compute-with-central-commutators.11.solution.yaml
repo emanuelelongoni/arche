@@ -21,6 +21,19 @@ references:
 - grp.solvable.central-commutator-powers
 - grp.solvable.commutator-identities
 - tech.compute-with-central-commutators
+requires:
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: It verifies line B as the product rule for commutators and supplies the identities used when conjugation is removed in E.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The argument uses the convention $[x,y]=xyx^{-1}y^{-1}$ and computes $[r,s]=r^2$ as a commutator.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Centrality of $[r,s]=r^2$ and the removal of conjugation in E both use the centre.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The pair $r$ and $s$ in $D_4=\langle r,s\rangle$ supplies the computation showing that $r$ and $s$ do not commute while $[r,s]=r^2$ is central.
 annotations:
   technique_note:
   - '[[tech.compute-with-central-commutators]], together with an induction on $m$.'

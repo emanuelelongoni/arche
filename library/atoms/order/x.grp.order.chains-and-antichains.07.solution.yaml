@@ -30,6 +30,22 @@ references:
 - grp.order.maximal-subgroup-exists
 - grp.order.union-of-chain-of-subgroups
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.order.union-of-chain-of-subgroups
+  capability: apply
+  reason: The affirmative answers for normality, commutativity and p-power element orders are read off from the corresponding clauses of the theorem on unions of chains of subgroups.
+- atom: grp.order.subgroups-form-a-chain
+  capability: apply
+  reason: The counterexamples use the Prüfer $2$-group and its cyclic subgroups $P_n$, whose description and chain structure come from that entry.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: It is claimed that each $P_n$ is cyclic while $P$ is not cyclic, the latter following because $P$ is not finitely generated.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The proof that $P$ is not finitely generated uses what it means for finitely many elements to generate a group.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The sentence that finitely many elements generate a subgroup of some $P_n$ uses that the generated subgroup lies in every subgroup containing those elements.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]]: the four failures are found in the Prüfer group and in $\mathbb{Q}$,

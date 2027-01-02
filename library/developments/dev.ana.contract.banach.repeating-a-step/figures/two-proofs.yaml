@@ -1,0 +1,41 @@
+# How the two proofs of the reading hang together (web/lib/proofmap.ts). A strut from below says that the statement above
+# uses the one below.
+alt: >-
+  Two proofs that a contraction of a complete space has a fixed point, drawn as two stems. The left one follows a walk, whose places converge.
+  The right one collects points that hardly move, which lie close together. Both use that the point after n steps moves by at most
+  q to the n times the first step, and both stand on one factor q < 1 and a complete space that is not empty.
+caption: 'Both proofs use the walk. The first asks where it goes. The second only takes from it that some points move very little, and any other points like that would do as well.'
+height: {wide: 660, narrow: 740}
+ground: {wide: 510, narrow: 584}
+rooms:
+  goal:
+    text: 'Some point $p$ has $Tp = p$'
+    wide: [50, 50, 44, 70]
+    narrow: [50, 46, 76, 66]
+    tone: goal
+  walk:
+    text: '**The walk**<br>the places $T^n x$<br>converge'
+    wide: [22, 206, 32, 112]
+    narrow: [22, 206, 41, 126]
+  still:
+    text: '**Those who hardly move**<br>they lie close<br>together, and close<br>in on a point'
+    wide: [77, 206, 34, 130]
+    narrow: [77, 206, 43, 150]
+  steps:
+    text: '$T^n x$ moves by at most<br>$q^n$ times what $x$ moves'
+    wide: [50, 390, 38, 88]
+    narrow: [50, 420, 70, 88]
+    tone: shared
+  ground:
+    text: 'one factor $q < 1$, and a<br>complete space, not empty'
+    wide: [50, 584, 48, 90]
+    narrow: [50, 664, 76, 92]
+    tone: ground
+struts:
+  - [walk, goal, 14, -20]
+  - [still, goal, 14, 20]
+  - [steps, walk, 12, -16]
+  - [steps, still, 12, 16]
+  - [ground, steps, 16, 0]
+  - [ground, walk, 12, -90]
+  - [ground, still, 12, 90]

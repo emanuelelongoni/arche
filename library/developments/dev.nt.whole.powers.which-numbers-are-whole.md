@@ -5,6 +5,8 @@ status: draft
 commission: the reading "which-numbers-are-whole" of the inquiry "whole-numbers" in docs/proposals/levels (lane numbers of docs/commissions/first-readings)
 checks: dev.nt.whole.powers.which-numbers-are-whole/checks/
 mathematics: dev.nt.whole.powers.which-numbers-are-whole/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: fld.extensions.one-element, capability: apply}
   - {atom: fld.extensions.minimal-polynomial, capability: read}
@@ -110,11 +112,17 @@ The number $\psi$ is the other root of $X^2 - X - 1$, so it is whole. Then $s = 
 But $\psi^{20}$ is tiny, about $0.00007$. So $\varphi^{20}$ is almost the integer $s = 15127$. In the same way $\varphi^k$ differs from the integer $\varphi^k + \psi^k$ only by $\psi^k$, and this tends to $0$.
 :::
 
+::live nt-whole/own-powers show=near
+
 :::atom nt.whole.number-field | Number fields and their whole numbers
 A *number field* is a field $K$ with $\mathbb Q \subseteq K \subseteq \mathbb C$ that has finite dimension over $\mathbb Q$. The algebraic integers in $K$ form a ring. It is called the *ring of integers* of $K$ and is written $\mathcal O_K$.
 :::
 
 That they form a *ring* means that sums, differences and products of whole numbers in $K$ are again whole numbers in $K$, and that $0$ and $1$ are among them. This is what we have just shown, since $-1$ is whole. And what we know about fractions says $\mathcal O_K \cap \mathbb Q = \mathbb Z$.
+
+:::aloud
+$\mathbb Q(\sqrt d)$ | Q adjoin the root of d
+:::
 
 ## One polynomial decides
 
@@ -186,6 +194,8 @@ Did your condition look at one equation, or at the powers, or at something else?
 
 ::drills powers
 
+::live nt-whole/own-powers show=denominators
+
 ## What one does not see
 
 If $\theta$ is whole, then so are all integer combinations of its powers. These are the numbers one can see. Are there others in the field $\mathbb Q(\theta)$, the smallest field that contains $\theta$? For $\theta = \sqrt d$ it consists of all $x + y\sqrt d$ with rational $x$ and $y$.
@@ -228,6 +238,8 @@ So here two numbers, $1$ and one more, generate everything. For larger fields it
 
 ::drills missed
 
+::live nt-whole/missed
+
 ## What carried the proofs
 
 :::pause
@@ -262,7 +274,7 @@ The coefficients are also rational, by the definition of $m$. So they are intege
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A fraction bar in the way a number is written says little. Ask what happens when one multiplies.
-- To see that a number is whole, look for a finite list that it sends into the integer combinations of this list.
+- To see that a number is whole, look for a finite list of numbers, not all $0$, that it sends into the integer combinations of this list.
 - To show that a number is an integer, show that it is whole and that it is rational.
 - To exclude all polynomials at once, look at the minimal one.
 - Before you say that you have found all whole numbers of a field, try fractions of those you know.

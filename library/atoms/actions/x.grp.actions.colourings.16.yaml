@@ -20,3 +20,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.actions.colouring-action
+  capability: read
+  reason: A proper colouring is a function on the beads satisfying a condition on neighbouring positions, so this defines the colourings being counted.
+- atom: grp.actions.necklace-count
+  capability: read
+  reason: The count is up to rotation of the $n$ beads, which is the necklace setting of this theorem.
+- atom: grp.cosets.euler-phi
+  capability: read
+  reason: The formula in the second claim uses Euler's function on divisors of $n$, whose meaning is fixed by this definition.

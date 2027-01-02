@@ -1,0 +1,27 @@
+id: grp.renaming.values
+kind: statement
+cluster: grp-renaming
+status: draft
+title: The number of values of a formula is an index
+gist: The number of different polynomials that arise from one by permuting its unknowns is the index of the group
+  that leaves it alone, and every group of permutations occurs in this way.
+body: |-
+  Let $K$ be a field and $n\ge1$. For a polynomial $f\in K[x_1,\dots,x_n]$ and $\sigma\in S_n$ let $\sigma f$ be the polynomial that one gets by writing $x_{\sigma(i)}$ for $x_i$, for all $i$. The different polynomials among the $\sigma f$ are called the *values* of $f$.
+
+  (a) The $\sigma\in S_n$ with $\sigma f=f$ form a subgroup $H$ of $S_n$, and the number of values of $f$ is the index of $H$.
+
+  (b) For every subgroup $H$ of $S_n$ there is a polynomial $f$ with $H=\{\sigma\in S_n:\sigma f=f\}$.
+
+  For example $x_1x_2+x_3x_4$ has three values for $n=4$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.actions.orbit-stabiliser-index
+  capability: read
+  reason: The size of an orbit is the index of a stabiliser.
+relations:
+- relation: illuminates
+  target: grp.permutations.small-index-in-sn
+  reason: So for n at least 5 a polynomial in n unknowns has one value, two values or at least n.

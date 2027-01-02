@@ -16,3 +16,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: lin.further.basis-size
+  capability: read
+  reason: The dimensions $k$ and $n-k$ in the proposed count are properties of subspaces measured by basis size.
+- atom: lin.spaces.sum
+  capability: read
+  reason: The definition of complement uses $W \cap U = 0$ and $W + U = \mathbb{F}_q^n$.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: It defines vector spaces and subspaces, so the $k$-dimensional subspace $W$ and the complementary subspace $U$ of the question are understood.

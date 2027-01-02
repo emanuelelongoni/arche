@@ -52,11 +52,36 @@ references:
 - grp.extensions.schur-lemma
 - tech.commute-with-an-irreducible-action
 - tech.take-the-trace
+requires:
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The notation $(V, \rho)$ and the statement that $T_V$ is a homomorphism of representations are read from the definition of a linear representation.
+- atom: grp.extensions.character
+  capability: read
+  reason: The class function $f$, its values $\overline{f(g)}$, the character $\chi_V$ and the inner product $\langle \chi_V, f \rangle$ are defined in the entry on character, class function and inner product.
+- atom: lin.bilinear.trace
+  capability: apply
+  reason: Taking traces gives $\lambda\dim V = \operatorname{tr}T_V = \sum_{g}\overline{f(g)}\,\chi_V(g)$, which uses linearity of trace and its value on $\lambda\,\mathrm{id}$.
+- atom: grp.extensions.schur-lemma
+  capability: apply
+  reason: Step 2 uses part 2 of Schur's lemma to conclude $T_V = \lambda\,\mathrm{id}$ when $V$ is irreducible.
+- atom: grp.extensions.complete-reducibility
+  capability: apply
+  reason: Step 3 decomposes $V = U_1 \oplus \dots \oplus U_k$ into irreducible invariant subspaces by complete reducibility.
+- atom: grp.extensions.character-determines-representation
+  capability: apply
+  reason: Part (b) uses part 4 of the theorem that a character determines the representation to know that $\chi_1, \dots, \chi_r$ are linearly independent.
+- atom: grp.extensions.character-orthogonality
+  capability: apply
+  reason: The calculation $\langle f, \chi_j \rangle = \langle a, \chi_j \rangle - \langle a, \chi_j \rangle = 0$ uses the orthogonality relations of irreducible characters.
+- atom: lin.further.basis-size
+  capability: apply
+  reason: The conclusion $r = k$ from a basis of the class-function space of dimension $k$ uses that all bases have the same number of elements.
 annotations:
   technique_note:
   - '[[tech.commute-with-an-irreducible-action]], [[tech.take-the-trace]].'
   related_uses:
-  - Proof A of orthogonality, [[grp.extensions.character-orthogonality.proof-average-a-linear-map-and-apply-schur]],
+  - The Schur-lemma proof of orthogonality, [[grp.extensions.character-orthogonality.proof-average-a-linear-map-and-apply-schur]],
     makes an operator commute with the action by summing over the group and then identifies it by Schur's
     lemma and a trace, as Steps 1 and 2 do; in [[grp.extensions.maschke-converse]] and in Step 4 here
     a statement about all representations is tested on the regular one; [[grp.abelian.orthogonality-relations]]

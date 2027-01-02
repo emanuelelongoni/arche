@@ -11,7 +11,7 @@ body: |-
 
   (c) $n_3$ divides $4$ and is $1$ modulo $3$, so it is $1$ or $4$. A Sylow $3$-subgroup has order $3$ and contains two elements of order $3$. The reflections have order $2$; $r$ and $r^5$ have order $6$; $r^3$ has order $2$; so the only elements of order $3$ are $r^2$ and $r^4$. Hence there is one subgroup of order $3$, namely $\lbrace e, r^2, r^4 \rbrace$, and $n_3 = 1$.
 
-  (d) $3 \not\equiv 1 \pmod 4$. Two different $S_i$ meet in $\lbrace e, r^3 \rbrace$, of index $2$, so part 2 of [[grp.sylow.counting-mod-higher-power]] gives nothing beyond $n_2 \equiv 1 \pmod 2$.
+  (d) $3 \not\equiv 1 \pmod 4$. Two different $S_i$ meet in $\lbrace e, r^3 \rbrace$, which has index $2$ in each of them, so part 2 of [[grp.sylow.counting-mod-higher-power]] gives nothing beyond $n_2 \equiv 1 \pmod 2$.
 source:
   path: lessons/groups/sylow/03-conjugacy-and-counting.md
   first: 574
@@ -28,10 +28,34 @@ references:
 - grp.sylow.order-pq
 - grp.zoo.dn
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: Since $|D_6|=12=2^2\cdot3$, the Sylow $2$-subgroups are exactly the subgroups of order $4$ and the Sylow $3$-subgroups are the subgroups of order $3$.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: The commuting subgroups $\langle r^3\rangle$ and $\langle sr^i\rangle$ have product $S_i=\lbrace e,r^3,sr^i,sr^{i+3}\rbrace$ which is a subgroup.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The divisibility $n_2\mid3$ and the index formula $[D_6:N(S_i)]=3$ are supplied by the Sylow counting theorem.
+- atom: grp.zoo.dn-involutions
+  capability: apply
+  reason: The orders used in part (c), namely reflections of order $2$ and only $r^2,r^4$ of order $3$, follow from the element-order theorem for dihedral groups.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The conclusion $|N(S_i)|=4$ from $[D_6:N(S_i)]=3$ uses Lagrange's theorem.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]].'
   related_uses:
-  - The same two steps, a short list of allowed values and then enough subgroups found by hand to decide,
-    settle the Sylow numbers of every dihedral group ([[grp.zoo.dn]]) and of the groups of order $pq$
-    ([[grp.sylow.order-pq]]).
+  - In every dihedral group $D_{2^a u}$ with $u$ odd and $a \ge 0$ ([[grp.zoo.dn]]) the subgroups $\langle r^u,
+    sr^i \rangle$ for $0 \le i < u$ are $u$ different Sylow $2$-subgroups, and $n_2$ divides $u$, so there are no
+    others. The subgroups of odd order lie among the rotations, so $n_p = 1$ for odd $p$. For the groups of order
+    $pq$ the conditions can leave two values, and the structure of the group decides between them ([[grp.sylow.order-pq]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L5/S8.lean
+  declaration: Arche.Lessons.Sol.L5.S8.d6Sylow
+  scope: 'All four parts for DihedralGroup 6: the three Sylow 2-subgroups and no others, their normalisers, the
+    single Sylow 3-subgroup and the elements of order 3, n_2 not 1 mod 4, that r^3 is central, reflections have
+    order 2 and two of the S_i meet in a subgroup of index 2. The remark on what the higher-power counting theorem
+    gives is left out.'

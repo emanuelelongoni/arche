@@ -1,0 +1,77 @@
+id: x.nt.remainders.curve-points.solution
+kind: solution
+cluster: nt-remainders
+status: draft
+title: A sum of values of degree one and a half times p minus one
+gist: The number of square roots of a class is one plus a power of it modulo the prime, and adding this over all
+  classes leaves one coefficient.
+body: |-
+  *The answer*
+
+  (a) $N$ is congruent to minus the coefficient $c$, as the first two steps show. (b) $N=p$. (c) $N=19$.
+
+  *The argument*
+
+  *Step 1.* For a class $a$ modulo $p$ the number of $y$ with $y^2=a$ is congruent to $1+a^{(p-1)/2}$ modulo $p$. For $a=0$ there is one such $y$. For $a\ne0$ the power $w=a^{(p-1)/2}$ satisfies $w^2=1$, so it is $1$ or $-1$. By [[nt.remainders.power-classes]] with $n=2$ there are two such $y$ if $w=1$, and none if $w=-1$.
+
+  *Step 2.* We have $N\equiv-c\pmod p$. By the first step $N\equiv\sum_x\bigl(1+f(x)^{(p-1)/2}\bigr)$. The ones add up to $p\equiv0$. The polynomial $f^{(p-1)/2}$ has degree $\frac32(p-1)$, which is smaller than $2(p-1)$. So by [[nt.remainders.value-sum]] the sum of its values is $-c$.
+
+  *Step 3.* For $f=X^3+X$ and $p\equiv3\pmod4$ we have $c=0$. With $m=\frac{p-1}2$ the power is $f^m=X^m(X^2+1)^m$. Its exponents are $m+2i$ with $0\le i\le m$. They are odd, because $m$ is odd, and $p-1$ is even. So $N\equiv0\pmod p$.
+
+  *Step 4.* In this case $N=p$. By [[nt.remainders.power-classes]] the class $-1$ is not a square, since $(-1)^m=-1$. So $f(x)=x(x^2+1)$ is $0$ only for $x=0$, and this gives one point. For $x\ne0$ we have $f(-x)=-f(x)\ne0$, and $f(-x)^m=-f(x)^m$. So exactly one of $f(x)$ and $f(-x)$ is a square, and the two classes $x$ and $-x$ together give two points. There are $m$ such pairs, and $N=1+2m=p$.
+
+  *Step 5.* For $p=13$ we have $N=19$. Here $m=6$, and $f^6=X^6(X^2+1)^6$. The coefficient of $X^{12}$ is $\binom63=20$. So $N\equiv-20\equiv6\pmod{13}$. For each $x$ there are at most two $y$, so $N\le26$, and $N$ is $6$ or $19$. The points with $y\ne0$ come in pairs $(x,y),(x,-y)$. The points with $y=0$ belong to the roots of $X(X^2+1)$, which are $0$, $5$ and $-5$, because $25=2\cdot13-1$. So $N$ is odd. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.nt.remainders.curve-points
+requires:
+- atom: nt.remainders.value-sum
+  capability: apply
+  reason: It gives the sum of all values of the power of the polynomial.
+- atom: nt.remainders.power-classes
+  capability: apply
+  reason: It tells for squares which classes are reached and how often.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For a class $a$ modulo $p$ the number of $y$ with $y^2=a$ is congruent to $1+a^{(p-1)/2}$ modulo $p$.
+  title: The square roots of one class
+- id: s2
+  output: We have $N\equiv-c\pmod p$.
+  title: The number of points modulo the prime
+  after:
+  - s1
+- id: s3
+  output: For $f=X^3+X$ and $p\equiv3\pmod4$ we have $c=0$.
+  title: The coefficient that is zero
+  after:
+  - s2
+- id: s4
+  output: In this case $N=p$.
+  title: Two opposite classes
+  after:
+  - s1
+- id: s5
+  output: For $p=13$ we have $N=19$.
+  title: The prime thirteen
+  after:
+  - s2
+techniques:
+- atom: tech.pair-off-with-an-involution
+  citation: The classes x and minus x are counted together.
+  span:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Next/N5Remainders/CurvePoints.lean
+  declaration: Arche.Lessons.Next.N5Remainders.CurvePoints.curvePoints
+  scope: For an odd prime p and f of degree 3 over ℤ/p the number N of points of y² = f(x) satisfies N ≡ -c modulo
+    p, with c the coefficient of X^(p-1) in f^((p-1)/2); for f = X³ + X and p ≡ 3 modulo 4, N ≡ 0 by this formula
+    and N = p; for p = 13, N = 19. The steps are those of the prose. The number of square roots comes from Mathlib's
+    criterion of Euler instead of the theorem on power classes, and in step 4 the pairs x, -x are counted by adding
+    the sum over x ≠ 0 to its mirror image.

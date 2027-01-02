@@ -17,3 +17,16 @@ source:
 references:
 - grp.order.false-double-centraliser
 - grp.order.galois-connection
+requires:
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The sets $C_G(K)$ and $C_G(H)$ being compared are the centralisers supplied by that definition.
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: The description of $H\mapsto C_G(H)$ as order-reversing, and of its bijective case as an anti-automorphism, uses the definitions for maps between ordered sets.
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: The ordered set $Sub(G)$ on which the map is considered is the subgroup poset ordered by inclusion described there.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: read
+  reason: The values on $S_3$, namely the whole group, the three order-$2$ subgroups, $A_3$ and the trivial subgroup, rest on this list of the subgroups of $S_3$.

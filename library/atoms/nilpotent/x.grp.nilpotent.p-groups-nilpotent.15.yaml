@@ -14,3 +14,10 @@ task:
   form: prove
 references:
 - grp.nilpotent.unitriangular-nilpotent
+requires:
+- atom: grp.nilpotent.unitriangular-nilpotent
+  capability: read
+  reason: The question uses $U=U_n(R)$ and the subgroups $U^{(k)}$ defined in the unitriangular theorem.
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: The question asks for the terms $Z_k(U)$ of the upper central series.

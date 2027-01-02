@@ -13,3 +13,13 @@ source:
 refutes: grp.abelian.false-primary-parts-nonabelian
 references:
 - grp.zoo.s3
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The witness is $S_3$ with $p=2$, whose elements $(1\,2),(1\,3),(2\,3)$ have order $2$ and $(1\,2\,3)$ has order $3$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The four elements of $2$-power order cannot form a subgroup because $4$ does not divide $6$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The product $(1\,2)(1\,3)=(1\,3\,2)$ has order $3$, so the elements of $2$-power order are not closed.

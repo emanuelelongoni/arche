@@ -19,6 +19,13 @@ source:
   original: true
 references: []
 proves: ana.operators.closed-kernel
+techniques:
+- atom: tech.correct-it-by-a-known-element
+  citation: The point $x$ is not in the kernel of $f$, but subtracting $\frac{f(x)}{f(y)}y$ brings it there. If
+    a ball around $x$ misses the kernel, this correction must be long, and that bounds $f(y)$ by a multiple of $\|y\|$.
+  distance: 2
+  span:
+  - s1
 requires:
 - atom: ana.operators.continuous
   capability: apply

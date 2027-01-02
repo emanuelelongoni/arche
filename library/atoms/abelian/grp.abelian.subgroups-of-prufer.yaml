@@ -17,6 +17,22 @@ source:
   last: 186
 references:
 - grp.zoo.pruefer-group-subgroups
+requires:
+- atom: grp.abelian.prufer-group
+  capability: read
+  reason: The theorem describes the group $P = \mathbb{Z}(p^\infty)$ and its elements $\overline{1/p^n}$, so you need its construction.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: Part 1 identifies the layer $L_n$ with the torsion subgroup $P[p^n]$.
+- atom: grp.abelian.divisible-group
+  capability: read
+  reason: Part 2 says that $P$ is divisible, and part 3 determines its divisible subgroups.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: Part 3 says that $P$ is not an internal direct sum of two non-zero subgroups.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part 4 is about the quotient $P / L_n$.
 relations:
 - relation: equivalent-to
   target: grp.zoo.pruefer-group-subgroups

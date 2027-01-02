@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof A of the Baer-Specker theorem (count $S$ modulo $2S$). Part 3 rests on a fact this library states without proof.**
+  **Proof of the Baer-Specker theorem (count $S$ modulo $2S$). Part 3 rests on a fact this library states without proof.**
 
   *Idea.* A free abelian group $F$ with basis $B$ has at least as many classes modulo $2F$ as $B$ has elements. The subgroup $S$ is too large to have a countable basis and has only countably many classes modulo $2S$.
 
@@ -27,19 +27,16 @@ source:
 cited_uses:
 - atom: grp.abelian.free-abelian-group
   citation: '[[grp.abelian.free-abelian-group]]; (C1), (C3), (C4); for part 3, fact (ii) of [[grp.abelian.rank-of-free-abelian]]
-    (**stated in this library, not proved**; its proof needs a well-ordering of a basis, which is a form
-    of the axiom of choice) and part 1 of [[grp.abelian.properties-of-sums-of-cyclics]]. Parts 1 and 2
-    use no form of choice.'
+    (**stated in this library, not proved**; its proof needs a well-ordering of a basis, which is a form of the
+    axiom of choice) and part 1 of [[grp.abelian.properties-of-sums-of-cyclics]]. Parts 1 and 2 use no form of choice.'
 - atom: grp.abelian.properties-of-sums-of-cyclics
   citation: '[[grp.abelian.free-abelian-group]]; (C1), (C3), (C4); for part 3, fact (ii) of [[grp.abelian.rank-of-free-abelian]]
-    (**stated in this library, not proved**; its proof needs a well-ordering of a basis, which is a form
-    of the axiom of choice) and part 1 of [[grp.abelian.properties-of-sums-of-cyclics]]. Parts 1 and 2
-    use no form of choice.'
+    (**stated in this library, not proved**; its proof needs a well-ordering of a basis, which is a form of the
+    axiom of choice) and part 1 of [[grp.abelian.properties-of-sums-of-cyclics]]. Parts 1 and 2 use no form of choice.'
 - atom: grp.abelian.rank-of-free-abelian
   citation: '[[grp.abelian.free-abelian-group]]; (C1), (C3), (C4); for part 3, fact (ii) of [[grp.abelian.rank-of-free-abelian]]
-    (**stated in this library, not proved**; its proof needs a well-ordering of a basis, which is a form
-    of the axiom of choice) and part 1 of [[grp.abelian.properties-of-sums-of-cyclics]]. Parts 1 and 2
-    use no form of choice.'
+    (**stated in this library, not proved**; its proof needs a well-ordering of a basis, which is a form of the
+    axiom of choice) and part 1 of [[grp.abelian.properties-of-sums-of-cyclics]]. Parts 1 and 2 use no form of choice.'
 proves: grp.abelian.baer-specker
 scope_review: reconciled
 references:
@@ -50,20 +47,23 @@ references:
 annotations:
   uses_note:
   - '[[grp.abelian.free-abelian-group]]; (C1), (C3), (C4); for part 3, fact (ii) of [[grp.abelian.rank-of-free-abelian]]
-    (**stated in this library, not proved**; its proof needs a well-ordering of a basis, which is a form
-    of the axiom of choice) and part 1 of [[grp.abelian.properties-of-sums-of-cyclics]]. Parts 1 and 2
-    use no form of choice.'
+    (**stated in this library, not proved**; its proof needs a well-ordering of a basis, which is a form of the
+    axiom of choice) and part 1 of [[grp.abelian.properties-of-sums-of-cyclics]]. Parts 1 and 2 use no form of choice.'
   packaging:
   - 'Contradiction, twice: once for $S$, once for $\Pi$.'
 requires:
 - atom: grp.abelian.free-abelian-group
   capability: apply
-  reason: Unique integer coordinates show distinct basis vectors have distinct classes modulo twice the
-    group.
+  reason: Unique integer coordinates show distinct basis vectors have distinct classes modulo twice the group.
 - atom: grp.abelian.rank-of-free-abelian
   capability: apply
-  reason: The general subgroup theorem for free abelian groups implies that S would be free if the ambient
-    product were free.
+  reason: The general subgroup theorem for free abelian groups implies that S would be free if the ambient product
+    were free.
 - atom: grp.abelian.properties-of-sums-of-cyclics
   capability: apply
   reason: A torsion-free direct sum of cyclic subgroups is free abelian.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianNotSumsOfCyclics1/Sequences.lean
+  declaration: Arche.Lessons.Astra.AbelianNotSumsOfCyclics1.Sequences.countModuloTwo
+  scope: All three parts. viaSubgroup proves the final implication given fact (ii) as in the text. viaTwo additionally
+    removes that assumption by repeated division modulo the finite sequences.

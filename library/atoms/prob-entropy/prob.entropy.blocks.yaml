@@ -1,0 +1,22 @@
+id: prob.entropy.blocks
+kind: statement
+cluster: prob-entropy
+status: draft
+title: Long messages need the entropy for each letter
+gist: If many independent letters are coded together, the best average length for each letter tends to the entropy
+  and is never below it.
+body: |-
+  Let $X_1,X_2,\ldots$ be independent random variables that all have the same distribution on a finite set. For $n\ge1$ let $L_n$ be the least average length of a prefix code for the rows $(x_1,\ldots,x_n)$ of values that occur with a positive chance. Then
+  $$n\,H(X_1)\le L_n<n\,H(X_1)+1.$$
+  So $\frac{L_n}n\to H(X_1)$ for $n\to\infty$, and no $\frac{L_n}n$ is less than $H(X_1)$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.source-coding
+  capability: read
+  reason: Prefix codes and their average length.
+- atom: prob.finite.entropy
+  capability: read
+  reason: Entropy.

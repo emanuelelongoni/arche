@@ -20,10 +20,31 @@ references:
 - grp.abelian.index-is-determinant
 - grp.abelian.size-of-killed-subgroup
 - tech.diagonalise-the-relation-matrix
+requires:
+- atom: grp.abelian.relation-matrix
+  capability: apply
+  reason: The elementary row and column subtractions reducing $A$ to the diagonal $2,2,4$ use the elementary operations and the Smith normal form set up here.
+- atom: grp.abelian.quotient-from-the-diagonal
+  capability: apply
+  reason: Once the relation matrix is reduced to the diagonal, this theorem gives $\mathbb{Z}^3 / H \cong C_2 \times C_2 \times C_4$.
+- atom: grp.abelian.index-is-determinant
+  capability: apply
+  reason: The explicit check $\lvert \det A \rvert = 16$ uses this theorem to confirm the index of $H$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The count of the elements with $2x = 0$ reads the coordinates of the direct product $C_2 \times C_2 \times C_4$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The last step says that the seven non-zero solutions of $2x = 0$ have order $2$.
 annotations:
   technique_note:
   - '[[tech.diagonalise-the-relation-matrix]].'
   related_uses:
-  - Counting the elements killed by $2$ factor by factor is [[grp.abelian.size-of-killed-subgroup]]; the
-    subgroup $H$ here is the set of vectors with even coordinates and coordinate sum divisible by $4$,
-    since $H$ lies in that set and both have index $16$.
+  - Counting the elements killed by $2$ factor by factor is [[grp.abelian.size-of-killed-subgroup]]; the subgroup
+    $H$ here is the set of vectors with even coordinates and coordinate sum divisible by $4$, since $H$ lies in
+    that set and both have index $16$.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B4.lean
+  declaration: Arche.Lessons.Sol.L4.B4.snf03
+  scope: H has index 16, the quotient is C2 x C2 x C4 with exactly 7 elements of order 2, |det A| = 16, and unimodular
+    P, Q give PAQ = diag(2,2,4).

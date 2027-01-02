@@ -1,0 +1,25 @@
+id: x.grp.quiet.over-s3
+kind: problem
+cluster: grp-quiet
+status: draft
+title: Exactly half
+gist: Show that exactly half of all pairs commute in every finite group whose quotient by the centre is the symmetric
+  group on three letters.
+body: |-
+  Let $G$ be a finite group with $G/Z(G)\cong S_3$. Show that exactly half of the ordered pairs of elements of $G$ commute.
+
+  *Hint.* The number of conjugates of $x$ depends only on the coset of $x$ modulo the centre. Look at the centraliser of an element over a cycle of three letters and of one over a transposition.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.quiet.more-than-half
+  capability: compare
+  reason: Above one half only few values are left, and all these groups have class at most two.
+exercises:
+- atom: grp.quiet.more-than-half
+  capability: apply
+cue: hinted
+difficulty:
+- idea

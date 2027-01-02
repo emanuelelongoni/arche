@@ -1,0 +1,21 @@
+id: grp.rows.real-classes
+kind: statement
+cluster: grp-rows
+status: draft
+title: As many real rows as real columns
+gist: A finite group has as many irreducible characters with only real values as it has conjugacy classes that contain
+  the inverses of their elements.
+body: Let $G$ be a finite group. The number of irreducible complex characters $\chi$ with $\chi(g)\in\mathbb R$
+  for all $g$ is equal to the number of classes $C$ of conjugate elements with $x^{-1}\in C$ for all $x\in C$. (Brauer)
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.extensions.character-values
+  capability: read
+  reason: The value at the inverse is the complex conjugate.
+relations:
+- relation: illuminates
+  target: grp.extensions.character
+  reason: The table seen as a square matrix.

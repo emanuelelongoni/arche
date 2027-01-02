@@ -20,3 +20,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The argument concerns subgroups of the symmetric group $S_4$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The argument supposes a subgroup $H$ of order $6$ and discusses it.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The number $6$ in the argument is the order of $H$.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The argument speaks of conjugacy classes and sums their sizes.

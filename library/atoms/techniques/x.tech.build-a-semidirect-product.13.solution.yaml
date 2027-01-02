@@ -7,7 +7,7 @@ body: |-
 
   *An automorphism of order $7$.* Let $e_1, e_2, e_3$ be the standard basis of $N = \mathbb{F}_2^3$ and let $C$ be the linear map with $C e_1 = e_2$, $C e_2 = e_3$, $C e_3 = e_1 + e_2$. Following $e_1$:
 
-  $$e_1 \mapsto e_2 \mapsto e_3 \mapsto e_1 + e_2 \mapsto e_2 + e_3 \mapsto e_1 + e_2 + e_3 \mapsto e_1 + e_3 \mapsto e_1 .$$
+  $$\begin{gathered}e_1 \mapsto e_2 \mapsto e_3 \mapsto e_1 + e_2 \mapsto e_2 + e_3 \\ \mapsto e_1 + e_2 + e_3 \mapsto e_1 + e_3 \mapsto e_1 .\end{gathered}$$
 
   (For instance $C(e_1 + e_2 + e_3) = e_2 + e_3 + e_1 + e_2 = e_1 + e_3$.) This orbit has $7$ elements, all the non-zero vectors. So $C$ is a bijection of $N$, hence an automorphism, $C \ne \mathrm{id}$, and $C^7$ fixes $e_1$; since $C^7$ commutes with $C$, it fixes every $C^k e_1$, that is every non-zero vector, so $C^7 = \mathrm{id}$.
 
@@ -30,6 +30,31 @@ references:
 - grp.solvable.minimal-normal-elementary-abelian
 - tech.build-a-semidirect-product
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.products.aut-of-elementary-abelian
+  capability: apply
+  reason: It identifies $Aut((Z/2)^3)$ with $GL_3(F_2)$ and lets the linear maps of $N=F_2^3$ be read as automorphisms.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: It gives the displayed count $(8-1)(8-2)(8-4)=168$ for $GL_3(F_2)$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Since $7$ divides the order of $Aut((Z/2)^3)$, it guarantees an element of order $7$.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: The vectors $e_1,e_2,e_3$ are called the standard basis of $N$, and the orbit computation uses that basis.
+- atom: lin.maps.extension
+  capability: apply
+  reason: The map $C$ is specified by its values on the basis $e_1,e_2,e_3$, and this result gives the linear map determined by those values.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: Because $C^7 = id$, it produces the homomorphism from $C_7$ to $Aut(N)$ sending the generator $b$ to $C$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normality of $M$ makes conjugation by $(0,b)$, which sends $(v,e)$ to $(Cv,e)$, carry $M$ into itself.
+- atom: grp.products.semidirect-structure
+  capability: apply
+  reason: It supplies the normal copy of $N$, the quotient $G/\widehat{N}\cong C_7$, and that conjugation by $(0,b)$ acts on $(v,e)$ as $C$.
 annotations:
   technique_note:
   - '[[tech.build-a-semidirect-product]], with [[tech.do-linear-algebra-over-fp]] for the automorphism.'

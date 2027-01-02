@@ -15,6 +15,19 @@ techniques: []
 references:
 - grp.homs.false-primitive-root-lifts
 - grp.homs.units-mod-odd-prime-power
+requires:
+- atom: grp.homs.units-mod-odd-prime-power
+  capability: apply
+  reason: Part 3 is applied to the checks modulo $3$ and $9$ to make $2$ a primitive root modulo $3^e$ for every $e$.
+- atom: grp.homs.primitive-root
+  capability: apply
+  reason: Showing that $2$ has order $2=3-1$ and hence is a primitive root modulo $3$ uses the definition of a primitive root.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The symbol $\varphi(3^e)$ in the answer is Euler's function, whose value here is $2\cdot 3^{e-1}$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The check $2\not\equiv1$ and $2^2=4\equiv1$ determines the order $2$ as the least positive exponent, so the definition of order is used.
 annotations:
   technique_note:
   - None from the registry. The solution checks the two conditions of the lifting criterion.

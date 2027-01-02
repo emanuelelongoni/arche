@@ -2,8 +2,9 @@ id: grp.free.free-group-no-nontrivial-direct-product.proof-compare-common-powers
 kind: proof
 cluster: free
 status: draft
-body: |-
-  Choose nonidentity elements $a$ and $b$ of the two proposed factors. Their images $s$ and $t$ in the free group commute, so $s=w^i$ and $t=w^j$ for some $w$, with $i,j\ne0$. Thus $s^j=t^i=w^{ij}$. This common power lies in both factors, whose intersection is trivial. Torsion-freeness forces $w=e$, contradicting $s\ne e$.
+body: Choose nonidentity elements $a$ and $b$ of the two proposed factors. Their images $s$ and $t$ in the free
+  group commute, so $s=w^i$ and $t=w^j$ for some $w$, with $i,j\ne0$. Thus $s^j=t^i=w^{ij}$. This common power lies
+  in both factors, whose intersection is trivial. Torsion-freeness forces $w=e$, contradicting $s\ne e$.
 source:
   path: lessons/groups/free/05-cyclic-reduction.md
   first: 825
@@ -21,3 +22,10 @@ requires:
   reason: A nonzero power of a nonidentity element cannot equal the identity.
 proves: grp.free.free-group-no-nontrivial-direct-product
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeUniversal2/DirectProduct.lean
+  declaration: Arche.Lessons.GroupProofs.FreeUniversal2.DirectProduct.no_nontrivial_direct_product
+  scope: 'For a free group F of any rank and nontrivial groups A and B there is no isomorphism from A × B to F.
+    The proof follows the text: the images of one nonidentity element of each factor are nonzero powers of one element
+    w, their common power lies in both factors and is trivial, and torsion-freeness forces w to be the identity.
+    That commuting elements are powers of one element, and that free groups are torsion-free, are taken from Mathlib.'

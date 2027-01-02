@@ -2,10 +2,9 @@ id: grp.series.max-iff-subgroups-finitely-generated.proof-largest-finitely-gener
 kind: comparison
 cluster: series
 status: draft
-body: '**Comparing the two.** Proofs A and B of the first half are one idea in two packagings: a finitely
-  generated proper subgroup of $H$ can be enlarged by one generator. Proof A turns the enlargement into
-  a sequence and contradicts the sequence form of Max; Proof B contradicts the maximal-member form. Proof
-  A shows where the choices are made, one for each step. Proof B hides them inside [[grp.order.acc-iff-maximal-condition]],
+body: '**Comparing the two.** The one-generator-at-a-time and largest-subgroup proofs of the first half are one idea in two packagings: a finitely
+  generated proper subgroup of $H$ can be enlarged by one generator. The one-generator-at-a-time proof turns the enlargement into
+  a sequence and contradicts the sequence form of Max; the largest-subgroup proof contradicts the maximal-member form. The one-generator-at-a-time proof shows where the choices are made, one for each step. The largest-subgroup proof hides them inside [[grp.order.acc-iff-maximal-condition]],
   and is the form that carries over to other families: replace "finitely generated subgroup" by "normal
   closure of a finite set" and it proves the statement of Exercise 5 for Max-n. No second idea was found
   for the second half; every proof seen by the writer takes the union.'
@@ -18,3 +17,22 @@ source_proof_group:
 - grp.series.max-iff-subgroups-finitely-generated.proof-largest-finitely-generated-subgroup
 references:
 - grp.order.acc-iff-maximal-condition
+requires:
+- atom: grp.series.max-iff-subgroups-finitely-generated.proof-add-generators-one-at-a-time
+  capability: read
+  reason: The one-generator-at-a-time proof is the one whose sequence and choices the comparison describes.
+- atom: grp.series.max-iff-subgroups-finitely-generated.proof-largest-finitely-generated-subgroup
+  capability: read
+  reason: The largest-subgroup proof is the one whose hidden maximal-element choice the comparison points out.
+- atom: grp.series.max-iff-subgroups-finitely-generated
+  capability: state
+  reason: The comparison talks about the first half and the second half of this theorem, so its statement is needed.
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: The sequence form and maximal-member form of Max are chain conditions on subgroups, so the definition of Max must be understood.
+- atom: grp.order.acc-iff-maximal-condition
+  capability: read
+  reason: The largest-subgroup proof hides its choices inside the equivalence between the ascending chain condition and maximal members.
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The enlargement argument speaks of a finitely generated proper subgroup, so the definition of finitely generated group is needed.

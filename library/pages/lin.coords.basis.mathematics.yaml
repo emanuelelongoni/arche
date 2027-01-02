@@ -1,0 +1,123 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: any-number
+  place: the claim about the coordinate
+  claim: Let V be a vector space over a field, b₁ ≠ 0 and v not a multiple of b₁. For every scalar a there is a basis
+    that contains b₁ and in which v has the coordinate a at b₁. If v = c·b₁, its coordinate at b₁ is c in every basis
+    that contains b₁.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/BasisPageA.lean
+    declaration: Arche.Drills.Claims.BasisPageA.any_number
+    scope: 'Both sentences, for every vector space over a field, of any dimension: for v not a multiple of b₁ ≠ 0 and
+      every scalar a a basis that contains b₁ and gives v the coordinate a there, and for v = c·b₁ the coordinate c in
+      every basis (over any index set) that contains b₁.'
+- id: whole-numbers
+  place: the claim about whole numbers
+  claim: In ℤ as a module over ℤ, the family 2, 3 spans, neither member can be left out, and it is not independent. The
+    family 2 is independent, no whole number can be added to it so that it stays independent, and it does not span. The
+    one-member families 1 and −1 are bases, and every basis (family over any index set) has exactly one member, which
+    is 1 or −1.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/BasisPageA.lean
+    declaration: Arche.Drills.Claims.BasisPageA.whole_numbers
+    scope: 'All parts: 2, 3 spans, neither 2 nor 3 alone spans, and 2, 3 is dependent; 2 alone is independent and 2, m
+      is dependent for every whole number m; 1 and −1 alone are bases, and every basis, over any index set, has exactly
+      one member, which is 1 or −1.'
+- id: white
+  place: the opening
+  claim: With R = (1,0,0), G = (0,1,0), B = (0,0,1), Y = (1,1,0), C = (0,1,1), W = (1,1,1) in ℝ³, each of the families
+    R,G,B and Y,G,B and Y,G,C is a basis. W has in them the coordinates 1,1,1 and 1,0,1 and 1,−1,1. And W + G = Y + C.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/BasisPageA.lean
+    declaration: Arche.Drills.Claims.BasisPageA.white
+    scope: 'All parts, in the space of triples of real numbers: the three families are bases, with the stated coordinates
+      of W, and W + G = Y + C.'
+- id: table
+  place: the first table
+  claim: Real polynomials of degree at most 2 (with 0) have the bases 1, x, x² (coordinates are the coefficients) and
+    the three that are 1 at one of 0, 1, 2 and 0 at the other two (these exist, and coordinates are the values). 1, √2
+    is a basis over ℚ of the set of all a + b√2 with rational a, b. The real sequences with f(n+2) = f(n+1) + f(n) have
+    as a basis the one that begins 1, 0 and the one that begins 0, 1, and the coordinates are the first two terms. The
+    twice differentiable f from ℝ to ℝ with f″ = −f have the basis cos, sin, and the coordinates are f(0) and f′(0). The
+    subsets of a finite set, with the symmetric difference as sum, are a space over the field with two elements, with
+    the one-element subsets as a basis, and the coordinate at an element is 1 exactly when it is in the subset. The empty
+    family is a basis of the zero space.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/BasisPageA.lean
+    declaration: Arche.Drills.Claims.BasisPageA.table
+    scope: All seven lines named in the claim, each with its basis and its coordinates; that the three polynomials with
+      the values 1 and 0 at the places 0, 1, 2 exist and are unique, and the same for the sequences by their first two
+      terms, is proved too. The subsets with the symmetric difference are Mathlib's AsBoolRing (Finset α). The first row
+      of the table on the page (lists of n elements) is not in the claim and not in the theorem.
+- id: only-the-span
+  place: after the claim about the coordinate
+  claim: Let b be a basis and v = Σ cᵢbᵢ. For an index j, c_j is the only scalar c with v − c·b_j in the span of the other
+    members. So two bases (with any index sets) that share a member b_j, and whose other members have the same span, give
+    every vector the same coordinate at b_j.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/BasisPageA.lean
+    declaration: Arche.Drills.Claims.BasisPageA.only_the_span
+    scope: Both sentences, for every vector space over a field, with bases over any index sets, finite or infinite.
+- id: separate
+  place: how one uses it
+  claim: If U is a subspace of V over a field K and v is not in U, there is a linear map V → K that is 0 on U and 1 at
+    v. If v is in U there is none.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/BasisPageB.lean
+    declaration: Arche.Drills.Claims.BasisPageB.separate
+    scope: 'For every subspace U of a vector space over a field and every v: if v is not in U, a linear map to the scalars
+      is 0 on U and 1 at v; if v is in U, there is none.'
+- id: neighbours
+  place: neighbours and the last table
+  claim: 'For families over a field: every choice of values in every space Y belongs to at least one linear map V → Y
+    exactly when the family is independent, and to at most one exactly when it spans. (1,0), (0,1), (1,1) are pairwise
+    no multiples of each other and dependent. Points P₀, …, Pₙ are affinely independent and span the affine space exactly
+    when the P_i − P₀ (i ≥ 1) are a basis of the shifts. The columns of the 2 by 2 matrix of ones are dependent as a family,
+    and the set of them has one member and is independent. An infinite orthonormal family with dense span in a real or
+    complex Hilbert space does not span it by finite sums. ℤ/2 has no basis over the whole numbers. The primes are a basis
+    of the positive rational numbers under multiplication, over the whole numbers.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/BasisPageB.lean
+    declaration: Arche.Drills.Claims.BasisPageB.neighbours
+    scope: All parts of the claim, each in general form; the families may be infinite. "Every space Y" means every space
+      in a universe that contains the field and the space, as large as one likes. The example with three vectors and the
+      matrix of ones are proved over every field.
+- id: fourth-wish
+  place: why this is the right definition
+  claim: Over every ring R (not zero, not necessarily commutative; whole numbers suffice if this is hard), a family in
+    a module M is a basis exactly when for every module Y every choice of values at the family belongs to exactly one
+    linear map M → Y.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/BasisPageB.lean
+    declaration: Arche.Drills.Claims.BasisPageB.fourth_wish
+    scope: Proved over every ring, commutative or not, and for families with any index set; "basis" is the definition
+      of the page (exactly one finite combination). "Every module Y" means every left module in a universe that contains
+      the ring and the module, as large as one likes.
+- id: new-second
+  place: first problem
+  claim: If b₁, b₂ is a basis and v = c₁b₁ + c₂b₂, then b₁ + b₂, b₂ is a basis, and v has in it the coordinates c₁ and
+    c₂ − c₁.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/BasisPageB.lean
+    declaration: Arche.Drills.Claims.BasisPageB.new_second
+    scope: 'Over every field: b₁ + b₂, b₂ is a basis, and c₁b₁ + c₂b₂ = d₁(b₁ + b₂) + d₂b₂ holds exactly when d₁ = c₁
+      and d₂ = c₂ - c₁.'
+- id: fibonacci
+  place: second problem
+  claim: In the space of real sequences with f(n+2) = f(n+1) + f(n), a sequence 1, r, r², … lies in it exactly when r²
+    = r + 1, which has the two solutions r = (1 + √5)/2 and s = (1 − √5)/2. The two sequences are a basis, the coordinates
+    of f are (f₁ − s f₀)/(r − s) and (r f₀ − f₁)/(r − s), and the sequence with f₀ = 0, f₁ = 1 is f_n = (rⁿ − sⁿ)/√5.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/BasisPageB.lean
+    declaration: Arche.Drills.Claims.BasisPageB.fibonacci
+    scope: 'All parts of the claim: which powers lie in the space, the two solutions, that they differ, the basis, the
+      two coordinates and that no others are possible, and the formula for the sequence that begins 0, 1.'

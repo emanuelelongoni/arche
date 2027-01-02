@@ -5,9 +5,19 @@ status: draft
 body: |-
   **False: "if two Sylow $p$-subgroups meet in a subgroup of index $p$ in each, that subgroup is normal in $G$."**
 
-  *Why it is tempting.* It is what happened at orders $24$, $36$ and $48$ in Proof B of the main theorem, and in both groups of the opening pair.
+  *Why it is tempting.* It is what happened at orders $24$, $36$ and $48$ in the family-by-family proof of the main theorem, and in both groups of the opening pair.
 source:
   path: lessons/groups/sylow/09-no-simple-below-60.md
   first: 491
   last: 499
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The assertion concerns two Sylow $p$-subgroups and their intersection, so the Sylow notion must be understood.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim concludes that the intersection subgroup is normal, so the definition of normality is required.
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis speaks of a subgroup of index $p$ in each Sylow subgroup, so the meaning of subgroup index is required.

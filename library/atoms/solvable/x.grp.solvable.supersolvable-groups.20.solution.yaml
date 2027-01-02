@@ -46,6 +46,61 @@ references:
 - tech.narrow-the-sylow-count
 - tech.pass-through-a-characteristic-subgroup
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.solvable.eg-a4-not-supersolvable
+  capability: apply
+  reason: It states that no group of order less than $12$ fails to be supersolvable.
+- atom: grp.solvable.p-groups-supersolvable
+  capability: apply
+  reason: Groups of prime order and groups of order $16$ are supersolvable because they are $p$-groups.
+- atom: x.grp.solvable.supersolvable-groups.03.solution
+  capability: apply
+  reason: The orders $14$, $15$, $21$ and $22$, each a product of two primes, are supersolvable by the earlier exercise.
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: They give the normal Sylow subgroups in orders $18$ and $20$ and the number of Sylow $3$-subgroups in order $12$.
+- atom: grp.solvable.supersolvable-closure
+  capability: apply
+  reason: Part 4 passes supersolvability from the normal Sylow subgroup and the quotient to the whole group of order $20$.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: The normal Sylow $3$-subgroup of order $9$ in order $18$ is abelian.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: The abelian Sylow $3$-subgroup of order $9$ is therefore either cyclic or $C_3 \times C_3$, which is the split used in the two cases.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: It supplies an element $t$ of order $2$ in the group of order $18$ and a subgroup of order $3$ whenever $3$ divides the order of a subgroup.
+- atom: grp.homs.characteristic-subgroup
+  capability: apply
+  reason: The unique subgroup of order $3$ in a cyclic Sylow subgroup is characteristic in it and hence normal in the whole group.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A cyclic group of order $9$ has only one subgroup of order $3$.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: The normal subgroup $C_3 \times C_3$ is treated as a two-dimensional vector space over the field of three elements.
+- atom: x.grp.solvable.supersolvable-groups.07.solution
+  capability: apply
+  reason: The earlier exercise shows that a group of order $12$ failing supersolvability has no subgroup of order $6$ and no normal Sylow $3$-subgroup.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: The last part chooses a minimal normal subgroup and uses minimality inside the normal subgroup $N$.
+- atom: grp.series.minimal-normal-subgroup-exists
+  capability: apply
+  reason: It guarantees that the finite non-trivial group of order $12$ has a minimal normal subgroup to consider.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem restricts a subgroup's order to a divisor of $12$, so a normal subgroup containing the four Sylow $3$-subgroups has order at least $9$ and hence is $G$, and a minimal normal subgroup with no factor $3$ has order $2$ or $4$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: A normal subgroup of order $3$ in the quotient by a normal subgroup of order $2$ corresponds to a normal subgroup of order $6$ upstairs.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: When $|N|=2$, the quotient $G/N$ of order $6$ is considered and its Sylow subgroup is taken.
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: The final normal series with factors of orders $2$, $3$ and $3$ is checked against the definition of supersolvability.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]], [[tech.pass-through-a-characteristic-subgroup]],

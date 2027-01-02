@@ -24,6 +24,19 @@ references:
 - grp.free.torsion-in-free-products
 - grp.products.direct-product
 - tech.cyclically-reduce-first
+requires:
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: read
+  reason: The proposed factors $C_6$ and $C_2$ are cyclic groups of orders $6$ and $2$.
+- atom: grp.free.free-product-normal-form
+  capability: apply
+  reason: Statement 2 gives that $\iota_G$ is an injective homomorphism from $C_6$ into $C_6 \ast C_2$.
+- atom: grp.homs.order-of-image-element
+  capability: apply
+  reason: For an injective homomorphism, this proposition is used to say that the generator of $C_6$ keeps order $6$ inside $C_6 \ast C_2$.
+- atom: grp.free.torsion-in-free-products
+  capability: apply
+  reason: Statement 3 gives that any element of finite order in $G \ast H$ is conjugate to an element of one factor with the same order, which answers part (b).
 annotations:
   technique_note:
   - '[[tech.cyclically-reduce-first]], through the theorem.'

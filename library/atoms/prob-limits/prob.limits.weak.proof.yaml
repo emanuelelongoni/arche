@@ -20,6 +20,25 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: ana.cont.monotone-jumps
+  capability: apply
+  reason: Since $F_X$ is increasing, it has only countably many jumps, so $a,b$ and the partition points can be chosen at points of continuity.
+- atom: top.trace.interval-uncountable
+  capability: apply
+  reason: The countable set of jumps cannot fill an interval, so between any two bounds there are still points of continuity of $F_X$ at which the partition can be placed.
+- atom: ana.measure.continuity
+  capability: apply
+  reason: It yields large $a,b$ of continuity with $P(X\le a)+P(X>b)<\varepsilon$ by the limits of the distribution at infinity.
+- atom: ana.cont.uniform
+  capability: apply
+  reason: The continuous function $g$ is uniformly continuous on $[a,b]$, so the interval can be divided into parts on which $g$ varies by less than $\varepsilon$.
+- atom: ana.integrate.linear
+  capability: apply
+  reason: It gives $E(s(X_n))=\sum_ig(t_i)\bigl(F_{X_n}(t_i)-F_{X_n}(t_{i-1})\bigr)$ and allows the error estimates $|E(g(X_n))-E(s(X_n))|$ and $|E(g(X))-E(s(X))|$.
+- atom: ana.measure.probability
+  capability: read
+  reason: The proof uses probabilities and expectations $E(g(X_n))$ and distribution values $F_{X_n}(t)$ on a probability space.
 proves: prob.limits.weak
 parts:
 - id: idea

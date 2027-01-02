@@ -7,9 +7,9 @@ body: |-
 
   A subgroup $H$ of index $2$ contains $P$. Indeed $H$ is normal ([[grp.cosets.index-two-normal]]) and $G/H$ has order $2$, so $g^2 \in H$ for every $g \in G$. Every element of $P$ is a square, because $p$ is odd: for $v \in P$, $v = v^{p+1} = (v^{(p+1)/2})^2$. So $P \le H$.
 
-  By [[grp.homs.correspondence]], $H \mapsto H/P$ is a bijection from the subgroups of $G$ containing $P$ to the subgroups of $G/P$, and $[G : H] = [G/P : H/P]$. So the subgroups of index $2$ of $G$ match the subgroups of index $2$, that is of order $2$, of $G/P \cong Q$. If $Q \cong C_4$ there is one, its only subgroup of order $2$; if $Q \cong V_4$ there are three. For example, $C_{4p}$, $\mathrm{Dic}_p$ and $F_{4p}$ have one subgroup of index $2$, and $C_{2p} \times C_2$ and $D_{2p}$ have three.
+  By [[grp.homs.correspondence]], $H \mapsto H/P$ is a bijection from the subgroups of $G$ containing $P$ to the subgroups of $G/P$, and $[G : H] = [G/P : H/P]$. So the subgroups of index $2$ of $G$ match the subgroups of index $2$, that is of order $2$, of $G/P \cong Q$. If $Q \cong C_4$ there is one, its only subgroup of order $2$; if $Q \cong V_4$ there are three. For example, $C_{4p}$, $\mathrm{Dic}_p$ and, if $p \equiv 1 \pmod 4$, also $F_{4p}$ have one subgroup of index $2$, and $C_{2p} \times C_2$ and $D_{2p}$ have three.
 
-  *(b)* $A_4$ has no subgroup of index $2$. Suppose $H \le A_4$ has index $2$. Then, as in (a), $H$ contains the square of every element. Every $3$-cycle $c$ is a square, $c = (c^2)^2$, since $c^3 = e$; so $H$ contains all eight $3$-cycles and the identity, at least $9$ elements, more than $6$. This is a contradiction. The step of (a) that fails for $A_4$ is the first: its subgroup of order $3$ is not normal, so there is no quotient $G/P$ of order $4$.
+  *(b)* $A_4$ has no subgroup of index $2$. Suppose $H \le A_4$ has index $2$. Then, as in (a), $H$ contains the square of every element. Every $3$-cycle $c$ is a square, $c = (c^2)^2$, since $c^3 = e$; so $H$ contains all eight $3$-cycles and the identity, at least $9$ elements, more than $6$. This is a contradiction. The step of (a) that fails for $A_4$ is the first: $A_4$ has four subgroups of order $3$, one for each fixed letter, and they are conjugate. So none of them is normal, and there is no quotient $G/P$ of order $4$.
 source:
   path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
   first: 853
@@ -28,6 +28,28 @@ references:
 - grp.permutations.a4-no-subgroup-of-order-6
 - tech.lift-from-a-quotient
 - tech.work-in-a-quotient
+requires:
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: They give the subgroup $P$ of order $p$, its unique count, and the Sylow $2$-subgroup $Q$ of order $4$.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: The orders $p$ and $4$ are coprime, so $P\cap Q=\{e\}$ and $Q$ maps injectively to $G/P$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient $G/P$ and later $G/H$ are used to compare subgroups and to see that $g^2\in H$ for a subgroup of index $2$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: A subgroup $H$ of index $2$ is normal, so $G/H$ is a group of order $2$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The map $H\mapsto H/P$ matches subgroups of $G$ containing $P$ with subgroups of $G/P$ and preserves the index.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: Thus the count reduces to $C_4$, with one subgroup of order $2$, or $V_4$, with three.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: For part (b), $A_4$ has order $12$ and eight $3$-cycles, while every $3$-cycle $c$ satisfies $c=(c^2)^2$, giving at least nine elements in an index-$2$ subgroup.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]], [[tech.work-in-a-quotient]].'

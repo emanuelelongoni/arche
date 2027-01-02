@@ -1,0 +1,50 @@
+id: grp.rows.smallest-degree.proof
+kind: proof
+cluster: grp-rows
+status: draft
+title: One eigenvalue brings its powers with square exponents
+gist: A shear is conjugate to all its powers with square exponents, so with one eigenvalue different from one it
+  has at least half of p minus one of them.
+body: |-
+  *The argument*
+
+  Let $u=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ and $w=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$, and let $\rho$ be the representation.
+
+  *Step 1.* The matrices $u^x=\begin{pmatrix}1&x\\0&1\end{pmatrix}$ and $wu^{-x}w^{-1}=\begin{pmatrix}1&0\\x&1\end{pmatrix}$ generate $SL_2(\mathbb F_p)$. For a matrix with the lower left entry $c\ne0$ and the diagonal entries $a,d$ we have
+  $$\begin{pmatrix}a&b\\c&d\end{pmatrix}=\begin{pmatrix}1&\frac{a-1}c\\0&1\end{pmatrix}\begin{pmatrix}1&0\\c&1\end{pmatrix}\begin{pmatrix}1&\frac{d-1}c\\0&1\end{pmatrix},$$
+  since both sides have determinant $1$ and agree in the three entries $a,c,d$ with $c\ne0$. If $c=0$, then $a\ne0$, and multiplication from the left with $\begin{pmatrix}1&0\\1&1\end{pmatrix}$ gives a matrix with the lower left entry $a$. So if $\rho(u)=1$, then $\rho$ is trivial on generators and hence trivial. Therefore $\rho(u)\ne1$. As $\rho(u)$ has a basis of eigenvectors, it has an eigenvalue $\zeta\ne1$, and $\zeta^p=1$.
+
+  *Step 2.* For $a\in\mathbb F_p^\times$ let $t=\begin{pmatrix}a&0\\0&a^{-1}\end{pmatrix}$. Then $tut^{-1}=u^{a^2}$. So $\rho(u)$ and $\rho(u)^{a^2}$ have the same eigenvalues, and $\zeta^{a^2}$ is an eigenvalue of $\rho(u)$ for each $a$. As $\zeta$ has the order $p$, these are as many different numbers as there are squares in $\mathbb F_p^\times$, namely $\frac{p-1}2$. Eigenvectors to different eigenvalues are linearly independent. So the dimension is at least $\frac{p-1}2$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.rows.smallest-degree
+requires:
+- atom: grp.extensions.character-values
+  capability: apply
+  reason: The matrix of a group element has a basis of eigenvectors.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The matrices $u^x=\begin{pmatrix}1&x\\0&1\end{pmatrix}$ and $wu^{-x}w^{-1}=\begin{pmatrix}1&0\\x&1\end{pmatrix}$
+    generate $SL_2(\mathbb F_p)$.
+  title: The shear acts
+- id: s2
+  output: For $a\in\mathbb F_p^\times$ let $t=\begin{pmatrix}a&0\\0&a^{-1}\end{pmatrix}$.
+  title: Squares of the diagonal entries
+hypotheses:
+- hypothesis: The representation is not trivial
+  used_in:
+  - s1
+  note: Then the shear does not act as the identity.
+lean:
+  path: lean/Arche/Lessons/Next/N11Rows/SmallestDegree.lean
+  declaration: Arche.Lessons.Next.N11Rows.SmallestDegree.smallest_degree
+  scope: 'For every prime p ≠ 2, every irreducible complex representation of SL_2(F_p) that is not isomorphic to
+    the trivial one has finite dimension at least (p-1)/2. The proof follows Steps 1 and 2: the product of three
+    matrices, the case c = 0, the conjugation by w, an eigenvalue ζ ≠ 1 of ρ(u) with ζ^p = 1, the conjugation by
+    t, and the count of the (p-1)/2 squares. The basis of eigenvectors of ρ(u) is imported from the certificate
+    of grp.extensions.character-values. The attribution to Frobenius is not a mathematical claim and is not covered.'

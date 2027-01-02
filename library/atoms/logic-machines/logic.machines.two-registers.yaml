@@ -1,0 +1,22 @@
+id: logic.machines.two-registers
+kind: statement
+cluster: logic-machines
+status: draft
+title: Two registers are enough
+gist: Every list of fractions, and so every register machine, is imitated by a machine with two registers, if the
+  input is written in a suitable form.
+body: |-
+  (a) For every finite list of fractions there is a register machine with two registers such that for every integer $n\ge1$ the following holds. Started with $n$ and $0$ in its registers, it stops if and only if the run of the list from $n$ stops. If this run stops at $n^*$, the machine stops with $n^*$ and $0$ in its registers.
+
+  (b) (Minsky) For every register machine with $k$ registers there are a machine with two registers and different prime numbers $p,r_1,\ldots,r_k$ such that for all $x_1,\ldots,x_k\in\mathbb N$ the following holds. The first machine, started with $x_1,\ldots,x_k$, stops if and only if the second one, started with $p\,r_1^{x_1}\cdots r_k^{x_k}$ and $0$, stops. If the first one stops with $y_1,\ldots,y_k$, the second one stops with $r_1^{y_1}\cdots r_k^{y_k}$ and $0$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.machines.fractions
+  capability: read
+  reason: The theorem speaks of runs of lists of fractions and of the primes found there.
+- atom: logic.diagonal.register-machine
+  capability: read
+  reason: Know what a machine with two registers can do in one line.

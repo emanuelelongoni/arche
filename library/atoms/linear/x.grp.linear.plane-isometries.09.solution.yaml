@@ -19,13 +19,37 @@ references:
 - grp.linear.centre-of-gl
 - grp.linear.translations-self-centralising-in-affine-group
 - grp.linear.translations-normal-in-euclidean-group
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The solution identifies the centre as the set of elements commuting with every element, which is the definition used in both computations.
+- atom: grp.linear.o2-rotations-and-reflections
+  capability: apply
+  reason: It splits every element of $O_2$ into a rotation or a reflection, which is how the proof rules out all but $I$ and $-I$.
+- atom: grp.linear.rotation-reflection-rules
+  capability: apply
+  reason: Rule (R3) makes $\mathrm{Ref}(0)\mathrm{Rot}(\theta)\mathrm{Ref}(0)$ equal to $\mathrm{Rot}(-\theta)$, forcing $2\theta$ to be a multiple of $2\pi$.
+- atom: grp.linear.euclidean-group-decomposition
+  capability: apply
+  reason: It lets a central element of $E_2$ be written as $z=t_a s$ with $s\in O_2$, which starts the computation of the centre of $E_2$.
+- atom: grp.linear.translations-normal-in-euclidean-group
+  capability: apply
+  reason: The conjugation formula gives $z\,t_b\,z^{-1}=t_{s(b)}$ and, with $\mathrm{Rot}(\pi)$, gives $t_a=t_{-a}$.
+- atom: x.grp.linear.plane-isometries.03.solution
+  capability: apply
+  reason: It gives the mixed-product formulas $\mathrm{Rot}(\pi/2)\mathrm{Ref}(\varphi)=\mathrm{Ref}(\varphi+\pi/4)$ and $\mathrm{Ref}(\varphi)\mathrm{Rot}(\pi/2)=\mathrm{Ref}(\varphi-\pi/4)$.
 annotations:
   technique_note:
-  - 'None from the registry. The centre is found from the definition, by testing commutation against a
-    few chosen elements: $\mathrm{Ref}(0)$ and $\mathrm{Rot}(\pi/2)$ in $O_2$, all translations and $\mathrm{Rot}(\pi)$
-    in $E_2$.'
+  - 'None from the registry. The centre is found from the definition, by testing commutation against a few chosen
+    elements: $\mathrm{Ref}(0)$ and $\mathrm{Rot}(\pi/2)$ in $O_2$, all translations and $\mathrm{Rot}(\pi)$ in
+    $E_2$.'
   related_uses:
-  - The centre of $O_2$ is its intersection with the scalar matrices, which is the centre of the general
-    linear group ([[grp.linear.centre-of-gl]]). A large normal subgroup on which conjugation acts faithfully,
-    here $\mathrm{Trans}_2$ with $O_2$ acting by $s \mapsto (t_a \mapsto t_{s(a)})$, forces a small centre;
-    compare the translations in the affine group, which are their own centraliser ([[grp.linear.translations-self-centralising-in-affine-group]]).
+  - The centre of $O_2$ is its intersection with the scalar matrices, which is the centre of the general linear
+    group ([[grp.linear.centre-of-gl]]). A large normal subgroup on which conjugation acts faithfully, here $\mathrm{Trans}_2$
+    with $O_2$ acting by $s \mapsto (t_a \mapsto t_{s(a)})$, forces a small centre; compare the translations in
+    the affine group, which are their own centraliser ([[grp.linear.translations-self-centralising-in-affine-group]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B30.lean
+  declaration: Arche.Lessons.Sol.L4.B30.iso09
+  scope: 'Proved: the centre of O_2 is the two rotations by 0 and pi, the commutation facts used, and the centre
+    of E_2 is trivial.'

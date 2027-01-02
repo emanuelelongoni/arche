@@ -21,3 +21,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: Each source is a presented group such as $\langle a \mid a^6 \rangle$, so its generators and relators must be understood.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question asks whether each assignment extends to a homomorphism and whether that homomorphism is onto.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: In (a) and (b) the target is $C_4=\langle x\rangle$, a cyclic group.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The assignments to $S_3$ and $S_4$ are written with cycles such as $(1\,2\,3)$ and $(1\,2)(3\,4)$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: For $n=4$ it defines $D_4$ and names the rotation and reflection generators used in (f).

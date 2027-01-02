@@ -38,6 +38,34 @@ references:
 - grp.solvable.false-derived-subgroup-is-set-of-commutators
 - tech.ask-what-the-proof-used
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: The computation uses the basis $e_{ij}$ of $W_d$, the vectors of $\mathbb{F}_2^d$, and planes in it.
+- atom: grp.cosets.centre
+  capability: read
+  reason: It computes $Z(G_d) = \lbrace 0 \rbrace \times W_d$ and the index $n$ of this centre.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: It uses the quotient $G_d / (\lbrace 0 \rbrace \times W_d) \cong \mathbb{F}_2^d$ and its cosets.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The formula for a commutator is computed from the product rule of $G_d$, and the commutators are then counted.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: The commutators $[(e_i, 0), (e_j, 0)] = (0, e_{ij})$ span $W_d$, so they generate the derived subgroup.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Because the quotient $G_d / (\lbrace 0 \rbrace \times W_d) \cong \mathbb{F}_2^d$ is abelian, the criterion places $G_d'$ inside the central subspace and yields the displayed equality $G_d' = \lbrace 0 \rbrace \times W_d$.
+- atom: grp.linear.count-independent-tuples
+  capability: apply
+  reason: The number $(2^d - 1)(2^d - 2)/6$ of planes comes from counting ordered independent pairs of vectors over $\mathbb{F}_2$.
+- atom: lin.pivot.first
+  capability: read
+  reason: The plane is recovered from $M_w$ as its row space, so the notion of row space of a matrix is used.
+- atom: lin.rank.row-is-column
+  capability: apply
+  reason: The distinction between a matrix of rank at most $2$ and one of rank $4$ uses that row rank and column rank agree.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]] (rank of $M_w$, counting planes); [[tech.ask-what-the-proof-used]]

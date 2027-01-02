@@ -1,0 +1,160 @@
+owner: dev.grp.free.higman-relations-no-finite-quotients.four-in-a-circle
+piles:
+- name: circle
+  title: Orders and powers of two
+  show: 2
+  place: after the circle
+  note: '*The order of $b$ divides $2^k - 1$.* Here $k$ is the order of the element that conjugates.'
+  items:
+  - id: dev.grp.free.higman-relations-no-finite-quotients.four-in-a-circle/divides
+    marks:
+      purpose: divides
+      capability: apply
+      about:
+      - grp.free.higman-relations-no-finite-quotients
+      needs: []
+      world: finite groups
+      load: 1
+      belief: The order of b divides the order of a.
+    form: numbers
+    question: In a finite group $aba^{-1} = b^2$, $a$ has the order $3$ and $b \ne e$.
+    rows:
+    - the order of $b$
+    answer:
+    - '7'
+    explanation: The order of $b$ divides $2^3 - 1 = 7$, and $7$ is a prime number.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.free.higman-relations-no-finite-quotients.four-in-a-circle/orders
+    marks:
+      purpose: orders
+      capability: apply
+      about:
+      - grp.free.higman-relations-no-finite-quotients
+      needs: []
+      world: finite groups
+      load: 2
+      belief: Every order of a goes with every odd order of b.
+    form: choice
+    many: true
+    question: In a finite group $aba^{-1} = b^2$, and $b$ has the order $15$. Which of these can be the order of $a$?
+    options:
+    - $4$
+    - $2$
+    - $6$
+    - $12$
+    notes:
+    - ''
+    - Does $15$ divide $2^2 - 1$?
+    - What remainder does $2^6 = 64$ leave on division by $15$?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: The order $k$ of $a$ must be such that $15$ divides $2^k - 1$. The powers of $2$ leave the remainders $2,
+      4, 8, 1$ on division by $15$, so $k$ is a multiple of $4$. Both $4$ and $12$ are possible. On the remainders modulo
+      $15$ let $b(x) = x + 1$ and $a(x) = 2x$. Then $aba^{-1} = b^2$, and $a$ has the order $4$. For the order $12$ add three
+      new points, which $b$ leaves alone and $a$ moves round in a cycle.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.free.higman-relations-no-finite-quotients.four-in-a-circle/fall
+    marks:
+      purpose: fall
+      capability: reconstruct
+      about:
+      - grp.free.higman-relations-no-finite-quotients
+      needs: []
+      world: finite groups
+      load: 3
+      belief: The orders themselves fall from one element to the next.
+    form: fault
+    question: Somebody proves the theorem for a circle of four in another way. Which is the first line that is wrong?
+    lines:
+    - Let $a, b, c, d$ all be different from $e$, with the orders $k, l, m, n$.
+    - Then $l$ divides $2^k - 1$.
+    - So the order of $a$ is smaller than the order of $b$.
+    - Round the circle the orders would become smaller for ever, and this is impossible.
+    answer: 2
+    explanation: From the fact that $l$ divides $2^k - 1$ it does not follow that $k < l$. For example $a$ could have the
+      order $12$ and $b$ the order $3$. But the smallest prime divisors do fall. Here they are $2$ and $3$.
+    lean:
+      status: open
+      scope: To be written.
+- name: infinite
+  title: Beyond the finite
+  show: 2
+  place: after the limits of finite models
+  note: '*Even if $w$ is $e$ in every finite model, it need not be $e$ in every model.* In Higman''s group $a \ne e$, but
+    in every finite model $a = e$.'
+  items:
+  - id: dev.grp.free.higman-relations-no-finite-quotients.four-in-a-circle/no-model
+    marks:
+      purpose: no-model
+      capability: explain
+      about:
+      - grp.trees.higman
+      needs: []
+      world: presentations
+      load: 1
+      belief: If no finite model tells a word from e, it is equal to e.
+    form: yesno
+    question: In no finite group is there a solution of some rules in which $w$ is not $e$. Does it follow that $w = e$ in
+      the group with these rules?
+    answer: false
+    explanation: In Higman's group $a$ goes to $e$ under every homomorphism to a finite group. But $a \ne e$, since otherwise
+      all four letters would be $e$, and the group is infinite.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.free.higman-relations-no-finite-quotients.four-in-a-circle/which-trivial
+    marks:
+      purpose: which-trivial
+      capability: recognise
+      about:
+      - grp.free.higman-two-generators-trivial
+      - grp.trees.higman
+      needs: []
+      world: presentations
+      load: 1
+      belief: The rules of the circle are trivial for every number of letters.
+    form: choice
+    many: true
+    question: Which of these groups are trivial?
+    options:
+    - 'two letters in a circle: $aba^{-1} = b^2$, $bab^{-1} = a^2$'
+    - 'one letter: $aaa^{-1} = a^2$'
+    - 'two letters, one rule: $aba^{-1} = b^2$'
+    - four letters in a circle, each squaring the next
+    notes:
+    - ''
+    - ''
+    - Do you know two maps of the line of numbers?
+    - What did Higman find?
+    answer:
+    - 0
+    - 1
+    explanation: For one letter $aaa^{-1} = a$, so $a = a^2$ and $a = e$. For two letters in a circle the calculation gave
+      $ba = e$. The rule $aba^{-1} = b^2$ alone is obeyed by $x \mapsto 2x$ and $x \mapsto x + 1$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.free.higman-relations-no-finite-quotients.four-in-a-circle/image
+    marks:
+      purpose: image
+      capability: apply
+      about:
+      - grp.trees.higman
+      - grp.free.higman-relations-no-finite-quotients
+      needs: []
+      world: presentations
+      load: 1
+      belief: Every infinite group has a finite image with more than one element.
+    form: yesno
+    question: Is there a homomorphism from Higman's group onto a finite group with more than one element?
+    answer: false
+    explanation: The images of $a, b, c, d$ would satisfy the four rules in a finite group. So they would all be $e$.
+    lean:
+      status: open
+      scope: To be written.

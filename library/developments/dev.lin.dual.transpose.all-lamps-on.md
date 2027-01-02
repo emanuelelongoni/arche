@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-map-becomes-among-measurements" of the inquiry "dual" in docs/proposals/levels (issue 1297)
 checks: dev.lin.dual.transpose.all-lamps-on/checks/
 mathematics: dev.lin.dual.transpose.all-lamps-on/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -13,7 +15,9 @@ Lamps stand in a hall, each with a button. Some pairs of lamps are neighbours. A
 If three lamps stand in a row, one presses the button in the middle. For four in a row one presses the first and the last. Now take [nine lamps in a square][^square], where neighbours are those next to each other in a row or a column.
 
 [^square]: ![square]
-  Nine lamps. The button in the middle, with a ring round it, switches the five dark ones.
+  Nine lamps. The button in the middle, with a ring round it, switches the five filled ones.
+
+::live lin-dual/hall
 
 :::write guess line
 Find a way for the square of nine. Then guess: does it work for *every* number of lamps and every arrangement of neighbours? If not, how would you convince somebody that it is impossible?
@@ -23,7 +27,7 @@ Find a way for the square of nine. Then guess: does it work for *every* number o
 
 Let $T : V \to Y$ be a linear map between vector spaces over a field $K$. Suppose that somebody can measure in $Y$, with a [linear functional](/read/dev.lin.dual.basis.three-heights) $g : Y \to K$. Then you can measure in $V$: first apply $T$, then $g$.
 
-A bakery gives an example. An order $v$ says how many loaves and how many cakes are wanted. The map $T$ turns it into the ingredients that are needed, so many kilograms of flour, so many eggs. A price list $g$ for the *ingredients* gives a number for every collection of ingredients. So it also gives a price for every *order*, and a price list for loaves and cakes. (We suppose that twice the order needs twice the ingredients, and that nothing is cheaper in large amounts. And we allow all numbers, also negative ones.) The orders go forward to the ingredients, and the prices come back from the ingredients to the orders.
+A bakery gives an example. An order $v$ says how many loaves and how many cakes are wanted. The map $T$ turns it into the ingredients that are needed, so many kilograms of flour, so many eggs. A price list $g$ for the *ingredients* gives a number for every collection of ingredients. So it also gives a price for every *order*, and a price list for loaves and cakes. (We suppose that every loaf needs the same ingredients, and every cake too, whatever else is ordered, and that nothing is cheaper in large amounts. And we allow all numbers, also negative ones.) The orders go forward to the ingredients, and the prices come back from the ingredients to the orders.
 
 :::atom cat.bidual.pull | The dual map
 Let $T : V \to Y$ be a linear map between vector spaces over a field $K$. The *dual map* $T^* : Y^* \to V^*$ is defined by
@@ -40,6 +44,8 @@ What does it look like in coordinates? Let $b_1, \dots, b_n$ be a basis of $V$ a
 $$c_i^*(T(b_j)) = a_{ij} .$$
 
 In the matrix of $T$ this number stands in row $i$ and column $j$. In the matrix of $T^*$ it stands in column $i$ and row $j$. So the matrix is the *transposed* one, $A^{\mathsf T}$, with rows and columns exchanged. This is what the exchange of rows and columns *means*: one passes from the vectors to the measurements.
+
+::live lin-dual/bakery
 
 ::drills pull
 
@@ -96,6 +102,8 @@ Look at what happened. We were asked for a plan. We did not find one, and the pr
 
 [^five]: ![five]
   One way: the four corners and the middle, with a ring round them. Each lamp is switched once or three times.
+
+::live lin-dual/hall show=own
 
 ## What the dual map reaches
 

@@ -5,9 +5,16 @@ status: draft
 body: |-
   **False: "all maximal subgroups of a finite group have the same order".**
 
-  *Why it is tempting.* It holds in every group of order less than $6$, and in many larger ones: in a cyclic group of order $p^k$ there is only one maximal subgroup, and in $V_4$ or $Q_8$ all maximal subgroups have the same order.
+  *Why it is tempting.* It holds in every group of order less than $6$, and in many larger ones: in a cyclic group of order $p^k$, with $p$ prime and $k \ge 1$, there is only one maximal subgroup, and in $V_4$ or $Q_8$ all maximal subgroups have the same order.
 source:
   path: lessons/groups/foundations/09-subgroup-lattice.md
   first: 531
   last: 541
 references: []
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The claim is about which subgroups qualify as maximal, so the definition of a maximal subgroup must be understood.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The phrase finite group and the order compared between maximal subgroups come from the definition of the order of a group.

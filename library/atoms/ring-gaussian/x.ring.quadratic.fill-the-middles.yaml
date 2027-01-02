@@ -1,0 +1,36 @@
+id: x.ring.quadratic.fill-the-middles
+kind: problem
+cluster: ring-gaussian
+status: draft
+title: Fill the middles of a grid
+gist: For the square root of −7 find the worst point of the rectangular grid, show that no size helps, and repair
+  the ring by adding points.
+body: |-
+  Let $R=\mathbb Z+\mathbb Z\sqrt{-7}$ and $S=\mathbb Z+\mathbb Zw$ with $w=\frac{1+\sqrt{-7}}2$.
+
+  (a) Which points of the plane are farthest from $R$, and how far are they?
+
+  (b) Show that $R$ is not a Euclidean domain, whatever Euclidean norm one tries.
+
+  (c) Show that $S$ is a ring and consists of $R$ and the points found in (a).
+
+  (d) Divide $5$ by $1+\sqrt{-7}$ in $S$, with a remainder of smaller norm. Show that in $R$ every remainder of this division has a norm of at least $9$.
+
+  *Hint for (b).* How many elements of $R$ have a squared absolute value of at most $3$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.quadratic.lattice
+  capability: apply
+  reason: The point of a rectangular grid nearest to a given point is found by rounding.
+- atom: ring.euclid.side-minimum
+  capability: apply
+  reason: A nonunit of least size leaves only the classes of zero and of units.
+- atom: ring.quadratic.residue-count
+  capability: apply
+  reason: The norm counts the classes.
+cue: hinted
+difficulty:
+- coordination

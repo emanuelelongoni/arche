@@ -3,7 +3,7 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  **Proof A of the order theorem: power the cycles separately.**
+  **Proof of the order theorem: power the cycles separately.**
 
   *Idea.* Disjoint cycles commute, so the $m$-th power of $\sigma$ is the product of the $m$-th powers of its cycles. These have disjoint supports, and a product of permutations with disjoint supports is the identity only when every factor is.
 
@@ -34,10 +34,16 @@ references:
 - grp.permutations.power-of-a-cycle
 annotations:
   uses_note:
-  - '[[grp.permutations.disjoint-permutations-commute]], part 1 of [[grp.permutations.power-of-a-cycle]],
-    [[grp.foundations.order-of-element]] (the order is the least positive exponent giving $e$).'
+  - '[[grp.permutations.disjoint-permutations-commute]], part 1 of [[grp.permutations.power-of-a-cycle]], [[grp.foundations.order-of-element]]
+    (the order is the least positive exponent giving $e$).'
   packaging:
   - Direct.
+techniques:
+- atom: tech.compute-order-as-lcm
+  citation: The disjoint cycles of $\sigma$ commute, so $\sigma^m$ is the product of their $m$-th powers. It is
+    the identity exactly when each of these is, that is, when every cycle length divides $m$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.permutations.power-of-a-cycle
   capability: apply
@@ -45,3 +51,11 @@ requires:
 - atom: grp.foundations.order-of-element
   capability: apply
   reason: Identify the least positive common exponent as the order.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermCycles/Orders.lean
+  declaration: Arche.Lessons.CertFour.PermCycles.Orders.powerTheCyclesSeparately
+  scope: 'For a permutation σ of any type that is the product of a list of pairwise disjoint cycles, each given
+    by its length k ≥ 1 and its entries indexed modulo k (fixed points may be listed or left out): σ^m = 1 iff every
+    length divides the integer m, and the order of σ is the lcm of the lengths, 1 for the empty list. The proof
+    distributes the power over the commuting factors, uses that a product of disjoint permutations is trivial iff
+    each factor is, and that a k-cycle has c^m = 1 iff k divides m (Archē lemmas in Permutations.OrderAndCycleType).'

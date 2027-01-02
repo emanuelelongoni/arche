@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-determinant-computed-cleverly" of the inquiry "determinant" in docs/proposals/levels (issue 1297)
 checks: dev.lin.det.clever.seventy-seven-years/checks/
 mathematics: dev.lin.det.clever.seventy-seven-years/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -81,6 +83,8 @@ The same steps prove it for every $n$. You will write them down below. This is t
 
 *Over a field, for $n$ different points and any $n$ values, there is [exactly one polynomial][^curve] of degree less than $n$ that has these values at these points.* (The polynomial $0$ is counted among them.)
 
+::live lin-det/own-points
+
 [^curve]: ![curve]
   Three points, and the only polynomial of degree less than $3$ through them.
 
@@ -137,7 +141,7 @@ $$\det(I_m + AB) = \det(I_n + BA) .$$
 
 With $A = u$ and $B = u^{\mathsf T}$ the determinant is $1 + 20 = 21$.
 
-The proof puts both products into one matrix of size $m + n$, made of four blocks:
+The proof puts $A$ and $B$ into one matrix of size $m + n$, made of four blocks:
 
 $$M = \begin{pmatrix} I_m & -A \\ B & I_n \end{pmatrix} .$$
 

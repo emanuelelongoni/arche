@@ -32,6 +32,22 @@ references:
 - grp.free.eg-sorting-system
 - grp.free.reduced-words.proof-diamond-lemma
 - grp.free.word-problem
+requires:
+- atom: grp.free.rewriting-system
+  capability: apply
+  reason: Termination, local confluence and irreducibility are checked for the four systems, and $\to^{\ast}$ is used as the reflexive-transitive chain relation.
+- atom: grp.order.poset
+  capability: apply
+  reason: The conclusions about (i) and (iii) use reflexivity, transitivity and antisymmetry, and (iii) fails antisymmetry because $a\,b\to^{\ast} b\,a$ and $b\,a\to^{\ast} a\,b$.
+- atom: grp.free.eg-sorting-system
+  capability: apply
+  reason: For system (i), the drop by exactly $1$ in the number of pairs with $a$ before $b$ is taken from the sorting example with the letters exchanged.
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: In (iii), the claim that adjacent swaps reach every rearrangement of a word's letters uses the theorem that adjacent transpositions generate every permutation.
+- atom: grp.free.words-over-an-alphabet
+  capability: apply
+  reason: The solution speaks of subwords such as $a\,b$ and $a\,b\,a$, of neighbouring letters, and of shortening a word.
 annotations:
   technique_note:
   - 'None from the registry. Each part checks the two hypotheses of [[grp.free.confluence-lemma]] directly:

@@ -1,0 +1,50 @@
+id: ana.quantum.search-classical.proof
+kind: proof
+cluster: ana-quantum
+status: draft
+title: Follow the answers no
+gist: As long as the marked place is not asked for, the method learns nothing and ends at the same leaf.
+body: |-
+  *The idea*
+
+  Give the answer $0$ to all questions and see where the method ends.
+
+  *The argument*
+
+  *Step 1.* Without coins the method is right for at most $T+1$ of the $N$ tables. Follow the tree with the answer $0$ at each node. On this path at most $T$ places are asked for, and the leaf names one place $y$. If the marked place $x$ is not asked for on this path, the method follows the same path and names $y$. So it is right only if $x$ is one of the places asked for or $x=y$.
+
+  *Step 2.* The bound holds with coins. The number $\sum_xp_x$ is a mean of the numbers of the first step.
+
+  *Step 3.* For $T<N$ equality is possible. Ask for the places $1,\ldots,T$. If one of them is marked, name it, and otherwise name $T+1$. This is right for the $T+1$ tables with $x\le T+1$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.quantum.search-classical
+requires:
+- atom: ana.quantum.questions
+  capability: apply
+  reason: For fixed coins the method is a decision tree.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Without coins the method is right for at most $T+1$ of the $N$ tables.
+  title: Without coins
+- id: s2
+  output: The bound holds with coins.
+  title: With coins
+  after:
+  - s1
+- id: s3
+  output: For $T<N$ equality is possible.
+  title: Equality
+lean:
+  path: lean/Arche/Lessons/Next/N13QuantumA/SearchClassical.lean
+  declaration: Arche.Lessons.Next.N13QuantumA.SearchClassical.search_classical
+  scope: The bound T+1 for methods with coins, given as a finite probability distribution on decision trees with
+    places at the leaves, and for T < N a method without coins that reaches it. The proof follows the path of the
+    answers 0.

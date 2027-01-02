@@ -1,0 +1,52 @@
+id: cat.glue.survives.proof
+kind: proof
+cluster: cat-glue
+status: draft
+title: Put the rest of X beside Y
+gist: A pair of maps that agree on the seam is a map on the second set together with a map on the rest of the first.
+body: |-
+  *The argument*
+
+  *Step 1.* The map $i$ is well defined, and $i\circ f=j\circ g$. Since $f$ is injective, an element of $f(Z)$ is $f(z)$ for exactly one $z$. Both composites send $z$ to $g(z)$.
+
+  *Step 2.* The set $Q$ is a pushout. Let $a:X\to T$ and $b:Y\to T$ satisfy $a\circ f=b\circ g$. A function $u:Q\to T$ with $u\circ i=a$ and $u\circ j=b$ must be $b$ on $Y$ and $a$ on $X\setminus f(Z)$. This function has the two properties, since $u(i(f(z)))=b(g(z))=a(f(z))$. This proves (a).
+
+  *Step 3.* The statements in (b) hold for every pushout. For the set $Q$ in (a) the function $j$ is an inclusion. An element $i(x)$ lies in $Y$ only for $x=f(z)$, and then it is $g(z)$. Every other pushout differs from this one by a bijection that respects the legs, by [[cat.pushouts.dual]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: cat.glue.survives
+requires:
+- atom: cat.pushouts.dual
+  capability: apply
+  reason: Two pushouts differ by an isomorphism that respects the legs.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $i$ is well defined, and $i\circ f=j\circ g$.
+  title: The maps are well defined
+- id: s2
+  output: The set $Q$ is a pushout.
+  title: One map out
+  after:
+  - s1
+- id: s3
+  output: The statements in (b) hold for every pushout.
+  title: Every pushout
+  after:
+  - s2
+hypotheses:
+- hypothesis: $f$ is injective.
+  used_in:
+  - s1
+  note: If two points of the seam meet in one point of $X$, their images in $Y$ become equal.
+lean:
+  path: lean/Arche/Lessons/Next/N6Glue/Survives.lean
+  declaration: Arche.Lessons.Next.N6Glue.Survives.survives
+  scope: Both parts, by the three steps of the prose. The set Q is the disjoint union of Y and the complement of
+    f(Z), with the maps i and j of the statement, and the pushout is stated by its universal property in the category
+    of sets. Part (b) holds for every pushout and uses the certified theorem cat.pushouts.dual for the bijection
+    that respects the legs. The three sets lie in one universe.

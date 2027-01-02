@@ -3,7 +3,7 @@ kind: proof
 cluster: ana-series
 status: draft
 title: Adding a one to the factors
-gist: A product of equal factors and an extra one is at most the power of their mean.
+gist: The product of equal nonnegative factors and one extra factor 1 is at most the power of their mean.
 body: |-
   *The idea*
 
@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* We have $x_n\le x_{n+1}$. The $n+1$ numbers $1+\frac1n,\ldots,1+\frac1n,1$ have the sum $n+2$ and so the mean $1+\frac1{n+1}$. By [[ana.ineq.amgm]] their product $x_n$ is at most $\bigl(1+\frac1{n+1}\bigr)^{n+1}=x_{n+1}$.
 
-  *Step 2.* We have $y_{n+1}\le y_n$. The $n+2$ numbers $\frac n{n+1},\ldots,\frac n{n+1},1$, with $n+1$ equal ones, have the sum $n+1$ and the mean $\frac{n+1}{n+2}$. So $\frac1{y_n}=\bigl(\frac n{n+1}\bigr)^{n+1}\le\bigl(\frac{n+1}{n+2}\bigr)^{n+2}=\frac1{y_{n+1}}$.
+  *Step 2.* We have $y_{n+1}\le y_n$. The $n+2$ numbers $\frac n{n+1},\ldots,\frac n{n+1},1$, of which the first $n+1$ are equal, have the sum $n+1$ and the mean $\frac{n+1}{n+2}$. So $\frac1{y_n}=\bigl(\frac n{n+1}\bigr)^{n+1}\le\bigl(\frac{n+1}{n+2}\bigr)^{n+2}=\frac1{y_{n+1}}$.
 
   *Step 3.* Both sequences converge to the same number. We have $x_n<y_n\le y_1=4$. So $x_n$ converges by [[ana.line.monotone]], and $y_n-x_n=\frac{x_n}n\le\frac4n$ tends to $0$. $\blacksquare$
 source:

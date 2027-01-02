@@ -23,6 +23,19 @@ source:
 references:
 - grp.products.false-isomorphic-forces-equivalent-actions
 - grp.products.semidirect-isomorphism-converse
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The theorem compares the two groups $N\rtimes_\varphi H$ and $N\rtimes_\psi H$ through maps of pairs $(n,h)$.
+- atom: grp.products.semidirect-structure
+  capability: read
+  reason: The subgroups $\widehat{N}$ and $\widehat{H}$, the copies of the two factors inside the product, are what the isomorphisms are required to preserve.
+- atom: grp.products.equivalent-actions
+  capability: read
+  reason: The theorem is summed up as a characterisation of the relation $\varphi\sim\psi$ between the two actions.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Both parts concern when a map $\theta$ between the two semidirect products is an isomorphism.
 relations:
 - relation: specialises
   target: grp.products.semidirect-relabel-factors

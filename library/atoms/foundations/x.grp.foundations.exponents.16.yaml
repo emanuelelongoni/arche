@@ -18,3 +18,19 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: '$L(G)$ consists of integers $n$ for which $(ab)^n=a^n b^n$ for all $a,b\in G$, so integer powers, including negative ones, must be understood.'
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (b) assumes that $G$ is not abelian, which uses the definition of commuting elements and of an abelian group.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Part (c) asks for $L(S_3)$, where $S_3$ is the symmetric group of three points.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (c) asks for $L(D_4)$, where $D_4$ is the group defined there.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (c) asks for $L(Q_8)$, where $Q_8$ is the quaternion group defined there.

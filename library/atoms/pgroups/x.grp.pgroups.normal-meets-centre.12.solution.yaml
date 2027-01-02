@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Answer.** $p^3$. It is attained for every $p$ by $H_p$ (the group of Exercise 4) with $A = \lbrace (0, b, c) : b, c \in \mathbb{F}_p \rbrace$; for $p = 2$, $H_2 \cong D_4$ and $A$ is one of its two Klein four-subgroups; $\langle r \rangle$ in $D_4$ also works.
 
-  *The bound.* Conjugation gives a homomorphism $G \to \mathrm{Aut}(A)$ with kernel $C_G(A) = A$, so $G/A$ embeds in $\mathrm{Aut}(A)$ ([[grp.homs.n-over-c]]). $G/A$ is a $p$-group, so its order divides the highest power of $p$ dividing $|\mathrm{Aut}(A)|$. $A$ has order $p^2$, so it is $C_{p^2}$ or $C_p \times C_p$, with automorphism groups of orders $p(p - 1)$ and $p (p - 1)^2 (p + 1)$, as computed in Proof A of [[grp.pgroups.normal-of-order-p-squared]]. In both cases that highest power is $p$. So $|G/A| \le p$ and $|G| \le p^3$.
+  *The bound.* Conjugation gives a homomorphism $G \to \mathrm{Aut}(A)$ with kernel $C_G(A) = A$, so $G/A$ embeds in $\mathrm{Aut}(A)$ ([[grp.homs.n-over-c]]). $G/A$ is a $p$-group, so its order divides the highest power of $p$ dividing $|\mathrm{Aut}(A)|$. $A$ has order $p^2$, so it is $C_{p^2}$ or $C_p \times C_p$, with automorphism groups of orders $p(p - 1)$ and $p (p - 1)^2 (p + 1)$, as computed in the automorphism proof of [[grp.pgroups.normal-of-order-p-squared]]. In both cases that highest power is $p$. So $|G/A| \le p$ and $|G| \le p^3$.
 
   *Attained.* In $H_p$, the set $A$ is closed under multiplication, $(0, b, c)(0, b', c') = (0, b + b', c + c')$, so it is an abelian subgroup of order $p^2$. It has index $p$, and it is normal because conjugation changes only the third entry. An element $(a', b', c')$ commutes with $(0, b, c)$ exactly when $a' b = 0 \cdot b' = 0$; for this to hold for all $b$ we need $a' = 0$. So $C_{H_p}(A) = A$, and $|H_p| = p^3$.
 source:
@@ -25,6 +25,28 @@ references:
 - grp.sylow.sylow-of-gl
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.take-a-self-centralising-normal-subgroup
+requires:
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: Since $A$ is normal, it gives the embedding of $G/C_G(A)=G/A$ into $\mathrm{Aut}(A)$.
+- atom: grp.pgroups.normal-of-order-p-squared.proof-p-part-of-the-automorphism-group
+  capability: apply
+  reason: It supplies the two possibilities for $A$ and computes automorphism groups of orders $p(p-1)$ and $p(p-1)^2(p+1)$, so the highest power of $p$ is $p$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It makes the order of the subgroup $G/A$ of $\mathrm{Aut}(A)$ divide $|\mathrm{Aut}(A)|$, so that $|G/A|\le p$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: It supplies the quotient $G/A$ and its order in the bound $|G/A|\le p$.
+- atom: grp.zoo.heisenberg-p
+  capability: apply
+  reason: It provides the group $H_p$ together with the product and conjugation rules by which $A$ is shown to be abelian, normal and self-centralising.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: It lets the check that conjugation changes only the third entry in $H_p$ prove that $A$ is normal.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: It explains the condition $C_{H_p}(A)=A$, which is verified from the displayed commuting equation.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.take-a-self-centralising-normal-subgroup]].'

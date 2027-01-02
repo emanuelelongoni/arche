@@ -12,3 +12,13 @@ source:
   first: 216
   last: 218
 references: []
+requires:
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The split into the cases of exponent $p$ and exponent $p^2$ uses the definition of the exponent of a group.
+- atom: grp.pgroups.order-p-cubed-models
+  capability: read
+  reason: The groups $H_p$ and $C_{p^2}\rtimes C_p$ named in the theorem are the two non-abelian models defined there.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The notation $C_{p^2}\rtimes C_p$ and the action sending $x$ to $x^{1+p}$ are read through the semidirect product.

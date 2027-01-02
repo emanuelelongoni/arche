@@ -7,7 +7,7 @@ gist: From a certain place on each increase of the numerator is almost L times t
 body: |-
   *The idea*
 
-  If the quotient of the increases lies between $L-\varepsilon$ and $L+\varepsilon$ from the index $N$ on, the same holds for the quotient of the total increases since $N$. What happened before $N$ is negligible, because $b_n$ grows without bound.
+  If the quotient of the increases lies between $L-\varepsilon$ and $L+\varepsilon$ from the index $N$ on, the same holds for the quotient of the total increases from $N$ to any $n>N$. What happened before $N$ is negligible, because $b_n$ grows without bound.
 
   *The argument*
 
@@ -21,6 +21,13 @@ source:
   original: true
 references: []
 proves: ana.series.stolz
+techniques:
+- atom: tech.telescope
+  citation: The changes of $a_n$ and $b_n$ since the index $N$ are sums of single increases. Each increase of $a_n$
+    is $L$ times that of $b_n$ up to $\varepsilon$ in proportion, and so are the sums.
+  distance: 2
+  span:
+  - s1
 requires:
 - atom: ana.series.stolz
   capability: read

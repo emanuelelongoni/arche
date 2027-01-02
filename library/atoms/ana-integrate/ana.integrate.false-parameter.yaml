@@ -1,0 +1,17 @@
+id: ana.integrate.false-parameter
+kind: refuted-claim
+cluster: ana-integrate
+status: draft
+title: Differentiate under the integral without a bound
+gist: If all derivatives and integrals exist, one might be allowed to exchange them.
+body: Let $f(t,x)$ be defined for $t\in\mathbb R$ and $x\ge0$, and let it have derivatives of every order in $t$ and $x$.
+  Suppose that $F(t)=\int_0^\infty f(t,x)\,dx$ exists for each $t$ and is differentiable, and that $\int_0^\infty\frac{\partial
+  f}{\partial t}(t,x)\,dx$ exists for each $t$. Then this integral is $F'(t)$.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+requires:
+- atom: ana.integrate.parameter
+  capability: read
+  reason: Know the theorem with a bound.

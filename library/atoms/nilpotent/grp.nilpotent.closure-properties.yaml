@@ -22,3 +22,13 @@ relations:
   target: grp.solvable.closure-properties
   reason: Both pass a series to a subgroup by intersecting and to a quotient by taking images; for solvable
     groups the factors must stay abelian, here they must stay central.
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: It defines nilpotent groups and their class.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The second part is about quotients.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The third part is about direct products.

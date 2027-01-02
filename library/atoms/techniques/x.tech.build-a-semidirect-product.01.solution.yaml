@@ -31,6 +31,31 @@ references:
 - grp.sylow.order-pq
 - grp.sylow.roots-of-one-mod-q
 - tech.build-a-semidirect-product
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: It describes the groups $\mathbb{Z}/3 \rtimes C_2$ and $\mathbb{Z}/q \rtimes C_3$ as semidirect products with the stated actions.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: It supplies the cyclic groups $\mathbb{Z}/q$ and $\mathbb{Z}/3$ used as factors.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It gives $|\operatorname{Aut}(\mathbb{Z}/q)|=q-1$ and the power automorphisms $\mu_t$ used to define the actions.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: When $3\mid q-1$, it supplies an element $\mu_t$ of order $3$ in $\operatorname{Aut}(\mathbb{Z}/q)$.
+- atom: grp.products.semidirect-abelian-iff
+  capability: apply
+  reason: It shows that the product is non-abelian precisely when the action by $\mu_t$ is non-trivial.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: For $q=3$ it shows every group of order $9$ is abelian, ruling out that value.
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: When $3\nmid q-1$, it shows every group of order $3q$ is cyclic, so no non-abelian group exists.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: Since $\mu_t$ has order $3$, it satisfies $\mu_t^3=e$, so the theorem gives the homomorphism $C_3\to\operatorname{Aut}(\mathbb Z/q)$ sending the generator to $\mu_t$.
 annotations:
   technique_note:
   - '[[tech.build-a-semidirect-product]] for the existence half. The non-existence half applies [[grp.sylow.order-pq]]

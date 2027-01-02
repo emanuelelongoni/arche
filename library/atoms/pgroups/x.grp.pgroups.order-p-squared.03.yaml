@@ -20,3 +20,16 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The symbol $Z=Z(G)$ and the use of elements commuting with everything require the definition of the centre.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The expression $G/Z$ and the products of cosets in the proof use the quotient group.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The assumption that $G/Z=\langle gZ\rangle$ is cyclic uses the definition of a cyclic group.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The claimed conclusion $ab=ba$, and hence that $G$ is abelian, uses the definition of an abelian group.

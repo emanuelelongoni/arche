@@ -17,6 +17,19 @@ techniques: []
 references:
 - grp.foundations.subgroups-of-cyclic
 - grp.homs.correspondence
+requires:
+- atom: grp.zoo.cn
+  capability: apply
+  reason: It supplies the classes $\bar d$ and remainders modulo $18$ used to turn membership in $\langle\bar d\rangle$ into divisibility of an integer by $d$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It gives exactly one subgroup $\langle\overline{18/k}\rangle$ of each order $k$ dividing $18$, hence the list $\langle\bar d\rangle$ for $d=1,2,3,6,9,18$.
+- atom: grp.homs.image-and-preimage
+  capability: apply
+  reason: It is the definition used to read the preimages of the listed subgroups and of $f(8\mathbb{Z})$, $f(12\mathbb{Z})$ and $f(15\mathbb{Z})$.
+- atom: grp.foundations.lattice-of-z
+  capability: apply
+  reason: It gives $m\mathbb{Z}+18\mathbb{Z}=\gcd(m,18)\mathbb{Z}$, producing preimages $2\mathbb{Z}$, $6\mathbb{Z}$, $3\mathbb{Z}$ for $m=8,12,15$.
 annotations:
   technique_note:
   - None from the registry. The preimages are read off from the list of subgroups of a cyclic group and

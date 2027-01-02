@@ -1,0 +1,22 @@
+id: cat.partners.false-discrete
+kind: refuted-claim
+cluster: cat-partners
+status: draft
+title: A best discrete space for every space
+gist: It is claimed that each space has a universal continuous map to a discrete space.
+body: |-
+  The functor from sets to topological spaces that gives each set the discrete topology has a left adjoint.
+
+  *Why it is tempting.* For networks the functor $D$ in [[cat.partners.networks]] has the left adjoint $C$, the set of circles. For spaces one would take the set of connected components.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.adjunction.four-forms
+  capability: read
+  reason: A left adjoint is the same as a universal arrow for each object.
+relations:
+- relation: illuminates
+  target: cat.partners.networks
+  reason: For networks the functor of strangers does have a left adjoint.

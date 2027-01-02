@@ -15,3 +15,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis assumes that $A$ has index $2$ in $G$, so the reader must know what the index of a subgroup counts.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The condition on the elements outside $A$ is stated in terms of their order being $2$.
+- atom: grp.products.generalised-dihedral
+  capability: read
+  reason: The conclusion uses $\operatorname{Dih}(A)$, whose definition for an abelian group $A$ is needed.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The requested conclusion is an isomorphism $G \cong \operatorname{Dih}(A)$, so the meaning of isomorphic groups is needed.

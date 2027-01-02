@@ -30,6 +30,22 @@ references:
 - tech.pass-through-a-characteristic-subgroup.eg-fitting-subgroup
 - tech.pass-through-a-characteristic-subgroup.false-a-chosen-subgroup-will-do
 - tech.show-normal-by-uniqueness
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Any subgroup of $N$ of order $|P|$ is again a Sylow $p$-subgroup of $N$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Normality of $P$ in $N$ makes it the only Sylow $p$-subgroup of $N$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: An automorphism of $N$ sends a subgroup to a subgroup of the same order, so $P$ is the only possible image.
+- atom: grp.homs.characteristic-subgroup
+  capability: apply
+  reason: Having no other subgroup of its order makes $P$ characteristic in $N$.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: Since $N$ is normal in $G$, the subgroup $P$ characteristic in $N$ is normal in $G$.
 annotations:
   technique_note:
   - '[[tech.pass-through-a-characteristic-subgroup]], with [[tech.show-normal-by-uniqueness]] inside $N$.'

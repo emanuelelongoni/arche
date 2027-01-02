@@ -37,6 +37,25 @@ references:
 - tech.compare-sizes-to-force-equality
 - tech.show-normal-as-a-kernel
 - tech.use-the-smallest-prime-divisor
+requires:
+- atom: grp.actions.smallest-prime-index
+  capability: apply
+  reason: The first solution applies the theorem that a subgroup whose index is the smallest prime dividing $|G|$ is normal, with index $p$.
+- atom: grp.actions.n-factorial
+  capability: apply
+  reason: The second solution uses that the coset action has kernel $N\le H$ and that $[G:N]$ divides $p!$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange gives that $[G:N]$ divides $|G|=p^k$ and that $|N|=|H|$ once $[G:N]=[G:H]$.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Since $N\le H$, the relative index gives $[G:N]$ at least $[G:H]=p$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: The proof that $p^2$ does not divide $p!=p\cdot(p-1)!$ uses that a prime dividing a product divides one factor.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Once $H=N$ and $N$ is the kernel of the map $G\to S_p$, the fact that kernels are normal gives the conclusion.
 annotations:
   technique_note:
   - '[[tech.use-the-smallest-prime-divisor]] in the first solution. [[tech.act-on-cosets]], [[tech.show-normal-as-a-kernel]]

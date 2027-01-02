@@ -14,3 +14,13 @@ source:
   first: 138
   last: 145
 references: []
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: The claim is that reduction is a partial order on words.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: One word lies below another when deletions of inverse pairs lead to it.
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The number of steps is read off from the lengths of the words.

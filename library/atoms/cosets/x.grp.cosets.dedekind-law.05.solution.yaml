@@ -15,17 +15,34 @@ source:
 solves: x.grp.cosets.dedekind-law.05
 techniques:
 - atom: tech.apply-dedekind-modular-law
-  citation: '[[tech.apply-dedekind-modular-law]]: the factorisation $LK = HK$ is intersected with $L$,
-    which contains $H$.'
+  citation: '[[tech.apply-dedekind-modular-law]]: the factorisation $LK = HK$ is intersected with $L$, which contains
+    $H$.'
 references:
 - grp.cosets.dedekind-cancellation
 - grp.cosets.dedekind-intermediate
 - grp.cosets.false-distributive-law-for-products
 - tech.apply-dedekind-modular-law
+requires:
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The lines manipulate products of subsets such as $HK$, $LK$, $HH$ and $H(K\cap H)$.
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: They use $HKK=HK$ and the absorptions $HH=H$ and $H=He$ for subgroups.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: Line B is the modular law $HK\cap L=H(K\cap L)$ for $H\le L$, the equation that the rest of the proof rewrites.
+- atom: grp.foundations.subgroup-identity
+  capability: apply
+  reason: The inclusions $H=He\subseteq H(K\cap H)$ and $L=Le\subseteq LK$ use that the subgroups contain the identity.
 annotations:
   technique_note:
-  - '[[tech.apply-dedekind-modular-law]]: the factorisation $LK = HK$ is intersected with $L$, which contains
-    $H$.'
+  - '[[tech.apply-dedekind-modular-law]]: the factorisation $LK = HK$ is intersected with $L$, which contains $H$.'
   related_uses:
-  - This is Proof A of [[grp.cosets.dedekind-cancellation]]; the same move gives [[grp.cosets.dedekind-intermediate]]
+  - This is the Dedekind proof of [[grp.cosets.dedekind-cancellation]]; the same move gives [[grp.cosets.dedekind-intermediate]]
     and Exercise 9.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B37.lean
+  declaration: Arche.Lessons.Sol.L1.B37.dedekind05
+  scope: The content of lines B, E, A, C and D for every group, and why the reasoning of lines F and G fails, with
+    witnesses. The ordering of the lines is not formalised.

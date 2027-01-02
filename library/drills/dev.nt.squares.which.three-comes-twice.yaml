@@ -1,0 +1,176 @@
+owner: dev.nt.squares.which.three-comes-twice
+piles:
+- name: which
+  title: Is it a sum of two squares?
+  show: 2
+  place: before "Five years"
+  note: '*Factor the number,* and look at each prime that is $3$ modulo $4$ by itself.'
+  items:
+  - id: dev.nt.squares.which.three-comes-twice/five-numbers
+    marks:
+      purpose: decide-from-the-factors
+      capability: explain
+      about:
+      - nt.squares.which
+      needs: []
+      world: products
+      load: 2
+      belief: A number that is 1 modulo 4 is a sum of two squares.
+    form: choice
+    question: Which of these numbers are sums of two squares?
+    many: true
+    options:
+    - $2^5 \cdot 7^2 \cdot 29$
+    - $3 \cdot 7 \cdot 5$
+    - $3^3 \cdot 13$
+    - $11^4$
+    notes:
+    - ''
+    - $3$ and $7$ occur once each.
+    - $3$ occurs three times.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: 'In the first number $7$ occurs twice, and $2$ and $29$ do no harm. $11^4 = (11^2)^2 + 0^2$. The number $105$ is $1$ modulo $4$, and yet
+      it fails: two different bad primes do not repair each other.'
+    lean:
+      status: open
+  - id: dev.nt.squares.which.three-comes-twice/smallest-factor
+    marks:
+      purpose: repair-a-number
+      capability: apply
+      about:
+      - nt.squares.which
+      needs: []
+      world: numbers with a bad prime
+      load: 2
+      belief: One has to multiply by the number itself.
+    form: numbers
+    question: By which smallest positive integer must one multiply, so that a sum of two squares results?
+    rows:
+    - $21$
+    - $45$
+    - $126 = 2 \cdot 3^2 \cdot 7$
+    answer:
+    - 21
+    - 1
+    - 7
+    explanation: 'For $21$ both $3$ and $7$ are missing once more, so $21$ is needed. $45 = 36 + 9$ is already one. In $126$ the $3$ occurs twice, and only
+      one factor $7$ is missing: $126 \cdot 7 = 882 = 21^2 + 21^2$.'
+    lean:
+      status: open
+  - id: dev.nt.squares.which.three-comes-twice/divides-both
+    marks:
+      purpose: divide-both-by-a-bad-prime
+      capability: explain
+      about:
+      - nt.squares.which
+      needs: []
+      world: any two squares
+      load: 2
+      belief: A prime that divides a sum of two squares divides both numbers.
+    form: choice
+    question: $x$ and $y$ are integers, and $x^2 + y^2$ is divisible by the prime $q$. For which $q$ does it follow that $q$ divides $x$?
+    many: true
+    options:
+    - $q = 7$
+    - $q = 13$
+    - $q = 2$
+    - $q = 19$
+    notes:
+    - ''
+    - $2^2 + 3^2 = 13$.
+    - $1 + 1 = 2$.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: If $q$ did not divide $x$, then not $y$ either, and $\frac xy$ would be a square root of $-1$ modulo $q$. For primes that are $3$ modulo
+      $4$ there is none. For the others there is one, and then there are such sums.
+    lean:
+      status: open
+- name: build
+  title: Building
+  show: 2
+  place: before "With fractions it is no easier"
+  note: '*Multiply the parts,* with the rule for products.'
+  items:
+  - id: dev.nt.squares.which.three-comes-twice/build-585
+    marks:
+      purpose: build-a-sum-from-factors
+      capability: apply
+      about:
+      - nt.squares.which
+      - nt.squares.brahmagupta
+      needs: []
+      world: the number 585
+      load: 2
+      belief: One has to try all squares.
+    form: numbers
+    question: $585 = 3^2 \cdot 5 \cdot 13$. Build it from $5 = 2^2 + 1^2$ and $13 = 3^2 + 2^2$. Take $a = 2$, $b = 1$, $c = 3$, $d = 2$. Then $ac + bd$ and $ad - bc$ give one of
+      the two ways for $65$. Then multiply each of these two numbers by $3$. Give the two numbers whose squares have the sum $585$.
+    rows:
+    - the larger one
+    - the smaller one
+    answer:
+    - 24
+    - 3
+    explanation: '$(2 \cdot 3 + 1 \cdot 2)^2 + (2 \cdot 2 - 1 \cdot 3)^2 = 8^2 + 1^2 = 65$. If both numbers are multiplied by $3$, the sum of the squares is
+      multiplied by $9$: $24^2 + 3^2 = 576 + 9 = 585$. With the other sign
+      one would get $4^2 + 7^2$, and $12^2 + 21^2 = 585$.'
+    lean:
+      status: open
+  - id: dev.nt.squares.which.three-comes-twice/false-converse
+    marks:
+      purpose: factors-of-a-sum
+      capability: explain
+      about:
+      - nt.squares.which
+      needs: []
+      world: factors
+      load: 3
+      belief: Every divisor of a sum of two squares is one.
+    form: fault
+    question: Which is the first line that does not follow?
+    lines:
+    - Let $a$ and $b$ be positive integers for which $ab$ is a sum of two squares of integers.
+    - So each prime $q \equiv 3$ modulo $4$ occurs in $ab$ an even number of times.
+    - So $q$ occurs in $a$ an even number of times and in $b$ too.
+    - So $a$ and $b$ are sums of two squares.
+    answer: 2
+    explanation: 'An even number can be a sum of two odd ones. $9 = 3 \cdot 3$ is a sum of two squares, and $3$ is not. If $a$ and $b$ have no common prime factor,
+      the line is right: then all factors $q$ are in the same one of the two.'
+    lean:
+      status: open
+  - id: dev.nt.squares.which.three-comes-twice/fractions-three
+    marks:
+      purpose: use-fractions
+      capability: explain
+      about:
+      - nt.squares.which
+      needs: []
+      world: fractions
+      load: 2
+      belief: With fractions one gets more numbers.
+    form: choice
+    question: Which of these numbers are sums of two squares of *fractions*?
+    many: true
+    options:
+    - $6$
+    - $\frac{13}4$
+    - $\frac59$
+    - $\frac73$
+    notes:
+    - If one multiplies $6$ by the square of an integer other than $0$, the prime $3$ still occurs an odd number of times.
+    - ''
+    - ''
+    - $\frac73 = \frac{21}{9}$, and in $21d^2$ the prime $3$ occurs an odd number of times for each $d \ne 0$.
+    answer:
+    - 1
+    - 2
+    explanation: Write the positive number with a square as denominator, $\frac n{z^2}$. It is a sum of two squares of fractions exactly if $n$ is a sum of
+      two squares of integers. For if $\frac n{z^2} = \left(\frac ad\right)^2 + \left(\frac bd\right)^2$, then $nd^2 = (za)^2 + (zb)^2$. So each prime that is
+      $3$ modulo $4$ occurs in $nd^2$ an even number of times, and so also in $n$. The other way round one divides by $z$. $13 = 9 + 4$ and $5 = 4 + 1$ are such sums.
+    lean:
+      status: open

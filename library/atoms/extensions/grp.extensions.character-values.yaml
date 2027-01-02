@@ -17,3 +17,13 @@ source:
   last: 243
 references:
 - grp.extensions.false-full-value-only-at-identity
+requires:
+- atom: grp.extensions.character
+  capability: read
+  reason: It defines the values that are described.
+- atom: lin.turn.eigen
+  capability: read
+  reason: The values are sums of eigenvalues.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The order of the element bounds which roots of unity occur.

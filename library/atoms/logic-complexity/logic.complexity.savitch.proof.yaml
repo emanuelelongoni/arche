@@ -19,6 +19,16 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: logic.complexity.machine
+  capability: apply
+  reason: The proof decides in space $C'\,s(n)^2$, using the space $s(n)$ and the input length $n$ that enter the definition of space.
+- atom: logic.machines.bounded-run
+  capability: apply
+  reason: A shortest way from the beginning to an accepting configuration repeats no configuration, so the number of configurations bounds its length.
+- atom: comb.tally.maps
+  capability: apply
+  reason: There are at most $2^{cs(n)}$ configurations, and the recursive test has to count up to $2^{cs(n)}$.
 proves: logic.complexity.savitch
 parts:
 - id: idea

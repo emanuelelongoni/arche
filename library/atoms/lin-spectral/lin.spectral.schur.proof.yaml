@@ -21,6 +21,12 @@ source:
   original: true
 references: []
 proves: lin.spectral.schur
+techniques:
+- atom: tech.split-off-one-piece
+  citation: An eigenvector $u$ of $T^*$ is set aside as the last basis vector. Its complement is mapped into itself
+    by $T$ and has one dimension less, so it is treated in the same way.
+  distance: 1
+  span: whole
 requires:
 - atom: lin.spectral.adjoint
   capability: apply

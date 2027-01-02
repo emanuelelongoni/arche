@@ -14,3 +14,25 @@ refutes: grp.zoo.false-unique-subgroup-of-order-p-means-cyclic
 references:
 - grp.zoo.q8-generators
 - grp.zoo.q8-subgroup-lattice
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The witness takes $Q_8$ as counterexample, so the reader needs the definition of the quaternion group and of its subgroup $\lbrace \pm I \rbrace$.
+- atom: grp.pgroups.p-group
+  capability: recognise
+  reason: The witness sets $p = 2$ and takes $Q_8$, so the reader must see that $Q_8$ is a $2$-group.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: It states that $\lbrace \pm I \rbrace$ is the only subgroup of $Q_8$ of order $2$.
+- atom: grp.zoo.q8-generators
+  capability: apply
+  reason: It gives that the elements of $Q_8$ have order at most $4$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: It relates the order of a cyclic group to the order of a generator, so the bound $4$ on element orders rules out cyclicity for $Q_8$.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B7.lean
+  declaration: Arche.Lessons.Sol.L8.B7.unique_subgroup
+  scope: Uses Mathlib's QuaternionGroup 2 as Q8. Proves its unique subgroup of order 2, non-cyclicity, element orders,
+    absence of C2 x C2, that smaller non-cyclic 2-groups contain C2 x C2, the C_p x C_p with p+1 subgroups of order
+    p for odd p, the corrected criterion for p = 2, and falsity of the claim.

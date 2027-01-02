@@ -17,6 +17,25 @@ references:
 - grp.solvable.false-cyclic-subnormal-series-is-supersolvable
 - grp.solvable.false-supersolvable-closed-under-extensions
 - grp.solvable.supersolvable-closure
+requires:
+- atom: grp.solvable.supersolvable-group
+  capability: apply
+  reason: The conclusion that step (5) is the only error uses the normal-series-with-cyclic-factors definition throughout.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The error is exactly the claim that a normal subgroup of a normal subgroup is normal in $G$, so normality must be understood.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The factors in steps (1) and (2) are quotient groups of $G/N$ and of $N$, so the quotient construction is still in play.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Step (2), declared correct, identifies $X_i$ with subgroups above $N$ via the correspondence theorem.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: Step (2)'s identification of $X_i/X_{i+1}$ with $(X_i/N)/(X_{i+1}/N)$ is the third isomorphism theorem.
+- atom: grp.solvable.false-supersolvable-closed-under-extensions.witness
+  capability: apply
+  reason: The witness $A_4$ with $N=V_4$ shows that $\langle (1\,2)(3\,4) \rangle$ is not normal in $A_4$ and that $A_4$ is not supersolvable.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against its stated warrant.

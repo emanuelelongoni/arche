@@ -20,10 +20,17 @@ references:
 - grp.permutations.cycle-decomposition
 - grp.permutations.orbits-of-a-permutation
 - lesson.grp.permutations.order-and-cycle-type
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Writing the images as the bottom line $5\,1\,7\,4\,2\,6\,3$ and as the one-line word uses the symmetric-group notation for a permutation.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Following $1\mapsto 4\mapsto 3\mapsto 1$ and then the unused points produces the cycle product $(1\,4\,3)(2\,6)(5\,7)$ by the cycle definition.
 annotations:
   technique_note:
   - None from the registry. Each part reads a permutation off one notation and writes it in another, following
     points as in [[grp.permutations.orbits-of-a-permutation]].
   related_uses:
-  - Following a point until it returns is the first step of Proof B of [[grp.permutations.cycle-decomposition]],
+  - Following a point until it returns is the first step of the cycle-peeling proof of [[grp.permutations.cycle-decomposition]],
     and of every computation in [[lesson.grp.permutations.order-and-cycle-type]].

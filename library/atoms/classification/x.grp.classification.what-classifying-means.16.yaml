@@ -18,3 +18,31 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.classification.isomorphism-invariant
+  capability: read
+  reason: Parts (a), (b) and (d) ask whether $c$ is complete or separates groups, notions defined there.
+- atom: grp.classification.order-statistics
+  capability: read
+  reason: Part (c) asks for a formula in terms of the order statistics of $G$, and part (d) compares $c$ with them.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (a) computes $c(C_n)$ for a cyclic group, and $C_8$ and $C_{12}$ are named in the later parts.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The groups $C_4\times C_2$, $C_2\times C_2\times C_2$ and $C_6\times C_2$ are direct products whose cyclic subgroups are to be counted.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (b) names the group $D_4$ of order $8$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (b) names the group $Q_8$.
+- atom: grp.zoo.a4
+  capability: read
+  reason: Part (d) names the group $A_4$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: Part (d) names $D_6$, the dihedral group of order $12$, so the dihedral groups $D_n$ are needed.
+- atom: grp.zoo.dic3
+  capability: read
+  reason: Part (d) names $\mathrm{Dic}_3$, the dicyclic group of order $12$.

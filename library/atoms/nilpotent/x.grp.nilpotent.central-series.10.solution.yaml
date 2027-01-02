@@ -28,6 +28,19 @@ references:
 - grp.nilpotent.upper-central-series
 - grp.pgroups.order-p-squared.proof-quotient-by-centre-cyclic
 - tech.rule-out-cyclic-central-quotient
+requires:
+- atom: grp.nilpotent.upper-central-series
+  capability: apply
+  reason: Part 3 of it gives $Z(\bar G) = Z_1(\bar G) = Z_{c-1}/Z_{c-2}$ and its quotient relation in the proof of (c).
+- atom: grp.nilpotent.eg-series-of-small-p-groups
+  capability: apply
+  reason: It records $Z_1 = \langle r^4 \rangle$ and $Z_2 = \langle r^2 \rangle$ in $D_8$, producing the example for part (a).
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: It gives $\bar G / Z(\bar G) \cong G/Z_{c-1}$.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: It turns the assumed cyclicity of $\bar G / Z(\bar G)$ into $\bar G$ abelian.
 annotations:
   technique_note:
   - '[[tech.rule-out-cyclic-central-quotient]].'

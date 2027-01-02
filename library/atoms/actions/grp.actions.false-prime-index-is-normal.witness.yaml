@@ -24,6 +24,19 @@ references:
 - grp.actions.normal-of-smallest-prime-order-is-central
 - grp.actions.smallest-prime-index.proof-index-of-core-divides-p-minus-one-factorial
 - grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The counterexample takes $H$ inside $S_3$, so the reader needs $S_3$ and its six elements.
+- atom: grp.cosets.index
+  capability: read
+  reason: The claim that the index of $H$ is $3$ uses the definition of index.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normality is refuted by a conjugate differing from $H$, so the definition of a normal subgroup is needed.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The computation of the conjugate subgroup uses how conjugation relabels the entries of a cycle.
 title: A subgroup of order 2 in the symmetric group on three letters
 gist: A transposition generates a subgroup of index $3$ in $S_3$ that conjugation moves, and each proof
   of the theorem on the smallest prime index is run on it to find the step that stops.

@@ -1,0 +1,101 @@
+owner: dev.prob.chance.endless.whatever-comes
+piles:
+- name: beginnings
+  title: Ask the beginnings
+  show: 2
+  note: '*How many tosses decide it?* If finitely many are enough, count words. If not, is there something that must hold for every beginning? Then each beginning gives a bound. Otherwise cut the event into simpler ones.'
+  items:
+  - id: dev.prob.chance.endless.whatever-comes/finite
+    marks: {purpose: chance-of-a-beginning, capability: apply, about: [prob.chance.endless], needs: [], world: endless tosses, load: 1}
+    form: numbers
+    question: 'A fair coin is tossed for ever. How likely is it that the first, the third and the sixth toss all show heads? And how likely is it that among the first four tosses there is exactly one heads?'
+    rows:
+    - first
+    - second
+    answer:
+    - 1/8
+    - 1/4
+    explanation: 'The first event is decided by six tosses. Three places are given, and the other three are free, so $8$ of the $64$ words are good. The free places do not matter. For the second event $4$ of the $16$ words of four letters are good. All later tosses may come as they like.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chance.endless.whatever-comes/decided
+    marks: {purpose: what-decides-an-event, capability: recognise, about: [prob.chance.endless], needs: [], world: endless tosses, load: 2, belief: What finitely many tosses cannot decide has no chance.}
+    form: choice
+    question: 'Which of these events of endless tossing can be answered with yes or no after a hundred tosses in every case?'
+    options:
+    - Heads comes within the first fifty tosses.
+    - Heads comes at some time.
+    - Heads comes infinitely often.
+    - No two neighbouring tosses are both heads.
+    notes:
+    - ''
+    - If a hundred tails came, one does not know it yet.
+    - However the first hundred tosses come out, both is still possible.
+    - 'If there were no two neighbouring heads yet, they may still come. Only a "no" can be found out in finite time.'
+    answer: 0
+    explanation: 'The other three are not decided by a hundred tosses, nor by any other fixed number. They still have chances, namely $1$, $1$ and $0$. These follow from the chances of beginnings. For example, "no heads at all" has at most the chance $\frac1{2^n}$ for each $n$. It is a remarkable thing that one can calculate the chance of "infinitely often", although no moment will ever come at which one sees the answer.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chance.endless.whatever-comes/six
+    marks: {purpose: bound-by-beginnings, capability: apply, about: [prob.chance.endless], needs: [], world: endless throws of a die, load: 1}
+    form: fault
+    question: 'A fair die is thrown for ever, and all words of one length are equally likely. Which is the first line that does not follow?'
+    lines:
+    - The chance that no six comes in the first $n$ throws is $\left(\frac56\right)^n$.
+    - The event that a six never comes is contained in each of these events.
+    - So its chance is $0$.
+    - So there is no sequence of throws without a six.
+    answer: 3
+    explanation: 'The first three lines are right, and this is how one proves that something happens almost surely. The last line takes "chance zero" for "impossible". The sequence $1, 1, 1, \dots$ is an outcome without a six, and it is not the only one.'
+    lean:
+      status: open
+      scope: To be written.
+- name: zero
+  title: How much is nothing?
+  show: 2
+  note: '*Can it be listed?* If yes, the chance is zero for a fair coin. If no, you still have to calculate. Size and chance are two different measures.'
+  items:
+  - id: dev.prob.chance.endless.whatever-comes/which-zero
+    marks: {purpose: zero-or-not, capability: recognise, about: [prob.chance.endless, prob.chance.eg-equal-pairs], needs: [], world: endless tosses, load: 2, belief: A set that cannot be listed has a positive chance.}
+    form: choice
+    many: true
+    question: 'Which of these events have the chance $0$ for endless tossing of a fair coin?'
+    options:
+    - Heads comes at every prime place, $2, 3, 5, 7, 11, \dots$
+    - Heads comes at exactly one place.
+    - The first hundred tosses are all heads.
+    - From some place on, heads and tails alternate.
+    notes:
+    - 'It is contained in "heads at the first $m$ prime places", with the chance $\frac1{2^m}$, for every $m$.'
+    - 'There is one such sequence for each place, and so they can be listed.'
+    - 'This has the chance $\frac1{2^{100}}$. That is tiny, but not zero.'
+    - 'Such a sequence is known from a finite word and what comes next. They can be listed.'
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: 'The second and the fourth set can be listed, so they have the chance zero. The first one cannot be listed, for the places that are not prime are free. It has the chance zero all the same, by way of its beginnings. And a very small chance is not zero. If one tosses in rounds of a hundred for ever, a round with a hundred heads comes almost surely.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chance.endless.whatever-comes/why-list
+    marks: {purpose: why-lists, capability: explain, about: [prob.chance.false-zero], needs: [], world: endless tosses, load: 1}
+    form: choice
+    question: 'A stick from $0$ to $1$ is hit by a dart. Each piece is hit with a chance equal to its length. So each single point has the chance $0$. Somebody concludes that the dart cannot hit the stick at all. Which reply meets the mistake?'
+    options:
+    - The points of the stick cannot be listed, and the rule for adding chances speaks only of lists of events that exclude one another.
+    - A single point has a very small chance, and not exactly $0$.
+    - The sum of infinitely many zeros can be $1$.
+    - The dart has a thickness, so it never hits a single point.
+    notes:
+    - ''
+    - 'A point lies in pieces of every length, so its chance is below every positive number. It is exactly $0$.'
+    - 'A sum along a sequence of zeros is always $0$. But no sequence runs through all the points of a stick, so adding along sequences never reaches the whole.'
+    - 'This may be so, but it avoids the question. An ideal dart is no contradiction.'
+    answer: 0
+    explanation: 'This is the same as endless tossing, for the binary digits of the point are like tosses of a fair coin. As a gift one learns that the points of a stick cannot be listed.'
+    lean:
+      status: open
+      scope: To be written.

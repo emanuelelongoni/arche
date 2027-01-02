@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-gram-schmidt-s-procedure" of the inquiry "nearest" in docs/proposals/levels (issue 1297)
 checks: dev.lin.nearest.steps.parabola-and-lines/checks/
 mathematics: dev.lin.nearest.steps.parabola-and-lines/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -41,6 +43,8 @@ The best line is [horizontal][^parabola], at the height $\frac13$. And what is l
 $$1, \qquad x, \qquad x^2 - \tfrac13 .$$
 
 *What is left over is the next member.* This can be done with every list of vectors.
+
+::live lin-nearest/best-line
 
 [^parabola]: ![parabola]
   The parabola and its best line. The thin strokes are the differences. The average of the squares of the differences is $\frac{4}{45}$.
@@ -123,6 +127,8 @@ $$|\det A| \le \|a_1\|\,\|a_2\| \cdots \|a_n\| .$$
 If the columns are perpendicular to each other, equality holds.
 :::
 
+::live lin-nearest/own-rest show=box
+
 ::proofs heights
 
 The table $A^*A$ holds all products of the columns. Such a table is useful for any vectors $v_1, \dots, v_k$ of an inner product space, also if they are fewer than the dimension: put $\langle v_j, v_i \rangle$ in the row $i$ and the column $j$. *They are independent exactly if the determinant of the table of their products is not $0$.* For let $w = \sum x_jv_j$. The combination of the columns with the same numbers $x_j$ has the entries $\langle w, v_i \rangle$. If all of them are $0$, then $w$ is perpendicular to itself, and so $w = 0$. So each relation between the columns is a relation between the vectors, and the other way round.
@@ -185,7 +191,7 @@ Let $A$ be an $n$ by $n$ matrix in which each entry is $1$ or $-1$.
 
 (d) Changing the sign of a row changes no product of columns. So let the first column consist of ones. The second column is perpendicular to it, so it has as many $1$ as $-1$. The same holds for the third. Let $s$ be the number of rows in which both the second and the third are $1$. Then there are $\frac n2 - s$ rows with $(1, -1)$, as many with $(-1, 1)$, and $s$ with $(-1, -1)$. The product of the two columns is $2s - 2\left(\frac n2 - s\right) = 4s - n$. It must be $0$, so $n = 4s$.
 
-*Is there such a matrix for every $n$ that is divisible by $4$? This is an open question.*
+*Is there such a matrix for every $n$ that is divisible by $4$? This is [an open question](https://arxiv.org/abs/2610.27175).*
 :::
 
 :::write roots-inside proof | Where are the roots?

@@ -13,3 +13,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The two assertions are about subgroups of order $2$ and $4$ in $D_n$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Part (a) asks whether a subgroup is its own normaliser, so the definition of the normaliser is required.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Part (b) asks whether subgroups of order $4$ are conjugate, so conjugacy of subgroups must be understood.

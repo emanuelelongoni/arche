@@ -12,3 +12,13 @@ source:
   last: 138
 references:
 - grp.linear.projective-space-action
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The matrices act on the lines through the origin.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The quotient by the scalars acts faithfully.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The kernel of the action is the centre.

@@ -15,3 +15,13 @@ source:
   first: 132
   last: 140
 references: []
+requires:
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The centraliser lies between the centre and the group.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The element is chosen outside the centre.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: For order p³ the size of the class is given.

@@ -2,9 +2,9 @@ id: grp.pgroups.maximal-subgroups.proof-centre-inside-or-outside.comparison
 kind: comparison
 cluster: pgroups
 status: draft
-body: '**Comparing the two proofs.** Proof A is short because the work was done in [[grp.pgroups.normalisers-grow]];
-  with Proof B of that theorem behind it, it never uses the centre. Proof B repeats the case split of
-  Proof A of the theorem on normalisers, applied to $M$ alone; it does not use that normalisers grow,
+body: '**Comparing the two proofs.** The normaliser proof is short because the work was done in [[grp.pgroups.normalisers-grow]];
+  with the fixed-coset proof of that theorem behind it, it never uses the centre. The centre-position proof repeats the case split of
+  the normaliser proof of the theorem on normalisers, applied to $M$ alone; it does not use that normalisers grow,
   but it needs the centre. In Case 1 it shows a little more: when $Z(G) \not\subseteq M$, the quotient
   $G/M$ is a quotient of the abelian group $Z(G)$. Both proofs get the index from the same fact, that
   a non-trivial $p$-group with only two subgroups has order $p$.'
@@ -17,3 +17,25 @@ source_proof_group:
 - grp.pgroups.maximal-subgroups.proof-centre-inside-or-outside
 references:
 - grp.pgroups.normalisers-grow
+requires:
+- atom: grp.pgroups.maximal-subgroups.proof-normaliser-of-a-maximal-subgroup
+  capability: read
+  reason: This is the normaliser proof compared with the centre-position proof.
+- atom: grp.pgroups.maximal-subgroups.proof-centre-inside-or-outside
+  capability: read
+  reason: This is the centre-position proof that splits according to whether the centre lies inside $M$ or not.
+- atom: grp.pgroups.normalisers-grow
+  capability: read
+  reason: The comparison says the normaliser proof is short because the work was done in the theorem on normalisers growing.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The contrast says that the normaliser proof never uses the centre while the centre-position proof needs it.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The common final fact is about a non-trivial $p$-group with only two subgroups.
+- atom: grp.foundations.no-proper-subgroups
+  capability: apply
+  reason: The fact that a group with only two subgroups has prime order is what gives the index in both proofs.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The extra conclusion for Case 1 speaks of the quotient $G/M$ and its relation to the abelian group $Z(G)$.

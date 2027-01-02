@@ -1,0 +1,18 @@
+id: prob.entropy.false-each-news
+kind: refuted-claim
+cluster: prob-entropy
+status: draft
+title: Every piece of news makes one more certain
+gist: It is false that no single observation can raise the uncertainty, although on average observations never raise
+  it.
+body: Let $X$ and $Y$ be random variables on a finite probability space. For each value $y$ with $P(Y=y)>0$ let
+  $H(X\mid Y=y)$ be the entropy of $X$ for the conditional chances, given $Y=y$. Then $H(X\mid Y=y)\le H(X)$ for
+  each such $y$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.entropy
+  capability: read
+  reason: On average knowledge does not increase the entropy.

@@ -27,6 +27,28 @@ references:
 - grp.products.crt
 - tech.argue-one-prime-at-a-time
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: Part (c) identifies $G[p]$ as the identity together with the elements of order $p$, and parts (a) and (b) count killed elements.
+- atom: grp.abelian.size-of-killed-subgroup
+  capability: apply
+  reason: The values $|G[2]| = 2 \cdot 2 = 4$ and $|G[4]| = 4 \cdot 4 = 16$ for the product examples come from the size formula.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: The comparisons by an element of order $8$ or $16$ show the groups are not isomorphic because isomorphisms preserve element orders.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The absence of an element of order $8$ in $C_4 \times C_4$ is justified by its exponent $4$.
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: Part (c) reads $r_{p,1}(G) = 1$ and one elementary divisor $p^{a_p}$ for each prime $p$ from the structure theorem.
+- atom: grp.products.crt
+  capability: apply
+  reason: The conclusion that the product of the cyclic groups $C_{p^{a_p}}$ is cyclic because the orders are pairwise coprime uses the Chinese remainder theorem.
+- atom: grp.abelian.elementary-divisors
+  capability: read
+  reason: Part (c) uses the elementary divisor words $p^{a_p}$ attached to the primes dividing $|G|$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]], [[tech.argue-one-prime-at-a-time]].'

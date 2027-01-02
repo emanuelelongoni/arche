@@ -12,10 +12,20 @@ body: |-
 
   is a surjective homomorphism with kernel $R(A)$, so $\mathbb{Z}^n / R(A) \cong C_{\lvert d_1 \rvert} \times \cdots \times C_{\lvert d_r \rvert} \times \mathbb{Z}^{n-r}$.
 
-  The basis $f_1, \dots, f_n$ of $\mathbb{Z}^n$, whose first $r$ members have multiples forming a basis of $R(A)$, is given by the rows of $Q^{-1}$, not of $Q$. It is aligned with $R(A)$ in the sense of [[grp.abelian.aligned-bases]] only when the $d_i$ are positive and each divides the next.
+  The basis $f_1, \dots, f_n$ of $\mathbb{Z}^n$, whose first $r$ members have multiples forming a basis of $R(A)$, is given by the rows of $Q^{-1}$, not of $Q$. It is aligned with $R(A)$ in the sense of [[grp.abelian.aligned-bases]] only when each of $\lvert d_1 \rvert, \dots, \lvert d_r \rvert$ divides the next.
 source:
   path: lessons/groups/abelian/10-smith-normal-form.md
   first: 192
   last: 203
 references:
 - grp.abelian.aligned-bases
+requires:
+- atom: grp.abelian.relation-matrix
+  capability: read
+  reason: It defines the subgroup of the rows and the invertible integer matrices.
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: The rows of a matrix give a basis.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map to a product of cyclic groups is a homomorphism.

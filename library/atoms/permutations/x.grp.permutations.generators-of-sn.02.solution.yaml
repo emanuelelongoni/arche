@@ -19,6 +19,13 @@ references:
 - grp.permutations.conjugation-relabels
 - grp.permutations.generators-of-sn.proof-conjugate-up-from-two-generators
 - tech.conjugate-by-relabelling
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The factors are cycles, and the values $\delta(1)=1$, $\delta(k)=k+1$ and the pointwise check for $n=4$ are read from cycle notation.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The product is recognised as $\delta(1\,k)\delta^{-1}$ and evaluated as $(\delta(1)\,\delta(k))$ by the conjugation rule.
 annotations:
   technique_note:
   - '[[tech.conjugate-by-relabelling]].'

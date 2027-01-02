@@ -1,0 +1,102 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "Two halves"
+  claim: On the group R/Z of angles there is no multiplication with both distributive laws and an element 1 with t1 = t for all t. The multiplication need
+    not be associative. The product that is always 0 is associative and distributive on every abelian group.
+  lean:
+    path: lean/Arche/Developments/TheHalfTurn/Claim1.lean
+    declaration: Arche.Developments.TheHalfTurn.Claim1.certificate
+    scope: 'Proved as claimed: no operation on R/Z has both distributive laws and an element e with te = t for all t. The operation that is always 0 is
+      associative and distributive on every abelian group.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Why angles cannot be multiplied"'
+  claim: Let A be an abelian group, n >= 1, every element of A of the form na', and t not 0 with nt = 0. Then there is no ring with identity whose additive
+    group is A. On R/Z the conditions hold for n = 2 and for every n >= 2.
+  lean:
+    path: lean/Arche/Developments/TheHalfTurn/Claim2.lean
+    declaration: Arche.Developments.TheHalfTurn.Claim2.certificate
+    scope: 'Proved as claimed, with the conditions on R/Z for every n >= 2, so that R/Z is not the additive group of a ring. Also proved: for n = 1 there
+      is no such t in any group.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Count on one element"'
+  claim: In every ring nr = (n1)r for every integer n. n1 = 0 if and only if the characteristic divides n. Z/n has characteristic n for n >= 1, Z has 0,
+    and Z/4 x Z/6 has 12.
+  lean:
+    path: lean/Arche/Developments/TheHalfTurn/Claim3.lean
+    declaration: Arche.Developments.TheHalfTurn.Claim3.certificate
+    scope: 'Proved as claimed, for every ring and every integer n. Also proved: the characteristic is the least k >= 1 with k1 = 0, or 0 if there is none.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"The characteristic of a domain"'
+  claim: If a ring has characteristic kl with k, l > 1, then (k1)(l1) = 0 and neither factor is 0. The characteristic of an integral domain is 0 or a prime.
+    The characteristic of a finite field is a prime. Z/2 x Z/2 has characteristic 2 and zero divisors.
+  lean:
+    path: lean/Arche/Developments/TheHalfTurn/Claim4.lean
+    declaration: Arche.Developments.TheHalfTurn.Claim4.certificate
+    scope: Proved as claimed. For the second statement the product of the domain need not commute.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Only one ring with ten elements"'
+  claim: Let n >= 1 be squarefree. Every ring with exactly n elements, not assumed commutative, is isomorphic to Z/n.
+  lean:
+    path: lean/Arche/Developments/TheHalfTurn/Claim5.lean
+    declaration: Arche.Developments.TheHalfTurn.Claim5.certificate
+    scope: 'Proved as claimed, by the map that sends the class of k to k1; so the ring is commutative. Also proved: 6, 10 and 30 are squarefree.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"Six elements, and four", the three rings'
+  claim: There are three rings with four elements 0, 1, a, a + 1 and 1 + 1 = 0, one with a^2 = 0, one with a^2 = a and one with a^2 = a + 1. No two of them
+    are isomorphic, and their additive groups are isomorphic. In the third every element other than 0 is a unit, in the other two not.
+  lean:
+    path: lean/Arche/Developments/TheHalfTurn/Claim6.lean
+    declaration: Arche.Developments.TheHalfTurn.Claim6.certificate
+    scope: 'Proved as claimed. The three rings are the matrices with rows (x, y) and (0, x) over Z/2, the pairs Z/2 x Z/2, and the four matrices 0, 1, A,
+      A + 1 over Z/2 with A of rows (0, 1) and (1, 1). Also proved: a(a + 1) = 1 in the third, a a = 0 in the first and a(a + 1) = 0 in the second.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The problem "How many ways to multiply fractions?"
+  claim: The biadditive products x * y on the rational numbers are exactly x * y = mxy with m rational. There is an identity if and only if m is not 0,
+    and then x -> mx is an isomorphism to the usual ring. On the integers the products with an identity are xy and -xy.
+  lean:
+    path: lean/Arche/Developments/TheHalfTurn/Claim7.lean
+    declaration: Arche.Developments.TheHalfTurn.Claim7.certificate
+    scope: 'Proved as claimed. Also proved: all these products are associative, a one on the left side alone already needs m not 0, the one is 1/m, and
+      on the integers the product -xy has the one -1 and is carried to the usual ring by x -> -x.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

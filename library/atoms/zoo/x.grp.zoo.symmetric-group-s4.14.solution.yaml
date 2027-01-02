@@ -2,11 +2,11 @@ id: x.grp.zoo.symmetric-group-s4.14.solution
 kind: solution
 cluster: zoo
 status: draft
-body: 'Let $H \le S_4$ with $[S_4 : H] = 2$. Then $H$ is normal ([[grp.cosets.index-two-normal]]) and
-  $S_4 / H$ has order $2$, so for every $g \in S_4$, $(gH)^2 = H$, that is, $g^2 \in H$. Every $3$-cycle
-  is a square: $c = c^4 = (c^2)^2$ since $c^3 = e$. So $H$ contains all eight $3$-cycles. The $3$-cycles
-  generate $A_4$ ([[grp.permutations.an-generated-by-3-cycles]]), so $A_4 \le H$. Both have order $12$,
-  so $H = A_4$. And $A_4$ does have index $2$, as the kernel of the sign. $\blacksquare$'
+body: 'Let $H \le S_4$ with $[S_4 : H] = 2$. Then $H$ is normal ([[grp.cosets.index-two-normal]]) and $S_4 / H$
+  has order $2$, so for every $g \in S_4$, $(gH)^2 = H$, that is, $g^2 \in H$. Every $3$-cycle is a square: $c =
+  c^4 = (c^2)^2$ since $c^3 = e$. So $H$ contains all eight $3$-cycles. The $3$-cycles generate $A_4$ ([[grp.permutations.an-generated-by-3-cycles]]),
+  so $A_4 \le H$. Both have order $12$, so $H = A_4$. And $A_4$ does have index $2$, as the kernel of the sign.
+  $\blacksquare$'
 source:
   path: lessons/groups/zoo/10-symmetric-group-s4.md
   first: 764
@@ -22,9 +22,33 @@ references:
 - grp.zoo.a4
 - grp.zoo.sl2-f3
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: It gives that $H$ is normal when $[S_4:H]=2$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: It makes $S_4/H$ a group of order $2$, so $(gH)^2=H$ and hence $g^2 \in H$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It gives the order $12$ for $H$ from the index $2$ already specified.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: For a $3$-cycle $c$ it gives $c^3=e$, so $c=c^4=(c^2)^2$ shows that every $3$-cycle is a square.
+- atom: grp.permutations.an-generated-by-3-cycles
+  capability: apply
+  reason: Once $H$ contains all eight $3$-cycles, it yields $A_4 \le H$.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: It gives the order $12$ of $A_4$ and the fact that $A_4$ has index $2$ as the kernel of the sign.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]]: an inclusion between subgroups of order $12$.'
   related_uses:
   - '[[grp.zoo.a4]], where the same squares argument shows $A_4$ has no subgroup of index $2$; [[grp.permutations.normal-subgroups-of-sn]];
     [[grp.zoo.sl2-f3]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B34.lean
+  declaration: Arche.Lessons.Sol.L8.B34.s414
+  scope: A subgroup of S4 has index 2 exactly when it is A4, by the squares argument and without the list of normal
+    subgroups; there are eight 3-cycles.

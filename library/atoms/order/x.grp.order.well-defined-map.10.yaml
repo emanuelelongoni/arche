@@ -21,3 +21,13 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The lines speak of left cosets $xN$ and rewrite $xN=x'N$ as $x'=xn$, so the definition of a coset is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The lines about $y^{-1}ny \in N$ and the false claim $ny=yn$ test what normality of $N$ means.
+- atom: grp.cosets.coset-equality
+  capability: read
+  reason: The conclusion $x'y' \in xyN$, and so $x'y'N=xyN$, uses the test for equality of two left cosets.

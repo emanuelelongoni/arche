@@ -33,3 +33,22 @@ references:
 - grp.zoo.heisenberg-p
 - grp.zoo.heisenberg-p-exponent
 - tech.expand-one-plus-nilpotent-binomially
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The group $G=U_3(\mathbb F_p)$ is the group of upper unitriangular $3\times 3$ matrices over $\mathbb F_p$.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: For a prime $p$, the residue ring $\mathbb F_p$ is a field, so the entries and congruences modulo $p$ used in the computation are taken in $\mathbb F_p$.
+- atom: grp.solvable.power-of-product-with-central-commutator
+  capability: apply
+  reason: The power formula $(xy)^n=x^ny^n[y,x]^{n(n-1)/2}$ is used after $[y,x]$ is shown to commute with $x$ and $y$.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The conclusion that $G$ has exponent $p$, respectively $4$, uses the definition of the exponent of a group.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: For $p=2$ the elements $(1,1,z)$ are said to have order $4$ because $g^2=(0,0,1)\ne e$ and $g^4=e$.
+- atom: grp.zoo.dn-two-involutions
+  capability: apply
+  reason: For $p=2$, $X$ and $Y$ have order $2$ and $XY$ has order $4$, so the theorem on two involutions identifies $G$ with $D_4$.

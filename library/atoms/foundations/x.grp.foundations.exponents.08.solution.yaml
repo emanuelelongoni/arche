@@ -16,9 +16,27 @@ references:
 - grp.foundations.commuting-powers
 - grp.foundations.false-square-of-product
 - grp.foundations.laws-of-exponents.proof-shift-the-exponent-by-one
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The justification of lines 3 and 6 and the computation of powers such as $(ab)^2$ and $a^2b^2$ use the laws of exponents.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: The remark that $b^n a = a b^n$ holds when $ab=ba$ is the statement that powers of commuting elements commute.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The counterexample is taken in $S_3$, the symmetric group on the three points on which $(1\,2)$ and $(1\,3)$ act.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The products $ba=(1\,2\,3)$ and $ab=(1\,3\,2)$ are read from the cycle notation and composition of permutations.
 annotations:
   technique_note:
   - None from the registry. The solution checks each line for its warrant.
   related_uses:
-  - Step 5 of [[grp.foundations.laws-of-exponents.proof-shift-the-exponent-by-one]], which makes the same
-    move with the hypothesis $ab = ba$ in hand; [[grp.foundations.false-square-of-product]].
+  - Step 5 of [[grp.foundations.laws-of-exponents.proof-shift-the-exponent-by-one]], which makes the same move with
+    the hypothesis $ab = ba$ in hand; [[grp.foundations.false-square-of-product]].
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B48.lean
+  declaration: Arche.Lessons.Sol.L1.B48.flawed_line_five
+  scope: Line 5 fails in S3 at n=1 while the claim holds there and fails at n=2, the other lines are justified in
+    any group, and line 5 holds for commuting elements.

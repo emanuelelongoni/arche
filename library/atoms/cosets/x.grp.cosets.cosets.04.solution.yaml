@@ -16,9 +16,27 @@ references:
 - grp.cosets.cosets-characterised.proof-translate-back-to-a-subgroup
 - grp.cosets.eg-odd-integers
 - grp.cosets.set-product-laws
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The proof speaks of the left coset $aH$ and of $e=ah$ as an element written with that definition.
+- atom: grp.foundations.subgroup-identity
+  capability: apply
+  reason: It gives that a subgroup contains $e$, used to write $e=ah$, and that $h^{-1}\in H$.
+- atom: grp.foundations.cancellation-solve-right
+  capability: apply
+  reason: From $e=ah$ one solves for $a$ on the right and obtains $a=h^{-1}$.
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: The converse uses the absorption law $aH=H$ for $a\in H$, which is rule 5 of the product laws.
 annotations:
   technique_note:
   - None from the registry. The step solves an equation in the group and uses that $H$ contains inverses.
   related_uses:
-  - '[[grp.cosets.cosets-characterised.proof-translate-back-to-a-subgroup]] proves the same statement
-    from the criterion for equal cosets instead. [[grp.cosets.eg-odd-integers]] is an instance.'
+  - '[[grp.cosets.cosets-characterised.proof-translate-back-to-a-subgroup]] proves the same statement from the criterion
+    for equal cosets instead. [[grp.cosets.eg-odd-integers]] is an instance.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B36.lean
+  declaration: Arche.Lessons.Sol.L1.B36.cosets04
+  scope: 'For any group: the missing step a = h^-1 lies in H, the converse aH = H for a in H, and aH is a subgroup
+    exactly when a is in H, in which case it equals H.'

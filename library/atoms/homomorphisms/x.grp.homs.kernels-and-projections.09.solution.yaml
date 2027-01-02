@@ -27,6 +27,28 @@ references:
 - grp.homs.image-preimage-formulas
 - grp.homs.n-over-c
 - grp.homs.preimage-of-subgroup
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: 'The proof starts from $N_G(P)=\lbrace g\in G : gPg^{-1}=P\rbrace$ and repeatedly uses this conjugation test.'
+- atom: grp.homs.preimage-of-subgroup
+  capability: apply
+  reason: It makes $P=f^{-1}(L)$ a subgroup of $G$ whenever $L\le H$, as needed for $N_G(P)$ and $gPg^{-1}$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The computations $f(gxg^{-1})=f(g)f(x)f(g)^{-1}$ and $f(g^{-1})=f(g)^{-1}$ use preservation of products and inverses.
+- atom: grp.homs.image-preimage-formulas
+  capability: apply
+  reason: Part (c) uses $f(P)=L\cap\operatorname{im} f$, which becomes $L$ when $f$ is surjective.
+- atom: grp.cosets.normaliser-universal-property
+  capability: apply
+  reason: Part (b) turns $L\trianglelefteq H$ into $N_H(L)=H$ and $N_G(P)=G$ into $P\trianglelefteq G$, and (d) uses that the normaliser contains $L$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: In (d), $N_{S_3}(L)$ contains the order-$2$ subgroup $L$ and divides $6$, so its order is $2$ or $6$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The strict example uses $S_3$, the transpositions $(1\,2)$ and $(1\,3)$, and the fact that conjugating $(1\,3)$ by $(1\,2)$ moves it outside $L$.
 annotations:
   technique_note:
   - None from the registry. The solution pushes a conjugate through $f$ and reads off the definition of

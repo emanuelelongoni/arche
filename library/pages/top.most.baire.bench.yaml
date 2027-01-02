@@ -1,0 +1,60 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: '$X$ is complete'
+- id: B
+  says: 'each $G_n$ is open'
+- id: C
+  says: 'each $G_n$ is dense'
+- id: D
+  says: 'the sets $G_1, G_2, \dots$ form a list'
+- id: E
+  says: '$U$ is open and not empty'
+lines:
+- says: 'The set $G_1$ has a point in $U$.'
+  uses: [C, E]
+- says: 'Around this point there is a closed ball $B_1$ with a radius of at most $\frac12$ that lies in $U$ and in $G_1$.'
+  uses: [1, B, E]
+- says: 'Inside $B_1$ there is a closed ball $B_2$ with a radius of at most $\frac14$ that lies in $G_2$. Go on like this: $B_n$ lies in $B_{n-1}$ and in $G_n$, with a radius of at most $\frac1{2^n}$.'
+  uses: [2, B, C]
+- says: 'From the $n$th on, all centres lie in $B_n$. So they form a Cauchy sequence.'
+  uses: [3]
+- says: 'They converge to a point $x$ of $X$.'
+  uses: [4, A]
+- says: 'The balls are closed, so $x$ lies in every $B_n$.'
+  uses: [4, 5]
+- says: 'Each of the given sets has had its turn: it is $G_n$ for some $n$.'
+  uses: [D]
+- says: 'So $x$ lies in $U$ and in every one of the given sets.'
+  uses: [2, 3, 6, 7]
+without:
+  A:
+    instead: '$X$ may have holes'
+    stands: [1, 2, 3, 4, 7]
+    why: 'Line 5 falls. The balls close in on something, but it may not belong to $X$.'
+    still: The choice of the balls never asks whether the centres converge.
+    example: 'Let $X = U$ be the rational numbers $q_1, q_2, \dots$, and $G_n$ all of them but $q_n$. Each $G_n$ is open and dense. No rational number lies in all of them.'
+  B:
+    instead: 'the $G_n$ are only dense'
+    stands: [1, 7]
+    why: Line 2 falls. The point has perhaps no room around it.
+    still: For line 1 it is enough that the first set is dense.
+    example: 'On the line let $G_1$ be the rational numbers and $G_2$, $G_3$ and all the others the irrational ones. All are dense, and no number lies in the first two.'
+  C:
+    instead: 'the $G_n$ are only open'
+    stands: [7]
+    why: Line 1 falls. The set $G_1$ may stay away from $U$.
+    still: Line 7 speaks only of the list.
+    example: 'On the line let $U$ be the numbers between $0$ and $1$, and each $G_n$ the numbers above $2$.'
+  D:
+    instead: there may be more sets than fit on a list
+    stands: [1, 2, 3, 4, 5, 6]
+    why: 'Line 7 falls. One can still choose countably many of the sets and find a point in these. But the others are never asked.'
+    still: Lines 1 to 6 hold for any countably many of the sets, if one calls these $G_1, G_2, \dots$
+    example: 'For each real number $r$ take the line without $r$. Each of these sets is open and dense, and no number lies in all of them.'
+  E:
+    instead: '$U$ may be any set'
+    stands: [7]
+    why: Line 1 falls. A dense set meets every open set that is not empty, but not every set.
+    still: Line 7 does not speak of $U$.
+    example: 'On the line let $U$ contain only the number $0$, and let each $G_n$ be the line without $0$.'

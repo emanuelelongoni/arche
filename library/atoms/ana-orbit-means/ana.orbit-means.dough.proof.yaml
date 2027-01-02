@@ -1,0 +1,85 @@
+id: ana.orbit-means.dough.proof
+kind: proof
+cluster: ana-orbit-means
+status: draft
+title: The future knows x, and the past knows y
+gist: Averages over the future are the same along a vertical line and averages over the past along a horizontal
+  one, and almost everywhere the two averages are equal.
+body: |-
+  *The idea*
+
+  Two points on one vertical line come nearer and nearer to each other in the future. Two points on one horizontal line did so in the past.
+
+  *The argument*
+
+  Let $q=\max(p,1-p)<1$.
+
+  *Step 1.* The map $T$ is a bijection of $Q$ that preserves area. It sends the left part $x<p$ onto the strip $y<p$ and the right part onto the strip $y\ge p$, and it is linear on each part. The widths are divided by $p$ and by $1-p$, and the heights are multiplied by the same number. So the area of each rectangle in one of the parts is kept, and with it the area of each Borel set.
+
+  *Step 2.* Let $f$ be continuous on $[0,1]\times[0,1]$. Let $f^+(x,y)$ be the upper limit of the averages of $f$ along the orbit under $T$, and $f^-(x,y)$ the same for $T^{-1}$. Then $f^+$ depends only on $x$, and $f^-$ only on $y$. Let two points have the same $x$. Whether $x<p$ is the same for both, so their images have again the same first coordinate, and the vertical distance is multiplied by $p$ or by $1-p$. After $n$ steps the distance is at most $q^n$. As $f$ is uniformly continuous by [[top.compact.heine-cantor]], its values along the two orbits differ by numbers that tend to $0$. So the averages have the same upper limit. The inverse map divides $y$ or $y-p$ and multiplies $x$, so the same argument works for it with $x$ and $y$ exchanged.
+
+  *Step 3.* The functions $f^+$ and $f^-$ are equal to one constant almost everywhere. By [[ana.ergodic.birkhoff]] the averages for $T$ converge almost everywhere to $f^+$, and by [[ana.measure.mean-ergodic]] they converge in $L^2$ to the projection $Pf$ of $f$ to the functions $g$ with $g\circ T=g$. So $f^+=Pf$ almost everywhere. The same holds for $T^{-1}$ and $f^-$, and the condition $g\circ T^{-1}=g$ describes the same functions. So $f^+(x)=f^-(y)$ for almost all $(x,y)$. By [[ana.measure.fubini]] there is one $y_0$ such that $f^+(x)=f^-(y_0)$ for almost all $x$.
+
+  *Step 4.* The map $T$ is ergodic. Let $T^{-1}(A)=A$ and $g=1_A$. Let $\varepsilon>0$. By [[ana.measure.continuous-dense]] there is a continuous $f$ with $\|g-f\|_2\le\varepsilon$. As $Pg=g$, $\|g-Pf\|_2=\|P(g-f)\|_2\le\varepsilon$, and $Pf$ is a constant. So $g$ has in $L^2$ a distance of at most $\varepsilon$ from some constant, for every $\varepsilon$. The constants form a closed set. So $g$ is constant almost everywhere, and $A$ has the area $0$ or $1$. $\blacksquare$
+
+  *Remarks*
+
+  It is not enough to walk from one point to another by one vertical and one horizontal piece. The two averages are equal only almost everywhere, and the corner of the walk may be an exception. The theorem of Fubini chooses a line on which almost no point is one.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ana.orbit-means.dough
+requires:
+- atom: ana.ergodic.birkhoff
+  capability: apply
+  reason: The averages converge almost everywhere for the map and for its inverse.
+- atom: ana.measure.mean-ergodic
+  capability: apply
+  reason: Both limits are the projection to the functions that do not change.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: For almost every horizontal line a property that holds almost everywhere holds at almost every point of
+    the line.
+- atom: ana.measure.continuous-dense
+  capability: apply
+  reason: Functions with an integrable square are limits of continuous ones.
+- atom: top.compact.heine-cantor
+  capability: apply
+  reason: A continuous function on the closed square is uniformly continuous.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The map $T$ is a bijection of $Q$ that preserves area.
+  title: A bijection that keeps area
+- id: s2
+  output: Let $f$ be continuous on $[0,1]\times[0,1]$.
+  title: Two averages, each along one direction
+  after:
+  - s1
+- id: s3
+  output: The functions $f^+$ and $f^-$ are equal to one constant almost everywhere.
+  title: They are equal, so they are constant
+  after:
+  - s2
+- id: s4
+  output: The map $T$ is ergodic.
+  title: Every unchanged function is constant
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N14Ergodic/Dough.lean
+  declaration: Arche.Lessons.Next.N14Ergodic.Dough.dough
+  scope: 'The whole statement on [0,1)×[0,1) with its area: the formula describes exactly one map, and it is a bijection,
+    preserves area and is ergodic. The proof has the four steps of the prose: area strip by strip on rectangles,
+    the upper limits f⁺ and f⁻ that depend only on x and only on y, one y₀ by Fubini, and the distance from the
+    constants in L². The continuous functions are taken bounded and uniformly continuous on the half-open square,
+    which are the restrictions of the continuous functions on the closed one; Birkhoff''s theorem is Archē''s certificate,
+    and the mean ergodic theorem, Fubini and density are Mathlib''s. The remark on the walk with one corner is not
+    formalised.'

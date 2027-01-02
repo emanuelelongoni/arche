@@ -1,0 +1,75 @@
+id: nt.mutual.euler-form.proof
+kind: proof
+cluster: nt-mutual
+status: draft
+title: Intervals that grow by even lengths
+gist: Gauss's lemma counts integers in a few intervals, and if the prime grows by a multiple of 4a then both ends
+  of each interval move by an even integer.
+body: |-
+  *The idea*
+
+  Gauss's lemma counts the multiples $ka$ that land in the upper half of a period of length $p$. After division by $a$ these are the integers $k$ in certain intervals. The number of intervals depends only on $a$. Their ends are multiples of $p$ divided by $2a$ or by $a$. If $p$ changes by $4a$, the ends change by even integers.
+
+  *The argument*
+
+  Let $s$ be the largest integer with $2s\le a$. For $1\le j\le s$ put
+  $$u_j(p)=\frac{(2j-1)p}{2a},\qquad v_j(p)=\frac{jp}a,$$
+  and let $N_j(p)$ be the number of integers $k$ with $u_j(p)<k<v_j(p)$.
+
+  *Step 1.* We have $\bigl(\frac ap\bigr)=(-1)^{N_1(p)+\cdots+N_s(p)}$. By [[nt.reciprocity.gauss-lemma]] the symbol is $(-1)^\mu$, where $\mu$ is the number of $k$ with $1\le k<\frac p2$ for which the remainder of $ka$ is greater than $\frac p2$. This means that $(j-\frac12)p<ka<jp$ for some integer $j\ge1$, that is, $u_j(p)<k<v_j(p)$. From $k<\frac p2$ we get $(j-\frac12)p<\frac{ap}2$, so $2j-1<a$ and $j\le s$. Conversely, let $1\le j\le s$ and $u_j(p)<k<v_j(p)$. Then $k>0$, and $k<\frac{jp}a\le\frac p2$. For each $k$ there is at most one such $j$.
+
+  *Step 2.* The numbers $u_j(p)$ and $v_j(p)$ with $1\le j\le s$ are not integers. The number $(2j-1)p$ is odd, so $2a$ does not divide it. If $a$ divided $jp$, it would divide $j$, because $p$ is a prime that does not divide $a$. But $0<j<a$.
+
+  *Step 3.* If $q=p+4at$ with an integer $t$, then $N_j(q)$ and $N_j(p)$ have the same parity for every $j$. We have $u_j(q)=u_j(p)+2t(2j-1)$ and $v_j(q)=v_j(p)+4tj$. By the second step $N_j(p)=\lfloor v_j(p)\rfloor-\lfloor u_j(p)\rfloor$, and the same holds for $q$. Both terms change by even integers.
+
+  *Step 4.* If $q=4at-p$ with an integer $t$, then $N_j(q)$ and $N_j(p)$ also have the same parity for every $j$. Now $u_j(q)=2t(2j-1)-u_j(p)$ and $v_j(q)=4tj-v_j(p)$. If $x$ is not an integer and $M$ is one, then $\lfloor M-x\rfloor=M-1-\lfloor x\rfloor$. So
+  $$N_j(q)=4tj-2t(2j-1)-\lfloor v_j(p)\rfloor+\lfloor u_j(p)\rfloor=2t-N_j(p).$$
+  With the first step both cases of the theorem are proved. $\blacksquare$
+
+  *Remarks*
+
+  For $a=1$ there is no interval, and both symbols are $1$. For $a=5$ there are two intervals. For $p=7$ they are $(0.7,\,1.4)$ and $(2.1,\,2.8)$, which contain $1$ and $0$ integers. For $p=47$ they are $(4.7,\,9.4)$ and $(14.1,\,18.8)$, which contain $5$ and $4$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.mutual.euler-form
+requires:
+- atom: nt.reciprocity.gauss-lemma
+  capability: apply
+  reason: It turns the symbol into the parity of a count.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $\bigl(\frac ap\bigr)=(-1)^{N_1(p)+\cdots+N_s(p)}$.
+  title: The count as a count in intervals
+- id: s2
+  output: The numbers $u_j(p)$ and $v_j(p)$ with $1\le j\le s$ are not integers.
+  title: No end is an integer
+- id: s3
+  output: If $q=p+4at$ with an integer $t$, then $N_j(q)$ and $N_j(p)$ have the same parity for every $j$.
+  title: Primes with the same remainder
+  after:
+  - s1
+  - s2
+- id: s4
+  output: If $q=4at-p$ with an integer $t$, then $N_j(q)$ and $N_j(p)$ also have the same parity for every $j$.
+  title: Primes with opposite remainders
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N5Mutual/EulerForm.lean
+  declaration: Arche.Lessons.Next.N5Mutual.EulerForm.certificate
+  scope: 'For every integer a ≥ 1 and odd primes p, q not dividing a with q ≡ ±p modulo 4a, the Legendre symbols
+    of a are equal. The proof has the four steps of the prose, from our certificate of Gauss''s lemma: the count
+    in the intervals with rational ends u_j(p), v_j(p), the ends are not integers, and N_j(q) = N_j(p) + 2t or 2t
+    - N_j(p). Quadratic reciprocity is not used. The remarks are included: no interval for a = 1, and the ends and
+    counts for a = 5 with p = 7 and p = 47. The comment in the statement that finitely many primes decide for a
+    given a is not a separate claim.'

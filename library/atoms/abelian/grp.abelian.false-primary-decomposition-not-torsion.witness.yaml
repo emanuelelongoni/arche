@@ -5,7 +5,7 @@ status: draft
 body: |-
   In this unit groups are written additively. In $\mathbb{Z}$ every primary component is $\lbrace 0 \rbrace$, since no non-zero integer has finite order, but $\mathbb{Z} \ne \lbrace 0 \rbrace$. A less blunt witness: the full product $P = \prod_p \mathbb{Z}/p$ over all primes. Its $p$-primary component is the copy of $\mathbb{Z}/p$ in the $p$-th place, since an element killed by $p^k$ has zero coordinate at every other prime $q$ ($p^k$ is a unit modulo $q$). The sum of these components is the set of sequences with finitely many non-zero entries, which misses the element with every entry $1$; that element has infinite order, as $k \cdot 1 = 0$ in $\mathbb{Z}/p$ for every prime $p$ only when $k = 0$.
 
-  *Where the argument fails.* Proof A begins with an integer that kills the element, $|A|$ or the order of $a$; for an element of infinite order there is none, so there is nothing to write as $\sum c_i q_i$. The torsion elements of any abelian group do form a subgroup, and part 4 applies to it; that subgroup is [[grp.abelian.torsion-subgroup]].
+  *Where the argument fails.* The Bézout proof begins with an integer that kills the element, $|A|$ or the order of $a$; for an element of infinite order there is none, so there is nothing to write as $\sum c_i q_i$. The torsion elements of any abelian group do form a subgroup, and part 4 applies to it; that subgroup is [[grp.abelian.torsion-subgroup]].
 source:
   path: lessons/groups/abelian/04-primary-decomposition.md
   first: 371
@@ -13,3 +13,13 @@ source:
 refutes: grp.abelian.false-primary-decomposition-not-torsion
 references:
 - grp.abelian.torsion-subgroup
+requires:
+- atom: grp.abelian.primary-component
+  capability: read
+  reason: The first witness checks every primary component of the additive group of integers, so the definition of primary component is needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: To see those components are trivial it uses that a non-zero integer has no finite order, which needs the definition of element order.
+- atom: grp.products.internal-direct-sum
+  capability: read
+  reason: Since all components are zero, the claim would make the group a direct sum of trivial subgroups, so the internal direct sum definition is needed to conclude that it would be trivial.

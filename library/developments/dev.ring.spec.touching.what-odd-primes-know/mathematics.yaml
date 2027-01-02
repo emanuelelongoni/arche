@@ -1,0 +1,76 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The first two paragraphs
+  claim: An integer that is divisible by all odd prime numbers is 0, and so is an integer that is divisible by all prime numbers greater than 1000. In both
+    cases it is even. 105 is divisible by 3, 5 and 7 and it is odd.
+  lean:
+    path: lean/Arche/Developments/WhatOddPrimesKnow/Claim1.lean
+    declaration: Arche.Developments.WhatOddPrimesKnow.Claim1.certificate
+    scope: 'All parts of the claim are proved for all integers, and also its reason: a prime greater than |n| does not divide n ≠ 0, and there is always
+      such a prime.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: The pause on (6)
+  claim: 'In the integers: every element of (2) and (3) lies in (6), but 2 lies in (2) and not in (6), and 3 lies in (3) and not in (6).'
+  lean:
+    path: lean/Arche/Developments/WhatOddPrimesKnow/Claim2.lean
+    declaration: Arche.Developments.WhatOddPrimesKnow.Claim2.certificate
+    scope: All parts of the claim are proved.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Closed sets are what equations describe"'
+  claim: Let R be a commutative ring. For every set E of elements the set of the prime ideals that contain E contains every prime ideal that touches it.
+    Conversely every set A of prime ideals that contains all prime ideals touching it is the set of the prime ideals that contain E, where E is the set
+    of all elements that lie in every member of A. (P touches A if every element that lies in all members of A lies in P.)
+  lean:
+    path: lean/Arche/Developments/WhatOddPrimesKnow/Claim3.lean
+    declaration: Arche.Developments.WhatOddPrimesKnow.Claim3.certificate
+    scope: Both directions are proved for every commutative ring, every set E of elements and every set A of prime ideals.
+    status: certified
+    axioms:
+    - propext
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The problem "The old touching"
+  claim: Let C be the ring of continuous functions from the real line to itself, P_x the set of f in C with f(x) = 0. P_x is a prime ideal. For a set S
+    of real numbers, the intersection of the P_s with s in S (all of C if S is empty) is contained in P_x if and only if every open interval around x contains
+    a number of S, that is, if x is in the closure of S.
+  lean:
+    path: lean/Arche/Developments/WhatOddPrimesKnow/Claim4.lean
+    declaration: Arche.Developments.WhatOddPrimesKnow.Claim4.certificate
+    scope: 'All parts are proved for every set S of real numbers and every real x: P_x is a prime ideal, and the intersection of the P_s lies in P_x exactly
+      if every open interval around x contains a number of S, and exactly if x is in the closure of S. For the empty set the intersection is the whole ring.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "A new view of an old theorem"
+  claim: If a set of prime numbers contains all primes and is finite, then its product n is at least 2, n + 1 lies in no prime ideal of the integers, and
+    an integer that lies in no prime ideal is 1 or -1. This is a contradiction, so there are infinitely many primes. And there are infinitely many primes
+    if and only if 0 is the only integer that lies in (p) for all primes p.
+  lean:
+    path: lean/Arche/Developments/WhatOddPrimesKnow/Claim5.lean
+    declaration: Arche.Developments.WhatOddPrimesKnow.Claim5.certificate
+    scope: 'All parts are proved, and the infinity of the primes is derived as in the problem and not quoted. What holds without the impossible assumption
+      is stated separately, for every finite set of primes: n is at least 2 if 2 is in the set, and n + 1 lies neither in (0) nor in (p) for a p of the
+      set. That n + 1 is then a unit uses that every ideal other than the whole ring lies in a maximal one.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

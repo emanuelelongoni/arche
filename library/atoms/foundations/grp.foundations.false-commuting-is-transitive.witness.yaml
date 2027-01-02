@@ -13,3 +13,16 @@ source:
 refutes: grp.foundations.false-commuting-is-transitive
 references:
 - grp.zoo.s4
+requires:
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: The two permutations are shown not to commute, so the equality that defines commuting elements is used.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The counterexample uses two transpositions in the symmetric group on three points, whose concrete meaning and products are given by this data sheet.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B02.lean
+  declaration: Arche.Lessons.Sol.L1.B02.commuting_is_transitive_witness
+  scope: Both witnesses in S3 and S4 with every stated product, the trivial centre of S4, the elements commuting
+    with a fixed element forming a subgroup in any group, and the negation of the claim. The explanation of where
+    the argument fails is otherwise left out, as is the pointer to Exercise 5.

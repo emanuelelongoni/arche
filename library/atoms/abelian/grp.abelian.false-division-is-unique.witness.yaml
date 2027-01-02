@@ -14,3 +14,13 @@ refutes: grp.abelian.false-division-is-unique
 references:
 - grp.abelian.subgroups-of-prufer
 - grp.abelian.torsion-free-divisible-is-rational-vector-space
+requires:
+- atom: grp.abelian.prufer-group
+  capability: read
+  reason: The definition identifies the Prüfer group in its fraction form and its root-of-unity form, the two notations used in the witness.
+- atom: grp.abelian.subgroups-of-prufer
+  capability: apply
+  reason: The theorem's division statement shows that the Prüfer group is divisible, so it is a group to which the false claim applies.
+- atom: grp.abelian.divisible-group
+  capability: read
+  reason: The definition of a divisible group tells what property the Prüfer group must have for the displayed equations to refute the claim.

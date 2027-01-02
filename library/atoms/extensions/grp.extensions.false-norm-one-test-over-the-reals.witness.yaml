@@ -17,3 +17,19 @@ source:
 refutes: grp.extensions.false-norm-one-test-over-the-reals
 references:
 - grp.extensions.false-schur-scalar-over-any-field
+requires:
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The witness tests whether the action on the real plane is irreducible, which uses the definition of an irreducible representation and of invariant subspaces.
+- atom: grp.extensions.character
+  capability: read
+  reason: The displayed character values and the resulting inner product are read with the notion of character and its inner product.
+- atom: lin.turn.eigen
+  capability: read
+  reason: If a proper invariant subspace existed it would be a line spanned by a real eigenvector of $M$, so the definition of eigenvalue and eigenvector is needed.
+- atom: lin.turn.det
+  capability: read
+  reason: The characteristic polynomial of $M$ is used to show that there is no real eigenvalue, so the two-by-two characteristic polynomial definition is needed.
+- atom: grp.foundations.eg-invertible-matrices
+  capability: read
+  reason: The displayed matrix $M$ and its cube equal to the identity require the definition of multiplication of real square matrices.

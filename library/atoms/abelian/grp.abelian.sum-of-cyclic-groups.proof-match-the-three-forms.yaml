@@ -20,8 +20,8 @@ source:
   last: 220
 cited_uses:
 - atom: grp.order.axiom-of-choice
-  citation: The notation paragraph on direct sums. In "(i) implies (iii)" one generator is chosen for
-    every summand at once; for an infinite family this is an instance of the axiom of choice ([[grp.order.axiom-of-choice]]).
+  citation: The notation paragraph on direct sums. In "(i) implies (iii)" one generator is chosen for every summand
+    at once; for an infinite family this is an instance of the axiom of choice ([[grp.order.axiom-of-choice]]).
     Not Zorn's lemma.
 proves: grp.abelian.cyclic-sum-criteria
 scope_review: reconciled
@@ -29,12 +29,17 @@ references:
 - grp.order.axiom-of-choice
 annotations:
   uses_note:
-  - The notation paragraph on direct sums. In "(i) implies (iii)" one generator is chosen for every summand
-    at once; for an infinite family this is an instance of the axiom of choice ([[grp.order.axiom-of-choice]]).
-    Not Zorn's lemma.
+  - The notation paragraph on direct sums. In "(i) implies (iii)" one generator is chosen for every summand at once;
+    for an infinite family this is an instance of the axiom of choice ([[grp.order.axiom-of-choice]]). Not Zorn's
+    lemma.
   packaging:
   - Direct; a cycle of four implications.
 requires:
 - atom: grp.order.axiom-of-choice
   capability: apply
   reason: A generator can be chosen in each nonzero cyclic summand when the family is arbitrary.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianNotSumsOfCyclics1/Criteria.lean
+  declaration: Arche.Lessons.Astra.AbelianNotSumsOfCyclics1.Criteria.certificate
+  scope: All three descriptions and four implications, including empty and infinite families. Indices in the universe
+    of the group in the existential criteria.

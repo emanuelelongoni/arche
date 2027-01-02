@@ -5,6 +5,8 @@ status: draft
 commission: the reading "named-operations" of the inquiry "structures" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.alg.structures.homomorphisms.which-keys/checks/
 mathematics: dev.alg.structures.homomorphisms.which-keys/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -25,6 +27,8 @@ And a third key, which asks for nothing and writes $1$ whenever it is pressed? T
 
 Nothing has happened to the integers, and nothing to $6$ and $10$. Only the keys have changed.
 
+::live alg-structures/sheet
+
 :::write guess line
 The numbers $0, 1, 2, 3, \dots$ lie among the integers. Are they a *part* of the integers, in the sense in which a subgroup is a part of a group? What would you ask before you answer? One line.
 :::
@@ -43,6 +47,11 @@ A *signature* is a set of symbols, each with a number $n \ge 0$ of places. An *a
 So a signature is the list of keys, before anybody has said which set they belong to and what they do there. We go on calling the operations keys. A group has three: the product with two places, the inverse with one, and the neutral element with none. A ring with $1$ has five: $+$, $-$, $0$, $\cdot$ and $1$, where $-$ now changes the sign of one number. A [vector space](/read/dev.lin.spaces.laws.adding-and-scaling) over the real numbers has infinitely many. Besides $+$, $-$ and $0$ there is one key with one place for each real number $r$, which sends $v$ to $rv$.
 
 Orders bring keys too, though not at once. A *partial order* on a set is a relation $\le$ such that always $x \le x$, such that $x \le y$ and $y \le x$ together give $x = y$, and such that $x \le y$ and $y \le z$ give $x \le z$. For positive whole numbers "$x$ divides $y$" is one. That $x \le y$ is a yes or a no, and not an element. But often any two elements $x$ and $y$ have a *greatest lower bound* $x \wedge y$: it is an element with $x \wedge y \le x$ and $x \wedge y \le y$, and every $z$ with $z \le x$ and $z \le y$ has $z \le x \wedge y$. There is at most one, since two of them would lie below each other. Turn all this round, and you have the *least upper bound* $x \vee y$.
+
+:::aloud
+$x\wedge y$ | x meet y
+$x\vee y$ | x join y
+:::
 
 :::atom grp.order.lattice | Lattices
 A *lattice* is a set with a partial order in which any two elements $x$ and $y$ have a greatest lower bound $x \wedge y$ and a least upper bound $x \vee y$. So a lattice is an algebra with two keys. And the keys give back the order: $x \le y$ exactly when $x \wedge y = x$.
@@ -77,7 +86,7 @@ For groups these are the subgroups, for vector spaces the subspaces, for rings w
 | $+$, $-$, $0$, $\cdot$, $1$ | only $\mathbb{Z}$ itself |
 :::
 
-[^noothers]: If there is a positive number in the part, let $n$ be the smallest. Divide any other element by $n$. The remainder lies in the part too, and it is smaller than $n$. So it is $0$.
+[^noothers]: If there is no positive number in the part, there is no negative one either, because one may change signs. Then the part is $\{0\}$, and $n = 0$. Otherwise let $n$ be the smallest positive number in it. Divide any other element by $n$. The remainder lies in the part too, and it is smaller than $n$. So it is $0$.
 
 So the numbers $0, 1, 2, \dots$ are a part of $\mathbb{Z}$ if one may add, and are not if one may also change signs.
 

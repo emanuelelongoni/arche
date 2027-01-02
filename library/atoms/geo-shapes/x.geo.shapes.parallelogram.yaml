@@ -1,0 +1,24 @@
+id: x.geo.shapes.parallelogram
+kind: problem
+cluster: geo-shapes
+status: draft
+title: Squares on the sides of a parallelogram
+gist: One asks for which quadrilaterals the centres of the four squares on the sides are themselves the corners
+  of a square.
+body: Let $z_0,z_1,z_2,z_3$ be in counterclockwise order the corners of a quadrilateral that is convex. Squares
+  are erected outside on its four sides. Show that the centres of the squares are the corners of a square, in counterclockwise
+  order, if and only if the quadrilateral is a parallelogram.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.shapes.polygons
+  capability: apply
+  reason: Each round deletes one part of the polygon.
+exercises:
+- atom: geo.shapes.polygons
+  capability: apply
+cue: named
+difficulty:
+- idea

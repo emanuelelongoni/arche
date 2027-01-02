@@ -14,3 +14,16 @@ refutes: grp.free.false-any-generator-in-a-relator-can-be-eliminated
 references:
 - grp.free.generator-elimination
 - x.grp.free.tietze.03
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The witness writes $T = \langle a, b \mid a^2 b^{-3} \rangle$ and reasons about the generator $\bar b$ of that presentation.
+- atom: grp.free.trefoil-two-presentations
+  capability: apply
+  reason: The witness uses the fact that this group $T$ is not abelian, which the theorem on its two presentations supplies.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: If $a$ could be eliminated, generation by $\bar b$ alone would make $T$ cyclic by this definition.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The witness then concludes from cyclicity that $T$ would be abelian, which is this theorem.

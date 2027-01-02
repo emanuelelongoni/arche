@@ -1,0 +1,28 @@
+id: ring.gauss.power
+kind: statement
+cluster: ring-gaussian
+status: draft
+title: The p-th power of a Gaussian integer
+gist: Modulo an odd prime number p the p-th power of a Gaussian integer is the number itself or its mirror image.
+body: |-
+  Let $p$ be an odd prime number. If $p\equiv1\pmod4$, then
+  $$z^p\equiv z\pmod p\qquad\text{for all }z\in\mathbb Z[i].$$
+  If $p\equiv3\pmod4$, then
+  $$z^p\equiv\bar z\quad\text{and}\quad z^{p+1}\equiv N(z)\pmod p\qquad\text{for all }z\in\mathbb Z[i].$$
+
+  For example $(2+i)^5=-38+41i\equiv2+i\pmod5$ and $(2+i)^7=-278-29i\equiv2-i\pmod7$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.residues.gaussian-norm
+  capability: read
+  reason: The mirror image of x+yi is x−yi, and their product is the norm.
+relations:
+- relation: illuminates
+  target: grp.cosets.fermat-euler
+  reason: For ordinary integers the p-th power changes nothing modulo p.
+- relation: illuminates
+  target: ring.gauss.three-worlds
+  reason: The power is the identity on two copies of the field, and a symmetry of the field with p² elements.

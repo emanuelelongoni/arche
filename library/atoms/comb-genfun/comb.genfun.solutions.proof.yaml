@@ -25,6 +25,25 @@ source:
   original: true
 references: []
 proves: comb.genfun.solutions
+techniques:
+- atom: tech.solve-for-one-piece-at-a-time
+  citation: The first $r$ terms are given. After that each equation of the recurrence contains only one new term,
+    so the terms are found one by one and without any choice.
+  distance: 1
+  span:
+  - s1
+- atom: tech.look-at-the-difference
+  citation: Two solutions with the same right side are subtracted. The right side cancels, so the difference solves
+    the homogeneous recurrence, and all solutions are one of them plus such a sequence.
+  distance: 1
+  span:
+  - s2
+- atom: tech.kill-all-but-one
+  citation: From $\sum_iu_i\lambda_i^n=0$ for $n<r$ follows $\sum_iu_iq(\lambda_i)=0$ for polynomials $q$ of degree
+    less than $r$. The $q$ with all roots except $\lambda_j$ leaves only $u_jq(\lambda_j)=0$.
+  distance: 1
+  span:
+  - s4
 requires:
 - atom: comb.genfun.recurrence
   capability: apply

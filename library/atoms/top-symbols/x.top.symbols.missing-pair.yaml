@@ -1,0 +1,29 @@
+id: x.top.symbols.missing-pair
+kind: problem
+cluster: top-symbols
+status: draft
+title: The pair that never comes
+gist: In the simplest sequences without a period exactly one word of two letters is missing, and the ones stand
+  almost regularly.
+body: |-
+  Let $0<\alpha<1$ be irrational, $\beta$ real and $x_n=\lfloor(n+1)\alpha+\beta\rfloor-\lfloor n\alpha+\beta\rfloor$ for $n\ge0$.
+
+  (a) Show that exactly one of the words $00$ and $11$ does not occur in $x$. Which one is it?
+
+  (b) Let $q=\lfloor\frac1\alpha\rfloor$. Show that the distance of two successive ones in $x$ is $q$ or $q+1$, and that both distances occur infinitely often.
+
+  (c) The doubly infinite sequence $\ldots000111\ldots$ also has $n+1$ words of length $n$ for all $n$. How far apart can the numbers of ones in two of its words of length $n$ be? Compare with [[top.symbolic.sturmian]] (b).
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.symbolic.sturmian
+  capability: apply
+  reason: Know the number of words and the frequency of ones.
+exercises:
+- atom: top.symbolic.sturmian
+  capability: apply
+cue: named
+difficulty:
+- idea

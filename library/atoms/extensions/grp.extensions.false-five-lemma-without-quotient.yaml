@@ -5,9 +5,19 @@ status: draft
 body: |-
   **False: "a homomorphism of middle groups that is the identity on $N$ is an isomorphism," even for finite groups of the same order.** (The hypothesis $\pi' \circ \theta = \pi$, dropped.)
 
-  *Why it is tempting.* Proof B suggests that only injectivity matters, and the identity on $N$ looks like enough to give it.
+  *Why it is tempting.* The counting proof suggests that only injectivity matters, and the identity on $N$ looks like enough to give it.
 source:
   path: lessons/groups/extensions/01-extension-problem.md
   first: 386
   last: 394
 references: []
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The claim concerns a homomorphism of middle groups of extensions that is the identity on $N$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map is assumed to be a homomorphism of the middle groups.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The assertion is that this homomorphism of finite middle groups of the same order is an isomorphism.

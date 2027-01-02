@@ -28,6 +28,31 @@ references:
 - grp.series.subnormal-subgroup
 - tech.conjugate-by-relabelling
 - tech.rewrite-to-a-normal-form
+requires:
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: It gives $W \trianglelefteq V$ from the fact that $V$ is abelian.
+- atom: grp.products.semidirect-finite-criterion
+  capability: apply
+  reason: The facts $H_2 \not\le W$ and $2\cdot 2=4$ are used to conclude $V=W \rtimes H_2$.
+- atom: grp.products.eg-s4-over-klein
+  capability: apply
+  reason: The example supplies $V \trianglelefteq A_4$ and $A_4=V \rtimes H_3$.
+- atom: grp.products.eg-sn-by-a-transposition
+  capability: apply
+  reason: It supplies $A_4 \trianglelefteq S_4$ and $S_4=A_4 \rtimes H_4$.
+- atom: grp.products.semidirect-iterated
+  capability: apply
+  reason: The iterated product theorem gives the unique factorisation $h_1h_2h_3h_4$ and the count $24=2\cdot2\cdot3\cdot2$.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: The parity of $(1\,2\,3\,4)$ and of $(1\,3)$ determines the factor $h_4=(1\,2)$ in both decompositions.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Products such as $(1\,2\,3\,4)(1\,2)=(1\,3\,4)$ are computed in cycle notation.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: It explains why conjugating $(1\,2)(3\,4)$ by $(1\,3)$ relabels its entries to $(3\,2)(1\,4)$.
 annotations:
   technique_note:
   - '[[tech.rewrite-to-a-normal-form]] in (b); [[tech.conjugate-by-relabelling]] in (c).'

@@ -26,6 +26,31 @@ references:
 - grp.permutations.false-cayley-degree-is-least
 - grp.pgroups.subgroups-of-order-p-squared-group
 - tech.compare-the-order-with-n-factorial
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: Part (a) uses the definition of an action and part (b) verifies the identity and composition laws.
+- atom: grp.permutations.faithful-representation
+  capability: read
+  reason: Part (a) reads faithfulness as injectivity of the permutation homomorphism, and part (b) checks that only $a = b = 0$ moves no point.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Part (a) concludes that $p^2$ divides $n!$ from the image subgroup of order $p^2$.
+- atom: grp.homs.kernel-image-subgroups
+  capability: read
+  reason: Part (a) uses that the image of the permutation homomorphism is a subgroup of order $p^2$.
+- atom: grp.actions.kernel-is-intersection-of-stabilisers
+  capability: apply
+  reason: Part (c) identifies the kernel of the action as the intersection of the stabilisers $G_x$.
+- atom: grp.pgroups.subgroups-of-order-p-squared-group
+  capability: apply
+  reason: Part (c) lists the subgroups of $G = \langle g \rangle$ as $\lbrace e \rbrace$, $\langle g^p \rangle$ and $G$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It computes the order of $g^p$ as $p^2 / \gcd(p^2, p) = p$.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: 'It obtains an orbit with $[G : G_x] = p^2$ points.'
 annotations:
   technique_note:
   - '[[tech.compare-the-order-with-n-factorial]].'

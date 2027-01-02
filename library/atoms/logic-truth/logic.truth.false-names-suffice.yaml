@@ -1,0 +1,17 @@
+id: logic.truth.false-names-suffice
+kind: refuted-claim
+cluster: logic-truth
+status: draft
+title: Is there a world made only of the names at hand?
+gist: It is claimed that the names in the language, with everything that can be derived about them, form a model.
+body: Let $T$ be a consistent set of sentences of a language with at least one constant. Take all terms without
+  variables, and count $s$ and $t$ as the same element if $T\vdash s=t$. Let function symbols act on terms, and
+  let $R(t_1,\ldots,t_k)$ hold exactly if it is derivable from $T$. Then this structure is a model of $T$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.truth.consistent
+  capability: read
+  reason: Derivable sentences and models.

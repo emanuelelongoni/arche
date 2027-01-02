@@ -21,6 +21,13 @@ source:
   original: true
 references: []
 proves: lin.factor.same-loss
+techniques:
+- atom: tech.factor-through-the-quotient
+  citation: If $T(v)=T(v')$, then $v-v'$ lies in $\ker T$, hence in $\ker S$, and $S(v)=S(v')$. So $T(v)\mapsto
+    S(v)$ is a well-defined linear map on the image of $T$.
+  distance: 2
+  span:
+  - s2
 requires:
 - atom: lin.dimension.complement
   capability: apply

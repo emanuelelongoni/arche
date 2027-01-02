@@ -41,6 +41,64 @@ references:
 - grp.zoo.cn-automorphisms
 - tech.induct-along-a-series
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.series.order-from-factors
+  capability: apply
+  reason: It gives that every group with the factors $C_{p_1},\dots,C_{p_k}$ has order $n=p_1\cdots p_k$.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The converse proof takes the second term $M$ of a composition series and reads $G/M\cong C_p$.
+- atom: grp.series.composition-series-of-cyclic-groups
+  capability: apply
+  reason: It supplies the composition factors of $C_n$ and of the cyclic groups used in the product construction.
+- atom: grp.series.composition-factors-of-products
+  capability: apply
+  reason: It shows that $C_p\times C_{n/p}$ and $F\times C_{n/(pq)}$ have the required composition factors.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: It gives that the order of $(a,b)$ in $C_p\times C_{n/p}$ is the least common multiple of the orders, which divides $n/p$.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: It lets the element of order $n$ in $C_n$ prove that $C_n$ and $C_p\times C_{n/p}$ are not isomorphic.
+- atom: grp.sylow.affine-group-of-order-pq
+  capability: apply
+  reason: When $p$ divides $q-1$ it supplies the non-abelian group $F$ of order $pq$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The normal subgroup of $F$ and its quotient have prime orders, so the composition factors of $F$ are the cyclic groups $C_p$ and $C_q$.
+- atom: grp.cosets.euler-phi
+  capability: read
+  reason: The conjecture is stated in terms of $\gcd(n,\varphi(n))=1$, with $\varphi$ as defined there.
+- atom: grp.products.crt-units
+  capability: apply
+  reason: It gives $\varphi(uv)=\varphi(u)\varphi(v)$ for coprime $u$ and $v$.
+- atom: grp.foundations.totient-multiplicative
+  capability: apply
+  reason: It supplies the prime-power values $\varphi(p^a)=p^{a-1}(p-1)$ used to compare the two forms of the condition.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: It embeds $G/C_G(M)$ in $\operatorname{Aut}(M)$ under conjugation on $M$.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Since $M\le C_G(M)$, it makes $[G:C_G(M)]$ divide $[G:M]=p$.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: apply
+  reason: A quotient of $G/M\cong C_p$ is cyclic, which is the first step towards $G/Z(G)$ being cyclic.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: Because $G/Z(G)$ is cyclic, it makes $G$ abelian.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: It gives an element of each prime order dividing the squarefree order $n$ in the abelian group.
+- atom: grp.cosets.coprime-orders-meet-trivially
+  capability: apply
+  reason: It makes $\langle a\rangle\cap\langle b\rangle$ trivial for the commuting elements of coprime prime orders.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Once $a^t=e$ and $b^t=e$ have been obtained from the trivial intersection, it makes the orders $r$ and $s$ divide $t$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It gives $|\operatorname{Aut}(M)|=\varphi(n/p)$ for the cyclic group $M$ of order $n/p$.
 annotations:
   technique_note:
   - '[[tech.induct-along-a-series]]: induction on the number of composition factors, removing the top

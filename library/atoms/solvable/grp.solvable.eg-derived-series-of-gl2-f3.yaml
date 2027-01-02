@@ -26,3 +26,34 @@ references:
 - grp.pgroups.order-p-squared
 - grp.solvable.derived-series-functorial
 - grp.solvable.eg-derived-subgroup-of-q8
+requires:
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The displayed chain $GL_2(\mathbb{F}_3)>SL_2(\mathbb{F}_3)>Q>\lbrace\pm I\rbrace>1$ is the derived series as defined there.
+- atom: grp.zoo.gl2-f3
+  capability: read
+  reason: The ambient group $G=GL_2(\mathbb{F}_3)$ and its order $48$ are fixed by this definition.
+- atom: grp.zoo.sl2-f3
+  capability: read
+  reason: The subgroup $SL_2(\mathbb{F}_3)$ and the matrices used for $Q$ are specified in this definition.
+- atom: grp.zoo.sl2-f3-data-sheet
+  capability: apply
+  reason: The assertion that the six elements of order $4$ form one conjugacy class in $SL_2(\mathbb{F}_3)$ is a tabulated fact used to show $SL_2(\mathbb{F}_3)'=Q$.
+- atom: lin.charpoly.cayley-hamilton
+  capability: apply
+  reason: For a matrix of trace $\tau$ and determinant $1$, Cayley–Hamilton gives the formula $A^2=\tau A-I$.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: It turns the abelian quotients into the inclusions $G'\le SL_2(\mathbb{F}_3)$ and $SL_2(\mathbb{F}_3)'\le Q$.
+- atom: grp.solvable.derived-series-functorial
+  capability: apply
+  reason: Part 2 gives $G'\ge SL_2(\mathbb{F}_3)'=Q$ from the inclusion of the subgroup.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange is used when $|G'|$ is divisible by $3$ and by $8$, and when $G'\le SL_2(\mathbb{F}_3)$ forces $G'=SL_2(\mathbb{F}_3)$.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: The quotient $Q/\lbrace\pm I\rbrace$ has order $4$, so this theorem makes it abelian and gives $Q'\le\lbrace\pm I\rbrace$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotients $SL_2(\mathbb{F}_3)/Q$ and $Q/\lbrace\pm I\rbrace$ are used as groups when they are shown to be abelian.

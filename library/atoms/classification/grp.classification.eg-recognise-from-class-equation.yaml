@@ -15,3 +15,28 @@ source:
   first: 336
   last: 344
 references: []
+requires:
+- atom: grp.actions.class-equation
+  capability: read
+  reason: The example begins with the class equations $10=1+2+2+5$ and $12=1+1+2+2+3+3$ and reads the centre orders from the terms $1$.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The argument inspects the two classes of size $3$ and asks for the order of an element in such a class.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The order of the centre is read as $1$ or $2$ from the one-element classes, and centres of $12$ and $1$ distinguish the abelian groups and $A_4$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The second class-equation argument asks for the order of an element in a class of size $3$ and compares the elements of order $2$ and $4$.
+- atom: grp.classification.order-2p
+  capability: apply
+  reason: The groups of order $10$ are quoted as $C_{10}$ and $D_5$, and only $D_5$ is not abelian.
+- atom: grp.classification.order-12
+  capability: read
+  reason: Among the groups of order $12$ the argument uses the abelian ones, $A_4$, $D_6$ and $\mathrm{Dic}_3$.
+- atom: grp.actions.normal-subgroup-is-union-of-classes
+  capability: apply
+  reason: The last paragraph uses that a normal subgroup is a union of classes containing $\lbrace e\rbrace$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The last paragraph keeps only sums dividing $12$, as the order of a subgroup must divide the order of the group.

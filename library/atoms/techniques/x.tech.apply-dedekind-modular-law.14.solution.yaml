@@ -25,6 +25,19 @@ references:
 - grp.sylow.normaliser-self-normalising
 - tech.apply-dedekind-modular-law.eg-normaliser-of-a-sylow-of-a-normal-subgroup
 - tech.frattini-argument
+requires:
+- atom: grp.sylow.frattini-argument
+  capability: apply
+  reason: The justification of line 6 uses the Frattini argument in $X$, and the discussion compares it with the factorisation $X=(N\cap X)N_G(P)$.
+- atom: grp.sylow.sylow-subgroup
+  capability: apply
+  reason: Line 4 treats $P$ as a Sylow $p$-subgroup of $N\cap L$ because it already is one of $N$, so the Sylow definition is used.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: The symbols $N_G(P)$ and $X=N_G(L)$ are normalisers, whose definition underpins the choice of $X$ and the containment used in line 1.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The check that $N\cap L$ is normal in $X$ in the valid order, and the warning that normality is not transitive for line 5, both use the definition of normal subgroup.
 annotations:
   technique_note:
   - '[[tech.frattini-argument]].'

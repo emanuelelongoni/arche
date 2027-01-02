@@ -2,9 +2,9 @@ id: grp.actions.few-classes.proof-element-orders.comparison
 kind: comparison
 cluster: actions
 status: draft
-body: '**Comparing the two proofs.** Proof A uses nothing but the sizes of the classes: it is arithmetic
+body: '**Comparing the two proofs.** The class-equation proof uses nothing but the sizes of the classes: it is arithmetic
   followed by identification, and the same arithmetic extends to any number of classes, which is the next
-  theorem. Proof B uses the orders of the elements, Cauchy''s theorem and the theorem on self-inverse
+  theorem. The prime-order proof uses the orders of the elements, Cauchy''s theorem and the theorem on self-inverse
   classes; it sees nothing about three classes, but it explains *which* obstruction rules out large groups
   with two classes: the inverse of an element would have to be conjugate to it. The ideas are different.'
 source:
@@ -15,3 +15,25 @@ source_proof_group:
 - grp.actions.few-classes.proof-unit-fractions
 - grp.actions.few-classes.proof-element-orders
 references: []
+requires:
+- atom: grp.actions.few-classes
+  capability: read
+  reason: The comparison contrasts what the proofs see about two and three classes, which are the statements of the few-classes theorem.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The class-equation proof is described as using the sizes of the classes, so the notion of conjugacy class is needed.
+- atom: grp.actions.few-classes.proof-unit-fractions
+  capability: recognise
+  reason: The comparison identifies the class-equation proof and describes its arithmetic use of class sizes.
+- atom: grp.actions.few-classes.proof-element-orders
+  capability: recognise
+  reason: The comparison describes the prime-order proof and what it does and does not show.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The prime-order proof is said to use orders of elements, so the order of an element must be understood.
+- atom: grp.actions.cauchy
+  capability: read
+  reason: The comparison names Cauchy's theorem among the tools of the prime-order proof.
+- atom: grp.actions.self-inverse-classes
+  capability: read
+  reason: The comparison names the theorem on self-inverse classes among the tools and quotes the obstruction that an inverse would be conjugate.

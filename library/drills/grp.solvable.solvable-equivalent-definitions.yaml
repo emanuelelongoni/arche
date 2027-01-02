@@ -1,0 +1,128 @@
+owner: grp.solvable.solvable-equivalent-definitions
+piles:
+- name: series
+  title: Go down
+  show: 2
+  note: '*Commutative means one step.* Then the next derived subgroup is $\{e\}$.'
+  items:
+  - id: grp.solvable.solvable-equivalent-definitions/matrix-length
+    marks:
+      purpose: find-the-derived-length
+      capability: apply
+      about:
+      - grp.solvable.solvable-equivalent-definitions
+      needs: []
+      world: several
+      load: 2
+      belief: Larger groups need more steps.
+    form: numbers
+    question: What is the derived length?
+    rows:
+    - the maps $x \mapsto ax + b$ modulo $11$, with $a \ne 0$
+    - the quaternion group
+    - $S_3 \times S_4$
+    answer:
+    - 2
+    - 2
+    - 3
+    explanation: For the maps $x \mapsto ax + b$ the translations are normal with commutative quotient. The quaternion group
+      has $G' = \{1, -1\}$. In $S_3 \times S_4$ one needs as many steps as the slower factor.
+    lean:
+      scope: To be written.
+      status: open
+  - id: grp.solvable.solvable-equivalent-definitions/least-chain
+    marks:
+      purpose: derived-series-is-fastest
+      capability: state
+      about:
+      - grp.solvable.solvable-equivalent-definitions
+      needs: []
+      world: any group
+      load: 2
+      belief: Every chain with commutative quotients has the same length.
+    form: choice
+    question: $G$ has the derived length $3$. What is true of the chains with commutative quotients from $G$ to $\{e\}$ in
+      which each term is normal in the one before?
+    options:
+    - Each has at least three steps, and some have exactly three.
+    - Each has exactly three steps.
+    - Each has at most three steps.
+    notes:
+    - ''
+    - One can refine or repeat a term.
+    - The derived series is the shortest, not the longest.
+    answer: 0
+    explanation: The derived series is one of length $3$, and $G^{(i)} \subseteq G_i$ shows that none is shorter. Longer ones
+      exist if one refines, or repeats a term.
+    lean:
+      scope: To be written.
+      status: open
+- name: moves
+  title: Solvable or not?
+  show: 2
+  note: '*One normal subgroup is often enough.* Or find something perfect.'
+  items:
+  - id: grp.solvable.solvable-equivalent-definitions/which-solvable
+    marks:
+      purpose: is-the-group-solvable
+      capability: apply
+      about:
+      - grp.solvable.solvable-equivalent-definitions
+      - grp.solvable.closure-properties
+      needs: []
+      world: several
+      load: 2
+      belief: A group with a solvable normal subgroup is solvable.
+    form: choice
+    many: true
+    question: Which groups are solvable?
+    options:
+    - $S_4 \times S_4$
+    - every group with $125$ elements
+    - $C_2 \times A_5$
+    - $S_6$
+    notes:
+    - ''
+    - ''
+    - It contains $A_5$.
+    - It contains $A_5$.
+    answer:
+    - 0
+    - 1
+    explanation: $S_4 \times S_4$ is made of two solvable groups. $5^3 = 125$ is a power of a prime. The other two contain
+      a copy of $A_5$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: grp.solvable.solvable-equivalent-definitions/prime-steps
+    marks:
+      purpose: prime-steps-need-finite
+      capability: recognise
+      about:
+      - grp.solvable.solvable-equivalent-definitions
+      needs: []
+      world: several
+      load: 2
+      belief: Every solvable group has a chain with prime quotients.
+    form: choice
+    many: true
+    question: For which groups is there a finite chain to $\{e\}$ in which each term is normal in the one before and all quotients
+      have prime order?
+    options:
+    - $S_4$
+    - the integers with addition
+    - $C_{60}$
+    - $A_5$
+    notes:
+    - ''
+    - They are infinite.
+    - ''
+    - It is not solvable.
+    answer:
+    - 0
+    - 2
+    explanation: Such a chain makes the order a product of primes. So the group is finite. A finite commutative group and
+      $S_4$ have such chains.
+    lean:
+      scope: To be written.
+      status: open

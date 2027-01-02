@@ -1,11 +1,17 @@
 import path from "node:path";
 import { existsSync, readFileSync } from "node:fs";
 import { parse } from "yaml";
-import { ROOT, hasAtom, listDir, loadAtom, type LeanRecord } from "./repo";
+import { ROOT, fromPack, hasAtom, listDir, loadAtom, type LeanRecord } from "./repo";
 import { atomBody, bodyUnderTitle, atomTitle, inline, md, plainText, shape, texText, escapeHtml } from "./render";
 import type { CheckView } from "./check";
-import { drillFigure, noteHtml, pileOf, teachHtml } from "./drills";
+import { drillFigure, noteHtml, pileOf, teachHtml, type Figure } from "./drills";
 import { isBrief, keyOf, type PileItem, type PileView } from "./drill";
+import { formOf, shownBy, withCues, type Item } from "./form";
+import { aloudHtml, benchOf, saidOfHand, worldsOf } from "./hands";
+import { marked } from "./said";
+import type { BenchView } from "./bench";
+import type { World } from "../components/Worlds";
+import { onSite } from "./subjectKeys";
 import { proofMap, type ProofMapSpec, type ProofMapView } from "./proofmap";
 
 export interface Development {
@@ -23,7 +29,15 @@ export interface Development {
 export type Block =
   | { type: "prose"; html: string }
   /** Something that computes: one of components/study/objects.tsx, and how it is set at first. */
-  | { type: "live"; name: string; state: Record<string, unknown> }
+  | { type: "live"; name: string; said: string; state: Record<string, unknown> }
+  /** Sentences whose numbers can be changed: the text says them as they are at first. */
+  | { type: "said"; name: string; html: string }
+  /** A picture as wide as the text and its margin, with words below it. */
+  | { type: "figure"; svg: string; html: string }
+  /** A proof with its conditions, one of which the reader takes away. `carry`: it can also speak of the step that the reader drew. */
+  | { type: "bench"; bench: BenchView; carry: boolean }
+  /** One statement, or its proof, in several settings. */
+  | { type: "worlds"; worlds: World[]; proof: boolean }
   | { type: "atom" | "problem"; id: string; kind: string; html: string; solution?: string; lean?: LeanRecord }
   /** An atom told in the words of the reading. Its link opens the atom itself. */
   | { type: "told"; id: string; kind: string; title: string; html: string }
@@ -46,30 +60,32 @@ export type Block =
   | { type: "check"; check: CheckView };
 
 const DIR = "library/developments";
-const DIRECTIVE = /^::(atom|problem|check|proofs|drills)\s+(\S+)\s*$/;
-/** `::live pairs group=z12 h=0 k=1`; a list is written `set=0,4,8`. */
-const LIVE = /^::live\s+([\w-]+)((?:\s+[\w-]+=\S+)*)\s*$/;
-const value = (v: string): unknown => (v.includes(",") ? v.split(",").map(value) : /^-?\d+$/.test(v) ? Number(v) : v);
-const PLACE = /^::(neighbours|techniques)\s*$/;
-/** `:::atom <id> | <title>`, `:::claim <name> | <title>`, `:::pause`, `:::pause yes`, `:::note`, `:::write <name> <size> | <title>` and `:::recall <name>`, each closed by a line `:::`. */
-const FENCE = /^:::(atom|pause|note|write|recall|claim)(?:\s+([^\s|]+))?(?:\s+(line|short|proof))?(?:\s*\|\s*(.+?))?\s*$/;
-
 const g = globalThis as typeof globalThis & { __archeDevs?: Map<string, Development> };
+
+const PARTS = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/;
+/** All readings without their texts, which are most of their weight: what `npm run build` puts into the pack. */
+export const packedReadings = () => [...developments().values()].map(({ source: _, ...d }) => d);
+export const READINGS = "readings.json";
 
 export function developments(): Map<string, Development> {
   if (g.__archeDevs) return g.__archeDevs;
   const out = new Map<string, Development>();
+  const packed = fromPack<Omit<Development, "source">[]>(READINGS);
+  if (packed) {
+    // To read and go through eight hundred texts takes a server that has just started some seconds, and a page needs one or two.
+    for (const d of packed) {
+      let text: string | undefined;
+      out.set(d.id, Object.defineProperty(d, "source", { enumerable: true, get: () => (text ??= PARTS.exec(readFileSync(path.join(ROOT, DIR, `${d.id}.md`), "utf8"))![2]) }) as Development);
+    }
+    return (g.__archeDevs = out);
+  }
   for (const f of listDir(DIR)) {
-    if (!f.startsWith("dev.") || !f.endsWith(".md")) continue;
+    if (!f.startsWith("dev.") || !f.endsWith(".md") || !onSite(f)) continue;
     const text = readFileSync(path.join(ROOT, DIR, f), "utf8");
-    const m = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(text);
+    const m = PARTS.exec(text);
     if (!m) continue;
     const meta = (parse(m[1]) ?? {}) as Partial<Development>;
     const id = meta.id ?? f.slice(0, -3);
-    const shows = m[2].split("\n").flatMap((l) => {
-      const d = DIRECTIVE.exec(l) ?? FENCE.exec(l);
-      return d?.[2] && (d[1] === "atom" || d[1] === "problem") ? [d[2]] : [];
-    });
     out.set(id, {
       id,
       title: meta.title ?? id,
@@ -77,7 +93,7 @@ export function developments(): Map<string, Development> {
       status: meta.status ?? "draft",
       commission: meta.commission,
       assumes: (meta.assumes ?? []).filter((a) => a && typeof a.atom === "string"),
-      shows: [...new Set(shows)].filter(hasAtom),
+      shows: shownBy(formOf(m[2]).items).filter(hasAtom),
       source: m[2],
     });
   }
@@ -87,22 +103,18 @@ export function developments(): Map<string, Development> {
 /** The developments in which an atom is shown. */
 export const shownIn = (atom: string) => [...developments().values()].filter((d) => d.shows.includes(atom));
 
-/** Notes for the margin: `[a phrase][^name]` in the text, `[^name]: the note` anywhere in the source. */
-const NOTE = /^\[\^([\w-]+)\]:\s*([\s\S]*?)(?=\n\s*\n(?! {2})|(?![\s\S]))/gm;
-const CUE = /\[((?:\$[^$]*\$|[^\]$[])+)\]\[\^([\w-]+)\]/g;
-
 const figure = (dev: string, name: string) => {
   const file = path.join(ROOT, DIR, dev, "figures", `${name}.svg`);
   return existsSync(file) ? readFileSync(file, "utf8").replace(/<\?xml[^>]*>\s*/, "") : null;
 };
 
 /** The figures of a reading, and those of the drills. */
-export const figures = (devs: string[]) => (name: string) => {
+export const figures = (devs: string[], around = ""): Figure => (name, caption = "") => {
   for (const d of devs) {
     const f = figure(d, name);
-    if (f) return f;
+    if (f) return marked(f, caption, around);
   }
-  return drillFigure(name);
+  return drillFigure(name, caption);
 };
 
 /** The file of a map of proofs: a page has its own, and may show one of a reading that leads to it. */
@@ -118,21 +130,15 @@ export interface Written {
   figuresOf?: string[];
 }
 
-/** A renderer that sets each note beside the phrase it belongs to, and the source without the notes. */
-function notesOf(dev: Written) {
-  const notes = new Map<string, string>();
-  const pic = figures(dev.figuresOf ?? [dev.id]);
-  const source = dev.source.replace(NOTE, (_, name: string, text: string) => {
-    notes.set(name, text.replace(/^ {2}/gm, ""));
-    return "";
-  });
+/** A renderer that sets each note beside the phrase it belongs to. */
+function notesOf(notes: Map<string, string>, pic: Figure) {
   const aside = (name: string, after = "") => {
     const text = notes.get(name);
     return `<span class="aside${after}" role="note">${text === undefined ? `Missing note: ${escapeHtml(name)}` : noteHtml(text, pic)}</span>`;
   };
-  const render = (text: string) => {
+  return (text: string) => {
     const cues: { phrase: string; name: string }[] = [];
-    const held = text.replace(CUE, (_, phrase: string, name: string) => {
+    const held = withCues(text, (phrase, name) => {
       cues.push({ phrase, name });
       return `@@N${cues.length - 1}@@`;
     });
@@ -146,7 +152,6 @@ function notesOf(dev: Written) {
         return `<span class="cue">${inline(phrase)}${stop && `<span class="cue__stop">${stop}</span>`}</span>${aside(name)}`;
       });
   };
-  return { source, render };
 }
 
 export interface Section {
@@ -164,113 +169,81 @@ function sectionsIn(html: string, sections: Section[]): string {
 }
 
 export function readingOf(dev: Written): { blocks: Block[]; sections: Section[] } {
-  const { source, render } = notesOf(dev);
-  const pic = figures(dev.figuresOf ?? [dev.id]);
-  const blocks: Block[] = [];
+  const { items, notes } = formOf(dev.source);
+  const pic = figures(dev.figuresOf ?? [dev.id], dev.source);
+  const render = notesOf(notes, pic);
   const sections: Section[] = [];
-  let prose: string[] = [];
-  const flush = () => {
-    if (prose.join("").trim()) blocks.push({ type: "prose", html: sectionsIn(render(prose.join("\n")), sections) });
-    prose = [];
-  };
   let n = 0;
-  const lines = source.split("\n");
-  for (let i = 0; i < lines.length; i++) {
-    const f = FENCE.exec(lines[i]);
-    if (f) {
-      flush();
-      const body: string[] = [];
-      while (++i < lines.length && lines[i].trim() !== ":::") body.push(lines[i]);
-      const text = body.join("\n");
-      if (f[1] === "pause") {
-        const [ask, reply = ""] = text.split(/^\+\+\+$/m);
-        blocks.push({ type: "pause", html: render(ask), answer: render(reply), ...(f[2] === "yes" || f[2] === "no" ? { yes: f[2] === "yes" } : {}) });
-        continue;
+  const missing = (what: string): Block[] => [{ type: "missing", what }];
+  /** What the page shows for an item. */
+  const blocksOf = (i: Item): Block[] => {
+    switch (i.type) {
+      case "prose":
+        return [{ type: "prose", html: sectionsIn(render(i.text), sections) }];
+      case "pause":
+        return [{ type: "pause", html: render(i.text), answer: render(i.answer), ...(i.yes === undefined ? {} : { yes: i.yes }) }];
+      case "note":
+        return [{ type: "note", html: teachHtml(i.text, pic) }];
+      case "aloud":
+        return [{ type: "note", html: aloudHtml(i.text) }];
+      case "said":
+        return [{ type: "said", name: i.name, html: render(i.text) }];
+      case "figure": {
+        const svg = pic(i.name, i.text);
+        return svg ? [{ type: "figure", svg, html: render(i.text) }] : missing(`the figure ${i.name}`);
       }
-      if (f[1] === "note") {
-        blocks.push({ type: "note", html: teachHtml(text, pic) });
-        continue;
+      case "recall":
+        return [{ type: "recall", id: `${dev.id}/${i.name}`, html: render(i.text) }];
+      case "claim":
+        return [{ type: "claim", name: i.name, title: inline(i.title), html: render(i.text), proof: render(i.proof) }];
+      case "write":
+        return [{ type: "write", id: `${dev.id}/${i.name}`, name: i.name, size: i.size, title: inline(i.title), plain: plainText(i.title || dev.title), html: render(i.text), hints: i.hints.map(render), model: i.answers.map(render).join(""), signs: i.raw }];
+      case "told": {
+        const a = i.id ? loadAtom(i.id) : null;
+        return a ? [{ type: "told", id: i.id, kind: a.kind, title: inline(i.title), html: render(shape(i.text)) }] : missing(i.id || "an atom without a name");
       }
-      if (f[1] === "recall") {
-        blocks.push({ type: "recall", id: `${dev.id}/${f[2]}`, html: render(text) });
-        continue;
+      case "neighbours":
+      case "techniques":
+        return [{ type: i.type }];
+      case "live":
+        return [{ ...i, said: saidOfHand(i.name) }];
+      case "bench": {
+        const bench = benchOf(i.atom);
+        return bench ? [{ type: "bench", bench, carry: i.carry }] : missing(`the bench of ${i.atom}`);
       }
-      if (f[1] === "claim") {
-        const [says, proof = ""] = text.split(/^\+\+\+$/m);
-        blocks.push({ type: "claim", name: f[2] ?? "", title: inline(f[4] ?? ""), html: render(says), proof: render(proof) });
-        continue;
+      case "worlds": {
+        const worlds = worldsOf(dev.id);
+        return worlds ? [{ type: "worlds", worlds, proof: i.proof }] : missing("the other settings");
       }
-      if (f[1] === "write") {
-        // The question, then hints after `+++ hint`, then one good answer after `+++`.
-        const [ask, ...rest] = text.split(/^(?=\+\+\+)/m);
-        const hints = rest.filter((t) => /^\+\+\+ hint/.test(t)).map((t) => render(t.replace(/^\+\+\+ hint/, "")));
-        const model = rest.filter((t) => !/^\+\+\+ hint/.test(t)).map((t) => render(t.replace(/^\+\+\+/, ""))).join("");
-        blocks.push({ type: "write", id: `${dev.id}/${f[2]}`, name: f[2], size: (f[3] as "line" | undefined) ?? "proof", title: inline(f[4] ?? ""), plain: plainText(f[4] ?? dev.title), html: render(ask), hints, model, signs: text });
-        continue;
+      case "check": {
+        const check = loadCheck(dev.id, i.name, ++n);
+        return check ? [{ type: "check", check }] : missing(`the check ${i.name}`);
       }
-      const a = f[2] ? loadAtom(f[2]) : null;
-      if (!a) blocks.push({ type: "missing", what: f[2] ?? "an atom without a name" });
-      else blocks.push({ type: "told", id: f[2], kind: a.kind, title: inline(f[4] ?? ""), html: render(shape(text)) });
-      continue;
-    }
-    const place = PLACE.exec(lines[i]);
-    if (place) {
-      flush();
-      blocks.push({ type: place[1] as "neighbours" | "techniques" });
-      continue;
-    }
-    const live = LIVE.exec(lines[i]);
-    if (live) {
-      flush();
-      blocks.push({ type: "live", name: live[1], state: Object.fromEntries(live[2].trim().split(/\s+/).filter(Boolean).map((p) => [p.slice(0, p.indexOf("=")), value(p.slice(p.indexOf("=") + 1))])) });
-      continue;
-    }
-    const d = DIRECTIVE.exec(lines[i]);
-    if (!d) {
-      prose.push(lines[i]);
-      continue;
-    }
-    flush();
-    const [, type, name] = d;
-    if (type === "check") {
-      const check = loadCheck(dev.id, name, ++n);
-      blocks.push(check ? { type: "check", check } : { type: "missing", what: `the check ${name}` });
-      continue;
-    }
-    if (type === "drills") {
-      const pile = pileOf(dev.id, name, older);
-      if (!pile) blocks.push({ type: "missing", what: `the exercises ${name}` });
-      else {
-        if (pile.note) blocks.push({ type: "note", html: teachHtml(pile.note, pic) });
-        blocks.push({ type: "pile", pile });
+      case "drills": {
+        const pile = pileOf(dev.id, i.name, older);
+        if (!pile) return missing(`the exercises ${i.name}`);
+        return [...(pile.note ? [{ type: "note", html: teachHtml(pile.note, pic) } as const] : []), { type: "pile", pile }];
       }
-      continue;
+      case "proofs": {
+        const file = mapFile(dev.figuresOf ?? [dev.id], i.name);
+        return file ? [{ type: "proofs", view: proofMap(parse(readFileSync(file, "utf8")) as ProofMapSpec, pic) }] : missing(`the map of proofs ${i.name}`);
+      }
+      case "atom":
+      case "problem": {
+        if (!onSite(i.id)) return [];
+        const a = loadAtom(i.id);
+        if (!a) return missing(i.id);
+        const sol = i.type === "problem" ? loadAtom(`${i.id}.solution`) : null;
+        return [{ type: i.type, id: i.id, kind: a.kind, html: bodyUnderTitle(i.id), solution: sol ? atomBody(sol.body) : undefined, lean: a.lean }];
+      }
+      case "unknown":
+        return missing(`“${i.line}”`);
     }
-    if (type === "proofs") {
-      const file = mapFile(dev.figuresOf ?? [dev.id], name);
-      blocks.push(file ? { type: "proofs", view: proofMap(parse(readFileSync(file, "utf8")) as ProofMapSpec, pic) } : { type: "missing", what: `the map of proofs ${name}` });
-      continue;
-    }
-    const a = loadAtom(name);
-    if (!a) {
-      blocks.push({ type: "missing", what: name });
-      continue;
-    }
-    const sol = type === "problem" ? loadAtom(`${name}.solution`) : null;
-    blocks.push({
-      type: type as "atom" | "problem",
-      id: name,
-      kind: a.kind,
-      html: bodyUnderTitle(name),
-      solution: sol ? atomBody(sol.body) : undefined,
-      lean: a.lean,
-    });
-  }
-  flush();
-  return { blocks, sections };
+  };
+  return { blocks: items.flatMap(blocksOf), sections };
 }
 
-interface RawCheck {
+export interface RawCheck {
   id?: string;
   form?: string;
   about?: { atom?: string; step?: string };
@@ -287,12 +260,20 @@ interface RawCheck {
   order?: { items: string[]; answer: number[] };
 }
 
+/** The file of an exercise of the older kind, `<reading>.<name>`. */
+export function checkAsWritten(id: string): RawCheck | null {
+  const at = id.lastIndexOf(".");
+  // The id may come from anybody.
+  if (!/^[\w-]+(\.[\w-]+)+$/.test(id) || !onSite(id)) return null;
+  const file = path.join(ROOT, DIR, id.slice(0, at), "checks", `${id.slice(at + 1)}.yaml`);
+  return existsSync(file) ? (parse(readFileSync(file, "utf8")) as RawCheck) : null;
+}
+
 /** An exercise of the older kind in a pile. A choice, a table and a number are set as drills are; the others keep their form. */
 export function older(id: string): { item: PileItem; lean?: LeanRecord } | null {
   const [dev, name] = [id.slice(0, id.lastIndexOf(".")), id.slice(id.lastIndexOf(".") + 1)];
-  const file = path.join(ROOT, DIR, dev, "checks", `${name}.yaml`);
-  if (!existsSync(file)) return null;
-  const c = parse(readFileSync(file, "utf8")) as RawCheck;
+  const c = checkAsWritten(id);
+  if (!c) return null;
   const said = { id, question: md(c.question ?? ""), explanation: md(c.explanation ?? "") };
   if (c.choice) {
     const options = c.choice.options.map(String);

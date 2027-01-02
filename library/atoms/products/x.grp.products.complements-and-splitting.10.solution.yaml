@@ -23,6 +23,16 @@ references:
 - grp.products.eg-integers-do-not-split
 - grp.products.eg-integers-indecomposable
 - tech.rule-out-a-complement-by-element-orders
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Subgroup closure is used to infer $ac=(bc)x\in A$ and the analogous statement in $B$ from $x\in A$ and $y\in B$.
+- atom: grp.products.complement
+  capability: read
+  reason: A complement gives $A\cap B=\lbrace 0\rbrace$ and $A+B=\mathbb{Q}$, which force one of the two subgroups to be trivial.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The theorem supplies the unique subgroup of each order dividing $p^k$, so every non-trivial subgroup contains the same subgroup $P$ of order $p$.
 annotations:
   technique_note:
   - '[[tech.rule-out-a-complement-by-element-orders]] in (b), where every subgroup of order $p$ is the

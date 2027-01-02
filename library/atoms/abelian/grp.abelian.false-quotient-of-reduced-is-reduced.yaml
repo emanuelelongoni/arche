@@ -11,3 +11,10 @@ source:
   first: 679
   last: 687
 references: []
+requires:
+- atom: grp.abelian.divisible-and-reduced-parts
+  capability: read
+  reason: The claim turns on what makes a group reduced, so the definition of a reduced group is needed to read it.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The claim speaks of a quotient of a reduced group, so the quotient group construction is needed to understand it.

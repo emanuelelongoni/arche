@@ -42,28 +42,28 @@ source:
 cited_uses:
 - atom: grp.foundations.check-on-generators
   citation: '[[grp.free.tietze-transformations]], [[grp.free.tietze-moves-preserve-the-group]], [[grp.free.generator-elimination]]
-    (statement 4, only when $X \cap Y \ne \emptyset$), [[grp.free.presentation-is-largest-model]] (the
-    $\bar x$ generate), [[grp.foundations.check-on-generators]]. Technique: [[tech.change-the-presentation]].'
+    (statement 4, only when $X \cap Y \ne \emptyset$), [[grp.free.presentation-is-largest-model]] (the $\bar x$
+    generate), [[grp.foundations.check-on-generators]]. Technique: [[tech.change-the-presentation]].'
 - atom: grp.free.generator-elimination
   citation: '[[grp.free.tietze-transformations]], [[grp.free.tietze-moves-preserve-the-group]], [[grp.free.generator-elimination]]
-    (statement 4, only when $X \cap Y \ne \emptyset$), [[grp.free.presentation-is-largest-model]] (the
-    $\bar x$ generate), [[grp.foundations.check-on-generators]]. Technique: [[tech.change-the-presentation]].'
+    (statement 4, only when $X \cap Y \ne \emptyset$), [[grp.free.presentation-is-largest-model]] (the $\bar x$
+    generate), [[grp.foundations.check-on-generators]]. Technique: [[tech.change-the-presentation]].'
 - atom: grp.free.presentation-is-largest-model
   citation: '[[grp.free.tietze-transformations]], [[grp.free.tietze-moves-preserve-the-group]], [[grp.free.generator-elimination]]
-    (statement 4, only when $X \cap Y \ne \emptyset$), [[grp.free.presentation-is-largest-model]] (the
-    $\bar x$ generate), [[grp.foundations.check-on-generators]]. Technique: [[tech.change-the-presentation]].'
+    (statement 4, only when $X \cap Y \ne \emptyset$), [[grp.free.presentation-is-largest-model]] (the $\bar x$
+    generate), [[grp.foundations.check-on-generators]]. Technique: [[tech.change-the-presentation]].'
 - atom: grp.free.tietze-moves-preserve-the-group
   citation: '[[grp.free.tietze-transformations]], [[grp.free.tietze-moves-preserve-the-group]], [[grp.free.generator-elimination]]
-    (statement 4, only when $X \cap Y \ne \emptyset$), [[grp.free.presentation-is-largest-model]] (the
-    $\bar x$ generate), [[grp.foundations.check-on-generators]]. Technique: [[tech.change-the-presentation]].'
+    (statement 4, only when $X \cap Y \ne \emptyset$), [[grp.free.presentation-is-largest-model]] (the $\bar x$
+    generate), [[grp.foundations.check-on-generators]]. Technique: [[tech.change-the-presentation]].'
 - atom: grp.free.tietze-transformations
   citation: '[[grp.free.tietze-transformations]], [[grp.free.tietze-moves-preserve-the-group]], [[grp.free.generator-elimination]]
-    (statement 4, only when $X \cap Y \ne \emptyset$), [[grp.free.presentation-is-largest-model]] (the
-    $\bar x$ generate), [[grp.foundations.check-on-generators]]. Technique: [[tech.change-the-presentation]].'
+    (statement 4, only when $X \cap Y \ne \emptyset$), [[grp.free.presentation-is-largest-model]] (the $\bar x$
+    generate), [[grp.foundations.check-on-generators]]. Technique: [[tech.change-the-presentation]].'
 - atom: tech.change-the-presentation
   citation: '[[grp.free.tietze-transformations]], [[grp.free.tietze-moves-preserve-the-group]], [[grp.free.generator-elimination]]
-    (statement 4, only when $X \cap Y \ne \emptyset$), [[grp.free.presentation-is-largest-model]] (the
-    $\bar x$ generate), [[grp.foundations.check-on-generators]]. Technique: [[tech.change-the-presentation]].'
+    (statement 4, only when $X \cap Y \ne \emptyset$), [[grp.free.presentation-is-largest-model]] (the $\bar x$
+    generate), [[grp.foundations.check-on-generators]]. Technique: [[tech.change-the-presentation]].'
 proves: grp.free.tietze
 scope_review: reconciled
 references:
@@ -76,8 +76,8 @@ references:
 annotations:
   uses_note:
   - '[[grp.free.tietze-transformations]], [[grp.free.tietze-moves-preserve-the-group]], [[grp.free.generator-elimination]]
-    (statement 4, only when $X \cap Y \ne \emptyset$), [[grp.free.presentation-is-largest-model]] (the
-    $\bar x$ generate), [[grp.foundations.check-on-generators]]. Technique: [[tech.change-the-presentation]].'
+    (statement 4, only when $X \cap Y \ne \emptyset$), [[grp.free.presentation-is-largest-model]] (the $\bar x$
+    generate), [[grp.foundations.check-on-generators]]. Technique: [[tech.change-the-presentation]].'
   packaging:
   - Direct and constructive, given $\theta$.
 requires:
@@ -89,11 +89,16 @@ requires:
   reason: Track the composite isomorphism on the generators at every stage.
 - atom: grp.free.presentation-is-largest-model
   capability: apply
-  reason: Use generation in both presentations to choose words representing the images and preimages of
-    all named symbols.
+  reason: Use generation in both presentations to choose words representing the images and preimages of all named
+    symbols.
 - atom: grp.free.finite-generator-elimination-by-tietze-moves
   capability: apply
   reason: Rename the overlapping generators to obtain disjoint generating alphabets by finitely many moves.
 - atom: grp.homs.determined-on-generators
   capability: apply
   reason: Identify the composite move isomorphism with the prescribed isomorphism on all the generators.
+lean:
+  path: lean/Arche/Lessons/Astra/FreeTietze1/Tietze.lean
+  declaration: Arche.Lessons.Astra.FreeTietze1.Tietze.certificate
+  scope: Equivalence with finite paths, prescribed composite, move counts and infinite-relator counterexample. Finite
+    symbol sets in an infinite supply of names.

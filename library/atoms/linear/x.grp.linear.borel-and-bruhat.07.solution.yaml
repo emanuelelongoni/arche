@@ -15,20 +15,42 @@ source:
 solves: x.grp.linear.borel-and-bruhat.07
 techniques:
 - atom: tech.reduce-to-the-identity-by-generators
-  citation: '[[tech.reduce-to-the-identity-by-generators]]: the matrix is multiplied by elementary matrices
-    of a fixed kind until it has a standard shape; here the kind is restricted to $U$, and the standard
-    shapes are the monomial matrices.'
+  citation: '[[tech.reduce-to-the-identity-by-generators]]: the matrix is multiplied by elementary matrices of a
+    fixed kind until it has a standard shape; here the kind is restricted to $U$, and the standard shapes are the
+    monomial matrices.'
 references:
 - grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots
 - grp.linear.sl2-over-the-integers
 - grp.linear.transvections-generate
 - tech.reduce-to-the-identity-by-generators
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: apply
+  reason: The lines use $U$, $B$ and diagonal $d$, and the answer separates upper triangular multipliers from a lower triangular row operation.
+- atom: lin.pivot.rows
+  capability: apply
+  reason: It defines the elementary row moves, including exchanging rows and adding a multiple of one row to another, used to recognise the operations that do not belong.
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: apply
+  reason: Line C exchanges two rows by multiplication with a permutation matrix, which is not an element of $B$.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Line F passes from $m=u_1\,g\,u_2$ to $g=u_1^{-1}\,P_w\,(d\,u_2^{-1})$.
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: The membership $g\in BP_wB$ in line F follows by collecting the left and right factors from $u_1^{-1}\,P_w\,(d\,u_2^{-1})$.
 annotations:
   technique_note:
-  - '[[tech.reduce-to-the-identity-by-generators]]: the matrix is multiplied by elementary matrices of
-    a fixed kind until it has a standard shape; here the kind is restricted to $U$, and the standard shapes
-    are the monomial matrices.'
+  - '[[tech.reduce-to-the-identity-by-generators]]: the matrix is multiplied by elementary matrices of a fixed kind
+    until it has a standard shape; here the kind is restricted to $U$, and the standard shapes are the monomial
+    matrices.'
   related_uses:
-  - This is [[grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots]]. Reduction with all
-    elementary transvections allowed, ending at a diagonal matrix, is [[grp.linear.transvections-generate]];
-    the Euclidean algorithm as a reduction over $\mathbb{Z}$ is [[grp.linear.sl2-over-the-integers]].
+  - This is [[grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots]]. Reduction with all elementary
+    transvections allowed, ending at a diagonal matrix, is [[grp.linear.transvections-generate]]; the Euclidean
+    algorithm as a reduction over $\mathbb{Z}$ is [[grp.linear.sl2-over-the-integers]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B15.lean
+  declaration: Arche.Lessons.Sol.L4.B15.solution07
+  scope: That every g in GL_n(F) lies in B P_w B with u1 g u2 = P_w d, u1, u2 unitriangular and d diagonal, and
+    that a transposition matrix and a non-zero transvection below the diagonal are not in B. The ordering of the
+    lines and the remarks on which line depends on which are not formalised.

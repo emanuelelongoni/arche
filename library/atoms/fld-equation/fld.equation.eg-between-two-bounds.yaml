@@ -1,0 +1,62 @@
+id: fld.equation.eg-between-two-bounds
+kind: example
+cluster: fld-equation
+status: draft
+title: Sixty symmetries between two bounds
+gist: For one quintic the discriminant bounds the group from above, two primes bound it from below, and the bounds
+  meet at 60.
+body: |-
+  Let $f=x^5+20x+16$.
+
+  *From above*
+
+  Let $\alpha_1,\ldots,\alpha_5$ be the roots. The discriminant of $f$ is $D=\prod_if'(\alpha_i)$, because each of the ten pairs occurs twice, once with each sign. For a root $\alpha$ we have $\alpha f'(\alpha)=5\alpha^5+20\alpha=5(-20\alpha-16)+20\alpha=-80(\alpha+1)$. The product of the roots is $-16$, and $\prod_i(\alpha_i+1)=-f(-1)=5$. So
+  $$-16D=(-80)^5\cdot5,\qquad D=1024000000=32000^2 .$$
+  So $D$ is a square, and the group is contained in $A_5$ if $f$ has different roots, which $D\ne0$ shows [[fld.inverse-galois.discriminant]].
+
+  *From below*
+
+  Modulo $3$ we have $f=x^5+2x+1=x^5-x+1$. This is $-g(-x)$ for the irreducible polynomial $g=x^5-x-1$ modulo $3$ of [[fld.equation.eg-all-permutations]]. So $f$ is irreducible, and its group is transitive on the five roots. Modulo $7$ we have
+  $$f=(x+2)(x+3)(x^3+2x^2+5x+5) .$$
+  The last factor has no root modulo $7$, so it is irreducible. So the group contains a cycle of length $3$ that fixes two roots.
+
+  *Together*
+
+  A transitive group on $5$ points is primitive, because the parts of a partition that it keeps have equal sizes and $5$ is a prime. By [[grp.permutations.primitive-with-a-transposition]] a primitive group with a cycle of length $3$ contains $A_5$. So the group is $A_5$, with $60$ elements.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.equation.prime-shows-element
+  capability: apply
+  reason: A prime shows an element of the group.
+- atom: fld.inverse-galois.discriminant
+  capability: apply
+  reason: A square discriminant means that all permutations in the group are even.
+- atom: grp.permutations.primitive-with-a-transposition
+  capability: apply
+  reason: A primitive group with a cycle of length 3 contains all even permutations.
+- atom: fld.equation.eg-all-permutations
+  capability: apply
+  reason: The quintic that is irreducible modulo 3.
+relations:
+- relation: illuminates
+  target: fld.equation.prime-shows-element
+  reason: Primes give elements, and only an expression in the roots gives an upper bound.
+parts:
+- id: from-above
+  title: From above
+- id: from-below
+  title: From below
+- id: together
+  title: Together
+lean:
+  path: lean/Arche/Lessons/Next/N3Equation/TwoBounds.lean
+  declaration: Arche.Lessons.Next.N3Equation.TwoBounds.main
+  scope: 'All of the example, for any splitting field of x^5 + 20x + 16 over Q and any numbering of the roots: D
+    as the product of the values of the derivative, the products -16 and 5, D = 1024000000 = 32000^2 and G inside
+    A_5; irreducibility modulo 3 by the substitution x -> -x in the first example; the factors modulo 7 and a cycle
+    of length 3; primitivity; the group A_5 with 60 elements. The criterion with the discriminant, the theorem on
+    primitive groups and fld.equation.prime-shows-element are imported from their certificates; that a transitive
+    group of prime degree is primitive is taken from Mathlib.'

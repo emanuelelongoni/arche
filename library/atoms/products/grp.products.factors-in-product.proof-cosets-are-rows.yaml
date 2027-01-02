@@ -3,7 +3,7 @@ kind: proof
 cluster: products
 status: draft
 body: |-
-  **Proof B of parts 2 and 4: the cosets of $G \times 1$ are the rows.**
+  **Proof of parts 2 and 4: the cosets of $G \times 1$ are the rows.**
 
   *Idea.* Picture $G \times H$ as a grid with one row for each $h \in H$. The left cosets and the right cosets of $G \times 1$ are both the rows, and multiplying two rows multiplies their labels.
 
@@ -46,3 +46,12 @@ requires:
 - atom: grp.cosets.quotient-group
   capability: apply
   reason: Multiply the cosets by multiplying their representative coordinates.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsDirect3/CosetsAreRows.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsDirect3.CosetsAreRows.coordinate_factor_quotients
+  scope: For any two groups, the left and the right coset of (x, y) by G x 1 are both the row of the pairs with
+    second entry y, those by 1 x H are both the column of the pairs with first entry x, both subgroups are normal,
+    and the quotients are isomorphic to H and to G through the remaining coordinate. As in the text, normality comes
+    from the equality of left and right cosets, and the isomorphism from the bijection between rows and their labels,
+    without the first isomorphism theorem. The product of two cosets is computed on representatives, which is the
+    multiplication of the quotient group.

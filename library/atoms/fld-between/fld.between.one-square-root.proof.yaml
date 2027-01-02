@@ -1,0 +1,57 @@
+id: fld.between.one-square-root.proof
+kind: proof
+cluster: fld-between
+status: draft
+title: A cyclic group has one subgroup of index two
+gist: The group is cyclic of even order, so there is one quadratic field, and the Gauss sum generates it.
+body: |-
+  *The argument*
+
+  *Step 1.* There is exactly one field of degree $2$ over $\mathbb Q$ in $\mathbb Q(\zeta)$. By [[fld.galois.cyclotomic]] the group is isomorphic to the group of units modulo $p$. This group is cyclic by [[grp.abelian.finite-subgroup-of-field-cyclic]], and its order $p-1$ is even. A cyclic group of even order has exactly one subgroup of index $2$, the squares. By [[fld.galois.correspondence]] there is exactly one field of degree $2$.
+
+  *Step 2.* This field is $\mathbb Q(\sqrt{p^*})$ with $p^*=(-1)^{(p-1)/2}p$. By [[nt.reciprocity.gauss-sum-square]] the number $g=\sum_t\left(\frac tp\right)\zeta^t$ in $\mathbb Q(\zeta)$ satisfies $g^2=p^*$. Neither $p$ nor $-p$ is the square of a rational number. So $g$ has degree $2$ over $\mathbb Q$ and generates the field of the first step. $\blacksquare$
+
+  *Remarks*
+
+  The Gauss sum adds the powers of $\zeta$ whose exponents are squares modulo $p$ and subtracts the others. The automorphisms of the subgroup of index $2$ leave it alone, and the others change its sign.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.between.one-square-root
+requires:
+- atom: fld.galois.cyclotomic
+  capability: apply
+  reason: The group is the group of the units modulo p.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: The units modulo a prime number form a cyclic group.
+- atom: fld.galois.correspondence
+  capability: apply
+  reason: Fields of degree 2 belong to subgroups of index 2.
+- atom: nt.reciprocity.gauss-sum-square
+  capability: apply
+  reason: The square of the Gauss sum is known.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There is exactly one field of degree $2$ over $\mathbb Q$ in $\mathbb Q(\zeta)$.
+  title: Exactly one field
+- id: s2
+  output: This field is $\mathbb Q(\sqrt{p^*})$ with $p^*=(-1)^{(p-1)/2}p$.
+  title: Its generator
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N3Between/OneSquareRoot.lean
+  declaration: Arche.Lessons.Next.N3Between.OneSquareRoot.oneSquareRoot
+  scope: 'The full statement for every odd prime p, with the fields as subfields of the complex numbers and the
+    square root of -p as i times that of p. Follows both steps: the units modulo p are cyclic of even order, their
+    only subgroup of index 2 is that of the squares, and the correspondence gives one field; then the Gauss sum
+    has the square p*, which is not a rational square. The theorems on Q(zeta), on the correspondence and on Gauss
+    sums come from their certificates. The remark is the separate theorem remark in the same file: zeta to zeta^k
+    multiplies the Gauss sum by the Legendre symbol of k.'

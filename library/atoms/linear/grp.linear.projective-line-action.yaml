@@ -17,3 +17,10 @@ source:
   last: 139
 references:
 - grp.linear.kernel-on-lines
+requires:
+- atom: grp.linear.kernel-on-lines
+  capability: read
+  reason: It defines the action on lines and gives its kernel.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The maps on the line are the elements of this group.

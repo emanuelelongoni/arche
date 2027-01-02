@@ -17,3 +17,13 @@ task:
   form: compute
 references:
 - grp.order.multiset
+requires:
+- atom: grp.order.multiset
+  capability: read
+  reason: The question explicitly invokes the definition of a multiset for the sum, union and intersection of the prime-factor multisets.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: read
+  reason: Writing $360$ as $\{\!\{2, 2, 2, 3, 3, 5\}\!\}$ and asking for the multiset of $84$ uses that prime factorisation of a positive whole number is unique.
+- atom: ring.gcd.extrema
+  capability: read
+  reason: Part (b) asks for $\gcd(a,b)$ and $\operatorname{lcm}(a,b)$, whose meanings as greatest common divisor and least common multiple are given there.

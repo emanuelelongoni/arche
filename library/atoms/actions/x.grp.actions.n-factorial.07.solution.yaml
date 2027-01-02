@@ -32,6 +32,34 @@ references:
 - grp.sylow.no-simple-below-60
 - tech.act-on-cosets
 - tech.compare-the-order-with-n-factorial
+requires:
+- atom: grp.actions.n-factorial
+  capability: apply
+  reason: The bound $[H:N]$ divides $3!$ comes from the $n!$ theorem applied to the subgroup $H$ of index $4$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange says $[H:N]$ also divides $|H|=27$, leaving $1$ or $3$, and later forces two different subgroups of order $3$ to meet in $e$.
+- atom: grp.zoo.cn
+  capability: read
+  reason: The examples use $C_{108}$ and $C_9$, and the additive description of a cyclic group makes $C_9$ abelian in the direct product.
+- atom: grp.zoo.cn-subgroup-lattice
+  capability: apply
+  reason: The cyclic group $C_{108}$ has a subgroup of order $27$, which provides the example whose core has order $27$.
+- atom: grp.zoo.cn-quotients
+  capability: apply
+  reason: Every subgroup of the cyclic group $C_{108}$ is normal, so the subgroup of order $27$ equals its core.
+- atom: grp.zoo.a4
+  capability: read
+  reason: The other example uses $A_4$, whose order $12$ and elements such as $(1\,2)(3\,4)$ and $(1\,2\,3)$ are needed.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: In $C_9\times A_4$ conjugation is coordinatewise and the core of $H$ is $C_9\times M$, where $M$ is the core of $P$ in $A_4$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The computation $\sigma(1\,2\,3)\sigma^{-1}=(2\,1\,4)$ uses that conjugation relabels the points of a cycle.
+- atom: grp.cosets.core
+  capability: apply
+  reason: The core is the intersection of the conjugates, so once $\sigma P\sigma^{-1}\ne P$ the core becomes $C_9\times\lbrace e\rbrace$.
 annotations:
   technique_note:
   - '[[tech.act-on-cosets]] and [[tech.compare-the-order-with-n-factorial]]: the order $108$ does not

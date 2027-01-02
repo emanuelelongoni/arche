@@ -16,7 +16,7 @@ namespace Arche.Drills.Items.TwoRunsPSquaredQ
 
 /-! ### Counting subgroups and elements -/
 
-/-- The number of subgroups with `d` elements. -/
+/-- The number of subgroups with `d` elements. It is meant for finite groups: `Nat.card` gives `0` for an infinite set. -/
 noncomputable def subgroupsOfOrder (G : Type*) [Group G] (d : ℕ) : ℕ :=
   Nat.card {K : Subgroup G // Nat.card K = d}
 
@@ -68,7 +68,7 @@ theorem normal_of_one {d : ℕ} (h : subgroupsOfOrder G d = 1) {K : Subgroup G}
   rw [← e]
   exact ⟨n, hn, rfl⟩
 
-/-- Each element of prime order lies in one subgroup with `p` elements, and each such subgroup
+/-- For a prime `p`, each element of order `p` lies in one subgroup with `p` elements, and each such subgroup
 contains `p - 1` of them. -/
 theorem card_elements [Finite G] {p : ℕ} (hp : p.Prime) :
     Nat.card {g : G // orderOf g = p} = subgroupsOfOrder G p * (p - 1) := by
@@ -192,7 +192,8 @@ theorem comm_of_prime_sq {p : ℕ} (hp : p.Prime) {K : Subgroup G} (h : Nat.card
   intro x hx y hy
   exact congrArg Subtype.val ((IsPGroup.commGroupOfCardEqPrimeSq h).mul_comm ⟨x, hx⟩ ⟨y, hy⟩)
 
-/-- A group with `p ^ 2 * q` elements has a normal subgroup of order `p ^ 2` or of order `q`. -/
+/-- For different primes `p` and `q`, a group with `p ^ 2 * q` elements has a normal subgroup of order `p ^ 2` or of
+order `q`. -/
 theorem one_is_normal {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q)
     (hG : Nat.card G = p ^ 2 * q) :
     (∃ N : Subgroup G, N.Normal ∧ Nat.card N = p ^ 2) ∨
@@ -233,10 +234,11 @@ end Counting
 
 /-! ### Groups to work with -/
 
-/-- The cyclic group with `n` elements: the residues modulo `n`, written multiplicatively. -/
+/-- The residues modulo `n`, written multiplicatively: the cyclic group with `n` elements for `n > 0`, and an infinite
+cyclic group for `n = 0`. -/
 abbrev C (n : ℕ) : Type := Multiplicative (ZMod n)
 
-/-- The homomorphism from `C n` that sends the generator `1` to `a`, for `a ^ n = 1`. -/
+/-- The homomorphism from `C n` that sends the generator `Multiplicative.ofAdd 1` to `a`, for `a ^ n = 1`. -/
 def fromC (n : ℕ) {A : Type*} [Group A] (a : A) (h : a ^ n = 1) : C n →* A :=
   AddMonoidHom.toMultiplicativeLeft (ZMod.lift n ⟨zmultiplesHom (Additive A) (Additive.ofMul a), by
     simp [← ofMul_pow, h]⟩)
@@ -418,7 +420,7 @@ theorem turn_cube : turn ^ 3 = 1 := by
   rw [turn_apply, turn_apply, turn_apply]
   congr 2 <;> ring
 
-/-- If the two conditions leave only the number `1` for both primes, the group is abelian. -/
+/-- If the two conditions leave only the number `1` for both primes, a group with `p ^ 2 * q` elements is abelian. -/
 theorem both_unique_comm {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q)
     (h1 : ∀ n, n ∣ q → n % p = 1 → n = 1) (h2 : ∀ n, n ∣ p ^ 2 → n % q = 1 → n = 1)
     (G : Type*) [Group G] (hG : Nat.card G = p ^ 2 * q) :
@@ -699,10 +701,11 @@ theorem isoClass_eq {G H : Type} [Group G] [Group H] :
 def classesWith (P : ∀ (G : Type) [Group G], Prop) : Set (Quotient isoSetoid) :=
   {c | ∃ (G : Type) (_ : Group G), P G ∧ isoClass G = c}
 
-/-- The number of groups with the property `P`, up to isomorphism. -/
+/-- The number of groups with the property `P`, up to isomorphism, if there are only finitely many classes. For
+infinitely many `ncard` gives `0`. -/
 noncomputable def numberOfGroups (P : ∀ (G : Type) [Group G], Prop) : ℕ := (classesWith P).ncard
 
-/-- There are only finitely many groups with a given finite number of elements. -/
+/-- Up to isomorphism there are only finitely many groups with a given finite number of elements. -/
 theorem finite_classes (n : ℕ) (h : n ≠ 0) : (classesWith fun G _ => Nat.card G = n).Finite := by
   have f : Finite (Group (Fin n)) :=
     Finite.of_injective (fun g : Group (Fin n) => g.mul) fun a b hab => Group.ext hab
@@ -957,7 +960,7 @@ theorem pair_ext {A : Type*} [Group A] {f g : C 3 × C 3 →* A}
   rw [e, map_mul, map_mul]
   exact congrArg₂ (· * ·) a b
 
-/-- The automorphism of `C 3 × C 3` that comes from an invertible rule on pairs of residues. -/
+/-- The automorphism of `C 3 × C 3` that comes from an invertible additive rule on pairs of residues. -/
 def rule (f g : ZMod 3 × ZMod 3 →+ ZMod 3 × ZMod 3) (h : ∀ x, g (f x) = x) (k : ∀ x, f (g x) = x) :
     C 3 × C 3 ≃* C 3 × C 3 where
   toFun x := (.ofAdd (f (x.1.toAdd, x.2.toAdd)).1, .ofAdd (f (x.1.toAdd, x.2.toAdd)).2)
@@ -981,7 +984,7 @@ def lin (a b c d : ZMod 3) : ZMod 3 × ZMod 3 →+ ZMod 3 × ZMod 3 where
   map_zero' := by simp
   map_add' v v' := by ext <;> simp <;> ring
 
-/-- Two non-trivial homomorphisms from `C 9` differ at most by `h ↦ h⁻¹`. -/
+/-- Two non-trivial homomorphisms from `C 9` to the units modulo `7` differ at most by `h ↦ h⁻¹`. -/
 theorem nine_hom {φ ψ : C 9 →* (ZMod 7)ˣ} (hφ : φ ≠ 1) (hψ : ψ ≠ 1) :
     φ = ψ ∨ φ = ψ.comp (MulEquiv.inv (C 9)).toMonoidHom := by
   have c : ∀ φ : C 9 →* (ZMod 7)ˣ, φ (.ofAdd 1) ^ 3 = 1 := fun φ =>
@@ -998,7 +1001,7 @@ theorem nine_hom {φ ψ : C 9 →* (ZMod 7)ˣ} (hφ : φ ≠ 1) (hψ : ψ ≠ 1)
 def firstTo {A : Type*} [Group A] (a : A) (h : a ^ 3 = 1) : C 3 × C 3 →* A :=
   (fromC 3 a h).comp (MonoidHom.fst _ _)
 
-/-- After a change of generators each non-trivial homomorphism from `C 3 × C 3` sends the first
+/-- After a change of generators each non-trivial homomorphism from `C 3 × C 3` to the units modulo `7` sends the first
 generator to a given element of order `3` and the second to `1`. -/
 theorem pair_hom {φ : C 3 × C 3 →* (ZMod 7)ˣ} (hφ : φ ≠ 1) {a : (ZMod 7)ˣ} (ha : a ^ 3 = 1)
     (h1 : a ≠ 1) : ∃ β : C 3 × C 3 ≃* C 3 × C 3, φ = (firstTo a ha).comp β.toMonoidHom := by

@@ -14,6 +14,25 @@ references:
 - grp.homs.inner-automorphisms
 - grp.linear.centraliser-of-elementary-matrices
 - grp.linear.sl-normal-in-gl
+requires:
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: The theorem gives $\mathrm{Inn}(G)\cong G/Z(G)$, the starting point for both $\mathrm{Inn}(GL_n(F))$ and $\mathrm{Inn}(SL_n(F))$.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: The centres of $GL_n(F)$ and $SL_n(F)$ identify the quotients $G/Z(G)$ with $PGL_n(F)$ and $PSL_n(F)$.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The groups $PGL_n(F)$ and $PSL_n(F)$ and the quotient projection are the projective groups named in the claim.
+- atom: grp.linear.sl-normal-in-gl
+  capability: apply
+  reason: Normality of $SL_n(F)$ in $GL_n(F)$ lets conjugation by a matrix in $GL_n(F)$ restrict to an automorphism of $SL_n(F)$.
+- atom: grp.linear.centraliser-of-elementary-matrices
+  capability: apply
+  reason: This identifies the matrices commuting with every element of $SL_n(F)$ as the non-zero scalar matrices, so only scalars act trivially on it.
+- atom: grp.linear.psl-inside-pgl
+  capability: apply
+  reason: This gives the subgroup $\pi(SL_n(F))$ and its index $\gcd(n,q-1)$ when the field is $\mathbb{F}_q$.
 relations:
 - relation: specialises
   target: grp.homs.inner-automorphisms

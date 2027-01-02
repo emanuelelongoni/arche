@@ -18,3 +18,22 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: It supplies the groups $S_3$ and $S_4$ whose orbit counts are requested in part (a).
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: It supplies the alternating group $A_4$ used for the two values of $p$ in part (a).
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: read
+  reason: It supplies a cyclic group $C_6$ of order $6$ for the counts with $p=2$ and $p=3$.
+- atom: grp.actions.subset-actions-preserve-size
+  capability: read
+  reason: It defines the translation action on the subsets of size $p^n$ whose orbits are to be counted.
+- atom: grp.actions.orbit
+  capability: read
+  reason: It defines the orbits whose sizes are compared with the number of subgroups in parts (a) and (b).
+- atom: grp.sylow.binomial-congruence
+  capability: state
+  reason: Part (d) quotes the congruence $\binom{p^n m}{p^n}\equiv m\pmod p$, and that entry states it.

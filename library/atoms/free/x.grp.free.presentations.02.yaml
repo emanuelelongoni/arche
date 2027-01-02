@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The question works in $\langle s, t \mid s^2, t^2, (st)^3 \rangle$ and asks for an expression using its relators.
+- atom: grp.free.free-group
+  capability: read
+  reason: The word $(s t^{-1})^3 = s t^{-1} s t^{-1} s t^{-1}$ is to be rewritten in $F(s, t)$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The requested expression is a product of conjugates of the relators and their inverses.

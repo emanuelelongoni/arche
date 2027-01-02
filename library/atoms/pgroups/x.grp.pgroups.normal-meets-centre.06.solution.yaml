@@ -20,6 +20,22 @@ references:
 - grp.pgroups.subgroups-of-every-order
 - grp.products.internal-direct-product
 - tech.induct-through-the-centre
+requires:
+- atom: grp.zoo.d4
+  capability: apply
+  reason: The counterexamples use $D_4$, its non-abelian nature and its subgroup $\langle s\rangle$.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: It identifies the centre of $D_4$ and hence the element $r^2$ used for $Z_0=\langle r^2\rangle$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The quotient $D_4/\langle r\rangle$ appearing in the counterexample is legitimate because $\langle r\rangle$ is normal by index.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The examples form the quotients $D_4/\langle r\rangle$ and refer to the normal-subgroup quotient in the lines.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: It is applied to the quotient $D_4/\langle r\rangle$ to see that this quotient is cyclic.
 annotations:
   technique_note:
   - '[[tech.induct-through-the-centre]].'

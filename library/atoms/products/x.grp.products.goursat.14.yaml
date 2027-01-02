@@ -14,3 +14,25 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.subdirect-product
+  capability: read
+  reason: Part (a) characterizes when $G$ and $H$ have a subdirect product other than $G \times H$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The quotients are taken by normal subgroups $M \trianglelefteq G$ and $N \trianglelefteq H$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The question speaks of the quotient groups $G/M$ and $H/N$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The condition is that $G/M$ and $H/N$ are isomorphic and non-trivial.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Part (b) considers $S_3 \times C_3$ and $S_4 \times C_3$, with symmetric groups $S_3$ and $S_4$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (b) includes the cyclic factor $C_3$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Part (b) also considers $A_5 \times A_5$, where $A_5$ is the alternating group on five letters.

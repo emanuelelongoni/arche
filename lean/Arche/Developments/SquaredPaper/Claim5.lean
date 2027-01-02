@@ -377,6 +377,87 @@ theorem square : HasPolygon squaredPaper 4 := by
       rw [show (3 : ℤ) = ((3 : ℕ) : ℤ) from rfl, zpow_natCast, I_pow_three, zero_sub]]
     exact crystal_sub h0 hI
 
+/-! ### Turns that keep the crystal -/
+
+/-- The turn of the plane about `M` by the angle `α`. -/
+noncomputable def turn (M : ℂ) (α : ℝ) (z : ℂ) : ℂ := M + (z - M) * exp (α * I)
+
+/-- The turn by `α`, done `j` times, is the turn by `j α`. -/
+theorem turn_iterate (M : ℂ) (α : ℝ) (j : ℕ) (z : ℂ) :
+    (turn M α)^[j] z = turn M (j * α) z := by
+  induction j with
+  | zero => simp [turn]
+  | succ j ih =>
+    rw [Function.iterate_succ_apply', ih]
+    simp only [turn, add_sub_cancel_left]
+    rw [mul_assoc, ← exp_add]
+    congr 3
+    push_cast; ring
+
+/-- The images of a point other than `M` are the corners of a regular polygon around `M`. -/
+theorem orbit (M : ℂ) {P : ℂ} (hP : P ≠ M) : ∃ r φ : ℝ, 0 < r ∧ ∀ n j : ℕ,
+    (turn M (2 * Real.pi / n))^[j] P = corner M r φ n j := by
+  refine ⟨‖P - M‖, arg (P - M), norm_pos_iff.2 (sub_ne_zero.2 hP), fun n j => ?_⟩
+  rw [turn_iterate, turn, corner]
+  conv_lhs => rw [← norm_mul_exp_arg_mul_I (P - M)]
+  rw [mul_assoc, ← exp_add]
+  congr 3
+  push_cast; ring
+
+/-- If the turn by `360°/n` sends a set with a point other than `M` into itself, then the set
+contains the corners of a regular polygon. -/
+theorem polygon_of_turn {S : Set ℂ} {M P : ℂ} {n : ℕ} (hn : n ≠ 0) (hS : P ∈ S) (hP : P ≠ M)
+    (h : Set.MapsTo (turn M (2 * Real.pi / n)) S S) : HasPolygon S n := by
+  obtain ⟨r, φ, hr, e⟩ := orbit M hP
+  refine ⟨M, r, φ, hr, fun j => ?_⟩
+  -- the corner `j` is a corner with a number that is not negative
+  have shift : ∀ m : ℕ, corner M r φ n (j + m * n) = corner M r φ n j := by
+    intro m
+    induction m with
+    | zero => simp
+    | succ m ih =>
+      rw [← ih, ← corner_period M r φ hn (j + m * n)]
+      congr 1; push_cast; ring
+  have hn' : (1 : ℤ) ≤ n := by exact_mod_cast Nat.one_le_iff_ne_zero.2 hn
+  have pos : 0 ≤ j + (j.natAbs : ℤ) * n := by
+    have : (j.natAbs : ℤ) ≤ j.natAbs * n := le_mul_of_one_le_right (by positivity) hn'
+    omega
+  obtain ⟨k, hk⟩ := Int.eq_ofNat_of_zero_le pos
+  rw [← shift j.natAbs, hk, ← e]
+  exact h.iterate k hS
+
+/-- The turn by `360°/n` in the other direction, done `n - 1` times, is the turn by `360°/n`. -/
+theorem turn_back (M : ℂ) {n : ℕ} (hn : n ≠ 0) :
+    (turn M (-(2 * Real.pi / n)))^[n - 1] = turn M (2 * Real.pi / n) := by
+  funext z
+  have h : (n : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hn
+  have e : (((n - 1 : ℕ) * -(2 * Real.pi / n) : ℝ) : ℂ) * I + 2 * Real.pi * I =
+      ((2 * Real.pi / n : ℝ) : ℂ) * I := by
+    rw [Nat.cast_sub (Nat.one_le_iff_ne_zero.2 hn)]
+    push_cast; field_simp; ring
+  rw [turn_iterate, turn, turn, ← e, exp_add, exp_two_pi_mul_I, mul_one]
+
+/-- The places `M₀ + k p + l q` of a crystal that is put anywhere in the plane. -/
+def crystalAt (M₀ p q : ℂ) : Set ℂ := {z | ∃ k l : ℤ, z = M₀ + k * p + l * q}
+
+/-- No turn by `360°/n` with `n = 5` or `n ≥ 7` sends a crystal into itself, wherever its centre
+is. -/
+theorem no_turn {p q : ℂ} (hpq : LinearIndependent ℝ ![p, q]) (M₀ M : ℂ) {n : ℕ}
+    (hn : n = 5 ∨ 7 ≤ n) :
+    ¬ Set.MapsTo (turn M (2 * Real.pi / n)) (crystalAt M₀ p q) (crystalAt M₀ p q) := by
+  intro h
+  -- of the two places `M₀` and `M₀ + q` one is not the centre
+  obtain ⟨P, hS, hP⟩ : ∃ P ∈ crystalAt M₀ p q, P ≠ M := by
+    by_cases h0 : M₀ = M
+    · exact ⟨M₀ + q, ⟨0, 1, by simp⟩, by simpa [h0] using ne_zero_right hpq⟩
+    · exact ⟨M₀, ⟨0, 0, by simp⟩, h0⟩
+  obtain ⟨C, r, φ, hr, hc⟩ := polygon_of_turn (by omega) hS hP h
+  refine part_three hpq hn ⟨C - M₀, r, φ, hr, fun j => ?_⟩
+  obtain ⟨k, l, e⟩ := hc j
+  refine ⟨k, l, ?_⟩
+  unfold corner at e ⊢
+  linear_combination e
+
 /-- The claim `m5`. -/
 theorem certificate :
     -- the numbers of the corners go round
@@ -415,12 +496,22 @@ theorem certificate :
     -- (4), there are such `p` and `q`
     (∃ p q : ℂ, ‖p‖ = ‖q‖ ∧ InnerProductGeometry.angle p q = Real.pi / 3) ∧
     -- (5)
-    ∀ n : ℕ, 3 ≤ n → (HasPolygon {z : ℂ | ∃ a b : ℤ, z.re = a ∧ z.im = b} n ↔ n = 4) := by
+    (∀ n : ℕ, 3 ≤ n → (HasPolygon {z : ℂ | ∃ a b : ℤ, z.re = a ∧ z.im = b} n ↔ n = 4)) ∧
+    -- (6) turns: the images of a point other than the centre are the corners of a regular polygon,
+    (∀ M P : ℂ, P ≠ M → ∃ r φ : ℝ, 0 < r ∧ ∀ n j : ℕ,
+      (fun z => M + (z - M) * exp ((2 * Real.pi / n : ℝ) * I))^[j] P = corner M r φ n j) ∧
+    -- and for `n = 5` and `n ≥ 7` no turn by `360°/n`, in either direction and about any point `M`,
+    -- a place or not, sends the crystal of all `M₀ + k p + l q` into itself
+    ∀ p q : ℂ, LinearIndependent ℝ ![p, q] → ∀ (M₀ M : ℂ) (n : ℕ), n = 5 ∨ 7 ≤ n →
+      ∀ e : ℝ, e = 1 ∨ e = -1 →
+        ¬ Set.MapsTo (fun z => M + (z - M) * exp ((e * (2 * Real.pi / n) : ℝ) * I))
+          {z | ∃ k l : ℤ, z = M₀ + k * p + l * q} {z | ∃ k l : ℤ, z = M₀ + k * p + l * q} := by
   refine ⟨fun M r φ n j hn => corner_period M r φ (by omega) j,
     fun M r φ n j _ _ => part_one M r φ n j, fun n hn => ⟨factor_bounds hn, fun M r φ hr => ⟨?_, ?_⟩⟩,
     fun p q hpq => ⟨fun n hn => part_three hpq hn, ?_, fun z hz h0 => least_distance hz h0,
       fun x hx y hy => crystal_sub hx hy⟩,
-    ⟨factor_three, factor_four, factor_six⟩, fun p q hn ha => ?_, ?_, fun n hn => ⟨fun h => ?_, ?_⟩⟩
+    ⟨factor_three, factor_four, factor_six⟩, fun p q hn ha => ?_, ?_, fun n hn => ⟨fun h => ?_, ?_⟩,
+    fun M P hP => orbit M hP, fun p q hpq M₀ M n hn e he h => ?_⟩
   · obtain ⟨f0, f1⟩ := factor_bounds hn
     obtain ⟨φ', h⟩ := part_two M r φ n
     exact ⟨|factor n| * r, φ', by positivity, mul_lt_of_lt_one_left hr f1, h⟩
@@ -451,5 +542,12 @@ theorem certificate :
     · exact part_three independent_one_I h5 (squaredPaper_eq ▸ h)
   · rintro rfl
     exact square
+  · rcases he with rfl | rfl
+    · rw [one_mul] at h
+      exact no_turn hpq M₀ M hn h
+    · rw [neg_one_mul] at h
+      refine no_turn hpq M₀ M hn ?_
+      rw [← turn_back M (show n ≠ 0 by omega)]
+      exact Set.MapsTo.iterate h (n - 1)
 
 end Arche.Developments.SquaredPaper.Claim5

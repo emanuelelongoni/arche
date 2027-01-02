@@ -1,0 +1,90 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: epsilon
+  place: A corner too small to count
+  claim: In the ring of real polynomials modulo the multiples of X², the class ε of X has ε² = 0 and ε ≠ 0, every class
+    is a + bε for exactly one pair of real numbers, (a + bε)(c + dε) = ac + (ad + bc)ε, and a real number with square 0
+    is 0.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/QuotientRings.lean
+    declaration: Arche.Drills.Claims.QuotientRings.epsilon
+    scope: The whole claim, for Mathlib's quotient of the real polynomials by the ideal that X² generates, with ε the class
+      of X and a real number standing for the class of its constant polynomial.
+- id: table
+  place: the table of quotients
+  claim: 'In each row of the first table the set in the second column is a two-sided ideal of the ring in the first, and
+    the quotient is isomorphic to the ring in the third by the evident map: the last digit of a natural number names its
+    class modulo 10; Q[X]/(X² − 2) is the ring of the real numbers a + b√2; convergent real sequences modulo null sequences
+    are ℝ by the limit; functions on S modulo those zero on T are the functions on T; upper triangular real 2 × 2 matrices
+    modulo those with zero diagonal are ℝ × ℝ. The triangular matrices do not commute.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/QuotientRings.lean
+    declaration: Arche.Drills.Claims.QuotientRings.table
+    scope: 'One part for each of the six rows: the set in the second column is a two-sided ideal, and the quotient by it
+      is isomorphic to the ring in the third column, the class of a going to the image of a under the named map. The third
+      columns are ℤ/10, Mathlib''s dual numbers over ℝ, the subring of ℝ of the numbers a + b√2 with rational a, b, the
+      real numbers (by the limit), the functions on T for any set S and part T, and ℝ × ℝ. The last digit of a natural number
+      is written as its remainder on division by 10, and two triangular matrices that do not commute are given.'
+- id: seven
+  place: What one can do with it
+  claim: There are no whole numbers x, y with 7x³ + 2 = y³. The third powers in ℤ/7 of 0, …, 6 are 0, 1, 1, 6, 1, 6, 6.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/QuotientRings.lean
+    declaration: Arche.Drills.Claims.QuotientRings.seven
+    scope: 'The whole claim: no whole numbers x, y (negative ones included) solve the equation, and the list of the third
+      powers in ℤ/7.'
+- id: tangent
+  place: The coefficient of ε is the derivative
+  claim: For every real polynomial f and real number x, f(x + ε) = f(x) + f′(x)ε in the real polynomials modulo X²; comparing
+    with products gives (fg)′ = fg′ + f′g.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/QuotientRings.lean
+    declaration: Arche.Drills.Claims.QuotientRings.tangent
+    scope: The whole claim, for every real polynomial and every real number, in the ring of real polynomials modulo X².
+      The rule for products is proved by comparing the coefficients of ε in the two expressions for (fg)(x + ε).
+- id: congruences-are-ideals
+  place: Whoever wants to calculate with classes needs an ideal
+  claim: For every ring R, not necessarily commutative, a congruence ∼ (an equivalence relation that respects sums and products)
+    has a two-sided ideal I as its class of 0, and a ∼ b exactly when a − b ∈ I. Every two-sided ideal arises so, and congruences
+    and two-sided ideals correspond one to one.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/QuotientRings.lean
+    declaration: Arche.Drills.Claims.QuotientRings.congruences_are_ideals
+    scope: 'The whole claim for every ring with 1, commutative or not, with congruences and two-sided ideals defined as
+      on the page. The correspondence is given as a bijection: a congruence goes to its class of 0, and an ideal I to the
+      relation a − b ∈ I.'
+- id: rivals
+  place: the table of changes
+  claim: ℤ in ℚ is closed under sums and negatives, 1 is congruent to 0 modulo ℤ and ½·1 is not congruent to ½·0. The real
+    2 × 2 matrices whose second column is zero absorb from the left but not from the right, with the A and B of the table.
+    The products of two even numbers are exactly the multiples of 4, and 2 is not one. If 1 ∈ I then I = R and the quotient
+    has one element.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/QuotientRings.lean
+    declaration: Arche.Drills.Claims.QuotientRings.rivals
+    scope: One part for each row of the table of changes. Two numbers count as the same modulo a subset when their difference
+      lies in it. The last row is proved for every two-sided ideal of every ring with 1.
+- id: neighbours
+  place: Its neighbours
+  claim: There is no ring map from ℤ/10 to ℤ. In a group G with a normal subgroup N the product of two classes is the set
+    of all products of their members. In ℤ[X] modulo the multiples of kX with k ≥ 1, two different whole numbers have different
+    classes.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/QuotientRings.lean
+    declaration: Arche.Drills.Claims.QuotientRings.neighbours
+    scope: The whole claim. Ring maps send 1 to 1, and the statement about groups is an equality of sets for every group
+      and every normal subgroup.
+- id: no-way-back
+  place: the problem
+  claim: For every n ≥ 1 the equation (2x − 1)(3x − 1) = 0 has a solution in ℤ/n, and it has none in ℤ.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/QuotientRings.lean
+    declaration: Arche.Drills.Claims.QuotientRings.no_way_back
+    scope: The whole claim, for every natural number n ≥ 1, n = 1 included.

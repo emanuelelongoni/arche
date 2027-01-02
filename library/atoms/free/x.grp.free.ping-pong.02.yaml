@@ -13,3 +13,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The requested object is a non-empty reduced word in the two symbols $x$ and $y$.
+- atom: grp.free.word
+  capability: read
+  reason: The question asks about the value of a word after assigning $x\mapsto T$ and $y\mapsto L$.
+- atom: ring.divisors.matrices
+  capability: read
+  reason: The value being tested is the identity matrix, and the substitutions $T$ and $L$ are matrices whose products are formed.

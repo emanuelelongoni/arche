@@ -1,0 +1,32 @@
+# The first proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: 'in $K$ there is a root of $1$ of order $n$, called $\zeta$'
+- id: B
+  says: 'the $n$ symmetries of $L$ over $K$ are the powers of $\sigma$'
+lines:
+- says: '$\sigma$ is linear over $K$, and $\sigma^n = 1$.'
+  uses: []
+- says: '$1, \sigma, \dots, \sigma^{n-1}$ are $n$ different symmetries, and so linearly independent.'
+  uses: [B]
+- says: 'So $x^n - 1$ is the minimal polynomial of $\sigma$.'
+  uses: [1, 2]
+- says: 'It has the root $\zeta$ in $K$. So $\zeta$ is an eigenvalue: $\sigma(a) = \zeta a$ for some $a \ne 0$.'
+  uses: [A, 3]
+- says: '$\sigma(a^n) = \zeta^na^n = a^n$, so all symmetries fix $a^n$, and $a^n$ is in $K$.'
+  uses: [B, 4]
+- says: '$a$ has the $n$ different images $a, \zeta a, \dots, \zeta^{n-1}a$, so its degree is $n$. By B this is the degree of $L$, and $L = K(a)$.'
+  uses: [A, B, 4]
+without:
+  A:
+    instead: '$K$ is any field'
+    stands: [1, 2, 3]
+    why: 'Line 4 falls. The root $\zeta$ of the minimal polynomial does not lie in the base, and so it is no eigenvalue.'
+    still: The first three lines speak only of $\sigma$ and its powers.
+    example: 'Let $K = \mathbb Q$ and $L = \mathbb Q(2\cos 40^\circ)$. The group has three elements. But a field $\mathbb Q(a)$ of degree three with $a^3$ rational has only one symmetry over $\mathbb Q$ if it lies in $\mathbb R$.'
+  B:
+    instead: 'the group of $L$ over $K$ has $n$ elements, and $\sigma$ is one of them'
+    stands: [1]
+    why: 'Line 2 falls. The powers of $\sigma$ may repeat before the exponent $n$.'
+    still: 'In every group with $n$ elements the $n$th power of each element is $1$.'
+    example: 'Let $K = \mathbb Q(i)$, $L = K(\sqrt2, \sqrt3)$ and $n = 4$. Each symmetry has $\sigma^2 = 1$. If $L = K(a)$ with $a^4 \in K$, then each symmetry would multiply $a$ by a power of $i$, and the group would be cyclic.'

@@ -1,0 +1,33 @@
+id: top.orbits.sensitive
+kind: definition
+cluster: top-orbits
+status: draft
+title: Sensitive dependence on the start
+gist: A rule is unpredictable if near every start there is another whose orbit some time later is far away, by one
+  distance that serves for all.
+body: |-
+  Let $X$ be a metric space with the distance $d$, and let $T:X\to X$ be a map. We say that $T$ *depends sensitively on the start* if there is a number $c>0$ with this property: for every $x\in X$ and every $\varepsilon>0$ there are $y\in X$ with $d(x,y)<\varepsilon$ and $n\ge0$ with $d(T^n(x),T^n(y))\ge c$.
+
+  *What it says*
+
+  Suppose that $x$ is measured with an error less than $\varepsilon$. Then the start may just as well have been $y$. However small $\varepsilon$ is, there is a time at which no prediction from the measurement is sure to have an error less than $\frac c2$, since the two orbits have at least the distance $c$ then. The rule $T$ is known exactly all the same.
+
+  *What it does not say*
+
+  Not all points near $x$ need to move away from $x$, and it is not said how long it takes. The number $c$ does not depend on $x$ or on $\varepsilon$. For the map $x\mapsto2x$ on $\mathbb R$ every $c>0$ will do. For $x\mapsto x+1$ on $\mathbb R$ there is none, because all distances are kept.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.orbits.system
+  capability: read
+  reason: Know orbits.
+- atom: top.base.metric
+  capability: read
+  reason: Know distances.
+parts:
+- id: what-it-says
+  title: What it says
+- id: what-it-does-not-say
+  title: What it does not say

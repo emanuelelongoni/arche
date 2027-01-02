@@ -24,3 +24,22 @@ references:
 - grp.actions.normal-subgroup-orbits-equal-size.proof-conjugate-stabilisers-inside-n
 - grp.actions.normal-subgroup-orbits-equal-size.proof-translate-an-orbit
 - grp.linear.normal-subgroup-orbits-in-primitive-actions
+requires:
+- atom: grp.actions.normal-subgroup-orbits-equal-size
+  capability: read
+  reason: The comparison says the orbit-translating proof also yields statement 1 of this theorem, that $G$ permutes the $N$-orbits transitively.
+- atom: grp.actions.normal-subgroup-orbits-equal-size.proof-translate-an-orbit
+  capability: recognise
+  reason: The comparison describes the proof that works on the side acted on by moving a whole orbit.
+- atom: grp.actions.normal-subgroup-orbits-equal-size.proof-conjugate-stabilisers-inside-n
+  capability: recognise
+  reason: The comparison describes the proof that works on the acting side by moving stabilisers.
+- atom: grp.linear.normal-subgroup-orbits-in-primitive-actions
+  capability: read
+  reason: The stated consequence that the $N$-orbits form a system of blocks for $G$ is the result about normal subgroup orbits in primitive actions.
+- atom: grp.cosets.index
+  capability: read
+  reason: The stabiliser proof is said to compare indices, so the notion of the index of a subgroup is used.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The comparison explains that the stabiliser proof uses an automorphism of $N$ rather than a count, so the notion of automorphism is needed.

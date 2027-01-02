@@ -3,11 +3,11 @@ kind: proof
 cluster: pgroups
 status: draft
 body: |-
-  **Proof A of the theorem on subgroups: count pairs $(H, M)$ with $M$ maximal.**
+  **Proof of the theorem on subgroups: count pairs $(H, M)$ with $M$ maximal.**
 
-  *Idea.* Count the pairs $(H, M)$ with $|H| = p^k$, $M$ maximal and $H \le M$. Counted by $M$: there are $1$ modulo $p$ maximal subgroups, and by induction each holds $1$ modulo $p$ subgroups of order $p^k$. Counted by $H$: each $H$ lies in $1$ modulo $p$ maximal subgroups. So the number of $H$ is $1$ modulo $p$.
+  *Idea.* Let $k < n$. Count the pairs $(H, M)$ with $|H| = p^k$, $M$ maximal and $H \le M$. Counted by $M$: there are $1$ modulo $p$ maximal subgroups, and by induction each holds $1$ modulo $p$ subgroups of order $p^k$. Counted by $H$: each $H$ lies in $1$ modulo $p$ maximal subgroups. So the number of $H$ is $1$ modulo $p$.
 
-  The proof is by induction on $n$, for all $k$ at once: the statement to prove for $n$ is that every group of order $p^n$ has $s_k \equiv 1 \pmod p$ for every $k$ with $0 \le k \le n$. If $n = 0$, then $G$ is trivial and $s_0(G) = 1$. Let $n \ge 1$ and suppose the statement holds for $n - 1$. For $k = n$ the only subgroup of order $p^n$ is $G$, so $s_n(G) = 1$. Let $0 \le k \le n - 1$, let $\mathcal{M}$ be the set of maximal subgroups of $G$, and let
+  The proof is by induction on $n$, for all $k$ at once: the prime $p$ is fixed, and the statement to prove for $n$ is that every group of order $p^n$ has $s_k \equiv 1 \pmod p$ for every $k$ with $0 \le k \le n$. If $n = 0$, then $G$ is trivial and $s_0(G) = 1$. Let $n \ge 1$ and suppose the statement holds for $n - 1$. For $k = n$ the only subgroup of order $p^n$ is $G$, so $s_n(G) = 1$. Let $0 \le k \le n - 1$, let $\mathcal{M}$ be the set of maximal subgroups of $G$, and let
 
   $$P = \lbrace (H, M) : M \in \mathcal{M},\ H \le M,\ |H| = p^k \rbrace .$$
 
@@ -21,7 +21,7 @@ body: |-
 
   Comparing, $s_k(G) \equiv 1 \pmod p$. $\blacksquare$
 
-  The number $c(H)$ is not the same for all $H$ (in $D_4$ it is $3$ for $\langle r^2 \rangle$ and $1$ for $\langle s \rangle$; see [[grp.pgroups.eg-double-count-in-d4]]). The proof needs only that all the $c(H)$ have the same residue.
+  The number $c(H)$ can vary with $H$ (in $D_4$ it is $3$ for $\langle r^2 \rangle$ and $1$ for $\langle s \rangle$; see [[grp.pgroups.eg-double-count-in-d4]]). The proof uses only that $c(H) \equiv 1 \pmod p$ for each $H$ of order $p^k$.
 source:
   path: lessons/groups/pgroups/08-counting-subgroups.md
   first: 213
@@ -48,11 +48,19 @@ annotations:
 requires:
 - atom: grp.pgroups.maximal-subgroup-count
   capability: apply
-  reason: The number of maximal subgroups is congruent to one modulo p.
+  reason: For k < n the group is not trivial, so the number of its maximal subgroups is congruent to one modulo p.
 - atom: grp.pgroups.maximal-subgroups
   capability: apply
-  reason: Each maximal subgroup has order smaller than the original group, allowing induction there.
+  reason: Each maximal subgroup has index p, so order p^(n-1), and induction applies to it.
 - atom: grp.pgroups.maximal-subgroups-containing-a-subgroup
   capability: apply
-  reason: The number of maximal subgroups containing a subgroup of the selected order is congruent to
-    one modulo p.
+  reason: For k < n a subgroup of order p^k is proper, so the number of maximal subgroups containing it is congruent
+    to one modulo p.
+lean:
+  path: lean/Arche/Lessons/PGroups/SubgroupCounts.lean
+  declaration: Arche.Lessons.PGroups.SubgroupCounts.pairs_with_maximal_subgroups
+  scope: For p prime, the congruence for every k from 0 to n in a group of order p^n, and its consequence that there is a subgroup
+    of every order dividing the order of G. The induction and the double count of pairs (H, M) are those of the
+    prose; the number of maximal subgroups is taken from the lemma with H trivial, which the prose allows, and that
+    lemma is proved through homomorphisms to a cyclic group of order p. The remarks of the statement on S_3 and
+    on what each proof uses, and the closing remark on D_4, are not formalised.

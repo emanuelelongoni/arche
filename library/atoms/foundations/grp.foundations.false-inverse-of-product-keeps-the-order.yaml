@@ -11,3 +11,10 @@ source:
   first: 521
   last: 529
 references: []
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The formula is asserted for elements $a$ and $b$ of a group, so the ambient group structure is in use.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: The false formula compares $(ab)^{-1}$ with $a^{-1}b^{-1}$, so the definition of inverses of elements is needed.

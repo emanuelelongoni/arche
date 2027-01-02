@@ -1,0 +1,64 @@
+id: x.mod.grid.similar-minors.solution
+kind: solution
+cluster: mod-grid
+status: draft
+title: The second largest minors
+gist: If the minors of size n−1 have no common divisor, all smaller ones have none either, and then only the characteristic
+  polynomial is left.
+body: |-
+  *The answer*
+
+  (a) For $A$ they are $1,1,t^2+1,(t^2+1)^2$, and for $B$ they are $1,1,1,(t^2+1)^2$. So the matrices are not similar. (c) For an operator $T$ on a space of dimension $n$ let there be a vector $v$ such that $v,Tv,\dots,T^{n-1}v$ span the space. Two operators that both have such a vector are similar if they have the same characteristic polynomial.
+
+  *The argument*
+
+  *Step 1.* In (a) the matrix $tI-J=\begin{pmatrix}t&1\\-1&t\end{pmatrix}$ has the entry $1$ and the determinant $t^2+1$. By [[mod.pid.smith]] and [[mod.pid.smith-unique]] it is equivalent to the diagonal matrix with $1,t^2+1$. So $tI-A$ is equivalent to the diagonal matrix with $1,1,t^2+1,t^2+1$. The determinant of $tI-B$ is also $(t^2+1)^2$. The matrix is
+  $$tI-B=\begin{pmatrix}t&1&-1&0\\-1&t&0&-1\\0&0&t&1\\0&0&-1&t\end{pmatrix}.$$
+  In the columns $2,3,4$ the rows $1,2,4$ give the minor $t^2-1$ and the rows $1,2,3$ give $2t$. Over $\mathbb Q$ these two have no common divisor of positive degree. So the divisor for size $3$ is $1$, and it is a multiple of those for smaller sizes.
+
+  *Step 2.* In (b) each minor of size $k+1$ is a combination of minors of size $k$. So the divisor for size $k$ divides the one for size $k+1$, and all divisors for sizes below $n$ are $1$. The one for size $n$ is the characteristic polynomial. By part (a) of [[mod.grid.similar-minors]] the matrices are similar.
+
+  *Step 3.* In (c) the module of the operator is cyclic, isomorphic to $K[t]/(f)$ with the characteristic polynomial $f$, as the group is isomorphic to $\mathbb Z/n$. Both statements say that a cyclic module is determined by the generator of the ideal that kills it. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.mod.grid.similar-minors
+requires:
+- atom: mod.grid.similar-minors
+  capability: apply
+  reason: Compare the divisors for each size.
+- atom: mod.pid.smith
+  capability: apply
+  reason: The diagonal form of one block.
+- atom: mod.pid.smith-unique
+  capability: apply
+  reason: The divisor for size k divides the one for size k+1.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In (a) the matrix $tI-J=\begin{pmatrix}t&1\\-1&t\end{pmatrix}$ has the entry $1$ and the determinant $t^2+1$.
+  title: Two matrices of size four
+- id: s2
+  output: In (b) each minor of size $k+1$ is a combination of minors of size $k$.
+  title: One polynomial decides
+- id: s3
+  output: In (c) the module of the operator is cyclic, isomorphic to $K[t]/(f)$ with the characteristic polynomial
+    $f$, as the group is isomorphic to $\mathbb Z/n$.
+  title: The two columns
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N9Grid/OnePolynomial.lean
+  declaration: Arche.Lessons.Next.N9Grid.OnePolynomial.solution
+  scope: '(a) All eight divisors, as generators of the ideals of minors, and that A and B are not similar: tI-A
+    is brought to the diagonal 1, 1, t^2+1, t^2+1 by explicit matrices, and for tI-B the minors t^2-1 and 2t are
+    used. (b) The whole claim, with "no common divisor of positive degree" as hypothesis. (c) For operators with
+    a vector v such that v, Tv, ..., T^(n-1)v span the space, the module is K[t]/(f) with the characteristic polynomial
+    f, and equal characteristic polynomials give similar operators; beside it, that a commutative group of n elements
+    with an element of order n is Z/n. The closing remark that a cyclic module is determined by the ideal that kills
+    it is the separate lemma cyclic_determined, which the proof of (c) uses.'

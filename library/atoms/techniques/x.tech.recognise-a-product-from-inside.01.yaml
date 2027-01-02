@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The question concerns the group $U$ of units modulo $20$ under multiplication.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The question asks for a direct product of cyclic groups and whether $U$ is cyclic.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The phrase write $U$ as a direct product of cyclic groups uses the direct product construction.

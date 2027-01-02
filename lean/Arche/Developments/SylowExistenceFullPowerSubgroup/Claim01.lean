@@ -30,7 +30,8 @@ section
 variable {G : Type*} [Group G] [Finite G] {p n m : ℕ}
 
 omit [Finite G] in
-/-- A left coset of a subgroup of order `p^n` has an orbit of `m` members. -/
+/-- For finite `G` the orbit of a left coset of a subgroup of order `p^n` has `m` members. The formula holds without finiteness
+because it uses `Nat.card`, which is zero on infinite types. -/
 lemma coset_orbit (hp : p.Prime) (hg : Nat.card G = p^n*m) {S : powersetCard G (p^n)}
     {H : Subgroup G} {g : G} (hH : Nat.card H = p^n) (hS : (S : Set G) = g • (H : Set G)) :
     Nat.card (orbit G S) = m := by
@@ -39,8 +40,8 @@ lemma coset_orbit (hp : p.Prime) (hg : Nat.card G = p^n*m) {S : powersetCard G (
     Subgroup.card_map_of_injective (MulAut.conj g).injective, hH, hg, mul_comm] at e
   exact Nat.eq_of_mul_eq_mul_left (pow_pos hp.pos n) e
 
-/-- A set in an orbit whose size `p` does not divide is a single right coset `Hs` of its
-stabiliser, and so the left coset `s(s⁻¹Hs)`. -/
+/-- Let `|G| = p^n*m` with `p` prime. A set of `p^n` elements in an orbit whose size `p` does not divide is a single
+right coset `Hs` of its stabiliser, and so the left coset `s(s⁻¹Hs)`. -/
 lemma small_is_coset (hp : p.Prime) (hg : Nat.card G = p^n*m) (S : powersetCard G (p^n))
     (hS : ¬ p ∣ Nat.card (orbit G S)) :
     ∃ (H : Subgroup G) (g : G), Nat.card H = p^n ∧ (S : Set G) = g • (H : Set G) := by

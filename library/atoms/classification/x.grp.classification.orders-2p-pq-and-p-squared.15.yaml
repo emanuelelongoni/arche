@@ -16,3 +16,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (a) asks whether $G$ has a normal subgroup of order $2$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (b) speaks of an element of order $2$, and part (a) of subgroups of that order.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (b) asks whether $G$ is cyclic.

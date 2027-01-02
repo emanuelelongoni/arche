@@ -31,6 +31,46 @@ references:
 - grp.zoo.q-and-q-mod-z
 - tech.transport-structure-along-an-isomorphism
 - x.grp.products.direct-product.16
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The first isomorphism sends $x$ to the pair $(x / |x|,\ |x|)$ in a direct product, and the later products are read coordinatewise.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: The setting $x=\prod_p p^{v_p(x)}$ and the bijectivity of $v$ use unique factorisation of the integers.
+- atom: nt.division.exponent
+  capability: apply
+  reason: The definition of $v_p(x)$ as the exponent of $p$ in a rational has to allow negative exponents for denominators.
+- atom: nt.division.exponents
+  capability: apply
+  reason: The homomorphism property of $v$ rests on prime exponents adding when rationals are multiplied.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The set $U$ is shown to be a subgroup of $\mathbb{Q}_{>0}$ through products and quotients of fractions with odd numerator and denominator.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: In part (b), $q r\cdot(p/q)=p r$ lies in $A_0$ because a subgroup contains the integer multiples of each of its elements.
+- atom: grp.products.direct-sum
+  capability: apply
+  reason: The map $v:\mathbb{Q}_{>0}\to\bigoplus_p\mathbb{Z}$ lands in the finitely supported direct sum and is checked as a homomorphism there.
+- atom: grp.products.product-commutative-associative
+  capability: apply
+  reason: Regrouping factors in $\mathbb{Q}^{\times}\cong\lbrace1,-1\rbrace\times\mathbb{Z}\times U$ and in the final chain uses associativity and commutativity of products up to isomorphism.
+- atom: grp.products.factors-in-product
+  capability: apply
+  reason: In part (b), the subgroups $A\times0$ and $0\times B$ correspond to two subgroups of $\mathbb{Q}$ meeting only in $0$.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: Part (c) distinguishes $\mathbb{Q}^{\times}$ from $\mathbb{Q}^{\times}\times C_2$ by the number of elements of order $2$, which an isomorphism keeps.
+- atom: nt.primes.infinite
+  capability: apply
+  reason: Numbering the primes $2,3,5,\dots$ as $p_1,p_2,p_3,\dots$ is what identifies the direct sum over all primes with finitely supported sequences.
+- atom: x.grp.products.direct-product.16.solution
+  capability: apply
+  reason: The shift construction there gives $\mathbb{Z}\times K\cong K$, which lets $\mathbb{Q}^{\times}$ absorb one more copy of $\mathbb{Z}$.
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: Conclusions such as $\mathbb{Q}^{\times}\cong\mathbb{Z}\times(\lbrace1,-1\rbrace\times U)$ require the definition of isomorphic groups.
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]].'

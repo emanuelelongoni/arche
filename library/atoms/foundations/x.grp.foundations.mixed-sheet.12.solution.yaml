@@ -23,11 +23,9 @@ source:
 solves: x.grp.foundations.mixed-sheet.12
 techniques:
 - atom: tech.count-elements-by-order
-  citation: '[[tech.search-the-small-groups-first]] in (b) and (c); [[tech.count-elements-by-order]] in
-    (c).'
+  citation: '[[tech.search-the-small-groups-first]] in (b) and (c); [[tech.count-elements-by-order]] in (c).'
 - atom: tech.search-the-small-groups-first
-  citation: '[[tech.search-the-small-groups-first]] in (b) and (c); [[tech.count-elements-by-order]] in
-    (c).'
+  citation: '[[tech.search-the-small-groups-first]] in (b) and (c); [[tech.count-elements-by-order]] in (c).'
 references:
 - grp.foundations.eg-subgroups-of-small-groups
 - grp.foundations.elements-of-order-d-multiple-of-phi
@@ -39,9 +37,52 @@ references:
 - grp.products.direct-product
 - tech.count-elements-by-order
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.products.infinite-direct-product
+  capability: apply
+  reason: Part (a) builds $G$ from all sequences of elements of $D_4$ multiplied term by term, which is the direct product of a family.
+- atom: grp.foundations.false-exponent-four-abelian.witness
+  capability: apply
+  reason: The witness supplies that $D_4$ is non-abelian while every fourth power in it is $e$, which part (a) uses coordinatewise.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Parts (b) and (d) use finite groups of pairs $C_3 \times C_3$ and $G = H \times \mathbb{Z}/2$ with coordinatewise multiplication.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: The coordinates of $C_3 \times C_3$ and the factor $\mathbb{Z}/2$ are residue classes under addition, and the cube calculation uses $3\varepsilon$ modulo $2$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (b) says every element other than $(0, 0)$ has order $3$ and $G$ has no element of order $9$, so the order of an element must be understood.
+- atom: grp.foundations.cyclic-group
+  capability: apply
+  reason: Part (b) shows $G$ is not cyclic by proving it has no element of order $9$, and concludes its proper subgroups are cyclic.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Part (b) passes from the absence of an element of order $9$ to non-cyclicity because a cyclic group of order $9$ would have a generator of order $9$.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: In part (b) a subgroup $H$ containing $x \ne 0$ and $y$ not a multiple of $x$ is shown to equal $G$ by its closure under the combinations $ix + jy$.
+- atom: grp.foundations.eg-subgroups-of-small-groups
+  capability: apply
+  reason: Part (c) refers to this example for the six subgroups of $S_3$.
+- atom: grp.foundations.elements-of-order-d-multiple-of-phi
+  capability: apply
+  reason: Part (c) divides the $8$ elements of order $3$ in $C_3 \times C_3$ by $\varphi(3) = 2$ to get four cyclic subgroups.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The number $\varphi(3) = 2$ used for the blocks of order $3$ elements is Euler's function.
+- atom: grp.foundations.false-exponent-three-abelian.witness
+  capability: apply
+  reason: Part (d) starts from the Heisenberg group $H$ over $\mathbb{F}_3$, whose every cube is $I$ and which is not abelian.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] in (b) and (c); [[tech.count-elements-by-order]] in (c).'
   related_uses:
   - '[[grp.foundations.false-all-proper-subgroups-cyclic]], whose usual witnesses have even order; [[grp.foundations.false-cube-law-abelian]];
     [[grp.foundations.false-lattice-determines-group]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B23.lean
+  declaration: Arche.Lessons.Sol.L1.B23.sheet12
+  scope: 'All four examples with every property: sequences in D_4; C_3 x C_3 with all proper subgroups cyclic; six
+    subgroups each for C_3 x C_3, S_3 and Q_8; the Heisenberg group over F_3 (written as triples) times Z/2, of
+    order 54.'

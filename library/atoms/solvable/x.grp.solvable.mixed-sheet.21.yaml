@@ -16,3 +16,16 @@ task:
   marking: judged
   form: example-hunt
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $A$ is assumed normal in $G$ and maximal among abelian normal subgroups.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The condition $C_G(A) \ne A$ and the remark $A \le C_G(A)$ use the centraliser.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Part (a) asks for a finite solvable counterexample.
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: Part (b) asks to rule this out for a supersolvable group.

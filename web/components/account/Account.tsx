@@ -5,13 +5,14 @@ import { useEffect, useState, type FormEvent } from "react";
 import { deleteAccount, deleteAll, enterCode, Refused, sendCode, signOut } from "../../lib/account/client";
 import { sync, useSync } from "../../lib/account/sync";
 import { reader } from "../../lib/study/store";
+import { Assistants } from "./Connect";
 import { Before, Standing } from "./Standing";
 
 const WAITING = "arche-code";
-const wordsOf = (e: unknown) => (e instanceof Refused ? e.message : "Something went wrong here. Load the page again and try once more.");
+export const wordsOf = (e: unknown) => (e instanceof Refused ? e.message : "Something went wrong here. Load the page again and try once more.");
 
 /** An address, then the code sent to it. */
-function SignIn({ email: known = "", done }: { email?: string; done: () => void }) {
+export function SignIn({ email: known = "", done }: { email?: string; done: () => void }) {
   const [email, setEmail] = useState(known);
   const [sent, setSent] = useState(false);
   const [code, setCode] = useState("");
@@ -115,6 +116,7 @@ function SignedIn() {
       )}
       <Standing />
       <Before />
+      <Assistants />
       <section>
         <h2 className="t-h2">Signing out</h2>
         <p>Your work stays in your account and is taken off this browser.</p>

@@ -14,3 +14,10 @@ source:
   last: 414
 references:
 - grp.linear.pgl2-sharply-three-transitive
+requires:
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The extension by $\infty\mapsto\infty$ and the notion of a Möbius map on $P^1(F)$ come from this definition and proposition.
+- atom: grp.linear.pgl2-sharply-three-transitive
+  capability: apply
+  reason: A Möbius map fixing three points is the identity, and a non-identity Möbius map fixes at most two points, which rules out the maps over $\mathbb{F}_4$ and $\mathbb{R}$.

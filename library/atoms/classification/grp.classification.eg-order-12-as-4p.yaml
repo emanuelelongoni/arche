@@ -3,7 +3,7 @@ kind: example
 cluster: classification
 status: draft
 body: |-
-  **Example (order 12 read as $4p$: where the proof breaks).** Take $p = 3$. Step 1 of Proof A of [[grp.classification.order-4p]] needs the number $n_3$ of subgroups of order $3$ to be $1$; it divides $4$ and is $1$ modulo $3$, and now both $1$ and $4$ qualify, because $4 \equiv 1 \pmod 3$. This is the only prime for which the step fails: $4 \equiv 1 \pmod p$ means $p \mid 3$.
+  **Example (order 12 read as $4p$: where the proof breaks).** Take $p = 3$. Step 1 of the Sylow-splitting proof of [[grp.classification.order-4p]] needs the number $n_3$ of subgroups of order $3$ to be $1$; it divides $4$ and is $1$ modulo $3$, and now both $1$ and $4$ qualify, because $4 \equiv 1 \pmod 3$. This is the only odd prime for which the step fails: $4 \equiv 1 \pmod p$ means $p \mid 3$, and $2 \equiv 1 \pmod p$ is impossible.
 
   - If $n_3 = 1$, the rest of the proof runs unchanged and, as $3 \equiv 3 \pmod 4$, gives four groups: $C_{12}$, $C_6 \times C_2$, $D_6$ and $\mathrm{Dic}_3$.
   - If $n_3 = 4$, the group is $A_4$ ([[grp.classification.order-12-normal-sylow]]), in which the four subgroups of order $3$ are not normal and the Sylow $2$-subgroup $V_4$ is.
@@ -18,3 +18,25 @@ references:
 - grp.classification.order-12-normal-sylow
 - grp.classification.order-4p
 - grp.classification.order-p-squared-q-scheme
+requires:
+- atom: grp.classification.order-4p
+  capability: apply
+  reason: The entry examines Step 1 of this theorem's Sylow-splitting proof and quotes its four groups when $n_3=1$.
+- atom: grp.classification.order-12-normal-sylow
+  capability: apply
+  reason: When $n_3=4$, this theorem supplies $A_4$ and the fact that its Sylow $2$-subgroup $V_4$ is normal.
+- atom: grp.classification.order-p-squared-q-scheme
+  capability: apply
+  reason: The second half reads $A_4$ and the orders $4\ell$ through run 1 of the order scheme with $p = 2$ and $q = \ell$.
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: The count that both $1$ and $4$ qualify for $n_3$ uses that the number of subgroups of order $3$ divides $4$ and is $1$ modulo $3$.
+- atom: grp.homs.aut-of-cyclic
+  capability: read
+  reason: The quoted order $|\mathrm{Aut}(C_4)| = 2$ comes from the automorphisms of a cyclic group.
+- atom: grp.homs.aut-of-v4
+  capability: read
+  reason: The quoted order $|\mathrm{Aut}(V_4)| = 6$ comes from the automorphisms of the four-group.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The conclusion that every homomorphism from $C_\ell$ to either automorphism group is trivial uses that an element's order divides the order of the target group.

@@ -19,3 +19,31 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: Step 1 assumes that $H$ has index $3$ in $S_4$.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The order formula fixes how many elements $S_4$ has, which is needed to turn index $3$ into $|H|=8$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange relates the index $3$ of $H$ in $S_4$ to the asserted order $|H|=8$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Step 2 claims that the cosets $S_4/H$ form a group, which requires the normality condition for quotient groups.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A group of order $3$ is cyclic, as claimed in step 3.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: A cyclic group is abelian, so the order-$3$ quotient in step 3 would be abelian.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Step 4 invokes the criterion that an abelian quotient forces the subgroup to contain the derived subgroup.
+- atom: grp.solvable.eg-derived-subgroup-of-symmetric-groups
+  capability: apply
+  reason: The quoted equality $S_4' = A_4$ identifies the derived subgroup that $H$ would have to contain.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The alternating group $A_4$ has $12$ elements, producing the inequality $12>8$ in step 5.

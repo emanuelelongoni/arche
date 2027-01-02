@@ -12,3 +12,16 @@ source:
   last: 540
 refutes: grp.pgroups.false-units-mod-2-power-cyclic
 references: []
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The witness computes the units modulo $8$ as $1,3,5,7$.
+- atom: grp.zoo.v4-characterisation
+  capability: apply
+  reason: Since every element of the displayed unit group squares to the identity, the group is identified as $V_4$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The witness needs that $V_4$ is not cyclic.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: Being isomorphic to $V_4$ passes non-cyclicity to the group of units, so the unit group is not cyclic.

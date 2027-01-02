@@ -1,0 +1,16 @@
+# For somebody who comes back: one question for each part, and what to compare with.
+- part: The statement
+  ask: What is the formula for $\int_Vg(y)\,dy$ if $y = \varphi(x)$?
+  say: $\int_Ug(\varphi(x))\,|\det D\varphi(x)|\,dx$, for $\varphi$ one to one from $U$ onto $V$ with continuous derivatives in both directions.
+- part: One small box
+  ask: Where does the factor come from?
+  say: Near a point $\varphi$ is almost the linear map $D\varphi(a)$, and this multiplies each volume by $|\det D\varphi(a)|$.
+- part: Why it is true, line by line
+  ask: Which inequality is proved by hand, and how does one get the other?
+  say: $|\varphi(E)| \le \int_E|\det D\varphi|$. The same inequality for the inverse map gives the other one, since the determinants cancel.
+- part: Two borders that do not matter
+  ask: The polar map is one to one only on a part. Why may one use it?
+  say: What is missing, a half line, has the area $0$. The integrals do not notice it.
+- part: Random numbers
+  ask: Which density has $\varphi(X)$, if $X$ has the density $f$?
+  say: $f(\varphi^{-1}(y))\,|\det D(\varphi^{-1})(y)|$.

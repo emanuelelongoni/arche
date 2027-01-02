@@ -1,0 +1,25 @@
+id: x.top.mapping.missed-point
+kind: problem
+cluster: top-mapping
+status: draft
+title: Three uses of the shorter arc
+gist: A map to a sphere that misses a point is homotopic to a constant, and a map of a sphere to itself without
+  fixed points is homotopic to the antipodal map.
+body: |-
+  (a) Let $X$ be a topological space and $n\ge0$, and let $f:X\to S^n$ be continuous and not surjective. Show that $f$ is homotopic to a constant map.
+
+  (b) Let $f:S^n\to S^n$ be continuous with $f(x)\ne x$ for all $x$. Show that $f$ is homotopic to the map $x\mapsto-x$.
+
+  (c) Let $K$ be a finite set with $m\ge1$ points and the discrete topology. How many classes of homotopic maps $K\to S^n$ are there?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.mapping.never-opposite
+  capability: read
+  reason: Maps to a sphere that are never opposite are homotopic.
+exercises:
+- atom: top.mapping.never-opposite
+  capability: apply
+cue: hinted

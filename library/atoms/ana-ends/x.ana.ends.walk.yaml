@@ -1,0 +1,28 @@
+id: x.ana.ends.walk
+kind: problem
+cluster: ana-ends
+status: draft
+title: How often does a walker come by?
+gist: Count the visits of a random walk to a place, and recognise a loaded string.
+body: |-
+  A walker stands at one of the places $0,1,\ldots,N$, where $N\ge2$. At each step they go one place to the left or to the right, each with the chance $\frac12$ and independently of everything before. At $0$ and at $N$ they stop for ever. For $0<x,s<N$ let $g(x,s)$ be the mean number of times at which a walker who starts at $x$ is at $s$, with the start counted.
+
+  (a) Show that $g(x,s)=\frac{2x(N-s)}N$ for $x\le s$ and $g(x,s)=\frac{2s(N-x)}N$ for $s\le x$. You may use that $g(x,s)$ is finite.
+
+  (b) Compare the mean number of visits to $s$ from $x$ with that to $x$ from $s$.
+
+  (c) What has $g$ to do with a string that is held at both ends?
+source:
+  path: docs/proposals/levels/designs/two-ends.yaml
+  original: true
+references: []
+requires:
+- atom: ana.ode.boundary
+  capability: read
+  reason: Know the kernel of an even string.
+exercises:
+- atom: ana.ode.boundary
+  capability: recognise
+cue: unnamed
+difficulty:
+- idea

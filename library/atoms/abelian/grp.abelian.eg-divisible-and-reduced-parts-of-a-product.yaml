@@ -19,3 +19,19 @@ references:
 - grp.abelian.divisible-and-reduced-parts
 - grp.abelian.divisible-closure
 - grp.abelian.subgroups-of-n-generated
+requires:
+- atom: grp.abelian.divisible-closure
+  capability: apply
+  reason: Part 2 makes $D'$ divisible, and part 5 shows that a finitely generated divisible subgroup lying in $R'$ must be $0$.
+- atom: grp.abelian.subgroups-of-n-generated
+  capability: apply
+  reason: Since $R'$ is finitely generated, every subgroup of $R'$ is finitely generated.
+- atom: grp.abelian.divisible-and-reduced-parts
+  capability: apply
+  reason: Part 3 identifies $dG$ with the displayed divisible summand $D'$ once $R'$ is shown reduced.
+- atom: grp.abelian.divisible-structure
+  capability: read
+  reason: The invariants $r_0$, $r_2$ and $r_p$ of the divisible part are those of the structure theorem for divisible groups.
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The example uses the rational group and the Prüfer $2$-group as summands, so their defining entry is needed.

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "true-or-false" of the inquiry "sentences" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.logic.sentences.values.four-cards/checks/
 mathematics: dev.logic.sentences.values.four-cards/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -21,7 +23,7 @@ Which cards must you turn over to find out whether this is true of all four? Cho
 Write down the cards, and one line on why.
 :::
 
-The psychologist Peter Wason first put this question to people in the 1960s. Most of them got it wrong, and many chose the same wrong cards. We shall see what is so tempting about them, and what sentence they would be right for.
+The psychologist Peter Wason first put this question to people in the 1960s. [Most of them got it wrong](https://doi.org/10.1080/14640746808400161), and many chose the same wrong cards. We shall see what is so tempting about them, and what sentence they would be right for.
 
 ## Four tables
 
@@ -93,6 +95,8 @@ Many seem to turn the cards that the sentence *mentions*. Those that matter are 
 :::
 
 ::drills cards
+
+::live log-sentences/own-claim
 
 ## Turned round, and turned inside out
 
@@ -178,9 +182,13 @@ Take the table of "one of the two, but not both" and go through the second proof
 If $q$ is true, $\neg p$ is left. If $q$ is false, $p$ is left. So the formula is $(q \land \neg p) \lor (\neg q \land p)$. These are the two lines of the first proof, in another order.
 :::
 
-In general the second proof asks one question after another. Each course of answers ends in one line of the table, and the answers on the way are just what the first proof writes down for this line. The first proof lists the ends, and the second keeps the tree. The list is easier to understand. The tree can often be cut short, because where nothing is left to ask, one may stop. That is why nobody had to turn the K.
+In general the second proof asks one question after another. Each course of answers ends in one line of the table, and the answers on the way are just what the first proof writes down for this line. The first proof lists the ends, and [the second keeps the tree][^elsewhere]. The list is easier to understand. The tree can often be cut short, because where nothing is left to ask, one may stop. That is why nobody had to turn the K.
+
+[^elsewhere]: Calculate modulo $2$, where $1 + 1 = 0$. Then "and" is a product, "not" is $1 - p$, and the second proof gives $pA_1 + (1 - p)A_0$. So every table is a polynomial. [In any finite field](/read/dev.ring.free.values.do-values-decide) every function is one, in a similar way. If the field has $q$ elements, make one smaller table for each element $a$, multiply its polynomial by $1 - (p - a)^{q-1}$, which is $1$ for $p = a$ and $0$ for all other $p$, and add.
 
 ::drills tables
+
+::live log-sentences/ask-first
 
 ## How few signs are enough?
 
@@ -195,12 +203,16 @@ Suppose that a formula is built from $p$ and $q$ with $\land$, $\lor$ and $\to$ 
 +++
 Let $p$ and $q$ both be true. Then every formula built with these three signs is true, because each of them makes truth out of truth. But $\neg p$ is false. So no such formula, however long, can say "not".
 
-Here a table is not enough, for there are infinitely many formulas. What helps is something that *all of them have in common*.
+Here it is not enough to try formulas one after another, for there are infinitely many. What helps is something that *all of them have in common*.
 :::
 
-So none of these three can do it alone. But remember the wrong cards. They were the right ones for the sentence "not both". Write $p \mid q$ for it, so that $p \mid q$ is false only if $p$ and $q$ are both true. What does $p \mid p$ say? *Not both $p$ and $p$*, and this is simply $\neg p$. The sign has "not" in it, and it has a trace of "and" in it. The problem "One sign is enough" at the end finishes the thought: **every table, with any number of variables, is the table of a formula with this one sign.** All that can be said with "and", "or", "if" and "not" can be said with "not both".
+So none of these three can do it alone. But remember the wrong cards. They were the right ones for the sentence "not both". Write $p \mid q$ for it, so that $p \mid q$ is false only if $p$ and $q$ are both true. What does $p \mid p$ say? *Not both $p$ and $p$*, and this is simply $\neg p$. The sign has "not" in it, and it has a trace of "and" in it. The problem "One sign is enough" at the end finishes the thought: **every table, with one variable or more, is the table of a formula with this one sign.** All that can be said with "and", "or", "if" and "not" can be said with "not both".
 
-So the answer to our question is short. In mathematics each of the little words means a table, and nothing else. And a single table is enough, though it belongs to none of the four words. It is the table of "not both", the sentence for which the wrong cards would have been the right ones.
+:::aloud
+$p\mid q$ | p stroke q
+:::
+
+So the answer to our question is short. In mathematics, definitions aside, each of the little words means a table, and nothing else. And a single table is enough, though it belongs to none of the four words. It is the table of "not both", the sentence for which the wrong cards would have been the right ones.
 
 :::recall guess
 These are the cards that you chose. The right ones are E and 7. If you chose E and 4, you were in good company, and it would have been right for another sentence.

@@ -1,0 +1,39 @@
+id: geo.helly.compact-hull.proof
+kind: proof
+cluster: geo-helly
+status: draft
+title: Few points and compactness
+gist: Every point of the hull is an average of n plus one points, so the hull is the image of a compact set.
+body: |-
+  *The argument*
+
+  *Step 1.* The hull is compact. Let $\Delta$ be the set of all $(t_0,\dots,t_n)$ with $t_i\ge0$ and $\sum t_i=1$. It is closed and bounded, so it is compact. By [[geo.convex.caratheodory]] (a) the continuous map
+  $$\Delta\times S^{n+1}\to\mathbb R^n,\qquad(t,s_0,\dots,s_n)\mapsto\sum t_is_i$$
+  has the image $\operatorname{conv}S$, where points may be repeated or have the weight $0$. So this image is compact.
+
+  *Step 2.* Let $e$ be extreme in $\operatorname{conv}S$. Write $e=\sum t_is_i$ with $s_i\in S$ and all $t_i>0$. If there is only one term, $e\in S$. Otherwise $e=t_1s_1+(1-t_1)q$ with $0<t_1<1$ and $q\in\operatorname{conv}S$. If $s_1\ne q$, then $e$ is the middle of two different points of the segment from $s_1$ to $q$, and $e$ would not be extreme. So $s_1=q=e$, and $e\in S$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.helly.compact-hull
+requires:
+- atom: geo.convex.caratheodory
+  capability: apply
+  reason: It bounds the number of points in an average.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The hull is compact.
+  title: The hull is compact
+- id: s2
+  output: Let $e$ be extreme in $\operatorname{conv}S$.
+  title: Extreme points
+lean:
+  path: lean/Arche/Lessons/Next/N10Helly/CompactHull.lean
+  declaration: Arche.Lessons.Next.N10Helly.CompactHull.compact_hull
+  scope: Both claims, for any real normed space of finite dimension n, with extreme points defined by midpoints
+    as in geo.convex.extreme. Step 1 is the image of Delta x S^(n+1), with the certified theorem of Caratheodory;
+    step 2 splits off one term with a positive weight, as in the prose.

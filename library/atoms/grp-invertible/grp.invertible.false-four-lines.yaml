@@ -1,0 +1,17 @@
+id: grp.invertible.false-four-lines
+kind: refuted-claim
+cluster: grp-invertible
+status: draft
+title: Is a matrix that keeps four lines in space a multiple of the identity?
+gist: It is claimed that an invertible matrix of size three that keeps four different lines, not all in one plane,
+  multiplies every vector by the same number.
+body: Let $g$ be an invertible real $3\times3$ matrix. Suppose that $g$ maps four different lines through $0$ in
+  $\mathbb R^3$ into themselves, and that the four lines do not all lie in one plane. Then $g$ is a scalar matrix.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.linear.projective-frames
+  capability: read
+  reason: The true statement asks that every three of the four lines span the space.

@@ -1,0 +1,52 @@
+id: geo.walls.eg-cut-cube
+kind: example
+cluster: geo-walls
+status: draft
+title: A cube with one corner cut off
+gist: This solid with 10 corners, 15 edges and 7 facets shows how faces, edges and corners come from inequalities.
+body: |-
+  Let $K$ be the set of the $(x,y,z)$ with $0\le x,y,z\le2$ and $x+y+z\le5$.
+
+  *The corners*
+
+  Seven corners of the cube satisfy the last condition, because their sums are at most $4$. The corner $(2,2,2)$ is cut off, and for it there are the three new corners $(1,2,2)$, $(2,1,2)$, $(2,2,1)$. So $K$ has $10$ corners.
+
+  *The facets*
+
+  There are seven, one for each inequality: three squares in the planes $x=0$, $y=0$, $z=0$, three pentagons in the planes $x=2$, $y=2$, $z=2$, and one triangle.
+
+  *The edges*
+
+  The cube has $12$ edges, and three of them have become shorter. The triangle has three new ones. So there are $15$. For example the points with $x=y=2$ form the edge from $(2,2,0)$ to $(2,2,1)$. It is found in one step, as the set where $x+y$ is largest on $K$. This function is the sum of the functions $x$ and $y$ of the two walls that meet there.
+
+  *Together*
+
+  If $K$ is lowered on a plane, it can touch the plane in $10+15+7=32$ different sets.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.polytopes.faces
+  capability: read
+  reason: It says what a face is.
+relations:
+- relation: illuminates
+  target: geo.polytopes.faces
+  reason: Each kind of face occurs, and for each one a linear function is easy to give.
+parts:
+- id: the-corners
+  title: The corners
+- id: the-facets
+  title: The facets
+- id: the-edges
+  title: The edges
+- id: together
+  title: Together
+lean:
+  path: lean/Arche/Lessons/Next/N10Walls/CutCube.lean
+  declaration: Arche.Lessons.Next.N10Walls.CutCube.cut_cube
+  scope: The ten corners, the seven facets with 4, 4, 4, 5, 5, 5, 3 corners, the 15 edges as a list (nine old, three
+    shorter, three new), the edge x = y = 2 as the set where x + y is largest, and the 32 faces other than K itself.
+    The corners are found by hand; the faces are then read from the table of corners and walls by a finite check.
+    That a square, pentagon or triangle has this shape is expressed by its number of corners.

@@ -13,3 +13,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The group sought must have a prescribed derived subgroup, so that notion is needed.
+- atom: grp.solvable.abelianisation
+  capability: read
+  reason: The second prescribed invariant is the abelianisation of the group.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Both the derived subgroup and the abelianisation are required to be cyclic, with orders $3$ and $4$.

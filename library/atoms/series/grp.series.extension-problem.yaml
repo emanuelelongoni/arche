@@ -19,6 +19,19 @@ references:
 - grp.extensions.extension
 - grp.extensions.extension-problem
 - grp.series.jordan-holder
+requires:
+- atom: grp.series.jordan-holder
+  capability: apply
+  reason: Jordan-Hölder shows that any two composition series of a group have the same factors, so the list of composition factors does not depend on the series chosen.
+- atom: grp.series.composition-series
+  capability: read
+  reason: A composition series $G = G_0 > \cdots > G_n = 1$ is described as building $G$ in $n$ steps with normal subgroups and simple quotients.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: Hölder's programme is stated in terms of the list of composition factors that remains after forgetting how the steps are glued.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Part 1 asks for all finite simple groups, and each step of the series uses a simple quotient $G_i / G_{i+1}$.
 relations:
 - relation: illuminates
   target: grp.extensions.extension

@@ -21,6 +21,16 @@ references:
 - grp.cosets.conjugates-of-subgroup-count
 - grp.sylow.counting
 - tech.fibres-are-cosets
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The step that the displayed subgroup expression equals $H$ exactly when the element lies in $N_G(H)$ is the defining property of the normaliser.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Rewriting the right-hand conjugate as a conjugate by a product depends on the rule for the inverse of a product.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The equivalence $k\in gN_G(H)\iff g^{-1}k\in N_G(H)$ is the criterion for membership in the left coset.
 annotations:
   technique_note:
   - '[[tech.fibres-are-cosets]].'

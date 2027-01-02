@@ -25,6 +25,31 @@ references:
 - grp.linear.order-of-sl
 - grp.linear.regular-action-on-bases
 - tech.fibres-are-cosets
+requires:
+- atom: tech.fibres-are-cosets
+  capability: apply
+  reason: 'The equal-size calculations rest on the move: every non-empty fibre of $A \mapsto Av$ has the size of the stabiliser, and the fibres of the determinant on $S$ are cosets of $S \cap SL_2(\mathbb{F}_5)$.'
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The value $|GL_2(\mathbb{F}_5)|=480$ used in $|S|=480/24$ comes from the order formula for $GL_2(\mathbb{F}_5)$.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Multiplicativity makes the determinant restricted to $S$ a homomorphism, and the displayed matrix with rows $(1,0)$ and $(1-d,d)$ has determinant $d$.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The kernel of the determinant on $S$ is written $S \cap SL_2(\mathbb{F}_5)$, and $SL_2(\mathbb{F}_5)$ is defined by determinant $1$.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The matrices $A$ and $M_w$ are invertible $2\times2$ matrices over $\mathbb{F}_5$, hence elements of $GL_2(\mathbb{F}_5)$.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The counts $|S|=480/24$ and $20/4=5$ divide the total into equally sized fibres over the values of the map.
+- atom: lin.bases.finite-selection
+  capability: apply
+  reason: The instruction to complete $w$ to a basis uses that a chosen nonzero vector can be kept when a basis is selected.
+- atom: grp.actions.stabiliser-is-subgroup
+  capability: apply
+  reason: The set $S$ of matrices with $Av=v$ is the stabiliser of $v$, and it is treated as a subgroup on which the determinant is a homomorphism.
 annotations:
   technique_note:
   - '[[tech.fibres-are-cosets]], twice: once for the orbit map and once for the determinant on the stabiliser.'

@@ -1,0 +1,28 @@
+id: x.comb.pairs.find-it
+kind: problem
+cluster: comb-pairs
+status: draft
+title: From yes or no to the pairs
+gist: Use a test that only says whether a perfect matching exists to find one, and see what happens if the test
+  sometimes misses one.
+body: |-
+  A machine says for each finite graph whether it has a perfect matching. Let $G$ be a graph with $m$ edges.
+
+  (a) Find a perfect matching of $G$, if there is one, with at most $m+1$ questions to the machine.
+
+  (b) Now let the machine make mistakes. If a graph has no perfect matching, it always says no. If a graph has one, it says no with a probability of at most $\varepsilon$, whatever has happened before. What can go wrong in your procedure, and how likely is this at most?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.matchings.matching
+  capability: read
+  reason: Perfect matchings are defined there.
+relations:
+- relation: illuminates
+  target: comb.matchings.tutte-matrix
+  reason: Random values give a test of this kind, which never says yes by mistake.
+cue: named
+difficulty:
+- idea

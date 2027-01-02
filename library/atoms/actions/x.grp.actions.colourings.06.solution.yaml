@@ -31,6 +31,31 @@ references:
 - grp.actions.quotient-acts-faithfully
 - tech.count-orbits-by-averaging
 - x.grp.actions.colourings.01
+requires:
+- atom: grp.actions.necklace-count
+  capability: apply
+  reason: The values $4,6,8$ and the calculation $N(5,2)=(32-2)/5+2=8$ are taken from the necklace formula.
+- atom: grp.actions.bracelet-count
+  capability: apply
+  reason: The equality with the bracelet numbers and the value $B=4+2^3/2=8$ use the bracelet formula.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: Since orbits partition the $k^n$ colourings, the sum of their sizes is $k^n$, which yields the lower bound in the second claim.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: This gives each orbit size at most $|G|$ and, in the prime-order claim, forces every nontrivial cycle of $g$ to have length $p$.
+- atom: grp.actions.colouring-count
+  capability: apply
+  reason: The average of $k^{c(g)}$ over the group gives the leading coefficient and the final expression for the number of orbits.
+- atom: grp.actions.colouring-action
+  capability: read
+  reason: The move $g\cdot f$ is used to see that passing to $g$ permutes the points of each colour class in the orbit claim.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: It forces a non-identity $g$ in the group of prime order $p$ to have order $p$, hence to generate $G$.
+- atom: grp.actions.kernel-is-intersection-of-stabilisers
+  capability: read
+  reason: The elements fixing every point form the kernel, so their count is $|K|$ and the leading term equals the claimed one only when it is trivial.
 annotations:
   technique_note:
   - '[[tech.count-orbits-by-averaging]], in (c) and (e).'

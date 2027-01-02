@@ -19,3 +19,25 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: '$\operatorname{Sym}(\mathbb{N})$ is the group of all permutations of $\mathbb{N}$.'
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The element $\tau_n = (2n - 1 \ \ 2n)$ is the transposition of $2n - 1$ and $2n$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Parts (a) and (b) ask for homomorphisms into $\operatorname{Sym}(\mathbb{N})$.
+- atom: grp.products.direct-sum
+  capability: read
+  reason: Part (a) uses the direct sum $\bigoplus_{n \in \mathbb{N}} C_2$ and its coordinate subgroups.
+- atom: grp.products.infinite-direct-product
+  capability: read
+  reason: Part (b) uses the product $\prod_n C_2$.
+- atom: grp.products.support
+  capability: read
+  reason: Part (b) defines $\sigma_f$ by the condition $n \in \operatorname{supp} f$.
+- atom: set.size.same-size
+  capability: read
+  reason: Part (c) asks to deduce that $\operatorname{Sym}(\mathbb{N})$ is uncountable.

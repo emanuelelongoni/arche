@@ -1,0 +1,45 @@
+id: fld.equation.prime-powers.proof
+kind: proof
+cluster: fld-equation
+status: draft
+title: The mixed terms are a multiple of p
+gist: The p-th power of the sum differs from the sum of the p-th powers by p times a symmetric polynomial with whole
+  coefficients.
+body: |-
+  *The argument*
+
+  *Step 1.* There is a symmetric $g\in\mathbb Z[t_1,\ldots,t_n]$ with $(t_1+\cdots+t_n)^p=t_1^p+\cdots+t_n^p+p\,g$. The coefficient of $t_1^{k_1}\cdots t_n^{k_n}$ on the left is $\frac{p!}{k_1!\cdots k_n!}$ with $k_1+\cdots+k_n=p$. If no $k_i$ is $p$, all $k_i$ are smaller than $p$. Then $p$ divides the numerator and not the denominator, so it divides this integer. So $g$ has integer coefficients. It is symmetric, because the other terms are.
+
+  *Step 2.* The congruence holds. By [[fld.equation.values]] the numbers $g(\alpha_1,\ldots,\alpha_n)$, $\sum\alpha_i^p$ and $m=\sum\alpha_i$ are integers. By the first step $m^p\equiv\sum\alpha_i^p$ modulo $p$. By [[grp.actions.fermat-congruence-by-rotating-words]] $m^p\equiv m$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.equation.prime-powers
+requires:
+- atom: fld.equation.values
+  capability: apply
+  reason: The value of a symmetric polynomial with integer coefficients is an integer.
+- atom: grp.actions.fermat-congruence-by-rotating-words
+  capability: apply
+  reason: Fermat's congruence for integers.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a symmetric $g\in\mathbb Z[t_1,\ldots,t_n]$ with $(t_1+\cdots+t_n)^p=t_1^p+\cdots+t_n^p+p\,g$.
+  title: A polynomial with whole coefficients
+- id: s2
+  output: The congruence holds.
+  title: Its value
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N3Equation/PrimePowers.lean
+  declaration: Arche.Lessons.Next.N3Equation.PrimePowers.main
+  scope: 'The full statement for every monic f with integer coefficients, where the list of the numbers is the multiset
+    of the complex roots of f: both sums are integers and congruent modulo p. The steps are those of the prose:
+    the multinomial coefficients of the mixed terms are divisible by p, the quotient g is symmetric, its value is
+    an integer by the certified fld.equation.values, and Fermat''s congruence is taken from the certificate of the
+    proof by rotating words.'

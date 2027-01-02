@@ -1,0 +1,110 @@
+id: tech.go-to-the-border
+kind: technique
+cluster: techniques
+status: draft
+title: Go to the border
+gist: Collect all numbers for which something still holds, go to the least upper bound of them, and show that nothing
+  else than the wanted thing can happen there.
+body: |-
+  *What one sees*
+
+  A number is wanted, and nobody gives a formula for it. But for each number one can ask a question with the answer yes or no. For low numbers the answer is yes, and from some height on it is always no. If one looks for $\sqrt2$, one can ask of a number $x\ge0$ whether $x^2\le2$. The answer is yes for $x=1$ and no for every $x\ge2$. On a journey one can ask of each place on the road whether the fuel lasts so far.
+
+  *The move*
+
+  (a) Write down a condition on a number $t$, and let $S$ be the set of all $t$ that satisfy it. Check that $S$ is not empty and has an upper bound.
+
+  (b) Let $s$ be the least upper bound of $S$. The real numbers have the property that it exists: [[ana.line.supremum]].
+
+  (c) Note what is known about $s$. No member of $S$ is above $s$. But above $s-\varepsilon$ there is a member of $S$, for every $\varepsilon>0$.
+
+  (d) Suppose that $s$ is not what one wants. Find a member of $S$ above $s$, or an upper bound of $S$ below $s$. Both are impossible.
+
+  The hard step is (a). Ask what is true before the wanted place and no longer true after it. If something is to be done on a whole interval, replace "it can be done" by "it can be done up to $t$". Whether $s$ itself belongs to $S$ is a separate question, and it must be checked if one needs it.
+
+  *The same move in different places*
+
+  | | What holds for low numbers | The border | What happens there |
+  |---|---|---|---|
+  | [[ana.cont.intermediate.proof-by-a-supremum|A continuous function skips no value in between]] | $f(x)\le c$, at least for $x=a$ | the least upper bound of these $x$ | $f(s)=c$, since $f$ cannot jump |
+  | [[ana.line.bolzano-weierstrass.proof-by-a-supremum|A place where a bounded sequence piles up]] | infinitely many terms are above the level $t$ | the least upper bound of these levels | infinitely many terms are as near as one likes |
+  | [[top.loops.path-lifting.proof-by-a-supremum|Following the angle along a path]] | the angle can be followed up to the time $t$ | the least upper bound of these times | before the end one could go on, so it is the end |
+  | [[nt.approx.line-subgroups.proof|Groups of real numbers]] | $t$ is at most every positive element of $G\ne\{0\}$ | the greatest such $t$, called $c$ | if $c>0$, then $c\in G$ and $G=c\mathbb Z$ |
+  | [[logic.nonstandard.hyperreals.proof|The real number next to a finite new one]] | the real number $q$ is at most $x$ | the least upper bound of these $q$ | it differs from $x$ by an infinitesimal |
+  | [[prob.ising.phase-transition.proof|A temperature at which order is lost]] | the magnetisation $m(\beta)$ is $0$, for inverse temperature $\beta$ | the least upper bound $\beta_c$ | $m(\beta)>0$ for every $\beta>\beta_c$ |
+
+  In all rows the two halves of (c) do the work: something still holds as near below the border as one likes, and it never holds above. In the first row the condition may fail in between and hold again, and this does no harm. In the last row nothing is said about $\beta_c$ itself. The border exists, whatever happens on it.
+
+  *Where it fails*
+
+  *The border may be missing.* Work with fractions only, and let $S$ be the set of all fractions $x\ge0$ with $x^2<2$. It contains $1$, and $2$ is an upper bound. But for every fraction that is an upper bound there is a smaller one. So (b) is false for the rational numbers. See [[ana.line.false-rational-supremum.witness]].
+
+  *One step to the side may change everything.* Let $f(x)=0$ for $0\le x<1$ and $f(x)=1$ for $1\le x\le2$. The numbers with $f(x)\le\frac12$ have the least upper bound $1$, but $f(1)=1$. In (d) one would like to say that $f$ is above $\frac12$ also a little before $1$. This needs a continuous function.
+
+  *Not the same*
+
+  Does the best candidate exist among the candidates themselves? Then see [[tech.choose-an-extremal-object]]. The numbers below $1$ have a border but no largest member. Is the wanted point reached by better and better attempts, without an order that shows the way? Then see [[tech.approach-and-take-the-limit]]. Does the claim spread from point to point in a space that is not a line? Then see [[tech.open-and-closed]].
+
+  *Try it*
+
+  - [[ana.line.square-root]]: every number $a\ge0$ has a square root. If the square of your border is too small, by how much may you move up?
+  - [[ana.line.heine-borel]]: which sentence about a point $x$ is true at the left end, and says at the right end what is wanted?
+  - [[prob.statistics.neyman-pearson]], part (b): a probability never rises when a number $k$ grows. What can be done if it jumps over the value that one wants?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- ana.cont.intermediate.proof-by-a-supremum
+- ana.line.bolzano-weierstrass.proof-by-a-supremum
+- ana.line.false-rational-supremum.witness
+- ana.line.heine-borel
+- ana.line.square-root
+- ana.line.supremum
+- logic.nonstandard.hyperreals.proof
+- nt.approx.line-subgroups.proof
+- prob.ising.phase-transition.proof
+- prob.statistics.neyman-pearson
+- tech.approach-and-take-the-limit
+- tech.choose-an-extremal-object
+- tech.open-and-closed
+- top.loops.path-lifting.proof-by-a-supremum
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.go-to-the-border
+  name: Go to the border
+  cue: Something holds for low numbers and fails for high ones.
+  move: Collect all numbers for which something still holds, go to the least upper bound of them, and show that nothing
+    else than the wanted thing can happen there.
+  near:
+  - tech.choose-an-extremal-object
+  - tech.approach-and-take-the-limit
+  - tech.open-and-closed
+requires:
+- atom: ana.line.supremum
+  capability: read
+  reason: Says what a least upper bound is and that every nonempty bounded set of real numbers has one.
+relations:
+- relation: confusable-with
+  target: tech.choose-an-extremal-object
+  reason: There the best candidate is one of the candidates. The border of a set of numbers need not belong to the set.
+- relation: confusable-with
+  target: tech.approach-and-take-the-limit
+  reason: There one builds a sequence and needs a reason why it converges. Here the order of the numbers gives the point
+    at once.
+- relation: confusable-with
+  target: tech.open-and-closed
+  reason: There no order is needed, only a space that does not fall into two open parts. On an interval both ways are
+    often possible.

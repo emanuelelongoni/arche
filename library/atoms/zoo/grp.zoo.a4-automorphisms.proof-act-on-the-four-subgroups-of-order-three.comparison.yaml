@@ -3,12 +3,12 @@ kind: comparison
 cluster: zoo
 status: draft
 body: '**Comparing the two proofs.** Both use the conjugation map $S_4 \to \mathrm{Aut}(A_4)$; they differ
-  in how they bound $\mathrm{Aut}(A_4)$ from above. Proof A counts possible images of a generating pair,
+  in how they bound $\mathrm{Aut}(A_4)$ from above. The generator-image proof counts possible images of a generating pair,
   which works for any finite group with a small generating set; both proofs end with the isomorphism $g
-  \mapsto \gamma_g$, but Proof A''s upper bound is only a count. Proof B finds a set of four objects that
+  \mapsto \gamma_g$, but the generator-image proof''s upper bound is only a count. The four-subgroups proof finds a set of four objects that
   every automorphism must permute faithfully, so its upper bound is itself an explicit map $\varphi \mapsto
   \bar\varphi$ from $\mathrm{Aut}(A_4)$ to $S_4$, the inverse of $\gamma$; it does not need centralisers
-  or generators. Proof B is the pattern used for $\mathrm{Aut}(S_n)$ ([[grp.permutations.aut-of-sn]]),
+  or generators. The four-subgroups proof is the pattern used for $\mathrm{Aut}(S_n)$ ([[grp.permutations.aut-of-sn]]),
   where automorphisms are made to permute the transpositions, and through them the points.'
 source:
   path: lessons/groups/zoo/09-alternating-group-a4.md
@@ -19,3 +19,10 @@ source_proof_group:
 - grp.zoo.a4-automorphisms.proof-act-on-the-four-subgroups-of-order-three
 references:
 - grp.permutations.aut-of-sn
+requires:
+- atom: grp.zoo.a4-automorphisms.proof-conjugation-by-s4
+  capability: read
+  reason: The comparison explains the generator-image proof's use of the conjugation map $S_4 \to \mathrm{Aut}(A_4)$ and its upper bound from generator images.
+- atom: grp.zoo.a4-automorphisms.proof-act-on-the-four-subgroups-of-order-three
+  capability: read
+  reason: The comparison explains how this proof makes automorphisms permute four objects and gives the explicit map $\varphi \mapsto \bar\varphi$.

@@ -17,6 +17,28 @@ source:
   last: 211
 references:
 - grp.free.false-braid-relations-present-sn
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The statements refer to the presented groups $B=\langle x, y \mid xyx = yxy \rangle$ and $T=\langle a, b \mid a^2 = b^3 \rangle$.
+- atom: grp.free.tietze-transformations
+  capability: read
+  reason: Statement 1 says the move from one presentation to the other is a finite sequence of Tietze moves, whose kinds must be known.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Statement 1 asserts an isomorphism $\theta\colon B\to T$ with $\theta(\bar x) = \bar b^{-1} \bar a$ and $\theta(\bar y) = \bar a^{-1} \bar b^{2}$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Statements 2 and 3 assert homomorphisms onto $\mathbb{Z}$ and onto $S_3$ with prescribed generator values.
+- atom: grp.zoo.s3
+  capability: read
+  reason: Statement 3 specifies the images $(1\,2)$, $(2\,3)$, $(1\,3)$ and $(1\,2\,3)$ in $S_3$.
+- atom: grp.solvable.abelianisation
+  capability: read
+  reason: Statement 4 writes the largest abelian quotient as $B/B'$ and asserts $B/B' \cong \mathbb{Z}$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The quotient in Statement 4 is to be infinite cyclic, so the meaning of a cyclic group is used.
 relations:
 - relation: illuminates
   target: grp.free.false-braid-relations-present-sn

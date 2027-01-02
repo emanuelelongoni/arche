@@ -12,4 +12,17 @@ source:
 references:
 - grp.pgroups.eg-extraspecial-groups-of-order-32
 - grp.pgroups.extraspecial-order-and-maximal-abelian-size
+requires:
+- atom: grp.pgroups.eg-extraspecial-groups-of-order-32
+  capability: read
+  reason: The first object is the group $D_4\circ D_4$ of order $2^5$ described in this example.
+- atom: grp.pgroups.extraspecial-group
+  capability: read
+  reason: The model $D_4\circ D_4$ is an extraspecial group, so the maximal-abelian-size theorem applies to it.
+- atom: grp.pgroups.extraspecial-order-and-maximal-abelian-size
+  capability: apply
+  reason: Since $5=1+2\cdot 2$, the theorem gives maximal abelian subgroups of order $2^3$.
+- atom: grp.cosets.index
+  capability: read
+  reason: An abelian subgroup of index $2$ would have order $2^4$, contradicting the bound on maximal abelian subgroups.
 refutes: grp.pgroups.false-abelian-subgroup-of-index-p

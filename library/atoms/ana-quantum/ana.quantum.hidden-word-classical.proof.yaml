@@ -1,0 +1,50 @@
+id: ana.quantum.hidden-word-classical.proof
+kind: proof
+cluster: ana-quantum
+status: draft
+title: Count the leaves
+gist: With q answers there are at most two to the power q different endings, and each ending names one word.
+body: |-
+  *The idea*
+
+  For fixed coins the answers decide everything. There are too few series of answers to name all words.
+
+  *The argument*
+
+  *Step 1.* A method without coins is right for at most $2^q$ words $s$. It is a decision tree of depth at most $q$, so it has at most $2^q$ leaves. Each leaf names one word. If the method is right for $s$, then $s$ is named at a leaf. So there are at most $2^q$ such words.
+
+  *Step 2.* The bound holds with coins. For each fixed result of the coins the method is right with probability at most $\frac{2^q}{2^n}$ by the first step, because $s$ is independent of the coins. So this holds for the mean over the coins.
+
+  *Step 3.* For $q\le n$ the bound is reached. Ask for the values at the $q$ words that have a single $1$, at the places $1,\ldots,q$. They are $s_1,\ldots,s_q$. Name the word with these bits and with zeros after them. It is right for $2^q$ words $s$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.quantum.hidden-word-classical
+requires:
+- atom: ana.quantum.questions
+  capability: apply
+  reason: For fixed coins the method is a decision tree of depth at most $q$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A method without coins is right for at most $2^q$ words $s$.
+  title: Without coins
+- id: s2
+  output: The bound holds with coins.
+  title: With coins
+  after:
+  - s1
+- id: s3
+  output: For $q\le n$ the bound is reached.
+  title: The bound is reached
+lean:
+  path: lean/Arche/Lessons/Next/N13QuantumA/HiddenWord.lean
+  declaration: Arche.Lessons.Next.N13QuantumA.HiddenWord.hidden_word
+  scope: The bound 2^(q-n) for a uniformly chosen word and a method with coins that are independent of it, for all
+    q ≥ 0, and for q ≤ n a decision tree without coins that reaches it. The proof counts the leaves and then asks
+    for the first q bits.

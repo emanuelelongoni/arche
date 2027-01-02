@@ -33,6 +33,55 @@ references:
 - tech.lift-from-a-quotient
 - tech.pass-through-a-characteristic-subgroup
 - x.grp.classification.simple-groups-up-to-200.08
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: It restricts $n_5$ to $1$ or $6$, so $n_5>1$ forces $n_5=6$.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: It makes the count of $24$ elements of order $5$ valid and identifies the elements carried into $N$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: It gives the conjugation property $gPg^{-1}$ inside $gNg^{-1}=N$ used when all Sylow $5$-subgroups are put in $N$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: When $5$ divides $|N|$ it produces the subgroup of order $5$ inside $N$.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: It makes the six Sylow $5$-subgroups conjugates, so all the elements of order $5$ lie in the normal subgroup $N$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It gives that $|N|$ divides $60$, so the lower bound $|N|$ at least $25$ forces $|N|=30$.
+- atom: grp.classification.order-30
+  capability: apply
+  reason: It produces the cyclic subgroup $K$ of order $15$ in $N$.
+- atom: grp.classification.twice-odd-index-two
+  capability: apply
+  reason: Part 2 says that $K$ is exactly the set of elements of odd order in $N$.
+- atom: grp.classification.order-12-normal-sylow
+  capability: apply
+  reason: When $|N|=12$ it gives the normal Sylow subgroup $M$ of order $3$ or $4$ in $N$.
+- atom: grp.homs.characteristic-subgroup
+  capability: apply
+  reason: The uniqueness of $M$ of its order makes it characteristic in $N$, and the same applies to the subgroup of order $5$ in $K$.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: It turns characteristic subgroups of the normal subgroup $N$ into normal subgroups of $G$, and is also used inside the quotient in the second case.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: It gives the quotients $G/N$ of order $30$, $20$, $15$ or $10$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It gives the cyclic group $K$ of order $15$ exactly one subgroup of order $5$, which is why that subgroup can be characteristic.
+- atom: grp.sylow.forced-means-normal
+  capability: apply
+  reason: It supplies a normal subgroup of order $5$ in the quotient groups of orders $20$, $15$ and $10$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It lifts that subgroup to the normal subgroup $Q$ of $G$ and gives its order as $5|N|$.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: The contradiction for every nontrivial proper normal subgroup $N$ is what proves $G$ is simple.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]], [[tech.pass-through-a-characteristic-subgroup]].'

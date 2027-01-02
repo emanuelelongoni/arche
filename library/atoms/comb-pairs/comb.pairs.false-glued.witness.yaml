@@ -1,0 +1,43 @@
+id: comb.pairs.false-glued.witness
+kind: witness
+cluster: comb-pairs
+status: draft
+title: Three cones on one triangle
+gist: Close three triangles to cones, each by gluing two of its own sides, and glue them to the three sides of a
+  fourth triangle.
+body: |-
+  *The example*
+
+  Take four triangles $D,T_1,T_2,T_3$. In each $T_i$ glue two sides to each other. Glue the third side of $T_i$ to the $i$-th side of $D$. All $12$ sides are used once. Each $T_i$ has only $D$ as a neighbour. In a division into pairs of neighbours $D$ would have to be in one pair with $T_1$, with $T_2$ and with $T_3$. So there is none.
+
+  *Where the argument breaks*
+
+  In [[comb.pairs.triangles]] a triangle has three different corners, and at each of them it has two different sides that lead there. A triangle whose own sides are glued together does not. The side between $T_i$ and $D$ is the only connection between them, so the graph of the triangles has a bridge. It is not enough to forbid that a triangle is glued to itself. What the proof uses is that the two ends of each side are different points.
+
+  *Remarks*
+
+  If the glued sides fit together as in a cone, the result is a sphere. It has $4$ corners, $6$ sides and $4$ triangles.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: comb.pairs.false-glued
+requires:
+- atom: comb.pairs.triangles
+  capability: compare
+  reason: Its count of sides at one point needs two different sides of each triangle there.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: remarks
+  title: Remarks
+lean:
+  path: lean/Arche/Lessons/Next/N7Pairs/Refuted.lean
+  declaration: Arche.Lessons.Next.N7Pairs.Refuted.falseGlued
+  scope: A gluing is an involution without fixed points on the pairs of a triangle and one of its sides, and the
+    general claim is refuted for all finite sets of triangles by the example of the prose. Each T_i has only D as
+    a neighbour, by one side, and this edge is a bridge of the graph of the triangles. If each side is glued to
+    its partner in the opposite direction, there are 4 classes of corners, 6 classes of sides and 4 triangles. That
+    the result is a sphere and the comparison with the corners in comb.pairs.triangles are not formalised.

@@ -33,9 +33,9 @@ source:
 solves: x.grp.foundations.cyclic-by-counting.21
 techniques:
 - atom: tech.strengthen-the-statement-to-induct
-  citation: '[[tech.strengthen-the-statement-to-induct]]: step 3 proves, for every $m$, a congruence one
-    power of $p$ sharper than "the power is $1$ mod $p^{m+1}$", and it is the sharper statement that passes
-    from $m$ to $m + 1$. The reduction mod $p$ in step 4 is the move of Exercise 20.'
+  citation: '[[tech.strengthen-the-statement-to-induct]]: step 3 proves, for every $m$, a congruence one power of
+    $p$ sharper than "the power is $1$ mod $p^{m+1}$", and it is the sharper statement that passes from $m$ to $m
+    + 1$. The reduction mod $p$ in step 4 is the move of Exercise 20.'
 references:
 - grp.foundations.order-divides-group-order
 - grp.foundations.primitive-root-mod-p
@@ -44,12 +44,47 @@ references:
 - grp.homs.units-mod-odd-prime-power
 - grp.homs.units-mod-power-of-two
 - tech.strengthen-the-statement-to-induct
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: The proof works in the group of units $(\mathbb{Z}/p^k)^\times$ and uses that its elements are the invertible classes modulo $p^k$.
+- atom: grp.foundations.totient-multiplicative
+  capability: apply
+  reason: It gives the group order $\varphi(p^k)=p^{k-1}(p-1)$ used at the start.
+- atom: grp.foundations.primitive-root-mod-p
+  capability: apply
+  reason: It supplies a primitive root $g_0$ modulo $p$, from which $g_0$ or $g_0+p$ is chosen.
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: It gives the expansion of $(g_0+p)^{p-1}$ modulo $p^2$ and the expansion of $u^p$ in the lemma on $p$-th powers.
+- atom: ring.characteristic.middle
+  capability: apply
+  reason: It gives the divisibility by $p$ of every $\binom{p}{i}$ with $2\le i\le p-1$ in the expansion of $u^p$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It turns $g^t \equiv 1 \pmod p$ into the statement that $p-1$ divides $t$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: It makes the order $t$ of $g$ a divisor of the group order $p^{k-1}(p-1)$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Once $t=p^{k-1}(p-1)$ equals the group order, it shows that $g$ generates the whole group.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: It justifies reading a divisor of $p^{k-1}$ as a power $p^m$ when writing $t=(p-1)p^m$.
 annotations:
   technique_note:
-  - '[[tech.strengthen-the-statement-to-induct]]: step 3 proves, for every $m$, a congruence one power
-    of $p$ sharper than "the power is $1$ mod $p^{m+1}$", and it is the sharper statement that passes
-    from $m$ to $m + 1$. The reduction mod $p$ in step 4 is the move of Exercise 20.'
+  - '[[tech.strengthen-the-statement-to-induct]]: step 3 proves, for every $m$, a congruence one power of $p$ sharper
+    than "the power is $1$ mod $p^{m+1}$", and it is the sharper statement that passes from $m$ to $m + 1$. The
+    reduction mod $p$ in step 4 is the move of Exercise 20.'
   related_uses:
-  - '[[grp.homs.units-mod-odd-prime-power]], which is this statement, proved there with the language of
-    homomorphisms; [[grp.homs.powers-near-one]], the lemma of step 2 in general form; [[grp.homs.units-mod-power-of-two]],
-    the case $p = 2$.'
+  - '[[grp.homs.units-mod-odd-prime-power]], which is this statement, proved there with the language of homomorphisms;
+    [[grp.homs.powers-near-one]], the lemma of step 2 in general form; [[grp.homs.units-mod-power-of-two]], the
+    case $p = 2$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B14.lean
+  declaration: Arche.Lessons.Sol.L1.B14.unitsModOddPrimePower
+  scope: Cyclicity and order of the units mod p^k for every odd prime, one integer that is a primitive root for
+    every k with the congruences of steps 2 and 3, and for p = 2 the failure of the lemma at j = 1, its truth for
+    j at least 2, and the orders for 5 and the other units mod 2^k. The remarks that step 4 would still be valid
+    and which inequality is needed are left out.

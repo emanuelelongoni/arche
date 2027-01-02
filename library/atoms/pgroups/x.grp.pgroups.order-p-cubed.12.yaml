@@ -13,3 +13,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The question asks for two non-isomorphic $p$-groups, so the meaning of a $p$-group is needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It asks for the same number of elements of each order.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: It asks that the two groups be non-isomorphic.

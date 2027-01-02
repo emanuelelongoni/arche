@@ -12,3 +12,10 @@ source:
   last: 419
 references:
 - grp.foundations.commuting-powers
+requires:
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The hypothesis speaks of some power $a^m$, so the definition of integer powers is needed.
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: The claim concerns whether $a^m$ commutes with $b$, so the defining condition for commuting elements is needed.

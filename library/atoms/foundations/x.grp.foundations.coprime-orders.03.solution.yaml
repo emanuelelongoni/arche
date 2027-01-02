@@ -19,9 +19,8 @@ source:
 solves: x.grp.foundations.coprime-orders.03
 techniques:
 - atom: tech.drop-a-hypothesis
-  citation: '[[tech.drop-a-hypothesis]]: (a) drops coprimality and (d) drops commutativity from the theorem
-    on coprime orders, and each has a witness; (c) shows that for commuting elements coprimality is necessary
-    as well as sufficient.'
+  citation: '[[tech.drop-a-hypothesis]]: (a) drops coprimality and (d) drops commutativity from the theorem on coprime
+    orders, and each has a witness; (c) shows that for commuting elements coprimality is necessary as well as sufficient.'
 references:
 - grp.cosets.lagrange
 - grp.foundations.false-commuting-product-order-is-lcm
@@ -29,11 +28,32 @@ references:
 - grp.foundations.false-order-of-product-divides-lcm
 - grp.foundations.order-of-commuting-product
 - tech.drop-a-hypothesis
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: It supplies the group modulo $2$ where $a=b=1$ gives the counterexample to (a).
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It supplies the orders $2$ and $1$ in that counterexample and the meaning of the orders appearing throughout.
+- atom: grp.foundations.order-of-commuting-product
+  capability: apply
+  reason: Its first part gives the divisibility by the least common multiple used in (b) and (c).
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: It supplies $S_3$ and its permutations in the counterexample to (d).
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It determines the orders of the permutations used in the counterexample to (d).
 annotations:
   technique_note:
-  - '[[tech.drop-a-hypothesis]]: (a) drops coprimality and (d) drops commutativity from the theorem on
-    coprime orders, and each has a witness; (c) shows that for commuting elements coprimality is necessary
-    as well as sufficient.'
+  - '[[tech.drop-a-hypothesis]]: (a) drops coprimality and (d) drops commutativity from the theorem on coprime orders,
+    and each has a witness; (c) shows that for commuting elements coprimality is necessary as well as sufficient.'
   related_uses:
   - '[[grp.foundations.false-commuting-product-order-is-lcm]]; [[grp.foundations.false-order-of-product-divides-lcm]],
     which is (b) without commutativity; [[grp.cosets.lagrange]] and its converse.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B11.lean
+  declaration: Arche.Lessons.Sol.L1.B11.true_or_false_on_product_orders
+  scope: 'The four verdicts: (a) and (d) are refuted, (b) is proved for every commutative group and (c) for every
+    group with commuting elements of finite order. The counterexamples are stated: a = b = 1 in Z/2 with sum 0 of
+    order 1 and not 4, and (12), (123) in S3 of orders 2 and 3 with product (23) of order 2.'

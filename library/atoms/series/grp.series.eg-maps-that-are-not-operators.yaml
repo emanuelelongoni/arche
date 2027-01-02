@@ -12,3 +12,13 @@ source:
   last: 416
 references:
 - grp.series.operator-isomorphism-theorems
+requires:
+- atom: grp.series.operator-group
+  capability: read
+  reason: The example shows that $S_3$ with squaring is not a group with operators and that a non-endomorphism cannot serve as an operator, so the definition of a group with operators is used.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Squaring fails for $S_3$ because the product-preserving identity fails, and the example verifies the failure with $x^2 = y^2 = e$ while $(xy)^2 \ne e$.
+- atom: grp.series.operator-isomorphism-theorems
+  capability: state
+  reason: The example shows that part 1 of this theorem can fail for a map that is not an endomorphism, and it locates the step where the proof of part 1 uses $w(ab)=w(a)w(b)$.

@@ -21,3 +21,16 @@ references:
 - grp.free.heisenberg-presentation
 - grp.free.von-dyck
 - grp.zoo.heisenberg-p
+requires:
+- atom: grp.free.heisenberg-presentation
+  capability: apply
+  reason: The entry uses the presentation of $G_m$, the product formula for powers, and the order $m^3$ of $G_m$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The order $4$ of $ab$ in $G_2$ and the order $3$ of every nonidentity element in $G_3$ use the order of an element.
+- atom: grp.free.dihedral-presentation
+  capability: apply
+  reason: The relations $r^4$, $s^2$ and $srsr$ are those of the presentation of $D_4$.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: A homomorphism $D_4\to G_2$ is obtained from the relations by von Dyck's theorem.

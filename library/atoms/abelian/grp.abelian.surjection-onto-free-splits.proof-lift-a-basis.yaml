@@ -41,8 +41,7 @@ annotations:
   uses_note:
   - '[[grp.abelian.free-abelian-universal-property]], [[grp.products.internal-product-of-many]].'
   packaging:
-  - Construction (part 1), then a direct check of the two conditions for an internal direct sum (part
-    2).
+  - Construction (part 1), then a direct check of the two conditions for an internal direct sum (part 2).
 requires:
 - atom: grp.abelian.free-abelian-universal-property
   capability: apply
@@ -50,3 +49,8 @@ requires:
 - atom: grp.products.internal-direct-product
   capability: apply
   reason: The image of the section and the kernel cover the domain and meet only at zero.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianFreeAbelian1/Splitting.lean
+  declaration: Arche.Lessons.Astra.AbelianFreeAbelian1.Splitting.certificate
+  scope: Lifts bases of any size and proves the intersection, sum, range and product isomorphism for every section.
+    Includes the quotient complement for finite free rank.

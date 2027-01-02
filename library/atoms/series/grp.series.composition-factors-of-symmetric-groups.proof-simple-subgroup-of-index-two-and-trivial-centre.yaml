@@ -3,7 +3,7 @@ kind: proof
 cluster: series
 status: draft
 body: |-
-  **Proof B for $n \ge 5$: use only that $A_n$ is simple and that $S_n$ has trivial centre.**
+  **Proof for $n \ge 5$: use only that $A_n$ is simple and that $S_n$ has trivial centre.**
 
   *Idea.* A maximal normal subgroup $M$ meets the simple normal subgroup $A_n$ either in all of $A_n$, and then $M = A_n$, or only in the identity, and then $M$ is tiny and normal, hence central.
 
@@ -40,23 +40,25 @@ references:
 - grp.permutations.centre-of-sn
 annotations:
   uses_note:
-  - '[[grp.permutations.an-simple]], [[grp.permutations.centre-of-sn]], [[grp.cosets.index-two-normal]],
-    [[grp.homs.maximal-normal-subgroup]].'
+  - '[[grp.permutations.an-simple]], [[grp.permutations.centre-of-sn]], [[grp.cosets.index-two-normal]], [[grp.homs.maximal-normal-subgroup]].'
   packaging:
   - Case analysis on $M \cap A_n$; the second case is ruled out by contradiction.
 requires:
 - atom: grp.cosets.index-two-normal
   capability: apply
-  reason: Normality of the alternating group ensures its intersection with the proposed
-    maximal subgroup is normal.
+  reason: Normality of the alternating group ensures its intersection with the proposed maximal subgroup is normal.
 - atom: grp.homs.maximal-normal-subgroup
   capability: apply
   reason: Identify the first descent in a composition series by its simple quotient.
 - atom: grp.permutations.an-simple
   capability: apply
-  reason: Simplicity forces every normal subgroup of the alternating group in degree
-    at least five to be trivial or the whole group.
+  reason: Simplicity forces every normal subgroup of the alternating group in degree at least five to be trivial
+    or the whole group.
 - atom: grp.permutations.centre-of-sn
   capability: apply
-  reason: Exclude a normal subgroup of order two since its nonidentity element would
-    be central.
+  reason: Exclude a normal subgroup of order two since its nonidentity element would be central.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesCompositionFactorsInPractice1/Symmetric.lean
+  declaration: Arche.Lessons.Astra.SeriesCompositionFactorsInPractice1.Symmetric.centre
+  scope: In degrees at least five, uses simplicity, index two and the trivial center to force the unique maximal
+    normal subgroup. Identifies the unique chains and the cyclic quotient.

@@ -14,6 +14,19 @@ source:
   last: 178
 references:
 - grp.products.internal-product-of-many
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis factorises the order $d$ of $a$, and part 1 gives the order of each $a_i = a^{d/d_i}$.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: Parts 2 and 3 describe the subgroup $\langle a \rangle$ of powers of $a$ through the subgroups $\langle a_i \rangle$.
+- atom: grp.products.internal-product-of-many
+  capability: read
+  reason: Part 3 concludes that $\langle a \rangle$ is the internal direct product of the $n$ subgroups $\langle a_i \rangle$.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: The multiplication map $\mu$ is asserted to be an isomorphism.
 relations:
 - relation: generalises
   target: grp.foundations.coprime-factorisation

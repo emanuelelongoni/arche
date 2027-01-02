@@ -1,0 +1,61 @@
+id: x.grp.rows.a4-from-classes.solution
+kind: solution
+cluster: grp-rows
+status: draft
+title: Cube roots of unity appear by themselves
+gist: Cosets of the normal subgroup multiply as in the cyclic group with three elements, and this gives an equation
+  whose three solutions are the cube roots of sixty-four.
+body: |-
+  *The argument*
+
+  *Step 1.* We have $z_T^2=3e+2z_T$: each element of $T$ has the square $e$, and the product of two different ones is the third, so each element of $T$ arises twice. If $v\in V$, then $vC=C$, because $C$ is a coset of $V$. So $z_Tz_C=3z_C$, and in the same way $z_Tz_{C'}=3z_{C'}$. Let $t=(1\,2\,3)$, so $C=tV$ and $C'=t^2V$. The product of $tv$ and $tv'$ lies in $t^2V$, and for each $x\in C$ and $z\in C'$ there is exactly one $y\in C$ with $xy=z$. So $z_C^2=4z_{C'}$. In the same way $z_{C'}^2=4z_C$ and $z_Cz_{C'}=4(e+z_T)$. All class sums commute.
+
+  *Step 2.* The equations are
+  $$w_T^2=3+2w_T,\quad w_Tw_C=3w_C,\quad w_Tw_{C'}=3w_{C'},\quad w_C^2=4w_{C'},\quad w_{C'}^2=4w_C,\quad w_Cw_{C'}=4+4w_T .$$
+  The first gives $w_T=-1$ or $w_T=3$. If $w_T=-1$, then $w_C=w_{C'}=0$, and all equations hold. If $w_T=3$, then $w_{C'}=\frac{w_C^2}4$ and $w_Cw_{C'}=16$, so $w_C^3=64$. So $w_C=4\eta$ and $w_{C'}=4\eta^2$ with $\eta^3=1$, and all equations hold. These are four solutions.
+
+  *Step 3.* By [[grp.rows.class-numbers]] $\chi(e)^2=12/\bigl(1+\frac{|w_T|^2}3+\frac{|w_C|^2}4+\frac{|w_{C'}|^2}4\bigr)$. For $w_T=-1$ this is $12/\frac43=9$, so the degree is $3$. For the three others it is $12/(1+3+4+4)=1$. The values are $\frac{w\chi(e)}{|C|}$. With $\omega=e^{2\pi i/3}$ the table is
+
+  | | $e$ | $T$ | $C$ | $C'$ |
+  |---|---|---|---|---|
+  | size | $1$ | $3$ | $4$ | $4$ |
+  | $\chi_1$ | $1$ | $1$ | $1$ | $1$ |
+  | $\chi_2$ | $1$ | $1$ | $\omega$ | $\omega^2$ |
+  | $\chi_3$ | $1$ | $1$ | $\omega^2$ | $\omega$ |
+  | $\chi_4$ | $3$ | $-1$ | $0$ | $0$ |
+
+  $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.grp.rows.a4-from-classes
+requires:
+- atom: grp.rows.class-numbers
+  capability: apply
+  reason: From the solutions to the rows.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: 'We have $z_T^2=3e+2z_T$: each element of $T$ has the square $e$, and the product of two different ones
+    is the third, so each element of $T$ arises twice.'
+  title: The products
+- id: s2
+  output: The equations are $w_T^2=3+2w_T,\quad w_Tw_C=3w_C,\quad w_Tw_{C'}=3w_{C'},\quad w_C^2=4w_{C'},\quad w_{C'}^2=4w_C,\quad
+    w_Cw_{C'}=4+4w_T $.
+  title: The solutions
+- id: s3
+  output: By [[grp.rows.class-numbers]] $\chi(e)^2=12/\bigl(1+\frac{|w_T|^2}3+\frac{|w_C|^2}4+\frac{|w_{C'}|^2}4\bigr)$.
+  title: The table
+lean:
+  path: lean/Arche/Lessons/Next/N11Rows/AFourFromClasses.lean
+  declaration: Arche.Lessons.Next.N11Rows.AFourFromClasses.a4_from_classes
+  scope: All three parts for the alternating group on four letters, written 0, 1, 2, 3, together with what the problem
+    says about the classes and V. (a) is proved for the class sums in the complex group algebra by the cosets of
+    V, as in Step 1; (b) shows that the families of grp.rows.class-numbers are exactly the solutions of the six
+    equations, and that these are the four different ones given; (c) shows that the irreducible characters are exactly
+    the four rows of the table, with the degrees from part (b) of grp.rows.class-numbers and the values wχ(e)/|C|.
+    The facts about single elements, among them the sizes of the classes and that the product of two different elements
+    of T is the third, are finite checks.

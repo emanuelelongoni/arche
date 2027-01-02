@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 /-!
 Certificate for the claim `m3` of `dev.ana.near.nested.nowhere-to-meet`, stated in the section
-"Four walls and no gap". `Metric.infDist v W` is the distance of `v` from `W`, the greatest lower
+"No gap in the wall". `Metric.infDist v W` is the distance of `v` from `W`, the greatest lower
 bound of the distances of `v` from the points of `W`.
 -/
 
@@ -12,7 +12,7 @@ namespace Arche.Developments.NowhereToMeet.Claim3
 
 open Metric
 
-/-- The claim `m3`, for real scalars and for all others with a multiplicative size. -/
+/-- The claim `m3`, for real scalars and for every normed field with its absolute value. -/
 theorem certificate {K V : Type*} [NormedField K] [NormedAddCommGroup V] [NormedSpace K V] {n : ℕ}
     (b : Module.Basis (Fin n) K V) (i : Fin n) (t : Fin n → K) :
     -- the distance of `t₁b₁ + ⋯ + tₙbₙ` from the span of the others is `|tᵢ|` times that of `bᵢ`

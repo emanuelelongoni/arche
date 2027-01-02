@@ -23,6 +23,19 @@ source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
 references: []
+requires:
+- atom: ana.quantum.state
+  capability: apply
+  reason: The probability of an outcome in $M$ is read as the square of the coefficient of $m$ in the measured state.
+- atom: lin.spectral.orthonormal-basis
+  capability: read
+  reason: The proof uses the orthonormal basis $e_1$ through $e_N$ and the coefficients of $s$ in it.
+- atom: grp.linear.rotation-and-reflection-composition-identities
+  capability: apply
+  reason: In the plane spanned by $l$ and $m$, the composition $DO$ is identified as a rotation, using the identities for rotations and reflections.
+- atom: ana.deriv.mean-inequality
+  capability: apply
+  reason: Applying the derivative bound to the sine on $[0,\theta]$ gives $\sin\theta\le\theta$.
 proves: ana.quantum.grover
 parts:
 - id: idea

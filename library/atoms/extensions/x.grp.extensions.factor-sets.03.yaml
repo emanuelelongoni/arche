@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The question requires $A$ to be a normal subgroup of $G$, so the definition of normality is needed.
+- atom: grp.cosets.index
+  capability: read
+  reason: The condition $[G:A]=2$ uses the index of a subgroup, whose definition must be known.

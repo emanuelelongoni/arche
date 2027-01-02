@@ -13,3 +13,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.free-product
+  capability: read
+  reason: The source of the homomorphisms to be counted is the free product $C_2 \ast C_3$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors $C_2$ and $C_3$ are cyclic groups.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question counts homomorphisms and those whose image is the whole target group.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The groups $S_3$ and $S_4$ are symmetric groups on three and four points.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The group $A_4$ is the alternating group on four points.

@@ -1,0 +1,20 @@
+id: comb.colours.round-robin
+kind: statement
+cluster: comb-colours
+status: draft
+title: Everybody against everybody
+gist: A tournament of n teams in which any two meet once needs n - 1 rounds for even n and n rounds for odd n.
+body: Let $n\ge2$ teams be given, and let any two of them play one game. In one round each team plays at most once.
+  The least number of rounds is $n-1$ if $n$ is even, and $n$ if $n$ is odd.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: The games are the edges of a graph.
+relations:
+- relation: illuminates
+  target: comb.chromatic.vizing
+  reason: Both numbers that the theorem allows occur for complete graphs.

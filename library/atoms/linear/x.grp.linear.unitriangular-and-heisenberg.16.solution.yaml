@@ -17,6 +17,19 @@ techniques: []
 references:
 - grp.linear.orders-of-unipotent-matrices
 - x.grp.linear.gl-and-sl.15
+requires:
+- atom: grp.linear.orders-of-unipotent-matrices
+  capability: apply
+  reason: Part 2 gives that $J_n$ over characteristic $p$ has order the least power of $p$ that is at least $n$.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The answer describes the exponent of $U_n(\mathbb{F}_p)$ through the definition of exponent.
+- atom: grp.foundations.exponent-and-element-orders
+  capability: apply
+  reason: The passage from the orders of all elements of $U_n(\mathbb{F}_p)$ to the exponent as the least power $p^e$ at least $n$ uses this link between exponent and element orders.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The group $U_n(\mathbb{F}_p)$ whose exponent is determined is the upper unitriangular group introduced there.
 annotations:
   technique_note:
   - None from the registry. Both parts read the order off the theorem.

@@ -21,3 +21,13 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: The task is about what an order isomorphism $f \colon P \to Q$ guarantees, including preservation and reflection of the order.
+- atom: grp.order.covering-and-hasse
+  capability: read
+  reason: The words that $y$ covers $x$ and that $f(y)$ covers $f(x)$ must be unfolded as strict comparability with nothing strictly between.
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: Lines A, D and F distinguish preserving the order from reflecting it, so the reader must know exactly what each direction asserts.

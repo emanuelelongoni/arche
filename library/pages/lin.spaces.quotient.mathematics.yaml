@@ -1,0 +1,85 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: market
+  place: the claim
+  claim: Let V = ℝ³, W the span of (4, −1, 0) and (0, 3, −1), p(x, y, z) = x + 4y + 12z. Then W = ker p, p is surjective,
+    V/W has dimension 1. If b is not in W, then for every v in V there is exactly one real t with v − tb in W. A linear
+    map q from V to ℝ is 0 on W if and only if it is a multiple of p. With b = (1, 0, 0) a cheese (0, 0, 1) gets the number
+    12, with b = (0, 1, 0) the number 3. The span of W and (10, 0, −1) contains (2, 0, 0) and is all of V, and then the
+    quotient has one element.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/QuotientPageA.lean
+    declaration: Arche.Drills.Claims.QuotientPageA.market
+    scope: 'The whole claim. That a cheese gets the number 12 or 3 is stated as: this t, and no other, puts (0, 0, 1)
+      − tb into W.'
+- id: no-other-way
+  place: the claim
+  claim: 'Let ~ be an equivalence relation on a vector space V over a field K such that v ~ v'' and u ~ u'' imply v +
+    u ~ v'' + u'' and rv ~ rv'' for all r in K. Then W = {w : w ~ 0} is a subspace, and v ~ v'' if and only if v − v''
+    is in W. In particular two such relations with the same W are equal.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/QuotientPageA.lean
+    declaration: Arche.Drills.Claims.QuotientPageA.no_other_way
+    scope: The whole claim, for every vector space over any field, in any dimension.
+- id: table
+  place: the table, and the drills below it
+  claim: (1) On K² the map (x, y) ↦ y is linear, onto K, with the kernel {y = 0}. (2) On the real polynomials p ↦ (p(1),
+    p'(1)) is linear and onto ℝ², and its kernel consists of the multiples of (x − 1)². (3) Restricting functions from
+    ℝ to ℝ to [0, 1] is linear and onto the functions [0, 1] → ℝ, and its kernel consists of the functions that are 0
+    on [0, 1]. (4) On the real n by n matrices A ↦ A − Aᵀ is linear, its kernel consists of the symmetric matrices, and
+    its image of all B with Bᵀ = −B. (5) The real sequences that are 0 from some place on are a subspace of all sequences.
+    In each of (1) to (4) V/W is isomorphic to the image.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/QuotientPageA.lean
+    declaration: Arche.Drills.Claims.QuotientPageA.table
+    scope: All five rows, the first over every field and the fourth for every n. In rows (1) to (4) the isomorphism goes
+      from the quotient by the kernel to the image of the map.
+- id: changed-words
+  place: the second table
+  claim: The integers are an additive subgroup of ℝ, and 0 − 1 is an integer but ½·0 − ½·1 is not. If S is a set of vectors
+    in V and U a subspace that contains S, then U contains the span of S, so that every linear map on V which is 0 on
+    S is 0 on the span. If C is a complement of W (V = W ⊕ C), then c ↦ c + W is an isomorphism from C to V/W, and C contains
+    exactly one vector of each coset.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/QuotientPageB.lean
+    declaration: Arche.Drills.Claims.QuotientPageB.changed_words
+    scope: The whole claim. The statements on the span and on the complement are proved over any field and in any dimension,
+      and the linear map may go to any vector space.
+- id: neighbours
+  place: neighbours
+  claim: For W = {0} the projection V → V/W is an isomorphism, for W = V the quotient has one element. There is no injective
+    additive map from ℤ/2ℤ to ℤ. The set of the vectors outside W does not contain 0. The map f(x, y) = (x + y, y) on
+    K² (K a field) fixes every (x, 0), carries every coset of W = {y = 0} onto itself, and is not the identity. If f from
+    V to V is linear with f(W) ⊆ W and V has finite dimension, then det f is the product of the determinants of f on W
+    and of the induced map on V/W. U ↦ U/W (the image of U in V/W) is a bijection from the subspaces U of V that contain
+    W to the subspaces of V/W.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/QuotientPageB.lean
+    declaration: Arche.Drills.Claims.QuotientPageB.neighbours
+    scope: All parts, over any field. Only the statement on the determinant assumes that V has finite dimension.
+- id: small-steps
+  place: problem
+  claim: Let f from V to V be linear over a field. There is a subspace W such that f(w) = w for all w in W and f carries
+    every coset v + W onto itself, if and only if f(f(v)) − 2f(v) + v = 0 for every v in V.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/QuotientPageB.lean
+    declaration: Arche.Drills.Claims.QuotientPageB.small_steps
+    scope: The whole claim, in both directions, over any field and in any dimension. That f carries a coset onto itself
+      is stated as an equality of sets.
+- id: in-the-end
+  place: problem
+  claim: Let V be the space of all real sequences, W the subspace of those that are 0 from some place on, and S(a)(n)
+    = a(n + 1). S is linear and surjective but not injective on V, S carries W into W, S(a) in W implies a in W, and the
+    induced map on V/W is bijective. The cosets of the sequences n ↦ n^k (k = 0, 1, 2, …) are independent, and V/W does
+    not have finite dimension.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/QuotientPageB.lean
+    declaration: Arche.Drills.Claims.QuotientPageB.in_the_end
+    scope: The whole claim. The cosets of all the powers together are proved to be linearly independent, and the power
+      with k = 0 is the sequence 1, 1, 1, and so on.

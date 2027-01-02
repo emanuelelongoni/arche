@@ -15,16 +15,31 @@ source:
 solves: x.grp.cosets.dedekind-law.08
 techniques:
 - atom: tech.ask-what-the-proof-used
-  citation: '[[tech.ask-what-the-proof-used]]: Proof A of the law is reread to find which hypothesis each
-    step uses.'
+  citation: '[[tech.ask-what-the-proof-used]]: the factor-recovery proof of the law is reread to find which hypothesis
+    each step uses.'
 references:
 - grp.cosets.dedekind-law.proof-chase-an-element
 - grp.cosets.product-fibres
 - tech.ask-what-the-proof-used
+requires:
+- atom: grp.cosets.set-product
+  capability: apply
+  reason: Part (a) proves $HK\cap L=H(K\cap L)$ for products of subsets and reads $x=hk$ with that definition, while part (b) uses $H+K$.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The proof uses that the subgroup $L$ is closed under products and contains $h^{-1}$, and part (b) shows what fails when these laws fail.
+- atom: grp.foundations.cancellation-solve-left
+  capability: apply
+  reason: From $x=hk$ one obtains $k=h^{-1}x$, which is the solution of $hk=x$ on the left.
 annotations:
   technique_note:
-  - '[[tech.ask-what-the-proof-used]]: Proof A of the law is reread to find which hypothesis each step
-    uses.'
+  - '[[tech.ask-what-the-proof-used]]: the factor-recovery proof of the law is reread to find which hypothesis each
+    step uses.'
   related_uses:
-  - '[[grp.cosets.dedekind-law.proof-chase-an-element]]; [[grp.cosets.product-fibres]], where the same
-    rearrangement is used for subgroups.'
+  - '[[grp.cosets.dedekind-law.proof-chase-an-element]]; [[grp.cosets.product-fibres]], where the same rearrangement
+    is used for subgroups.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B52.lean
+  declaration: Arche.Lessons.Sol.L1.B52.dedekind08
+  scope: Part (a) for every group, subgroup L and subsets H and K, and the counterexample in Z for (b). The remark
+    on which hypotheses the proof uses is not stated.

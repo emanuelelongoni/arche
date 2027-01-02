@@ -24,6 +24,28 @@ references:
 - grp.cosets.lagrange
 - grp.order.eg-centraliser-reverses-order
 - grp.order.eg-fixed-points-and-stabilisers
+requires:
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: The identity $C_G(A)=\bigcap_{a\in A} C_G(a)$, with $C_G(\varnothing)=G$, comes from the definition of the centraliser of a subset.
+- atom: grp.cosets.centraliser-sandwich
+  capability: apply
+  reason: For $x\notin Z(G)$ the solution uses that $C_G(x)$ contains $x$ and $Z(G)$ and is a proper subgroup of $G$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The values $Z(S_3)=\lbrace e\rbrace$, $Z(D_4)=\lbrace e,r^2\rbrace$ and $Z(Q_8)=\lbrace\pm1\rbrace$ are read against the definition of the centre $Z(G)$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The bounds on $C((1\,2))$, $C((1\,2\,3))$ and on the centralisers in $D_4$ and $Q_8$ use that a subgroup order divides the order of the finite group.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: read
+  reason: For $S_3$ the solution uses its centre, its transpositions and $A_3$, as recorded in that entry.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: read
+  reason: For $D_4$ the solution uses the centre $\lbrace e, r^2\rbrace$ and the behaviour of $r$, $s$ and their products.
+- atom: grp.zoo.q8-classes-and-centre
+  capability: read
+  reason: For $Q_8$ the solution uses $Z(Q_8)=\lbrace\pm1\rbrace$ and the fact that $i$, $j$ and $k$ do not commute with one another.
 annotations:
   technique_note:
   - None from the registry. The closed sets are built as intersections of the centralisers of single elements,

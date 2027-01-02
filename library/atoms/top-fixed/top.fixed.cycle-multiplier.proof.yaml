@@ -1,0 +1,52 @@
+id: top.fixed.cycle-multiplier.proof
+kind: proof
+cluster: top-fixed
+status: draft
+title: The chain rule round the cycle
+gist: Near the cycle a whole round multiplies the distance by nearly the absolute value of the product, and in between
+  it can grow only by a bounded factor.
+body: |-
+  *The argument*
+
+  *Step 1.* $f^m$ has the derivative $\lambda$ at $x_i$. By the chain rule and induction $f^j$ is differentiable at $x_i$ with the derivative $f'(x_i)f'(x_{i+1})\cdots f'(x_{i+j-1})$. For $j=m$ each point of the cycle occurs exactly once.
+
+  *Step 2.* If $|\lambda|<1$, there is $r_i>0$ such that $f^{km}(x)\to x_i$ for $k\to\infty$ if $|x-x_i|<r_i$, and if $|\lambda|>1$, then $x_i$ is repelling for $f^m$. This is [[top.fixed.multiplier]] for the fixed point $x_i$ of $f^m$. It proves (c).
+
+  *Step 3.* If $|\lambda|<1$ and $|x-x_i|<r_i$, then $|f^n(x)-x_{i+n}|\to0$. Let $0\le j<m$. The function $f^j$ is differentiable at $x_i$, so it is continuous there. By Step 2 $f^{km+j}(x)=f^j(f^{km}(x))\to f^j(x_i)=x_{i+j}$ for $k\to\infty$. This holds for each of the $m$ values of $j$, and every $n$ is $km+j$ with one of them. For (b) let $r$ be the least of the numbers $r_i$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.fixed.cycle-multiplier
+requires:
+- atom: ana.deriv.chain
+  capability: apply
+  reason: The derivative of a composite is a product.
+- atom: top.fixed.multiplier
+  capability: apply
+  reason: Use the theorem for the function $f^m$.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $f^m$ has the derivative $\lambda$ at $x_i$.
+  title: The derivative of a round
+- id: s2
+  output: If $|\lambda|<1$, there is $r_i>0$ such that $f^{km}(x)\to x_i$ for $k\to\infty$ if $|x-x_i|<r_i$, and
+    if $|\lambda|>1$, then $x_i$ is repelling for $f^m$.
+  title: Whole rounds
+  after:
+  - s1
+- id: s3
+  output: If $|\lambda|<1$ and $|x-x_i|<r_i$, then $|f^n(x)-x_{i+n}|\to0$.
+  title: The steps between
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N14Fixed/Multiplier.lean
+  declaration: Arche.Lessons.Next.N14Fixed.Multiplier.cycle_multiplier
+  scope: 'Parts (a), (b) and (c) for a cycle given as an injective family of m points indexed by the integers modulo
+    m, m positive. As in the prose: the chain rule and induction for f^j, the theorem on the multiplier for f^m,
+    continuity of f^j at the times km+j, and the least of the radii; that the points are distinct is a hypothesis
+    that the proof does not use.'

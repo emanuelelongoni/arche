@@ -27,6 +27,28 @@ references:
 - grp.pgroups.order-p-cubed
 - tech.class-equation
 - x.grp.pgroups.centre.13
+requires:
+- atom: grp.pgroups.class-sizes-powers-of-p
+  capability: apply
+  reason: It gives the powers-of-$p$ restriction and the bound $p^{n-2}$ on non-central class sizes used to reject (b) and (c).
+- atom: grp.cosets.class-size-is-index
+  capability: apply
+  reason: It says a class size is an index of a centraliser, which is the first reason given against (a).
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Applied to centralisers, it makes each class size divide the group order, ruling out the $2$ in (a).
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: A group of order $p^2$ is abelian, so a group of order $25$ has no non-central classes.
+- atom: grp.zoo.q8-versus-d4
+  capability: apply
+  reason: The theorem gives that $Q_8$ and $D_4$ have the class sizes needed to realize (d).
+- atom: grp.pgroups.eg-c2-times-d4
+  capability: apply
+  reason: The example gives the class equation of $C_2\times D_4$, realizing (f).
+- atom: grp.cosets.centraliser-sandwich
+  capability: apply
+  reason: It makes the centraliser contain both the centre and the element itself, giving the direct contradiction in (b).
 annotations:
   technique_note:
   - '[[tech.class-equation]].'

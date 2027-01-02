@@ -1,0 +1,19 @@
+id: ana.ends.one-end
+kind: statement
+cluster: ana-ends
+status: draft
+title: Held at one end, a motion is free
+gist: Value and slope at one point fix a solution on the whole interval, and every value and slope is possible.
+body: |-
+  Let $p,q$ be as in [[ana.ends.problem]], let $f:[a,b]\to\mathbb C$ be continuous, let $c\in[a,b]$ and $A,B\in\mathbb C$. There is exactly one function $u:[a,b]\to\mathbb C$ with a continuous second derivative and
+  $$-(pu')'+qu=f,\qquad u(c)=A,\qquad u'(c)=B.$$
+
+  So the solutions of $-(pu')'+qu=0$ form a vector space of dimension $2$. Those that also satisfy a given condition $\alpha u(a)+\beta u'(a)=0$, with $\alpha,\beta$ not both $0$, form a space of dimension $1$. If $\alpha$ and $\beta$ are real, this space contains a real function that is not $0$.
+source:
+  path: docs/proposals/levels/designs/two-ends.yaml
+  original: true
+references: []
+requires:
+- atom: ana.ends.problem
+  capability: read
+  reason: Know the equation.

@@ -3,11 +3,11 @@ kind: proof
 cluster: ana-inequalities
 status: draft
 title: One inequality for the exponential, used n times
-gist: The line through the point (0,1) with slope one stays below the exponential, and the slopes add up to zero.
+gist: The line y = 1 + x never lies above the exponential, and the relative deviations from the mean add up to zero.
 body: |-
   *The idea*
 
-  Measure each number by its quotient with the mean, $a_i/S=1+x_i$. Then the $x_i$ have sum $0$. The bound $1+x\le e^x$ turns the product into the exponential of that sum.
+  If the mean $S$ is positive, measure each number by its quotient with the mean, $a_i/S=1+x_i$. Then the $x_i$ have sum $0$. The bound $1+x\le e^x$ turns the product into the exponential of that sum.
 
   *The argument*
 
@@ -20,12 +20,19 @@ body: |-
 
   *Remarks*
 
-  The proof uses no induction and treats all $n$ numbers alike. The same argument with weights $w_i\ge0$ of sum $1$ gives $a_1^{w_1}\cdots a_n^{w_n}\le w_1a_1+\cdots+w_na_n$ for positive $a_i$.
+  The proof uses no induction and treats all $n$ numbers alike. The same argument with weights $w_i\ge0$ of sum $1$ gives $a_1^{w_1}\cdots a_n^{w_n}\le w_1a_1+\cdots+w_na_n$ for positive $a_i$. There $S$ is the weighted mean on the right, and the inequality for $a_i/S$ is raised to the power $w_i$ before one multiplies.
 source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
 references: []
 proves: ana.ineq.amgm
+techniques:
+- atom: tech.compare-with-a-known-one
+  citation: 'Each quotient of a number and the mean is $1+x_i$, and it is at most $e^{x_i}$. The product of these
+    upper bounds is easy: the $x_i$ add up to $0$, so it is $1$.'
+  distance: 2
+  span:
+  - s1
 requires:
 - atom: ana.ineq.exponential-tangent
   capability: apply
@@ -53,10 +60,12 @@ hypotheses:
 - hypothesis: All $a_i\ge0$.
   used_in:
   - s1
+  - s2
   - s3
 - hypothesis: $n\ge1$.
   used_in:
   - s1
+  - s3
 lean:
   path: lean/Arche/Lessons/Inequalities/Means.lean
   declaration: Arche.Lessons.Inequalities.Means.exponential

@@ -21,3 +21,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.order.well-defined-map
+  capability: read
+  reason: Each rule is given on residue classes and asked whether it determines a map, so the well-definedness criterion is needed.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The notation such as $[x]_4$ and the sets $\mathbb{Z}/4$ and $\mathbb{Z}/12$ come from residue classes modulo the numbers named.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: Part (g) uses powers $2^x$ modulo $5$ and $7$ for arbitrary integer representatives.

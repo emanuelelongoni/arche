@@ -18,6 +18,16 @@ refutes: grp.actions.false-largest-prime-index-is-normal
 references:
 - grp.actions.smallest-prime-index
 - grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The witness checks that $\lbrace e, s \rbrace$ has index $5$ in $D_5$, so the index of a subgroup is used.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conjugate $rsr^{-1}=r^2s$ is neither $e$ nor $s$, so it lies outside $H=\lbrace e,s\rbrace$; the condition $g h g^{-1}\in H$ defining normality is what is checked.
+- atom: grp.products.dihedral-as-semidirect
+  capability: state
+  reason: The witness reads $D_5$ with a rotation $r$ of order $5$ and a reflection $s$ satisfying $sr = r^{-1}s$, as described for dihedral groups.
 title: A reflection in the dihedral group of order 10
 gist: One reflection of $D_5$ generates a subgroup of index $5$ that a rotation conjugates to another
   reflection's subgroup.

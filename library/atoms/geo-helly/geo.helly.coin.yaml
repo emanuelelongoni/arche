@@ -1,0 +1,22 @@
+id: geo.helly.coin
+kind: statement
+cluster: geo-helly
+status: draft
+title: A shape that covers any few points covers all
+gist: If a coin can cover any three points of a cloud in the plane, it can cover the whole cloud.
+body: |-
+  Let $K\subseteq\mathbb R^n$ be compact, convex and not empty, and let $S\subseteq\mathbb R^n$, possibly infinite. If every subset of $S$ with at most $n+1$ points lies in a set $x+K$ with $x\in\mathbb R^n$, then all of $S$ lies in one set $x+K$.
+
+  For example $K$ can be a closed ball of a radius $r\ge0$ around $0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.convex.helly
+  capability: apply
+  reason: Few convex sets decide about a common point.
+relations:
+- relation: specialises
+  target: geo.convex.helly
+  reason: The convex sets are the places from which one point is covered.

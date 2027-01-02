@@ -22,9 +22,23 @@ references:
 - grp.zoo.d4
 - grp.zoo.pair-triangle-and-binary-plane
 - grp.zoo.s3-subgroup-lattice
+requires:
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The identity, the four products and the inverses are checked against the subgroup test for $S_i=\lbrace e,\sigma_i\rbrace$.
+- atom: grp.zoo.pair-triangle-and-binary-plane
+  capability: apply
+  reason: Its first case defines each $\sigma_k$ as the reflection in the line through corner $k$ and the centre, so applying $\sigma_k$ twice is the identity.
 annotations:
   technique_note:
   - None from the registry. The solution applies the subgroup test directly to a set with two elements.
   related_uses:
-  - For any element $x$ with $x^2 = e$ and $x \ne e$, $\lbrace e, x \rbrace$ is a subgroup of order $2$
-    in the same way; this is how the subgroups of order $2$ of $D_4$ are listed ([[grp.zoo.d4]]).
+  - For any element $x$ with $x^2 = e$ and $x \ne e$, $\lbrace e, x \rbrace$ is a subgroup of order $2$ in the same
+    way; this is how the subgroups of order $2$ of $D_4$ are listed ([[grp.zoo.d4]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B31.lean
+  declaration: Arche.Lessons.Sol.L8.B31.reflection_subgroups
+  scope: The three reflections of the triangle with corners the cube roots of unity, as linear isometries of the
+    complex plane, fix one corner and swap the other two, are involutions other than the identity, and each generates
+    with the identity a subgroup of order 2. The match of these subgroups with those in the lattice of S_3 is not
+    stated separately.

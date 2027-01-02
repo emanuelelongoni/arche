@@ -13,6 +13,16 @@ source:
 references:
 - grp.pgroups.eg-groups-of-order-8
 - grp.pgroups.order-p-squared-classification
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The claim compares the number of elements of each order, so orders of elements must be understood.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The conclusion speaks of two groups being isomorphic, so the definition of isomorphism is part of the statement.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The groups in the claim have order $p^3$, so group order is directly used.
 relations:
 - relation: contrasts-with
   target: grp.pgroups.order-p-squared-classification

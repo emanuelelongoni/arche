@@ -1,0 +1,252 @@
+import Arche.Lessons.Presentations.Balanced
+import Mathlib.Algebra.Quaternion
+
+/-!
+# Hamilton's line without the minus one
+
+The theorem grp.obey.hamilton. The group `Q₈` is the group of the eight quaternions
+`±1, ±i, ±j, ±k`.
+-/
+
+namespace Arche.Lessons.Next.N2Obey.Hamilton
+open Quaternion
+
+section
+variable {G : Type*} [Group G] {i j k : G}
+
+/-- Step 1. The line gives `i j = k` and `j k = i`. -/
+lemma cancel (h1 : i ^ 2 = j ^ 2) (h2 : j ^ 2 = k ^ 2) (h3 : k ^ 2 = i * j * k) :
+    i * j = k ∧ j * k = i := by
+  constructor
+  · rw [sq] at h3; exact (mul_right_cancel h3).symm
+  · have : i * i = i * (j * k) := by rw [← sq, h1, h2, h3, mul_assoc]
+    exact (mul_left_cancel this).symm
+
+/-- Step 1. `i j i⁻¹ = j⁻¹`, and `j² = j⁻²`. -/
+lemma turn (hij : j * (i * j) = i) (h1 : i ^ 2 = j ^ 2) : i * j * i⁻¹ = j⁻¹ ∧ j ^ 4 = 1 := by
+  have c : i * j * i⁻¹ = j⁻¹ := by
+    rw [mul_inv_eq_iff_eq_mul, eq_inv_mul_iff_mul_eq]; exact hij
+  refine ⟨c, ?_⟩
+  have e : j ^ 2 = (j ^ 2)⁻¹ := by
+    calc j ^ 2 = i * i ^ 2 * i⁻¹ := by rw [← h1]; group
+      _ = i * j ^ 2 * i⁻¹ := by rw [h1]
+      _ = (i * j * i⁻¹) ^ 2 := by rw [conj_pow]
+      _ = _ := by rw [c, inv_pow]
+  calc j ^ 4 = j ^ 2 * j ^ 2 := by rw [← pow_add]
+    _ = j ^ 2 * (j ^ 2)⁻¹ := by rw [← e]
+    _ = 1 := mul_inv_cancel _
+
+/-- Part (a): the common value `z` satisfies `z² = e`. -/
+theorem square (h1 : i ^ 2 = j ^ 2) (h2 : j ^ 2 = k ^ 2) (h3 : k ^ 2 = i * j * k) :
+    (i * j * k) ^ 2 = 1 := by
+  obtain ⟨a, b⟩ := cancel h1 h2 h3
+  rw [← h3, ← h2, ← pow_mul]
+  exact (turn (by rw [a, b]) h1).2
+end
+
+/-! ### The two presentations -/
+
+/-- The relators of `i² = j² = k² = i j k`. -/
+def relsP : Set (FreeGroup (Fin 3)) :=
+  {.of 0 ^ 2 * (.of 1 ^ 2)⁻¹, .of 1 ^ 2 * (.of 2 ^ 2)⁻¹, .of 2 ^ 2 * (.of 0 * .of 1 * .of 2)⁻¹}
+/-- The group `P = ⟨i, j, k | i² = j² = k² = i j k⟩`. -/
+abbrev P := PresentedGroup relsP
+/-- The generators `i`, `j`, `k` of `P`. -/
+def p (t : Fin 3) : P := PresentedGroup.of t
+
+lemma p1 : p 0 ^ 2 = p 1 ^ 2 := mul_inv_eq_one.1
+  (PresentedGroup.one_of_mem (rels := relsP) (x := .of 0 ^ 2 * (.of 1 ^ 2)⁻¹) (by simp [relsP]))
+lemma p2 : p 1 ^ 2 = p 2 ^ 2 := mul_inv_eq_one.1
+  (PresentedGroup.one_of_mem (rels := relsP) (x := .of 1 ^ 2 * (.of 2 ^ 2)⁻¹) (by simp [relsP]))
+lemma p3 : p 2 ^ 2 = p 0 * p 1 * p 2 := mul_inv_eq_one.1
+  (PresentedGroup.one_of_mem (rels := relsP) (x := .of 2 ^ 2 * (.of 0 * .of 1 * .of 2)⁻¹)
+    (by simp [relsP]))
+
+/-- The relators of `a² = b² = (a b)²`. -/
+def relsQ : Set (FreeGroup (Fin 2)) :=
+  {.of 0 ^ 2 * (.of 1 ^ 2)⁻¹, .of 1 ^ 2 * ((.of 0 * .of 1) ^ 2)⁻¹}
+/-- The group `Q = ⟨a, b | a² = b² = (a b)²⟩`. -/
+abbrev Q := PresentedGroup relsQ
+/-- The generators `a`, `b` of `Q`. -/
+def q (t : Fin 2) : Q := PresentedGroup.of t
+
+lemma q1 : q 0 ^ 2 = q 1 ^ 2 := mul_inv_eq_one.1
+  (PresentedGroup.one_of_mem (rels := relsQ) (x := .of 0 ^ 2 * (.of 1 ^ 2)⁻¹) (by simp [relsQ]))
+lemma q2 : q 1 ^ 2 = (q 0 * q 1) ^ 2 := mul_inv_eq_one.1
+  (PresentedGroup.one_of_mem (rels := relsQ) (x := .of 1 ^ 2 * ((.of 0 * .of 1) ^ 2)⁻¹)
+    (by simp [relsQ]))
+
+/-- The homomorphism `P → H` for three elements that obey the line. -/
+def fromP {H : Type*} [Group H] (i j k : H) (h1 : i ^ 2 = j ^ 2) (h2 : j ^ 2 = k ^ 2)
+    (h3 : k ^ 2 = i * j * k) : P →* H :=
+  PresentedGroup.toGroup (f := ![i, j, k]) (by
+    rintro r (rfl | rfl | rfl)
+    · simp [h1]
+    · simp [h2]
+    · simp [h3])
+
+/-- The homomorphism `Q → H` for two elements with `a² = b² = (a b)²`. -/
+def fromQ {H : Type*} [Group H] (a b : H) (h1 : a ^ 2 = b ^ 2) (h2 : b ^ 2 = (a * b) ^ 2) : Q →* H :=
+  PresentedGroup.toGroup (f := ![a, b]) (by
+    rintro r (rfl | rfl)
+    · simp [h1]
+    · simp [h2])
+
+/-- Step 2: `P` and `Q` are isomorphic, `i ↦ a`, `j ↦ b`, `k ↦ a b`. -/
+def PQ : P ≃* Q :=
+  have k : p 0 * p 1 = p 2 := (cancel p1 p2 p3).1
+  MonoidHom.toMulEquiv
+    (fromP (q 0) (q 1) (q 0 * q 1) q1 q2 (sq _))
+    (fromQ (p 0) (p 1) p1 (by rw [k, p2]))
+    (PresentedGroup.ext (by
+      intro t
+      fin_cases t
+      · rfl
+      · rfl
+      · exact (map_mul (fromQ (p 0) (p 1) p1 (by rw [k, p2])) (q 0) (q 1)).trans k))
+    (PresentedGroup.ext (Fin.forall_fin_two.2 ⟨rfl, rfl⟩))
+
+/-! ### The eight quaternions -/
+
+/-- A quaternion `u` with `u u = -1` as a unit. -/
+def unit (u : ℍ[ℝ]) (h : u * u = -1) : ℍ[ℝ]ˣ := ⟨u, -u, by simp [h], by simp [h]⟩
+
+/-- The quaternion `i`. -/
+def I : ℍ[ℝ]ˣ := unit ⟨0, 1, 0, 0⟩ (by ext <;> simp)
+/-- The quaternion `j`. -/
+def J : ℍ[ℝ]ˣ := unit ⟨0, 0, 1, 0⟩ (by ext <;> simp)
+/-- The quaternion `k`. -/
+def K : ℍ[ℝ]ˣ := unit ⟨0, 0, 0, 1⟩ (by ext <;> simp)
+
+lemma sqI : I ^ 2 = -1 := by apply Units.ext; ext <;> simp [I, unit, sq]
+lemma sqJ : J ^ 2 = -1 := by apply Units.ext; ext <;> simp [J, unit, sq]
+lemma sqK : K ^ 2 = -1 := by apply Units.ext; ext <;> simp [K, unit, sq]
+lemma IJ : I * J = K := by apply Units.ext; ext <;> simp [I, J, K, unit]
+
+/-- The group `Q₈`, generated by `i` and `j`; `eight` lists its elements. -/
+def Q8 : Subgroup ℍ[ℝ]ˣ := Subgroup.closure {I, J}
+
+/-- The list `±1, ±i, ±j, ±k`. -/
+def list : Fin 8 → ℍ[ℝ]ˣ := ![1, -1, I, -I, J, -J, K, -K]
+
+lemma list_injective : Function.Injective list := by
+  let c : ℍ[ℝ]ˣ → ℝ := fun u => u.1.re + 2 * u.1.imI + 3 * u.1.imJ + 4 * u.1.imK
+  have : ∀ s, c (list s) = ![1, -1, 2, -2, 3, -3, 4, -4] s := by
+    intro s; fin_cases s <;> simp [c, list, I, J, K, unit]
+  intro s t e
+  have e := congrArg c e
+  rw [this, this] at e
+  revert e
+  fin_cases s <;> fin_cases t <;> simp <;> norm_num
+
+lemma list_mem (s : Fin 8) : list s ∈ Q8 := by
+  have i : I ∈ Q8 := Subgroup.subset_closure (by simp)
+  have j : J ∈ Q8 := Subgroup.subset_closure (by simp)
+  have k : K ∈ Q8 := IJ ▸ mul_mem i j
+  have m : (-1 : ℍ[ℝ]ˣ) ∈ Q8 := sqI ▸ pow_mem i 2
+  have neg {u : ℍ[ℝ]ˣ} (h : u ∈ Q8) : -u ∈ Q8 := by
+    have := mul_mem m h; rwa [neg_one_mul] at this
+  fin_cases s
+  exacts [one_mem _, m, i, neg i, j, neg j, k, neg k]
+
+/-- The cited isomorphism `Q ≅ Q₈` with `a ↦ i`, `b ↦ j`. In `Q` we have `b a b⁻¹ = a⁻¹`, so `Q` has at
+most the eight elements of `⟨a, b | a² = b², b a b⁻¹ = a⁻¹⟩`, and `Q₈` has eight different ones. -/
+theorem quaternion_presentation : Finite Q8 ∧ Nat.card Q8 = 8 ∧
+    ∃ f : Q ≃* Q8, (f (q 0) : ℍ[ℝ]ˣ) = I ∧ (f (q 1) : ℍ[ℝ]ˣ) = J := by
+  have c8 := Presentations.Balanced.quaternion.2.1
+  have fin : Finite Presentations.Balanced.Q := Nat.finite_of_card_ne_zero (by rw [c8]; norm_num)
+  have conj : q 0 * q 1 * q 0 * (q 1)⁻¹ = 1 := by
+    have h : q 0 * q 1 * q 0 * q 1 = q 1 * q 1 := by
+      have := q2; rw [sq, sq] at this; rw [this]; group
+    rw [mul_inv_eq_one]; exact mul_right_cancel h
+  let g : Presentations.Balanced.Q →* Q := PresentedGroup.toGroup (f := q) (by
+    rintro _ ⟨t, rfl⟩
+    revert t
+    refine Fin.forall_fin_two.2 ⟨?_, ?_⟩
+    · simp [Presentations.Balanced.quat, q1]
+    · simpa [Presentations.Balanced.quat] using conj)
+  have sg : Function.Surjective g := by
+    rw [← MonoidHom.range_eq_top, eq_top_iff, ← PresentedGroup.closure_range_of,
+      Subgroup.closure_le]
+    rintro _ ⟨t, rfl⟩
+    exact ⟨PresentedGroup.of t, PresentedGroup.toGroup.of _⟩
+  let i : Q8 := ⟨I, Subgroup.subset_closure (by simp)⟩
+  let j : Q8 := ⟨J, Subgroup.subset_closure (by simp)⟩
+  let f : Q →* Q8 := fromQ i j
+    (Subtype.ext (by change I ^ 2 = J ^ 2; rw [sqI, sqJ]))
+    (Subtype.ext (by change J ^ 2 = (I * J) ^ 2; rw [IJ, sqJ, sqK]))
+  have f0 : f (q 0) = i := PresentedGroup.toGroup.of _
+  have f1 : f (q 1) = j := PresentedGroup.toGroup.of _
+  have sf : Function.Surjective f := by
+    have : Q8 ≤ f.range.map Q8.subtype := by
+      refine (Subgroup.closure_le _).2 ?_
+      rintro _ (rfl | rfl)
+      · exact ⟨i, ⟨q 0, f0⟩, rfl⟩
+      · exact ⟨j, ⟨q 1, f1⟩, rfl⟩
+    intro y
+    obtain ⟨y', h, e⟩ := this y.2
+    obtain rfl : y' = y := Subtype.ext e
+    exact h
+  have finQ : Finite Q := Finite.of_surjective g sg
+  have fin8 : Finite Q8 := Finite.of_surjective f sf
+  have le1 : Nat.card Q ≤ 8 := c8 ▸ Nat.card_le_card_of_surjective g sg
+  have le2 : Nat.card Q8 ≤ Nat.card Q := Nat.card_le_card_of_surjective f sf
+  have ge : 8 ≤ Nat.card Q8 := by
+    have := Nat.card_le_card_of_injective (fun s => (⟨list s, list_mem s⟩ : Q8))
+      fun s t e => list_injective (congrArg Subtype.val e)
+    simpa using this
+  refine ⟨fin8, by omega, MulEquiv.ofBijective f ((Nat.bijective_iff_surjective_and_card f).2
+    ⟨sf, by omega⟩), congrArg Subtype.val f0, congrArg Subtype.val f1⟩
+
+/-- The elements of `Q₈` are `±1, ±i, ±j, ±k`. -/
+theorem eight : (Q8 : Set ℍ[ℝ]ˣ) = {1, -1, I, -I, J, -J, K, -K} := by
+  obtain ⟨fin, c, -⟩ := quaternion_presentation
+  have r : Set.range list = {1, -1, I, -I, J, -J, K, -K} := by
+    ext u; simp [list]; tauto
+  rw [← r]
+  symm
+  apply Set.eq_of_subset_of_ncard_le
+  · rintro _ ⟨s, rfl⟩; exact list_mem s
+  · rw [Set.ncard_range_of_injective list_injective]
+    have : (Q8 : Set ℍ[ℝ]ˣ).ncard = 8 := c
+    rw [this]; simp
+  · exact Set.toFinite (Q8 : Set ℍ[ℝ]ˣ)
+
+/-- The group `C₂ × C₂`. -/
+abbrev V := Multiplicative (ZMod 2) × Multiplicative (ZMod 2)
+
+/-- grp.obey.hamilton.proof. Hamilton's numbers satisfy `i² = j² = k² = i j k = -1`.
+(a) If three elements of a group satisfy `i² = j² = k² = i j k`, the common value `z` has `z² = 1`.
+(b) The group `⟨i, j, k | i² = j² = k² = i j k⟩` is isomorphic to `Q₈ = {±1, ±i, ±j, ±k}`, and `i, j, k`
+go to the elements with the same names.
+The last part is the remark: the three elements of order two of `C₂ × C₂` obey the line with `z = 1`,
+and they do not generate a group isomorphic to `Q₈`. -/
+theorem hamilton :
+    (I ^ 2 = -1 ∧ J ^ 2 = -1 ∧ K ^ 2 = -1 ∧ I * J * K = -1) ∧
+    (∀ (G : Type*) [Group G] (i j k : G), i ^ 2 = j ^ 2 → j ^ 2 = k ^ 2 → k ^ 2 = i * j * k →
+      (i * j * k) ^ 2 = 1) ∧
+    ((Q8 : Set ℍ[ℝ]ˣ) = {1, -1, I, -I, J, -J, K, -K} ∧ Nat.card Q8 = 8 ∧
+      ∃ f : P ≃* Q8, (f (p 0) : ℍ[ℝ]ˣ) = I ∧ (f (p 1) : ℍ[ℝ]ˣ) = J ∧ (f (p 2) : ℍ[ℝ]ˣ) = K) ∧
+    (∃ i j k : V, (∀ v : V, orderOf v = 2 ↔ v = i ∨ v = j ∨ v = k) ∧ i ≠ j ∧ j ≠ k ∧ i ≠ k ∧
+      i ^ 2 = 1 ∧ j ^ 2 = 1 ∧ k ^ 2 = 1 ∧ i * j * k = 1 ∧
+      IsEmpty (Subgroup.closure {i, j, k} ≃* Q8)) := by
+  obtain ⟨-, c, f, f0, f1⟩ := quaternion_presentation
+  refine ⟨⟨sqI, sqJ, sqK, by rw [IJ, ← sq, sqK]⟩, fun G _ i j k => square,
+    ⟨eight, c, PQ.trans f, f0, f1, ?_⟩, ?_⟩
+  · change (f (PQ (p 2)) : ℍ[ℝ]ˣ) = K
+    have : PQ (p 2) = q 0 * q 1 := rfl
+    rw [this, map_mul, Subgroup.coe_mul, f0, f1, IJ]
+  · refine ⟨(.ofAdd 1, 1), (1, .ofAdd 1), (.ofAdd 1, .ofAdd 1), ?_, by decide, by decide, by decide,
+      by decide, by decide, by decide, by decide, ⟨fun e => ?_⟩⟩
+    · intro v
+      rw [orderOf_eq_prime_iff]
+      revert v; decide
+    · have h := Subgroup.card_le_card_group (Subgroup.closure
+        {((.ofAdd 1, 1) : V), (1, .ofAdd 1), (.ofAdd 1, .ofAdd 1)})
+      rw [Nat.card_congr e.toEquiv, c] at h
+      have v : Nat.card V = 4 := by simp
+      change 8 ≤ Nat.card V at h
+      rw [v] at h
+      norm_num at h
+
+end Arche.Lessons.Next.N2Obey.Hamilton

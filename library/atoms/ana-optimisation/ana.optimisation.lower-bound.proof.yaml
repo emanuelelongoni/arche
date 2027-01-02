@@ -22,6 +22,22 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: ana.optimisation.convex
+  capability: read
+  reason: The proof works with a convex, $L$-smooth function and its minimum, so the definition of these bounds is used.
+- atom: lin.spectral.real-spectral
+  capability: apply
+  reason: The symmetric matrix of second derivatives is diagonalised along perpendicular axes by the real spectral theorem.
+- atom: lin.spectral.positive
+  capability: apply
+  reason: Applying the positivity criterion to $A$ and to $4I-A$ makes every eigenvalue $\lambda$ of $A$ satisfy $0\le\lambda\le4$, so the eigenvalues of $\frac L4A$ lie between $0$ and $L$.
+- atom: lin.spaces.span-closure
+  capability: read
+  reason: The iterates $x_j$ lie in the span of the earlier gradients, so a linear combination can acquire no coordinate beyond the earlier ones.
+- atom: ana.gamma.bernoulli
+  capability: apply
+  reason: The estimate uses the formula for the sum of the first $n$ squares, which comes from the Bernoulli-number formulas.
 proves: ana.optimisation.lower-bound
 parts:
 - id: idea

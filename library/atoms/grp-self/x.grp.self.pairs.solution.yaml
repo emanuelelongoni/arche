@@ -1,0 +1,43 @@
+id: x.grp.self.pairs.solution
+kind: solution
+cluster: grp-self
+status: draft
+title: An element and its inverse stay together
+gist: An element that differs from its inverse can have no third partner, so the group is a product of groups of
+  order two or has order three.
+body: |-
+  **Answer.** Exactly the groups $C_2^n$ with $n\ge0$, and $C_3$.
+
+  *Step 1.* Suppose that $x\ne x^{-1}$ for some $x\in G$. If there were an element $y$ different from $e$, $x$ and $x^{-1}$, then some automorphism would send $x$ to $x$ and $x^{-1}$ to $y$. But an automorphism that fixes $x$ also fixes $x^{-1}$. So $G=\{e,x,x^{-1}\}$, a group of order $3$.
+
+  *Step 2.* Otherwise $x^2=e$ for all $x$. Then $xy=(xy)^{-1}=y^{-1}x^{-1}=yx$, so $G$ is abelian. By [[grp.pgroups.elementary-abelian]] it is a vector space over $\mathbb F_2$, and $G\cong C_2^n$.
+
+  *Step 3.* In $C_3$ the only pairs are $(x,x^{-1})$ and $(x^{-1},x)$, and inversion exchanges them. In $C_2^n$ two different vectors $x,y\ne0$ are linearly independent, because the only multiples of $x$ are $0$ and $x$. By [[grp.order.basis-exists]] $x,y$ and also $x',y'$ are the first two vectors of a basis. The linear map that sends the first basis to the second does what is asked. For $n\le1$ there are no pairs. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.grp.self.pairs
+requires:
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: If every element is its own inverse, the group is a vector space over the field with two elements.
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: Two independent vectors are part of a basis.
+steps:
+- id: s1
+  output: Suppose that $x\ne x^{-1}$ for some $x\in G$.
+  title: An element of order larger than two
+- id: s2
+  output: Otherwise $x^2=e$ for all $x$.
+  title: All squares are trivial
+- id: s3
+  output: In $C_3$ the only pairs are $(x,x^{-1})$ and $(x^{-1},x)$, and inversion exchanges them.
+  title: These groups have the property
+lean:
+  path: lean/Arche/Lessons/Next/N2Self/Pairs.lean
+  declaration: Arche.Lessons.Next.N2Self.Pairs.solution
+  scope: For finite groups the property holds exactly for the groups isomorphic to C_2^n with n >= 0 or to C_3.
+    The steps are those of the prose; the case n <= 1 is not treated apart, because the argument with independent
+    vectors covers it.

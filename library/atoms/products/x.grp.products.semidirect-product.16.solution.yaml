@@ -25,6 +25,28 @@ references:
 - grp.products.semidirect-inverse-and-powers
 - grp.sylow.order-pq-structure
 - tech.count-elements-by-order
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The opening check that the group is defined uses that the twist is a unit and has $q$-th power $1$.
+- atom: grp.products.semidirect-structure
+  capability: apply
+  reason: The pairs $(x,0)$ form the coordinate copy of a group of order $p$.
+- atom: grp.products.semidirect-inverse-and-powers
+  capability: apply
+  reason: The power formula produces $(x,j)^q$ with second coordinate $0$ and first coordinate the sum over powers of the twist.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The facts that the twist has order $q$ and that $j$ is nonzero imply the twist raised to $j$ is not the identity.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Once $(x,j)^q=(0,0)$ and $(x,j)$ is not the identity, primality of $q$ forces its order to be $q$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Every non-identity element of the order-$p$ coordinate copy has order $p$.
+- atom: grp.foundations.units-mod-prime-cyclic
+  capability: apply
+  reason: Modulo the prime $p$ there are $p-1$ units, hence every non-zero residue such as the twist minus one is invertible.
 annotations:
   packaging:
   - 'Direct: a power is computed with a geometric sum.'

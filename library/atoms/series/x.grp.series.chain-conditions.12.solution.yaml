@@ -24,6 +24,22 @@ techniques:
 references:
 - grp.zoo.affine-group-of-fp
 - tech.identify-a-quotient-by-a-surjection
+requires:
+- atom: grp.series.eg-two-generator-group-of-maps-of-q
+  capability: apply
+  reason: Parts (a), (b) and (d) use the composition rule and point 4 of the example, including the normal subgroups inside $A$ and the integers in $mR$.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: Part (c) uses unique factorisation in reading $45 = 3^2 \cdot 5$ as three prime factors with multiplicity.
+- atom: nt.division.linear-congruence
+  capability: apply
+  reason: Part (d) uses that $2^n u \equiv 1 \pmod{45}$ has an integer solution because $2$ is coprime to $45$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Part (d) treats $R/45R$ as a quotient group and uses that its order is the index of $45R$ in $R$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Part (d) identifies $R/45R$ with $\mathbb{Z}/45\mathbb{Z}$ by computing the kernel and image of $\mathbb{Z} \to R/45R$.
 annotations:
   technique_note:
   - '[[tech.identify-a-quotient-by-a-surjection]] in (d). Parts (a) to (c) compute with the composition

@@ -23,6 +23,28 @@ references:
 - grp.zoo.d4
 - grp.zoo.q8
 - tech.count-elements-by-order
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The first group is written additively as pairs $(a, b)$ in $C_4 \times C_2$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normality is tested by conjugating the order-$2$ subgroups, for example $r (r^i s) r^{-1} = r^{i+2} s$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It restricts the possible element and subgroup orders used in listing the subgroups of $C_4 \times C_2$, $D_4$ and $Q_8$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The $D_4$ calculation uses the elements $r$ and $r^i s$ and their orders.
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: It justifies that $\langle r^2 \rangle$, being the centre, is normal.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: It makes all subgroups of $D_4$ of order $4$ normal because they have index $2$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The $Q_8$ paragraph uses its elements $1, -1, i, j, k$ and the fact that only $-1$ has order $2$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

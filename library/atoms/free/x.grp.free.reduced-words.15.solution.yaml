@@ -5,7 +5,7 @@ status: draft
 body: |-
   (a) The neighbours of $\epsilon$ are the $2n$ words of one letter. Let $r \ne \epsilon$ end with the letter $z$. Its neighbours are its one shorter neighbour, $r$ less its last letter ([[grp.free.tree-of-reduced-words]], statement 1), and the words $r\, y$ that are reduced, which are those with $y \ne z^{-1}$: $2n - 1$ of them, all different and all longer than $r$. So $r$ has $1 + (2n - 1) = 2n$ neighbours.
 
-  (b) $\lambda_y$ is the map $\sigma_y$ of Proof A of uniqueness: if $r$ begins with $y^{-1}$, then $y\, r \to$ ($r$ less its first letter), which is reduced; otherwise $y\, r$ is reduced. So it is a permutation of the reduced words with inverse $\lambda_{y^{-1}}$ ([[grp.free.reduced-words.proof-van-der-waerden-action]]).
+  (b) $\lambda_y$ is the map $\sigma_y$ of the letter-action proof of uniqueness: if $r$ begins with $y^{-1}$, then $y\, r \to$ ($r$ less its first letter), which is reduced; otherwise $y\, r$ is reduced. So it is a permutation of the reduced words with inverse $\lambda_{y^{-1}}$ ([[grp.free.reduced-words.proof-van-der-waerden-action]]).
 
   Let $r$ and $r\, z$ be neighbours, $r\, z$ reduced. By Exercise 11, $\rho(y\, r\, z) = \rho(\rho(y\, r)\, z) = \rho(s\, z)$ with $s = \lambda_y(r)$. By statement 2 of [[grp.free.tree-of-reduced-words]], $\rho(s\, z) = s \cdot z$ is a neighbour of $s$. So $\lambda_y(r\, z)$ is a neighbour of $\lambda_y(r)$. The same holds for $\lambda_{y^{-1}}$, the inverse.
 
@@ -28,6 +28,31 @@ references:
 - grp.free.reduced-words.proof-van-der-waerden-action
 - grp.free.tree-of-reduced-words
 - tech.act-on-normal-forms
+requires:
+- atom: grp.free.tree-of-reduced-words
+  capability: apply
+  reason: Part (a) takes from it that the only one-letter-shorter neighbour of $r$ is obtained by deleting its last letter, and part (b) uses its statement 2 that $\rho(s\,z)$ is the neighbour $s\cdot z$.
+- atom: grp.free.reduced-words.proof-van-der-waerden-action
+  capability: apply
+  reason: It identifies $\lambda_y$ with the permutation $\sigma_y$ and gives the inverse $\lambda_{y^{-1}}$, which is used when passing from $r$ to $r\,z$.
+- atom: x.grp.free.reduced-words.11.solution
+  capability: apply
+  reason: The step $\rho(y\,r\,z)=\rho(\rho(y\,r)\,z)$ and the transfer of a free equivalence across concatenation with $r^{-1}$ are taken from the reduction rules proved there.
+- atom: grp.free.reduced-product-length
+  capability: apply
+  reason: Part (c) uses that $\rho(y\,r)$ has length $\ell(r)+1$ or $\ell(r)-1$, so it cannot equal $r$.
+- atom: grp.free.free-equivalence-by-reduced-form
+  capability: apply
+  reason: The final contradiction uses that $y\,y$ is reduced and non-empty, hence is not freely equivalent to $\epsilon$.
+- atom: grp.free.free-equivalence
+  capability: read
+  reason: The proof forms and chains free equivalences such as $y\,y\,r\sim r$ and $y\,y\sim\epsilon$.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The proof speaks of reduced words and of $r\,r^{-1}$ reducing to $\epsilon$.
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The proof measures $\ell(r)$ and compares reduced words by being longer or shorter.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-forms]]: the maps $\lambda_y$ are the action of the letters on the reduced words,

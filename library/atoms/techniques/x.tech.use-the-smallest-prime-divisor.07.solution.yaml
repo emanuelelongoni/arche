@@ -42,6 +42,31 @@ references:
 - tech.use-the-smallest-prime-divisor
 - tech.use-the-smallest-prime-divisor.eg-order-pqr
 - x.grp.actions.n-factorial.09
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: Line E is checked by $n_5\mid 21$ with $n_5\equiv1\pmod5$ and $n_7\mid15$ with $n_7\equiv1\pmod7$; the same count gives the unique subgroup of order $7$ in $M$.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: Line C is justified because distinct order-5 or order-7 subgroups meet trivially and contribute 4 or 6 non-identity elements.
+- atom: grp.actions.smallest-prime-index
+  capability: apply
+  reason: Lines F and A use that 3 and 5 are the smallest primes dividing 21,15 and 35 respectively to obtain normality.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient G/S has order 21 or 15 and receives the index-3 subgroup used in line F.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The subgroup of $G/S$ obtained in line F pulls back to a normal subgroup $M$ of $G$ of order $|S|\cdot|M/S|=35$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: In G/S the subgroup of index 3 has order 7 or 5 because |G/S|=21 or 15.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Line D concludes normality of the order-7 subgroup of M by showing every conjugate of it is itself.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: Conjugation carries a subgroup to a subgroup of the same order, so the conjugate of the unique order-7 subgroup inside M has order 7.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]] and [[tech.count-elements-until-no-room]] (lines E, C); [[tech.use-the-smallest-prime-divisor]]

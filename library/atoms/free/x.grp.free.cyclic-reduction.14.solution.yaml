@@ -30,6 +30,22 @@ references:
 - grp.free.free-groups-torsion-free
 - grp.products.direct-product
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Being an isomorphism makes $\theta$ injective and multiplicative, so $s=\theta(x,e)$ and $t=\theta(e,y)$ are not $e$ and equal images force equal pairs.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Powers and the identity pass through the homomorphism, giving $s^j=\theta(x^j,e)$, $t^i=\theta(e,y^i)$ and $\theta(e,e)=e$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: In $A \times B$ products are componentwise, so $(x,e)$ and $(e,y)$ commute and the equality $(x^j,e)=(e,y^i)$ reads off $x^j=e$ and $y^i=e$.
+- atom: grp.free.commuting-elements
+  capability: apply
+  reason: It gives $w \in F$ and integers $i,j$ with $s=w^i$ and $t=w^j$.
+- atom: grp.free.free-groups-torsion-free
+  capability: apply
+  reason: Since $w^{ij}=e$ with $ij \ne 0$, the theorem forces $w=e$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]]: the property "commuting elements are powers of one element,

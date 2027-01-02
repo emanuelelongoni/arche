@@ -17,3 +17,16 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.abelian.character
+  capability: read
+  reason: The question uses $\widehat{G}$ and writes conditions on characters $\chi$, so the reader needs the dual group and its elements.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The terms $G[n]$, $G^n$ and the identity $|G|=|G[n]|\cdot|G^n|$ are read from the definitions of $n$-th powers and $n$-torsion.
+- atom: grp.cosets.index
+  capability: read
+  reason: The displayed argument passes from $|G|=|G[n]|\cdot|G^n|$ to the index $[G:G^n]=|G[n]|$, so it needs the finite index formula.
+- atom: grp.abelian.double-annihilator
+  capability: read
+  reason: The notation $(G^n)^\perp$ in the quoted argument means the characters trivial on $G^n$, as fixed there.

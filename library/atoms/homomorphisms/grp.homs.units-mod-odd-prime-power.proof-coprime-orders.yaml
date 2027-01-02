@@ -3,7 +3,7 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof A of parts 1 and 2: multiply elements of coprime orders.**
+  **Proof of parts 1 and 2: multiply elements of coprime orders.**
 
   *Idea.* $(\mathbb{Z}/p^e)^\times$ has order $(p-1) \cdot p^{e-1}$, a product of two coprime numbers. A power of a lift of a primitive root supplies an element of order $p - 1$, and $1 + p$ an element of order $p^{e-1}$; in an abelian group their product has order $(p-1)p^{e-1}$.
 
@@ -86,3 +86,11 @@ requires:
 - atom: grp.foundations.commuting-coprime-orders
   capability: apply
   reason: Multiply the two commuting units of coprime orders to obtain a generator of the full group.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/UnitsModuloPrimePowers.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.UnitsModuloPrimePowers.primitive_root_from_coprime_orders
+  scope: 'The whole proposition for an odd prime p and e ≥ 1: the order of every primitive root g, the order of
+    h = g^(p^k), the generator h(1+p), and that the unit group is cyclic of order (p-1)p^(e-1). A primitive root
+    is an integer whose class generates the units. The proof follows the prose; the order of 1+p, the existence
+    of a primitive root modulo p and the order of a product of commuting elements of coprime orders, all cited in
+    the prose, are taken from Mathlib.'

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { FIRST, inWords, plus, shownOn } from "../../lib/days/days";
 
+export const dayHref = (date: string, today: string) => (date === today ? "/day" : `/day/${date}`);
 const month = (date: string) => date.slice(0, 7);
 const step = (m: string, by: number) => {
   const [y, n] = m.split("-").map(Number);
@@ -22,7 +23,7 @@ export function Month({ of, at, today }: { of: string; at?: string; today: strin
         return (
           <li key={d} style={i ? undefined : { gridColumnStart: lead + 1 }}>
             {shown ? (
-              <Link href={d === today ? "/" : `/day/${d}`} prefetch={false} aria-current={d === at ? "date" : undefined} aria-label={`${inWords(d)}: ${shown.post.title}`} title={shown.post.title}>
+              <Link href={dayHref(d, today)} prefetch={false} aria-current={d === at ? "date" : undefined} aria-label={`${inWords(d)}: ${shown.post.title}`} title={shown.post.title}>
                 <img src={`/days/${shown.post.id}.jpg`} alt="" loading="lazy" width={480} height={320} />
                 <span>{i + 1}</span>
               </Link>

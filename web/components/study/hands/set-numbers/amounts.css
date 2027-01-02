@@ -1,0 +1,24 @@
+.art.amounts circle {
+  fill: var(--air-2);
+  stroke: var(--ink-4);
+  stroke-width: 1.2;
+}
+.art.amounts circle[data-paid] {
+  fill: var(--canopy);
+  stroke: var(--canopy);
+}
+.art.amounts circle[data-first] {
+  stroke: var(--fruit);
+  stroke-width: 6;
+}
+.art.amounts text {
+  font-size: 17px;
+}
+.art.amounts text[data-paid] {
+  fill: var(--air);
+}
+@media (max-width: 720px) {
+  .art.amounts:not(.art--square) text {
+    font-size: 21px;
+  }
+}

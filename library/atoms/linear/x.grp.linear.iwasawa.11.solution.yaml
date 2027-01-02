@@ -19,11 +19,11 @@ source:
 solves: x.grp.linear.iwasawa.11
 techniques:
 - atom: tech.pass-through-a-characteristic-subgroup
-  citation: '[[tech.pass-through-a-characteristic-subgroup]] (the subgroup $L$ is defined without choices
-    inside $N$, so it is normal in $G$); [[tech.take-a-minimal-normal-subgroup]] in (d).'
+  citation: '[[tech.pass-through-a-characteristic-subgroup]] (the subgroup $L$ is defined without choices inside
+    $N$, so it is normal in $G$); [[tech.take-a-minimal-normal-subgroup]] in (d).'
 - atom: tech.take-a-minimal-normal-subgroup
-  citation: '[[tech.pass-through-a-characteristic-subgroup]] (the subgroup $L$ is defined without choices
-    inside $N$, so it is normal in $G$); [[tech.take-a-minimal-normal-subgroup]] in (d).'
+  citation: '[[tech.pass-through-a-characteristic-subgroup]] (the subgroup $L$ is defined without choices inside
+    $N$, so it is normal in $G$); [[tech.take-a-minimal-normal-subgroup]] in (d).'
 references:
 - grp.actions.abelian-faithful-transitive-is-regular
 - grp.actions.cauchy
@@ -35,13 +35,62 @@ references:
 - grp.solvable.minimal-normal-elementary-abelian
 - tech.pass-through-a-characteristic-subgroup
 - tech.take-a-minimal-normal-subgroup
+requires:
+- atom: grp.linear.normal-subgroups-of-primitive-groups
+  capability: apply
+  reason: Since $N$ is not in the trivial kernel, statement 2 says that $N$ is transitive.
+- atom: grp.actions.abelian-faithful-transitive-is-regular
+  capability: apply
+  reason: A faithful transitive action of an abelian group is regular.
+- atom: grp.actions.regular-criteria
+  capability: apply
+  reason: Regularity gives that $n\mapsto n\cdot x$ is a bijection from $N$ to $X$, and in the infinite case that a regular subgroup fixing a point is trivial.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: Faithfulness gives $K=\lbrace e\rbrace$ and passes to the restricted action of $N$.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: Because $N$ is abelian, the identity $(ab)^p = a^pb^p$ shows that $L$ is closed under products.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: 'The subgroup tests are used to conclude that $L=\lbrace n\in N : n^p=e\rbrace$ is a subgroup.'
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality of $N$ gives $gng^{-1}\in N$, which is used to show that $L$ is normal in $G$.
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: The computation $(gng^{-1})^p = gn^pg^{-1} = e$ uses the formula for powers of a conjugate.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Cauchy's theorem gives an element of order $p$ in $N$ and rules out any second prime divisor of $|N|$.
+- atom: grp.series.minimal-normal-subgroup
+  capability: apply
+  reason: A non-trivial normal subgroup of least order is minimal normal.
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  capability: apply
+  reason: For the finite solvable group, the minimal normal subgroup $N$ is abelian.
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: apply
+  reason: The primitive action in part (d) is transitive on a set with at least two points, so $G \ne \lbrace e\rbrace$.
+- atom: grp.products.affine-line-sharp-two-transitivity
+  capability: apply
+  reason: The affine line over $\mathbb{Q}$ is $2$-transitive by the sharp two-transitivity theorem.
+- atom: grp.linear.two-transitive-action-is-primitive
+  capability: apply
+  reason: The $2$-transitive affine action on $\mathbb{Q}$ is therefore primitive.
 annotations:
   technique_note:
-  - '[[tech.pass-through-a-characteristic-subgroup]] (the subgroup $L$ is defined without choices inside
-    $N$, so it is normal in $G$); [[tech.take-a-minimal-normal-subgroup]] in (d).'
+  - '[[tech.pass-through-a-characteristic-subgroup]] (the subgroup $L$ is defined without choices inside $N$, so
+    it is normal in $G$); [[tech.take-a-minimal-normal-subgroup]] in (d).'
   related_uses:
   - 'The affine groups $AGL_n(\mathbb{F}_p)$ are the model: they are $2$-transitive ([[grp.linear.affine-general-linear-two-transitive]]),
-    hence primitive ([[grp.linear.two-transitive-action-is-primitive]]), and the translations are an abelian
-    normal subgroup ([[grp.products.affine-group]]); the
-    same subgroup $L$ appears in [[grp.solvable.minimal-normal-elementary-abelian]]; regular normal subgroups
-    give semidirect products as in Exercise 8.'
+    hence primitive ([[grp.linear.two-transitive-action-is-primitive]]), and the translations are an abelian normal
+    subgroup ([[grp.products.affine-group]]); the same subgroup $L$ appears in [[grp.solvable.minimal-normal-elementary-abelian]];
+    regular normal subgroups give semidirect products as in Exercise 8.'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B25.lean
+  declaration: Arche.Lessons.Sol.L4.B25.abelianNormal
+  scope: 'Parts (a) and (b) for groups of any order, parts (c) and (d) for finite groups on at least two points,
+    and for (e) the affine group of the rationals: faithful, primitive, with an abelian normal group of translations
+    isomorphic to Q whose non-identity elements have infinite order. Remarks on why one proof of (b) or (c) breaks
+    are left out.'

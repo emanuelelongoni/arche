@@ -1,6 +1,6 @@
 # The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
 - id: m1
-  place: The opening, "A value that nobody reaches" and "What takes the place of an eigenvector?"
+  place: The opening, "How large can it become?" and "What takes the place of an eigenvector?"
   claim: On the continuous real functions on [0,1] with <f,g> = integral of fg let (Tf)(t) = t f(t). Then <Tf,g> = <f,Tg>, and T has no eigenvector. If
     the integral of f^2 is 1, then <Tf,f> < 1, and for each e > 0 there is such an f with <Tf,f> >= 1 - e. For every l in [0,1] and e > 0 there is f with
     <f,f> = 1 and the integral of (Tf - l f)^2 at most e^2.
@@ -124,3 +124,13 @@
     - Classical.choice
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: >-
+    The two instruments with a function of the reader's own
+  claim: >-
+    Let 0 < h, h <= m <= 1 - h, and let f be the function with f(t)^2 = (1 - |t - m|/h)/h for |t - m| <= h and f(t) = 0 elsewhere, f >= 0. Then the integral of f^2 from 0 to 1 is 1, that of t f(t)^2 is m, and for every real x that of (t - x)^2 f(t)^2 is h^2/6 + (m - x)^2.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinSpectralInfiniteOneEntryForEachNumber1/Moments.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinSpectralInfiniteOneEntryForEachNumber1.Moments.certificate
+    scope: "All three integrals on the unit interval for every allowed centre and width, with arbitrary real x in the third. Integrates a quadratic against the two linear pieces of the density."

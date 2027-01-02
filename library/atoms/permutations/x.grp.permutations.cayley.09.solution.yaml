@@ -20,6 +20,31 @@ references:
 - grp.permutations.false-regular-image-is-normal
 - grp.permutations.false-right-multiplication-is-a-homomorphism
 - tech.act-on-itself-by-translation
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The ordering explanation uses the definition of homomorphism and kernel to require that the maps be permutations before multiplication can be checked.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The argument places the maps in $\mathrm{Sym}(G)$ and moves the image to $S_n$.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: The trivial kernel obtained when $\lambda(g)$ is the identity is what makes $\lambda$ injective.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The image $\lambda(G)$ is used as a subgroup of $\mathrm{Sym}(G)$ in the conclusion.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The conclusion that $G$ is isomorphic to its image $\lambda(G)$ uses the notion of isomorphism.
+- atom: grp.permutations.sym-depends-only-on-cardinality
+  capability: apply
+  reason: Moving $\lambda(G)$ from $\mathrm{Sym}(G)$ to a subgroup of $S_n$ uses that a labelling identifies the two symmetric groups.
+- atom: grp.permutations.false-right-multiplication-is-a-homomorphism.witness
+  capability: recognise
+  reason: The witness shows that right multiplication is not a homomorphism, so the computation reversing products is one of the two excluded.
+- atom: grp.permutations.false-regular-image-is-normal.witness
+  capability: apply
+  reason: The witness gives an image $\lambda(G)$ that is not normal, so the assertion of normality is one of the two excluded.
 annotations:
   technique_note:
   - '[[tech.act-on-itself-by-translation]].'

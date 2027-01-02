@@ -13,3 +13,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The first demand is to prove that no simple group of order $120$ exists.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The deduction concerns every non-solvable group of order $120$.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The deduction asks for a composition factor isomorphic to $A_5$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The required composition factor is to be identified with $A_5$.

@@ -1,0 +1,25 @@
+id: grp.rows.normal-subgroups
+kind: statement
+cluster: grp-rows
+status: draft
+title: The table shows the normal subgroups
+gist: The normal subgroups of a finite group are the intersections of the sets on which a row of the character table
+  has the same value as at the identity, so the table shows whether the group is simple.
+body: |-
+  Let $G$ be a finite group. For an irreducible complex character $\chi$ let $K_\chi=\{g\in G:\chi(g)=\chi(e)\}$.
+
+  (a) The normal subgroups of $G$ are exactly the intersections of sets $K_\chi$, where the empty intersection is $G$.
+
+  (b) Let $G\ne\{e\}$. Then $G$ is simple if and only if $K_\chi=\{e\}$ for every irreducible $\chi$ other than the trivial one.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.extensions.character-values
+  capability: read
+  reason: A character has its value at the identity only at the elements that act as the identity.
+relations:
+- relation: generalises
+  target: grp.extensions.linear-characters
+  reason: The rows of degree one give the subgroups with a commutative quotient.

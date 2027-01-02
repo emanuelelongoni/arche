@@ -19,11 +19,11 @@ source:
 solves: x.grp.linear.exceptional-isomorphisms.02
 techniques:
 - atom: tech.count-elements-by-order
-  citation: '[[tech.count-elements-by-order]] for $p = 7, 3$; [[tech.narrow-the-sylow-count]] for $p =
-    2$, where the divisibility condition leaves $1, 3, 7, 21$ and a count of elements decides.'
+  citation: '[[tech.count-elements-by-order]] for $p = 7, 3$; [[tech.narrow-the-sylow-count]] for $p = 2$, where
+    the divisibility condition leaves $1, 3, 7, 21$ and a count of elements decides.'
 - atom: tech.narrow-the-sylow-count
-  citation: '[[tech.count-elements-by-order]] for $p = 7, 3$; [[tech.narrow-the-sylow-count]] for $p =
-    2$, where the divisibility condition leaves $1, 3, 7, 21$ and a count of elements decides.'
+  citation: '[[tech.count-elements-by-order]] for $p = 7, 3$; [[tech.narrow-the-sylow-count]] for $p = 2$, where
+    the divisibility condition leaves $1, 3, 7, 21$ and a count of elements decides.'
 references:
 - grp.linear.eg-heisenberg-over-f2-is-d4
 - grp.permutations.a5-census
@@ -34,10 +34,52 @@ references:
 - grp.sylow.sylow-of-gl
 - tech.count-elements-by-order
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: Two subgroups of order $p$ meet only in the identity and each contains $p-1$ elements of order $p$, giving $48/6=8$ and $56/2=28$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: apply
+  reason: The group $U$ of invertible upper triangular matrices has diagonal entries $1$ and three free entries above the diagonal.
+- atom: fld.finite.quoted-characteristic
+  capability: apply
+  reason: In $\mathbb{F}_2$ one has $2=0$, which gives $(I+N)^2 = I+N^2$.
+- atom: lin.pivot.product
+  capability: apply
+  reason: The only possibly nonzero corner entry of $N^2$ is $xy$, and the powers $(I+N)^2$ and $(I+N)^4$ are computed by matrix multiplication.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: An element of the subgroup $U$ of order $8$ has order dividing $8$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Since $(I+N)^4 = I + N^4$ and $N^4 = 0$, while $(I+N)^2 \ne I$, the order of such an element is $4$.
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: A Sylow $2$-subgroup of the group of order $168$ has order $8$.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: All Sylow $2$-subgroups are conjugate, so each contains the same number of elements of order $4$ as $U$.
+- atom: grp.foundations.order-of-conjugate
+  capability: apply
+  reason: Conjugation preserves element orders, so each conjugate of $U$ has two elements of order $4$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element of order $4$ generates a subgroup of order $4$.
+- atom: grp.sylow.containment
+  capability: apply
+  reason: Every such subgroup of order $4$ lies in some Sylow $2$-subgroup, so the $42$ elements of order $4$ are covered two at a time.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The number $n_2$ divides $168/8=21$, and with $n_2 \ge 21$ this forces $n_2=21$.
 annotations:
   technique_note:
-  - '[[tech.count-elements-by-order]] for $p = 7, 3$; [[tech.narrow-the-sylow-count]] for $p = 2$, where
-    the divisibility condition leaves $1, 3, 7, 21$ and a count of elements decides.'
+  - '[[tech.count-elements-by-order]] for $p = 7, 3$; [[tech.narrow-the-sylow-count]] for $p = 2$, where the divisibility
+    condition leaves $1, 3, 7, 21$ and a count of elements decides.'
   related_uses:
-  - '[[grp.sylow.simple-168-first-facts]], which leaves $n_2 \in \lbrace 7, 21 \rbrace$ open for an abstract
-    simple group of order $168$; [[grp.permutations.a5-census]].'
+  - '[[grp.sylow.simple-168-first-facts]], which leaves $n_2 \in \lbrace 7, 21 \rbrace$ open for an abstract simple
+    group of order $168$; [[grp.permutations.a5-census]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B19.lean
+  declaration: Arche.Lessons.Sol.L4.B19.iso02
+  scope: The numbers of elements of orders 2, 3, 4, 7 in GL_3 over F_2, the Sylow numbers 8, 28 and 21, and that
+    each element of order 4 lies in exactly one Sylow 2-subgroup.

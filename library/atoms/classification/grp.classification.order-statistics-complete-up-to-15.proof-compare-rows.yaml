@@ -3,29 +3,29 @@ kind: proof
 cluster: classification
 status: draft
 body: |-
-  **Proof A of the theorem: compare the rows of the table.**
+  **Proof of the theorem: compare the rows of the table.**
 
-  *Idea.* Compute the order statistics of all $28$ groups once, and for each order with more than one group, point to an entry where the rows differ.
+  *Idea.* Compute the order statistics of all $28$ groups once, and for any two groups of the list that have the same order, point to an entry where their rows differ.
 
   The comparison of all pairs of named groups is [[grp.classification.order-statistics-distinguish-the-models-up-to-fifteen]].
 
-  For part 2, let $G$ and $H$ have order $n \le 15$ and the same order statistics. By [[grp.classification.order-up-to-15]], $G \cong G'$ and $H \cong H'$ for groups $G'$ and $H'$ of the list, both of order $n$. Isomorphic groups have the same order statistics, so $G'$ and $H'$ have the same order statistics, and by part 1 they are the same group of the list. Hence $G \cong H$. $\blacksquare$
+  For part 2, let $G$ and $H$ have order at most $15$ and the same order statistics. The sum of all the numbers in the order statistics is the order of the group, so $G$ and $H$ have the same order $n$. By [[grp.classification.order-up-to-15]], $G \cong G'$ and $H \cong H'$ for groups $G'$ and $H'$ of the list, both of order $n$. Isomorphic groups have the same order statistics, so $G'$ and $H'$ have the same order statistics, and by part 1 they are the same group of the list. Hence $G \cong H$. $\blacksquare$
 
-  Read the comparisons again: every one uses only two numbers from a row, the number of elements of order $2$ and the largest order of an element. So those two numbers alone already separate the groups of each order up to $15$.
+  Once $n$ is known, two numbers from a row are enough, the number of elements of order $2$ and the largest order of an element. Where the comparisons use whether there is an element of order $n$, the largest order shows it. There remain the pairs of groups with equally many elements of order $2$ for $n = 8$ and $n = 12$. The largest orders are $8$ and $4$ for $C_8$ and $Q_8$, $12$ and $6$ for $C_{12}$ and $\mathrm{Dic}_3$, and $6$ and $3$ for $C_6 \times C_2$ and $A_4$. So for each $n \le 15$ those two numbers separate the groups of order $n$ in the list.
 source:
   path: lessons/groups/classification/07-list-up-to-15.md
   first: 225
   last: 246
 cited_uses:
 - atom: grp.classification.eg-table-up-to-15
-  citation: '[[grp.classification.eg-table-up-to-15]], [[grp.classification.order-up-to-15]] (completeness,
-    for part 2), [[grp.classification.standard-invariants]].'
+  citation: '[[grp.classification.eg-table-up-to-15]], [[grp.classification.order-up-to-15]] (completeness, for
+    part 2), [[grp.classification.standard-invariants]].'
 - atom: grp.classification.order-up-to-15
-  citation: '[[grp.classification.eg-table-up-to-15]], [[grp.classification.order-up-to-15]] (completeness,
-    for part 2), [[grp.classification.standard-invariants]].'
+  citation: '[[grp.classification.eg-table-up-to-15]], [[grp.classification.order-up-to-15]] (completeness, for
+    part 2), [[grp.classification.standard-invariants]].'
 - atom: grp.classification.standard-invariants
-  citation: '[[grp.classification.eg-table-up-to-15]], [[grp.classification.order-up-to-15]] (completeness,
-    for part 2), [[grp.classification.standard-invariants]].'
+  citation: '[[grp.classification.eg-table-up-to-15]], [[grp.classification.order-up-to-15]] (completeness, for
+    part 2), [[grp.classification.standard-invariants]].'
 proves: grp.classification.order-statistics-complete-up-to-15
 scope_review: reconciled
 references:
@@ -35,10 +35,16 @@ references:
 - grp.classification.standard-invariants
 annotations:
   uses_note:
-  - '[[grp.classification.eg-table-up-to-15]], [[grp.classification.order-up-to-15]] (completeness, for
-    part 2), [[grp.classification.standard-invariants]].'
+  - '[[grp.classification.eg-table-up-to-15]], [[grp.classification.order-up-to-15]] (completeness, for part 2),
+    [[grp.classification.standard-invariants]].'
   packaging:
   - 'Direct: a finite check, order by order.'
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: For each group of order at most $15$ the numbers of elements of each order are listed. Isomorphic groups
+    have equal lists, and groups of the same order that are not isomorphic turn out to have different ones.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.classification.order-statistics-distinguish-the-models-up-to-fifteen
   capability: apply
@@ -49,3 +55,9 @@ requires:
 - atom: grp.classification.standard-invariants
   capability: apply
   reason: Transport the order statistics through the two isomorphisms.
+lean:
+  path: lean/Arche/Lessons/Astra/ClassificationListUpTo1/Comparison.lean
+  declaration: Arche.Lessons.Astra.ClassificationListUpTo1.Comparison.certificate
+  scope: Named models and arbitrary finite groups through order fifteen, including the two-statistic refinement
+    at fixed order and the sharp counterexample at sixteen. Equal statistics imply equal total size by decomposing
+    into fibres of the element order.

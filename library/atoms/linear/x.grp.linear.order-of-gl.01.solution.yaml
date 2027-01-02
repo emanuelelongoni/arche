@@ -23,9 +23,24 @@ references:
 - grp.linear.order-of-gl
 - grp.linear.order-of-sl
 - grp.sylow.sylow-of-gl
+requires:
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: It supplies the factors $q^n - q^i$ whose multiplications give the three orders of general linear groups.
+- atom: grp.linear.order-of-sl
+  capability: apply
+  reason: It is used to divide each general linear order by $q - 1$ to obtain the special linear order.
+- atom: fld.finite.quoted-characteristic
+  capability: apply
+  reason: It determines that the characteristic of $\mathbb{F}_4$ is $2$, not $4$, for the final check.
 annotations:
   technique_note:
   - None from the registry. The formulas of the two theorems are evaluated and factorised.
   related_uses:
   - The power of $p$ is the order of a Sylow $p$-subgroup, found in Exercise 16 and in [[grp.sylow.sylow-of-gl]].
     The table in [[grp.linear.eg-small-orders]] has the smaller cases.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B26.lean
+  declaration: Arche.Lessons.Sol.L4.B26.orderOfGL01
+  scope: The orders of GL and SL over any fields with 7, 4 and 3 elements, and the largest power of the characteristic
+    dividing the order of GL.

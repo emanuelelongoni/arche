@@ -7,7 +7,7 @@ body: |-
 
   $$|N| = 1 + 63a + 72b + 56c, \qquad a \in \lbrace 0, 1 \rbrace,\ 0 \le b \le 3,\ 0 \le c \le 4,$$
 
-  and $|N|$ divides $504 = 8 \cdot 63$ ([[grp.cosets.lagrange]]). That answers the second question: the candidates are the $2 \cdot 4 \cdot 5 = 40$ numbers of this form.
+  and $|N|$ divides $504 = 8 \cdot 63$ ([[grp.cosets.lagrange]]). That answers the second question: this form gives $2 \cdot 4 \cdot 5 = 40$ different numbers, of which $1$ and $504$ belong to the trivial subgroup and the whole group, so the candidates are the other $38$.
 
   *If $a = 0$:* $|N| = 1 + 8(9b + 7c)$ is odd and leaves remainder $1$ on division by $8$. The odd divisors of $504$ are the divisors of $63$: $1, 3, 7, 9, 21, 63$. Of these only $1$ and $9$ leave remainder $1$. $|N| = 9$ would need $9b + 7c = 1$, which has no solution in integers $b, c \ge 0$. So $|N| = 1$.
 
@@ -29,6 +29,16 @@ references:
 - grp.zoo.a5-normal-subgroups
 - grp.zoo.psl2-f7-classes-and-simplicity
 - tech.build-normal-subgroups-from-classes
+requires:
+- atom: grp.actions.normal-subgroup-is-union-of-classes
+  capability: apply
+  reason: A normal subgroup $N$ contains the identity class and whole classes, so $|N|=1+63a+72b+56c$ with the stated ranges.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem requires $|N|$ to divide $504=8\cdot63$, which controls the possible values of $1+63a+72b+56c$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The conclusion that the only normal subgroups have orders $1$ and $504$ means that $PSL_2(\mathbb{F}_8)$ is simple.
 annotations:
   technique_note:
   - '[[tech.build-normal-subgroups-from-classes]].'

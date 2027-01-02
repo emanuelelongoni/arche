@@ -13,3 +13,10 @@ source:
 refutes: grp.zoo.false-all-proper-subgroups-finite-means-finite
 references:
 - grp.zoo.pruefer-group-subgroups
+requires:
+- atom: grp.abelian.prufer-group
+  capability: read
+  reason: It supplies the Prüfer group $\mathbb{Z}(p^\infty)$, which is the infinite group in the witness.
+- atom: grp.zoo.pruefer-group-subgroups
+  capability: apply
+  reason: It states that the proper subgroups of $\mathbb{Z}(p^\infty)$ are the layers $L_n$ and that $L_n$ has finite order $p^n$.

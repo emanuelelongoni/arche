@@ -22,6 +22,19 @@ references:
 - grp.series.refine-to-composition-series
 - grp.series.subnormal-closure-properties
 - tech.restrict-and-project-a-series
+requires:
+- atom: grp.series.refine-to-composition-series
+  capability: apply
+  reason: It bounds the length of the subnormal series obtained by appending $1$ in part (a) and of the assembled series in part (b) by $n$.
+- atom: grp.series.subnormal-subgroup
+  capability: apply
+  reason: It gives the subnormal chains from each $S_t$ upward and the meaning of their concatenation as a subnormal series of $G$.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: The proof that $T$ is subnormal in $S$ intersects every term of a chain with $S$, and these intersections are subgroups.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: If $T_{c+1}\trianglelefteq T_c$, conjugating by an element of $T_c\cap S$ preserves both $T_{c+1}$ and $S$, so $T_{c+1}\cap S\trianglelefteq T_c\cap S$.
 annotations:
   technique_note:
   - '[[tech.restrict-and-project-a-series]]: in (b) the chain from $T$ to $G$ is intersected with $S$.'

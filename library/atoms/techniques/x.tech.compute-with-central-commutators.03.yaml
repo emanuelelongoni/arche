@@ -12,3 +12,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The question uses the centre $Z(G)$ of $G$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis is that the centre has index $p^2$ in $G$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The conclusion is about the order of the derived subgroup $G'$.

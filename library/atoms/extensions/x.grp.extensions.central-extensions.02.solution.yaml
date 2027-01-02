@@ -21,6 +21,25 @@ references:
 - grp.extensions.eg-cyclic-by-cyclic
 - grp.extensions.outer-action
 - grp.extensions.split-central-is-direct
+requires:
+- atom: grp.extensions.central-extensions-of-cyclic
+  capability: apply
+  reason: Part (a) is decided by the classification of central extensions of cyclic groups, which reduces classes to $C_3/2C_3$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: In (b), $\iota(C_2)$ is a normal subgroup, so conjugation by any $g$ carries it to itself.
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: Once $g z g^{-1}=z$ for every $g$, the definition says the extension is central.
+- atom: grp.extensions.split-central-is-direct
+  capability: apply
+  reason: The correction in (c) that $G\cong A\times Q$ is the theorem for a split central extension.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The counterexample $G=C_2\times S_3$ and its factors are read from the direct product.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: Since $S_3$ is not abelian, $C_2\times S_3$ is not abelian, so the split central extension in (c) refutes the claim.
 annotations:
   technique_note:
   - None from the registry. Part (a) applies the classification of central extensions of a cyclic group;

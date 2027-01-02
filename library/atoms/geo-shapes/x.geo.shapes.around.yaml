@@ -1,0 +1,26 @@
+id: x.geo.shapes.around
+kind: problem
+cluster: geo-shapes
+status: draft
+title: The largest equilateral triangle around three points
+gist: Equilateral triangles are drawn with one of three given points on each side line, and one looks for the largest.
+body: |-
+  Let $a,b,c$ be in counterclockwise order the corners of a triangle whose angles are all smaller than $120^\circ$. Consider the equilateral triangles whose three side lines pass through $a$, $b$ and $c$, one through each.
+
+  (a) Show that the altitude of such a triangle is at most the sum of the distances of any point $p$ from $a$, $b$ and $c$.
+
+  (b) Show that the largest altitude is equal to the smallest sum of distances.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.shapes.well
+  capability: apply
+  reason: The bound for the sum of distances comes back as a bound from the other side.
+exercises:
+- atom: geo.shapes.well
+  capability: apply
+cue: hinted
+difficulty:
+- idea

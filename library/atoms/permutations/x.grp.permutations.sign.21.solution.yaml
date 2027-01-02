@@ -31,6 +31,28 @@ references:
 - grp.permutations.sign-on-a-finite-set
 - tech.abelianise
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: The text writes every $a$ as $g^k$ with $k$ determined modulo $p-1$, and reads $g^kr=r$ as $g^k=1$, hence $p-1\mid k$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The identity $\mu_a(\mu_b(r))=abr=\mu_{ab}(r)$ is used to recognise $a\mapsto\mu_a$ as a homomorphism.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: Composing the homomorphism $a\mapsto\mu_a$ with the sign homomorphism gives the homomorphism $\chi$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: A homomorphism preserves powers, so from $\chi(g)=-1$ the text reads $\chi(g^k)=(-1)^k$.
+- atom: grp.permutations.sign-on-a-finite-set
+  capability: apply
+  reason: The text quotes part 4 for the single cycle of $\mu_g$ and obtains $\operatorname{sgn}(\mu_g)=(-1)^{(p-1)-1}=-1$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The text follows the cycle $r,gr,g^2r,\dots$ through $r$ and concludes that every cycle of $\mu_g$ has length $p-1$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The formulas $(g^{k/2})^2=g^k$ and $g^{2j}=a$ use the laws of exponents.
 annotations:
   packaging:
   - 'Direct: a homomorphism out of a cyclic group is fixed by its value on a generator.'

@@ -3,7 +3,7 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof A that the units mod $p$ are cyclic: few roots for every $d$, then the counting criterion.**
+  **Proof that the units mod $p$ are cyclic: few roots for every $d$, then the counting criterion.**
 
   *Idea.* The solutions of $x^d = 1$ in $U$ are roots mod $p$ of a polynomial of degree $d$, so there are at most $d$ of them. That is the hypothesis of the counting criterion.
 
@@ -41,3 +41,9 @@ requires:
 - atom: grp.foundations.cyclic-by-counting
   capability: apply
   reason: Use the identity-root bounds for every positive exponent to conclude cyclicity.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/PrimeUnits.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.PrimeUnits.units_cyclic_by_root_bound
+  scope: For every prime p the group of units modulo p is cyclic of order p - 1. As in the prose, for each positive
+    d at most d units satisfy x^d = 1 because they are roots of a polynomial of degree d, and the counting criterion
+    for cyclic groups applies. Both cited results, the root bound and the counting criterion, are supplied by Mathlib.

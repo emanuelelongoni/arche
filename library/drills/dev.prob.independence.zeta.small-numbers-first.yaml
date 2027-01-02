@@ -1,0 +1,92 @@
+owner: dev.prob.independence.zeta.small-numbers-first
+piles:
+- name: draws
+  title: Ask the primes
+  show: 2
+  note: '*One prime at a time.* Find the chance for each prime, and multiply. This is allowed only if the primes ignore each other, so look at the draw first.'
+  items:
+  - id: dev.prob.independence.zeta.small-numbers-first/square
+    marks: {purpose: multiply-over-primes, capability: apply, about: [prob.independence.zeta], needs: [], world: weights with s = 2, load: 2}
+    form: numbers
+    question: 'The number $n$ has the weight $\frac{n^{-2}}{\zeta(2)}$. How likely is it that neither $2$ nor $3$ divides it? And how likely is it that $2$ divides it exactly once, so that $4$ does not?'
+    rows:
+    - neither 2 nor 3
+    - 2 exactly once
+    answer:
+    - 2/3
+    - 3/16
+    explanation: 'The chance that $2$ does not divide it is $1 - \frac14$, and for $3$ it is $1 - \frac19$. They are independent, so $\frac34 \cdot \frac89 = \frac23$. For the second question, $2$ divides it with the chance $\frac14$ and $4$ with the chance $\frac1{16}$. The difference is $\frac3{16}$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.independence.zeta.small-numbers-first/no-freedom
+    marks: {purpose: one-chance-decides, capability: apply, about: [prob.independence.zeta], needs: [], world: a draw with two wishes, load: 2, belief: The chance of one prime says nothing about the chances of the others.}
+    form: numbers
+    question: 'In a draw every positive whole number can come, dividing teaches nothing, and no number is more likely than a smaller one. The number is divisible by $4$ with the chance $\frac1{16}$. How likely is it that it is divisible by $3$? And by $10$?'
+    rows:
+    - by 3
+    - by 10
+    answer:
+    - 1/9
+    - 1/100
+    explanation: 'Dividing teaches nothing, so $f(4) = f(2)^2$ and $f(2) = \frac14 = 2^{-2}$. Hence $s = 2$, and $d$ divides the number with the chance $\frac1{d^2}$. It is tempting to say that nothing is known about the $3$, since the primes ignore each other. But this is about the outcome of a draw. The chances themselves are tied together by the order of the numbers.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.independence.zeta.small-numbers-first/learn
+    marks: {purpose: learn-a-divisor, capability: apply, about: [prob.independence.zeta], needs: [], world: weights with s = 2, load: 2, belief: If a number is divisible by 6 then it is more likely to be divisible by 12 than any number by 2.}
+    form: numbers
+    question: 'The number $n$ has the weight $\frac{n^{-2}}{\zeta(2)}$. You learn that $6$ divides it. How likely is it now that $12$ divides it?'
+    rows:
+    - chance
+    answer:
+    - 1/4
+    explanation: 'After the news $\frac n6$ has the law that $n$ had before. And $12$ divides $n$ exactly if $2$ divides $\frac n6$. This has the chance $2^{-2}$. Or calculate $\frac{12^{-2}}{6^{-2}}$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.independence.zeta.small-numbers-first/which-lists
+    marks: {purpose: test-a-list, capability: recognise, about: [prob.independence.false-primes], needs: [], world: a uniform draw from a list, load: 2, belief: The events for two and for three are independent only if six divides the length of the list.}
+    form: choice
+    many: true
+    question: 'A number is drawn from $1, \dots, N$, all with the same chance. For which $N$ are "divisible by $2$" and "divisible by $3$" independent?'
+    options:
+    - '$N = 12$'
+    - '$N = 8$'
+    - '$N = 10$'
+    - '$N = 2$'
+    notes:
+    - '$\frac6{12} \cdot \frac4{12} = \frac2{12}$.'
+    - '$\frac48 \cdot \frac28 = \frac18$, and $6$ is the only multiple of both.'
+    - 'There are $5$ even numbers, $3$ multiples of $3$, and only $6$ is both. $\frac5{10} \cdot \frac3{10}$ is not $\frac1{10}$.'
+    - 'No number of the list is divisible by $3$. An event with the chance $0$ is independent of every event.'
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: 'With $a$ even numbers, $b$ multiples of $3$ and $c$ multiples of $6$ one needs $ab = cN$. This always holds if $6$ divides $N$, and sometimes in other cases, too.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.independence.zeta.small-numbers-first/modest
+    marks: {purpose: finite-sum-needed, capability: explain, about: [prob.independence.prime-chances], needs: [], world: a wish list, load: 2, belief: Any chances below one can be given to the primes.}
+    form: choice
+    many: true
+    question: 'Each prime $p$ is to divide the number with the chance $c_p$, independently of all other primes. For which wishes is there a draw from the positive whole numbers? Some numbers may have the chance $0$.'
+    options:
+    - '$c_p = \frac1{p^2}$ for all $p$'
+    - '$c_2 = \frac{99}{100}$, and $c_p = 0$ for all other $p$'
+    - '$c_p = \frac1{1000}$ for all $p$'
+    - '$c_p = \frac1{2p}$ for all $p$'
+    notes:
+    - 'The sum is less than $\frac1{2^2} + \frac1{3^2} + \frac1{4^2} + \cdots$, which is finite.'
+    - 'The sum is $\frac{99}{100}$. Then only powers of two are drawn.'
+    - 'There are infinitely many primes, so the sum is infinite, however small the number is.'
+    - 'If $\sum_p \frac1{2p}$ were finite, so would be $\sum_p \frac1p$, and then $c_p = \frac1p$ would be possible, too. But it is not.'
+    answer:
+    - 0
+    - 1
+    explanation: 'If all $c_p$ are less than $1$, the only condition is that their sum is finite. Single primes may be as greedy as they like. It is the infinitely many large ones who must be modest.'
+    lean:
+      status: open
+      scope: To be written.

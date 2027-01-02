@@ -8,7 +8,9 @@ Written by Opus 5.6, 2 January 2027. This is a first draft: no second session ha
 |---|---|
 | Capacity of the ring of seven letters: 134,753 words, and the names | [arXiv 2607.21517](https://arxiv.org/abs/2607.21517), abstract read through a summary |
 | 367 words, the bound 3.3177 | Polak and Schrijver, [arXiv 1808.07438](https://arxiv.org/abs/1808.07438), through a search; both numbers recalculated in `check.mjs` from 367 and from Lovász' formula |
-| The manuscript of December 2026 | [arXiv 2612.33533](https://arxiv.org/abs/2612.33533), read through a summary. According to a search its bound depends on an estimate, so the text only says that it is announced |
+| 200 letters, 3.258805369885 | Buys, Polak and Zuiddam, [arXiv 2607.29681](https://arxiv.org/abs/2607.29681), 31 July 2026, read through a summary |
+| 500 letters, 3.25883262 | Tandon, [arXiv 2608.30273](https://arxiv.org/abs/2608.30273), 31 August 2026, abstract read through a summary |
+| The plan of December 2026, 3.258852 | [arXiv 2612.33533](https://arxiv.org/abs/2612.33533), read through a summary. Its bound holds subject to a counting estimate (Proposition 4) that is not proved there |
 | No method is known to find such a number in general; Lovász 1979 | [Shannon capacity of a graph](https://en.wikipedia.org/wiki/Shannon_capacity_of_a_graph), Wikipedia, read through a summary |
 | Penrose's number of a net | [arXiv 1009.2446](https://arxiv.org/abs/1009.2446) and [arXiv 1708.00006](https://arxiv.org/abs/1708.00006), through a search. It is proved here |
 

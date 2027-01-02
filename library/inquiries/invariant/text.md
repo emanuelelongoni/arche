@@ -566,7 +566,7 @@ $\|L(v)\|^2 = \|v\|^2 + \|Tv\|^2 + \|T^2v\|^2 + \dots$, and $\|T^kv\| \le q^k\|v
 So $L(V)$ lies in the space of all lists of vectors with a finite sum of squares, which is a Hilbert space itself. $L$ changes lengths at most by a fixed factor in both directions. So closed subspaces of $V$ correspond to closed subspaces of $L(V)$. In particular $L(V)$ is closed, because $V$ is complete.
 :::
 
-The condition on $q$ is no loss, since one can divide any operator with a bound by a large number, and it keeps the same subspaces. So if somebody has an operator on a Hilbert space that keeps no closed subspace except $0$ and everything, then the push to the left keeps a closed subspace $L(V)$ inside which it keeps nothing closed, except $0$ and $L(V)$ itself. Whether there are such operators was one of the great questions of this field for decades. In December 2026 an example was published, and Terence Tao [explained](https://arxiv.org/abs/2612.21477) how one could have found it.
+The condition on $q$ is no loss, since one can divide any operator with a bound by a large number, and it keeps the same subspaces. So if somebody has an operator on a Hilbert space that keeps no closed subspace except $0$ and everything, then the push to the left keeps a closed subspace $L(V)$ inside which it keeps nothing closed, except $0$ and $L(V)$ itself. Whether there are such operators was one of the great questions of this field for decades. In December 2026 [an example](https://hexagonmath.org/2612.00240v1) was posted, on a complex space, and Terence Tao [explained](https://arxiv.org/abs/2612.21477v2) how one could have found it.
 
 :::found
 - In infinite dimension an operator need not keep any line
@@ -628,7 +628,7 @@ For the second: take a polynomial of the smallest degree in $U$, and divide by i
 
 ## Still open
 
-**Which lists of factors are possible?** An operator whose table has no negative entry occurs wherever things are counted or shared out: the balls in the boxes, the fish in the pond. Which $n$ complex numbers can be its factors, if each is counted as often as it is a zero of $\det(t - T)$? The question is from the first half of the twentieth century. For $n \le 4$ [it is solved](https://arxiv.org/abs/1703.10992). For $n = 5$ [a criterion was announced](https://arxiv.org/abs/2612.06145) on 3 December 2026 by Brecht Verbeken and Vincent Ginis. For larger $n$ one knows many lists that are possible and many that are not, but no rule that decides it.
+**Which lists of factors are possible?** An operator whose table has no negative entry occurs wherever things are counted or shared out: the balls in the boxes, the fish in the pond. Which $n$ complex numbers can be its factors, if each is counted as often as it is a zero of $\det(t - T)$? The question is from the first half of the twentieth century. For $n \le 4$ [it is solved](https://arxiv.org/abs/1703.10992). For $n = 5$ Brecht Verbeken and Vincent Ginis [announced a criterion](https://arxiv.org/abs/2612.06145v2) on 27 December 2026. For larger $n$ one knows many lists that are possible and many that are not, but no criterion that is as simple and explicit.
 
 :::answer 3
 **Which lines and subspaces does an operator keep?** Answer for the last time. Say when a line is certain, what one gains from a larger kept space, and how the kept spaces can lie in one another and beside one another.

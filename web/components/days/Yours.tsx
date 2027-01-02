@@ -8,6 +8,7 @@ import { data as fetched } from "../study/readings";
 import type { Progress } from "../../lib/study/stretch";
 import { drawer, reader } from "../../lib/study/reader";
 import { begun } from "../../lib/study/trail";
+import { hrefOf, whyOf } from "../../lib/study/works";
 import { Weeks } from "../study/Weeks";
 import { ContinueJourney } from "../study/ContinueJourney";
 import { WhereYouWere } from "./Mine";
@@ -41,13 +42,13 @@ interface Day {
 /** The proposal of `/next` for half an hour. Its code and data are fetched only for somebody who studies here. */
 async function work(): Promise<Day> {
   const [n, { progress, settled }] = await Promise.all([import("../../lib/study/next"), import("../../lib/study/stretch")]);
-  const data = await fetched(n.said().goal);
+  const data = await fetched(n.said().goal, ...(n.said().also ?? []));
   const [told, log, now] = [n.said(), n.answers(), Date.now()];
   const b = n.beliefOf(data, log, told, now);
   const s = settled(data, b, log, told, now);
   const asked = n.asked(s);
   const items = asked ? n.today(data, b, log, s, now, 30) : [];
-  return { data, asked, items, minutes: items.reduce((sum, i) => sum + (i.kind === "read" ? 0 : n.TAKES[i.kind]), 0), said: s, weeks: asked ? progress(data, b, log, s, now) : null };
+  return { data, asked, items, minutes: items.reduce((sum, i) => sum + (i.kind === "read" || i.kind === "work" ? 0 : n.TAKES[i.kind]), 0), said: s, weeks: asked ? progress(data, b, log, s, now) : null };
 }
 const Html = ({ of }: { of: string }) => <span dangerouslySetInnerHTML={{ __html: of }} />;
 const Name = ({ r }: { r: NextReading }) => <Html of={r.title} />;
@@ -70,6 +71,7 @@ function OrdinaryDay({ were }: { were: boolean }) {
   const asks = day?.items.some((i) => i.kind === "assess");
   const read = day?.items.find((i) => i.kind === "read");
   const r = read && day!.data.readings[read.of];
+  const larger = day?.items.find((i) => i.kind === "work")?.place;
   return (
     <section className="yours" aria-label="Your day">
       {were && <WhereYouWere />}
@@ -92,7 +94,9 @@ function OrdinaryDay({ were }: { were: boolean }) {
             <div className="yours__next">
               <h2>
                 <small>Your next step</small>
-                {r ? (
+                {larger ? (
+                  <Link href={hrefOf(larger)} prefetch={false} dangerouslySetInnerHTML={{ __html: larger.work.title }} />
+                ) : r ? (
                   <Link href={r.href} prefetch={false}>
                     <Name r={r} />
                   </Link>
@@ -100,7 +104,10 @@ function OrdinaryDay({ were }: { were: boolean }) {
                   "Nothing new is open"
                 )}
               </h2>
-              {r && (
+              {larger && (
+                <p>{whyOf(larger)}</p>
+              )}
+              {!larger && r && (
                 <p>
                   {day.data.subjects[r.tree].title}, about {r.minutes} minutes.{r.opens > 1 && ` ${r.opens} later readings stand on it.`}
                 </p>

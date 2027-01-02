@@ -19,7 +19,7 @@ The owner asked for the part of Math Academy they like, a proactive recommendati
 
 Everything you answer in the drills and exercises of a reading changes the picture too, with half the weight, because the page has just explained it.
 
-Since 25 December there is also **a path to something one wants**: [paths.md](paths.md).
+Since 25 December there is also **a path to something one wants**: [paths.md](paths.md). And with **several goals at once**: [goals.md](goals.md). How inquiries, treatises and the other larger texts come in: [levels.md](levels.md).
 
 ## The goal of the next weeks
 

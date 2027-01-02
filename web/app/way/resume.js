@@ -117,13 +117,25 @@ export async function searchJourney() {
   };
 }
 
+/** Every step of the saved journey in its order, done or not: for `/next`, so that both pages propose the same. */
+export async function steps() {
+  const { R, itinerary } = makeJourney(...(await library()));
+  return itinerary().map((i) => {
+    const { id, href, h, about, m } = R[i];
+    return { id, href, title: h, question: about ?? "", minutes: m };
+  });
+}
+
 export async function resume(path) {
   const [D, placement] = await library();
   const journey = makeJourney(D, placement);
   const { S, R, has, goal, itinerary } = journey;
   if (!S.goals.length) return null;
   const readings = itinerary();
-  const r = R[readings.find((i) => !has(i))];
+  // What the reader put off at /next waits here too, unless nothing else is left.
+  const { later } = said();
+  const open = readings.filter((i) => !has(i));
+  const r = R[open.find((i) => !(later[R[i].id] > Date.now())) ?? open[0]];
   let step = null;
   if (path) {
     const texts = readings.map((i) => {

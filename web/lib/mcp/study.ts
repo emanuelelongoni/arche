@@ -6,9 +6,11 @@ import { isWorth, VERSION } from "../study/backup";
 import { joinDone } from "../study/done";
 import { DAY } from "../study/known";
 import { beliefOf, choose, due, rests, type Said } from "../study/next";
+import { goalsOf } from "../study/goals";
 import { pathOf } from "../study/path";
 import type { Review } from "../study/review";
 import type { Paper } from "../study/store";
+import { endingTo } from "../study/way";
 import { SITE } from "./tell";
 
 const NOTHING: Said = { v: 1, from: null, far: null, focus: [], scope: null, lacks: [], began: null, ended: null, says: {}, later: {}, goal: null, way: null, grounds: [], set: {} };
@@ -31,8 +33,11 @@ export function told(papers: Paper[], now: number, reviews: Reviewed[] = []): st
   const { kept, said: words } = joinDone({ kept: { v: 1, piles: {}, met: {}, log: [] }, said: null }, papers, VERSION);
   const said = words ?? NOTHING;
   const d = nextData();
-  const ending = said.goal?.startsWith("atom:") ? endingOf(said.goal.slice(5)) : null;
-  if (ending) d.endings = { [said.goal!.slice(5)]: ending };
+  const goals = goalsOf(said);
+  for (const g of goals) {
+    const end = g.startsWith("atom:") ? endingOf(g.slice(5)) : null;
+    if (end) d.endings = { ...d.endings, [end.id]: end, [g.slice(5)]: end };
+  }
   const parts: string[] = [];
   if (kept.log.length || said.began) {
     const b = beliefOf(d, kept.log, said, now);
@@ -41,13 +46,18 @@ export function told(papers: Paper[], now: number, reviews: Reviewed[] = []): st
     if (last) parts.push(`They last answered an exercise at ${new Date(last.at).toISOString().slice(0, 16)} UTC. It is now ${new Date(now).toISOString().slice(0, 16)} UTC.`);
     const list = (title: string, l: number[]) => (l.length ? parts.push(`${title}\n${l.map(name).join("\n")}`) : 0);
     list("What the page /next proposes now, the first before the others:", choose(d, b, kept.log, said, now));
-    const path = pathOf(d, b, kept.log, said, now);
-    if (path && !path.reached) {
+    const rest = goals.filter((g) => said.rest?.includes(g));
+    if (goals.length > 1) parts.push(`They have ${goals.length} aims at once${said.turns === "one" ? " and study them one after the other" : ""}. What several of them need is counted for each.`);
+    for (const goal of goals) {
+      const path = pathOf(d, b, kept.log, said, now, 30, goal);
+      if (!path || path.reached) continue;
+      const ending = endingTo(d, goal);
       const left = path.stations.flatMap((s) => s.read.flatMap((r) => (r.has ? [] : [r.of])));
       const entries = path.last.filter((e) => !e.has);
       const reading = entries.reduce((n, e) => n + e.minutes, 0);
-      list(`Their aim is “${d.readings.find((r) => `read:${r.id}` === path.goal.id)?.plain ?? ending?.plain ?? plain(path.goal.title)}”. They seem to have ${path.had} of the ${path.all} readings on the way, and the others take about ${path.minutes - reading} minutes. The next of them, in order:`, left.slice(0, WAY));
-      if (entries.length) parts.push(`${left.length ? "After these readings" : `On the way to their aim, “${ending!.plain}”, only`} entries of the library are left, about ${reading} minutes, in order:\n${entries.slice(0, WAY).map((e) => `- ${e.plain} (${e.kind}) ${SITE}${e.href}`).join("\n")}`);
+      const name = d.readings.find((r) => `read:${r.id}` === goal)?.plain ?? ending?.plain ?? plain(path.goal.title);
+      list(`${goals.length > 1 ? "One of their aims" : "Their aim"} is “${name}”${rest.includes(goal) ? ", which rests for now" : ""}. They seem to have ${path.had} of the ${path.all} readings on the way, and the others take about ${path.minutes - reading} minutes. The next of them, in order:`, left.slice(0, WAY));
+      if (entries.length) parts.push(`${left.length ? "After these readings" : `On the way to their aim, “${name}”, only`} entries of the library are left, about ${reading} minutes, in order:\n${entries.slice(0, WAY).map((e) => `- ${e.plain} (${e.kind}) ${SITE}${e.href}`).join("\n")}`);
     }
     list(`To be asked about again now, at ${SITE}/next:`, due(d, b, kept.log, now).slice(0, 8));
     const soon = rests(d, kept.log).flatMap((r, i) => (r && r.due > now && r.due < now + AHEAD * DAY && b.held[i] >= 0.4 ? [{ i, at: r.due }] : []));

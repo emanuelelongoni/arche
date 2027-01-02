@@ -3,6 +3,7 @@ import { developments, older } from "./developments";
 import { askers, background, drillMarks, drillOf, drillsOf } from "./drills";
 import type { DrillView } from "./drill";
 import { plan } from "./inquiries";
+import { works } from "./works";
 import { courses, placed, steps, type Asked, type Placed } from "./placed";
 import { atomBody, inline, md, plainText, plainTitle } from "./render";
 import { hasAtom, incoming, loadAtom, ROOT } from "./repo";
@@ -151,7 +152,9 @@ export function nextData(): NextData {
     stations: p.stations.map((s) => ({ ...s, title: inline(s.title), why: inline(s.why) })),
   }));
   const grounds = Object.entries(backgrounds).map(([id, title]) => ({ id, title }));
-  return { subjects, readings: list, further, inquiries, ideas, grounds, owner, devs, background: [...used].map((id) => ({ id, title: names[id].title })) };
+  const own = new Map<string, number[]>();
+  readings.forEach((r, i) => own.set(r.inquiry.id, [...(own.get(r.inquiry.id) ?? []), i]));
+  return { works: works(devs, own), subjects, readings: list, further, inquiries, ideas, grounds, owner, devs, background: [...used].map((id) => ({ id, title: names[id].title })) };
 }
 
 /** What another page needs to tell what the reader has. */

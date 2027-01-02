@@ -276,3 +276,41 @@ test("starting a search low in Reference brings the new answers into view", asyn
   await expect(page.locator(".bar")).toContainText(/0 of \d{2,} steps/);
   await expect(page.locator(".next a.btn")).toHaveAttribute("href", /^\/read\//);
 });
+
+test("what next follows the journey: with two goals, and where a larger text comes", async ({ page }) => {
+  const { works } = await (await page.request.get("/way-data.json")).json();
+  await page.addInitScript(() => {
+    if (localStorage.getItem("arche-next")) return;
+    const at = Date.now() - 86_400_000;
+    localStorage.setItem("arche-next", JSON.stringify({ v: 1, far: {}, focus: [], began: at, ended: at + 1, goal: "subject:groups", journey: "subject:groups", also: ["subject:linear"] }));
+  });
+  const both = async () => {
+    await page.goto("/next");
+    const href = await page.getByRole("region", { name: "Your saved journey" }).getByRole("link", { name: "Read it" }).getAttribute("href");
+    await page.getByText("Study settings and practice").click();
+    await expect(page.locator(`.next__offers a[href="${href}"]`).first()).toBeVisible();
+    return href!;
+  };
+  const first = await both();
+  expect(first).toMatch(/^\/read\//);
+  // Everything up to the first larger text is read.
+  const seen = new Set<string>();
+  for (let href = first; !works.some((w: { href: string }) => w.href === href); ) {
+    expect(seen.has(href)).toBe(false);
+    seen.add(href);
+    expect(seen.size).toBeLessThan(40);
+    href = await page.evaluate(async (href) => {
+      const { readings } = await (await fetch("/way-data.json")).json();
+      const s = JSON.parse(localStorage.getItem("arche-next")!);
+      (s.says ??= {})[readings.find((r: { d: string }) => "/read/" + r.d === href).id] = { has: true, at: Date.now() };
+      localStorage.setItem("arche-next", JSON.stringify(s));
+      return href;
+    }, href);
+    href = await both();
+  }
+  const text = page.locator(".next__offers", { hasText: "This comes next on your journey." });
+  await text.getByRole("button", { name: "I have read this" }).click();
+  const then = await both();
+  expect(seen.has(then)).toBe(false);
+  expect(works.some((w: { href: string }) => w.href === then && seen.has(then))).toBe(false);
+});

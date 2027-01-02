@@ -1,4 +1,5 @@
 import type { Place } from "../../lib/search/kinds";
+import type { Step } from "../../lib/study/works";
 
 export interface TextLink { title: string; href: string; kind: string }
 
@@ -10,6 +11,8 @@ export interface SavedPlan {
   reading: { title: string; href: string; kind: string; minutes: number } | null;
 }
 export function resume(path?: string): Promise<SavedPlan | null>;
+
+export function steps(): Promise<Step[]>;
 
 export interface SearchJourney {
   included: Set<string>;

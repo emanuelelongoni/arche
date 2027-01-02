@@ -77,7 +77,7 @@ export const inquiry = (d: Pick<NextData, "readings">, id: string) => {
 };
 /**
  * What an aim asks for, in order; nothing, if there is no such aim. An aim is the name of an inquiry, or `idea:` with
- * a path of library/paths, `subject:` with a subject, `read:` with a reading, or `atom:` with an entry of the library.
+ * a path of library/paths, `subject:` with a subject, `read:` with a reading, `atom:` with an entry of the library, or `page:` with the address of a larger text.
  * For an entry these are the readings that lead to it. There may be none, although there is such an aim.
  */
 export function stops(d: NextData, goal: string | null): Stop[] {
@@ -88,13 +88,21 @@ export function stops(d: NextData, goal: string | null): Stop[] {
     const on = endingTo(d, goal)?.on ?? [];
     return on.length ? [{ read: on }] : [];
   }
+  if (kind === "page") {
+    // A larger text chosen at /way: what it gathers and what it needs.
+    const w = d.works?.find((w) => id === w.href || id.startsWith(`${w.href}/`));
+    const read = [...new Set([...(w?.of.flat() ?? []), ...(w?.needs ?? []).map((n) => n.of)])];
+    return read.length ? [{ read }] : [];
+  }
   if (kind === "read") return d.readings.flatMap((r, i) => (r.id === id ? [{ read: [i] }] : []));
   if (kind === "subject") {
     const tree = d.subjects.findIndex((t) => t.id === id);
     return [...new Set(d.readings.filter((r) => r.tree === tree).map((r) => r.inquiry))].map((q) => ({ read: inquiry(d, q) }));
   }
   const read = inquiry(d, id);
-  return read.length ? [{ read }] : [];
+  // First what its long text needs, so that one can begin with it as early as possible.
+  const first = (d.works?.find((w) => w.id === `inquiry:${id}`)?.needs ?? []).flatMap((n) => (n.light ? [] : [n.of]));
+  return read.length ? [...(first.length ? [{ read: first }] : []), { read }] : [];
 }
 
 /** The readings on the way to an aim, themselves included. */

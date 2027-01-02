@@ -30,6 +30,7 @@ import {
 import { aim as aimOf } from "../../lib/study/path";
 import { compose, progress, settled } from "../../lib/study/stretch";
 import { EVERYTHING, wayTo } from "../../lib/study/way";
+import { chapterOf, hrefOf, whyOf } from "../../lib/study/works";
 import { answered, Asking, Back, FromMemory } from "./Asked";
 import { Calendar } from "./Calendar";
 import { Grown } from "./Grown";
@@ -98,7 +99,7 @@ export function Next() {
   const fetchIt = useCallback(() => {
     fail(false);
     const end = begin("placement");
-    data(said().goal).then(
+    data(said().goal, ...(said().also ?? [])).then(
       (next) => { end?.("ok"); setData(next); },
       (e) => { end?.(failure(e)); fail(true); },
     );
@@ -200,7 +201,7 @@ function Known({ data: d }: { data: NextData }) {
           data={d}
           said={s}
           start={(told, questions) => {
-            change((x) => Object.assign(x, told, { scope: x.goal && x.goal !== EVERYTHING ? `goal:${x.goal}` : "all", began: questions ? Date.now() : null, ended: null }));
+            change((x) => Object.assign(x, told, { scope: x.also?.length ? "goals" : x.goal && x.goal !== EVERYTHING ? `goal:${x.goal}` : "all", began: questions ? Date.now() : null, ended: null }));
             setTalk(false);
             top();
           }}
@@ -279,17 +280,38 @@ function Known({ data: d }: { data: NextData }) {
     </>
   );
   const ways = (x: Further) => (x.last ? "Go on" : x.kind === "deepen" ? "Go deeper" : `Look across, to ${x.in!.toLowerCase()}`);
-  const heading = (x: Item) => (x.kind === "back" ? "Coming back" : x.kind === "assess" ? "Some questions" : x.kind === "read" ? "Go on" : x.kind === "write" ? "From memory" : ways(x.step));
+  const heading = (x: Item) => (x.kind === "back" ? "Coming back" : x.kind === "assess" ? "Some questions" : x.kind === "read" ? "Go on" : x.kind === "write" ? "From memory" : x.kind === "work" ? "The larger picture" : ways(x.step));
   const show = (x: Item, done: () => void, open: boolean) => {
     if (x.kind === "read") return <Offer of={x.of} />;
     if (x.kind === "step") return <Step of={x.step} />;
+    if (x.kind === "work") {
+      const { work, chapter, why } = x.place;
+      return (
+        <>
+          <Link href={hrefOf(x.place)} className="next__title" dangerouslySetInnerHTML={{ __html: work.title }} />
+          <p className="why">
+            <span dangerouslySetInnerHTML={{ __html: work.question }} /> {whyOf(x.place)}
+          </p>
+          <p className="next__acts">
+            <button type="button" className="rows__let" onClick={() => change((y) => void (y.says[chapterOf(work, chapter)] = { has: true, at: Date.now() }))}>
+              I have read this
+            </button>
+            {why !== "way" && (
+              <button type="button" className="rows__let" onClick={() => change((y) => void (y.later[work.id] = Date.now() + 28 * DAY))}>
+                Not this month
+              </button>
+            )}
+          </p>
+        </>
+      );
+    }
     if (x.kind === "assess") {
       const { trees, most } = scopeOf(d, x.scope, s, log);
       const title = d.subjects.find((t) => x.scope.endsWith(`:${t.id}`))?.title ?? d.subjects[trees[0]].title;
       return (
         <>
           <p className="why">
-            {x.why === "reached" ? "You have done what the last weeks were for. What of it has stayed? The answers shape what comes now." : x.scope.startsWith("tree:") ? `You said that you have been at ${title.toLowerCase()} before. What do you have already?` : x.why === "begin" ? `Before you begin with ${title.toLowerCase()}: do you have what its first readings need, and are they new to you?` : `You have read on in ${title.toLowerCase()}, and time has passed. What is still there?`} At most {most} questions.
+            {x.why === "text" ? "You have been through this question from beginning to end. What do you have of its readings by now? Those need not come again." : x.why === "reached" ? "You have done what the last weeks were for. What of it has stayed? The answers shape what comes now." : x.scope.startsWith("tree:") ? `You said that you have been at ${title.toLowerCase()} before. What do you have already?` : x.why === "begin" ? `Before you begin with ${title.toLowerCase()}: do you have what its first readings need, and are they new to you?` : `You have read on in ${title.toLowerCase()}, and time has passed. What is still there?`} At most {most} questions.
           </p>
           <p className="next__acts">
             <button type="button" className="btn" onClick={() => assess(x.scope)}>
@@ -440,7 +462,7 @@ function Session({ items, one, heading, show, anew }: { items: Item[]; one: bool
       <div className="next__offers next__one" data-kind={x.kind} data-first={x.kind === "read" || undefined}>
         <p className="quiet">
           {at + 1} of {items.length}. {heading(x)}
-          {x.kind === "read" || x.kind === "step" ? "" : `, about ${TAKES[x.kind]} minutes`}
+          {x.kind === "read" || x.kind === "step" || x.kind === "work" ? "" : `, about ${TAKES[x.kind]} minutes`}
         </p>
         <Fragment key={at}>{show(x, () => finish(at), true)}</Fragment>
         <p className="next__acts">
@@ -602,7 +624,7 @@ export function NextLine() {
     const look = async () => {
       const s = said();
       if (!asked(s)) return set({ r: null, back: 0 });
-      const d = await data(s.goal).catch(() => null);
+      const d = await data(s.goal, ...(s.also ?? [])).catch(() => null);
       if (!d || gone) return;
       const log = answers();
       const b = beliefOf(d, log, s, Date.now(), QUICK);

@@ -3,7 +3,8 @@
 // from it, with something close to it from another subject, and something far away. No page and no browser is needed here.
 import type { Logged } from "./drilled";
 import type { Belief } from "./known";
-import { asked, drawn, eased, holds, inStretch, onLast, partsOf, readingOf, say, walked, type Kind, type NextData, type Said, type Stretch } from "./next.ts";
+import { goalsOf, lanesOf, turn } from "./goals.ts";
+import { active, asked, drawn, eased, holds, inStretch, left, metEntry, onLast, partsOf, pastOf, paused, readingOf, say, walked, type Kind, type NextData, type Said, type Stretch } from "./next.ts";
 import { EVERYTHING, inquiry, legs, wayOf, wayTo } from "./way.ts";
 
 /** Readings for each part. Twelve in all are about three weeks for somebody who reads one on most days. */
@@ -84,6 +85,30 @@ function onward(d: NextData, lacks: (i: number) => boolean, s: Said): Stretch["p
   return out.map((p) => ({ inquiry: p.inquiry, kind: "way", read: p.read.map((i) => d.readings[i].id) }));
 }
 
+/** The next steps to several goals, in the turns in which they will come, as many as fit in the room. */
+function abreast(d: NextData, b: Belief, lacks: (i: number) => boolean, log: Logged[], s: Said, now: number): Stretch["parts"] {
+  const journey = left(d, b, log, s, now)?.filter((x) => typeof x === "number");
+  const lanes = lanesOf(d, active(s), wayOf(s.way));
+  const past = pastOf(d, log, s);
+  const done = new Set<number | string>();
+  const out: Stretch["parts"] = [];
+  for (let room = ROOM; room > 0; ) {
+    const at = journey?.shift();
+    const next = journey ? (at === undefined ? null : { step: { of: at, entry: undefined } }) : turn(d, lanes, (i) => !lacks(i) || done.has(i), (id) => (s.later[id] ?? 0) > now, (id) => done.has(id) || metEntry(s, { id }), past, s.turns === "one");
+    if (!next) break;
+    const x = next.step.of ?? next.step.entry.id;
+    done.add(x);
+    past.push(x);
+    if (typeof x === "string") continue;
+    room--;
+    const { inquiry, id } = d.readings[x];
+    const same = out.find((p) => p.inquiry === inquiry);
+    if (same) same.read.push(id);
+    else out.push({ inquiry, kind: "way", read: [id] });
+  }
+  return out;
+}
+
 /** For whoever studies everything, or the subjects they chose: a mix of going on and going wide. */
 function mixed(d: NextData, b: Belief, lacks: (i: number) => boolean, log: Logged[], s: Said, now: number, mix: Mix): Stretch["parts"] {
   const near = nearness(d);
@@ -153,11 +178,13 @@ function mixed(d: NextData, b: Belief, lacks: (i: number) => boolean, log: Logge
 
 /** Lays out the next weeks. */
 export function compose(d: NextData, b: Belief, log: Logged[], s: Said, now: number, mix = MIX): Stretch {
+  if (paused(s)) return { at: now, parts: [] };
   // The last stretch to an entry has no readings, and nothing else shall come between.
-  if (onLast(d, b, log, s, now)) return { at: now, parts: [] };
+  if (active(s).length < 2 && onLast(d, b, log, s, now)) return { at: now, parts: [] };
   const has = walked(d, b, log, wayOf(s.way));
   const lacks = (i: number) => !has(i) && !((s.later[d.readings[i].id] ?? 0) > now);
-  const way = s.goal && s.goal !== EVERYTHING ? onward(d, lacks, s) : [];
+  const [goal, ...more] = active(s);
+  const way = more.length || left(d, b, log, s, now) ? abreast(d, b, lacks, log, s, now) : goal ? onward(d, lacks, { ...s, goal }) : [];
   return { at: now, parts: way.length ? way : mixed(d, b, lacks, log, s, now, mix) };
 }
 /** Whether it is time for a new one: there is none, the reader wants something else, or it was reached and looked at. */
@@ -202,7 +229,8 @@ export function progress(d: NextData, b: Belief, log: Logged[], s: Said, now: nu
     return { inquiry: p.inquiry, kind: p.kind, read, minutes: read.reduce((n, r) => n + (r.state === "done" || r.state === "off" ? 0 : d.readings[r.of].minutes), 0) };
   });
   const all = parts.flatMap((p) => p.read);
-  const whole = s.goal && s.goal !== EVERYTHING ? [...wayTo(d, s.goal)] : d.readings.flatMap((r, i) => (!s.focus.length || s.goal === EVERYTHING || s.focus.includes(d.subjects[r.tree].id) ? [i] : []));
+  const goals = goalsOf(s).filter((g) => g !== EVERYTHING);
+  const whole = goals.length ? [...new Set(goals.flatMap((g) => [...wayTo(d, g)]))] : d.readings.flatMap((r, i) => (!s.focus.length || s.goal === EVERYTHING || s.focus.includes(d.subjects[r.tree].id) ? [i] : []));
   return {
     parts,
     done: all.filter((r) => r.state === "done").length,

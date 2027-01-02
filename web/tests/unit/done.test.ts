@@ -56,6 +56,14 @@ test("of what a reader said the later stands, field by field", () => {
   }
 });
 
+test("several goals come along to another device, and one that was dropped stays away", () => {
+  const a = said({ goal: "subject:groups", also: ["subject:logic"], rest: ["subject:logic"], turns: "one", set: { goal: 1, also: 5, rest: 6, turns: 7 } });
+  const b = meet(done([], {}, a), nothing).said!;
+  assert.deepEqual([b.goal, b.also, b.rest, b.turns], ["subject:groups", ["subject:logic"], ["subject:logic"], "one"]);
+  const c = meet(done([], {}, a), done([], {}, said({ goal: "subject:groups", also: [], rest: [], turns: null, set: { goal: 1, also: 9, rest: 9, turns: 9 } }))).said!;
+  assert.deepEqual([c.goal, c.also, c.rest, c.turns], ["subject:groups", [], [], null]);
+});
+
 test("the records go into a copy and through the account's own way of joining", () => {
   const a = joinDone(done([answer(T, "d.a")], { piles: { p: ["right"] } }), [], VERSION).store;
   const b = joinDone(done([answer(T + 1, "d.b")], { piles: { p: ["right", "wrong"] } }), [], VERSION).store;

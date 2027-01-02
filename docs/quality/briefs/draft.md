@@ -2,6 +2,8 @@
 
 You are the first of three. You write the text. A second one, who has not seen your thoughts, will lift it, and a third will look for something that only this text can have. Do not leave the hard things to them: what they get from you is the ground on which they work.
 
+The form of the text comes from its mathematics: [README.md](../README.md#each-text-finds-its-narrative-in-its-own-mathematics) says how, and has a test for it.
+
 Read first: [library/developments/README.md](../../../library/developments/README.md) (the form, and what to do before you begin), [docs/releases/house-style.md](../../releases/house-style.md), the design of the inquiry, [the checklist](../checklist.yaml), and every finished reading that yours will touch. `python3 tools/quality.py place <id>` says where yours stands on the paths of its readers. Read the reference texts only when your conception stands, so that they give you their standard and not their device.
 
 Look also at the two or three best expositions of this mathematics that you can find and open. Then put them away.

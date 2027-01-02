@@ -28,6 +28,40 @@ references:
 - tech.distinguish-by-an-invariant
 - tech.distinguish-by-an-invariant.eg-three-groups-of-order-24
 - x.grp.zoo.symmetric-group-s4.13
+requires:
+- atom: grp.zoo.sl2-f3
+  capability: apply
+  reason: The count is made in $SL_2(\mathbb{F}_3)$, and the example matrix $\begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$ is checked there.
+- atom: grp.linear.triangular-and-diagonal-subgroups
+  capability: apply
+  reason: The correction says a matrix is conjugate to an upper unitriangular matrix rather than necessarily equal to one.
+- atom: lin.charpoly.triangular
+  capability: apply
+  reason: The corrected treatment conjugates $g$ to triangular form over $\mathbb{F}_3$.
+- atom: lin.turn.det
+  capability: apply
+  reason: The characteristic polynomial $(t - 1)^2$ is translated into trace $2$ and determinant $1$ in dimension two.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: A nonzero nilpotent $u$ gives $\operatorname{im}(u)=\ker(u)$, a line in $\mathbb{F}_3^2$.
+- atom: lin.dimension.quotient
+  capability: apply
+  reason: The maps counted are $\mathbb{F}_3^2/L \to L$, so the quotient by the line $L$ is one-dimensional.
+- atom: lin.spaces.quotient-maps
+  capability: apply
+  reason: The two nonzero maps $\mathbb{F}_3^2/L \to L$ are counted as linear maps out of the quotient that forget $L$.
+- atom: grp.linear.orders-of-unipotent-matrices
+  capability: apply
+  reason: Each resulting $I+u$ is unipotent and has order $3$.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: The centre of $SL_2(\mathbb{F}_3)$ is quoted as $\lbrace I, -I \rbrace$.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: The contrast uses the trivial centre of $S_4$.
+- atom: grp.linear.unipotent-matrix
+  capability: apply
+  reason: A matrix with $g-I$ nilpotent is unipotent, and that entry identifies its characteristic polynomial as $(t-1)^2$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]]; [[tech.classify-matrices-by-canonical-form]] to count the elements

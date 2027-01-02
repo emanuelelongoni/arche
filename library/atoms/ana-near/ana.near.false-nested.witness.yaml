@@ -3,7 +3,7 @@ kind: witness
 cluster: ana-near
 status: draft
 title: Infinitely many points at distance one
-gist: If all points are equally far apart, every subset is closed and bounded, and a chain of subsets can run empty.
+gist: If infinitely many points are all equally far apart, every subset is closed and bounded, and nonempty sets one inside the other can have no common point.
 body: |-
   Let $X=\{1,2,3,\ldots\}$ with $d(m,n)=1$ for $m\ne n$ and $d(n,n)=0$. This is a distance. A Cauchy sequence is constant from some index on, because two different points never have a distance less than $1$. So $X$ is complete. Every subset of $X$ is closed, since a convergent sequence is also constant from some index on. Every subset is bounded, since no distance exceeds $1$.
 
@@ -15,7 +15,7 @@ body: |-
 
   *What is true*
 
-  In $\mathbb R^m$ the claim holds, because bounded sequences there have convergent subsequences. In general it holds if the diameters tend to $0$, by [[ana.near.nested]].
+  In $\mathbb R^m$ the claim holds. Choose $x_n\in A_n$. All these points lie in the bounded set $A_1$, so a subsequence converges to some $p$. For each $N$ its terms lie in the closed set $A_N$ from some index on, so $p\in A_N$. In general it holds if the diameters tend to $0$, by [[ana.near.nested]].
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -37,7 +37,7 @@ parts:
 lean:
   path: lean/Arche/Lessons/First/W5Near/Nested.lean
   declaration: Arche.Lessons.First.W5Near.Nested.false_nested
-  scope: The negation of the claim for all complete metric spaces, with the points 1, 2, 3, ... at mutual distance
-    1 and the sets {n, n+1, ...}. Also that these sets have the diameter 1, that the chosen points are not a Cauchy
+  scope: That the claim does not hold for all complete metric spaces, by one such space, the points 1, 2, 3, ... at mutual distance
+    1, with the sets {n, n+1, ...}. Also that these sets have the diameter 1, that the chosen points are not a Cauchy
     sequence, and that the claim holds in R^m by convergent subsequences. The last remark, on diameters that tend
     to 0, is Arche.Lessons.First.W5Near.Nested.nested.

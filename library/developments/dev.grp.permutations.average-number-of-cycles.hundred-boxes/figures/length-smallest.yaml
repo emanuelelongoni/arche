@@ -1,0 +1,45 @@
+# The two proofs of the average number of cycles. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise to one goal, the average number of cycles. The ground: the same array of numbers, added by rows and by columns, gives the same sum.
+  Left stem, by length: the cycle of a given point has each length equally often, so there is on average one k-th of a cycle of length k.
+  Right stem, by the smallest point: the round tables make each permutation in exactly one way, so person m begins a table with the chance one m-th.
+caption: 'On the left $\frac13$ counts the cycles with three points. On the right it is the chance that person $3$ begins a table. Only the left way tells how often each length occurs.'
+height: {wide: 640, narrow: 740}
+ground: {wide: 506, narrow: 598}
+rooms:
+  goal:
+    text: 'On average a permutation has<br>$1 + \frac12 + \dots + \frac1n$ cycles'
+    wide: [50, 56, 50, 92]
+    narrow: [50, 58, 84, 96]
+    tone: goal
+  lengths:
+    text: 'On average $\frac1k$<br>cycles have<br>the length $k$'
+    wide: [23, 236, 32, 104]
+    narrow: [23, 258, 43, 120]
+  begins:
+    text: 'Person $m$ begins<br>a table with the<br>chance $\frac1m$'
+    wide: [77, 236, 32, 104]
+    narrow: [77, 258, 43, 120]
+  point:
+    text: 'The cycle of<br>one point has<br>each length<br>equally often'
+    wide: [14, 416, 25, 124]
+    narrow: [17, 480, 33, 132]
+  once:
+    text: 'The tables<br>make each<br>permutation<br>exactly once'
+    wide: [86, 416, 25, 124]
+    narrow: [83, 480, 33, 132]
+  array:
+    text: 'Add an array by rows or by<br>columns: the sum is the same'
+    wide: [50, 572, 50, 88]
+    narrow: [50, 672, 80, 92]
+    tone: ground
+struts:
+  - [lengths, goal, 14, -20]
+  - [begins, goal, 14, 20]
+  - [point, lengths, 14, 0]
+  - [once, begins, 14, 0]
+  - [array, lengths, 12, [40, 74]]
+  - [array, begins, 12, [-40, -74]]
+routes:
+  - {text: by length, wide: [17, 150], narrow: [14, 156]}
+  - {text: 'by smallest<br> point', wide: [84, 150], narrow: [88, 150]}

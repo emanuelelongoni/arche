@@ -31,6 +31,28 @@ references:
 - grp.classification.twist-up-to-generator-change
 - tech.choose-better-generators
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: The first paragraph reads off the normal factor, the orders of $a_t$ and $b_t$, and the trivial intersection from the semidirect product construction.
+- atom: grp.classification.twist-determines-the-group
+  capability: apply
+  reason: It supplies the normal form and the criterion used for the pairs with twist $8$ and for the centre computation.
+- atom: grp.classification.twist-up-to-generator-change
+  capability: apply
+  reason: The explicit link controls replacing $b_2$ by $b_2^3$ or $b_2^5$ and changing the twist to the corresponding power.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: It justifies that $b_2^3$ and $b_2^5$ still have order $8$ because $3$ and $5$ are coprime to $8$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The comparison of the two groups in part (b) computes the centre of $G_t$ from the definition of a central element.
+- atom: grp.cosets.centre-from-generators
+  capability: apply
+  reason: It says an element is central exactly when it commutes with the generators $a$ and $b$.
+- atom: grp.classification.standard-invariants
+  capability: apply
+  reason: It gives that isomorphic groups have centres of the same order, which separates the twists $2$ and $4$.
 annotations:
   technique_note:
   - '[[tech.choose-better-generators]] in (a) and (c); [[tech.distinguish-by-an-invariant]] in (b).'

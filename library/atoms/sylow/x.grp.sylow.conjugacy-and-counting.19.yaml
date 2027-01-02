@@ -19,3 +19,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The definition in the question calls a subgroup a $p$-subgroup when each of its elements has order a power of $p$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The hypothesis speaks of the conjugates of the maximal $p$-subgroup $S$.
+- atom: grp.zoo.infinite-dihedral
+  capability: read
+  reason: Part (d) refers to the infinite dihedral group and its maximal $2$-subgroups.

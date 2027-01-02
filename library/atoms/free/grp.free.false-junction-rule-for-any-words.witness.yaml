@@ -12,3 +12,16 @@ source:
   last: 508
 refutes: grp.free.false-junction-rule-for-any-words
 references: []
+requires:
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The witness forms $u = a\, a^{-1}$ and $v = b$ and concatenates them as $u v$.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The adjacent $a\, a^{-1}$ is an inverse pair, so $u v$ is not reduced and can be shortened by removing it.
+- atom: grp.free.reduced-words
+  capability: apply
+  reason: Since deleting $a\, a^{-1}$ leaves the reduced word $b$, uniqueness of the reduced form gives $\rho(uv) = b$.
+- atom: grp.free.reduced-product-length
+  capability: apply
+  reason: The recipe of the cancellation theorem tests whether $u$ ends with a word whose inverse begins $v$; since $u$ does not end with $b^{-1}$, it selects $c = \epsilon$ and returns $uv$.

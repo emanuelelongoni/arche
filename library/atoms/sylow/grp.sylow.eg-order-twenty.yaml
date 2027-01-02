@@ -18,3 +18,22 @@ references:
 - grp.sylow.counting
 - grp.sylow.counting-mod-higher-power
 - grp.zoo.f20
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The values $n_5=1$ and the alternatives $n_2=1$ or $5$ are read from the Sylow counting theorem for order $20$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The dihedral example $D_{10}$ with rotation of order $10$ and reflections is the dihedral group defined there.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The description of the Sylow $2$-subgroups and the element $r^5$ in $D_{10}$ uses the normal form of elements of $D_{10}$.
+- atom: grp.zoo.f20
+  capability: read
+  reason: The third group of order $20$ is the affine Frobenius group $F_{20}$ defined there.
+- atom: grp.zoo.f20-data-sheet
+  capability: apply
+  reason: The description of the five cyclic Sylow $2$-subgroups of $F_{20}$ as point stabilisers, meeting only in the identity, is supplied by its data sheet.
+- atom: grp.sylow.counting-mod-higher-power
+  capability: apply
+  reason: The closing comparison invokes the higher-power congruence theorem for $j=2$ in $F_{20}$ and its failure in $D_{10}$.

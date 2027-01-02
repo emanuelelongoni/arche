@@ -16,6 +16,28 @@ references:
 - grp.linear.psl-simple
 - grp.small-simple.one-six-eight
 - grp.sylow.simple-of-order-60
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The statement is about non-abelian simple groups, so the definition of simple group is what fixes the class considered.
+- atom: grp.permutations.a5-simple
+  capability: state
+  reason: The statement says that $A_5$ has order $60$ and is simple, so one of the two orders occurs.
+- atom: grp.linear.psl-simple
+  capability: state
+  reason: The statement quotes this theorem for the simplicity of the group written $\mathrm{PSL}_2(\mathbb{F}_7)$.
+- atom: grp.zoo.psl2-f7
+  capability: state
+  reason: The statement uses that the group written $\mathrm{PSL}_2(\mathbb{F}_7)$ has order $168$.
+- atom: grp.sylow.simple-of-order-60
+  capability: state
+  reason: The statement quotes that a simple group of order $60$ is isomorphic to $A_5$.
+- atom: grp.small-simple.one-six-eight
+  capability: state
+  reason: The statement quotes that a simple group of order $168$ is isomorphic to $\mathrm{PSL}_2(\mathbb{F}_7)$.
+- atom: grp.homs.simple-abelian-iff-cyclic-prime-order
+  capability: state
+  reason: The final list includes the cyclic groups $C_p$ for primes up to $199$ as the simple abelian groups.
 relations:
 - relation: uses
   target: grp.sylow.no-simple-below-60

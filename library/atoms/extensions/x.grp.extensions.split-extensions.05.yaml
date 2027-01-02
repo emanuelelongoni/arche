@@ -18,3 +18,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.products.complement
+  capability: read
+  reason: The whole question concerns complements of a normal subgroup $N$ in $G$ and in subgroups.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (a) involves $N/M$ inside the quotient group $G/M$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypotheses name normal subgroups $N$, $M$ with $M \le N$, and part (a) considers a normal subgroup $M$.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: Part (b) asks whether any two complements are isomorphic as groups.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Part (c) asks whether any two complements are conjugate in $G$.

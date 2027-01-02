@@ -20,3 +20,16 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question assumes homomorphisms $f,g:G\to H$ and mentions a kernel, so the defining condition and kernel are needed.
+- atom: grp.homs.hom-preserves-structure
+  capability: read
+  reason: The proof text quotes that homomorphisms send $e$ to $e$ and respect products and inverses.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: It explains the notation $\langle S\rangle$ as the smallest subgroup of $G$ containing $S$.
+- atom: grp.foundations.one-step-subgroup-test
+  capability: read
+  reason: One quoted line invokes the one-step test to conclude from $e\in E$ and closure under $xy^{-1}$ that $E$ is a subgroup.

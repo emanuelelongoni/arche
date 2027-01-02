@@ -19,3 +19,10 @@ source_proof_group:
 references:
 - grp.products.crt
 - grp.products.goursat
+requires:
+- atom: grp.homs.two-maximal-normal.proof-solve-for-an-element
+  capability: read
+  reason: The comparison calls this the element-solving proof because it solves the two conditions $gM=aM$ and $gN=bN$ at once.
+- atom: grp.homs.two-maximal-normal.proof-image-contains-both-factors
+  capability: read
+  reason: The comparison calls this the image proof because it uses a subgroup of a direct product that contains both factors.

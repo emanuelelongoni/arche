@@ -22,3 +22,19 @@ source_proof_group:
 - grp.series.refine-to-composition-series.proof-induct-through-the-first-term
 references:
 - grp.series.composition-series-through-a-normal-subgroup.proof-refine-until-the-length-bound
+requires:
+- atom: grp.series.refine-to-composition-series.proof-refine-against-a-composition-series
+  capability: read
+  reason: The comparison says this proof works by comparing the given series with a reference series that cannot be refined, so its mechanism must be read.
+- atom: grp.series.refine-to-composition-series.proof-induct-through-the-first-term
+  capability: read
+  reason: The comparison contrasts this proof's peeling off one term at a time and its use of the behaviour of a composition series under one normal subgroup.
+- atom: grp.series.composition-series
+  capability: read
+  reason: Both proofs end with a composition series, so the definition of a composition series is needed to understand what is produced.
+- atom: grp.series.schreier-refinement
+  capability: read
+  reason: The contrast turns on the fact that the refinement proof uses the refinement theorem, while the first-term proof avoids it.
+- atom: grp.series.length-additive
+  capability: read
+  reason: The comparison says the first-term proof uses the finer fact that cutting a composition series along a normal subgroup sends each of its factors to one side.

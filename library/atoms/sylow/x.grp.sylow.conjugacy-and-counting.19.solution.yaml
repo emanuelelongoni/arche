@@ -51,6 +51,31 @@ references:
 - tech.ask-what-the-proof-used
 - tech.count-fixed-points-mod-p
 - tech.multiply-by-a-normal-subgroup
+requires:
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: The containment $gSg^{-1}\le Q$ is conjugated back to $S\le g^{-1}Qg$, and $gSg^{-1}$ is a subgroup.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: Step 1 starts from $T\le N_G(R)$ and uses that every power $t^k$ again normalises $R$.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: The product $RT$ is a subgroup because $RT=TR$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: The action of $T$ on the finite set $\Omega$ of conjugates is the conjugation action on subgroups.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Cauchy's theorem rules out a prime $q\ne p$ dividing the order of the finite image $\overline{T}$.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: The fixed-point congruence makes the number of members of $\Omega$ fixed by $T$ congruent to $|\Omega|$ modulo $p$.
+- atom: grp.zoo.infinite-dihedral
+  capability: apply
+  reason: Part (d) concerns the infinite dihedral group, whose elements and composition are defined there.
+- atom: grp.foundations.order-of-conjugate
+  capability: apply
+  reason: Conjugation preserves the order of every element, so every element of a conjugate of a $p$-subgroup again has order a power of $p$.
 annotations:
   technique_note:
   - '[[tech.ask-what-the-proof-used]], [[tech.multiply-by-a-normal-subgroup]], [[tech.count-fixed-points-mod-p]].'

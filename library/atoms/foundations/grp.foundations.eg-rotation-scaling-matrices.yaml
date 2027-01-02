@@ -19,3 +19,13 @@ source:
   first: 445
   last: 457
 references: []
+requires:
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The two-step test makes $T$ a subgroup once $M(1,0)=I$, products and inverses are checked.
+- atom: grp.foundations.eg-invertible-matrices
+  capability: apply
+  reason: The determinant criterion gives $T\subseteq GL_2(\mathbb{R})$ from $\det M(a,b)=a^2+b^2>0$.
+- atom: lin.turn.fields
+  capability: read
+  reason: It makes $\mathbb{C}$ a field with $i^2=-1$ and unique form $a+ib$, giving both the product rule and the non-zero multiplication used to identify $T$ with $\mathbb{C}^{\ast}$.

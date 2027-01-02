@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: Condition (i) is supersolvability, so its definition must be understood.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Condition (ii) is about a Sylow $3$-subgroup, so the definition of a Sylow subgroup is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Condition (ii) asks that this Sylow subgroup be normal, so normality is in use.

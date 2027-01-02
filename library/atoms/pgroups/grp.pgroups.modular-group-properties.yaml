@@ -17,3 +17,22 @@ source:
   first: 259
   last: 269
 references: []
+requires:
+- atom: grp.pgroups.modular-group
+  capability: read
+  reason: It defines $M_{p^n}$ and the pair $(x, y)$ in which all four parts are written.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: Part 1 computes the commutator $[y, x]$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Part 1 determines the derived subgroup $M'$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part 1 determines the centre $Z(M)$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Parts 3 and 4 compare $M$ with the direct products $C_p \times C_p$ and $C_{p^{n-1}} \times C_p$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part 4 says that a bijection preserves the order of every element.

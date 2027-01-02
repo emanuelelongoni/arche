@@ -19,3 +19,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.actions.colouring-action
+  capability: read
+  reason: A colouring is a function on $X$ and the group moves such functions, which is what the question counts up to symmetry and what its statement about a common orbit tests.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The phrase counted up to symmetry and the assertion about two colourings in the same orbit use the notion of a $G$-orbit of a colouring.
+- atom: grp.actions.pair-necklaces-and-bracelets
+  capability: read
+  reason: The first claim compares necklaces with bracelets, and this comparison fixes what turning a necklace over means for a fixed number of beads.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The hypothesis in the prime-order claim speaks of points fixed by every element of $G$, which this definition separates from being fixed by one element.

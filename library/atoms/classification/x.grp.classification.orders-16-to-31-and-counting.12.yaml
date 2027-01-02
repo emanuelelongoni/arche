@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The problem asks for groups having an element of order $16$, so the order of an element must be understood.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Finding the groups up to isomorphism and showing them pairwise non-isomorphic uses the definition of isomorphic groups.

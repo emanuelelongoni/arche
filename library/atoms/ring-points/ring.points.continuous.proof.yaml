@@ -37,7 +37,7 @@ requires:
   reason: Finitely many of the open sets where some function is not zero cover the interval.
 - atom: ring.points.kernels
   capability: apply
-  reason: The kernel of a surjective map to a field is maximal.
+  reason: The kernel of a surjective ring homomorphism to a field is maximal.
 parts:
 - id: argument
   title: The argument
@@ -59,6 +59,9 @@ hypotheses:
   used_in:
   - s1
 - hypothesis: The functions are continuous
+  used_in:
+  - s1
+- hypothesis: The values are real numbers
   used_in:
   - s1
 lean:

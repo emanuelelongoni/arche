@@ -12,6 +12,16 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: geo.projective.plane
+  capability: read
+  reason: The zeros of $Q$ are points $(X:Y:Z)$ of the projective plane $P^2(K)$ over an arbitrary field $K$.
+- atom: geo.infinity.space
+  capability: read
+  reason: The parameter $(s:t)$ runs through the projective line $P^1(K)$, the space of lines through $0$ in $K^2$.
+- atom: ring.multiple.derivative
+  capability: read
+  reason: The point $p$ must have some partial derivative of the polynomial $Q$ different from $0$, taken formally over any field $K$.
 relations:
 - relation: generalises
   target: nt.squares.pythagorean

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-if-one-cuts-the-values" of the inquiry "limit-integral" in docs/proposals/levels, written in the lane "c2" of issue 1645
 checks: dev.ana.measure.monotone.sorted-coins/checks/
 mathematics: dev.ana.measure.monotone.sorted-coins/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -33,13 +35,15 @@ The fault is not with the function. Neighbouring points have values that have no
 
 For this one only has to know how long a set is. We can do this for all sets that are measurable, and not only on the line. On any set $X$ let $\mu$ be [a measure][^measure]: for the points of a list it may count, for events it may be the chance.
 
-[^measure]: A measure gives a size between $0$ and $\infty$ to certain subsets, the measurable ones. The whole of $X$ is measurable, and the empty set has the size $0$. The size of a union of a sequence of sets without common points is the sum of the sizes. And the measurable sets are closed under complements and under unions of sequences.
+[^measure]: A measure gives a size between $0$ and $\infty$ to certain subsets, the measurable ones. The whole of $X$ is measurable, and the empty set has the size $0$. If no two of the measurable sets $A_1, A_2, \dots$ have a common point, the size of their union is the sum of their sizes. And the measurable sets are closed under complements and under unions of sequences.
 
 Let a function have finitely many different values $c_1, \dots, c_k \ge 0$, none of them infinite, and let the set $A_i$ of the points with the value $c_i$ be measurable for each $i$. Such a function is called *simple*. Its integral is
 
 $$\int s\,d\mu = c_1\mu(A_1) + \cdots + c_k\mu(A_k) ,$$
 
 where $0 \cdot \infty = 0$: a height of $0$ gives no area, however long the base.
+
+::live ana-measure/purse
 
 ## Only from below
 
@@ -123,6 +127,8 @@ The sets $A_i \cap E_n$ grow to $A_i$, so [their sizes grow][^sets] to $\mu(A_i)
 
 [^sets]: For a growing sequence of measurable sets the size of the union is the limit of the sizes. It is the same theorem for functions that have only the values $0$ and $1$.
 
+::live ana-measure/give-in
+
 :::pause
 Now get the sum back. Let $f$ and $g$ be measurable and not negative.
 +++
@@ -139,9 +145,9 @@ $$\begin{aligned}&\int(f_1 + f_2 + \cdots)\,d\mu \\ &\quad= \int f_1\,d\mu + \in
 For integrable functions $\int(af + bg)\,d\mu = a\int f\,d\mu + b\int g\,d\mu$ with any numbers $a$ and $b$, and $\bigl|\int f\,d\mu\bigr| \le \int|f|\,d\mu$.
 :::
 
-The endless sum comes for nothing, since its partial sums grow. For the old integral we had one way to integrate a series member by member: to show that it [converges everywhere at the same speed][^speed]. Here no such question is asked, as long as nothing is negative.
+The endless sum comes for nothing, since its partial sums grow. For the old integral we had one way to integrate a series member by member on an interval $[a, b]$: each member must have an old integral, and one must show that the partial sums [converge everywhere at the same speed][^speed]. Here no such question is asked, as long as nothing is negative.
 
-[^speed]: [Does it matter which limit is taken first?](/read/dev.ana.exchange.limits.syrup-and-water)
+[^speed]: Then [the integrals of the partial sums tend to the integral of the sum](/atom/ana.integral.uniform-limit). [Does it matter which limit is taken first?](/read/dev.ana.exchange.limits.syrup-and-water)
 
 ::drills grow
 
@@ -183,6 +189,8 @@ $$\int f\,d\mu = \int_0^\infty\mu(f > t)\,dt ,$$
 
 where $\mu(f > t)$ is the size of the set of all $x$ with $f(x) > t$.
 :::
+
+::live ana-measure/purse show=layers
 
 :::pause
 How would you prove this? Three words are enough: simple, growing, twice.

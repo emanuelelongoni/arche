@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-newton-s-method-find" of the inquiry "contraction" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.deriv.newton.what-was-dropped/checks/
 mathematics: dev.ana.deriv.newton.what-was-dropped/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -87,13 +89,15 @@ There is no whole number whose square is $2$. But there are whole numbers whose 
 
 ::drills seven
 
+::live ana-deriv/two-senses
+
 ## Follow the tangent
 
 Was $x^2 = 2$ special? Take any polynomial $f$ and look for a zero. Put $x + h$ in the place of $x$ and expand. There are terms without $h$, terms with $h$ to the first power, and all others contain $h^2$:
 
 $$f(x + h) = f(x) + f'(x)\,h + r\,h^2 .$$
 
-The number that multiplies $h$ is [the derivative $f'(x)$][^expand]. The $r$ is some polynomial in $x$ and $h$. If the coefficients of $f$ are whole numbers, so are those of $r$. Everything on this page comes from this one line.
+The number that multiplies $h$ is [the derivative $f'(x)$][^expand]. The $r$ is some polynomial in $x$ and $h$. If the coefficients of $f$ are whole numbers, so are those of $r$. Everything below comes from this one line.
 
 [^expand]: For $f(x) = x^3$: $(x + h)^3 = x^3 + 3x^2\,h + (3x + h)\,h^2$. For every power, $(x + h)^n = x^n + nx^{n-1}\,h + \cdots$, where the dots all contain $h^2$. Among the real numbers, divide by a small $h$, and you see that $f'(x)$ is the slope.
 
@@ -117,6 +121,8 @@ Let $f(x) = x^3 - 2x + 2$. Start at $0$ and make two steps.
 +++
 $f(0) = 2$ and $f'(0) = -2$, so $0$ goes to $1$. And $f(1) = 1$ and $f'(1) = 1$, so $1$ goes to $0$. The walk goes to and fro for ever. There is a zero, near $-1.77$, and the walk never hears of it.
 :::
+
+::live ana-deriv/tangents
 
 ## Near enough
 
@@ -195,6 +201,8 @@ On the line in the middle $|w| = 1$, and squaring $w$ doubles its angle. Such a 
 :::
 
 ::drills which
+
+::live ana-deriv/nearer
 
 ## Three proofs from one line
 

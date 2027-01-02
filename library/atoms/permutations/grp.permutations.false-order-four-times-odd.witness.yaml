@@ -13,3 +13,13 @@ source:
 refutes: grp.permutations.false-order-four-times-odd
 references:
 - grp.permutations.a4-no-subgroup-of-order-6
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The witness uses $A_4$ and its order $12$, which is the order of the alternating group on four letters.
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: apply
+  reason: This is the quoted fact that $A_4$ has no subgroup of order $6$.
+- atom: grp.cosets.index
+  capability: read
+  reason: A subgroup of index $2$ in a group of order $12$ would have order $6$, so the index notion connects the claim to the quoted fact.

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "why-area-slope-inverse-each" of the inquiry "riemann-integral" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.integral.fundamental-one.broken-milometer/checks/
 mathematics: dev.ana.integral.fundamental-one.broken-milometer/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -21,7 +23,7 @@ We drive for one hour. The speed never falls. It begins at $0$ and ends at $120$
 [Draw the speed][^stack] over the time. In each minute the lower number is a box under the graph, and the upper number is a box that reaches over it. The two sums differ by the small boxes in between, one for each minute.
 
 [^stack]: ![stack]
-  A speed that never falls, over the time. Only seven pieces are drawn. The green boxes are the lower sum. The light boxes on top are what the upper sum has more. On the right they are pushed together into one column.
+  A speed that never falls, over the time. Only seven pieces are drawn. The shaded boxes are the lower sum. The empty boxes on top are what the upper sum has more. On the right they are pushed together into one column.
 
 If the speed never falls, the highest speed of a minute is the speed at its end, and there the next minute begins. So each of the small boxes begins at the height at which the one before ended. Push them all into one column. They fit on top of each other, without gaps and without overlap. The column is as high as the whole rise, $120$ kilometres an hour, and as wide as one minute. So the two sums differ by exactly $2$ kilometres, however the speed grew.
 
@@ -62,6 +64,8 @@ Is this true? Prove it, or find a function for which it fails.
 +++
 Let $f(x) = 1$ if $x$ is a fraction of whole numbers, and $0$ if not. In every piece, however short, there are numbers of both kinds. So every lower sum is $0$ and every upper sum is $1$. The claim is false. (With [another idea of length](/atom/ana.lebesgue.existence) one can define [another integral](/atom/ana.measure.space), and this function has one.)
 :::
+
+::live ana-integral/needle
 
 With the sums one can prove [the rules](/atom/ana.integral.rules) that one expects. The integral of $f + g$ is the sum of the integrals. A larger function has a larger integral, or the same. And if one stops at a point $c$ between $a$ and $b$, the two parts add up: $\int_a^c f + \int_c^b f = \int_a^b f$.
 
@@ -110,6 +114,8 @@ The second part we know: the difference of two such functions has [the slope $0$
 
 ::drills runs
 
+::live ana-integral/needle show=runs
+
 ## From the slope back to the distance
 
 Now the other direction. The milometer has been repaired, and it shows $F(x)$. Its slope is the speed $f(x)$. Is the area under the speed the distance that the milometer shows?
@@ -133,6 +139,8 @@ $$\int_a^b F'(x)\,dx = F(b) - F(a) .$$
 :::
 
 The two proofs are not the same. The first needs a continuous slope and builds the milometer. The second does not build anything. It [adds up the changes, and all that is inside cancels][^border]. Only the two ends remain.
+
+::proofs two-proofs
 
 [^border]: This is the seed of something large. In the plane and in space, too, one can add up changes over a region so that only its border remains. One of the consequences: [a disc cannot be mapped smoothly onto its border so that the border stays where it is](/atom/ana.forms.no-retraction).
 

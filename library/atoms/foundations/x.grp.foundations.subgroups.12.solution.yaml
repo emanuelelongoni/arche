@@ -22,10 +22,28 @@ references:
 - grp.foundations.generated-subgroup
 - grp.foundations.pair-evens-and-rotations
 - tech.look-at-the-smallest-case
+requires:
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The three-element example is $\lbrace e,(1\,2),(1\,3)\rbrace$ in $S_3$, where $(1\,2)(1\,3)=(1\,3\,2)$ shows that closure fails.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The subgroup tests decide that $\lbrace e\rbrace$ and the two-element sets are subgroups and that a set not closed under products is not a subgroup.
+- atom: grp.foundations.group
+  capability: apply
+  reason: The reduction of $\lbrace e,a\rbrace$ uses the group inverse and identity to obtain $a^{-1}=a$ and then $a^2=e$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The notation $a^2=e$ records the repeated product used in the list $ee, ea, ae, aa$.
 annotations:
   technique_note:
   - '[[tech.look-at-the-smallest-case]]: the sizes $1$, $2$, $3$ are taken in turn.'
   related_uses:
-  - 'The two near misses of the pair, [[grp.foundations.pair-evens-and-rotations]], fail in the same two
-    ways: closure under inverses without products, and the reverse. Sets closed under inverses and containing
-    $e$ generate subgroups made of their products, [[grp.foundations.generated-subgroup]].'
+  - 'The two near misses of the pair, [[grp.foundations.pair-evens-and-rotations]], fail in the same two ways: closure
+    under inverses without products, and the reverse. Sets closed under inverses and containing $e$ generate subgroups
+    made of their products, [[grp.foundations.generated-subgroup]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B28.lean
+  declaration: Arche.Lessons.Sol.L1.B28.smallest_non_subgroup
+  scope: Proved that both three element sets are examples, that no set of fewer than three elements works in any
+    group, and both claims of the last paragraph about three element sets.

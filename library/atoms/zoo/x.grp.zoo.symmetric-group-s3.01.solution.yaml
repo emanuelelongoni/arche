@@ -20,10 +20,22 @@ solves: x.grp.zoo.symmetric-group-s3.01
 techniques: []
 references:
 - grp.linear.order-of-gl
+requires:
+- atom: grp.foundations.group
+  capability: apply
+  reason: Closure, associativity, the identity and inverses are checked one by one against the definition of a group.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The six bijections are listed as $e,(1\,2),(1\,3),(2\,3),(1\,2\,3),(1\,3\,2)$, so cycle notation must be understood.
 annotations:
   technique_note:
-  - None from the registry. The solution checks the group axioms from the definition and counts by successive
-    choices of images.
+  - None from the registry. The solution checks the group axioms from the definition and counts by successive choices
+    of images.
   related_uses:
-  - The same count gives $|S_n| = n!$; the same choice of images, with "linearly independent" in place
-    of "different", gives $|GL_n(\mathbb{F}_q)|$ ([[grp.linear.order-of-gl]]).
+  - The same count gives $|S_n| = n!$; the same choice of images, with "linearly independent" in place of "different",
+    gives $|GL_n(\mathbb{F}_q)|$ ([[grp.linear.order-of-gl]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B31.lean
+  declaration: Arche.Lessons.Sol.L8.B31.s3_is_group_of_six
+  scope: The bijections of a three-element set are closed under composition, which is associative, has the identity
+    map and two-sided inverses, and there are exactly six of them, listed as value tables.

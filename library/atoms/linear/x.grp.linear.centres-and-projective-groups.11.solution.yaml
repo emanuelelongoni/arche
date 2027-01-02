@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Answer.** Step (5).
 
-  Step (3) passes from all of $GL_n(F)$ to the subgroup $SL_n(F)$, and that passage cannot be reversed: an element that commutes with every element of a subgroup need not commute with the elements outside it. For a general group $G$ and subgroup $H$ the inclusion $Z(H) \subseteq Z(G)$ fails; in $S_3$ with $H = \lbrace e, (1\,2) \rbrace$, $Z(H) = H$, while $Z(S_3)$ is trivial. Steps (1) to (4) are correct.
+  Step (3) passes from all of $GL_n(F)$ to the subgroup $SL_n(F)$, and that passage cannot be reversed: an element that commutes with every element of a subgroup need not commute with the elements outside it. For a general group $G$ and subgroup $H$ the inclusion $Z(H) \subseteq Z(G)$ need not hold: in $S_3$ with $H = \lbrace e, (1\,2) \rbrace$, $Z(H) = H$, while $Z(S_3)$ is trivial. Steps (1) to (4) are correct.
 
   The claim is true for another reason. An element of $Z(SL_n(F))$ commutes with every $E_{ij}(1)$, since these lie in $SL_n(F)$, so for $n \ge 2$ it is scalar by [[grp.linear.centraliser-of-elementary-matrices]], and a scalar matrix commutes with every element of $GL_n(F)$. For $n = 1$ both sides are $\lbrace 1 \rbrace$. The missing inclusion needs a fact about these particular groups, not a general argument.
 source:
@@ -18,10 +18,37 @@ references:
 - grp.linear.centraliser-of-elementary-matrices
 - grp.linear.centre-of-gl.proof-commute-with-elementary-matrices
 - x.grp.actions.orbit-stabiliser.10
+requires:
+- atom: grp.cosets.centre
+  capability: apply
+  reason: It is the definition of the centres whose inclusion is being tested.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutation $(1\,2)$ generating the subgroup $H=\lbrace e,(1\,2)\rbrace$ is a transposition in cycle notation.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: It gives $Z(S_3)$ trivial, while $H$ is abelian and so $Z(H)=H$.
+- atom: grp.linear.special-linear-group
+  capability: apply
+  reason: The proof uses that the matrices $E_{ij}(1)$ lie in $SL_n(F)$ and that $Z(SL_n(F))$ is at issue.
+- atom: grp.linear.transvection
+  capability: apply
+  reason: It defines the elementary matrices $E_{ij}(1)$ that are said to lie in $SL_n(F)$.
+- atom: grp.linear.centraliser-of-elementary-matrices
+  capability: apply
+  reason: It shows that for $n \ge 2$ a matrix commuting with every $E_{ij}(1)$ is scalar.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: It states that the scalar matrices commute with every element of $GL_n(F)$.
 annotations:
   technique_note:
   - None from the registry. Each step is tested for whether its warrant goes in the direction used.
   related_uses:
-  - Commuting with a subgroup was treated as commuting with the whole group; the same kind of unwarranted
-    step, commuting two elements, is the flaw in [[x.grp.actions.orbit-stabiliser.10]]. The correct proof
-    is part of [[grp.linear.centre-of-gl.proof-commute-with-elementary-matrices]].
+  - Commuting with a subgroup was treated as commuting with the whole group; the same kind of unwarranted step,
+    commuting two elements, is the flaw in [[x.grp.actions.orbit-stabiliser.10]]. The correct proof is part of [[grp.linear.centre-of-gl.proof-commute-with-elementary-matrices]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B18.lean
+  declaration: Arche.Lessons.Sol.L4.B18.sol11
+  scope: The inclusion proved by steps (1) to (4), the counterexample in S_3 to Z(H) inside Z(G), and the equality
+    Z(SL_n) = Z(GL_n) intersected with SL_n for n >= 1. That step (5) is the wrong one is a judgement about the
+    text and is supported only by these facts.

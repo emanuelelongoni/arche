@@ -21,6 +21,25 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: geo.motions.space
+  capability: read
+  reason: The proof works in Euclidean space with distances, angles and the unit sphere.
+- atom: lin.rail.inner
+  capability: read
+  reason: The scalar products $\langle T(s),m\rangle$ and $\langle\gamma(L)-\gamma(0),m\rangle$ are used in the integral argument.
+- atom: lin.rail.length
+  capability: read
+  reason: The assumptions $|\gamma'|=1$ and the length $\int|\gamma''|$ use Euclidean lengths of vectors.
+- atom: ana.integral.continuous
+  capability: apply
+  reason: The second derivative is continuous, so $|\gamma''|$ is integrable and the length integral exists.
+- atom: ana.integral.fundamental-two
+  capability: apply
+  reason: It turns $\int_0^L\langle T(s),m\rangle ds$ into $\langle\gamma(L)-\gamma(0),m\rangle$ and hence into zero.
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: Because the continuous function $\langle x,m\rangle$ has no zero on $C$, its sign cannot change and it stays positive.
 proves: geo.curves.fenchel
 parts:
 - id: idea

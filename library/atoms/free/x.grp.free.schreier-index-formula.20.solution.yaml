@@ -40,6 +40,22 @@ references:
 - grp.free.roots-in-free-groups
 - grp.free.walks-in-folded-graphs
 - tech.cyclically-reduce-first
+requires:
+- atom: grp.free.cyclically-reduced-word
+  capability: apply
+  reason: It writes the reduced word of $w \ne e$ as $u\,c\,u^{-1}$ with $c$ cyclically reduced.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The argument uses $gcg^{-1} \in N$ because $N$ is normal in $F$.
+- atom: grp.free.core-graph
+  capability: apply
+  reason: Statements 2, 3 and 4 relate cyclically reduced closed walks, finiteness of the core, and completeness.
+- atom: grp.free.walks-in-folded-graphs
+  capability: apply
+  reason: Statement 1 gives $v \cdot x^n = v$ from equal endpoints in the folded graph.
+- atom: grp.free.coset-graph
+  capability: apply
+  reason: It defines the right-coset graph $\Gamma_H$, states that it is complete, and gives the reading rule $(Hg)\cdot w = Hgw$.
 annotations:
   technique_note:
   - '[[tech.cyclically-reduce-first]] (proposed in this cluster) in (a); in (b) no technique from the

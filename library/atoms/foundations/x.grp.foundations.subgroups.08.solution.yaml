@@ -2,9 +2,9 @@ id: x.grp.foundations.subgroups.08.solution
 kind: solution
 cluster: foundations
 status: draft
-body: '**Answer.** Step 1. It assumes that $S$ has an element. The empty set satisfies the hypothesis,
-  since there are no $a, b$ in it to test, and it is not a subgroup, since a group has an identity. Steps
-  2 to 5 are correct once some $a \in S$ is given: steps 2 to 4 are the proof of "4 implies 2" in [[grp.foundations.subgroup-tests]],
+body: '**Answer.** Step 1. It assumes that $S$ has an element. The empty set satisfies the hypothesis, since there
+  are no $a, b$ in it to test, and it is not a subgroup, since a group has an identity. Steps 2 to 5 are correct
+  once some $a \in S$ is given: steps 2 to 4 are the proof of "4 implies 2" in [[grp.foundations.subgroup-tests]],
   and step 5 is "2 implies 1". The claim becomes true when "$S$ is not empty" is added.'
 source:
   path: lessons/groups/foundations/07-subgroups.md
@@ -13,19 +13,30 @@ source:
 solves: x.grp.foundations.subgroups.08
 techniques:
 - atom: tech.drop-a-hypothesis
-  citation: '[[tech.drop-a-hypothesis]]: the claim is the one-step test with the hypothesis $S \ne \emptyset$
-    removed, and the empty set shows that it is needed.'
+  citation: '[[tech.drop-a-hypothesis]]: the claim is the one-step test with the hypothesis $S \ne \emptyset$ removed,
+    and the empty set shows that it is needed.'
 references:
 - grp.foundations.finite-subgroup-test
 - grp.foundations.intersection-of-subgroups
 - grp.foundations.subgroup-tests
 - tech.drop-a-hypothesis
+requires:
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The subgroup tests give the implications among the subgroup conditions that justify the steps after the one assuming an element of $S$ exists.
+- atom: grp.foundations.group
+  capability: apply
+  reason: The empty set is not a subgroup because a group has an identity, and that identity is absent here.
 annotations:
   technique_note:
-  - '[[tech.drop-a-hypothesis]]: the claim is the one-step test with the hypothesis $S \ne \emptyset$
-    removed, and the empty set shows that it is needed.'
+  - '[[tech.drop-a-hypothesis]]: the claim is the one-step test with the hypothesis $S \ne \emptyset$ removed, and
+    the empty set shows that it is needed.'
   related_uses:
-  - The same omission would break [[grp.foundations.finite-subgroup-test]], whose hypothesis includes
-    "non-empty", while the intersection in [[grp.foundations.intersection-of-subgroups]] contains $e$
-    even for the empty family, because membership asks whether an element lies in every member of the
-    family.
+  - The same omission would break [[grp.foundations.finite-subgroup-test]], whose hypothesis includes "non-empty",
+    while the intersection in [[grp.foundations.intersection-of-subgroups]] contains $e$ even for the empty family,
+    because membership asks whether an element lies in every member of the family.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B28.lean
+  declaration: Arche.Lessons.Sol.L1.B28.wrong_step
+  scope: Proved that the empty set satisfies the hypothesis and is not a subgroup, and that the claim holds once
+    S is non-empty. The line by line commentary on steps 2 to 5 is not formalised.

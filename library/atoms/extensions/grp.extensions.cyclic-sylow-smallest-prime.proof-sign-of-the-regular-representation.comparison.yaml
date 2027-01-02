@@ -22,3 +22,13 @@ references:
 - grp.solvable.eg-derived-subgroup-of-symmetric-groups
 - grp.sylow.twice-odd-order
 - lesson.grp.extensions.transfer
+requires:
+- atom: grp.extensions.burnside-normal-complement
+  capability: read
+  reason: The automorphism-count proof is two lines once Burnside's normal $p$-complement theorem is known.
+- atom: grp.permutations.sign
+  capability: read
+  reason: The sign proof uses only that the sign is a homomorphism on any symmetric group.
+- atom: grp.solvable.eg-derived-subgroup-of-symmetric-groups
+  capability: read
+  reason: The comparison uses that $S_N$ has abelianisation of order $2$ for $N\ge2$, so no homomorphism from $S_N$ maps onto a group of order $3$.

@@ -23,6 +23,16 @@ references:
 - grp.order.well-defined-map
 - grp.products.direct-product
 - tech.factor-through-the-quotient
+requires:
+- atom: grp.order.well-defined-map
+  capability: apply
+  reason: The maps $\varphi$ and $\bar f$ satisfying $\varphi\circ\pi=q$ and $\bar f\circ\pi=f$ are obtained from the theorem on maps on classes.
+- atom: grp.order.quotient-set
+  capability: read
+  reason: The proof uses the projection $\pi$ and the classes $[x]$, with $q(x)=q(y)$ leading to $\pi(x)=\pi(y)$.
+- atom: grp.order.kernel-of-a-map
+  capability: apply
+  reason: The kernel condition is used to see that $\varphi$ is injective and, in the converse, that $q(x)=q(y)$ forces $x\sim y$.
 annotations:
   technique_note:
   - '[[tech.factor-through-the-quotient]].'

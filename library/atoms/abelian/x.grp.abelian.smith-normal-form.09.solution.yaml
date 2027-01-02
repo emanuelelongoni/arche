@@ -15,9 +15,18 @@ techniques: []
 references:
 - grp.abelian.kernel-of-a-surjection-to-z
 - grp.abelian.relation-matrix
+requires:
+- atom: grp.abelian.relation-matrix
+  capability: apply
+  reason: The matrix $A$ is obtained from $A'$ by the inverse elementary row operation of the same kind, and the row subgroups are therefore equal.
 annotations:
   technique_note:
   - None from the registry. The step inverts the operation and applies the first step again.
   related_uses:
-  - The same inversion shows that elementary matrices are unimodular ([[grp.abelian.relation-matrix]],
-    part 3), and it is the change of basis in the proof of [[grp.abelian.kernel-of-a-surjection-to-z]].
+  - The same inversion shows that elementary matrices are unimodular ([[grp.abelian.relation-matrix]], part 3),
+    and it is the change of basis in the proof of [[grp.abelian.kernel-of-a-surjection-to-z]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B5.lean
+  declaration: Arche.Lessons.Sol.L4.B5.exercise09
+  scope: The missing step 2 and the resulting equality of row subgroups for every integer matrix, and the same equality
+    and self-inversion for exchange of rows and change of sign.

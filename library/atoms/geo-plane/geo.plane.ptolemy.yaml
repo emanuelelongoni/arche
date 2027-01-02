@@ -17,3 +17,10 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: lin.rail.pair
+  capability: read
+  reason: The points are treated as complex numbers, and the conjugation of complex numbers is needed to read the condition that $q$ is real.
+- atom: lin.rail.inner
+  capability: read
+  reason: The distances $|a-c|$ and the equality condition are read through the complex norm coming from the inner product.

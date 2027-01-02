@@ -19,3 +19,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: Parts (a) and (b) assume the finite group is nilpotent.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: All three parts impose conditions on every Sylow subgroup of the group.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Parts (a) and (c) ask when the group is cyclic or all its Sylow subgroups are cyclic.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Parts (b) and (c) ask whether the group is abelian or all Sylow subgroups are abelian.

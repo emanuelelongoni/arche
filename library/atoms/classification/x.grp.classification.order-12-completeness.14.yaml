@@ -19,3 +19,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis and the deduction speak of a normal subgroup of order $3$, so its meaning is needed.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The centre of a group and the assertion that it is trivial are the object of the question.
+- atom: grp.zoo.a4
+  capability: read
+  reason: The group $A_4$ and its usual description are needed to understand the stated isomorphisms and its centre.

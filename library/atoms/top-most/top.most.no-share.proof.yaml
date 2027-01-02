@@ -21,6 +21,34 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: top.base.metric
+  capability: read
+  reason: The proof uses distances and balls in the space of zero-one sequences to test openness.
+- atom: top.base.dense
+  capability: read
+  reason: The proof shows density by finding, arbitrarily near each $x$, a point whose long average is near one.
+- atom: top.baire.complete
+  capability: apply
+  reason: The proof verifies completeness of the sequence space by showing that every Cauchy sequence has a limit, which is the defining condition of completeness.
+- atom: top.baire.sequences
+  capability: apply
+  reason: The proof works with Cauchy sequences and convergence of the partial averages.
+- atom: top.baire.nested
+  capability: apply
+  reason: Baire's theorem for countably many dense open sets gives a point outside all the closed nowhere dense complements.
+- atom: top.most.meagre
+  capability: read
+  reason: The complements are used as closed nowhere dense sets, and the exceptional union is what makes the good set meagre.
+- atom: top.sep.closed-set
+  capability: apply
+  reason: The complements of the open sets $G_{k,N}$ and $G'_{k,N}$ are treated as closed sets.
+- atom: set.size.countable-union
+  capability: apply
+  reason: The pairs of indices $k$ and $N$ produce only countably many forbidden closed sets.
+- atom: ana.line.archimedean
+  capability: apply
+  reason: The choice of $n$ large enough makes the share $s_n(y)$ exceed any prescribed threshold.
 proves: top.most.no-share
 parts:
 - id: idea

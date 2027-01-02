@@ -49,3 +49,10 @@ lean:
   scope: Counts lattice balls by signed unit steps and boxes, bounds Heisenberg balls by coordinate growth and two
     commutators, and counts reduced free words by excluding the inverse letter. The quartic bounds are cleared of
     denominators with constants 1/8192 and 27, and the geometric sum uses exact natural division.
+requires:
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Lengths are counted in chosen generators and their inverses.
+- atom: grp.free.free-group
+  capability: read
+  reason: The last part counts the reduced words of a free group.

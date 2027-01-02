@@ -21,3 +21,19 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.nilpotent.central-series-definition
+  capability: read
+  reason: It defines the central series $1 = G_0 \le G_1 \le \cdots \le G_n = G$ whose terms the lines arrange.
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: It defines $Z_i$ and supplies the element criterion quoted in line B.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: It defines $\gamma_{i+1}$ and the recurrence occurring in lines C and D.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: read
+  reason: It defines $[G_{i+1}, G]$ and the commutator inclusions that lines B and D unpack.
+- atom: grp.nilpotent.central-series
+  capability: state
+  reason: Line G cites statement 2 of the theorem about $Z_n=G$ and $\gamma_{n+1}=1$, whose exact content must be known to judge the line.

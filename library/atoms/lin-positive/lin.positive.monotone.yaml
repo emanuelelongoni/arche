@@ -1,0 +1,16 @@
+id: lin.positive.monotone
+kind: statement
+cluster: lin-positive
+status: draft
+title: A larger entry makes the growth larger
+gist: If an entry of an irreducible matrix gets larger, so does the Perron number.
+body: |-
+  Let $A$ and $B$ be real $n$ by $n$ matrices with $0\le a_{ij}\le b_{ij}$ for all $i,j$, and let $A$ be irreducible. Then $B$ is irreducible, and $\rho(A)\le\rho(B)$. If $A\ne B$, then $\rho(A)<\rho(B)$.
+source:
+  path: docs/proposals/levels/designs/positive-matrices.yaml
+  original: true
+references: []
+requires:
+- atom: lin.positive.collatz-wielandt
+  capability: read
+  reason: Know the two bounds.

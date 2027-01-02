@@ -17,3 +17,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: Each pair consists of two groups specified by presentations.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The question asks whether the two presented groups in each pair are isomorphic.

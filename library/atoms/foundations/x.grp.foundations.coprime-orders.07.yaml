@@ -22,3 +22,22 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It turns $(ab)^{mn}=e$ in line B into the statement that $mn$ divides $|ab|$.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: It gives the power of a commuting product used in lines B and C.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: It justifies the manipulations of powers in lines C and D.
+- atom: nt.division.euclid
+  capability: apply
+  reason: It supplies integers $u,v$ with $um+vn=1$ in line A.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It decides the claim in line E and checks the formula stated in line G.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: It justifies line F, where a number divisible by coprime $m$ and $n$ is divisible by $mn$.

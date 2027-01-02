@@ -16,3 +16,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The quotient $G/N$ is formed because $N$ is assumed normal in $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Both parts concern the quotient group $G/N$ and its cyclic generator $c$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The quotient $G/N$ is assumed infinite cyclic, and $c$ is a generator of it.
+- atom: grp.products.complement
+  capability: read
+  reason: The map $t\mapsto\langle t\rangle$ is asserted to be a bijection onto the complements of $N$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The generator $c$ is treated as a coset of $N$ and hence as a subset of $G$.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: The symbol $\langle t\rangle$ denotes the subgroup formed by the powers of $t$.

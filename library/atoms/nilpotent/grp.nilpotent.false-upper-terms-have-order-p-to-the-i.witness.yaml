@@ -15,3 +15,10 @@ references:
 - grp.nilpotent.class-bound-for-p-groups
 - grp.nilpotent.maximal-class-series
 - grp.nilpotent.p-groups-nilpotent
+requires:
+- atom: grp.nilpotent.upper-central-series
+  capability: apply
+  reason: The refutation compares the upper-central terms $Z_1$ and $Z_2$ of $Q_8$.
+- atom: grp.nilpotent.eg-series-of-small-p-groups
+  capability: apply
+  reason: It supplies the values $Z_1 = \lbrace \pm 1 \rbrace$ of order $2$ and $Z_2 = Q_8$ of order $8$.

@@ -14,6 +14,22 @@ source:
   first: 208
   last: 215
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The theorem describes all subgroups of the additive group $\mathbb{Z}$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part 4 states that $n\mathbb{Z}$ has index $n$ in $\mathbb{Z}$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part 4 is about the quotient group $\mathbb{Z}/n\mathbb{Z}$, whose elements are cosets.
+- atom: grp.zoo.cn
+  capability: read
+  reason: It defines the group $\mathbb{Z}/n$ with which the quotient $\mathbb{Z}/n\mathbb{Z}$ is compared.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Part 4 gives isomorphisms such as $a \mapsto na$ from $\mathbb{Z}$ onto $n\mathbb{Z}$.
 relations:
 - relation: specialises
   target: grp.foundations.subgroups-of-cyclic

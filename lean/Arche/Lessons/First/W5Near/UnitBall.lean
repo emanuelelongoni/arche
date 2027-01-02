@@ -176,7 +176,7 @@ theorem norm_ball_convex {N : ℝ × ℝ → ℝ} (h : IsNorm ℝ N) : Convex �
   have := convex_of_norm h v hv w hw b hb.le (by linarith)
   rwa [show 1 - b = a by linarith] at this
 
-/-- The unit ball of the sum norm is the square with the corners `(±1,0), (0,±1)`. -/
+/-- The unit ball of the sum of the absolute values is the square with the corners `(±1,0), (0,±1)`. -/
 theorem ball_one : ball one = convexHull ℝ {((1 : ℝ), (0 : ℝ)), (-1, 0), (0, 1), (0, -1)} := by
   apply subset_antisymm
   · rintro ⟨x, y⟩ (h : |x| + |y| ≤ 1)
@@ -202,7 +202,7 @@ theorem ball_one : ball one = convexHull ℝ {((1 : ℝ), (0 : ℝ)), (-1, 0), (
   · refine convexHull_min ?_ (norm_ball_convex one_isNorm)
     rintro v (rfl | rfl | rfl | rfl) <;> simp [ball, one]
 
-/-- The unit ball of the largest entry is the square with the corners `(±1,±1)`. -/
+/-- The unit ball of the larger absolute value is the square with the corners `(±1,±1)`. -/
 theorem ball_sup : ball sup = convexHull ℝ {((1 : ℝ), (1 : ℝ)), (1, -1), (-1, 1), (-1, -1)} := by
   apply subset_antisymm
   · rintro ⟨x, y⟩ (h : max |x| |y| ≤ 1)
@@ -222,7 +222,7 @@ theorem ball_sup : ball sup = convexHull ℝ {((1 : ℝ), (1 : ℝ)), (1, -1), (
   · refine convexHull_min ?_ (norm_ball_convex sup_isNorm)
     rintro v (rfl | rfl | rfl | rfl) <;> simp [ball, sup]
 
-/-- The unit ball of the root of the squares is the round disc. -/
+/-- The unit ball of the root of the sum of the squares is the round disc. -/
 theorem ball_two : ball two = {v | v.1 ^ 2 + v.2 ^ 2 ≤ 1} := by
   ext v
   exact Real.sqrt_le_one

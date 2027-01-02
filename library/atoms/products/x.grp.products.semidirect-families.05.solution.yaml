@@ -45,6 +45,22 @@ references:
 - grp.zoo.dn-subgroup-count
 - grp.zoo.dn-subgroups
 - tech.tabulate-and-guess
+requires:
+- atom: grp.products.dihedral-as-semidirect
+  capability: apply
+  reason: The relations and normal form of $D_n$ give $(r^j s)(r^i s)=r^{j-i}$ and the conjugacy formula $r(r^i s)r^{-1}=r^{i+2}s$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The intersection $H\cap\langle r\rangle$ is $\langle r^d\rangle$ for exactly one positive divisor $d$ of $n$.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: For every divisor $d$ and $0\le i<d$ the displayed finite set is closed under products, hence a subgroup.
+- atom: grp.cosets.normality-on-generators
+  capability: apply
+  reason: Each $\langle r^d\rangle$ is normal because it is preserved by the two generators $r$ and $s$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: For $d=2$ the two subgroups $\langle r^2,s\rangle$ and $\langle r^2,rs\rangle$ have index $2$, so the index-two theorem makes them normal.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]] for (a) and (b). For (c), none from the registry: a subgroup is described

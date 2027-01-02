@@ -3,7 +3,7 @@ kind: statement
 cluster: zoo
 status: draft
 body: |-
-  **Theorem (data sheet of $F_{20}$).** In $F_{20}$, the maps $f_{c,k}$ of $\mathbb{F}_5$, let $T = \lbrace t_k \rbrace$ be the translations and $D = \lbrace f_{1,k}, f_{4,k} : k \in \mathbb{F}_5 \rbrace$ the maps $x \mapsto \pm x + k$.
+  **Theorem (data sheet of $F_{20}$).** The group $F_{20}$ consists of the maps $f_{c,k} : x \mapsto cx + k$ of $\mathbb{F}_5$ with $c \ne 0$. Write $t_k = f_{1,k}$ and $m_c = f_{c,0}$, and compose maps from right to left. Let $T = \lbrace t_k \rbrace$ be the translations and $D = \lbrace f_{1,k}, f_{4,k} : k \in \mathbb{F}_5 \rbrace$ the maps $x \mapsto \pm x + k$.
 
   | | |
   |---|---|
@@ -21,3 +21,28 @@ source:
   first: 224
   last: 238
 references: []
+requires:
+- atom: grp.zoo.f20
+  capability: read
+  reason: Every row of the table describes the maps $f_{c,k}$ that make up $F_{20}$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The table records the orders of the elements and how many there are of each order.
+- atom: grp.actions.class-equation
+  capability: read
+  reason: One row writes $20 = 1 + 4 + 5 + 5 + 5$ as the class equation of $F_{20}$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The table states that the centre of $F_{20}$ is trivial.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The table states that the derived subgroup of $F_{20}$ is the translation group $T$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The last row lists the four normal subgroups of $F_{20}$.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The five subgroups of order $4$ are described as the stabilisers of the five points of $\mathbb{F}_5$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The subgroup $D$ of order $10$ is stated to be isomorphic to the dihedral group $D_5$.

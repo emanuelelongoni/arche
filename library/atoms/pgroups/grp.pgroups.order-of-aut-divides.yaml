@@ -17,6 +17,25 @@ source:
   first: 174
   last: 184
 references: []
+requires:
+- atom: grp.pgroups.rank-of-p-group
+  capability: read
+  reason: Every count in the theorem is made with the number $d = d(G)$.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The theorem counts the $d$-tuples $(y_1, \dots, y_d)$ whose entries generate $G$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The claim is that the order of $\operatorname{Aut}(G)$ divides an explicit number.
+- atom: grp.actions.action
+  capability: read
+  reason: Part 2 lets $\operatorname{Aut}(G)$ act on the set of generating $d$-tuples.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The quotient in part 2 is the number of orbits of $\operatorname{Aut}(G)$ on generating tuples.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The formulas contain the order of the group $GL_d(\mathbb{F}_p)$ of invertible matrices.
 relations:
 - relation: generalises
   target: grp.pgroups.elementary-abelian-automorphisms

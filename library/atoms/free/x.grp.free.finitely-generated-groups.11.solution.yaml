@@ -21,6 +21,34 @@ techniques: []
 references:
 - grp.cosets.lagrange
 - grp.pgroups.burnside-basis
+requires:
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The conclusion uses $d(G)=2$ and $d(V)=3$, and the opening case split uses the same definition of the least number of generators.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: If $d(G)\le 1$ then $G$ is cyclic, so the cyclic-group definition is needed for that reduction.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A subgroup of a cyclic group is cyclic, which is used first for $H$ in $G$ and at the end to infer that $G$ is not cyclic because $V$ is not.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem makes each proper subgroup in the chain have order at least doubled upwards, giving $|H|\ge 8$, and later forces $|V|=8$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The witness is written with permutation cycles such as $a=(1\,2\,3\,4)(5\,6\,7\,8)$ and $c=(1\,5)(3\,7)$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The orders $4$ and $2$ of $a$ and of the transposition products are read from the lengths of their disjoint cycles.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugating a permutation by $a$ replaces each point in its cycles by its image under $a$, which gives $aba^{-1}=b$ and $aca^{-1}=(2\,6)(4\,8)$.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: Because $b$ is $c$ times the permutation $(2\,6)(4\,8)$ disjoint from $c$, the permutation $b$ commutes with $c$.
+- atom: grp.foundations.generated-by-commuting
+  capability: apply
+  reason: Because $a^2$, $b$ and $c$ commute in pairs, the subgroup $V$ is abelian with every element its own inverse, giving at most $2^3=8$ elements.
 annotations:
   technique_note:
   - None from the registry. The lower bound comes from a chain of subgroups and Lagrange's theorem; the

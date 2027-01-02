@@ -19,3 +19,13 @@ source:
 references:
 - grp.classification.eg-census-of-small-groups
 - grp.pgroups.centre-nontrivial
+requires:
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: A group of order $p^k$ has a non-trivial centre by this theorem, which yields a central subgroup $Z$ of order $p$.
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: A subgroup of the centre is normal, so the quotient $G/Z$ used in the outline is defined.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The passage from $Z$ of order $p$ to $G/Z$ of order $p^{k-1}$ uses the quotient group of a normal subgroup and its order.

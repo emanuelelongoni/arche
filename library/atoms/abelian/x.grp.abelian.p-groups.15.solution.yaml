@@ -21,11 +21,11 @@ source:
 solves: x.grp.abelian.p-groups.15
 techniques:
 - atom: tech.distinguish-by-an-invariant
-  citation: '[[tech.recognise-a-product-from-inside]], in (c); [[tech.distinguish-by-an-invariant]], in
-    (d), where the number of elements of order $2$ tells $A$ apart from a cyclic group.'
+  citation: '[[tech.recognise-a-product-from-inside]], in (c); [[tech.distinguish-by-an-invariant]], in (d), where
+    the number of elements of order $2$ tells $A$ apart from a cyclic group.'
 - atom: tech.recognise-a-product-from-inside
-  citation: '[[tech.recognise-a-product-from-inside]], in (c); [[tech.distinguish-by-an-invariant]], in
-    (d), where the number of elements of order $2$ tells $A$ apart from a cyclic group.'
+  citation: '[[tech.recognise-a-product-from-inside]], in (c); [[tech.distinguish-by-an-invariant]], in (d), where
+    the number of elements of order $2$ tells $A$ apart from a cyclic group.'
 references:
 - grp.abelian.false-finite-unit-group-of-ring-cyclic
 - grp.foundations.subgroups-of-cyclic
@@ -33,10 +33,37 @@ references:
 - grp.zoo.units-mod-n
 - tech.distinguish-by-an-invariant
 - tech.recognise-a-product-from-inside
+requires:
+- atom: nt.division.congruence
+  capability: apply
+  reason: The inductive formula and the reductions modulo $2^j$ use that congruence is compatible with products and powers.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: From $5^{2^{k-2}}\equiv1\pmod{2^k}$ the order divides $2^{k-2}$, while the failure modulo $2^k$ at $2^{k-3}$ excludes $2^{k-3}$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The elements $5$ and $-1$ generate cyclic subgroups of orders $2^{k-2}$ and $2$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Since $\langle5\rangle$ and $\langle-1\rangle$ meet only in $1$, their product has $2^{k-2}\cdot2=2^{k-1}$ elements.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The equality $|A|=2^{k-1}$ with trivial intersection makes $A=\langle5\rangle\times\langle-1\rangle$ an internal direct product.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A cyclic group has at most one subgroup of order $2$, so the three different elements of order $2$ show that $A$ is not cyclic.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: Every element order in $A$ divides $2^{k-1}$, so once order $2^{k-1}$ is excluded the largest possible order is at most $2^{k-2}$.
 annotations:
   technique_note:
-  - '[[tech.recognise-a-product-from-inside]], in (c); [[tech.distinguish-by-an-invariant]], in (d), where
-    the number of elements of order $2$ tells $A$ apart from a cyclic group.'
+  - '[[tech.recognise-a-product-from-inside]], in (c); [[tech.distinguish-by-an-invariant]], in (d), where the number
+    of elements of order $2$ tells $A$ apart from a cyclic group.'
   related_uses:
   - Exercise 17 does odd primes, where the answer is different; [[grp.abelian.false-finite-unit-group-of-ring-cyclic]]
     uses the case $k = 3$; the family is on the data sheet [[grp.zoo.units-mod-n]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B1.lean
+  declaration: Arche.Lessons.Sol.L4.B1.ex15
+  scope: (a) to (d) for every k at least 3, including that the three classes of order two are distinct and that
+    the unit group is not cyclic.

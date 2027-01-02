@@ -54,3 +54,19 @@ references:
 - grp.linear.a5-by-iwasawa
 - grp.linear.iwasawa
 - grp.linear.psl-simple
+requires:
+- atom: grp.linear.a5-by-iwasawa
+  capability: read
+  reason: The comparison says the four hypotheses for $A_5$ are proved there.
+- atom: grp.linear.psl-simple
+  capability: read
+  reason: It says the four hypotheses for $SL_2(\mathbb{F}_5)$ and $SL_n(F)$ in general are proved there.
+- atom: grp.linear.iwasawa
+  capability: read
+  reason: The answer uses Iwasawa's criterion to turn the four shared properties into the conclusion about normal subgroups.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The second case works with the group $SL_2(\mathbb{F}_5)$ of matrices of determinant $1$.
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The second case uses the six points of the projective line and the action of an upper triangular matrix on them.

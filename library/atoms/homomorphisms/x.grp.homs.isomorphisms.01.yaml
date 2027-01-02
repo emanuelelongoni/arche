@@ -14,3 +14,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The list names the cyclic groups $C_8$, $C_4$ and $C_2$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The groups $C_4\times C_2$ and $C_2\times C_2\times C_2$ are direct products.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The five groups include $D_4$, whose element orders are to be counted.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The five groups include the quaternion group $Q_8$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question asks for the number of elements of order $1$, $2$, $4$ and $8$ in each group.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The final question asks which of the five groups are isomorphic to each other.

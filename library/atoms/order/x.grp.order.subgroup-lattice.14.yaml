@@ -18,3 +18,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.hasse-diagram
+  capability: read
+  reason: The question uses the subgroup-lattice notation $Sub(\mathbb{Z})$ and $Sub(\mathbb{Q})$ for the posets whose meets and joins are asked for.
+- atom: grp.foundations.meet-and-join
+  capability: read
+  reason: Parts (a) and (d) ask for a meet or join of a family of subgroups, so the terms meet and join are needed.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Part (c) asks for a coatom and an atom of the subgroup lattice, that is a maximal proper subgroup and a minimal non-trivial subgroup.
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: Parts (b) and (d) take subgroups of $\mathbb{Q}/\mathbb{Z}$ and $\mathbb{Q}$.
+- atom: grp.abelian.prufer-group
+  capability: read
+  reason: Part (c) requires the Prüfer $p$-group $C_{p^\infty}$ and its subgroups.

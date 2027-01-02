@@ -1,6 +1,6 @@
 # For somebody who comes back: one question for each part, under its heading, and what to compare with.
 - part: The longest image
-  ask: Take a unit vector whose image is as long as possible. What happens to the vectors perpendicular to it, and why?
+  ask: Take a real matrix, and a unit vector whose image is as long as possible. What happens to the vectors perpendicular to it, and why?
   say: 'Their images are perpendicular to its image. If the image of $w$ had a part in the direction of $Av_1$, one could tilt $v_1$ a little
     towards $w$ or $-w$ and get a longer image. So the same question returns in one dimension less, and in the end there is an
     orthonormal basis with perpendicular images.'
@@ -9,6 +9,6 @@
   say: '$A^*A$, because $\langle Ax, Ay \rangle = \langle A^*Ax, y \rangle$. The $v_i$ are eigenvectors of it, and the squares of the singular
     values are its $\min(m, n)$ largest eigenvalues.'
 - part: Not the eigenvalues
-  ask: Can all eigenvalues of a matrix be $1$ while it makes some vector a hundred times as long? What do eigenvalues and singular values have in common?
-  say: 'Yes: $\begin{pmatrix} 1 & 100 \\ 0 & 1 \end{pmatrix}$ sends $(0, 1)$ to $(100, 1)$. In general $|\lambda| \le \sigma_1$. If there is an orthonormal
+  ask: Can all eigenvalues of a matrix be $1$ while it makes some vector more than a hundred times as long? What do eigenvalues and singular values have in common?
+  say: 'Yes: $\begin{pmatrix} 1 & 100 \\ 0 & 1 \end{pmatrix}$ sends $(0, 1)$ to $(100, 1)$, which is longer than $100$. In general $|\lambda| \le \sigma_1$. If there is an orthonormal
     basis of eigenvectors, the singular values are the numbers $|\lambda|$.'

@@ -28,6 +28,31 @@ references:
 - grp.products.semidirect-product
 - tech.rule-out-a-complement-by-element-orders
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroup $N$ of order $4$ in $D_4$ has index $2$, which is why it is normal.
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: The subgroup $M=\langle r^2\rangle$ is the centre of $D_4$, so that entry shows that it is normal.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: The computation uses the presentation of $D_4$, in particular $srs=r^{-1}$, and its elements $r^2,s,rs$.
+- atom: grp.products.complement
+  capability: apply
+  reason: Each witness checks that the displayed subgroup meets the normal subgroup only in $e$ and together generates the group.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The examples use the additive group $C_4\times C_2$ and contrast $G$ with the direct product $N\times\mathbb{Z}$.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: The witness in (c) is the semidirect product $\mathbb{Z}/3\rtimes_\varphi\mathbb{Z}$ with its twisted multiplication.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The projection to the second coordinate is surjective with kernel $N$, so the first isomorphism theorem gives $G/N\cong\mathbb{Z}$.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: The list of the ten subgroups shows that every subgroup of order $4$ in $D_4$ contains $r^2$, so $M=\langle r^2\rangle$ has no complement.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]], [[tech.rule-out-a-complement-by-element-orders]].'

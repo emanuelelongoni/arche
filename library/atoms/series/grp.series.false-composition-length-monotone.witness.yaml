@@ -12,3 +12,10 @@ source:
   last: 486
 refutes: grp.series.false-composition-length-monotone
 references: []
+requires:
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The witness uses the composition length $l$ of $A_4$ and $A_5$.
+- atom: grp.series.composition-factors-of-symmetric-groups
+  capability: apply
+  reason: The quoted values $l(A_4) = 3$ and $l(A_5) = 1$ are the composition lengths of these alternating groups.

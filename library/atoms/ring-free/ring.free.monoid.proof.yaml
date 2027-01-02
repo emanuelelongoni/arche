@@ -7,7 +7,7 @@ gist: Products are given by products of single terms, and there the laws are tho
 body: |-
   *The argument*
 
-  *Step 1.* $R[M]$ is a ring with the identity $1\cdot1$. Under addition the functions form an abelian group, since $R$ does. The product of two finite sums is a finite sum, and terms with the same $mn$ are added. Both distributive laws hold, because each coefficient of the product is a sum of products $a_mb_n$. So the associative law has to be checked only for single terms, and
+  *Step 1.* $R[M]$ is a ring with the identity $1\cdot1$. Under addition the functions form an abelian group, since $R$ does. The coefficient of a product at $p$ is the sum of all $a_mb_n$ with $mn=p$, taken over the finitely many $m$ with $a_m\ne0$ and the finitely many $n$ with $b_n\ne0$. So only finitely many coefficients of the product are not $0$. One may also sum over larger finite sets of $m$ and $n$, since this adds only zeros. So for two sums one can use the same finite set, and both distributive laws follow from those of $R$. So the associative law has to be checked only for single terms, and
   $$(am\cdot bn)\cdot cp=(ab)c\,(mn)p=a(bc)\,m(np)=am\cdot(bn\cdot cp).$$
   Also $(1\cdot1)(am)=am=(am)(1\cdot1)$.
 
@@ -46,7 +46,7 @@ steps:
 - id: s2
   output: The maps $r\mapsto r\cdot1$ and $m\mapsto1\cdot m$ respect products and identities, the first is additive
     and injective, the second is injective if $1\ne0$ in $R$, and $r$ commutes with $m$.
-  title: The two inclusions
+  title: The maps from the coefficients and from the monoid
   after:
   - s1
 - id: s3

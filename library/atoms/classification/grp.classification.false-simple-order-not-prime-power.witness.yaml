@@ -12,3 +12,10 @@ source:
   last: 357
 refutes: grp.classification.false-simple-order-not-prime-power
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The witness must show that $C_5$ is simple, so the definition of a simple group is needed.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem leaves only the trivial subgroup and the whole group as subgroups of $C_5$.

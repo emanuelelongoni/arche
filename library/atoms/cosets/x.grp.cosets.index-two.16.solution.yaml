@@ -17,13 +17,11 @@ source:
 solves: x.grp.cosets.index-two.16
 techniques:
 - atom: tech.act-on-itself-by-translation
-  citation: '[[tech.pair-off-with-an-involution]], in (a). [[tech.act-on-itself-by-translation]], in (b)
-    and (c): $G$ acts on itself by left multiplication and becomes a group of permutations, whose signs
-    can be read.'
+  citation: '[[tech.pair-off-with-an-involution]], in (a). [[tech.act-on-itself-by-translation]], in (b) and (c):
+    $G$ acts on itself by left multiplication and becomes a group of permutations, whose signs can be read.'
 - atom: tech.pair-off-with-an-involution
-  citation: '[[tech.pair-off-with-an-involution]], in (a). [[tech.act-on-itself-by-translation]], in (b)
-    and (c): $G$ acts on itself by left multiplication and becomes a group of permutations, whose signs
-    can be read.'
+  citation: '[[tech.pair-off-with-an-involution]], in (a). [[tech.act-on-itself-by-translation]], in (b) and (c):
+    $G$ acts on itself by left multiplication and becomes a group of permutations, whose signs can be read.'
 references:
 - grp.classification.order-2p
 - grp.cosets.index-two-normal
@@ -35,13 +33,11 @@ references:
 - tech.pair-off-with-an-involution
 annotations:
   technique_note:
-  - '[[tech.pair-off-with-an-involution]], in (a). [[tech.act-on-itself-by-translation]], in (b) and (c):
-    $G$ acts on itself by left multiplication and becomes a group of permutations, whose signs can be
-    read.'
+  - '[[tech.pair-off-with-an-involution]], in (a). [[tech.act-on-itself-by-translation]], in (b) and (c): $G$ acts
+    on itself by left multiplication and becomes a group of permutations, whose signs can be read.'
   related_uses:
-  - The same translation action proves Cayley's theorem ([[grp.permutations.cayley]]) and Lagrange's theorem
-    ([[grp.cosets.lagrange.proof-free-action]]). The case $m = p$ prime is the first step in the study
-    of groups of order $2p$ ([[grp.classification.order-2p]]).
+  - The same translation action proves Cayley's theorem ([[grp.permutations.cayley]]) and Lagrange's theorem ([[grp.cosets.lagrange.proof-free-action]]).
+    The case $m = p$ prime is the first step in the study of groups of order $2p$ ([[grp.classification.order-2p]]).
 requires:
 - atom: x.grp.cosets.index-two.15.solution
   capability: apply
@@ -55,3 +51,7 @@ requires:
 - atom: grp.cosets.index-two-parity
   capability: apply
   reason: 'Part 5: the kernel of a homomorphism onto {1, -1} has index 2.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B39.lean
+  declaration: Arche.Lessons.Sol.L1.B39.ex16
+  scope: All three parts for every finite group of order 2m with m odd, and the counterexample A4 when m is even.

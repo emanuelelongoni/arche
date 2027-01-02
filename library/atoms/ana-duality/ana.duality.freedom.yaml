@@ -1,0 +1,23 @@
+id: ana.duality.freedom
+kind: statement
+cluster: ana-duality
+status: draft
+title: How much freedom an extension has
+gist: The values that an extension may take at one new vector fill a closed interval, and its ends can be written down.
+body: |-
+  Let $X$ be a real vector space, and let $p:X\to\mathbb R$ satisfy $p(x+y)\le p(x)+p(y)$ and $p(tx)=tp(x)$ for $t\ge0$. Let $U$ be a subspace and $f:U\to\mathbb R$ linear with $f\le p$ on $U$. For $v\in X$ let
+  $$m(v)=\sup_{u\in U}\bigl(f(u)-p(u-v)\bigr),\qquad M(v)=\inf_{u\in U}\bigl(p(u+v)-f(u)\bigr).$$
+
+  (a) Both numbers are finite, and $m(v)\le M(v)$. The numbers $F(v)$, for all linear $F:X\to\mathbb R$ with $F=f$ on $U$ and $F\le p$, are exactly the numbers of the interval $[m(v),M(v)]$.
+
+  (b) There is only one such $F$ if and only if $m(v)=M(v)$ for all $v\in X$.
+
+  (c) In particular, for $U=\{0\}$ the values at $v$ of the linear $F\le p$ are exactly the numbers of $[-p(-v),p(v)]$.
+source:
+  path: docs/proposals/levels/designs/banach.yaml
+  original: true
+references: []
+requires:
+- atom: ana.measure.hahn-banach
+  capability: state
+  reason: Know that an extension below the bound exists.

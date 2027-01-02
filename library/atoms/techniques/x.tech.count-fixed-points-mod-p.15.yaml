@@ -2,7 +2,7 @@ id: x.tech.count-fixed-points-mod-p.15
 kind: problem
 cluster: techniques
 status: draft
-body: Let $A$ be an $m \times m$ matrix whose entries are non-negative integers. Prove that $\operatorname{tr}(A^p)
+body: Let $p$ be a prime and let $A$ be an $m \times m$ matrix whose entries are non-negative integers. Prove that $\operatorname{tr}(A^p)
   \equiv \operatorname{tr}(A) \pmod p$. Then deduce the same congruence for every $m \times m$ matrix
   with integer entries.
 source:
@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: ring.divisors.matrices
+  capability: read
+  reason: The question concerns powers of an $m\times m$ matrix $A$ over the integers.
+- atom: grp.extensions.elementary-trace-identities
+  capability: read
+  reason: The expressions $\operatorname{tr}(A^p)$ and $\operatorname{tr}(A)$ require the trace as the sum of diagonal entries.
+- atom: nt.division.congruence
+  capability: read
+  reason: The question asks for the congruence $\operatorname{tr}(A^p)\equiv\operatorname{tr}(A)\pmod p$.

@@ -16,3 +16,22 @@ source:
   last: 243
 references:
 - grp.abelian.false-different-lists-different-groups
+requires:
+- atom: grp.abelian.finitely-generated-structure
+  capability: apply
+  reason: The consequence about rank and torsion for finitely generated abelian groups uses the structure theorem represented here.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The notation $\mathbb{Z}^s\times C_{d_1}\times\cdots$ in the displayed isomorphism is the direct product defined there.
+- atom: grp.abelian.torsion-subgroup
+  capability: read
+  reason: The phrase about isomorphic torsion subgroups uses the torsion subgroup defined there.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The quotients $p^kG/p^{k+1}G$ use the power subgroups $p^kG$ and $p^{k+1}G$ defined there.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The groups $p^kG/p^{k+1}G$ are quotient groups, so their construction is needed.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The symbols $C_{d_i}$ and $C_{d'_i}$ denote cyclic groups, as defined there.

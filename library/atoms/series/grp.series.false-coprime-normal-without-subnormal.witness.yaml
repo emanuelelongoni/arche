@@ -12,3 +12,10 @@ source:
   last: 324
 refutes: grp.series.false-coprime-normal-without-subnormal
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The witness notes that $\langle (1\,2) \rangle$ has order $2$ and index $3$ in $S_3$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The refutation is that this subgroup of order $2$ is not normal.

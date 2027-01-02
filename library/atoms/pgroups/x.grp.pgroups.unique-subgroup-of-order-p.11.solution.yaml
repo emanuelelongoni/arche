@@ -20,6 +20,25 @@ references:
 - grp.actions.n-factorial
 - grp.actions.orbit-stabiliser-index
 - lesson.grp.classification.order-8
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Every nontrivial stabiliser $G_\omega$ is a $p$-group, so Cauchy gives an element of order $p$ inside it.
+- atom: grp.actions.stabiliser-is-subgroup
+  capability: read
+  reason: Each $G_\omega$ is a subgroup of $G$, so the unique subgroup of order $p$ can be compared with it.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: Once $G_\omega=\{e\}$, the orbit has $[G:G_\omega]=|G|$ points.
+- atom: grp.permutations.regular-representation
+  capability: read
+  reason: Left multiplication gives an action of $Q_{16}$ on itself and embeds it in $S_{16}$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The symmetries of a square give the faithful action of $D_4$ on four vertices, and the diagonal reflections explain the failure of the argument for $D_4$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Since $|D_4|=8$ does not divide $|S_3|=6$, $D_4$ cannot be a subgroup of $S_3$.
 annotations:
   technique_note:
   - None from the registry. The solution looks at the stabilisers of a given action and applies the orbit-stabiliser

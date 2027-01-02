@@ -17,3 +17,16 @@ source:
 references:
 - grp.extensions.derivation
 - grp.extensions.h1-of-cyclic
+requires:
+- atom: grp.extensions.h1-of-cyclic
+  capability: apply
+  reason: It gives $H^1 = 0$ for the action $t \cdot a = 2a$ and hence the single orbit of complements.
+- atom: grp.extensions.derivation
+  capability: apply
+  reason: 'The definitions of $Z^1$ and $B^1$ and item 3 are used to get $|Z^1| = 7$ and $|B^1| = [A : A^Q] = 7$.'
+- atom: grp.extensions.complements-and-h1
+  capability: apply
+  reason: The assertion that $A$ has $7$ complements follows from the classification of complements by derivations modulo $B^1$.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The group $G = \mathbb{Z}/7 \rtimes C_3$ is an external semidirect product for the action $t \cdot a = 2a$.

@@ -15,11 +15,21 @@ techniques: []
 references:
 - grp.order.bourbaki-witt.proof-the-least-tower-is-a-chain
 - grp.order.well-ordering-theorem
+requires:
+- atom: grp.order.bourbaki-witt.proof-the-least-tower-is-a-chain
+  capability: apply
+  reason: The answer takes both the inflationary map $f$ and the known alternative about an extreme element from this proof of the least-tower argument.
+- atom: grp.order.supremum
+  capability: apply
+  reason: The solution argues that if $x$ were an upper bound of $C$ then $s$ would be at most $x$ because $s$ is the least upper bound, and this contradicts $x<s$.
+- atom: grp.order.poset
+  capability: read
+  reason: The contradiction between the inequality $s$ at most $x$ and the strict inequality $x<s$ uses antisymmetry and strict inequality in a poset.
 annotations:
   technique_note:
   - None from the registry. The step negates "upper bound" to find a witness $c$, and uses the dichotomy
     of Lemma 1 to rule out one case.
   related_uses:
   - The same "a strict lower element is not an upper bound, so something in the chain is not below it"
-    appears in the case (T3) of Lemma 1 of the same proof, and in the proof that a union of a chain of
+    appears in the case (T3) of Lemma 2 of the same proof, and in the proof that a union of a chain of
     well-orderings is a well-ordering (the Zorn proof of [[grp.order.well-ordering-theorem]]).

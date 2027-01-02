@@ -20,3 +20,16 @@ source:
   last: 456
 refutes: grp.foundations.false-inverses-agree-without-associativity
 references: []
+requires:
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: The table makes $e$ neutral, and checking this from the table uses the definition of a neutral element.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: The witness verifies $u \ast u = e$ and $u \ast v = v \ast u = e$ to make $u$ and $v$ two-sided inverses of $u$, so the definition of a two-sided inverse is needed.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B05.lean
+  declaration: Arche.Lessons.Sol.L1.B05.two_inverses_without_associativity
+  scope: The three-element table has a two-sided identity, u has the two two-sided inverses u and v, and associativity
+    fails at v, u, u with the stated values. The claim that a binary operation with a neutral element gives each
+    element at most one two-sided inverse is false.

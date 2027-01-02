@@ -18,6 +18,28 @@ references:
 - grp.linear.false-solvable-version-without-perfect
 - grp.linear.iwasawa
 - grp.solvable.solvable-group
+requires:
+- atom: grp.linear.iwasawa
+  capability: state
+  reason: Hypotheses (i) and (iii) in the statement are precisely the two named properties from Iwasawa's criterion recorded there.
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: read
+  reason: The theorem assumes that $G$ acts primitively on $X$, so the notion of a primitive action is needed.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The extra hypothesis on $A$ is solvability, whose definition is given there.
+- atom: grp.solvable.perfect-group
+  capability: read
+  reason: Statement 2 assumes that $G$ is perfect, meaning that its derived subgroup is all of $G$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The conclusions that $G/K$ is simple depend on the definition of a simple group.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part 1 quantifies over normal subgroups $N$ of $G$, so normality is part of the statement.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The groups $G/N$ and $G/K$ in parts 1 to 3 are quotient groups in the sense defined there.
 relations:
 - relation: generalises
   target: grp.linear.iwasawa

@@ -16,3 +16,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.order.cartesian-product
+  capability: read
+  reason: The product $P=\prod_{i \in I} X_i$ with projections $\pi_i$ is the family product defined there, and its elements are the families used in part (a).
+- atom: grp.products.family-product-group-laws
+  capability: read
+  reason: Part (b) makes $P$ a group by multiplying entry by entry, the product-group operation whose group laws are stated there.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part (b) asks when $\varphi \colon K \to P$ is a homomorphism and describes its kernel, so the product-preserving condition and the kernel definition are needed.

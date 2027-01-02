@@ -1,0 +1,57 @@
+# The mathematics that the text states in its own words and that no atom holds (R16). The certificates are still to be written.
+- id: frames
+  place: The opening
+  claim: In the space of pairs over the field with 3 elements, 48 ordered pairs of vectors are bases; every group isomorphism between two additive groups
+    isomorphic to (Z/3)^2 is given by such a pair, and passing from one choice to another is multiplication by an invertible 2 by 2 matrix modulo 3.
+  lean:
+    status: open
+    scope: To be written.
+- id: table
+  place: The table
+  claim: The numbers of invertible n by n matrices over fields with q elements are 1, 6, 168 for q = 2; 2, 48, 11232 for q = 3; 3, 180, 181440 for q = 4;
+    4, 480, 1488000 for q = 5 (n = 1, 2, 3).
+  lean:
+    status: open
+    scope: To be written.
+- id: recursion
+  place: '"Two proofs", one vector and the rest'
+  claim: Let c(n) be the number of invertible n by n matrices over a field with q elements. The matrices that fix e_1 are the block matrices with first
+    column e_1, any row b of length n - 1 and an invertible matrix of size n - 1. So c(n) = (q^n - 1) q^(n-1) c(n-1) for n >= 2, and c(1) = q - 1.
+  lean:
+    status: open
+    scope: To be written.
+- id: parity
+  place: The claim
+  claim: The number of invertible n by n matrices over a field with q elements, n >= 1, is odd if and only if n = 1 and q is even.
+  lean:
+    status: open
+    scope: To be written.
+- id: one-condition
+  place: The claim
+  claim: For fixed n >= 1 the number of singular n by n matrices over a field with q elements, divided by q^(n^2 - 1), tends to 1 as q tends to infinity
+    through the prime powers.
+  lean:
+    status: open
+    scope: To be written.
+- id: sylow
+  place: '"What the number says"'
+  claim: Let q be a power of the prime p. The upper triangular n by n matrices with ones on the diagonal over a field with q elements form a group of order
+    q^(n(n-1)/2), and this is the largest power of p that divides the order of the group of invertible matrices.
+  lean:
+    status: open
+    scope: To be written.
+- id: bases-as-sets
+  place: The problem "Without an order"
+  claim: Over a field with q elements there are q(q-1)^2(q+1)/2 sets of two vectors that are a basis of the plane. For every prime power q and n >= 1, n!
+    divides (q^n - 1)(q^n - q) ... (q^n - q^(n-1)).
+  lean:
+    status: open
+    scope: To be written.
+- id: fixing-a-plane
+  place: The problem "What keeps a subspace"
+  claim: Let 0 < k < n, and let c(m) be the number of invertible m by m matrices over a field with q elements. Exactly c(k) c(n-k) q^(k(n-k)) invertible
+    n by n matrices map the span of e_1, ..., e_k into itself, and there are c(n)/(c(k) c(n-k) q^(k(n-k))) subspaces of dimension k. For n = 4, k = 2, q
+    = 2 this is 35.
+  lean:
+    status: open
+    scope: To be written.

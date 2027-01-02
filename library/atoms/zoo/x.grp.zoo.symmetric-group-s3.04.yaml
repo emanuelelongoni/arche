@@ -14,3 +14,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The final question whether $S_1S_2$ is a subgroup uses the definition of a subgroup.
+- atom: grp.zoo.pair-triangle-and-binary-plane
+  capability: read
+  reason: Its first case defines the rotation $\rho$ and the reflections $\sigma_k$ acting on the corners $1,2,3$.

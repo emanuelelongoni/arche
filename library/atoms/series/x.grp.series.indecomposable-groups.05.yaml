@@ -13,3 +13,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The hypothesis is that $G$ is a finite non-trivial group whose order is a power of the prime $p$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The proof is to proceed from the assumption that the centre of $G$ is cyclic.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The hypothesis assumes that the centre $Z(G)$ is cyclic, so the meaning of a cyclic group is needed to state the problem.
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The task is to prove that such a group cannot split as a direct product of two non-trivial subgroups.

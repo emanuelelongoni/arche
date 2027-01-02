@@ -15,3 +15,13 @@ source:
 refutes: grp.sylow.false-maximal-means-largest
 references:
 - grp.sylow.normal-sylow-index
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The witness uses $S_3$, its subgroup $\langle(1\,2)\rangle$, $A_3$, and the fact that $S_3$ is not abelian.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem restricts a subgroup containing $\langle(1\,2)\rangle$ to order $2$ or $6$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Both $\langle(1\,2)\rangle$ and $A_3$ are cyclic and therefore abelian, which is the property being maximised.

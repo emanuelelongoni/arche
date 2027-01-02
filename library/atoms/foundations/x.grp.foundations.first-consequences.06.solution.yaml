@@ -27,8 +27,7 @@ source:
 solves: x.grp.foundations.first-consequences.06
 techniques:
 - atom: tech.expand-one-plus-nilpotent-binomially
-  citation: '[[tech.expand-one-plus-nilpotent-binomially]] in (c), to show that every element has cube
-    $I$.'
+  citation: '[[tech.expand-one-plus-nilpotent-binomially]] in (c), to show that every element has cube $I$.'
 references:
 - grp.foundations.cancellation-left
 - grp.foundations.cancellation-right
@@ -36,11 +35,41 @@ references:
 - grp.foundations.inverse-of-product
 - grp.zoo.heisenberg-p
 - tech.expand-one-plus-nilpotent-binomially
+requires:
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Part (a) uses the reversal rule to compute $(y^{-1}x^{-1})^{-1}$ and the inverse of a product.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: Part (b) cancels $a$ on the left in $abab=aabb$.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: Part (b) then cancels $b$ on the right, leaving $ba=ab$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The rewriting of squares as $abab$ and $aabb$, and the cubes in part (c), use the definition of integer powers.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Showing that $XY$ and $YX$ are different proves that the constructed group is not abelian.
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: Part (c) takes the $27$ displayed matrices over the field with three elements as the Heisenberg group.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: The computations of $N^2$, $N^3=0$, and the matrix products $XY$ and $YX$ use multiplication in the ring of square matrices.
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: The expansion $(I+N)^3=I+3N+3N^2+N^3$ is the binomial expansion.
 annotations:
   technique_note:
   - '[[tech.expand-one-plus-nilpotent-binomially]] in (c), to show that every element has cube $I$.'
   related_uses:
-  - Part (a) and the rule $(ab)^{-1} = b^{-1}a^{-1}$ give [[grp.foundations.exponent-two-abelian]] in
-    one line. Groups in which $x \mapsto x^n$ respects products for some $n$ are studied in the commutator
-    calculus of the nilpotent-groups cluster; the Heisenberg group returns as the standard example of
-    a group of order $p^3$ ([[grp.zoo.heisenberg-p]]).
+  - Part (a) and the rule $(ab)^{-1} = b^{-1}a^{-1}$ give [[grp.foundations.exponent-two-abelian]] in one line.
+    Groups in which $x \mapsto x^n$ respects products for some $n$ are studied in the commutator calculus of the
+    nilpotent-groups cluster; the Heisenberg group returns as the standard example of a group of order $p^3$ ([[grp.zoo.heisenberg-p]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B17.lean
+  declaration: Arche.Lessons.Sol.L1.B17.first06
+  scope: (a) and (b) for every group, (c) refuted by the Heisenberg group over F_3, where every cube is the identity,
+    and the closing remark that the cube law gives (ba)^2 = a^2 b^2. The Heisenberg group over F_3 is the type of
+    triples (u, v, w) with the matrix product law, mapped injectively and multiplicatively to unitriangular matrices.

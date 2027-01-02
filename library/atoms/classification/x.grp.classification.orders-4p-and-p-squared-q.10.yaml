@@ -16,3 +16,10 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The matrices $M$, $M'$ and $A$ are elements of $GL_2(\mathbb{F}_3)$, with matrix multiplication and inverses.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The proof being completed shows that $f(v,j)=(Av,j)$ is an isomorphism from $G$ to $G'$.

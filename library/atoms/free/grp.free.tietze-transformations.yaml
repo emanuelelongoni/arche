@@ -22,3 +22,7 @@ source:
 references:
 - grp.free.false-a-defined-generator-can-always-be-removed
 - grp.free.false-remove-all-redundant-relators-at-once
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: Each move changes a presentation $\langle X \mid R \rangle$, and (T1) and (T2) require a relator to be a consequence of others.

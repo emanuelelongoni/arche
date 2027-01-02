@@ -20,3 +20,16 @@ source:
   first: 629
   last: 642
 references: []
+requires:
+- atom: grp.order.lattice
+  capability: apply
+  reason: The table lists the meets and joins in $N_5$ and $M_3$, and the checks use absorption.
+- atom: grp.order.modular-lattice
+  capability: apply
+  reason: The example shows that the modular law fails in $N_5$ and holds in every $M_n$.
+- atom: grp.order.distributive-lattice
+  capability: apply
+  reason: It tests the distributive law on three middle elements to show that $M_n$ is not distributive for $n \ge 3$.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: read
+  reason: The last paragraph finds a sublattice of $M_n$ that is isomorphic to $M_3$.

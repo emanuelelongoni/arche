@@ -42,7 +42,7 @@ export function Bench({ bench: b, carry }: { bench: BenchView; carry: boolean })
   const conditions = [...all].filter((x) => typeof x === "string").length;
 
   return (
-    <section className="plate bench" data-study="" aria-label="The proof on the bench">
+    <section className="plate bench light-day" data-study="" aria-label="The proof on the bench">
       <p className="lab">The conditions</p>
       <div className="conds">
         {b.conditions.map((c) => (

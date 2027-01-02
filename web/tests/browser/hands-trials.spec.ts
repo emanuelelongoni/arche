@@ -26,7 +26,7 @@ test("the reader's own map is the same in three parts, and says how it can be un
 test("the cross finds its right place, and the reader's own map goes on", async ({ page }) => {
   await open(page, "/read/dev.lin.svd.axes.cross-on-rubber");
   const plates = page.locator(".plate", { has: page.getByRole("slider", { name: "The image of (1, 0)" }) });
-  await expect(plates.nth(0)).toContainText("90° before, and");
+  await expect(plates.nth(0)).toContainText("90° before. Afterwards about");
   await plates.nth(0).getByRole("button", { name: "Turn the cross to the right place" }).click();
   await expect(plates.nth(0)).toContainText("A right angle before and after.");
   await expect(plates.nth(1)).toContainText("They are perpendicular");

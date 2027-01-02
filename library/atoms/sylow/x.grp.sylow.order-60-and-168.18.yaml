@@ -21,3 +21,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The group $P$ is a Sylow $5$-subgroup of $G$.
+- atom: grp.sylow.counting
+  capability: read
+  reason: The condition $n_5(G)=6$ is the number of Sylow $5$-subgroups, and part (a) asks for the normaliser corresponding to it.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The symbol $N_G(P)$ and the phrase that $P$ normalises a subgroup are about normalisers.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Parts (c) and (d) ask for normal subgroups of the listed orders.

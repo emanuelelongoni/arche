@@ -17,6 +17,25 @@ source:
 references:
 - grp.nilpotent.false-maximal-abelian-normal-self-centralising-in-any-group
 - grp.nilpotent.false-maximal-abelian-subgroup-normal
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The group $G$ is assumed to be nilpotent, and without this assumption $C_G(A) = A$ can fail.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $A$ is chosen among the normal subgroups of $G$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: '$A$ is maximal among those normal subgroups that are abelian.'
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Part 1 says that the centraliser $C_G(A)$ is $A$ itself.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part 2 sends $g$ to conjugation by $g$ on $A$ and reads off the kernel of this homomorphism.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Part 2 embeds $G/A$ into the automorphism group $\mathrm{Aut}(A)$.
 relations:
 - relation: generalises
   target: grp.pgroups.maximal-normal-abelian-self-centralising

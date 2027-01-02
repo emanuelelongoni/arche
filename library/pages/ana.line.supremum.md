@@ -15,7 +15,7 @@ says: |-
 needs: 'How to calculate with inequalities. The fractions are the numbers $\tfrac pq$ with whole $p$ and $q \ne 0$, and $\sqrt2$ is not one of them. For numbers, *smaller* and *above* are meant strictly: no number is smaller than itself. The sign $\iff$ means: exactly if.'
 techniques:
   - name: Ask which ceilings are allowed
-    says: 'To find a least upper bound, do not look for it. Take any number $b$ and ask when it is an upper bound. If the answer is “exactly when $s \le b$”, then $s$ is the least upper bound.'
+    says: 'To find a least upper bound, do not look for it. Take any number $b$ and ask when it is an upper bound. If there is a number $s$ for which the answer is “exactly when $s \le b$”, then $s$ is the least upper bound.'
   - atom: ana.line.square-root.proof
     name: Move the bound
     says: 'To prove something about $s = \sup S$, suppose that it is false. Then find an element of $S$ above $s$, or an upper bound below $s$. Neither can be.'
@@ -70,7 +70,7 @@ neighbours:
       - name: A limit
         says: 'The sequence $3, 1, 1, 1, \dots$ converges to $1$, and its least upper bound is $3$. A least upper bound does not ask for the order in which the numbers come, nor how often.'
       - name: A bound that nobody reaches
-        says: 'Let $S$ not be empty. From $x < b$ for all $x$ in $S$ follows $\sup S \le b$, and not $\sup S < b$. The numbers below $2$ show it.'
+        says: 'Let $S$ not be empty. From $x < b$ for all $x$ in $S$ follows $\sup S \le b$. It need not follow that $\sup S < b$. The numbers below $2$ show it.'
   next:
     items:
       - atom: ana.line.square-root
@@ -102,7 +102,7 @@ Now ask the builder's question. How low may the ceiling be, if every vehicle tha
 
 :::note
 ![polygons]
-*What is the area of a circle?* None of these regular polygons has it. But it is the smallest number that is not exceeded by the area of any of them.
+*What is the area of a circle?* Three of the regular polygons with their corners on it are drawn, with $3$, $6$ and $12$ corners. There is one for each number $n \ge 3$ of corners. None of them has the area of the circle. But this area is the smallest number that is not exceeded by the area of any of them.
 :::
 
 So let us stop looking for the greatest inside, and look for the least outside. In the table a *ceiling* is an upper bound.
@@ -116,6 +116,8 @@ So let us stop looking for the greatest inside, and look for the least outside. 
 | all *fractions* $x > 0$ with $x^2 < 2$ | none | $\sqrt2$. Among the fractions there is no lowest ceiling. |
 | $1, 2, 3, \dots$ | none | none, for there is no ceiling at all |
 | no numbers at all | none | none, for every number is a ceiling |
+
+Why is $\pi$ the lowest ceiling in the third line? Cut the polygon with $n$ corners into $n$ triangles that meet in the centre. Each has the area $\frac12 \sin t$, where $t = \frac{2\pi}n$ is its angle in the centre. Together this is $\frac n2 \sin t = \pi \cdot \frac{\sin t}t$. It is less than $\pi$, since $\sin t < t$. And for large $n$ it comes as near to $\pi$ as one likes, since $\frac{\sin t}t$ tends to $1$ for $t \to 0$. So no number below $\pi$ is a ceiling.
 
 The last two lines are the reason for the two conditions in the demand. In all other cases the real numbers promise an answer. Among the fractions there is no such promise, as the fifth line shows: for each fraction above $\sqrt2$ there is a smaller one that is still above $\sqrt2$.
 

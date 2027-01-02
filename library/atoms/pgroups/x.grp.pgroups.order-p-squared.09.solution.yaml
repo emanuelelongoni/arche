@@ -31,6 +31,28 @@ references:
 - grp.pgroups.order-p-squared-classification
 - tech.rule-out-cyclic-central-quotient
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: If $G/Z(G)$ is cyclic then $G$ is abelian, which rules out the non-trivial cyclic quotients in (a) and (d).
+- atom: grp.cosets.centre
+  capability: read
+  reason: Parts (c) and (e) test centrality by deciding whether an element commutes with every element, so the notion of $Z(G)$ is used.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The solution treats $G/Z(G)$ as a group and reads its order as $9$ in part (c).
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: Part (c) uses the Heisenberg group of order $27$ with elements $(a,b,c)$ and product $(a, b, c)(a', b', c') = (a + a', b + b', c + c' + ab')$.
+- atom: grp.pgroups.eg-order-p-squared-d4-central-quotient
+  capability: apply
+  reason: Part (b) uses that $D_4$ has centre $\lbrace e, r^2 \rbrace$ and quotient $V_4$.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: Part (c) concludes that a non-cyclic quotient $G/Z(G)$ of order $9$ is $C_3 \times C_3$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (e) works in $C_2 \times D_4$ with pairs such as $(a, x)$ and $(b, y)$.
 annotations:
   technique_note:
   - '[[tech.rule-out-cyclic-central-quotient]], [[tech.search-the-small-groups-first]].'

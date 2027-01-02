@@ -16,9 +16,23 @@ references:
 - grp.cosets.dedekind-law
 - grp.cosets.dedekind-law.proof-chase-an-element
 - grp.cosets.product-fibres
+requires:
+- atom: grp.cosets.set-product
+  capability: apply
+  reason: The sets $(K\cap L)H$ and $KH\cap L$ are products of subsets, and $x=kh$ is read with that definition.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Since $h\in H\subseteq L$, the subgroup test for $L$ gives $h^{-1}\in L$, and closure of $L$ under products then gives $k=xh^{-1}\in L$.
+- atom: grp.foundations.cancellation-solve-right
+  capability: apply
+  reason: From $x=kh$ the missing step solves for $k$ on the right and gets $k=xh^{-1}$.
 annotations:
   technique_note:
-  - None from the registry. The missing step solves $x = kh$ for $k$ and checks membership of $L$ factor
-    by factor.
+  - None from the registry. The missing step solves $x = kh$ for $k$ and checks membership of $L$ factor by factor.
   related_uses:
-  - '[[grp.cosets.dedekind-law.proof-chase-an-element]]; the mirror rearrangement $k = h^{-1}x$ (the factor-recovery proof) appears in [[grp.cosets.product-fibres]].'
+  - '[[grp.cosets.dedekind-law.proof-chase-an-element]]; the mirror rearrangement $k = h^{-1}x$ (the factor-recovery
+    proof) appears in [[grp.cosets.product-fibres]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B37.lean
+  declaration: Arche.Lessons.Sol.L1.B37.dedekind02
+  scope: The missing step and the whole identity for every group and subgroups with H contained in L.

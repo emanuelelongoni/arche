@@ -26,12 +26,56 @@ references:
 - grp.zoo.gl2-f3
 - tech.act-on-lines
 - tech.identify-by-a-faithful-action-and-order
+requires:
+- atom: grp.linear.kernel-on-lines
+  capability: apply
+  reason: It shows that $PGL_2(\mathbb{F}_3)$ acts faithfully on the four points of $P^1(\mathbb{F}_3)$.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: It identifies that faithful action with an injective homomorphism $PGL_2(\mathbb{F}_3) \to S_4$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The value $48$ in $|PGL_2(\mathbb{F}_3)|=48/2=24$ is the order $|GL_2(\mathbb{F}_3)|$ from this theorem.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: The denominator $2$ in $|PGL_2(\mathbb{F}_3)|=48/2$ is supplied by the order of the centre of $GL_2(\mathbb{F}_3)$ given there.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The formula $|PGL_2(\mathbb{F}_3)|=48/2$ uses that the order of a quotient group is the index of the subgroup divided out.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: It gives the value $|S_4|=24$ with which the image order is compared.
+- atom: grp.linear.psl-inside-pgl
+  capability: apply
+  reason: It supplies the index $\gcd(2,2)=2$ of $\pi(SL_2(\mathbb{F}_3))$ in $PGL_2(\mathbb{F}_3)$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The assertion that a subgroup of index $2$ is normal is used when forming $S_4/H$.
+- atom: grp.permutations.power-of-a-cycle
+  capability: apply
+  reason: A $3$-cycle has order $3$, so $\sigma=\sigma^4=(\sigma^2)^2$ belongs to $H$.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: It defines $A_4$ as the even permutations in $S_4$ and makes it index two, so its order is $12$.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: It supplies the identity and the eight $3$-cycles that lie in $A_4$.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: It makes $H \cap A_4$ a subgroup of $A_4$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It makes the order of $H \cap A_4$ divide $12$.
 annotations:
   technique_note:
   - '[[tech.act-on-lines]], [[tech.identify-by-a-faithful-action-and-order]].'
   related_uses:
-  - 'The same comparison names $PGL_2(\mathbb{F}_2) \cong S_3$ and $PGL_2(\mathbb{F}_4) \cong A_5$ in
-    [[grp.linear.small-projective-groups-by-the-line]]. The groups $GL_2(\mathbb{F}_3)$ and $SL_2(\mathbb{F}_3)$
-    themselves are described in [[grp.zoo.gl2-f3]] and [[grp.linear.sl2-f3-structure]]. The count of nine
-    elements of order $2$ in [[grp.linear.false-sl-isomorphic-to-pgl]] agrees: $S_4$ has six transpositions
-    and three products of two disjoint transpositions.'
+  - 'The same comparison names $PGL_2(\mathbb{F}_2) \cong S_3$ and $PGL_2(\mathbb{F}_4) \cong A_5$ in [[grp.linear.small-projective-groups-by-the-line]].
+    The groups $GL_2(\mathbb{F}_3)$ and $SL_2(\mathbb{F}_3)$ themselves are described in [[grp.zoo.gl2-f3]] and
+    [[grp.linear.sl2-f3-structure]]. The count of nine elements of order $2$ in [[grp.linear.false-sl-isomorphic-to-pgl]]
+    agrees: $S_4$ has six transpositions and three products of two disjoint transpositions.'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B19.lean
+  declaration: Arche.Lessons.Sol.L4.B19.exercise14
+  scope: PGL_2 over the field of three elements is isomorphic to S_4 and PSL_2 to A_4. The intermediate steps (four
+    points, faithfulness, index two) are not stated separately and the annotation remarks are left out.

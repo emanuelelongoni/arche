@@ -18,6 +18,19 @@ references:
 - grp.permutations.false-right-multiplication-is-a-homomorphism
 - grp.products.centraliser-of-regular-representation
 - grp.products.false-regular-self-centralising
+requires:
+- atom: grp.products.centraliser-of-regular-representation
+  capability: apply
+  reason: The solution cites part 1 to conclude that the centraliser of $L$ is $R$.
+- atom: grp.permutations.regular-representation
+  capability: apply
+  reason: The symbols $\lambda$ and $\rho$ for left and right translations are used when checking that $\sigma(g)=gk$ is $\rho(k^{-1})$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Equality of $\sigma(g)=gk$ with $\lambda(k)$ requires $gk=kg$ for all $g$, so $k$ must be central.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: In $S_3$ the centre is trivial, so no right multiplication by $k \ne e$ equals a left translation.
 annotations:
   technique_note:
   - None from the registry. The argument is read line by line, keeping track of the side on which each

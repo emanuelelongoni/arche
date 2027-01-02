@@ -18,3 +18,19 @@ source_proof_group:
 references:
 - grp.extensions.order-kills-cohomology
 - tech.average-over-the-group
+requires:
+- atom: grp.extensions.maschke.proof-average-a-projection
+  capability: read
+  reason: The comparison describes how the projection proof replaces a projection by the sum $\sum_g \rho(g)\pi_0\rho(g)^{-1}$ and repairs it by dividing by $|G|$.
+- atom: grp.extensions.maschke.proof-average-an-inner-product
+  capability: read
+  reason: It describes the inner-product proof as using positivity in $\mathbb{R}$ and producing a group-invariant inner product without division.
+- atom: tech.average-over-the-group
+  capability: recognise
+  reason: Both proofs are said to share the move of averaging over the group, which must be recognised in each argument.
+- atom: grp.cosets.transversal
+  capability: read
+  reason: The projection proof's generalisation sums over a left transversal of $H$, so that notion is used.
+- atom: grp.cosets.index
+  capability: read
+  reason: The generalisation in the projection proof assumes that $H$ has finite index $n$, so the index of a subgroup is used.

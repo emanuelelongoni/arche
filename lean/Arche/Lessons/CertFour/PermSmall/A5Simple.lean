@@ -140,7 +140,8 @@ theorem mem_of_not_dvd {G : Type*} [Group G] [Finite G] {N : Subgroup G} [N.Norm
   have d2 : orderOf (x : G ⧸ N) ∣ N.index := orderOf_dvd_natCard _
   exact ((Nat.dvd_prime hp).mp d1).resolve_right fun q => h (q ▸ d2)
 
-/-- `N` has as many elements as it has elements of orders `5`, `3` and `2`, and `e`. -/
+/-- If `N` contains all elements of `A₅` of each order in `s`, and `1` is not in `s`, then `N` has at
+least as many elements as there are elements of these orders in `A₅`, and one more. -/
 theorem count_orders (N : Subgroup (A 5)) (s : Finset ℕ) (h1 : 1 ∉ s)
     (h : ∀ p ∈ s, ∀ x : A 5, orderOf x = p → x ∈ N) :
     1 + ∑ p ∈ s, {x : A 5 | orderOf x = p}.ncard ≤ Nat.card N := by

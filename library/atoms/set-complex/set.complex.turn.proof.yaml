@@ -1,0 +1,49 @@
+id: set.complex.turn.proof
+kind: proof
+cluster: set-complex
+status: draft
+title: A turned cross
+gist: Compare where a number lies in two crosses, one of which is the other one turned and stretched.
+body: |-
+  *The idea*
+
+  Let $z$ and $w$ be numbers other than $0$. The number $w$ is a point in the cross with the arms $1$ and $i$. The product $zw$ has the same coordinates in the cross with the arms $z$ and $iz$.
+
+  *The argument*
+
+  *Step 1.* Multiplying by $w$ turns by the angle of $w$ and stretches by $|w|$. Let $z\ne0$ and $w=a+bi\ne0$. The arrows $z$ and $iz$ have the same length $|z|$, and $iz$ is $z$ after a quarter turn to the left. So the cross with the arms $z$ and $iz$ arises from the cross with the arms $1$ and $i$ by a turn by the angle of $z$ and a stretching by $|z|$. This turn with the stretching carries the point $a\cdot1+b\cdot i=w$ to $a\cdot z+b\cdot iz=wz$. So one turns from the direction of $z$ to that of $wz$ by the same angle as from the direction of $1$ to that of $w$, which is the angle of $w$, and $|wz|=|z||w|$. This holds for every $z\ne0$, and $0$ stays in its place.
+
+  *Step 2.* Angles are added. The direction of $zw$ is reached from that of $1$ by turning by the angle of $z$ and then, by Step 1, by the angle of $w$.
+
+  *Step 3.* The maps in (c) are turns. If $|u|=1$, then $z-c\mapsto u(z-c)$ turns every arrow that starts at $c$ by the angle of $u$ and keeps its length. For $u\ne1$ and $c=\frac b{1-u}$ we have $c-uc=b$, so $uz+b=c+u(z-c)$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/quarter-turns.yaml
+  original: true
+references: []
+proves: set.complex.turn
+requires:
+- atom: set.complex.numbers
+  capability: apply
+  reason: Write a product as $a$ times an arrow and $b$ times the turned arrow.
+- atom: set.complex.field
+  capability: apply
+  reason: Divide by $1-u$ to find the centre.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: One turn
+  output: Multiplying by $w$ turns by the angle of $w$ and stretches by $|w|$.
+- id: s2
+  title: Two turns
+  output: Angles are added.
+  after:
+  - s1
+- id: s3
+  title: Turns about other points
+  output: The maps in (c) are turns.
+  after:
+  - s1

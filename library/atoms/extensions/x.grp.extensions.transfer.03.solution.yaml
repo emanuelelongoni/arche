@@ -21,6 +21,31 @@ source:
 solves: x.grp.extensions.transfer.03
 techniques: []
 references: []
+requires:
+- atom: grp.extensions.transfer
+  capability: apply
+  reason: The values $V(r)$ and $V(s)$ are computed from the defining factors using the transversal $e,r$.
+- atom: grp.extensions.transfer-homomorphism-and-transversal-independence
+  capability: apply
+  reason: The step $V(rs)=V(r)V(s)=e$ uses the multiplicativity of the transfer.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The computation uses $s r s = r^{-1}$, $r^{-1}s r=s r^2$ and the normal forms that identify the cosets of $K$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The subgroup $K$ is a Klein four-group and hence is abelian.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: Since $K$ is abelian, its derived subgroup is $K'=\{e\}$, so the transfer values are read in $K$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroup $K$ has index $2$ and is therefore normal, so an element of $K$ fixes both cosets.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The kernel is a subgroup, so from $rs\cdot r^2=r^3s$ it also contains $r^3s$.
+- atom: grp.homs.order-of-image-finite-domain
+  capability: apply
+  reason: Since $D_4$ is finite, $|D_4|=|\operatorname{im}V|\cdot|\ker V|$, so $|\operatorname{im}V|=2$ gives $|\ker V|=4$.
 annotations:
   technique_note:
   - None from the registry. The transfer named in the statement is computed on generators from the definition

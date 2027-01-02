@@ -19,13 +19,11 @@ source:
 solves: x.grp.linear.order-of-gl.02
 techniques:
 - atom: tech.compute-order-by-orbit-and-stabiliser
-  citation: '[[tech.count-by-successive-choices]], [[tech.compute-order-by-orbit-and-stabiliser]] (in
-    the checks, run backwards: the order of the group divided by the order of a stabiliser is the size
-    of the orbit).'
+  citation: '[[tech.count-by-successive-choices]], [[tech.compute-order-by-orbit-and-stabiliser]] (in the checks,
+    run backwards: the order of the group divided by the order of a stabiliser is the size of the orbit).'
 - atom: tech.count-by-successive-choices
-  citation: '[[tech.count-by-successive-choices]], [[tech.compute-order-by-orbit-and-stabiliser]] (in
-    the checks, run backwards: the order of the group divided by the order of a stabiliser is the size
-    of the orbit).'
+  citation: '[[tech.count-by-successive-choices]], [[tech.compute-order-by-orbit-and-stabiliser]] (in the checks,
+    run backwards: the order of the group divided by the order of a stabiliser is the size of the orbit).'
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.linear.counting-subspaces.proof-orbit-stabiliser-with-a-block-triangular-stabiliser
@@ -34,12 +32,38 @@ references:
 - grp.linear.stabilisers-on-the-line
 - tech.compute-order-by-orbit-and-stabiliser
 - tech.count-by-successive-choices
+requires:
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The numerical values $|GL_2(\mathbb{F}_3)| = 48$ and $|GL_3(\mathbb{F}_3)| = 11232$ come from this theorem.
+- atom: lin.pivot.unit
+  capability: apply
+  reason: The determinant test shows that the lower-right block is invertible and that the scalar entry is non-zero.
+- atom: lin.exterior.block-triangular
+  capability: apply
+  reason: The block-triangular determinant rule gives $\det g = \det A$ in the vector case and $\det g = c \det A$ in the line and plane cases.
+- atom: grp.linear.counting-subspaces
+  capability: apply
+  reason: It gives the counts $13$ lines and $13$ planes that appear in the checks.
+- atom: grp.linear.counting-subspaces.proof-orbit-stabiliser-with-a-block-triangular-stabiliser
+  capability: apply
+  reason: The cited proof shows that a matrix fixes $\langle e_1, e_2 \rangle$ exactly when its first two columns have third entry $0$.
+- atom: grp.linear.regular-action-on-bases
+  capability: apply
+  reason: It supplies transitivity on non-zero vectors, lines and planes, which is used in the final orbit checks.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: This formula turns $11232 / 432 = 26$ and $11232 / 864 = 13$ into the stated orbit sizes.
 annotations:
   technique_note:
-  - '[[tech.count-by-successive-choices]], [[tech.compute-order-by-orbit-and-stabiliser]] (in the checks,
-    run backwards: the order of the group divided by the order of a stabiliser is the size of the orbit).'
+  - '[[tech.count-by-successive-choices]], [[tech.compute-order-by-orbit-and-stabiliser]] (in the checks, run backwards:
+    the order of the group divided by the order of a stabiliser is the size of the orbit).'
   related_uses:
-  - The stabiliser of the line $\langle e_1 \rangle$ in $GL_2$ is $B_2$, the case $n = 2$ of (b) (the
-    stabilisers of the other lines are its conjugates), and it reappears as the point stabiliser of the
-    projective line in [[grp.linear.stabilisers-on-the-line]]. Stabilisers of subspaces are the parabolic
-    subgroups of [[grp.linear.parabolic-subgroups]].
+  - The stabiliser of the line $\langle e_1 \rangle$ in $GL_2$ is $B_2$, the case $n = 2$ of (b) (the stabilisers
+    of the other lines are its conjugates), and it reappears as the point stabiliser of the projective line in [[grp.linear.stabilisers-on-the-line]].
+    Stabilisers of subspaces are the parabolic subgroups of [[grp.linear.parabolic-subgroups]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B27.lean
+  declaration: Arche.Lessons.Sol.L4.B27.ex02
+  scope: All three block shapes, the determinant of each block form, the orders 432, 864 and 864, |GL_3(F_3)| =
+    11232, the 26 non-zero vectors forming one orbit, the 13 lines and 13 planes and transitivity on subspaces.

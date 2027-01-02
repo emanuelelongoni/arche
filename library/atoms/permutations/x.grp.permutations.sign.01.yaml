@@ -14,3 +14,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The sign $\operatorname{sgn}(\sigma)$ whose value is sought in four ways is defined for even and odd permutations.
+- atom: grp.permutations.inversions
+  capability: read
+  reason: Part (a) asks for the sign by counting the inversions of the row.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: Part (b) asks for the sign from the cycle type.
+- atom: grp.permutations.sign-formulas
+  capability: read
+  reason: The instructions to use the cycle type and $n - c(\sigma)$ rely on the stated ways to compute the sign.

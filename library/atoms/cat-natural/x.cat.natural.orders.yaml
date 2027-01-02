@@ -14,6 +14,13 @@ source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: The set $L(X)$ consists of the linear orders on $X$, so the notion of an order on a set is needed.
+- atom: cat.bidual.iso
+  capability: read
+  reason: The question asks for natural isomorphisms between $L$ and $N$ and between $L$ and $S$, so the requirement that every component can be undone is used.
 exercises:
 - atom: cat.natural.false-pointwise
   capability: apply

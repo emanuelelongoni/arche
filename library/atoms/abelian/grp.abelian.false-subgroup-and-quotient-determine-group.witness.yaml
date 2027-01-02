@@ -12,3 +12,22 @@ source:
   last: 417
 refutes: grp.abelian.false-subgroup-and-quotient-determine-group
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The witness forms $G/H$ and $G'/H'$ and identifies them as groups of order $2$, so the quotient construction is needed.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $G'=C_2\times C_2$ is an external direct product, and coordinatewise powers show it has no element of order $4$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The quotients $G/H$ and $G'/H'$, being groups of order $2$, are cyclic and hence isomorphic to $C_2$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Since $C_4=\langle x\rangle$ has four elements, part 1 gives $|x|=4$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The witness compares an element of order $4$ in $C_4$ with the elements of $C_2\times C_2$, so the definition of the order of an element is needed.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem gives the stated order $2$ of the two quotients from the given subgroups and the orders of $G$ and $G'$.

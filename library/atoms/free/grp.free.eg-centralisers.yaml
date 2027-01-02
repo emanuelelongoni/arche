@@ -15,3 +15,19 @@ source:
 references:
 - grp.free.centralisers-cyclic
 - grp.free.roots-in-free-groups
+requires:
+- atom: grp.free.cyclically-reduced-word
+  capability: read
+  reason: The reading of $abab$ as cyclically reduced and of $b a^6 b^{-1}$ through its conjugating part and cyclic reduction uses those reductions of a word.
+- atom: grp.free.roots-in-free-groups
+  capability: apply
+  reason: The claims that the root of $abab$ is $ab$ with exponent $2$, and similarly for $b a^6 b^{-1}$, use the theorem on roots in a free group.
+- atom: grp.free.centralisers-cyclic
+  capability: apply
+  reason: The identities $C_F(abab) = \langle ab \rangle$ and $C_F(b a^6 b^{-1}) = \langle b a b^{-1} \rangle$ use the theorem that centralisers in a free group are cyclic.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The notation $C_F$ and the assertion that the centraliser is the indicated cyclic subgroup require the centraliser of an element.
+- atom: grp.free.rotations-of-a-word
+  capability: read
+  reason: 'The primitive root of a cyclically reduced word is the shortest word of which it is a power: $ab$ for $abab$, and $a$ for $a^6$.'

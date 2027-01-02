@@ -18,6 +18,28 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: logic.forcing.martin
+  capability: apply
+  reason: The proof invokes $\mathrm{MA}_\kappa$ to obtain a filter $G$ that meets all $D_\alpha$ in a poset satisfying the ccc.
+- atom: logic.forcing.order
+  capability: apply
+  reason: The proof reads $P$ as closed intervals ordered by inclusion, checks that the $D_\alpha$ are dense and uses that finitely many members of a filter have a common member.
+- atom: top.base.dense
+  capability: apply
+  reason: Each $U_\alpha$ is dense open in $\mathbb R$, which lets the interior of $p$ meet $U_\alpha$ in a nonempty open set.
+- atom: ana.line.dense
+  capability: apply
+  reason: Each open interior in the antichain argument contains a rational number.
+- atom: set.match.names
+  capability: apply
+  reason: Choosing one rational in each disjoint interior gives the intervals distinct finite names, so an antichain is countable.
+- atom: ana.line.heine-borel
+  capability: apply
+  reason: The elements of $G$ are closed intervals $[a,b]\subseteq J$, hence compact, and finite intersections of them are nonempty.
+- atom: top.tube.fip
+  capability: apply
+  reason: Compactness and the finite intersection property of the family $p\in G$ yield a point $x$ that lies in every $p\in G$.
 proves: logic.forcing.baire
 parts:
 - id: idea

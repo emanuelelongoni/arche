@@ -3,8 +3,8 @@ kind: statement
 cluster: top-compact
 status: draft
 title: Extending a map from a dense set
-gist: A uniformly continuous map is determined by its values on a dense set, and any such values can be used.
-body: Let $D$ be a dense subset of a metric space $X$, and let $f:D\to Z$ be a uniformly continuous map to a complete
+gist: A uniformly continuous map from a dense set into a complete space extends to a continuous map in exactly one way.
+body: Let $D$ be a *dense* subset of a metric space $X$, which means that every point of $X$ is the limit of a sequence in $D$, and let $f:D\to Z$ be a uniformly continuous map to a complete
   metric space. There is exactly one continuous map $F:X\to Z$ with $F=f$ on $D$. It is uniformly continuous. If
   $f$ preserves distances, then so does $F$.
 source:
@@ -15,3 +15,6 @@ requires:
 - atom: top.compact.sequential
   capability: read
   reason: Know complete metric spaces.
+- atom: ana.near.maps
+  capability: read
+  reason: Know uniformly continuous maps.

@@ -17,11 +17,11 @@ source:
 solves: x.grp.foundations.coprime-orders.02
 techniques:
 - atom: tech.argue-one-prime-at-a-time
-  citation: '[[tech.bezout-on-exponents]], and [[tech.argue-one-prime-at-a-time]] applied to one element:
-    $g$ is split into its parts of orders $8$, $9$ and $5$.'
+  citation: '[[tech.bezout-on-exponents]], and [[tech.argue-one-prime-at-a-time]] applied to one element: $g$ is
+    split into its parts of orders $8$, $9$ and $5$.'
 - atom: tech.bezout-on-exponents
-  citation: '[[tech.bezout-on-exponents]], and [[tech.argue-one-prime-at-a-time]] applied to one element:
-    $g$ is split into its parts of orders $8$, $9$ and $5$.'
+  citation: '[[tech.bezout-on-exponents]], and [[tech.argue-one-prime-at-a-time]] applied to one element: $g$ is
+    split into its parts of orders $8$, $9$ and $5$.'
 references:
 - grp.abelian.primary-decomposition
 - grp.foundations.coprime-factorisation
@@ -30,10 +30,30 @@ references:
 - grp.products.crt
 - tech.argue-one-prime-at-a-time
 - tech.bezout-on-exponents
+requires:
+- atom: grp.foundations.coprime-factorisation
+  capability: apply
+  reason: It produces the factors $x=g^{vn}=g^{-3}=g^9$ and $y=g^{um}=g^4$ in part (a).
+- atom: grp.foundations.primary-factorisation-of-element
+  capability: apply
+  reason: It makes the first exponent in part (c) a multiple of $45$ congruent to $1$ modulo $8$, and similarly for the other two prime powers.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It verifies the displayed orders of $g^9$ and $g^4$ and the three orders checked at the end of part (c).
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: It allows $g^{-3}$ to be replaced by $g^9$ and makes the chosen exponents unique modulo the order of $g$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: It gives the meaning of negative powers such as $g^{-3}$ and of the power notation used throughout.
 annotations:
   technique_note:
-  - '[[tech.bezout-on-exponents]], and [[tech.argue-one-prime-at-a-time]] applied to one element: $g$
-    is split into its parts of orders $8$, $9$ and $5$.'
+  - '[[tech.bezout-on-exponents]], and [[tech.argue-one-prime-at-a-time]] applied to one element: $g$ is split into
+    its parts of orders $8$, $9$ and $5$.'
   related_uses:
-  - '[[grp.foundations.eg-order-30-split-into-three-factors]]; [[grp.abelian.primary-decomposition]],
-    where the same splitting is done for a whole finite abelian group; [[grp.products.crt]].'
+  - '[[grp.foundations.eg-order-30-split-into-three-factors]]; [[grp.abelian.primary-decomposition]], where the
+    same splitting is done for a whole finite abelian group; [[grp.products.crt]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B47.lean
+  declaration: Arche.Lessons.Sol.L1.B47.coprimeOrders02
+  scope: The exponents in (a) and (c) with their uniqueness for every group, and the computations in Z/13 for (b).

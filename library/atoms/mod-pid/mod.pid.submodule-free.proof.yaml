@@ -3,11 +3,11 @@ kind: proof
 cluster: mod-pid
 status: draft
 title: One coordinate at a time
-gist: The last coordinates of the elements form an ideal, and one element that realises its generator splits off.
+gist: Use induction on n, with the empty basis for n = 0. For n > 0 the last coordinates of the elements form an ideal. If it is not 0, an element that realises its generator splits off. If it is 0, the last coordinate can be left out.
 body: |-
   *The idea*
 
-  Look at the last coordinates of all elements of $N$. They form an ideal $(a)$. One element of $N$ with the last coordinate $a$ takes care of this coordinate, and the rest lies in $R^{n-1}$.
+  For $n=0$ the empty basis works. For $n\ge1$ look at the last coordinates of all elements of $N$. They form an ideal $(a)$. If $a=0$, then $N$ lies in $R^{n-1}$. If $a\ne0$, one element of $N$ with the last coordinate $a$ takes care of this coordinate, and the rest lies in $R^{n-1}$.
 
   *The argument*
 
@@ -38,3 +38,10 @@ lean:
   declaration: Arche.Lessons.ModulesPid.SubmoduleFree.submoduleBasis
   scope: Induction on the last coordinate gives a basis of size at most the ambient dimension. The kernel basis
     is extended by a lift of a nonzero image generator, with the zero image handled separately.
+requires:
+- atom: ring.ideals.pid
+  capability: apply
+  reason: The last coordinates form an ideal, and this ideal has one generator.
+- atom: mod.free.basis
+  capability: recognise
+  reason: The chosen element and a basis of the kernel are shown to be a basis.

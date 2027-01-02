@@ -18,3 +18,19 @@ task:
   form: explore
 references:
 - grp.foundations.eg-product-in-s3-depends-on-the-order
+requires:
+- atom: grp.foundations.eg-product-in-s3-depends-on-the-order
+  capability: read
+  reason: The opening sentence refers to this example for the fact that in $S_3$ the product of all elements depends on their order.
+- atom: grp.zoo.s3
+  capability: read
+  reason: Part (a) asks which elements of $S_3$ can occur as the product of all elements in some order.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The relations $r^4 = e$, $s^2 = e$ and $sr = r^{-1}s$ for $D_4$ use integer powers and inverse exponent notation.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The opening sentence and part (c) speak of non-abelian groups and of maps into an abelian group.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (c) asks that the statement be tested on $Q_8$.

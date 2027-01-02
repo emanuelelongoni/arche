@@ -19,8 +19,8 @@ source:
 solves: x.grp.foundations.cyclic-by-counting.09
 techniques:
 - atom: tech.count-elements-by-order
-  citation: '[[tech.count-elements-by-order]] in (a); (b) measures the overlap of two cyclic subgroups
-    by the order of their intersection and uses no technique from the registry.'
+  citation: '[[tech.count-elements-by-order]] in (a); (b) measures the overlap of two cyclic subgroups by the order
+    of their intersection and uses no technique from the registry.'
 references:
 - grp.foundations.at-most-phi-elements-of-order-d
 - grp.foundations.elements-of-order-d-multiple-of-phi.proof-partition-by-cyclic-subgroup
@@ -30,11 +30,37 @@ references:
 - grp.foundations.subgroups-of-cyclic
 - grp.sylow.elements-of-order-p
 - tech.count-elements-by-order
+requires:
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: It supplies the $\varphi(d)$ generators of $\langle b\rangle$ that cannot lie in $\langle a\rangle$.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: It makes $D=\langle a\rangle\cap\langle b\rangle$ a subgroup of $\langle a\rangle$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Part 2 gives that the order $k$ of $D$ divides $d$, and that $k=d$ forces $D=\langle a\rangle$.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The final comparison uses that $\varphi(d)$ counts the numbers in $1,\dots,d$ coprime to $d$, so the $d/p$ multiples of $p$ give $\varphi(d)\le d-d/p$.
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: It gives a prime divisor of $d/k>1$, which must be at least the least prime $p$ dividing $d$, hence $d/k\ge p$.
+- atom: grp.foundations.at-most-phi-elements-of-order-d.proof-solutions-fill-one-cyclic-subgroup
+  capability: apply
+  reason: It shows that if $a$ has order $d$, then every power of $a$ satisfies $x^d=e$.
 annotations:
   technique_note:
-  - '[[tech.count-elements-by-order]] in (a); (b) measures the overlap of two cyclic subgroups by the
-    order of their intersection and uses no technique from the registry.'
+  - '[[tech.count-elements-by-order]] in (a); (b) measures the overlap of two cyclic subgroups by the order of their
+    intersection and uses no technique from the registry.'
   related_uses:
-  - '[[grp.foundations.elements-of-order-d-multiple-of-phi.proof-partition-by-cyclic-subgroup]]; the shared-powers proof of [[grp.foundations.order-of-commuting-product]], which also measures $\langle a \rangle \cap \langle
-    b \rangle$; [[grp.sylow.elements-of-order-p]], where subgroups of prime order, meeting only in $e$,
-    are counted in the same way.'
+  - '[[grp.foundations.elements-of-order-d-multiple-of-phi.proof-partition-by-cyclic-subgroup]]; the shared-powers
+    proof of [[grp.foundations.order-of-commuting-product]], which also measures $\langle a \rangle \cap \langle
+    b \rangle$; [[grp.sylow.elements-of-order-p]], where subgroups of prime order, meeting only in $e$, are counted
+    in the same way.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B13.lean
+  declaration: Arche.Lessons.Sol.L1.B13.sol09
+  scope: 'For any group, finite or not, with two different cyclic subgroups of order d at least 2: (a) and (b) as
+    lower bounds on the number of solutions, the comparison of the two bounds, the order of the intersection divides
+    d and is at most d/p, and both bounds equal 2d-1 for prime d. The remark on the dichotomy is left out.'

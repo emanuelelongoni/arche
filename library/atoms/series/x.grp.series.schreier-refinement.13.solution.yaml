@@ -31,6 +31,34 @@ references:
 - grp.series.eg-unrefinable-chains-in-s4
 - grp.series.false-maximal-chains-of-subgroups-have-equal-length
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Each restriction on a possible subgroup order in the maximality proofs, such as a proper multiple of $12$ dividing $60$, comes from Lagrange's theorem.
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: apply
+  reason: It rules out a subgroup of order $6$ between $C_3$ and $A_4$.
+- atom: grp.permutations.a5-simple
+  capability: apply
+  reason: The possible subgroups of order $30$ and the kernel from an order-$20$ subgroup would be proper non-trivial normal subgroups, which simplicity forbids.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: The action of $A_5$ on the three left cosets of a subgroup of order $20$ gives the homomorphism $A_5 \to S_3$ whose kernel lies in that subgroup.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It connects the kernel to the image so that an image inside $S_3$ gives kernel order at least $60/6 = 10$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: A subgroup of order $30$ has index $2$ and is therefore normal in $A_5$.
+- atom: grp.zoo.a5-subgroups
+  capability: apply
+  reason: The quoted orders $12$ for $A_4$ and $10$ for $D_5$, and the presence of the displayed subgroups in $A_5$, come from the list of all subgroups of $A_5$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The displayed generators have orders $3$ and $5$ because the order of a permutation is the least common multiple of its cycle lengths.
+- atom: grp.cosets.index
+  capability: apply
+  reason: The final comparison of index multisets and the use of index $2$ and index $3$ rely on the definition of index.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]]: $A_4$ and $S_4$, the first places to look, fail, since their

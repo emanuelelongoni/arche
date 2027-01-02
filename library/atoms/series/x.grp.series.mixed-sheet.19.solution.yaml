@@ -38,6 +38,31 @@ references:
 - tech.project-onto-a-factor
 - x.grp.series.fitting-lemma.05
 - x.grp.series.minimal-normal-subgroups.14
+requires:
+- atom: grp.series.normal-endomorphism
+  capability: apply
+  reason: The defining identity $g f(x) g^{-1}=f(g x g^{-1})$ is used to show that $\operatorname{im}f$ is normal and to compare $f(g)f(x)f(g)^{-1}$ with $g f(x)g^{-1}$.
+- atom: grp.series.direct-factors-and-idempotents
+  capability: apply
+  reason: The projection onto a direct factor is a normal idempotent endomorphism, so each $G=S_I\times S_J$ gives the normal endomorphism $\pi_I$.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The image of an endomorphism is a subgroup, which together with the conjugation calculation makes $\operatorname{im}f$ a normal subgroup of $G$.
+- atom: grp.series.normal-subgroups-of-products-of-simple-groups
+  capability: apply
+  reason: Part 1 forces the normal subgroup $\operatorname{im}f$ to be one of the products $S_I$ of simple factors.
+- atom: grp.series.direct-factors-and-normality
+  capability: apply
+  reason: Part 4 tests commutation with each $S_i$ component by component and gives $C_G(S_I)=S_J$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The factors $S_i$ are non-abelian simple, so the only normal subgroups of $S_i$ are $\lbrace e\rbrace$ and $S_i$, forcing $Z(S_i)=1$.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: It identifies $C_p^k$ with a $k$-dimensional vector space over $\mathbb{F}_p$, so its endomorphisms are its linear maps.
+- atom: lin.bases.free
+  capability: apply
+  reason: A linear map on a $k$-dimensional space is freely determined by the images of a basis, giving $p^{k^2}$ maps.
 annotations:
   technique_note:
   - '[[tech.project-onto-a-factor]]: the endomorphism is identified by comparing components in $S_I \times

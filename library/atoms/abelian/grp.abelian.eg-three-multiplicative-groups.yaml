@@ -16,3 +16,22 @@ references:
 - grp.abelian.divisible-and-reduced-parts
 - grp.abelian.divisible-closure
 - grp.abelian.prufer-group
+requires:
+- atom: grp.foundations.eg-number-systems
+  capability: read
+  reason: The groups $\mathbb{C}^\times$, $\mathbb{R}^\times$ and $\mathbb{Q}^\times$ are formed from the complex, real and rational number systems introduced there.
+- atom: grp.abelian.divisible-group
+  capability: read
+  reason: The example tests divisibility by checking that every element has an $n$-th root in the group, which is the definition of divisibility.
+- atom: grp.abelian.divisible-closure
+  capability: apply
+  reason: Part 5 applied to the two subgroups of the finite group $\lbrace 1,-1\rbrace$ shows that this group is reduced.
+- atom: grp.abelian.divisible-and-reduced-parts
+  capability: apply
+  reason: Part 3 identifies the divisible part of $\mathbb{R}^\times$ as $\mathbb{R}_{>0}$, and the entry supplies the notion of reduced used for $\mathbb{Q}^\times$.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: The factorization $u=\pm\prod_p p^{k_p}$ for a rational $u$ is justified by unique factorisation of the integers.
+- atom: grp.zoo.circle
+  capability: apply
+  reason: The circle-group isomorphism sends $\mathbb{Q}/\mathbb{Z}$ onto the group of all roots of unity, identifying the torsion subgroup of $\mathbb{C}^\times$.

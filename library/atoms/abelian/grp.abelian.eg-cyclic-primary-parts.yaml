@@ -16,3 +16,13 @@ references:
 - grp.abelian.primary-decomposition
 - grp.foundations.order-of-power
 - grp.products.crt
+requires:
+- atom: grp.abelian.primary-decomposition
+  capability: apply
+  reason: Part 3 identifies the primary component $A_{p_i}$ with the subgroup of $q_i$-th powers.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The example uses the theorem on the order of a power to compute the order of each $g^{q_i}$.
+- atom: grp.products.crt
+  capability: apply
+  reason: The prime-power components are combined by the Chinese remainder theorem applied repeatedly.

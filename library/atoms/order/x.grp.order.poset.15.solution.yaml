@@ -17,6 +17,16 @@ techniques:
 references:
 - grp.order.finite-poset-has-maximal
 - tech.dualise-the-statement
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: The induction uses the induced order on $P \setminus \lbrace m \rbrace$ and the strict comparison in the final verification.
+- atom: grp.order.finite-poset-has-maximal
+  capability: apply
+  reason: Applied to the dual, it produces a minimal element $m$ of the finite poset $P$.
+- atom: grp.order.extremal-elements
+  capability: apply
+  reason: The verification that nothing lies strictly below $m$ uses the definition of a minimal element.
 annotations:
   technique_note:
   - '[[tech.dualise-the-statement]].'

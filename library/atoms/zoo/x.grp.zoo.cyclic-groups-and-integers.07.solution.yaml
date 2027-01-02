@@ -3,7 +3,7 @@ kind: solution
 cluster: zoo
 status: draft
 body: |-
-  **Answer.** Step 3. A multiple of $n$ need not be a multiple of $m$, and integers that differ by a non-multiple of $m$ can have different remainders on division by $m$. Step 3 is correct exactly when $m$ divides $n$.
+  **Answer.** Step 3. A multiple of $n$ need not be a multiple of $m$, and integers that differ by a non-multiple of $m$ can have different remainders on division by $m$. For $n \ge 2$, Step 3 is correct for all $x$ and $y$ exactly when $m$ divides $n$; for $n = 1$ the only case is $x = y = 0$, and it is correct.
 
   *Failure.* $n = 3$, $m = 2$. In $\mathbb{Z}/3$, $2 + 2 = r_3(4) = 1$, so $\psi(2 + 2) = r_2(1) = 1$; but $\psi(2) + \psi(2) = 0 + 0 = 0$ in $\mathbb{Z}/2$.
 
@@ -26,11 +26,28 @@ references:
 - grp.zoo.cn-quotients.proof-reduce-modulo-the-index
 - grp.zoo.zn-is-a-group.proof-reduce-from-the-integers
 - tech.check-well-definedness
+requires:
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: The counterexample computes $2+2=r_3(4)=1$ in $\mathbb{Z}/3$ and $\psi(2)+\psi(2)=0+0=0$ in $\mathbb{Z}/2$.
+- atom: grp.zoo.zn-is-a-group.proof-reduce-from-the-integers
+  capability: apply
+  reason: Step 4 is justified by the compatibility of taking remainders with addition, which is the cited reduction-from-the-integers step.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The homomorphism law forces $0=\psi(0)=n\cdot\psi(1)$; with $\psi(1)=1$ and $n\cdot1=0$ in $\mathbb{Z}/n$, this requires $r_m(n)=0$.
 annotations:
   technique_note:
-  - '[[tech.check-well-definedness]]: $x + y$ and $r_n(x + y)$ name the same element of $\mathbb{Z}/n$,
-    and the step that fails is the claim that $r_m$ gives the same output on both.'
+  - '[[tech.check-well-definedness]]: $x + y$ and $r_n(x + y)$ name the same element of $\mathbb{Z}/n$, and the
+    step that fails is the claim that $r_m$ gives the same output on both.'
   related_uses:
-  - The definition of the quotient group, [[grp.cosets.quotient-group]], where the sum of cosets must
-    not depend on the representatives; [[grp.zoo.cn-quotients.proof-reduce-modulo-the-index]]; [[grp.homs.quotient-universal-property]],
+  - The definition of the quotient group, [[grp.cosets.quotient-group]], where the sum of cosets must not depend
+    on the representatives; [[grp.zoo.cn-quotients.proof-reduce-modulo-the-index]]; [[grp.homs.quotient-universal-property]],
     where a map on $G$ passes to $G/N$ exactly when $N$ lies in its kernel.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B12.lean
+  declaration: Arche.Lessons.Sol.L8.B12.reduction_rule_flaw
+  scope: The counterexample n=3, m=2, the compatibility used in step 4, and that the rule is additive exactly when
+    m divides n for n at least 2 (every rule is additive for n=1). Step 3 is read as the inference about all integers
+    differing by a multiple of n, correct exactly when m divides n; the pointer to the kernel proof of the quotient
+    theorem is left out.

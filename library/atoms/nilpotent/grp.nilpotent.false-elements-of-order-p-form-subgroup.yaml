@@ -22,3 +22,13 @@ references:
 - grp.nilpotent.eg-order-p-cubed
 - grp.nilpotent.power-map-in-class-two
 - grp.pgroups.order-p-squared
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The false statement is about a finite $p$-group, so the definition of a $p$-group is needed.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The first witness is $D_4$, where $s$ and $rs$ have order $2$ and $s\cdot rs=r^{-1}$ has order $4$, and this multiplication is read from the data sheet.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The witness distinguishes elements of order $2$ from an element of order $4$, so the definition of order of an element is used.

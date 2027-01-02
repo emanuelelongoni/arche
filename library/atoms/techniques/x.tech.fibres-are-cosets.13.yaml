@@ -13,3 +13,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The question speaks of a group of order $25$, so finiteness and order of a group are in use.
+- atom: grp.actions.action
+  capability: read
+  reason: The premise concerns a group acting on a set of $11$ points.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The conclusion asks for a point fixed by every element of the group.

@@ -16,3 +16,16 @@ source_proof_group:
 - grp.homs.fixed-point-free-automorphism.proof-injective-then-count
 - grp.homs.fixed-point-free-automorphism.proof-fibres-of-phi
 references: []
+requires:
+- atom: grp.homs.fixed-point-free-automorphism.proof-injective-then-count
+  capability: read
+  reason: The comparison identifies this as the proof that uses the rearrangement only when $F$ is the identity subgroup and then counts.
+- atom: grp.homs.fixed-point-free-automorphism.proof-fibres-of-phi
+  capability: read
+  reason: The comparison describes this as the proof that keeps $F$ general and counts the values $a^{-1} f(a)$ by the index $[G:F]$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The comparison measures the number of elements of the form $a^{-1} f(a)$ by the index $[G:F]$, including the infinite case.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The comparison contrasts what survives for infinite groups with what needs finiteness, so the reader needs the definitions of finite and infinite groups.

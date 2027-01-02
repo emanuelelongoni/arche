@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Part (a) starts with a solvable group, so the definition of solvable must be understood.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The phrase composition series in part (a) must be understood before the claim about its factors can be followed.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The order is said to be the product of the orders of its composition factors, so the term composition factors must be understood.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The claim gives the order of the group as a product, so the notion of order of a group is needed.

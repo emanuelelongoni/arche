@@ -20,3 +20,13 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The group $G(m,n,t)$ is defined by the presentation $\langle a,b \mid a^m=e,\ b^n=e,\ b a b^{-1}=a^t \rangle$.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Parts (a) and (d) ask for the order of $G(m,n,t)$ and when it equals $mn$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The relators use integer powers $a^m$, $b^n$ and the word $b a b^{-1}$.

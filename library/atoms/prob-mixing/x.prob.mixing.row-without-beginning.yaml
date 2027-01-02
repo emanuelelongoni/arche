@@ -15,6 +15,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: prob.finite.space
+  capability: read
+  reason: Each throw of a fair die has finitely many equally weighted outcomes, so the chance distribution of one throw is needed.
+- atom: ana.measure.probability
+  capability: read
+  reason: The dice are thrown for every integer $n$, and the assertion about almost surely having such an $N$ lives on the resulting infinite probability space.
 exercises:
 - atom: prob.mixing.dice-row
   capability: apply

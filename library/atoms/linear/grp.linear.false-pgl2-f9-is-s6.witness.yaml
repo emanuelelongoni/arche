@@ -15,3 +15,19 @@ references:
 - grp.linear.eg-three-groups-of-order-720
 - grp.permutations.order-from-cycle-type
 - grp.zoo.a5-automorphisms
+requires:
+- atom: grp.linear.projective-line-action
+  capability: apply
+  reason: The maps $z \mapsto (1 + i)z$ and $z \mapsto (1 + i)/(z + 1)$ are elements of $PGL_2(\mathbb{F}_9)$ acting on the projective line.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The orders $8$ and $10$ of the two Möbius maps are read using the definition of the order of an element as the least positive exponent giving the identity.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: In $S_6$ the order of an element is the least common multiple of a partition of $6$, so it cannot be $8$ or $10$.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B10.lean
+  declaration: Arche.Lessons.Sol.L4.B10.pgl2_f9
+  scope: Over every field with 9 elements and i with i^2 = -1, the maps z to (1+i)z and z to (1+i)/(z+1) have orders
+    8 and 10 in PGL_2, while every element of S_6 has order from 1 to 6, so the two groups are not isomorphic. The
+    remarks comparing with the other groups of order 720 and with the list for A_5 are left out.

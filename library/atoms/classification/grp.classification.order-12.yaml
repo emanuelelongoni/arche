@@ -24,6 +24,25 @@ source:
   last: 237
 references:
 - grp.sylow.conjugacy
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The table sorts the groups of order $12$ by the type of a Sylow $2$-subgroup.
+- atom: grp.sylow.conjugacy
+  capability: state
+  reason: Because Sylow $2$-subgroups are conjugate, whether $P$ is cyclic does not depend on the choice of $P$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $C_6 \times C_2$ in the list is a direct product.
+- atom: grp.zoo.a4
+  capability: read
+  reason: One of the five groups is the alternating group $A_4$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: One of the five groups is the dihedral group $D_6$.
+- atom: grp.zoo.dic3
+  capability: read
+  reason: One of the five groups is the dicyclic group $\mathrm{Dic}_3$.
 relations:
 - relation: uses
   target: grp.classification.order-12-five-distinct

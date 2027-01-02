@@ -18,3 +18,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The problem asks for the index $n$ of $H$ in $G$, so the meaning of $[G:H]$ is required.
+- atom: grp.cosets.core
+  capability: read
+  reason: It asks for the order of the core $N$ of $H$, so the definition of the core is needed.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: The last quantity is the number of different permutations of the cosets of $H$ produced by elements of $G$, which is the image of the coset action.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The subgroups $H=\langle s\rangle$, $H=\langle r^2,s\rangle$ and $H=\langle(1\,2\,3\,4)\rangle$ are given by generating sets.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutation $(1\,2\,3\,4)$ is written in cycle notation, so that notation must be understood.
+- atom: grp.zoo.dn
+  capability: read
+  reason: Cases (c) and (d) use $D_6$ with a rotation $r$ of order $6$ and a reflection $s$.

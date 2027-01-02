@@ -22,6 +22,16 @@ references:
 - grp.permutations.alternating-group
 - grp.permutations.order-twice-odd
 - tech.show-normal-as-a-kernel
+requires:
+- atom: grp.permutations.order-twice-odd
+  capability: apply
+  reason: The proof starts from the normal subgroup $K$ of index $2$ that the theorem supplies for $|G|=2m$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The contradiction uses that a simple group has no normal subgroup other than the trivial one and the whole group.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Together with $|G|=2m$, the index $2$ gives $|K|=m$ by Lagrange's theorem.
 annotations:
   technique_note:
   - '[[tech.show-normal-as-a-kernel]]: the subgroup $K$ is normal because the theorem produces it as the

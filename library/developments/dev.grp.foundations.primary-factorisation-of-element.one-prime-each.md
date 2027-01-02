@@ -7,6 +7,8 @@ purpose: >-
   For a reader who knows the order of a product of commuting elements: why every element of finite order is in one way
   only a product of commuting elements whose orders are powers of different primes, how to find these pieces as powers of it, and why they
   must commute.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.foundations.commuting-coprime-orders, capability: apply}
   - {atom: grp.foundations.order-of-commuting-product, capability: apply}
@@ -24,7 +26,7 @@ $g^3g^2 = g^5$ is not $g$. But $g^3g^4 = g^7 = g$. So a [half turn and two third
 :::
 
 [^turn]: ![turn]
-  A half turn, and then two thirds of a turn. The dark arrow is the half turn, the red one the two thirds. In the end one has gone round once and a sixth more.
+  A half turn, and then two thirds of a turn. The outer arrow is the half turn, the red one the two thirds. In the end one has gone round once and a sixth more.
 
 So $g$ has two pieces, $x = g^3$ of order $2$ and $y = g^4$ of order $3$. They commute, for they are powers of the same element.
 
@@ -81,6 +83,8 @@ In the first column stand the exponents that are divisible by $5$. They give the
 [^grid]: ![grid]
   The exponents modulo $15$, with the remainders modulo $3$ on the left and modulo $5$ on top. In the shaded places at least one of the two remainders is $0$.
 
+::live grp-foundations/own-pieces show=table
+
 :::pause
 Read the pieces of $g$ from the table. And those of $g^2$?
 +++
@@ -102,7 +106,7 @@ Here $(1\,3)$ has order $2$, and $(1\,2\,3)(4\,5\,6)$ has order $3$.
 :::
 
 [^other]: ![other]
-  Read from top to bottom. First each number moves on in its circle of three, then $1$ and $3$ change places. In the end $1$ and $2$ are exchanged. The pale lines belong to $4$, $5$ and $6$.
+  Read from top to bottom. First each number moves on in its circle of three, then $1$ and $3$ change places. In the end $1$ and $2$ are exchanged. The faint lines belong to $4$, $5$ and $6$.
 
 :::pause
 Check this product. Which is the first equation in the proof that is no longer true?
@@ -160,6 +164,8 @@ For instance, $3$ has order $30$ in the group of the residues $1, \ldots, 30$ mo
 
 [^thirty]: ![thirty]
   The exponents modulo $30$ on a circle. The arrows point to half a turn, a third and a fifth of a turn. Added, they make one whole turn and one step, and that is the exponent $1$ (light dot).
+
+::live grp-foundations/own-pieces
 
 ::drills three-pieces
 

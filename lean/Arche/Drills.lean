@@ -538,3 +538,11 @@ import Arche.Drills.Claims.DeterminantPageC
 import Arche.Drills.Items.TwoRemainders
 import Arche.Drills.Claims.ConnectedSpaces
 import Arche.Drills.Items.ConnectedSpaces
+import Arche.Drills.Items.TwoQuarterTurns
+import Arche.Drills.Items.ThreeSquares
+import Arche.Drills.Items.LiliesAtNoon
+import Arche.Drills.Items.NoCircleInside
+import Arche.Drills.Items.ImaginaryInterest
+import Arche.Drills.Items.LetterOnRubber
+import Arche.Drills.Items.MirrorThenTurn
+import Arche.Drills.Items.ShoppingList

@@ -14,6 +14,10 @@ source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
 references: []
+requires:
+- atom: logic.machines.tape
+  capability: read
+  reason: The problem asks for a table of states for a machine that moves its head over cells holding digits, so the tape, symbol and head conventions are those of Turing machines.
 exercises:
 - atom: logic.machines.tape
   capability: apply

@@ -8,6 +8,8 @@ proof_structure: dev.grp.cosets.double-cosets.count/proof-structure.yaml
 purpose: >-
   For a reader who has counted the ways to write an element of HK: the same count with a fixed element between the two
   factors, why the answer now depends on that element, and how the group is a sum of pieces that need not be equal.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.cosets.product-fibres, capability: apply}
   - {atom: grp.actions.orbits-partition, capability: apply}
@@ -87,6 +89,8 @@ Here $HgK$ is all of $S_3$ for each of the three $g$. It is one double coset, an
 
 Within one double coset the overlaps are conjugate, and so they are equally large. In two different double cosets they need not be.
 
+::live grp-cosets/own-pair show=middle begin=0
+
 :::recall guess
 The answer is one subgroup, and it is made from $H$, $K$ and $g$. Which one is it?
 :::
@@ -114,6 +118,8 @@ The equation $hgk^{-1} = g$ says $k = g^{-1}hg$. So $h$ can be any element of $H
 :::
 
 So the stabiliser of $g$ has as many elements as the overlap at $g$. If $H$ and $K$ are finite, the number of pairs divided by this is the size of the orbit, and we have found the formula for $|HgK|$ a second time.
+
+::proofs pairs-and-orbit
 
 Orbits of one action may have different sizes. So there is no reason why double cosets should be equally large. That the cosets of a subgroup are, had to be proved: multiplication by a suitable element $a$ of $G$ carries a coset $gK$ to any other. But it carries $HgK$ to $aHgK$, and this need not be a double coset of $H$ and $K$. In $S_3$, with $H = K = \lbrace e, (1\,2) \rbrace$, the coset $(1\,3)H$ is no double coset.
 

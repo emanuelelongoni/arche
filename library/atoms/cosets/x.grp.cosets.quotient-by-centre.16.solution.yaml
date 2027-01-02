@@ -19,14 +19,14 @@ source:
 solves: x.grp.cosets.quotient-by-centre.16
 techniques:
 - atom: tech.act-by-conjugation-on-elements
-  citation: '[[tech.act-by-conjugation-on-elements]] in (b), [[tech.compute-with-central-commutators]]
-    in (c), [[tech.lift-from-a-quotient]] in (d).'
+  citation: '[[tech.act-by-conjugation-on-elements]] in (b), [[tech.compute-with-central-commutators]] in (c), [[tech.lift-from-a-quotient]]
+    in (d).'
 - atom: tech.compute-with-central-commutators
-  citation: '[[tech.act-by-conjugation-on-elements]] in (b), [[tech.compute-with-central-commutators]]
-    in (c), [[tech.lift-from-a-quotient]] in (d).'
+  citation: '[[tech.act-by-conjugation-on-elements]] in (b), [[tech.compute-with-central-commutators]] in (c), [[tech.lift-from-a-quotient]]
+    in (d).'
 - atom: tech.lift-from-a-quotient
-  citation: '[[tech.act-by-conjugation-on-elements]] in (b), [[tech.compute-with-central-commutators]]
-    in (c), [[tech.lift-from-a-quotient]] in (d).'
+  citation: '[[tech.act-by-conjugation-on-elements]] in (b), [[tech.compute-with-central-commutators]] in (c), [[tech.lift-from-a-quotient]]
+    in (d).'
 references:
 - grp.cosets.central-quotient-not-prime
 - grp.cosets.centraliser-sandwich
@@ -39,11 +39,11 @@ references:
 - tech.lift-from-a-quotient
 annotations:
   technique_note:
-  - '[[tech.act-by-conjugation-on-elements]] in (b), [[tech.compute-with-central-commutators]] in (c),
-    [[tech.lift-from-a-quotient]] in (d).'
+  - '[[tech.act-by-conjugation-on-elements]] in (b), [[tech.compute-with-central-commutators]] in (c), [[tech.lift-from-a-quotient]]
+    in (d).'
   related_uses:
-  - $D_4$, $Q_8$ and $D_4 \times C_m$ are examples; Exercise 18 uses (e). For $p$ odd the analogue of
-    (c) gives non-trivial commutators of order $p$ in the groups of Exercise 15.
+  - $D_4$, $Q_8$ and $D_4 \times C_m$ are examples; Exercise 18 uses (e). For $p$ odd the analogue of (c) gives
+    non-trivial commutators of order $p$ in the groups of Exercise 15.
 requires:
 - atom: grp.cosets.centraliser-sandwich
   capability: apply
@@ -66,3 +66,8 @@ requires:
 - atom: grp.cosets.central-quotient-not-prime
   capability: apply
   reason: 'Part 2: a central quotient of order 4 is a four-group.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B46.lean
+  declaration: Arche.Lessons.Sol.L1.B46.q16
+  scope: Parts (a) to (d) and 8 dividing the order for every group with four-group central quotient. No group of
+    order 12 has a centre of order 3 by the companion theorem Arche.Lessons.Sol.L1.B46.q16e.

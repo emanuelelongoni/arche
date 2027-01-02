@@ -20,3 +20,25 @@ references:
 - grp.order.modular-lattice
 - grp.zoo.d4-quotient-by-centre
 - grp.zoo.v4
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The subgroup structure of $V_4$ supplied there gives the five subgroups and the two middle subgroups generating $V_4$ in the first diamond.
+- atom: grp.order.eg-normal-subgroup-lattices
+  capability: read
+  reason: This list gives the six normal subgroups of $D_4$ whose middle three form the third diamond.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The formula for the size of a product of two finite subgroups gives the quoted value $4 \cdot 4/2=8$ and the eight elements in $D_4$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The correspondence theorem identifies the intervals above $Z$ with the subgroup posets of $Q_8/Z$ and $D_4/Z$, as used for the last two diamonds.
+- atom: grp.zoo.d4-quotient-by-centre
+  capability: apply
+  reason: This theorem supplies the quotient $D_4/Z$ as a copy of $V_4$, while the count of four elements with square in $Z$ does the same for $Q_8/Z$.
+- atom: grp.order.modular-lattice
+  capability: apply
+  reason: Statement 3 of the modular-lattice theorem shows that $\operatorname{NSub}(Q_8)$ and $\operatorname{NSub}(D_4)$ are modular once the diamonds are identified.
+- atom: grp.order.m3-n5-criterion
+  capability: apply
+  reason: The criterion with the diamond $M_3$ shows that the presence of these diamonds prevents distributivity of $\operatorname{NSub}(Q_8)$ and $\operatorname{NSub}(D_4)$.

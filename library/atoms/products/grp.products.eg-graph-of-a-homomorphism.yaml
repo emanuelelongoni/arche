@@ -11,3 +11,19 @@ source:
   first: 416
   last: 420
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The graph $\Gamma_f$ is a set of pairs inside $G \times H$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The example computes with the kernel and image of $f$ to describe $\Gamma_f$.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: '$\Gamma_f$ is a subgroup because it is the image of the homomorphism $g \mapsto (g, f(g))$.'
+- atom: grp.products.goursat
+  capability: apply
+  reason: The example reads off the Goursat quintuple of a graph and uses the correspondence to say which subgroups are graphs.
+- atom: grp.homs.first-isomorphism
+  capability: recognise
+  reason: You should see that the Goursat isomorphism of a graph is the isomorphism $G/\ker f \to f(G)$.

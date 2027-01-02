@@ -10,3 +10,10 @@ source:
 references:
 - A.xIII.2.10
 - x.ring.witt.centraliser-facts.division
+requires:
+- atom: ring.witt.centraliser-subring
+  capability: read
+  reason: The assertion concerns the ring centraliser of one element, and that entry supplies that notion and the fact that the centraliser is a subring.
+- atom: ring.witt.division-literal
+  capability: read
+  reason: The conclusion is that the centraliser is a division subring, so the reader needs the defining condition of a division ring recorded there that every nonzero element is a two-sided unit.

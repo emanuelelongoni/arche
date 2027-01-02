@@ -23,13 +23,30 @@ references:
 - grp.foundations.distinct-powers
 - grp.foundations.eg-orders-of-units-mod-15
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: The solution lists the units modulo $16$ and modulo $20$ and computes inside those two groups.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It assigns orders $1$, $2$ and $4$ to the listed units by testing their powers.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: For $3, 5, 11, 13$ modulo $16$, the solution concludes from their fourth power being $1$ that the order divides $4$.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: The final paragraph uses the proposition that the number of different powers of $g$ is $|g|$ to rule out an element whose powers fill a group of $8$ elements.
 annotations:
   technique_note:
-  - None from the registry. The orders are computed from the definition, and the last question is settled
-    by the count of distinct powers.
+  - None from the registry. The orders are computed from the definition, and the last question is settled by the
+    count of distinct powers.
   related_uses:
   - 'A finite group is cyclic exactly when it has an element whose order is the order of the group: `grp.foundations.cyclic-iff-element-of-full-order`
     in lesson 8. Counting elements of each order is how groups are told apart ([[tech.distinguish-by-an-invariant]]);
-    here it fails to tell these three groups apart, and in fact all three are isomorphic: any two are
-    matched by a bijection that respects products. That is not proved here; the check script confirms
-    it by a search.'
+    here it fails to tell these three groups apart, and in fact all three are isomorphic: any two are matched by
+    a bijection that respects products. That is not proved here; the check script confirms it by a search.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B49.lean
+  declaration: Arche.Lessons.Sol.L1.B49.order03
+  scope: The units and their orders modulo 16 and 20, neither group cyclic, the equal order counts modulo 15, and
+    that x and -x have the same square.

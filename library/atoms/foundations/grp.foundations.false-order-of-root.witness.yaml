@@ -14,3 +14,15 @@ refutes: grp.foundations.false-order-of-root
 references:
 - grp.foundations.false-kth-power-trivial-means-order-k
 - grp.foundations.order-of-element
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The witness is computed with the residue $1$ modulo $3$ under addition, so it needs the additive residue group.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The witness uses that both $1$ and its double $2$ have order $3$, which is checked with the definition of element order.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B07.lean
+  declaration: Arche.Lessons.Sol.L1.B07.order_of_root_witness
+  scope: The Z/3 example; in any group, if k is at least 1 and g^k has finite order m then g has finite order n
+    dividing km with m = n/gcd(n,k), and n = km exactly when k divides n; the claim is false.

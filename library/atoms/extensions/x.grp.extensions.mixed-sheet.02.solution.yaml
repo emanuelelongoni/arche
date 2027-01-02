@@ -35,6 +35,22 @@ references:
 - tech.choose-a-section-and-measure-its-failure
 - tech.split-with-a-section
 - x.grp.extensions.factor-sets.01
+requires:
+- atom: grp.extensions.factor-set
+  capability: apply
+  reason: Part (a) uses the formula $f(x, y) = s(x) + s(y) - s(xy)$ from the factor-set theorem and evaluates it on the sixteen pairs.
+- atom: grp.extensions.section
+  capability: read
+  reason: The verification that $k \mapsto 9k$ is a section uses the condition that $s'(t^k)$ must lie in the coset $t^k$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The computation of the coset $t = 1 + A = \lbrace 1, 5, 9 \rbrace$ and of the condition $9k \equiv k \pmod 4$ is carried out in the quotient group $Q=G/A$.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: The search for every homomorphic section starts from the fact that it is determined by the image $g = s'(t)$ of the generator $t$ of $Q$.
+- atom: grp.extensions.split-iff-complement
+  capability: apply
+  reason: Part (c) identifies the complements of $A$ with the homomorphic sections already found, of which there is exactly one.
 annotations:
   technique_note:
   - '[[tech.choose-a-section-and-measure-its-failure]] in (a); [[tech.split-with-a-section]] in (b): the

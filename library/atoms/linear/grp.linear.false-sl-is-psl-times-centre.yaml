@@ -11,3 +11,13 @@ source:
   first: 353
   last: 361
 references: []
+requires:
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The claim uses $PSL_n(F)$ as the quotient of $SL_n(F)$ by its scalar centre.
+- atom: grp.linear.centre-of-gl
+  capability: read
+  reason: The centre $Z(SL_n(F))$ that appears in the claim is computed by that theorem.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The expression on the right is the direct product of the two groups, whose elements are pairs with componentwise multiplication.

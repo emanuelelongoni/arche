@@ -17,3 +17,25 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.linear-span
+  capability: read
+  reason: It defines the span that forms the row space in the problem.
+- atom: lin.further.basis-size
+  capability: read
+  reason: It fixes dimension as the common size of bases, so a $k$-dimensional subspace and the row space of a $k \times n$ matrix can be compared.
+- atom: grp.linear.counting-subspaces
+  capability: read
+  reason: It defines the Gaussian binomial $\binom{n}{k}_q$ as the number of $k$-dimensional subspaces to be evaluated.
+- atom: lin.pivot.reduced
+  capability: read
+  reason: It defines reduced row echelon form, the normal form used to represent a subspace by a matrix.
+- atom: comb.count.binomial
+  capability: read
+  reason: It defines the ordinary binomial coefficient that appears as the value at $q = 1$.
+- atom: ring.content.polynomials
+  capability: read
+  reason: It supplies the notions of polynomial and degree behind the conclusion that $\binom{n}{k}_q$ is a polynomial with leading term $q^{k(n-k)}$.
+- atom: lin.pivot.unique
+  capability: apply
+  reason: It says two reduced matrices of the same shape with the same row space agree, so a row space has at most one reduced representative.

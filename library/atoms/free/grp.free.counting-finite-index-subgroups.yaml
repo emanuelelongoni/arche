@@ -15,6 +15,19 @@ source:
   first: 251
   last: 259
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The number $N(k)$ counts subgroups of the free group $F_n$ on $n$ generators.
+- atom: grp.cosets.index
+  capability: read
+  reason: The subgroups counted are those of index $k$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The count mentions $S_k$, the symmetric group of the $k$ points.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The $n$-tuples are required to generate a subgroup of $S_k$ that is transitive on the $k$ points.
 relations:
 - relation: uses
   target: grp.free.finitely-many-subgroups-of-index-n

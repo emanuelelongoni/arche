@@ -20,3 +20,28 @@ references:
 - grp.free.schreier-index-formula
 - lesson.grp.free.nielsen-schreier
 - x.grp.free.finitely-generated-groups.11
+requires:
+- atom: grp.free.eg-index-two-subgroups-of-f2
+  capability: read
+  reason: The witness begins with $H=K_{(1,0)}$, the index-$2$ subgroup of words with even $\sigma_a(w)$, and this example defines those index-$2$ kernels.
+- atom: grp.free.homs-from-a-free-group
+  capability: apply
+  reason: The map $f \colon F(a, b) \to G$ with $a \mapsto \alpha$ and $b \mapsto \gamma$ exists by the description of homomorphisms out of $F(a, b)$.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The count uses that $V$ has order $8$, so two elements of $V$ generating at most four cannot generate it.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroup $V$ has index $2$, so this theorem makes it normal.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $G/V$ is formed and identified as $C_2$ before the composite $F(a, b) \to G \to G/V$ is taken.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The proof compares generation of $H$ with generation of $f(H)=V$ and counts what two elements of $V$ generate.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Since $V$ is abelian and every element of $V$ is its own inverse, two elements give at most $4$ elements.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The kernel of the composite $F(a, b) \to G \to G/V$ is identified with $K_{(1,0)}=H$, so the definition of kernel is needed.

@@ -31,6 +31,34 @@ references:
 - grp.zoo.dn
 - tech.define-on-generators-and-check-relations
 - tech.eliminate-from-a-complete-list
+requires:
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The elements of $S_3$ have two elements of order $3$ and three of order $2$, and $r$, $s$ generate it.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: The centre of $S_3$ is trivial, so the quotient $S_3 / Z(S_3)$ has all six elements.
+- atom: grp.homs.automorphisms-permute-classes
+  capability: apply
+  reason: An automorphism sends $r$ and $s$ only to elements of the same orders, which limits the possible images.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: An automorphism is determined by $f(r)$ and $f(s)$ because $r$ and $s$ generate.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: The inner automorphisms are the conjugations, and for $S_3$ the quotient by the centre has six elements.
+- atom: grp.zoo.dn
+  capability: apply
+  reason: The presentation and the relations among $r$ and $s$ in $D_4$ are used both for the eight candidate images and for the von Dyck homomorphism.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Each choice of $r'$ and $s'$ satisfying the relations of $D_4$ gives the required homomorphism.
+- atom: grp.classification.order-8
+  capability: apply
+  reason: Once the automorphism group has order $8$ and is not abelian, this classification leaves only $D_4$ or $Q_8$.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: The exclusion of $Q_8$ uses that it has only one element of order $2$.
 annotations:
   technique_note:
   - '[[tech.define-on-generators-and-check-relations]] to show that each of the $8$ choices is an automorphism;

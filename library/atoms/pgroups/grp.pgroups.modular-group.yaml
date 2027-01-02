@@ -17,3 +17,10 @@ references:
 - grp.pgroups.false-four-families-at-order-8
 - grp.pgroups.order-p-cubed-models
 - grp.products.internal-semidirect-product
+requires:
+- atom: grp.pgroups.cyclic-index-p-normal-form
+  capability: apply
+  reason: It says which pairs are admissible and gives the existence and uniqueness of the group with data $(1 + p^{n-2}, 0)$.
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: Expanding $(1 + p^{n-2})^p$ shows that the pair $(1 + p^{n-2}, 0)$ is admissible.

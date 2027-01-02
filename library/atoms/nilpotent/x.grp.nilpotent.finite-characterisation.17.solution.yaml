@@ -35,6 +35,31 @@ references:
 - tech.bound-the-index-of-an-intersection
 - tech.compare-sizes-to-force-equality
 - tech.squeeze-by-coprime-divisibility
+requires:
+- atom: grp.cosets.poincare
+  capability: apply
+  reason: It bounds the index of the intersection $I$ by the product of the indices of the $K_p$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It gives that $|I|$ divides both $|K_p|$ and $|G|$.
+- atom: grp.nilpotent.finite-characterisation
+  capability: apply
+  reason: It converts the construction of a normal Sylow subgroup for every prime into the nilpotency of $G$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The conclusion that $I$ is a normal Sylow $q$-subgroup requires the notion of a Sylow subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The intersection $I$ is normal because the $K_p$ are normal.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The final step works in the quotient $G/K_p$ and uses its order.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: It makes the order of $x K_p$ divide the order of $G/K_p$, and the order of an element of $K_p$ divide $|K_p|$.
+- atom: grp.homs.order-of-image-element
+  capability: apply
+  reason: It makes the order of the coset $x K_p$ divide $|x|$.
 annotations:
   technique_note:
   - '[[tech.bound-the-index-of-an-intersection]], [[tech.squeeze-by-coprime-divisibility]], [[tech.compare-sizes-to-force-equality]].'

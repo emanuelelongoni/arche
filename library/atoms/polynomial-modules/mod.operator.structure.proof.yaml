@@ -10,13 +10,13 @@ body: |-
 
   Throughout, $p = \sum_i a_i t^i$ and $q = \sum_j b_j t^j$.
 
-  *Step 1: the laws without products.* Let $T$ be an operator and write $pv$ for $p \cdot_T v$. Each $T^i$ is additive and $a_i(x + y) = a_i x + a_i y$, so $p(v + w) = pv + pw$. The coefficients of $p + q$ are $a_i + b_i$ and $(a_i + b_i)x = a_i x + b_i x$, so $(p + q)v = pv + qv$. For $a \in R$ and $n \ge 0$ the formula has one term,
+  *Step 1: the laws without products.* Let $T$ be an operator, that is, an $R$-linear map $M \to M$. Here $T^0$ is the identity, and each $T^i$ is again $R$-linear, as a composite of linear maps. Terms with the coefficient $0$ contribute $0$. Write $pv$ for $p \cdot_T v$. Each $T^i$ is additive and $a_i(x + y) = a_i x + a_i y$, so $p(v + w) = pv + pw$. The coefficients of $p + q$ are $a_i + b_i$ and $(a_i + b_i)x = a_i x + b_i x$, so $(p + q)v = pv + qv$. For $a \in R$ and $n \ge 0$ only the index $n$ can contribute to the formula, and for $a = 0$ both sides are $0$. So
   $$(a t^n)v = a\, T^n(v) .$$
   With $n = 0$ this says that the constant $a$ acts as the scalar $a$. So the rule is compatible, and $1v = v$. With $a = 1$ and $n = 1$ it says $tv = T(v)$.
 
   *Step 2: products.* This is the decisive step. For one term in each factor,
   $$(a t^i)\bigl((b t^j)v\bigr) = a\, T^i\bigl(b\, T^j(v)\bigr) = ab\, T^i(T^j(v)) = ab\, T^{i+j}(v) = \bigl((a t^i)(b t^j)\bigr)v .$$
-  The second equality moves the scalar $b$ out through $T^i$, which is allowed because $T^i$ is $R$-linear. The last one is the rule for the product in $R[t]$. Now fix $v$. By step 1, both $p(qv)$ and $(pq)v$ are additive in $p$ and in $q$. Both polynomials are sums of terms, so $p(qv) = (pq)v$ for all $p$ and $q$. With step 1 this proves part 1.
+  The second equality moves the scalar $b$ out through $T^i$, which is allowed because $T^i$ is $R$-linear. The last one is the rule for the product in $R[t]$. Now fix $v$. By step 1, $p(qv)$ is additive in $p$ and in $q$. So is $(pq)v$, by step 1 and the distributive laws of $R[t]$: for example $((p + p')q)v = (pq + p'q)v = (pq)v + (p'q)v$. Both polynomials are sums of terms, so $p(qv) = (pq)v$ for all $p$ and $q$. With step 1 this proves part 1.
 
   *Step 3: from a structure to an operator.* Let a compatible structure be given and put $T(v) = tv$. The law $t(v + w) = tv + tw$ says that $T$ is additive. For $r \in R$, compatibility, the law for products and $tr = rt$ in $R[t]$ give
   $$T(rv) = t(rv) = (tr)v = (rt)v = r(tv) = r\,T(v) .$$
@@ -36,7 +36,7 @@ body: |-
 
   *Where the hypotheses enter.* Linearity of $T$ over $R$ is what makes the law for products hold in step 2, and step 3 shows that it cannot be dropped: in a compatible structure $t$ always acts by an $R$-linear map. The reason is that $t$ commutes with constants. Nothing here needs two coefficients to commute. The module need not be free.
 
-  *The printed argument.* Aluffi takes $R$ commutative. He reads a compatible structure as a homomorphism of $R$-algebras from $R[t]$ to $\operatorname{End}_R(M)$, and the universal property of $R[t]$ says that such a homomorphism is given by the image of $t$. He then describes the same correspondence by the formula, without writing out the law for products. The proof above follows this second description and supplies that law, so it does not use the universal property.
+  *The printed argument.* Aluffi takes $R$ commutative, and he states the claim for a free module. A footnote says that neither this nor that $R$ is an integral domain is needed. He reads a compatible structure as a homomorphism of $R$-algebras from $R[t]$ to $\operatorname{End}_R(M)$, and the universal property of $R[t]$ says that such a homomorphism is given by the image of $t$. He then describes the same correspondence by the formula, without writing out the law for products. The proof above follows this second description and supplies that law, so it does not use the universal property.
 source:
   path: library/sources/A.p392-395.claim-7-1.json
   part: structure.proof
@@ -49,8 +49,7 @@ references:
 - A.xIII.5.11
 techniques:
 - atom: tech.let-the-conditions-force-it
-  citation: Constants act as the given scalars and $t$ acts as $T$. The laws of a module then force $t^i$ to act
-    as $T^i$, and $\sum_ia_it^i$ to act as $\sum_ia_iT^i$.
+  citation: Constants act as the given scalars and $t$ acts as $T$. The laws of a module then force $t^i$ to act as $T^i$, and $\sum_ia_it^i$ to act as the additive map $v\mapsto\sum_ia_iT^i(v)$.
   distance: 1
   span:
   - determined

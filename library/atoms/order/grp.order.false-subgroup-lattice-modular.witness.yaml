@@ -18,3 +18,10 @@ references:
 - grp.cosets.false-modular-law-for-joins
 - grp.order.chain-length-bound
 - grp.order.eg-small-groups-sorted
+requires:
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: It names the subgroup $K_1$ of $D_4$ and shows which of its subgroups contain which, so that the meets and joins on both sides can be read off.
+- atom: grp.foundations.join-of-subgroups
+  capability: apply
+  reason: Both sides of the law involve the join, here $\langle s \rangle \vee \langle rs \rangle = D_4$, which is the subgroup generated and not the set of products.

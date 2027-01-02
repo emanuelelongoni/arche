@@ -15,3 +15,16 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.foundations.lattice
+  capability: read
+  reason: The question counts lattices of small size, so the definition of a lattice is needed.
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: Counting lattices up to isomorphism and asking which are isomorphic to $D(m)$ or $\operatorname{Sub}(G)$ uses the notion of an isomorphism between ordered structures.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: read
+  reason: The notation $D(m)$ and its identification with $\operatorname{Sub}(C_m)$ are given there.
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: Part (c) asks which lattices are of the form $\operatorname{Sub}(G)$ for a group $G$, so the subgroup lattice is needed.

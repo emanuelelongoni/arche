@@ -24,6 +24,19 @@ references:
 - grp.abelian.bases-and-unimodular-matrices
 - grp.abelian.bases-and-unimodular-matrices.proof-primes-and-column-operations
 - grp.homs.first-isomorphism
+requires:
+- atom: grp.abelian.bases-and-unimodular-matrices
+  capability: apply
+  reason: The condition for $(5,7), v$ to be a basis is turned into $5y - 7x = \pm 1$ by the determinant criterion.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: The determinant expression $5y - 7x$ in that condition is read from the definition of determinant.
+- atom: nt.division.euclid
+  capability: apply
+  reason: Euclid's algorithm produces $1 = 3 \cdot 5 - 2 \cdot 7$ and supplies the initial solution $(2, 3)$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: From $5(y - 3) = 7(x - 2)$ and the coprimality of $5$ and $7$, the proof concludes that $5$ divides $x - 2$.
 annotations:
   technique_note:
   - None from the registry. The solution reduces the question to the determinant condition and solves

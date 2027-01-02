@@ -19,6 +19,16 @@ references:
 - grp.order.false-left-coset-to-right-coset
 - grp.order.false-residues-any-moduli
 - tech.check-well-definedness
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The answer detects the failure because $[0]_3=[3]_3$ while $[0]_6\ne[3]_6$, so the residue classes and their equality must be understood.
+- atom: grp.order.well-defined-map
+  capability: apply
+  reason: The distinction between a rule that is total and one that gives a unique value uses the criterion that a rule such as $[x]_m \mapsto [x]_n$ defines a map only when equal classes receive equal values.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The answer checks whether the claimed rule would be a homomorphism of the additive groups $\mathbb{Z}/3 \to \mathbb{Z}/6$, so the definition of a homomorphism is needed.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]].'

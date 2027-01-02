@@ -24,3 +24,19 @@ references:
 - grp.foundations.generated-subgroup
 - grp.order.bourbaki-witt
 - grp.order.intersection-structure
+requires:
+- atom: grp.order.knaster-tarski.proof-meet-of-the-pre-fixed-points
+  capability: read
+  reason: The pre-fixed-point side defines the least fixed point in one step as the infimum of everything satisfying a condition preserved by infima.
+- atom: grp.order.knaster-tarski.proof-iterate-from-the-bottom
+  capability: read
+  reason: The iteration side computes the iterates $f^n(0)$ and is contrasted with that one-step definition.
+- atom: grp.order.knaster-tarski
+  capability: read
+  reason: The comparison refers to the theorem's fixed points, statements and pre-fixed points.
+- atom: grp.order.supremum
+  capability: read
+  reason: The comparison speaks of the infimum of a set and of the supremum of the iterates $f^n(0)$.
+- atom: grp.order.complete-lattice
+  capability: read
+  reason: The pre-fixed-point proof is said to need completeness, so the notion of a complete lattice is required.

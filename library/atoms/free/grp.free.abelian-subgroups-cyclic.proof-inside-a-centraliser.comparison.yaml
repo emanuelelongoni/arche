@@ -20,3 +20,19 @@ references:
 - grp.free.centralisers-cyclic
 - grp.free.commuting-elements
 - x.grp.free.cyclic-reduction.18
+requires:
+- atom: grp.free.abelian-subgroups-cyclic.proof-free-and-abelian-means-rank-at-most-one
+  capability: apply
+  reason: The comparison identifies this as the rank proof and says it uses the theorem on subgroups while using almost nothing about words.
+- atom: grp.free.abelian-subgroups-cyclic.proof-inside-a-centraliser
+  capability: apply
+  reason: The comparison identifies this as the centraliser proof, which uses commuting words and gives a generator of the cyclic group containing $K$.
+- atom: grp.free.commuting-elements
+  capability: apply
+  reason: The centraliser proof rests on the theorem on commuting elements, whose content the comparison names as one of its two ingredients.
+- atom: grp.free.centralisers-cyclic
+  capability: apply
+  reason: The centraliser proof also rests on the theorem that centralisers are cyclic, the second ingredient named in the comparison.
+- atom: grp.free.nielsen-schreier
+  capability: read
+  reason: The rank proof's reliance on the theorem on subgroups needs the statement that every subgroup of a free group is free.

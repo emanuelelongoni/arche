@@ -46,3 +46,10 @@ lean:
   declaration: Arche.Lessons.NoncommutativeRings.Schur.schur
   scope: The kernel and image give a linear equivalence for every nonzero map and units for nonzero endomorphisms.
     Subtracting an eigenvalue then forces a scalar endomorphism over an algebraically closed field.
+requires:
+- atom: ring.noncomm.simple-module
+  capability: apply
+  reason: A kernel or an image in a simple module is zero or everything.
+- atom: mod.balance.linear
+  capability: read
+  reason: Kernels and images of linear maps are submodules.

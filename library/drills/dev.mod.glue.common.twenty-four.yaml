@@ -1,0 +1,201 @@
+owner: dev.mod.glue.common.twenty-four
+piles:
+- name: lost
+  title: Lost hours
+  show: 2
+  place: before "What a tensor product loses"
+  note: '*Go through the common multiple*, and divide by the other number.'
+  items:
+  - id: dev.mod.glue.common.twenty-four/partner-hour
+    marks:
+      purpose: lost-hours-by-common-multiples
+      capability: apply
+      about:
+      - mod.glue.common
+      - mod.tor.cyclic
+      needs: []
+      world: clocks
+      load: 2
+      belief: The same hour is lost on both clocks.
+    form: numbers
+    question: On the clock with $n$ hours the hour $h$ is lost under multiplication by $m$. Which hour of the clock with $m$
+      hours belongs to it?
+    rows:
+    - $m=6$, $n=9$, $h=3$
+    - $m=10$, $n=15$, $h=9$
+    - $m=8$, $n=12$, $h=3$
+    answer:
+    - 2
+    - 6
+    - 2
+    explanation: 'The common multiple is $mh$, and one divides it by $n$: $\frac{6\cdot3}9$, $\frac{10\cdot9}{15}$ and $\frac{8\cdot3}{12}$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.glue.common.twenty-four/how-many-lost
+    marks:
+      purpose: lost-hours-by-common-multiples
+      capability: apply
+      about:
+      - mod.tor.cyclic
+      needs: []
+      world: clocks
+      load: 1
+      belief: The number of lost hours is the smallest common multiple.
+    form: numbers
+    question: How many hours go to $0$ on the clock with $n$ hours if one multiplies by $m$? Count the hour $0$ too.
+    rows:
+    - $n=12$, $m=18$
+    - $n=7$, $m=10$
+    - $n=10$, $m=30$
+    answer:
+    - 6
+    - 1
+    - 10
+    explanation: It is the greatest common divisor of $m$ and $n$.
+    lean:
+      scope: To be written.
+      status: open
+- name: relations
+  title: Common elements modulo products
+  show: 2
+  place: before "Two lines and one point"
+  note: '*Look at the relations*, and not at the modules.'
+  items:
+  - id: dev.mod.glue.common.twenty-four/which-tor-vanishes
+    marks:
+      purpose: tor-from-relations
+      capability: select
+      about:
+      - mod.glue.common
+      needs: []
+      world: abelian groups
+      load: 2
+      belief: Tor is $0$ if one of the modules is small.
+    form: choice
+    many: true
+    question: For which pairs is $\operatorname{Tor}_1(M,N)=0$ over $\mathbb Z$?
+    options:
+    - $\mathbb Z^3$ and $\mathbb Z/6$
+    - $\mathbb Z/8$ and $\mathbb Z/15$
+    - $\mathbb Z/6$ and $\mathbb Z/9$
+    - $\mathbb Z/2$ and $\mathbb Z/2$
+    notes:
+    - ''
+    - ''
+    - The number $18$ is a common multiple and no multiple of $54$.
+    - The number $2$ is a common multiple and no multiple of $4$.
+    answer:
+    - 0
+    - 1
+    explanation: For a module with a basis take the basis as generators. Then there are no relations, $K=0$, and so $\operatorname{Tor}_1$ is $0$. $8$ and $15$ have only the multiples of $120$ in common, and these
+      are products. For $\mathbb Z/6$ and $\mathbb Z/9$ there is $18$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.glue.common.twenty-four/why-symmetric
+    marks:
+      purpose: one-description-for-both
+      capability: explain
+      about:
+      - mod.glue.common
+      needs: []
+      world: modules
+      load: 3
+      belief: The symmetry has to be checked by a calculation with elements.
+    form: choice
+    question: Why is what $M$ loses at the relations of $N$ isomorphic to what $N$ loses at the relations of $M$?
+    options:
+    - Because both are described by the same two submodules of $P\otimes Q$.
+    - Because $M\otimes N\cong N\otimes M$.
+    - Because both have the same number of elements.
+    notes:
+    - ''
+    - This is true, but it speaks of what remains and not of what is lost.
+    - Modules with equally many elements need not be isomorphic, and there may be infinitely many.
+    answer: 0
+    explanation: Both are the common part of $K\otimes Q$ and $P\otimes L$ modulo the image of $K\otimes L$. This does not
+      change if one exchanges the pairs.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.glue.common.twenty-four/independent-of-choice
+    marks:
+      purpose: tor-does-not-depend-on-the-choice
+      capability: state
+      about:
+      - mod.glue.common
+      needs: []
+      world: abelian groups
+      load: 2
+      belief: With more generators one gets a larger Tor.
+    form: yesno
+    question: One describes $\mathbb Z/6$ by two generators $e_1,e_2$ and the relations $6e_1=0$, $e_2=0$. Does $\operatorname{Tor}_1(\mathbb
+      Z/6,\mathbb Z/8)$ change?
+    answer: false
+    explanation: It is also the kernel of $\mathbb Z/6\otimes8\mathbb Z\to\mathbb Z/6\otimes\mathbb Z$, and there the generators
+      of $\mathbb Z/6$ do not occur.
+    lean:
+      scope: To be written.
+      status: open
+- name: left
+  title: On the left
+  show: 2
+  place: after "The sequence goes on to the left"
+  note: '*What stands before the place?* From there comes what is lost.'
+  items:
+  - id: dev.mod.glue.common.twenty-four/who-loses-nothing
+    marks:
+      purpose: flat-quotient
+      capability: apply
+      about:
+      - mod.glue.six-left
+      needs: []
+      world: modules
+      load: 3
+      belief: If $B$ is flat, nothing is lost.
+    form: choice
+    question: Let $0\to A\to B\to C\to0$ be exact. Which of these guarantees that $M\otimes A\to M\otimes B$ is injective
+      for *every* $M$?
+    options:
+    - $A$ is flat.
+    - $B$ is flat.
+    - $C$ is flat.
+    notes:
+    - $6\mathbb Z\subseteq\mathbb Z$ is a counterexample.
+    - $6\mathbb Z\subseteq\mathbb Z$ is a counterexample.
+    - ''
+    answer: 2
+    explanation: What is lost comes from $\operatorname{Tor}_1(M,C)$. For $6\mathbb Z\subseteq\mathbb Z$ both $A$ and $B$
+      are flat, and the clock with $8$ hours loses something.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.glue.common.twenty-four/dimension-of-surplus
+    marks:
+      purpose: tor-of-two-ideals
+      capability: apply
+      about:
+      - mod.glue.common
+      - x.mod.glue.overlap
+      needs: []
+      world: polynomials in two variables
+      load: 3
+      belief: Two places that meet have no surplus.
+    form: numbers
+    question: Let $R=k[x,y]$. How many dimensions has $\operatorname{Tor}_1(R/I,R/J)$ over $k$?
+    rows:
+    - $I=(x)$, $J=(y)$
+    - $I=(x)$, $J=(x,y)$
+    - $I=J=(x,y)$
+    - $I=(x)$, $J=(x-1)$
+    answer:
+    - 0
+    - 1
+    - 2
+    - 0
+    explanation: One calculates $(I\cap J)/IJ$. For $(x)$ and $(x,y)$ it is $(x)/(x^2,xy)$, with the class of $x$. For $(x)$
+      and $(x-1)$ and for $(x)$ and $(y)$ common elements are products.
+    lean:
+      scope: To be written.
+      status: open

@@ -27,6 +27,40 @@ references:
 - grp.solvable.schur-zassenhaus
 - grp.sylow.existence
 - tech.rule-out-a-complement-by-element-orders
+requires:
+- atom: grp.products.complement
+  capability: apply
+  reason: The arguments in (a), (b) and (c) conclude that the proposed subgroup meets $N$ trivially and fills $G$, which are the defining conditions of a complement.
+- atom: grp.products.semidirect-unique-factorisation
+  capability: apply
+  reason: Because a complement is a copy of the quotient, in the witnesses where the quotient has order $2$ a complement would have to be a subgroup of order $2$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: In $C_4$ the only subgroup of order $2$ is $N$ itself, since a cyclic group has one subgroup of each order.
+- atom: grp.foundations.order-of-power-infinite
+  capability: apply
+  reason: For $\mathbb{Z}$ and for the infinite-order coset $gN$, distinct powers cannot reproduce the identity at a nonzero exponent.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: The subgroup $N$ of $C_4$ is normal because every subgroup of an abelian group is normal.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: The subgroup list of $Q_8$ shows that $-1$ is the only element of order $2$ and lies in $\langle i\rangle$, while the elements outside have order $4$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Coset multiplication in $G/N$ turns $gN$ into a generator whose powers are the cosets $(gN)^k=g^kN$.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: The complement candidate $H=\langle g\rangle$ consists of the powers $g^k$, so its elements can be tested for membership in $N$.
+- atom: grp.foundations.cyclic-group
+  capability: apply
+  reason: Generation of $G/N$ by one coset gives $G/N=\langle gN\rangle$, and $C_4$ is read as a cyclic group.
+- atom: grp.products.semidirect-finite-criterion
+  capability: apply
+  reason: The finite criterion identifies a subgroup of order $[G:N]$ meeting $N$ trivially as a complement.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem forces $H\cap N$ to be trivial when $|H|=[G:N]$ and the two orders are coprime.
 annotations:
   technique_note:
   - '[[tech.rule-out-a-complement-by-element-orders]], in (a) and (b).'

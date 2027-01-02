@@ -1,0 +1,28 @@
+id: set.complex.turn
+kind: statement
+cluster: set-complex
+status: draft
+title: To multiply is to turn and to stretch
+gist: Angles add when numbers are multiplied, since the product lies in a turned cross as the factor lies in the
+  old one.
+body: |-
+  The *angle* of a complex number $z\ne0$ is the angle $\varphi$ by which one has to turn the direction of $1$ to the left to get the direction of $z$. It is determined up to whole turns, and
+  $$z=|z|\,(\cos\varphi+i\sin\varphi).$$
+  It is also called the *argument* of $z$.
+
+  (a) Let $w\ne0$. Multiplying by $w$ turns the plane about $0$ by the angle of $w$ and stretches it by the factor $|w|$.
+
+  (b) For $z,w\ne0$ the angle of $zw$ is the sum of the angles of $z$ and of $w$, up to whole turns.
+
+  (c) Let $|u|=1$ and let $c$ be a point. The map $z\mapsto c+u(z-c)$ is the turn about $c$ by the angle of $u$. For $u\ne1$ every map $z\mapsto uz+b$ is such a turn, about the point $c=\frac b{1-u}$.
+source:
+  path: docs/proposals/levels/designs/quarter-turns.yaml
+  original: true
+references: []
+requires:
+- atom: set.complex.numbers
+  capability: read
+  reason: The product $wz$ is $a$ times the arrow $z$ and $b$ times its quarter turn.
+- atom: set.complex.modulus
+  capability: read
+  reason: Lengths and distances are absolute values.

@@ -41,3 +41,16 @@ source:
   last: 143
 references:
 - grp.free.ping-pong
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The shears are invertible $2 \times 2$ matrices that are multiplied, inverted and applied to points of the plane.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The comparison notes that the matrices have infinite order and that $T L^{-1} T$ has order $4$.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The question in both cases is whether a non-empty reduced word in two symbols can have value $I$.
+- atom: grp.free.basis-criterion
+  capability: apply
+  reason: Since no non-empty reduced word in $a$ and $b$ has value $I$, the two matrices are a free basis of the group they generate.

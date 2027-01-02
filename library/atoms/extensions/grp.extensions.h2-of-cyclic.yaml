@@ -24,6 +24,22 @@ source:
   last: 184
 references:
 - grp.extensions.free-quotient-splits
+requires:
+- atom: grp.extensions.two-cocycle
+  capability: read
+  reason: The theorem computes $H^2(Q, A)$ from normalised $2$-cocycles modulo the coboundaries $B^2(Q, A)$ of a $Q$-module $A$.
+- atom: grp.extensions.extension
+  capability: read
+  reason: Part 1 takes an extension $(G, \iota, \pi)$ of $A$ by $Q$ and a lift $u$ of the generator $t$.
+- atom: grp.extensions.factor-set
+  capability: read
+  reason: The action that an extension induces on $A$ and the class of the extension in $H^2(Q, A)$ are defined through its factor sets.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The quotient $Q$ is cyclic of finite order $n$ with generator $t$, on which every formula depends.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The cohomology group is identified with the quotient group $A^Q / N(A)$.
 relations:
 - relation: illuminates
   target: grp.pgroups.cyclic-maximal-subgroup

@@ -14,3 +14,19 @@ source:
   last: 621
 references:
 - grp.abelian.invariant-factors
+requires:
+- atom: grp.abelian.relation-matrix
+  capability: read
+  reason: The diagonal matrix with entries $4,6$ is the relation matrix that presents $C_4\times C_6$.
+- atom: grp.abelian.smith-normal-form.proof-smallest-entry-to-the-corner
+  capability: apply
+  reason: The row and column operations, including the step with remainder $2<4$, are the steps of the smallest-entry proof run on $\begin{pmatrix}4&0\\0&6\end{pmatrix}$.
+- atom: grp.abelian.quotient-from-the-diagonal
+  capability: apply
+  reason: Reading the quotient from the diagonal gives $C_4\times C_6\cong C_2\times C_{12}$ once the matrix is $\begin{pmatrix}2&0\\0&12\end{pmatrix}$.
+- atom: grp.abelian.invariant-factors
+  capability: apply
+  reason: The passage from the elementary divisors $4,2,3$ to the invariant factors $2,12$ is the theorem on invariant factors.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The numbers of elements of order $1,2,3,4,6,12$ in $C_2\times C_{12}$ are counted with the order of an element in a product.

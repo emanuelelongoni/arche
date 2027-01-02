@@ -16,3 +16,10 @@ source_proof_group:
 - grp.sylow.sylow-of-sp.proof-count-p-cycles
 - grp.sylow.sylow-of-sp.proof-normaliser-from-automorphisms
 references: []
+requires:
+- atom: grp.sylow.sylow-of-sp.proof-count-p-cycles
+  capability: read
+  reason: The comparison describes the cycle-counting proof as counting $p$-cycles and dividing by $p - 1$ to get $n_p$.
+- atom: grp.sylow.sylow-of-sp.proof-normaliser-from-automorphisms
+  capability: read
+  reason: The comparison describes the normaliser proof as bounding the normaliser through automorphisms and getting $n_p$ as its index.

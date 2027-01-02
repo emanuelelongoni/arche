@@ -28,3 +28,19 @@ source:
   first: 143
   last: 164
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The comparison takes $D_{15}$ as the case with a rotation $r$ of order $15$ and a reflection $s$ inverting it.
+- atom: grp.zoo.cn
+  capability: read
+  reason: The comparison uses the cyclic factor of order $5$ through a generator $x$ of order $5$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The comparison uses a $3$-cycle and a transposition of $S_3$ in the second factor.
+- atom: grp.products.direct-product-group-laws
+  capability: read
+  reason: The comparison forms elements of the direct product and computes their conjugates component by component.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: The comparison says the components of $a$ commute and have orders $5$ and $3$, so $a$ has order $15$.

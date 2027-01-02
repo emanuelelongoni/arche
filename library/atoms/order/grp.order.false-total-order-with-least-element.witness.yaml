@@ -12,3 +12,10 @@ source:
   last: 518
 refutes: grp.order.false-total-order-with-least-element
 references: []
+requires:
+- atom: grp.order.chain-conditions
+  capability: read
+  reason: The witness refutes well-ordering by exhibiting a non-empty subset with no least element, which is exactly what well-ordering forbids.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: The argument uses that $0$ is a least element of the non-negative rationals and that the positive rationals have no least element.

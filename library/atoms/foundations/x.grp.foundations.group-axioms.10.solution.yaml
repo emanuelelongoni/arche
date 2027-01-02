@@ -20,10 +20,29 @@ references:
 - grp.foundations.transport-of-structure.proof-pull-each-axiom-back
 - grp.homs.homomorphism
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The solution uses that $G$ is associative and that products and inverses are read through the bijection $f$, which rests on the group structure of $G$.
+- atom: grp.foundations.associativity
+  capability: read
+  reason: Line A places together $(ab)c$ and $a(bc)$ because $G$ is associative, and line F restores the two sides of the associative law for $\ast$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The objection to line G is that $\ast$ is commutative only if $G$ is abelian.
+- atom: grp.foundations.commutative-operation
+  capability: read
+  reason: Line G says that $\ast$ is commutative, and the solution explains why that property is not available here.
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]].'
   related_uses:
-  - This is the associativity step of [[grp.foundations.transport-of-structure.proof-pull-each-axiom-back]].
-    The same chain carries every law written as an equation across a bijection, which is why isomorphic
-    groups share every property defined from the operation alone; see [[grp.homs.homomorphism]].
+  - This is the associativity step of [[grp.foundations.transport-of-structure.proof-pull-each-axiom-back]]. The
+    same chain carries every law written as an equation across a bijection, which is why isomorphic groups share
+    every property defined from the operation alone; see [[grp.homs.homomorphism]].
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B21.lean
+  declaration: Arche.Lessons.Sol.L1.B21.ex_axioms10
+  scope: The content of lines B, C, D, E, A, F for any bijection, that line G holds only for commutative groups,
+    and that the reduction in line H is false by a two-element example. That this is the only admissible order of
+    the lines is not formalised.

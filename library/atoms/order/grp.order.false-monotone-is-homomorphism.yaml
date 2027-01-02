@@ -12,3 +12,10 @@ source:
   last: 458
 references:
 - grp.order.sublattice-and-homomorphism
+requires:
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: The hypothesis of the false claim is an order-preserving map, so the reader must know what it means for a map between ordered sets to preserve the order.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: read
+  reason: The conclusion of the false claim is that the map is a lattice homomorphism, so the reader needs the definition of a lattice homomorphism to understand what is being asserted.

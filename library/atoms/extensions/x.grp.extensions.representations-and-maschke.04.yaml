@@ -13,3 +13,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: 'The question asks whether the representation $\rho : G \to GL_2(\mathbb{C})$ is reducible, and that entry defines reducibility and invariant subspaces of a representation.'
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The question writes $GL_2(\mathbb{C})$ for the group of invertible matrices defined there.

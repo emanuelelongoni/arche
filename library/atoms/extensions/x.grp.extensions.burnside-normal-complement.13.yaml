@@ -18,3 +18,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The hypothesis concerns Sylow $2$-subgroups and their being Klein four-groups.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The quotient in (i) is $G/K\cong V_4$, so the Klein four-group is named here.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (i) requires $K$ to be a normal subgroup of odd order.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $G/K$ in (i) is a group only because $K$ is normal.
+- atom: grp.cosets.index
+  capability: read
+  reason: Alternative (ii) concerns a subgroup of index $2$.

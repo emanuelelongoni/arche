@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The problem counts maximal subgroups and applies the condition for being maximal.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The conclusion asserts that the group is cyclic of order $p^a q^b$.

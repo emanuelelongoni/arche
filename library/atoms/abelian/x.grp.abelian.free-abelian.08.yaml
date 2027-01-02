@@ -21,3 +21,19 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: The lines speak of a basis $b_1,\dots,b_n$ of an abelian group $F$ and of the map $\theta(k)=k_1 b_1+\cdots+k_n b_n$, so the notion of a free abelian basis is needed to follow them.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Kernel, image and homomorphisms appear in the lines, for example in $\theta$ and in the maps $\mathbb{Z}^n\to F/2F$, so their definition is needed.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The groups $F/2F$ and $\mathbb{Z}^n/2\mathbb{Z}^n$ in the lines are quotient groups, whose formation must be understood.
+- atom: grp.abelian.free-abelian-universal-property
+  capability: read
+  reason: The assertion that $\theta(k)=k_1 b_1+\cdots+k_n b_n$ is an isomorphism from $\mathbb{Z}^n$ onto $F$ invokes the theorem on homomorphisms out of a free abelian group.
+- atom: grp.cosets.index
+  capability: read
+  reason: The assertion that $2F$ has index $2$ in $F$ uses the notion of the index of a subgroup.

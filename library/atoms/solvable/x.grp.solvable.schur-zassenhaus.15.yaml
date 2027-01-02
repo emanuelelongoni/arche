@@ -18,3 +18,19 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.products.complement
+  capability: read
+  reason: The question asks for complements of normal subgroups, so the defining condition under which a subgroup is a complement of $N$ is needed.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (a) ranges over the normal subgroups of $D_4$, so the reader needs what $D_4$ is and how its elements multiply.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: Part (a) asks for the number of conjugacy classes of complements, so conjugation of subgroups must be understood.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (b) works with the group $C_2 \times C_2 \times C_2$, whose componentwise multiplication is needed to find its subgroups.
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: Part (c) speaks of normal Hall subgroups, so the defining condition on their order and index is needed.

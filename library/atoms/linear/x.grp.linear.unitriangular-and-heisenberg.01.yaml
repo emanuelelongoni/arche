@@ -17,3 +17,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.heisenberg-group
+  capability: read
+  reason: The notation $(a,b,c)$ for a matrix with rows $(1,a,c)$, $(0,1,b)$, $(0,0,1)$ and the group $H(\mathbb F_5)$ come from this definition.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: Part (a) asks for $[x,y]$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (a) also asks for the order of $x$.

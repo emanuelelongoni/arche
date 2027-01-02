@@ -18,3 +18,10 @@ references:
 - grp.products.cancellation
 - grp.products.false-cancellation-for-infinite-groups
 - grp.products.product-commutative-associative
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The definition is framed with direct products such as $A\times G$ and $B\times H$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The condition uses the isomorphisms $H\cong G$, $A\times G\cong B\times H$ and $A\cong B$.

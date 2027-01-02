@@ -25,6 +25,19 @@ references:
 - x.grp.permutations.conjugacy.04
 - x.grp.permutations.cycles.23
 - x.grp.permutations.order-and-cycle-type.03
+requires:
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: It identifies the conjugates of the given permutation with all permutations of the same cycle type.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: Parts (a) and (b) use the formula $n!/\prod_i i^{m_i}m_i!$ for the number of permutations of the computed cycle type.
+- atom: grp.permutations.centraliser-distinct-cycle-lengths
+  capability: apply
+  reason: Part (c) uses the simplification for the distinct lengths $4,3,2$ to count $9!/(4\cdot3\cdot2)$.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The proof records the types $2,2,2,1,1$, $4,4$ and $4,3,2$.
 annotations:
   technique_note:
   - None from the registry. Each part reads off the cycle type and applies the count of permutations of

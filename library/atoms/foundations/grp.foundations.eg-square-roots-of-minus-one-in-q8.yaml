@@ -18,3 +18,13 @@ source:
   last: 411
 references:
 - grp.zoo.q8
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The equation $x^2 = -1$ is solved inside the quaternion group $Q_8$ of the elements $\pm 1, \pm i, \pm j, \pm k$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: 'The solutions are counted again through the element orders of $Q_8$: $1$ once, $2$ once and $4$ six times.'
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The example notes that $Q_8$ is not cyclic, although $X^4 - 1$ has eight roots in it.

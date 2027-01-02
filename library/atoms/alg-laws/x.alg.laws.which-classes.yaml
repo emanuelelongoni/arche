@@ -24,6 +24,28 @@ source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
+requires:
+- atom: alg.universal.variety
+  capability: read
+  reason: The question asks which classes are described by identities and, when they are not, which of subalgebras, homomorphic images or products leaves the class.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (a) concerns abelian groups in the signature containing addition, inverse and zero.
+- atom: ring.witt.field
+  capability: read
+  reason: Part (b) concerns fields as algebras with addition, subtraction, multiplication and one.
+- atom: grp.foundations.monoid
+  capability: read
+  reason: Part (c) concerns monoids with multiplication and a neutral element.
+- atom: ring.divisors.ring
+  capability: read
+  reason: Part (f) concerns rings with identity satisfying $xx=x$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (g) concerns groups in which every element has finite order.
+- atom: grp.order.lattice
+  capability: read
+  reason: Parts (d) and (e) concern lattices, whose binary operations $\wedge$ and $\vee$ and their laws are defined there.
 exercises:
 - atom: alg.laws.preserved
   capability: apply

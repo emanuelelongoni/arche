@@ -19,3 +19,16 @@ source_proof_group:
 - grp.products.holomorph-as-normaliser.proof-conjugation-action-with-kernel-the-centraliser
 references:
 - tech.act-on-normal-subgroup-by-automorphisms
+requires:
+- atom: grp.products.holomorph-as-normaliser.proof-fix-the-identity-then-read-off
+  capability: read
+  reason: The translation proof is one of the two proofs compared, and the discussion of correcting by a translation turns on its equation.
+- atom: grp.products.holomorph-as-normaliser.proof-conjugation-action-with-kernel-the-centraliser
+  capability: read
+  reason: The conjugation-action proof is the other proof compared, with its use of the normaliser acting on the subgroup and its centraliser.
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  capability: recognise
+  reason: The conjugation-action proof is presented as a case of the general description $N/C$ embedding in an automorphism group.
+- atom: grp.products.holomorph-as-normaliser
+  capability: state
+  reason: The comparison refers to the shape $|N| = |R| \cdot |\operatorname{Aut}(L)|$ of the answer and to the two endpoints of the normaliser theorem.

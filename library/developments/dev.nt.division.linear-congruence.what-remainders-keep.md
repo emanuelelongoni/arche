@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-remainders-keep" of the inquiry "division" in docs/proposals/levels (lane numbers of docs/commissions/first-readings)
 checks: dev.nt.division.linear-congruence.what-remainders-keep/checks/
 mathematics: dev.nt.division.linear-congruence.what-remainders-keep/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -31,6 +33,10 @@ Let $m \ge 1$ be an integer, the *modulus*. Integers $a$ and $b$ are *congruent 
 :::
 
 The last sentence holds because the two remainders differ by less than $m$, and $0$ is the only multiple of $m$ that is so small. So $-8 \equiv 3 \pmod{11}$, and $14 \equiv 5 \pmod 9$. The integers that are congruent to $a$ form the *class* of $a$, written $[a]$ if it is clear which modulus is meant. There are $m$ classes, one for each of the remainders $0, 1, \dots, m - 1$. One can see them as the points of a clock [on which the line of integers is wound up][^wound].
+
+:::aloud
+$a \equiv b \pmod m$ | a is congruent to b modulo m
+:::
 
 [^wound]: ![wound]
   The integers from $0$ to $14$ on a clock with $5$ points. Numbers on one ray are congruent modulo $5$. The dark ones form the class of $3$. To keep only the class means to forget how far out a number lies.
@@ -148,6 +154,8 @@ A prime number is coprime to every integer that it does not divide. So if the mo
 
 ::drills dividing
 
+::live nt-division/clock
+
 ## Two clocks at once
 
 A Chinese book that is more than $1500$ years old asks: *there are things whose number is unknown. Counted by threes, two are left over. Counted by fives, three are left over. Counted by sevens, two are left over. How many things are there?*
@@ -170,6 +178,8 @@ and the solutions are exactly the members of one class modulo $M$.
 The proof goes on as in the example. Let the first $r - 1$ conditions have become one, $x = x' + M't$ with $M' = m_1 \cdots m_{r-1}$. Then the last condition is $M't \equiv a_r - x' \pmod{m_r}$. A prime that divides $M'$ divides one of its factors, so it does not divide $m_r$. So $M'$ and $m_r$ are coprime, there is a solution $t$, and it is unique modulo $m_r$. That means that $x$ is unique modulo $M' m_r = M$.
 
 If the moduli are not coprime, the conditions can contradict each other. No number is $1$ modulo $4$ and $2$ modulo $6$, because the first makes it odd and the second even. [Two wheels that turn together](/read/dev.grp.products.crt.two-wheels) show which pairs of remainders then occur.
+
+::live nt-division/two-clocks
 
 The theorem is more than a way to solve puzzles. As $3$ and $5$ divide $15$, the class modulo $15$ determines the two others, and by the theorem they determine it. Sums and products can be calculated on each clock separately. So the clock with $15$ points and the pair of clocks with $3$ and $5$ points [are two pictures of one thing][^pieces], for adding and for multiplying.
 

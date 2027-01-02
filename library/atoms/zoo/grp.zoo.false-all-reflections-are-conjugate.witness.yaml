@@ -14,3 +14,13 @@ refutes: grp.zoo.false-all-reflections-are-conjugate
 references:
 - grp.zoo.dn
 - grp.zoo.dn-conjugacy-classes
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: It fixes the meaning of $D_4$, $s$ and $sr$ in the description of the reflections.
+- atom: grp.zoo.dn-conjugacy-classes
+  capability: apply
+  reason: For $D_4$ it gives the class of $s$ as $\lbrace s, s r^2 \rbrace$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The assertion that $sr$ is not in that class uses the definition of a conjugacy class.

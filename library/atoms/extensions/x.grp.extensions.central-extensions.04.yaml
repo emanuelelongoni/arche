@@ -18,3 +18,25 @@ task:
   form: compute
 references:
 - grp.extensions.central-extensions-of-c2-by-v4
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The dihedral group $D_4$ with $r=(1\,2\,3\,4)$ and $s=(2\,4)$ is the group described there.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The quotient uses the centre $Z=\lbrace e,r^2\rbrace$, whose notion is defined there.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The identifications concern the quotient $D_4/Z$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The problem states $D_4/Z\cong V_4$, so the Klein four-group is involved.
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: The phrase central extension of $\mathbb{F}_2$ by $\mathbb{F}_2^2$ is used here.
+- atom: grp.extensions.central-extensions-of-c2-by-v4
+  capability: state
+  reason: Parts (b) and (c) refer to the forms belonging to $D_4$ and $Q_8$ in this classification table.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (c) asks about $Q_8$ and its elements $\bar\imath,\bar\jmath$.

@@ -5,7 +5,7 @@ status: draft
 body: |-
   **True.** By statement 1 of [[grp.linear.normal-subgroups-of-sl-and-gl]] the normal subgroups of $SL_n(\mathbb{F}_q)$ are the subgroups of its centre and the whole group. The group is not trivial, so it is simple exactly when the centre is trivial. The centre is cyclic of order $\gcd(n, q - 1)$ ([[grp.linear.centre-of-gl]]), and $\gcd(n, q - 1) = 1$ exactly when $n$ and $q - 1$ have no common prime factor.
 
-  For the two excluded pairs the statement would be false: $\gcd(2, 1) = 1$ and $SL_2(\mathbb{F}_2)$ is not simple.
+  The theorem used here excludes two pairs. For $(2, 2)$ the statement would be false: $\gcd(2, 1) = 1$, and $SL_2(\mathbb{F}_2)$ is not simple. For $(2, 3)$ it would still hold, for a different reason: $\gcd(2, 2) = 2$, and $SL_2(\mathbb{F}_3)$ is not simple, since its centre $\lbrace I, -I \rbrace$ is a proper non-trivial normal subgroup.
 source:
   path: lessons/groups/linear/10-psl-simple.md
   first: 687
@@ -16,6 +16,22 @@ references:
 - grp.linear.centre-of-gl
 - grp.linear.false-sl-simple
 - grp.linear.normal-subgroups-of-sl-and-gl
+requires:
+- atom: grp.linear.normal-subgroups-of-sl-and-gl
+  capability: apply
+  reason: Statement 1 reduces the normal subgroups of $SL_n(\mathbb{F}_q)$ to subgroups of its centre and the whole group.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: The centre has order $\gcd(n, q - 1)$, so it is trivial exactly when $n$ and $q - 1$ have no common prime factor.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: Simplicity is equivalent here to the absence of a proper non-trivial normal subgroup, which is what the centre test decides.
+- atom: grp.linear.exceptional-cases-solvable
+  capability: apply
+  reason: The pair $(2, 2)$ is handled by the known non-simplicity of $SL_2(\mathbb{F}_2)$.
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: In the $(2, 3)$ case, $\lbrace I, -I \rbrace$ is a proper non-trivial normal subgroup because a centre is normal.
 annotations:
   technique_note:
   - None from the registry. The solution reads the answer off the list of normal subgroups.

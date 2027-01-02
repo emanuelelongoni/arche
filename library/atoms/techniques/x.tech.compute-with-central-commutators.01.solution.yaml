@@ -21,6 +21,13 @@ references:
 - grp.solvable.eg-commutators-in-heisenberg
 - tech.compute-with-central-commutators
 - tech.compute-with-central-commutators.eg-heisenberg-exponent
+requires:
+- atom: grp.solvable.central-commutator-powers
+  capability: apply
+  reason: Because $[g,h]$ is central, the rule $[g^m,h^n] = [g,h]^{mn}$ gives $[g^3,h^5] = [g,h]^{15}$.
+- atom: grp.linear.heisenberg-power-formula
+  capability: apply
+  reason: The formula $(a,b,z)^n = (na,nb,nz+ab\,n(n-1)/2)$ computes $g^4$ and shows that $x^7 = (0,0,0)$ for every $x = (a,b,z)$.
 annotations:
   technique_note:
   - '[[tech.compute-with-central-commutators]].'

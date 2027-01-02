@@ -24,6 +24,10 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: lin.positive.markov
+  capability: apply
+  reason: The proof uses the defining row-sum property of a stochastic matrix when it evaluates the sum over the next state, and it checks the definition of a stationary distribution.
 proves: lin.positive.stationary
 parts:
 - id: idea

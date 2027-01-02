@@ -25,6 +25,16 @@ source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
+requires:
+- atom: ana.near.norm
+  capability: read
+  reason: The comparison measures vectors by a norm and compares that size with their coefficients, so the reader needs the notion of a norm.
+- atom: ana.line.bolzano-weierstrass
+  capability: read
+  reason: The comparison states that the compactness proof uses the fact that bounded sequences of real numbers have convergent subsequences.
+- atom: ana.line.cauchy
+  capability: read
+  reason: The comparison states that the hyperplanes proof needs only the convergence of Cauchy sequences of scalars.
 compares:
 - ana.near.finite-dimension.proof-by-compactness
 - ana.near.finite-dimension.proof-by-hyperplanes

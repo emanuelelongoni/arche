@@ -31,6 +31,22 @@ references:
 - grp.homs.simple-group
 - tech.ask-for-the-converse
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: For a chosen $g\ne e$, the set $\langle g\rangle$ is a subgroup, so it is one of the two subgroups allowed by the hypothesis.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Since $\langle g\rangle=G$, the definition of a cyclic group identifies $G$ as cyclic.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A subgroup of a group of prime order $p$ has order $1$ or $p$ by Lagrange's theorem, which gives the first direction.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: If $G$ were infinite, the classification of cyclic groups would make it isomorphic to $\mathbb{Z}$, which has the subgroup $2\mathbb{Z}$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: For finite cyclic $G$ of order $n$, the theorem on subgroups supplies a subgroup of every order dividing $n$, forcing $n$ to be prime.
 annotations:
   technique_note:
   - '[[tech.ask-for-the-converse]], with [[tech.test-against-infinite-groups]] for the case of $\mathbb{Z}$.'

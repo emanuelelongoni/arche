@@ -16,3 +16,19 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Parts (a) and (b) concern homomorphisms from $\mathbb{Z}^2$ into $G$, so preservation of products is needed.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: Part (b) asks for the number $k(G)$ of conjugacy classes of the finite group $G$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: Part (c) asks for the count for $S_3$, so its group structure must be available.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (c) asks for the count for $Q_8$, so its group structure must be available.
+- atom: grp.zoo.a4
+  capability: read
+  reason: Part (c) asks for the count for $A_4$, so its group structure must be available.

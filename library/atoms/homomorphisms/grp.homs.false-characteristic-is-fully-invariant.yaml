@@ -24,6 +24,22 @@ references:
 - grp.nilpotent.false-centre-is-fully-invariant
 - grp.products.centre-of-product
 - grp.zoo.s3-times-c2
+requires:
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The false claim says that a characteristic subgroup must be fully invariant, so the condition defining characteristic is read here.
+- atom: grp.homs.fully-invariant-subgroup
+  capability: read
+  reason: The conclusion being refuted is that $\varphi(\langle r\rangle)$ lies in $\langle r\rangle$ for every endomorphism, which is the defining condition of full invariance.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: read
+  reason: The witness names the subgroup $K_2$ and the cyclic subgroup $\langle r\rangle$ of $D_4$, both listed in this description of the ten subgroups.
+- atom: grp.zoo.d4-automorphisms
+  capability: apply
+  reason: The assertion that $\langle r\rangle$ is characteristic is supplied by the description of the automorphisms of $D_4$.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: The map $\pi\colon D_4\to D_4/K_2$ and its kernel $K_2$ come from the quotient projection theorem.
 relations:
 - relation: same-idea-as
   target: grp.nilpotent.false-centre-is-fully-invariant

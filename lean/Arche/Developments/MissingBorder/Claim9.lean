@@ -41,7 +41,7 @@ theorem root {t u v lo hi : ℝ} (h1 : u ≤ t) (h2 : t ≤ v) (h0 : 0 ≤ hi)
 
 /-- The claim `m9`. The terms are counted from 0 here, so `x 0` is the first. -/
 theorem certificate :
-    -- the four numbers of the calculator
+    -- the first four exact terms, compared with the numbers that the calculator shows
     (|x 0 - 1.4142| < 0.00005 ∧ |x 1 - 1.8478| < 0.00005 ∧ |x 2 - 1.9616| < 0.00005 ∧
       |x 3 - 1.9904| < 0.00005) ∧
     -- the equation of the other rule has the solution -1 only

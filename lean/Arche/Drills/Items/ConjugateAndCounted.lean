@@ -2,8 +2,8 @@ import Arche.Drills.Items.BackInside
 import Arche.Drills.Items.CutAndDivide
 
 /-! Certificates for the fixed drills of `dev.grp.sylow.conjugacy.conjugate-and-counted`. `Sylow p G` is the
-type of the Sylow `p`-subgroups of `G`, `S.map (MulAut.conj g)` is `gSg⁻¹`, and `ofOrder G n` is the set of the
-subgroups of `G` with `n` elements. The things `1, 2, 3, 4` of the drills are written `0, 1, 2, 3`. -/
+type of the Sylow `p`-subgroups of `G`, `S.map (MulAut.conj g)` is `gSg⁻¹`, and for `n > 0`, as in these drills, `ofOrder G n` is
+the set of the subgroups of `G` with `n` elements. The things `1, 2, 3, 4` of the drills are written `0, 1, 2, 3`. -/
 
 set_option autoImplicit false
 

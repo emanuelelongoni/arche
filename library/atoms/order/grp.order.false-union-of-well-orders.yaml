@@ -11,3 +11,10 @@ source:
   first: 541
   last: 549
 references: []
+requires:
+- atom: set.choice.well-order
+  capability: read
+  reason: The claim concerns well-ordered subsets and the condition that one is an initial segment of another, so the definition of well-ordering and initial parts is needed.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The claim asks whether the union of a chain of well-ordered subsets is well-ordered, so the definition of a chain is needed.

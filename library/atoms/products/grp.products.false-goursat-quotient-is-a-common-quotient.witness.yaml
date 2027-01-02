@@ -12,3 +12,16 @@ source:
   last: 498
 refutes: grp.products.false-goursat-quotient-is-a-common-quotient
 references: []
+requires:
+- atom: grp.products.goursat
+  capability: apply
+  reason: Applying Goursat's lemma to $\langle ((1\,2\,3),1) \rangle$ reads off the section data $(A_3, 1, C_3, 0, \theta)$ and its quotient $C_3$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: It identifies the quotients of $S_3$ with their coset groups, whose possible orders here are $1$, $2$ and $6$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The data sheet for $S_3$ supplies the $3$-cycle $(1\,2\,3)$ and the subgroup elements used in the displayed witness.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: It shows that the only normal subgroups of $S_3$ are $1$, $A_3$ and $S_3$, so the quotients of $S_3$ have orders $6$, $2$ and $1$.

@@ -23,3 +23,31 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Line E starts by supposing that $G$ is simple of order $280$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Lines C, D, J and L speak about Sylow subgroups of orders $7$, $2$ and $5$.
+- atom: grp.sylow.counting
+  capability: read
+  reason: Lines B, C and L apply the divisibility and congruence rules for the number of Sylow subgroups.
+- atom: grp.sylow.elements-of-order-p
+  capability: read
+  reason: Line A uses that different subgroups of prime order meet only in $e$ and that each supplies its nonidentity elements.
+- atom: grp.sylow.normal-iff-unique
+  capability: read
+  reason: Line D infers normality once there is only one Sylow $2$-subgroup.
+- atom: grp.cosets.order-of-element-divides
+  capability: read
+  reason: It shows that the elements inside a subgroup of order $8$ have orders dividing $8$, so none has order $5$ or $7$ as line J claims.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: Line H speaks of the kernel of the action on the eight Sylow $7$-subgroups.
+- atom: grp.classification.simple-order-filters
+  capability: read
+  reason: Line H uses $8!/2$ as the bound for a simple group acting on eight points.
+- atom: grp.homs.simple-abelian-iff-cyclic-prime-order
+  capability: read
+  reason: Line E says that a simple group of order $280$ is not abelian because $280$ is not prime.

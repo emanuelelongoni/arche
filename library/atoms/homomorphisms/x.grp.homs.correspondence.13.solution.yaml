@@ -20,6 +20,19 @@ references:
 - grp.homs.correspondence
 - grp.order.false-lattice-from-kernel-and-quotient
 - grp.order.subgroups-form-a-chain
+requires:
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Part 1 identifies the subgroups of $G$ containing $N$ with the subgroups of $G/N$, so $|\mathcal{B}|=s(G/N)$.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: apply
+  reason: It makes $G/N$, when $G=C_8$ and $N$ has order $2$, a cyclic group of order $4$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: For $C_8$ it gives one subgroup of each of the orders $1,2,4,8$, hence four subgroups in a chain, and for the order-$4$ quotient it gives $s=3$.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: It gives that $V_4$ has $5$ subgroups, so $2+2-1=3<5$ and the two remaining order-$2$ subgroups lie in $\mathcal{C}$.
 annotations:
   technique_note:
   - None from the registry. The subgroups are sorted by how they sit relative to $N$, and the part above

@@ -15,6 +15,19 @@ source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
+requires:
+- atom: fld.indets.algebraic
+  capability: read
+  reason: The comparison speaks of rings in which every element satisfies an equation over $K$, namely elements algebraic over $K$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: The twin proof for finite rings uses the fact that an injective map from a finite set to itself is surjective.
+- atom: ring.divisors.regular
+  capability: read
+  reason: The phrase without zero divisors in the finite-ring twin uses the zero-divisor notion recalled there.
+- atom: lin.coords.basis
+  capability: read
+  reason: The closing comparison distinguishes solving for the coordinates of the inverse from solving for the coefficients of the relation.
 compares:
 - fld.extensions.finite-domain.proof-by-multiplication
 - fld.extensions.finite-domain.proof-by-relation

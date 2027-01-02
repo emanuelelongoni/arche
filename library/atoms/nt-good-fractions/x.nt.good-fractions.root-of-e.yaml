@@ -9,6 +9,16 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: nt.approx.continued-fraction
+  capability: read
+  reason: The question asks for all partial quotients of $e^{1/s}$.
+- atom: ana.series.e-limit
+  capability: read
+  reason: The number $e$ occurring in $e^{1/s}$ is the number identified by its limit and by the reciprocal-factorial sum.
+- atom: nt.irrational.exponential
+  capability: recognise
+  reason: Each $e^{1/s}$ is a rational power of $e$, so the result that such powers are irrational shows that its continued fraction is infinite.
 exercises:
 - atom: nt.continued-fractions.e
   capability: apply

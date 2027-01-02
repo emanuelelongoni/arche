@@ -25,6 +25,22 @@ references:
 - grp.permutations.an-generated-by-3-cycles.proof-pair-up-transpositions
 - grp.permutations.cycle-as-transpositions
 - grp.permutations.smaller-generating-sets-of-an
+requires:
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The answers decide parity in (a) and rewrite even permutations as products of $3$-cycles, so the meaning of even is needed.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Multiplicativity of the sign turns the signs of the individual cycles into the sign of their product.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: The formula for the sign of a cycle explains why the two cycles of even length in part (a) give an even permutation.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The products and inverses in (b) are read in cycle notation.
+- atom: grp.permutations.cycle-as-transpositions
+  capability: apply
+  reason: It converts the $4$-cycle into the displayed product of three transpositions, which is the first step in writing the permutation with $3$-cycles.
 annotations:
   technique_note:
   - None from the registry. Part (a) applies the two pairing identities of the pairing proof of [[grp.permutations.an-generated-by-3-cycles]],

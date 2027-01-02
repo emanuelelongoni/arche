@@ -17,14 +17,11 @@ source:
 solves: x.grp.homs.isomorphisms.07
 techniques:
 - atom: tech.compare-sizes-to-force-equality
-  citation: '[[tech.pin-down-a-map-by-generator-images]], [[tech.define-on-generators-and-check-relations]],
-    [[tech.compare-sizes-to-force-equality]].'
+  citation: '[[tech.pin-down-a-map-by-generator-images]], [[tech.define-on-generators-and-check-relations]], [[tech.compare-sizes-to-force-equality]].'
 - atom: tech.define-on-generators-and-check-relations
-  citation: '[[tech.pin-down-a-map-by-generator-images]], [[tech.define-on-generators-and-check-relations]],
-    [[tech.compare-sizes-to-force-equality]].'
+  citation: '[[tech.pin-down-a-map-by-generator-images]], [[tech.define-on-generators-and-check-relations]], [[tech.compare-sizes-to-force-equality]].'
 - atom: tech.pin-down-a-map-by-generator-images
-  citation: '[[tech.pin-down-a-map-by-generator-images]], [[tech.define-on-generators-and-check-relations]],
-    [[tech.compare-sizes-to-force-equality]].'
+  citation: '[[tech.pin-down-a-map-by-generator-images]], [[tech.define-on-generators-and-check-relations]], [[tech.compare-sizes-to-force-equality]].'
 references:
 - grp.cosets.lagrange
 - grp.free.von-dyck
@@ -38,10 +35,41 @@ references:
 - tech.compare-sizes-to-force-equality
 - tech.define-on-generators-and-check-relations
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: The 'at most six' bound uses that an isomorphism sends $r$, of order $3$, to a $3$-cycle and $s$, of order $2$, to a transposition.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The fact that every element of $D_3$ is $s^i r^k$ makes a homomorphism determined by the images of $r$ and $s$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The images counted are the two $3$-cycles and the three transpositions of $S_3$, and $\langle\rho\rangle$ has three elements.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The computation $\tau\rho\tau^{-1}=(\tau(c)\,\tau(x)\,\tau(y))=(c\,y\,x)=\rho^{-1}$ comes from conjugating a cycle by renaming its points.
+- atom: grp.homs.d3-is-s3.proof-normal-form-and-relation
+  capability: apply
+  reason: The equations $\tau^2=e$, $\rho^3=e$ and $\tau\rho\tau^{-1}=\rho^{-1}$ are those used to construct the homomorphism $s^i r^k\mapsto\tau^i\rho^k$.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The image of the constructed map is a subgroup of $S_3$, so its order can be bounded.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The argument uses that the order of the image subgroup divides $6$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: A surjective map from six elements onto all six elements of $S_3$ is thereby a bijection.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]], [[tech.define-on-generators-and-check-relations]], [[tech.compare-sizes-to-force-equality]].'
   related_uses:
-  - Composing one fixed isomorphism with each automorphism of $S_3$ gives the six; so this count is the
-    order of the automorphism group of $S_3$, studied in [[grp.homs.automorphism-group]] and [[grp.permutations.aut-of-sn]].
+  - Composing one fixed isomorphism with each automorphism of $S_3$ gives the six; so this count is the order of
+    the automorphism group of $S_3$, studied in [[grp.homs.automorphism-group]] and [[grp.permutations.aut-of-sn]].
     Counting homomorphisms by the images of generators is the subject of [[grp.free.von-dyck]].
+lean:
+  path: lean/Arche/Lessons/Sol/First/B02.lean
+  declaration: Arche.Lessons.Sol.First.B02.isomorphismsD3S3
+  scope: There are exactly six isomorphisms from D3 to S3, and each pair of a 3-cycle for r and a transposition
+    for s is realised by exactly one. The alternative construction by numbering the corners of the triangle is left
+    out.

@@ -25,6 +25,19 @@ references:
 - grp.sylow.twice-odd-order
 - tech.search-the-small-groups-first
 - tech.use-the-smallest-prime-divisor
+requires:
+- atom: grp.extensions.cyclic-sylow-smallest-prime
+  capability: apply
+  reason: Part (a) applies the theorem on cyclic Sylow subgroups for the smallest prime, with $p = 2$.
+- atom: grp.extensions.normal-p-complement
+  capability: read
+  reason: The complement $K$ supplied has order $m$ and index $4$, which is the normal $2$-complement in the theorem.
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: The witness $A_4$ needs that its Sylow $2$-subgroup is $V_4$ and that it has four Sylow $3$-subgroups.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: A normal subgroup of order $3$ in $A_4$ would be the unique Sylow $3$-subgroup, contradicting the four counted.
 annotations:
   technique_note:
   - '[[tech.use-the-smallest-prime-divisor]] for (a); [[tech.search-the-small-groups-first]] for (b).'

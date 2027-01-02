@@ -27,6 +27,19 @@ references:
 - grp.permutations.eg-cycles-out-shuffle-of-8
 - grp.permutations.sign-on-a-finite-set
 - tech.work-cycle-by-cycle
+requires:
+- atom: grp.permutations.sign-on-a-finite-set
+  capability: apply
+  reason: The final sign is read from the cycle count by the rule for the sign of a permutation of any finite set, giving $(-1)^6(-1) = -1$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The argument finds that $2$ has order $8$ modulo $51$ and modulo $17$, so it uses the definition of the order of a group element.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Cancelling an invertible $u$ and counting the positions coprime to $51$ uses the fact that the invertible classes modulo $51$ form a group.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The proof sorts positions into cycles and obtains six cycles of length $8$ and one transposition before reading the sign.
 annotations:
   technique_note:
   - '[[tech.work-cycle-by-cycle]].'

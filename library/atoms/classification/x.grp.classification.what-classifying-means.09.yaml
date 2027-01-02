@@ -22,3 +22,10 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The eight lines concern an isomorphism $\varphi:G\to H$ and use that it preserves the product.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The proof is about preserving the order of every element.

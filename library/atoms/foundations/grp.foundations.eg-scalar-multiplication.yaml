@@ -17,3 +17,10 @@ source:
   last: 394
 references:
 - grp.actions.action
+requires:
+- atom: grp.foundations.operation
+  capability: read
+  reason: The definition of a binary operation on a set explains why a map with domain $\mathbb{R} \times V$ is not a binary operation on $V$.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: It fixes the vector-space setting and the scalar multiplication $(\lambda, v) \mapsto \lambda v$ whose two arguments are distinguished here.

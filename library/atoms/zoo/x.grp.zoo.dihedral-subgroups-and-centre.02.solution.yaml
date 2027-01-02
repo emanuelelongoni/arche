@@ -21,9 +21,24 @@ references:
 - grp.zoo.dn-centre.proof-commute-with-both-generators
 - grp.zoo.false-group-of-even-order-has-a-central-involution
 - tech.check-on-generators
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The normal form supplies $s$ of order $2$, $r^6=e$, and the multiplication rule $r^3 s = s r^{-3}$ used to test whether $r^3$ is central.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The rotation orders in $D_5$ are read from $5/\gcd(k, 5)$, which leaves only $1$ and $5$.
+- atom: grp.foundations.commuting-with-generators
+  capability: apply
+  reason: An element commuting with both generators $r$ and $s$ commutes with every element of $D_6$, which makes $r^3$ commute with all.
 annotations:
   technique_note:
   - '[[tech.check-on-generators]]: centrality of $r^3$ is tested on $r$ and $s$ only.'
   related_uses:
   - '[[grp.zoo.dn-centre.proof-commute-with-both-generators]]; the centre of $GL_n$ ([[grp.linear.centre-of-gl]]);
     [[grp.zoo.false-group-of-even-order-has-a-central-involution]], of which $D_5$ is a witness.'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B19.lean
+  declaration: Arche.Lessons.Sol.L8.B19.central_involutions_d6_d5
+  scope: In D_6 the elements s and r^3 are two different elements of order 2 and r^3 commutes with every element;
+    D_5 has no central element of order 2.

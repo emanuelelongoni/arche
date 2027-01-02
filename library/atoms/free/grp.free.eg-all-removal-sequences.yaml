@@ -13,3 +13,10 @@ source:
   first: 406
   last: 412
 references: []
+requires:
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The example specifies positions such as letters $2, 3$ and $6, 7$ and works with a word of length $7$, so word length and positions are used.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The inverse pairs $b\, b^{-1}$ and $b^{-1} b$, the removal steps, and the reduced words reached are exactly the notions defined there.

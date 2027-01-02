@@ -19,6 +19,22 @@ source:
   first: 290
   last: 302
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The theorem concerns the free group $F(a, b)$ and uses free bases of its subgroups.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: It defines the homomorphism $\sigma$ and its kernel $K = \ker \sigma$.
+- atom: grp.free.schreier-transversal
+  capability: read
+  reason: Statement 1 identifies the words $a^m b^n$ as a Schreier transversal of $K$.
+- atom: grp.free.rank
+  capability: read
+  reason: Statement 3 says that $K$ is free of countably infinite rank.
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The last conclusion says that $K$ is not finitely generated.
 relations:
 - relation: uses
   target: grp.free.schreier-basis

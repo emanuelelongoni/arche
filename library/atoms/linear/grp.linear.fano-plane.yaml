@@ -11,6 +11,22 @@ source:
   first: 210
   last: 214
 references: []
+requires:
+- atom: grp.linear.projective-space-action
+  capability: read
+  reason: The Fano plane is $P^2(\mathbb{F}_2)$, and a matrix acts on its points.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The collineations are identified with the invertible matrices in $GL_3(\mathbb{F}_2)$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The theorem asserts that the group of collineations is isomorphic to $GL_3(\mathbb{F}_2)$.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The theorem notes that $GL_3(\mathbb{F}_2)$ equals $SL_3(\mathbb{F}_2)$.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The groups $PGL_3(\mathbb{F}_2)$ and $PSL_3(\mathbb{F}_2)$ are also equal to $GL_3(\mathbb{F}_2)$.
 relations:
 - relation: illuminates
   target: grp.linear.aut-of-elementary-abelian

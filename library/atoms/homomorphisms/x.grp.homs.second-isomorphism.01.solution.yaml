@@ -16,6 +16,16 @@ references:
 - grp.homs.eg-gcd-and-lcm
 - grp.homs.pair-s4-and-integers
 - grp.homs.second-isomorphism
+requires:
+- atom: grp.foundations.lattice-of-z
+  capability: apply
+  reason: It gives $10\mathbb{Z}+15\mathbb{Z}=5\mathbb{Z}$ and $10\mathbb{Z}\cap15\mathbb{Z}=30\mathbb{Z}$ from the gcd and lcm.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: It lets the cosets of $15\mathbb{Z}$ in $5\mathbb{Z}$ and of $30\mathbb{Z}$ in $10\mathbb{Z}$ be listed and counted, three in each quotient.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: The stated map $h+(H\cap N)\mapsto h+N$ produces $30\mathbb{Z}\mapsto15\mathbb{Z}$ and the other two listed images.
 annotations:
   technique_note:
   - None from the registry. The solution computes a sum and an intersection of subgroups of $\mathbb{Z}$

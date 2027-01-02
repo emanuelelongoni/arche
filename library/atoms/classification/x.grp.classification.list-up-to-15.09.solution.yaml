@@ -27,6 +27,37 @@ references:
 - grp.classification.eg-a4-not-d6
 - grp.pgroups.unique-subgroup-of-order-p
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.classification.eg-table-up-to-15
+  capability: apply
+  reason: The groups of odd order, the centres in part (b), and the groups with one element of order $2$ are all read from this table.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The cyclic groups listed in part (a), such as $C_3$ and $C_5$, are abelian by this theorem.
+- atom: grp.products.product-abelian-iff
+  capability: apply
+  reason: The only non-cyclic group in part (a), $C_3 \times C_3$, is abelian because both factors are abelian.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Computing each index from the order of the group and the order of its centre uses Lagrange's theorem.
+- atom: grp.classification.eg-a4-not-d6
+  capability: apply
+  reason: The exceptional group in part (c) is $A_4$, whose lack of a subgroup of order $6$ is shown there.
+- atom: grp.abelian.converse-of-lagrange
+  capability: apply
+  reason: Every abelian group in the list has a subgroup of each order dividing its order by this converse.
+- atom: grp.zoo.dn-subgroups
+  capability: apply
+  reason: The required subgroups of $S_3$, $D_4$, $D_5$, $D_6$ and $D_7$ are exactly the subgroups of the dihedral groups described there.
+- atom: grp.zoo.s3-realisations
+  capability: apply
+  reason: This identifies $S_3$ with the dihedral group of order $6$, so the subgroup theorem for dihedral groups covers it.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: The subgroups of $Q_8$ of orders $2$ and $4$ used in part (c) come from its subgroup list.
+- atom: grp.zoo.dic3-data-sheet
+  capability: apply
+  reason: In $Dic_3$ the subgroups of orders $2$, $3$, $4$ and $6$ and the unique element $a^3$ of order $2$ are recorded in this data sheet.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]]: each statement is tested on every group of the list in turn.'

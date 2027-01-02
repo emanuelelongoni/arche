@@ -9,16 +9,16 @@ reading:
   - id: dev.ana.contract.converse.what-fixed-points-know
     says: Why no space with a hole will do, if the theorem is to hold on its closed parts too.
 says: |-
-  Let $X$ be a complete space with a distance $d$, not empty. Let $T : X \to X$ be a *contraction*: for some fixed number $q < 1$
+  Let $X$ be a complete space with a distance $d$, not empty. Let $T : X \to X$ be a *contraction*: for some fixed number $q$ with $0 \le q < 1$
   $$d(Tx, Ty) \le q\, d(x, y) \quad \text{for all } x, y \in X.$$
   Then **exactly one** point $p$ has $Tp = p$. Repeating $T$ leads there from every point $x$, and after $n$ steps the distance from $p$ is at most
-  $\frac{q^n}{1 - q}\, d(x, Tx)$.
+  $\frac{q^n}{1 - q}\, d(x, Tx)$. (Here $q^0 = 1$, also for $q = 0$.)
 needs: 'What a [distance](/atom/top.base.metric) is, and limits of sequences. A space is *complete* if every sequence whose terms crowd together, a *Cauchy sequence*, converges in it. The real line is complete, and so is each of its closed parts. One example uses the slope of the cosine.'
 techniques:
   - name: Write the equation as a step
-    says: 'To solve an equation, bring it to the form $x = T(x)$. There are many ways to do so. Look for one that shrinks distances, on a closed part of a complete space, not empty, that $T$ does not leave.'
+    says: 'To solve an equation, bring it to the form $x = T(x)$. There are many ways to do so. Look for a contraction, on a closed part of a complete space, not empty, that $T$ does not leave. It is not enough that $T$ brings any two different points of the part closer. One factor $q$ with $0 \le q < 1$ must serve for all pairs. What you learn then holds for this part: there is one solution in it, and there may be others outside.'
   - name: Judge a point by how far it moves
-    says: 'If $y$ moves only by $\varepsilon$, it is within $\frac{\varepsilon}{1 - q}$ of the solution. It does not matter who found $y$, or how.'
+    says: 'If $y$ lies in the part of the space on which $T$ is a contraction, and moves only by $\varepsilon$, it is within $\frac{\varepsilon}{1 - q}$ of the solution. It does not matter who found $y$, or how.'
   - name: Let the uniqueness work
     says: 'If you can show that some other point does not move either, it is the same point. So whatever leaves the problem unchanged leaves the solution unchanged.'
 neighbours:
@@ -26,7 +26,7 @@ neighbours:
     items:
       - atom: ana.contract.power
         name: Some power of $T$ is a contraction
-        says: 'It is enough that $T$ applied $n$ times shrinks distances by one factor below $1$, for one $n \ge 1$. Then $T$ itself may stretch, and need not even be continuous.'
+        says: 'If $T$ applied $m$ times shrinks distances by one factor below $1$, for one $m \ge 1$, then $T$ has exactly one fixed point, and repeating $T$ leads there from every point. $T$ itself may stretch, and need not even be continuous. But the estimate after $n$ steps need not hold for single steps, only for blocks of $m$ steps.'
   weaker:
     items:
       - atom: ana.contract.eg-square-root
@@ -37,7 +37,7 @@ neighbours:
       - atom: ana.contract.compact-weak
         name: Shrinking maps of a compact space
         how: only alike
-        says: 'Here it is enough that every two points come closer, with no common factor. In exchange the space must be compact, and not empty. There is one fixed point, but no promise how fast one comes near it.'
+        says: 'Here it is enough that every two points come closer, with no common factor. In exchange the space must be compact, and not empty. There is one fixed point, and repeating the map leads there, but the assumption promises no common speed.'
       - atom: ana.cont.fixed-point
         name: A continuous map of an interval $a \le x \le b$ into itself
         how: only alike
@@ -45,7 +45,7 @@ neighbours:
       - atom: grp.order.knaster-tarski
         name: A map that respects an order
         how: only alike
-        says: 'If every family has a least upper and a greatest lower bound, such a map has a least fixed point. No distance is needed, and the point is the greatest lower bound of all $x$ with $T(x) \le x$. Nothing comes nearer.'
+        says: 'If every family has a least upper and a greatest lower bound, such a map has a least fixed point. No distance is needed, and the point is the greatest lower bound of all $x$ with $T(x) \le x$. The theorem does not say that repeating the map leads there: a map that exchanges two elements, neither below the other, only goes back and forth between them.'
   confused:
     items:
       - atom: ana.contract.false-weak
@@ -58,7 +58,7 @@ neighbours:
         says: If on every closed part, except the empty one, every contraction has a fixed point, the space is complete.
       - atom: ana.contract.picard
         name: Laws of change have one solution
-        says: 'For a short time, and if the law does not change too fast from one state to another. The points are functions, and the step is an integral.'
+        says: 'Once the state at the beginning is given, and for a short time. The law has to depend continuously on the time and the state, and near the beginning its values for two states may differ by at most a fixed multiple of the distance of the states. The points are functions, and the step is the state at the beginning plus an integral.'
       - atom: ana.contract.perturbation
         name: Matrices near an invertible one
         says: 'They are invertible too. Near the identity one sees it so: if $B$ is small enough, $x \mapsto Bx + b$ is a contraction for every $b$, and $(1 - B)x = b$ has exactly one solution.'
@@ -71,7 +71,7 @@ neighbours:
 
 :::note
 ![town-map]
-*The map shows itself.* On the map lies a smaller map, and on this a smaller one. Exactly one point is in all of them, and it stays where it is.
+*The map shows itself.* On the map lies a smaller map, and on this a smaller one. Exactly one point is in all of them, and it stays where it is. For the town has a bounded size, and so the sizes of the maps tend to $0$.
 :::
 
 Take a map of the town in which you are, and let it fall to the ground. It may lie crooked, but the whole map lies inside the town. (The town includes its border, so that it is complete.) Is there a point of the map that lies exactly on the place that it shows? And could there be two?
@@ -85,16 +85,16 @@ The same happens in places where nobody would think of a map.
 | the places of a town | to the picture on the ground | the scale, say $\tfrac1{10000}$ | the point that lies on itself |
 | the numbers from $1$ to $2$ | $x \mapsto \tfrac12\left(x + \tfrac2x\right)$ | $\tfrac12$ | $\sqrt2$ |
 | the continuous functions on the interval from $0$ to $\tfrac12$; the distance is the largest gap between the graphs ([complete](/atom/ana.contract.sup-norm)) | $f \mapsto 1 + \int_0^t f(s)\,ds$ | $\tfrac12$ | $e^t$ |
-| the lists of $n$ numbers; the distance is the largest difference in one place | $x \mapsto Bx + b$, where the absolute values in each row of $B$ add up to at most $q < 1$ | $q$ | the solution of $x = Bx + b$ |
-| the ways to share one unit of attention among finitely many web pages, at least one, each with a link; the distance is the sum of all differences | everybody follows a link with probability $0.85$, and otherwise starts afresh on a page chosen at random | $0.85$ | the importance of each page |
+| the lists of $n \ge 1$ numbers; the distance is the largest absolute difference in one place | $x \mapsto Bx + b$, where the absolute values in each row of $B$ add up to at most $q < 1$ | $q$ | the solution of $x = Bx + b$ |
+| the ways to share one unit of attention among $n \ge 1$ web pages; each has a link, and all links lead to pages of the list; the distance is the sum of all absolute differences | of the attention for each page, the part $0.85$ goes on along its links, always in the same proportions, and the part $0.15$ is shared equally among all $n$ pages | $0.85$ | the importance of each page |
 
-The last line is the idea [with which Google began](https://snap.stanford.edu/class/cs224w-readings/Brin98Anatomy.pdf). That there are such weights, that there is only one choice of them, and that one can compute it by letting the readers walk: all this is one theorem.
+The last line is the idea [with which Google began](https://snap.stanford.edu/class/cs224w-readings/Brin98Anatomy.pdf). That there are such weights, that there is only one choice of them, and that one can compute it by repeating the step: all this is one theorem. It says that the shares settle down. It says nothing about the way of a single reader. (The formula in the paper gives each page $0.15$ and not $\frac{0.15}n$. For pages and links as in our table, the weights that solve it add up to $n$. The sentence after the formula says that they add up to $1$. For that one has to divide them by $n$, and then they are the shares in our table.)
 
 ::drills step
 
 ## The move it allows
 
-Somebody asks for a solution of $x = \cos x$. The equation cannot be solved for $x$. But it already has the form $x = T(x)$. Three questions remain.
+Somebody asks for a solution of $x = \cos x$. No rearranging that we know from school brings $x$ alone to one side. But it already has the form $x = T(x)$. Three questions remain.
 
 - *Does $T$ stay in a complete space?* The cosine sends the numbers from $0$ to $1$ to numbers from $0$ to $1$. This is a closed part of the line, so it is complete.
 - *Does it shrink with one factor?* The slope of the cosine at $x$ is $-\sin x$. On our interval its absolute value is at most $\sin 1$, which is less than $0.85$. By the mean value theorem $|\cos x - \cos y| \le 0.85\,|x - y|$.
@@ -138,12 +138,12 @@ $$d(y, p) \le \frac{d(y, Ty)}{1 - q} .$$
 
 For $y = T^n x$ the right side is at most $\frac{q^n}{1 - q}\,d(x, Tx)$.
 
-The third proof does not use the factor $q$ at all. It asks only that $T$ brings any two different points closer. What it loses is the speed: it says that there is such a point, and not how to come near it.
+The third proof does not use the factor $q$ at all. It asks only that $T$ brings any two different points closer. What it loses is the speed: it says that there is such a point, and not how to come near it. In fact [the walk still arrives](/read/dev.ana.contract.converse.what-fixed-points-know), but no speed serves for all such maps. For $a > 0$ take $x \mapsto \frac x{1 + ax}$ on the numbers from $0$ to $1$. It brings any two different points closer, and $n$ steps lead from $1$ to $\frac1{1 + na}$. For a small $a$ this is still near $1$, and the fixed point is $0$.
 
 | If one changes the problem … | the walk | those who hardly move | the one that moves least |
 | --- | --- | --- | --- |
 | each step is rounded, with an error of at most $\eta$ | need not converge | every $y$ that is *seen* to move by at most $\varepsilon$ is within $\frac{\varepsilon + \eta}{1 - q}$ of $p$ | says nothing about it |
-| any two different points come closer, without a common factor, and the space is compact and not empty | still arrives, but this needs another proof, and the assumption gives no estimate | the inequality is gone | holds as it stands |
+| any two different points come closer, without a common factor, and the space is compact and not empty | still arrives, but this needs another proof, and the assumption gives no common factor and no bound for all that is still to come | the inequality is gone | holds as it stands |
 | the same, but the space is only complete | may run away | the inequality is gone | there need not be a smallest value |
 
 In the last line no other proof can help, since the statement is false: $x \mapsto \sqrt{1 + x^2}$ moves every real number to the right.
@@ -190,7 +190,7 @@ If the step $T$ and the turn $S$ may be exchanged, then the turn does not move t
 :::
 
 :::write rounding proof | A walk with small mistakes
-Let $T$ be a contraction with the factor $q$ and the fixed point $p$. A computer makes a mistake of at most $\eta$ in each step: its places $y_0, y_1, y_2, \dots$ satisfy $d(y_{n+1}, Ty_n) \le \eta$. Show that
+Let $T$ be a contraction with the factor $q$, where $0 \le q < 1$, and the fixed point $p$. A computer makes a mistake of at most $\eta$ in each step: its places $y_0, y_1, y_2, \dots$ satisfy $d(y_{n+1}, Ty_n) \le \eta$. Show that
 $$d(y_n, p) \le q^n\,d(y_0, p) + \frac{\eta}{1 - q} .$$
 +++ hint
 Compare $d(y_{n+1}, p)$ with $d(y_n, p)$, by a detour through $Ty_n$.
@@ -199,7 +199,7 @@ Since $Tp = p$,
 
 $$\begin{aligned} d(y_{n+1}, p) &\le d(y_{n+1}, Ty_n) + d(Ty_n, Tp) \\ &\le \eta + q\,d(y_n, p) . \end{aligned}$$
 
-For $n = 0$ the claim is true, as $\eta \ge 0$. If it is true for $n$, then
+For $n = 0$ the claim is true, as $\eta \ge 0$. If it is true for $n$, then, since $q \ge 0$,
 $$d(y_{n+1}, p) \le \eta + q^{n+1}\,d(y_0, p) + \frac{q\,\eta}{1 - q} = q^{n+1}\,d(y_0, p) + \frac{\eta}{1 - q} .$$
 Early mistakes are forgotten. In the end one is within about $\frac{\eta}{1 - q}$ of the solution, however long the computation was.
 :::

@@ -10,6 +10,13 @@ source:
   first: 178
   last: 188
 references: []
+requires:
+- atom: grp.sylow.counting
+  capability: read
+  reason: The numbers $n_p$ and $n_q$ are the Sylow subgroup counts, and their possible values are controlled by the counting theorem.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The final assertion that $G$ is not simple uses the definition of a simple group.
 relations:
 - relation: specialises
   target: grp.sylow.order-p2q

@@ -26,6 +26,28 @@ references:
 - grp.order.lattice
 - grp.order.subgroups-of-cyclic-as-divisors
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.order.supremum
+  capability: read
+  reason: The proof identifies an upper bound and then the least upper bound, and dually an infimum, using the defining property of these bounds.
+- atom: grp.foundations.subgroups-form-a-complete-lattice
+  capability: read
+  reason: The proof works inside $\operatorname{Sub}(\mathbb{Z})$, whose elements are subgroups ordered by inclusion.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: To see that $a\mathbb{Z} + b\mathbb{Z}$ is a subgroup, the proof checks that it contains $0$ and is closed under differences.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: The proof uses that the intersection of two subgroups is a subgroup when it calls $a\mathbb{Z} \cap b\mathbb{Z}$ the infimum.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: Statement 2 supplies the anti-isomorphism $\varphi \colon m \mapsto m\mathbb{Z}$ between $(\mathbb{N}, \mid)$ and $\operatorname{Sub}(\mathbb{Z})$ used in part (b).
+- atom: grp.order.isomorphism-invariants
+  capability: apply
+  reason: Statement 1' for anti-isomorphisms is what carries the supremum in part (a) to the infimum $d$ and the infimum to the supremum $m$.
+- atom: grp.order.eg-number-orders
+  capability: read
+  reason: The deduction in (b) is made in the divisibility order $(\mathbb{N}, \mid)$, whose definitions of comparison are given there.
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]]: the supremum is carried along an anti-isomorphism

@@ -22,6 +22,22 @@ references:
 - grp.cosets.commuting-probability
 - grp.permutations.number-of-classes-of-sn
 - tech.count-two-ways
+requires:
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: For fixed $x$, the set of $y$ commuting with $x$ is the centraliser $C_G(x)$, so its definition is used.
+- atom: grp.cosets.class-size-is-index
+  capability: apply
+  reason: It identifies the conjugacy class $K$ with the left cosets of $C_G(x)$, so $|K|=[G:C_G(x)]$; together with Lagrange's theorem this gives $|K||C_G(x)|=|G|$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The same identity also uses Lagrange's theorem to give the index of the centraliser.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The proof sorts the elements into conjugacy classes and lets $k(G)$ be their number, so conjugacy classes must be understood.
+- atom: grp.permutations.number-of-classes-of-sn
+  capability: apply
+  reason: The values $k(S_n)=3,5,7$ for $n=3,4,5$ come from this theorem.
 annotations:
   technique_note:
   - '[[tech.count-two-ways]].'

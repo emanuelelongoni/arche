@@ -16,6 +16,16 @@ references:
 - grp.pgroups.false-centre-of-order-p
 - grp.pgroups.false-normal-comparable-with-centre
 - grp.pgroups.minimal-normal-order-p
+requires:
+- atom: grp.pgroups.minimal-normal-order-p
+  capability: apply
+  reason: It identifies the minimal normal subgroups of this $2$-group with the subgroups of order $p$ of its centre.
+- atom: grp.pgroups.p-group
+  capability: apply
+  reason: The theorem is applied with $p=2$, and $G$ is a non-trivial finite $p$-group.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Since $c^2=e$ and $(r^2)^2=e$, each of the three non-identity elements of $Z(G)$ generates a subgroup of order $2$.
 annotations:
   technique_note:
   - None from the registry. The solution applies [[grp.pgroups.minimal-normal-order-p]] and lists the

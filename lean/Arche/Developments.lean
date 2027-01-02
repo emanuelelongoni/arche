@@ -445,6 +445,7 @@ import Arche.Developments.SixIsOne.Claim5
 import Arche.Developments.SixIsOne.Claim6
 import Arche.Developments.SixIsOne.Claim7
 import Arche.Developments.SixIsOne.Claim8
+import Arche.Developments.SixIsOne.Claim9
 import Arche.Developments.SixteenMatrices.Claim1
 import Arche.Developments.SixteenMatrices.Claim2
 import Arche.Developments.SixteenMatrices.Claim3
@@ -1014,6 +1015,7 @@ import Arche.Developments.ASpaceFromItsRing.Claim3
 import Arche.Developments.ASpaceFromItsRing.Claim4
 import Arche.Developments.ASpaceFromItsRing.Claim5
 import Arche.Developments.ASpaceFromItsRing.Claim6
+import Arche.Developments.ASpaceFromItsRing.Claim7
 import Arche.Developments.EnoughOpens.Claim1
 import Arche.Developments.EnoughOpens.Claim2
 import Arche.Developments.EnoughOpens.Claim3
@@ -1125,6 +1127,7 @@ import Arche.Developments.WhoPays.Claim4
 import Arche.Developments.WhoPays.Claim5
 import Arche.Developments.WhoPays.Claim6
 import Arche.Developments.WhoPays.Claim7
+import Arche.Lessons.Next.WhoPays.Field
 import Arche.Developments.WithoutARuler.Claim1
 import Arche.Developments.WithoutARuler.Claim2
 import Arche.Developments.WithoutARuler.Claim3
@@ -2302,3 +2305,6 @@ import Arche.Developments.Treatises.Planes3
 import Arche.Developments.Treatises.Planes4
 import Arche.Developments.Treatises.Planes5
 import Arche.Developments.Treatises.Planes6
+import Arche.Developments.Treatises.Bells
+import Arche.Developments.Treatises.Bells2
+import Arche.Developments.Treatises.Bells3

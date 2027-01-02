@@ -12,3 +12,19 @@ source:
   last: 476
 references:
 - grp.pgroups.cyclic-iff-one-maximal
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The claim concerns a finite group, whose finiteness is defined in that entry.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Both conditions say when $G$ is cyclic.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The first condition counts maximal subgroups of $G$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The second condition uses $G'$ in the quotient $G/G'$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The expression $G/G'$ is a quotient group whose being cyclic is tested.

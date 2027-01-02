@@ -21,3 +21,19 @@ task:
 references:
 - grp.sylow.counting
 - grp.sylow.normal-iff-unique
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The proof speaks of Sylow $3$-subgroups and a Sylow $2$-subgroup, so the definition of a Sylow $p$-subgroup fixes their orders.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: Step 1 restricts $n_3$ to the divisors of $4$ congruent to $1$ modulo $3$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Step 1 and Step 5 translate between $n_3=1$ or $n_2=1$ and normality of the subgroup.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Steps 2, 3 and 4 concern elements of order $3$ and orders dividing $4$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Step 3 excludes order $3$ in a group of order $4$ because an element order divides the group order.

@@ -18,3 +18,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.extensions.split-extension
+  capability: read
+  reason: Each part asks whether the displayed extension splits, so the notion of a split extension is what is being tested.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: In part (a) the kernel is $A_n$ and the quotient is $\lbrace \pm 1 \rbrace$.
+- atom: grp.permutations.sign
+  capability: read
+  reason: The extension in part (a) is the one given by the sign, so the sign homomorphism on $S_n$ is part of the data.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: Part (b) uses the special linear group $SL_n(F)$, defined as the matrices in $GL_n(F)$ whose determinant is $1$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Parts (c) and (d) use the quotient groups $\mathbb{Q}/\mathbb{Z}$ and $\mathbb{Z}/n$.

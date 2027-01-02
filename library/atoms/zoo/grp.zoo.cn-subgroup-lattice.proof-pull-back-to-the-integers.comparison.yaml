@@ -18,3 +18,16 @@ source_proof_group:
 - grp.zoo.cn-subgroup-lattice.proof-pull-back-to-the-integers
 references:
 - grp.zoo.z-subgroups
+requires:
+- atom: grp.zoo.cn-subgroup-lattice.proof-least-positive-element
+  capability: read
+  reason: The comparison places the division argument inside $\mathbb{Z}/n$ in this proof and notes that it also gives parts 1 and 4.
+- atom: grp.zoo.cn-subgroup-lattice.proof-pull-back-to-the-integers
+  capability: read
+  reason: The comparison says this proof makes the division once in $\mathbb{Z}$ and then uses the correspondence theorem.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The comparison uses pulling back along the quotient map to identify the lattice of $\mathbb{Z}/n$ with the part of the lattice of $\mathbb{Z}$ above $n\mathbb{Z}$.
+- atom: grp.zoo.z-subgroups.proof-division-with-remainder
+  capability: read
+  reason: The comparison points to the division by the least positive element in the proof that the subgroups of the integers are the multiples of one integer.

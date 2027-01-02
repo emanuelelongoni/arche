@@ -18,3 +18,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.actions.coset-action
+  capability: read
+  reason: It supplies the action of $G$ on the left cosets $G/H$ by left multiplication.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: It fixes what it means for an element of $H$ to fix a coset.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (c) assumes that $H$ is normal, so the notion of a normal subgroup is needed.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: It supplies the kernel of the action and the meaning of the action being faithful in parts (c) and (d).

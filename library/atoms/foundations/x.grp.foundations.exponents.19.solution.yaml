@@ -28,8 +28,32 @@ references:
 - grp.foundations.commuting-powers.proof-move-one-factor-at-a-time
 - grp.foundations.order-of-conjugate.proof-conjugate-the-powers
 - grp.foundations.powers-in-a-monoid
+requires:
+- atom: grp.foundations.powers-in-a-monoid
+  capability: apply
+  reason: The induction expands $g a^{n+1}$ as $(g a^n)a$ and uses the recursive step from $a^n$ to $a^{n+1}$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The negative case uses the laws of exponents to rewrite $c^{-k}$ and $a^{-k}$ as inverses of positive powers.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The reversal rule for three factors rewrites $(g a^k g^{-1})^{-1}$ as $g (a^k)^{-1} g^{-1}$.
+- atom: grp.foundations.group
+  capability: read
+  reason: Part (b) uses the group inverse law when it simplifies $g a g^{-1} g$ to $ga$ and multiplies on the right by $g^{-1}$.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: Part (c) multiplies the displayed matrices, for example to obtain $ga=cg$.
+- atom: grp.foundations.eg-invertible-matrices
+  capability: apply
+  reason: The determinant $0$ of $g$ is used to conclude that $g^{-1}$ does not exist.
 annotations:
   technique_note:
   - None from the registry. The solution moves $g$ one letter to the right at a time, by induction.
   related_uses:
   - '[[grp.foundations.order-of-conjugate.proof-conjugate-the-powers]]; [[grp.foundations.commuting-powers.proof-move-one-factor-at-a-time]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B17.lean
+  declaration: Arche.Lessons.Sol.L1.B17.exponents19
+  scope: (a) in every monoid, (b) in every group for all integers n, and (c) for the stated real matrices, including
+    that g is not invertible and the first row of a^n is (2^n, 0).

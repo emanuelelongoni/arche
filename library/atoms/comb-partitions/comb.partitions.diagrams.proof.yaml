@@ -20,6 +20,13 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: comb.partitions.series
+  capability: read
+  reason: Part (c) reads the coefficients of the generating product and of $\prod_{m=1}^k\frac1{1-X^m}$ as partition counts.
+- atom: comb.genfun.operations
+  capability: apply
+  reason: The choices to the right and below give a product of generating series, and the possible values of $k$ are added.
 proves: comb.partitions.diagrams
 parts:
 - id: idea

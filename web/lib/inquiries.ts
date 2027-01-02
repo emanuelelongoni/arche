@@ -4,7 +4,7 @@ import path from "node:path";
 import { developments } from "./developments";
 import { gather, type Gathered } from "./gather";
 import { hasPlan, readPlan, type Lack, type Links, type Plan, type PlanTree, type Role } from "./plan";
-import { PACK, ROOT } from "./repo";
+import { hasAtom, PACK, ROOT } from "./repo";
 
 export type { Role } from "./plan";
 
@@ -35,13 +35,15 @@ export interface Inquiry {
   name: string;
   /** Designed in full. The others are outlines: questions and statements, not yet thought through. */
   designed: boolean;
-  /** Its short name if it is designed, or else its question. */
+  /** Its short name if it is designed or written, or else its question. */
   title: string;
   question: string;
   answer: string;
   members: Member[];
   edges: Edge[];
   missing: Lack[];
+  /** The chapters of its text, when it is written (lib/written.ts). */
+  chapters: { title: string; ask: string }[];
 }
 
 const g = globalThis as typeof globalThis & { __archePlan?: Plan; __archeInquiries?: Inquiry[]; __archeLinks?: Link[] };
@@ -68,6 +70,7 @@ export function inquiries(): Inquiry[] {
           question: q.question,
           answer: q.answer ?? "",
           missing: q.missing,
+          chapters: q.chapters,
           edges: q.readings.flatMap((r) => [...own(r.needs, r.id, false), ...own(r.helps, r.id, true)]),
           members: q.readings.map((r) => {
             const dev = r.exists && devs.has(r.exists) ? r.exists : null;
@@ -104,6 +107,8 @@ export interface Link {
   kind: "need" | "help" | "lead";
   reason: string;
 }
+/** A design may name an atom by its bare id. The reader sees its title, as a link. */
+const spelled = (reason: string) => reason.replace(/\[\[[^\]]*\]\]|\b[a-z]+(?:\.[a-z0-9-]+){2,}\b/g, (w) => (w.startsWith("[[") || !hasAtom(w) ? w : `[[${w}]]`));
 /** All links of designed inquiries with others. The order of the outlines is only traced from proofs, and its reasons are not for reading. */
 export function links(): Link[] {
   if (g.__archeLinks) return g.__archeLinks;
@@ -119,7 +124,7 @@ export function links(): Link[] {
               const there = at.get(name);
               if (!there || there.q === here.q) continue;
               const [a, b] = kind === "lead" ? [here, there] : [there, here];
-              out.push({ from: a.q, start: a.m, to: b.q, end: b.m, kind, reason });
+              out.push({ from: a.q, start: a.m, to: b.q, end: b.m, kind, reason: spelled(reason) });
             }
           };
           add(r.needs, "need");

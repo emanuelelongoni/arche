@@ -16,3 +16,22 @@ source_proof_group:
 - grp.products.product-abelian-iff.proof-coordinatewise
 - grp.products.product-abelian-iff.proof-through-the-centre
 references: []
+requires:
+- atom: grp.products.product-abelian-iff.proof-coordinatewise
+  capability: read
+  reason: The comparison sets the entrywise proof of the proposition beside the centre proof, so the first proof must be read.
+- atom: grp.products.product-abelian-iff.proof-through-the-centre
+  capability: read
+  reason: The comparison sets the centre proof beside the entrywise proof, so the second proof must be read.
+- atom: grp.products.factors-in-product
+  capability: read
+  reason: Part 2 contrasts seeing each factor as a quotient image under a projection with seeing it as a subgroup, which is the theorem on the two factors inside the product.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: read
+  reason: The conclusion uses the fact that quotients of cyclic groups are cyclic, which is the theorem on cyclic quotients.
+- atom: grp.foundations.subgroups-of-cyclic-are-cyclic
+  capability: read
+  reason: The conclusion also uses the fact that subgroups of cyclic groups are cyclic, which is the theorem on cyclic subgroups.
+- atom: grp.products.centre-of-product
+  capability: read
+  reason: The comparison says the centre proof spends the theorem on centres, and part 3 of this theorem is the identity $Z(G\times H)=Z(G)\times Z(H)$ that the proof uses.

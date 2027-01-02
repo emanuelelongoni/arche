@@ -26,6 +26,13 @@ references:
 - grp.products.crt-congruences
 - grp.products.eg-solve-by-idempotents
 - tech.argue-one-prime-at-a-time
+requires:
+- atom: grp.products.crt-congruences
+  capability: apply
+  reason: The Chinese remainder theorem explains why the constructed residue gives the whole class modulo $180$ and why the reduced system in part (b) gives one class modulo $30$.
+- atom: nt.division.congruence
+  capability: apply
+  reason: Combining the residues $45$, $100$ and $36$ and splitting the congruences modulo $10$ and $15$ uses that congruence is respected by sums and products.
 annotations:
   technique_note:
   - '[[tech.argue-one-prime-at-a-time]] in (b) and (c): each congruence is split into its prime-power

@@ -18,6 +18,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: geo.convex.hull
+  capability: read
+  reason: The witness defines $P$ as the convex hull of the four square corners and the tip, so convex hull is needed to see which solid is meant.
+- atom: geo.polytopes.faces
+  capability: read
+  reason: The count compares vertices joined by edges and asks which edges arrive from below, so the definition of faces and of edges at a vertex is needed.
 refutes: geo.walls.false-direction
 relations:
 - relation: contrasts-with

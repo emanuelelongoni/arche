@@ -15,3 +15,10 @@ source:
   first: 422
   last: 430
 references: []
+requires:
+- atom: grp.free.tree-of-reduced-words
+  capability: read
+  reason: It defines the tree whose vertices are reduced words and whose edges join a word to its one-letter extensions, so the degrees $4$ and $3$ give the counts $1, 4, 12, 36$.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: It defines inverse pairs and deletion of $b\, b^{-1}$, which is the back-and-forth step removed to get $\rho(w)$.

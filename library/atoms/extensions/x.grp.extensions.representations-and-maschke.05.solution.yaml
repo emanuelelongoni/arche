@@ -26,6 +26,13 @@ references:
 - grp.pgroups.centre-nontrivial
 - grp.pgroups.normal-meets-centre
 - tech.count-fixed-points-mod-p
+requires:
+- atom: grp.extensions.linear-representation
+  capability: apply
+  reason: The proof works with the line $\mathbb{F}_p v$ as a non-zero invariant subspace and concludes $V$ itself when $V$ is irreducible.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: It gives $|V^G| \equiv |V| = p^d \equiv 0 \pmod p$ for the action of the group of order $p^n$ on the finite set $V$.
 annotations:
   technique_note:
   - '[[tech.count-fixed-points-mod-p]].'

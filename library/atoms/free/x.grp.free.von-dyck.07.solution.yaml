@@ -38,6 +38,31 @@ references:
 - grp.zoo.dn-normal-form
 - tech.define-on-generators-and-check-relations
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.free.dihedral-presentation
+  capability: apply
+  reason: It supplies $D_n=\langle r, s \mid r^n, s^2, srsr \rangle$, so testing a map $r\mapsto\rho$, $s\mapsto\sigma$ reduces to its three relators.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: Rotations $\rho^k$, reflections $\sigma\rho^k$, their orders and the existence of $m$ reflections are used throughout.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: When $m$ divides $n$, it extends the assignment $r\mapsto\rho$, $s\mapsto\sigma$ to a homomorphism $D_n\to D_m$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: An onto map $D_n\to D_m$ makes $D_m$ isomorphic to a quotient of $D_n$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Applied to that quotient, it gives that $2m$ divides $2n$ and hence that $m$ divides $n$.
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: It identifies onto homomorphisms with pairs $(x,y)$ in $D_m$ satisfying $x^n=e$, $y^2=e$, $(yx)^2=e$ and generating $D_m$.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: From $y^2=(yx)^2=e$ one obtains $yx=(yx)^{-1}=xy^{-1}=xy$, forcing a reflection $x$ to commute with $y$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The order of $\rho^k$ is $m/\gcd(k,m)$, so the subgroup generated with a reflection has $2\cdot m/\gcd(k,m)$ elements.
 annotations:
   technique_note:
   - '[[tech.define-on-generators-and-check-relations]], [[tech.pin-down-a-map-by-generator-images]].'

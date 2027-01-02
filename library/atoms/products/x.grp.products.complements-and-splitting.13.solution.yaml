@@ -22,6 +22,19 @@ references:
 - grp.extensions.maschke
 - grp.pgroups.elementary-abelian
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: The solution identifies elementary abelian $p$-groups with vector spaces over $\mathbb{F}_p$ and their subgroups with subspaces.
+- atom: grp.products.complement
+  capability: read
+  reason: Parts (a) and (b) use the definition of a complement as a subgroup meeting the given subgroup only in $0$ and together filling the space.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: The arguments use bases, spans and linear independence to describe lines in dimension $2$ and to define $K$ as the span of the added basis vectors.
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: Part (b) extends a basis of $L$ to a basis of $E$, which is exactly the basis-extension step supplied by that theorem.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]].'

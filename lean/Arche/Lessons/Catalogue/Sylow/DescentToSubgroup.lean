@@ -35,7 +35,8 @@ theorem stabilizer_coset (H P : Subgroup G) (g : G) :
   rw [eq_comm, QuotientGroup.eq]
   simp [mul_assoc]
 
-/-- An action on a set of size prime to `p` has an orbit of size prime to `p`. -/
+/-- If `p` does not divide the size of a finite set, it does not divide the size of some orbit. For a prime `p` this says
+that a set of size prime to `p` has an orbit of size prime to `p`. -/
 theorem exists_orbit {A X : Type*} [Group A] [MulAction A X] [Finite X] {p : ℕ}
     (h : ¬ p ∣ Nat.card X) : ∃ x : X, ¬ p ∣ Nat.card (orbit A x) := by
   classical

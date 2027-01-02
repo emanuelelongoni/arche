@@ -18,6 +18,22 @@ techniques: []
 references:
 - grp.series.false-equivalent-refinements-match-in-order
 - grp.series.false-every-order-of-factors-occurs
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The discussion locates the factor $G/M\cong N/D$ at position $1$ of a composition series rather than at position $0$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The answer distinguishes the valid isomorphism $G/M\cong N/D$ from the unsupported assertion $G/M\cong G/N$.
+- atom: grp.series.two-maximal-normal-subgroups
+  capability: apply
+  reason: The diamond lemma is exactly what gives $G/M\cong N/D$ and assigns it to the factor after $N$.
+- atom: grp.series.refinement
+  capability: read
+  reason: The closing correction says that the two series are equivalent by a bijection exchanging positions $0$ and $1$.
+- atom: grp.series.composition-series-of-cyclic-groups
+  capability: apply
+  reason: For $C_6$ it supplies $U_3$ and $U_2$ and their composition series with top factors $C_6/U_3\cong C_2$ and $C_6/U_2\cong C_3$.
 annotations:
   technique_note:
   - None from the registry. The solution checks each step against the diamond lemma and tests the claim

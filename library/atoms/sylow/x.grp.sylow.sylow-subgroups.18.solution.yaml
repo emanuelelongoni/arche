@@ -36,6 +36,31 @@ references:
 - tech.combine-all-conjugates
 - tech.lift-from-a-quotient
 - tech.pass-through-a-characteristic-subgroup
+requires:
+- atom: grp.sylow.p-core
+  capability: apply
+  reason: It supplies the description of $O_p(X)$ as the largest normal $p$-subgroup and as the intersection of all Sylow $p$-subgroups used throughout both parts.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: The automorphism argument uses the fact that a Sylow $p$-subgroup is sent to a Sylow $p$-subgroup under an automorphism of $N$.
+- atom: grp.cosets.normal-intersections-and-joins
+  capability: apply
+  reason: The first inclusion starts from the fact that the intersection of the normal subgroups $O_p(G)$ and $N$ is normal in $G$.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Subgroups of the $p$-group $O_p(G)$ are $p$-subgroups, and a product of two powers of $p$ makes $K$ a $p$-subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Conjugation by $g\in G$ restricts to an automorphism of $N$ because $N$ is normal, and normality of $O_p(N)$ in $G$ is concluded from invariance under all conjugations.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Part (b) forms $G/O$ and the quotient $K/O$, whose order is used in $|K|=|O|\cdot|K/O|$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Part (b) writes a subgroup $\bar K$ of $G/O$ as $K/O$ and reads normality from the quotient to $K$ through the correspondence theorem.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It computes $|K|=|O|\cdot|K/O|$ so that the product of two powers of $p$ is again a power of $p$.
 annotations:
   technique_note:
   - '[[tech.pass-through-a-characteristic-subgroup]] and [[tech.combine-all-conjugates]] in (a): $O_p(N)$

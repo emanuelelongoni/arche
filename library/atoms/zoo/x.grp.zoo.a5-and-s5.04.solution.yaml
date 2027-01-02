@@ -24,9 +24,33 @@ references:
 - grp.zoo.a5-classes
 - grp.zoo.false-five-cycles-form-one-class-in-a5
 - tech.conjugate-by-relabelling
+requires:
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: It yields $\sigma x \sigma^{-1}=y$ for the permutation sending $1,2,3,4,5$ to $y_1,\dots,y_5$.
+- atom: grp.actions.transporter-is-coset
+  capability: apply
+  reason: It says every permutation carrying $x$ to $y$ lies in the coset $\sigma C_{S_5}(x)$, the transporter of $x$ under conjugation.
+- atom: grp.permutations.centraliser-of-n-cycle
+  capability: apply
+  reason: It evaluates the centraliser in $S_5$ of the $5$-cycle $x$ as $\langle x\rangle$.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: It shows that the $5$-cycle $x$ is even and gives the signs of the $5$-cycles and transpositions displayed as $\sigma$ in cases (a)--(d).
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Multiplicativity of the sign makes every element of $\langle x\rangle$ even and gives every transporter $\sigma\langle x\rangle$ the sign of $\sigma$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Conjugacy in $A_5$ is therefore reduced to testing whether $\sigma$ is even, since $A_5$ consists of the even permutations.
 annotations:
   technique_note:
   - '[[tech.conjugate-by-relabelling]].'
   related_uses:
-  - Part 3 of [[grp.zoo.a5-classes]]; [[grp.zoo.false-five-cycles-form-one-class-in-a5]]; the general
-    rule for which elements of $A_n$ are conjugate to their inverses, [[grp.permutations.conjugate-to-inverse-in-an]].
+  - Part 3 of [[grp.zoo.a5-classes]]; [[grp.zoo.false-five-cycles-form-one-class-in-a5]]; the general rule for which
+    elements of $A_n$ are conjugate to their inverses, [[grp.permutations.conjugate-to-inverse-in-an]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B8.lean
+  declaration: Arche.Lessons.Sol.L8.B8.five_cycle_conjugates
+  scope: The relabelling formula, the centraliser statement, the criterion that a conjugate of x by sigma is conjugate
+    to x in A5 exactly when sigma is even, and all four verdicts are proved. Points 1 to 5 are written as 0 to 4.

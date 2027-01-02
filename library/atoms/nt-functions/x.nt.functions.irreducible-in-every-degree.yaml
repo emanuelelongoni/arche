@@ -16,6 +16,22 @@ source:
   path: docs/commissions/atoms-2026-12/b-number-theory.md
   original: true
 references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: The question takes a field $F$ with $q$ elements and counts coefficients of polynomials over it.
+- atom: ring.poly.degree
+  capability: read
+  reason: The quantities $N_n$ count monic polynomials of degree $n$.
+- atom: ring.factors.prime-irreducible
+  capability: read
+  reason: Question (b) and the count in (c) concern polynomials that are irreducible in $F[X]$.
+- atom: nt.functions.irreducible-count
+  capability: state
+  reason: The problem quotes the formula $\sum_{d\mid n}dN_d=q^n$ for the numbers $N_d$.
+- atom: prob.finite.space
+  capability: read
+  reason: Part (c) chooses one of the $q^n$ monic polynomials with equal probability.
 exercises:
 - atom: nt.functions.irreducible-count
   capability: apply

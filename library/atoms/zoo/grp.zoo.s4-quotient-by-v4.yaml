@@ -13,6 +13,28 @@ source:
   first: 201
   last: 207
 references: []
+requires:
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: The subgroup $V$ and its non-identity elements $v_1, v_2, v_3$ appear in all three parts.
+- atom: grp.actions.action
+  capability: read
+  reason: '$S_4$ acts on the three splittings into two pairs, and $\varphi$ records this action.'
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The claim is that $\varphi$ is a surjective homomorphism with kernel $V$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The theorem identifies the quotient $S_4/V$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: '$S_4/V$ is claimed to be isomorphic to $\mathrm{Sym}(\Pi)$, to $S_3$ and to each point stabiliser $G_x$.'
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Parts 2 and 3 are about the stabiliser $G_x$ of a point.
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: Part 2 says that $S_4$ is the internal semidirect product of $V$ by $G_x$.
 relations:
 - relation: uses
   target: grp.homs.first-isomorphism

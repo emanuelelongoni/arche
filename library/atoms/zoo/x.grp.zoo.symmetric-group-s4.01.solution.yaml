@@ -20,8 +20,24 @@ references:
 - grp.zoo.a5
 - grp.zoo.s4-cycle-types
 - tech.count-by-successive-choices
+requires:
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: The proof starts by writing $\sigma\ne e$ as a product of disjoint cycles.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The order of $\sigma$ is the least common multiple of its cycle lengths, which must equal $3$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The proof uses what a $3$-cycle and a fixed point are and counts the two $3$-cycles on three points.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]]: the fixed point, then the cyclic order.'
   related_uses:
   - '[[grp.zoo.s4-cycle-types]]; the count of $3$-cycles in $A_5$ ([[grp.zoo.a5]]); [[grp.permutations.conjugacy-is-cycle-type]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B33.lean
+  declaration: Arche.Lessons.Sol.L8.B33.elementsOfOrderThree
+  scope: The elements of order 3 in S4 are exactly the eight listed 3-cycles, with points 1 to 4 written as Fin
+    4; for each fixed point there are exactly two, inverse to each other. The counting argument of the prose is
+    replaced by a finite check.

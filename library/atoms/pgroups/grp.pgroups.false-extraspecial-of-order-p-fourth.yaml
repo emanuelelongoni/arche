@@ -17,3 +17,10 @@ source:
 references:
 - grp.pgroups.extraspecial-symplectic-form
 - grp.classification.eg-order-16-families
+requires:
+- atom: grp.pgroups.extraspecial-group
+  capability: read
+  reason: The claim asks for an extraspecial group of order $p^4$.
+- atom: grp.pgroups.extraspecial-symplectic-form
+  capability: apply
+  reason: The witness uses the theorem that an extraspecial group has order $p^{1+2n}$, never $p^4$.

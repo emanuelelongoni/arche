@@ -12,3 +12,13 @@ source:
   last: 410
 references:
 - grp.foundations.units-of-a-monoid
+requires:
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: The claim assumes a two-sided neutral element, whose definition appears here.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: The set said to form a group consists of the invertible elements, whose definition by a two-sided inverse is given there.
+- atom: grp.foundations.group
+  capability: read
+  reason: The conclusion that the invertible elements form a group invokes the group axioms given there.

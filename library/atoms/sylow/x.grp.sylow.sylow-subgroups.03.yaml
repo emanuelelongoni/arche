@@ -16,3 +16,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (a) assumes that $G$ is abelian and part (b) asks whether the condition forces abelianness.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The statement uses $n_p(G)=1$, meaning there is only one Sylow $p$-subgroup.
+- atom: grp.sylow.counting
+  capability: read
+  reason: The expression $n_p(G)$ denotes the number of Sylow $p$-subgroups.

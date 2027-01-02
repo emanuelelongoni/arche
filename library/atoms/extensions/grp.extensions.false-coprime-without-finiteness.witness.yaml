@@ -12,3 +12,13 @@ source:
   last: 483
 refutes: grp.extensions.false-coprime-without-finiteness
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The counterexample is $\mathbb{Z}/2 \times \mathbb{Z}$, with all computations done componentwise.
+- atom: grp.products.complement
+  capability: apply
+  reason: Both $\langle (0, 1) \rangle$ and $\langle (1, 1) \rangle$ are checked to be complements of $A$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: The group is abelian, so each subgroup equals all its conjugates and the two complements are not conjugate.

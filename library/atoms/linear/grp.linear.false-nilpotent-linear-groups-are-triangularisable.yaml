@@ -18,3 +18,19 @@ source:
   last: 611
 references:
 - grp.linear.p-subgroups-fix-a-vector
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The flag description gives $A V_1 \subseteq V_1$ for $V_1=\langle e_1\rangle$ whenever $A$ is upper triangular, so $e_1$ is a common eigenvector; the witness uses this to turn triangularity into the existence of an eigenvector of $g$.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The group $\langle g\rangle$ is cyclic of order $3$ and abelian, and the refutation uses the definition of a nilpotent group to see that this abelian group qualifies.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: If $h^{-1}\langle g\rangle h$ were upper triangular, then $he_1$ would be an eigenvector of $g$, as the witness argues from conjugacy of subgroups.
+- atom: lin.turn.eigen
+  capability: read
+  reason: The witness concludes that $g$ has no eigenvector over $\mathbb{F}_2$ after moving each of the three non-zero vectors.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Since $g^3 = I$ and $g^2$ is not the identity, $\langle g\rangle$ is cyclic of order $3$.

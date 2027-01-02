@@ -16,3 +16,10 @@ source:
   last: 179
 references:
 - grp.free.ping-pong
+requires:
+- atom: grp.free.ping-pong
+  capability: read
+  reason: The action, the family $(a_i)$, the generator symbols $(x_i)$ and the map $\varphi$ are taken over from the ping-pong lemma.
+- atom: grp.free.free-group
+  capability: read
+  reason: The conclusion that the $a_i$ are a free basis of the subgroup they generate uses the notion of a free basis.

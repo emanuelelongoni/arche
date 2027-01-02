@@ -7,7 +7,7 @@ body: |-
 
   A introduces $q_j$, which every other line uses. C produces the product that B calls "that product". B removes every factor but one, and D names the one left. E finishes.
 
-  F is wrong: $a_j^n = e$ holds for every element of $A$, and says nothing about $a_j$ being $e$. G is wrong: subgroups that pairwise meet only in $e$ need not be independent, as [[grp.abelian.false-pairwise-trivial-intersections]] shows in $C_2 \times C_2$; what is needed is that $a_j$ is not a product of elements from the other components, and that is what the lines A to E prove.
+  F is wrong: $a_j^n = e$ holds for every element of $A$, and says nothing about $a_j$ being $e$. G is wrong: subgroups that pairwise meet only in $e$ need not be independent, as [[grp.abelian.false-pairwise-trivial-intersections]] shows in $C_2 \times C_2$; what is needed is that an element of one component that is a product of elements from the other components is $e$, and that is what the lines A to E prove.
 source:
   path: lessons/groups/abelian/04-primary-decomposition.md
   first: 490
@@ -21,9 +21,34 @@ references:
 - grp.abelian.false-pairwise-trivial-intersections
 - grp.sylow.counting
 - tech.squeeze-by-coprime-divisibility
+requires:
+- atom: grp.abelian.primary-component
+  capability: apply
+  reason: The proof works inside the primary components, whose elements are exactly those of prime-power order.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The proof passes repeatedly between an element's power being $e$ and divisibility of its order, which is the criterion for the order of an element.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Raising the commuting factors to the exponent $q_j$ and reducing later powers uses the laws of integer exponents.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: The power of a product used to produce the product of $q_j$-th powers is distributed over the factors because the ambient group is abelian.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The proof uses that the order of each $a_i$ divides the order $n$ of the finite group, which is the order-divisibility theorem.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: The passage from a prime-power order dividing the group order to its dividing the corresponding prime power uses unique factorisation of the integer.
 annotations:
   technique_note:
   - '[[tech.squeeze-by-coprime-divisibility]].'
   related_uses:
   - The same squeeze shows that $A[m] \cap A[n]$ is trivial in [[grp.abelian.coprime-splitting.proof-count-kernel-and-image]],
     and that a subgroup of order prime to $p$ meets a $p$-subgroup only in $e$ in [[grp.sylow.counting]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B2.lean
+  declaration: Arche.Lessons.Sol.L4.B2.primary_05
+  scope: The facts in lines B, C, D, E and the conclusion that every a_i is trivial, for all finite abelian groups,
+    with a witness against line F and three pairwise trivially meeting subgroups of C2 x C2 that are not independent
+    against line G. The ordering of the lines itself is not formalised.

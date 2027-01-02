@@ -17,3 +17,10 @@ source:
 refutes: grp.extensions.false-any-function-is-a-factor-set
 references:
 - grp.extensions.group-from-cocycle
+requires:
+- atom: grp.extensions.two-cocycle
+  capability: read
+  reason: The data $A=\mathbb{Z}/3$, the action $t\cdot a=-a$ and $f(t,t)=1$ form a $Q$-module with a normalised function, the kind of datum the claim discusses.
+- atom: grp.foundations.group
+  capability: read
+  reason: Since a group operation must be associative, the two different values shown for $((0,t)(0,t))(0,t)$ and $(0,t)((0,t)(0,t))$ refute the claim.

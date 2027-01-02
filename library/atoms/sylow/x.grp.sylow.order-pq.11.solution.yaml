@@ -29,6 +29,31 @@ references:
 - grp.sylow.order-pq-relation
 - tech.change-the-presentation
 - tech.define-on-generators-and-check-relations
+requires:
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Von Dyck's theorem says that $c\mapsto a$ and $d\mapsto b^k$ extend to a homomorphism exactly when $a$ and $b^k$ satisfy the three defining relations of $G_5$.
+- atom: grp.sylow.order-pq-presentation
+  capability: apply
+  reason: The theorem on the presented groups supplies that $a$ has order $11$ in $G_3$.
+- atom: grp.sylow.order-pq-relation
+  capability: apply
+  reason: Part 2 of the relation between the generators gives $b^k a\, b^{-k}=a^{3^k}$ in $G_3$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The laws of exponents give $(b^k)^5=e$ from $b^5=e$ and reduce $(b^3)^2=b^6=b$.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: Since $a$ has order $11$, the equality $a^{3^k}=a^5$ is equivalent to the congruence $3^k\equiv 5 \pmod{11}$.
+- atom: grp.foundations.check-on-generators
+  capability: apply
+  reason: Since the image contains $a$ and $b$, and these generate $G_3$, the image is all of $G_3$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: A surjective homomorphism between the finite groups of order $55$ is bijective.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: A bijective homomorphism between $G_5$ and $G_3$ is an isomorphism by the definition of isomorphism of groups.
 annotations:
   technique_note:
   - '[[tech.define-on-generators-and-check-relations]], [[tech.change-the-presentation]].'

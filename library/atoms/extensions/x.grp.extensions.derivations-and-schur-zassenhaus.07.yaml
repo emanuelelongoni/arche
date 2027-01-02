@@ -13,3 +13,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The hypothesis speaks of a normal Sylow $p$-subgroup $P$, so the notion of a Sylow $p$-subgroup is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $P$ is assumed normal, so normality is part of the hypothesis.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: The question asks whether subgroups of order $[G:P]$ are conjugate in $G$.

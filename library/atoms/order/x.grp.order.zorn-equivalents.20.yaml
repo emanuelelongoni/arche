@@ -23,3 +23,25 @@ references:
 - grp.order.finite-poset-has-maximal
 - grp.order.maximal-subgroup-exists
 - grp.order.one-sided-inverses
+requires:
+- atom: grp.order.axiom-of-choice
+  capability: read
+  reason: Part (c) asks for the implication from the axiom of choice to dependent choice, so its content is needed.
+- atom: grp.order.acc-iff-maximal-condition
+  capability: read
+  reason: Part (a) asks how much choice the passage from the ascending chain condition to the maximal condition uses.
+- atom: grp.order.finite-poset-has-maximal
+  capability: read
+  reason: Part (a) also asks whether a maximal element above every element of a finite poset needs choice.
+- atom: grp.order.maximal-subgroup-exists
+  capability: read
+  reason: Part (a) asks the choice strength of the existence of maximal subgroups of finitely generated groups.
+- atom: grp.order.basis-exists
+  capability: read
+  reason: Part (a) asks whether the existence of bases of vector spaces needs the full axiom.
+- atom: grp.order.one-sided-inverses
+  capability: read
+  reason: Part (a) asks about right inverses of surjections.
+- atom: grp.order.false-countable-chains-suffice.witness
+  capability: read
+  reason: Part (a) asks for the choice principle used by the witness of the linked false claim.

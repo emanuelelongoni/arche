@@ -16,3 +16,17 @@ refutes: grp.linear.false-transitive-on-pairs-of-vectors
 references:
 - grp.linear.eg-gl2-f2-is-s3
 - grp.linear.regular-action-on-bases
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The computation that $g(2e_1) = 2\,g e_1$ holds because $g$ is an element of $GL_2(\mathbb{F}_3)$ acting linearly.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The pair $(e_1, 2e_1)$ not reaching $(e_1, e_2)$ is a counterexample exactly under the definition of a transitive action.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B13.lean
+  declaration: Arche.Lessons.Sol.L4.B13.pairsNotTransitive
+  scope: Over F_3 with n = 2 the pair (e1, 2e1) cannot be carried to (e1, e2) and the dependent and independent
+    pairs each form one orbit; over F_2 GL_n is transitive on pairs of distinct non-zero vectors for every n, not
+    on triples for n at least 3, and on triples for n = 2; the false statement is refuted. The closing explanation
+    that linear maps preserve all linear relations is left out.

@@ -18,3 +18,10 @@ source_proof_group:
 - grp.zoo.a4-subgroup-lattice.proof-class-sizes-cannot-sum-to-six
 references:
 - tech.build-normal-subgroups-from-classes
+requires:
+- atom: grp.zoo.a4-subgroup-lattice.proof-index-two-contains-all-squares
+  capability: read
+  reason: The comparison describes the listing proof as using the two cosets and knowing which elements are squares.
+- atom: grp.zoo.a4-subgroup-lattice.proof-class-sizes-cannot-sum-to-six
+  capability: read
+  reason: The comparison describes this proof as using normality and class sizes, rather than squares, to rule out a subgroup of order $6$.

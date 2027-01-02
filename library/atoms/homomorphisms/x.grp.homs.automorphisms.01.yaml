@@ -15,3 +15,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.homs.conjugation-automorphism
+  capability: read
+  reason: The symbol $c_g$ and the assignment of a conjugation to each element $g$ are defined there.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The question asks for the group formed by the inner automorphisms and for its elements.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map sending $g$ to $c_g$ is a homomorphism and the question asks for its kernel.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question asks for the least positive power of each inner automorphism that is the identity.

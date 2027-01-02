@@ -33,6 +33,31 @@ references:
 - tech.induct-on-the-order
 - tech.pass-to-quotient-by-centre
 - tech.rule-out-cyclic-central-quotient
+requires:
+- atom: grp.nilpotent.normal-meets-centre
+  capability: apply
+  reason: The induction gets $Z(G)\ne\lbrace e\rbrace$ from the theorem that a non-trivial normal subgroup of a nilpotent group meets the centre.
+- atom: grp.nilpotent.closure-properties
+  capability: apply
+  reason: The quotient $G/Z(G)$ is again nilpotent.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of $G/Z(G)$ divides $|G|$, so it remains square-free.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: The induction hypothesis makes $G/Z(G)$ cyclic, hence $G$ is abelian.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Cauchy's theorem supplies an element $x_j$ of order $p_j$ for each prime divisor $p_j$ of $|G|$.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: The product $x_1\cdots x_t$ is shown step by step to have order $p_1\cdots p_t$.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: In the counterexample $S_3$ the centre is trivial, so $S_3$ is not nilpotent.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The other counterexample $V_4$ is abelian and non-cyclic, and its order $4$ is not square-free.
 annotations:
   packaging:
   - Strong induction on the order.

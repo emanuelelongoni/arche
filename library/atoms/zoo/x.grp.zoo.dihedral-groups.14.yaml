@@ -14,3 +14,10 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The target subgroup is to be isomorphic to the dihedral group $D_{15}$, so that group must be known.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Parts (a) and (b) ask for a subgroup isomorphic to $D_{15}$, so the meaning of isomorphism is required.

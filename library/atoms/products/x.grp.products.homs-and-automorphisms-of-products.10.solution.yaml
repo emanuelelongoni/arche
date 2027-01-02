@@ -20,6 +20,16 @@ references:
 - grp.linear.order-of-gl
 - grp.permutations.conjugacy-is-cycle-type
 - tech.count-by-successive-choices
+requires:
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: In $V=C_p^n$, every non-zero $v_j$ has order $p$, so $\langle v_j \rangle$ has order $p$.
+- atom: grp.foundations.generated-by-commuting
+  capability: apply
+  reason: Adjoining $v_j$ to $W_{j-1}$ gives the sums $w + x v_j$ with $w \in W_{j-1}$ and $x \in \mathbb{Z}/p$, because the chosen elements commute.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The subgroup in which $\langle v_j \rangle$ meets $W_{j-1}$ has order dividing $p$ by Lagrange's theorem and cannot contain $v_j$.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]]: the automorphisms were counted as tuples built one entry at

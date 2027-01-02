@@ -15,3 +15,12 @@ references:
 - grp.cosets.false-modular-law-for-joins
 - grp.order.false-subgroup-lattice-modular
 - x.grp.cosets.dedekind-law.12
+requires:
+- atom: grp.zoo.d4
+  capability: apply
+  reason: The relations of $D_4$ give $s\cdot sr=r$, show $sr\notin{e,r^2,s,sr^2}$, and state that $r$ and $s$ generate $D_4$.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B35.lean
+  declaration: Arche.Lessons.Sol.L8.B35.join_in_place_of_product
+  scope: The D4 pentagon, the set HK and why it is not a subgroup, the falsity of the claim, and that it holds in
+    every group of order below 8 are all proved.

@@ -1,0 +1,152 @@
+owner: prob.chains.kac
+piles:
+- name: return
+  title: How long until the return?
+  show: 2
+  note: '*One divided by the share.*'
+  items:
+  - id: prob.chains.kac/return-rook
+    marks:
+      purpose: find-the-share
+      capability: apply
+      about:
+      - prob.chains.kac
+      needs: []
+      world: a rook
+      load: 1
+    form: numbers
+    question: A rook moves at random on an empty chessboard, each possible move with the same chance. After how many moves on average is it back at its
+      start?
+    rows:
+    - moves
+    answer:
+    - 64
+    explanation: From each square a rook has $7$ moves along the row and $7$ along the column, so always $14$. All squares have the same share $\frac1{64}$,
+      and the return takes $64$ moves on average. For a rook the corner and the middle are equal, unlike for the knight, which has two moves in the corner
+      and eight in the middle.
+    lean:
+      status: open
+      scope: To be written.
+  - id: prob.chains.kac/return-weather
+    marks:
+      purpose: use-the-formula
+      capability: apply
+      about:
+      - prob.chains.kac
+      needs: []
+      world: sun and rain
+      load: 1
+    form: numbers
+    question: After a sunny day the next one is rainy with the chance $\frac14$. After a rainy day the next one is sunny with the chance $\frac12$. How
+      many days pass on average from one sunny day to the next one, and from one rainy day to the next one?
+    rows:
+    - sun
+    - rain
+    answer:
+    - '1.5'
+    - 3
+    explanation: 'In the long run as many days change from sun to rain as back: $\frac14\pi_s = \frac12\pi_r$. So $\pi_s = \frac23$ and $\pi_r = \frac13$.
+      The times of return are $\frac32$ and $3$. One can check the first one: with the chance $\frac34$ it is one day, and otherwise one waits through rain,
+      on average $1 + 2$ days. This gives $\frac34 + \frac34 = \frac32$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: prob.chains.kac/return-set
+    marks:
+      purpose: use-a-set
+      capability: apply
+      about:
+      - prob.chains.kac
+      needs: []
+      world: the edge of the chessboard
+      load: 1
+    form: numbers
+    question: A king moves at random on an empty chessboard, with $420$ moves in all from all squares together. It begins at one of the four corners, chosen
+      by chance. A corner has $3$ moves. After how many moves on average is it in some corner again? And after how many in the same corner?
+    rows:
+    - some corner
+    - the same corner
+    answer:
+    - 35
+    - 140
+    explanation: Each corner has the share $\frac3{420} = \frac1{140}$, and all four together have $\frac{12}{420} = \frac1{35}$. The return to a set takes
+      one divided by its share, if one begins in it according to the shares, and the four corners have equal ones. So it is $35$ moves for some corner and
+      $140$ for the same one, four times as many.
+    lean:
+      status: open
+      scope: To be written.
+- name: goal
+  title: A goal by chance
+  show: 2
+  note: '*It does not matter where one begins.*'
+  items:
+  - id: prob.chains.kac/goal-complete
+    marks:
+      purpose: calculate-the-constant
+      capability: apply
+      about:
+      - prob.chains.kac
+      needs: []
+      world: everybody to everybody
+      load: 1
+    form: numbers
+    question: On $10$ places one goes in each step to one of the $9$ others, each with the same chance. The goal is one of the $10$ places, all with the
+      same chance, and it can be the start itself. How many steps does the way take on average?
+    rows:
+    - steps
+    answer:
+    - '8.1'
+    explanation: 'A given other place is reached in each step with the chance $\frac19$, so the way to it takes $9$ steps on average. With the chance $\frac1{10}$
+      the goal is the start and the way takes $0$ steps. So the average is $\frac9{10} \cdot 9 = 8.1$. The eigenvalues give the same: nine times $-\frac19$,
+      and $\frac9{1 + \frac19} = \frac{81}{10}$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: prob.chains.kac/goal-shares
+    marks:
+      purpose: see-the-condition
+      capability: explain
+      about:
+      - prob.chains.kac
+      needs: []
+      world: the other way to draw the goal
+      load: 1
+    form: yesno
+    question: Two streets lie in a row, with the squares $a$, $c$, $b$. Now all three squares are drawn as the goal with the same chance $\frac13$. Is the
+      average time still the same from $a$ and from $c$?
+    answer: false
+    explanation: From $a$ the ways take $0$, $1$ and $4$ steps, on average $\frac53$. From $c$ they take $3$, $0$ and $3$ steps, on average $2$. So the
+      start matters now, and the end is even better than the middle. The theorem needs the goal to be drawn with the shares of the walk itself, here $\frac14,
+      \frac12, \frac14$. Then both numbers are $\frac32$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: prob.chains.kac/goal-door
+    marks:
+      purpose: read-an-eigenvalue
+      capability: explain
+      about:
+      - prob.chains.kac
+      needs: []
+      world: a narrow door
+      load: 1
+    form: choice
+    question: On more than two places one can get from everywhere to everywhere. The walk is in balance and has the eigenvalue $0.999$. What does this say
+      about the average way $K$ to a goal that is drawn by the shares?
+    options:
+    - It is greater than $1000$
+    - It is about $1$
+    - It is less than $1$
+    - Nothing, because the other eigenvalues are not known
+    notes:
+    - ''
+    - For this the eigenvalue itself would have to be added, but what counts is $\frac1{1 - \lambda}$.
+    - Each eigenvalue below $1$ gives something positive, and this one gives much.
+    - They all give positive numbers, so they can only make $K$ larger.
+    answer: 0
+    explanation: The eigenvalue gives the summand $\frac1{1 - 0.999} = 1000$. All others lie between $-1$ and $1$ and give at least $\frac12$ each. As there
+      are more than two places, there is at least one other. An eigenvalue near $1$ means two parts with a narrow door, and a goal behind the door takes
+      long to reach.
+    lean:
+      status: open
+      scope: To be written.

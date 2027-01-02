@@ -25,10 +25,35 @@ references:
 - tech.take-a-maximal-object-by-zorn
 - tech.test-against-infinite-groups
 - x.grp.foundations.subgroups.17
+requires:
+- atom: grp.foundations.q-no-maximal-subgroup
+  capability: apply
+  reason: The group $\mathbb{Q}$ is the counterexample because it has no maximal subgroup.
+- atom: grp.foundations.union-of-chain
+  capability: apply
+  reason: Step (3) is justified by the theorem that a union of a chain of subgroups is a subgroup.
+- atom: grp.order.zorn
+  capability: apply
+  reason: Steps (5) and (6) are a correct use of Zorn's lemma once the invalid step (4) is repaired.
+- atom: grp.foundations.maximal-subgroup
+  capability: apply
+  reason: The validation of step (6) uses the definition of a maximal subgroup.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The assertion that each $Q_n$ is a subgroup is checked by the subgroup tests; its properness is the separate observation that $1/(n+1)! \notin Q_n$.
+- atom: grp.order.chains-and-antichains
+  capability: apply
+  reason: The $Q_n$ form a chain whose union is not in $P$.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]].'
   related_uses:
   - '[[grp.foundations.false-every-group-has-maximal-subgroup]]; the chain $Q_n$ is [[x.grp.foundations.subgroups.17]];
-    the same check on unions of chains is the heart of every use of [[tech.take-a-maximal-object-by-zorn]],
-    for instance [[grp.nilpotent.frattini-subgroup]].'
+    the same check on unions of chains is the heart of every use of [[tech.take-a-maximal-object-by-zorn]], for
+    instance [[grp.nilpotent.frattini-subgroup]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B27.lean
+  declaration: Arche.Lessons.Sol.L1.B27.lattice_10
+  scope: The subgroups Q_n increase, are proper, cover Q, and Q has no maximal subgroup. In any group the union
+    of a non-empty chain is a subgroup, a non-trivial group in which step (4) holds has a maximal subgroup, and
+    step (4) holds when the group is finitely generated.

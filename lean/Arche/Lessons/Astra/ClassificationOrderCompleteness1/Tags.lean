@@ -15,8 +15,8 @@ local instance [Fintype N] [Fintype H] (φ : H →* MulAut N) : Fintype (N ⋊[�
 local instance [DecidableEq N] [DecidableEq H] (φ : H →* MulAut N) :
     DecidableEq (N ⋊[φ] H) := SemidirectProduct.equivProd.injective.decidableEq
 
-/-- Every nonidentity cube root of one generates the same order-three subgroup
-precisely when the nonidentity roots form a single inverse pair. -/
+/-- There is at most one subgroup of order three: the nonidentity cube roots of one, if there are any, form a
+single inverse pair. In a group of order twelve there is one by Cauchy's theorem. -/
 def oneThree (G : Type) [Group G] : Prop :=
   ∀ x y : G, x ^ 3 = 1 → y ^ 3 = 1 → x = 1 ∨ y = 1 ∨ x = y ∨ x = y⁻¹
 

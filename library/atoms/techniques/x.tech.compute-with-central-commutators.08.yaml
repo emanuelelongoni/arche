@@ -13,3 +13,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The subgroup $A$ is taken inside $Z(G)$, so the question uses the centre and its central elements.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $G/A$ and its isomorphism type are part of the question, so the group structure on the cosets is needed.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The symbols $C_n$ in $C_n \times C_n$ denote a cyclic group whose powers enter the map $x \mapsto x^n$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The expression $C_n \times C_n$ is a direct product, and the question works with its elements and powers.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question asks whether $x \mapsto x^n$ is a homomorphism from $G$ to $A$, so the product-preserving condition must be understood.

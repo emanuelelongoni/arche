@@ -17,6 +17,19 @@ techniques: []
 references:
 - grp.sylow.prime-power-factorial-test
 - grp.sylow.sylow-of-sn
+requires:
+- atom: grp.sylow.sylow-of-sn
+  capability: apply
+  reason: The formula $e=(n-s_p(n))/(p-1)$ and the block description come from the theorem on Sylow subgroups of symmetric groups, and the same theorem supplies the factorial exponents.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The answer describes subgroups using the cycle $(9\ 10)$ and disjoint $5$- and $7$-cycles.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The Sylow $2$-subgroup written as $W_3$ on eight points times $\langle (9\ 10) \rangle$ is a direct product of the two block actions.
+- atom: nt.division.exponent
+  capability: read
+  reason: The notation $v_2(100!)$ and $v_3(100!)$ denotes the exponent of the prime in the factorial.
 annotations:
   technique_note:
   - None from the registry. The solution applies the formula of part 1 and reads the blocks of part 4

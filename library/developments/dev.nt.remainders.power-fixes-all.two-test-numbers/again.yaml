@@ -1,0 +1,13 @@
+- part: Euler asks for too much
+  ask: Why does $a^{13} \equiv a \pmod{2730}$ hold for all $a$, although $12$ is not a multiple of $\varphi(2730)$?
+  say: $2730$ is a product of different primes, and one can ask each prime by itself. The prime $p$ needs only that $p - 1$
+    divides $12$. Euler takes the product of the numbers $p - 1$, but a common multiple is enough.
+- part: Two test numbers
+  ask: How does one see that no other modulus gives every number back?
+  say: Let $n \ge 2$, and test each prime factor $p$ of the modulus. If $p^2$ divides the modulus, $a = p$ fails. If $p - 1$ does
+    not divide $n - 1$, a primitive root modulo $p$ fails. So the modulus is a product of different primes $p$
+    with $p - 1 \mid n - 1$, and all these products work.
+- part: Numbers that pass for primes
+  ask: Why does $a^n \equiv a \pmod n$ for all $a$ not show that $n \ge 2$ is a prime?
+  say: It says only that $n$ is a product of different primes $p$ for which $p - 1$ divides $n - 1$. The number $561 = 3 \cdot
+    11 \cdot 17$ is one, since $560$ is divisible by $2$, $10$ and $16$.

@@ -29,3 +29,22 @@ references:
 - grp.actions.bracelet-count
 - grp.actions.orbit-counting
 - grp.actions.pair-square-colourings-and-three-points
+requires:
+- atom: grp.actions.necklace-count
+  capability: read
+  reason: One side of the comparison is the count of necklaces under rotations, so the necklace theorem and notion are needed.
+- atom: grp.actions.bracelet-count
+  capability: read
+  reason: The other side is the count of bracelets when reflections are also allowed, which this theorem studies.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: The divisions $24/4=6$, $48/8=6$, $84/6=14$ and $156/12=13$ apply orbit counting to the rotations or to all symmetries.
+- atom: grp.actions.colouring-action
+  capability: read
+  reason: A symmetry carries a colouring $f$ to $g \cdot f$, so the action on colourings must be defined.
+- atom: grp.actions.colouring-count
+  capability: apply
+  reason: The fixed colouring counts come from the rule that a colouring fixed by an element is constant on its cycles and gives $2^c$ choices.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: The explanation that two necklaces are equal or disjoint uses that the rotations' orbits partition the colourings.

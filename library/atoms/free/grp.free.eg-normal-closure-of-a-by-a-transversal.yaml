@@ -16,3 +16,13 @@ references:
 - grp.free.conjugates-free-of-infinite-rank
 - grp.free.eg-normal-closure-of-a-in-f2
 - grp.free.schreier-basis
+requires:
+- atom: grp.free.eg-normal-closure-of-a-in-f2
+  capability: read
+  reason: It identifies the kernel of $F(a, b) \to \mathbb{Z}$ with the normal closure of $a$, which is the subgroup whose basis is being found.
+- atom: grp.free.schreier-transversal
+  capability: read
+  reason: 'It defines a Schreier transversal and the representatives used in $\gamma(b^n, b)$ and $\gamma(b^n, a)$, confirming that $\lbrace b^n : n \in \mathbb{Z} \rbrace$ is one.'
+- atom: grp.free.schreier-basis
+  capability: apply
+  reason: It states that the Schreier generators of a transversal form a free basis, so the computed $\gamma$ values give the asserted basis $b^n a b^{-n}$.

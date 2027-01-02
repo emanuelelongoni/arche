@@ -11,6 +11,28 @@ source:
   first: 160
   last: 164
 references: []
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The hypothesis that $G$ has class at most $2$ uses the definition of nilpotency class.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The condition $g^{n(n-1)/2}=e$ for every $g\in G'$ is a condition on the derived subgroup.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The parenthetical condition that $G'$ has finite exponent dividing $n(n-1)/2$ uses the exponent of a group.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The map $x\mapsto x^n$ is asserted to be an endomorphism of $G$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The image $\lbrace x^n:x\in G\rbrace$ and kernel $\lbrace x:x^n=e\rbrace$ are image and kernel of a homomorphism.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The particular case concludes that $x\mapsto x^p$ maps into $Z(G)$ and that the $p$-th powers form a central subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The statement says that the kernel, and in particular the $p$-th power kernel, is a normal subgroup.
 relations:
 - relation: generalises
   target: grp.pgroups.p-th-power-map-class-two

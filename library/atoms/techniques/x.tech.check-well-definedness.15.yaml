@@ -21,3 +21,19 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The assumption puts $A$ inside the centre $Z(G)$, so elements of $A$ commute with every element of $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The elements $x\in Q$ are cosets in $Q=G/A$, and products such as $xy$ are taken in this quotient.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The displayed alternatives ask when a function $c\colon Q\to A$ is a homomorphism.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The question asks for the result in the quaternion group $Q_8$ over its centre $\lbrace 1,-1\rbrace$.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: The second case concerns the additive group $\mathbb{Z}/4$ over the subgroup $\lbrace 0,2\rbrace$.

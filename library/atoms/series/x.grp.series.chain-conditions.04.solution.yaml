@@ -36,6 +36,31 @@ references:
 - grp.series.max-and-min-are-independent
 - grp.zoo.q-no-minimal-or-maximal-subgroup
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.series.max-and-min-are-independent
+  capability: apply
+  reason: Its part 1 gives Max for the additive group of integers, and its part 3 gives that Min forces finite order in (a).
+- atom: grp.series.eg-which-groups-satisfy-max-and-min
+  capability: apply
+  reason: Its direct sum of infinitely many copies of $C_2$ has all elements of finite order but fails Min, refuting (b).
+- atom: grp.abelian.subgroups-of-prufer
+  capability: apply
+  reason: Its finite layers are exactly the proper subgroups of $\mathbb{Z}(2^\infty)$ and they ascend for ever, refuting (c).
+- atom: grp.series.chain-conditions-closure
+  capability: apply
+  reason: Its extension statement proves (d), its passage to subgroups proves (g), and it makes the extension $\mathbb{Z}^2$ in (h) satisfy Max.
+- atom: grp.series.false-max-n-passes-to-normal-subgroups.witness
+  capability: apply
+  reason: It gives a group with the normal-subgroup chain condition that has a normal subgroup failing it, refuting (e).
+- atom: grp.series.eg-chain-conditions-in-the-finitary-alternating-group
+  capability: apply
+  reason: It gives the infinite simple group $\mathrm{FAlt}(\mathbb{N})$ with a composition series but no Min, refuting (f).
+- atom: grp.products.direct-product
+  capability: apply
+  reason: It supplies the coordinate subgroup $G\times 1$ of $G\times H$ used in (g) and the product form $\mathbb{Z}^2$ used in (h).
+- atom: grp.series.endomorphisms-under-chain-conditions
+  capability: apply
+  reason: Its first statement turns Max-n for $\mathbb{Z}^2$ into injectivity of every surjective endomorphism, proving (h).
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]] for the witnesses.'

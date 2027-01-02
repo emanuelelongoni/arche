@@ -33,6 +33,19 @@ references:
 - grp.free.finitely-many-subgroups-of-index-n
 - grp.free.homs-from-a-free-group
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.free.homs-from-a-free-group
+  capability: apply
+  reason: It identifies homomorphisms $F_n\to G$ with $n$-tuples and epimorphisms with the tuples that generate $G$.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: A tuple that fails to generate $G$ lies in the proper subgroup it generates, so failures are exactly tuples contained in one proper subgroup.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It supplies the proper subgroups of $C_2$ and $C_4$ between which all failing tuples must lie.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: It lists the three subgroups of order $2$ in $V_4$ and says that any two meet only in $\lbrace e\rbrace$.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]], in the check for $V_4$ only: homomorphisms $F_n \to V_4$ become

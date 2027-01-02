@@ -17,3 +17,19 @@ references:
 - grp.zoo.a5-normal-subgroups
 - grp.zoo.eg-s4-series
 - grp.zoo.s5-normal-subgroups-and-subgroups
+requires:
+- atom: grp.zoo.s5-normal-subgroups-and-subgroups
+  capability: read
+  reason: The theorem lists the normal subgroups of $S_5$ and leaves only the chain through $A_5$.
+- atom: grp.zoo.a5-normal-subgroups
+  capability: apply
+  reason: It gives the simplicity of $A_5$ and that its derived subgroup is itself, so the derived series stops there.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The sequence $S_5>A_5=A_5'=A_5''=\cdots$ is the derived series of $S_5$.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Because this series never reaches $\lbrace e\rbrace$, neither $S_5$ nor $A_5$ satisfies the definition of solvability.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The simple factors appearing in the chain are read through the definition of a simple group.

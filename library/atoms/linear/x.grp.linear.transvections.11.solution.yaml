@@ -27,6 +27,31 @@ references:
 - grp.solvable.abelianisation
 - tech.abelianise
 - x.grp.linear.centres-and-projective-groups.16
+requires:
+- atom: grp.solvable.abelianisation-universal-property
+  capability: apply
+  reason: Every homomorphism from $G$ to an abelian group kills $G'$ and factors through $G/G'$, reducing the count to homomorphisms from $G/G'$.
+- atom: grp.linear.sl-perfect
+  capability: apply
+  reason: It gives $G'=SL_n(\mathbb F_q)$ for the groups in (a) other than $GL_2(\mathbb F_2)$.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The determinant has $SL_n(\mathbb F_q)$ as its kernel and so gives the identification with $\mathbb F_q^\ast$ used in (a) and (b).
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Applied to the determinant it gives $G/G'\cong\mathbb F_q^\ast$.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: It says $\mathbb F_q^\ast$ is the cyclic group $C_{q-1}$, so the number of homomorphisms to $C_m$ is $\gcd(m,q-1)$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It turns the subgroups between $SL_n(\mathbb F_q)$ and $GL_n(\mathbb F_q)$ into subgroups of their quotient.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A cyclic group of order $q-1$ has one subgroup for each divisor, giving four for $q=7$ and one for $q=2$.
+- atom: grp.linear.exceptional-cases-solvable
+  capability: apply
+  reason: Part 4 gives the derived series of $GL_2(\mathbb F_2)$ with orders $6,3,1$, so $GL_2(\mathbb F_2)'$ has order $3$ and the quotient has order $2$.
 annotations:
   technique_note:
   - '[[tech.abelianise]]: homomorphisms to an abelian group are counted on $G/G''$.'

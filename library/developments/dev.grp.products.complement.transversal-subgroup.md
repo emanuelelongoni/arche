@@ -7,6 +7,8 @@ checks: dev.grp.products.complement.transversal-subgroup/checks/
 purpose: >-
   For a reader who knows quotient groups: when the quotient by a normal subgroup can be found again inside the group,
   how this wish leads to the two conditions that define a complement, how to test them, and what a complement gives.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.cosets.quotient-group, capability: apply}
   - {atom: grp.homs.canonical-projection, capability: apply}
@@ -109,6 +111,8 @@ Let $N$ be a subgroup of index two in $G$. Then $N$ is normal, for its left cose
 
 For a complement consists of $e$ and one element $x$ outside $N$. Its square $x^2$ can be only $e$ or $x$, and $x^2 = x$ would give $x = e$. Conversely, if $x \notin N$ and $x^2 = e$, then $\lbrace e, x \rbrace$ is a subgroup, and it has one element in each of the two cosets.
 
+::live grp-cosets/own-points show=carry groups=a3,z4,z6,z8,z12,v4
+
 ::drills index-two
 
 The groups $\mathbb{Z}/8$ and $\mathbb{Z}/2 \times \mathbb{Z}/4$ both have eight elements, and in both $N$ is cyclic of order four. But only in the second has it a complement. So in general the orders do not tell us whether there is a complement.
@@ -159,6 +163,8 @@ Let $H$ be a complement of $N$ in $G$. The map $nh \mapsto h$ is a homomorphism 
 :::
 
 So our wish has been fulfilled. And all complements of $N$ are isomorphic to one another, because each is isomorphic to $G/N$.
+
+::live grp-products/coords
 
 ::drills another-complement
 

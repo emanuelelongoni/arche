@@ -13,6 +13,16 @@ source:
 references:
 - A.xIII.2.9
 - arche.witt.centre-repair
+requires:
+- atom: ring.seq.roman
+  capability: read
+  reason: Part 1 asks for a subring, whose inherited operations and identity are described there.
+- atom: ring.witt.division-literal
+  capability: read
+  reason: Part 2 starts from a division ring, so the unit condition defining it is needed.
+- atom: ring.witt.field
+  capability: read
+  reason: Part 2 asks whether the centre is a field, and that entry states the required division by nonzero elements.
 task:
   parts:
   - x.ring.witt.centre-facts.subring

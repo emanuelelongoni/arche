@@ -23,3 +23,22 @@ source_proof_group:
 references:
 - grp.nilpotent.p-groups-nilpotent
 - grp.solvable.supersolvable-group
+requires:
+- atom: grp.solvable.p-groups-solvable.proof-induct-through-the-centre
+  capability: read
+  reason: The comparison begins with the centre proof, so the reader must know how that proof divides by the centre and inducts on the quotient.
+- atom: grp.solvable.p-groups-solvable.proof-chain-of-normal-subgroups-of-every-order
+  capability: read
+  reason: The comparison contrasts the centre proof with the proof that writes down a chain of normal subgroups, so that proof must be known.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The comparison says that the centre proof works with the centre and that the strongest cited fact is usually proved through the centre.
+- atom: grp.solvable.closure-properties
+  capability: read
+  reason: The comparison notes that the centre proof uses closure of solvable groups under extensions, so that part of the closure theorem is needed.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The chain proof is described as writing down an abelian series, so the relation between abelian series and solvability must be known.
+- atom: grp.pgroups.subgroups-of-every-order
+  capability: read
+  reason: The chain proof borrows the stronger fact that a finite $p$-group has a normal subgroup of every order, whose proof is the cited centre induction.

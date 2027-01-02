@@ -3,7 +3,7 @@ kind: solution
 cluster: techniques
 status: draft
 body: |-
-  *How the choice could be made.* The congruence $n_p \equiv 1 \pmod p$ was proved by the move (Problem 2), but here it is a known theorem to be applied, together with the divisibility of the index. Nothing needs to act.
+  *How the choice could be made.* The congruence $n_p \equiv 1 \pmod p$ is proved by the move, but here it is a known theorem to be applied, together with the divisibility of the index. Nothing needs to act.
 
   **Answer.** $n_2 \in \lbrace 1, 3 \rbrace$ and $n_3 \in \lbrace 1, 4, 16 \rbrace$.
 
@@ -21,6 +21,10 @@ references:
 - grp.sylow.counting
 - grp.sylow.eg-order-twenty
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The solution uses the theorem to restrict $n_2$ to the divisors of $3$ that are odd and $n_3$ to the divisors of $16$ that are $1$ modulo $3$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]].'

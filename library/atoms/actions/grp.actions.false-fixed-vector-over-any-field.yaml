@@ -11,3 +11,10 @@ source:
   first: 338
   last: 348
 references: []
+requires:
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The claim concerns a group acting by invertible linear maps on a vector space, so the notion of a linear representation of the group is required.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The conclusion asks for a non-zero vector fixed by the group, so the definition of a fixed point of an action is used.

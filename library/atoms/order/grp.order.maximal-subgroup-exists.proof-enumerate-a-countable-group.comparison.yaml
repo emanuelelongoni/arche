@@ -26,3 +26,25 @@ source_proof_group:
 references:
 - grp.order.eg-avoiding-one-in-q
 - grp.order.inductive-properties-of-subgroups
+requires:
+- atom: grp.order.maximal-subgroup-exists.proof-chain-of-proper-subgroups
+  capability: read
+  reason: The chain side spends finite generation inside the union step and applies Zorn's lemma to proper subgroups.
+- atom: grp.order.maximal-subgroup-exists.proof-avoid-the-last-generator
+  capability: read
+  reason: The generator-avoiding side reduces the problem to avoiding a single element and is the proof that generalises.
+- atom: grp.order.maximal-subgroup-exists.proof-enumerate-a-countable-group
+  capability: read
+  reason: The enumeration proof replaces Zorn's lemma by a listing and is the third proof compared.
+- atom: grp.order.maximal-subgroup-exists
+  capability: read
+  reason: The comparison concerns the three proofs of the theorem on maximal subgroups of finitely generated groups.
+- atom: grp.order.zorn
+  capability: read
+  reason: Two of the proofs apply Zorn's lemma, and the comparison contrasts that use with a direct listing.
+- atom: grp.order.maximal-with-respect-to
+  capability: read
+  reason: The generator-avoiding proof is described through subgroups maximal with respect to avoiding one element.
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The comparison discusses how the three proofs use finite generation, and the target defines finitely generated groups.

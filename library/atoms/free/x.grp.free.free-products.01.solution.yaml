@@ -23,6 +23,22 @@ references:
 - grp.free.eg-computing-in-f2
 - grp.free.free-product-normal-form
 - grp.free.torsion-in-free-products
+requires:
+- atom: grp.free.free-product
+  capability: apply
+  reason: The products, inverses and conjugation are computed in the free product by concatenating sequences and reducing adjacent letters from the same factor.
+- atom: grp.free.free-product-normal-form
+  capability: apply
+  reason: It allows the reduction steps in the answer to be made in any order and identifies the final reduced sequence.
+- atom: grp.free.cyclically-reduced-sequence
+  capability: apply
+  reason: Part (d) uses the definition to recognise the displayed even-length sequence as cyclically reduced.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: The simplifications using the orders of the cyclic factors, such as $b^2 b^2 = b^4 = b$ and $a^{-1} = a$, are read from the classification of cyclic groups.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The laws combine adjacent powers in the reductions, as in $b^2 b^2 = b^4 = b$ and the collection of $b$ with $b$.
 annotations:
   technique_note:
   - None from the registry. The solution applies the definitions of the product, the inverse and a cyclically

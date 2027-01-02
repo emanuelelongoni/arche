@@ -17,6 +17,28 @@ source:
 references:
 - grp.classification.dihedral-from-inverting-involution
 - grp.free.von-dyck
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $S_3\times C_2$ is handled coordinate by coordinate, so its product construction is needed.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The computations of the orders $6$ and $2$ for the pairs $\rho$ and $\sigma$ use the rule for orders in a direct product.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The elements $\rho$ and $\sigma$ use the permutations $(1\,2\,3)$ and $(1\,2)$ of $S_3$, so the data sheet of $S_3$ is needed.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The proof that $\sigma$ is not a power of $\rho$ separates even first coordinates from the odd permutation $(1\,2)$, so parity of permutations must be known.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The conjugation computation turning the $3$-cycle into its inverse uses the rule for relabelling a cycle by a conjugate.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: The map from $D_6$ to $S_3\times C_2$ exists because the images satisfy the relations, by von Dyck's theorem.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The relations $r^6 = s^2 = e$ and $s r s^{-1} = r^{-1}$ are the relations of $D_6$, whose definition is needed.
 relations:
 - relation: specialises
   target: grp.classification.dihedral-from-inverting-involution

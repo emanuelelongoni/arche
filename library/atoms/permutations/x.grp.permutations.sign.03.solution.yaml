@@ -27,6 +27,22 @@ references:
 - grp.permutations.order-from-cycle-type
 - grp.permutations.sign
 - grp.permutations.sign-of-a-cycle
+requires:
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: It fixes what odd and even mean in terms of the sign values $1$ and $-1$.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Multiplicativity of $\operatorname{sgn}$ gives the calculations for powers, products, squares and conjugates.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: If $\sigma$ has order $d$, then $\sigma^d=e$, which is used in the first proof of (a).
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It makes the cycle lengths divide an odd order in the alternative proof of (a).
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: It makes every cycle of odd length even in that alternative proof.
 annotations:
   technique_note:
   - None from the registry. Each part applies the homomorphism property of [[grp.permutations.sign]] to

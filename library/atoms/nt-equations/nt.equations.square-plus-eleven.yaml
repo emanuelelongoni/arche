@@ -15,6 +15,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: ring.quadratic.integers
+  capability: read
+  reason: The identities involve $58+\sqrt{-11}$, $4+\sqrt{-11}$ and cubes of elements $a+b\sqrt{-11}$ with integer coefficients.
+- atom: ring.quadratic.halves
+  capability: read
+  reason: The factor $(-1-\sqrt{-11})/2$ belongs to the half-integral quadratic ring, which is why a cube there need not be a cube with integer $a,b$.
 relations:
 - relation: same-idea-as
   target: nt.diophantine.square-plus

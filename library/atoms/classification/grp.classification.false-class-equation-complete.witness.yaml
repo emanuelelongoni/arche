@@ -12,3 +12,13 @@ source:
   last: 372
 refutes: grp.classification.false-class-equation-complete
 references: []
+requires:
+- atom: grp.actions.class-equation
+  capability: apply
+  reason: With every element central, the class equation for a group of order $4$ becomes $1 + 1 + 1 + 1$.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: This theorem says that every group of order $4$ is isomorphic to $C_4$ or $V_4$, giving two different groups of the same order.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The witness uses that $C_4$ and $V_4$ are abelian, so every element is central and every class has size $1$.

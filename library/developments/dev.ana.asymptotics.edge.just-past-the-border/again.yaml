@@ -1,0 +1,10 @@
+# For somebody who comes back: one question for each part, and what to compare with.
+- part: Only one side
+  ask: How far beyond a high border $x$ do the values of a bell curve lie on average, and why?
+  say: About $\frac1x$. With $t = x + \frac sx$ the curve, divided by its height at the border, is $e^{-s - s^2/(2x^2)}$. For $x \to \infty$ this tends to $e^{-s}$ and never exceeds it. So by dominated convergence its area and its integral with the factor $s$ both tend to $1$. The mean of $s$ tends to $1$, and the mean of $t - x = \frac sx$ is about $\frac1x$.
+- part: Slope or no slope
+  ask: In $\int_a^b g(t)\,e^{\lambda\varphi(t)}\,dt$ the only highest point of $\varphi$ stands at the left edge $a$, and $g(a) \ne 0$. What is the integral about if $\varphi'(a) = 0$ and $\varphi''(a) < 0$? And if $\varphi'(a) = -\kappa < 0$?
+  say: In the first case it is half of what the same point would give in the middle. In the second case it is about $\frac{g(a)}{\lambda\kappa}e^{\lambda\varphi(a)}$.
+- part: All the other terms
+  ask: What does Watson's lemma say, and why may one integrate the terms to infinity?
+  say: Each term $c\,t^\alpha$ of $f$ at $0$ gives $c\,\frac{\Gamma(\alpha + 1)}{\lambda^{\alpha + 1}}$. What is added far from $0$ is exponentially small.

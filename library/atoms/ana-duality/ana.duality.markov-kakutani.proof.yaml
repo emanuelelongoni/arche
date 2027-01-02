@@ -20,6 +20,19 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: ana.duality.separation
+  capability: read
+  reason: The locally convex topology is read through its seminorms $p$, and $p(T(x)-x)=0$ for all $p$ forces $T(x)=x$.
+- atom: top.tube.fip
+  capability: apply
+  reason: Finitely many compact sets $S_1(K),\ldots,S_k(K)$ meet, so the family of all of them has nonempty intersection.
+- atom: top.sep.closed
+  capability: apply
+  reason: The compact sets $T_{(n)}(K)$ are closed, so finite intersection property applies to their whole family.
+- atom: top.trace.extrema
+  capability: apply
+  reason: On the compact set $K$ the continuous seminorm $p$ has a maximum $c$ of $p(y-z)$.
 proves: ana.duality.markov-kakutani
 parts:
 - id: idea

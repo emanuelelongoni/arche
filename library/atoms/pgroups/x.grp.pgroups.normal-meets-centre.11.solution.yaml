@@ -30,6 +30,31 @@ references:
 - grp.pgroups.subgroups-of-every-order
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: It ensures that $Z(G)$ and the centre of $\bar G$ contain a non-identity element, from which a suitable power giving $z$ or $\bar y$ of order $p$ is taken.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: It shows that every non-identity element of $Z(G)$ has order a power of $p$, so taking a suitable power produces an element of order $p$.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: It justifies taking a suitable power of a non-identity element of $Z(G)$ to obtain $z$ of order $p$.
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: Since $Z_0$ and $\langle \bar y\rangle$ are central subgroups, it makes them normal in $G$ and in $\bar G$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: It supplies the quotient $\bar G=G/Z_0$ and the quotient $N/Z_0$ together with their orders.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It relates the orders of $Z_0$, $G$ and the quotients, giving $|\bar G|=p^{n-1}$ and $|N|=p\cdot p=p^2$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It turns the subgroup $\langle \bar y\rangle$ of $\bar G$ into the normal subgroup $N$ of $G$ containing $Z_0$, with $N/Z_0=\langle \bar y\rangle$.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: It applies to $N$, whose order is $p^2$, to conclude that $N$ is abelian.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]] in (a); [[tech.act-on-normal-subgroup-by-automorphisms]] in (b).'

@@ -1,0 +1,47 @@
+id: lin.plane.tables.proof
+kind: proof
+cluster: lin-plane
+status: draft
+title: Two arrows are enough
+gist: Every arrow is a sum of multiples of two, so its image is known.
+body: |-
+  *The argument*
+
+  *Step 1.* The map of a table is linear. The coordinates $ax+by$ and $cx+dy$ respect sums and multiples of $(x,y)$, because products distribute over sums.
+
+  *Step 2.* Every linear map has exactly one table. Let $T$ be linear, $T(1,0)=(a,c)$ and $T(0,1)=(b,d)$. As $(x,y)=x(1,0)+y(0,1)$, we get $T(x,y)=x(a,c)+y(b,d)$, which is the map of the table with the columns $(a,c)$ and $(b,d)$. Another table has another column, so it moves $(1,0)$ or $(0,1)$ to another place.
+
+  *Step 3.* Lines and grids go where (c) says. A line consists of the points $p+tq$ with a fixed $q\ne0$ and all real $t$. The images are $T(p)+tT(q)$. They form a line, or the point $T(p)$ if $T(q)=0$. The square with the lower left corner $(m,n)$ goes to the parallelogram with the corner $m\,T(1,0)+n\,T(0,1)$ and the sides $T(1,0)$ and $T(0,1)$. Write $u=T(1,0)$ and $v=T(0,1)$, and let them not lie on one line through $0$. For every point $P$ of the plane the line through $P$ in the direction of $v$ is not parallel to the line of $u$. So it meets that line in exactly one point $xu$, and $P-xu=yv$ for exactly one $y$. Hence every point is $xu+yv$ for exactly one pair $(x,y)$, and these parallelograms cover the plane.
+
+  *Step 4.* The tables in the list are right. In each case the map is linear, and one looks where $(1,0)$ and $(0,1)$ go. A turn respects sums since it carries the parallelogram of a sum to a parallelogram, and multiples, since it turns the whole line of an arrow and keeps lengths. The product $(a+bi)(x+iy)$ carries $1$ to $a+bi$ and $i$ to $-b+ai$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/tables.yaml
+  original: true
+references: []
+proves: lin.plane.tables
+requires:
+- atom: set.complex.numbers
+  capability: apply
+  reason: Calculate where the product with $a+bi$ carries $1$ and $i$.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Sums and multiples
+  output: The map of a table is linear.
+- id: s2
+  title: Two images decide
+  output: Every linear map has exactly one table.
+  after:
+  - s1
+- id: s3
+  title: Lines and squares
+  output: Lines and grids go where (c) says.
+  after:
+  - s2
+- id: s4
+  title: The list
+  output: The tables in the list are right.
+  after:
+  - s2

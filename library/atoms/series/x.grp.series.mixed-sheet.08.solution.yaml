@@ -43,6 +43,31 @@ references:
 - tech.pass-through-a-characteristic-subgroup
 - x.grp.series.composition-factors-in-practice.10
 - x.grp.series.groups-with-operators.09
+requires:
+- atom: grp.series.special-cases-of-operators
+  capability: apply
+  reason: It identifies the four columns with $l(G)$, $\operatorname{cl}(G)$, $\operatorname{ch}(G)$ and chains of fully invariant subgroups.
+- atom: grp.series.eg-characteristic-series-of-small-groups
+  capability: apply
+  reason: It gives the characteristic subgroups of $D_4$ and $Q_8$ used to read off their values.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: It supplies that every square in $D_4$ is $e$ or $r^2$ and the subgroup $\langle r^2,s\rangle$ used in the endomorphism sending $r$ to $s$.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: It shows that $Z=\lbrace\pm1\rbrace$ is exactly the set of squares in $Q_8$, so $Z$ is fully invariant.
+- atom: grp.zoo.a4
+  capability: apply
+  reason: It gives the normal subgroups $1,V_4,A_4$ and that $V_4$ consists of the elements with $x^2=e$.
+- atom: grp.series.eg-reading-the-lattice-of-normal-subgroups
+  capability: apply
+  reason: It supplies the normal subgroups of $D_6$ from which its characteristic subgroups are selected.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: It gives the normal form and multiplication in $D_6$, so that $\langle r^2\rangle$ is the set of elements with $x^3=e$ and the calculation of $f$ can be followed.
+- atom: grp.order.product-of-coprime-lattices
+  capability: apply
+  reason: Because $|V|$ and $|T|$ are coprime, it gives $X=(X\cap V)\times(X\cap T)$ for every subgroup $X$ of $C_6\times C_2=V\times T$.
 annotations:
   technique_note:
   - '[[tech.pass-through-a-characteristic-subgroup]]: subgroups defined by a property of their elements

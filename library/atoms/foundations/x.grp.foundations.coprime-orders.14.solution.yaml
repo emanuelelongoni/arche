@@ -15,8 +15,8 @@ source:
 solves: x.grp.foundations.coprime-orders.14
 techniques:
 - atom: tech.compute-order-as-lcm
-  citation: '[[tech.compute-order-as-lcm]]: an element of a product is a sum of two commuting elements
-    whose cyclic subgroups meet only in the identity.'
+  citation: '[[tech.compute-order-as-lcm]]: an element of a product is a sum of two commuting elements whose cyclic
+    subgroups meet only in the identity.'
 references:
 - grp.foundations.order-divides-group-order
 - grp.foundations.order-of-commuting-product
@@ -24,10 +24,34 @@ references:
 - grp.products.crt
 - grp.products.direct-product
 - tech.compute-order-as-lcm
+requires:
+- atom: grp.foundations.order-of-commuting-product
+  capability: apply
+  reason: Part 4 applies to the commuting summands $(x,0)$ and $(0,y)$ whose generated subgroups meet only in $(0,0)$, giving $|(x,y)|=\operatorname{lcm}(|x|,|y|)$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The direct reading uses that $k(x,y)=(kx,ky)=(0,0)$ exactly when $|x|$ and $|y|$ divide $k$.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: It supplies the groups $\mathbb{Z}/m$ and $\mathbb{Z}/n$ of orders $m$ and $n$ to which the divisibility of element orders is applied.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: It gives $|x|$ divides $m$ and $|y|$ divides $n$, so both divide $L$ and every element order divides $L$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Part 2 is used to say that a finite group of order $mn$ is cyclic exactly when it has an element of order $mn$.
+- atom: ring.gcd.product
+  capability: apply
+  reason: It gives $L=mn/\gcd(m,n)$ for the positive integers $m$ and $n$, which decides when $L=mn$.
 annotations:
   technique_note:
-  - '[[tech.compute-order-as-lcm]]: an element of a product is a sum of two commuting elements whose cyclic
-    subgroups meet only in the identity.'
+  - '[[tech.compute-order-as-lcm]]: an element of a product is a sum of two commuting elements whose cyclic subgroups
+    meet only in the identity.'
   related_uses:
-  - '[[grp.products.direct-product]], where this is the rule for orders in any product of two groups;
-    [[grp.products.crt]]; Exercise 15.'
+  - '[[grp.products.direct-product]], where this is the rule for orders in any product of two groups; [[grp.products.crt]];
+    Exercise 15.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B12.lean
+  declaration: Arche.Lessons.Sol.L1.B12.productOfCyclic
+  scope: For all m, n at least 1, the order of a pair is the lcm of the orders, the largest order is lcm(m,n), and
+    Z/m x Z/n is cyclic exactly when gcd(m,n) = 1.

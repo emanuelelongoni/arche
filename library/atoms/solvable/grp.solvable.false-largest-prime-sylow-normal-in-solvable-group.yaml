@@ -12,3 +12,13 @@ source:
   last: 551
 references:
 - grp.solvable.supersolvable-sylow-tower
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The finite group in the claim is assumed solvable, so the definition of a solvable group is part of the hypothesis.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The hypothesis singles out the Sylow subgroup for the largest prime dividing the group order, so the definition of a Sylow subgroup is used.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion asserts that this Sylow subgroup is normal, so the normality condition is directly at issue.

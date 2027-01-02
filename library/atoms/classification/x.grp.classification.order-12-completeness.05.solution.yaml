@@ -56,6 +56,22 @@ references:
 - tech.classify-actions-up-to-equivalence
 - tech.compute-order-as-lcm
 - tech.recognise-a-dihedral-group
+requires:
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: Since $x$ and $y$ commute and have order $2$, the calculation uses $x'^2 = x^2 y^2 = e$.
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: Conjugating powers gives $x a^2 x^{-1} = (x a x^{-1})^2$, which shows that the element $x' = xy$ fixes $a$.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: The commuting elements $a$ and $x'$ have orders $3$ and $2$, so their product $\rho = a x'$ has order $6$.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The computation of $\sigma \rho \sigma^{-1}$ uses $(x' a)^{-1} = a^{-1} x'^{-1}$ and $(a x')^{-1} = \rho^{-1}$.
+- atom: grp.classification.dihedral-from-inverting-involution
+  capability: apply
+  reason: A group of order $12 = 2 \cdot 6$ with an element $\rho$ of order $6$ and an involution $\sigma$ with $\sigma \rho \sigma^{-1} = \rho^{-1}$ is isomorphic to $D_6$.
 annotations:
   technique_note:
   - '[[tech.choose-better-generators]] in the first step: the generator $x$ is replaced by $xy$, so that

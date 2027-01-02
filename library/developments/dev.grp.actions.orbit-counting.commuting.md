@@ -7,6 +7,8 @@ purpose: >-
   For a reader who knows conjugacy classes and centralisers: why the chance that two elements of a finite group commute
   is the number of classes divided by the order, why it is never strictly between five eighths and one, and why only
   finitely many finite groups have a given number of classes.
+raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: grp.actions.orbit-counting, capability: apply}
   - {atom: grp.cosets.class-size-is-index, capability: apply}
@@ -49,6 +51,8 @@ $$\frac{k}{|G|} .$$
 :::atom grp.actions.commuting-pairs.proof-orbit-counting-for-conjugation | The average, seen again
 Let $G$ act on itself by conjugation. The orbits are the $k$ classes. An element $x$ fixes $y$ if $xyx^{-1} = y$, that is, if $x$ and $y$ commute. So the number of commuting pairs is the sum over all $x$ of the number of points that $x$ fixes. The number of orbits is the average number of fixed points. So this sum is $k|G|$.
 :::
+
+::proofs two-proofs
 
 The symmetries of the square have five classes: $\lbrace e \rbrace$, the half turn, the two quarter turns, the two reflections in the diagonals, and the other two reflections. And $\frac{5 \cdot 8}{64} = \frac58$.
 
@@ -193,10 +197,12 @@ For $k = 3$ the bound is reached, by $S_3$. For $k = 4$ it is far away. The larg
 :::pause
 We have always said "finite". Where did we use it in this last part?
 +++
-We divided by $|G|$. For infinite groups the equation has no meaning. We used it again when we said that there are only finitely many ways to fill a multiplication table. And without the word "finite" the number of classes gives no bound for the order: it is known that there are infinite groups in which all elements except $e$ are conjugate, so that there are only two classes.
+We divided by $|G|$. For infinite groups the equation has no meaning. We used it again when we said that there are only finitely many ways to fill a multiplication table. And without the word "finite" the number of classes gives no bound for the order: [there are infinite groups](/atom/x.grp.trees.two-classes) in which all elements except $e$ are conjugate, so that there are only two classes.
 :::
 
 ::drills read-the-equation
+
+::live grp-actions/ones
 
 ## What to take with you
 

@@ -29,3 +29,22 @@ source:
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.actions.stabilisers-conjugate
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The example first checks that the rotations carrying the cube to itself form a group under composition.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The count begins by showing that the orbit of the top face is all six faces.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The rotations that carry a face, a vertex or an edge to itself form its stabiliser, whose size is computed.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: It gives $|G| = 6 \times 4 = 24$ from the orbit and stabiliser of a face, and then the orbit sizes $8$ and $12$.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The example concludes that the actions on the vertices and on the edges are transitive.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: It shows that every vertex, and every edge, has a stabiliser of the same size as the one computed.

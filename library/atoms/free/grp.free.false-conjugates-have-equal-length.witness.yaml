@@ -12,3 +12,16 @@ source:
   last: 500
 refutes: grp.free.false-conjugates-have-equal-length
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The witness consists of the two elements $a$ and $bab^{-1}$ in the free group $F(a,b)$.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The word $bab^{-1}$ must be recognised as reduced in order to have length $3$.
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The claim compares the lengths $1$ and $3$ of the reduced words for $a$ and $bab^{-1}$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The element $bab^{-1}$ is a conjugate of $a$ by $b$, as in the definition of conjugate elements.

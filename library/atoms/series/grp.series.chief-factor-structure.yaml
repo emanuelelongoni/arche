@@ -21,6 +21,34 @@ source:
 references:
 - grp.series.minimal-normal-subgroup
 - grp.solvable.chief-factors-elementary-abelian
+requires:
+- atom: grp.series.chief-series
+  capability: read
+  reason: The theorem describes the factors of chief series and how $G$ acts on them.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: In case (A) the factor $H/K$ is an elementary abelian $p$-group.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Case (A) regards $H/K$ as a vector space over $\mathbb{F}_p$ and speaks of its subspaces.
+- atom: lin.maps.linear
+  capability: read
+  reason: In case (A) each element of $G$ acts on $H/K$ as an invertible linear map.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: In both cases the factor is a product of copies of a simple group.
+- atom: grp.products.internal-product-of-many
+  capability: read
+  reason: Case (B) writes $H/K$ as the internal direct product of subgroups $T_1,\dots,T_k$.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: Case (B) says that the $T_j$ are all the minimal normal subgroups of the group $H/K$.
+- atom: grp.series.composition-series
+  capability: read
+  reason: Part 2 refines a chief series to a composition series of $G$.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: Part 3 counts the composition factors of $G$ and its composition length $l(G)$.
 relations:
 - relation: uses
   target: grp.series.abelian-or-centreless-minimal-normal

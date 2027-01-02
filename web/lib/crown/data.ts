@@ -2,8 +2,9 @@
 import { inquiries, links, pageOf, plan, type Inquiry } from "../inquiries";
 import { developments } from "../developments";
 import { inline, plainText } from "../render";
+import { subjects as subjectPages, written, writtenArc, writtenTurn, type Treatise } from "../treatises";
 import { layCrown, type Tie } from "./layout";
-import { clearing, type CrownIn, type InquiryIn } from "./types";
+import { clearing, type CrownIn, type InquiryIn, type PageIn } from "./types";
 
 const g = globalThis as typeof globalThis & { __archeCrown?: CrownIn };
 
@@ -47,18 +48,20 @@ function gatherTies(at: Map<string, number>): Tie[] {
   return [...ties.values()];
 }
 
+const pageIn = (t: Treatise | undefined, dir: string): PageIn | null => (t ? { title: plainText(t.title), question: plainText(t.question), href: `/${dir}/${t.name}` } : null);
+
 export function crownData(): CrownIn {
   if (g.__archeCrown) return g.__archeCrown;
   const { trees, arcs, turns } = plan();
   const all = inquiries();
   const at = new Map(all.map((q, i) => [q.name, i]));
   const high = heights(all);
-  const treatises = trees.flatMap((t, subject) => t.treatises.map((s) => ({ s, t, subject })));
-  const home = new Map(treatises.flatMap(({ s, subject }, treatise) => s.inquiries.map((q) => [q.id, { subject, treatise }] as const)));
+  const parts = trees.flatMap((t, subject) => t.treatises.map((s) => ({ s, subject })));
+  const home = new Map(parts.flatMap(({ s, subject }, part) => s.inquiries.map((q) => [q.id, { subject, part }] as const)));
   const units = all.map((q): InquiryIn => ({
     ...home.get(q.name)!,
     id: q.name,
-    title: q.designed ? plainText(q.title) : null,
+    title: q.designed || q.chapters.length ? plainText(q.title) : null,
     question: plainText(q.question),
     size: q.members.length,
     height: Math.round(high.get(q.name)! * 10) / 10,
@@ -68,7 +71,7 @@ export function crownData(): CrownIn {
     }),
   }));
   const ties = gatherTies(at);
-  const subjects = trees.map((t) => ({ id: t.id, title: t.title, about: plainText(t.shape), href: `/plan/${t.id}` }));
+  const subjects = trees.map((t) => ({ id: t.id, title: t.title, about: plainText(t.shape), href: `/plan/${t.id}`, page: pageIn(subjectPages().get(t.id), "subject") }));
   const round = (v: number) => Math.round(v * 1e4) / 1e4;
   const lay = (tall: boolean) => {
     const laid = layCrown({ units, ties, subjects: subjects.length, clearings: subjects.map((s) => clearing(s.title, tall)) });
@@ -76,11 +79,11 @@ export function crownData(): CrownIn {
   };
   return (g.__archeCrown = {
     subjects,
-    treatises: treatises.map(({ s, t }) => ({ id: s.id, title: plainText(s.title), about: plainText(s.about), href: `/plan/${t.id}#${s.id}` })),
+    parts: parts.map(({ s }) => ({ id: s.id, title: plainText(s.title), about: plainText(s.about), page: pageIn(written(s.id), "treatise") })),
     inquiries: units,
     links: ties.map((t) => [t.from, t.to, t.weight, t.need ? 1 : 0]),
-    ideas: arcs.map((a) => ({ id: a.id, title: plainText(a.title), about: plainText(a.idea), steps: a.steps.map(([name, says]) => ({ at: at.get(name)!, says: plainText(says) })) })),
-    questions: turns.map((u) => ({ id: u.id, title: plainText(u.title), about: plainText(u.question), steps: [u.root, ...u.through].map((name) => ({ at: at.get(name)!, says: "" })) })),
+    ideas: arcs.map((a) => ({ id: a.id, title: plainText(a.title), about: plainText(a.idea), page: pageIn(writtenArc(a.id), "arc"), steps: a.steps.map(([name, says]) => ({ at: at.get(name)!, says: plainText(says) })) })),
+    questions: turns.map((u) => ({ id: u.id, title: plainText(u.title), about: plainText(u.question), page: pageIn(writtenTurn(u.id), "atlas"), steps: [u.root, ...u.through].map((name) => ({ at: at.get(name)!, says: "" })) })),
     home: lay(false),
     tall: lay(true),
   });

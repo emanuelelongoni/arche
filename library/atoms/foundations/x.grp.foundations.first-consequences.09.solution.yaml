@@ -18,23 +18,45 @@ solves: x.grp.foundations.first-consequences.09
 techniques:
 - atom: tech.compare-sizes-to-force-equality
   citation: '[[tech.compare-sizes-to-force-equality]] in the remark on finite monoids: an injective translation
-    of a finite set is onto. Part (a) uses none from the registry: it takes the standard monoid of all
-    maps of $\mathbb{N}$ and computes in it, and part (b) applies [[grp.foundations.one-sided-axioms]]
-    directly.'
+    of a finite set is onto. Part (a) uses none from the registry: it takes the standard monoid of all maps of $\mathbb{N}$
+    and computes in it, and part (b) applies [[grp.foundations.one-sided-axioms]] directly.'
 references:
 - grp.foundations.finite-cancellative-monoid
 - grp.foundations.inverse-in-a-monoid-unique.proof-bracket-three-factors-two-ways
 - grp.foundations.one-sided-axioms
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.foundations.eg-maps-of-a-set-under-composition
+  capability: apply
+  reason: Part (a) uses the monoid of all maps from the natural numbers to itself under composition as its example.
+- atom: grp.foundations.monoid
+  capability: read
+  reason: The argument about a finite monoid and the definition of the identity $e$ in part (b) use the monoid axioms.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: The notions of left inverse, right inverse and two-sided inverse are used throughout parts (a) and (b).
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: In a finite monoid the injective map sending $x$ to $ax$ is therefore onto.
+- atom: grp.foundations.inverse-in-a-monoid-unique.proof-bracket-three-factors-two-ways
+  capability: apply
+  reason: The equality $c=b$ at the end of the finite argument rests on the left-right inverse argument linked here.
+- atom: grp.foundations.one-sided-axioms
+  capability: apply
+  reason: 'Part (b) uses the right-hand version: a monoid whose every element has a right inverse must be a group.'
 annotations:
   technique_note:
-  - '[[tech.compare-sizes-to-force-equality]] in the remark on finite monoids: an injective translation
-    of a finite set is onto. Part (a) uses none from the registry: it takes the standard monoid of all
-    maps of $\mathbb{N}$ and computes in it, and part (b) applies [[grp.foundations.one-sided-axioms]]
-    directly.'
+  - '[[tech.compare-sizes-to-force-equality]] in the remark on finite monoids: an injective translation of a finite
+    set is onto. Part (a) uses none from the registry: it takes the standard monoid of all maps of $\mathbb{N}$
+    and computes in it, and part (b) applies [[grp.foundations.one-sided-axioms]] directly.'
   related_uses:
-  - 'The invertible elements of a monoid and the monoid of all maps of a set are in the first two lessons
-    of this cluster (`grp.foundations.invertible-element`, `grp.foundations.eg-bijections-of-a-set`).
-    The shift $s$ is the standard example of an operator with a one-sided inverse: written as an infinite
-    matrix it shows that $AB = I$ need not imply $BA = I$, while for $n \times n$ matrices over a field
-    it does, by a dimension argument that plays the part that finiteness plays in [[grp.foundations.finite-cancellative-monoid]].'
+  - 'The invertible elements of a monoid and the monoid of all maps of a set are in the first two lessons of this
+    cluster (`grp.foundations.invertible-element`, `grp.foundations.eg-bijections-of-a-set`). The shift $s$ is the
+    standard example of an operator with a one-sided inverse: written as an infinite matrix it shows that $AB =
+    I$ need not imply $BA = I$, while for $n \times n$ matrices over a field it does, by a dimension argument that
+    plays the part that finiteness plays in [[grp.foundations.finite-cancellative-monoid]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B18.lean
+  declaration: Arche.Lessons.Sol.L1.B18.first09
+  scope: The shift on the natural numbers has a left inverse and no right inverse, in a finite monoid a left inverse
+    is a right inverse, and a monoid with all right inverses has two-sided inverses.

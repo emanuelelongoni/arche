@@ -1,0 +1,19 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Make zeros
+  ask: 'The determinant is a sum of $n!$ terms. Why does nobody add them up for a large matrix over a field?'
+  say: 'Adding a multiple of one row to another does not change the determinant, and an exchange of two rows changes the sign. With such steps one makes
+    zeros below the diagonal, and then the determinant is the product of the diagonal. This takes about $\frac{n^3}3$ multiplications and divisions.'
+- part: A matrix of powers
+  ask: 'Why is the determinant of a matrix of powers the product of the differences, and what follows for polynomials over a field?'
+  say: 'The columns hold the values of $1, X, X^2, \dots$ at the points $x_1, \dots, x_n$. One may replace $X^k$ by $(X - x_1)\cdots(X - x_k)$ without changing
+    the determinant, and then the matrix is triangular. For $n$ different points of a field the product is not $0$. So any $n$ values at them belong to
+    exactly one polynomial of degree less than $n$, the polynomial $0$ included.'
+- part: A way through a larger space
+  ask: 'Let $A$ have $m$ rows and $n$ columns, and $B$ have $n$ rows and $m$ columns. What takes the place of $\det A \cdot \det B$ in $\det(AB)$?'
+  say: 'A sum over all choices of $m$ of the $n$ numbers: the determinant of these columns of $A$, times the determinant of these rows of $B$. When one
+    multiplies out, all terms with a repeated column of $A$ are $0$. For $m > n$ there is no choice, and the determinant is $0$. For two vectors in space
+    it says that the square of an area is the sum of the squares of its three shadows on the coordinate planes.'
+- part: In the other order
+  ask: 'How can one find the determinant of a matrix of size $20$ with $2$ on the diagonal and $1$ elsewhere without paper?'
+  say: 'It is $I_{20} + uu^{\mathsf T}$ for the column $u$ of twenty ones. As $\det(I_m + AB) = \det(I_n + BA)$, one may exchange the order, and $1 + u^{\mathsf
+    T}u = 21$ is left. The equation comes from one matrix with four blocks, whose determinant is computed in two ways.'

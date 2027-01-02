@@ -24,3 +24,19 @@ references:
 - grp.free.free-equivalence-by-reduced-form
 - grp.free.free-product
 - grp.free.reduced-words-form-a-group
+requires:
+- atom: grp.free.reduced-words.proof-van-der-waerden-action
+  capability: read
+  reason: The comparison pairs the letter-action proof with the walk proof as finding an invariant that can be read off.
+- atom: grp.free.reduced-words.proof-walk-in-the-tree
+  capability: read
+  reason: The comparison describes this proof as reading the word as a walk in the tree and drawing the action.
+- atom: grp.free.reduced-words.proof-diamond-lemma
+  capability: read
+  reason: The comparison describes the rejoining proof as using no model and as the confluence lemma in a special case.
+- atom: grp.free.reduced-words.proof-cancel-the-last-insertion
+  capability: read
+  reason: The comparison describes the insertion-removing proof as the only one handling insertions directly and proving a stronger statement.
+- atom: grp.free.free-equivalence-by-reduced-form
+  capability: read
+  reason: The final comparison says the other three proofs reach the stronger statement only together with this equivalence theorem.

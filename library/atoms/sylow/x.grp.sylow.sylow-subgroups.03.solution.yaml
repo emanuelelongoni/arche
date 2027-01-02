@@ -27,6 +27,34 @@ references:
 - grp.sylow.normal-iff-unique
 - grp.sylow.normal-sylow-index
 - tech.show-normal-by-uniqueness
+requires:
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: In part (a) abelianness makes every element commute with every element of a subgroup, so $gHg^{-1}=H$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conjugation condition $gHg^{-1}=H$ for every $g$ shows that every subgroup of an abelian group, in particular every Sylow $p$-subgroup, is normal.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Normality of a Sylow $p$-subgroup is converted into $n_p(G)=1$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (b) uses the group $Q_8$ of order $8$ as its counterexample.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The relations $ij=k$ and $ji=-k$ show that $Q_8$ is not abelian.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The proof distinguishes the $2$-subgroups and $3$-subgroups of $Q_8$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem forces an odd-prime $p$-subgroup of the order-$8$ group to be trivial.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The whole group is the unique maximal $2$-subgroup and the trivial subgroup is the unique Sylow subgroup for odd $p$.
+- atom: grp.sylow.counting
+  capability: read
+  reason: The conclusions are the counts $n_2(G)=1$ and $n_p(G)=1$.
 annotations:
   technique_note:
   - '[[tech.show-normal-by-uniqueness]], in the passage from $n_p = 1$ to a normal Sylow subgroup in the

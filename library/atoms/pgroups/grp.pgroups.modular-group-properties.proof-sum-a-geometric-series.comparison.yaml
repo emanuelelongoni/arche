@@ -17,3 +17,19 @@ source_proof_group:
 - grp.pgroups.modular-group-properties.proof-p-th-powers-in-class-two
 - grp.pgroups.modular-group-properties.proof-sum-a-geometric-series
 references: []
+requires:
+- atom: grp.pgroups.modular-group-properties
+  capability: read
+  reason: The comparison concerns part $2$ and the symbol $w$, which this statement introduces for the central commutator.
+- atom: grp.pgroups.modular-group-properties.proof-p-th-powers-in-class-two
+  capability: read
+  reason: This is the central-commutator proof that books the cost as a power of $w$.
+- atom: grp.pgroups.modular-group-properties.proof-sum-a-geometric-series
+  capability: read
+  reason: This is the geometric-series proof that books the cost in the exponent of $x$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The central-commutator proof requires commutators to be central, which is the contrast with the geometric-series proof.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The proofs and the contrast about central commutators require the notion of a commutator, including the one denoted by $w$.

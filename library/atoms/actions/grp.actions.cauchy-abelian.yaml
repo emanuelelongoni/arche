@@ -11,6 +11,13 @@ source:
   first: 159
   last: 163
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The hypothesis refers to a prime dividing $|G|$, the order of the finite group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The conclusion asks for an element of order $p$, so the order of an element must be understood.
 relations:
 - relation: specialises
   target: grp.abelian.converse-of-lagrange

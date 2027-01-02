@@ -11,3 +11,10 @@ source:
   first: 372
   last: 384
 references: []
+requires:
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The hypothesis $gHg^{-1}$ contained in $H$ concerns the conjugate subgroup of $H$ by $g$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The conclusion that $g$ normalises $H$ means that conjugation by $g$ carries $H$ onto itself.

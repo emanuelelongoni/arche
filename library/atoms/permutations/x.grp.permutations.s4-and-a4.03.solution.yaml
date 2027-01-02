@@ -26,6 +26,31 @@ references:
 - grp.permutations.klein-four-in-s4
 - grp.permutations.normal-subgroups-of-s4
 - tech.combine-all-conjugates
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The first part uses that a normal subgroup contains every conjugate of each of its elements.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The whole class of the double transposition is read off from the criterion for conjugacy by cycle type.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: The set $V$ is known to be a normal subgroup containing that class.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: The smallest subgroup containing the double transposition is its set of powers, which here has two elements because the element squares to the identity.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The conjugate of the double transposition by the displayed transposition is computed by relabelling its cycle entries.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: The later parts locate the smallest normal subgroup in the listed chains of normal subgroups of $S_4$ and $A_4$.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: Deciding membership in $A_4$ uses that $3$-cycles are even while transpositions and $4$-cycles are odd.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The notation $A_4$ denotes the even permutations, which determines which of these elements lie in it.
 annotations:
   technique_note:
   - '[[tech.combine-all-conjugates]].'

@@ -15,6 +15,16 @@ source:
   last: 198
 references:
 - grp.classification.cyclic-orders
+requires:
+- atom: grp.extensions.metacyclic-group
+  capability: read
+  reason: The first clause concludes that every group of order $N$ is a Z-group, so the notion of a Z-group is needed.
+- atom: grp.cosets.euler-phi
+  capability: read
+  reason: The statement uses Euler's function in the condition $\gcd(N,\varphi(N))=1$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The second clause asks when every group of order $N$ is cyclic.
 relations:
 - relation: equivalent-to
   target: grp.classification.cyclic-orders

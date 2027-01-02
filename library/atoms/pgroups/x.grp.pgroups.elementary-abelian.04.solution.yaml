@@ -18,6 +18,19 @@ references:
 - grp.foundations.exponent-two-abelian
 - grp.pgroups.false-exponent-p-abelian
 - grp.zoo.elementary-abelian
+requires:
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: It gives $(xy)^{-1}=y^{-1}x^{-1}$, the middle equality relied on in line (S).
+- atom: grp.foundations.inverse-in-a-monoid-unique
+  capability: apply
+  reason: When $g^3=e$, it identifies the inverse of $g$ as $g^2$, showing why line (U) fails for $3$.
+- atom: grp.pgroups.false-exponent-p-abelian.witness
+  capability: apply
+  reason: The witness gives the Heisenberg group of order $27$ in which every cube is $e$ and which is not abelian, so no rearrangement saves the argument.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Line (R) would yield only one central element, so the notion of the centre is used in rejecting that line.
 annotations:
   technique_note:
   - None from the registry. The proof unwinds the definition of the inverse.

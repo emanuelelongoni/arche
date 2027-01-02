@@ -19,3 +19,10 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.homs.butterfly-configuration
+  capability: read
+  reason: The quoted proof uses the subgroup $C$ and the notation $L_0 = A_0(A \cap B_0)$ and $K = (A_0 \cap B)(A \cap B_0)$ of a butterfly configuration.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Step 1 forms the set product $A_0(A \cap B_0)$ and step 2 claims to intersect it with $C$, so the product of two subgroups must be understood.

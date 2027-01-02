@@ -4,8 +4,8 @@ cluster: linear
 status: draft
 refutes: grp.linear.false-even-orthogonal-groups-split
 title: The orthogonal group of the plane
-gist: Minus the identity is a rotation by half a turn, so it lies in SO(2), and O(2) is not even isomorphic
-  to a product of SO(2) with a group of order 2.
+gist: Minus the identity is a rotation by half a turn, so it lies in SO(2), and O(2) is not even isomorphic to a
+  product of SO(2) with a group of order 2.
 body: |-
   *The witness*
 
@@ -28,8 +28,8 @@ parts:
 requires:
 - atom: grp.products.direct-factor
   capability: apply
-  reason: The witness shows that the second and third conditions in the definition of an internal direct
-    product fail.
+  reason: The witness shows that the second and third conditions in the definition of an internal direct product
+    fail.
 - atom: grp.linear.rotation-reflection-rules
   capability: apply
   reason: Rule (R3) shows that a reflection and a quarter turn of the plane do not commute.
@@ -44,3 +44,9 @@ source:
   path: library/migration/source/blueprint/grp.linear.yaml
   first: 665
   last: 665
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B7.lean
+  declaration: Arche.Lessons.Sol.L4.B7.evenOrthogonal
+  scope: -I is the rotation by pi and lies in SO(2), both the intersection and product conditions fail, O(2) is
+    not abelian while SO(2) is, and O(n) is not isomorphic to SO(n) x C_2 for every even n at least 1 (that is,
+    at least 2). The determinant remarks on plus and minus B are proved for odd and even n.

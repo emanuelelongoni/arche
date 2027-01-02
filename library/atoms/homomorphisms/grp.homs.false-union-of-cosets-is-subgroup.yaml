@@ -15,6 +15,16 @@ source:
   first: 364
   last: 372
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim starts with a normal subgroup $N$ of a group $G$, so the notion of a normal subgroup is used.
+- atom: grp.cosets.coset
+  capability: read
+  reason: It speaks of arbitrary unions of cosets of $N$ and of a union that contains $N$ itself.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The conclusion asserts that such a union is a subgroup of $G$, so the subgroup notion is used.
 title: A union of cosets containing $N$ is a subgroup (false)
 gist: Being a union of cosets that includes $N$ is necessary for a subgroup to be a preimage from $G/N$, and it is not sufficient.
 parts:

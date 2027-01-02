@@ -18,3 +18,22 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The question concerns conjugacy classes inside normal subgroups of a finite $p$-group.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $N$ is assumed normal, and every normal subgroup is examined in part (a).
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The number $k_G(N)$ counts conjugacy classes of $G$ that lie inside $N$.
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: The groups $H_3$ and $H_5$ are instances of the Heisenberg group $H_p$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (a) also asks for the values of $k_G(N)$ on every normal subgroup of $D_4$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The intersection $N\cap Z(G)$ appears in the requested bound in part (c).

@@ -1,0 +1,19 @@
+id: set.complex.false-roots.witness
+kind: witness
+cluster: set-complex
+status: draft
+title: Minus one times minus one
+gist: Already the numbers one and minus one do not allow such a choice.
+body: |-
+  Suppose there were such a choice. With $a=b=1$ we get $\sqrt1\,\sqrt1=\sqrt1$. The left side is $1$, so $\sqrt1=1$. With $a=b=-1$ we get $\sqrt{-1}\,\sqrt{-1}=\sqrt{(-1)(-1)}=\sqrt1=1$. But the left side is the square of $\sqrt{-1}$, which is $-1$.
+
+  So the calculation $-1=\sqrt{-1}\,\sqrt{-1}=\sqrt{(-1)(-1)}=\sqrt1=1$ breaks at the second sign of equality. For real numbers $a,b\ge0$ the roots that are not negative do respect products.
+source:
+  path: docs/proposals/levels/designs/quarter-turns.yaml
+  original: true
+references: []
+refutes: set.complex.false-roots
+requires:
+- atom: set.complex.numbers
+  capability: read
+  reason: The number $-1$ has a square root.

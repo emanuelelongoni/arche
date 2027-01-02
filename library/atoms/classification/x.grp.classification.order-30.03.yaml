@@ -18,3 +18,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis names a subgroup of index $2$, so the meaning of its index and the partition into two cosets is needed.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The third claim asks whether every element outside the subgroup is an involution.

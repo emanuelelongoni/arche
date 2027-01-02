@@ -234,7 +234,7 @@ A sequence taken as one series can undergo operations that make no sense for its
    - *Needs* [What does a recurrence know about its solutions?](#series-memory): A linear recurrence is a fraction.
    - *Needs* [What can one read off a denominator?](#generating): The numbers for three coins.
    - *Leads to* [How many lattice points are there?](geometry.md#lattice-points): To pay an amount is to find a point with whole coordinates in a segment, a triangle or a body with more corners. That every kind of coin is used means that the point lies inside. These corners need not be whole. For polygons with whole corners, does a negative number count the points inside too?
-   - *For the writer:* One finds $0$ five times and then $1,1,2,3,4,5,7$, the beginning of the sequence again. The step backwards solves the rule for $a_{n-6}$, and this needs that its coefficient is not $0$. The wrong turn is to write the whole sequence, with both ends open, as one series. For the sequence with all terms $1$ the right half is $\frac1{1-X}$ and the left half $\frac1{X-1}$, so the sum is $0$, which is absurd. It breaks at a division. The series with both ends open may be multiplied by $1-X$, and the product is $0$, but $1-X$ has no inverse there. What remains true is the theorem. Both halves are the same fraction up to the sign. The heart is the second step of its proof. For each $n$ the recurrence is a sum equal to zero, and the two halves see complementary parts of it. Then the coins. Each factor $\frac1{1-X^a}$ becomes $-\frac{X^a}{1-X^a}$, which is a coin paid in advance. For two coins without a common divisor greater than $1$ there is also a step rule, $N(n+ab)=N(n)+1$. For $n\ge0$ take $b$ coins of the value $a$ away. This gives every way to pay $n$ once, and exactly one way to pay $n+ab$ has fewer than $b$ such coins, because $0,a,\ldots,(b-1)a$ have different remainders after division by $b$. Prove this in one line. The difference $N(n+ab)-N(n)$ obeys the same recurrence as the sequence with all terms $1$. So the rule holds for all $n$. The mirror and the step give $N(n)+N(n')=1$ for $n+n'=ab-a-b$. So the largest amount that cannot be paid is the partner of $0$. Keep the two mirrors apart. The numbers of ways have a mirror for any coins. The question whether one can pay at all need not have one. With $3,4,5$ the largest amount that cannot be paid is $2$, and a mirror that exchanges $0$ and $2$ would fix $1$, and then $1$ would have to be payable and not payable at once. The picture is the line from $0$ to $7$ for coins of $3$ and $5$, with $0,3,5,6$ dark and $1,2,4,7$ light, and the mirror at $3\frac12$. For the reader: find the past of the numbers of Fibonacci. Close with x.comb.partitions.nuggets, where the theorem on two coins gives only a part. Afterwards let the reader check that $43$ has a mirror there too, which does not follow from this page.
+   - *For the writer:* One finds $0$ five times and then $1,1,2,3,4,5,7$, the beginning of the sequence again. The step backwards solves the rule for $a_{n-6}$, and this needs that its coefficient is not $0$. The wrong turn is to write the whole sequence, with both ends open, as one series. For the sequence with all terms $1$ the right half is $\frac1{1-X}$ and the left half $\frac1{X-1}$, so the sum is $0$, which is absurd. It breaks at a division. The series with both ends open may be multiplied by $1-X$, and the product is $0$, but $1-X$ has no inverse there. What remains true is the theorem. Both halves are the same fraction up to the sign. The heart is the second step of its proof. For each $n$ the recurrence is a sum equal to zero, and the two halves see complementary parts of it. Then the coins. Each factor $\frac1{1-X^a}$ becomes $-\frac{X^a}{1-X^a}$, which is a coin paid in advance. For two coins without a common divisor greater than $1$ there is also a step rule, $N(n+ab)=N(n)+1$. For $n\ge0$ take $b$ coins of the value $a$ away. This gives every way to pay $n$ once, and exactly one way to pay $n+ab$ has fewer than $b$ such coins, because $0,a,\ldots,(b-1)a$ have different remainders after division by $b$. Prove this in one line. The difference $N(n+ab)-N(n)$ obeys the same recurrence as the sequence with all terms $1$. So the rule holds for all $n$. The mirror and the step give $N(n)+N(n')=1$ for $n+n'=ab-a-b$. So the largest amount that cannot be paid is the partner of $0$. Keep the two mirrors apart. The numbers of ways have a mirror for any coins. The question whether one can pay at all need not have one. With $3,4,5$ the largest amount that cannot be paid is $2$, and a mirror that exchanges $0$ and $2$ would fix $1$, and then $1$ would have to be payable and not payable at once. The picture is the line from $0$ to $7$ for coins of $3$ and $5$, with $0,3,5,6$ dark and $1,2,4,7$ light, and the mirror at $3\frac12$. For the reader: find the past of the numbers of Fibonacci. Close with x.comb.partitions.nuggets, where the theorem on two coins gives only a part. Afterwards let the reader check that $43$ has a mirror there too, which does not follow from this page. The answer to the last question under leads is geo.lattice-polytopes.reciprocity. Name it in the margin, beside the payments that use every kind of coin.
 3. **What does the whole know about its pieces?** 4 atoms.
    - *Answer:* How many pieces there are of each size, if every object is a set of pieces that can be put side by side freely. Then the exponential series of all objects is the exponential of the series of the pieces, and the logarithm goes back. This is true even if the series converges for no number except $0$. For a few points one can also look only at the piece in which one chosen point lies.
    - *Opening:* Every two of $n$ people toss a coin, and for heads they shake hands. How likely is it that from each person one can get to every other along handshakes? For two people the chance is $\frac12$, and for three it is $\frac48$, the same. With more people more of them can be left out, but there are also more ways to hold on. What do you guess for four, for five, and for a hundred? And how can one count the ways exactly?
@@ -294,7 +294,7 @@ A sequence taken as one series can undergo operations that make no sense for its
 
 1. **What does a diagram show?** 5 atoms.
 2. **What does a $q$ add to a binomial coefficient?** 4 atoms.
-   - *Needs, traced:* [How many invertible matrices are there?](groups.md#gl)
+   - *Needs, traced:* [What do functions with given zeros and poles look like?](analysis.md#continuation) · [How many invertible matrices are there?](groups.md#gl) · [What does a circle know about its inside?](analysis.md#holomorphic)
 
 <a id="tableaux"></a>
 
@@ -303,17 +303,18 @@ A sequence taken as one series can undergo operations that make no sense for its
 1. **How does a permutation become two tableaux?** 4 atoms.
 2. **How many tableaux are there?** 3 atoms.
 3. **What is a Schur polynomial?** 3 atoms.
-   - *Needs, traced:* [Why are characters orthogonal?](groups.md#characters) · [How is a determinant computed cleverly?](linear.md#determinant) · [Where do the irreducible ones live?](groups.md#symmetric-reps) · [How many tableaux are there?](#tableaux)
+   - *Needs, traced:* [Why are characters orthogonal?](groups.md#characters) · [How is a determinant computed cleverly?](linear.md#determinant) · [What does a set of elements generate?](groups.md#subgroups) · [Where do the irreducible ones live?](groups.md#symmetric-reps) · [How many tableaux are there?](#tableaux)
 
 <a id="tilings"></a>
 
 ### How many ways are there to tile a region?
 
 1. **When is there none?** 4 atoms.
+   - *Needs, traced:* [What does one learn by counting the same thing twice?](#counting-means)
 2. **How does a determinant count tilings?** 7 atoms.
    - *Needs, traced:* [How many tableaux are there?](#tableaux)
 3. **How are two tilings joined?** 3 atoms.
-   - *Needs, traced:* [How much must two subspaces share?](linear.md#dimension)
+   - *Needs, traced:* [How much must two subspaces share?](linear.md#dimension) · [When do differences come from heights?](#graph-means)
 
 <a id="closed-forms"></a>
 
@@ -433,7 +434,7 @@ For finitely many people, either all can be matched, or there is one thing that 
    - *Needs* [Everybody has a list of candidates. When can all choose at once, each a different one?](#matching-c): The theorem of Hall.
    - *Helped by* [Why do all the cosets of a subgroup have the same size?](groups.md#fibres): The left cosets of a subgroup have the same size, and so have the right ones. They are two cuttings of a group.
    - *Leads to* [One matching leaves out nobody on the left, and another nobody on the right. Is there one that leaves out nobody at all, even for infinitely many people?](#matching-c): Does this need that the set is finite?
-   - *Leads to* [When does a chain settle?](linear.md#positive-matrices): A table with entries at least $0$, in which every row and every column has the sum $1$, is a weighted mean of tables with a single $1$ in every row and column. The proof is the same count with weights.
+   - *Leads to* [How can links decide which page comes first?](linear.md#positive-matrices): A table with entries at least $0$, in which every row and every column has the sum $1$, is a weighted mean of tables with a single $1$ in every row and column. The proof is the same count with weights.
    - *For the writer:* The wrong turn is to go from pile to pile and to take any rank that is still missing. For the piles $\{1,2\}$, $\{1,3\}$, $\{2,3\}$ one can take $2$ and then $3$, and the last pile has nothing new, although $1,3,2$ would do. The heart is one line. The lines that leave $k$ piles are $4k$, and each rank receives only four. So $k$ piles hold at least $k$ ranks. Once one choice has been taken away, all numbers have become smaller by one, and the argument can be repeated. Then name what was used, two cuttings into pieces that all have one size, and give the theorem in this form. Two cuttings of $\{1,\ldots,6\}$ into three pieces, of which only the second has equal ones, $\{1\},\{2\},\{3,4,5,6\}$ and $\{1,2\},\{3,4\},\{5,6\}$, show that the sizes matter. The cosets come as a surprise, because $aH$ and $Hb$ can lie very differently, and still one list of representatives serves both. The atom also treats subgroups of finite index in an infinite group, by dividing out a normal subgroup, and this may be folded. The refuted claim has four points and three directions, and the reader can check it by hand. The picture shows the cards as threads between $13$ piles and $13$ ranks, with one choice in red. Close with the Latin squares, part (b) of comb.order.regular, first for two rows of five symbols by hand.
 3. **You have made many pairs. How do you know that nobody can make more?** 2 atoms.
    - *Answer:* Show as many points as you have pairs, such that every possible pair contains one of them. Then no matching can be larger, because each pair needs a point of its own. Between two finite sides such a proof exists for every largest matching. This is the theorem of König.
@@ -536,6 +537,7 @@ For finitely many people, either all can be matched, or there is one thing that 
 
 1. **What is independence without vectors?** 5 atoms.
 2. **When does greed succeed?** 2 atoms.
+   - *Needs, traced:* [When have two collections the same number of elements?](#counting-means)
 3. **What do two notions of independence share?** 7 atoms.
    - *Needs, traced:* [What is independence without vectors?](#matroids)
 
@@ -812,7 +814,7 @@ From above one needs a good order. A point pays only for neighbours that already
 ### What does it mean that one graph is inside another?
 
 1. **What is a minor?** 3 atoms.
-   - *Needs, traced:* [How few lines hold everything together?](#graph-means) · [Which are the only obstacles?](#planar)
+   - *Needs, traced:* [How few lines hold everything together?](#graph-means)
 2. **How much is a graph like a tree?** 8 atoms.
    - *Needs, traced:* [What is a minor?](#minors) · [Which orders have no infinite bad sequence?](logic.md#strength)
 
@@ -823,7 +825,7 @@ From above one needs a good order. A point pays only for neighbours that already
 1. **What does Euler's formula forbid?** 4 atoms.
    - *Needs, traced:* [What is the sign of a permutation?](groups.md#cycles) · [What does a closed curve do to the plane?](topology.md#fixed-hex)
 2. **Which are the only obstacles?** 6 atoms.
-   - *Needs, traced:* [What does Euler's formula forbid?](#planar)
+   - *Needs, traced:* [What is a minor?](#minors) · [What does Euler's formula forbid?](#planar)
 
 <a id="spectra"></a>
 
@@ -832,6 +834,7 @@ From above one needs a good order. A point pays only for neighbours that already
 1. **What do powers of the matrix count?** 5 atoms.
    - *Needs, traced:* [How does an extremal principle find an eigenvalue?](linear.md#perturb)
 2. **How well is a graph connected?** 7 atoms.
+   - *Needs, traced:* [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
 3. **What does electricity know about spanning trees?** 4 atoms.
    - *Needs, traced:* [How few lines hold everything together?](#graph-means) · [How well is a graph connected?](#spectra)
 
@@ -948,8 +951,11 @@ Not wildly enough. If all pairs, or all numbers, get finitely many colours, then
 ### How many edges can a graph have before a given piece must appear?
 
 1. **When does a triangle appear?** 5 atoms.
+   - *Needs, traced:* [How is a product of sums bounded?](analysis.md#inequalities-ana)
 2. **What about other pieces?** 3 atoms.
+   - *Needs, traced:* [What is left when objects cancel in pairs?](#count-first) · [What does one learn by counting the same thing twice?](#counting-means) · [How few colours keep neighbours apart?](#graph-means) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [What does convexity give for nothing?](analysis.md#inequalities-ana) · [When does a triangle appear?](#turan)
 3. **What does every large graph look like from afar?** 3 atoms.
+   - *Needs, traced:* [When have two collections the same number of elements?](#counting-means) · [What does convexity give for nothing?](analysis.md#inequalities-ana)
 
 <a id="chance-exists"></a>
 
@@ -958,6 +964,7 @@ Not wildly enough. If all pairs, or all numbers, get finitely many colours, then
 1. **What does an average guarantee?** 7 atoms.
    - *Needs, traced:* [Why may expectations always be added?](probability.md#independence)
 2. **What if bad events hardly depend on each other?** 3 atoms.
+   - *Needs, traced:* [Is it enough to look at pairs?](probability.md#independence) · [What is $e$?](analysis.md#series)
 3. **What else can chance be made to do?** 4 atoms.
    - *Needs, traced:* [What does a variance promise?](probability.md#averages-settle) · [Why may expectations always be added?](probability.md#independence) · [How is the critical point found?](probability.md#thresholds)
 
@@ -966,8 +973,11 @@ Not wildly enough. If all pairs, or all numbers, get finitely many colours, then
 ### When does algebra bound a combinatorial quantity?
 
 1. **Why do clubs need members?** 6 atoms.
+   - *Needs, traced:* [How is one basis exchanged for another?](linear.md#dimension) · [How does rank behave under sums and products?](linear.md#rank)
 2. **When does a polynomial have a nonzero value?** 5 atoms.
+   - *Needs, traced:* [Do its values determine a polynomial?](rings.md#polynomial-choices)
 3. **Which families of sets avoid a pattern?** *(tangent)* 4 atoms.
+   - *Needs, traced:* [What does one learn by counting the same thing twice?](#counting-means) · [What do powers of the matrix count?](#spectra)
 
 ## Perfectly even arrangements
 
@@ -981,8 +991,9 @@ Designs, codes, squares.
 2. **What are orthogonal squares?** 3 atoms.
    - *Needs, traced:* [Everybody has a list of candidates. When can all choose at once, each a different one?](#matching-c) · [What is a point at infinity?](geometry.md#projective)
 3. **What do matrices of signs give?** 2 atoms.
+   - *Needs, traced:* [When have two collections the same number of elements?](#counting-means) · [How many numbers have the square one?](rings.md#first-rings) · [How does one recognise a subgroup?](groups.md#subgroups)
 4. **Which designs are the exceptions?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [When may a design exist?](#designs)
+   - *Needs, traced:* [When may a design exist?](#designs) · [How does a code correct an error?](groups.md#dimension-subgroups) · [What does equal dimension buy?](linear.md#dimension)
 
 <a id="games"></a>
 
@@ -990,9 +1001,9 @@ Designs, codes, squares.
 
 1. **When has a game a winner before it begins?** 3 atoms.
 2. **Why is every impartial game a heap?** 3 atoms.
-   - *Needs, traced:* [Strike out the squares. Which number is the hundredth that is left?](categories.md#adjoint-order)
+   - *Needs, traced:* [Strike out the squares. Which number is the hundredth that is left?](categories.md#adjoint-order) · [What happens if the digits go on to the left?](numbers.md#approximations)
 3. **What does an invariant forbid?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [What is the sign of a permutation?](groups.md#cycles)
+   - *Needs, traced:* [What is the sign of a permutation?](groups.md#cycles) · [What can one still do when only remainders are kept?](numbers.md#division) · [How can one see whether an infinite sum has a value?](analysis.md#series)
 
 <a id="together-c"></a>
 
@@ -1001,4 +1012,4 @@ Designs, codes, squares.
 1. **Can votes be added up fairly?** 4 atoms.
 2. **What is a stable bargain?** 6 atoms.
 3. **What makes honesty pay?** *(tangent)* 4 atoms.
-   - *Needs, traced:* [What does a variance promise?](probability.md#averages-settle) · [May one integrate in either order?](analysis.md#limit-integral)
+   - *Needs, traced:* [What does a variance promise?](probability.md#averages-settle) · [What can be shared without envy?](topology.md#fixed-hex) · [May one integrate in either order?](analysis.md#limit-integral)

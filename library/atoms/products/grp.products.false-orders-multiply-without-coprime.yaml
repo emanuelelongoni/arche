@@ -12,3 +12,13 @@ source:
   last: 493
 references:
 - grp.products.coprime-normal-subgroups
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis assumes that $H$ and $K$ are normal subgroups of $G$.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The hypothesis compares $|H| \cdot |K|$ with $|G|$ for a finite group $G$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The conclusion says that $G$ is the internal direct product of $H$ and $K$.

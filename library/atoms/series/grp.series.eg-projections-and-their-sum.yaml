@@ -17,3 +17,16 @@ source:
 references:
 - grp.series.direct-factors-and-idempotents
 - grp.series.indecomposable-normal-endomorphisms
+requires:
+- atom: grp.series.direct-factors-and-idempotents
+  capability: apply
+  reason: Part 1 shows that $\pi_A$ and $\pi_B$ are normal idempotent endomorphisms of $A \times B$.
+- atom: grp.series.normal-endomorphism
+  capability: read
+  reason: The example shows that $\pi_A$ is normal but not nilpotent.
+- atom: grp.series.sum-of-endomorphisms
+  capability: apply
+  reason: It gives the meaning of $\pi_A + \pi_B$ and when this sum is again an endomorphism.
+- atom: grp.series.fitting-lemma
+  capability: recognise
+  reason: You need to see that $A \times B$ is the Fitting decomposition of $G$ for $\pi_A$.

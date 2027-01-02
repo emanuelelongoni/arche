@@ -22,6 +22,25 @@ references:
 - grp.abelian.finite-subgroup-of-field-cyclic
 - grp.extensions.burnside-normal-complement
 - grp.extensions.derived-exponent-divides-index
+requires:
+- atom: grp.extensions.transfer
+  capability: read
+  reason: The symbol $V(g)$ and the rule by which it is computed from a transversal come from the definition of the transfer.
+- atom: grp.cosets.transversal
+  capability: read
+  reason: The statement that the remainders $1, \dots, n$ form a transversal uses the definition of choosing one representative from each coset.
+- atom: grp.extensions.transfer-into-central-subgroup
+  capability: apply
+  reason: Since $H$ is central of index $n$, this theorem gives $V(g) = g^n$ in part (b).
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The statement that $H$ abelian makes $H' = \lbrace 1 \rbrace$ uses the derived subgroup and its triviality in an abelian group.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: Part (c) uses that the units modulo $p$, a group of order $p - 1$, are cyclic with a generator $\gamma$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Writing every $g$ as $\gamma^k$ in the cyclic group of order $2n$ uses the definition of a cyclic group.
 annotations:
   technique_note:
   - None from the registry. The transfer named in the statement is computed once from the definition and

@@ -41,6 +41,34 @@ references:
 - grp.zoo.sl2-f3
 - tech.count-elements-until-no-room
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.nilpotent.eg-jacobi-in-class-three
+  capability: apply
+  reason: It settles the required identity for every group with $\gamma_4=1$.
+- atom: grp.nilpotent.class-bound-for-p-groups
+  capability: apply
+  reason: For $|G|=p^m$ with $2\le m\le4$ it gives class at most $m-1\le3$, hence $\gamma_4=1$.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: The abelian quotient $G/P$ forces $G'\le P$, so the derived subgroup is abelian.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: It makes groups of prime order abelian and ensures that distinct subgroups of order $3$ meet only in $e$.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: It makes groups of order $p^2$, and in particular groups of order $4$ or $9$, abelian.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The congruence and divisibility conditions give the possibilities $n_3,n_5,n_7$ in the cases $12,15,20,21$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Whenever the count is forced to be $1$, the corresponding Sylow subgroup $P$ is normal.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: In orders $2p$ and $18$ the Sylow subgroup for the odd prime has index $2$ and is therefore normal.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It gives the quotient orders from the subgroup orders and rules out an element of order $3$ inside a subgroup of order $4$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]]; for $n = 12$ also [[tech.count-elements-until-no-room]].'

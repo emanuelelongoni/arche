@@ -14,3 +14,13 @@ references:
 - grp.abelian.primary-decomposition
 - grp.nilpotent.frattini-of-product
 - grp.pgroups.elementary-abelian
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The hypothesis says the Frattini subgroup is trivial, so the definition of $\Phi(G)$ is needed.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The claim says the group is a direct product of simple groups, so the definition of a simple group is needed.
+- atom: grp.products.direct-product
+  capability: read
+  reason: A direct product of simple groups is the external direct product, whose definition is needed.

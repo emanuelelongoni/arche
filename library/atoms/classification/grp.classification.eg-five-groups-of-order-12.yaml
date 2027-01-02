@@ -45,3 +45,34 @@ references:
 - grp.foundations.subgroups-of-cyclic
 - grp.permutations.a4-no-subgroup-of-order-6
 - grp.zoo.a4
+requires:
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: It gives the orders of the elements of $C_6 \times C_2$ from those of the coordinates.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The orders of the elements of $D_6$ come from its rotations and reflections.
+- atom: grp.classification.dic3-two-presentations
+  capability: apply
+  reason: It gives the twelve elements of $\mathrm{Dic}_3$, its only involution and its centre.
+- atom: grp.free.presentation
+  capability: read
+  reason: Each of the five groups is given by generators and relations.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: The elements of $A_4$ and its trivial centre are needed to fill in the row for $A_4$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It restricts the element orders in a subgroup of order $4$ of $D_6$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It shows that $C_{12}$ has exactly one subgroup of each order dividing $12$.
+- atom: grp.classification.order-6
+  capability: apply
+  reason: A subgroup of order $6$ must be $C_6$ or $S_3$, which is how these subgroups are counted.
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: apply
+  reason: It gives the entry $0$ for subgroups of order $6$ in $A_4$.
+- atom: grp.classification.eg-dic3-data
+  capability: apply
+  reason: It supplies the subgroups of orders $4$ and $6$ of $\mathrm{Dic}_3$.

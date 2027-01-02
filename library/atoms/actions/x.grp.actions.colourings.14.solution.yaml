@@ -27,6 +27,28 @@ references:
 - grp.cosets.product-formula
 - lesson.grp.actions.orbit-stabiliser
 - tech.count-orbits-by-averaging
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The acting group is the direct product with the two-element colour-exchange group, whose elements are used in the average.
+- atom: grp.actions.action
+  capability: read
+  reason: The proof verifies the two action laws for the operation on colourings, so it uses what a group action must satisfy.
+- atom: grp.actions.colouring-action
+  capability: read
+  reason: The formulas for the moved colouring and for the colouring fixed by a rotated colour exchange come from the action of group elements on colourings.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: Averaging the fixed colourings over the $48$ elements of the product group counts the classes, yielding $(240+48)/48=6$.
+- atom: grp.actions.eg-cube-numbers
+  capability: apply
+  reason: The total $240$ fixed by the pure rotations is read from this example's cube-rotation counts.
+- atom: grp.actions.cube-colourings.proof-sort-the-rotations-by-axis
+  capability: apply
+  reason: The classification of rotations excludes those with a fixed face or a $3$-cycle and leaves only the six edge half-turns with three $2$-cycles.
+- atom: comb.tally.maps
+  capability: apply
+  reason: Alternating the two colours around each cycle gives $2^{c(g)}$ choices, and the eligible rotations contribute $6\cdot2^3=48$.
 annotations:
   technique_note:
   - '[[tech.count-orbits-by-averaging]].'

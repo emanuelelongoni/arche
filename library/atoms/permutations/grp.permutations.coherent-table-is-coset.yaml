@@ -18,6 +18,13 @@ source:
   first: 186
   last: 197
 references: []
+requires:
+- atom: grp.permutations.coherent-table
+  capability: read
+  reason: The theorem is about tables of arrangements and their transition sets, so the reader needs the definition of a coherent table.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The final identification says that the rows correspond to the right coset $H(r_1 r_0^{-1})$ of $H$ in $Sym(X)$.
 relations:
 - relation: illuminates
   target: grp.permutations.cayley

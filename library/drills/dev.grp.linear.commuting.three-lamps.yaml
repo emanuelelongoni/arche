@@ -1,0 +1,118 @@
+owner: dev.grp.linear.commuting.three-lamps
+piles:
+- name: commute
+  title: Who commutes?
+  show: 3
+  place: before "The sizes of the classes"
+  note: '*Follow one vector.* If its images span the space, everything about a commuting matrix can be read off from where this one vector goes.'
+  items:
+  - id: dev.grp.linear.commuting.three-lamps/known-from-one-value
+    marks: {purpose: known-from-one-vector, capability: apply, about: [grp.invertible.commuting-matrices], needs: [], world: lamps, load: 2}
+    form: choice
+    question: Three lamps follow the rule $(a, b, c) \mapsto (b, c, a + b)$ modulo $2$, so that $001 \to 010 \to 101 \to 011 \to 111 \to 110 \to 100 \to
+      001$. A linear map $h$ commutes with this rule and sends $010$ to $111$. Where does $h$ send $100$?
+    options:
+    - $100$
+    - $101$
+    - $010$
+    - $110$
+    notes:
+    - How many steps lead from $010$ to $111$?
+    - ''
+    - Count the steps from $010$ to $100$ once more.
+    - That is the image of $101$.
+    answer: 1
+    explanation: From $010$ to $111$ there are three steps, so $h$ is three steps. Three steps after $100$ come $001, 010, 101$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.linear.commuting.three-lamps/count-by-vectors
+    marks: {purpose: count-cyclic-vectors, capability: apply, about: [grp.invertible.commuting-matrices], needs: [], world: finite fields, load: 2, belief: As
+        many matrices commute with g as g has powers.}
+    form: numbers
+    question: How many invertible matrices commute with the given one?
+    rows:
+    - $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ over the field with $7$ elements
+    - $\operatorname{diag}(2, 3)$ over the field with $7$ elements
+    - $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ over the field with $3$ elements
+    answer:
+    - 42
+    - 36
+    - 8
+    explanation: 'Count the vectors that leave their line. The first matrix keeps one line: $48 - 6 = 42$. The second keeps two: $48 - 12 = 36$. The third
+      keeps none, because $-1$ is not a square modulo $3$: $9 - 1 = 8$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.linear.commuting.three-lamps/does-every-polynomial
+    marks: {purpose: polynomials-in-g, capability: explain, about: [grp.invertible.commuting-matrices], needs: [], world: any field, load: 2, belief: What
+        commutes with g is always a polynomial in g.}
+    form: choice
+    many: true
+    question: For which of these matrices is every matrix that commutes with it a polynomial in it? The entries are real.
+    options:
+    - $\operatorname{diag}(1, 2, 3)$
+    - $\operatorname{diag}(1, 1, 2)$
+    - The identity of size $2$
+    - The matrix of $(x, y, z) \mapsto (y, z, 0)$
+    notes:
+    - ''
+    - Which matrices commute on the plane of the first two axes?
+    - How many polynomials in the identity are there, and what commutes with it?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: It is enough that some vector has images that span the space. For $\operatorname{diag}(1, 2, 3)$ the vector $(1, 1, 1)$ will do, with the
+      images $(1, 2, 3)$ and $(1, 4, 9)$. For the last one it is $(0, 0, 1)$. With each of the two others the matrices commute that have a
+      single $1$, in the first row and second column or in the second row and first column. The two products of these matrices are different, and polynomials
+      in one matrix commute with one another. So they are not both polynomials in it.
+    lean:
+      status: open
+      scope: To be written.
+- name: classes
+  title: Large and small classes
+  show: 2
+  place: before "A field inside the matrices"
+  note: '*The more commute, the smaller the class.* Count the invertible matrices that commute. This number and the size of the class multiply to the order
+    of the whole group.'
+  items:
+  - id: dev.grp.linear.commuting.three-lamps/class-sizes-seven
+    marks: {purpose: class-sizes, capability: apply, about: [grp.linear.conjugacy-classes-of-gl2], needs: [], world: a finite field, load: 2}
+    form: numbers
+    question: There are $2016$ invertible $2 \times 2$ matrices over the field with $7$ elements.
+    rows:
+    - How many matrices are conjugate to $\operatorname{diag}(2, 3)$?
+    - How many are conjugate to $\operatorname{diag}(3, 3)$?
+    - How many are conjugate to $\begin{pmatrix} 3 & 1 \\ 0 & 3 \end{pmatrix}$?
+    answer:
+    - 56
+    - 1
+    - 48
+    explanation: '$36$ invertible matrices commute with the first one, and $2016 : 36 = 56$. Every matrix commutes with a scalar one. With the third $42$ invertible ones commute,
+      and $2016 : 42 = 48$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.linear.commuting.three-lamps/how-many-square-roots
+    marks: {purpose: class-sizes, capability: select, about: [grp.linear.conjugacy-classes-of-gl2], needs: [], world: a finite field, load: 3}
+    form: choice
+    question: Over the field with $3$ elements, how many $2 \times 2$ matrices $g$ satisfy $g^2 = -1$?
+    options:
+    - $1$
+    - $2$
+    - $6$
+    - $12$
+    notes:
+    - If $g$ is one, so is $-g$.
+    - Can you conjugate one of them?
+    - ''
+    - This is the size of a class with two kept lines.
+    answer: 2
+    explanation: 'Such a $g$ is not scalar, because $-1$ is not a square modulo $3$. For $v \ne 0$ the vector $gv$ is not a multiple of $v$, for the same
+      reason, and $g^2v = -v$. So in the basis $v, gv$ every such $g$ has the matrix $J$ with the columns $(0, 1)$ and
+      $(-1, 0)$. Conversely $J^2 = -1$, and every matrix conjugate to $J$ has the square $-1$ too. So these matrices are exactly one class. $g$ keeps no line,
+      so $8$ invertible matrices commute with it, and the class has $48 : 8 = 6$ elements.'
+    lean:
+      status: open
+      scope: To be written.

@@ -18,3 +18,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (a) asks whether every subgroup of an abelian group is cyclic.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Parts (b) and (d) concern cyclic groups.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Part (b) fixes order $20$ and part (d) uses order $\lvert G\rvert$ and its divisors.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (c) asks whether a subgroup is isomorphic to $(\mathbb{Z},+)$.

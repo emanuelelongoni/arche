@@ -24,6 +24,22 @@ references:
 - grp.free.eg-centralisers
 - grp.free.roots-in-free-groups
 - tech.cyclically-reduce-first
+requires:
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The first line checks that $c=a\,b\,a^{-1}b^{-1}$ has no adjacent inverse pair, so it is reduced.
+- atom: grp.free.cyclically-reduced-word
+  capability: apply
+  reason: Since the first and last letters $a$ and $b^{-1}$ are not inverse, the criterion makes $c$ cyclically reduced.
+- atom: grp.free.roots-in-free-groups
+  capability: apply
+  reason: Statement 2 reduces being a proper power to $c$ being a repeated block $t^m$ with $m\ge2$, and statement 1 identifies the root of $c$ as $c$ itself.
+- atom: grp.free.centralisers-cyclic
+  capability: apply
+  reason: It gives $C_F(c)=\langle c\rangle$, so the elements commuting with $c$ are exactly its powers.
+- atom: grp.free.abelian-subgroups-cyclic
+  capability: apply
+  reason: Statement 2 yields that $gc\ne cg$ makes the subgroup $\langle c,g\rangle$ free of rank $2$.
 annotations:
   technique_note:
   - '[[tech.cyclically-reduce-first]] (proposed in the cluster''s `proposals.yaml`): the question about

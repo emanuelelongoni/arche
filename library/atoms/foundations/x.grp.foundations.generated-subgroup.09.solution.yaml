@@ -13,17 +13,29 @@ source:
 solves: x.grp.foundations.generated-subgroup.09
 techniques:
 - atom: tech.check-on-generators
-  citation: '[[tech.check-on-generators]]: the property "lies in $\langle X \rangle$" defines a subgroup,
-    and it holds for each element of $Y$, so it holds on $\langle Y \rangle$.'
+  citation: '[[tech.check-on-generators]]: the property "lies in $\langle X \rangle$" defines a subgroup, and it
+    holds for each element of $Y$, so it holds on $\langle Y \rangle$.'
 references:
 - grp.foundations.check-on-generators
 - grp.free.nielsen-schreier
 - grp.permutations.generators-of-sn
 - tech.check-on-generators
+requires:
+- atom: grp.foundations.check-on-generators
+  capability: apply
+  reason: Part 1 gives $\langle Y\rangle\le\langle X\rangle$ when $Y\subseteq\langle X\rangle$, and in part (b) gives both $\langle a,ab\rangle\le\langle a,b\rangle$ and the reverse inclusion.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The proof works with the generated subgroups $\langle X\rangle$, $\langle Y\rangle$, $\langle a,b\rangle$ and $\langle a,ab\rangle$.
 annotations:
   technique_note:
-  - '[[tech.check-on-generators]]: the property "lies in $\langle X \rangle$" defines a subgroup, and
-    it holds for each element of $Y$, so it holds on $\langle Y \rangle$.'
+  - '[[tech.check-on-generators]]: the property "lies in $\langle X \rangle$" defines a subgroup, and it holds for
+    each element of $Y$, so it holds on $\langle Y \rangle$.'
   related_uses:
-  - Exercise 3(c); [[grp.permutations.generators-of-sn]], where generating sets of $S_n$ are traded for
-    one another; Nielsen moves on generating sets of free groups ([[grp.free.nielsen-schreier]]).
+  - Exercise 3(c); [[grp.permutations.generators-of-sn]], where generating sets of $S_n$ are traded for one another;
+    Nielsen moves on generating sets of free groups ([[grp.free.nielsen-schreier]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B19.lean
+  declaration: Arche.Lessons.Sol.L1.B19.changeGenerators
+  scope: 'Both parts for every group: a set generates if it contains in its closure a generating set, and the closure
+    of a, b equals that of a, ab.'

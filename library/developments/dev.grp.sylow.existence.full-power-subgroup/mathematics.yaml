@@ -10,7 +10,16 @@ claims:
   lean:
     path: lean/Arche/Developments/SylowExistenceFullPowerSubgroup/Claim01.lean
     declaration: Arche.Developments.SylowExistenceFullPowerSubgroup.Claim01.certificate
-    scope: "For every finite group of order p^n m with p a prime not dividing m, acting by left translation on its subsets of p^n elements: a subset lies in an orbit whose size p does not divide exactly when it is a left coset of a subgroup of order p^n; there are mN such subsets, where N is the number of these subgroups; mN is congruent modulo p to the number of all the subsets, and N to 1. The proof follows the section, with one orbit of m members for each subgroup; the congruence for binomial coefficients is taken from Mathlib and iterated."
+    scope: "For every finite group of order p^n m with p a prime not dividing m, acting by left translation on its subsets of p^n elements: a subset lies in an orbit whose size p does not divide exactly when it is a left coset of a subgroup of order p^n; there are mN such subsets, where N is the number of these subgroups; mN is congruent modulo p to the number of subsets of p^n elements, and N to 1. The proof follows the section, with one orbit of m members for each subgroup; the congruence for binomial coefficients is taken from Mathlib and iterated."
     status: certified
     axioms: [propext, Classical.choice, Quot.sound]
     written_by: an Opus 5.6 subagent in the writer's session, read against the text by the writer
+- id: m2
+  place: the tool after "Smaller powers"
+  claim: Let G be a finite group and let k divide |G|. Under left translation an orbit of subsets with k elements has at least |G|/k members.
+    The orbits with exactly |G|/k members are the sets of all left cosets of a subgroup of order k, one orbit for each such subgroup.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGrpSylowExistenceFullPowerSubgroup1/Cosets.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGrpSylowExistenceFullPowerSubgroup1.Cosets.certificate
+    scope: "For every finite group and divisor k of its order, each orbit of k-element subsets has size at least the order divided by k. Equality characterizes the families of left cosets of unique order-k subgroups, and each such subgroup gives one of these orbits."

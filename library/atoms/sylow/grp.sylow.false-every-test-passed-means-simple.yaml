@@ -11,3 +11,13 @@ source:
   first: 500
   last: 508
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The asserted conclusion speaks of a group of order $n$ being simple, which calls for the definition of a simple group.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The symbol $n_p$ in the definition of passing at $p$ denotes the number of Sylow $p$-subgroups.
+- atom: grp.sylow.counting
+  capability: read
+  reason: The meaning of an allowed value $k>1$ of $n_p$ is fixed by this theorem, since it makes $n_p$ divide $m$ and be $1$ modulo $p$.

@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Which lines can be spared?'
+  ask: 'When can an edge of a connected graph be spared?'
+  say: 'Exactly if it lies on a cycle. Then one can go around the rest of the cycle instead. If the graph is still connected without the edge $xy$, there is a path from $x$ to $y$ that avoids it, and with $xy$ this path is a cycle.'
+- part: 'Count the pieces'
+  ask: 'Why does the number of edges that close a cycle not depend on the order in which one draws?'
+  say: 'Each edge either joins two pieces, and then there is one piece fewer, or it closes a cycle, and then their number stays the same. From $n$ points without edges to a graph with $c$ pieces, exactly $n - c$ edges have joined. So of $m$ edges $m - n + c$ have closed a cycle, and in this formula no order occurs.'
+- part: 'Only one way'
+  ask: 'Why has a tree with at least two vertices at least two leaves?'
+  say: 'It has $n - 1$ edges, so its degrees add up to $2n - 2$. It is connected and has at least two vertices, so no degree is $0$. If at most one degree were $1$, the sum would be at least $2n - 1$.'
+- part: 'Back to the bottle'
+  ask: 'Why does the number of hydrogen atoms not depend on the shape, if there is no ring and no two atoms are joined by more than one bond?'
+  say: 'Then the molecule is a tree, and a tree has one edge less than vertices, whatever its shape. The $k$ carbon atoms have four bonds each and the $h$ hydrogen atoms one. Count the ends of the bonds in both ways: $2(k + h - 1) = 4k + h$, so $h = 2k + 2$.'

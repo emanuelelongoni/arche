@@ -16,6 +16,13 @@ source:
 references:
 - grp.foundations.false-commuting-powers-give-commuting
 - grp.foundations.laws-of-exponents
+requires:
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The identities involve $a^m$ and $b^n$ for all integers $m$ and $n$, negative ones included.
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: The hypothesis $ab = ba$ says that $a$ and $b$ commute, and the theorem passes this on to their powers.
 relations:
 - relation: uses
   target: grp.foundations.order-of-conjugate

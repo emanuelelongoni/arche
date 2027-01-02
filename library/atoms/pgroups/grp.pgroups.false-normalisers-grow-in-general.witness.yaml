@@ -12,3 +12,16 @@ source:
   last: 399
 refutes: grp.pgroups.false-normalisers-grow-in-general
 references: []
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The witness shows $H$ equals its own normaliser, so you need the definition of normaliser.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem is the stated reason no subgroup can lie strictly between $H$ and $S_3$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: After that exclusion, $H$ is maximal only by the definition of a maximal subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Since $H$ is not normal, its normaliser cannot be all of $S_3$, so you need what normality says.

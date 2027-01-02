@@ -17,3 +17,28 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: Part (a) and (c) concern $PSL_2(\mathbb F_7)$.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: Part (b) concerns $GL_3(\mathbb F_2)$ and its action on points and lines.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Part (a) asks for subgroups of $A_8$ and $A_7$.
+- atom: grp.linear.fano-plane
+  capability: read
+  reason: Part (b) uses the seven points and seven lines of $P^2(\mathbb F_2)$.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Part (b) refers to the stabiliser of a point.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (c) speaks of subgroups of index $7$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Part (c) asks for two subgroups of index $7$ that are not conjugate.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (a) asks whether $PSL_2(\mathbb F_7)$ is isomorphic to subgroups of $A_8$ and $A_7$.

@@ -13,3 +13,10 @@ source:
 refutes: grp.classification.false-commuting-gives-order-2p
 references:
 - grp.foundations.commuting-coprime-orders
+requires:
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The refutation uses that $a$ and $b$ have order $2$ and that $ab$ has order $2$, not $4$.
+- atom: grp.zoo.v4-data
+  capability: apply
+  reason: The data for $V_4 = C_2 \times C_2$ make $(1,0)$ and $(0,1)$ elements of order $2$ whose product $(1,1)$ also has order $2$.

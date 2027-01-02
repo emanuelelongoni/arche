@@ -17,6 +17,19 @@ source:
 references:
 - grp.abelian.eg-characters-of-c4
 - grp.abelian.false-dual-isomorphic-infinite
+requires:
+- atom: grp.abelian.character
+  capability: read
+  reason: The theorem compares $G$ with its dual group $\widehat G$ of characters.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The formulas use the $n$-torsion subgroups $G[n]$, $\widehat G[n]$ and the subgroup $G^n$ of $n$-th powers.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: A consequence in the claim counts the elements of each order $d$ in $G$ and in $\widehat G$.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: The claim $\widehat G\cong G$ is an isomorphism, and its non-uniqueness is described through automorphisms of $G$.
 relations:
 - relation: uses
   target: grp.abelian.p-group-product-of-cyclics

@@ -22,6 +22,25 @@ references:
 - grp.homs.eg-telling-groups-apart
 - tech.count-elements-by-order
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.homs.units-mod-n-decomposition
+  capability: apply
+  reason: Accepting line B as the step that applies the decomposition theorem uses that theorem for the unit groups modulo coprime prime powers.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: Line E transports the two elements of order $2$ back through the isomorphism, so the ordering uses that isomorphism preserves element order.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The correction of line Y uses the cited theorem that a cyclic group of even order has exactly one element of order $2$.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The check of line X uses $\varphi(5)=4$, so Euler's function must be understood.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Lines C, D and E work with elements of order $2$, so the notion of the order of an element is used.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Line D's two elements in the product and their order are accepted using the direct product construction.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]], [[tech.distinguish-by-an-invariant]].'

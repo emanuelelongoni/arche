@@ -31,6 +31,31 @@ references:
 - grp.linear.false-gl-is-sl-times-scalars
 - grp.linear.psl-inside-pgl
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.linear.sl-normal-in-gl
+  capability: apply
+  reason: It identifies $SL_n(F)$ as the kernel of the surjective determinant homomorphism $\det:GL_n(F)\to F^\ast$, so $S$ is normal.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The determinant laws give $\det(\lambda I)=\lambda^n$, and multiplicativity with $\det s=1$ for $s\in SL_n(F)$ gives $\det((\lambda I)s)=\lambda^n$.
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: The criterion for $GL_n(F)$ to be the internal direct product of $Z$ and $SL_n(F)$ uses normality, $ZS=GL_n(F)$ and $Z\cap S=\lbrace e\rbrace$.
+- atom: lin.channels.closed
+  capability: apply
+  reason: It supplies the fact that every complex number has an $n$-th root, which makes $p_n$ surjective over $\mathbb{C}$.
+- atom: grp.zoo.complex-nth-roots-form-cyclic-group
+  capability: apply
+  reason: Over $\mathbb{C}$ the kernel of $p_n$ is the group of the $n$ complex $n$-th roots of $1$, which has order $n$.
+- atom: nt.division.exponents
+  capability: apply
+  reason: The parity argument from $a^n=2b^n$ to $a$ even and then $b$ even uses prime-exponent divisibility.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: For $\mathbb{F}_q$ it makes $\mathbb{F}_q^\ast$ cyclic of order $q-1$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: On a cyclic group of order $q-1$, it gives that the $n$-th power map is bijective exactly when $\gcd(n,q-1)=1$.
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]].'

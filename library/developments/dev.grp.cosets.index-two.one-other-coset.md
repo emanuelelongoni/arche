@@ -6,6 +6,8 @@ commission: index-two in docs/proposals/levels/designs/index.yaml
 purpose: >-
   For a reader who knows left and right cosets: why two cosets leave no choice, how a subgroup of index two sorts the
   elements into even and odd ones, and what follows for squares, for other subgroups and for a second such subgroup.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.cosets.left-cosets-partition, capability: apply}
   - {atom: grp.cosets.coset-equality, capability: apply}
@@ -16,7 +18,7 @@ mathematics: dev.grp.cosets.index-two.one-other-coset/mathematics.yaml
 Take a square card, white on one side and dark on the other. It can be put back into its place in eight ways. In four of them the white side is up, as it was, and in the other four the card has been [turned over][^card].
 
 [^card]: ![card]
-  Four ways with the white side up, four with the dark side up, shown shaded. The dot marks one corner of the card.
+  Four ways with the same side up as before, four with the card turned over, shown shaded. The dot marks one corner of the card.
 
 Turn it over twice, in whatever way, and the white side is up again. Turn it over once and rotate it as you like, before or after, and the dark side is up. So "up" and "down" combine like even and odd numbers under addition.
 
@@ -122,6 +124,8 @@ One can also count signs. If $g$ were odd, then $g^k$ would be a product of an o
 
 (So an element of odd order is always even in our sense.)
 
+::proofs square-and-signs
+
 If more than half of the elements of a finite group are squares, there is no room for a subgroup of index $2$.
 
 :::pause no
@@ -167,6 +171,8 @@ In $S_3$ let $H = \lbrace e, (1\,2) \rbrace$ and $K = \lbrace e, (1\,3) \rbrace$
 
 ::drills half-or-all
 
+::live grp-cosets/half
+
 ## Two such subgroups give a third
 
 Suppose that there are two different ways to call elements even or odd, by $H$ and by $K$. Multiply the two signs. The product of the signs again respects products. So there is a third way.
@@ -176,7 +182,7 @@ Let $H \neq K$ have index $2$ in $G$. Then $H \cap K$ has index $4$. The element
 :::
 
 [^third]: ![third]
-  The rows are $H$ and the rest, the columns $K$ and the rest. The dark part is $L$.
+  The rows are $H$ and the rest, the columns $K$ and the rest. The filled part is $L$.
 
 :::pause
 Why does the product of the two signs take the value $-1$, why has $H \cap K$ index $4$, and why is $L$ neither $H$ nor $K$?

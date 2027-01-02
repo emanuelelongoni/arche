@@ -21,6 +21,16 @@ references:
 - grp.pgroups.counting-subgroups.proof-count-pairs-with-maximal-subgroups
 - grp.pgroups.eg-double-count-in-d4
 - tech.count-two-ways
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: apply
+  reason: When $H$ lies inside $\Phi$, it lies in every maximal subgroup because $\Phi(G)$ is their intersection.
+- atom: grp.pgroups.maximal-subgroup-count
+  capability: apply
+  reason: The corrected count for a subgroup inside $\Phi$ is $(p^d - 1)/(p - 1)$, the total number of maximal subgroups.
+- atom: grp.pgroups.eg-double-count-in-d4
+  capability: apply
+  reason: It supplies the $D_4$ data $\Phi(D_4)=\langle r^2\rangle$, the counts $1, 3, 3$, the comparison of $7$ with $5$, and the breakdown $3+4=7$.
 annotations:
   technique_note:
   - '[[tech.count-two-ways]].'

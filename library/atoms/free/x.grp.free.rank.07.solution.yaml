@@ -24,6 +24,22 @@ references:
 - grp.free.homs-from-a-free-group
 - grp.free.rank
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.free.rank
+  capability: state
+  reason: It states that all free bases of a free group have the same size, which is exactly the assertion hidden in step (4).
+- atom: grp.free.free-group
+  capability: read
+  reason: It supplies the definition of a free basis against which step (4) is tested.
+- atom: grp.free.homs-from-a-free-group
+  capability: apply
+  reason: It gives the counts $4$ and $8$ of homomorphisms from $F(a,b)$ and $F(a,b,c)$ to $C_2$ in the repaired argument.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: It supplies $\theta^{-1}$, so composition with $\theta$ is a bijection between the two Hom sets.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: It ensures that composing a homomorphism with $\theta$ or $\theta^{-1}$ again lies in the relevant Hom set.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]]: the repair computes a number that every isomorphism preserves,

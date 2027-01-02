@@ -19,10 +19,32 @@ references:
 - grp.zoo.a4
 - grp.zoo.pair-diagonals-and-pairings
 - grp.zoo.s4-cube
+requires:
+- atom: grp.zoo.pair-diagonals-and-pairings
+  capability: read
+  reason: The cube corners $u_1$, $u_2$, $u_3$ and $u_4$, and the diagonals $d_3$ and $d_4$, use the labelling from that entry.
+- atom: grp.zoo.s4-cube
+  capability: apply
+  reason: The theorem says exactly one cube rotation acts as a given permutation of the diagonals, so the exhibited half turn is the only one.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The answer reads the action on the diagonals as the double transposition $(1\,2)(3\,4)$.
+- atom: lin.bases.matrix
+  capability: read
+  reason: The rotation is written as a matrix in the standard coordinates by its values on $(x,y,z)$.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: The solution computes the stated determinant of the given matrix, so the definition of a determinant is used.
 annotations:
   technique_note:
-  - None from the registry. The solution computes in the model and uses the injectivity of the action
-    proved in the theorem.
+  - None from the registry. The solution computes in the model and uses the injectivity of the action proved in
+    the theorem.
   related_uses:
-  - The pair [[grp.zoo.pair-diagonals-and-pairings]]; [[grp.linear.finite-subgroups-of-so3]]; the tetrahedron
-    model of [[grp.zoo.a4]], in which the three half turns about face axes form $V$.
+  - The pair [[grp.zoo.pair-diagonals-and-pairings]]; [[grp.linear.finite-subgroups-of-so3]]; the tetrahedron model
+    of [[grp.zoo.a4]], in which the three half turns about face axes form $V$.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B33.lean
+  declaration: Arche.Lessons.Sol.L8.B33.cubeHalfTurns
+  scope: The matrix g is an involution of SO(3) whose fixed line is spanned by (0,1,1) and which swaps d1 and d2
+    and fixes d3 and d4; an element of SO(3) acts as (12)(34) on the diagonals exactly when it is the half turn
+    about the x-axis. Rotations of the cube are taken as elements of SO(3) carrying each diagonal to a diagonal.

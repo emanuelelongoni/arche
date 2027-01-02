@@ -22,6 +22,34 @@ references:
 - grp.sylow.false-six-sylow-5-in-order-120
 - grp.zoo.sl2-f3-not-s4
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: It builds $A_5\times C_2$, gives its order $60\cdot 2=120$, and supplies the subgroup $A_5\times 1\cong A_5$.
+- atom: grp.products.product-centre-coordinatewise
+  capability: apply
+  reason: It gives the equality $Z(A_5\times C_2)=Z(A_5)\times C_2$ used to compute the centre.
+- atom: grp.permutations.a5-simple
+  capability: apply
+  reason: It says $A_5$ has no normal subgroup between $1$ and itself, so the normal subgroup $Z(A_5)$ is either trivial or all of $A_5$.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The proof uses that an abelian group is solvable, so $A_5$ being non-solvable rules out $Z(A_5)=A_5$.
+- atom: grp.solvable.sn-not-solvable
+  capability: apply
+  reason: It supplies that $A_5$ is not solvable, so the isomorphic subgroup $A_5\times 1$ prevents solvability.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: 'Its subgroup clause is used contrapositively: if $A_5\times C_2$ were solvable, its subgroup $A_5\times 1$ would be solvable.'
+- atom: grp.cosets.centre
+  capability: read
+  reason: It fixes what the centre of a group is, which the computation of $Z(A_5)$ and $Z(S_5)$ uses.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: It gives $Z(S_5)=1$, the value contrasted with the centre of $A_5\times C_2$.
+- atom: grp.classification.standard-invariants
+  capability: apply
+  reason: It says an isomorphism carries the centre to the centre, so differing centre orders distinguish the two groups.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]] (the centre, and the number of involutions).'

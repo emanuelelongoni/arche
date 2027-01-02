@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The problem places $G$ inside $S_p$, so the symmetric group on the $p$ points must be understood.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The hypothesis that $G$ acts transitively on the $p$ points is central to both conclusions about the group and its numbering of the points.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The final assertion turns on $G$ having only one Sylow $p$-subgroup, so that notion must be available.

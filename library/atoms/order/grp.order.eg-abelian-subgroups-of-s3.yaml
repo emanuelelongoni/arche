@@ -13,3 +13,16 @@ source:
   first: 418
   last: 420
 references: []
+requires:
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: read
+  reason: The list of abelian subgroups and the fact that only $S_3$ contains both $T_{12}$ and $T_{13}$ rest on this enumeration of the subgroups of $S_3$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: To see that $S_3$ is not abelian while the smaller listed subgroups are, the calculation uses the definition of commuting elements and of an abelian group.
+- atom: grp.foundations.lattice
+  capability: read
+  reason: The failure of the family to be a lattice is read from the absence of an upper bound, hence of a join, for $T_{12}$ and $T_{13}$ inside the family.
+- atom: grp.foundations.closed-under-intersections
+  capability: read
+  reason: The concluding statement that this family of subgroups is closed under intersection but fails to be a lattice uses the meaning of being closed under intersections.

@@ -19,3 +19,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question starts with three Sylow $2$-subgroups, so the reader needs the definition of a Sylow $p$-subgroup.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (a) asks for elements whose order is a power of $2$, so the reader needs the notion of the order of an element.

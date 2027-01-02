@@ -1,6 +1,6 @@
-# Libraries for certificates: Archē, TauCeti, Hex and Foundation
+# Libraries for certificates: Archē, TauCeti, Hex, Foundation and others
 
-The owner ruled on 23 December 2026 that verification may use TauCeti and Hex beside Mathlib, on this machine and in the cloud. Foundation was added on the same day. All are pinned in `lean/lakefile.toml`. Bump them only together with Mathlib and the toolchain.
+The owner ruled on 23 December 2026 that verification may use TauCeti and Hex beside Mathlib, on this machine and in the cloud. Foundation was added on the same day. All are pinned in `lean/lakefile.toml`. Bump them only together with Mathlib and the toolchain. On 28 December 2026 the owner allowed every other library as well, once it is checked that it does not cheat: "Another library" below.
 
 - **[TauCeti](https://github.com/TauCetiProject/TauCeti)** is a very large library on top of Mathlib, written by AI and checked by Lean. It has definitions and lemmas that Mathlib lacks, for example knot diagrams, the representations of $\mathrm{SU}(2)$, and Specht modules.
 - **[Hex](https://github.com/leanprover/hex)** is verified computer algebra. It turns a finite computation into a proof.
@@ -25,6 +25,30 @@ The search works without the network and covers Archē's own files too. The firs
 ## What they may be used for
 
 The rule is the one for Mathlib. A certificate follows the route of the atom. A library theorem may supply what the prose cites or takes as known. It never closes the goal if it is the statement itself, or a stronger theorem that contains it. A proof that leans on a TauCeti definition says so in the scope, and the definition is read first: it must mean what the atom means. Use Hex for a step that the prose settles by a computation, not to replace an argument.
+
+## Another library
+
+A Lean file can claim a theorem that it never proved: by an axiom, by code that puts a theorem past the kernel (`#print axioms` says nothing then), or by a definition that does not mean what its name says. Take a library in when a certificate needs it, not in advance.
+
+1. **Read what you want from it**: the statement, every definition in it, the licence, and whether the repository says that something is missing.
+2. **Pin it** in `lean/lakefile.toml` at a full commit, run `lake update <name>` in `lean/`, and look at the difference of `lake-manifest.json`: Mathlib, its dependencies and the toolchain stay as they are. The library then compiles against our Mathlib, or it does not.
+3. **Compile the one module you need** with `python3 tools/lean_library.py <module>`. Compiling runs code of the library, so the tool does it without network, tokens or home folder where bubblewrap is installed (`tools/cloud_lean.sh` installs it).
+4. **State the theorem in our own words**, in a file that imports only Mathlib and ours, and prove it from the library's theorem in a second file. Then the statement cannot depend on what the library redefines.
+5. `python3 tools/lean_accept.py <list>` does the rest by itself: a certificate that leans on an outside library is exported with all that it rests on and checked again from nothing by every kernel that comes with Lean, and definitions of the library in the statement are listed. Read these and name them in the scope. `python3 tools/lean_outside.py --all` checks every such certificate that is attached.
+6. Say in the pull request which library came in, at which commit, and what you read. The rule under "What they may be used for" holds: a library theorem that is the statement itself does not make a certificate for the proof in the atom. For a claim on a page that cites the theorem without proving it, it does; the scope names the library.
+
+### A proof that compiles only with its own Mathlib
+
+Such a proof cannot be imported, but it can be judged as it stands, and then a page or an atom may cite it.
+
+1. Clone the project at a full commit into a folder outside this repository, with its own toolchain and its pinned Mathlib (`lake exe cache get`). Copy the modules that the theorem needs, no more, and compile them without network, tokens or home folder; `fenced` in `tools/lean_library.py` shows the bubblewrap command.
+2. You need a module that states the theorem and nothing else, with `sorry`, and imports only Mathlib. Good projects ship one for the comparator. Read it: every definition in it, every hypothesis, what it does not say. If there is none, write it.
+3. `python3 tools/lean_elsewhere.py <folder> <configuration> --source <address with the commit>` compares the two statements, looks for axioms and checks the whole proof from nothing with every kernel. The kernel lean4lean cannot read a Lean older than 4.37; the five others must accept then.
+4. If all accept, the statement is kept in `library/evidence/outside-lean/<Name>.lean`, with the address, the versions, the day and the kernels. Cite that file like a certificate: `status: certified`, `path:` the file, `declaration:` the full name, and a `scope` that names the project and says in words what is proved. Commit the file with the text that cites it.
+
+It certifies a statement that our text quotes. Where an atom gives a proof of its own, that proof still needs its own certificate.
+
+Big projects do not fit: the proof of the Poincaré conjecture in `frenzymath/PoincareConjecture` has three million lines, and its authors report 45 GB of memory for the check alone. A page may say then that the proof exists, who checked it and that we have not.
 
 ## Axioms
 

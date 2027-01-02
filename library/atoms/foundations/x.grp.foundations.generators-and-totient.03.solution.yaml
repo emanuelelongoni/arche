@@ -24,10 +24,27 @@ references:
 - grp.foundations.generators-of-cyclic
 - grp.foundations.totient
 - x.grp.foundations.group-axioms.12
+requires:
+- atom: grp.foundations.totient
+  capability: apply
+  reason: The count of integers coprime to $n$ gives $\varphi(1) = 1$ and the observation that leaving $n$ out of the range changes nothing for $n \ge 2$.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: Part 1 gives that a cyclic group of order $n$ has exactly $\varphi(n)$ generators, which settles (c) also for $n = 1$.
+- atom: x.grp.foundations.group-axioms.12
+  capability: apply
+  reason: 'Exercise 12 states the assertion in (d) for $n \ge 2$: the integers $1 \le a < n$ coprime to $n$ form an abelian group of order $\varphi(n)$ under multiplication modulo $n$.'
 annotations:
   technique_note:
-  - None from the registry. Each part tests a description of $\varphi$ or of the unit group at the edge
-    case $n = 1$.
+  - None from the registry. Each part tests a description of $\varphi$ or of the unit group at the edge case $n
+    = 1$.
   related_uses:
-  - Count 3 of [[grp.foundations.totient]]; [[grp.foundations.false-prime-power-formula-for-any-base]],
-    whose smallest witness is also $n = 1$; Exercise 8(c).
+  - Count 3 of [[grp.foundations.totient]]; [[grp.foundations.false-prime-power-formula-for-any-base]], whose smallest
+    witness is also $n = 1$; Exercise 8(c).
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B20.lean
+  declaration: Arche.Lessons.Sol.L1.B20.totient_descriptions
+  scope: 'Verdicts for all n at least 1: (a) and (d) fail exactly at n=1, (b) holds, (c) holds for every finite
+    cyclic group. In (d) the group is shown as the units of Z/n with the listed integers as representatives; for
+    n=1 the listed set is empty and carries no group structure, while the unit group of Z/1 has order 1 = phi(1)
+    and its class is that of 0, which is not in the set.'

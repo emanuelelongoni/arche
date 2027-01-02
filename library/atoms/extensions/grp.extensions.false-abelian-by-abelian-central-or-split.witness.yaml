@@ -14,3 +14,16 @@ refutes: grp.extensions.false-abelian-by-abelian-central-or-split
 references:
 - grp.classification.order-up-to-7
 - grp.extensions.h2-of-cyclic
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The witness uses the quaternion group $Q_8$ and its elements $i,j$, with $j i j^{-1}=-i$, as the middle group.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: It shows that $-1$ is the only element of order $2$ in $Q_8$, so no subgroup of order $2$ outside $\langle i\rangle$ can complement it.
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: The conjugation $j i j^{-1}=-i$ shows the kernel $\langle i\rangle$ is not central, so the extension is not central.
+- atom: grp.extensions.split-iff-complement
+  capability: apply
+  reason: A splitting would give a complement of $\langle i\rangle$, and the absence of a subgroup of order $2$ outside it rules that out.

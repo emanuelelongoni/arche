@@ -31,6 +31,55 @@ references:
 - tech.apply-dedekind-modular-law
 - tech.do-linear-algebra-over-fp
 - tech.supplement-a-maximal-subgroup
+requires:
+- atom: grp.actions.kernel-is-intersection-of-stabilisers
+  capability: apply
+  reason: It identifies the kernel of the action with the intersection of the point stabilisers, which is trivial because the action is faithful.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: It gives $N \cap G_{g \cdot x} = g(N \cap M)g^{-1}$ for $y = g \cdot x$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The proof uses $gNg^{-1} = N$ for the normal subgroup $N$ when computing $N \cap gMg^{-1}$.
+- atom: grp.linear.primitive-iff-maximal-stabiliser
+  capability: apply
+  reason: It makes $M$ maximal and later makes maximality of $H$ in part (c) equivalent to primitivity.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: It gives $|N| = [G:M] = |X|$ once $N$ has trivial stabilisers.
+- atom: grp.solvable.maximal-subgroup-complements-minimal-normal
+  capability: apply
+  reason: It supplies the complement conclusion $[G:M] = |N|$ used to count the orbit of $N$ through $x$.
+- atom: x.grp.solvable.minimal-normal-and-maximal-subgroups.09.solution
+  capability: apply
+  reason: The facts $G = MN$, $M \cap N = 1$, $C_G(N) = N$ and uniqueness of $N$ are taken from the earlier exercise's solution.
+- atom: grp.actions.regular-action
+  capability: read
+  reason: 'The regular action of $N$ makes $\phi : N \to X$, $n \mapsto n \cdot x$, a bijection.'
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Part (b) identifies the stabiliser of $0 = \phi(e)$ with the subgroup $M$ acting by the maps $c_m$.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: It lets the elementary abelian group $N$ be written additively as a vector space over $\mathbb{F}_p$.
+- atom: grp.solvable.minimal-normal-irreducible-action
+  capability: apply
+  reason: It makes $c_m(n) = mnm^{-1}$ linear and says that a subspace kept by all $c_m$ is $0$ or $N$.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: Faithfulness makes the action map from $G$ to the affine maps injective and therefore an isomorphism onto its image.
+- atom: grp.linear.affine-group-with-linear-part
+  capability: read
+  reason: It supplies the group of affine maps $v \mapsto c(v) + b$ and the translations in parts (b) and (c).
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: In part (c) it gives $L = L \cap TH = (L \cap T)H$ for $H \le L \le A$.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Part (c) uses that $A$ is transitive on $V$ through the translations before applying the maximal-stabiliser criterion.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The conclusion of part (c) says that $H$ is a maximal subgroup of $A$ and then applies the primitive criterion.
 annotations:
   technique_note:
   - '[[tech.apply-dedekind-modular-law]], [[tech.do-linear-algebra-over-fp]], [[tech.supplement-a-maximal-subgroup]].'

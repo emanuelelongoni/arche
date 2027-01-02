@@ -29,6 +29,40 @@ references:
 - grp.products.internal-direct-product
 - tech.abelianise
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.pgroups.cyclic-index-p-normal-form
+  capability: apply
+  reason: Part 6 identifies $G'$ with $\langle x^{r-1}\rangle$.
+- atom: grp.pgroups.cyclic-maximal-subgroup
+  capability: apply
+  reason: It records that the groups under discussion are non-abelian.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: It makes the quotient $G/G'$ abelian, so the order-$4$ quotient is an abelian group.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It turns $\langle x^{r-1}\rangle$ into $\langle x^2\rangle$ and determines the order of that subgroup.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: It identifies the order of $G/G'$ with the index of $G'$ and makes the quotient a group.
+- atom: grp.pgroups.cyclic-iff-one-maximal
+  capability: apply
+  reason: If $G/G'$ were cyclic then the $2$-group $G$ would be cyclic.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: A cyclic group is abelian, while $G$ is not abelian.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: An abelian group of order $4$ that is not cyclic is $V_4$.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: It gives $G/G'=\langle\bar{x}\rangle\times\langle\bar{y}\rangle$ in the modular case.
+- atom: grp.solvable.derived-subgroup-functorial
+  capability: apply
+  reason: An isomorphism $G\to H$ carries $G'$ onto $H'$.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: It supplies the induced isomorphism $G/G'\to H/H'$ from the quotient map.
 annotations:
   technique_note:
   - '[[tech.abelianise]]: the groups are compared through $G/G''$. [[tech.distinguish-by-an-invariant]].'

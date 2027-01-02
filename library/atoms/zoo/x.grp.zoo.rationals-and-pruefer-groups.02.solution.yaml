@@ -21,10 +21,25 @@ techniques: []
 references:
 - grp.zoo.cn
 - grp.zoo.q-mod-z-torsion
+requires:
+- atom: grp.zoo.q-mod-z-torsion
+  capability: apply
+  reason: Part 1 gives that the order of a class is the reduced denominator of a representative, and the finite subgroups of $\mathbb{Q}/\mathbb{Z}$ identify the subgroup $\langle\overline{1/4}\rangle$.
+- atom: grp.zoo.q-and-q-mod-z
+  capability: apply
+  reason: The addition $\overline{7/12}+\overline{5/18}=\overline{31/36}$ in part (d) uses the group operation on $\mathbb{Q}/\mathbb{Z}$.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The subgroup of order $4$ is written as $\langle\overline{1/4}\rangle$ and its four elements are listed.
 annotations:
   technique_note:
   - None from the registry. Each part reads off a reduced denominator.
   related_uses:
-  - In (d) the orders are $12$ and $18$ and the sum has order $\operatorname{lcm}(12, 18) = 36$; that
-    is not automatic for commuting elements, as $\overline{1/2} + \overline{1/2} = \overline{0}$ shows.
-    The count in (b) is Euler's function, as for the generators of [[grp.zoo.cn]].
+  - In (d) the orders are $12$ and $18$ and the sum has order $\operatorname{lcm}(12, 18) = 36$; that is not automatic
+    for commuting elements, as $\overline{1/2} + \overline{1/2} = \overline{0}$ shows. The count in (b) is Euler's
+    function, as for the generators of [[grp.zoo.cn]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B27.lean
+  declaration: Arche.Lessons.Sol.L8.B27.orders_in_QZ
+  scope: 'All four parts in Q modulo Z: the two orders, the list of elements of order 12, and that the subgroup
+    of order 4 is unique with the four listed elements.'

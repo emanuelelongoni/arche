@@ -1,0 +1,192 @@
+owner: dev.ana.asymptotics.borel.what-falls-too-fast
+piles:
+- name: flat
+  title: What the powers do not see
+  show: 2
+  place: after the flat functions
+  note: '*Smaller than every power.* Multiply by $\lambda^k$ and see whether it still tends to $0$.'
+  items:
+  - id: dev.ana.asymptotics.borel.what-falls-too-fast/which-flat
+    marks:
+      purpose: recognise-flat
+      capability: recognise
+      about:
+      - ana.asymptotics.expansion
+      needs: []
+      world: real
+      load: 1
+      belief: Whatever tends to zero fast enough to be invisible in a picture is flat.
+    form: choice
+    question: Which of these functions have only the coefficients $0$?
+    many: true
+    options:
+    - $e^{-\lambda/100}$
+    - $\lambda^{-100}$
+    - $\lambda^5e^{-\lambda}$
+    - $\frac1{\ln\lambda}$
+    notes:
+    - ''
+    - Multiply by $\lambda^{100}$.
+    - ''
+    - Is it at most a constant times $\frac1\lambda$?
+    answer:
+    - 0
+    - 2
+    explanation: $e^{-\lambda/100}$ and $\lambda^5e^{-\lambda}$ tend to $0$ even after multiplying by any power. $\lambda^{-100}$ has the coefficient $c_{100}
+      = 1$. And $\frac1{\ln\lambda}$ tends to $0$ more slowly than every power, so $c_1$ does not even exist.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.borel.what-falls-too-fast/limits
+    marks:
+      purpose: compute-coefficients
+      capability: apply
+      about:
+      - ana.asymptotics.expansion
+      needs: []
+      world: real
+      load: 1
+      belief: Each coefficient is squared.
+    form: numbers
+    question: A function satisfies $F(\lambda) \to 2$ and $\lambda(F(\lambda) - 2) \to -3$, and it has an expansion in powers of $\frac1\lambda$. The function
+      $F(\lambda)^2$ has the coefficients $c_0$ and $c_1$. What are they?
+    rows:
+    - $c_0$
+    - $c_1$
+    answer:
+    - 4
+    - -12
+    explanation: $(2 - \frac3\lambda + \cdots)^2 = 4 - \frac{12}\lambda + \cdots$
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.borel.what-falls-too-fast/same-coefficients
+    marks:
+      purpose: what-equality-means
+      capability: explain
+      about:
+      - ana.asymptotics.expansion
+      needs: []
+      world: real
+      load: 1
+      belief: Infinitely many equal coefficients make equal functions.
+    form: choice
+    question: $F$ and $G$ have the same expansion. What follows?
+    options:
+    - $F = G$ for all large $\lambda$
+    - $\lambda^{50}(F(\lambda) - G(\lambda)) \to 0$
+    - $F(\lambda) - G(\lambda)$ is a multiple of $e^{-\lambda}$
+    notes:
+    - Think of $e^{-\lambda}$.
+    - ''
+    - Are there other flat functions?
+    answer: 1
+    explanation: The difference has only zero coefficients, so it is smaller than every power for large $\lambda$. It need not be $0$ anywhere.
+    lean:
+      status: open
+      scope: To be written.
+- name: rules
+  title: May one do this?
+  show: 2
+  place: after the function that trembles
+  note: '*A small error stays small if one adds or multiplies.* Let $F$ be continuous with $c_0 = c_1 = 0$. If the error of a partial sum is at most $Cs^{-N}$ with $N \ge 2$, then after integration from $\lambda$ to infinity it is at most $\frac C{N - 1}\lambda^{1 - N}$.'
+  items:
+  - id: dev.ana.asymptotics.borel.what-falls-too-fast/allowed
+    marks:
+      purpose: which-operations
+      capability: explain
+      about:
+      - ana.asymptotics.expansion
+      - ana.asymptotics.false-derivative
+      needs: []
+      world: real
+      load: 1
+      belief: What holds for polynomials holds for expansions.
+    form: choice
+    question: $F(\lambda) \sim \sum_{k \ge 2}c_k\lambda^{-k}$, and $F$ is infinitely often differentiable. Which expansions may be computed term by term
+      without knowing more?
+    many: true
+    options:
+    - of $F(\lambda)^2$
+    - of $\int_\lambda^\infty F(s)\,ds$
+    - of $F'(\lambda)$
+    notes:
+    - ''
+    - ''
+    - What does $e^{-\lambda}\sin(e^\lambda)$ do?
+    answer:
+    - 0
+    - 1
+    explanation: Squares keep small errors small. So do integrals to infinity here, since the expansion begins with $\lambda^{-2}$ and $F$ is continuous. A derivative may be large although the function is tiny.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.borel.what-falls-too-fast/integrate-it
+    marks:
+      purpose: integrate-term
+      capability: apply
+      about:
+      - ana.asymptotics.expansion
+      needs: []
+      world: real
+      load: 1
+      belief: One divides by the old exponent.
+    form: numbers
+    question: $F$ is continuous and $F(\lambda) \sim \frac6{\lambda^3} + \frac{12}{\lambda^4} + \cdots$. Then $\int_\lambda^\infty F(s)\,ds \sim \frac a{\lambda^2}
+      + \frac b{\lambda^3} + \cdots$. What are $a$ and $b$?
+    rows:
+    - $a$
+    - $b$
+    answer:
+    - 3
+    - 4
+    explanation: $\int_\lambda^\infty\frac{6}{s^3}\,ds = \frac3{\lambda^2}$ and $\int_\lambda^\infty\frac{12}{s^4}\,ds = \frac4{\lambda^3}$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.borel.what-falls-too-fast/flaw-zero
+    marks:
+      purpose: derivative-of-flat
+      capability: explain
+      about:
+      - ana.asymptotics.false-derivative
+      needs: []
+      world: real
+      load: 1
+      belief: A small function has a small derivative.
+    form: choice
+    question: '"$F$ is flat, so near infinity it is almost the function $0$, and its derivative must be almost $0$ too." Which sentence is wrong?'
+    options:
+    - that $F$ is almost $0$
+    - that the derivative must be almost $0$
+    - both are right
+    notes:
+    - Flat means smaller than every power. That is small.
+    - ''
+    - Try $e^{-\lambda}\sin(e^\lambda)$.
+    answer: 1
+    explanation: Even a smooth flat function can have a derivative that does not tend to $0$. The function $e^{-\lambda}\sin(e^\lambda)$ is flat, and its derivative comes back to $1$
+      again and again.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.borel.what-falls-too-fast/derivative-known
+    marks:
+      purpose: when-allowed
+      capability: select
+      about:
+      - ana.asymptotics.expansion
+      - ana.asymptotics.false-derivative
+      needs: []
+      world: real
+      load: 3
+      belief: Derivatives of expansions are never allowed.
+    form: yesno
+    question: $F(\lambda) \sim 1 + \frac2\lambda + \cdots$, and we know that $F'$ is continuous and has *some* expansion in powers of $\frac1\lambda$. Must
+      it begin with $-\frac2{\lambda^2}$?
+    answer: true
+    explanation: Let $F' \sim d_0 + \frac{d_1}\lambda + \frac{d_2}{\lambda^2} + \cdots$. Integrating from $\lambda$ to $2\lambda$ gives $F(2\lambda) - F(\lambda) = d_0\lambda + d_1\ln2 + O(\frac1\lambda)$. As $F$ has a limit, the left side tends to $0$, so $d_0 = 0$ and then $d_1 = 0$. Now integrating from $\lambda$
+      to $\infty$ gives $1 - F(\lambda) \sim \frac{d_2}\lambda + \cdots$, so $d_2 = -2$.
+    lean:
+      status: open
+      scope: To be written.

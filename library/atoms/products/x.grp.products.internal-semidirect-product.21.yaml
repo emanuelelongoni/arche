@@ -13,3 +13,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: The standing hypothesis $G=N \rtimes H$ fixes the normal subgroup and its complement.
+- atom: grp.products.complement
+  capability: read
+  reason: The question is about every complement $K$ of $N$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The hypothesis that $N$ is abelian is part of the statement and is used throughout.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The conclusion says that $K$ is conjugate to $H$ by an element of $N$.

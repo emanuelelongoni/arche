@@ -18,6 +18,19 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: The proof counts maps on the vertex set $V$ and uses the components of the graph with edges $S$.
+- atom: comb.graphs.colouring
+  capability: read
+  reason: A proper colouring partitions $V$ into sets without edges, and all maps from $V$ to the colours are compared with it.
+- atom: comb.tally.maps
+  capability: apply
+  reason: Colouring the $k$ colour classes with different colours gives $q(q-1)\cdots(q-k+1)$, and choices constant on $c(S)$ components give $q^{c(S)}$.
+- atom: comb.count.even-odd
+  capability: apply
+  reason: The inner sum over $S\subseteq E_f$ vanishes unless $E_f$ is empty because a nonempty finite set has as many even as odd subsets.
 proves: comb.chromatic.expansions
 parts:
 - id: idea

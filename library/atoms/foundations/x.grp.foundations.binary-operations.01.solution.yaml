@@ -19,10 +19,24 @@ references:
 - grp.foundations.eg-scalar-multiplication
 - grp.foundations.operation
 - grp.foundations.subgroup
+requires:
+- atom: grp.foundations.operation
+  capability: apply
+  reason: The verdict on every part is tested against the requirement that an operation give a value at every input and stay in the set.
+- atom: lin.singular.dots
+  capability: apply
+  reason: For part (f) the dot product is evaluated on real vectors and the value is a real number rather than a vector in three-space.
 annotations:
   technique_note:
   - None from the registry. Each rule is tested against the definition of an operation.
   related_uses:
-  - The same two requirements are the content of the closure conditions in [[grp.foundations.closed-subset]]
-    and in the subgroup test ([[grp.foundations.subgroup]]). The dot product and scalar multiplication
-    fail for the same reason ([[grp.foundations.eg-scalar-multiplication]]).
+  - The same two requirements are the content of the closure conditions in [[grp.foundations.closed-subset]] and
+    in the subgroup test ([[grp.foundations.subgroup]]). The dot product and scalar multiplication fail for the
+    same reason ([[grp.foundations.eg-scalar-multiplication]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B10.lean
+  declaration: Arche.Lessons.Sol.L1.B10.ex01_which_rules_are_operations
+  scope: 'Each rule of (a) to (j) is classified: a map into the set with the stated values exists, or none does
+    (for a/b, no total map with value times b equal to a). For (f) no map into R^3 has the dot product as its value,
+    taken in the disjoint union of R^3 and R, and one value is the number 1. For (e) on the integers it is also
+    shown that (0+1)/2 = 1/2 is no integer. The closing remark on the two requirements is left out.'

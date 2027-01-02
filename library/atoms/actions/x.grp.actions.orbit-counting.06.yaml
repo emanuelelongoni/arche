@@ -20,3 +20,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Part (a) asks about the average number of points fixed by an element.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The number $N$ throughout is the number of orbits of $X$.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Part (d) assumes that $G$ is transitive on $X$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (d) assumes that $H$ is a subgroup of index $2$ in $G$.

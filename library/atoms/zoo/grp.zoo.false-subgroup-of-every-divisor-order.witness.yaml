@@ -14,3 +14,16 @@ refutes: grp.zoo.false-subgroup-of-every-divisor-order
 references:
 - grp.zoo.a4-generators-and-presentation
 - grp.zoo.a4-subgroup-lattice
+requires:
+- atom: grp.zoo.a4
+  capability: read
+  reason: It gives the order of $A_4$ as $12$, the order in which a subgroup of order $6$ is sought.
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: It lists all subgroups of $A_4$, so the reader sees that none has order $6$.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B6.lean
+  declaration: Arche.Lessons.Sol.L8.B6.divisor_order
+  scope: A4 has order 12 and no subgroup of order 6, so the claim is false; elements of orders 3 and 2 generate
+    A4, the set of their products has 6 elements and is not closed, and the normaliser of the subgroup of order
+    3 is itself. The conditional step about index 2 inside a hypothetical subgroup is not stated separately.

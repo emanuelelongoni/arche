@@ -20,3 +20,16 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The given proof concerns two cyclic groups $G=\langle g\rangle$ and $H=\langle h\rangle$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: read
+  reason: Step 1 quotes part 1 to obtain $|g|=|G|=n$ and $|h|=|H|=n$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Step 4 uses $g^j g^k=g^{j+k}$ and $h^{j+k}=h^j h^k$ to check that the map respects products.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The missing step is needed to complete the verification that the map is an isomorphism.

@@ -18,3 +18,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.linear.projective-space-action
+  capability: read
+  reason: The four actions are those of $GL_3(\\mathbb{F}_2)$ on $P^2(\\mathbb{F}_2)$ and analogous groups on the listed projective spaces.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The question asks whether every element acts as an even permutation of the points.

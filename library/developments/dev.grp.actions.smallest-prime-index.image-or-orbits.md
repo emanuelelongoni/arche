@@ -8,6 +8,8 @@ purpose: >-
   For a reader who knows that index two forces normality and has bounded the core of a subgroup by its index: what the
   smallest prime dividing the order has in common with two, proved once by the orbits of the subgroup on its own cosets
   and once by the size of its core, and what each proof shows.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.actions.left-coset-action-transitive, capability: apply}
   - {atom: grp.actions.orbit-stabiliser-finite-count, capability: apply}
@@ -87,6 +89,8 @@ We know that $[H : N]$ divides $(p - 1)!$, because $H/N$ is isomorphic to a subg
 
 So $[H : N] = 1$. This proves the theorem a second time.
 
+::proofs two-proofs
+
 :::atom grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points.comparison | Two measurements
 Both proofs let $H$ move its own cosets. Both show that if $H$ were not normal, there would be a number greater than $1$ that divides $|G|$ and has a prime factor smaller than $p$.
 
@@ -120,6 +124,8 @@ If $[G : H]$ is a prime, then no subgroup lies strictly between $H$ and $G$.
 For if $H \le M \le G$, then $[G : M] \cdot [M : H]$ is the prime $[G : H]$. So one of the factors is $1$, and $M$ is $G$ or $H$.
 
 ::drills no-prime-needed
+
+::live grp-actions/limits
 
 ## Where the proofs break
 

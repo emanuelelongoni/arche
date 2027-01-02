@@ -14,3 +14,16 @@ source:
   last: 502
 refutes: grp.foundations.false-one-sided-division
 references: []
+requires:
+- atom: grp.foundations.semigroup
+  capability: read
+  reason: The witness uses $x \ast y = y$ on $\lbrace p, q \rbrace$ and computes $aS = \lbrace a \ast p, a \ast q \rbrace = \lbrace p, q \rbrace = S$, so the required condition holds.
+- atom: grp.foundations.group
+  capability: read
+  reason: The witness notes that this semigroup is not a group, so the definition of a group is needed to see the failure of the identity or inverse laws.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B06.lean
+  declaration: Arche.Lessons.Sol.L1.B06.one_sided_division_false
+  scope: The semigroup x*y = y has aS = S and is not a group, with the remarks on Sa and on solving yb = e; in the
+    semigroup of injective maps of the naturals with image leaving out infinitely many numbers (which contains doubling),
+    fS = S for every f while yf = f has no solution; the claim is false.

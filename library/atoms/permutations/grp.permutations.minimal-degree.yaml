@@ -15,3 +15,13 @@ source:
 references:
 - grp.permutations.cayley
 - grp.permutations.order-from-cycle-type
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The symmetric group definition supplies $S_n$ and the subgroup of $S_n$ in the first formulation.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The definition of isomorphic groups explains the assertion that $G$ is isomorphic to a subgroup of $S_n$.
+- atom: grp.permutations.faithful-representation
+  capability: read
+  reason: The definition of a faithful permutation representation supplies the equivalent formulation of minimal degree.

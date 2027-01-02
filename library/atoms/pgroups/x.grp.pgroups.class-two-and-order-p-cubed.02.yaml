@@ -19,3 +19,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The problem uses the commutator $c=[y,x]$, so the definition of a commutator is needed.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The hypothesis that every commutator is central uses the centre to say $[a,b] \in Z(G)$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The formula uses $x^m$, $y^m$, $c^{m(m-1)/2}$ and $(xy)^m$, so integer powers in a group must be defined.

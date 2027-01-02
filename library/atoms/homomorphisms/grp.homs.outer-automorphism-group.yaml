@@ -16,3 +16,10 @@ source:
   last: 173
 references:
 - grp.homs.outer-automorphism-group-properties
+requires:
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The inner automorphisms are divided out.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The outer automorphism group is a quotient group.

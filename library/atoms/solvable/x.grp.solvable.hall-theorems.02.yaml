@@ -14,3 +14,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The question asks for the numbers of Hall $\pi$-subgroups for every subset $\pi$ of $\lbrace 2, 3, 5 \rbrace$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: It defines the dihedral group $D_{15}$ named in the question.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: It defines the alternating groups $A_4$ and $A_5$ whose Hall subgroups are counted.
+- atom: grp.products.direct-product
+  capability: read
+  reason: It defines the direct product $A_4 \times C_5$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The last part checks the numbers when Hall subgroups of each order are conjugate in the group.
+- atom: grp.cosets.index
+  capability: read
+  reason: The question asks to check that the number divides the index of a Hall subgroup.

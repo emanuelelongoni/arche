@@ -18,3 +18,19 @@ source:
   last: 197
 references:
 - grp.order.false-conjugate-inside-is-equal
+requires:
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The inclusion $gHg^{-1}\subseteq H$ and the distinct conjugates of $H$ concern conjugate subgroups.
+- atom: grp.cosets.index
+  capability: read
+  reason: Hypothesis (b) and the consequent antichain statement use the condition that $H$ has finite index in $G$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Hypothesis (c) and the final clause speak of an element $g$ of finite order and of every element having finite order.
+- atom: grp.foundations.poset
+  capability: read
+  reason: The conjugates are placed in the poset of subgroups of $G$ ordered by inclusion.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: Saying that distinct conjugates are pairwise incomparable means that they form an antichain.

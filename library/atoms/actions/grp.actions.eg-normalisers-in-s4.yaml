@@ -22,3 +22,19 @@ source:
 references:
 - grp.actions.orbit-stabiliser-index
 - grp.actions.p-subgroup-normaliser-congruence
+requires:
+- atom: grp.actions.p-subgroup-normaliser-congruence
+  capability: apply
+  reason: 'Each table row checks that $[S_4 : H]$ and $[N_{S_4}(H) : H]$ agree modulo the listed $p$.'
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: 'In the last row the three conjugate subgroups of order $8$ give $[S_4 : N_{S_4}(H)] = 3$.'
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: 'It identifies the conjugates of $H$ as one orbit under conjugation, whose size is $[S_4 : N_{S_4}(H)]$.'
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The normalisers $N_{S_4}(H)$ in the table and the rule $g (1\,2\,3) g^{-1} = (g(1)\, g(2)\, g(3))$ are tested against the definition of normaliser.
+- atom: grp.zoo.s4-sylow-subgroups
+  capability: read
+  reason: It supplies the fact that $S_4$ has exactly three subgroups of order $8$, the stabilisers of the three pair splittings, used in the last row.

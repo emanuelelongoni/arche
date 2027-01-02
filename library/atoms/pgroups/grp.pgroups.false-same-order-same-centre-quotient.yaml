@@ -6,3 +6,16 @@ body: '**False.** Finite $p$-groups with isomorphic centres and isomorphic centr
 source:
   path: migration/source/blueprint/grp.pgroups.yaml
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The refuted claim is about finite $p$-groups, so the reader must know which groups are meant.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The claim compares the centres of the two groups and forms the quotient by that centre.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: A central quotient is the group of cosets modulo the centre.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The assertion is that isomorphic centres and central quotients force the original groups to be isomorphic.

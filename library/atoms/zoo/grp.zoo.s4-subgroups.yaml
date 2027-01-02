@@ -31,3 +31,28 @@ source:
   first: 221
   last: 245
 references: []
+requires:
+- atom: grp.cosets.conjugate-subset
+  capability: read
+  reason: The $30$ subgroups are sorted into $11$ conjugacy classes, with the number of conjugates of each representative.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The last column of the table says which representatives are normal.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Each representative is identified up to isomorphism.
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: One representative of order $4$ is the normal four-group $V$.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The representative $G_4$ of order $6$ is the stabiliser of the point $4$.
+- atom: grp.zoo.s4-sylow-subgroups
+  capability: read
+  reason: The representative $P_3$ of order $8$ is the stabiliser of a splitting defined there.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The subgroup of order $12$ in the table is $A_4$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The subgroups of order $8$ are identified with $D_4$.

@@ -21,6 +21,16 @@ references:
 - grp.sylow.simple-of-order-60.proof-six-sylow-5-subgroups
 - grp.sylow.sylow-count-factorial
 - tech.list-the-possible-kernels
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The central subgroup lies in $K$ because it normalises every subgroup, so the normaliser definition is used.
+- atom: grp.sylow.sylow-count-factorial
+  capability: apply
+  reason: The correctness of the statements about the six Sylow subgroups and the kernel uses this count of Sylow subgroups.
+- atom: grp.permutations.normal-subgroups-of-sn
+  capability: apply
+  reason: Once $K$ is trivial, the normal-subgroup list used for the ambient symmetric group justifies the final steps.
 annotations:
   technique_note:
   - '[[tech.list-the-possible-kernels]].'

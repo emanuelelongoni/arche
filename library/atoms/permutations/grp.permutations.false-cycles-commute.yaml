@@ -12,3 +12,10 @@ source:
   last: 426
 references:
 - grp.permutations.disjoint-permutations-commute
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The claim compares two cycles, so the definition of a cycle of a permutation is needed.
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: The assertion that the cycles commute uses the condition on products in both orders that that entry calls commuting.

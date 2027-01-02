@@ -28,3 +28,10 @@ source_proof_group:
 - grp.abelian.finitely-generated-structure.proof-diagonalise
 - grp.abelian.finitely-generated-structure.proof-split-off-the-torsion
 references: []
+requires:
+- atom: grp.abelian.finitely-generated-structure.proof-diagonalise
+  capability: reconstruct
+  reason: The comparison uses this proof's relation-matrix computation, which finds $s$ and the $d_i$ at once.
+- atom: grp.abelian.finitely-generated-structure.proof-split-off-the-torsion
+  capability: reconstruct
+  reason: The comparison uses this proof's separation of the torsion and its appeal to the splitting theorem and the finite case.

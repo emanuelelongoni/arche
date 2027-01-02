@@ -35,3 +35,25 @@ source:
   last: 171
 references:
 - grp.zoo.v4
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The symmetries of a figure are shown to form a group under composition.
+- atom: geo.motions.isometry
+  capability: read
+  reason: A symmetry of the polygon is an isometry of the plane that maps it onto itself.
+- atom: geo.between.hull
+  capability: read
+  reason: The polygon is the convex hull of its vertices.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The action on the vertices turns each symmetry into a permutation, so that $D_n$ lies in $S_n$.
+- atom: ring.divisors.matrices
+  capability: read
+  reason: The rotation and the reflection are written as two-by-two matrices, and the model $M_n$ consists of products of these.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: By convention $D_1$ is the cyclic group of order two.
+- atom: grp.zoo.v4
+  capability: read
+  reason: By convention $D_2$ is the Klein four-group.

@@ -23,6 +23,16 @@ references:
 - lesson.grp.sylow.counting-elements
 - tech.count-elements-until-no-room
 - tech.normalise-a-sylow-intersection
+requires:
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: The count $6\cdot 4=24$ for elements of order $5$ and the fact that distinct Sylow $5$-subgroups meet only in $e$ come from the theorem on elements of prime order.
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: It gives that each of the fifteen Sylow $2$-subgroups has order $4$, which yields the count $15\cdot 3=45$ and forces a proper nontrivial intersection to have order $2$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The assertion that an intersection of $S$ other than $e$ and other than $S$ has order $2$, and that elements in a subgroup of order $4$ have order $2$ or $4$, uses the possible subgroup and element orders dividing $4$.
 annotations:
   technique_note:
   - '[[tech.count-elements-until-no-room]], [[tech.normalise-a-sylow-intersection]].'

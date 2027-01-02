@@ -28,3 +28,19 @@ references:
 - grp.actions.colouring-count
 - grp.actions.fixed-points-constant-on-classes
 - grp.actions.orbit-counting
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: The isomorphism classes of graphs are the $S_4$-orbits on the $64$ graphs.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: A graph fixed by $\sigma$ is a union of cycles of $\sigma$ on the six edges, so it has $2^c$ fixed graphs when $c$ is the number of cycles.
+- atom: grp.actions.fixed-points-constant-on-classes
+  capability: apply
+  reason: It lets the fixed-graph numbers $64$, $16$ and $4$ be grouped by the cycle types in the table.
+- atom: grp.zoo.s4-cycle-type-class-sizes
+  capability: read
+  reason: The row counts $1, 6, 3, 8, 6$ are the numbers of elements of each cycle type in $S_4$.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: The average $\frac{1}{24} ( 64 + 6 \cdot 16 + 3 \cdot 16 + 8 \cdot 4 + 6 \cdot 4 )$ gives the $11$ orbits of graphs.

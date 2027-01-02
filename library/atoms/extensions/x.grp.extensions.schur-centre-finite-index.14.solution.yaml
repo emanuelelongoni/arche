@@ -25,6 +25,22 @@ references:
 - grp.extensions.finite-derived-finitely-generated
 - tech.drop-a-hypothesis
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.extensions.finite-derived-finitely-generated
+  capability: apply
+  reason: 'This theorem supplies the finiteness of $[G : Z(G)]$ from finite generation and finiteness of $G''$.'
+- atom: grp.cosets.index
+  capability: read
+  reason: 'The formula $[G : Z(G)]$ and the count of cosets use the index of a subgroup.'
+- atom: grp.cosets.coset-partitions
+  capability: apply
+  reason: 'The equality $|G| = [G : Z(G)] \cdot |Z(G)|$ comes from decomposing $G$ into the cosets of $Z(G)$.'
+- atom: grp.cosets.cosets-same-size
+  capability: apply
+  reason: Each of those cosets has $|Z(G)|$ elements, as all cosets of a subgroup have its size.
+- atom: grp.extensions.false-converse-of-schur.witness
+  capability: apply
+  reason: This witness is an infinite group whose centre and derived subgroup are both $\lbrace e, z \rbrace$, so it refutes part (b).
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]] (part (b)); [[tech.drop-a-hypothesis]] (part (b) is part (a)

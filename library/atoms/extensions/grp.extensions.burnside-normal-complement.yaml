@@ -19,6 +19,25 @@ references:
 - grp.extensions.false-abelian-sylow-suffices
 - grp.extensions.false-self-normalising-sylow-suffices
 - grp.extensions.false-subgroup-not-sylow
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The hypothesis is about a Sylow $p$-subgroup $P$ of $G$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The condition on $P$ is that it lies in the centre of its normaliser $N_G(P)$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The hypothesis $P \le Z(N_G(P))$ asks that $P$ be central in $N_G(P)$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The equivalent form of the hypothesis is $N_G(P) = C_G(P)$, with $C_G(P)$ the centraliser of $P$.
+- atom: grp.extensions.normal-p-complement
+  capability: read
+  reason: The conclusion is that $G$ has a normal $p$-complement $K$.
+- atom: grp.extensions.transfer
+  capability: read
+  reason: The more precise conclusion identifies $K$ as the kernel of the transfer $V \colon G \to P$.
 relations:
 - relation: uses
   target: grp.extensions.transfer-cycle-formula

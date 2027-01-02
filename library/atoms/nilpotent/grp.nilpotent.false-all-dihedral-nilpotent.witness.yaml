@@ -13,3 +13,16 @@ source:
 refutes: grp.nilpotent.false-all-dihedral-nilpotent
 references:
 - grp.nilpotent.dihedral-nilpotent
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: To see that $D_3$ refutes the claim the reader needs the notion of a nilpotent group.
+- atom: grp.zoo.s3-realisations
+  capability: read
+  reason: It identifies the first witness $D_3$ with $S_3$.
+- atom: grp.nilpotent.normal-meets-centre
+  capability: apply
+  reason: It states that every non-trivial nilpotent group has non-trivial centre, so $Z(D_3)=1$ rules out nilpotency.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: It states that $Z(S_3)$ is trivial, so the first witness $D_3\cong S_3$ has trivial centre.

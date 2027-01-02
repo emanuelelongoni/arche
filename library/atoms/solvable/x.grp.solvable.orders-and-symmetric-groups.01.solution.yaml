@@ -26,6 +26,22 @@ references:
 - grp.solvable.eg-derived-series-of-s4
 - grp.solvable.eg-derived-series-of-s5
 - grp.solvable.eg-derived-subgroup-of-symmetric-groups
+requires:
+- atom: grp.solvable.eg-derived-subgroup-of-symmetric-groups
+  capability: apply
+  reason: It gives $S_n' = A_n$ of order $n!/2$ for every $n \ge 2$ used in the table.
+- atom: grp.solvable.an-perfect
+  capability: apply
+  reason: It gives $A_n' = A_n$ for $n = 5, 6$, so those derived series are constant from the second term.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The table lists $S_n, S_n', S_n'', \dots$ and reads off the derived length.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The classification of $n = 5, 6$ as not solvable uses the meaning of solvability.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The Klein four-group $V_4$ is abelian, so $V_4' = 1$.
 annotations:
   technique_note:
   - None from the registry. Each step reads off a derived subgroup computed in this or an earlier lesson.

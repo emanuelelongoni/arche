@@ -19,3 +19,19 @@ references:
 - grp.pgroups.order-p-cubed.proof-case-p-equals-2-by-an-element-of-order-4
 - grp.pgroups.order-p-cubed.proof-distinct-by-exponent-and-commutativity
 - x.grp.pgroups.order-p-cubed.15
+requires:
+- atom: grp.pgroups.order-p-cubed.proof-distinct-by-exponent-and-commutativity
+  capability: read
+  reason: The comparison distinguishes this all-prime proof by its splitting according to the exponent and by its semidirect-product descriptions.
+- atom: grp.pgroups.order-p-cubed.proof-case-p-equals-2-by-an-element-of-order-4
+  capability: read
+  reason: The comparison describes this proof's separate treatment at $p=2$ using an element of order $4$ and the square of an element outside a cyclic subgroup.
+- atom: grp.products.internal-semidirect-product
+  capability: read
+  reason: The comparison turns on whether a group of order $p^3$ is a semidirect product of two non-trivial subgroups.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The argument that no element of odd order satisfies $bxb^{-1}=x^{-1}$ uses the order $p^k$ of $b$ and the order of an element with $x^2=e$.
+- atom: grp.abelian.exponent-of-a-group
+  capability: read
+  reason: The cases are distinguished by the exponent, which is $p$ or $p^2$ for odd $p$ and $4$ when $p=2$.

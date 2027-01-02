@@ -20,3 +20,22 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The claim is set in $S_4$ and takes $K$ to consist of permutations fixing $4$, so the symmetric-group definition and notation are needed.
+- atom: grp.permutations.order-of-sn
+  capability: read
+  reason: The size of $S_3$ is needed to decide whether $K$ can be a group of prime-power order.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: Step (1) is the left action on the four left cosets of $K$, which is the action described by that entry.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Steps (2), (3) and (4) count cosets fixed by every element of $K$, so the notion of a fixed point is required.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Step (5) uses $N_{S_4}(K)$ and step (6) compares $K$ with it, so the normaliser must be understood.
+- atom: grp.actions.fixed-point-congruence
+  capability: read
+  reason: Step (3) is an assertion of the congruence modulo $2$ for fixed cosets, and the reader must know the hypothesis under which that congruence holds.

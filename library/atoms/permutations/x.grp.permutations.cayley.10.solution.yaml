@@ -39,6 +39,31 @@ references:
 - grp.permutations.order-from-cycle-type
 - tech.compute-order-as-lcm
 - tech.orbit-sizes-divide-the-order
+requires:
+- atom: grp.permutations.minimal-degree
+  capability: read
+  reason: The solution reads the value $4$ for the cyclic group of order $2^2$ from the minimal degree entry and concludes with minimal degree $6$ for $C_2^3$.
+- atom: grp.permutations.regular-representation
+  capability: read
+  reason: The embedding of $V_4$ in $S_4$ is obtained from its regular representation on its four elements.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The failure of $V_4$ and $D_4$ to embed in $S_3$ uses that $4$ and $8$ do not divide $6$ as Lagrange's theorem requires.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It gives order $6$ to $(1\,2)(3\,4\,5)$ and gives the orders $1,2,2,3,4$ of a permutation in $S_4$ from its cycle lengths.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: The three transpositions $(1\,2)$, $(3\,4)$ and $(5\,6)$ commute because their supports are disjoint.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: For the action of $E\cong C_2^3$ it makes each orbit size divide $|E|=8$, leaving sizes $1$, $2$ or $4$.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: For $y=gx$ it gives $E_y = g E_x g^{-1} = E_x$, which equals $E_x$ because $E$ is abelian.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It shows that the restriction image with $E_x$ in its kernel has order at most $[E:E_x]=|O|$.
 annotations:
   technique_note:
   - '[[tech.compute-order-as-lcm]] for $C_6$; [[tech.orbit-sizes-divide-the-order]] for $C_2^3$, where

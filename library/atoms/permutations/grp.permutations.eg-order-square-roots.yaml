@@ -12,3 +12,13 @@ source:
   last: 300
 references:
 - grp.permutations.squares-in-sn
+requires:
+- atom: grp.permutations.squares-in-sn
+  capability: apply
+  reason: The criterion shows that $(1\,2)(3\,4)$ is a square and that an odd number of $2$-cycles rules out a square root in any $S_n$ containing it.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The argument counts cycles of length $2$ and fixed points of length $1$, which are the entries of the cycle type.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: The direct check that the six $4$-cycles square to the three products of two transpositions uses the counts of these two cycle types.

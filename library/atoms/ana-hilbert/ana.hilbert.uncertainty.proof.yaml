@@ -3,7 +3,7 @@ kind: proof
 cluster: ana-hilbert
 status: draft
 title: Integrate by parts
-gist: The integral of the square is an inner product of the two other functions.
+gist: The integral of the square is $-2$ times the real part of an inner product of the two other functions.
 body: |-
   *The idea*
 
@@ -20,6 +20,25 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: ana.deriv.chain
+  capability: apply
+  reason: Differentiating $g(x)=x|f(x)|^2$ and $f(x)=e^{-x^2/2}$ uses the chain and product rules.
+- atom: ana.integral.fundamental-two
+  capability: apply
+  reason: The conclusion that the integral of $g'$ is $0$ from the two end limits of $g$ is the fundamental theorem of calculus.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Passing from the integral of $g'$ on finite intervals to its integral over the whole line uses dominated convergence with the integrable function controlling the cut-off integrals.
+- atom: ana.integral.rules
+  capability: apply
+  reason: The identity for the integral of $|f|^2$ is obtained by integrating the derivative of $g$ and splitting the two terms of $g'$.
+- atom: ana.inequalities-two.hoelder
+  capability: apply
+  reason: The step with the inequality of Cauchy and Schwarz for the functions $xf$ and $f'$ is the integral form of Hölder's inequality with exponent $2$.
+- atom: ana.integral.integral-test
+  capability: apply
+  reason: The claim that $|f|^2$ is not integrable when it is at least a positive multiple of $1/|x|$ for large $|x|$ uses the divergence test for $1/|x|$.
 proves: ana.hilbert.uncertainty
 parts:
 - id: idea

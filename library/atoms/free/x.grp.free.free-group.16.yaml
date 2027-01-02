@@ -16,3 +16,19 @@ task:
   form: fill-step
 references:
 - grp.free.reduced-product-length
+requires:
+- atom: grp.free.universal-property
+  capability: read
+  reason: The map $f$ being proved multiplicative is the one supplied by the universal property.
+- atom: grp.free.free-group
+  capability: read
+  reason: The words and their product live in the free group on the given symbols.
+- atom: grp.free.word
+  capability: read
+  reason: The formal inverse $c^{-1}$ and the letters of a word are those defined there.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The question speaks of reduced words and of cutting one into pieces.
+- atom: grp.free.reduced-product-length
+  capability: read
+  reason: The stated equation for the product of $u$ and $v$ is the conclusion of this theorem.

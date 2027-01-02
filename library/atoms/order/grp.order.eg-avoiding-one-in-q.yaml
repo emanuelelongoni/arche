@@ -19,3 +19,10 @@ source:
 references:
 - grp.order.eg-groups-without-maximal-subgroups
 - grp.order.inductive-properties-of-subgroups
+requires:
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Showing that $A$ is a subgroup by closure under subtraction, and later using sums and integer multiples inside subgroups, applies the subgroup tests.
+- atom: nt.division.linear-congruence
+  capability: apply
+  reason: The choice of an integer $u$ with $ua\equiv b' (mod p)$ uses the existence criterion for a linear congruence modulo $p$ whose coefficient is prime to $p$.

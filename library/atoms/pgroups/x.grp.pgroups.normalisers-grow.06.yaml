@@ -14,3 +14,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The question asks for the normaliser chain beginning with each of the displayed subgroups.
+- atom: grp.zoo.dn
+  capability: read
+  reason: Part (a) works in the dihedral group $D_{16}$ of order $32$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (b) works with the dihedral group $D_4$ and the rotation and reflection generators.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (b) works in the direct product $D_4\times C_2$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The subgroups whose normalisers are taken are written in cyclic-generator notation $\langle s\rangle$ and $\langle(s,e)\rangle$.

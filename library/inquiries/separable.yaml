@@ -1,0 +1,50 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: identity-card
+  title: Two identity cards
+  question: |-
+    Choose two finite extensions $L$ of $K$ in characteristic $2$ or $3$ that are not in the readings. One should be generated over $K$ by one element, and the other should not. Write an identity card for each.
+
+    1. The degree, and the reason why it is not smaller.
+    2. The visible layer $S$, the number of embeddings of $L$ over $K$ into an algebraic closure of $K$, and the degree $[L:S]$.
+    3. The field $P$ of the elements that have some power $x^{p^k}$ in the small field. Is the extension separable over it?
+    4. The dimension over $L$ of the space of the derivations of $L$ that send $K$ to $0$, and as few generators as possible.
+  good:
+    - "Every entry has a reason of one or two lines, and the entries agree with each other."
+    - "At least one entry surprised you, and you say which one."
+    - "One of the two is a case where the layers cannot be exchanged, or you say why it is not."
+  note: |-
+    Let $t$ be a variable over a field $k$ of characteristic $p$, and $K=k(t)$. Take a polynomial $A(X)+t\,B(X)$ in which all exponents of $X$ are divisible by $p$, with $A$ and $B$ in $k[X]$, $B\ne0$, and at least one of the two not constant. If $A$ and $B$ have no common factor, it is irreducible in $k[X,t]$, since it has the degree $1$ in $t$. By the lemma of Gauss it is then irreducible over $k(t)$ too.
+  why: |-
+    *A theorem about all extensions is tested on one that nobody has prepared for you.*
+- id: two-ways-of-moving
+  title: Jumps and small steps
+  question: |-
+    Let $L$ be a finite extension of $K$. An element of $L$ can move in two ways, while $K$ stands still. An embedding of $L$ over $K$ into an algebraic closure can send it to another place. A derivation of $L$ that sends $K$ to $0$ can move it by an infinitely small amount.
+
+    1. Make a table of four cases: it can do both, only the one, only the other, or neither. Find an example for each case, or show that there is none.
+    2. Do the same for whole extensions instead of elements. An extension can move in one of the two ways if at least one of its elements can.
+    3. Let $K$ have the characteristic $0$ and let $L\ne K$. Which of the two motions exists, and why?
+  good:
+    - "You say in which field the element is considered. The answer may depend on it."
+    - "The cases for elements and those for extensions are kept apart."
+    - "The reason in the third part names the derivative of the minimal polynomial."
+  note: |-
+    For the case "both", put the two reasons together in one polynomial, for example with $X^6-t$ over $\mathbb{F}_2(t)$ or $\mathbb{F}_3(t)$, where $t$ is a variable.
+  why: |-
+    *Here lies the thread of the whole inquiry.* What is invisible for the one kind of motion is seen by the other, at least in part.
+- id: teach
+  title: Explain the invisible half
+  question: |-
+    Explain to somebody who knows complex numbers and the degree of an extension, but no characteristic $p$, how an extension of the degree $6$ can have only three places in an algebraic closure.
+
+    1. Let them first calculate $(u+v)^2$ modulo $2$ and draw a conclusion about square roots.
+    2. Show the extension $K(a)$ of $K=\mathbb{F}_2(t)$ with $a^6=t$, where $t$ is a variable, and let them find the visible part.
+    3. Ask what they would call the rest, and compare with the usual names.
+  good:
+    - "The other person has done at least one calculation themselves."
+    - "The word \"separable\" comes at the end and not at the beginning."
+    - "They can say why the same cannot happen with rational coefficients."
+  note: |-
+    A table of all squares modulo $2$ of polynomials with few terms shows the point: no mixed terms.
+  why: |-
+    *Somebody who has never seen characteristic $p$ asks the right questions.* Why should a square root have two places at all?

@@ -21,6 +21,10 @@ references:
 - grp.permutations.conjugation-relabels
 - tech.classify-matrices-by-canonical-form
 - tech.conjugate-by-relabelling
+requires:
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: In the accepted order, line A uses the relabelling formula to compute $\sigma\tau\sigma^{-1}$ from the display of $\tau$.
 annotations:
   technique_note:
   - '[[tech.conjugate-by-relabelling]].'

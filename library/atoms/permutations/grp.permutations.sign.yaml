@@ -19,6 +19,16 @@ source:
 references:
 - grp.permutations.even-and-odd
 - grp.permutations.parity-reduces-to-the-identity
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The theorem is about products of permutations in $S_n$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The factors that are counted are transpositions, the cycles of length two.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The third part asserts that a map to $\lbrace 1, -1 \rbrace$ preserves products.
 relations:
 - relation: uses
   target: grp.permutations.transposition-merges-or-splits

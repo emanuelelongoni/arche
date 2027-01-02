@@ -28,6 +28,34 @@ references:
 - grp.solvable.eg-solvable-not-supersolvable-of-order-24
 - tech.restrict-and-project-a-series
 - x.grp.solvable.mixed-sheet.22
+requires:
+- atom: grp.solvable.supersolvable-group
+  capability: apply
+  reason: Its defining normal series with cyclic factors is exactly what the four arguments test.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: It supplies the normal subgroup $A_3$ and the orders of the factors in the series for $S_3\times S_3$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The factors of orders $2$, $2$, $3$ and $3$ are cyclic.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: In $\mathrm{Dic}_3$, the subgroup $\langle x,y^2\rangle$ has index $2$ and is therefore normal.
+- atom: grp.cosets.normality-on-generators
+  capability: apply
+  reason: Checking $yxy^{-1}=x^{-1}$ and that $x$ commutes with itself shows that $\langle x\rangle$ is normal.
+- atom: grp.homs.image-of-normal-subgroup
+  capability: apply
+  reason: Under the onto projection $p:G\to A_4$, each $p(G_i)$ is normal in $A_4$.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: apply
+  reason: The induced surjection from the cyclic factor $G_i/G_{i+1}$ forces $p(G_i)/p(G_{i+1})$ to be cyclic.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: It lists the normal subgroups of $A_4$ as $1$, $V$ and $A_4$.
+- atom: grp.solvable.eg-solvable-not-supersolvable-of-order-24
+  capability: apply
+  reason: It gives the normal subgroups $1$, $\{\pm I\}$, $Q$ and the whole group of $SL_2(\mathbb{F}_3)$, with the non-cyclic quotients that block a series.
 annotations:
   technique_note:
   - '[[tech.restrict-and-project-a-series]] in (c).'

@@ -17,3 +17,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.abelian.character
+  capability: read
+  reason: The sum defining $\hat f(\chi)$ is over $\chi\in\widehat{G}$, so the reader needs characters and the dual group.
+- atom: lin.spaces.functions
+  capability: read
+  reason: Part (c) speaks of the complex vector space of all functions $G\to\mathbb{C}$.
+- atom: lin.coords.basis
+  capability: read
+  reason: Part (c) asks that the characters form a basis, so the notion of a basis of a vector space is used.

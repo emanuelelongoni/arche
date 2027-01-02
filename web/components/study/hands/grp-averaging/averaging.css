@@ -1,0 +1,114 @@
+/* The tools of the readings on averages over a group. */
+.lists {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 460px;
+  margin: 0 0 18px;
+}
+.lists button,
+.table button {
+  font: inherit;
+  color: var(--ink-2);
+  background: var(--air);
+  border: 1.5px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.lists button {
+  min-width: 92px;
+  min-height: 44px;
+}
+.lists button[data-kin="yes"] {
+  border-color: var(--other);
+}
+.lists button[aria-pressed="true"] {
+  color: var(--air);
+  background: var(--canopy);
+}
+.table {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 48px));
+  gap: 4px;
+  justify-content: center;
+}
+.table button {
+  aspect-ratio: 1;
+  padding: 0;
+  font-style: italic;
+  background: color-mix(in srgb, var(--canopy) calc(var(--deep) * 1%), var(--air));
+}
+.table button[data-dark="yes"] {
+  color: var(--air);
+}
+.table button[aria-pressed="true"] {
+  border-color: var(--other);
+  outline: 1.5px solid var(--other);
+}
+.terms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 10px;
+  margin: 14px 0 20px;
+}
+.terms > div {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 8px 6px;
+  background: var(--air);
+  border-radius: 10px;
+}
+.terms p {
+  margin: 0;
+}
+.terms span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.terms output {
+  min-width: 1.8em;
+  text-align: center;
+}
+.terms button {
+  width: 36px;
+  height: 36px;
+  font: inherit;
+  background: var(--moss-soft);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.big-blocks {
+  margin-bottom: 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 58px);
+  grid-auto-rows: 58px;
+  justify-content: center;
+}
+.big-blocks > div {
+  display: grid;
+  place-items: center;
+  background: var(--moss-soft);
+}
+.big-blocks > div[data-zero="no"] {
+  color: var(--air);
+  background: var(--canopy);
+}
+.art .ghost {
+  fill: var(--canopy);
+  opacity: 0.45;
+}
+.art .run {
+  fill: none;
+  stroke: var(--canopy);
+  stroke-width: 1.8;
+}
+.art .axis {
+  stroke: var(--ink-5);
+  stroke-width: 1;
+}
+.art .now {
+  fill: var(--other);
+}

@@ -12,6 +12,16 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: ring.residues.classes
+  capability: read
+  reason: The witness computes in the residue ring modulo $5$, where $2^3=8=3$.
+- atom: ring.residues.prime-field
+  capability: apply
+  reason: The residues modulo $5$ form the field $\mathbb F_5$ used as $K$.
+- atom: ring.divisors.field
+  capability: apply
+  reason: From $x(x-1)(x+1)=0$ over the field one concludes that the only solutions are $0$, $1$ and $-1$.
 refutes: fld.power.false-products-enough
 lean:
   path: lean/Arche/Lessons/Next/N3Finite/ProductsEnough.lean

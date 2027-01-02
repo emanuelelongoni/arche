@@ -16,3 +16,19 @@ source:
 references:
 - grp.order.generated-from-below
 - grp.permutations.conjugation-relabels
+requires:
+- atom: grp.cosets.normal-closure
+  capability: read
+  reason: The notation $\operatorname{ncl}_G(S)$ and the fact that it is the smallest normal subgroup containing the conjugates are what the two computations establish.
+- atom: grp.order.generated-from-below
+  capability: apply
+  reason: Generation from below describes $\operatorname{ncl}_G(S)$ as products of conjugates of elements of $S$ and their inverses.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Relabelling under conjugation identifies the conjugates of $(1\,2)(3\,4)$ as the three double transpositions and those of $(1\,2)$ as all six transpositions.
+- atom: grp.permutations.normal-iff-union-of-classes
+  capability: apply
+  reason: Because $V_4$ is a union of conjugacy classes, the criterion makes $V_4$ normal.
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: Part (i) says that the transpositions generate $S_4$, so products of the six conjugates of $(1\,2)$ give all of $S_4$.

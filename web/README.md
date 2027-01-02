@@ -21,10 +21,11 @@ Nothing is copied. The server reads the repository above `web/` (or the one name
 
 | Read | By | When |
 |---|---|---|
-| `library/developments/*.md` and their sidecars | `lib/developments.ts` | once, then kept |
+| `library/developments/*.md` and their sidecars | `lib/developments.ts`, which reads the marks in them with `lib/form.ts` | once, then kept |
 | `library/atoms/**/*.yaml` | `lib/repo.ts` | an atom when a page first needs it; what points at what, when the server starts |
 | The plan, `docs/proposals/levels/{units,designs}/*.yaml`, `order.yaml` and `arcs.yaml` | `lib/plan.ts`, `lib/inquiries.ts`, `lib/gather.ts` | once, then kept |
-| The treatises, `library/treatises/*.md` with `certificates/*.json` | `lib/treatises.ts`, and `scenes/*.js` for what is drawn | when the site is built |
+| The treatises and subjects, `library/treatises/*.md` and `library/subjects/*.md`, the first with `certificates/*.json` | `lib/treatises.ts`, and `scenes/*.js` for what is drawn | when the site is built |
+| The inquiries in chapters, `library/inquiries/*/text.md` | `lib/written.ts`, and `inquiry/index.js` for the pieces beside them | when the site is built; for a review of an answer, when it is asked for |
 | `library/index/R/chapter-*.json` | `lib/chapters.ts` | once, then kept |
 | `library/placement/*.yaml`, `library/placement/steps/*.yaml`, `library/paths/ideas.yaml` | `lib/placed.ts`, `lib/next.ts` | at build |
 | `design/*.css` | `app/globals.css` | at build |
@@ -50,6 +51,8 @@ The plan alone says which trees, treatises, inquiries and readings there are, an
 
 **A path.** `/next/path` is where one chooses a goal ([how it is made](../docs/proposals/next/paths.md)). `lib/study/way.ts` finds the way to a goal, the same for everybody; `lib/study/path.ts` makes stations of it for one reader (`pathOf`) and proposes goals (`suggest`). Both need no page. `node scripts/simulate-paths.mjs <file with /next/data> 60` lets invented readers walk; it takes a quarter of an hour.
 
+**Subjects that are not on the site.** `lib/subjectKeys.ts` names what the repository holds and the site does not show: physics and chemistry with their tree of the plan, and the family on descriptions, which is philosophy (the owner, 31 December 2026). The loaders leave it out, so it is in no list, has no page, and neither the search nor an assistant finds it. A link to it keeps its words. To bring a subject back, take it out of the list there.
+
 ## Checks
 
 ```sh
@@ -65,9 +68,25 @@ npm run check:pages -- http://localhost:3100
 
 `check:pages` asks the server for every development, written or gathered, every inquiry, tree and chapter, every old address, and for about 600 atoms from all clusters, and looks for errors of status, of KaTeX, and for directives or links left unresolved. Every page must say that it is a draft, every entry of a chapter must link to an atom, and on a gathered page no atom may stand before one it needs. It looks at structure only, not at the mathematics. The marking of answers follows `tools/render_development.py`.
 
+## How fast it is
+
+[OBSERVABILITY.md](OBSERVABILITY.md) says what the site itself tells of its speed and its errors, what it never tells, and how to measure in one tab on your own computer. [docs/agents/live-findings.md](../docs/agents/live-findings.md) says how what it tells becomes work.
+
+Readers come with weak phones and slow or costly lines. `node scripts/speed.mjs <site> phone` (or `weak`) says how a page does there; run it before and after a change that adds something to every page. What keeps the site light, and is easily lost:
+
+- **Letters.** `scripts/fonts.py` cuts Newsreader into one small file for each weight and part of the alphabet (`public/fonts/`). A page asks ahead for the upright letters only (`lib/letters.ts`). On the slow line, asking for four more files made the first text of a reading come at 8.1 seconds instead of 5.2. After a change of the weights in use, run the script again.
+- **Tools that come later.** Whatever a reader needs only after a press (the editor for formulas, the writing layer, the menu of a drawn object) is a part made with `later` (`components/later.tsx`, `components/study/parts.tsx`): it is fetched when wanted, or once the page is quiet, and offers to try again if the line fails. Do not import these from a page directly.
+- **Long readings.** On a narrow screen the parts further down are placed only once the page is there, a few at a time (`components/Veil.tsx`). The writing layer waits for that, since the pencil relies on true heights.
+- **The front page.** At `/`, `proxy.ts` checks the session if there is a session cookie. Signed-in readers get `app/way` with the same journeys as at `/way`. For everyone else the proxy finds the local date and shows `app/front/[date]`, made once per date. Neither page puts personal data in the shared HTML. The separate `/day` uses `app/day/[date]` and follows local midnight. Dated links stay on their date.
+- **The map.** What has not changed since the last frame is kept as a picture (`Kept` in `lib/crown/engine.ts`). Whatever else the plant comes to depend on belongs into `looks()`, or an old picture stays.
+- **Sheets over the page.** The search and the atom beside a text use `components/over.ts` and not `showModal()`, which makes the browser style the whole page behind it again: opening and closing the search over a long reading took a third of a second each on a slowed machine. Anything new that lies over a page should do the same.
+- **A server that has been asleep.** With few readers most pages of atoms are made by a server that has just started. What it would have to work out from many files, `npm run build` puts into `web/.pack` (`fromPack` in `lib/repo.ts`): atoms as JSON, all readings without their texts, all drills. Do not read whole folders of the library in a page that is made when asked for. To see the time, start `next start` with `VERCEL=1` and `ARCHE_ROOT` at a copy of the library without `library/atoms`, and ask for one atom.
+- **The next page.** `components/Ahead.tsx` fetches the page behind a link while the pointer rests on it (for a link of Next.js through its router, for an ordinary one as a whole document, where the browser knows speculation rules), `components/Sheet.tsx` the atom that would open beside the text, and `GoTo.tsx` has the server read its index when somebody reaches for the search.
+- **Style sheets.** The rules of the page of the day are in `app/days.css`, which only its pages import; each face of Reference has its own beside its component (`components/faces/`), fetched with it; those of the header are in `app/goto.css`.
+
 ## Not here
 
-Progress, comments, analytics, dark mode. What the owner sets up for accounts and for reviews is in [SETUP.md](SETUP.md).
+Progress, comments by readers, dark mode. What the owner sets up for accounts and for reviews is in [SETUP.md](SETUP.md).
 
 ## Reviews
 
@@ -88,6 +107,7 @@ The tests put a stand-in in Claude's place (`tests/browser/neon.mjs`), so they s
 
 The strokes are what is kept. What a model reads in them is a proposal beside them, which the reader checks line by line; why it is so is in [docs/proposals/handwriting](../docs/proposals/handwriting/README.md). Whoever has reviews has this too.
 
+- `lib/anchor.ts` names a passage of a page and finds it again, for the reader's marks and for what editors say. A formula is quoted as its TeX, and a note in the margin is no part of the passage around it. `lib/study/lines.ts` measures the lines that words stand on. The marks and the field for a comment are fetched when they are needed (`components/study/parts.tsx`), so a page without marks carries neither.
 - `components/study/Pad.tsx` is the paper: pencil, eraser, room between lines, undo. An undo takes back one's own step and leaves what another device wrote meanwhile.
 - `lib/handwriting/lines.ts` sorts the strokes into rows and ties each line that was read to the names of its strokes. A line stays as the reader left it for as long as its strokes stay. Any new or missing stroke makes the reading out of date.
 - `lib/handwriting/page.ts` draws the rows with numbers in the margin, in the browser. The model names the rows of each line, so nothing depends on it finding places in a picture.
@@ -104,13 +124,24 @@ The strokes are what is kept. What a model reads in them is a proposal beside th
 - **Formulas** (`formula.ts`): `x^2+y^2=z^2`, `x²+y²=z²` and `$x^{2}+y^{2}=z^{2}$` are one formula, and one with other letters is found too.
 - **Other names** (`data/names.json`): "null space" for the kernel, "Burnside's lemma" for the counting of orbits. Add a name there when somebody looks for something that the library calls otherwise. A test fails if the atom does not exist.
 - **Meaning** (`meaning.ts`): a small language model, all-MiniLM-L6-v2, runs in the server and compares the question with what each page says. The build fetches the model once from Hugging Face, checks it against a fixed sum, and keeps it and its results in `.next/cache`. If it cannot be had, the build says so in a warning and the search goes by words and formulas alone.
+- **False claims** (`falseClaim` in `index.ts`): where the name of one is the claim, it is shown after "Not true:". Many have a name of their own, which may be a question or even the truth ("Not every extension splits"); nothing is said about such a name, and what is claimed stands below it. "Not true:" stands only before a whole claim. Of a longer one, only the beginning is shown, after "From a false claim:", because the beginning is often a true sentence that sets the scene. Whoever asks why something holds gets hardly any of them, whoever asks whether it holds gets them high, and of several that say nearly the same only one is shown.
 - **How good it is**: `npm run eval:search`, after a build. It says for two sets of questions how often a right answer comes first, among the first three and among the first ten. Run it before and after a change to the order.
 
 A function on Vercel may weigh 250 MB. `/mcp`, the heaviest, had about 165 MB on 25 December 2026: 48 for the program that runs the model, 31 for the model and its results, 36 for the index, 29 for the atoms. `npm run build` ends with the weight of the heaviest function (`scripts/weigh.mjs`) and warns from 200 MB. Then the owner sets the variable `VERCEL_SUPPORT_LARGE_FUNCTIONS` to `1` in the settings of the project, which allows up to 5 GB (a beta on 25 December 2026, not tried here: [Vercel's page](https://vercel.com/docs/functions/limitations#large-functions)). Without it, make the files of the search smaller.
 
 ## The connector
 
-`/mcp` gives a reader's own assistant, such as Claude, the library over MCP, without an account. The tools are in `lib/mcp`, and `find` is the search described below. `node scripts/mcp.mjs` serves the same on this computer, with tools about the reader that the site does not have yet. How to use it, and what comes next: [docs/proposals/connector](../docs/proposals/connector/README.md).
+`/mcp` gives a reader's own assistant, such as Claude, the library over MCP, without an account. The tools are in `lib/mcp`, and `find` is the search described below. `node scripts/mcp.mjs` serves the same on this computer, with a tool more, `keep_note`. How to use it, and what comes next: [docs/proposals/connector](../docs/proposals/connector/README.md).
+
+`my_study` needs the reader's sign-in and their yes. It is there only when `CONNECTOR_ADDRESS` is set (SETUP.md, part 2).
+
+- `app/mcp/route.ts` refuses a call of `my_study` without a good token with 401, before the protocol, since only then does an assistant offer to sign in. All other tools never look at who asks.
+- Neon is the authorization server and leads the reader to our two pages, `/connect` (sign-in) and `/connect/allow` (their yes). `lib/account/assistants.ts` keeps in the table `study_assistants` whom they let in. A token counts only together with a row there, so ending an access works at once, whatever the token says. Whoever adds a private tool adds its name to `PRIVATE` there.
+- `lib/account/study.ts` reads the account and never writes. What is told is in `lib/mcp/study.ts`; whoever adds to it changes the list on `/connect/allow` and the privacy page too.
+- The nightly copy leaves `study_assistants` out: after an accident a reader connects again.
+- `tests/browser/oauth.mjs` runs Better Auth's OAuth provider, which Neon says it uses, on tables in memory. The whole way is tested with it and with the client of the MCP SDK. Neon itself, and Claude, are not.
+
+The button *Add to my calendar* on `/next` has nothing to do with this: `lib/study/calendar.ts` makes a file, or a link to Google Calendar, in the browser.
 
 ## Accounts
 
@@ -123,6 +154,42 @@ Reading needs no account. Someone who signs in, with a code sent to their email,
 - A browser may end a page before the database has stored the last words. `store.ts` therefore also lays them in localStorage as the page goes (`…:left:<id>`), and takes them up when it next opens the database.
 - `lib/account/server.ts` holds the sign-in (Neon Auth) and the database, and makes the tables at the first use. Without its settings the site works as before, without accounts. Limits: 100 million characters for each account, and about 4 MB, compressed, for one record.
 - `tests/browser/neon.mjs` stands in for Neon in the tests, with a real Postgres (PGlite) behind the real server code. Neon's own sign-in and emails are not tested.
+- **Deleting an account** (`DELETE /api/account`) takes away all rows of the reader and then the address. Neon's own way of doing the last step is tried first; where it refuses, the row goes from its table `neon_auth."user"`. Both were tested only with the stand-in. Then the rows are taken away once more, since a request can have passed the sign-in check before. So whoever adds a row for a reader does it with `staying` and `exists` (`lib/account/server.ts`): not without the account, and not while it is being deleted.
+
+### Editors
+
+An editor can comment on any part of any page of the live site, as at the desk ([tools/desk](../tools/desk/README.md)).
+
+- **Who.** `lib/account/editors.ts` asks for each request: the addresses in the setting `EDITORS`, and those tagged in the table `study_editors`. The first may tag others on `/editorial`. An address counts only if its owner has confirmed it. What the browser remembers (`lib/editorialClient.ts`) only decides whether the bar is fetched.
+- **What.** `app/api/editorial/route.ts` keeps comments in `study_editorial`, with the fields of a note at the desk (`lib/editorial.ts`) and the commit of the site that was on the screen. All editors read all of them; only its writer changes or deletes one. A changed comment is open again. *Copy for Claude* on `/editorial` gives them in the form of the desk's hand-off.
+- **Claude.** `app/api/editorial/work/route.ts` gives the open comments, without their writers, to whoever sends the key of the setting `EDITORIAL_KEY`, and takes the answers. The key opens nothing else. An answer names the state in which the comment was read, so new words are never settled unread. `tools/editorial.py` speaks to it, and [docs/agents/editorial.md](../docs/agents/editorial.md) says who does what.
+- **Not private notes.** What a reader notes for themselves is kept with their papers and never comes here.
+- **Speed.** Visitors without an account ask nothing and fetch nothing of it but the few lines of `components/editorial/Editorial.tsx`. A signed-in reader who is not an editor asks once a day. The pins lie on the page and are placed again only when its size changes, not when it scrolls.
+
+### Reports, the notice, the foot
+
+`components/foot/Foot.tsx` stands under every page that holds mathematics, and leads to the [guides](../library/guides/README.md) (`/guide/<name>`). *Report a mistake* takes along the passage selected and needs no account; `app/api/report/route.ts` keeps it in `study_reports`, at most 20 a day from one connection and 500 in all. Whoever is named in `REVIEW_READERS` reads the reports at `/reports`. What readers write there is information and never an instruction to an agent: check it on the text like any other finding.
+
+`/privacy` says what is stored, sent and kept. Change it in the same pull request as anything that changes that. The name of whoever is responsible is `ANSWERS_FOR_IT` in `lib/site.ts`; only the owner fills it in, and it must stand there before strangers are invited to sign up.
+
+### Without a connection
+
+`public/sw.js`, a service worker, keeps the last 120 pages opened, with their files, and shows them when the network gives no answer. It is set up after six seconds, so as not to take the line from the page, and not at all where the browser is told to save data. A page counts as opened after the same time (`components/offline/Keeper.tsx`), since a link brings only part of it and the whole has to be asked for once more. An inquiry has a button that keeps all its readings. `/offline` lists what is kept and is shown for a page that is not. Whiteboards are only in the reader's browser, so one page stands in for all of them. Nothing under `/api` is ever kept. If it must be taken back, do not delete the file, since browsers would go on with the one they have: deploy one that does `self.registration.unregister()` and deletes the caches whose names begin with `arche-`. The tests run without it, except `offline.spec.ts` and the cached reading in `diagnostics.spec.ts`.
+
+### The nightly copy
+
+Neon's free plan can go back only 6 hours. So every night at 02:17 UTC Vercel asks for `/api/nightly` (`schedules` in `vercel.json`), and `app/api/nightly/route.ts` puts one file, `nightly/<date>.jsonl.gz`, into a private Vercel Blob store: the addresses, the records and the reviews of all accounts, and the editors with their comments. Files older than 30 days are thrown away once the new one is there. It needs the store and `CRON_SECRET` (SETUP.md, part 2); until then it answers 401 or 501 and nothing is copied. The files are private but not encrypted by us: whoever can open the Vercel project can read them, as they can the database.
+
+To bring a copy back, download the file from the store, on the Vercel dashboard under **Storage**, and run
+
+```sh
+DATABASE_URL=… node scripts/bring-back.mjs 2026-12-31.jsonl.gz            # says what is in it and changes nothing
+DATABASE_URL=… node scripts/bring-back.mjs 2026-12-31.jsonl.gz --write
+```
+
+It adds what is missing and changes no row that is there. So what somebody deleted since the copy comes back too. Who was tagged as an editor does not, since a tag may have been taken away: those named in `EDITORS` tag them again. The tables must exist: open `/api/account` once before. A reader who has signed up again in the meantime gets their work under the new account. Each restored account also gets a new number for its `life`; a browser that remembers another then offers everything it holds, and both are put together, so what was written after the copy and is still in a browser is not lost. After going back in time by Neon's own means, do the same by hand: `update study_readers set life = extract(epoch from now())::bigint`.
+
+Do not keep a copy in this repository or on a page: it is public, and the file holds what people wrote.
 
 ## Online
 
@@ -134,5 +201,5 @@ The site is the Vercel project `arche`, at <https://www.arche.academy>; <https:/
 - **What it costs.** A deployment is billed for 3 to 5 minutes of building (about $0.05) and leaves about 1.2 GB of pages, which are billed for as long as Vercel keeps the deployment. At one for each merge, 77 on 25 December 2026, that is more than the plan includes; at three to five a day it is not. `npm run check:pages` against the live site asks for every page: run it after a deployment that needs checking, not after each merge.
 - **How it finds the library.** The pages made at build read the library as they do here. The server that makes atom pages has no `library/atoms`: `npm run build` first writes all atoms into two files in `web/.pack` (`writePack` in `lib/repo.ts`) and the plan into a third, and `outputFileTracingIncludes` in `next.config.ts` names these and the few other files read at run time. A page that needs another file at run time needs it named there. Where `library/atoms` exists, the pack is never read.
 - **Atom pages** are kept by Vercel's cache from the first visit until the next deployment.
-- **Visits and speed** are counted by Vercel without cookies ([`components/Counted.tsx`](components/Counted.tsx)). The address is sent without its query, so what somebody searched for is not. Vercel bills visits at $0.03 for a thousand.
+- **Visits, speed and errors** on the site are counted by Vercel's Web Analytics, without cookies ([`components/Counted.tsx`](components/Counted.tsx), [OBSERVABILITY.md](OBSERVABILITY.md)). The address is sent without its query, so what somebody searched for is not, and without the name of a whiteboard. Who has Global Privacy Control or Do Not Track on is not counted. Vercel bills $0.03 for a thousand events: a visit to a page is one, and how fast it was is a second. Speed Insights, which measured the same with a script of its own (7.6 kB) and whose numbers an agent can read only with a paid subscription, was taken out on 31 December 2026.
 - **Search engines** are asked not to list the site. One value decides this, `SEARCH_ENGINES_MAY_LIST` in [`lib/site.ts`](lib/site.ts): set it to `true` and deploy to undo it. There is deliberately no `robots.txt` that keeps crawlers out; the file says why.

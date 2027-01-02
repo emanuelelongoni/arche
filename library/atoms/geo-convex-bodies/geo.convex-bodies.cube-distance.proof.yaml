@@ -27,6 +27,16 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: geo.convex-bodies.distance
+  capability: read
+  reason: The proof uses the Banach–Mazur distance and the operator norm $\|T\|$ defined there.
+- atom: lin.rail.inner
+  capability: read
+  reason: The mean square expansion uses the inner products $a_i\cdot a_j$ between the vectors $a_i$.
+- atom: lin.rail.length
+  capability: read
+  reason: The computations use the Euclidean length $|Tx|$ and the unit vectors $e_i$ of Euclidean length $1$.
 proves: geo.convex-bodies.cube-distance
 techniques:
 - atom: tech.kill-all-but-one

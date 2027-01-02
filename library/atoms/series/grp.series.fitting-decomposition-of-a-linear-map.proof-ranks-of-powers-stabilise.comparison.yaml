@@ -18,3 +18,28 @@ source_proof_group:
 - grp.series.fitting-decomposition-of-a-linear-map.proof-vector-space-as-an-operator-group
 - grp.series.fitting-decomposition-of-a-linear-map.proof-ranks-of-powers-stabilise
 references: []
+requires:
+- atom: grp.series.fitting-decomposition-of-a-linear-map.proof-vector-space-as-an-operator-group
+  capability: read
+  reason: The comparison identifies this proof as the two-chain proof transported to a vector space, so its role in the matching of ideas must be seen.
+- atom: grp.series.fitting-decomposition-of-a-linear-map.proof-ranks-of-powers-stabilise
+  capability: read
+  reason: The comparison sets this rank proof beside the counting proof for groups, matching rank stabilisation with counting images.
+- atom: grp.series.fitting-lemma.proof-stabilise-then-split
+  capability: read
+  reason: The two-chain proof of Fitting's lemma is one of the two proofs whose ideas the comparison matches with the vector-space proofs.
+- atom: grp.series.fitting-lemma.proof-count-orders-in-a-finite-group
+  capability: read
+  reason: The counting proof of Fitting's lemma supplies the pattern for the rank proof, with finiteness of a set in place of finite dimension.
+- atom: lin.dimension.injective-iff-surjective
+  capability: recognise
+  reason: The comparison uses the fact that a surjective linear map of a finite-dimensional space to itself is injective as the linear analogue of the finite-set statement.
+- atom: lin.dimension.grassmann
+  capability: recognise
+  reason: The comparison matches the dimension formula for two subspaces with the product formula for $|HK|$.
+- atom: grp.cosets.product-formula
+  capability: recognise
+  reason: The product formula for $|HK|$ is the group-side quantity that the comparison replaces by the dimension formula.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: recognise
+  reason: The comparison uses the statement that a surjective map of a finite set to itself is injective as the analogue of the linear-map fact.

@@ -15,3 +15,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The question takes $A$ abelian and written additively, so that $pA$ and quotients such as $A/pA$ are considered.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The property asked for is that $A$ has exactly one maximal subgroup.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The subgroup $pA$ is used to form the quotient $A/pA$, whose number of elements decides the condition.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Two of the groups to decide are the direct products $\mathbb{Q}\times C_4$ and $C_2\times C_2$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The notation $C_4$, $C_2$ and the additive group $\mathbb{Z}$ uses cyclic groups in all three examples.

@@ -18,6 +18,25 @@ references:
 - grp.actions.class-size-is-centraliser-index
 - grp.actions.fixed-point-congruence
 - grp.actions.stabilisers-conjugate
+requires:
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The missing step identifies each non-singleton class $K$ with one of the classes $\mathrm{cl}(a_i)$ chosen from it.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The formula for two choices from one class is stated in terms of the centralisers $C_G(a)$ and $C_G(b)$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The comparison between equal orders of conjugate centralisers and equal indices uses the notion of index.
+- atom: grp.actions.class-size-is-centraliser-index
+  capability: apply
+  reason: 'The equality $|\mathrm{cl}(a_i)|=[G : C_G(a_i)]$ turns each class size into the corresponding centraliser index.'
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: When $G$ is finite, equal orders of the conjugate centralisers imply that their indices are equal.
+- atom: grp.cosets.centraliser-of-conjugate
+  capability: apply
+  reason: It states $C_G(gxg^{-1})=g C_G(x) g^{-1}$, which for $b=gag^{-1}$ gives $C_G(b)=g C_G(a) g^{-1}$.
 annotations:
   technique_note:
   - None from the registry. The step applies the class-size theorem to each term.

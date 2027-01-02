@@ -5,6 +5,8 @@ status: draft
 commission: the reading "three-points" of the inquiry "affine" in docs/proposals/levels, lane geometry of docs/commissions/first-readings/README.md
 checks: dev.geo.affine.determined.three-points/checks/
 mathematics: dev.geo.affine.determined.three-points/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -41,6 +43,8 @@ $$(3, 3) = \tfrac13\,(6, 3) + \tfrac12\,(2, 4) .$$
 So $b = \tfrac13$, $c = \tfrac12$, and $a = \tfrac16$. On the plan the corners are $A = (0, 0)$, $B = (6, 0)$ and $C = (0, 4)$, in metres. The coin lies at $\tfrac13 B + \tfrac12 C + \tfrac16 A = (2, 2)$.
 
 ::drills photograph
+
+::live geo-affine/own-photo
 
 ## Which maps are there?
 
@@ -118,7 +122,7 @@ It is. [An affine map has a *linear part* $L$][^linear], with $f(P + v) = f(P) +
 The linear part belongs to $f$ alone. The shift in general does not: unless $f$ is itself a shift, it depends on $O$. [Turn the plane by a quarter][^quarter] about a point $C$. Seen from $C$ this is a turn without a shift. Seen from another point $O$, it is a turn about $O$ and then a shift by $f(O) - O$, which is not zero. Both descriptions are right.
 
 [^quarter]: ![quarter]
-  The same quarter turn, seen from $C$ and from $O$. The pale flag has only been turned about $O$. The arrow then shifts it.
+  The same quarter turn, seen from $C$ and from $O$. The faint flag has only been turned about $O$. The arrow then shifts it.
 
 This gives an idea. If one looks from a point that $f$ does not move, the shift disappears. Is there always such a point?
 
@@ -148,9 +152,13 @@ The first case covers the plan. If $L$ does keep some shift $v \neq 0$, the equa
 
 There is another way to the point $P$. Start anywhere in the hall, go to the place of this point on the plan, from there to *its* place on the plan, and so on. If one [repeats such a step](/read/dev.ana.contract.banach.repeating-a-step), one comes closer and closer to $P$, since each step makes the distance to $P$ shorter by the scale of the plan.
 
+::proofs two-proofs
+
 Each proof tells something that the other does not. The steps lead to $P$. If the whole plan lies in the hall, they never leave the hall. The hall, with its edge, contains the limit $P$, and then $P = f(P)$ is also a point of the plan. The equation, on the other hand, needs distances only to see that no shift except $0$ is kept. So, in finite dimension, it also works for a map that makes every shift except $0$ longer.
 
 ::drills fixed
+
+::live geo-affine/stays
 
 :::recall guess
 This was your guess about two corners and four. Can you now give the reason in one sentence?

@@ -25,6 +25,19 @@ references:
 - grp.sylow.false-same-group-for-composite-exponent
 - grp.sylow.false-same-group-for-composite-modulus
 - grp.sylow.roots-of-one-mod-q
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The groups $G_t$ are defined by generators and the three displayed relations, which is a group presentation.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The phrases that $a$ has order $q$ and $b$ has order $p$ use the order of an element.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The condition that $t$ has order $p$ modulo $q$ is read in the group of invertible classes modulo $q$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part 2 says that $G_1$ is cyclic, so the notion of cyclic group is needed.
 relations:
 - relation: specialises
   target: grp.free.metacyclic-by-generators

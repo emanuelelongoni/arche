@@ -18,6 +18,16 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: The monomials $X_1^{j_1}\cdots X_n^{j_n}$ and the coefficient of $X_1^{t_1}\cdots X_n^{t_n}$ are read using degree and coefficient comparison.
+- atom: ring.poly.evaluation
+  capability: read
+  reason: Equality of polynomials is tested on the points of $S$, and the formula evaluates $f$ at tuples $(s_1,\ldots,s_n)$.
+- atom: ring.free.roots
+  capability: apply
+  reason: A polynomial of degree at most $t$ agreeing with another at $t+1$ points is equal to it, because their difference would have too many roots.
 proves: comb.algebraic.nullstellensatz
 parts:
 - id: idea

@@ -22,3 +22,19 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The exponents $n$, $n+1$ and $n+2$ range over all integers, so negative powers in the lines must be understood.
+- atom: grp.foundations.laws-of-exponents
+  capability: read
+  reason: Lines E, B and C rewrite $(ab)^{n+1}$ and $a^{n+1}b^{n+1}$ using the laws of exponents.
+- atom: grp.foundations.cancellation-left
+  capability: read
+  reason: Lines A, G and H speak of cancelling $a^n$ or $b^n$ on the left, so the left cancellation rule is needed to judge them.
+- atom: grp.foundations.cancellation-right
+  capability: read
+  reason: Lines G and H cancel $b$ or $b^n$ on the right, which is governed by the right cancellation rule.
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: Line D uses the word commutes, and line F rearranges $b^n a$ and $ab^n$, so the equality defining commuting elements must be known.

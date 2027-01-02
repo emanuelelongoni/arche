@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-sign" of the inquiry "cycles" in docs/proposals/levels (issue 1572)
 checks: dev.grp.permutations.sign.twenty-five-exchanges/checks/
 mathematics: dev.grp.permutations.sign.twenty-five-exchanges/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -69,6 +71,8 @@ Let $\sigma$ be a permutation of finitely many points, and $a \ne b$. If $a$ and
 So here is something to watch. **Each exchange changes the number of cycles by exactly one.**
 
 ::drills circles
+
+::live grp-permutations/exchanges
 
 ## Even stays even
 
@@ -145,6 +149,8 @@ There is a third way, which watches a sign and not a number. [Let the permutatio
 
 ::drills counters
 
+::live grp-permutations/exchanges show=crossings
+
 ## Fifteen tiles
 
 In a frame of four by four cells lie $15$ tiles, and one cell is empty. A move shifts a neighbouring tile into the empty cell. All tiles lie in order, and the empty cell is at the lower right, except that [the tiles $14$ and $15$ have changed places][^board]. Can you put this right?
@@ -163,6 +169,8 @@ So the moves together are an even permutation of the sixteen things. But to exch
 :::
 
 The sign can only forbid. It does not say that whatever it allows can be done. For this puzzle [everything that it allows can be done](/atom/comb.games.fifteen): every even rearrangement of the tiles, with the empty cell in its old place, can be reached. But this is another theorem, and it needs another proof.
+
+::live grp-permutations/fifteen
 
 ::drills fifteen
 

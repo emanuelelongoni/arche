@@ -23,3 +23,13 @@ references:
 - grp.foundations.false-subgroups-of-q-are-multiples
 - grp.foundations.order-of-element.proof-divide-by-the-least-exponent
 - grp.foundations.subgroups-of-cyclic
+requires:
+- atom: grp.foundations.subgroups-of-z.proof-least-positive-element
+  capability: apply
+  reason: The comparison identifies this as the division proof and notes that it needs only division with remainder.
+- atom: grp.foundations.subgroups-of-z.proof-gcd-of-the-members
+  capability: apply
+  reason: The comparison identifies this as the common-divisor proof and describes its reach to the generator as an integer combination of finitely many members.
+- atom: nt.division.euclid
+  capability: read
+  reason: The statement that the common-divisor proof needs Bézout's identity, and that its usual proof applies division to the integer combinations, uses Bézout's identity.

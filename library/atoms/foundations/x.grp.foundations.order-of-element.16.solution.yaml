@@ -31,11 +31,38 @@ references:
 - grp.permutations.sign
 - tech.act-on-itself-by-translation
 - tech.pair-off-with-an-involution
+requires:
+- atom: grp.foundations.even-order-has-involution
+  capability: apply
+  reason: Since $|G|=2m$ is even, the theorem produces the involution $t$ used throughout.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The definition explains why the text's $\lambda_t(\lambda_t(x))=t^2 x=x$ and $t\ne e$ make $\lambda_t$ move every element of $G$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Numbering the elements of $G$ identifies permutations of $G$ with elements of the symmetric group $S_{2m}$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The definitions of cycles and transpositions support writing $\lambda_t$ as a product of $m$ disjoint transpositions.
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: Cayley's theorem makes each left translation $\lambda_g$ a permutation and gives $\lambda_{gh}=\lambda_g\circ\lambda_h$.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The sign theorem supplies multiplicativity of the sign and the sign $-1$ of a transposition, so $\lambda_t$ has sign $(-1)^m=-1$.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The checks that $K$ contains $e$, is closed under products and is closed under inverses are the subgroup test used to conclude that $K$ is a subgroup of $G$.
 annotations:
   technique_note:
   - '[[tech.act-on-itself-by-translation]], [[tech.pair-off-with-an-involution]].'
   related_uses:
-  - The subgroup $K$ has index $2$, so it is normal ([[grp.cosets.index-two-normal]]). A refinement of
-    the same argument shows that a finite group whose Sylow $2$-subgroups are cyclic has a normal subgroup
-    of odd order with a $2$-group as quotient, a case of [[grp.extensions.burnside-normal-complement]].
-    Letting the group act on itself to get permutations is the proof of [[grp.permutations.cayley]].
+  - The subgroup $K$ has index $2$, so it is normal ([[grp.cosets.index-two-normal]]). A refinement of the same
+    argument shows that a finite group whose Sylow $2$-subgroups are cyclic has a normal subgroup of odd order with
+    a $2$-group as quotient, a case of [[grp.extensions.burnside-normal-complement]]. Letting the group act on itself
+    to get permutations is the proof of [[grp.permutations.cayley]].
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B25.lean
+  declaration: Arche.Lessons.Sol.L1.B25.subgroup_of_half_order
+  scope: Every finite group of order 2m with m odd has a subgroup of order m; A4 has order 12, no subgroup of order
+    6, and each involution translates with even sign. The remarks on rotation groups are left out.

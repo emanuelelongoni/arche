@@ -19,6 +19,22 @@ techniques: []
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.linear.order-of-gl
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The action is that of the permutations in $S_4$ on ordered pairs of distinct elements of four points.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The stabiliser contains the transposition of points $3$ and $4$, so cycle notation and fixed points are used.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The solution identifies the orbit of the ordered pair of $1$ and $2$ as all twelve ordered pairs with distinct entries.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The solution requires the permutations that fix the ordered pair of $1$ and $2$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The final check uses that the orbit size twelve times the stabiliser order two is the order of $S_4$.
 annotations:
   technique_note:
   - None from the registry. The action is given in the statement, and the orbit and the stabiliser are

@@ -28,6 +28,13 @@ references:
 - grp.actions.orbit-stabiliser-finite-count
 - tech.count-orbits-by-averaging
 - x.grp.actions.fixed-point-congruence.06
+requires:
+- atom: grp.actions.colouring-count
+  capability: apply
+  reason: It gives the count $(k^p+(p-1)k)/p$ from the identity fixing $k^p$ colourings and the other rotations fixing $k$ each.
+- atom: grp.actions.necklace-count
+  capability: apply
+  reason: The formula obtained is the case $n=p$ of the necklace count, giving the three numerical values.
 annotations:
   technique_note:
   - '[[tech.count-orbits-by-averaging]]: the count is the average, over the rotations, of the number of

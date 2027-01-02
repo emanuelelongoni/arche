@@ -23,6 +23,28 @@ references:
 - grp.products.crt
 - grp.products.crt-congruences
 - grp.products.crt.proof-count-elements-of-order-p
+requires:
+- atom: grp.products.factors-in-product
+  capability: apply
+  reason: The proof embeds each $G_i$ into the product by putting $g$ in the $i$-th entry and $e$ elsewhere, and compares the resulting subgroups.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It uses that subgroups of a cyclic group are cyclic and that a cyclic group has a unique subgroup of each order dividing its order.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: A finite cyclic factor $G_i$ of order $n_i$ is replaced by the standard cyclic group on residues modulo $n_i$.
+- atom: grp.products.crt-congruences
+  capability: apply
+  reason: The pairwise coprime orders identify the residue group modulo their product with the product of the residue groups modulo the $n_i$.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: It uses that an isomorphism preserves being cyclic when it transfers cyclicity between the product and the cyclic residue group.
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: The residue group modulo the product of the $n_i$ is cyclic, which the solution uses to infer the cyclicity of $G$.
+- atom: grp.products.product-isomorphism-swap-and-relabel
+  capability: apply
+  reason: Replacing every factor $G_i$ by the isomorphic cyclic group of order $n_i$ gives an isomorphism of the products.
 annotations:
   technique_note:
   - None from the registry. The "only if" part uses the uniqueness of subgroups of a given order in a

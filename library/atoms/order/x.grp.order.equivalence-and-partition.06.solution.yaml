@@ -31,6 +31,13 @@ references:
 - grp.foundations.one-sided-axioms
 - grp.order.false-symmetric-transitive-reflexive
 - grp.order.false-two-axioms-give-classes
+requires:
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: Deciding which combinations hold, and which chains witness a failure of transitivity, uses the definitions of the three properties.
+- atom: grp.order.binary-relation
+  capability: read
+  reason: The count of the one relation on the empty set and the two relations on a one-element set uses that a relation is an arbitrary set of ordered pairs.
 annotations:
   technique_note:
   - None from the registry. Witnesses are built one pair at a time, and the lower bounds come from listing

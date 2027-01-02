@@ -19,6 +19,22 @@ source:
   path: docs/commissions/atoms-2026-12/l-topology-categories.md
   original: true
 references: []
+requires:
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The conditions are imposed on every linear representation $V$ of $G$ over $K$, and the maps $f$ are its homomorphisms.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: The spaces $V$ and $W$ and the tensor $V\otimes W$ are finite-dimensional vector spaces over the field $K$.
+- atom: lin.maps.linear
+  capability: read
+  reason: A homomorphism $f:V\to W$ is defined in the entry as a linear map satisfying $f(gv)=gf(v)$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The final sentence says that $G$ is isomorphic to the group of all families $(\eta_V)$ with these properties.
+- atom: lin.tensor.quotient
+  capability: read
+  reason: Condition 2 uses the tensor product space $V\otimes W$ and its elementary tensors $v\otimes w$.
 relations:
 - relation: same-idea-as
   target: ring.hopf.function-algebras

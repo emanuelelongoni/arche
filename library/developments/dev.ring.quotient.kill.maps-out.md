@@ -4,6 +4,9 @@ title: Which maps leave a quotient, and which ideals does it have?
 status: draft
 commission: maps-out in docs/proposals/levels/designs/kill.yaml
 checks: dev.ring.quotient.kill.maps-out/checks/
+mathematics: dev.ring.quotient.kill.maps-out/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 purpose: >-
   For a reader who knows how a quotient ring is made: how to define a ring map on a quotient by looking only at
   generators, how to recognise a quotient through a map, in which direction ideals travel along a ring map, and what
@@ -21,6 +24,8 @@ Is there a [ring map][^map] from $\mathbb{Z}/4$ to $\mathbb{Z}/6$? It would have
 [^map]: Our rings have an identity, and a ring map sends $1$ to $1$. The multiplication need not commute, and *ideal* means two-sided ideal.
 
 From $\mathbb{Z}/4$ to $\mathbb{Z}/2$ there is no such obstacle, since $4$ is zero on both sides. Send even to $0$ and odd to $1$, and [you have a ring map][^fold].
+
+::live ring-quotient/clocks
 
 [^fold]: ![fold]
   Above $\mathbb{Z}/4$, and below $\mathbb{Z}/2$. The dark elements go to $0$.
@@ -151,6 +156,8 @@ If you start with an ideal of $R/I$, take all elements of its cosets, and go dow
 
 So the ideals of $R/I$ are the $J/I$, one for each ideal $J$ of $R$ that contains $I$. For the ideals of $\mathbb{Z}/12$ look at [the ideals of $\mathbb{Z}$ that contain $12$][^twelve]. An ideal of $\mathbb{Z}$ is a subgroup, so it is some $d\mathbb{Z}$ with $d \ge 0$. It contains $12$ exactly when $d$ is a positive divisor of $12$, and there are six.
 
+::live ring-quotient/down-up
+
 [^twelve]: ![twelve]
   Some ideals of $\mathbb{Z}$. The dark ones contain $12$, and they give the ideals of $\mathbb{Z}/12$.
 
@@ -207,7 +214,7 @@ are isomorphic.
 :::
 
 [^diamond]: ![diamond]
-  The two dark sides stand for the two quotients.
+  The two strong sides stand for the two quotients.
 
 For example, let $R = \mathbb{Z}[x]$, let $A = \mathbb{Z}$ be the constant polynomials, and let $I$ be the ideal of the polynomials with $p(0)$ divisible by $5$. Then $A + I$ is everything, since $p = p(0) + (p - p(0))$, and $A \cap I$ is $5\mathbb{Z}$. So $\mathbb{Z}[x]/I$ is isomorphic to $\mathbb{Z}/5$.
 

@@ -20,3 +20,25 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The hypothesis that $N$ is cyclic is the setting of the proposed proof.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis and line A use that $N$ is normal in $G$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Line B asserts that $Aut(N)$ is abelian and line C asserts that $N$ is abelian.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Lines A, B, D and E speak of automorphisms and of $Aut(N)$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Lines A and D speak of a homomorphism $\varphi$ and its kernel.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Lines A and F refer to $C_G(N)$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Line C writes the inclusion $N\subseteq Z(G)$.

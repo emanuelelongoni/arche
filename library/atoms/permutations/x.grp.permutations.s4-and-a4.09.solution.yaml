@@ -25,6 +25,31 @@ references:
 - grp.permutations.order-from-cycle-type
 - grp.permutations.three-cycles-conjugate-in-an
 - tech.conjugate-by-relabelling
+requires:
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The second line is justified because a subgroup of index $2$ is normal.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: The element of order $3$ in the fifth line exists because $3$ divides $6$, by Cauchy's theorem.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The elements of order $3$ in $A_4$ are exactly the $3$-cycles by the order formula for cycle type.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The restriction to elements of $A_4$ uses that $A_4$ consists of the even permutations.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The conjugate of a $3$-cycle fixes the image of the point fixed by it, by relabelling.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: The line about the four conjugates uses that the four elements of $V$ send a given point to all four points.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: The discarded line uses the fact that the order of an element divides the order of the group to infer, wrongly, that an element of order $6$ must occur.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The statement that $V$ cannot lie in $H$ since $4$ does not divide $6$ uses the divisibility of subgroup orders from Lagrange's theorem.
 annotations:
   technique_note:
   - '[[tech.conjugate-by-relabelling]].'

@@ -49,6 +49,34 @@ references:
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.check-on-generators
 - tech.pass-through-a-characteristic-subgroup
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: The proof needs $2$ to be a unit modulo $n$, once to take $a=2$ in the commutator and once to set $c=2$ in the cocycle equation.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: Commutators generate the derived subgroup, and an automorphism maps this subgroup onto itself, which proves part (a).
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The automorphism $\theta$ on $T \cong \mathbb{Z}/n$ must send $t_b$ to $t_{ub}$ for a unit $u$.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Conjugation by $f_{u,0}$ and by $t_{x_0}$ are automorphisms with the stated effects, so $\theta_1$ and the final $\theta$ are inner.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The conclusion that $\theta$ is conjugation by $f_{u,0}\,t_{x_0}$ is the assertion that $\theta$ is an inner automorphism.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: The proof concludes that $\theta_1$ agrees with conjugation by $t_{x_0}$ because they agree on $T$ and every $f_{a,0}$, which generate $H$.
+- atom: grp.products.holomorph-of-cyclic
+  capability: apply
+  reason: Part (c) identifies $H$ with the holomorph of $\mathbb{Z}/n$ inside $\mathrm{Sym}(\mathbb{Z}/n)$.
+- atom: grp.products.centre-of-holomorph
+  capability: apply
+  reason: The centre of the holomorph is trivial for odd $n$ but contains $t_{n/2}$ for even $n$, which decides completeness.
+- atom: grp.permutations.complete-group
+  capability: read
+  reason: Trivial centre together with all automorphisms inner is exactly what makes $H$ complete.
 annotations:
   technique_note:
   - '[[tech.pass-through-a-characteristic-subgroup]] (the derived subgroup $T$); [[tech.act-on-normal-subgroup-by-automorphisms]]

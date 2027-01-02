@@ -15,3 +15,13 @@ source:
   first: 149
   last: 155
 references: []
+requires:
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The relation $f(x) = f(y)$ is claimed to be an equivalence relation, and every equivalence relation is claimed to arise in this way.
+- atom: grp.order.quotient-set
+  capability: read
+  reason: The projection $\pi(x) = [x]$ maps $X$ to the set of classes $X/{\sim}$.
+- atom: grp.order.image-and-preimage
+  capability: read
+  reason: The classes are described as the non-empty fibres, that is the preimages $f^{-1}(\lbrace b \rbrace)$.

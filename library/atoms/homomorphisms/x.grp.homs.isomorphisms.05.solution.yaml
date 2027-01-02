@@ -28,6 +28,40 @@ references:
 - grp.homs.eg-telling-groups-apart
 - grp.homs.isomorphism-invariants
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: In (a), Lagrange's theorem gives that the order of $g$ divides $5$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The solution speaks of the order of $g$, of elements of order $2$, and of an element of order $4$ in $C_4$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Part (a) uses that an element of order $5$ generates a subgroup with $5$ elements.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: Part (a) concludes that two cyclic groups with the same number of elements are isomorphic.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The conclusion $G=\langle g\rangle$ in (a) is that $G$ is cyclic, and $C_4$ and $C_6$ are cyclic groups.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Part (b) uses that $C_6$ is abelian because it is cyclic.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: Part (b) uses $S_3$ and the products $(1\,2)(1\,3)=(1\,3\,2)$ and $(1\,3)(1\,2)=(1\,2\,3)$ to see that $S_3$ is not abelian.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Part (b) uses preservation of abelianness, and parts (c) and (d) use preservation of element orders to distinguish the groups.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: Part (c) uses that $D_4$ is non-abelian and has five elements of order $2$.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: Part (d) uses that $V_4$ is abelian and has no element of order $4$.
+- atom: grp.classification.pair-d4-and-q8
+  capability: apply
+  reason: Part (c) uses that $D_4$ and $Q_8$ are non-abelian and that $Q_8$ has one element of order $2$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]] for (b), (c) and (d).'

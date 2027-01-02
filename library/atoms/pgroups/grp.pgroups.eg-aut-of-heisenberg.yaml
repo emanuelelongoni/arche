@@ -28,3 +28,31 @@ references:
 - grp.pgroups.order-of-aut-divides
 - grp.pgroups.order-p-cubed
 - grp.pgroups.order-p-cubed-models
+requires:
+- atom: grp.pgroups.order-p-cubed-models
+  capability: read
+  reason: The entry takes the generators $X$, $Y$ and $Z=[X,Y]$ of the Heisenberg group $H_p$ from this definition.
+- atom: grp.pgroups.order-p-cubed
+  capability: apply
+  reason: The step $x^p=y^p=z^p=e$ uses this theorem's assertion that $H_p$ has exponent $p$ when $p$ is odd.
+- atom: grp.pgroups.non-abelian-order-p-cubed-shape
+  capability: apply
+  reason: It supplies $Z(G)=G'=\Phi(G)=\langle Z\rangle$ of order $p$, which gives $z\in Z(G)$ and $d=2$.
+- atom: grp.pgroups.heisenberg-recognition
+  capability: apply
+  reason: This theorem applied to $G$ with the generating pair $(x,y)$ gives an isomorphism $G\to H_p$ with $x\mapsto X$ and $y\mapsto Y$.
+- atom: grp.pgroups.order-of-aut-divides
+  capability: apply
+  reason: Part 3 yields $\lvert\operatorname{Aut}(H_p)\rvert=p^{2(3-2)}\cdot\lvert GL_2(\mathbb{F}_p)\rvert$ once transitivity on generating pairs is known.
+- atom: grp.pgroups.burnside-basis
+  capability: apply
+  reason: It ensures that a lift $(x,y)$ of a basis of $V$ still generates $G$, so that the lift can realise an element of $\operatorname{Aut}(V)$.
+- atom: grp.pgroups.elementary-abelian-automorphisms
+  capability: apply
+  reason: It identifies $\operatorname{Aut}(V)$ with $GL_2(\mathbb{F}_p)$ for the two-dimensional Frattini quotient $V$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: It gives $\lvert GL_2(\mathbb{F}_p)\rvert=(p^2-1)(p^2-p)$, which together with the factor $p^2$ yields the displayed product formula.
+- atom: grp.homs.central-quotient-is-inner-automorphisms
+  capability: apply
+  reason: It identifies $\operatorname{Inn}(G)$ with $G/Z(G)$, so its order is $[G:Z(G)]=p^2$ and it therefore equals $K$.

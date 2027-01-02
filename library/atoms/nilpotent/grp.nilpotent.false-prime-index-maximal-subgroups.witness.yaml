@@ -13,3 +13,19 @@ source:
 refutes: grp.nilpotent.false-prime-index-maximal-subgroups
 references:
 - grp.solvable.supersolvable-group
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The group examined is $S_3$, whose order and elements determine the indices of its subgroups.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: read
+  reason: The subgroup list identifies $\langle (1\,2\,3) \rangle$ and the three subgroups of order $2$ that are the claimed maximal subgroups.
+- atom: grp.cosets.index
+  capability: read
+  reason: The indices $2$ and $3$ in the witness are indices of those subgroups in $S_3$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The subgroups listed must be recognised as maximal in $S_3$.
+- atom: grp.nilpotent.eg-four-groups-against-seven-conditions
+  capability: read
+  reason: That entry records that $S_3$ is not nilpotent, which makes $S_3$ a counterexample to the claim.

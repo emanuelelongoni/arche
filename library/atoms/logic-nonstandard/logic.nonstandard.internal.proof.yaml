@@ -21,6 +21,19 @@ source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
 references: []
+requires:
+- atom: logic.nonstandard.hyperreals
+  capability: read
+  reason: It works with $[a_n]$ and the extensions ${}^*\mathbb N$ and ${}^*\mathbb R$ as the ultrapower elements constructed there.
+- atom: top.compact.ultrafilter
+  capability: apply
+  reason: It uses the decisions of the ultrafilter $\mathcal U$ when it says that something holds for almost all $n$, passes to a complement, or intersects finitely many large sets.
+- atom: ana.line.supremum
+  capability: apply
+  reason: Step 1 takes the least upper bound of $A_n$ for almost all $n$ in $\mathbb R$.
+- atom: set.choice.dependent
+  capability: apply
+  reason: Step 3 chooses one $a_n\in A^{k(n)}_n$ for every $n$ from a nonempty set, which is a countable list of choices.
 proves: logic.nonstandard.internal
 parts:
 - id: idea

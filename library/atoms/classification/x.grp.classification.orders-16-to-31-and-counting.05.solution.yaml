@@ -5,11 +5,11 @@ status: draft
 body: |-
   **Answer.** $C_2 \times Q_8$ and the semidirect product $C_4 \rtimes C_4 = \langle a, b \mid a^4 = b^4 = e,\ b a b^{-1} = a^{-1} \rangle$. Each has $3$ elements of order $2$, $12$ of order $4$, and a centre of order $4$. The set of squares $\lbrace g^2 : g \in G \rbrace$ has $2$ elements in the first and $3$ in the second.
 
-  *$C_2 \times Q_8$.* With $C_2 = \lbrace e, c \rbrace$ and $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$, an element $(u, q)$ has $(u, q)^2 = (e, q^2)$ with $q^2 \in \lbrace 1, -1 \rbrace$. So the squares are $(e, 1)$ and $(e, -1)$, two of them. The elements of order $2$ are $(c, 1)$, $(e, -1)$, $(c, -1)$; the other twelve, those with $q \ne \pm 1$, have order $4$. The centre is $C_2 \times \lbrace \pm 1 \rbrace$, of order $4$, since $Z(Q_8) = \lbrace \pm 1 \rbrace$.
+  *$C_2 \times Q_8$.* With $C_2 = \lbrace e, c \rbrace$ and $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$, an element $(u, q)$ has $(u, q)^2 = (e, q^2)$ with $q^2 \in \lbrace 1, -1 \rbrace$. So the squares are $(e, 1)$ and $(e, -1)$, two of them. The elements of order $2$ are $(c, 1)$, $(e, -1)$, $(c, -1)$; the twelve elements with $q \ne \pm 1$ have order $4$, and $(e, 1)$ is the identity. An element of a direct product is central exactly when each entry is central in its factor. So the centre is $C_2 \times \lbrace \pm 1 \rbrace$, of order $4$, since $Z(Q_8) = \lbrace \pm 1 \rbrace$.
 
-  *$C_4 \rtimes C_4$.* Every element is $a^i b^j$ with $0 \le i, j < 4$ ([[grp.classification.twist-determines-the-group]]), and $b^j a^i b^{-j} = a^{(-1)^j i}$. So $(a^i b^j)^2 = a^{i + (-1)^j i} b^{2j}$, which is $a^{2i} b^{2j}$ for $j$ even and $b^{2j} = b^2$ for $j$ odd. The squares are therefore $e, a^2, b^2$: three. An element has order $2$ exactly when it is not $e$ and its square is $e$: for $j$ odd the square $b^2 \ne e$, and for $j \in \lbrace 0, 2 \rbrace$ the square is $a^{2i}$, which is $e$ for $i$ even; so the elements of order $2$ are $a^2, b^2, a^2 b^2$, and the other twelve elements other than $e$ have order $4$, since every square has order at most $2$. The centre: $a^2$ and $b^2$ commute with $a$ and $b$ (as $b a^2 b^{-1} = a^{-2} = a^2$), and $a$ does not commute with $b$; the elements $a^i b^j$ with $i$ odd do not commute with $b$, and those with $j$ odd do not commute with $a$ (as $b^j a b^{-j} = a^{-1}$). So $Z = \lbrace e, a^2, b^2, a^2 b^2 \rbrace$, of order $4$.
+  *$C_4 \rtimes C_4$.* The relations allow one to write every element as $a^i b^j$ with $0 \le i, j < 4$. These sixteen elements are different. For on the pairs of residues modulo $4$ the rule $(i, j)(k, l) = (i + (-1)^j k,\ j + l)$ gives a group, the semidirect product in which $j$ acts by $k \mapsto (-1)^j k$ ([[grp.products.semidirect-product]]). In it $a = (1, 0)$ and $b = (0, 1)$ satisfy the relations, and $a^i b^j = (i, j)$. Moreover $b^j a^i b^{-j} = a^{(-1)^j i}$. So $(a^i b^j)^2 = a^{i + (-1)^j i} b^{2j}$, which is $a^{2i} b^{2j}$ for $j$ even and $b^{2j} = b^2$ for $j$ odd. The squares are therefore $e, a^2, b^2$: three. An element has order $2$ exactly when it is not $e$ and its square is $e$: for $j$ odd the square $b^2 \ne e$, and for $j \in \lbrace 0, 2 \rbrace$ the square is $a^{2i}$, which is $e$ for $i$ even; so the elements of order $2$ are $a^2, b^2, a^2 b^2$. Besides these and $e$ there are twelve elements, and they have order $4$, since every square has order at most $2$. The centre: $a^2$ and $b^2$ commute with $a$ and $b$ (as $b a^2 b^{-1} = a^{-2} = a^2$, and $b^2 a b^{-2} = a$), and $a$ does not commute with $b$; the elements $a^i b^j$ with $i$ odd do not commute with $b$, and those with $j$ odd do not commute with $a$ (as $b^j a b^{-j} = a^{-1}$). So $Z = \lbrace e, a^2, b^2, a^2 b^2 \rbrace$, of order $4$.
 
-  The number of squares is an isomorphism invariant, so the groups are not isomorphic.
+  The number of squares is an isomorphism invariant: an isomorphism $f$ satisfies $f(x^2) = f(x)^2$ and is onto, so it maps the set of squares of the one group onto that of the other. So the groups are not isomorphic.
 source:
   path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
   first: 584
@@ -21,13 +21,34 @@ techniques:
 references:
 - grp.classification.eg-order-16-families
 - grp.classification.false-order-statistics-complete
-- grp.classification.order-statistics-complete-up-to-15
-- grp.classification.twist-determines-the-group
+- grp.products.semidirect-product
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The first group is handled as pairs in $C_2$ times $Q_8$ with componentwise multiplication.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: In $C_2$ times $Q_8$, squaring gives $(e,q^2)$ with $q^2$ equal to $1$ or $-1$, and $Q_8$ is not abelian.
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: The assertion that the centre of $Q_8$ consists of $1$ and $-1$ comes from the centre computation for $Q_8$.
+- atom: grp.classification.twist-determines-the-group
+  capability: apply
+  reason: The theorem gives the unique normal form $a^i b^j$ with $0 \le i,j < 4$ for the elements of the semidirect product.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Central elements of the semidirect product are found by testing commutation with $a$ and $b$.
+- atom: grp.classification.isomorphism-invariant
+  capability: recognise
+  reason: The number of squares is used as an isomorphism invariant to show that the two groups are not isomorphic.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The count of elements of order $2$ uses the criterion that a non-identity element has order $2$ exactly when its square is $e$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]].'
   related_uses:
   - '[[grp.classification.false-order-statistics-complete]] has the pair $C_4 \times C_4$ and $C_2 \times
     Q_8$, told apart by being abelian; here that is not available, since both groups are non-abelian with
-    centres of the same order. The number of squares also separates groups in [[grp.classification.order-statistics-complete-up-to-15]].'
+    centres of the same order. The number of squares also separates that pair, with $4$ squares against $2$. It does not separate all groups of one order: $D_4$ and $Q_8$ have two squares each.'

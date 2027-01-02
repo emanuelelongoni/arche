@@ -10,3 +10,19 @@ source:
   first: 185
   last: 187
 references: []
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The corollary assumes that $G$ is nilpotent before comparing generating sets of $G$ and $G/G'$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The quotient $G/G'$ and the cosets $xG'$ are formed with the derived subgroup $G'$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The condition that the cosets $xG'$ generate $G/G'$ concerns a quotient group.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Both the assumption that $X$ generates $G$ and the conclusion about generating $G/G'$ use generating sets.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The final consequence passes from $G/G'$ being cyclic to $G$ being cyclic.

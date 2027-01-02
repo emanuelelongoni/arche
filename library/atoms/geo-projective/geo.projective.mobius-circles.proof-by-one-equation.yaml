@@ -21,6 +21,16 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The map $g$ and the point $v=(z:w)$ are read on the complex projective line.
+- atom: fld.draw.plane
+  capability: read
+  reason: The calculation turns the homogeneous equation into the usual equation of a circle or a line in the plane.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The formula $\det S'=|\det M|^{-2}\det S$ uses multiplicativity of determinants for products of $2\times2$ matrices.
 proves: geo.projective.mobius-circles
 parts:
 - id: idea

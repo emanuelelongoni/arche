@@ -36,6 +36,19 @@ references:
 - grp.homs.first-isomorphism.proof-transport-from-the-image
 - grp.homs.quotient-universal-property
 - x.grp.homs.first-isomorphism.08
+requires:
+- atom: grp.homs.first-isomorphism.proof-check-the-induced-map
+  capability: read
+  reason: The comparison describes what this proof takes as given, namely the group $G/K$ and one explicit map on its cosets.
+- atom: grp.homs.first-isomorphism.proof-universal-property
+  capability: read
+  reason: The comparison explains how this proof separates the two directions and uses the quotient universal property to obtain the well-defined map.
+- atom: grp.homs.first-isomorphism.proof-transport-from-the-image
+  capability: read
+  reason: The comparison says this proof starts from the image of $f$ and lets the cosets of the kernel inherit their multiplication from that image.
+- atom: grp.homs.quotient-universal-property
+  capability: read
+  reason: The comparison says that the well-defined half on $G/N$ needs only $N$ contained in $K$ and is packaged once and for all in the universal property of the quotient.
 title: Three proofs of the first isomorphism theorem
 gist: 'The three proofs of [[grp.homs.first-isomorphism]] rest on one equivalence and differ in which group
   they take as given: the quotient, any quotient by less than the kernel, or the image.'

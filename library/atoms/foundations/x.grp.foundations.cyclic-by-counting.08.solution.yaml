@@ -24,19 +24,33 @@ source:
 solves: x.grp.foundations.cyclic-by-counting.08
 techniques:
 - atom: tech.exponent-map
-  citation: '[[tech.exponent-map]]: a multiplicative equation in a cyclic group becomes a linear congruence
-    between exponents of a generator.'
+  citation: '[[tech.exponent-map]]: a multiplicative equation in a cyclic group becomes a linear congruence between
+    exponents of a generator.'
 references:
 - grp.foundations.cyclic-classification.proof-exponent-map
 - grp.foundations.order-of-element
 - grp.foundations.roots-of-identity-among-powers
 - grp.homs.aut-of-cyclic
 - tech.exponent-map
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The table identifies the twelve powers with all the units modulo $13$, so the meaning of the invertible classes modulo $13$ is needed.
+- atom: nt.division.linear-congruence
+  capability: apply
+  reason: Each equation $x^a\equiv 2^b\pmod{13}$ becomes $at\equiv b\pmod{12}$, and the solution counts and solvability use the rule for a linear congruence.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The twelve powers in the table are all the units, so the exponent of a unit is unique modulo $12$ and $2^s=2^t$ exactly when $s\equiv t\pmod{12}$.
 annotations:
   technique_note:
-  - '[[tech.exponent-map]]: a multiplicative equation in a cyclic group becomes a linear congruence between
-    exponents of a generator.'
+  - '[[tech.exponent-map]]: a multiplicative equation in a cyclic group becomes a linear congruence between exponents
+    of a generator.'
   related_uses:
   - '[[grp.foundations.roots-of-identity-among-powers]], which is the case of right-hand side $1$; [[grp.foundations.cyclic-classification.proof-exponent-map]];
-    [[grp.homs.aut-of-cyclic]], where the map $x \mapsto x^a$ of a cyclic group is studied for its own
-    sake.'
+    [[grp.homs.aut-of-cyclic]], where the map $x \mapsto x^a$ of a cyclic group is studied for its own sake.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B13.lean
+  declaration: Arche.Lessons.Sol.L1.B13.sol08
+  scope: The table of powers of 2 mod 13, that each unit is a power of 2 with exponent unique mod 12, the solvability
+    and number of solutions of linear congruences mod 12, and the complete solution sets of the four congruences.

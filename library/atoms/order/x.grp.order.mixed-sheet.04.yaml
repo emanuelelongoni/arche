@@ -18,3 +18,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: For a subset $A$, the set $\operatorname{Max}(A)$ is defined by maximality in the induced order.
+- atom: grp.order.poset
+  capability: read
+  reason: The induced order on $A$ and the comparison between subsets are order-theoretic notions.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Part (d) speaks of maximal subgroups and of the family of all proper subgroups.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Part (d) speaks of the $p$-subgroups and the Sylow $p$-subgroups of a finite group.

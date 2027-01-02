@@ -27,6 +27,25 @@ references:
 - grp.series.operator-jordan-holder
 - grp.series.refine-to-composition-series
 - tech.choose-an-extremal-object
+requires:
+- atom: grp.series.composition-factors
+  capability: read
+  reason: It defines the composition length $n = l(G)$ and the simple factors used in the comparison with $l_W(G)$.
+- atom: grp.series.operator-composition-series
+  capability: read
+  reason: It supplies the definitions of $W$-series, $W$-composition series and $W$-simple groups with operators used throughout.
+- atom: grp.series.refine-to-composition-series
+  capability: apply
+  reason: Part 1 bounds the length of every subnormal series without repetitions by $n$ and provides the refinement of a subnormal series to a composition series.
+- atom: grp.series.operator-jordan-holder
+  capability: apply
+  reason: A maximal-length $W$-series with no proper $W$-refinement is a $W$-composition series, and the theorem with operators gives $l_W(G) = n$ when one exists of length $n$.
+- atom: grp.series.jordan-holder
+  capability: apply
+  reason: It makes every composition series of $G$ have length $n$, so a refinement of a length-$n$ $W$-series to a composition series inserts no new terms.
+- atom: grp.series.abelian-composition-series
+  capability: apply
+  reason: Since $\mathbb{Q}$ is infinite abelian, it has no composition series, which supplies the counterexample in part (c).
 annotations:
   technique_note:
   - '[[tech.choose-an-extremal-object]] (part (a): a $W$-series of greatest length is a $W$-composition

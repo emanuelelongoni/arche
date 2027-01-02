@@ -20,3 +20,16 @@ source_proof_group:
 - grp.classification.no-simple-of-order-120.proof-index-three-in-a6
 - grp.classification.no-simple-of-order-120.proof-too-many-five-cycles
 references: []
+requires:
+- atom: grp.classification.no-simple-of-order-120.proof-index-three-in-a6
+  capability: read
+  reason: The comparison calls this the index-$3$ proof and describes its use of the simplicity of $A_6$.
+- atom: grp.classification.no-simple-of-order-120.proof-too-many-five-cycles
+  capability: read
+  reason: The comparison calls this the order-$5$ proof and describes its count of $5$-cycles and its self-contained argument.
+- atom: grp.permutations.an-simple
+  capability: state
+  reason: The comparison says the index-$3$ proof uses the simplicity of $A_6$ as a theorem with a proof of its own.
+- atom: grp.classification.simple-order-filters
+  capability: state
+  reason: The comparison identifies part 4 of the theorem on filters, which forbids a subgroup of index $k$ in $A_6$ unless $360$ divides $k!/2$.

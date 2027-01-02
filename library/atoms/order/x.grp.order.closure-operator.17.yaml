@@ -19,3 +19,22 @@ task:
   form: prove
 references:
 - grp.solvable.derived-subgroup
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The question defines a perfect subgroup by $P=[P,P]$, so the derived subgroup $[P,P]$ and its notation are needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (a) asks when the join of a family of normal subgroups is normal, so the defining conjugation condition for a normal subgroup is in use.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Parts (a) and (b) use characteristic subgroups, whose definition asks for invariance under every automorphism of $G$.
+- atom: grp.foundations.join-of-subgroups
+  capability: read
+  reason: The join of a family of subgroups in $\operatorname{Sub}(G)$ is what parts (a) and (b) take and compare.
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: Part (b) speaks of an interior operator on $\operatorname{Sub}(G)$, so the order and completeness of the subgroup lattice are in use.
+- atom: grp.order.closure-operator
+  capability: read
+  reason: Part (b) asks that each of the three maps be an interior operator on $\operatorname{Sub}(G)$.

@@ -14,3 +14,19 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: top.family.compact
+  capability: read
+  reason: The space $X$ of a dynamical system is required to be compact.
+- atom: top.sep.pairs
+  capability: read
+  reason: The space $X$ is also required to be Hausdorff, so that two points have disjoint open neighbourhoods.
+- atom: top.limits.continuity
+  capability: read
+  reason: The map $T:X\to X$ of the system is continuous.
+- atom: top.sep.closed-set
+  capability: read
+  reason: Invariant and minimal sets are required to be closed.
+- atom: top.infinity.embedding
+  capability: read
+  reason: Two systems are conjugate when a homeomorphism $h$ satisfies $h\circ T=S\circ h$.

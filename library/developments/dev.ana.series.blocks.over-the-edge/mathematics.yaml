@@ -2,18 +2,19 @@
 - id: m1
   place: The opening and 'What one more book gives'
   claim: >
-    Books of length 1 and equal weight are numbered 1, 2, ..., n from the top. The right end of book k is 1/(2k) farther
+    Books of length 1 and equal weight, each with its centre of gravity in the middle, are numbered 1, 2, ..., n from the top. For 1 <= k < n the right end of book k is 1/(2k) farther
     right than that of book k+1, and that of book n is 1/(2n) to the right of the edge of the table. Then for every k from
     1 to n the mean of the centres of the books 1, ..., k lies exactly at the right end of book k+1 (for k = n at the edge
-    of the table), and the right end of book 1 is (1/2)(1 + 1/2 + ... + 1/n) from the edge. Conversely, for n >= 2, if the
+    of the table), and the right end of book 1 is (1/2)(1 + 1/2 + ... + 1/n) from the edge. For the step from n-1 books to n: for n >= 2, if the
     mean of the centres of the first n-1 books is at the right end of book n, then the mean of all n centres is 1/(2n) to
     the left of that end. For n = 1, 2, 3, 4 the reach is 1/2, 3/4, 11/12, 25/24.
   lean:
     path: lean/Arche/Developments/OverTheEdge/Claim1.lean
     declaration: Arche.Developments.OverTheEdge.Claim1.certificate
     scope: All parts of the claim, for every number n of books and any place of the table's edge, with such a pile for every
-      n. The converse is proved for n ≥ 2, where there are books above, and for the first book separately. The four reaches
-      are included. That a pile stands as long as each centre of gravity is not beyond the edge below it is physics and
+      n. The step from n - 1 books to n is proved for n ≥ 2, where there are books above, and for the first book separately. The four reaches
+      are included. That a pile whose books are pushed only outwards stands if at every place the centre of gravity of all
+      books above is not beyond the edge below is physics and
       is left to the prose, as is the question whether another way of piling reaches farther.
     status: certified
     axioms:
@@ -129,7 +130,7 @@
   place: Exercise 'Slower still'
   claim: >
     Let a_n > 0 with S_n = a_1 + ... + a_n not bounded. For m < k the sum of a_n/S_n from m+1 to k is at least 1 - S_m/S_k.
-    The partial sums of a_n/S_n are not bounded. The partial sums of a_n/S_n^2 converge, and those from n = 2 on stay below
+    The partial sums of a_n/S_n are not bounded. The partial sums of a_n/S_n^2 converge, and for every k the sum from n = 2 to k is below
     1/S_1. For a_n = 1 one gets a_n/S_n = 1/n, and for a_n = 1/n one gets 1/(n H_n), whose partial sums are not bounded.
   lean:
     path: lean/Arche/Developments/OverTheEdge/Claim8.lean
@@ -147,8 +148,9 @@
   place: Problem 'The ant on the rope'
   claim: >
     In minute n (n >= 1) a rope has the length 100000 n centimetres; the ant moves 1 centimetre on it, then the rope and
-    the ant's position are stretched by the factor (n+1)/n. If p_n is the part of the rope behind the ant after its walk
-    in minute n, then p_n = H_n/100000. The least n with p_n >= 1 exists, and it is greater than 2^99999 and at most 2^200000.
+    the ant's position are stretched by the factor (n+1)/n. Let p_n be the part of the rope behind the ant after its walk
+    in minute n, calculated by the same rule even when the ant has already arrived (then p_n is more than 1, and the
+    true part is 1). Then p_n = H_n/100000. The least n with p_n >= 1 exists, and it is greater than 2^99999 and at most 2^200000.
   lean:
     path: lean/Arche/Developments/OverTheEdge/Claim9.lean
     declaration: Arche.Developments.OverTheEdge.Claim9.certificate
@@ -165,7 +167,7 @@
 - id: m10
   place: Problem 'Without the nine'
   claim: >
-    For d >= 1 there are 8*9^(d-1) numbers with d decimal digits and no digit 9. The sum of the reciprocals of all positive
+    For d >= 1 there are 8*9^(d-1) positive whole numbers with d decimal digits and no digit 9. The sum of the reciprocals of all positive
     whole numbers without the digit 9 has a value, at most 80. The sum of the reciprocals of those with a digit 9 has no
     value. Among the 9*10^(d-1) numbers with d digits the part without a 9 is (8/9)(9/10)^(d-1); it tends to 0, and for
     d = 100 it is less than 1/30000.
@@ -184,19 +186,44 @@
 - id: m11
   place: The margin note on books side by side
   claim: >
-    Three books of length 1 and equal weight: one covers [-1/2, 1/2] on a table whose edge is at 0, and two lie on it side
+    Three books of length 1 and equal weight, each with its centre of gravity in the middle: one covers [-1/2, 1/2] on a table whose edge is at 0, and two lie on it side
     by side, covering [-1, 0] and [0, 1]. The centre of each of the two lies at an end of the first book, the common centre
-    of all three lies at the edge of the table, and one book lies wholly beyond the edge and reaches 1.
+    of all three lies at the edge of the table, and one book begins exactly at the edge and reaches 1.
   lean:
     path: lean/Arche/Developments/OverTheEdge/Claim11.lean
     declaration: Arche.Developments.OverTheEdge.Claim11.certificate
     scope: 'All parts of the claim, for books given as intervals of length 1 and the table''s edge at 0: what the three
-      cover, the centres of the two upper books at the ends of the first, the common centre at the edge, and one book wholly
-      beyond the edge, reaching 1. Also that the two upper books share only one end. That such a pile stands is physics
-      and is left to the prose, as is that no pile of two books reaches 1.'
+      cover, the centres of the two upper books at the ends of the first, the common centre at the edge, and one book from the
+      edge to 1, with no place to the left of the edge. Also that the two upper books share only one end. The centre of a book is the middle of its interval, and that its centre of gravity lies there is an assumption about the books.
+      That such a pile stands is physics and is left to the prose, as is that no pile of two books reaches 1.'
     status: certified
     axioms:
     - propext
     - Classical.choice
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m12
+  place: >-
+    The best pile of four books (web/components/study/hands/ana-series/pile.tsx)
+  claim: >-
+    Four books of length 1 and equal weight, each with its centre of gravity in the middle, lie one on another, book 1 on top and book 4 on the table. Book i
+    sticks out by d_i >= 0 over what lies below it. Suppose that for k = 1, 2, 3, 4 the common centre of the upper
+    k books does not lie beyond the edge of what lies below them, that is, d_1 + 2 d_2 + ... + k d_k <= k/2. Then
+    d_1 + d_2 + d_3 + d_4 <= 25/24, with equality only for d_i = 1/(2i). In this pile no d_i can be made larger,
+    the others kept, without breaking the condition.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaSeriesBlocksOverTheEdge1/Books.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaSeriesBlocksOverTheEdge1.Books.certificate
+    scope: "Given the four centre inequalities and nonnegative offsets, proves the exact maximum, feasibility and uniqueness of the specified pile and failure after any single increase. Index zero is book one. That these inequalities say where the common centres of gravity lie, for books with the centre of gravity in the middle, is left to the prose."
+- id: m13
+  place: >-
+    Blocks of the powers (web/components/study/hands/ana-series/blocks.tsx)
+  claim: >-
+    For real s > 0 and whole k >= 0 the sum of 1/n^s over 2^k <= n < 2^(k+1) lies between 2^(-s) q^k and q^k, with q =
+    2^(1-s). For s > 1 the sum of all 1/n^s is at most 1/(1-q).
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaSeriesBlocksOverTheEdge1/Blocks.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaSeriesBlocksOverTheEdge1.Blocks.certificate
+    scope: "Both inclusive bounds for every dyadic block starting at k zero, plus summability and the full geometric upper bound for s above one. The natural-indexed sum has zero term at zero under Lean division."

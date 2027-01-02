@@ -1,0 +1,19 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: When is a point nearest?
+  ask: 'How can one be certain that a point $p$ of a subspace $U$ is nearest to $v$, without comparing infinitely many distances?'
+  say: 'Check that $v - p$ is perpendicular to $U$. For this it is enough to test vectors that span $U$. Then for each other point $u$ of $U$ the triangle
+    with the corners $v$, $p$, $u$ has its right angle at $p$, and by Pythagoras $u$ is farther away.'
+- part: How does one find the point?
+  ask: 'What is an orthonormal basis of $U$ good for, if one looks for the point of $U$ nearest to $v$?'
+  say: 'Each coefficient of the nearest point can be calculated alone: it is $\langle v, e_i \rangle$. The sum of all $\langle v, e_i \rangle e_i$ has the
+    same product with every vector of $U$ as $v$, so the difference is perpendicular to $U$. As there is only one nearest point, it does not depend on the
+    basis.'
+- part: Which operators are shadows?
+  ask: 'The equation $P^2 = P$ says that a shadow of a shadow is the same shadow. What is missing for the light to fall at a right angle?'
+  say: 'The second equation $\langle Pv, w \rangle = \langle v, Pw \rangle$ for all $v, w$. With both, $v - Pv$ is perpendicular to the whole image, and
+    $Pv$ is the nearest point of it. With $P^2 = P$ alone the light may be slanted, as for $P(x, y) = (x + y, 0)$.'
+- part: Where the shadow is missing
+  ask: 'When can a subspace have no point that is nearest to $v$?'
+  say: 'If it is not of finite dimension. The lists with finitely many entries other than $0$ come as near as one likes to $(1, \frac12, \frac14, \dots)$.
+    But a nearest one would have to be this list itself, and it is not among them. If the subspace has finite dimension, there is always exactly one nearest
+    point.'

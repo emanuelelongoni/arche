@@ -18,3 +18,10 @@ source:
 references:
 - grp.homs.false-butterfly-without-normality
 - grp.homs.false-lower-wing-normal-in-a
+requires:
+- atom: grp.homs.butterfly-configuration
+  capability: read
+  reason: The theorem is about the subsets $C$, $K$, $L$, $L_0$, $R$ and $R_0$ of a butterfly configuration.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Each part claims that one of these subgroups is normal in another.

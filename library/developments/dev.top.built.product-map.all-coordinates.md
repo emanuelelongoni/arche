@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-many-coordinates-at-once" of the inquiry "gluing-spaces" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.built.product-map.all-coordinates/checks/
 mathematics: dev.top.built.product-map.all-coordinates/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -53,6 +55,8 @@ Let $(X_i)$ be a family of spaces. The *product topology* on the set $\prod_i X_
 :::
 
 They are a base, because the whole product is one of these sets, and the intersection of two of them is one again: two finite sets of restricted coordinates make a finite set.
+
+::live top-built/own-gates
 
 The map $p_i$ that sends each $x$ to its coordinate $x_i$ is called the $i$-th *projection*. It is continuous: $p_i^{-1}(U)$ is the set of all $x$ with $x_i$ in $U$, and this is a member of the base that restricts one coordinate. In fact we have allowed no more than necessary. If all projections are to be continuous, then all the sets $p_i^{-1}(U)$ have to be open, and with them their finite intersections, and these are the members of the base.
 

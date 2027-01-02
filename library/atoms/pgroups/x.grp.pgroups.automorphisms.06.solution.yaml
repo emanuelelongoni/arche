@@ -28,6 +28,34 @@ references:
 - grp.pgroups.eg-aut-of-c2-cubed
 - grp.pgroups.order-of-aut-divides
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.pgroups.aut-of-small-p-groups
+  capability: apply
+  reason: Part (a) uses that cyclic $2$-groups have $2^{n-1}$ automorphisms and that $\operatorname{Aut}(D_4)$ and $\operatorname{Aut}(C_4\times C_2)$ have order $8$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (b) uses the quaternion group and the automorphism $i\mapsto j\mapsto k\mapsto i$.
+- atom: grp.pgroups.eg-aut-of-c2-cubed
+  capability: apply
+  reason: Part (c) uses the automorphism $e_1\mapsto e_2\mapsto e_3\mapsto e_1+e_2$ of $C_2^3$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: An automorphism of order $5$ makes $5$ divide the order of $\operatorname{Aut}(G)$, which then divides $2^{d(n-d)}\lvert GL_d(\mathbb{F}_2)\rvert$.
+- atom: grp.pgroups.order-of-aut-divides
+  capability: apply
+  reason: Part (d) starts from $5\mid 2^{d(n-d)}\lvert GL_d(\mathbb{F}_2)\rvert$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The orders of $GL_d(\mathbb{F}_2)$ for $d=0,1,2,3$ are $1$, $1$, $6$ and $168=2^3\cdot3\cdot7$, and $\lvert GL_4(\mathbb{F}_2)\rvert=20160$.
+- atom: grp.pgroups.elementary-abelian-automorphisms
+  capability: apply
+  reason: For $G=C_2^4$ the text identifies $\operatorname{Aut}(G)$ with $GL_4(\mathbb{F}_2)$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Since $5$ divides $\lvert\operatorname{Aut}(C_2^4)\rvert$, Cauchy's theorem supplies an automorphism of order $5$.
+- atom: grp.pgroups.rank-of-p-group
+  capability: apply
+  reason: The rank $d$ gives $\lvert G\rvert\ge\lvert G/\Phi(G)\rvert=16$ once $d\ge4$.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]]: the primes other than $2$ in $\lvert \operatorname{Aut}(G) \rvert$

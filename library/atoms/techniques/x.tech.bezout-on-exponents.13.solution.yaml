@@ -27,6 +27,25 @@ references:
 - grp.solvable.normal-hall-subgroup-unique
 - tech.bezout-on-exponents
 - tech.squeeze-by-coprime-divisibility
+requires:
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It turns those divisibilities into $g^n=e$ for $g$ in $N$ and into $(gN)^m=N$ in the quotient of order $m$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: It gives the group $G/N$ of order $m$ and the rule that $(gN)^m=N$ means $g^m$ lies in $N$.
+- atom: nt.division.euclid
+  capability: apply
+  reason: Coprimality of $n$ and $m$ gives integers $u,v$ with $un+vm=1$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: They turn $un+vm=1$ into $g=(g^n)^u(g^m)^v$, including the negative values of $u$ and $v$.
+- atom: grp.homs.automorphism-group
+  capability: apply
+  reason: Such a map is a homomorphism, so the $n$-th power of its image of $g$ is the image of $g^n$, which is $e$; being bijective, it makes the image of $N$ have the same size as $N$.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: It gives that $|g|$ divides $n=|N|$ for $g\in N$ and that $|gN|$ divides $m=[G:N]$ in the quotient of order $m$.
 annotations:
   technique_note:
   - '[[tech.bezout-on-exponents]] or [[tech.squeeze-by-coprime-divisibility]].'

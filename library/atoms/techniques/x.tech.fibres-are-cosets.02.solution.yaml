@@ -21,6 +21,19 @@ references:
 - grp.actions.transporter-is-coset
 - grp.zoo.dn
 - tech.fibres-are-cosets
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The reduction of products involving $s$ and powers of $r$ to the forms $r^k$ and $r^k s$ uses the normal form and the relation $s r s=r^{-1}$ in $D_5$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: In checking that $r^{2k}$ is the identity only for $k=0$ modulo $5$, the solution uses that a power of an element of order $5$ is the identity exactly when the exponent is divisible by $5$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The set of elements commuting with $s$ that is computed and then used in the final answer is the centraliser defined there.
+- atom: grp.actions.transporter-is-coset
+  capability: apply
+  reason: The final step uses that the elements carrying $s$ to $rs$ form a left coset of the centraliser of $s$.
 annotations:
   technique_note:
   - '[[tech.fibres-are-cosets]].'

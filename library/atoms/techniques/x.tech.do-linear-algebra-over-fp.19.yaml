@@ -12,3 +12,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.abelian.minimal-number-of-generators
+  capability: read
+  reason: The question asks for the least number of elements generating the group, exactly the number defined in that entry.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The group $A_5$ in the question is the alternating group on five letters as defined there.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The expression $A_5 \times A_5$ is the external direct product with componentwise multiplication defined there.

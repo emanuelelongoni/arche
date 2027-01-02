@@ -17,3 +17,16 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The claim concerns a composition series $M=G_1>G_2>\cdots>G_n=1$ and produces one for $D$.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The argument forms a subnormal series $D=D_1\ge D_2\ge\cdots\ge D_n=1$ and deletes repeated terms from it.
+- atom: grp.series.series-on-subgroups-and-quotients
+  capability: read
+  reason: The quoted subgroup series $D_i=D\cap G_i$ and isomorphism $D_i/D_{i+1}\cong D_iG_{i+1}/G_{i+1}$ come from the theorem on induced series.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis $D\trianglelefteq M$ is the extra normality used to pass from subgroups to normal subgroups of the factors.

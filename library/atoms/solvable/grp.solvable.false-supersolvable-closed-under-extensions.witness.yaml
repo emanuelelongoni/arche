@@ -13,3 +13,28 @@ source:
 refutes: grp.solvable.false-supersolvable-closed-under-extensions
 references:
 - grp.solvable.eg-a4-not-supersolvable
+requires:
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: Refuting the claim requires the definition of a supersolvable group for $V_4$, $A_4/V_4$ and $A_4$.
+- atom: grp.zoo.a4
+  capability: read
+  reason: The witness is the group $A_4$ and its normal four-subgroup $V_4$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: It identifies $V_4$ as the abelian group of order $4$ used as the normal subgroup $N$.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: This confirms that $V_4$ is normal in $A_4$, as the claim requires.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Since $V_4$ is abelian, every subgroup in the chain $V_4>\langle(1\,2)(3\,4)\rangle>1$ is normal.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The quotient $A_4/V_4$ of order $3$ is cyclic and hence supersolvable.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The hypothesis requires the quotient $A_4/V_4$ and its group structure.
+- atom: grp.solvable.eg-a4-not-supersolvable
+  capability: apply
+  reason: It supplies the fact that $A_4$ is not supersolvable, completing the counterexample.

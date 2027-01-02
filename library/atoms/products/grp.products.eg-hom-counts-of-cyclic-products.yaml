@@ -17,3 +17,10 @@ source:
 references:
 - grp.homs.homs-between-cyclic
 - grp.products.homs-out-of-product
+requires:
+- atom: grp.products.homs-out-of-product
+  capability: apply
+  reason: The correspondence between homomorphisms $C_m\times C_n\to C_k$ and pairs of homomorphisms into $C_k$ comes from the theorem on maps out of a product, because $C_k$ is abelian.
+- atom: grp.homs.homs-between-cyclic
+  capability: apply
+  reason: The counts $\gcd(m,k)$ and $\gcd(n,k)$ are the numbers of homomorphisms from the two cyclic factors to $C_k$.

@@ -26,6 +26,19 @@ references:
 - grp.products.eg-order-21
 - grp.products.holomorph-of-cyclic
 - grp.zoo.c7-c3
+requires:
+- atom: grp.products.affine-group
+  capability: apply
+  reason: The composition rule and the notation $f_{a,b}$ used throughout come from the affine group.
+- atom: grp.products.affine-group-classes
+  capability: apply
+  reason: The theorem gives the fixed point $b/(1-a)$, the order from the multiplier and the class decomposition.
+- atom: ring.residues.prime-field
+  capability: apply
+  reason: The computations of powers, inverses and orders use arithmetic in $\mathbb{F}_7$ and $\mathbb{F}_7^{\times}$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The orders $6$, $2$, $3$ and $7$ are read off from the powers listed.
 annotations:
   technique_note:
   - None from the registry. The composition rule and the theorem on classes are applied directly.

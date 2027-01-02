@@ -24,6 +24,12 @@ requires:
 - atom: grp.foundations.order-isomorphism
   capability: read
   reason: The construction extends order-preserving bijections between finite subsets and its union is an order-preserving bijection between $A$ and $B$, that is an order isomorphism.
+- atom: set.maps.gluing
+  capability: apply
+  reason: The finite partial maps extend one another, so their union is one map defined on all of $A$.
+- atom: set.size.same-size
+  capability: read
+  reason: Countability means that the elements of $A$ and of $B$ can be listed, and the construction runs through these two lists.
 proves: logic.models.dense-orders
 parts:
 - id: idea

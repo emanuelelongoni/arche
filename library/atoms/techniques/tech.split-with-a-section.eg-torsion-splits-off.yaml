@@ -47,3 +47,12 @@ requires:
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: The identification $T\cong A/F$ comes from viewing $T$ as the quotient of $A$ by the complementary subgroup $F$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: The complement $F$ is normal because $A$ is abelian, so the splitting is a direct sum and $A/F$ is a group.
+- atom: grp.abelian.torsion-subgroup
+  capability: apply
+  reason: It shows that the elements of finite order in $A$ form a subgroup $T$, which the example splits off.
+- atom: grp.products.split-iff-section
+  capability: apply
+  reason: The homomorphic section $s$ of $A\to A/T$ is injective, and its image $F$ is a complement of $T$.

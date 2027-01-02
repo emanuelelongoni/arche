@@ -46,6 +46,9 @@ requires:
 - atom: geo.motions.space
   capability: read
   reason: The computations of $|AB|$, $|AB'|$ and the other distances take place in Euclidean space $\mathbb R^3$.
+- atom: ana.cont.injective-monotone
+  capability: apply
+  reason: Squaring is continuous and injective on $[0,b]$, so its inverse, the square root, is continuous.
 proves: geo.rigidity.bricard
 parts:
 - id: idea

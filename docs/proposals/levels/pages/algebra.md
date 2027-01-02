@@ -23,6 +23,7 @@ Each is a set with named operations. This alone fixes what a part, a map, a quot
    - *Afterwards the reader can* decide whether a subset is a subalgebra and whether a map is a homomorphism
    - *Afterwards the reader can* prove that a bijective homomorphism can be undone, and show where the same argument breaks for ordered sets
    - *Afterwards the reader can* show that two homomorphisms are equal by comparing them on a few elements
+   - *Needs* [What do adding, shuffling and turning have in common?](groups.md#group-laws): The first example of a list of operations is a group with its product, inverse and neutral element, and the page does not say what a group is.
    - *Helped by* [How does one recognise a subgroup?](groups.md#subgroups): Which subsets are parts depends on the operations that are named. If these are the product, the inverse and the identity of a group, the parts are exactly the subgroups. The empty set is none, because the identity has a name.
    - *Helped by* [How little must one assume to have a group?](groups.md#group-laws): In a finite group a non-empty subset that is closed under products is a subgroup, so it is enough to name the product. In an infinite group it may not be. The positive integers are closed under addition and contain neither $0$ nor negatives.
    - *Leads to* [What must maps do before one can reason with nothing else?](categories.md#through-maps): There the maps are given and nothing is said of elements. Composition is all that is kept.
@@ -566,7 +567,7 @@ Modules as diagrams of vector spaces.
    - *Needs, traced:* [Why has a boundary no boundary?](topology.md#homology)
 2. **Which diagrams have a positive form?** 5 atoms.
 3. **What do four lines in a plane know?** *(tangent)* 1 atoms.
-   - *Needs, traced:* [How much must two subspaces share?](linear.md#dimension)
+   - *Needs, traced:* [What may a linear map do on a basis?](linear.md#basis) · [How much must two subspaces share?](linear.md#dimension)
 4. **What does a cloud of points look like at every scale?** *(bridge)* 2 atoms.
    - *Needs, traced:* [What are the representations of a line?](#gabriel) · [Why has a boundary no boundary?](topology.md#homology)
 5. **What does the first infinite list of pictures look like?** 1 atoms.
@@ -666,7 +667,7 @@ Clifford algebras, Hopf algebras and knots.
 1. **What is a braiding?** 4 atoms.
    - *Needs, traced:* [Why do brackets, trees and polygons have the same numbers?](combinatorics.md#series-memory)
 2. **How does a knot get a polynomial?** *(bridge)* 6 atoms.
-   - *Needs, traced:* [What does it mean for an object to have a dual?](categories.md#monoidal) · [What is a braiding?](#yang-baxter)
+   - *Needs, traced:* [When are two curves linked?](topology.md#degree) · [What does it mean for an object to have a dual?](categories.md#monoidal) · [What is a braiding?](#yang-baxter)
    - Joins: [What do strands know that permutations forget?](groups.md#braids) · [How does one prove that a knot cannot be undone?](topology.md#knots) · [Why may brackets be ignored?](categories.md#monoidal)
 
 ## Laws and structures

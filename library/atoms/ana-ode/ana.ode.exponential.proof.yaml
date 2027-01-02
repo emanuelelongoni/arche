@@ -41,6 +41,9 @@ requires:
 - atom: ana.deriv.sign
   capability: apply
   reason: The proof concludes that $F(t)$ and $z(t)$ are constant because their derivatives vanish.
+- atom: ana.series.comparison-test
+  capability: apply
+  reason: Each entry of $\frac{(tA)^k}{k!}$ is bounded by a multiple of $\frac{(|t|\|A\|)^k}{k!}$, so the series of the entries converges absolutely.
 proves: ana.ode.exponential
 parts:
 - id: idea

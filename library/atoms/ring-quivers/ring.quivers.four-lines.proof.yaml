@@ -28,6 +28,9 @@ requires:
 - atom: lin.dimension.grassmann
   capability: apply
   reason: Since $K^2$ is the direct sum of the nonzero proper subspaces $X_0$ and $Y_0$, the dimension formula makes each of them a line.
+- atom: lin.maps.extension
+  capability: apply
+  reason: The images $(a,0)$ and $(0,b)$ of the two basis vectors determine $g(x,y)=(ax,by)$.
 proves: ring.quivers.four-lines
 parts:
 - id: idea

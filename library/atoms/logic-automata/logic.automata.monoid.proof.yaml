@@ -22,6 +22,9 @@ requires:
 - atom: logic.automata.automaton
   capability: apply
   reason: The proof sends each word to the map $q\mapsto q\cdot u$ on an automaton and, conversely, turns the monoid into an automaton with the transition $m\cdot a=m\,h(a)$.
+- atom: cat.group.monoids
+  capability: read
+  reason: The map $h$ must respect products and the neutral element, so that the state after reading $u$ is $h(u)$.
 proves: logic.automata.monoid
 parts:
 - id: idea

@@ -25,7 +25,7 @@ references:
 requires:
 - atom: grp.cosets.lagrange
   capability: apply
-  reason: It yields $a^{n-1}\equiv1 (mod n)$ from the size of the unit group and gives $n-1\le\varphi(n)$ in the repaired converse.
+  reason: A subgroup of order $n-1$ in $(\mathbb{Z}/n)^\times$ has order dividing $\varphi(n)$, which gives $n-1\le\varphi(n)$ in the repaired converse.
 - atom: grp.cosets.euler-phi
   capability: read
   reason: It supplies $\varphi(n)=n-1$ for prime $n$ and the inequality $\varphi(n)\le n-1$ used when the unit group is large.
@@ -41,3 +41,6 @@ requires:
 - atom: grp.abelian.finite-subgroup-of-field-cyclic
   capability: apply
   reason: For prime $n$ it makes $(\mathbb{Z}/n)^\times$ cyclic, so an element of order $n-1$ exists.
+- atom: grp.cosets.false-converse-of-fermat.witness
+  capability: apply
+  reason: It shows that $561$ passes for every base coprime to it, and that every unit modulo $561$ has order dividing $80$.

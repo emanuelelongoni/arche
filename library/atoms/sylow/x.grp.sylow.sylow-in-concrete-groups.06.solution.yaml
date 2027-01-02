@@ -44,6 +44,9 @@ requires:
 - atom: ana.ineq.bernoulli
   capability: apply
   reason: It yields $2^m \ge m+1$, and hence $p^m \ge m+1$, in the estimate $p^e \ge p \cdot p^m$.
+- atom: nt.division.exponents
+  capability: apply
+  reason: The exponent of $p$ in a least common multiple is the largest exponent among the cycle lengths, so some length is divisible by $p^e$.
 annotations:
   technique_note:
   - None from the registry. The solution plays the order of an element, bounded by $n$, against Legendre's

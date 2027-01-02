@@ -68,7 +68,10 @@ references:
 - tech.count-by-fibres
 - tech.count-fixed-points-mod-p
 - tech.telescope
-requires: []
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The opening example puts each element of a finite group next to its inverse, and the neutral element stands alone.
 grain: move
 parts:
 - id: cue

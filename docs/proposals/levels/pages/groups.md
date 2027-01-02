@@ -2368,7 +2368,7 @@ How one shows that nothing is hidden, and which small orders allow it.
    - *Needs, traced:* [What does equal dimension buy?](linear.md#dimension) · [What can be done with slides alone?](#gl) · [Which groups are sharply transitive on triples?](#multiply) · [What does an action with a good stabiliser prove?](#simplicity) · [Which matrix groups are simple?](#simplicity)
    - *Missing, proof:* $\mathrm{GL}_4(\mathbb{F}_2) \cong A_8$. `grp.linear.exceptional-isomorphisms` lists it and leaves this row unproved.
 4. **Which simple groups are not in any family?** 4 atoms.
-   - *Needs, traced:* [How does a code correct an error?](#dimension-subgroups) · [What does equal dimension buy?](linear.md#dimension) · [When does a normal complement at a prime exist?](#fusion) · [What does two-fold transitivity force?](#multiply) · [What does the normaliser of a Sylow subgroup contain?](#sylow)
+   - *Needs, traced:* [How does a code correct an error?](#dimension-subgroups) · [What does equal dimension buy?](linear.md#dimension) · [When does a normal complement at a prime exist?](#fusion) · [What does two-fold transitivity force?](#multiply) · [What are the fourteen groups of order sixteen?](#p-groups) · [When does a plane made only of points and lines have coordinates?](geometry.md#projective) · [What does the normaliser of a Sylow subgroup contain?](#sylow)
 
 <a id="small-groups"></a>
 

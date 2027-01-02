@@ -35,6 +35,9 @@ requires:
 - atom: ana.cont.continuous
   capability: apply
   reason: Continuity of the function $\mu\mapsto e^{-\mu}\frac{\mu^k}{k!}$ lets the estimate pass to the limit in Step 4.
+- atom: ana.measure.continuity
+  capability: apply
+  reason: The probability that $X_i\ne Y_i$ for some $i$ is at most the sum of the probabilities $P(X_i\ne Y_i)$.
 proves: prob.limits.poisson
 parts:
 - id: idea

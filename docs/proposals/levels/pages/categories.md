@@ -438,6 +438,8 @@ Because it says that every competitor has exactly one arrow to the object, or fr
    - *Afterwards the reader can* find the initial and terminal objects of a given category, or prove that there are none
    - *Afterwards the reader can* prove uniqueness once for all constructions of this kind
    - *Afterwards the reader can* recognise when both ends coincide, and what this gives
+   - *Needs* [What must maps do before one can reason with nothing else?](#through-maps): A category is recalled only in a margin note, and the page makes new categories by choosing objects and arrows.
+   - *Needs* [When are two things the same?](#through-maps): The main theorem speaks of exactly one isomorphism, and the page does not define an isomorphism by its inverse arrow.
    - *Helped by* [What does a product know of its factors?](#uniqueness): The first object found in this way.
    - *Leads to* [What are the natural numbers, if all we know is what comes next?](logic.md#numbers): The numbers have exactly one arrow to every system with a start and a rule. There this is proved from three postulates, and one sees why a clock fails. On the clock induction also reaches every hour, but the hour of the start is reached again, and doubling from $1$ would give it both $1$ and $4096$. Among the numbers the first is not a successor, and different numbers have different successors. With these two postulates a second induction shows that each number gets only one value.
 3. **How does one calculate with products that nobody has built?** **Exists:** `dev.cat.families.regroup.brackets`. 9 atoms.

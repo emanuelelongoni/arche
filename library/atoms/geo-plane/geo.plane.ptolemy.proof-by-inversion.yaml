@@ -35,6 +35,9 @@ requires:
 - atom: ana.cont.injective-monotone
   capability: apply
   reason: Read on the circle without $0$ as an interval, the continuous injective inversion preserves the order of $b',c',d'$ up to reversal, so $c'$ lies between $b'$ and $d'$.
+- atom: geo.inversion.circles
+  capability: apply
+  reason: With centre $0$ and radius $1$ it gives $|z'-w'|=\frac{|z-w|}{|z|\,|w|}$ for the inverted points.
 proves: geo.plane.ptolemy
 parts:
 - id: idea

@@ -551,7 +551,7 @@ Demands that never clash in finite number do not clash at all, because a clash w
 2. **What is a type?** 4 atoms.
    - *Needs, traced:* [Can sentences tell the size of a world?](#compactness) · [Can infinitely many structures vote on what is true?](#compactness) · [What is a point if there are no smallest pieces?](algebra.md#lattices)
 3. **Which theories have one countable model?** 2 atoms.
-   - *Needs, traced:* [What is a type?](#categorical) · [Can sentences tell the size of a world?](#compactness) · [What can a language say about the elements of a structure?](#sentences) · [What fits into a list?](#sizes)
+   - *Needs, traced:* [What is a type?](#categorical) · [Can sentences tell the size of a world?](#compactness) · [How is a map known by its parts?](#maps) · [What can a language say about the elements of a structure?](#sentences) · [What fits into a list?](#sizes)
 4. **What cannot be told apart?** *(tangent)* 1 atoms.
    - *Needs, traced:* [Can infinitely many structures vote on what is true?](#compactness) · [Does an infinite crowd contain infinitely many people of one kind?](combinatorics.md#ramsey)
 5. **When does one uncountable size decide all the others?** 2 atoms.
@@ -1176,7 +1176,7 @@ One names a step by everything that comes before it. Then there is a first step 
 1. **How are Borel sets made?** 4 atoms.
    - *Needs, traced:* [Can countably many thin sets fill the plane?](topology.md#baire) · [What if points come closer and closer, and there is nothing where they should meet?](analysis.md#nearness) · [Is there a line that is too long for every list, or for any given set?](#ordinals)
 2. **Do they have the size one hopes for?** 4 atoms.
-   - *Needs, traced:* [What does it cost that every product of compact spaces is compact?](topology.md#compact) · [What is length for a complicated set?](analysis.md#measure) · [What if points come closer and closer, and there is nothing where they should meet?](analysis.md#nearness) · [When are there enough opens to tell points apart?](topology.md#opens) · [How are Borel sets made?](#real-sets) · [How are two injections turned into a bijection?](#sizes) · [What fits into a list?](#sizes) · [Has a square more points than its side?](#sizes)
+   - *Needs, traced:* [What does it cost that every product of compact spaces is compact?](topology.md#compact) · [How many coordinates may an open set restrict?](topology.md#gluing-spaces) · [What is length for a complicated set?](analysis.md#measure) · [What if points come closer and closer, and there is nothing where they should meet?](analysis.md#nearness) · [What do countable lists buy?](topology.md#opens) · [When are there enough opens to tell points apart?](topology.md#opens) · [How are Borel sets made?](#real-sets) · [How are two injections turned into a bijection?](#sizes) · [What fits into a list?](#sizes) · [Has a square more points than its side?](#sizes)
 3. **What do infinite games decide?** 3 atoms.
    - *Needs, traced:* [In how many forms does choice appear?](#choice)
 

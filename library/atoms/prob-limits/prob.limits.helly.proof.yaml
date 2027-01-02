@@ -44,6 +44,9 @@ requires:
 - atom: ana.measure.probability
   capability: read
   reason: The construction treats $(0,1)$ with Lebesgue measure as a probability space and defines the random variable $X$ on it.
+- atom: ana.cont.continuous
+  capability: read
+  reason: Step 2 proves convergence at the points where $F$ is continuous, so both bounds tend to $F(t)$.
 proves: prob.limits.helly
 parts:
 - id: idea

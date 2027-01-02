@@ -21,7 +21,7 @@ references:
 requires:
 - atom: grp.zoo.dn
   capability: read
-  reason: 'The presentation of $D_n = \lbrace r^i, r^i s : 0 \le i < n \rbrace$ supplies the reflections and the relation $s r s^{-1} = r^{-1}$ used in the conjugation.'
+  reason: It defines $D_n$ as the symmetry group of the regular $n$-gon and names its rotation and its reflection.
 - atom: grp.actions.class-in-normal-subgroup-of-prime-index
   capability: apply
   reason: Part (b) gives the splitting of the class of $r^j$ inside the index-$2$ subgroup $R = \langle r \rangle$ when $r^j \ne r^{-j}$.
@@ -31,3 +31,9 @@ requires:
 - atom: grp.cosets.centraliser
   capability: read
   reason: The notation $C_{D_n}(r^j) = R$ records the elements commuting with $r^j$ in the odd case.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Since $r$ has order $n$, the condition $r^{2j}=e$ for commuting with $r^j$ says exactly that $n$ divides $2j$.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: It gives the $2n$ distinct elements, the relation $srs^{-1}=r^{-1}$ and the index $2$ of $R=\langle r\rangle$.

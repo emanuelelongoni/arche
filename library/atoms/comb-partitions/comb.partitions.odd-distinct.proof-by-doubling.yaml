@@ -25,6 +25,9 @@ requires:
 - atom: comb.partitions.series
   capability: read
   reason: The maps $\alpha$ and $\beta$ act on the parts of a partition and must give again a partition of the same number.
+- atom: nt.digits.expansion
+  capability: apply
+  reason: For $g=2$ it gives each multiplicity $j$ exactly one expansion $2^{a_1}+2^{a_2}+\cdots$ with different exponents, so $\alpha$ is well defined and undoes $\beta$.
 proves: comb.partitions.odd-distinct
 parts:
 - id: idea

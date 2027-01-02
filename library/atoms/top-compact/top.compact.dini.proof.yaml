@@ -30,6 +30,9 @@ requires:
 - atom: ana.line.supremum
   capability: read
   reason: The real limit in $f_n(x)\to f(x)$ gives, for every $\varepsilon>0$, an index after which $f(x)-f_n(x)<\varepsilon$.
+- atom: top.family.line
+  capability: apply
+  reason: Subtraction of real numbers is continuous, so the error $f-f_n$ is a continuous function and $U_n$ is open.
 proves: top.compact.dini
 parts:
 - id: idea

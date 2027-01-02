@@ -52,3 +52,9 @@ requires:
 - atom: grp.abelian.cauchy-abelian
   capability: apply
   reason: Once $N$ is abelian, Cauchy's theorem gives an element of order $p$ in $N$, so $N[p]\ne\lbrace e\rbrace$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: An automorphism of $N$ preserves powers, so it keeps the equation $x^p=e$ and $N[p]$ is characteristic.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: apply
+  reason: Once $N$ is abelian, the elements with $x^p=e$ form the subgroup $N[p]$.

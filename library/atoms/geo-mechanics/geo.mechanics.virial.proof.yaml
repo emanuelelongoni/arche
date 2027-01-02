@@ -35,6 +35,9 @@ requires:
 - atom: ana.linearise.antiderivatives
   capability: apply
   reason: The energy $E$ is constant because $E'=0$, so two functions with the same prescribed derivative differ by a constant.
+- atom: ana.contract.total-derivative
+  capability: apply
+  reason: The chain rule turns $V(sq)=s^kV(q)$ into $\sum q_j\frac{\partial V}{\partial q_j}=kV$ and shows that the energy has derivative $0$.
 proves: geo.mechanics.virial
 parts:
 - id: idea

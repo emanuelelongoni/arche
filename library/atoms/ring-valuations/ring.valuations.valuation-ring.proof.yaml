@@ -48,6 +48,9 @@ requires:
 - atom: ring.comm.integral
   capability: read
   reason: Integral closedness is checked by substituting $x^{-1}\in R$ into the monic equation $x^n+a_{n-1}x^{n-1}+\cdots+a_0=0$.
+- atom: ring.maximal.existence
+  capability: apply
+  reason: The domain $R$ is not the zero ring, so it has a maximal ideal, and comparability in (c) leaves only one.
 proves: ring.valuations.valuation-ring
 parts:
 - id: idea

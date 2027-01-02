@@ -28,12 +28,12 @@ requires:
 - atom: ana.gamma.integral
   capability: apply
   reason: The final step uses that the Gamma function satisfies the recurrence and has logarithmic convexity, so it meets the conditions that determine $f$.
-- atom: ana.deriv.convex
-  capability: apply
-  reason: The convexity of the logarithm of $f$ yields the increasing secant slopes that bound $f(k+x)$ between the values at the neighbouring integers.
 - atom: ana.near.limits
   capability: apply
-  reason: The passage to $n\to\infty$ uses that converged sequences in a metric space are bounded and that distances between convergent sequences pass to the distance between their limits.
+  reason: A sequence has at most one limit, so $f(x)=\lim G_n(x)$ determines $f$.
+- atom: ana.ineq.jensen
+  capability: apply
+  reason: For two points it is the chord inequality of the convex function $\ln f$, which makes the slopes of its secants increase.
 proves: ana.gamma.bohr-mollerup
 parts:
 - id: idea

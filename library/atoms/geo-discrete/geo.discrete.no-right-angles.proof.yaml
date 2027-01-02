@@ -38,6 +38,12 @@ requires:
 - atom: comb.count.binomial
   capability: read
   reason: There are $\sum_{i=0}^{p-1}\binom{n-1}i$ products, counted by binomial coefficients.
+- atom: geo.motions.space
+  capability: read
+  reason: The coordinate formula for the inner product gives $\langle x,y\rangle=n-4m$ when $x$ and $y$ differ in $2m$ places.
+- atom: lin.coords.basis
+  capability: read
+  reason: Evaluating a zero combination of the $F_a$ at $b\in Q$ leaves only the coefficient of $F_b$, so the family is independent.
 proves: geo.discrete.no-right-angles
 parts:
 - id: idea

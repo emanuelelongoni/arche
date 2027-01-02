@@ -44,6 +44,9 @@ requires:
 - atom: ring.poly.quadratic-formula
   capability: apply
   reason: For a good quadratic $p_{k-1}X^2+2p_kX+p_{k+1}$ with real roots, the quadratic formula forces $4p_k^2-4p_{k-1}p_{k+1}\ge0$.
+- atom: lin.channels.closed
+  capability: apply
+  reason: A polynomial of degree $m$ splits into $m$ linear factors over $\mathbb C$, so a good one has $m$ real roots with multiplicity.
 proves: ring.roots.newton
 parts:
 - id: idea

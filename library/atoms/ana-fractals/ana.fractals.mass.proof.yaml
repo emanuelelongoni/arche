@@ -24,7 +24,13 @@ requires:
   reason: The definition of Hausdorff measure gives $H^s(E)$ from coverings with $|U_i|$ small, and the definition of dimension gives the final conclusion.
 - atom: ana.measure.space
   capability: read
-  reason: Subadditivity of a measure over the covering sets gives the inequality between the measure of $E$ and the sum of the measures of their closures.
+  reason: The set function $\mu$ is a measure, and the proof compares its values on $E$ and on the closed sets $\overline{U_i}$.
+- atom: ana.measure.continuity
+  capability: apply
+  reason: Part (c) bounds $\mu(E)$ by the sum of the measures of the closed sets $\overline{U_i}$ that cover $E$.
+- atom: top.nearness.touching
+  capability: apply
+  reason: Points of $\overline{U_i}$ have points of $U_i$ arbitrarily near, so taking the closure does not increase the diameter.
 proves: ana.fractals.mass
 parts:
 - id: idea

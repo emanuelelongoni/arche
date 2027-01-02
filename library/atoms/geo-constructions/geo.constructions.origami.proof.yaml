@@ -31,12 +31,12 @@ source:
   original: true
 references: []
 requires:
-- atom: geo.constructions.coordinates
-  capability: apply
-  reason: Once $a$, $b$ and $c$ are given, the points $P=(a,1)$ and $Q=(c,b)$ and the lines can be drawn, and the quadratic case $c=0$ can be solved by ruler and compass.
 - atom: geo.motions.bisector
   capability: apply
   reason: The mirror-image formula used in Step 1 comes from a fold reflection across the perpendicular bisector of a point and its image.
+- atom: ana.approx.chebyshev.proof
+  capability: apply
+  reason: Its recurrence with $T_n(\cos\varphi)=\cos n\varphi$ gives $\cos3\varphi=4\cos^3\varphi-3\cos\varphi$.
 proves: geo.constructions.origami
 parts:
 - id: idea

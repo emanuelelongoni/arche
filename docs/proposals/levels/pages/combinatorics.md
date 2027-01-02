@@ -293,6 +293,7 @@ A sequence taken as one series can undergo operations that make no sense for its
 ### How do partitions count?
 
 1. **What does a diagram show?** 5 atoms.
+   - *Needs, traced:* [What happens to objects when their series are multiplied?](#series-memory)
 2. **What does a $q$ add to a binomial coefficient?** 4 atoms.
    - *Needs, traced:* [What do functions with given zeros and poles look like?](analysis.md#continuation) · [How many invertible matrices are there?](groups.md#gl) · [What does a circle know about its inside?](analysis.md#holomorphic)
 
@@ -964,7 +965,7 @@ Not wildly enough. If all pairs, or all numbers, get finitely many colours, then
 1. **What does an average guarantee?** 7 atoms.
    - *Needs, traced:* [Why may expectations always be added?](probability.md#independence)
 2. **What if bad events hardly depend on each other?** 3 atoms.
-   - *Needs, traced:* [Is it enough to look at pairs?](probability.md#independence) · [What is $e$?](analysis.md#series)
+   - *Needs, traced:* [Is it enough to look at pairs?](probability.md#independence) · [What if one cuts the values and not the domain?](analysis.md#limit-integral) · [What is $e$?](analysis.md#series)
 3. **What else can chance be made to do?** 4 atoms.
    - *Needs, traced:* [What does a variance promise?](probability.md#averages-settle) · [Why may expectations always be added?](probability.md#independence) · [How is the critical point found?](probability.md#thresholds)
 
@@ -991,9 +992,9 @@ Designs, codes, squares.
 2. **What are orthogonal squares?** 3 atoms.
    - *Needs, traced:* [Everybody has a list of candidates. When can all choose at once, each a different one?](#matching-c) · [What is a point at infinity?](geometry.md#projective)
 3. **What do matrices of signs give?** 2 atoms.
-   - *Needs, traced:* [When have two collections the same number of elements?](#counting-means) · [How many numbers have the square one?](rings.md#first-rings) · [How does one recognise a subgroup?](groups.md#subgroups)
+   - *Needs, traced:* [When have two collections the same number of elements?](#counting-means) · [Why do all the cosets of a subgroup have the same size?](groups.md#fibres) · [How many numbers have the square one?](rings.md#first-rings) · [Why is a subgroup of index two normal?](groups.md#index) · [How does one recognise a subgroup?](groups.md#subgroups)
 4. **Which designs are the exceptions?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [When may a design exist?](#designs) · [How does a code correct an error?](groups.md#dimension-subgroups) · [What does equal dimension buy?](linear.md#dimension)
+   - *Needs, traced:* [When may a design exist?](#designs) · [How does a code correct an error?](groups.md#dimension-subgroups) · [What does equal dimension buy?](linear.md#dimension) · [What are the fourteen groups of order sixteen?](groups.md#p-groups) · [When does a plane made only of points and lines have coordinates?](geometry.md#projective)
 
 <a id="games"></a>
 

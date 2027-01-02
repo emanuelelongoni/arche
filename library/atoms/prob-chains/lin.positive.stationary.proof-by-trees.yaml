@@ -28,6 +28,9 @@ requires:
 - atom: lin.positive.markov
   capability: apply
   reason: The proof uses the defining row-sum property of a stochastic matrix when it evaluates the sum over the next state, and it checks the definition of a stationary distribution.
+- atom: prob.chains.chain
+  capability: read
+  reason: It defines when a state can be reached from another and when a set of states is closed, as used in Step 1.
 proves: lin.positive.stationary
 parts:
 - id: idea

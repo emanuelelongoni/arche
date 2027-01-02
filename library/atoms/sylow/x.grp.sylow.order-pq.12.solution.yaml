@@ -75,6 +75,9 @@ requires:
 - atom: grp.solvable.commutator-trivial-iff-commute
   capability: apply
   reason: Since $G$ is not abelian, some commutator is not the identity, so the commutator subgroup is nontrivial.
+- atom: grp.actions.conjugation-action-properties
+  capability: apply
+  reason: For $G$ acting on itself by conjugation, the orbit of $x$ is its class and the stabiliser is $C_G(x)$, so the class has $[G:C_G(x)]$ elements.
 annotations:
   technique_note:
   - '[[tech.rule-out-cyclic-central-quotient]] in (a); [[tech.act-by-conjugation-on-elements]] in (b).'

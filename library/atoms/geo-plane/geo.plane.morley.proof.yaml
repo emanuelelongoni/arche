@@ -46,6 +46,9 @@ requires:
 - atom: geo.affine.fixed
   capability: apply
   reason: The points $p,q,r$ are the fixed points of $f_1f_2$, $f_2f_3$ and $f_3f_1$, and a rotation through an angle between $0$ and $\frac{2\pi}3$ has only one fixed point.
+- atom: geo.plane.napoleon
+  capability: apply
+  reason: It shows that $p+jq+j^2r=0$ holds only for a counterclockwise equilateral triangle or for three equal points.
 proves: geo.plane.morley
 parts:
 - id: idea

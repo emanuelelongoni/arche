@@ -28,6 +28,9 @@ requires:
 - atom: grp.linear.rank-nullity
   capability: apply
   reason: The solutions of $\langle u,w\rangle=\langle v,w\rangle=0$ form a kernel of dimension $3-2=1$.
+- atom: lin.rank.row-is-column
+  capability: apply
+  reason: The two independent rows $u$ and $v$ give the matrix the rank $2$, although rank is defined by columns.
 proves: geo.projective.plane-over-field
 parts:
 - id: idea

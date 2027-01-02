@@ -45,3 +45,9 @@ requires:
 - atom: grp.cosets.abelian-all-normal
   capability: apply
   reason: Because $A$ is abelian, $X$ and $\langle y\rangle$ are normal and $X\langle y\rangle$ is the subgroup whose image is $\langle\bar y\rangle$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: $\langle\bar y\rangle$ has prime order and $\bar y\notin\langle\bar u\rangle$, so the two subgroups meet only in the identity.
+- atom: grp.homs.image-preimage-formulas
+  capability: apply
+  reason: The preimage of $\langle\bar y\rangle$ is $X\langle y\rangle$, and $\langle u\rangle X\ne A$ gives $\langle\bar u\rangle\ne\bar A$.

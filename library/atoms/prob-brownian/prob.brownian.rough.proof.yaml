@@ -33,9 +33,9 @@ requires:
 - atom: prob.brownian.gaussian
   capability: apply
   reason: The normal increment of variance $\frac1n$ has density less than $\sqrt n$, so its absolute value is at most $\frac{7M}n$ with probability at most $\frac{14M}{\sqrt n}$.
-- atom: ana.measure.space
+- atom: ana.measure.continuity
   capability: apply
-  reason: The union over the $n$ choices of $i$ is bounded by subadditivity, monotonicity bounds the event for all large $n$ by each estimate, and a countable union over $M$ remains null.
+  reason: Part (c) bounds the probability of a union by the sum, over the $n$ choices of $i$ and over all $M$.
 proves: prob.brownian.rough
 parts:
 - id: idea

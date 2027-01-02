@@ -169,7 +169,7 @@ Paths that make something stationary, and what they keep.
    - *Missing, statement:* A change of coordinates keeps the form of Hamilton's equations for every energy if its derivative keeps the symplectic form. The library does not state it.
    - *Missing, statement:* A function of the old places and the new momenta whose mixed derivatives form an invertible matrix generates such a change. The library does not state it.
 2. **What does a swing keep while its thread is slowly shortened?** 2 atoms.
-   - *Needs, traced:* [What does the sign of a slope say?](analysis.md#derivative-first) · [What does positivity add?](linear.md#nearest) · [When can one map be computed from another?](linear.md#rank)
+   - *Needs, traced:* [What does the sign of a slope say?](analysis.md#derivative-first) · [What does positivity add?](linear.md#nearest) · [When can one map be computed from another?](linear.md#rank) · [Which changes of coordinates keep the laws of motion?](#slow-change)
    - *Missing, statement:* For an oscillator whose frequency changes slowly by a given factor, energy divided by frequency changes as little as one likes if the change is slow enough. The library does not state it.
 
 <a id="many-parts"></a>
@@ -425,7 +425,7 @@ Hilbert space as a place where things happen.
 1. **What are states and observables?** 4 atoms.
    - *Needs, traced:* [What does one learn by counting the same thing twice?](combinatorics.md#counting-means) · [Why do unitary motions come from self-adjoint operators?](analysis.md#evolution) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [What is a self-adjoint operator when it is not bounded?](analysis.md#spectral-ana) · [What does the spectral theorem say for all of them?](analysis.md#spectral-ana) · [What is the square root of a positive operator?](linear.md#spectral)
 2. **Why can position and momentum not both be sharp?** 3 atoms.
-   - *Needs, traced:* [How does one calculate with slopes, and what do they force?](analysis.md#derivative-first) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [What are the three theorems?](analysis.md#limit-integral) · [What can one do in a space whose points are maps?](analysis.md#operators) · [Which areas can be calculated?](analysis.md#riemann-integral) · [Why are area and slope inverse to each other?](analysis.md#riemann-integral)
+   - *Needs, traced:* [How does one calculate with slopes, and what do they force?](analysis.md#derivative-first) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [What if one cuts the values and not the domain?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral) · [What can one do in a space whose points are maps?](analysis.md#operators) · [Which areas can be calculated?](analysis.md#riemann-integral) · [Why are area and slope inverse to each other?](analysis.md#riemann-integral)
 3. **Why does matter not collapse?** 3 atoms.
    - *Needs, traced:* [When does repeating a step lead to a solution?](analysis.md#contraction) · [How is a function recovered from its transform?](analysis.md#fourier-transform) · [What if one cuts the values and not the domain?](analysis.md#limit-integral) · [Which areas can be calculated?](analysis.md#riemann-integral) · [What is a self-adjoint operator when it is not bounded?](analysis.md#spectral-ana)
 
@@ -438,7 +438,7 @@ Hilbert space as a place where things happen.
 2. **What does Bell's inequality exclude?** 2 atoms.
    - *Needs, traced:* [When does light come in grains?](#atom-and-light) · [What does the sum of a diagonal know?](groups.md#characters) · [What do three pairs of sunglasses know about light?](#interference) · [What if one cuts the values and not the domain?](analysis.md#limit-integral) · [What is the adjoint of an operator?](linear.md#spectral) · [What is the square root of a positive operator?](linear.md#spectral) · [Which complex operators have an orthonormal basis of eigenvectors?](linear.md#spectral) · [What does a tensor product do to maps?](linear.md#tensors)
 3. **What can be done with a shared pair?** *(tangent)* 2 atoms.
-   - *Needs, traced:* [When does light come in grains?](#atom-and-light) · [What does the sum of a diagonal know?](groups.md#characters) · [What do three pairs of sunglasses know about light?](#interference) · [What is the adjoint of an operator?](linear.md#spectral) · [How many products does a tensor need?](linear.md#tensors) · [What does a tensor product do to maps?](linear.md#tensors)
+   - *Needs, traced:* [When does light come in grains?](#atom-and-light) · [What does the sum of a diagonal know?](groups.md#characters) · [What do three pairs of sunglasses know about light?](#interference) · [What is the adjoint of an operator?](linear.md#spectral) · [Which complex operators have an orthonormal basis of eigenvectors?](linear.md#spectral) · [How many products does a tensor need?](linear.md#tensors) · [What does a tensor product do to maps?](linear.md#tensors)
 
 <a id="spin"></a>
 
@@ -470,7 +470,7 @@ Hilbert space as a place where things happen.
    - *Missing, statement:* The part that passes a rectangular barrier falls exponentially with its width, up to a bounded factor. The library does not state it.
    - *Missing, statement:* Passing and returned parts add up to one for a barrier of any shape. The library does not state it.
 3. **Why are the steps of a swing all alike?** 2 atoms.
-   - *Needs, traced:* [How does one calculate with slopes, and what do they force?](analysis.md#derivative-first) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [What are the three theorems?](analysis.md#limit-integral) · [Which areas can be calculated?](analysis.md#riemann-integral) · [Why are area and slope inverse to each other?](analysis.md#riemann-integral)
+   - *Needs, traced:* [How does one calculate with slopes, and what do they force?](analysis.md#derivative-first) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [What if one cuts the values and not the domain?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral) · [Which areas can be calculated?](analysis.md#riemann-integral) · [Why are area and slope inverse to each other?](analysis.md#riemann-integral)
    - *Missing, statement:* From the commutation rule and a lowest state follows the whole ladder of the oscillator, with even steps. The library does not state it.
 4. **Why does a free particle spread?** 1 atoms.
    - *Needs, traced:* [How much of such a function decides all of it?](analysis.md#holomorphic) · [Which areas can be calculated?](analysis.md#riemann-integral)
@@ -745,7 +745,7 @@ Why the things around us behave so differently, although they are made of the sa
 1. **Which grids are there?** 3 atoms.
    - *Needs, traced:* [What does a determinant say where one cannot divide?](linear.md#determinant) · [Must a pattern with two centres repeat?](groups.md#rotations) · [Which finite groups turn a sphere?](groups.md#rotations)
 2. **What do the spots of X-rays know?** 2 atoms.
-   - *Needs, traced:* [What does a linear map do to every volume?](linear.md#determinant) · [What does a determinant say where one cannot divide?](linear.md#determinant)
+   - *Needs, traced:* [What may a linear map do on a basis?](linear.md#basis) · [What does a linear map do to every volume?](linear.md#determinant) · [What does a determinant say where one cannot divide?](linear.md#determinant) · [What does a determinant do to volume?](analysis.md#measure) · [What is length for a complicated set?](analysis.md#measure)
    - *Missing, statement:* The waves that a grid sends out strongly are the points of its dual grid. The library does not state it.
 3. **How does a crystal tremble?** 2 atoms.
    - *Needs, traced:* [What are the orthogonality relations for?](groups.md#duality-ab) · [Can polynomials imitate every function?](analysis.md#function-limits)
@@ -1077,7 +1077,7 @@ Errors, noise, simulations and units: what stands between a measurement and a se
 ### When may one believe a simulation?
 
 1. **Why do the planets on the screen spiral away?** 1 atoms.
-   - *Needs, traced:* [What does positivity add?](linear.md#nearest) · [When can one map be computed from another?](linear.md#rank)
+   - *Needs, traced:* [What does positivity add?](linear.md#nearest) · [Why has a symplectic space no local shape?](geometry.md#phase-space) · [When can one map be computed from another?](linear.md#rank)
    - *Missing, statement:* A step that keeps the symplectic form keeps a nearby energy for a long time. The library does not state it.
    - *Missing, statement:* Euler's step multiplies the energy of a swing by a factor greater than one. The library does not state it.
 2. **How can chance calculate a balance?** 2 atoms.

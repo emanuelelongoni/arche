@@ -44,6 +44,9 @@ requires:
 - atom: ring.free.roots
   capability: apply
   reason: Once $i+j$ and $ij$ are known, the pair $\{i,j\}$ is the set of roots of a quadratic polynomial over $\mathbb Z/p$, which has at most two roots.
+- atom: ring.divisors.field
+  capability: apply
+  reason: From $(x-i)(x-j)=0$ in $\mathbb Z/p$ follows $x=i$ or $x=j$, so the polynomial determines $\{i,j\}$.
 proves: nt.additive.sidon
 parts:
 - id: idea

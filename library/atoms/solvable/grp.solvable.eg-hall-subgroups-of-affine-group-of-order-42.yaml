@@ -71,3 +71,12 @@ requires:
 - atom: grp.cosets.abelian-all-normal
   capability: apply
   reason: Normality of the subgroups of order $14$ and $21$ follows because every subgroup of the abelian quotient has normal preimage.
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: A map with a fixed point is conjugate to $x\mapsto ax$, and conjugate elements have the same order, here the order of $a$.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: $G$ is transitive on the seven points, so the seven stabilisers $G_c$ of order $6$ are conjugate.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: It turns the $7$ elements of order $2$ and the $14$ of order $3$ into seven subgroups of each of these orders.

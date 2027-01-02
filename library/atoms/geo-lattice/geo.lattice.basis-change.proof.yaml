@@ -28,9 +28,15 @@ requires:
 - atom: lin.exterior.adjugate
   capability: apply
   reason: When $\det U=\pm1$, the formula for the inverse from the adjugate shows that $U^{-1}$ is again an integer matrix.
-- atom: lin.volume.scaling
+- atom: ana.lebesgue.linear
   capability: apply
-  reason: The statement that the box has volume $|\det V|$ uses that the linear map $V$ scales volume by $|\det V|$.
+  reason: The linear map $V$ multiplies the volume of the unit cube by $|\det V|$, which gives the volume of the box.
+- atom: lin.bases.map-on-basis
+  capability: apply
+  reason: Since $v_1,\ldots,v_n$ is a basis, $V$ is invertible and can be cancelled from $V=VUU'$.
+- atom: ana.lebesgue.existence
+  capability: apply
+  reason: It gives the half-open unit cube the volume $1$, which the map $V$ then multiplies by $|\det V|$.
 proves: geo.lattice.basis-change
 parts:
 - id: idea

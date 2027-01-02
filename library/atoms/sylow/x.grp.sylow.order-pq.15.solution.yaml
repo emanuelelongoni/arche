@@ -64,7 +64,7 @@ requires:
   reason: The first isomorphism theorem gives $\mu(H) \cong H/T$ of order $p$.
 - atom: grp.cosets.quotient-group
   capability: read
-  reason: The quotients $H/T$ and $A$ modulo the kernel use coset multiplication, and $H/T$ has order $p$.
+  reason: The quotient $H/T$ is a group of order $[H:T]=pq/q=p$, and $\mu(H)$ is isomorphic to it.
 - atom: grp.abelian.finite-subgroup-of-field-cyclic
   capability: apply
   reason: The group $(\mathbb{Z}/q)^\times$ is cyclic by the theorem on finite multiplicative subgroups of fields.
@@ -80,6 +80,12 @@ requires:
 - atom: grp.cosets.normal-subgroup
   capability: read
   reason: Since every conjugate equals $\mu^{-1}(R)$, the subgroup is normal in $A$.
+- atom: grp.homs.preimage-of-subgroup
+  capability: apply
+  reason: The preimage of the subgroup $R$ under the homomorphism $\mu$ is a subgroup of $A$, which shows that a subgroup of order $pq$ exists.
+- atom: grp.products.affine-group
+  capability: apply
+  reason: For the field $\mathbb{Z}/q$ it gives the composition formula, and that $\mu(f_{c,d})=c$ is a surjective homomorphism whose kernel consists of the translations.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]]; [[tech.compare-sizes-to-force-equality]], where $H \subseteq \mu^{-1}(R)$

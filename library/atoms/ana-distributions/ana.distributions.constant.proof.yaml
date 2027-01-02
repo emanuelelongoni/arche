@@ -35,6 +35,9 @@ requires:
 - atom: ana.integrate.linear
   capability: apply
   reason: Linearity gives $\int\varphi-\int\varphi=0$, and the size bound for integrals underlies the estimate $\|P\varphi\|_N\le C\|\varphi\|_N$.
+- atom: geo.manifolds.partition
+  capability: apply
+  reason: Part (b) gives a nonzero smooth function $\ge0$ with compact support in $J$; divided by its integral it is $\rho$.
 proves: ana.distributions.constant
 parts:
 - id: idea

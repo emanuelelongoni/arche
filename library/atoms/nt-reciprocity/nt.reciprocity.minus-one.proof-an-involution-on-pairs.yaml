@@ -25,10 +25,13 @@ references: []
 requires:
 - atom: ring.residues.prime-field
   capability: apply
-  reason: The proof uses that the nonzero classes modulo $p$ have inverses and that a product such as $(x-1)(x+1)=0$ forces one factor to vanish.
+  reason: The residue classes modulo the prime $p$ form a field, so every nonzero class $x$ has the inverse $x^{-1}$ used to define $\iota$.
 - atom: nt.reciprocity.symbol
   capability: read
   reason: The final assertion $\bigl(\frac{-1}p\bigr)=(-1)^{(p-1)/2}$ and the notion of a square modulo $p$ use the Legendre symbol.
+- atom: ring.divisors.field
+  capability: apply
+  reason: In a field a product is zero only if a factor is, so $(x-1)(x+1)=0$ gives $x=\pm1$.
 proves: nt.reciprocity.minus-one
 parts:
 - id: idea

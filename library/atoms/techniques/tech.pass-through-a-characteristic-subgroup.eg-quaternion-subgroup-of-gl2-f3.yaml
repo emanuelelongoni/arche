@@ -43,9 +43,6 @@ requires:
 - atom: grp.linear.determinant-laws
   capability: read
   reason: The count of matrices with first row $(a, b)$, second row $(c, -a)$ uses the determinant value $-a^2 - bc$, and the determinant laws supply the formula.
-- atom: grp.cosets.lagrange
-  capability: apply
-  reason: The exclusion of order $16$ follows because Lagrange makes the order of an element divide $|SL_2(\mathbb{F}_3)| = 24$.
 - atom: grp.sylow.sylow-subgroup
   capability: read
   reason: The statement that a Sylow $2$-subgroup of $SL_2(\mathbb{F}_3)$ has $8$ elements uses the definition of a Sylow subgroup as one of full $2$-power order.
@@ -61,3 +58,12 @@ requires:
 - atom: grp.classification.eg-order-8-invariant-table
   capability: apply
   reason: The table shows that among the five groups of order $8$, only $Q_8$ has a single element of order $2$ and no element of order $8$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Element orders in $SL_2(\mathbb{F}_3)$ divide $24$, which excludes $16$, and those in a subgroup of order $8$ are powers of $2$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: If $A$ has order $4$ or $8$, then $A^2$ has order $2$ or $4$, which starts the trace argument in both cases.
+- atom: grp.classification.order-8
+  capability: apply
+  reason: The subgroup $Q$ of order $8$ must be one of the five listed groups, so its element orders can single out $Q_8$.

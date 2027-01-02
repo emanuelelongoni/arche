@@ -34,3 +34,9 @@ requires:
 - atom: grp.homs.correspondence
   capability: apply
   reason: It turns $A_4$ into the normal subgroup $A_4/V_4$ of $S_4/V_4$, which shows that $S_4/V_4$ is not simple.
+- atom: grp.zoo.v4-data
+  capability: apply
+  reason: $V_4$ has exactly three elements of order $2$, so it has three subgroups of order $2$, which give the three choices of $K$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Each subgroup $K$ of order $2$ has index $2$ in $V_4$, so it is normal there and can follow $V_4$ in the series.

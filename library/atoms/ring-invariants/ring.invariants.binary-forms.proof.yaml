@@ -46,6 +46,9 @@ requires:
 - atom: lin.maps.extension
   capability: apply
   reason: The proof chooses a linear map sending the zeros of two factors to those of $x$ and $y$, using the freedom to prescribe the images of a basis.
+- atom: ring.splitting.closures
+  capability: apply
+  reason: $\mathbb C$ is algebraically closed, so there is a scalar factor that makes the determinant of the substitution $1$.
 proves: ring.invariants.binary-forms
 parts:
 - id: idea

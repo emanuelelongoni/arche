@@ -45,3 +45,12 @@ requires:
 - atom: grp.zoo.eg-triangle-is-s3
   capability: apply
   reason: The subgroup $\langle r^2, s \rangle$ has order $6$ and is identified with $S_3$ by the isomorphism between the dihedral triangle group and $S_3$.
+- atom: grp.products.semidirect-direct-iff-trivial-action
+  capability: apply
+  reason: In the splitting with $N=\langle r^2\rangle$ the reflection $s$ inverts $N$, so the action is not trivial and the product is not direct.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Since $r^3$ commutes with $r$ and $s$, the subgroup $\langle r^3\rangle$ consists of central elements and is therefore normal.
+- atom: grp.cosets.normality-on-generators
+  capability: apply
+  reason: Conjugating $r^2$ by the generators $r$ and $s$ alone is enough to show that $\langle r^2\rangle$ is normal in $D_6$.

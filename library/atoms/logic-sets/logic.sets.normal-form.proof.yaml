@@ -27,6 +27,9 @@ requires:
 - atom: logic.sets.arithmetic
   capability: apply
   reason: The estimates use ordinal multiplication and exponentiation, notably $\omega^{\beta_1}\omega=\omega^{\beta_1+1}$ and the term $\omega^{\beta_1}c_1$.
+- atom: grp.order.well-founded-induction
+  capability: apply
+  reason: The inequality $\gamma\le\omega^\gamma$ is proved for all ordinals $\gamma$ by induction along their well-ordering.
 proves: logic.sets.normal-form
 parts:
 - id: idea

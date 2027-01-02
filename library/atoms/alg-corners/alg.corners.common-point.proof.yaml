@@ -21,6 +21,9 @@ requires:
 - atom: alg.structures.quotient
   capability: read
   reason: 'A congruence is compatible with the operations, so replacing an argument by a congruent one gives congruent results: in particular $m(a,b,c)\mathrel{\alpha}m(a,a,c)$.'
+- atom: alg.corners.pairs
+  capability: read
+  reason: It defines a majority term, whose identities give $m(a,a,c)=a$ and the like when two of the three entries agree.
 proves: alg.corners.common-point
 parts:
 - id: argument

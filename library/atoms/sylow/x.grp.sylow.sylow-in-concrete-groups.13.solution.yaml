@@ -59,8 +59,8 @@ requires:
   capability: apply
   reason: It limits the order of $N_{A_6}(Q)$ to $8$ or $24$, and gives $360/8 = 45$.
 - atom: grp.actions.orbit
-  capability: apply
-  reason: It is the orbit identity $(gQg^{-1}) \cdot g(x) = Q \cdot g(x)$ used to show that an element normalising $Q$ preserves $\{1,2,3,4\}$ and $\{5,6\}$.
+  capability: read
+  reason: An element that normalises $Q$ permutes the orbits of $Q$ on the six points, which are $\{1,2,3,4\}$ and $\{5,6\}$, so it keeps each of them.
 - atom: grp.cosets.normaliser
   capability: read
   reason: It fixes $N_{A_6}(Q)$ and what it means for an element to normalise $Q$.

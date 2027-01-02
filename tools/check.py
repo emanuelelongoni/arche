@@ -61,8 +61,16 @@ def only_imports(text):
     return not re.sub(r"^\s*(?:(?:public |meta )*import .*|module)\s*$", "", text, flags=re.M).strip()
 
 
-def lean_scope(changed, root=ROOT):
-    """(modules to build, the declarations to ask each for, imports of ours that lead nowhere)."""
+def names_in(text):
+    """The pairs (file, declaration) that an entry or a drill names."""
+    return {(before or last, after or first) for before, after, first, last in NAMED.findall(text)}
+
+
+def lean_scope(changed, root=ROOT, earlier=lambda path: ""):
+    """(modules to build, the declarations to ask each for, imports of ours that lead nowhere).
+
+    `earlier` gives the text that a file had at the fork. What an atom named there already was checked then, so a change of
+    its other fields asks for no build."""
     texts = {path.relative_to(root).as_posix(): path.read_text(encoding="utf-8")
              for path in [root / "lean/Arche.lean", *sorted((root / "lean/Arche").rglob("*.lean"))] if path.exists()}
     names = {module(path) for path in texts}
@@ -78,11 +86,11 @@ def lean_scope(changed, root=ROOT):
     chosen = {module(path) for path in changed if path in texts}
     for path in (root / "library").rglob("*.yaml"):
         relative = path.relative_to(root).as_posix()
-        for before, after, first, last in NAMED.findall(path.read_text(encoding="utf-8")):
-            file, declaration = before or last, after or first
+        now = names_in(path.read_text(encoding="utf-8"))
+        for file, declaration in now:
             named[module(file)].add(declaration)
-            if relative in changed:
-                chosen.add(module(file))
+        if now and relative in changed:
+            chosen |= {module(file) for file, _ in now - names_in(earlier(relative))}
     # A module that was deleted concerns those that still import it: `broken` names them.
     pending = [name for name in chosen if name not in gathers]
     build = set(pending)
@@ -128,6 +136,7 @@ def content(report, fork, full):
     py = lambda *words: [sys.executable, *words]  # noqa: E731
     jobs = {
         "atoms": py("tools/validate_atoms.py"),
+        "what everything rests on": py("tools/requires.py"),
         "drills": py("tools/drills.py"),
         "mistakes": py("tools/mistakes.py"),
         "form of readings": py("tools/form.py"),
@@ -159,7 +168,7 @@ def tests(report, fork, full):
 def lean(report, fork, full):
     changed = set(changed_paths(fork))
     full = full or bool(changed & PINS)
-    modules, declarations, broken = lean_scope(changed)
+    modules, declarations, broken = lean_scope(changed, earlier=lambda path: run(["git", "show", f"{fork}:{path}"])[1])
     report.add("Lean imports", (not broken, "\n".join(broken), 0))
     report.add("no gap in a changed Lean proof", (not (found := gaps(changed)), "\n".join(found), 0))
     if not full and not modules:

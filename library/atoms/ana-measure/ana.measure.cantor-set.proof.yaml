@@ -31,13 +31,22 @@ requires:
   reason: The claim that $C$ has Lebesgue measure $0$ uses the construction of Lebesgue measure and its value on intervals.
 - atom: ana.measure.space
   capability: read
-  reason: Monotonicity and countable subadditivity turn a covering of $C$ by intervals of total length $(2/3)^n$ into the bound on its measure.
-- atom: ana.line.heine-borel
-  capability: apply
-  reason: The closed and bounded set formed by the intersection of the $C_n$ is compact by the theorem on compact closed bounded sets of the line.
+  reason: The size $|C|$ is the value of Lebesgue measure, which assigns to every interval its length.
 - atom: set.size.same-size
   capability: read
   reason: The conclusion that $C$ is not countable rests on the notion of two sets having the same size, since a countable set is one that can be paired with a list.
+- atom: top.sep.closed-set
+  capability: read
+  reason: Each $C_n$ is a finite union of closed intervals, and $C=\bigcap C_n$ is closed because its complement is a union of open sets.
+- atom: ana.series.ratio-root.proof
+  capability: apply
+  reason: Its sum of the geometric series gives $\sum_{k>n}2\cdot3^{-k}=3^{-n}$, used for the difference of two numbers and for the lengths.
+- atom: ana.contract.compact
+  capability: apply
+  reason: Every closed and bounded subset of $\mathbb R$ is compact, and $C$ is such a set.
+- atom: ana.measure.continuity
+  capability: apply
+  reason: Part (c) bounds the measure of $C$ by the total length $(\frac23)^n$ of the intervals that cover it.
 proves: ana.measure.cantor-set
 parts:
 - id: idea

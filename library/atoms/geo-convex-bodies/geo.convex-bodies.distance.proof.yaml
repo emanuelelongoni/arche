@@ -29,9 +29,6 @@ requires:
 - atom: ana.operators.finite-dimension
   capability: apply
   reason: Finite dimension makes the linear maps $T_k$ bounded, so their operator norms and limits are available.
-- atom: lin.bases.matrix
-  capability: read
-  reason: Matrices represent the linear maps between the two $n$-dimensional spaces, so the space of these maps is finite dimensional.
 - atom: top.compact.riesz-ball
   capability: apply
   reason: The normalized maps $T_k$ lie in the closed unit ball of a finite-dimensional normed space, which is compact.
@@ -41,6 +38,12 @@ requires:
 - atom: lin.dimension.injective-iff-surjective
   capability: apply
   reason: An injective linear map between spaces of the same finite dimension is surjective, so the limiting map with a positive lower bound is a bijection.
+- atom: ana.line.supremum
+  capability: apply
+  reason: An infimum is approached by a sequence $c_k\to d(X,Y)$ and is at most $\|T\|\,\|T^{-1}\|$ for every bijection $T$.
+- atom: lin.bases.matrix-laws
+  capability: apply
+  reason: The linear maps $X\to Y$ form a space isomorphic to the $n\times n$ matrices, so it has finite dimension.
 proves: geo.convex-bodies.distance
 parts:
 - id: idea

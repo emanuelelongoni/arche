@@ -287,7 +287,7 @@ Repeat an experiment independently, always with the same chances, and draw the a
 2. **How many proofs has the central limit theorem?** 4 atoms.
    - *Needs, traced:* [What does convergence of laws mean?](#bell) · [What are the three theorems?](analysis.md#limit-integral)
 3. **How large is the error, and when does it fail?** 4 atoms.
-   - *Needs, traced:* [How many proofs has the central limit theorem?](#bell) · [What does convergence of laws mean?](#bell) · [What are the three theorems?](analysis.md#limit-integral) · [What is $e$?](analysis.md#series)
+   - *Needs, traced:* [How many proofs has the central limit theorem?](#bell) · [What does convergence of laws mean?](#bell) · [What are the three theorems?](analysis.md#limit-integral) · [What is length for a complicated set?](analysis.md#measure) · [What is $e$?](analysis.md#series)
 
 <a id="rare"></a>
 
@@ -661,7 +661,7 @@ Order from large numbers.
    - *Needs, traced:* [What does a variance promise?](#averages-settle)
 2. **When does water get through?** 6 atoms.
 3. **How is the critical point found?** 3 atoms.
-   - *Needs, traced:* [What takes the place of the slope?](analysis.md#best-linear) · [What is left when objects cancel in pairs?](combinatorics.md#count-first) · [Must a fair game settle?](#fair-games) · [When can one get from every point to every other?](combinatorics.md#graph-means) · [Is it enough to look at pairs?](#independence) · [How few sets decide a measure?](analysis.md#measure)
+   - *Needs, traced:* [Is it enough to know how a map changes along the axes?](analysis.md#best-linear) · [What takes the place of the slope?](analysis.md#best-linear) · [What is left when objects cancel in pairs?](combinatorics.md#count-first) · [Must a fair game settle?](#fair-games) · [When can one get from every point to every other?](combinatorics.md#graph-means) · [Is it enough to look at pairs?](#independence) · [How few sets decide a measure?](analysis.md#measure)
 4. **How regular is a random graph?** *(tangent)* 3 atoms.
    - *Needs, traced:* [What does a variance promise?](#averages-settle) · [Can a fair game be beaten?](#fair-games) · [Why may expectations always be added?](#independence) · [What is $e$?](analysis.md#series)
 

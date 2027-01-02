@@ -391,6 +391,8 @@ A ring is a product of two rings, neither of them zero, when it has a central el
    - *Afterwards the reader can* find the nontrivial central idempotents of a small ring, and the product they give
    - *Afterwards the reader can* explain what is lost when $e$ is not central
    - *Afterwards the reader can* pass between ideals that split a ring and idempotents
+   - *Needs* [What does it mean that a ring acts?](#ring-actions): The page calculates in rings that need not commute, such as the matrices with integer entries, and does not list the laws of a ring or explain the product of matrices.
+   - *Needs* [What else becomes zero?](#kill): Ideals, kernels and quotient rings such as $\mathbb Z[x]/(x^2-1)$ are used without a definition.
    - *Helped by* [Which pairs of remainders occur?](#split-ring): The pairs $(1,0)$ and $(0,1)$ are remainders that occur.
    - *Helped by* [How does one recognise a direct product from inside?](groups.md#direct): A product of groups is recognised by two subgroups. Here one element is enough.
 3. **What do many coprime ideals give?** **Exists:** `dev.ring.crt.family.many-ideals`. 8 atoms.
@@ -1310,7 +1312,7 @@ Where elements fail to factor, ideals succeed.
 ### What can be seen of a field through its valuations?
 
 1. **When is divisibility a total order?** 3 atoms.
-   - *Needs, traced:* [In how many forms does choice appear?](logic.md#choice) · [What is the value of a ring element at a point?](#ideal-points) · [When does a shadow cover the whole line?](#integral) · [What else becomes zero?](#kill) · [Can one go on for ever naming elements that are missing?](#noetherian) · [How do the cosets form a group?](groups.md#quotient-group) · [When are two factorisations the same?](#unique-factorisation)
+   - *Needs, traced:* [In how many forms does choice appear?](logic.md#choice) · [What is the value of a ring element at a point?](#ideal-points) · [When does a shadow cover the whole line?](#integral) · [What else becomes zero?](#kill) · [Can one go on for ever naming elements that are missing?](#noetherian) · [How do the cosets form a group?](groups.md#quotient-group) · [How many elements does a basis have?](#ring-actions) · [When are two factorisations the same?](#unique-factorisation)
 2. **How are values of a polynomial bounded?** 2 atoms.
    - *Needs, traced:* [What may be checked near each point?](#local) · [What is a tropical curve?](geometry.md#tropical)
 
@@ -1356,14 +1358,14 @@ Existence theorems turned into procedures.
 3. **How are invariants counted?** 2 atoms.
    - *Needs, traced:* [What does the sum of a diagonal know?](groups.md#characters) · [When is there a basis of eigenvectors?](linear.md#invariant) · [Why are there finitely many generators?](#invariants) · [How many free coordinates has a set of solutions?](#nullstellensatz)
 4. **What are the invariants of the solids and of matrices?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [What can be made of a single permutation if one may rename the points?](groups.md#alternating) · [What may a linear map do on a basis?](linear.md#basis) · [What does a linear map do to every volume?](linear.md#determinant) · [What can one know about the roots of an equation without finding them?](fields.md#group-of-equation) · [Which polynomials survive every permutation?](#invariants) · [Can one watch less of an icosahedron and still see a group?](groups.md#larger-specimens) · [Do its values determine a polynomial?](#polynomial-choices) · [Can one see that a factor occurs twice without finding it?](#polynomials)
+   - *Needs, traced:* [Is there a field where nothing is missing?](fields.md#adjoin) · [What can be made of a single permutation if one may rename the points?](groups.md#alternating) · [What may a linear map do on a basis?](linear.md#basis) · [What does a linear map do to every volume?](linear.md#determinant) · [What can one know about the roots of an equation without finding them?](fields.md#group-of-equation) · [Which polynomials survive every permutation?](#invariants) · [Can one watch less of an icosahedron and still see a group?](groups.md#larger-specimens) · [Do its values determine a polynomial?](#polynomial-choices) · [Can one see that a factor occurs twice without finding it?](#polynomials)
 
 <a id="real-roots"></a>
 
 ### How are the real roots of a polynomial counted?
 
 1. **What do signs of coefficients show?** 4 atoms.
-   - *Needs, traced:* [Why does one square root pay for all real equations?](fields.md#adjoin) · [Why is no value skipped?](analysis.md#continuity) · [How does one calculate with slopes, and what do they force?](analysis.md#derivative-first) · [What does the sign of a slope say?](analysis.md#derivative-first) · [Do its values determine a polynomial?](#polynomial-choices) · [Can one see that a factor occurs twice without finding it?](#polynomials) · [How often can a root of an irreducible polynomial be repeated?](fields.md#separable) · [Must one be able to divide in order to have one generator?](#unique-factorisation)
+   - *Needs, traced:* [Why does one square root pay for all real equations?](fields.md#adjoin) · [Why is no value skipped?](analysis.md#continuity) · [How does one calculate with slopes, and what do they force?](analysis.md#derivative-first) · [What does the sign of a slope say?](analysis.md#derivative-first) · [Do its values determine a polynomial?](#polynomial-choices) · [Can one see that a factor occurs twice without finding it?](#polynomials) · [How often can a root of an irreducible polynomial be repeated?](fields.md#separable) · [Which complex operators have an orthonormal basis of eigenvectors?](linear.md#spectral) · [Must one be able to divide in order to have one generator?](#unique-factorisation)
 2. **Where do the roots of the derivative lie?** 1 atoms.
    - *Needs, traced:* [Can one see that a factor occurs twice without finding it?](#polynomials)
 3. **Why is Fermat's equation easy for polynomials?** *(tangent)* 2 atoms.
@@ -1589,4 +1591,4 @@ A ring through its simple modules.
 ### When can fractions be formed without commutativity?
 
 1. **When is there a common multiple for every two denominators?** 4 atoms.
-   - *Needs, traced:* [In how many forms does choice appear?](logic.md#choice) · [What does a group become if one may also add?](groups.md#complete-reducibility) · [What does Schur's lemma say of a ring?](#semisimple)
+   - *Needs, traced:* [In how many forms does choice appear?](logic.md#choice) · [What does a group become if one may also add?](groups.md#complete-reducibility) · [Which subgroups are kernels?](groups.md#homs) · [What can a ring map do to units and identities?](#kill) · [What does Schur's lemma say of a ring?](#semisimple)

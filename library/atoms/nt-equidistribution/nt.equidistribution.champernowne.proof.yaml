@@ -29,6 +29,9 @@ requires:
 - atom: ana.line.archimedean
   capability: apply
   reason: The estimate $\frac{100K}{9(d-1)}$ is shown to tend to $0$, using that multiples of any fixed positive size pass every bound.
+- atom: nt.digits.expansion
+  capability: apply
+  reason: The last $r$ decimal digits of $n$ are determined by the remainder of $n$ modulo $10^r$, so they are periodic in $n$.
 proves: nt.equidistribution.champernowne
 parts:
 - id: idea

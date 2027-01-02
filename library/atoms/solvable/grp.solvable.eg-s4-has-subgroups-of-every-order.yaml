@@ -32,3 +32,12 @@ requires:
 - atom: grp.zoo.dn
   capability: recognise
   reason: You must see that the subgroup of order $8$ is a copy of $D_4$, the symmetries of a square.
+- atom: grp.solvable.supersolvable-maximal-subgroups-prime-index
+  capability: apply
+  reason: Maximal subgroups of a finite supersolvable group have prime index, so the point stabilisers of index $4$ rule out supersolvability.
+- atom: grp.solvable.supersolvable-closure
+  capability: apply
+  reason: Subgroups of supersolvable groups are supersolvable, so $S_4$ cannot be supersolvable while its subgroup $A_4$ is not.
+- atom: grp.solvable.eg-a4-not-supersolvable
+  capability: apply
+  reason: It shows that $A_4$ is not supersolvable, which the second of the three reasons carries over to $S_4$.

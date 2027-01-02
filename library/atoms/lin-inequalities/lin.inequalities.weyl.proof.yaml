@@ -33,6 +33,9 @@ requires:
 - atom: lin.rail.inner
   capability: read
   reason: The estimates on unit vectors rely on expanding the inner-product expression in a linear combination of eigenvectors.
+- atom: lin.nearest.projection
+  capability: apply
+  reason: For a unit vector in a span of orthonormal eigenvectors the squared coefficients have the sum $1$, which bounds $\langle Av,v\rangle$.
 proves: lin.inequalities.weyl
 parts:
 - id: idea

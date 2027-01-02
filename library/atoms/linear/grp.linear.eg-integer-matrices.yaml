@@ -18,8 +18,8 @@ references:
 - grp.linear.sl-normal-in-gl
 requires:
 - atom: grp.linear.general-linear-group
-  capability: apply
-  reason: The proof that invertible matrices over a field form a group is reused word for word for $GL_n(\mathbb{Z})$.
+  capability: read
+  reason: It defines invertible matrices and $GL_n(F)$ over a field, and the example carries this definition over to integer matrices.
 - atom: lin.exterior.multiplicative
   capability: apply
   reason: From $AB = I$ one gets $\det A \det B = 1$ because the determinant of a product is the product of the determinants.
@@ -38,3 +38,6 @@ requires:
 - atom: grp.cosets.index
   capability: read
   reason: The example states that $SL_n(\mathbb{Z})$ has index $2$ in $GL_n(\mathbb{Z})$.
+- atom: grp.linear.general-linear-group.proof-check-the-axioms
+  capability: apply
+  reason: This proof uses only the associativity of matrix multiplication, so it shows word for word that $GL_n(\mathbb{Z})$ is a group.

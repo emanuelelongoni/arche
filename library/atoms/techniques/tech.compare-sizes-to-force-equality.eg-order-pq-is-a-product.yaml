@@ -38,7 +38,10 @@ requires:
   reason: The intersection $P \cap Q=\lbrace e\rbrace$ follows from the coprime orders $p$ and $q$.
 - atom: grp.cosets.product-is-subgroup
   capability: apply
-  reason: As $Q$ is normal, $QP$ is a subgroup.
+  reason: Normality of $Q$ gives $QP=PQ$, and this equality is the test for $QP$ to be a subgroup.
 - atom: grp.cosets.product-formula
   capability: apply
   reason: The product formula gives $|QP|=pq/1=pq$.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Since $Q$ is normal, its product with the subgroup $P$ is a subgroup of $G$.

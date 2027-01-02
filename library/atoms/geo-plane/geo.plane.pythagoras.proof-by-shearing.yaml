@@ -25,7 +25,10 @@ references: []
 requires:
 - atom: geo.motions.space
   capability: read
-  reason: The proof uses vectors $p,q$, the quarter turn $J$, right angles and lengths in the Euclidean plane.
+  reason: Right angles and the lengths of the sides $CA$, $CB$ and $AB$ are taken in the Euclidean plane.
+- atom: lin.turn.clock
+  capability: read
+  reason: It describes the quarter turn $J$, which sends $w$ and $Jp$ to $Jw$ and $-p$.
 proves: geo.plane.pythagoras
 parts:
 - id: idea

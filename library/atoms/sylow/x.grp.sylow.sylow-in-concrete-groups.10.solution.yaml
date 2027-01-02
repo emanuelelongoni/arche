@@ -51,6 +51,9 @@ requires:
 - atom: grp.foundations.exponent-divisibility-criterion
   capability: apply
   reason: The criterion turns $u^m=I$ into $3\mid m$ and therefore shows that $-u$ has order $6$.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: The scalar matrix $-I$ lies in the centre of $GL_2(\mathbb{F}_3)$, so it commutes with $u$ and $(-u)^m=(-1)^mu^m$.
 annotations:
   technique_note:
   - None from the registry. Each part reads element orders.

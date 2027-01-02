@@ -24,7 +24,7 @@ references: []
 requires:
 - atom: logic.sets.ordinals
   capability: read
-  reason: The construction uses successor and limit ordinals and restricts a map to $\beta<\alpha$ with $\alpha<\omega_1$.
+  reason: An ordinal is the set of all smaller ordinals, so a map on $\alpha$ restricts to each $\beta<\alpha$.
 - atom: logic.sets.omega-one
   capability: read
   reason: The final contradiction is that an injective map $\omega_1\to\mathbb N$ would make the uncountable set of countable ordinals countable.
@@ -37,6 +37,9 @@ requires:
 - atom: set.size.countable-union
   capability: apply
   reason: Part (b) and the unboundedness argument use that countably many countable collections of finite modifications remain countable.
+- atom: logic.sets.arithmetic
+  capability: read
+  reason: It defines the next ordinal $\alpha+1$ and limit ordinals, the two cases of the recursion in Step 1.
 proves: logic.sets.aronszajn
 parts:
 - id: idea

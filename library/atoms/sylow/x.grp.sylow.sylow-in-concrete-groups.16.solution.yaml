@@ -36,6 +36,12 @@ requires:
 - atom: comb.tally.maps
   capability: apply
   reason: The count of functions $f$ gives $p^p$ elements, and choosing all but one value freely gives $p^{p-1}$ functions with zero sum.
+- atom: ring.residues.prime-field
+  capability: apply
+  reason: A non-zero $u$ is invertible in $\mathbb{Z}/p$, so $x_1+iu$ runs through all of $\mathbb{Z}/p$ as $i$ runs from $0$ to $p-1$.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: If $g$ has order $n$, then $g^p$ has order $n/\gcd(n,p)$, so $g^p$ of order $p$ forces $n=p^2$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

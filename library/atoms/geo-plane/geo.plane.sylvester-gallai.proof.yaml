@@ -33,6 +33,9 @@ requires:
 - atom: comb.ramsey.pigeonhole
   capability: apply
   reason: Among three points of $\ell$, two lie on the same side of $Q$ allowing $Q$ itself, giving $X$ and $Y$ with $0\le|QX|<|QY|$.
+- atom: geo.affine.flat
+  capability: apply
+  reason: Two different points lie on exactly one line, so $X$, a point of $\ell$ other than $Y$, is not on the line $PY$.
 proves: geo.plane.sylvester-gallai
 parts:
 - id: idea

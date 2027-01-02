@@ -45,6 +45,15 @@ requires:
 - atom: lin.dimension.injective-iff-surjective
   capability: apply
   reason: The embedding into $\operatorname{End}_K(L)$ becomes an isomorphism once source and target both have dimension four.
+- atom: ring.maps.injective
+  capability: apply
+  reason: The kernel of each action is $0$, so $A$ is embedded into the endomorphisms of $L$ and of $A/L$.
+- atom: lin.bases.matrix-laws
+  capability: apply
+  reason: In a basis of the two-dimensional space $L$ the algebra $\operatorname{End}_K(L)$ becomes the algebra of $2\times2$ matrices.
+- atom: mod.kernel.quotient
+  capability: apply
+  reason: The quotient $A/L$ by the left ideal $L$ is again a module, so $A$ acts on it by multiplication.
 proves: geo.quaternions.general
 parts:
 - id: idea

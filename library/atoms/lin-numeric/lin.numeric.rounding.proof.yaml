@@ -27,6 +27,9 @@ requires:
 - atom: lin.numeric.floating
   capability: read
   reason: The proof works from the description of $F$ and the spacing of its multiples between powers of the base to find a nearest number.
+- atom: top.dyadic.floor
+  capability: apply
+  reason: Powers of $2$, and so of $\beta\ge2$, exceed every real number, so some integer $e$ satisfies $\beta^{t-1+e}\le x<\beta^{t+e}$.
 proves: lin.numeric.rounding
 parts:
 - id: idea

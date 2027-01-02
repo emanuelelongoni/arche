@@ -52,6 +52,9 @@ requires:
 - atom: grp.permutations.symmetric-group
   capability: apply
   reason: A group of permutations of the $q$ elements of $\mathbb{Z}/q$ sits inside the symmetric group on those elements.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: Cyclic groups of the same order are isomorphic, so an element of order $pq$ in $S_n$ generates a subgroup isomorphic to $C_{pq}$.
 annotations:
   technique_note:
   - '[[tech.realise-inside-a-concrete-group]] in (b). Part (a) reads element orders off cycle types.'

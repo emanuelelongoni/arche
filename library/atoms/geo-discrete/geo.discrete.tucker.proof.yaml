@@ -33,6 +33,9 @@ requires:
 - atom: comb.tally.double-count
   capability: apply
   reason: Step 2 counts the pairs $\tau\subset\sigma$ once by simplices $\sigma$ and once by sides $\tau$.
+- atom: top.simplicial.sperner
+  capability: read
+  reason: It defines the barycentric subdivision, whose simplices are chains of old simplices, as the count of neighbours uses.
 proves: geo.discrete.tucker
 parts:
 - id: idea

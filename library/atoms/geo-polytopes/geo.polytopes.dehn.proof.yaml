@@ -46,6 +46,9 @@ requires:
 - atom: geo.motions.congruence
   capability: read
   reason: The conclusion that congruent pieces give equal values of $D$ uses that a congruence preserves all edge lengths and face angles.
+- atom: ana.approx.chebyshev.proof
+  capability: apply
+  reason: Its identity $\cos(n+1)\varphi+\cos(n-1)\varphi=2\cos\varphi\cos n\varphi$ leads to the recurrence $c_{n+1}=2c_n-9c_{n-1}$.
 proves: geo.polytopes.dehn
 parts:
 - id: idea

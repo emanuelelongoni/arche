@@ -34,6 +34,12 @@ requires:
 - atom: grp.linear.projective-line-coordinate-action
   capability: apply
   reason: The count that $|K|+1$ lines pass through a point of $P^2(K)$ uses that the projective line over $K$ has $|K|+1$ points.
+- atom: geo.projective.order.proof
+  capability: apply
+  reason: Its first step shows that there are as many lines through $p_1$ as points on a line that does not contain $p_1$.
+- atom: ring.content.inheritance
+  capability: apply
+  reason: Factorisation into linear forms is unique, so $f$ is not a multiple of $g$ when $\ell_{12}$ is not a multiple of a factor of $g$.
 proves: geo.table.pascal-converse
 relations:
 - relation: same-idea-as

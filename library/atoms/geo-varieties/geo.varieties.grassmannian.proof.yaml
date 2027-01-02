@@ -39,6 +39,15 @@ requires:
 - atom: lin.volume.invertible
   capability: apply
   reason: The entry formula $\frac{1}{p_{1\ldots k}}\,p_{1\ldots j\ldots k}$ comes from solving the linear system by replacing one column of the identity block.
+- atom: lin.bases.change
+  capability: apply
+  reason: Two bases of $U$ differ by an invertible matrix $B$, so the other basis gives the matrix $BA$.
+- atom: lin.exterior.adjugate.proof
+  capability: apply
+  reason: It expands a determinant along a row and shows that a matrix with two equal rows has the determinant $0$.
+- atom: lin.rank.row-is-column
+  capability: apply
+  reason: The $k$ independent rows give $A$ the rank $k$, so some $k$ columns have a non-zero determinant.
 proves: geo.varieties.grassmannian
 parts:
 - id: idea

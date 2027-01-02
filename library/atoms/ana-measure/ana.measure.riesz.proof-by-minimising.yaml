@@ -36,6 +36,9 @@ requires:
 - atom: ana.near.limits
   capability: apply
   reason: The limit $u$ of the Cauchy sequence and the continuity step $F(u)=I$ use the behavior of convergent sequences.
+- atom: ana.near.sequences
+  capability: apply
+  reason: As $F$ is continuous, $x_n\to u$ gives $F(x_n)\to F(u)$, so $F(u)=I$.
 proves: ana.measure.riesz
 parts:
 - id: idea

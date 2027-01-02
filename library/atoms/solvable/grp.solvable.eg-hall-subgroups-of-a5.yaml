@@ -43,3 +43,9 @@ requires:
 - atom: grp.sylow.counting
   capability: apply
   reason: Counting Sylow $5$-subgroups shows that a subgroup of order $20$ would normalise one, although the normaliser has order only $10$.
+- atom: grp.cosets.normaliser-universal-property
+  capability: apply
+  reason: Since $P$ is normal in the supposed subgroup $H$ of order $20$, it gives $H\le N_{A_5}(P)$, a group of order $10$.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: Each subgroup of order $5$ has $4$ elements of order $5$ and no two share one, so there are $24/4=6$ such subgroups.

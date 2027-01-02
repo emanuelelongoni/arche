@@ -11,7 +11,7 @@ Follow the path a reader would take. Start from the blueprint item or the consum
 
 * Statement. Check objects, quantifiers, hypotheses and conclusion against the blueprint item and against each caller. A finite case, one direction, or one part of a bundled claim needs its own ID.
 * Proof. Rederive it yourself before reading the writer's justification. `proves` must name the statement the argument establishes, with nothing more and nothing less.
-* Prerequisites. Each `requires` sits on the atom that consumes it and has a specific reason. Look for a step that uses something unlisted. On a problem, keep what is needed to read it apart from what the solution uses.
+* Prerequisites, by [library/PREREQUISITES.md](../../../library/PREREQUISITES.md). Each `requires` sits on the atom that consumes it and has a specific reason. Look for a step that uses something unlisted. On a problem, keep what is needed to read it apart from what the solution uses.
 * Witnesses. A witness satisfies every hypothesis of the refuted claim and violates its conclusion. A claimed least order needs a lower-bound argument, otherwise leave minimality open.
 * Evidence. Replay the attached Sage, GAP and Lean checks yourself and record tool versions. State what each one covers: a finite computation supports the cases it ran, and a Lean declaration supports its own assumptions and conclusion, which you compare with the prose.
 * Callers and ledgers. Check each retargeted citation still gets what it uses. Check the pending ledgers, target status and cluster inventories match the atoms.

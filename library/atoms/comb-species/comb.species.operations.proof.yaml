@@ -33,6 +33,9 @@ requires:
 - atom: comb.partitions.substitution
   capability: apply
   reason: The final sum $\sum_kf_k\frac{G(x)^k}{k!}=F(G(x))$ is a substitution of the series $G(x)$ into $F$.
+- atom: comb.partitions.exp-log.proof
+  capability: read
+  reason: It defines the formal derivative $\sum na_nX^{n-1}$, from which $n!$ times the coefficient of $x^n$ in $F'(x)$ is $f_{n+1}$.
 proves: comb.species.operations
 parts:
 - id: idea

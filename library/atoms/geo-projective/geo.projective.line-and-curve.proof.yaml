@@ -34,6 +34,9 @@ requires:
 - atom: lin.dual.hyperplane
   capability: apply
   reason: A nonzero linear form such as $\ell$ has a hyperplane as kernel, so an invertible linear change of the variables may assume $\ell=z$.
+- atom: lin.coords.between
+  capability: apply
+  reason: The linear form $\ell\ne0$ can be completed to a basis of the linear forms, so it can serve as the coordinate $z$.
 proves: geo.projective.line-and-curve
 parts:
 - id: idea

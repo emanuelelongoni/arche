@@ -28,6 +28,12 @@ requires:
 - atom: lin.coords.basis
   capability: read
   reason: The linear independence of $a,b,c$ lets each point be written as $x_1a+x_2b+x_3c$, so the signs of the $x_i$ separate the eight triangles.
+- atom: geo.integral.cauchy-bodies
+  capability: apply
+  reason: It gives the sphere of radius $R$ the area $4\pi R^2$, which fixes the factor between the angle and the area of a lune.
+- atom: lin.exchange.subspace
+  capability: apply
+  reason: Three independent vectors of $\mathbb R^3$ form a basis, so each point is $x_1a+x_2b+x_3c$.
 proves: geo.surfaces.girard
 parts:
 - id: idea

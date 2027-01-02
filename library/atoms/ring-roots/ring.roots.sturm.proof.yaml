@@ -41,6 +41,9 @@ requires:
 - atom: ring.poly.root-bound
   capability: apply
   reason: The polynomials $f_0,\ldots,f_r$ have only finitely many zeros between $a$ and $b$, so $V$ is constant between neighbouring zeros.
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: A continuous $f_i$ without a zero between two neighbouring points cannot change sign there, so $V$ is constant between them.
 proves: ring.roots.sturm
 parts:
 - id: idea

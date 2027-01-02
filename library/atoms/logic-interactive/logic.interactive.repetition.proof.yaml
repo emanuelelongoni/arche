@@ -29,6 +29,9 @@ requires:
 - atom: prob.independence.definition
   capability: apply
   reason: After fixing the random choices of the first conversations, the verifier's choices in the next one remain independent, and its acceptance probability is at most $\varepsilon$.
+- atom: prob.finite.bayes
+  capability: apply
+  reason: Averaging the bound $\varepsilon$ over all accepted beginnings gives $P(A_i)\le\varepsilon P(A_{i-1})$.
 proves: logic.interactive.repetition
 parts:
 - id: idea

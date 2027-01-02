@@ -36,7 +36,7 @@ requires:
   reason: The mean square expansion uses the inner products $a_i\cdot a_j$ between the vectors $a_i$.
 - atom: lin.rail.length
   capability: read
-  reason: The computations use the Euclidean length $|Tx|$ and the unit vectors $e_i$ of Euclidean length $1$.
+  reason: The proof compares $\|x\|_\infty$ with the Euclidean length $|Tx|$, whose square is the inner product of $Tx$ with itself.
 proves: geo.convex-bodies.cube-distance
 techniques:
 - atom: tech.kill-all-but-one

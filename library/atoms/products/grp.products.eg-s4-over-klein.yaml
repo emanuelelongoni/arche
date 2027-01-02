@@ -37,9 +37,6 @@ requires:
 - atom: grp.actions.stabiliser
   capability: read
   reason: The subgroup $P$ is defined as the stabiliser of the point $4$.
-- atom: grp.permutations.conjugacy-is-cycle-type
-  capability: apply
-  reason: Conjugating a cycle relabels its entries, which gives $\varphi_\sigma(y_j)=y_{\sigma(j)}$ for $\sigma\in P$.
 - atom: grp.homs.aut-of-v4
   capability: state
   reason: The group $\operatorname{Aut}(V_4)$ has six elements, so the injective action of $P$ on the three involutions is onto.
@@ -55,6 +52,15 @@ requires:
 - atom: grp.permutations.alternating-group
   capability: read
   reason: The group $A_4$ and the even permutations $A_4\cap P=\langle c\rangle$ are alternating-group notions.
+- atom: grp.products.semidirect-finite-criterion
+  capability: apply
+  reason: The trivial intersection $V\cap P$ and $|V|\cdot|P|=24$ give $S_4=V\rtimes P$.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Only $e$ fixes all three labels, so the kernel of $\varphi$ is trivial and $\varphi$ is injective.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugating $y_j$ by $\sigma$ applies $\sigma$ to the entries of its cycles, which gives $\varphi_\sigma(y_j)=y_{\sigma(j)}$.
 relations:
 - relation: illuminates
   target: grp.products.holomorph

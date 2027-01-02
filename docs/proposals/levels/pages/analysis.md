@@ -1601,7 +1601,7 @@ On a circle the frequencies are whole numbers. On the line every real number is 
 ### Why can a function and its frequencies not both be concentrated?
 
 1. **What does it cost to be narrow?** 4 atoms.
-   - *Needs, traced:* [When is a function the integral of its derivative?](#averages) · [Which operators are almost finite?](#compact-operators) · [How does one calculate with slopes, and what do they force?](#derivative-first) · [Can a function hide from all waves?](#fourier-series) · [How is a function recovered from its transform?](#fourier-transform) · [How is a product of sums bounded?](#inequalities-ana) · [What fills the gaps between functions?](#limit-integral) · [What are the three theorems?](#limit-integral) · [Which areas can be calculated?](#riemann-integral) · [Why are area and slope inverse to each other?](#riemann-integral) · [Where does a scaling function come from?](#wavelets)
+   - *Needs, traced:* [When is a function the integral of its derivative?](#averages) · [Which operators are almost finite?](#compact-operators) · [How does one calculate with slopes, and what do they force?](#derivative-first) · [Can a function hide from all waves?](#fourier-series) · [How is a function recovered from its transform?](#fourier-transform) · [How is a product of sums bounded?](#inequalities-ana) · [What fills the gaps between functions?](#limit-integral) · [What if one cuts the values and not the domain?](#limit-integral) · [What are the three theorems?](#limit-integral) · [Which areas can be calculated?](#riemann-integral) · [Why are area and slope inverse to each other?](#riemann-integral) · [Where does a scaling function come from?](#wavelets)
 2. **What happens on a finite group?** *(bridge)* 4 atoms.
    - *Needs, traced:* [How is a determinant computed cleverly?](linear.md#determinant) · [What if a prime divides almost all coefficients?](rings.md#polynomials)
    - Joins: [What do its maps to the circle know about an abelian group?](groups.md#duality-ab)
@@ -1772,7 +1772,7 @@ Three things that one takes for granted fail. A bounded sequence need not have a
 ### Which operators on a Hilbert space have enough eigenvectors?
 
 1. **Which operators are almost finite?** 4 atoms.
-   - *Needs, traced:* [May one integrate in either order?](#limit-integral) · [What fills the gaps between functions?](#limit-integral) · [In how many ways can one say that the line has no gaps?](#line-gaps) · [What does the procedure of Gram and Schmidt give?](linear.md#nearest) · [What remains of all this when the dimension is infinite?](linear.md#spectral)
+   - *Needs, traced:* [May one integrate in either order?](#limit-integral) · [What fills the gaps between functions?](#limit-integral) · [In how many ways can one say that the line has no gaps?](#line-gaps) · [What does the procedure of Gram and Schmidt give?](linear.md#nearest) · [When is a linear map continuous?](#operators) · [What remains of all this when the dimension is infinite?](linear.md#spectral) · [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
 2. **What can be known about an operator by counting solutions?** 5 atoms.
    - *Needs, traced:* [Which operators are almost finite?](#compact-operators) · [What does an invertible derivative give?](#implicit) · [What remains of all this when the dimension is infinite?](linear.md#spectral)
 3. **What does the index count?** *(tangent)* 6 atoms.
@@ -1961,7 +1961,7 @@ A sum over the edge, with its direction, counts something inside. On a line this
 1. **What is the exponential of an unbounded operator?** 4 atoms.
    - *Needs, traced:* [Why are area and slope inverse to each other?](#riemann-integral)
 2. **What do these motions do in the long run?** 4 atoms.
-   - *Needs, traced:* [When has one measure a density for another?](#averages) · [Does such a motion exist?](probability.md#brownian) · [What is the exponential of an unbounded operator?](#evolution) · [What remains of all this when the dimension is infinite?](linear.md#spectral)
+   - *Needs, traced:* [When has one measure a density for another?](#averages) · [How far apart can two maps with the same derivative be?](#best-linear) · [Does such a motion exist?](probability.md#brownian) · [What is the exponential of an unbounded operator?](#evolution) · [Do measurements see all of a vector?](#operators) · [What remains of all this when the dimension is infinite?](linear.md#spectral)
 3. **Why do unitary motions come from self-adjoint operators?** 1 atoms.
    - *Needs, traced:* [What is the exponential of an unbounded operator?](#evolution)
 

@@ -34,7 +34,10 @@ requires:
   reason: Since $P$ is normal in $M$, this says that $P$ is the only Sylow $p$-subgroup of $M$.
 - atom: grp.homs.characteristic-subgroup
   capability: read
-  reason: Being the only subgroup of $M$ of its order, $P$ is characteristic in $M$.
+  reason: 'It says what is claimed of $P$ in $M$: every automorphism of $M$ maps $P$ into itself.'
 - atom: grp.homs.characteristic-in-normal
   capability: apply
   reason: In the ambient group $N_G(M)$, where $M$ is normal, this carries characteristicity of $P$ in $M$ to normality of $P$.
+- atom: grp.homs.centre-characteristic
+  capability: apply
+  reason: It turns the fact that $P$ is the only subgroup of $M$ of its order into the statement that $P$ is characteristic in $M$.

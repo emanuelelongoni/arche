@@ -39,6 +39,15 @@ requires:
 - atom: grp.free.cyclic-and-abelian-presentations
   capability: apply
   reason: A circle has one arc and no crossing, so its presentation with one generator and no relation is identified with $\mathbb Z$.
+- atom: grp.free.defined-generator-elimination
+  capability: apply
+  reason: The relation $z=xyx^{-1}$ allows the generator $z$ of the trefoil group to be replaced in the other two relations.
+- atom: top.knots.trefoil.proof
+  capability: apply
+  reason: It counts nine $3$-colourings of the trefoil, so one is not constant and sends $x$ and $y$ to different reflections.
+- atom: nt.division.cancel
+  capability: apply
+  reason: For odd $n$ the factor $2$ may be cancelled modulo $n$, so $\sigma_a=\sigma_b$ forces $a=b$ in $\mathbb Z/n$.
 proves: top.knots.group
 parts:
 - id: idea

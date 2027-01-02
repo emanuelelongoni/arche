@@ -30,4 +30,7 @@ requires:
   reason: It gives normality of $H=\langle c^n\rangle$ and $K=\langle c^m\rangle$ in the abelian group $C_{mn}$.
 - atom: grp.products.coprime-normal-subgroups
   capability: apply
-  reason: Since their orders $m$ and $n$ are coprime and multiply to $mn$, it makes $C_{mn}$ their internal direct product and gives $C_{mn}\cong C_m\times C_n$.
+  reason: The orders $m$ and $n$ are coprime with product $mn$, so $C_{mn}$ is the internal direct product of $H$ and $K$.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The multiplication map turns the internal direct product of $H$ and $K$ into an isomorphism $C_{mn}\cong C_m\times C_n$.

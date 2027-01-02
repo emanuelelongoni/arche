@@ -40,6 +40,12 @@ requires:
 - atom: grp.linear.counting-subspaces
   capability: apply
   reason: It gives the number $\binom{n}{2}_q$ of lines and the counts of points and hyperplanes over $\mathbb{F}_q$.
+- atom: lin.spaces.kernel-image
+  capability: read
+  reason: Part 3 defines $E_\lambda(g)$ as the kernel of $g-\lambda I$ and uses these subspaces to describe the fixed points.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: Part 2 speaks of the kernel of the action on points and asserts that $PGL_n(F)$ acts faithfully.
 relations:
 - relation: uses
   target: grp.linear.counting-subspaces

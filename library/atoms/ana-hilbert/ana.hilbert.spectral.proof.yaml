@@ -41,6 +41,15 @@ requires:
 - atom: lin.turn.eigen
   capability: read
   reason: The proof speaks of eigenvalues and eigenvectors of $T$, so the reader needs the definition of those notions.
+- atom: lin.spectral.orthonormal-basis
+  capability: apply
+  reason: It gives an orthonormal basis in each finite-dimensional eigenspace, from which the sequence $e_1,e_2,\ldots$ is put together.
+- atom: lin.spectral.self-adjoint-real
+  capability: apply
+  reason: 'It gives the first two claims of Step 2: eigenvalues are real, and eigenvectors for different eigenvalues are perpendicular.'
+- atom: ana.operators.continuous
+  capability: apply
+  reason: The bounded operator $T$ is continuous, so it may be applied to limits such as $x=\sum\langle x,e_n\rangle e_n+y$ term by term.
 proves: ana.hilbert.spectral
 parts:
 - id: idea

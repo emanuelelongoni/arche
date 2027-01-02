@@ -38,6 +38,12 @@ requires:
 - atom: comb.count.binomial
   capability: apply
   reason: The quoted ball sizes $253$ and $1771$ count the words at distance two and three from a fixed word, by choosing the differing places.
+- atom: geo.projective.order
+  capability: apply
+  reason: In a plane with seven points three lines pass through each point, so two lines through a point leave exactly one third line.
+- atom: grp.pgroups.unique-near-codeword
+  capability: apply
+  reason: The shortened words have distance at least $7$, so no word lies within distance $3$ of two of them and the balls are disjoint.
 proves: comb.designs.golay
 parts:
 - id: idea

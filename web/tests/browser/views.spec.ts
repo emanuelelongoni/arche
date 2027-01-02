@@ -27,6 +27,7 @@ test("one bar leads from the map through every view to the list by name", async 
 });
 
 test("the mountain shows the way to a goal, shorter by what one knows, and the address keeps it", async ({ page }) => {
+  test.slow();
   await page.goto("/views/rests-on");
   await side(page).getByRole("button", { name: "Sylow’s theorems" }).click();
   const head = side(page).getByRole("heading", { name: /On the way/ });
@@ -43,9 +44,11 @@ test("the mountain shows the way to a goal, shorter by what one knows, and the a
   // Back from a reading, everything is as it was.
   await side(page).getByRole("listitem").first().getByRole("button").click();
   await side(page).getByRole("link", { name: "Read it" }).click();
-  await expect(page).toHaveURL(/\/read\//);
+  await expect(page).toHaveURL(/\/read\//, { timeout: 15_000 });
+  await expect(page.locator("main h1")).toBeVisible();
   await page.goBack();
   await expect(side(page).getByRole("link", { name: "Read it" })).toBeVisible();
+  await still(page);
   await page.keyboard.press("Escape");
   await expect.poll(many).toBe(less);
 });

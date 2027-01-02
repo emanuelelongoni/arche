@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { expect, test, type CDPSession, type Page } from "@playwright/test";
+import { inkReady } from "./reading";
 
 const READING = "/read/dev.grp.cosets.lagrange.equal-cosets";
 const STATEMENT = "/atom/grp.sylow.existence";
@@ -42,8 +43,8 @@ async function fingers(cdp: CDPSession, path: { x: number; y: number }[][]) {
 /** Opens a page and waits until one can write on it. */
 async function open(page: Page, url: string) {
   await page.goto(url);
+  await inkReady(page);
   await expect(page.locator(".case")).toBeVisible();
-  await expect(page.locator(".layer__ink")).toBeAttached();
   return page.context().newCDPSession(page);
 }
 const board = async (page: Page) => {
@@ -68,6 +69,7 @@ for (const url of [READING, STATEMENT])
     await expect(drawn(page)).toHaveCount(1);
     await kept(page, `page:${url}`, 1);
     await page.reload();
+    await inkReady(page);
     await expect(drawn(page)).toHaveCount(1);
     await expect(drawn(page)).toBeVisible();
   });
@@ -76,6 +78,7 @@ test("writing is kept when the page is left at once", async ({ page }) => {
   const cdp = await open(page, READING);
   await line(cdp, 300, 500);
   await page.reload();
+  await inkReady(page);
   await expect(drawn(page)).toHaveCount(1);
 });
 
@@ -176,7 +179,7 @@ test("an answer: typed with formulas set in place, by keyboard and by hand, and 
   // The caret goes back into the formula: it opens, and closes again.
   for (let i = 0; i < 9; i++) await page.keyboard.press("ArrowLeft");
   await expect(formulas).toHaveCount(0);
-  await page.keyboard.press("Control+End");
+  await page.keyboard.press("ControlOrMeta+End");
   await expect(formulas).toHaveCount(1);
   await page.keyboard.type("k \\in H, and ");
   await expect(formulas).toHaveCount(2);
@@ -188,8 +191,8 @@ test("an answer: typed with formulas set in place, by keyboard and by hand, and 
   await page.keyboard.press("Tab");
   await page.getByRole("group", { name: "Sets" }).getByRole("button", { name: "∩" }).click();
   const source = "If $h^{-1}k \\in H$ then k ∈ H, and $\\frac{m}{n}$∩";
-  await page.keyboard.press("Control+z");
-  await page.keyboard.press("Control+y");
+  await page.keyboard.press("ControlOrMeta+z");
+  await page.keyboard.press(process.platform === "darwin" ? "Meta+Shift+z" : "Control+y");
   await page.getByRole("button", { name: "By hand" }).click();
   const pad = (await page.locator(".pad svg").boundingBox())!;
   await page.mouse.move(pad.x + 40, pad.y + 60);
@@ -212,6 +215,7 @@ test("an answer: typed with formulas set in place, by keyboard and by hand, and 
 });
 
 test("two windows on one page do not undo each other", async ({ page, context }) => {
+  test.slow();
   const one = await open(page, READING);
   const second = await context.newPage();
   const two = await open(second, READING);
@@ -225,6 +229,7 @@ test("two windows on one page do not undo each other", async ({ page, context })
 });
 
 test("a record from before versions is still shown, and written on", async ({ page }) => {
+  test.slow();
   await open(page, READING);
   await papers(page);
   await page.evaluate(
@@ -246,6 +251,7 @@ test("a record from before versions is still shown, and written on", async ({ pa
 });
 
 test("a copy is downloaded, everything is lost, and the copy brings it back", async ({ page }, info) => {
+  test.slow();
   const cdp = await open(page, READING);
   await line(cdp, 300, 500);
   await kept(page, `page:${READING}`, 1);

@@ -1,5 +1,6 @@
 // How far a reader has come in each pile of drills, and what they answered. Kept in this browser, where
 // it can be read at once; store.ts joins it to the reader's records, and so to their account.
+import { begin } from "../diagnostics/probe.ts";
 import { drawer, reader, type Reader } from "./reader.ts";
 import { DOOR, TRAIL } from "./trail.ts";
 
@@ -58,7 +59,10 @@ export function drilled(r: Reader | null = reader): Kept {
 export function keep(change: (k: Kept) => void) {
   const k = drilled();
   change(k);
-  if (put(drawer(STORE, reader), k)) toldKept();
+  const end = begin("progress");
+  const saved = put(drawer(STORE, reader), k);
+  end?.(saved ? "ok" : "failed");
+  if (saved) toldKept();
 }
 function put(at: string, k: Kept) {
   k.log.splice(0, k.log.length - AT_HAND);

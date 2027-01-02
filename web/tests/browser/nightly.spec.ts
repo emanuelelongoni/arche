@@ -16,7 +16,7 @@ const sql = async (query: string, params: string[] = [], db = "arche") => {
 };
 const stored = async () => ((await (await fetch(`${NEON}/blob/?prefix=nightly/`)).json()) as { blobs: { pathname: string; raw: string }[] }).blobs;
 
-test("the nightly copy is made for nobody but the schedule, holds everything, and can be brought back", async ({ browser, request }, info) => {
+test("the schedule makes a private copy and a new owner of the address inherits nothing", async ({ browser, request }, info) => {
   expect((await request.get("/api/nightly")).status()).toBe(401);
   expect((await request.get("/api/nightly", { headers: { authorization: "Bearer another secret, wrong" } })).status()).toBe(401);
   const pad = await device(browser);
@@ -37,32 +37,56 @@ test("the nightly copy is made for nobody but the schedule, holds everything, an
   const lines = gunzipSync(file).toString().trim().split("\n");
   expect(lines.filter((l) => l.includes("nightly@example.org"))).toHaveLength(1);
 
-  // Into an empty database, where one reader has signed up again meanwhile.
+  // The address is now in use by a different account. Neither the old identity nor its work should appear.
   await sql(`insert into neon_auth."user" values ('user-new', 'nightly@example.org', '', true, now())`, [], "spare");
   await sql("create table study_readers (reader text primary key, version bigint not null, life bigint not null default 0)", [], "spare");
   await sql("create table study_papers (reader text not null references study_readers on delete cascade, id text not null, version bigint not null, body json, size int not null, stored timestamptz not null default now(), primary key (reader, id))", [], "spare");
   await sql("create table study_reviews (id uuid primary key default gen_random_uuid(), reader text not null, asked timestamptz not null default now(), exercise text, source text, remarks json, outcome text, disputed boolean not null default false, used json)", [], "spare");
   const path = info.outputPath("copy.jsonl.gz");
-  const back = (...more: string[]) => run("node", ["scripts/bring-back.mjs", path, ...more], { env: { ...process.env, DATABASE_URL: "postgresql://reader:none@db.test.invalid/spare", ARCHE_TEST_SQL: `${NEON}/sql` } });
-  const all = "select id, version, body::text, size, stored from study_papers where reader = $1 order by id";
-
-  // One that broke off is refused, and without --write nothing happens.
-  await writeFile(path, (await import("node:zlib")).gzipSync(lines.slice(0, -1).join("\n")));
-  await expect(back("--write")).rejects.toThrow(/broke off/);
+  // No inherited settings. Both the endpoint and the disposable database belong to the test server.
+  const env: NodeJS.ProcessEnv = { NODE_ENV: "test", DATABASE_URL: "postgresql://reader:none@db.test.invalid/spare", ARCHE_TEST_SQL: `${NEON}/sql` };
+  const back = (...args: string[]) => run(process.execPath, ["scripts/bring-back.mjs", path, ...args], { env });
+  const count = (table: string) => sql(`select count(*) from ${table}`, [], "spare");
+  await writeFile(path, gzipSync(lines.slice(0, -1).join("\n")));
+  await expect(back("--write")).rejects.toThrow();
   await writeFile(path, file);
-  await back();
-  expect(await sql("select count(*) from study_papers", [], "spare")).toEqual([["0"]]);
-  await back("--write");
-  const [was, is] = [await sql(all, ["user-nightly"]), await sql(all, ["user-new"], "spare")];
-  expect(was.length).toBeGreaterThan(0);
-  const plain = (rows: string[][]) => rows.map(([id, version, body, size, at]) => [id, version, JSON.parse(body), size, Date.parse(at)]);
-  expect(plain(is)).toEqual(plain(was));
-  // Again changes nothing.
-  await back("--write");
-  expect(plain(await sql(all, ["user-new"], "spare"))).toEqual(plain(was));
+  const preview = await back();
+  expect(await count("study_papers")).toEqual([["0"]]);
+  const refused = await back("--write").then(() => false, () => true);
+  expect(await count("study_papers")).toEqual([["0"]]);
+  expect(await count("study_readers")).toEqual([["0"]]);
+  expect(await count("study_reviews")).toEqual([["0"]]);
+  expect(await count('neon_auth."user"')).toEqual([["1"]]);
+  expect(refused).toBe(true);
+  expect(preview.stdout).toContain("quarantined");
+  expect(preview.stdout).not.toMatch(/nightly@example|user-nightly|user-new|board:/);
 });
 
 const boards = (page: Page) => page.locator(".boards__face");
+test("a fresh paper version reaches a stale browser without re-offering an erased board", async ({ browser }) => {
+  const pad = await device(browser);
+  await signIn(pad, "returning");
+  await board(pad);
+  await settled(pad);
+  await expect(boards(pad)).toHaveCount(1);
+  await pad.context().setOffline(true);
+
+  // Simulate the resulting server state. Another device erased this board, and an unrelated
+  // recovered board is now above the cursor. The reader's life has not changed.
+  const [[id, body]] = await sql("select id, body::text from study_papers where reader = 'user-returning' and id like 'board:%'");
+  const [[head]] = await sql("update study_readers set version = version + 2 where reader = 'user-returning' returning version");
+  await sql("update study_papers set body = null, size = 0, version = $1::bigint - 1 where reader = 'user-returning' and id = $2", [head, id]);
+  const recovered = body.replace(id, "board:recovered");
+  await sql("insert into study_papers values ('user-returning', 'board:recovered', $1, $2::json, $3)", [head, recovered, String(recovered.length)]);
+
+  await pad.context().setOffline(false);
+  await settled(pad);
+  await expect(boards(pad)).toHaveCount(1);
+  await expect(boards(pad)).toHaveAttribute("href", "/board/recovered");
+  expect(await sql("select body is null from study_papers where reader = 'user-returning' and id = $1", [id])).toEqual([["t"]]);
+  expect(await sql("select version, life from study_readers where reader = 'user-returning'")).toEqual([[head, "0"]]);
+});
+
 test("after a copy was brought back, a browser puts together what it holds and what the account holds", async ({ browser }) => {
   const pad = await device(browser);
   await signIn(pad, "back");

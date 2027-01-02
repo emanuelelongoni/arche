@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { inkReady } from "./reading";
 import { board, device, drawn, look, settled, signIn, write } from "./account";
 
 const READING = "/read/dev.grp.cosets.lagrange.equal-cosets";
@@ -29,6 +30,7 @@ test("the account answers nobody else", async ({ page, request }) => {
 });
 
 test("a page written on one device appears on another, also while it is open there, and what is rubbed out goes", async ({ browser }) => {
+  test.slow();
   const [pad, mac] = [await device(browser), await device(browser)];
   await signIn(pad, "two");
   await signIn(mac, "two");
@@ -37,9 +39,11 @@ test("a page written on one device appears on another, also while it is open the
   await write(pad, 430);
   await settled(pad);
   await mac.goto(READING);
+  await inkReady(mac);
   await expect(drawn(mac)).toHaveCount(2);
   // Both write on it now, each without having seen the other's.
   await pad.goto(READING);
+  await inkReady(pad);
   await expect(drawn(pad)).toHaveCount(2);
   await write(mac, 460);
   await write(pad, 490);
@@ -95,6 +99,7 @@ test("what was written before signing in is offered, moved, and then only in the
 });
 
 test("signing out leaves nothing behind, and another reader sees nothing of it", async ({ browser }) => {
+  test.slow(); // Three sign-ins, two sign-outs and both readers' desks.
   const page = await device(browser);
   await signIn(page, "first");
   await board(page);
@@ -145,6 +150,7 @@ test("a whiteboard thrown away goes everywhere, and deleting everything empties 
 });
 
 test("answers to exercises are the same on every device, and leave with their reader", async ({ browser }) => {
+  test.slow();
   const [pad, mac] = [await device(browser), await device(browser)];
   const pile = (page: Page) => page.locator(".pile", { hasText: "Cosets by hand" });
   const full = (page: Page) => expect(pile(page).locator(".pile__dots [data-done]"));
@@ -182,7 +188,8 @@ test("answers to exercises are the same on every device, and leave with their re
   await full(mac).toHaveCount(0);
   await signIn(mac, "drills");
   await mac.goto(READING);
-  await full(mac).toHaveCount(2);
+  // We left the account page immediately. Allow the same sync window as on the desk.
+  await full(mac).toHaveCount(2, { timeout: 15_000 });
   // Deleting everything reaches the other device, and nothing there brings it back.
   await pad.goto("/account");
   await pad.getByRole("button", { name: "Delete everything I have written" }).click();

@@ -1,0 +1,101 @@
+# What the text states in its own words and no atom was found to hold.
+- id: spiral-length
+  place: 'Try moredogs'
+  claim: 'Let $n \ge 3$ be an integer, $\zeta = e^{2\pi i/n}$, $z_0 \in \mathbb C$ with $|\zeta z_0 - z_0| = 1$ and $z(t) = e^{(\zeta - 1)t}z_0$. Then $z^\prime(t) = \zeta z(t) - z(t)$ and $\int_0^\infty|z^\prime(t)|\,dt = \frac1{1 - \cos(2\pi/n)}$.'
+  lean: {status: open}
+- id: tiny-steps
+  place: 'The law "Tiny steps"'
+  claim: 'For every complex $m$ by $m$ matrix $A$ one has $\bigl(1 + \frac1nA\bigr)^n \to \sum_{k\ge0}\frac{A^k}{k!}$ for $n \to \infty$.'
+  lean: {status: open}
+- id: two-pushes
+  place: 'The law "The two pushes"'
+  claim: 'Let $0 < \varepsilon < 2$ and $M = \begin{pmatrix} 1 & -\varepsilon\\ \varepsilon & 1 - \varepsilon^2\end{pmatrix}$. With $(X, Y) = M(x, y)$ one has $X^2 - \varepsilon XY + Y^2 = x^2 - \varepsilon xy + y^2$ for all real $x, y$. There is an invertible real matrix $S$ with $SMS^{-1} = \begin{pmatrix} \cos\vartheta & -\sin\vartheta\\ \sin\vartheta & \cos\vartheta\end{pmatrix}$, where $0 < \vartheta < \pi$ and $\sin\frac\vartheta2 = \frac\varepsilon2$. For $\varepsilon = 1$ one has $M^6 = 1$, and for $\varepsilon = \sqrt2$ one has $M^4 = 1$.'
+  lean: {status: open}
+- id: in-turn
+  place: 'The law "A little of each in turn"'
+  claim: 'For complex $m$ by $m$ matrices $A$ and $B$ one has $\bigl(e^{A/n}e^{B/n}\bigr)^n \to e^{A+B}$ for $n \to \infty$.'
+  lean: {status: open}
+- id: pascal
+  place: 'Try pascal'
+  claim: 'Let $m \ge 1$ and $N$ the matrix with rows and columns $0, \dots, m-1$, with the entry $i$ at $(i, i-1)$ for $1 \le i \le m-1$ and $0$ elsewhere. For every real $t$ the entry of $e^{tN}$ at $(i, j)$ is $\binom ijt^{i-j}$ for $j \le i$ and $0$ for $j > i$.'
+  lean: {status: open}
+- id: shift
+  place: 'The law "The derivative moves the curve"'
+  claim: 'For every real polynomial $f$ and all real $h, x$ one has $f(x+h) = \sum_{k\ge0}\frac{h^k}{k!}f^{(k)}(x)$ (a finite sum).'
+  lean: {status: open}
+- id: slope-from-values
+  place: 'Try slopefromvalues'
+  claim: 'Let $(\Delta f)(x) = f(x+1) - f(x)$. For every real polynomial $f$ one has $f^\prime = \sum_{k\ge1}\frac{(-1)^{k-1}}k\Delta^kf$ (a finite sum). If $f$ has degree at most $3$, then $f^\prime(0) = -\frac{11}6f(0) + 3f(1) - \frac32f(2) + \frac13f(3)$.'
+  lean: {status: open}
+- id: coins
+  place: 'The law "Coins and the second derivative"'
+  claim: 'Let $f$ be a real polynomial, $x \in \mathbb R$, $t \ge 0$, and for each $n \ge 1$ let $S_n$ be the sum of $n$ independent random variables that take each of the values $\pm\sqrt{2t/n}$ with probability $\frac12$. Then $E\,f(x + S_n) \to \sum_{k\ge0}\frac{t^k}{k!}f^{(2k)}(x)$ for $n \to \infty$.'
+  lean: {status: open}
+- id: going-round
+  place: 'The law "What is left of going round"'
+  claim: 'For complex $m$ by $m$ matrices $A$ and $B$ there is a $c$ such that for all real $s$ with $|s| \le 1$ every entry of $e^{sA}e^{sB}e^{-sA}e^{-sB} - 1 - s^2(AB - BA)$ has absolute value at most $c|s|^3$.'
+  lean: {status: open}
+- id: order-and-area
+  place: 'The law "The order costs an area"'
+  claim: 'Let $A, B$ be complex $m$ by $m$ matrices whose commutator $C = AB - BA$ commutes with $A$ and with $B$. Then $e^Ae^B = e^{A+B+\frac12C}$. Let $x_1, y_1, \dots, x_k, y_k \in \mathbb R$ with $\sum x_i = \sum y_i = 0$, and $q = \frac12\sum_{i<j}(x_iy_j - y_ix_j)$. Then $e^{x_1A+y_1B}\cdots e^{x_kA+y_kB} = e^{qC}$.'
+  lean: {status: open}
+- id: one-round
+  place: 'Try round'
+  claim: 'For $A = \begin{pmatrix} 0 & 1\\ 1 & 0\end{pmatrix}$, $B = \begin{pmatrix} 0 & 1\\ -1 & 0\end{pmatrix}$ and real $a$ one has $\det(e^{aB}e^{aA}) = 1$ and $\operatorname{tr}(e^{aB}e^{aA}) = 2\cos a\cosh a$.'
+  lean: {status: open}
+- id: held-or-lost
+  place: 'The law "Held or lost"'
+  claim: 'Let $M$ be a real $2$ by $2$ matrix with $\det M = 1$ and $\tau = \operatorname{tr}M$. If $|\tau| < 2$, then for every $z \in \mathbb R^2$ the set $\{M^kz : k \ge 0\}$ is bounded. If $|\tau| > 2$, there is a $z \in \mathbb R^2$ for which $\{M^kz : k \ge 0\}$ is not bounded.'
+  lean: {status: open}
+- id: cos-cosh
+  place: 'Try heldorlost'
+  claim: '$0 < \cos a\cosh a < 1$ for $0 < a < \frac\pi2$, and $\cos 3\cosh 3 < -1$.'
+  lean: {status: open}
+- id: two-good-laws
+  place: 'Try goodgood'
+  claim: 'Let $A = \begin{pmatrix} 0 & 2\\ -\frac12 & 0\end{pmatrix}$ and $B = \begin{pmatrix} 0 & \frac12\\ -2 & 0\end{pmatrix}$. Then $e^{2\pi A} = e^{2\pi B} = 1$ and $e^{\frac\pi2A}e^{\frac\pi2B} = \begin{pmatrix} -4 & 0\\ 0 & -\frac14\end{pmatrix}$.'
+  lean: {status: open}
+- id: two-counts
+  place: 'The law "Two counts"'
+  claim: 'Let $0 \le a \le 1$ and $0 \le b \le 1$. There are real $\alpha, \beta \ge 0$ with $\exp\begin{pmatrix} -\alpha & \alpha\\ \beta & -\beta\end{pmatrix} = \begin{pmatrix} 1-a & a\\ b & 1-b\end{pmatrix}$ if and only if $a + b < 1$.'
+  lean: {status: open}
+- id: changing-rates
+  place: 'Try varying'
+  claim: 'Let $k \ge 1$ and $\alpha_i, \beta_i \ge 0$ for $1 \le i \le k$, and let $\begin{pmatrix} 1-a & a\\ b & 1-b\end{pmatrix}$ be the product of the matrices $\exp\begin{pmatrix} -\alpha_i & \alpha_i\\ \beta_i & -\beta_i\end{pmatrix}$ for $i = 1, \dots, k$. Then $a + b < 1$.'
+  lean: {status: open}
+- id: no-zeros
+  place: 'Try zeros'
+  claim: 'There is no real $3$ by $3$ matrix $G$ with $g_{ij} \ge 0$ for $i \ne j$ and $e^G = \begin{pmatrix} \frac12 & \frac12 & 0\\ 0 & \frac12 & \frac12\\ \frac12 & 0 & \frac12\end{pmatrix}$.'
+  lean: {status: open}
+- id: open-at-once
+  place: 'The section "Between two counts"'
+  claim: 'Let $G$ be a real $m$ by $m$ matrix with $g_{ij} \ge 0$ for $i \ne j$. For all $i, j$ the entry of $e^{tG}$ at $(i, j)$ is either positive for all $t > 0$ or $0$ for all $t > 0$.'
+  lean: {status: open}
+- id: even-motion
+  place: 'The law "Every even motion has a law"'
+  claim: 'Let $S : [0, \infty) \to M_m(\mathbb C)$ be continuous with $S(0) = 1$ and $S(s+t) = S(s)S(t)$ for all $s, t \ge 0$. Then there is exactly one $A \in M_m(\mathbb C)$ with $S(t) = e^{tA}$ for all $t \ge 0$.'
+  lean: {status: open}
+- id: step-size
+  place: 'Try stepsize'
+  claim: 'Let $n \ge 2$ be even, $r > 0$, and on $\mathbb R^{\mathbb Z/n}$ let $(Fu)_j = u_j + r(u_{j-1} - 2u_j + u_{j+1})$. For $u_j = (-1)^j$ one has $Fu = (1 - 4r)u$, and $F^ku \to 0$ for $k \to \infty$ if and only if $r < \frac12$.'
+  lean: {status: open}
+- id: two-kinds-of-steps
+  place: 'Try implicit'
+  claim: 'For $w \ge 0$ real: $(1 - \frac wn)^n \to e^{-w}$ and $(1 + \frac wn)^{-n} \to e^{-w}$ for $n \to \infty$, and $0 < (1 + \frac wn)^{-n} \le 1$ for every $n \ge 1$. For a fixed $n \ge 1$ the number $|1 - \frac wn|^n$ tends to infinity for $w \to \infty$.'
+  lean: {status: open}
+- id: any-four-dogs
+  place: 'Try parallelogram'
+  claim: 'Let $z_1, \dots, z_4 : [0, \infty) \to \mathbb C$ be differentiable with $z_j^\prime = z_{j+1} - z_j$, where $z_5 = z_1$. Then $z_1 + z_2 + z_3 + z_4$ is constant, $|z_1 - z_2 + z_3 - z_4|$ at the time $t$ is $e^{-2t}$ times its value at the time $0$, and $|z_1 - z_3|^2 + |z_2 - z_4|^2$ at the time $t$ is $e^{-2t}$ times its value at the time $0$.'
+  lean: {status: open}
+- id: projection
+  place: 'Try projection, part (a)'
+  claim: 'Let $P$ be a complex $m$ by $m$ matrix with $P^2 = P$. Then $e^{tP} = 1 + (e^t - 1)P$ for all real $t$.'
+  lean: {status: open}
+- id: two-neighbours
+  place: 'Try sumofneighbours'
+  claim: '$F = x^3 - \frac32x^2 + \frac14$ is the only real polynomial with $F(x) + F(x+1) = 2x^3$ for all real $x$.'
+  lean: {status: open}
+- id: back-to-one
+  place: 'Try backtozero'
+  claim: '(a) If $A$ is a complex $m$ by $m$ matrix with $A^k = 0$ for some $k$ and $e^A = 1$, then $A = 0$. (b) $\exp\begin{pmatrix} 0 & -2\pi\\ 2\pi & 0\end{pmatrix} = 1$. (c) If $A$ is a real symmetric matrix with $e^A = 1$, then $A = 0$.'
+  lean: {status: open}

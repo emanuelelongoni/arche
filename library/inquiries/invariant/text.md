@@ -138,7 +138,7 @@ So for an operator of the plane to keep a line is usual, but not certain. For la
 # Where the turns run out
 @ When is there certainly a kept line?
 
-Kick a ball with the centre resting at its place, so that it turns somehow. Then turn it again about another axis. At the end there is always an axis about which it has turned once. In the plane nothing like this is true. Why in space?
+Hold a ball by its centre and turn it about some axis, then about another one, and so on. However often you do this, at the end one single turn about one axis would have brought it there. In the plane nothing like this is true. Why in space?
 
 :::try oddline
 Let $n$ be odd. Show that each operator on a real space of dimension $n$ keeps a line.

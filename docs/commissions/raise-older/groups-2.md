@@ -27,6 +27,11 @@ This lane holds the tool folders `grp-homs`, `grp-order`, `grp-permutations`, wh
 - `dev.alg.closure.from-relation.who-speaks-what` (6) What happens if one asks for everything that fits, and then asks back?
 - `dev.alg.closure.models-laws.two-lists` (2) Which laws hold in all models of given laws, and which models have all laws of given ones?
 - `dev.alg.closure.adjoint-exists.how-many-coffees` (0) When can a map be undone as well as possible?
+
+## Last
+
+No other reading of the plan rests on these, now or later.
+
 - `dev.alg.closure.pol-inv.a-reason-for-every-no` (0) Is there always a reason why an operation cannot be built?
 - `dev.grp.order.algebraic-closure-operator.who-is-responsible` (0) Which closures come from operations?
 - `dev.grp.permutations.average-number-of-cycles.hundred-boxes` (0) How many cycles has a permutation on average?

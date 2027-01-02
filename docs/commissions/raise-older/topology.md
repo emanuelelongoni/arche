@@ -34,6 +34,11 @@ This lane holds the tool folders `top-filters`, `top-nearness`, `top-built`, `to
 - `dev.top.sheaves.exact.around-the-lamp` (3) Where is surjectivity lost?
 - `dev.top.choices.classes.paper-rings` (2) What do all local solutions together make?
 - `dev.top.sheaves.partition.everybody-gives-way` (1) When is there nothing to obstruct?
+
+## Last
+
+No other reading of the plan rests on these, now or later.
+
 - `dev.top.filters.extend.settling-down` (0) What does "equally close everywhere" mean without a distance?
 - `dev.top.filters.unordered-sums.no-first-term` (0) What is a sum without an order?
 - `dev.top.nearness.preorders.arrows-between-points` (0) What is a topology on a finite set?

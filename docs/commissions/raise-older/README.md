@@ -5,28 +5,28 @@ Twenty-one lanes, one session each. Together they hold the 427 mathematical read
 | Test | Lane | Readings | First | Second | Starts with |
 |---:|---|---:|---:|---:|---|
 | 1 | [groups-3](groups-3.md) | 21 | 5 | 8 | `dev.grp.cosets.lagrange.equal-cosets` |
-| 1 | [linear-1](linear-1.md) | 15 | 10 | 2 | `dev.lin.spaces.span.what-is-reached` |
+| 1 | [linear-1](linear-1.md) | 15 | 10 | 3 | `dev.lin.spaces.span.what-is-reached` |
 | 1 | [numbers](numbers.md) | 19 | 0 | 7 | `dev.nt.division.linear-equation.reached-from-two` |
 | 2 | [linear-2](linear-2.md) | 20 | 9 | 1 | `dev.lin.det.sign.two-squares` |
 | 2 | [analysis-1](analysis-1.md) | 23 | 9 | 8 | `dev.ana.deriv.mean-value.two-cameras` |
 | 2 | [rings-1](rings-1.md) | 20 | 5 | 8 | `dev.ring.quotient.kill.what-else-is-zero` |
 | 2 | [fields](fields.md) | 16 | 0 | 13 | `dev.fld.extensions.finite-domain.room-to-divide` |
-| 2 | [sets](sets.md) | 21 | 5 | 6 | `dev.set.numbers.recursion.postman` |
-| 2 | [categories](categories.md) | 22 | 0 | 4 | `dev.cat.products.arrows.one-after-another` |
+| 2 | [sets](sets.md) | 21 | 5 | 9 | `dev.set.numbers.recursion.postman` |
+| 2 | [categories](categories.md) | 22 | 0 | 8 | `dev.cat.products.arrows.one-after-another` |
 | 2 | [topology](topology.md) | 27 | 3 | 13 | `dev.top.nearness.touching.from-outside` |
-| 2 | [pictures](pictures.md) | 26 | 0 | 11 | `dev.geo.between.hull.the-dog-is-home` |
-| 3 | [groups-1](groups-1.md) | 22 | 6 | 6 | `dev.grp.foundations.units-of-a-monoid.undo` |
+| 2 | [pictures](pictures.md) | 26 | 0 | 14 | `dev.geo.between.hull.the-dog-is-home` |
+| 3 | [groups-1](groups-1.md) | 22 | 6 | 7 | `dev.grp.foundations.units-of-a-monoid.undo` |
 | 3 | [groups-2](groups-2.md) | 18 | 6 | 5 | `dev.grp.homs.kernel.which-subgroups` |
 | 3 | [groups-4](groups-4.md) | 16 | 0 | 7 | `dev.grp.products.complement.transversal-subgroup` |
 | 3 | [groups-5](groups-5.md) | 14 | 1 | 7 | `dev.grp.actions.coset-action.every-transitive-action` |
 | 3 | [groups-6](groups-6.md) | 20 | 0 | 4 | `dev.grp.sylow.existence.full-power-subgroup` |
-| 3 | [linear-3](linear-3.md) | 19 | 1 | 7 | `dev.lin.invariant.lines.ten-times` |
-| 3 | [linear-4](linear-4.md) | 21 | 1 | 10 | `dev.grp.actions.torsor.points-without-origin` |
-| 3 | [analysis-2](analysis-2.md) | 23 | 0 | 11 | `dev.ana.exchange.limits.syrup-and-water` |
-| 3 | [rings-2](rings-2.md) | 26 | 0 | 5 | `dev.ring.factors.associates.forgetting-units` |
-| 3 | [rings-3](rings-3.md) | 18 | 0 | 8 | `dev.ring.points.first.what-is-a-value` |
+| 3 | [linear-3](linear-3.md) | 19 | 1 | 8 | `dev.lin.invariant.lines.ten-times` |
+| 3 | [linear-4](linear-4.md) | 21 | 1 | 11 | `dev.grp.actions.torsor.points-without-origin` |
+| 3 | [analysis-2](analysis-2.md) | 23 | 0 | 12 | `dev.ana.exchange.limits.syrup-and-water` |
+| 3 | [rings-2](rings-2.md) | 26 | 0 | 6 | `dev.ring.factors.associates.forgetting-units` |
+| 3 | [rings-3](rings-3.md) | 18 | 0 | 12 | `dev.ring.points.first.what-is-a-value` |
 
-The number beside a reading is its **load**: how many written readings rest on it, directly or through others. So the lanes raise by load. **First** are the 61 readings with a load of at least 100, where students begin. **Second** are the 151 with a load of at least 10.
+The number beside a reading is its **load**: how many written readings rest on it, directly or through others. So the lanes raise by load. **First** are the 61 readings with a load of at least 100, where students begin. **Second** are the 171 with a load of at least 10. Twenty of them carry fewer than ten today and at least 36 when the whole plan is written, so they are counted as 10. **Last** are the 65 on which no other reading rests, now or later. This says nothing about their worth.
 
 ## Tests before the large run
 

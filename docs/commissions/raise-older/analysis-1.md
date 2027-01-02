@@ -33,5 +33,10 @@ This lane holds the tool folders `ana-near`, `ana-deriv`, `ana-line`, `ana-serie
 - `dev.ana.cont.injective-monotone.first-arrivals` (2) When can a function be undone?
 - `dev.ana.series.stirling.pack-of-cards` (2) How is a sum compared with an integral?
 - `dev.ana.rates.swing.the-shadow-of-a-wheel` (1) Why does nearly everything swing in the same way?
+
+## Last
+
+No other reading of the plan rests on these, now or later.
+
 - `dev.ana.cont.continuous-at-irrationals.marks-everywhere` (0) How bad can a function be?
 - `dev.ana.tauberian.methods.doubling-for-ever` (0) How far can a divergent series be summed?

@@ -14,16 +14,21 @@ This lane holds the tool folders `ring-points`, `ring-spec`, `ring-splitting`, `
 - `dev.mod.sequences.ends.twice-on-four-hours` (11) What does it mean that an arrow kills exactly what arrives?
 - `dev.ring.splitting.idempotent.one-element` (11) What inside a ring shows that it is a product?
 - `dev.ring.spec.touching.what-odd-primes-know` (10) Which primes touch a given set of primes?
+- `dev.mod.sequences.graph.nine-junctions` (10) What is left over if a sequence is not exact? *Counted as 10: 3 now, 53 when the plan is written.*
+- `dev.ring.spec.radical.zero-everywhere` (10) Can a function be zero at every point and not be zero? *Counted as 10: 8 now, 50 when the plan is written.*
+- `dev.ring.points.near.around-a-prime` (10) What is left if one looks only near a prime ideal? *Counted as 10: 7 now, 46 when the plan is written.*
+- `dev.mod.sequences.short.lock-and-counter` (10) How much do the two ends of a short sequence tell about the middle? *Counted as 10: 9 now, 39 when the plan is written.*
 
 ## Third
 
-- `dev.mod.sequences.short.lock-and-counter` (9) How much do the two ends of a short sequence tell about the middle?
-- `dev.ring.spec.radical.zero-everywhere` (8) Can a function be zero at every point and not be zero?
 - `dev.mod.sequences.sections.two-small-clocks` (7) When does the middle fall apart into the two ends?
-- `dev.ring.points.near.around-a-prime` (7) What is left if one looks only near a prime ideal?
 - `dev.ring.spec.pieces.two-islands` (4) When does the space of primes fall into two pieces?
-- `dev.mod.sequences.graph.nine-junctions` (3) What is left over if a sequence is not exact?
 - `dev.mod.sequences.short-five.not-yet-right` (3) How does one follow an element through a diagram?
-- `dev.ring.interpolation.crt.three-theorems` (0) How many theorems is the theorem on remainders?
 - `dev.ring.spec.glue.three-ways` (0) Can an element be put together from fractions?
+
+## Last
+
+No other reading of the plan rests on these, now or later.
+
+- `dev.ring.interpolation.crt.three-theorems` (0) How many theorems is the theorem on remainders?
 - `dev.ring.splitting.finite.local-pieces` (0) What does a finite commutative ring fall into?

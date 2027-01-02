@@ -38,6 +38,7 @@ The method has been tried on very few texts. So it is tested on texts that it ha
 | 2 | 8 | 8 | three of them |
 | 3 | 10 | 21 | three of them |
 
+- After test 1, its three lanes work in [what a second check still found](test-1-findings.md), before they make another reading.
 - In tests 1 and 2 each lane that starts makes the one reading named in the table and then waits. In test 3 the ten new lanes do the same, and the other eleven make the next reading of their lists.
 - **The next test starts only with the owner's word.** What a test asks, when it is passed, how the three pages for the owner are chosen and how a finished group of readings is judged during the large run stands in [Two loops](../../quality/loops.md).
 - Nothing in the checklist or the briefs changes during a test. Between two tests, one session that raises no text makes the next version from the notes, and every lane merges it before its next reading. After test 3 the method stays as it is.

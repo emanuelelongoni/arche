@@ -16,7 +16,7 @@ Opened on 2 January 2027. Of the preprints only the abstracts were read, and of 
 | Networks without triangles, a construction for every k | Daniel Carter, [arXiv 2611.38718](https://arxiv.org/abs/2611.38718); the question is Cherlin's, of 1993 |
 | More rows, whatever the lists are | Konstantinidis, Li and Mogavero, [arXiv 2612.33121](https://arxiv.org/abs/2612.33121) |
 
-**For the owner to decide:** the abstract of 2611.38718 says that the construction was first found by GPT-6.2 Sol. The page does not say so, because the pages say nothing about AI. One may see this as a credit that is owed.
+**The credit:** the abstract of 2611.38718 says that the construction was first found by GPT-6.2 Sol and that the paper gives a slightly simpler variant. The page says so, with the owner's yes of 2 January 2027.
 
 **Look again before this goes online:** both paragraphs of "Still open". Two of the results are announcements of November and December 2026, not reviewed.
 

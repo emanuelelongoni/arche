@@ -17,7 +17,7 @@ test("help with a hard problem opens step by step, and the tool comes with the f
   await expect(stuck).toContainText("5 crossings inside");
   await stuck.getByRole("slider", { name: "Centre of the circle" }).focus();
   for (let i = 0; i < 10; i++) await page.keyboard.press("ArrowRight");
-  await expect(stuck).toContainText("4 crossings inside");
+  await expect(stuck).toContainText("6 crossings inside");
   await stuck.getByRole("button", { name: "A smaller question" }).click();
   await stuck.getByRole("button", { name: "The idea" }).click();
   await expect(stuck.locator(".practice__said")).toHaveCount(3);

@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.heisenberg-group
+  capability: read
+  reason: It defines the group $H(\mathbb{Z})$ and the triples $(1,0,0)$ and $(0,1,0)$ in which the calculation is made.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The quantities $[x, y]$ and $[y, x]$ in the question require the commutator definition.

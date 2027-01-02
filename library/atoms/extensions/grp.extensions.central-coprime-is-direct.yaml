@@ -14,12 +14,28 @@ source:
   last: 217
 references:
 - grp.extensions.central-extension
+requires:
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: The claim concerns a central extension $E=(G,\iota,\pi)$ of $A$ by $Q$.
+- atom: grp.extensions.extension
+  capability: read
+  reason: The conclusion compares equivalence classes of extensions and equivalence with the direct-product extension.
+- atom: grp.products.complement
+  capability: read
+  reason: The theorem says that $\iota(A)$ has exactly one complement $K$ in $G$.
+- atom: grp.products.internal-direct-product
+  capability: read
+  reason: The conclusion says $G$ is the internal direct product of $\iota(A)$ and $K$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The theorem concludes $G\cong A\times Q$ and identifies the direct-product extension.
 relations:
 - relation: uses
   target: grp.extensions.schur-zassenhaus-abelian-kernel
-  reason: Proof A takes the complement from the Schur–Zassenhaus theorem and shows it is normal because
+  reason: The splitting proof takes the complement from the Schur–Zassenhaus theorem and shows it is normal because
     the kernel is central.
 - relation: uses
   target: grp.extensions.transfer-into-central-subgroup
-  reason: Proof B builds a retraction from the transfer g ↦ g^n into the central kernel, inverting its
+  reason: The transfer proof builds a retraction from the transfer g ↦ g^n into the central kernel, inverting its
     restriction to the kernel, a ↦ na, by coprimality.

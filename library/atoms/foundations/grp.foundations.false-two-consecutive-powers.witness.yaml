@@ -13,3 +13,18 @@ source:
 refutes: grp.foundations.false-two-consecutive-powers
 references:
 - grp.foundations.eg-power-laws-in-s3
+requires:
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The witness takes $n=0$, so the values at exponents $0$ and $1$ in $(ab)^0=e=a^0b^0$ and $(ab)^1=ab=a^1b^1$ come from the definition of integer powers.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The conclusion refuted here is abelianity, so the reader must know when a group is non-abelian.
+- atom: grp.foundations.eg-cycles-of-left-multiplication-in-s3
+  capability: apply
+  reason: The counterexample takes $S_3$, and this example records that $S_3$ is not abelian.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B09.lean
+  declaration: Arche.Lessons.Sol.L1.B09.two_consecutive_powers_not_abelian
+  scope: The exponent n = 0 in any group, n = 6 in S3 and n = 3 in the Heisenberg group over F3 (unitriangular matrices),
+    both non-abelian; with laws at n and n+1 every n-th power is central; the false claim fails.

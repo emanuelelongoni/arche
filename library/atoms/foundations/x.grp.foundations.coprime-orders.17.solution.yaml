@@ -17,19 +17,40 @@ source:
 solves: x.grp.foundations.coprime-orders.17
 techniques:
 - atom: tech.drop-a-hypothesis
-  citation: '[[tech.drop-a-hypothesis]]: (a) uses two hypotheses, and (b) is a witness that commutativity
-    cannot be dropped. Part (b) itself is a computation with the composition rule.'
+  citation: '[[tech.drop-a-hypothesis]]: (a) uses two hypotheses, and (b) is a witness that commutativity cannot
+    be dropped. Part (b) itself is a computation with the composition rule.'
 references:
 - grp.abelian.divisible-group
 - grp.foundations.commuting-powers
 - grp.foundations.false-square-of-product
 - grp.zoo.euclidean-plane
 - tech.drop-a-hypothesis
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: It lets the proof of (a) commute $x$ and $y^{-1}$, and part (c) identifies that commutation as the failing requirement.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: It gives $(xy^{-1})^n=x^n(y^{-1})^n$, the equality whose failure is exhibited in $K$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: It supplies $(y^{-1})^n=(y^n)^{-1}$ and reduces $x^n(y^n)^{-1}=e$ to the statement that $xy^{-1}$ has finite order.
+- atom: grp.foundations.torsion
+  capability: read
+  reason: Since $G$ is torsion-free, an element whose $n$-th power is $e$ must be $e$; in part (c) $K$ is noted to be torsion-free.
+- atom: grp.foundations.eg-glide-reflections-with-equal-squares
+  capability: apply
+  reason: It ensures that $K$ is torsion-free and supplies the elements $f_{1,0}$ and $f_{1,1}$ used in the counterexample.
 annotations:
   technique_note:
-  - '[[tech.drop-a-hypothesis]]: (a) uses two hypotheses, and (b) is a witness that commutativity cannot
-    be dropped. Part (b) itself is a computation with the composition rule.'
+  - '[[tech.drop-a-hypothesis]]: (a) uses two hypotheses, and (b) is a witness that commutativity cannot be dropped.
+    Part (b) itself is a computation with the composition rule.'
   related_uses:
   - '[[grp.zoo.euclidean-plane]]; [[grp.foundations.false-square-of-product]]; [[grp.abelian.divisible-group]],
-    where division by $n$ in an abelian group is unique exactly when the group has no element of order
-    dividing $n$ other than $e$.'
+    where division by $n$ in an abelian group is unique exactly when the group has no element of order dividing
+    $n$ other than $e$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B12.lean
+  declaration: Arche.Lessons.Sol.L1.B12.rootsAndGlides
+  scope: Uniqueness of n-th roots in every torsion-free abelian group; the glide maps of the real plane with their
+    composition rule, all solutions of both equations, and the failure in K of the step of (a), with K torsion-free.

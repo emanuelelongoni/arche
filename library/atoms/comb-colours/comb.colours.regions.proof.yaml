@@ -1,0 +1,49 @@
+id: comb.colours.regions.proof
+kind: proof
+cluster: comb-colours
+status: draft
+title: Every point directs the edges downhill
+gist: A point gives each vertex a height, the edges run downhill, and the points with the same directions form a
+  convex set.
+body: |-
+  *The argument*
+
+  *Step 1.* Each remaining point $x$ gives an acyclic orientation. Direct the edge $uv$ from $u$ to $v$ if $x_u>x_v$. Along a directed path the values decrease, so there is no directed cycle.
+
+  *Step 2.* For each acyclic orientation the set of the points that give it is convex and not empty. It consists of all $x$ with $x_u>x_v$ for each directed edge $u\to v$, and with two points it contains the segment between them. To find a point in it let $x_u$ be the largest number of vertices of a directed path that begins at $u$. If $u\to v$ is an edge, a longest path from $v$ does not contain $u$, because there is no directed cycle. So it can be continued backwards to $u$, and $x_u>x_v$.
+
+  *Step 3.* These sets are the regions. A convex set is connected, so each of them lies in one region. Two points with different orientations have an edge $uv$ for which $x_u-x_v$ has different signs. On a continuous way from the one point to the other this difference becomes $0$ somewhere, and the way meets a removed point. For the open sets here the connected components are the sets whose points can be joined by such ways. By [[comb.chromatic.reciprocity]] there are $(-1)^nP(-1)$ acyclic orientations. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.colours.regions
+requires:
+- atom: comb.chromatic.reciprocity
+  capability: apply
+  reason: It gives the number of acyclic orientations.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Each remaining point $x$ gives an acyclic orientation.
+  title: Points give orientations
+- id: s2
+  output: For each acyclic orientation the set of the points that give it is convex and not empty.
+  title: The sets are convex and not empty
+  after:
+  - s1
+- id: s3
+  output: These sets are the regions.
+  title: They are the regions
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N7Colours/Regions.lean
+  declaration: Arche.Lessons.Next.N7Colours.Regions.regions
+  scope: 'The map from the connected components of the remaining points to the acyclic orientations, which directs
+    uv from u to v if x_u > x_v, is a bijection; each region is the convex, nonempty set of the prose, and the number
+    of regions is (-1)^n P(-1). The proof follows the three steps: decreasing values along directed paths, the largest
+    number of vertices of a directed path from u as coordinate, and the sign of x_u-x_v along a continuous way.
+    The count of the acyclic orientations is taken from the certified reciprocity theorem. The case n=0 is not excluded.'

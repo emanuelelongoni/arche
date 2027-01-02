@@ -31,6 +31,16 @@ references:
 - grp.permutations.false-two-involutions-generate-sn
 - grp.zoo.dn
 - tech.realise-inside-a-concrete-group
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The construction starts from a cycle $c=(a_0\,a_1\,\dots\,a_{k-1})$, uses its support and evaluates the composite $ts=c$.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: An arbitrary permutation $\sigma$ is first written as a product of disjoint cycles before the two involutions are assembled from the cycles.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: The local factors belonging to different cycles have disjoint supports, so their commutativity allows $t_1\cdots t_r\,s_1\cdots s_r$ to be rearranged into $(t_1s_1)\cdots(t_rs_r)$.
 annotations:
   technique_note:
   - '[[tech.realise-inside-a-concrete-group]]: a $k$-cycle is modelled as the rotation $i \mapsto i +

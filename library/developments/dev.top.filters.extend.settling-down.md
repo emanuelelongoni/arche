@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-does-equally-close-mean" of the inquiry "convergence" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.filters.extend.settling-down/checks/
 mathematics: dev.top.filters.extend.settling-down/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -26,13 +28,15 @@ Let us call two integers *$k$-close* if their difference is divisible by $k$. Th
 
 So here is something that settles down and has no limit. To say this we could not speak of the neighbourhoods of *one* point. We had to compare *two* moving points with each other, and with the same measure wherever they are.
 
+::live top-filters/own-settle
+
 ## Can a topology say it?
 
 On the line the numbers $1, 2, 3, \dots$ do not settle down. Now squeeze the line into the interval from $-1$ to $1$ by the map $x \mapsto \frac x{1 + \lvert x \rvert}$. This is [a homeomorphism][^squeeze], and for the open sets nothing has changed. But the numbers $1, 2, 3, \dots$ have become $\frac 12, \frac 23, \frac 34, \dots$, and these do settle down. They come closer and closer to each other.
 
 [^squeeze]: A continuous map with a continuous inverse. [The line fits into an interval](/atom/top.nearness.squeeze)
 
-So a topology does not know what settles down. It says which points are close to $x$, for each $x$ on its own. It does not say whether $y$ is as close to $x$ as $y'$ is to $x'$. A distance knows this. But we have none that fits. Which number should say how close two integers are if a common divisor is all that we ask for?
+So a topology does not know what settles down. It says which points are close to $x$, for each $x$ on its own. It does not say whether $y$ is as close to $x$ as $y'$ is to $x'$. A distance knows this. But nobody has given us one here. We have only said when two integers are $k$-close, and to see whether $k$ divides their difference one needs no distance.
 
 What we want is a list of degrees of closeness. For each degree we want to know [which pairs of points are close to that degree][^strips]. So a degree of closeness is nothing but **a set of pairs**.
 

@@ -5,6 +5,8 @@ status: draft
 commission: reading 3 in docs/vision/maps/iteration-1.md
 checks: dev.grp.actions.orbit-map.fibres-are-cosets/checks/
 mathematics: dev.grp.actions.orbit-map.fibres-are-cosets/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.actions.action, capability: read}
   - {atom: grp.cosets.coset-equality, capability: apply}
@@ -61,6 +63,8 @@ If you have solved [linear equations][^linear], you know this habit: find one so
 [^linear]: If $Av_0 = b$, the solutions of $Av = b$ are [the vectors $v_0 + k$ with $Ak = 0$](/atom/grp.actions.eg-linear-equation-as-a-torsor). This is not only a likeness. Let each $v$ in $K^n$ move the vectors $w$ of $K^m$, by $v \cdot w = Av + w$. This is an action of the additive group $K^n$. The solutions of $Av = b$ are what carries $0$ to $b$, and the $k$ with $Ak = 0$ are what leaves $0$ alone.
 
 How many solutions are there? The map $k \mapsto hk$ from $G_x$ to $hG_x$ is undone by $h^{-1}$, so there are as many as there are elements in $G_x$. This does not depend on $y$ any more. The number of elements that carry $x$ to a given place is either zero, or the number of those that leave $x$ alone.
+
+::live grp-actions/carry
 
 :::recall guess
 This is what you guessed when you had seen only six permutations.
@@ -137,6 +141,8 @@ Let $G$ be finite. Then
 
 $$|G| = |G \cdot x| \cdot |G_x| .$$
 :::
+
+::live grp-actions/carry show=all
 
 ::drills count-orbits
 

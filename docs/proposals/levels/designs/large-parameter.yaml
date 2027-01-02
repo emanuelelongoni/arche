@@ -1,0 +1,272 @@
+title: One large number
+question: What is left of an integral when a number in it grows?
+answer: >-
+  Very little, and that is why it can be calculated. If the function under the integral is a large power, only the neighbourhood of its highest point counts, and there it looks like a bell, or like half a bell
+  or a falling exponential function if the point stands at the end. If it is a fast wave, the parts cancel, except near the places where the wave stands still. In the complex plane one may choose the path so that the
+  second case becomes the first. The corrections form a series in the powers of one over the large number. It often converges nowhere, and its first terms still calculate very well.
+belongs: >-
+  A reading belongs if a number in an integral, a sum or a differential equation tends to infinity and one asks what the leading part is and how good it is. That the limit may be exchanged with the integral is taken from the inquiry on limits and integrals.
+  Which numbers a divergent series may be given in general belongs to the series. Waves in several dimensions, and operators made from them, belong to the inquiry on curvature and waves.
+readings:
+  - id: which-place-wins
+    exists: dev.ana.asymptotics.laplace.copy-of-a-copy
+    question: Which place wins?
+    role: spine
+    answer: >-
+      The highest point of the exponent. Everything else is smaller by a factor that falls exponentially. The size of the integral is the height there times a width, and the width shrinks like one over the root of the large number. How wide it is is told by the second derivative alone.
+    opening: >-
+      A copying machine makes grey darker: a place with the brightness $b$, between $0$ and $1$, gets the brightness $b^2$ on the copy. On a long strip under a lamp the brightness is $\frac1{1+t^2}$ at the distance $t$ from the middle. Copy the strip, copy the copy, and so on, and each time measure the
+      whole light: $3.142$, $1.571$, $0.982$, $0.658$, $0.454$, $0.317$, $0.223$. The first copy has half of the light. But later copies keep $69$, $70$, $70.3$ per cent. Which number is this, and why does the lamp not matter?
+    able:
+      - find the leading part of an integral of a large power from the height and the second derivative at the highest point
+      - explain why every other place, however wide, loses against the highest one
+      - see from the order of the first derivative that is not zero how fast the width shrinks
+      - find the growth of $n!$ from its integral
+    needs:
+      derivative-first/how-well-polynomial-follow-function: Taylor's formula of order two, with the remainder as a value of the second derivative.
+      riemann-integral/what-can-calculated: The area under the bell curve.
+      limit-integral/what-three-theorems: Dominated convergence.
+    helps:
+      riemann-integral/how-sum-compared-with-integral: There $n!$ is found from a sum. Here it comes from an integral, and $\pi$ from the bell.
+    atoms: [ana.asymptotics.laplace]
+    shows:
+      proofs: [ana.asymptotics.laplace.proof]
+    leads:
+      large-parameter/top-at-the-edge: What changes if the highest point stands at the end of the interval?
+      large-parameter/moving-top: The highest point of $x^ne^{-x}$ moves with $n$. A change of units brings it to rest. Does this always work?
+      entropy/how-entropy-count: How many words have given shares of letters? The number is about $e^{nH}$, and $H$ is the highest value that remains when all else is forgotten.
+    note: >-
+      The wrong turn is that a wide hill can make up for a small lack of height. Two lamps, one wide with the height $0.99$, one narrow with the height $1$: the wide one leads at first and always loses. Let the reader guess the winner and the moment. The factor $\frac1{\sqrt2}$ is to be found by the reader from the enlargement $u=t\sqrt n$. The theorem needs an interval that is closed and bounded, so for the lamp cut the strip off and say why the rest does not matter.
+      For $n!$ put $x=nt$. Then the exponent is $\ln t-t$ on $(0,\infty)$, and the far part needs its own bound. The flat top $e^{-\lambda t^4}$ is for the reader: the width is $\lambda^{-1/4}$.
+
+  - id: top-at-the-edge
+    exists: dev.ana.asymptotics.edge.just-past-the-border
+    question: What if the highest point stands at the edge?
+    role: spine
+    answer: >-
+      Then only one side counts. If the exponent falls there with a slope, the integral is of the size one over the large number, smaller than in the middle, and all further terms can be read off from the behaviour of the other factor at the edge. This is Watson's lemma. If it begins level, one gets half of a bell.
+    opening: >-
+      Take a quantity that follows the bell curve, and suppose that somebody tells you that it has a value greater than $5$. How much greater than $5$ will it be, on average? It lies only $0.187$ higher. Beyond $10$ it is $0.098$. Whoever has passed the border by chance has hardly passed it. Why, and why is it nearly one over the border?
+    able:
+      - decide from the slope at the end which power of the large number appears
+      - write down the expansion of $\int_0^\infty f(t)e^{-\lambda t}\,dt$ from the expansion of $f$ at $0$
+      - bound the tail of the bell curve from above and from below
+    needs:
+      large-parameter/which-place-wins: The enlargement, and why the far part does not matter.
+      derivative-first/how-well-polynomial-follow-function: The expansion of a function at a point with a bound for the remainder.
+    atoms: [ana.asymptotics.edge, ana.asymptotics.watson, ana.gamma.integral]
+    shows:
+      terms: [ana.asymptotics.expansion]
+      proofs: [ana.asymptotics.edge.proof, ana.asymptotics.watson.proof]
+    leads:
+      large-parameter/when-to-stop: The series for the tail of the bell curve converges for no $x$. Then what is it good for?
+      two-ends/what-tones-make: Heat after a long time is the same question in a sum. There the smallest eigenvalue wins.
+    note: >-
+      The wrong turn is that the edge gives half of what the middle gives. This is true only where the exponent begins level. Use the tail of the bell curve all the time, by $t=x+\frac sx$. The proof of Watson's lemma has one step that surprises: the terms are integrated to infinity although the expansion holds only near $0$. Close with x.ana.asymptotics.normal-tail.
+
+  - id: when-to-stop
+    exists: dev.ana.asymptotics.watson.stop-in-time
+    question: Can a series that converges nowhere calculate a number?
+    role: spine
+    answer: >-
+      Yes, if one stops in time. For the integral of $\frac{e^{-\lambda t}}{1+t}$ the error is always smaller than the first term left out. The terms fall as long as their number is below $\lambda$, and then they grow without bound. At the smallest term the error is about as small as $e^{-\lambda}$, and it cannot be made smaller in this way.
+    opening: >-
+      What is $1-1+2-6+24-120+720-\cdots$, the sum of the factorials with changing signs? Euler asked this in all earnest and answered $0.5963$. No sum of these numbers comes near it and stays. But now give each term a power of ten: $0.1-0.01+0.002-0.0006+0.00024-\cdots$. The sums settle at $0.0915$, or so it seems. Go on adding, and after forty terms they are anywhere.
+    able:
+      - derive the series with its remainder from a finite geometric sum
+      - decide where to stop, and say how small the error can be made
+      - tell a series that converges from one that is good for large values
+    needs:
+      large-parameter/top-at-the-edge: The expansion of a Laplace integral, term by term.
+      series/which-tests-decide: That a series whose terms do not tend to zero has no value.
+      riemann-integral/how-sum-compared-with-integral: The size of $n!$, for the smallest term.
+    helps:
+      series/how-far-can-divergent-series: There a divergent series gets one value by averaging. Here one keeps the partial sums and stops.
+    atoms: [ana.asymptotics.watson]
+    shows:
+      terms: [ana.asymptotics.expansion]
+      examples: [ana.asymptotics.eg-divergent]
+    leads:
+      large-parameter/what-it-forgets: The error at the best place is about $e^{-\lambda}$. Is there something in the function that the series cannot see?
+      riemann-integral/how-sum-compared-with-integral: The corrections with the Bernoulli numbers form such a series too.
+    note: >-
+      The wrong turn is that more terms are always better. Let the reader choose the stop for $\lambda=5$ and $\lambda=10$ before any theory. The remainder is an integral with the same sign pattern, so the truth lies between two neighbouring sums. For the size of the smallest term use $n!\approx\sqrt{2\pi n}(\frac ne)^n$. The half of the last term is a better guess than the last sum, and the reader can find why:
+      in the remainder the factor $\frac1{1+t}$ stands near $t=1$.
+
+  - id: what-it-forgets
+    exists: dev.ana.asymptotics.borel.what-falls-too-fast
+    question: What does an expansion know about its function?
+    role: spine
+    answer: >-
+      The function determines all coefficients, one after the other. The coefficients do not determine the function, because everything that falls faster than every power is invisible to them. Every list of coefficients occurs, however fast it grows. One may add, multiply and integrate expansions term by term, but not differentiate them without another reason.
+    opening: >-
+      Two functions are given by all their coefficients in powers of $\frac1x$. Every coefficient of the first agrees with the one of the second, infinitely many of them, and yet the functions are different everywhere. How can that be?
+    able:
+      - calculate the coefficients of a function from limits, and prove that they are unique
+      - decide whether two functions have the same expansion
+      - construct a function with any given coefficients
+      - give a function whose expansion may not be differentiated
+    needs:
+      large-parameter/when-to-stop: The definition of an expansion, at work.
+      derivative-first/how-well-polynomial-follow-function: The function $e^{-1/x}$, which is flat at $0$ and not $0$.
+    atoms: [ana.asymptotics.borel]
+    shows:
+      terms: [ana.asymptotics.expansion]
+      proofs: [ana.asymptotics.borel.proof]
+      refutes: [ana.asymptotics.false-derivative]
+    leads:
+      holomorphic/how-rigid-such-function: A holomorphic function near a point is determined by its coefficients there. Here the point is infinity, and the function need not be holomorphic at it.
+      large-parameter/light-and-dark: One differential equation has solutions with the same coefficients. Which one is meant must be said separately.
+    note: >-
+      The wrong turn is that infinitely many coefficients must be enough. The heart is Borel's trick: let each term begin so late that it is already small. Let the reader first try to repair $\sum k!\,\lambda^{-k}$ by cutting it at a place that depends on $\lambda$, which works and has jumps. Then the switches are made smooth.
+
+  - id: moving-top
+    exists: dev.ana.asymptotics.involutions.who-is-watching
+    question: What if the highest point moves away as the number grows?
+    role: tangent
+    answer: >-
+      Then one goes with it. One finds the highest point for each $n$, enlarges there, and must follow its place so exactly that the error in the exponent tends to zero. In the count of the ways to form pairs this care gives a factor $e^{\sqrt n-1/4}$ that no rough estimate shows.
+    opening: >-
+      Twenty guests are at a party, and there is music. Some dance in pairs, the others watch. In how many ways can the evening look? For two guests there are $2$ ways, for three $4$, then $10$, $26$, $76$. For twenty there are $23\,758\,664\,096$. How does this number grow, and how many of the guests are watching in most of these pictures?
+    able:
+      - find the leading part of an integral whose highest point depends on the large number
+      - follow an exponent up to an error that tends to zero
+      - turn a count into an integral by moments of the bell curve
+    needs:
+      large-parameter/which-place-wins: The method for a highest point that stands still.
+      count-first/what-comes-next: Counting by looking at one person first gives the recursion.
+    atoms: [ana.asymptotics.involutions]
+    shows:
+      proofs: [ana.asymptotics.involutions.proof]
+    leads:
+      generating/what-names-hide: The same numbers are coefficients of $e^{x+x^2/2}$. What can one read off that function?
+      large-parameter/through-the-pass: Coefficients are integrals over circles. There the method works without a trick for each count.
+    note: >-
+      The wrong turn is to put the highest point at $\sqrt n$. The exponent is then wrong by an amount that does not tend to $0$: with $r=\sqrt n$ in place of $\sqrt n-\frac12$ the value of the exponent changes by about $\frac14$. Let the reader see the factor $e^{1/4}$ in a table. About $\sqrt n$ guests watch, by $nI_{n-1}/I_n$.
+
+  - id: what-cancels
+    exists: dev.ana.asymptotics.stationary-phase.thirteen-metres
+    question: What is left when almost everything cancels?
+    role: spine
+    answer: >-
+      The places where the phase stands still. Elsewhere a fast wave cancels itself up to a term of the size one over the large number. At a place where the phase has the derivative zero and a second derivative, a part of the size one over the root is left, turned by an eighth of a full turn.
+    opening: >-
+      Walk at a steady pace of one metre in a second, and turn as you go: after one second you turn at a rate of one degree per second, after two seconds at two degrees per second, and so on. You will walk for ever, and yet you never get further than thirteen metres from your start. In the end you circle round a point that is exactly $\sqrt{90}$ metres away, in the direction of $45$ degrees. Where do the root and the $45$ degrees come from?
+    able:
+      - tell from the phase alone which parts of an integral of a wave count
+      - calculate the leading part, with its turn by an eighth
+      - use integration by parts to bound what comes from the rest
+    needs:
+      large-parameter/which-place-wins: The enlargement near one point.
+      fourier-converge/what-partial-sum-see: That a fixed function against a fast wave tends to zero.
+      riemann-integral/what-can-calculated: Integration by parts, and the area under the bell curve.
+      holomorphic/how-rigid-such-function: Two holomorphic functions that agree on a half line are equal.
+    atoms: [ana.asymptotics.stationary-phase]
+    shows:
+      proofs: [ana.asymptotics.stationary-phase.proof]
+    leads:
+      large-parameter/curvature-alone: How much can be left if one does not know the wave, but only how it bends?
+      large-parameter/light-and-dark: What happens when two places where the phase stands still move together?
+      best-linear/enough-to-check-axes: In several variables the phase stands still where all partial derivatives are zero together, and the second derivatives form a matrix.
+    note: >-
+      The wrong turn is that a wave that is nowhere small must have a large integral. Draw the integral as a walk: the arrows $e^{i\varphi}dt$ laid one after another. The tool is the walker. The eighth of a turn is the angle of $\sqrt i$. The proof with the holomorphic parameter is short; say plainly which half of the claim it gives. Close with x.ana.asymptotics.bessel.
+
+  - id: curvature-alone
+    exists: dev.ana.asymptotics.van-der-corput.wheel-to-the-left
+    question: How far can one get if one turns more and more?
+    role: spine
+    answer: >-
+      Not far. If the direction of a walker with speed one turns at a rate that grows at least by $\mu$ in every unit of time, the walker never gets further than $8/\sqrt\mu$ from the start, however long the way is. That the rate is large is not enough: one who turns slowly eastwards and quickly westwards in each round can go as far as they like.
+    opening: >-
+      You drive at a steady speed and turn the wheel to the left, a little further in every second, and never back. How far from your start can you get in a day?
+    able:
+      - bound an integral of a wave from the first or the second derivative of its phase, with a number that does not depend on the length of the interval
+      - cut an interval where the phase is slow and balance the two parts
+      - say why the rate of turning must be monotone
+    needs:
+      large-parameter/what-cancels: The walk that belongs to an integral of a wave.
+      derivative-first/what-rules: The mean value theorem.
+    atoms: [ana.asymptotics.van-der-corput]
+    shows:
+      proofs: [ana.asymptotics.van-der-corput.proof]
+      refutes: [ana.asymptotics.false-turning]
+    leads:
+      curves/curvature-determine-curve: The steering wheel determines the road up to a motion. Here it is known only by a bound, and it still keeps the road in a disc.
+      fourier-transform/what-same-every-fourier-transform: Bounds of this kind say how fast the transform of a curved thing falls.
+    note: >-
+      The wrong turn is the refuted claim. Let the reader steer first. The bound $3/\mu$ in part (a) has three pieces, two from the ends and one from the change, and the last is where monotone is used. In part (b) the slow stretch is bounded by its length and the rest by (a). The best cut is found by the reader. The number $8$ is not the best one.
+
+  - id: through-the-pass
+    exists: dev.ana.asymptotics.saddle.twenty-steps-home
+    question: Which way leads through the pass?
+    role: spine
+    answer: >-
+      The integral of a holomorphic function does not change if the path is moved. So one leads it over the lowest pass of the absolute value. There is no cancelling near the pass, and the method of the highest point applies. In this way one finds the size of the coefficients of large powers.
+    opening: >-
+      Twenty times you may take one step to the left, one to the right, or stay. In how many of the $3^{20}$ ways do you end where you began? In $377\,379\,369$. A formula with one root gives this up to one per cent, and the way to it leads through the complex plane, over a pass between two mountains.
+    able:
+      - write a coefficient as an integral over a circle, and choose the best radius
+      - find saddles, and check that the path stays below the pass elsewhere
+      - explain why a wrong radius gives a true formula that is useless
+    needs:
+      large-parameter/which-place-wins: The highest point on a real interval.
+      holomorphic/when-does-a-round-trip-cost-nothing: The integral does not depend on the path.
+      holomorphic/where-can-it-be-largest: The absolute value has no peak, and so a point where the derivative is zero is a pass.
+      holomorphic/what-circle-know-about-inside: Coefficients as integrals over a circle.
+    atoms: [ana.asymptotics.saddle, ana.asymptotics.large-powers]
+    shows:
+      proofs: [ana.asymptotics.saddle.proof, ana.asymptotics.large-powers.proof]
+    leads:
+      large-parameter/light-and-dark: A path with two passes, and what the eye sees of it in a rainbow.
+      walks/does-it-return: The number of ways home, divided by $3^n$, is about $\frac{0.49}{\sqrt n}$. The sum of these chances is infinite, and so the walker comes home again and again.
+    note: >-
+      The wrong turn is to look for the highest point of the absolute value in the plane. There is none. The tool shows a circle with a radius to choose, the absolute value along it, and the true answer as a level. At the best radius the largest value along the circle is smallest. The theorem on large powers allows other weights, and then the best radius is not one. Do the coefficient of $z^n$ in $(1+z+z^2)^n$ in full and leave the general case to the atom.
+
+  - id: light-and-dark
+    exists: dev.ana.asymptotics.airy.inside-the-rainbow
+    question: What stands between light and dark?
+    role: tangent
+    answer: >-
+      Airy's function. On one side two places where the phase stands still give two waves that add up to stripes. On the other side there is none, and the light falls off faster than exponentially. At the border the two places meet, and one function, a solution of $y''=xy$, leads from one side to the other.
+    opening: >-
+      Look at the inner side of a bright rainbow. Often there are more bows, narrow ones, green and purple, close together. The usual drawing with the refracted rays has no place for them. It ends with a sharp border, bright on one side and dark on the other. What does the light really do at the border?
+    able:
+      - find the leading part of Airy's function on both sides
+      - explain how two waves of equal size make stripes, and calculate where the dark ones are
+      - read off from an equation where its solutions swing and where they grow or fall
+    needs:
+      large-parameter/through-the-pass: Paths over passes.
+      large-parameter/what-cancels: One place where the phase stands still, and its turn by an eighth.
+    atoms: [ana.asymptotics.airy]
+    shows:
+      proofs: [ana.asymptotics.airy.proof]
+    leads:
+      large-parameter/fast-wave-slow-medium: Far from the border one can solve the equation by a clock that runs unevenly.
+      law-of-force/how-high-the-hill: A body turns back where its energy is used up. In the quantum world the wave goes on a little behind this place, and Airy's function says how.
+    note: >-
+      The wrong turn is that the border is sharp, or that the light is brightest at the border. It is brightest a little inside. The dark places are near $-\bigl(\frac{3\pi(4k-1)}8\bigr)^{2/3}$, which is $2.32$ for the first zero $2.338$. Say that the bow of a real drop is this function up to scale only for drops that are not too small, and that this is told and not proved. Airy's work is of 1838.
+
+  - id: fast-wave-slow-medium
+    exists: dev.ana.asymptotics.liouville-green.turning-the-peg
+    question: What does a fast wave do in a medium that changes slowly?
+    role: spine
+    answer: >-
+      It keeps the quotient of its energy and its frequency. Its deflection follows the stiffness to the power minus one quarter. One sees this with a clock that runs with the phase. In its time the equation has a constant stiffness, up to a term that does not grow with the frequency.
+    opening: >-
+      A string sounds, and while it sounds somebody turns the peg, slowly, until the tone has risen by an octave. Nobody plucks it again, and we neglect that the tone dies away. Does the string swing as widely as before? Has its energy grown? The width is divided by $\sqrt2$, and the energy is doubled, whatever the hand does on the way, if it is slow and does not jerk.
+    able:
+      - write down two nearly exact solutions of a linear equation with a large parameter
+      - bound the error, uniformly in time
+      - say where the method ends, namely where the stiffness is zero
+    needs:
+      exponential/what-equation-many-derivatives-ask: The equation with constant stiffness.
+      exponential/how-linear-law-change-solved: Variation of constants.
+      first-equations/why-nearly-everything-swings: The swing and its energy.
+    atoms: [ana.asymptotics.liouville-green]
+    shows:
+      proofs: [ana.asymptotics.liouville-green.proof]
+    leads:
+      large-parameter/light-and-dark: At a place where the stiffness is zero the formula breaks down, and Airy's function takes over.
+      two-ends/which-tones: If both ends are held, the clock tells which frequencies fit, up to a small error. An uneven string sounds, far up, nearly like an even one.
+    note: >-
+      The wrong turn is that the energy stays the same because nobody plucks. The hand does work against the tension. Let the reader first try $u=a(t)\cos(\lambda S(t))$ and see which condition makes the terms with $\lambda$ cancel. That is how the power $-\frac14$ is found. A jump of the stiffness breaks the claim: at the middle of the swing or at its end the result differs.

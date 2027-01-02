@@ -26,10 +26,29 @@ references:
 - grp.linear.false-same-fixed-points-means-equivalent
 - grp.linear.points-and-hyperplanes
 - tech.count-orbits-by-averaging
+requires:
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: Part (a) averages the number of points fixed by $h \in H$, using the orbit-counting formula.
+- atom: grp.linear.points-and-hyperplanes
+  capability: apply
+  reason: Statement 2 gives that each $h$ fixes as many hyperplanes as points.
+- atom: grp.linear.points-and-hyperplanes.proof-eigenlines-of-a-matrix-and-of-its-transpose
+  capability: apply
+  reason: The general claim that a point stabiliser is a witness for (c) for every $n \ge 3$ and $q$ is taken from the proof of statement 3.
+- atom: grp.linear.eg-fano-plane-and-a-point-stabiliser
+  capability: apply
+  reason: The witness in parts (b) and (c) has orbits of sizes $1$ and $6$ on points and $3$ and $4$ on lines, and fixes no line, as computed in this example.
 annotations:
   technique_note:
   - '[[tech.count-orbits-by-averaging]].'
   related_uses:
   - Two actions with equal fixed-point counts and different orbit sizes for a subgroup is [[grp.linear.false-same-fixed-points-means-equivalent]]
-    and [[grp.actions.false-equal-fixed-point-counts-isomorphic]]; counting orbits of a subgroup from
-    the fixed points of its elements is also how necklaces are counted ([[grp.actions.necklace-count]]).
+    and [[grp.actions.false-equal-fixed-point-counts-isomorphic]]; counting orbits of a subgroup from the fixed
+    points of its elements is also how necklaces are counted ([[grp.actions.necklace-count]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B35.lean
+  declaration: Arche.Lessons.Sol.L4.B35.orbitsOnHyperplanes
+  scope: (a) for every finite field and every subgroup; (b) and (c) refuted by the stabiliser of 100 in GL_3(F_2)
+    with orbit sizes 1, 6 on points and 3, 4 on hyperplanes; and a point stabiliser fixes no hyperplane for every
+    field and n at least 3.

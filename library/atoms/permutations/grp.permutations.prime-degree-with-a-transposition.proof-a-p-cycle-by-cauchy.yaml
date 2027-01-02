@@ -2,8 +2,9 @@ id: grp.permutations.prime-degree-with-a-transposition.proof-a-p-cycle-by-cauchy
 kind: proof
 cluster: permutations
 status: draft
-body: |-
-  By orbit–stabiliser the order of the subgroup is divisible by $p$. Cauchy’s theorem gives an element of order $p$. Its disjoint cycle lengths divide $p$, and at least one is $p$, so it is a $p$-cycle. In prime degree a $p$-cycle and any transposition generate $S_p$. Both lie in the subgroup, proving equality.
+body: By orbit–stabiliser the order of the subgroup is divisible by $p$. Cauchy’s theorem gives an element of order
+  $p$. Its disjoint cycle lengths divide $p$, and at least one is $p$, so it is a $p$-cycle. In prime degree a $p$-cycle
+  and any transposition generate $S_p$. Both lie in the subgroup, proving equality.
 source:
   path: library/migration/source/blueprint/grp.permutations.yaml
   first: 676
@@ -24,3 +25,7 @@ requires:
   reason: Generate the whole symmetric group from that cycle and the given transposition.
 proves: grp.permutations.prime-degree-with-a-transposition
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Astra/PermutationsGrpPermutations1/Prime.lean
+  declaration: Arche.Lessons.Astra.PermutationsGrpPermutations1.Prime.certificate
+  scope: Orbit-stabilizer, Cauchy, a full cycle and a transposition on any set of prime cardinality

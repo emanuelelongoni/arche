@@ -42,3 +42,11 @@ requires:
 - atom: grp.linear.determinant-laws
   capability: apply
   reason: Place the two triangular matrices with diagonal entries one in the general linear group.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinBasics/NonAbelian.lean
+  declaration: Arche.Lessons.CertFour.LinBasics.NonAbelian.nonAbelian
+  scope: 'For every field F: GL_1(F) is commutative, and A -> its single entry is an isomorphism onto F^*; for n
+    >= 2, E_12(1) = I + e_12 and E_21(1) = I + e_21 are elements of GL_n(F) whose two products differ. As in the
+    atom, both products are multiplied out and differ by e_11 - e_22, whose first entry is 1. Mathlib supplies the
+    determinant of a transvection and the product rule for matrix units. The remarks after the proof (permutation
+    matrices, the count of involutions) are left out.'

@@ -22,6 +22,25 @@ references:
 - grp.classification.eg-order-21
 - grp.sylow.false-index-a-prime-not-smallest
 - tech.use-the-smallest-prime-divisor
+requires:
+- atom: grp.actions.smallest-prime-index
+  capability: apply
+  reason: The theorem requires the index to be the smallest prime dividing $|G|$; in step 3 the index $7$ is not the smallest prime dividing $21$, so it cannot be used to conclude that $P$ is normal.
+- atom: grp.cosets.index
+  capability: apply
+  reason: The false step is located by comparing the indices 7 and 3 and asking which prime is the smallest dividing 21.
+- atom: grp.zoo.affine-group-of-fp
+  capability: apply
+  reason: The witness $F_{21}$ is the group of affine maps $x\mapsto ux+v$ of $\mathbb{Z}/7$ with $u\in\{1,2,4\}$.
+- atom: grp.cosets.conjugate
+  capability: apply
+  reason: Conjugating $x\mapsto2x$ by $x\mapsto x+1$ gives $x\mapsto2x-1$, which is not a power of $x\mapsto2x$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Because a conjugate of $\langle x\mapsto2x\rangle$ lies outside it, that subgroup is not normal.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: '$F_{21}$ is not abelian, so it cannot be cyclic, showing that the conclusion of the faulty argument is false.'
 annotations:
   technique_note:
   - '[[tech.use-the-smallest-prime-divisor]]: the correct use in step 2 and the misuse in step 3 differ

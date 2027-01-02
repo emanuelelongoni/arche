@@ -23,6 +23,13 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: The proof compares elements by $x_i<x_j$ and uses that in a chain every two elements are comparable.
+- atom: grp.order.finite-poset-has-maximal
+  capability: apply
+  reason: The induction starts by choosing a maximal element $a$ of the finite partially ordered set $P$.
 proves: comb.order.dilworth
 parts:
 - id: idea

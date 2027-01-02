@@ -1,0 +1,18 @@
+id: cat.sides.false-count
+kind: refuted-claim
+cluster: cat-sides
+status: draft
+title: Add the number of squares up to m
+gist: It is claimed that the m-th number that is no square is m plus the number of squares up to m.
+body: |-
+  For every $m\ge1$ the $m$-th positive integer that is not a square is $m+\lfloor\sqrt m\rfloor$, where $\lfloor t\rfloor$ is the greatest integer that is at most $t$.
+
+  *Why it is tempting.* Up to $m$ there are $\lfloor\sqrt m\rfloor$ squares, and one has to make up for the numbers that have been struck out. The formula is right for $m=1$ and $m=2$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.sides.non-squares
+  capability: compare
+  reason: The true formula rounds to the nearest integer and not down.

@@ -21,6 +21,13 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: The proof uses the neighbours of a vertex, degrees and edges, and sums degrees over the vertices outside a chosen set.
+- atom: ana.ineq.amgm-two
+  capability: apply
+  reason: The final estimate $a(n-a)\le\frac{n^2}4$ is the two-number product bound for fixed sum $n$.
 proves: comb.graphs.mantel
 parts:
 - id: idea

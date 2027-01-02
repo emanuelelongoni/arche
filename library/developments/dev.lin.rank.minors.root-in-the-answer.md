@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-rank-seen-without-choosing" of the inquiry "rank" in docs/proposals/levels (issue 1297)
 checks: dev.lin.rank.minors.root-in-the-answer/checks/
 mathematics: dev.lin.rank.minors.root-in-the-answer/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -97,7 +99,11 @@ $$A = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 6 \\ 1 & 1 & 1 \end{pmatrix} .$$
 
 The second row is twice the first. So the determinant is $0$, and the rank is at most $2$. The part from the first two rows and the first two columns has the determinant $4 - 4 = 0$. This alone says nothing. But the rows $1, 3$ and the columns $1, 2$ give $1 - 2 = -1$. So the rank is $2$.
 
+::live lin-rank/own-parts
+
 Now look at the theorem about larger fields again. The determinants of the parts are calculated from the entries. They are the same elements, whether one thinks of them in $K$ or in $L$, and $0$ is $0$. So the rank is the same. *This is the whole second proof.*
+
+::proofs two-proofs
 
 ::drills parts
 
@@ -142,8 +148,8 @@ This was your guess about the solution with $\sqrt2$:
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Elimination never leaves the field of the entries. So the rank is the same in a larger field, and a system $Av = 0$ that has a nonzero solution there has one in the small field too.
-- The rank is the size of the largest square part with a determinant other than $0$. One such part of size $k$ proves that the rank is at least $k$. To prove that it is less than $k$, one must know that *all* parts of size $k$ have the determinant $0$.
+- Elimination can be done without leaving the field of the entries. So the rank is the same in a larger field, and a system $Av = 0$ that has a nonzero solution there has one in the small field too.
+- The rank is the size of the largest square part with a determinant other than $0$. One such part of size $k$ proves that the rank is at least $k$. One part of size $k$ with the determinant $0$ does not prove that it is less than $k$. For this *all* parts of size $k$ must have the determinant $0$.
 - "Rank at most $s$" is a system of equations for the entries. For each real matrix, small enough changes never make the rank smaller. They may make it larger.
 :::
 
@@ -176,7 +182,7 @@ Three lines in the real plane are given by the equations $a_ix + b_iy = c_i$ for
 
 (b) Show the converse: if $D = 0$, then the three lines have a common point, or they are all parallel.
 
-(c) So "to have a common point" and "to be parallel" both mean $D = 0$. Can you make one statement of the two, if you allow points of a new kind?
+(c) So $D = 0$ means: the lines have a common point, or they are parallel. Can you make one statement of the two, if you allow points of a new kind?
 +++ hint
 (b) Which column does the matrix send to $0$? Look at its last entry.
 +++

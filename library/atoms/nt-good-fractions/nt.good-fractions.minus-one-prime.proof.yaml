@@ -1,0 +1,57 @@
+id: nt.good-fractions.minus-one-prime.proof
+kind: proof
+cluster: nt-good-fractions
+status: draft
+title: The smallest solution would not be the smallest
+gist: The least solution with plus one splits into two coprime factors, and one way of splitting gives a smaller
+  solution while the other gives minus one.
+body: |-
+  *The argument*
+
+  By [[nt.approx.pell]] $x^2-py^2=1$ has solutions with $x,y\ge1$. Take the one with the least $y$.
+
+  *Step 1.* The number $x$ is odd and $y$ is even. If $x$ were even, then $y$ would be odd, and $x^2-py^2\equiv0-1\pmod4$. This is not $1$ modulo $4$. So $x$ is odd, $py^2=x^2-1$ is even, and $y$ is even.
+
+  *Step 2.* One of the numbers $\frac{x+1}2$ and $\frac{x-1}2$ is $a^2$ and the other is $pb^2$, with integers $a,b\ge1$. Their product is $p\bigl(\frac y2\bigr)^2$, they are positive, and they are coprime, because they differ by $1$. The prime $p$ divides one of them. Divide this one by $p$. Then two coprime positive integers have a square as product. By [[nt.squares.coprime-factors]] both are squares.
+
+  *Step 3.* We have $a^2-pb^2=-1$. The difference $\frac{x+1}2-\frac{x-1}2$ is $1$, so $a^2-pb^2=\pm1$. If it were $1$, then $(a,b)$ would be a solution with $b\le\frac y2<y$, against the choice of $y$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.good-fractions.minus-one-prime
+requires:
+- atom: nt.approx.pell
+  capability: apply
+  reason: There is a solution with plus one.
+- atom: nt.squares.coprime-factors
+  capability: apply
+  reason: Coprime factors of a square are squares.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number $x$ is odd and $y$ is even.
+  title: The least solution is odd and even
+- id: s2
+  output: One of the numbers $\frac{x+1}2$ and $\frac{x-1}2$ is $a^2$ and the other is $pb^2$, with integers $a,b\ge1$.
+  title: Two factors
+  after:
+  - s1
+- id: s3
+  output: We have $a^2-pb^2=-1$.
+  title: One of two cases is impossible
+  after:
+  - s2
+hypotheses:
+- hypothesis: the prime is one modulo four
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N5GoodFractions/MinusOnePrime.lean
+  declaration: Arche.Lessons.Next.N5GoodFractions.MinusOnePrime.minus_one_prime
+  scope: 'For every prime p ≡ 1 modulo 4: x²-py² = -1 has a solution in integers; the least period l of the digits
+    of √p exists and is odd; and for l = 2m-1 the number α_m is (P+√p)/Q with positive integers and p = P²+Q². The
+    proof has the three steps of the prose, with the solution of least y for plus one. The existence of that solution,
+    the squares from coprime factors, and the two consequences come from the certificates of the cited atoms.'

@@ -1,0 +1,19 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: The series stops
+  ask: Why does nothing exponential show in the motion of the ball on the ice, although its law is linear?
+  say: Its matrix $N$ satisfies $N^2 = 0$, so the series $e^{tN} = 1 + tN$ stops after two terms. The number $0$ is its only eigenvalue,
+    and $e^{0t} = 1$. So the exponential is there, but it is constant.
+- part: A number and something nilpotent
+  ask: Which functions of $t$ can occur in the solutions of a law $u' = Au$ with a constant square matrix, and why no others?
+  say: Sums of functions $t^ke^{\lambda t}$, where $\lambda$ is an eigenvalue and $k$ is smaller than the size of the matrix. Every
+    start is a sum of vectors $v$ with $(A - \lambda)^mv = 0$. For such a $v$ we have $e^{tA}v = e^{\lambda t}e^{t(A - \lambda)}v$,
+    and the second series stops.
+- part: What the exponential keeps
+  ask: Somebody tells you where every start is after one unit of time. What do you know of the law, and what not?
+  say: You know the sizes of the blocks, for on each part $e^T - e^\lambda$ is the nilpotent part of $T$ times an invertible operator
+    that commutes with it. You do not know how often everything has turned in between, because $e^{\lambda + 2\pi i} = e^\lambda$. Two
+    eigenvalues of $T$ may even become one.
+- part: A cloud of balls
+  ask: Why does one know how a real linear law changes volumes without solving it?
+  say: In a short time $h$ the map is nearly $1 + hA$, and its determinant is nearly $1 + h\operatorname{tr}A$. Steps in time multiply
+    the determinants. So $d(t) = \det e^{tA}$ satisfies $d' = d\operatorname{tr}A$ and $d(0) = 1$, and $\det e^{tA} = e^{t\operatorname{tr}A}$.

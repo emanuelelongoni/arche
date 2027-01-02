@@ -25,10 +25,36 @@ references:
 - grp.foundations.totient-sum.proof-sort-elements-by-order
 - tech.count-elements-by-order
 - tech.squeeze-a-sum
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The counting is by the order of an element, since $N_d$ denotes the number of elements whose order is $d$ and line A says that order is unique.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Line A uses that the order of each element of $G$ divides $n$, so only divisors of $n$ occur in $n=\sum_{d\mid n}N_d$.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: It gives the $d$ different powers of an element in line C and the $n$ different powers of an element of order $n$ in line G.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: Line F uses that a cyclic group of order $d$ has $\varphi(d)$ generators, which are exactly the elements of order $d$ among the powers of $a$.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The terms $\varphi(d)$ in lines F and E, and the comparison of $d$ with $\varphi(d)$ used to reject D, concern Euler's function.
+- atom: grp.foundations.totient-sum
+  capability: apply
+  reason: Line E uses $\sum_{d\mid n}\varphi(d)=n$ to compare the two sums over the divisors of $n$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]] in C and F; [[tech.squeeze-a-sum]] in E and B.'
   related_uses:
-  - These lines are Proof A of [[grp.foundations.cyclic-by-counting]] with its two lemmas written out;
-    [[grp.foundations.totient-sum.proof-sort-elements-by-order]], where the same sorting proves the identity
-    that is used here; Proof B of [[grp.abelian.finite-subgroup-of-field-cyclic]].
+  - These lines are the squeeze proof of [[grp.foundations.cyclic-by-counting]] with its two lemmas written out;
+    [[grp.foundations.totient-sum.proof-sort-elements-by-order]], where the same sorting proves the identity that
+    is used here; the few-solutions proof of [[grp.abelian.finite-subgroup-of-field-cyclic]].
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B13.lean
+  declaration: Arche.Lessons.Sol.L1.B13.sol05
+  scope: 'For every finite group with the hypothesis, the lines are stated with their dependencies: C holds, C implies
+    F, A holds, A and F imply E, E and F imply B, G holds, and B and G imply that the group is cyclic. Also the
+    falsity of line D, and for line H that the bound at d=n holds in every finite group while V4 has no element
+    of order 4. That no other order works and the remark about what D would give E are not formalised.'

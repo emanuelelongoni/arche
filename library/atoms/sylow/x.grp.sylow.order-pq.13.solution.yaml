@@ -27,6 +27,31 @@ references:
 - grp.sylow.nonabelian-order-pq-is-affine
 - grp.sylow.order-pq
 - tech.realise-inside-a-concrete-group
+requires:
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element of order $pq$ generates a cyclic subgroup of order $pq$.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: An isomorphism from $C_{pq}$ to a subgroup carries a generator to an element of order $pq$.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: Every permutation is a product of disjoint cycles, so its cycle lengths can be used to determine its order.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The order of a permutation is the least common multiple of its cycle lengths.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The solution speaks of a $p$-cycle, a $q$-cycle and of cycle lengths $1$ and $q$.
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: The classification of groups of order $pq$ identifies the non-abelian group used in part (b) and gives its element of order $q$.
+- atom: grp.sylow.affine-group-of-order-pq
+  capability: apply
+  reason: The affine group on $\mathbb{Z}/q$ is a group of permutations of $q$ elements and is the non-abelian group of order $pq$.
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: A group of permutations of the $q$ elements of $\mathbb{Z}/q$ sits inside the symmetric group on those elements.
 annotations:
   technique_note:
   - '[[tech.realise-inside-a-concrete-group]] in (b). Part (a) reads element orders off cycle types.'

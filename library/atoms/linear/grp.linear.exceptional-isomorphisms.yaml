@@ -33,6 +33,25 @@ references:
 - grp.linear.psl2-f9-is-a6
 - grp.linear.same-order-not-isomorphic
 - grp.linear.small-projective-groups-by-the-line
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The groups $GL_2(\mathbb{F}_2)$, $GL_3(\mathbb{F}_2)$ and $GL_4(\mathbb{F}_2)$ in the table are the general linear groups whose definition is needed.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The groups $SL_2(\mathbb{F}_2)$ and $SL_2(\mathbb{F}_4)$ in the table are the determinant-one groups defined there.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The entries $PGL_2(\mathbb{F}_3)$, $PSL_2(\mathbb{F}_5)$ and the other projective groups in the table are defined there.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The table identifies linear groups with $S_3$, $S_4$ and $S_5$, so the symmetric group must be understood.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The groups $A_4$, $A_5$, $A_6$ and $A_8$ in the table are the alternating groups defined there.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: It tells the reader what is asserted when the table says that one group is isomorphic to another.
 relations:
 - relation: uses
   target: grp.linear.psl-simple

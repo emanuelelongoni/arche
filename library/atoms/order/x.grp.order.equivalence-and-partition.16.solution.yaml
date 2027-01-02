@@ -25,6 +25,28 @@ references:
 - grp.order.equivalence-and-partition
 - grp.order.equivalence-from-subset
 - tech.partition-and-compare-sizes
+requires:
+- atom: grp.order.equivalence-from-subset
+  capability: read
+  reason: The theorem provides the relations $\sim_K$ and $\sim_H$ determined by $x^{-1}y$ being in $K$ and in $H$, which are compared in the first step.
+- atom: grp.order.equivalence-and-partition
+  capability: apply
+  reason: Statement 4 turns $\sim_K \subseteq \sim_H$ into the refinement of the partition into left cosets of $K$ by the partition into left cosets of $H$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The definition of left coset makes $yK$ and $yH$ the blocks whose containment and union are followed.
+- atom: grp.foundations.translations-are-bijections
+  capability: apply
+  reason: It justifies the assertion that the map $y \mapsto xy$ is a bijection of $G$ before the cosets are carried to cosets.
+- atom: grp.cosets.index
+  capability: read
+  reason: 'The index is what gives exactly $[H : K]$ left cosets of $K$ contained in $H$.'
+- atom: grp.order.kernel-of-a-map
+  capability: recognise
+  reason: Seeing $yK \mapsto yH$ as the kernel relation is what makes its classes an equivalence relation with one class for each left coset of $H$.
+- atom: grp.order.counting-by-classes
+  capability: apply
+  reason: 'Counting by classes is applied to those classes to obtain the multiplicative formula for $[G : K]$.'
 annotations:
   technique_note:
   - '[[tech.partition-and-compare-sizes]].'

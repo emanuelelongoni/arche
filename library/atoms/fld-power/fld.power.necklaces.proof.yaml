@@ -1,0 +1,71 @@
+id: fld.power.necklaces.proof
+kind: proof
+cluster: fld-power
+status: draft
+title: Two descriptions of the same orbits
+gist: One bijection turns orbits of the q-th power into orbits of a rotation, and another one turns them into irreducible
+  polynomials.
+body: |-
+  *The argument*
+
+  Let $K$ be a field that contains $F$ and has $q^n$ elements [[fld.power.one-field]]. Let $S:K\to K$ be the map $x\mapsto x^q$.
+
+  *Step 1.* The orbits of $S$ on $K$ correspond to the necklaces. Choose a generator of $K^\times$, and use the bijection of [[fld.power.digits]] between the elements of $K$ and the words of $n$ digits. Read the digits as colours of beads on a ring. The map $S$ becomes the rotation by one place. So its orbits become the orbits of the rotations, and an orbit with $d$ elements becomes a necklace with $d$ different rotations.
+
+  *Step 2.* The orbits of $S$ on $K$ correspond to the monic irreducible polynomials in $F[X]$ whose degree divides $n$, and the degree is the size of the orbit. This is part (c) of [[fld.power.orbit-polynomial]].
+
+  *Step 3.* The formula holds. The left side counts the polynomials. The right side is the number of necklaces by [[grp.actions.necklace-count]]. $\blacksquare$
+
+  *Remarks*
+
+  The bijection depends on the generator that one chooses. The numbers do not. The coordinates of [[fld.power.normal-basis]] give another bijection that turns $S$ into a rotation, and it needs no generator.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.power.necklaces
+requires:
+- atom: fld.power.one-field
+  capability: apply
+  reason: There is a field with q to the n elements over F.
+- atom: fld.power.digits
+  capability: apply
+  reason: The qth power rotates the words.
+- atom: fld.power.orbit-polynomial
+  capability: apply
+  reason: Irreducible polynomials are orbits.
+- atom: grp.actions.necklace-count
+  capability: apply
+  reason: The number of necklaces.
+relations:
+- relation: contrasts-with
+  target: fld.power.normal-basis
+  reason: There coordinates take the place of the digits of an exponent.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The orbits of $S$ on $K$ correspond to the necklaces.
+  title: Orbits and necklaces
+- id: s2
+  output: The orbits of $S$ on $K$ correspond to the monic irreducible polynomials in $F[X]$ whose degree divides
+    $n$, and the degree is the size of the orbit.
+  title: Orbits and polynomials
+- id: s3
+  output: The formula holds.
+  title: The formula
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N3Finite/PolynomialNecklaces.lean
+  declaration: Arche.Lessons.Next.N3Finite.PolynomialNecklaces.main
+  scope: For a field F with q elements and n ≥ 1 there is a bijection from the monic irreducible polynomials whose
+    degree divides n to the necklaces with n beads in q colours, and it takes degree d to exactly d different rotations;
+    the two numbers are equal, also for each divisor d of n, and the formula with Euler's function holds. As in
+    the prose, the digits with respect to a generator turn the q-th power into the rotation by one place, and the
+    orbits of the q-th power are the polynomials; the number of necklaces is cited from the certificate of grp.actions.necklace-count.
+    The remarks on the choice of the generator and on coordinates are not formalised.

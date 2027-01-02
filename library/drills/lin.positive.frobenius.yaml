@@ -1,0 +1,151 @@
+owner: lin.positive.frobenius
+piles:
+- name: which
+  title: What is left without the condition?
+  show: 2
+  note: '*Take a small example with zeros.*'
+  items:
+  - id: lin.positive.frobenius/which-diagonal
+    marks:
+      purpose: test-uniqueness
+      capability: apply
+      about:
+      - lin.positive.frobenius
+      needs: []
+      world: two populations that do not meet
+      load: 1
+    form: numbers
+    question: Let $A = \begin{pmatrix}2 & 0\\ 0 & 3\end{pmatrix}$. How many directions without negative coordinates does it keep, and what is the greatest
+      eigenvalue?
+    rows:
+    - kept directions without negative coordinates
+    - greatest eigenvalue
+    answer:
+    - 2
+    - 3
+    explanation: 'It keeps $(1, 0)$ with the eigenvalue $2$ and $(0, 1)$ with $3$, and no others, because a column with two positive coordinates changes
+      its direction. So there are two such directions with different eigenvalues, and neither has only positive coordinates. For an irreducible matrix this
+      cannot happen: there every kept column without negative coordinates belongs to $\rho$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: lin.positive.frobenius/which-feeds
+    marks:
+      purpose: read-the-arrows
+      capability: explain
+      about:
+      - lin.positive.frobenius
+      needs: []
+      world: a stock that is only fed
+      load: 1
+    form: choice
+    question: Which columns without negative coordinates does $\begin{pmatrix}1 & 1\\ 0 & 1\end{pmatrix}$ keep up to a factor?
+    options:
+    - Only the multiples of $(1, 0)$
+    - Only the multiples of $(1, 1)$
+    - All of them
+    - None
+    notes:
+    - ''
+    - It is sent to $(2, 1)$, which has another direction.
+    - This would be so for the unit matrix. Here the second coordinate is added to the first one.
+    - The general theorem promises at least one.
+    answer: 0
+    explanation: $(x, y)$ is sent to $(x + y, y)$. If $y > 0$, the second coordinate stays the same and the first one grows, so the direction changes. So
+      $y = 0$. There is a kept column, but it has a zero, because no arrow leads from the first place to the second one. The matrix is not irreducible.
+    lean:
+      status: open
+      scope: To be written.
+  - id: lin.positive.frobenius/which-zero
+    marks:
+      purpose: test-the-extreme-case
+      capability: explain
+      about:
+      - lin.positive.frobenius
+      needs: []
+      world: a matrix that ends
+      load: 1
+    form: yesno
+    question: A matrix without negative entries is not the zero matrix. Must its greatest eigenvalue $r$ be positive?
+    answer: false
+    explanation: The matrix $\begin{pmatrix}0 & 1\\ 0 & 0\end{pmatrix}$ has only the eigenvalue $0$. Its single arrow leads to a place from which nothing
+      goes on, and after two steps everything is gone. The number $r$ is positive exactly if there is a round trip. In an irreducible matrix with at least
+      two rows there always is one.
+    lean:
+      status: open
+      scope: To be written.
+- name: blocks
+  title: The matrix behind a clock
+  show: 2
+  note: '*Every arrow leads to the next hour.*'
+  items:
+  - id: lin.positive.frobenius/blocks-power
+    marks:
+      purpose: count-the-eigenvalue
+      capability: apply
+      about:
+      - lin.positive.frobenius
+      needs: []
+      world: a matrix with the period 3
+      load: 1
+    form: numbers
+    question: An irreducible matrix $A$ has the period $3$ and $\rho = 2$. What is the greatest eigenvalue of $A^3$, and how many times does $A^3$ have
+      it?
+    rows:
+    - greatest eigenvalue
+    - how many times
+    answer:
+    - 8
+    - 3
+    explanation: 'On each of the three classes $A^3$ is primitive with the Perron number $2^3 = 8$, and there it is a simple eigenvalue. So together it
+      occurs three times. One sees the same from $A$: its eigenvalues with the absolute value $2$ are $2$, $2\omega$ and $2\omega^2$ with $\omega^3 = 1$
+      and $\omega \ne 1$, and the third power of each of them is $8$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: lin.positive.frobenius/blocks-where
+    marks:
+      purpose: follow-the-hours
+      capability: apply
+      about:
+      - lin.positive.frobenius
+      needs: []
+      world: a matrix with the period 4
+      load: 1
+    form: choice
+    question: An irreducible matrix has the period $4$, with the classes $C_0, C_1, C_2, C_3$, and each arrow leads to the next class. A beginning lies
+      only in $C_3$. Where is it after $10$ steps?
+    options:
+    - In $C_1$
+    - In $C_2$
+    - In $C_3$
+    - In all four classes
+    notes:
+    - ''
+    - This is where a beginning in $C_0$ would be.
+    - It is there after $4$, $8$ or $12$ steps.
+    - It would be so without a clock. Here it is never in two classes at once.
+    answer: 0
+    explanation: 'After $8$ steps the clock has gone round twice, and the beginning lies in $C_3$ again. Two more steps lead to $C_0$ and to $C_1$. In numbers:
+      $3 + 10 = 13$, and $13$ leaves the remainder $1$ on division by $4$. Inside the class everything mixes, but the class itself is always known.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: lin.positive.frobenius/blocks-reach
+    marks:
+      purpose: test-a-power
+      capability: explain
+      about:
+      - lin.positive.frobenius
+      needs: []
+      world: a matrix with the period 2
+      load: 1
+    form: yesno
+    question: An irreducible matrix has the period $2$. Is its square irreducible, too?
+    answer: false
+    explanation: Two steps lead back into the same class. So with the square one never gets from one class to the other, and it falls into two parts that
+      do not know of each other. It is tempting to say yes, because every place can be reached in $A$. But some places can be reached only with an odd number
+      of steps, and the square makes only even numbers.
+    lean:
+      status: open
+      scope: To be written.

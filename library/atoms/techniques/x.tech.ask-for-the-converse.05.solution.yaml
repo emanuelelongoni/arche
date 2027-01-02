@@ -22,6 +22,19 @@ references:
 - grp.cosets.index-two-normal
 - tech.drop-a-hypothesis
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality would require every conjugate of $H$ to stay in $H$, but conjugating $(1\,2)$ by $(1\,3)$ gives $(2\,3) \notin H$.
+- atom: grp.cosets.index
+  capability: apply
+  reason: Since $S_3$ has six elements and $H$ has two, $H$ has index $3$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugating a permutation relabels its entries, so conjugation by $(1\,3)$ carries $(1\,2)$ to $(2\,3)$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The data sheet for $S_3$ supplies its six elements and the permutations $(1\,2)$ and $(1\,3)$ that form the witness.
 annotations:
   technique_note:
   - '[[tech.drop-a-hypothesis]], with the witness found by [[tech.search-the-small-groups-first]].'

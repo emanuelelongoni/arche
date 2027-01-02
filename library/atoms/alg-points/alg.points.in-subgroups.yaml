@@ -1,0 +1,21 @@
+id: alg.points.in-subgroups
+kind: statement
+cluster: alg-points
+status: draft
+title: Every lattice sits in the subgroups of a group
+gist: The permutations that keep each class of an equivalence relation turn a lattice of equivalence relations into
+  a lattice of subgroups.
+body: For every lattice $L$ there are a group $G$ and an injective map $\psi$ from $L$ to the subgroups of $G$ such
+  that $\psi(a\wedge b)=\psi(a)\cap\psi(b)$ and $\psi(a\vee b)$ is the subgroup that $\psi(a)$ and $\psi(b)$ generate.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: alg.points.sorting
+  capability: read
+  reason: Lattices as equivalence relations.
+relations:
+- relation: contrasts-with
+  target: grp.order.false-every-lattice-is-a-subgroup-lattice
+  reason: There the lattice should consist of all subgroups. Here it is only a part.

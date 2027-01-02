@@ -1,0 +1,58 @@
+id: x.top.functions.zero-set.solution
+kind: solution
+cluster: top-functions
+status: draft
+title: Add up countably many functions
+gist: One function for each open set, with weights that have a finite sum, is zero only on the intersection.
+body: |-
+  *The answer*
+
+  (a) to (c) hold as stated. In a metric space every closed set has the property.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. $A$ is the intersection of the open sets where $|f|<\frac1n$, for $n=1,2,\dots$
+
+  *Step 2.* Part (b) holds. Let $A=\bigcap_nU_n$ with $U_n$ open. The sets $A$ and $X\setminus U_n$ are closed and disjoint. By [[top.functions.normal-tests]] (c) there is a continuous $f_n:X\to[0,1]$ that is $0$ on $A$ and $1$ outside $U_n$. The series $f=\sum_n2^{-n}f_n$ converges uniformly, so $f$ is continuous, with values in $[0,1]$. It is $0$ on $A$. A point $x\notin A$ is outside some $U_n$, and $f(x)\ge2^{-n}$.
+
+  *Step 3.* Part (c) holds. Let $f$ and $g$ be functions as in (b) for $A$ and for $B$. They have no common zero. So $\frac f{f+g}$ is continuous. It is $0$ exactly where $f=0$, and $1$ exactly where $g=0$.
+
+  *Step 4.* In a metric space every closed set $A$ is an intersection of countably many open sets. The set $U_n$ of all points at a distance less than $\frac1n$ from some point of $A$ is open, as a union of balls. A point that lies in all $U_n$ is in the closure of $A$, which is $A$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.functions.zero-set
+requires:
+- atom: top.functions.normal-tests
+  capability: apply
+  reason: For each open set around A there is a function that is 0 on A and 1 outside.
+- atom: top.compact.urysohn-metric
+  capability: recognise
+  reason: The formula of (c) is the one used there with distances.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Zeros are countable intersections
+- id: s2
+  output: Part (b) holds.
+  title: The sum of the functions
+- id: s3
+  output: Part (c) holds.
+  title: Two sets at once
+  after:
+  - s2
+- id: s4
+  output: In a metric space every closed set $A$ is an intersection of countably many open sets.
+  title: Metric spaces
+lean:
+  path: lean/Arche/Lessons/Next/N4Functions/ZeroSet.lean
+  declaration: Arche.Lessons.Next.N4Functions.ZeroSet.solution
+  scope: Parts (a) to (c) for normal spaces and part (d) for metric spaces, with the weighted series, the quotient
+    f/(f+g) and the unions of balls of the prose. The open sets are numbered from 0, so the weights are 2^-(n+1)
+    and the radii 1/(n+1).

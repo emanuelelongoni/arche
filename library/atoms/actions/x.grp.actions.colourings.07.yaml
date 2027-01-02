@@ -18,3 +18,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.actions.colouring-action
+  capability: read
+  reason: The objects to be counted are functions on the faces with colours, which is the notion of colouring used throughout the question.
+- atom: grp.actions.eg-cube-rotations
+  capability: read
+  reason: The phrase up to rotation refers to the rotations of space carrying a cube to itself, whose action on its faces is the symmetry considered.

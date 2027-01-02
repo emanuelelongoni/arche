@@ -1,0 +1,40 @@
+id: alg.points.eg-sixteen
+kind: example
+cluster: alg-points
+status: draft
+title: Sixteen things to say about the weather
+gist: With two letters there are sixteen sentences up to provable equivalence, and with n letters two to the power
+  two to the n.
+body: |-
+  Let $P$ have $n\ge1$ letters. There are $2^n$ valuations, and a formula has a table with $2^n$ rows.
+
+  *Equal tables.* If $A$ and $B$ have the same table, then $A\to B$ and $B\to A$ are true for all valuations. By [[alg.points.theories]] both can be derived, so $[A]=[B]$. Conversely equivalent formulas have the same table.
+
+  *All tables.* The formula $A\to\neg B$ is false only if both are true. By [[alg.laws.boolean-operations]] every table can be composed from this one operation. So there are $2^{2^n}$ classes. For $n=1$ these are $4$ and for $n=2$ they are $16$.
+
+  *Two letters.* Let $p$ say that it rains and $q$ that it is windy. The sentence $(p\to q)\vee(q\to p)$ is true in all four rows. So its class is $1$, although neither $p\to q$ nor $q\to p$ can be proved. The class of $p$ is neither $1$ nor $0$, since $p$ is true in two rows. The smallest classes above $0$ are the four complete reports $p\wedge q$, $p\wedge\neg q$, $\neg p\wedge q$ and $\neg p\wedge\neg q$. They correspond to the four points.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: alg.points.sentences
+  capability: apply
+  reason: The algebra of sentences and its ultrafilters.
+- atom: alg.points.theories
+  capability: apply
+  reason: What is true for all valuations can be derived.
+- atom: alg.laws.boolean-operations
+  capability: apply
+  reason: Every table of zeros and ones belongs to a formula.
+relations:
+- relation: illuminates
+  target: alg.points.sentences
+  reason: The finite case.
+lean:
+  path: lean/Arche/Lessons/Next/N9Points/Sentences.lean
+  declaration: Arche.Lessons.Next.N9Points.Sentences.sixteen
+  scope: 'For a finite set of letters that is not empty: the number of the rows, equal tables, all tables (from
+    the certificate of alg.laws.boolean-operations), and the number of the classes, with 4 and 16. For rain and
+    wind all sentences of the example: the classes that are smallest above 0 are those of the four reports, each
+    report is true in exactly one row, and in each row exactly one report is true.'

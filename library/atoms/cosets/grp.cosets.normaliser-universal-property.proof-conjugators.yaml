@@ -2,11 +2,11 @@ id: grp.cosets.normaliser-universal-property.proof-conjugators
 kind: proof
 cluster: cosets
 status: draft
-body: The identity fixes H. If x and y fix H by conjugation, then (xy)H(xy)⁻¹ = x(yHy⁻¹)x⁻¹ = H. Conjugating
-  xHx⁻¹ = H by x⁻¹ shows that x⁻¹ also fixes H. Hence N_G(H) is a subgroup. For h in H, conjugation by
-  h and its inverse preserve H by closure, so H is contained in N_G(H). For H ≤ K ≤ G, normality in K
-  says precisely that every k in K fixes H, which is the inclusion K ≤ N_G(H). Taking K equal to the normaliser
-  proves maximality. Taking K = G gives the last equivalence.
+body: The identity fixes H. If x and y fix H by conjugation, then (xy)H(xy)⁻¹ = x(yHy⁻¹)x⁻¹ = H. Conjugating xHx⁻¹
+  = H by x⁻¹ shows that x⁻¹ also fixes H. Hence N_G(H) is a subgroup. For h in H, conjugation by h and its inverse
+  preserve H by closure, so H is contained in N_G(H). For H ≤ K ≤ G, normality in K says precisely that every k
+  in K fixes H, which is the inclusion K ≤ N_G(H). Taking K equal to the normaliser proves maximality. Taking K
+  = G gives the last equivalence.
 source:
   path: lessons/groups/cosets/08-normal-subgroups.md
   first: 270
@@ -24,3 +24,11 @@ requires:
   reason: Identity, products and inverses are checked for the set of normalising elements.
 proves: grp.cosets.normaliser-universal-property
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/NormalisersAndClosures.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.NormalisersAndClosures.normaliser_universal
+  scope: For any subgroup H of any group, the set of g with gHg⁻¹ = H is a subgroup containing H, an intermediate
+    subgroup K has H normal in it exactly when K lies in this subgroup, it is the greatest subgroup containing H
+    in which H is normal, and H is normal in G exactly when it is all of G. The subgroup axioms are checked by composing
+    and inverting conjugations as in the prose, and normality in K is turned into equality of H with its conjugates
+    by using k and its inverse. Mathlib's normaliser is not used.

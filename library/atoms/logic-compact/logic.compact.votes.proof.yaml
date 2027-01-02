@@ -1,0 +1,48 @@
+id: logic.compact.votes.proof
+kind: proof
+cluster: logic-compact
+status: draft
+title: Supersets, the empty set and one voter
+gist: The two rules give all four properties of an ultrafilter, and in a finite set the smallest winning set is
+  one voter.
+body: |-
+  *The argument*
+
+  *Step 1.* If $A\in\mathcal D$ and $A\subseteq B$, then $B\in\mathcal D$. We have $A\cap B=A\in\mathcal D$, and (1) gives $B\in\mathcal D$.
+
+  *Step 2.* The family $\mathcal D$ is an ultrafilter. By (1) it contains with $A$ and $B$ also $A\cap B$. By (2) exactly one of $A$ and $I\setminus A$ is in $\mathcal D$. If $\varnothing$ were in $\mathcal D$, then so would be $I=I\setminus\varnothing$ by Step 1, against (2).
+
+  *Step 3.* An ultrafilter satisfies (1) and (2). In (1) one direction is a property of ultrafilters, and the other holds since $A$ and $B$ contain $A\cap B$. For (2), $A$ and $I\setminus A$ cannot both be in it, since their intersection $\varnothing$ is not, and one of them is.
+
+  *Step 4.* Part (b) holds. By (1) the intersection $D$ of all finitely many sets in $\mathcal D$ is in $\mathcal D$. So it is not empty. Let $d\in D$. Then every set in $\mathcal D$ contains $d$. Conversely let $d\in A$. Then $I\setminus A$ does not contain $d$, so it is not in $\mathcal D$, and $A\in\mathcal D$ by (2). $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.compact.votes
+requires:
+- atom: top.compact.ultrafilter
+  capability: compare
+  reason: The four properties.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $A\in\mathcal D$ and $A\subseteq B$, then $B\in\mathcal D$.
+  title: Larger sets win too
+- id: s2
+  output: The family $\mathcal D$ is an ultrafilter.
+  title: The other properties
+- id: s3
+  output: An ultrafilter satisfies (1) and (2).
+  title: Ultrafilters satisfy the rules
+- id: s4
+  output: Part (b) holds.
+  title: Finitely many voters
+lean:
+  path: lean/Arche/Lessons/Next/N8Compact/Votes.lean
+  declaration: Arche.Lessons.Next.N8Compact.Votes.votes
+  scope: 'Parts (a) and (b), with an ultrafilter as in Mathlib, by the four steps of the prose. The remarks of the
+    statement are included: the rules for "and" and "not" of sentences, where a sentence is given by the votes on
+    it, and that the majority of three voters violates (1).'

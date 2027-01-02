@@ -11,3 +11,10 @@ source:
   first: 387
   last: 395
 references: []
+requires:
+- atom: grp.cosets.eg-residue-classes
+  capability: read
+  reason: The claim writes $[x]_m$ and $[x]_n$, so the reader needs to know what a residue class of an integer is.
+- atom: grp.order.well-defined-map
+  capability: read
+  reason: The assertion that $[x]_m \mapsto [x]_n$ defines a map on classes is exactly a question about independence of the representative.

@@ -3,7 +3,7 @@ kind: proof
 cluster: solvable
 status: draft
 body: |-
-  **Proof B of the closure theorem: intersect, project and splice an abelian series.**
+  **Proof of the closure theorem: intersect, project and splice an abelian series.**
 
   *Idea.* Work with any abelian series, not the derived series. Intersecting its terms with a subgroup gives factors that are subgroups of the old factors; taking images gives factors that are quotients of the old factors; and a series of $G/N$, lifted to $G$, followed by a series of $N$, is a series of $G$. These are the operations of the two cases at the start of the lesson.
 
@@ -57,10 +57,21 @@ references:
 - grp.solvable.derived-length-and-abelian-series
 annotations:
   uses_note:
-  - '[[grp.homs.second-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.correspondence]],
-    [[grp.homs.third-isomorphism]], [[grp.series.subnormal-subgroup]], and (F2) for the derived lengths.'
+  - '[[grp.homs.second-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.correspondence]], [[grp.homs.third-isomorphism]],
+    [[grp.series.subnormal-subgroup]], and (F2) for the derived lengths.'
   packaging:
   - 'Direct: an explicit series is built in each part.'
+techniques:
+- atom: tech.restrict-and-project-a-series
+  citation: An abelian series of $G$ is intersected with $H$, or its terms are mapped by $f$. The new factors are
+    subgroups or quotients of the old ones, up to isomorphism, so they stay abelian.
+  distance: 1
+  span: whole
+- atom: tech.assemble-from-normal-subgroup-and-quotient
+  citation: An abelian series of $G/N$ is lifted to a chain from $G$ down to $N$. A series of $N$ is put after it,
+    and together they form an abelian series of $G$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.homs.second-isomorphism
   capability: apply
@@ -77,3 +88,12 @@ requires:
 - atom: grp.solvable.derived-length-and-abelian-series
   capability: apply
   reason: Convert the resulting abelian series lengths into the claimed bounds on derived length.
+lean:
+  path: lean/Arche/Lessons/Solvable/ClosureByAbelianSeries.lean
+  declaration: Arche.Lessons.Solvable.ClosureByAbelianSeries.closure_properties
+  scope: 'The whole statement for an arbitrary group, finite or not: subgroups, images under homomorphisms to any
+    group, quotients, extensions, the equivalence, and all bounds on derived length. As in the text, an abelian
+    series is intersected with H (second isomorphism theorem), projected, or spliced from series of G/N and N, and
+    its length bounds the derived length. Solvable is Mathlib''s condition that some term of the derived series
+    is trivial; its equivalence with the existence of an abelian series, which the text cites, is proved in the
+    same file (solvable_iff, derivedLength_le, exists_abSeries).'

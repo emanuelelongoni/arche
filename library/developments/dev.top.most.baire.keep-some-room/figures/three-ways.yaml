@@ -1,0 +1,52 @@
+# Three arguments for a point on none of the lines y = ax + b with rational a and b (web/lib/proofmap.ts). A strut from below
+# says that the statement above uses the one below.
+alt: >-
+  Three arguments that some point of the plane lies on no line y = ax + b with rational a and b, drawn as three stems. The first names a point and uses
+  that three square roots are irrational. The second counts the points of one vertical line. The third puts discs into each other. The last two use that the lines can be put on a list.
+caption: 'The first argument serves for these lines only. The second serves for sets that all meet one and the same vertical line only in the points of a list. The third serves for every list of closed sets without a disc.'
+height: {wide: 640, narrow: 760}
+ground: {wide: 520, narrow: 616}
+rooms:
+  goal:
+    text: 'some point lies on none<br>of the lines'
+    wide: [50, 48, 44, 84]
+    narrow: [50, 48, 76, 84]
+    tone: goal
+  name:
+    text: '**A name**<br>the point $(r, s)$ with<br>$r^2 = 2$, $s^2 = 3$'
+    wide: [15, 206, 29, 112]
+    narrow: [16, 212, 31, 150]
+  count:
+    text: '**Counting**<br>on one vertical line<br>only a list is lost'
+    wide: [49, 206, 32, 120]
+    narrow: [50, 212, 33, 156]
+  room:
+    text: '**Rooms**<br>a point in<br>all the discs'
+    wide: [84, 206, 27, 120]
+    narrow: [84, 212, 29, 140]
+  roots:
+    text: 'no fraction has the<br>square $2$, $3$ or $\tfrac32$'
+    wide: [15, 400, 29, 96]
+    narrow: [16, 450, 31, 150]
+  uncount:
+    text: 'the points of a line<br>do not fit on a list'
+    wide: [49, 400, 32, 92]
+    narrow: [50, 450, 32, 124]
+  thin:
+    text: 'a line is closed<br>and contains<br>no disc'
+    wide: [84, 400, 27, 112]
+    narrow: [84, 450, 29, 124]
+  ground:
+    text: 'the lines can be<br>put on a list'
+    wide: [67, 590, 34, 84]
+    narrow: [67, 696, 56, 88]
+    tone: ground
+struts:
+  - [name, goal, 12, -30]
+  - [count, goal, 14, 0]
+  - [room, goal, 12, 30]
+  - [roots, name, 14, 0]
+  - [uncount, count, 14, 0]
+  - [thin, room, 14, 0]
+  - [ground, count, 12, -60]
+  - [ground, room, 12, 60]

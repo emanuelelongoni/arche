@@ -26,6 +26,22 @@ references:
 - grp.pgroups.order-16-invariants
 - grp.pgroups.two-groups-of-maximal-class-data
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.pgroups.two-groups-of-maximal-class-data
+  capability: apply
+  reason: It gives the three involutions $z=x^4$, $y$, $zy$ of $M_{16}$ and the counts $9$, $1$, $5$, $3$ for the four families.
+- atom: grp.pgroups.cyclic-maximal-subgroup
+  capability: apply
+  reason: It classifies a non-abelian group of order $16$ with an element of order $8$ as one of the four families.
+- atom: grp.pgroups.modular-group
+  capability: apply
+  reason: It identifies $M_{16}$ as non-abelian with its order-$8$ element $x$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: It turns the element $x$ of order $8$ into a subgroup of order $8$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It makes that subgroup have index $2$ in a group of order $16$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] for (a) and (b). For (c), none from the registry: the solution

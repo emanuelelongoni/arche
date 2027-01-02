@@ -2,13 +2,13 @@ id: ana.near.finite-dimension.proof-by-compactness
 kind: proof
 cluster: ana-near
 status: draft
-title: Vectors of fixed size cannot shrink to nothing
-gist: Vectors of fixed size in the coordinates cannot become arbitrarily short, because some of them would accumulate
-  at a vector of length zero.
+title: Vectors with absolute sum one cannot be arbitrarily short
+gist: Vectors whose coordinates have absolute sum one cannot be arbitrarily short, because a subsequence would converge
+  to such a vector of length zero.
 body: |-
   *The idea*
 
-  If (a) failed, there would be vectors with coordinates of fixed size and with lengths that tend to $0$. Bounded sequences of numbers have convergent subsequences. So some of these vectors would approach a vector that is not zero and has the length $0$.
+  If (a) failed, there would be vectors $v_1,v_2,\ldots$ whose coordinates have the absolute sum $1$ and whose lengths tend to $0$. Bounded sequences of numbers have convergent subsequences. So a subsequence of these vectors would converge to a vector that is not zero and has the length $0$.
 
   *The argument*
 
@@ -22,12 +22,27 @@ body: |-
 
   *Remarks*
 
-  The argument shows that the number $c$ exists and gives no way to compute it. It uses that bounded sequences of scalars have convergent subsequences.
+  The argument shows that the number $c$ exists, but as an argument by contradiction it gives no value for it. It uses that bounded sequences of scalars have convergent subsequences.
 source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
 proves: ana.near.finite-dimension
+techniques:
+- atom: tech.approach-and-take-the-limit
+  citation: If the inequality failed, for each $k\ge1$ there would be a vector whose coordinates have the absolute
+    sum $1$ and whose length is below $\frac1k$. A subsequence converges to a vector with the absolute sum $1$ and the
+    length $0$, which cannot exist.
+  distance: 2
+  span:
+  - s2
+- atom: tech.scale-to-size-one
+  citation: Vectors that would break the inequality are divided by the sum of the absolute values of their coordinates.
+    This sum is then $1$. The coordinates converge along a subsequence, and the limits have the absolute sum $1$ too, so
+    the limit is not $0$.
+  distance: 1
+  span:
+  - s2
 requires:
 - atom: ana.line.bolzano-weierstrass
   capability: apply
@@ -73,7 +88,8 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/First/W5Near/FiniteDimension.lean
   declaration: Arche.Lessons.First.W5Near.FiniteDimension.byCompactness
-  scope: Parts (a) to (d) over ℝ or ℂ for a basis of n ≥ 0 vectors, with C the largest length of a basis vector.
-    As in Step 2, vectors with |v|₁ = 1 and lengths below 1/k have a subsequence that converges coordinate by coordinate,
-    over ℂ first the real and then the imaginary parts, to a vector of length 0. Bolzano-Weierstrass for real numbers
+  scope: Parts (a) to (d) over ℝ or ℂ for a basis of n ≥ 0 vectors. For n ≥ 1, C is the largest length of a basis
+    vector, and for n = 0 it is 1.
+    As in Step 2, if there were no lower bound, vectors with |v|₁ = 1 and lengths below 1/k have a subsequence that converges coordinate by coordinate,
+    over ℂ first the real and then the imaginary parts, to a vector with |v|₁ = 1 and length 0, which cannot exist. Bolzano-Weierstrass for real numbers
     and the completeness of the scalars are taken from Mathlib; the remarks are not formalised.

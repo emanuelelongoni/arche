@@ -29,6 +29,25 @@ references:
 - grp.abelian.dual-of-cyclic
 - grp.homs.aut-of-cyclic
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question asks for the order of each character, so the notion of the order of an element is being used.
+- atom: grp.abelian.character
+  capability: read
+  reason: A character is a homomorphism $\chi:C_6\to\mathbb{C}^\times$, which makes $\chi(g)^6=1$ and determines its values from $\chi(g)$.
+- atom: grp.abelian.dual-of-cyclic
+  capability: apply
+  reason: It shows that every $j$ occurs and that $\chi\mapsto\chi(g)$ is an isomorphism onto $\mu_6$, giving the entries $\chi_j(g^k)=\omega^{jk}$.
+- atom: grp.foundations.eg-powers-of-a-sixth-root-of-unity
+  capability: read
+  reason: The table uses the powers of $\omega$ and the value $\omega^3=-1$, and the real powers are exactly those equal to $1$ or $-1$.
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: Since $\chi\mapsto\chi(g)$ is an isomorphism, the order of $\chi_j$ equals the order of $\omega^j$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The orders $6/\gcd(6,j)$ of the elements $\omega^j$ are obtained from the formula for the order of a power.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]].'

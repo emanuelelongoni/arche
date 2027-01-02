@@ -20,3 +20,22 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Step (1) begins with a Sylow $3$-subgroup of order $9$ in a group of order $36$.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: Step (2) uses the homomorphism obtained from left multiplication on the four cosets of $S$.
+- atom: grp.cosets.core
+  capability: read
+  reason: The kernel $K$ in step (2) is identified as the core of $S$, and the argument uses that $K$ lies inside $S$ and is normal.
+- atom: grp.homs.first-isomorphism
+  capability: read
+  reason: Step (3) passes from the homomorphism $G \to S_4$ to an isomorphism of $G/K$ with a subgroup of $S_4$.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: Step (3) uses that the order of a subgroup of $S_4$ divides $24$ and that $|G/K|$ also divides $36$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Step (1) and step (4) use the index $4$ and the relation between $|K|$ and $|G/K|$.

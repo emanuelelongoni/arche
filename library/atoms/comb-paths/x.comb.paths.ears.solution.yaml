@@ -18,6 +18,13 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: top.second-proofs.triangulation
+  capability: apply
+  reason: The count begins with the fact that such a triangulation has $m-2$ triangles.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The count $m\,2^{m-4}$ multiplies the $m$ choices for the marked ear and the $m-4$ binary choices, and then divides by the two ears of each triangulation.
 solves: x.comb.paths.ears
 parts:
 - id: answer

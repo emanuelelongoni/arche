@@ -5,6 +5,8 @@ status: draft
 commission: the reading "why-has-symmetric-matrix-orthonormal" of the inquiry "spectral" in docs/proposals/levels (issue 1297)
 checks: dev.lin.spectral.symmetric.tilted-ellipse/checks/
 mathematics: dev.lin.spectral.symmetric.tilted-ellipse/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -65,6 +67,10 @@ The functions $\sin kx$ are the pure tones of a string that is held at both ends
 
 ::drills eigen
 
+Now look for the axes of a curve of your own.
+
+::live lin-spectral/own-ellipse show=turn
+
 ## One is enough
 
 Now let $T$ be any self-adjoint operator on a real space of finite dimension. Suppose that we have found *one* eigenvector $u$. Then $T$ maps the vectors perpendicular to $u$ to such vectors. They form a space with one dimension less, and on it $T$ is again self-adjoint. So one looks for an eigenvector there, and so on. At the end one has a full basis, and all its vectors are perpendicular.
@@ -121,13 +127,17 @@ $$T = \lambda_1P_1 + \dots + \lambda_rP_r .$$
 (c) This is the only way to write $T$ like this. Let $Q_1, \dots, Q_s$ be orthogonal projections different from $0$ with $Q_1 + \dots + Q_s = 1$ and $Q_iQ_j = 0$ for $i \ne j$, and let $T = \mu_1Q_1 + \dots + \mu_sQ_s$ with different numbers $\mu_j \in K$. Then $s = r$, and after renumbering $\mu_i = \lambda_i$ and $Q_i = P_i$ for all $i$.
 :::
 
-For a real self-adjoint operator (a) can be checked on an orthonormal basis of eigenvectors: each of them is kept by one $P_i$ and sent to $0$ by the others. From this the formula in (b) follows. [Each $P_i$ is a polynomial in $T$][^interpolate]. For (c) look at the image of $Q_j$: there $T$ multiplies by $\mu_j$. (A complex operator with $T^*T = TT^*$ is called *normal*. When it has perpendicular eigenvectors is a question of its own.)
+For a real self-adjoint operator (a) can be checked on an orthonormal basis of eigenvectors: each of them is kept by one $P_i$ and sent to $0$ by the others. From this the formula in (b) follows. [Each $P_i$ is a polynomial in $T$][^interpolate]. For (c) look at the image of $Q_j$: there $T$ multiplies by $\mu_j$. (A complex operator with $T^*T = TT^*$ is called *normal*. Why it too has an orthonormal basis of eigenvectors, in finite dimension, is a question of its own.)
 
 [^interpolate]: Take a polynomial with the value $1$ at $\lambda_i$ and $0$ at the other eigenvalues, for example $\prod_{j \ne i} \frac{t - \lambda_j}{\lambda_i - \lambda_j}$.
 
 *To calculate with $T$, calculate with its eigenvalues.* In the example $P = \frac18(A - I)$ and $Q = \frac18(9I - A)$: the polynomial $\frac18(t - 1)$ has the value $1$ at $9$ and $0$ at $1$.
 
 ::drills sums
+
+Calculate with your own matrix through its two shadows.
+
+::live lin-spectral/own-ellipse show=sum
 
 ## Symmetric matrices over the complex numbers
 
@@ -174,7 +184,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - For a self-adjoint operator eigenvectors with different eigenvalues are perpendicular, and the eigenvalues are real.
 - In finite dimension a self-adjoint operator has an eigenvector, if the space is not $\{0\}$, and it keeps the space perpendicular to it. So one can go on there. At the end one has an orthonormal basis of eigenvectors.
-- In finite dimension $\langle Tv, v \rangle$ has a largest value on the unit vectors. It is the largest eigenvalue, and it is reached at an eigenvector.
+- In finite dimension, if the space is not $\{0\}$, $\langle Tv, v \rangle$ has a largest value on the unit vectors. It is the largest eigenvalue, and it is reached at an eigenvector.
 - Then $T$ is a sum of perpendicular projections, each multiplied by an eigenvalue. So one calculates $p(T)$ from the numbers $p(\lambda_i)$.
 :::
 
@@ -199,7 +209,7 @@ In a town with $n \ge 2$ squares there is exactly one street between any two of 
 
 (c) $A^k = (n-1)^kP + (-1)^k(I - P)$. On the diagonal $P$ has $\frac1n$, and $I - P$ has $\frac{n-1}n$. So the number is $\frac1n\left((n-1)^k + (-1)^k(n-1)\right)$.
 
-(d) There are $(n-1)^k$ walks from home, all with the same probability. So the probability is $\frac1n\left(1 + (n - 1)\left(\frac{-1}{n-1}\right)^k\right)$. For $n \ge 3$ it tends to $\frac1n$: after a long walk all squares are almost equally likely. For $n = 2$ you are at home after each even number of steps, and never after an odd one. *The largest eigenvalue tells how fast the number of walks grows. For $n \ge 3$ the other one tells how fast the beginning is forgotten.*
+(d) There are $(n-1)^k$ walks from home, all with the same probability. So the probability is $\frac1n\left(1 + (n - 1)\left(\frac{-1}{n-1}\right)^k\right)$. For $n \ge 3$ it tends to $\frac1n$: after a long walk all squares are almost equally likely. For $n = 2$ you are at home after each even number of steps, and never after an odd one. *The largest eigenvalue tells how fast the number of walks grows. For $n \ge 3$ the quotient of the two, $\frac{-1}{n-1}$, tells how fast the beginning is forgotten.*
 :::
 
 :::write legendre-operator proof | The polynomials that nobody has to calculate

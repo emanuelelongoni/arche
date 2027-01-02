@@ -40,3 +40,19 @@ source:
   first: 101
   last: 134
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The text forms the quotients $\mathbb{Z}^2/H$ and identifies them with $C_2 \times C_{10}$ and $C_2 \times \mathbb{Z}$.
+- atom: grp.abelian.quotient-from-the-diagonal
+  capability: apply
+  reason: Once the final matrix is diagonal, the quotient is read off entry by entry, giving $C_2 \times C_{10}$ in Case 1 and $C_2 \times \mathbb{Z}$ in Case 2.
+- atom: grp.abelian.index-is-determinant
+  capability: apply
+  reason: In Case 1 the determinant $2 \cdot 2 - 4 \cdot 6 = -20$ agrees with the order $20$ of the quotient.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Replacing row 2 by row 2 minus $3$ times row 1 is used because it changes the listed generators but not the subgroup $H$ they generate.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The coordinate change $(x, y) \mapsto (x, y - 2x)$ is checked to be a homomorphism with inverse, hence an automorphism of $\mathbb{Z}^2$.

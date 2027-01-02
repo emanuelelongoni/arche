@@ -5,6 +5,8 @@ status: draft
 commission: the reading "which-regular-solids-there-why" of the inquiry "plane-motions" in docs/proposals/levels, lane geometry of docs/commissions/first-readings/README.md
 checks: dev.geo.motions.solids.three-pentagons/checks/
 mathematics: dev.geo.motions.solids.three-pentagons/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -25,7 +27,7 @@ We call a convex solid *regular* if all its faces are equal regular polygons and
 
 A regular polygon with $p$ corners has the angle $180° - \frac{360°}p$ at each of them. [At a corner of a convex solid][^room] the angles of the faces add up to less than $360°$. So a gap must be left.
 
-[^room]: With $360°$ convex faces would have to lie flat, and with more the corner would have to be bent inwards somewhere. Euclid states this in Book XI of the *Elements*, and uses it at the very end, for the regular solids. We use it without a proof.
+[^room]: With exactly $360°$ a corner that is bent inwards nowhere would have to lie flat, and with more the corner would have to be bent inwards somewhere. Euclid states this in Book XI of the *Elements*, and uses it at the very end, for the regular solids. We use it without a proof.
 
 :::write corners proof | Which corners leave a gap?
 Find all pairs $(p, q)$ with $p, q \ge 3$ for which $q$ regular polygons with $p$ corners leave a gap around a point. For which pairs is there exactly no gap?
@@ -50,7 +52,7 @@ No gap at all is left if the product is $4$: for $(3, 6)$, $(4, 4)$ and $(6, 3)$
 
 Imagine that somebody has finished a convex solid, regular or not. Let it have $V$ corners, $E$ edges and $F$ faces. [Euler's formula][^euler] says that $V - E + F = 2$. Now add up the gaps at all corners.
 
-[^euler]: For a cube $8 - 12 + 6 = 2$. The formula holds [for every convex solid](/atom/geo.polytopes.euler), and we use it without a proof.
+[^euler]: For a cube $8 - 12 + 6 = 2$. The formula holds [for every convex solid](/atom/geo.polytopes.euler.proof).
 
 :::write total proof | The sum of the gaps
 The *gap* at a corner is $360°$ minus the sum of all the angles of faces at this corner. Show that the gaps of a convex solid add up to $720°$, whatever its faces are.
@@ -96,9 +98,11 @@ For [a square ring][^ring] the sum is $0°$, whatever its size is. The eight out
 
 ::drills gaps
 
+::live geo-moves/at-a-corner
+
 ## Without any angle
 
-Blow up a cube of rubber until it is a ball. The faces are bent now, the edges are curved, and there are no angles that one could add up. But one can still count: the ball is divided into $6$ countries with $4$ borders each, and $3$ of them meet at every corner. Let us call a division *even* if every country has the same number $p$ of borders and at every corner the same number $q$ of countries meet. Which numbers can an even division of a ball have?
+Blow up a cube of rubber until it is a ball. The faces are bent now, the edges are curved, and the angles no longer help: on a round ball they add up to $360°$ at every corner, and no gap is left. But one can still count: the ball is divided into $6$ countries with $4$ borders each, and $3$ of them meet at every corner. Let us call a division *even* if every country has the same number $p$ of borders and at every corner the same number $q$ of countries meet. Which numbers can an even division of a ball have?
 
 :::write whole-proof proof | Only counting
 Let $p, q \ge 3$, and let $V, E, F \ge 1$ be whole numbers with
@@ -120,6 +124,8 @@ Let $p, q \ge 3$ be whole numbers.
 - $\frac1p + \frac1q > \frac12$ holds exactly for $(3, 3)$, $(3, 4)$, $(4, 3)$, $(3, 5)$ and $(5, 3)$.
 - If $V, E, F \ge 1$ are whole numbers with $pF = 2E = qV$ and $V - E + F = 2$, then $(p, q)$ is one of these pairs, and $E = \frac{2pq}{2p + 2q - pq}$.
 :::
+
+::proofs two-ways
 
 What did the two ways see?
 
@@ -149,7 +155,7 @@ Up to now nobody has built anything. We know only that there are no more than fi
 For five triangles at a corner one needs a good idea. Take [three equal rectangles][^gold], each at a right angle to the two others, with the sides $2$ and $2\varphi$. How long must $\varphi$ be, so that every corner has the same distance from all the corners next to it?
 
 [^gold]: ![gold]
-  Three rectangles that stand at right angles to each other. The hollow dot is a corner behind one of them. The thin lines join corners with the distance $2$.
+  Three rectangles that stand at right angles to each other. The hollow dot is a corner hidden behind the two others. The thin lines join corners with the distance $2$.
 
 :::write golden proof | Twelve corners
 The corners of the three rectangles are the points $(0, \pm1, \pm\varphi)$, $(\pm1, \pm\varphi, 0)$ and $(\pm\varphi, 0, \pm1)$, with $\varphi > 1$. Choose $\varphi$ so that $(0, 1, \varphi)$ has the same distance from $(0, -1, \varphi)$ and from $(1, \varphi, 0)$. Which other corners have this distance from $(0, 1, \varphi)$?
@@ -171,6 +177,8 @@ The five neighbours stand in a ring around the corner: $(1, \varphi, 0)$, $(-1, 
 If one goes from a solid to the centres of its faces, $p$ and $q$ change places. This is why $(q, p)$ is on the list whenever $(p, q)$ is. The tetrahedron goes to a tetrahedron.
 
 ::drills build
+
+::live geo-moves/in-hand
 
 ## Five solids, three groups
 
@@ -208,7 +216,13 @@ $$2 - \frac2N = \Bigl(1 - \frac12\Bigr) + \Bigl(1 - \frac1p\Bigr) + \Bigl(1 - \f
 
 and so $\frac1p + \frac1q = \frac12 + \frac2N$. With $N = 2E$ this is, letter for letter, the equation of the edges. *For $p, q \ge 3$ we have solved it already, with cardboard.* And if $p = 2$, every $q$ is possible, with $N = 2q$. This is the orange, and the line $2, 2, n$ of the table.
 
+:::note
+*Once more, with mirrors.* A triangle with the angles $90°$, $\frac{180°}p$ and $\frac{180°}q$ [can be drawn on a ball](/atom/geo.tilings.triangle) exactly if $\frac1p + \frac1q > \frac12$. Reflect it in the planes through its sides and the centre, again and again, and [its images cover the ball](/atom/geo.tilings.poincare) without overlap. For $p, q \ge 3$ there are [$24$, $48$ or $120$ of them](/atom/geo.tilings.spherical), two for each turn, since an even number of reflections makes a turn.
+:::
+
 ::drills turns
+
+::live geo-moves/in-hand show=turns
 
 :::recall guess
 This was your guess about the gap and the pentagons. What would you say now?
@@ -231,7 +245,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 ::problem x.geo.polytopes.football
 
 :::write seven-triangles proof | Seven triangles at a corner
-Six triangles with equal sides lie flat, and with seven there is too much at the corner: the gap is $-60°$. On a ball this is impossible at every corner. But a closed surface may have holes, like a lifebelt or a pretzel. For a surface in one piece, with an inside and an outside and with $g$ holes, one has [$V - E + F = 2 - 2g$](/atom/comb.graphs.genus). Let such a surface be divided into triangles so that $7$ of them meet at every corner.
+Six triangles with equal sides lie flat, and with seven there is too much at the corner: the gap is $-60°$. On a ball this can happen at some corners, but not at all of them, since the gaps must add up to $720°$. But a closed surface may have holes, like a lifebelt or a pretzel. For a surface in one piece, with an inside and an outside and with $g$ holes, one has [$V - E + F = 2 - 2g$](/atom/comb.graphs.genus). Let such a surface be divided into triangles so that $7$ of them meet at every corner.
 
 1. Show that it has at least two holes, and that $E = 42\,(g - 1)$.
 2. How many triangles, edges and corners are there for $g = 3$? Some of these divisions are so regular that a symmetry can send each arrow to each other one. How many symmetries that do not reflect does such a division have?

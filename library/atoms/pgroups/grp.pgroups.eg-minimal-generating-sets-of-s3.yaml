@@ -16,3 +16,13 @@ source:
   last: 418
 references:
 - grp.pgroups.false-minimal-generating-sets-same-size
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The subgroups, transpositions and $3$-cycles of $S_3$ are used to list its generating pairs.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The conclusion that $\Phi(S_3)$ is trivial uses the definition of the Frattini subgroup as the intersection of the maximal subgroups.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The classification of minimal generating sets uses what it means for a pair such as a transposition and a $3$-cycle to generate $S_3$.

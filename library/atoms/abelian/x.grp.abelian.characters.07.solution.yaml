@@ -9,7 +9,7 @@ body: |-
 
   *An instance.* $G = C_4 = \langle x \rangle$, $H = \langle x^2 \rangle$, $\psi(x^2) = -1$, $w = 1$. The element $x^2$ is $h x^0$ with $h = x^2$ and also $h' x^2$ with $h' = e$, and the formula gives $\psi(x^2) w^0 = -1$ and $\psi(e) w^2 = 1$.
 
-  *The repair.* Let $m$ be the least positive integer with $x^m \in H$, and choose $w$ with $w^m = \psi(x^m)$; then $j - j'$ is a multiple of $m$, and the computation in Proof A of [[grp.abelian.character-extension]] shows that $\chi$ is well defined. In the instance, $m = 2$ and $w = \pm i$, and the two extensions are the characters $\chi_1$ and $\chi_3$ of $C_4$.
+  *The repair.* Let $m$ be the least positive integer with $x^m \in H$, and choose $w$ with $w^m = \psi(x^m)$; then $j - j'$ is a multiple of $m$, and the computation in the one-element-at-a-time proof of [[grp.abelian.character-extension]] shows that $\chi$ is well defined. In the instance, $m = 2$ and $w = \pm i$, and the two extensions are the characters $\chi_1$ and $\chi_3$ of $C_4$.
 source:
   path: lessons/groups/abelian/08-characters.md
   first: 778
@@ -23,6 +23,16 @@ references:
 - grp.abelian.cyclic-of-maximal-order-is-direct-factor.proof-extend-the-identity
 - grp.abelian.homomorphisms-into-divisible-extend
 - tech.extend-a-homomorphism-one-element-at-a-time
+requires:
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Step (4) treats $x^{j-j'}$ as $e$, whereas the equation only gives $x^{j-j'}$ in $H$ and the order $n$ need not divide $j-j'$.
+- atom: grp.abelian.character-extension.proof-one-element-at-a-time
+  capability: apply
+  reason: The repair uses the computation in that proof after choosing $w$ with $w^m=\psi(x^m)$ to show $\chi$ is well defined.
+- atom: grp.abelian.dual-of-cyclic
+  capability: apply
+  reason: It lists the characters of $C_4$ as $\chi_j(x^k) = i^{jk}$, so the extensions with $w = i$ and $w = -i$ are $\chi_1$ and $\chi_3$.
 annotations:
   technique_note:
   - '[[tech.extend-a-homomorphism-one-element-at-a-time]].'

@@ -22,9 +22,19 @@ references:
 - tech.narrow-the-sylow-count
 - tech.normalise-a-sylow-intersection
 - x.grp.sylow.conjugacy-and-counting.16
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: 'Within $M$, the number $n_2(M)$ divides $[M : P]$, and $n_2(M) > 1$ excludes $[M : P] = 1$.'
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Since $P \le M$ and $M$ is a subgroup of $G$ of order $48$, Lagrange's theorem gives that $16$ divides $|M|$ and $|M|$ divides $48$.
+- atom: grp.cosets.index-multiplicative-finite-group
+  capability: apply
+  reason: 'The index $[M : P]$ divides $[G : P] = 3$ by the tower law for the index.'
 annotations:
   technique_note:
   - '[[tech.normalise-a-sylow-intersection]], [[tech.narrow-the-sylow-count]] (inside $M$).'
   related_uses:
-  - The same step at orders $24$ and $36$ in Proof B of [[grp.sylow.no-simple-below-60]], and in part
+  - The same step at orders $24$ and $36$ in the family-by-family proof of [[grp.sylow.no-simple-below-60]], and in part
     (b) of [[x.grp.sylow.conjugacy-and-counting.16]].

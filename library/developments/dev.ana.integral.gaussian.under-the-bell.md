@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-can-calculated" of the inquiry "riemann-integral" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.integral.gaussian.under-the-bell/checks/
 mathematics: dev.ana.integral.gaussian.under-the-bell/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -124,6 +126,8 @@ $2r\,e^{-r^2}$ is the slope of $-e^{-r^2}$. So the volume of the rings is $\pi\,
 $$\int_{-\infty}^\infty e^{-x^2}\,dx = \sqrt\pi .$$
 :::
 
+::live ana-integral/round
+
 This is a proof if one knows what a volume over the whole plane is, and that slices and rings may both be used. We do not know this yet. Can the idea be saved with what we have?
 
 ## The same idea on a line
@@ -199,6 +203,8 @@ One thousandth. At $x = \frac12$ the function is $\frac1{256} \cdot \frac45$, ab
 
 ::drills test
 
+::live ana-integral/stairs
+
 ## What to take with you
 
 :::pause
@@ -207,7 +213,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - To find an area, guess a function with the given slope. The product rule and the chain rule, read backwards, turn one area into another.
 - For a continuous function on a closed rectangle the order of two integrations does not matter.
 - The bell $e^{-x^2}$ has no simple formula for its area up to $x$. But the product of two bells is round, and so the whole area is $\sqrt\pi$.
-- If the terms never rise and are not negative, their sum is at least the area under the curve, and larger by at most the first term. So the infinite sum has a value exactly if the area is bounded.
+- If a function never rises and is not negative, the sum of its values at $1, 2, \dots, n$ is at least the area under its curve from $1$ to $n$, and larger by at most the first value. So the infinite sum has a value exactly if these areas stay below a bound.
 - An area can be known exactly even if no formula gives a function with that slope. For the bell it helped to cut in another direction.
 :::
 
@@ -234,3 +240,5 @@ What is the slope of $\ln(\ln x)$?
 1. For $p > 1$. The function $\frac1{x(\ln x)^p}$ falls for $x \ge 2$ and is positive. (The test works as well if one begins at $2$.) With $t = \ln x$ the area from $2$ to $n$ becomes $\int_{\ln 2}^{\ln n}t^{-p}dt$. For $p > 1$ it is less than $\frac{(\ln 2)^{1 - p}}{p - 1}$. For $p = 1$ it is $\ln(\ln n) - \ln(\ln 2)$, and this passes every bound, though very slowly. For $p < 1$ the terms with $n \ge 3$ are larger than for $p = 1$.
 2. Let $f$ be $0$ but for a narrow peak of the height $1$ over each $n$, a triangle with $n$ in the middle of its base, which has the width $2^{-n}$. Its area is $\frac12 \cdot 2^{-n}$. All of them together have less than $1$. The areas stay bounded, and the sum $1 + 1 + 1 + \cdots$ does not.
 :::
+
+This area appears again and again where a large number stands in an exponent: [Which place wins?](/read/dev.ana.asymptotics.laplace.copy-of-a-copy)

@@ -18,3 +18,10 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: The question asks about the subgroup lattice of a group and its properties, so the order structure on the subgroups must be understood.
+- atom: grp.order.distributive-lattice
+  capability: read
+  reason: Parts (b) and (c) ask for a complemented lattice and for a distributive lattice, so both notions are required.

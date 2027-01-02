@@ -1,0 +1,34 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: '$X$ has only $N$ points'
+- id: B
+  says: 'the next point depends only on the present one'
+lines:
+- says: 'Two of the times $0, 1, \dots, N$ show the same point.'
+  uses: [A]
+- says: 'Let $t$ be the first time whose point comes again later, and $p \ge 1$ the least number of steps after which it does.'
+  uses: [1]
+- says: 'If two times show the same point, they still do after $k$ more steps on both sides.'
+  uses: [B]
+- says: 'From the time $t$ on, $p$ steps change nothing.'
+  uses: [2, 3]
+- says: 'Now let $i < j$ show the same point. Then $i \ge t$.'
+  uses: [2]
+- says: 'Walk on from $i$ until the time is $t + kp$. This is the point of the time $t$ again, and $j - i$ steps later the same point stands there.'
+  uses: [3, 4, 5]
+- says: 'So $j - i$ is a multiple of $p$. Otherwise the rest of the division by $p$ would be a smaller number of steps after which the point is back.'
+  uses: [2, 4, 6]
+without:
+  A:
+    instead: '$X$ may be infinite'
+    stands: [3]
+    why: 'Line 1 falls. There is always room for a new point.'
+    still: 'Line 3 speaks of any rule. If some point happens to come again, all other lines are true as well.'
+    example: 'On the whole numbers let the step be “add $1$”.'
+  B:
+    instead: 'the next point may depend on the time as well'
+    stands: [1, 2, 5]
+    why: 'Line 3 falls. The same point may be followed by something else the next time.'
+    still: 'Lines 1, 2 and 5 only compare points that have been seen.'
+    example: 'The points $a, a, b, b, b, \dots$ in a set with two points. Here $t = 0$ and $p = 1$, but the point does not stay $a$.'

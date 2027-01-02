@@ -8,7 +8,7 @@ set_option autoImplicit false
 namespace Arche.Developments.DoValuesDecide.Claim7
 
 /-!
-Certificate for the claim `m7` of `dev.ring.free.values.do-values-decide`, stated in the problem "How many functions are polynomials?".
+Certificate for the claim `m7` of `dev.ring.free.values.do-values-decide`, stated in the problem "How many functions have a polynomial?".
 The coefficients `c₂, c₃` run through `Fin 2`, that is, through `0` and `1`.
 -/
 

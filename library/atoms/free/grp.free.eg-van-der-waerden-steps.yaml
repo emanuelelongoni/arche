@@ -3,7 +3,7 @@ kind: example
 cluster: free
 status: draft
 body: |-
-  **Example (the permutations of Proof A, step by step).** Take $w = b\, a^{-1} a\, b^{-1} a$. Then $\sigma_w = \sigma_b \circ \sigma_{a^{-1}} \circ \sigma_a \circ \sigma_{b^{-1}} \circ \sigma_a$, and $\sigma_w(\epsilon)$ is computed from the right:
+  **Example (the permutations of the letter-action proof, step by step).** Take $w = b\, a^{-1} a\, b^{-1} a$. Then $\sigma_w = \sigma_b \circ \sigma_{a^{-1}} \circ \sigma_a \circ \sigma_{b^{-1}} \circ \sigma_a$, and $\sigma_w(\epsilon)$ is computed from the right:
 
   $$\epsilon \xrightarrow{\ \sigma_a\ } a \xrightarrow{\ \sigma_{b^{-1}}\ } b^{-1} a \xrightarrow{\ \sigma_a\ } a\, b^{-1} a \xrightarrow{\ \sigma_{a^{-1}}\ } b^{-1} a \xrightarrow{\ \sigma_b\ } a .$$
 
@@ -15,3 +15,10 @@ source:
   first: 413
   last: 421
 references: []
+requires:
+- atom: grp.free.reduced-words.proof-van-der-waerden-action
+  capability: apply
+  reason: It defines the letter permutations $\sigma_a$ and the composition $\sigma_w$ whose values on $\epsilon$ and on $b$ are computed step by step.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: It defines inverse pairs and reduction, which explain why the fourth and fifth steps delete letters and why deleting $a^{-1} a$ directly gives the same $\rho(w) = a$.

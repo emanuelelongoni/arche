@@ -14,3 +14,10 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.nilpotent.central-automorphisms
+  capability: read
+  reason: The question asks for a central automorphism, so the reader must know the condition on $a$ that makes an automorphism central.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The question requires the named automorphism not to be inner, so the reader must know which automorphisms are inner.

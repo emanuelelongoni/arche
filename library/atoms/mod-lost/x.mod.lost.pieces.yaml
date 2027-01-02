@@ -1,0 +1,33 @@
+id: x.mod.lost.pieces
+kind: problem
+cluster: mod-lost
+status: draft
+title: Glue two trees, and look for a logarithm
+gist: Count the loops that arise when two trees are joined at some points, and show with two slit planes that the
+  function z has no logarithm on the plane without 0.
+body: |-
+  (a) Two trees $P$ and $Q$ have exactly $k\ge1$ vertices and no edge in common. How many independent loops has their union? Take two stars with three rays that are joined at their three tips, and find the image under $\delta$ of a loop.
+
+  (b) Let $X=\mathbb C\setminus\{0\}$, let $U$ be the plane without the real numbers $x\le0$, and $V$ the plane without the real numbers $x\ge0$. On $U$ and on $V$ every holomorphic function without zeros is $e^g$ with a holomorphic $g$. Set up two rows as for the turns of a needle, with the holomorphic functions in the middle and the holomorphic functions without zeros at the right. Show that for every holomorphic function $h$ without zeros on $X$ there is exactly one $n\in\mathbb Z$ such that $h=z^ne^g$ with a holomorphic function $g$ on $X$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.lost.two-networks
+  capability: apply
+  reason: Loops of a union.
+- atom: mod.lost.compass
+  capability: compare
+  reason: The same diagram with other pieces.
+- atom: mod.exact.snake
+  capability: apply
+  reason: The connecting map.
+exercises:
+- atom: mod.lost.two-networks
+  capability: apply
+- atom: mod.exact.snake
+  capability: reconstruct
+cue: hinted
+difficulty:
+- coordination

@@ -19,3 +19,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The question asks whether $\mathcal{D}_n$ satisfies the group axioms under each operation and which axiom fails.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (c) asks whether the multiplicative group of invertible diagonal matrices is abelian.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: For the true parts the question asks for an isomorphism onto a group of $n$-tuples.
+- atom: ring.divisors.matrices
+  capability: read
+  reason: The operations of matrix addition and multiplication and their basic laws are the operations tested on $\mathcal{D}_n$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: It supplies the terminology for diagonal matrices and for the group of their invertible members mentioned in part (c).

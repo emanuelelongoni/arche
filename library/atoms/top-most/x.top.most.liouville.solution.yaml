@@ -1,0 +1,52 @@
+id: x.top.most.liouville.solution
+kind: solution
+cluster: top-most
+status: draft
+title: Short umbrellas over the fractions
+gist: For each exponent the good numbers form a dense open set, and for a large exponent the intervals around the
+  fractions are very short.
+body: |-
+  *The answer*
+
+  All three claims hold.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $n\ge1$ let $V_n$ be the set of all $x$ for which there are $p$ and $q\ge2$ with $0<|x-\frac pq|<q^{-n}$. It is a union of open sets. Each fraction $\frac pq$ with $q\ge2$ has points of $V_n$ as close to it as one likes, and these fractions are dense in $\mathbb R$. So $V_n$ is dense. The numbers outside $L$ lie in the union of the closed sets $\mathbb R\setminus V_n$, and these are nowhere dense.
+
+  *Step 2.* Part (b) holds. Let $n\ge4$ and $x\in L\cap[0,1]$. There are $p$ and $q\ge2$ with $|x-\frac pq|<q^{-n}\le\frac1q$. So $-1<p<q+1$, and $0\le p\le q$. For each $q$ there are $q+1\le2q$ such $p$, and the interval around $\frac pq$ has the length $2q^{-n}$. So the sum of all lengths is at most
+  $$\sum_{q\ge2}4q^{1-n}=4\sum_{q\ge2}\frac1{q^2}\cdot\frac1{q^{n-3}}\le\frac4{2^{n-3}}\sum_{q\ge2}\frac1{q^2}<\frac4{2^{n-3}}.$$
+  This is less than $\varepsilon$ for large $n$.
+
+  *Step 3.* Part (c) holds. First, $x\in L$ is not rational. Let $x=\frac ab$ with $b\ge1$. If $\frac pq\ne x$, then $|x-\frac pq|\ge\frac1{bq}$. For $n$ with $2^{n-1}\ge b$ this is at least $\frac1{q^n}$. So $n$ has no $p$ and $q$ as in the definition of $L$. Now let $x$ be an irrational root of a polynomial with integer coefficients. If one divides by the factors that belong to its rational roots and multiplies by a common denominator, one gets a polynomial with integer coefficients, without rational roots and with the root $x$. Let $d$ be its degree. By [[nt.approx.liouville]] there is $c>0$ with $|x-\frac pq|\ge\frac c{q^d}$ for all $p$ and $q\ge1$. Choose $n>d$ with $2^{n-d}>\frac1c$. Then $\frac1{q^n}\le\frac1{q^d2^{n-d}}<\frac c{q^d}$ for all $q\ge2$, so $x\notin L$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.most.liouville
+requires:
+- atom: nt.approx.liouville
+  capability: apply
+  reason: A root of a polynomial without rational roots keeps a distance from the fractions.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Most numbers
+- id: s2
+  output: Part (b) holds.
+  title: Length zero
+- id: s3
+  output: Part (c) holds.
+  title: Rational numbers and roots of polynomials
+lean:
+  path: lean/Arche/Lessons/Next/N4Most/Liouville.lean
+  declaration: Arche.Lessons.Next.N4Most.Liouville.liouville
+  scope: All of (a), (b) and (c), by the three steps of the prose. In (b) the sum of 1/q² over q ≥ 2 is bounded
+    by "at most 1" where the prose has "less than 1", and the strict inequality with ε comes from the choice of
+    n. In (c) Liouville's inequality comes from the certificate of nt.approx.liouville; polynomials with integer
+    coefficients are Mathlib's.

@@ -12,6 +12,13 @@ source:
   last: 174
 references:
 - grp.solvable.false-every-homomorphism-factors-through-abelianisation
+requires:
+- atom: grp.solvable.abelianisation
+  capability: read
+  reason: The theorem says how homomorphisms from $G$ to an abelian group factor through $G^{\mathrm{ab}}$ and the map $\pi$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The statement compares the homomorphisms $f$ and $\bar f$ and says that they have the same image.
 relations:
 - relation: uses
   target: grp.homs.quotient-universal-property

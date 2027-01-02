@@ -8,6 +8,13 @@ source:
   first: 180
   last: 187
 references: []
+requires:
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The claim is about a finitely generated group, so the definition by a finite generating set is needed.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The conclusion places every proper subgroup inside a maximal subgroup, so the definition of a maximal subgroup is needed.
 relations:
 - relation: specialises
   target: grp.order.maximal-subgroup-exists

@@ -14,3 +14,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The hypothesis is imposed on every maximal subgroup of $G$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The condition says that the index of each maximal subgroup is a prime.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The subgroup $P$ whose normality is to be proved is assumed to be a Sylow $p$-subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The first requested conclusion is that the Sylow subgroup $P$ is normal in $G$.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The second requested conclusion is that $G$ is solvable.

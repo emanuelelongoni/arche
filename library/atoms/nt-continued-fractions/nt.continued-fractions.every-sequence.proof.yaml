@@ -26,6 +26,19 @@ source:
   original: true
 references: []
 proves: nt.continued-fractions.every-sequence
+techniques:
+- atom: tech.approach-and-take-the-limit
+  citation: No number with the given digits is known at first. The fractions $\frac{p_k}{q_k}$ lie alternately on
+    two sides and come together, and their common limit is the number wanted.
+  distance: 1
+  span:
+  - s1
+- atom: tech.integer-between-zero-and-one
+  citation: If the limit were $\frac xy$, then $|q_kx-p_ky|$ would be an integer greater than $0$ and less than
+    $\frac y{q_{k+1}}$. For large $k$ there is none.
+  distance: 2
+  span:
+  - s2
 requires:
 - atom: nt.continued-fractions.every-sequence
   capability: read

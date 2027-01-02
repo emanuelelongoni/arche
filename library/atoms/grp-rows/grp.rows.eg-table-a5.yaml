@@ -1,0 +1,53 @@
+id: grp.rows.eg-table-a5
+kind: example
+cluster: grp-rows
+status: draft
+title: The table of the rotations of an icosahedron
+gist: The five rows of the character table of the alternating group on five letters come from the solid, from the
+  same matrices with other names, from five points, and from the condition that columns are perpendicular.
+body: |-
+  Let $G=A_5$ and $\varphi=\frac{1+\sqrt5}2$. Then $\varphi^2=\varphi+1$ and $(1-\varphi)^2=2-\varphi$. The classes have $1,15,20,12,12$ elements.
+
+  *A solid.* $G$ is the group of rotations of an icosahedron, so it acts on $\mathbb R^3$, and on $\mathbb C^3$ by the same matrices. A rotation by the angle $\theta$ has the trace $1+2\cos\theta$. For half a turn, a third, a fifth and two fifths of a turn this is $-1$, $0$, $\varphi$ and $1-\varphi$. So we have the character
+  $$\chi_2:\ 3,\ -1,\ 0,\ \varphi,\ 1-\varphi,\qquad\langle\chi_2,\chi_2\rangle=\frac{9+15+12(\varphi+1)+12(2-\varphi)}{60}=1 .$$
+
+  *Other names.* Conjugation with $(1\,2)$ is an automorphism of $A_5$ and exchanges the two classes of order $5$. Let $g$ act by the matrix of $(1\,2)g(1\,2)$. This gives $\chi_3:\ 3,\,-1,\,0,\,1-\varphi,\,\varphi$, which is irreducible too. The sixty matrices are the same, but the representation is another one, because its character is.
+
+  *Five points.* The numbers of fixed points on $\{1,\dots,5\}$ are $5,1,2,0,0$. Subtract the trivial character: $\chi_4:\ 4,\,0,\,1,\,-1,\,-1$, with the norm $\frac{16+20+12+12}{60}=1$.
+
+  *The last row.* There are five rows, and the squares of the degrees add up to $60$. So the last degree is $\sqrt{60-1-9-9-16}=5$. By [[grp.extensions.permutation-character]] $\sum_\chi\chi(e)\chi(g)=0$ for $g\ne e$, and this gives $\chi_5:\ 5,\,1,\,-1,\,0,\,0$.
+
+  | | $e$ | $(12)(34)$ | $(123)$ | $(12345)$ | $(13524)$ |
+  |---|---|---|---|---|---|
+  | size | $1$ | $15$ | $20$ | $12$ | $12$ |
+  | $\chi_1$ | $1$ | $1$ | $1$ | $1$ | $1$ |
+  | $\chi_2$ | $3$ | $-1$ | $0$ | $\varphi$ | $1-\varphi$ |
+  | $\chi_3$ | $3$ | $-1$ | $0$ | $1-\varphi$ | $\varphi$ |
+  | $\chi_4$ | $4$ | $0$ | $1$ | $-1$ | $-1$ |
+  | $\chi_5$ | $5$ | $1$ | $-1$ | $0$ | $0$ |
+
+  Which of the two classes of order $5$ consists of fifths of a turn depends on the choice of the isomorphism with the rotation group. The other choice exchanges $\chi_2$ and $\chi_3$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.zoo.a5-classes
+  capability: apply
+  reason: The five classes and their sizes.
+- atom: grp.zoo.a5-icosahedron
+  capability: apply
+  reason: The group acts on space by rotations of an icosahedron.
+- atom: grp.zoo.eg-icosahedron-classes-by-angle
+  capability: apply
+  reason: The angles of the rotations in the two classes of order five.
+- atom: grp.extensions.character-determines-representation
+  capability: apply
+  reason: A character with norm one is irreducible.
+- atom: grp.extensions.permutation-character
+  capability: apply
+  reason: Rows from actions, and the regular character.
+relations:
+- relation: example-of
+  target: grp.extensions.character
+  reason: A complete character table with a row that is not rational.

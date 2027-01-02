@@ -13,3 +13,10 @@ source:
 references:
 - grp.free.free-product-normal-form
 - grp.free.nielsen-schreier
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The claim asks about every subgroup of $G \ast H$, so the definition of a subgroup is needed.
+- atom: grp.free.free-product
+  capability: read
+  reason: The predicted shape is a free product of a subgroup of each factor, which uses the construction of the free product $G \ast H$.

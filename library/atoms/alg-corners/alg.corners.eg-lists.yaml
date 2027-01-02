@@ -1,0 +1,40 @@
+id: alg.corners.eg-lists
+kind: example
+cluster: alg-corners
+status: draft
+title: Three endless lists
+gist: Groups whose order is a power of two, groups of odd order and monoids without a nontrivial group inside are
+  each known from one endless list.
+body: |-
+  In the first two lists the laws of groups are repeated again and again between the others. So a finite algebra that satisfies all but finitely many members of the list is a group.
+
+  *Powers of two.* The list is $x^2\approx e$, $x^4\approx e$, $x^8\approx e$, and so on. In a group with $2^k$ elements all laws from $x^{2^k}\approx e$ on hold. Conversely let one of them hold in a finite group. Then the order of each element is a power of $2$. By Cauchy's theorem [[grp.actions.cauchy]] no other prime number divides the number of elements.
+
+  *Odd order.* The list is $x^{1\cdot3}\approx e$, $x^{1\cdot3\cdot5}\approx e$, $x^{1\cdot3\cdot5\cdot7}\approx e$, and so on. If the group has an odd number $k$ of elements, all laws in which $k$ is one of the factors hold. Conversely if one of them holds, no element has order $2$. So by Cauchy's theorem the number of elements is odd.
+
+  *Monoids without a group inside.* Here the laws of monoids are repeated in the same way. Between them stand $x^2\approx x$, $x^3\approx x^2$, $x^4\approx x^3$, and so on. The algebras are the finite monoids. If $x^{n+1}\approx x^n$ holds, it holds with every larger $n$ too. Let it hold in $M$, and let $G\subseteq M$ be closed under multiplication and a group with it, perhaps with another neutral element than that of $M$. Then $g^{n+1}=g^n$ in $G$ gives that $g$ is the neutral element of $G$. So $G$ has one element. Conversely let $M$ have $n$ elements and no such $G$ with more than one element. Among $x,x^2,\dots,x^{n+1}$ two are equal, so the powers of $x$ repeat from some $x^k$ with $k\le n$ on. The powers that occur again and again form a group. It has one element, so $x^{n+1}=x^n$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: alg.corners.finite-members
+  capability: read
+  reason: Laws from some point on.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of an element divides the order of the group.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: For each prime number that divides the order there is an element of this order.
+relations:
+- relation: illuminates
+  target: alg.corners.finite-members
+  reason: Three classes and their lists.
+lean:
+  path: lean/Arche/Lessons/Next/N9Corners/Lists.lean
+  declaration: Arche.Lessons.Next.N9Corners.Lists.lists
+  scope: 'The three lists, with the laws of groups or monoids at every second place: for a finite algebra, not empty,
+    all but finitely many identities hold exactly if it is a group of order a power of 2, a group of odd order,
+    or a monoid in which every subset that is a group with the multiplication, perhaps with another neutral element,
+    has one element. The intermediate claims of the prose are lemmas of the file.'

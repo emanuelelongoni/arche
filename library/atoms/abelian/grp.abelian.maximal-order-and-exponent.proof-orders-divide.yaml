@@ -48,3 +48,14 @@ requires:
 - atom: grp.abelian.exponent-of-a-group
   capability: apply
   reason: The least positive common exponent is the least common multiple of the element orders.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbFinite/MaximalOrder.lean
+  declaration: Arche.Lessons.CertFour.AbFinite.MaximalOrder.exponent_and_largest_order
+  scope: 'For any group G, all four statements and the example. (1) With finite exponent: for integers n, g^n =
+    1 for all g iff the exponent divides n; the set of orders is finite and the exponent is its lcm. (2) Finite
+    exponent, all orders finite and bounded, and the existence of a largest order are equivalent, and then m divides
+    the exponent, which divides lcm(1, ..., m). (3) A finite group has finite exponent dividing the order. (4) With
+    finite exponent and m the largest order, m = exponent, every order divides m, and some element has order the
+    exponent are equivalent. (5) In S_3, as Equiv.Perm (Fin 3), m = 3 and the exponent is 6. The proof follows the
+    atom; Mathlib supplies the order criterion g^k = 1 iff ord g | k, the minimality in the definition of Monoid.exponent,
+    and Lagrange. The S_3 values are decided by enumeration.'

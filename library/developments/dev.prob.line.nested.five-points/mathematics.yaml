@@ -1,0 +1,37 @@
+# The mathematics that the reading states in its own prose and that no atom holds.
+- id: m1
+  place: The opening and "Every term helps"
+  claim: For the places -2,-1,0,1,2 and the heights 1,3,2,5,4 the least sums of squares of polynomials of degree at most
+    0,1,2,3,4 are 10, 18/5, 116/35, 45/14, 0; the line is 3+4x/5, with the value 27/5 at 3, and the polynomial of degree
+    4 has the value -24 at 3.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevProbLineNestedFivePoints1/Fit.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevProbLineNestedFivePoints1.Fit.certificate
+    scope: "Unique real polynomial least squares fits at all five degree bounds with exact errors and both extrapolated values."
+- id: m2
+  place: '"Compare two sides of a triangle"'
+  claim: The number above which the values of the F law have the chance 0.05 is, rounded to two places, 10.13 for 1 and 3 degrees of freedom and 5.14 for 2 and 6 degrees of freedom.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevProbLineNestedFivePoints1/Cutoffs.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevProbLineNestedFivePoints1.Cutoffs.certificate
+    scope: "Independent standard Gaussian vectors give exact 5% upper cutoffs inside the two rounding intervals and rigorous bounds on both displayed tail probabilities."
+- id: m3
+  place: '"A true term that one should leave out"'
+  claim: For subspaces W0 in W of the dimensions r0 < r and P0, P the projections, |m - P0 m|^2 + (n + r0)s^2 < |m - Pm|^2
+    + (n + r)s^2 exactly if |Pm - P0 m|^2 < (r - r0)s^2.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevProbLineNestedFivePoints1/Risk.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevProbLineNestedFivePoints1.Risk.nested
+    scope: "Orthogonal projections, Pythagoras and the strict comparison for arbitrary means and any nested subspaces, also with equal dimensions."
+- id: m4
+  place: '"Without a normal law"'
+  claim: Among the 120 orders (y1,...,y5) of 1,...,5 the number (-2y1 - y2 + y4 + 2y5)/10 is 1 once, 9/10 four times, 8/10
+    three times, and never larger than 1; so its absolute value is at least 8/10 for 16 orders.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevProbLineNestedFivePoints1/Orders.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevProbLineNestedFivePoints1.Orders.certificate
+    scope: "Exact counts by enumerating the 120 permutations, including both tails and the bound on every slope."

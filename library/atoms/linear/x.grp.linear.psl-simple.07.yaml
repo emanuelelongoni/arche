@@ -19,3 +19,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: It supplies the group $S=SL_2(\mathbb{F}_7)$ in which $g$, $d$, $w$ and the products are taken.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The matrices $g=\mathrm{diag}(2,4)$ and $d=\mathrm{diag}(3,5)$ are diagonal matrices in the sense used for the group $S$.
+- atom: grp.linear.transvection
+  capability: read
+  reason: It supplies the elementary transvection matrix denoted $E_{12}(y)$ that appears in $[g,E_{12}(y)]$ and throughout parts (a) and (b).
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The notation $[g,E_{12}(y)]$ and $[u,E_{12}(1)]$ is the commutator of the two matrices.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The phrases one conjugate of $g^{-1}$ and a conjugate of $w$ or $w^{-1}$ use conjugation in $S$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (c) asks about a normal subgroup of $S$ containing $w$, and the deductions use conjugation and products inside such a subgroup.

@@ -32,6 +32,25 @@ references:
 - grp.free.universal-property
 - tech.check-on-generators
 - tech.extend-from-a-free-basis
+requires:
+- atom: grp.free.universal-property
+  capability: apply
+  reason: Part (a) obtains $r$ from the universal property and uses its description of the image.
+- atom: grp.free.reduced-words-form-a-group
+  capability: apply
+  reason: A non-empty reduced word has itself as value, which makes the words in part (b) non-identity and distinguishes $yz$ from $zy$ in part (d).
+- atom: grp.free.basis-criterion
+  capability: apply
+  reason: Part (b) uses the criterion to conclude that $Y$ is a free basis of the subgroup it generates.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Part (c) uses that the kernel of $r$ is a subgroup, so every element of the generated subgroup of $Z$ lies in it.
+- atom: grp.products.internal-direct-product-equivalents
+  capability: apply
+  reason: Part (d) uses that elements of the two factors in an internal direct product commute, which $yz$ and $zy$ contradict.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Part (a) uses agreement on the generating set $X$, and part (c) uses agreement on $Y$ and agreement with the constant-$e$ map on $Z$ to conclude equality on the generated subgroups.
 annotations:
   technique_note:
   - '[[tech.extend-from-a-free-basis]] for $r$; [[tech.check-on-generators]] for $r \circ r = r$ and for

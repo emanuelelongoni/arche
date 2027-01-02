@@ -3,7 +3,7 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof A of the theorem on automorphisms fixing only $e$.**
+  **Proof of the theorem on automorphisms fixing only $e$.**
 
   *Idea.* If $a^{-1} f(a) = b^{-1} f(b)$, then rearranging gives an element $b a^{-1}$ that $f$ fixes; so it is $e$, and the map is injective. In a finite set, injective means bijective. For part 2, apply $f$ to $a^{-1} f(a)$.
 
@@ -41,3 +41,10 @@ requires:
 - atom: grp.foundations.even-order-has-involution
   capability: apply
   reason: Produce a nonidentity involution if the order is even, contradicting the fixed-point hypothesis.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/AgreementAndTwistedDifference.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.AgreementAndTwistedDifference.fixed_point_free
+  scope: 'Both parts: the map is bijective and every element has exactly one preimage; if f composed with itself
+    is the identity, then f is inversion, the group is abelian and its order is odd. As in the prose, a collision
+    gives a fixed element, finiteness gives surjectivity, applying f to a value gives its inverse, and an element
+    of order 2 (Cauchy''s theorem from Mathlib) would be fixed.'

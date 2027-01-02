@@ -1,0 +1,22 @@
+id: fld.equation.prime-powers
+kind: statement
+cluster: fld-equation
+status: draft
+title: Sums of p-th powers of the roots
+gist: For a polynomial with whole coefficients and leading coefficient 1 the sum of the p-th powers of the roots
+  leaves the same remainder modulo p as the sum of the roots.
+body: |-
+  Let $f$ be a polynomial with integer coefficients and the leading coefficient $1$, and let $\alpha_1,\ldots,\alpha_n$ be its complex roots, each written as often as it occurs. For every prime $p$ the numbers $\alpha_1^p+\cdots+\alpha_n^p$ and $\alpha_1+\cdots+\alpha_n$ are integers, and
+  $$\alpha_1^p+\cdots+\alpha_n^p\equiv\alpha_1+\cdots+\alpha_n\pmod p .$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.equation.values
+  capability: read
+  reason: Symmetric values lie in the ring of the coefficients.
+relations:
+- relation: generalises
+  target: grp.actions.fermat-congruence-by-rotating-words
+  reason: For one root this is Fermat's congruence.

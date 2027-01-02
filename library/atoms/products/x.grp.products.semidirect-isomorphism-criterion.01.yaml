@@ -15,3 +15,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Each pair is written using cyclic groups such as $C_7$ and $C_3$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question asks for the homomorphisms from $H$ to the automorphism group of $N$.
+- atom: grp.homs.aut-of-cyclic
+  capability: read
+  reason: The phrase asking for the homomorphisms by their multipliers uses the description of automorphisms of a cyclic group as power maps.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The groups to be counted have the form $N \rtimes H$.
+- atom: grp.products.equivalent-actions
+  capability: read
+  reason: The homomorphisms are to be sorted into equivalence classes before the products are counted.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The question asks how many groups occur up to isomorphism.

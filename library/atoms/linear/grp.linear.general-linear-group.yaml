@@ -20,3 +20,16 @@ source:
   first: 122
   last: 135
 references: []
+requires:
+- atom: grp.foundations.group
+  capability: recognise
+  reason: The invertible matrices with multiplication satisfy the axioms of a group.
+- atom: lin.pivot.invertible
+  capability: read
+  reason: The elements of the group are the matrices invertible in this sense.
+- atom: lin.volume.invertible
+  capability: state
+  reason: It says that a matrix is invertible exactly when its determinant is.
+- atom: lin.maps.linear
+  capability: read
+  reason: The second description of the group is by linear maps.

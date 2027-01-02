@@ -1,0 +1,22 @@
+id: comb.pairs.equal-pieces
+kind: statement
+cluster: comb-pairs
+status: draft
+title: Two cuttings into equal pieces
+gist: If a finite set is cut in two ways into pieces of one size, it can be divided into sets that contain one element
+  of each piece of both kinds.
+body: Let $n,m\ge1$, and let $X$ be a set with $nm$ elements. Let $X$ be divided into the sets $P_1,\ldots,P_n$
+  and also into the sets $Q_1,\ldots,Q_n$, all with $m$ elements. Then $X$ can be divided into $m$ sets, each of
+  which contains exactly one element of every $P_i$ and exactly one element of every $Q_j$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.order.regular
+  capability: compare
+  reason: The statement is another form of its part (a).
+relations:
+- relation: illuminates
+  target: comb.order.common-representatives
+  reason: For a finite group the left and the right cosets of a subgroup are two such cuttings.

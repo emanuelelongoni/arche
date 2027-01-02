@@ -30,3 +30,13 @@ source:
   last: 122
 references:
 - grp.free.commuting-elements
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The additive calculations in $\mathbb{Z}\times\mathbb{Z}$ use the componentwise addition of the direct product.
+- atom: grp.free.free-group
+  capability: read
+  reason: The reduced-word products and the assertion that $ab$ and $ba$ are different use the construction of $F(a,b)$.
+- atom: grp.free.commuting-elements
+  capability: state
+  reason: The final contrast uses the theorem that two elements of a free group commute exactly when both are powers of one element.

@@ -37,6 +37,34 @@ references:
 - tech.choose-a-section-and-measure-its-failure
 - tech.rule-out-a-complement-by-element-orders
 - tech.split-with-a-section.false-generators-lift-to-their-orders
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The calculation identifies the kernel and image of the map $\varphi$ and uses the definition of a homomorphism to read off its fibres.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Since $\varphi$ is onto with kernel $Z$, the first isomorphism theorem gives $H/Z \cong \mathbb{F}_p^2$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The additive group of $\mathbb{F}_p$ has prime order $p$, hence is cyclic and is $C_p$; therefore the additive group of $\mathbb{F}_p^2$ is $C_p \times C_p$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The conclusion $H/Z \cong C_p \times C_p$ uses the direct product of the two cyclic factors.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The text shows that each h(0,0,z) commutes with every element and therefore is central.
+- atom: grp.products.split-iff-section
+  capability: apply
+  reason: A complement of Z would be the image of a homomorphic section, so showing that no section is a homomorphism excludes complements.
+- atom: grp.extensions.commutators-depend-on-cosets
+  capability: apply
+  reason: This result explains why replacing $X$ and $Y$ by $Xc$ and $Yc'$ with $c,c' \in Z$ leaves $[X,Y]$ unchanged.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The last part speaks of the order of elements of H and of their lifts and asks whether that order is 1 or p.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Once $h(x,y,z)^p=I$, the criterion shows that the order of $h(x,y,z)$ divides $p$ and hence is $1$ or $p$.
 annotations:
   technique_note:
   - '[[tech.choose-a-section-and-measure-its-failure]]: the commutator of the lifts is the failure of

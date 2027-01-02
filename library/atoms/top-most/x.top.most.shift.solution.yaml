@@ -1,0 +1,51 @@
+id: x.top.most.shift.solution
+kind: solution
+cluster: top-most
+status: draft
+title: The bad shifts for one fraction are a mirror image of the set
+gist: The shifts that bring a point of the set to a given fraction form a closed set without an interval.
+body: |-
+  *The answer*
+
+  (a) holds, in (b) there is such a $t$, and in (c) the answer is no.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $q$ be rational. The number $q$ lies in $C+t$ exactly if $q-t\in C$, that is, if $t$ lies in $q-C=\{q-c:c\in C\}$. This set is closed and contains no interval of positive length, since it is a mirror image of $C$. There are countably many $q$. Let $\varepsilon>0$. By [[top.most.baire]] (b) the sets $q-C$ do not cover $(-\varepsilon,\varepsilon)$. So there is $t$ with $|t|<\varepsilon$ in none of them.
+
+  *Step 2.* In (b) there is such a $t$. The sets $q-C_n$ for all rational $q$ and all $n$ are still countably many closed sets without an interval.
+
+  *Step 3.* In (c) the answer is no. Let $C$ consist of $0$ and all irrational numbers. It contains no interval of positive length, since each contains a rational number other than $0$. If $t$ is rational, $C+t$ contains $0+t=t$. If $t$ is irrational, $0-t$ is irrational and lies in $C$, so $C+t$ contains $0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.most.shift
+requires:
+- atom: top.most.baire
+  capability: apply
+  reason: Countably many closed sets without an interval do not cover an interval.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The bad shifts
+- id: s2
+  output: In (b) there is such a $t$.
+  title: Countably many sets
+  after:
+  - s1
+- id: s3
+  output: In (c) the answer is no.
+  title: A set that is not closed
+lean:
+  path: lean/Arche/Lessons/Next/N4Most/Shift.lean
+  declaration: Arche.Lessons.Next.N4Most.Shift.shift
+  scope: 'All of (a), (b) and (c), by the steps of the prose with the mirror images q - C and Archē''s certificate
+    of Baire''s theorem. "No interval of positive length" is stated as: no open interval (a,b) with a < b. In (b)
+    the common t is also found as small as one likes, which the prose does not ask for. In (c) the set is 0 with
+    all irrational numbers.'

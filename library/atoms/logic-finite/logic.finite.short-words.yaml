@@ -1,0 +1,20 @@
+id: logic.finite.short-words
+kind: statement
+cluster: logic-finite
+status: draft
+title: Short words decide whether a language is empty or infinite
+gist: A finite test for two questions about everything that an automaton will ever accept.
+body: |-
+  Let $L$ be the language of a deterministic automaton with $n$ states over a finite alphabet.
+
+  (a) $L$ is not empty if and only if it contains a word of length less than $n$.
+
+  (b) $L$ is infinite if and only if it contains a word $w$ with $n\le|w|<2n$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.automata.automaton
+  capability: read
+  reason: Know the language of an automaton.

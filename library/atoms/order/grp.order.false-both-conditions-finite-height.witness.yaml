@@ -14,3 +14,13 @@ refutes: grp.order.false-both-conditions-finite-height
 references:
 - grp.order.chain-length-bound
 - grp.order.disjoint-and-ordinal-sum
+requires:
+- atom: grp.order.disjoint-and-ordinal-sum
+  capability: read
+  reason: The poset $P$ is built as the disjoint sum of the chains $K_n$.
+- atom: grp.order.chain-conditions
+  capability: read
+  reason: The argument checks both chain conditions by showing that every chain lies in one $K_n$ and is finite.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The conclusion uses the length of the chain $K_n$ to see that the height of $P$ is unbounded.

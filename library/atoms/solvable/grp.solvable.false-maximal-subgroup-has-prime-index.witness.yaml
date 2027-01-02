@@ -16,3 +16,10 @@ references:
 - grp.solvable.eg-maximal-subgroups-of-s4
 - grp.solvable.false-minimal-normal-subgroup-is-cyclic
 - grp.solvable.maximal-subgroup-prime-power-index
+requires:
+- atom: grp.solvable.eg-maximal-subgroups-of-s4
+  capability: apply
+  reason: The example of the maximal subgroups of $S_4$ shows that the point stabiliser $S_3$ is maximal and has index $4$.
+- atom: grp.solvable.eg-solvable-not-supersolvable-of-order-24
+  capability: apply
+  reason: The example including $S_4$ states that $S_4$ is solvable, supplying the solvable group required in the claim.

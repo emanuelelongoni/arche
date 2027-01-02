@@ -17,3 +17,19 @@ source:
 references:
 - grp.foundations.subgroups-of-z
 - grp.homs.aut-of-cyclic
+requires:
+- atom: grp.products.goursat
+  capability: apply
+  reason: The example uses Goursat's lemma to find the axis parts, quotients and all subdirect products of $\mathbb{Z}$ with itself.
+- atom: grp.products.subdirect-product
+  capability: read
+  reason: The groups $L_n$ are considered as subdirect products of the two copies of $\mathbb{Z}$.
+- atom: grp.products.fibre-product
+  capability: read
+  reason: 'The group $L_n = \lbrace (a, b) \in \mathbb{Z} \times \mathbb{Z} : a \equiv b \pmod n \rbrace$ is a fibre product.'
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: The axis parts of a subdirect product are written as $m\mathbb{Z}$ and $m'\mathbb{Z}$ by the subgroup theorem for $\mathbb{Z}$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: For $m = n \ge 1$ the automorphism $\theta$ of $\mathbb{Z}/n$ is multiplication by a unit.

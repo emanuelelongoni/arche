@@ -38,11 +38,30 @@ references:
 - tech.apply-dedekind-modular-law
 - tech.slide-across-the-diamond
 - x.grp.series.minimal-normal-subgroups.04
+requires:
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: Products and intersections of normal subgroups such as $K(H\cap N)$ and $H\cap N$ are again normal in $G$.
+- atom: grp.series.chief-series
+  capability: apply
+  reason: Since $H/K$ is a chief factor, a normal subgroup $D$ with $K\le D\le H$ must equal $K$ or $H$.
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: The steps passing between $K(H\cap N)$, $HN$ and $KN$ use the laws for products of subsets.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: Dedekind's law gives $K(N\cap H)=KN\cap H$ and later $X=N(X\cap H)$ for the intermediate subgroup.
+- atom: grp.homs.restriction-of-projection
+  capability: apply
+  reason: The map $\varphi:H\to HN/KN$ is a restriction of a quotient projection, which gives its homomorphism property and image.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Once the kernel of $\varphi$ is found to be $K$, the first isomorphism theorem induces $H/K\cong HN/KN$.
 annotations:
   technique_note:
   - '[[tech.apply-dedekind-modular-law]], three times; [[tech.slide-across-the-diamond]] for the isomorphism
     $H/(H \cap KN) \cong HN/KN$.'
   related_uses:
-  - '[[x.grp.series.minimal-normal-subgroups.04]] is the case $K = 1$; Step 3 of Proof C of [[grp.series.chief-jordan-holder]];
+  - '[[x.grp.series.minimal-normal-subgroups.04]] is the case $K = 1$; Step 3 of the minimal-subgroup proof of [[grp.series.chief-jordan-holder]];
     [[grp.series.butterfly-grid]]. In the first case of (a) one says that $N$ *covers* $H/K$, and in the
     second that it *avoids* it.'

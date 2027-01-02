@@ -12,6 +12,13 @@ source:
   last: 439
 references:
 - grp.permutations.disjoint-permutations-commute
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The claim speaks of disjoint permutations, so the definition of the support of a permutation tells the reader what disjointness means here.
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: The hypothesis that two permutations commute uses the condition on products in both orders that this definition calls commuting.
 relations:
 - relation: contrasts-with
   target: grp.permutations.disjoint-permutations-commute

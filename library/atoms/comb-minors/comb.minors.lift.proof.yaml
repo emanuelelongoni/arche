@@ -21,6 +21,16 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: The proof contracts an edge $e=xy$, forms subgraphs and paths, and counts the neighbours of a vertex in a subdivision, so it uses the graph notions of edge, neighbour and path.
+- atom: comb.minors.minor
+  capability: apply
+  reason: The proof uses branch sets for a minor, contracts an edge to $v_e$, and tracks a subdivision of $H$.
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: Among at most three choices between $x$ and $y$ the pigeonhole principle gives one vertex chosen for all but at most one, and among four choices it gives one chosen at least twice, so either one is chosen at least three times or each is chosen twice.
 proves: comb.minors.lift
 parts:
 - id: idea

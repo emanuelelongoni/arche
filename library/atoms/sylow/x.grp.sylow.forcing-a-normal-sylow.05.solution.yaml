@@ -24,6 +24,28 @@ references:
 - grp.zoo.f20
 - tech.narrow-the-sylow-count
 - tech.realise-inside-a-concrete-group
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The arithmetic $80 = 5 \cdot 16$ and $16$ being $1$ modulo $5$ restricts $n_5$ to $1$ or $16$.
+- atom: fld.power.one-field
+  capability: read
+  reason: The construction starts from a field $F$ with $16$ elements.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: This shows that the multiplicative group of $F$ is cyclic of order $15$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A cyclic group of order $15$ contains an element $\zeta$ of order $5$, and hence the subgroup $U = \langle \zeta \rangle$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The construction uses that $\zeta$ has order $5$.
+- atom: grp.sylow.sylow-subgroup
+  capability: recognise
+  reason: The subgroup $P$ of order $5$ is recognised as a Sylow $5$-subgroup of the group of order $80$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The conjugate $x \mapsto \zeta(x - b) + b$ is shown not to lie in $P$, which is the test that $P$ is not normal.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], [[tech.realise-inside-a-concrete-group]].'

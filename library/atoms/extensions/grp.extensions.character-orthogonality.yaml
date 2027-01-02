@@ -20,9 +20,16 @@ references:
 relations:
 - relation: uses
   target: grp.extensions.schur-lemma
-  reason: Proof A applies both parts of Schur's lemma to the average of a linear map; Proof B applies
+  reason: The Schur-lemma proof applies both parts of Schur's lemma to the average of a linear map; the dimension proof applies
     them to find the dimension of the space of homomorphisms between two irreducible representations.
 - relation: generalises
   target: grp.abelian.orthogonality-relations
   reason: For a finite abelian group the irreducible characters are the homomorphisms to the non-zero
     complex numbers, and the theorem becomes the first formula of relation 3 of that unit.
+requires:
+- atom: grp.extensions.character
+  capability: read
+  reason: The theorem compares characters of irreducible representations.
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: It defines irreducible and isomorphic representations.

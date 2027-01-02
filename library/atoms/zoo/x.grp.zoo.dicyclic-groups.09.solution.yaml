@@ -38,11 +38,33 @@ references:
 - tech.define-on-generators-and-check-relations
 - tech.detect-in-a-concrete-model
 - tech.rewrite-to-a-normal-form
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Every element of $\langle a,b\rangle$ is a product of factors $a^{\pm1}$ and $b^{\pm1}$, so words in the generators exhaust the subgroup.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The distinctness of $e,a,\dots,a^{2n-1}$ and the fact that $b^2=a^n$ has order $2$ are used to conclude $|a|=2n$ and $|b|=4$.
+- atom: grp.free.presentation
+  capability: read
+  reason: Part (d) lets $P$ be the group given by the presentation $\langle a,b\mid a^n=b^2,\ bab^{-1}=a^{-1}\rangle$.
+- atom: grp.zoo.dicn-matrix-model
+  capability: apply
+  reason: The matrices $A$ and $B$ of the matrix model satisfy $A^n=B^2$ and $BAB^{-1}=A^{-1}$.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Von Dyck gives a homomorphism from $P$ onto $\langle A,B\rangle$, so $|P|\ge 4n$ once $\langle A,B\rangle$ has $4n$ elements.
 annotations:
   technique_note:
   - '[[tech.rewrite-to-a-normal-form]] for the upper bound in (b); [[tech.define-on-generators-and-check-relations]]
     and [[tech.detect-in-a-concrete-model]] for the lower bound in (d).'
   related_uses:
-  - The same two-sided count gives the order of a dihedral group from its presentation ([[grp.zoo.dn]])
-    and of the groups in [[grp.free.metacyclic-by-generators]]; in [[grp.free.reduced-words]] the lower
-    bound is obtained by an action instead of a matrix model.
+  - The same two-sided count gives the order of a dihedral group from its presentation ([[grp.zoo.dn]]) and of the
+    groups in [[grp.free.metacyclic-by-generators]]; in [[grp.free.reduced-words]] the lower bound is obtained by
+    an action instead of a matrix model.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B14.lean
+  declaration: Arche.Lessons.Sol.L8.B14.cert09
+  scope: Parts (a) to (d) for every n at least 1 and any group, with the normal form bound in (b). The bounds use
+    a homomorphism from Mathlib's QuaternionGroup n, which also gives the lower bound in (d) in place of the matrix
+    model.

@@ -13,3 +13,16 @@ source:
 refutes: grp.free.false-generator-number-monotone
 references:
 - grp.permutations.generators-of-sn
+requires:
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: The witness uses $(1\,2)$ and $(1\,2\,3\,4\,5\,6)$ as a generating pair of $G=S_6$ in order to get $d(S_6)=2$.
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The numbers $d(S_6)$ and $d(H)$ are the least sizes of generating sets occurring in $d(S_6)=2$ and $d(H)=3$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: That $S_6$ is not cyclic forces a generating set with more than one element, so $d(S_6)=2$ rather than $1$.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: The three disjoint transpositions generating $H$ commute, which makes $H$ abelian and lets every element satisfy $x^2=e$.

@@ -34,6 +34,28 @@ references:
 - grp.series.normal-subgroups-of-products-of-simple-groups
 - tech.project-onto-a-factor
 - tech.trap-a-commutator-in-two-normal-subgroups
+requires:
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: It forces $K\cap S_1$ to be $1$ or $S_1$ and likewise for $T_1$, and makes the centre of a simple factor either trivial or the whole factor.
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: It makes the centre of a simple group a normal subgroup, so a non-trivial centre is the whole of $S$ or $T$.
+- atom: grp.cosets.disjoint-normals-commute
+  capability: apply
+  reason: In Case 3 it makes $K$ commute elementwise with $S_1$ and $T_1$, because those normal subgroups meet $K$ only in the identity.
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: It gives $Z(G)=Z(S)\times Z(T)$ and hence places $K$ inside that centre.
+- atom: grp.homs.simple-abelian
+  capability: apply
+  reason: It makes the abelian simple groups $S$ and $T$ cyclic of prime orders $p$ and $q$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: It makes every subgroup of $G=C_p\times C_p$ normal in the exceptional case.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It restricts the subgroups of $C_p\times C_p$ to orders $1$, $p$ and $p^2$, and makes a nonzero image in $C_p$ the whole factor.
 annotations:
   technique_note:
   - '[[tech.project-onto-a-factor]] (intersect $K$ with each factor, then look at what remains); [[tech.trap-a-commutator-in-two-normal-subgroups]]

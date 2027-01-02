@@ -26,9 +26,8 @@ annotations:
   technique_note:
   - '[[tech.turn-coset-equality-into-membership]].'
   related_uses:
-  - Line C is the step $4 \Rightarrow 3$ of [[grp.cosets.normal-subgroup.proof-cycle-of-implications]],
-    and Exercise 11 uses it again. Deciding when $Hk = Hg$ by asking whether $g \in Hk$ is also the core
-    of [[grp.cosets.coset-equality]].
+  - Line C is the step $4 \Rightarrow 3$ of [[grp.cosets.normal-subgroup.proof-cycle-of-implications]], and Exercise
+    11 uses it again. Deciding when $Hk = Hg$ by asking whether $g \in Hk$ is also the core of [[grp.cosets.coset-equality]].
 requires:
 - atom: grp.cosets.set-product-laws
   capability: apply
@@ -36,3 +35,8 @@ requires:
 - atom: grp.cosets.false-normal-means-elementwise-commuting
   capability: read
   reason: Line D makes the mistake that claim records.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B43.lean
+  declaration: Arche.Lessons.Sol.L1.B43.ns05
+  scope: The steps A, C, E, B of the proof for every group, and that lines F and D are false, witnessed in S3 with
+    H = A3. That no other order works is not formalised.

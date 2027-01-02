@@ -22,6 +22,16 @@ references:
 - grp.permutations.cycle-as-transpositions
 - grp.permutations.order-from-cycle-type
 - grp.zoo.units-mod-n
+requires:
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Following points in the two-line row and multiplying the overlapping cycles from the right is carried out in cycle notation.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The orders $6$, $5$, $6$ and $5$ are read from the resulting disjoint cycle lengths by taking their least common multiple.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Since $\gcd(3,11)=1$, the class $[3]$ is invertible, and as the invertible classes form a group, multiplication by $[3]$ permutes the ten nonzero classes.
 annotations:
   technique_note:
   - None from the registry. Each part decomposes the permutation into disjoint cycles by following points

@@ -15,3 +15,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: The maps act on $\operatorname{Sub}(G)$, the ordered set of subgroups of an arbitrary group $G$.
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: The question asks separately for preserving, reversing and embedding behaviour of each map on subgroups.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Several rules use normal subgroups, and rule (g) defines the normal closure as the smallest normal subgroup containing $H$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The rule $H \mapsto gHg^{-1}$ and the core definition use conjugates of a subgroup.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Rule (d) uses the centraliser $C_G(H)$ of a subgroup.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Rule (e) uses the normaliser $N_G(H)$ of a subgroup.

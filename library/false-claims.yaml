@@ -1,0 +1,1020 @@
+# Which false claim is the converse of which theorem, and which is a theorem with an assumption left out or
+# exchanged. A theorem may have several parts; a converse here is the converse of one of them. The words after a
+# claim say what was changed. Read by web/lib/false.ts, for the page /false and for the page of each theorem.
+
+# What a claim says, for the few whose text has a comment in the middle that a program cannot tell from the claim.
+said:
+  grp.actions.false-congruence-for-any-group: 'If a prime $p$ divides $|G|$, then $|\operatorname{Fix}_G(X)| \equiv |X| \pmod p$ for every action of $G$ on a finite set $X$.'
+  fld.indets.false-exchange-always: 'Let $E$ be an extension of a field $F$, let $S \subseteq E$ and $s \in S$, and let $a \in E$ be algebraic over $F(S)$. Then $s$ is algebraic over $F\bigl((S \setminus \lbrace s \rbrace) \cup \lbrace a \rbrace\bigr)$.'
+  ring.units.false-product: 'In every ring with identity, whenever $ab$ is a unit, both $a$ and $b$ are units.'
+  ring.split.false-no-idempotents-local: 'Every commutative ring with $1\ne0$ whose only idempotents are $0$ and $1$ is a local ring.'
+  ring.quotient.false-local: 'In any unital ring, if $M$ is a maximal two-sided ideal and $k\ge1$, the quotient by $M^k$ is local: whenever two of its elements have sum $1$, at least one of them is a unit.'
+  grp.homs.false-quotient-is-codomain: 'Let $f : G \to H$ be a homomorphism. Then $G/\ker f \cong H$.'
+  grp.homs.false-any-rule-on-cosets: 'Let $f : G \to H$ be a homomorphism and $N$ a normal subgroup of $G$. Then $aN \mapsto f(a)$ is a map on $G/N$, for any such $N$.'
+  grp.nilpotent.false-grun-without-perfect: 'For every group $G$, the quotient $G/Z(G)$ has trivial centre; that is, $Z_2(G) = Z_1(G)$.'
+  grp.permutations.false-conjugacy-class-size-ignores-repeats: 'A permutation with cycle lengths $k_1, \dots, k_m$ (fixed points included) has $n!/(k_1 \cdots k_m)$ conjugates.'
+  grp.pgroups.false-infinite-p-group-has-centre: 'A $p$-group, finite or infinite, has non-trivial centre when it is not trivial.'
+  grp.pgroups.false-prime-power-class-sizes: 'A finite group all of whose class sizes are prime powers, $1$ included, has non-trivial centre.'
+  grp.pgroups.false-derived-of-order-p-extraspecial: 'A $p$-group whose derived subgroup has order $p$ is extraspecial.'
+  grp.homs.false-product-of-subgroups-is-subgroup: 'For any two subgroups $H$ and $N$ of $G$, the set $HN$ is a subgroup.'
+  grp.linear.false-all-matrices-form-a-group: 'For $n \ge 1$, the $n \times n$ matrices over a field form a group under multiplication.'
+  grp.linear.false-tetrahedron-symmetry-is-a4-times-c2: 'The full symmetry group of the regular tetrahedron is $A_4 \times C_2$.'
+  grp.products.false-nonabelian-pq-always-exists: 'For any primes $p < q$ there is a non-abelian semidirect product $C_q \rtimes C_p$.'
+  grp.order.false-one-stage-is-enough: '$A \mapsto A \cup A^{-1} \cup AA$ is a closure operator on the subsets of a group.'
+  grp.extensions.false-five-lemma-without-quotient: 'Let $G$ and $G''$ be extensions of $N$ by $Q$, and let $\theta : G \to G''$ be a homomorphism that is the identity on $N$. Then $\theta$ is an isomorphism.'
+  ring.crt.false-product-any-ring: 'For every ring $R$ with $1$ and all two-sided ideals $I$ and $J$ of $R$ with $I + J = R$, the ring homomorphism $R/IJ \to R/I \times R/J$, $r + IJ \mapsto (r + I,\ r + J)$, is an isomorphism.'
+  ring.euclid.false-factorisation-gcd: 'Every integral domain in which every nonzero nonunit factors into irreducibles is a gcd domain.'
+  ring.reduction.content: 'For every integer polynomial and positive prime, an irreducible reduction of the same degree implies irreducibility over the integers.'
+  ring.divisors.false-mixed: 'Write $[a,u,b]$ for $\begin{pmatrix}a&u\\0&b\end{pmatrix}$ with $a,b\in\mathbb Z$ and $u\in\mathbb Z/2$, and call $A \ne 0$ a left zero divisor if $AX = 0$ for some $X \ne 0$, a right one if $XA = 0$ for some $X \ne 0$. Then every $[a,u,b]$ is a left zero divisor exactly when $2\mid a$ or $b=0$, a right zero divisor exactly when $2\mid b$ or $a=0$, and both exactly when $ab=0$ or $a$ and $b$ are both even.'
+  fld.unity.false-n-roots: 'For every field $F$ and every integer $n \ge 1$, the polynomial $X^n - 1$ has $n$ distinct roots in an algebraic closure of $F$.'
+  cat.order.two-way: 'Let $\preccurlyeq$ be a relation on objects $P$. If one arrow $(a, b) : a \to b$ for each $a \preccurlyeq b$, with $1_a = (a, a)$ and $(b, c) \circ (a, b) = (a, c)$, makes $P$ into a category, then $\preccurlyeq$ is a partial order.'
+
+ana.complex.cauchy-riemann:
+  without:
+    ana.plane.false-axes: 'without “differentiable as a map of the plane”'
+ana.complex.identity:
+  without:
+    ana.plane.false-zeros: 'with a limit anywhere in place of a limit in $U$'
+ana.complex.liouville:
+  without:
+    ana.complex.false-real-liouville: 'with $\mathbb R$ in place of $\mathbb C$'
+ana.conformal.runge:
+  without:
+    ana.conformal.false-runge: 'without a connected complement'
+ana.conformal.siegel:
+  without:
+    ana.conformal.false-siegel: 'without the bound on $\alpha$'
+ana.cont.additive:
+  without:
+    ana.cont.false-additive: 'without continuity or a bound'
+ana.cont.intermediate:
+  converse:
+    ana.cont.false-converse:
+ana.contract.banach:
+  without:
+    ana.contract.false-weak: 'with $d(Tx,Ty)<d(x,y)$ in place of a factor $q<1$'
+ana.contract.picard:
+  without:
+    ana.contract.false-unique: 'without the bound $L$'
+ana.cstar.bicommutant:
+  without:
+    ana.cstar.false-bicommutant: 'without the identity operator'
+ana.duality.separation:
+  without:
+    ana.duality.false-wall: 'without an open or a compact set'
+ana.forms.poincare:
+  without:
+    ana.forms.false-exact: 'without a star-shaped domain'
+ana.fourier-pointwise.absolutely:
+  without:
+    ana.fourier-pointwise.false-half: 'with $\alpha=\frac12$ in place of $\alpha>\frac12$'
+ana.fourier.smooth:
+  converse:
+    ana.waves.false-smooth:
+ana.gamma.bohr-mollerup:
+  without:
+    ana.gamma.false-unique: 'with “continuous” in place of “$\ln f$ is convex”'
+ana.integral.continuous:
+  without:
+    ana.integral.false-bounded: 'with “bounded” in place of “continuous”'
+ana.integral.uniform-limit:
+  without:
+    ana.integral.false-pointwise: 'with convergence at each point in place of uniform convergence'
+ana.integrate.parameter:
+  without:
+    ana.integrate.false-parameter: 'without a dominating function'
+ana.length.extension:
+  without:
+    ana.length.false-one-extension: 'without sets of finite measure that fill $X$'
+ana.line.nested:
+  without:
+    ana.line.false-nested-open: 'with open intervals in place of closed ones'
+ana.linearise.first-properties:
+  converse:
+    ana.linearise.false-directions:
+ana.measure.borel-cantelli:
+  without:
+    ana.measure.false-borel-cantelli: 'without independence'
+ana.measure.dominated:
+  without:
+    ana.measure.false-pointwise: 'without a dominating function'
+ana.measure.egorov:
+  without:
+    ana.measure.false-egorov: 'without finite measure'
+ana.measure.fubini:
+  without:
+    ana.integrate.false-any-measure: 'without “$\sigma$-finite”'
+    ana.measure.false-fubini: 'without “integrable”'
+ana.measure.monotone:
+  without:
+    ana.measure.false-decreasing: 'with falling functions in place of rising ones'
+ana.measure.open-mapping:
+  without:
+    ana.measure.false-open-mapping: 'without completeness'
+ana.measure.recurrence:
+  without:
+    ana.measure.false-recurrence: 'without finite measure'
+ana.near.nested:
+  without:
+    ana.near.false-nested: 'with bounded diameters in place of diameters that tend to $0$'
+ana.ode.exponential:
+  without:
+    ana.ode.false-sum: 'without $AB=BA$'
+ana.operators.exponential:
+  without:
+    ana.operators.false-exponential: 'without $AB=BA$'
+ana.potential.conjugate:
+  without:
+    ana.potential.false-conjugate: 'without the condition on closed paths'
+ana.series.cauchy-product:
+  without:
+    ana.series.false-product: 'without absolute convergence'
+ana.series.cesaro:
+  converse:
+    ana.series.false-cesaro:
+ana.series.rearrangement:
+  without:
+    ana.series.false-rearrangement: 'without absolute convergence'
+ana.tauberian.cesaro:
+  converse:
+    ana.tauberian.false-converse:
+ana.transform.integrable:
+  converse:
+    ana.transform.false-onto:
+cat.cancel.loop:
+  converse:
+    cat.cancel.epic-splits:
+cat.cancel.retraction:
+  converse:
+    cat.cancel.monic-splits:
+cat.points.compare:
+  converse:
+    cat.points.epic-point-surjective:
+cat.pullback-laws.equal-legs:
+  converse:
+    cat.pullback-laws.every-equaliser:
+comb.degrees.chvatal:
+  converse:
+    comb.degrees.false-chvatal-converse: 'for lists of degrees'
+comb.graphs.friendship:
+  without:
+    comb.degrees.false-infinite-friends: 'with infinitely many vertices'
+comb.order.hall:
+  without:
+    comb.order.false-infinite-hall: 'without finiteness'
+comb.ramsey.konig:
+  without:
+    comb.ramsey.false-konig: 'without “finitely many children”'
+fld.embeddings.count:
+  without:
+    fld.embeddings.false-count: 'without “separable”'
+fld.extensions.finite:
+  converse:
+    fld.extensions.false-finite:
+fld.extensions.quadratic:
+  without:
+    fld.extensions.false-quadratic: 'with characteristic $2$ allowed'
+fld.galois.primitive:
+  without:
+    fld.galois.false-primitive: 'without “separable”'
+fld.indets.exchange:
+  without:
+    fld.indets.false-exchange-always: 'without “transcendental over the others”'
+fld.symmetry.larger-base:
+  without:
+    fld.symmetry.false-larger-base: 'without “Galois”'
+geo.cauchy.rigidity:
+  without:
+    geo.cauchy.false-nonconvex: 'without convexity'
+geo.convex.helly:
+  without:
+    geo.convex.false-helly-infinite: 'with closed sets in place of compact ones'
+geo.integral.nested:
+  without:
+    geo.integral.false-nested: 'without convexity of $K$'
+geo.lattice.minkowski-compact:
+  without:
+    geo.lattice.false-symmetric: 'without $-C=C$'
+geo.plane.sylvester-gallai:
+  without:
+    geo.plane.false-sylvester: 'with any field in place of $\mathbb R$'
+grp.abelian.all-abelian-groups-of-order-n-cyclic:
+  without:
+    grp.abelian.false-squarefree-order-cyclic-nonabelian: 'without “abelian”'
+grp.abelian.cauchy-abelian:
+  without:
+    grp.abelian.false-cyclic-subgroup-of-every-order: 'without “prime”'
+grp.abelian.converse-of-lagrange:
+  without:
+    grp.abelian.false-converse-of-lagrange-nonabelian: 'without “abelian”'
+    grp.abelian.false-converse-infinite: 'without finiteness'
+grp.abelian.cyclic-of-maximal-order-is-direct-factor:
+  without:
+    grp.abelian.false-maximal-order-factor-nonabelian: 'without “abelian”'
+    grp.abelian.false-every-cyclic-subgroup-is-a-factor: 'without “largest order”'
+    grp.abelian.false-maximal-cyclic-subgroup-is-a-factor: 'with “in no larger cyclic subgroup” in place of “largest order”'
+grp.abelian.divisible-subgroup-is-summand:
+  without:
+    grp.abelian.false-every-subgroup-is-a-summand: 'without “divisible”'
+grp.abelian.exponent:
+  without:
+    grp.abelian.false-exponent-attained-without-commuting: 'without “abelian”'
+grp.abelian.finite-subgroup-of-field-cyclic:
+  without:
+    grp.abelian.false-finite-subgroup-of-division-ring-cyclic: 'with a division ring in place of a field'
+    grp.abelian.false-subgroup-of-field-cyclic-infinite: 'without finiteness'
+grp.abelian.homomorphisms-into-divisible-extend:
+  without:
+    grp.abelian.false-extension-without-divisible-target: 'without a divisible target'
+    grp.abelian.false-extension-from-subgroup-of-nonabelian-group: 'without “abelian”'
+grp.abelian.isomorphism-criterion:
+  without:
+    grp.abelian.false-order-statistics-determine-nonabelian: 'without “abelian”'
+    grp.abelian.false-killed-subgroups-determine-infinite: 'without finiteness'
+grp.abelian.order-p-squared:
+  without:
+    grp.abelian.false-order-n-squared: 'without “prime”'
+grp.abelian.p-group-product-of-cyclics:
+  without:
+    grp.abelian.false-p-group-product-of-cyclics-infinite: 'without finiteness'
+grp.abelian.primary-decomposition-unique:
+  without:
+    grp.abelian.false-cyclic-decomposition-unique: 'without “distinct primes”'
+grp.abelian.product-of-all-elements:
+  without:
+    grp.abelian.false-product-of-all-elements-nonabelian: 'without “abelian”'
+grp.abelian.properties-of-sums-of-cyclics:
+  converse:
+    grp.abelian.false-no-divisible-element-means-sum-of-cyclics:
+grp.abelian.subgroups-of-free-abelian:
+  without:
+    grp.abelian.false-subgroup-rank-bound-nonabelian: 'without “abelian”'
+grp.abelian.subgroups-of-n-generated:
+  without:
+    grp.abelian.false-subgroups-of-n-generated-nonabelian: 'without “abelian”'
+grp.abelian.surjection-onto-free-splits:
+  without:
+    grp.abelian.false-every-surjection-splits: 'without “free”'
+grp.abelian.torsion-generators-finite:
+  without:
+    grp.abelian.false-torsion-generators-finite-nonabelian: 'without “abelian”'
+    grp.abelian.false-torsion-abelian-group-finite: 'without finitely many generators'
+grp.abelian.torsion-primary-decomposition:
+  without:
+    grp.abelian.false-primary-decomposition-not-torsion: 'without “every element has finite order”'
+grp.abelian.torsion-subgroup:
+  without:
+    grp.abelian.false-torsion-elements-form-subgroup-nonabelian: 'without “abelian”'
+grp.abelian.unique-subgroup-of-order-p-cyclic:
+  without:
+    grp.abelian.false-unique-subgroup-of-order-p-nonabelian: 'without “abelian”'
+    grp.abelian.false-unique-subgroup-of-order-p-infinite: 'without finiteness'
+grp.actions.abelian-faithful-transitive-is-regular:
+  without:
+    grp.actions.false-abelian-faithful-is-free: 'without “transitive”'
+    grp.actions.false-faithful-transitive-is-regular: 'without “abelian”'
+grp.actions.class-in-normal-subgroup-of-prime-index:
+  without:
+    grp.actions.false-splitting-is-all-or-nothing: 'without “prime”'
+grp.actions.derangement-exists:
+  without:
+    grp.actions.false-no-common-fixed-point-gives-a-derangement: 'with “no common fixed point” in place of “transitive”'
+    grp.actions.false-derangement-in-infinite-groups: 'without finiteness'
+grp.actions.distinct-colourings:
+  without:
+    grp.actions.false-distinct-colourings-without-faithful: 'without “faithful”'
+grp.actions.fixed-point-congruence:
+  without:
+    grp.actions.false-congruence-for-any-group: 'with “$p$ divides $|G|$” in place of “$|G|$ is a power of $p$”'
+grp.actions.normal-of-smallest-prime-order-is-central:
+  without:
+    grp.actions.false-normal-of-prime-order-is-central: 'without “smallest”'
+    grp.actions.false-subgroup-of-smallest-prime-order-is-central: 'without normality'
+grp.actions.smallest-prime-index:
+  converse:
+    grp.actions.false-normal-only-if-smallest-prime:
+  without:
+    grp.actions.false-prime-index-is-normal: 'without “smallest”'
+    grp.actions.false-index-three-is-normal-in-an-infinite-group: 'without finiteness, and so without a smallest prime'
+grp.actions.union-of-conjugates:
+  without:
+    grp.actions.false-no-group-is-a-union-of-conjugates: 'without finiteness'
+grp.classification.nonabelian-order-8:
+  without:
+    grp.classification.false-every-order-4-element-inverted: 'without “non-abelian”'
+grp.classification.simple-order-filters:
+  without:
+    grp.classification.false-simple-order-not-prime-power: 'without “non-abelian”'
+grp.classification.split-data-determine-group:
+  without:
+    grp.classification.false-same-parts-same-group: 'without the same action'
+grp.classification.twist-congruence:
+  without:
+    grp.classification.false-every-conjugate-is-a-power: 'without normality'
+grp.cosets.abelian-all-normal:
+  converse:
+    grp.cosets.false-all-subgroups-normal-implies-abelian:
+grp.cosets.centre-from-generators:
+  without:
+    grp.cosets.false-commuting-with-a-non-generating-set: 'without “$S$ generates $G$”'
+grp.cosets.centre-subgroup-properties:
+  converse:
+    grp.cosets.false-normal-abelian-is-central:
+grp.cosets.compatible-partition-is-normal-cosets:
+  without:
+    grp.cosets.false-compatible-partition-in-a-monoid: 'with a monoid in place of a group'
+grp.cosets.conjugation-preserves-structure:
+  converse:
+    grp.cosets.false-same-order-conjugate:
+grp.cosets.coprime-indices:
+  converse:
+    grp.cosets.false-converse-of-coprime-indices:
+grp.cosets.disjoint-normals-commute:
+  without:
+    grp.cosets.false-disjoint-subgroups-commute: 'without normality'
+grp.cosets.fermat-euler:
+  without:
+    grp.cosets.false-euler-without-coprime: 'without $\gcd(a, n) = 1$'
+grp.cosets.index-two-contains-squares:
+  converse:
+    grp.cosets.false-contains-squares-means-index-two:
+grp.cosets.lagrange:
+  converse:
+    grp.cosets.false-converse-of-lagrange:
+grp.cosets.normality-on-generators:
+  without:
+    grp.cosets.false-generator-test-without-inverses: 'without the conditions on $t^{-1}st$'
+grp.cosets.periodic-outside-centre:
+  without:
+    grp.cosets.false-periodic-outside-a-proper-subgroup: 'with any proper subgroup in place of the centre'
+grp.cosets.prime-index-maximal:
+  converse:
+    grp.cosets.false-maximal-has-prime-index:
+grp.cosets.product-formula:
+  without:
+    grp.cosets.false-product-formula-for-subsets: 'with subsets in place of subgroups'
+grp.extensions.commutator-pairing:
+  without:
+    grp.extensions.false-commutator-of-lifts-without-centrality: 'without a central kernel'
+grp.extensions.cyclic-sylow-in-or-out-of-derived:
+  without:
+    grp.extensions.false-in-or-out-without-cyclic: 'without “cyclic”'
+grp.extensions.equivalence-is-isomorphism:
+  without:
+    grp.extensions.false-five-lemma-kernel-into-kernel: 'with a map of $N$ into $N$ in place of the identity on $N$'
+    grp.extensions.false-five-lemma-without-quotient: 'without the condition on the quotient'
+grp.extensions.finite-derived-finitely-generated:
+  without:
+    grp.extensions.false-converse-of-schur: 'without finitely many generators'
+grp.extensions.free-quotient-splits:
+  without:
+    grp.extensions.false-free-abelian-quotient-splits: 'with “free abelian” in place of “free”'
+grp.extensions.schur-centre-finite-index:
+  converse:
+    grp.extensions.false-converse-of-schur:
+  without:
+    grp.extensions.false-abelian-subgroup-of-finite-index-suffices: 'with “abelian” in place of “central”'
+grp.extensions.schur-zassenhaus-abelian-kernel:
+  converse:
+    grp.extensions.false-conjugate-complements-need-coprime:
+grp.extensions.z-group-converse:
+  without:
+    grp.extensions.false-cyclic-derived-and-quotient-suffice: 'without coprimality'
+    grp.extensions.false-converse-without-fixed-point-condition: 'without $\gcd(m, r - 1) = 1$'
+grp.foundations.chain-of-subgroups-cyclic:
+  without:
+    grp.foundations.false-chain-of-subgroups-implies-cyclic: 'without finiteness'
+grp.foundations.commuting-coprime-orders:
+  without:
+    grp.foundations.false-coprime-orders-without-commuting: 'without $ab = ba$'
+grp.foundations.commuting-powers:
+  converse:
+    grp.foundations.false-commuting-powers-give-commuting: 'for a single power'
+grp.foundations.coprime-factorisation:
+  without:
+    grp.foundations.false-factorisation-unique-without-commuting: 'without $xy = yx$'
+    grp.foundations.false-factorisation-without-coprimality: 'without $\gcd(m, n) = 1$'
+grp.foundations.countable-generation:
+  converse:
+    grp.foundations.false-countable-group-is-finitely-generated:
+grp.foundations.cube-law:
+  without:
+    grp.foundations.false-cube-law-for-one-pair: 'with one pair in place of all pairs'
+grp.foundations.cyclic-by-counting:
+  without:
+    grp.foundations.false-counting-criterion-infinite: 'without finiteness'
+grp.foundations.cyclic-is-abelian:
+  converse:
+    grp.foundations.false-abelian-is-cyclic:
+grp.foundations.elements-of-order-d-in-cyclic:
+  without:
+    grp.foundations.false-phi-d-elements-in-any-group: 'without “cyclic”'
+grp.foundations.finite-cancellative-monoid:
+  without:
+    grp.foundations.false-cancellative-monoid-is-a-group: 'without finiteness'
+grp.foundations.finite-group-is-torsion:
+  converse:
+    grp.foundations.false-torsion-group-is-finite:
+  without:
+    grp.foundations.false-every-element-has-finite-order: 'without finiteness'
+grp.foundations.intersection-closed-family-is-complete-lattice:
+  without:
+    grp.foundations.false-closure-under-two-intersections-suffices: 'with two members in place of any number'
+grp.foundations.inverse-in-a-monoid-unique:
+  without:
+    grp.foundations.false-inverses-agree-without-associativity: 'without associativity'
+grp.foundations.isomorphism-preserves-order:
+  converse:
+    grp.foundations.false-order-preserving-bijection-is-isomorphism:
+grp.foundations.no-proper-subgroups:
+  without:
+    grp.foundations.false-no-proper-subgroups-implies-prime-order: 'without $G \ne \lbrace e \rbrace$'
+grp.foundations.order-divides-group-order:
+  without:
+    grp.foundations.false-power-of-size-is-neutral-in-a-monoid: 'with a monoid in place of a group'
+grp.foundations.order-of-commuting-product:
+  converse:
+    grp.foundations.false-order-lcm-forces-trivial-intersection:
+grp.foundations.primitive-root-mod-p:
+  without:
+    grp.foundations.false-units-mod-n-cyclic: 'without “prime”'
+grp.foundations.roots-of-identity-among-powers:
+  without:
+    grp.foundations.false-solutions-of-x-to-the-m-count-gcd: 'with the whole group in place of the powers of $g$'
+grp.foundations.subgroups-of-cyclic:
+  converse:
+    grp.foundations.false-all-proper-subgroups-cyclic: 'for proper subgroups only'
+  without:
+    grp.foundations.false-equal-size-subgroups-of-cyclic-equal: 'without finiteness'
+grp.foundations.totient-multiplicative:
+  without:
+    grp.foundations.false-prime-power-formula-for-any-base: 'without “prime”'
+    grp.foundations.false-totient-multiplicative-always: 'without $\gcd(m, n) = 1$'
+grp.foundations.unique-involution-central:
+  converse:
+    grp.foundations.false-central-involution-is-unique:
+  without:
+    grp.foundations.false-every-involution-is-central: 'without “exactly one”'
+grp.foundations.unique-maximal-subgroup:
+  without:
+    grp.foundations.false-unique-maximal-subgroup-without-finiteness: 'without finiteness'
+grp.foundations.units-of-a-monoid:
+  without:
+    grp.foundations.false-units-of-a-structure-without-associativity: 'without associativity'
+grp.foundations.wilson-theorem:
+  without:
+    grp.foundations.false-wilson-for-composite: 'without “prime”'
+grp.free.basis-criterion:
+  without:
+    grp.free.false-relation-free-subset-is-a-basis: 'without “$X$ generates $G$”'
+grp.free.confluence-lemma:
+  without:
+    grp.free.false-local-confluence-suffices: 'without “terminating”'
+grp.free.fg-quotients-and-extensions:
+  converse:
+    grp.free.false-countable-implies-fg:
+grp.free.finitely-many-subgroups-of-index-n:
+  without:
+    grp.free.false-characteristic-subgroup-without-finite-generation: 'without finitely many generators'
+grp.free.free-action-implies-free:
+  without:
+    grp.free.false-no-fixed-vertex-implies-free: 'without the condition on edges'
+grp.free.higman-relations-no-finite-quotients:
+  without:
+    grp.free.false-higman-chain-without-the-closing-relation: 'without the last relation'
+grp.free.ping-pong-for-free-products:
+  without:
+    grp.free.false-ping-pong-with-two-groups-of-order-two: 'without a group of three or more elements'
+grp.free.positive-deficiency-infinite:
+  converse:
+    grp.free.false-number-of-relators-decides-finiteness:
+grp.free.reduced-product-length:
+  without:
+    grp.free.false-junction-rule-for-any-words: 'without “reduced”'
+grp.homs.aut-of-cyclic:
+  without:
+    grp.homs.false-aut-of-abelian-is-units: 'with “abelian” in place of “cyclic”'
+grp.homs.butterfly:
+  without:
+    grp.homs.false-butterfly-without-normality: 'without normality'
+grp.homs.correspondence:
+  without:
+    grp.homs.false-correspondence-all-subgroups: 'without $N \le H$'
+grp.homs.correspondence-for-surjections:
+  without:
+    grp.homs.false-correspondence-without-surjectivity: 'without surjectivity'
+grp.homs.d3-is-s3:
+  without:
+    grp.homs.false-dn-is-sn: 'without $n = 3$'
+grp.homs.determined-on-generators:
+  without:
+    grp.homs.false-maps-agreeing-on-generators: 'with any maps in place of homomorphisms'
+grp.homs.extension-closed-class:
+  without:
+    grp.homs.false-closed-class-without-quotients: 'without closure under quotients'
+    grp.homs.false-closed-class-without-extensions: 'without closure under extensions'
+grp.homs.first-isomorphism:
+  without:
+    grp.homs.false-quotient-is-codomain: 'without surjectivity'
+grp.homs.fixed-point-free-automorphism:
+  without:
+    grp.homs.false-fixed-point-free-any-order: 'without $ff = \mathrm{id}$'
+    grp.homs.false-fixed-point-free-infinite: 'without finiteness'
+grp.homs.hom-preserves-structure:
+  converse:
+    grp.homs.false-identity-and-inverses-suffice:
+  without:
+    grp.homs.false-monoid-map-preserves-identity: 'with monoids in place of groups'
+grp.homs.homs-from-cyclic:
+  without:
+    grp.homs.false-generator-image-arbitrary: 'without $h^n = e$'
+grp.homs.image-of-normal-subgroup:
+  converse:
+    grp.homs.false-normal-image-means-normal:
+  without:
+    grp.homs.false-image-of-normal-is-normal: 'without surjectivity'
+grp.homs.injective-iff-trivial-kernel:
+  without:
+    grp.homs.false-trivial-kernel-without-hom: 'with any map in place of a homomorphism'
+grp.homs.isomorphism-invariants:
+  without:
+    grp.homs.false-hom-carries-centre: 'with a homomorphism in place of an isomorphism'
+grp.homs.kernel-normal:
+  without:
+    grp.homs.false-every-subgroup-is-a-kernel: 'without normality'
+grp.homs.normal-hall-characteristic:
+  without:
+    grp.homs.false-coprime-without-normal: 'without normality'
+grp.homs.order-of-one-plus-p:
+  without:
+    grp.homs.false-two-plus-one-pattern: 'without “$p$ is odd”'
+grp.homs.preimage-of-subgroup:
+  converse:
+    grp.homs.false-normal-preimage-means-normal:
+grp.homs.quotient-universal-property:
+  without:
+    grp.homs.false-any-rule-on-cosets: 'without $N \subseteq \ker f$'
+grp.homs.third-isomorphism:
+  without:
+    grp.homs.false-third-without-containment: 'without $N \le M$'
+    grp.homs.false-third-without-normal-bottom: 'without “$N$ is normal in $G$”'
+    grp.homs.false-third-without-normal-middle: 'without “$M$ is normal in $G$”'
+grp.homs.two-maximal-normal:
+  without:
+    grp.homs.false-two-maximal-subgroups-product: 'without normality'
+grp.homs.units-mod-n-decomposition:
+  without:
+    grp.homs.false-decomposition-without-coprime: 'without coprimality'
+grp.linear.eigenvalue-over-algebraically-closed-field:
+  without:
+    lin.invariant.false-everywhere: 'without finite dimension'
+grp.linear.monomial-group:
+  without:
+    grp.linear.false-normaliser-of-torus-over-f2: 'without $|F| \ge 3$'
+grp.linear.normal-subgroups-of-sl-and-gl:
+  without:
+    grp.linear.false-normal-subgroups-of-gl-in-exceptional-case: 'without leaving out the two exceptions'
+grp.linear.o2-rotations-and-reflections:
+  without:
+    grp.linear.false-length-preserving-map-is-orthogonal: 'with distances from $0$ in place of all distances'
+grp.linear.odd-orthogonal-groups-split:
+  without:
+    grp.linear.false-even-orthogonal-groups-split: 'without “$n$ is odd”'
+grp.linear.order-of-gl:
+  without:
+    grp.linear.false-order-formula-over-z-mod-m: 'with $\mathbb{Z}/m$ in place of a field'
+grp.linear.triangular-group-solvable:
+  without:
+    grp.linear.false-derived-subgroup-of-triangular-always-unitriangular: 'without $|F| > 2$'
+grp.nilpotent.centre-index-square:
+  without:
+    grp.nilpotent.false-centre-index-square-in-class-two: 'without “$G''$ is cyclic”'
+grp.nilpotent.commutator-of-normal-products:
+  without:
+    grp.nilpotent.false-commutator-of-product-without-normality: 'without normality'
+grp.nilpotent.converse-of-lagrange:
+  without:
+    grp.nilpotent.false-converse-of-lagrange-implies-nilpotent: 'with “subgroup” in place of “normal subgroup”'
+grp.nilpotent.coprime-orders-commute-finite:
+  without:
+    grp.nilpotent.false-coprime-commuting-in-infinite-groups: 'without finiteness'
+grp.nilpotent.finite-characterisation:
+  without:
+    grp.nilpotent.false-normaliser-condition-implies-nilpotent: 'without finiteness'
+grp.nilpotent.fitting-self-centralising:
+  without:
+    grp.nilpotent.false-fitting-self-centralising-in-general: 'without solvability'
+grp.nilpotent.frattini-supplement:
+  without:
+    grp.nilpotent.false-frattini-supplement-infinite: 'without finiteness'
+grp.nilpotent.grun-lemma:
+  without:
+    grp.nilpotent.false-grun-without-perfect: 'without $G = G''$'
+grp.nilpotent.hall-witt:
+  without:
+    grp.nilpotent.false-jacobi-without-conjugates: 'without the inverses and the conjugations'
+grp.nilpotent.normal-meets-centre:
+  converse:
+    grp.nilpotent.false-normal-meets-centre-converse:
+  without:
+    grp.nilpotent.false-every-subgroup-meets-centre: 'without normality'
+grp.nilpotent.stability-group-of-two-steps:
+  without:
+    grp.nilpotent.false-two-steps-are-homomorphisms: 'without $N \le Z(G)$'
+grp.order.classes-equal-or-disjoint:
+  without:
+    grp.order.false-two-axioms-give-classes: 'without one of the three axioms'
+grp.order.knaster-tarski:
+  without:
+    grp.order.false-fixed-point-without-hypotheses: 'without completeness, or without keeping the order'
+grp.order.modular-chain-lengths:
+  converse:
+    grp.order.false-equal-chain-lengths-imply-modular:
+grp.order.sublattice-and-homomorphism:
+  converse:
+    grp.order.false-monotone-is-homomorphism:
+grp.order.zorn:
+  converse:
+    grp.order.false-converse-of-zorn: 'of the strong form, with a maximal element above every element'
+grp.permutations.centraliser-distinct-cycle-lengths:
+  without:
+    grp.permutations.false-conjugacy-class-size-ignores-repeats: 'without “distinct”'
+grp.permutations.class-splitting-in-an:
+  without:
+    grp.permutations.false-splits-iff-all-cycles-odd: 'without “pairwise distinct”'
+grp.permutations.disjoint-permutations-commute:
+  converse:
+    grp.permutations.false-commuting-means-disjoint: 'with powers allowed too'
+grp.permutations.order-from-cycle-type:
+  converse:
+    grp.permutations.false-same-order-same-type:
+  without:
+    grp.permutations.false-lcm-for-overlapping-cycles: 'without “disjoint”'
+grp.permutations.orders-in-a-quotient:
+  without:
+    grp.permutations.false-coprime-order-lies-in-any-subgroup: 'without normality'
+grp.permutations.sign:
+  without:
+    grp.permutations.false-parity-for-any-generating-set: 'with any generators in place of transpositions'
+grp.permutations.sign-is-unique:
+  without:
+    grp.permutations.false-every-hom-from-sn-factors-through-the-sign: 'without an abelian target'
+grp.pgroups.abelian-unique-subgroup-of-order-p:
+  without:
+    grp.pgroups.false-unique-subgroup-of-order-p-cyclic: 'without “abelian”'
+grp.pgroups.burnside-basis:
+  without:
+    grp.pgroups.false-burnside-basis-infinite: 'without finiteness'
+grp.pgroups.coprime-automorphism-faithful-on-frattini-quotient:
+  without:
+    grp.pgroups.false-trivial-on-frattini-quotient-is-trivial: 'without coprime order'
+grp.pgroups.cyclic-iff-one-maximal:
+  without:
+    grp.pgroups.false-cyclic-iff-one-maximal-in-general: 'without “$p$-group”'
+grp.pgroups.homomorphism-onto-c-p:
+  without:
+    grp.pgroups.false-infinite-p-group-onto-c-p: 'without finiteness'
+grp.pgroups.maximal-normal-abelian-self-centralising:
+  without:
+    grp.pgroups.false-maximal-normal-abelian-self-centralising-in-general: 'without “$p$-group”'
+grp.pgroups.normal-meets-centre:
+  without:
+    grp.pgroups.false-normal-meets-centre-in-general: 'without “$p$-group”'
+    grp.pgroups.false-every-subgroup-meets-centre: 'without normality'
+    grp.pgroups.false-normal-meets-centre-infinite: 'without finiteness'
+grp.pgroups.normalisers-grow:
+  without:
+    grp.pgroups.false-normalisers-grow-in-general: 'without “$p$-group”'
+    grp.pgroups.false-normalisers-grow-in-infinite-p-groups: 'without finiteness'
+grp.pgroups.omega-and-p-th-powers:
+  without:
+    grp.pgroups.false-omega-and-quotient-same-order-infinite: 'without finiteness'
+grp.pgroups.order-p-squared:
+  without:
+    grp.pgroups.false-square-order-abelian: 'without “prime”'
+grp.pgroups.subgroups-of-every-order:
+  without:
+    grp.pgroups.false-converse-of-lagrange: 'without “prime power”'
+grp.products.aut-of-coprime-product:
+  without:
+    grp.products.false-aut-of-product: 'without coprimality'
+grp.products.coprime-normal-subgroups:
+  without:
+    grp.products.false-orders-multiply-without-coprime: 'without coprimality'
+grp.products.crt:
+  without:
+    grp.products.false-crt-without-coprime: 'without coprimality'
+grp.products.crt-units:
+  without:
+    grp.products.false-units-product-without-coprime: 'without coprimality'
+grp.products.cyclic-coprime-splitting:
+  without:
+    grp.products.false-splitting-without-coprime: 'without coprimality'
+grp.products.direct-factor-quotient:
+  converse:
+    grp.products.false-quotient-recovers-product:
+grp.products.inner-action-gives-direct-product:
+  without:
+    grp.products.false-inner-action-gives-direct-product: 'without the homomorphism $t$'
+grp.products.internal-direct-product:
+  without:
+    grp.products.false-normal-and-product-suffice: 'without $H \cap K = \lbrace e \rbrace$'
+    grp.products.false-one-normal-suffices: 'with one normal subgroup in place of two'
+grp.products.internal-semidirect-product:
+  without:
+    grp.products.false-exact-factorisation-is-semidirect: 'without normality'
+    grp.products.false-trivial-intersection-not-needed: 'without $N \cap H = \lbrace e \rbrace$'
+grp.products.normaliser-of-regular-subgroup:
+  without:
+    grp.products.false-normaliser-of-any-copy-is-the-holomorph: 'without “regular”'
+grp.products.product-of-cyclics-cyclic-iff:
+  without:
+    grp.products.false-pairwise-versus-jointly-coprime: 'with “coprime as a set” in place of “pairwise coprime”'
+grp.products.retraction-gives-direct-factor:
+  without:
+    grp.products.false-retraction-without-normality: 'without normality'
+grp.products.semidirect-cyclic-acting-group:
+  without:
+    grp.products.false-isomorphic-images-same-product: 'with “isomorphic” in place of “conjugate”'
+    grp.products.false-same-image-same-product: 'without “cyclic”'
+    grp.products.false-conjugate-images-infinite-cyclic: 'without finiteness'
+grp.products.semidirect-isomorphism-criterion:
+  converse:
+    grp.products.false-isomorphic-forces-equivalent-actions:
+grp.series.chief-factor-centraliser-properties:
+  converse:
+    grp.series.false-equal-centralisers-means-g-isomorphic:
+grp.series.composition-iff-unrefinable:
+  without:
+    grp.series.false-unrefinable-series-is-a-composition-series: 'without “no repeated terms”'
+grp.series.counting-composition-series:
+  without:
+    grp.series.false-count-multiplies-over-direct-products: 'without $\gcd(|A|, |B|) = 1$'
+grp.series.indecomposability-criteria:
+  converse:
+    grp.series.false-indecomposable-means-normal-subgroups-meet:
+grp.series.jordan-holder:
+  without:
+    grp.series.false-same-length-series-are-equivalent: 'with equal lengths in place of “composition series”'
+grp.series.minimal-normal-is-characteristically-simple:
+  converse:
+    grp.series.false-characteristically-simple-normal-subgroup-is-minimal-normal:
+grp.series.minimal-normal-normalises-subnormal:
+  without:
+    grp.series.false-minimal-normal-normalises-every-subgroup: 'without “subnormal”'
+grp.series.series-with-factors-in-a-class:
+  without:
+    grp.series.false-series-class-passes-to-quotients-without-quotient-closure: 'without closure under quotients'
+    grp.series.false-series-class-passes-to-subgroups-without-subgroup-closure: 'without closure under subgroups'
+grp.series.subnormal-closure-properties:
+  without:
+    grp.series.false-image-of-subnormal-is-subnormal: 'without surjectivity'
+grp.series.subnormal-coprime-index-normal:
+  without:
+    grp.series.false-coprime-normal-without-subnormal: 'without “subnormal”'
+    grp.series.false-subnormal-prime-power-index-normal: 'without coprimality'
+grp.solvable.abelianisation-universal-property:
+  without:
+    grp.solvable.false-every-homomorphism-factors-through-abelianisation: 'without an abelian target'
+grp.solvable.central-commutator-powers:
+  without:
+    grp.solvable.false-commutator-power-rule-without-centrality: 'without a commutator that commutes with both'
+grp.solvable.derived-series-descends-fastest:
+  without:
+    grp.solvable.false-derived-series-below-every-series: 'without abelian factors'
+grp.solvable.hall-converse:
+  without:
+    grp.solvable.false-one-p-complement-implies-solvable: 'with some $p$ in place of every $p$'
+grp.solvable.maximal-subgroup-prime-power-index:
+  converse:
+    grp.solvable.false-prime-power-indices-imply-solvable:
+grp.solvable.minimal-normal-elementary-abelian:
+  without:
+    grp.solvable.false-minimal-normal-subgroup-is-abelian: 'without solvability'
+grp.solvable.normal-subgroup-without-commutators-central:
+  without:
+    grp.solvable.false-subgroup-without-commutators-central: 'without normality'
+grp.solvable.odd-order-equivalent-forms:
+  without:
+    grp.solvable.false-every-simple-group-has-even-order: 'without “non-abelian”'
+grp.solvable.products-of-solvable-groups:
+  without:
+    grp.solvable.false-join-of-solvable-subgroups-is-solvable: 'without normality'
+grp.solvable.schur-zassenhaus:
+  without:
+    grp.solvable.false-hall-subgroup-has-complement: 'without normality'
+grp.solvable.solvable-orders-reduce-to-simple:
+  without:
+    grp.solvable.false-reduction-without-divisor-closure: 'without closure under divisors'
+grp.solvable.solvable-radical:
+  without:
+    grp.solvable.false-infinite-group-has-solvable-radical: 'without finiteness'
+grp.solvable.supersolvable-chief-factors:
+  converse:
+    grp.solvable.false-minimal-normal-prime-order-implies-supersolvable:
+grp.solvable.supersolvable-derived-subgroup:
+  converse:
+    grp.solvable.false-converse-of-derived-subgroup-theorem:
+grp.solvable.supersolvable-subgroups-of-every-order:
+  converse:
+    grp.solvable.false-subgroups-of-every-order-implies-supersolvable:
+  without:
+    grp.solvable.false-solvable-has-subgroup-of-every-order: 'with “solvable” in place of “supersolvable”'
+grp.sylow.binomial-congruence:
+  without:
+    grp.sylow.false-binomial-congruence-for-any-modulus: 'without “prime”'
+grp.sylow.conjugacy:
+  without:
+    grp.sylow.false-conjugacy-in-infinite-groups: 'without finiteness'
+    grp.sylow.false-same-order-means-conjugate: 'with any $p$-subgroups in place of Sylow subgroups'
+grp.sylow.counting:
+  without:
+    grp.sylow.false-conjugate-count-of-any-p-subgroup: 'with any $p$-subgroup in place of a Sylow subgroup'
+grp.sylow.counting-mod-higher-power:
+  converse:
+    grp.sylow.false-converse-of-higher-power-congruence:
+grp.sylow.first-facts:
+  without:
+    grp.sylow.false-maximal-p-subgroups-in-infinite-groups: 'without finiteness'
+grp.sylow.index-below-p:
+  without:
+    grp.sylow.false-prime-factors-below-p: 'with “every prime factor of $m$ is below $p$” in place of $m < p$'
+grp.sylow.normal-iff-unique:
+  without:
+    grp.sylow.false-normal-p-subgroup-holds-every-p-element: 'with any $p$-subgroup in place of a Sylow subgroup'
+grp.sylow.normal-subgroup-toolkit:
+  converse:
+    grp.sylow.false-factorial-converse:
+  without:
+    grp.sylow.false-index-a-prime-not-smallest: 'without “smallest”'
+grp.sylow.normaliser-p-elements:
+  without:
+    grp.sylow.false-normalising-p-subgroup-lies-inside: 'with any $p$-subgroup in place of a Sylow subgroup'
+grp.sylow.order-p-times-q-power:
+  without:
+    grp.sylow.false-larger-prime-to-a-power: 'with $p^j$ in place of $p$'
+grp.sylow.order-pq:
+  without:
+    grp.sylow.false-order-p-squared-is-cyclic: 'without $p \ne q$'
+grp.sylow.order-pq-presentation:
+  without:
+    grp.sylow.false-presentation-with-any-t: 'without $t^p \equiv 1$'
+    grp.sylow.false-same-group-for-composite-modulus: 'with any modulus in place of a prime'
+grp.sylow.order-pq-structure:
+  converse:
+    grp.sylow.false-divisibility-forces-non-abelian:
+grp.sylow.prime-power-factorial-test:
+  without:
+    grp.sylow.false-factorial-test-without-m-above-one: 'without $m > 1$'
+grp.sylow.product-with-normal-p-subgroup:
+  without:
+    grp.sylow.false-p-elements-generate-a-p-group: 'without normality'
+grp.sylow.simple-embeds-in-alternating:
+  without:
+    grp.sylow.false-abelian-simple-in-alternating: 'without “non-abelian”'
+grp.sylow.twice-odd-order:
+  without:
+    grp.sylow.false-even-order-index-two: 'without “odd”'
+grp.zoo.cn-subgroup-lattice:
+  without:
+    grp.zoo.false-abelian-one-subgroup-per-divisor: 'with “abelian” in place of “cyclic”'
+lin.charpoly.nilpotent-traces:
+  without:
+    lin.charpoly.false-traces-every-field: 'without characteristic $0$'
+lin.dimension.injective-iff-surjective:
+  without:
+    lin.exchange.false-shift: 'without finite dimension'
+lin.exterior.surjective-injective:
+  converse:
+    lin.exterior.false-injective-surjective:
+lin.forms.definite-minors:
+  without:
+    lin.forms.false-semidefinite: 'with $\ge$ in place of $>$'
+lin.operator.commutant:
+  without:
+    lin.operator.false-commutant: 'without a cyclic vector'
+lin.spectral.adjoint:
+  without:
+    lin.spectral.false-adjoint: 'without finite dimension'
+lin.spectral.isometry:
+  without:
+    lin.spectral.false-isometry: 'without finite dimension'
+lin.spectral.real-spectral:
+  without:
+    lin.spectral.false-symmetric-complex: 'with $\mathbb C$ in place of $\mathbb R$'
+logic.automata.pumping:
+  converse:
+    logic.automata.false-pumping:
+logic.machines.simulation:
+  without:
+    logic.machines.false-idle-steps: 'without “at least one step”'
+logic.modal.bisimulation:
+  converse:
+    logic.modal.false-equivalence:
+logic.models.ax:
+  without:
+    logic.models.false-ax-rational: 'with $\mathbb Q$ in place of $\mathbb C$'
+logic.models.dense-orders:
+  without:
+    logic.models.false-dense-uncountable: 'without “countable”'
+logic.models.ordered-groups:
+  without:
+    logic.compact.false-torsion-free: 'without “commutative”'
+mod.free.dual:
+  without:
+    mod.free.false-dual-basis: 'without a finite basis'
+nt.modular.chevalley-warning:
+  without:
+    nt.modular.false-chevalley-equal-degrees: 'with $n$ in place of “less than $n$”'
+nt.padic.simple-root:
+  without:
+    nt.padic.false-any-root: 'without $f''(a)\not\equiv0$'
+prob.brownian.gaussian:
+  without:
+    prob.gaussian.false-uncorrelated: 'with two normal variables in place of a Gaussian vector'
+prob.finite.hoeffding:
+  without:
+    prob.concentration.false-pairwise: 'with “any two are independent” in place of “independent”'
+prob.limits.clt:
+  without:
+    prob.central-limit.false-variance: 'without a finite variance'
+prob.limits.levy:
+  without:
+    prob.limits.false-levy: 'without a limit that is continuous at $0$'
+prob.martingales.stopping:
+  without:
+    prob.martingales.false-stopping: 'without uniform integrability'
+prob.statistics.de-finetti:
+  without:
+    prob.statistics.false-finite: 'with two variables in place of an infinite sequence'
+ring.comm.avoidance:
+  without:
+    ring.comm.false-avoidance: 'with any family in place of finitely many'
+ring.comm.dedekind:
+  without:
+    ring.comm.false-dedekind: 'without “integrally closed”'
+ring.comm.krull-intersection:
+  without:
+    ring.comm.false-krull: 'without “Noetherian”'
+ring.comm.nakayama:
+  without:
+    ring.comm.false-nakayama: 'without finitely many generators'
+ring.coprime.pairwise:
+  converse:
+    ring.coprime.false-converse:
+ring.divisibility.duality:
+  without:
+    ring.divisibility.false-zero: 'without “nonzero”'
+ring.euclid.side-minimum:
+  converse:
+    ring.euclid.side-converse:
+ring.factors.prime-is-irreducible:
+  converse:
+    ring.factors.false-converse:
+ring.gcd.pid-bezout:
+  without:
+    ring.gcd.false-bezout: 'with any domain in place of a principal ideal domain'
+ring.ideals.chain:
+  without:
+    ring.ideals.false-union: 'without “one contains the other”'
+ring.invariants.noether:
+  without:
+    ring.invariants.false-bound: 'without characteristic $0$'
+ring.lie.lie:
+  without:
+    ring.lie.false-lie-p: 'without characteristic $0$'
+ring.maps.image-ideal:
+  without:
+    ring.maps.false-image: 'without surjectivity'
+ring.noncomm.burnside:
+  without:
+    ring.noncomm.false-burnside: 'with $\mathbb R$ in place of an algebraically closed field'
+ring.noncomm.maschke:
+  without:
+    ring.noncomm.false-maschke: 'without the condition on the characteristic'
+ring.noncomm.weyl:
+  without:
+    ring.noncomm.false-weyl: 'without characteristic $0$'
+ring.quotient.maximal-power:
+  without:
+    ring.quotient.false-local: 'without commutativity'
+ring.reduction.test:
+  converse:
+    ring.reduction.converse:
+  without:
+    ring.reduction.degree: 'without keeping the degree'
+ring.residues.dichotomy:
+  without:
+    ring.residues.false-unrestricted: 'without finiteness'
+ring.roots.mason-stothers:
+  without:
+    ring.roots.false-mason: 'without characteristic $0$'
+ring.spec.products:
+  without:
+    ring.spec.false-improper: 'without “proper”'
+ring.split.finite-local:
+  without:
+    ring.split.false-no-idempotents-local: 'without finiteness'
+ring.units.commutative:
+  without:
+    ring.units.false-product: 'without commutativity'

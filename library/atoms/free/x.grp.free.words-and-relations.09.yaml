@@ -14,3 +14,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.foundations.same-table
+  capability: read
+  reason: The question asks for a multiplication table on the smallest possible finite set, so the row-and-column reading of a table is used.
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: The table must have a two-sided identity $e$.
+- atom: grp.foundations.associativity
+  capability: read
+  reason: The required operation is explicitly one that is not associative.

@@ -12,3 +12,25 @@ source:
   last: 423
 refutes: grp.extensions.false-fusion-in-the-centraliser
 references: []
+requires:
+- atom: grp.zoo.a4
+  capability: read
+  reason: The witness takes $G=A_4$ and uses its three double transpositions as $P=V_4$.
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: It supplies that $V_4$ is the abelian subgroup of $S_4$ consisting of the identity and the three double transpositions.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The claim concerns elements of $V_4$ that are conjugate in $A_4$ and conjugation inside the centraliser.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The computation $C_{A_4}(V_4)=V_4$ uses the centraliser of a subgroup.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The hypothesis asks for an abelian Sylow $2$-subgroup, so $V_4$ must be recognised as one.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The witness speaks of the three involutions of $V_4$.
+- atom: grp.foundations.abelian-group
+  capability: recognise
+  reason: The conclusion that conjugation by elements of the abelian group $V_4$ fixes every element uses the meaning of abelian.

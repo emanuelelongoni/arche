@@ -1,0 +1,58 @@
+id: ring.quadratic.five-forms.proof
+kind: proof
+cluster: ring-gaussian
+status: draft
+title: One generator for every ideal
+gist: The five rings have division, so their ideals have one generator, and a root modulo p gives an element of
+  norm p.
+body: |-
+  *The argument*
+
+  *Step 1.* The forms are the norms of $\mathbb Z[\theta]$ for the roots $\theta$ of the polynomials, with $\theta=i$, $i\sqrt2$ and $\frac{1+i\sqrt m}2$ for $m=3,7,11$. By [[ring.quadratic.division]] and [[ring.quadratic.discs]] these rings are Euclidean domains, so every ideal has one generator by [[ring.euclid.generator]]. Now [[ring.quadratic.prime-from-root]] gives the equivalence.
+
+  *Step 2.* Let $p$ be odd. For the first two lines the condition is the same in other words. For the others $4(X^2-X+k)=(2X-1)^2+m$ with $m=4k-1$. As $2$ is invertible modulo $p$, there is a root exactly if $-m$ is a square modulo $p$.
+
+  *Step 3.* Modulo $2$ the numbers $1,0,0$ are roots of $X^2+1$, $X^2+2$ and $X^2-X+2$. The polynomials $X^2-X+1$ and $X^2-X+3$ have odd values at all integers. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.quadratic.five-forms
+requires:
+- atom: ring.quadratic.prime-from-root
+  capability: apply
+  reason: If every ideal has one generator, the values p of the norm are decided by a root modulo p.
+- atom: ring.quadratic.division
+  capability: apply
+  reason: The first two rings have division with remainder.
+- atom: ring.quadratic.discs
+  capability: apply
+  reason: The other three rings have division with remainder.
+- atom: ring.euclid.generator
+  capability: apply
+  reason: Division gives one generator for every ideal.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The forms are the norms of $\mathbb Z[\theta]$ for the roots $\theta$ of the polynomials, with $\theta=i$,
+    $i\sqrt2$ and $\frac{1+i\sqrt m}2$ for $m=3,7,11$.
+  title: The equivalence
+- id: s2
+  output: Let $p$ be odd.
+  title: Odd primes
+  after:
+  - s1
+- id: s3
+  output: Modulo $2$ the numbers $1,0,0$ are roots of $X^2+1$, $X^2+2$ and $X^2-X+2$.
+  title: The prime 2
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N1Gaussian/FiveForms.lean
+  declaration: Arche.Lessons.Next.N1Gaussian.FiveForms.five_forms
+  scope: 'The five lines of the table for every prime number p, each with the root modulo p and, for odd p, with
+    the square modulo p (0 is a square), the statement about the prime 2, and the example modulo 11. It follows
+    the three steps of the prose: Euclidean domains, one generator for every ideal, the theorem on roots modulo
+    p, then 4(X^2 - X + k) = (2X - 1)^2 + m, then the values modulo 2.'

@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof C of the splitting theorem: extend the identity of $\langle u \rangle$ to a homomorphism onto $\langle u \rangle$.**
+  **Proof of the splitting theorem: extend the identity of $\langle u \rangle$ to a homomorphism onto $\langle u \rangle$.**
 
   *Idea.* If $f : A \to \langle u \rangle$ is a homomorphism with $f(u) = u$, its kernel is a complement of $\langle u \rangle$. Start with the identity map of $\langle u \rangle$ and extend it across one element at a time; at each step the image of the new element must be a root of a given element of $\langle u \rangle$, and part 1 of the lemma supplies the root.
 
@@ -32,25 +32,20 @@ source:
   last: 288
 cited_uses:
 - atom: grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order
-  citation: '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] (the first sentence of part 1),
-    $(\star)$ and so [[grp.cosets.lagrange]], [[grp.homs.homomorphism]], [[grp.foundations.subgroups-of-cyclic]],
-    [[grp.products.internal-direct-product]].'
+  citation: '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] (the first sentence of part 1), $(\star)$
+    and so [[grp.cosets.lagrange]], [[grp.homs.homomorphism]], [[grp.foundations.subgroups-of-cyclic]], [[grp.products.internal-direct-product]].'
 - atom: grp.cosets.lagrange
-  citation: '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] (the first sentence of part 1),
-    $(\star)$ and so [[grp.cosets.lagrange]], [[grp.homs.homomorphism]], [[grp.foundations.subgroups-of-cyclic]],
-    [[grp.products.internal-direct-product]].'
+  citation: '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] (the first sentence of part 1), $(\star)$
+    and so [[grp.cosets.lagrange]], [[grp.homs.homomorphism]], [[grp.foundations.subgroups-of-cyclic]], [[grp.products.internal-direct-product]].'
 - atom: grp.foundations.subgroups-of-cyclic
-  citation: '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] (the first sentence of part 1),
-    $(\star)$ and so [[grp.cosets.lagrange]], [[grp.homs.homomorphism]], [[grp.foundations.subgroups-of-cyclic]],
-    [[grp.products.internal-direct-product]].'
+  citation: '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] (the first sentence of part 1), $(\star)$
+    and so [[grp.cosets.lagrange]], [[grp.homs.homomorphism]], [[grp.foundations.subgroups-of-cyclic]], [[grp.products.internal-direct-product]].'
 - atom: grp.homs.homomorphism
-  citation: '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] (the first sentence of part 1),
-    $(\star)$ and so [[grp.cosets.lagrange]], [[grp.homs.homomorphism]], [[grp.foundations.subgroups-of-cyclic]],
-    [[grp.products.internal-direct-product]].'
+  citation: '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] (the first sentence of part 1), $(\star)$
+    and so [[grp.cosets.lagrange]], [[grp.homs.homomorphism]], [[grp.foundations.subgroups-of-cyclic]], [[grp.products.internal-direct-product]].'
 - atom: grp.products.internal-direct-product
-  citation: '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] (the first sentence of part 1),
-    $(\star)$ and so [[grp.cosets.lagrange]], [[grp.homs.homomorphism]], [[grp.foundations.subgroups-of-cyclic]],
-    [[grp.products.internal-direct-product]].'
+  citation: '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] (the first sentence of part 1), $(\star)$
+    and so [[grp.cosets.lagrange]], [[grp.homs.homomorphism]], [[grp.foundations.subgroups-of-cyclic]], [[grp.products.internal-direct-product]].'
 proves: grp.abelian.cyclic-of-maximal-order-is-direct-factor
 scope_review: reconciled
 references:
@@ -62,17 +57,16 @@ references:
 - grp.products.internal-direct-product
 annotations:
   uses_note:
-  - '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] (the first sentence of part 1), $(\star)$
-    and so [[grp.cosets.lagrange]], [[grp.homs.homomorphism]], [[grp.foundations.subgroups-of-cyclic]],
-    [[grp.products.internal-direct-product]].'
+  - '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] (the first sentence of part 1), $(\star)$ and so
+    [[grp.cosets.lagrange]], [[grp.homs.homomorphism]], [[grp.foundations.subgroups-of-cyclic]], [[grp.products.internal-direct-product]].'
   packaging:
   - A construction in finitely many steps (induction on the index of $H$), then a direct check.
 relations:
 - relation: same-idea-as
   target: grp.abelian.homomorphisms-into-divisible-extend
-  reason: Both extend a homomorphism into a fixed group across one more element x, choosing the image
-    of x as a root of the image of the least power of x already in the domain; here the root exists by
-    the lemma on roots, there by divisibility.
+  reason: Both extend a homomorphism into a fixed group across one more element x, choosing the image of x as a
+    root of the image of the least power of x already in the domain; here the root exists by the lemma on roots,
+    there by divisibility.
 requires:
 - atom: grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order
   capability: apply
@@ -92,3 +86,13 @@ requires:
 - atom: grp.products.internal-direct-product
   capability: apply
   reason: The fixed cyclic subgroup and the kernel cover the group and have trivial intersection.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbFinite/MaximalOrderSplits.lean
+  declaration: Arche.Lessons.CertFour.AbFinite.MaximalOrderSplits.by_extending_identity
+  scope: 'For a finite commutative p-group A, p prime, and u whose order is at least that of every element: there
+    is a subgroup X with A the internal direct product of ⟨u⟩ and X (normal, product set A, trivial intersection).
+    Steps of the atom: a homomorphism to ⟨u⟩ fixing u has kernel a complement; extension across one element x outside
+    H, with the root w of f(x^(p^k)) from the certified lemma, where well-definedness is the inclusion of the kernel
+    of (g, i) ↦ g x^i in that of (g, i) ↦ f(g) w^i; repetition by induction on |A| - |H|. The least d with x^d in
+    H is taken as the order of the coset of x in A/H. The comments on the hypotheses, on the number of complements
+    and on groups that are not p-groups, which the atom refers to exercises, are left out.'

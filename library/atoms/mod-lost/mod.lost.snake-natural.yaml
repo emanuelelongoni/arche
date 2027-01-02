@@ -1,0 +1,22 @@
+id: mod.lost.snake-natural
+kind: statement
+cluster: mod-lost
+status: draft
+title: The snake respects maps between diagrams
+gist: A map between two diagrams of the snake lemma commutes with the two connecting maps.
+body: |-
+  Let two diagrams as in [[mod.exact.snake]] be given, one with the modules $A,B,C,A',B',C'$ and one with the modules $\bar A,\bar B,\bar C,\bar A',\bar B',\bar C'$. Let there be linear maps $A\to\bar A$, $B\to\bar B$, $C\to\bar C$, $A'\to\bar A'$, $B'\to\bar B'$, $C'\to\bar C'$ such that all squares with two horizontal or two vertical maps of the diagrams commute. Let $\delta$ and $\bar\delta$ be the two connecting maps. Then the square
+  $$\begin{array}{ccc}\ker\gamma&\xrightarrow{\delta}&\operatorname{coker}\alpha\\\downarrow&&\downarrow\\\ker\bar\gamma&\xrightarrow{\bar\delta}&\operatorname{coker}\bar\alpha\end{array}$$
+  of the induced maps commutes.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.snake
+  capability: read
+  reason: The connecting map and how its value is found.
+relations:
+- relation: illuminates
+  target: mod.exact.long
+  reason: It is what one checks before the five lemma is applied to two long sequences.

@@ -1,0 +1,56 @@
+id: x.mod.grid.recurrences.solution
+kind: solution
+cluster: mod-grid
+status: draft
+title: A determinant that changes with the field
+gist: The determinant 1−2t has degree one over the rational numbers and degree zero in characteristic two.
+body: |-
+  *The answer*
+
+  (a) $16$. (b) Over $\mathbb Q$ the dimension is $1$, and over the field with two elements only the pair of zero sequences is left. (c) Exactly if $f_{j+1}=g_j$ for all $j$.
+
+  *The argument*
+
+  *Step 1.* In (a) the matrix is $\begin{pmatrix}t^2-t&-1\\-1&t^2-t\end{pmatrix}$ with the determinant $(t^2-t)^2-1$ of degree $4$. So the solutions form a space of dimension $4$ over a field with two elements. In fact $x_0,x_1,y_0,y_1$ can be chosen.
+
+  *Step 2.* In (b) the matrix is $\begin{pmatrix}t-1&t\\t&t-1\end{pmatrix}$ with the determinant $(t-1)^2-t^2=1-2t$. Over $\mathbb Q$ it has degree $1$. The solutions are $x=y$ with $2x_{j+1}=x_j$. In characteristic $2$ the determinant is $1$.
+
+  *Step 3.* In (c) the matrix is the column with $t$ and $t^2$. The rows $(u_1,u_2)$ over $K[t]$ with $u_1t+u_2t^2=0$ are the multiples of $(t,-1)$. By [[mod.grid.divisible]] the condition is $Sf-g=0$. The obstacle is the first equation, shifted once, minus the second. If it holds, $x_{j+1}=f_j$ with any $x_0$ is a solution. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.mod.grid.recurrences
+requires:
+- atom: mod.grid.constants
+  capability: apply
+  reason: The dimension is the degree of the determinant.
+- atom: mod.grid.sequences-functions
+  capability: apply
+  reason: Sequences satisfy the conditions over every field.
+- atom: mod.grid.divisible
+  capability: apply
+  reason: Rows that kill the matrix give the conditions on the right side.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In (a) the matrix is $\begin{pmatrix}t^2-t&-1\\-1&t^2-t\end{pmatrix}$ with the determinant $(t^2-t)^2-1$
+    of degree $4$.
+  title: Four free terms
+- id: s2
+  output: In (b) the matrix is $\begin{pmatrix}t-1&t\\t&t-1\end{pmatrix}$ with the determinant $(t-1)^2-t^2=1-2t$.
+  title: Two fields
+- id: s3
+  output: In (c) the matrix is the column with $t$ and $t^2$.
+  title: One condition
+lean:
+  path: lean/Arche/Lessons/Next/N9Grid/Recurrences.lean
+  declaration: Arche.Lessons.Next.N9Grid.Recurrences.recurrences
+  scope: All three parts, by the determinants and the certificates of mod.grid.constants, mod.grid.sequences-functions
+    and mod.grid.divisible. In (a) the 16 pairs, and over every field dimension 4 with a free choice of x_0, x_1,
+    y_0, y_1; in (b) both dimensions and the description x = y with 2x_{j+1} = x_j; in (c) the rows that kill the
+    matrix, the condition, and the solution with any x_0.

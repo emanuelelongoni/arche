@@ -1,0 +1,37 @@
+id: ring.gauss.three-worlds
+kind: statement
+cluster: ring-gaussian
+status: draft
+title: Gaussian integers modulo a prime number
+gist: Modulo a prime number the Gaussian integers become a field, two copies of a field, or a ring with a nonzero
+  element whose square is zero.
+body: |-
+  Let $p$ be a prime number and let $R_p=\mathbb Z[i]/(p)$. Its elements are the $p^2$ classes $x+yi$ with $x,y\in\mathbb F_p$, and $i^2=-1$.
+
+  (a) If $p\equiv3\pmod4$, then $R_p$ is a field with $p^2$ elements.
+
+  (b) If $p\equiv1\pmod4$, let $a\in\mathbb F_p$ be such that $a^2=-1$. Then
+  $$R_p\longrightarrow\mathbb F_p\times\mathbb F_p,\qquad x+yi\longmapsto(x+ya,\;x-ya)$$
+  is an isomorphism of rings.
+
+  (c) If $p=2$, then $R_2=\{0,1,\varepsilon,1+\varepsilon\}$ with $\varepsilon=1+i\ne0$ and $\varepsilon^2=0$.
+
+  The number of units of $R_p$ is $p^2-1$ in case (a), $(p-1)^2$ in case (b) and $2$ in case (c). For example $(1+i)(2+i)=1$ modulo $3$, and $(2+i)(2-i)=0$ modulo $5$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.residues.gaussian-norm
+  capability: read
+  reason: The ring of the numbers x+yi is meant.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The remainders modulo a prime number form a field.
+relations:
+- relation: illuminates
+  target: ring.gauss.polynomial-test
+  reason: The prime number stays prime exactly in the first of the three cases.
+- relation: illuminates
+  target: ring.reduction.quadratic
+  reason: The polynomial X²+1 has no root, two roots or one root.

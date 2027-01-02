@@ -5,7 +5,7 @@ status: draft
 body: |-
   $PSL_2(\mathbb{F}_3)$ has order $12$ and there are $4 \cdot 3 \cdot 2 = 24$ ordered triples of distinct points of $P^1(\mathbb{F}_3)$, so one orbit would need at least $24$ elements. Concretely, the only element of $PGL_2(\mathbb{F}_3)$ sending $(0, 1, \infty)$ to $(0, 2, \infty)$ is $z \mapsto 2z$, whose matrix with rows $(2, 0), (0, 1)$ has determinant $2$, not a square in $\mathbb{F}_3$. For every odd $q$, $|PSL_2(\mathbb{F}_q)| = (q+1)q(q-1)/2$ is half the number of ordered triples, so the statement fails for every odd $q$. For even $q$ it holds: then $PSL_2(\mathbb{F}_q) = PGL_2(\mathbb{F}_q)$, which is sharply $3$-transitive (statement 4 of [[grp.linear.psl2-two-transitive]]).
 
-  *Where the argument fails.* In Proof B of [[grp.linear.pgl2-sharply-three-transitive]] the adapted pairs are fixed up to one common scalar $\mu$, which multiplies the determinant by $\mu^2$. Bringing the determinant to $1$ needs it to be a square; [[grp.linear.psl2-two-transitive]] says exactly when it is.
+  *Where the argument fails.* In the basis-rescaling proof of [[grp.linear.pgl2-sharply-three-transitive]] the adapted pairs are fixed up to one common scalar $\mu$, which multiplies the determinant by $\mu^2$. Bringing the determinant to $1$ needs it to be a square; [[grp.linear.psl2-two-transitive]] says exactly when it is.
 source:
   path: lessons/groups/linear/06-projective-line.md
   first: 415
@@ -14,3 +14,27 @@ refutes: grp.linear.false-psl2-three-transitive
 references:
 - grp.linear.pgl2-sharply-three-transitive
 - grp.linear.psl2-two-transitive
+requires:
+- atom: grp.linear.psl2-two-transitive
+  capability: apply
+  reason: Statement 2 makes $H=\pi(SL_2(F))$ the kernel of the determinant-class map, so a matrix of non-square determinant represents an element outside $PSL_2(F)$, while statement 4 gives the odd-$q$ orbit count and the equality $PSL_2(\mathbb{F}_q)=PGL_2(\mathbb{F}_q)$ for even $q$.
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The line $P^1(\mathbb{F}_3)$ has four points, hence $4\cdot3\cdot2=24$ ordered triples of distinct points.
+- atom: grp.permutations.k-transitive
+  capability: read
+  reason: If the action were $3$-transitive, those $24$ ordered triples would form one orbit, which a group of order $12$ cannot contain.
+- atom: grp.linear.pgl2-sharply-three-transitive
+  capability: apply
+  reason: Sharp $3$-transitivity supplies the unique element of $PGL_2(\mathbb{F}_3)$ sending $(0,1,\infty)$ to $(0,2,\infty)$, namely $z\mapsto2z$.
+- atom: grp.linear.psl-inside-pgl
+  capability: apply
+  reason: Statement 4 gives $[PGL_2(\mathbb{F}_q):\pi(SL_2(\mathbb{F}_q))]=\gcd(2,q-1)$, so with statement 1 and $|PGL_2(\mathbb{F}_3)|=24$ it gives $|PSL_2(\mathbb{F}_3)|=12$.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B12.lean
+  declaration: Arche.Lessons.Sol.L4.B12.psl2_three_transitive
+  scope: PSL_2(F_3) has order 12 against 24 triples, z to 2z as the only element of PGL_2(F_3) carrying (0,1,inf)
+    to (0,2,inf), its determinant 2 a non-square, the failure for every finite field of odd order with the order
+    of PSL_2 half the number of triples, and for even order surjectivity of SL_2 onto PGL_2 with a unique element
+    of PGL_2 carrying a triple to a triple. Transitivity of PSL_2 is read on representatives in SL_2; the remark
+    on where the basis-rescaling proof fails is left out.

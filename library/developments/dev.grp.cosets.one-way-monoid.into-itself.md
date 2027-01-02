@@ -6,6 +6,8 @@ commission: one-way in docs/proposals/levels/designs/quotient-group.yaml
 purpose: >-
   For a reader who knows how normality is tested on generators: a subgroup that is conjugated properly into itself,
   what the elements that do this have in common, and why it can only happen when everything in sight is infinite.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.cosets.normal-subgroup, capability: apply}
   - {atom: grp.cosets.normality-on-generators, capability: apply}
@@ -53,6 +55,8 @@ We have $x^{-1}(t) = 2^{-k}(t - b)$. So $x h_m x^{-1}$ sends $t$ to $2^k\left(2^
 
 [^exponents]: ![exponents]
   The exponents $k$. The maps with a filled dot pass, those with a hollow one do not. For the dark dot the inverse passes as well.
+
+::live grp-cosets/stretch
 
 If $x$ and $y$ pass, then $xy$ passes. In our example this is clear, since the exponents $k$ are added. It is so in every group. A set with an associative multiplication and an identity is called a *monoid*. Inverses are not required.
 
@@ -124,6 +128,8 @@ So a left coset [can lie properly inside][^sides] a right coset of the same subg
 [^sides]: ![sides]
   The maps $t \mapsto 2t + c$ in the two cosets, one dot for each $c$. The rows go on at both ends.
 
+::live grp-cosets/stretch show=sides
+
 ::drills sides
 
 ## When it cannot happen
@@ -139,6 +145,8 @@ Let $H \le G$ and $x \in G$ with $xHx^{-1} \subseteq H$. If $H$ is finite, or if
 *If $H$ has finite index*, then $xHx^{-1}$ has the same index, for conjugation by $x$ carries the left cosets of $H$ to those of $xHx^{-1}$. As $xHx^{-1}$ lies in $H$, the indices multiply: its index in $G$ is $[G : H]$ times its index in $H$. As $[G : H]$ is finite, one may divide by it. So the index in $H$ is $1$.
 
 *If $x$ has finite order $n$*, use that products pass. $x$ and $e$ pass, so $x^{n-1}$ passes. And $x^{n-1} = x^{-1}$. So both $x$ and its inverse pass.
+
+::proofs three-ways-to-be-safe
 
 The first two proofs count, once elements and once cosets. The third counts nothing. It finds the inverse among the products.
 

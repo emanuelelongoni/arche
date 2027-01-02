@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The question asks about the six elements of $S_3$, so their description as permutations of $\lbrace1,2,3\rbrace$ is needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question asks for the order of each of the six elements and for powers $g^n=e$, so the notion of element order must be known.

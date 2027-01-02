@@ -1,0 +1,42 @@
+# How the two proofs hang together (web/lib/proofmap.ts). A strut from below says that the statement above uses the one below.
+alt: >-
+  Two proofs that every ideal of polynomials has a finite list of generators, drawn as two stems. The left one takes finite lists for the leading
+  coefficients of finitely many degrees. The right one always names a missing polynomial of least degree. Both cancel leading terms, and both stand on
+  the fact that no climb of ideals of R goes on for ever.
+caption: 'The left proof builds a list. The right one shows that having none is impossible.'
+height: {wide: 660, narrow: 740}
+ground: {wide: 510, narrow: 584}
+rooms:
+  goal:
+    text: 'every ideal of $R[X]$<br>has a finite list'
+    wide: [50, 56, 46, 96]
+    narrow: [50, 56, 76, 96]
+    tone: goal
+  floors:
+    text: '**Floor by floor**<br>lists for $L_0, \dots, L_d$<br>are enough'
+    wide: [22, 216, 38, 116]
+    narrow: [24, 216, 45, 134]
+  lowest:
+    text: '**Always the lowest**<br>a missing one of still<br>smaller degree'
+    wide: [77, 216, 38, 116]
+    narrow: [76, 216, 45, 134]
+  stop:
+    text: '$L_0 \subseteq L_1 \subseteq \cdots$<br>becomes constant'
+    wide: [22, 390, 38, 92]
+    narrow: [24, 420, 45, 110]
+  relation:
+    text: '$a_{m+1}$ is a combination<br>of $a_1, \dots, a_m$'
+    wide: [77, 390, 38, 92]
+    narrow: [76, 420, 45, 110]
+  ground:
+    text: 'in $R$ no climb of ideals<br>goes on for ever'
+    wide: [50, 584, 56, 90]
+    narrow: [50, 664, 88, 92]
+    tone: ground
+struts:
+  - [floors, goal, 14, -20]
+  - [lowest, goal, 14, 20]
+  - [stop, floors, 14, 0]
+  - [relation, lowest, 14, 0]
+  - [ground, stop, 14, -60]
+  - [ground, relation, 14, 60]

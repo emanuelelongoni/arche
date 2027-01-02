@@ -20,7 +20,38 @@ source:
   first: 233
   last: 246
 references: []
+requires:
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: read
+  reason: The criterion assumes that $G$ acts primitively on $X$.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: '$K$ is the kernel of the action, and the conclusions are about $K$ and $G/K$.'
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The subgroup $A$ is chosen inside the stabiliser $G_x$ of a point.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: '$A$ is normal in $G_x$, and the conclusion is about every normal subgroup $N$ of $G$.'
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Hypothesis (ii) asks that $A$ be abelian.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Hypothesis (iii) asks that the conjugates $gAg^{-1}$ generate $G$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Part 1 concludes that $N$ contains the derived subgroup $G'$.
+- atom: grp.solvable.perfect-group
+  capability: read
+  reason: Part 2 assumes that $G$ is perfect.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part 2 is about the quotient group $G/K$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Part 2 concludes that $G/K$ is simple.
 relations:
 - relation: uses
   target: grp.homs.second-isomorphism
-  reason: Proof A turns G = NA into G/N isomorphic to A/(A ∩ N), which is abelian because A is.
+  reason: The normal-product proof turns G = NA into G/N isomorphic to A/(A ∩ N), which is abelian because A is.

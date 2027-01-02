@@ -13,3 +13,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.series.chief-series
+  capability: read
+  reason: The task asks for groups with specified chief factors and asks why each factor is a chief factor, so the definition is needed.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (a) specifies the factor $C_2\times C_2\times C_2$ as a direct product.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Part (b) asks for a chief factor that is not simple, so the definition of a simple group is part of the question.

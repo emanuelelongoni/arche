@@ -1,0 +1,44 @@
+id: nt.good-fractions.ford.proof
+kind: proof
+cluster: nt-good-fractions
+status: draft
+title: The distance of two centres
+gist: The square of the distance of the centres minus the square of the sum of the radii is a multiple of the determinant
+  squared minus one.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $r=\frac1{2q^2}$ and $r'=\frac1{2q'^2}$ be the radii and $D=pq'-p'q$. The centres are $(\frac pq,r)$ and $(\frac{p'}{q'},r')$. The square of their distance minus $(r+r')^2$ is
+  $$\Bigl(\frac pq-\frac{p'}{q'}\Bigr)^2+(r-r')^2-(r+r')^2=\frac{D^2}{q^2q'^2}-4rr'=\frac{D^2-1}{q^2q'^2}.$$
+  Since the fractions are different, $D$ is an integer other than $0$. So this is $0$ for $D=\pm1$ and positive otherwise.
+
+  *Step 2.* Part (b) holds. We have $p(q+q')-(p+p')q=D=\pm1$ and $(p+p')q'-p'(q+q')=D=\pm1$. So the mediant is in lowest terms, and (a) applies.
+
+  *Step 3.* Part (c) holds. A vertical line meets the inside of a circle exactly if its distance from the centre is less than the radius. For an irrational $\alpha$ use (b) of [[nt.good-fractions.exact-criterion]] and [[nt.good-fractions.vahlen]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.good-fractions.ford
+requires:
+- atom: nt.good-fractions.exact-criterion
+  capability: apply
+  reason: Fractions with so small an error are convergents.
+- atom: nt.good-fractions.vahlen
+  capability: apply
+  reason: One of two successive convergents has so small an error.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The distance of the centres
+- id: s2
+  output: Part (b) holds.
+  title: The mediant
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The vertical line

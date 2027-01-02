@@ -1,0 +1,24 @@
+id: x.geo.shapes.longest-side
+kind: problem
+cluster: geo-shapes
+status: draft
+title: Another random triangle
+gist: The longest side is given and the third corner is chosen uniformly, and the probability of an obtuse angle
+  is not three quarters.
+body: Let $A$ and $B$ be two points at the distance $1$. The third corner $C$ is chosen uniformly among all points
+  for which $AB$ is a longest side of the triangle, that is, for which $|AC|\le1$ and $|BC|\le1$. What is the probability
+  that the triangle has an obtuse angle?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: x.geo.motions.right-angle
+  capability: apply
+  reason: The circle over a side decides whether the opposite angle is obtuse.
+exercises:
+- atom: geo.shapes.obtuse
+  capability: explain
+cue: named
+difficulty:
+- idea

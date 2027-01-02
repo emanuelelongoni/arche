@@ -26,10 +26,26 @@ references:
 - grp.actions.orbits-on-cosets-are-double-cosets
 - grp.linear.bruhat-gl2
 - grp.linear.false-bruhat-factors-are-unique
+requires:
+- atom: grp.linear.bruhat-gl2
+  capability: apply
+  reason: Statements 2 and 3 decide membership in $BwB$ from a nonzero lower left entry and give the formula for $u$ and $b$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: apply
+  reason: It defines the upper triangular group $B$, the unitriangular group $U$ and the diagonal group $T$, from whose definitions the solution computes $|B|=80$ and $|T|=16$.
+- atom: ring.residues.classes
+  capability: apply
+  reason: The computations $8=3$, $-3=2$ and $3\cdot2=6=1$ are arithmetic in $\mathbb{F}_5$.
 annotations:
   technique_note:
-  - None from the registry. Parts (a) and (b) apply the formula of the theorem; part (c) describes the
-    pairs giving one product as a coset of $B \cap wBw^{-1}$.
+  - None from the registry. Parts (a) and (b) apply the formula of the theorem; part (c) describes the pairs giving
+    one product as a coset of $B \cap wBw^{-1}$.
   related_uses:
-  - The same count for every $w$ is in [[grp.linear.false-bruhat-factors-are-unique]]; the formula for
-    the size of a double coset that (c) re-derives is [[grp.actions.orbits-on-cosets-are-double-cosets]].
+  - The same count for every $w$ is in [[grp.linear.false-bruhat-factors-are-unique]]; the formula for the size
+    of a double coset that (c) re-derives is [[grp.actions.orbits-on-cosets-are-double-cosets]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B15.lean
+  declaration: Arche.Lessons.Sol.L4.B15.solution01
+  scope: 'In GL_2(F_5) with B the matrices with lower left entry 0: which of g1, g2, g3 lie in B and in BwB, the
+    two factorisations of (b), and that exactly 16 pairs (b,b'') in B give b w b'' = g1. Left out: the description
+    of the pairs through B cap wBw^-1 and the check 6400/400 with the size of BwB.'

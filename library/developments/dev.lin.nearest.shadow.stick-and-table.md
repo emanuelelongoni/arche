@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-shadow-vector-computed" of the inquiry "nearest" in docs/proposals/levels (issue 1297)
 checks: dev.lin.nearest.shadow.stick-and-table/checks/
 mathematics: dev.lin.nearest.shadow.stick-and-table/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -47,6 +49,8 @@ So $u$ is farther away than $p$, as soon as $u \ne p$.
 
 In our example $v - p = (5, 1, 1) - (3, 3, 0) = (2, -2, 1)$. Its products with $(1, 2, 2)$ and $(2, 1, -2)$ are $2 - 4 + 2 = 0$ and $4 - 2 - 2 = 0$. Two products, and we are certain.
 
+::live lin-nearest/own-shadow
+
 ::drills test
 
 ## How does one find the point?
@@ -85,7 +89,7 @@ The main parts of the statement grow from one fact: what is left is perpendicula
 
 ::proofs one-right-angle
 
-The rest is short. $P$ is linear by its formula. If $x$ lies in $(U^\perp)^\perp$, then $x - Px$ is perpendicular to $U^\perp$ and lies in $U^\perp$, so it is $0$, and $x$ lies in $U$. And (d) is (b) for $u = 0$, with Pythagoras for the parts of $Pv$.
+The rest is short. $P$ is linear by its formula. If $v = u + w$ with $u \in U$ and $w \in U^\perp$, then $v - u$ is perpendicular to $U$, so $u$ is the nearest point $Pv$. So there is only one such sum. For $v \in U$ it is $v + 0$, so $Pv = v$, and therefore $P^2 = P$. Each vector of $U$ is perpendicular to all of $U^\perp$, so it lies in $(U^\perp)^\perp$. Conversely, if $x$ lies in $(U^\perp)^\perp$, then $x - Px$ is perpendicular to $U^\perp$ and lies in $U^\perp$, so it is $0$, and $x$ lies in $U$. And (d) is (b) for $u = 0$, with Pythagoras for the parts of $Pv$.
 
 ::drills compute
 
@@ -108,6 +112,8 @@ $$\langle v - Pv, Pw \rangle = \langle Pv - P^2v, w \rangle = 0 .$$
 So $v - Pv$ is perpendicular to the whole image of $P$, and $Pv$ is the nearest point of this image. For images of finite dimension the converse is (c). *Two equations describe the shadows*, and no basis occurs in them.
 
 ::drills operators
+
+::live lin-nearest/own-shadow show=slant
 
 ## Where the shadow is missing
 

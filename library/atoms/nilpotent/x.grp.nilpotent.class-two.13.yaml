@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: It gives the quaternion group $Q_8$ whose subgroups in the products are the subject of the question.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The groups $C_2$, $C_3$ and $C_4$ appearing in the products are cyclic groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The products $Q_8 \times C_2$, $Q_8 \times C_3$ and $Q_8 \times C_4$ are direct products with componentwise multiplication.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The question asks which subgroups are normal and asks for one that is not normal.

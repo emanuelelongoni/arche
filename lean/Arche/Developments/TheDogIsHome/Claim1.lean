@@ -88,6 +88,24 @@ theorem ring_not_convex :
   rw [norm_zero] at h1
   exact absurd h1 (by norm_num)
 
+/-- The centre lies between a point of the region and the opposite point, so a convex set that contains
+the region between the two circles contains the centre, too. -/
+theorem centre_mem {S : Set (EuclideanSpace ℝ (Fin 2))} {Z : EuclideanSpace ℝ (Fin 2)} {r R : ℝ}
+    (hr : 0 < r) (hR : r < R) (hS : {x | r < dist x Z ∧ dist x Z < R} ⊆ S) (h : IsConvex ℝ S) :
+    Z ∈ S := by
+  let v : EuclideanSpace ℝ (Fin 2) := EuclideanSpace.single 0 ((r + R) / 2)
+  have hv : ‖v‖ = (r + R) / 2 := by
+    rw [PiLp.norm_single, Real.norm_eq_abs, abs_of_pos (by linarith)]
+  have h1 : Z + v ∈ S := hS (by
+    simp only [Set.mem_ofPred_eq, dist_eq_norm, add_sub_cancel_left, hv]
+    constructor <;> linarith)
+  have h2 : Z - v ∈ S := hS (by
+    simp only [Set.mem_ofPred_eq, dist_eq_norm, sub_sub_cancel_left, norm_neg, hv]
+    constructor <;> linarith)
+  refine h _ h1 _ h2 ⟨1 / 2, ⟨by norm_num, by norm_num⟩, ?_⟩
+  simp only [AffineMap.lineMap_apply, vsub_eq_sub, vadd_eq_add]
+  module
+
 /-- The claim `m1`. -/
 theorem certificate :
     -- in an ordered field every square is at least 0, `1 > 0` and `-1 < 0`
@@ -103,10 +121,18 @@ theorem certificate :
       -- every intersection of convex sets is convex
       ∀ F : Set (Set X), (∀ C ∈ F, IsConvex K C) → IsConvex K (⋂₀ F)) ∧
     -- the ring in the real plane is not convex
-    ¬ IsConvex ℝ {x : EuclideanSpace ℝ (Fin 2) | 1 ≤ ‖x‖ ∧ ‖x‖ ≤ 2} :=
+    ¬ IsConvex ℝ {x : EuclideanSpace ℝ (Fin 2) | 1 ≤ ‖x‖ ∧ ‖x‖ ≤ 2} ∧
+    -- the region between two circles with the same centre `Z` and the radii `0 < r < R` is not
+    -- convex, neither with the two circles nor without them
+    ∀ (Z : EuclideanSpace ℝ (Fin 2)) (r R : ℝ), 0 < r → r < R →
+      ¬ IsConvex ℝ {x | r ≤ dist x Z ∧ dist x Z ≤ R} ∧
+      ¬ IsConvex ℝ {x | r < dist x Z ∧ dist x Z < R} :=
   ⟨fun _ _ _ h => ⟨fun a => by simpa [sq] using square_nonneg h a, zero_lt_one' h,
       neg_one_lt_zero h⟩, complex_no_order,
     fun _ _ _ _ _ _ _ _ _ => ⟨isConvex_flat, fun _ hP => hP.elim, fun _ => isConvex_sInter⟩,
-    ring_not_convex⟩
+    ring_not_convex, fun Z r R hr hR =>
+      ⟨fun h => hr.not_ge (by simpa using (centre_mem hr hR
+          (Set.ofPred_subset_ofPred.2 fun _ hx => ⟨hx.1.le, hx.2.le⟩) h).1),
+        fun h => hr.not_gt (by simpa using (centre_mem hr hR subset_rfl h).1)⟩⟩
 
 end Arche.Developments.TheDogIsHome.Claim1

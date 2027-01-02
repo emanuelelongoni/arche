@@ -13,3 +13,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The request to count elements of each order in $C_9$, $C_3\times C_3$, $C_{25}$ and $C_5\times C_5$ uses the order of an element.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The groups $C_9$ and $C_{25}$ are cyclic groups of order $9$ and $25$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The groups $C_3\times C_3$ and $C_5\times C_5$ are external direct products.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The phrase up to isomorphism in the question depends on the notion of isomorphic groups.

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "counting-on" of the inquiry "numbers" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.set.numbers.recursion.postman/checks/
 mathematics: dev.set.numbers.recursion.postman/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -28,7 +30,7 @@ It is a children's game, but there is a serious question in it. What does $1 \cd
 Let us draw what may go wrong. Two of [these towns][^faults] lead to a quarrel, and the third has empty doors.
 
 [^faults]: ![faults]
-  The dark house is the post office. Above: the signs lead back to it. In the middle: they lead back to a later house. Below: one house is never reached, and its sign points to itself.
+  The first house in each row is the post office. Above: the signs lead back to it. In the middle: they lead back to a later house. Below: one house is never reached, and its sign points to itself.
 
 - In the first town the postman comes back to the post office. The number there is $1$, and now it should be $8$.
 - In the second the way runs into a circle. One house is the next one of two different houses.
@@ -59,6 +61,8 @@ So none of the three can be left out. Each forbids something that the others all
 :::
 
 ::drills towns
+
+::live set-numbers/town
 
 The third postulate is what makes proofs possible. To show something for every number, let $A$ be the set of the numbers for which it is true. Show that $0$ is in $A$, and that with $n$ also $s(n)$ is in $A$. This is a [*proof by induction*][^induction].
 
@@ -119,7 +123,7 @@ Now let $n$ have only one value $y$, and suppose that $s(n)$ has a value $z$ oth
 
 By induction every $n$ has exactly one value $r(n)$, and this is the map. The two equations say that $R$ is closed. A second map $r'$ with the same equations agrees with $r$ at $0$, and if it agrees at $n$, it agrees at $s(n)$. So by induction it is the same. $\blacksquare$
 
-The idea of the second half is worth keeping: *whatever is not required can be struck out*, and in the smallest set nothing can be struck out.
+The idea of the second half is worth keeping: *whatever is not the beginning, and is not required by anything else, can be struck out*, and in the smallest set nothing can be struck out.
 
 There is a second proof, and it is closer to the postman. Do not take all pairs and throw away what is too much. Begin with a short list, for the first few doors, and make it longer. For each $n$ there is a correct list that reaches as far as $n$: one makes it longer by one door at a time, and by the first two postulates the new door has not been asked for anything yet. [Two correct lists agree wherever both say something.][^lists] So they can be glued together to one endless list.
 
@@ -157,12 +161,12 @@ Let $X$ be a set, $t : X \to X$ an injective map, and $e$ an element of $X$ that
 
 "No way back" and "no meeting" were assumed, and "nothing left over" holds because $N$ is the smallest set of its kind. Any subset of $N$ that contains $e$ and with each $x$ also $t(x)$ is one of the subsets of which $N$ is the common part. So $N$ lies in it. (And $t$ sends $N$ to $N$: if $x$ lies in all these subsets, so does $t(x)$.)
 
-The hypotheses matter. Take the positive real numbers, let $t$ double them, and let $e = 1$. This does not fit, because $1$ is a value of $t$, taken at $\frac{1}{2}$.
+The hypotheses matter. On the circle $0 \to 1 \to 2 \to 0$ with $e = 0$ the set $N$ is the whole circle, and there is a way back. But they ask for more than is needed. Take the positive real numbers, let $t$ double them, and let $e = 1$. This does not fit, because $1$ is a value of $t$, taken at $\frac{1}{2}$.
 
 :::pause
 Repair the example. Find a set of real numbers that contains $1$ and with each number its double, and in which $1$ is not the double of anything. What is $N$ then?
 +++
-For example, take all real numbers that are at least $1$. Their doubles are at least $2$, so $1$ is not one of them. The smallest subset that contains $1$, and with each $x$ also $2x$, consists of $1, 2, 4, 8, \dots$ Every other set that you may have found gives the same $N$.
+For example, take all real numbers that are at least $1$. Their doubles are at least $2$, so $1$ is not one of them. The smallest subset that contains $1$, and with each $x$ also $2x$, consists of $1, 2, 4, 8, \dots$ Every other set that you may have found gives the same $N$. So do all positive real numbers, although they do not fit: $\frac{1}{2}$ is not in $N$, and so within $N$ nothing has $1$ as its double.
 :::
 
 So numbers can be found in every set that is mapped injectively to a proper part of itself. That there is such a set at all cannot be proved from finite sets. It is an axiom, the *axiom of infinity*.
@@ -183,6 +187,8 @@ A walker in some town comes to a house where they have been before. Must the wal
 +++
 Yes. The next house depends only on the house where one is. If $r(m) = r(n)$, then $r(m + 1) = g(r(m)) = g(r(n)) = r(n + 1)$, and so on by induction. From here on the walk repeats what it has done between the two visits.
 :::
+
+::live set-numbers/town show=walk
 
 So a walk either never comes to the same house twice, or it runs into a circle and stays there. If the town has only finitely many houses, it must be the second. This small remark is met everywhere. It is the first half of the reason why [the powers of an element of a finite group come back](/read/dev.grp.foundations.order-of-power.come-back). (The other half is that there two houses never have the same next one, so that the circle contains the beginning.) And it will tell us in the last problem why the decimals of a fraction repeat.
 

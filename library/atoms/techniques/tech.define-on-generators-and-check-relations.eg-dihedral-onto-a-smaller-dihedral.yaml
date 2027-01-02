@@ -9,7 +9,7 @@ body: |-
 
   Put $\rho, \sigma$ into the relators $r^n$, $s^2$, $s r s r$ of $D_n$. The second and third become $\sigma^2$ and $\sigma\rho\sigma\rho$, which are $e$ because they are relators of $D_m$. The first becomes $\rho^n$, which is $e$ exactly when the order $m$ of $\rho$ divides $n$ ([[grp.foundations.order-of-element]]). So the homomorphism exists exactly when $m$ divides $n$. When it exists it is onto, because $\rho$ and $\sigma$ generate $D_m$, and its kernel has $2n/2m = n/m$ elements. The element $r^m$ lies in the kernel and has order $n/m$, so the kernel is $\langle r^m \rangle$.
 
-  Problem 1 is the case $n = 6$, $m = 3$. For $n = 6$ and $m = 4$ there is no homomorphism $D_6 \to D_4$ sending $r$ to $\rho$, because $\rho^6 = \rho^2 \ne e$.
+  For $n = 6$ and $m = 3$ this is a homomorphism of $D_6$ onto $D_3 \cong S_3$ with kernel $\langle r^3 \rangle$. For $n = 6$ and $m = 4$ there is no homomorphism $D_6 \to D_4$ sending $r$ to $\rho$, because $\rho^6 = \rho^2 \ne e$.
 source:
   path: lessons/techniques/define-on-generators-and-check-relations.md
   first: 142
@@ -17,3 +17,25 @@ source:
 references:
 - grp.foundations.order-of-element
 - grp.zoo.dn
+requires:
+- atom: grp.free.dihedral-presentation
+  capability: apply
+  reason: It writes $D_n$ with standard generators $r,s$ as $\langle r,s\mid r^n,\ s^2,\ s r s r\rangle$, so the three relators can be evaluated at $\rho,\sigma$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The condition $\rho^n=e$ holds exactly when the order $m$ of $\rho$ divides $n$.
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: Checking the three relators gives the homomorphism $D_n\to D_m$ with $r\mapsto\rho$ and $s\mapsto\sigma$, and conversely a homomorphism must pass this check.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: It gives the normal forms and orders in $D_n$, hence $|D_n|=2n$ and $|D_m|=2m$, and shows that $\rho,\sigma$ generate $D_m$.
+- atom: grp.homs.order-of-image-finite-domain
+  capability: apply
+  reason: For the surjection onto $D_m$ it makes the kernel have $2n/2m=n/m$ elements.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Since $m\mid n$, the element $r^m$ has order $n/m$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The subgroup $\langle r^m\rangle$ therefore has $n/m$ elements, the same as the kernel, so it is the kernel.

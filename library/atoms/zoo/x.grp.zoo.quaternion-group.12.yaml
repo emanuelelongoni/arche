@@ -18,3 +18,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: All four questions ask whether $Q_8$ is isomorphic to a subgroup of a named group, so the definition of $Q_8$ is required.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Each part asks whether $Q_8$ is isomorphic to a subgroup, so the meaning of isomorphic groups is needed.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: Part (c) names $GL_2(\mathbb{F}_3)$, so the definition of this matrix group is required.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Part (d) names the alternating group $A_8$, so its definition as the even permutations is required.

@@ -15,18 +15,40 @@ source:
 solves: x.grp.linear.borel-and-bruhat.14
 techniques:
 - atom: tech.pass-through-a-characteristic-subgroup
-  citation: '[[tech.pass-through-a-characteristic-subgroup]]: $U$ is the only Sylow $p$-subgroup of $B$,
-    so whatever normalises $B$ normalises $U$.'
+  citation: '[[tech.pass-through-a-characteristic-subgroup]]: $U$ is the only Sylow $p$-subgroup of $B$, so whatever
+    normalises $B$ normalises $U$.'
 references:
 - grp.linear.borel-self-normalising
 - grp.linear.borel-self-normalising.proof-recover-the-flag-from-the-subgroup
 - grp.sylow.conjugacy
 - grp.sylow.normaliser-self-normalising
 - tech.pass-through-a-characteristic-subgroup
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: In (a) normality of $U$ in $B=N_G(U)$ forces $bUb^{-1}=U$, and in (c) normality of $P$ in $M$ makes it the only Sylow $p$-subgroup of $M$.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: The solution writes $B=N_G(U)$ and $M=N_\Gamma(P)$ and concludes $g\in N_G(U)$ from $gUg^{-1}=U$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The subgroup $S\le B$ of order $|U|$ is identified as a Sylow $p$-subgroup of $B$ from the maximal $p$-power condition.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: Two Sylow $p$-subgroups of $B$ are conjugate in $B$, giving $S=bUb^{-1}$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: The element $g$ normalising $M$ sends $P$ to a subgroup of $M$ of the same order, so the conjugate has the same order.
 annotations:
   technique_note:
-  - '[[tech.pass-through-a-characteristic-subgroup]]: $U$ is the only Sylow $p$-subgroup of $B$, so whatever
-    normalises $B$ normalises $U$.'
+  - '[[tech.pass-through-a-characteristic-subgroup]]: $U$ is the only Sylow $p$-subgroup of $B$, so whatever normalises
+    $B$ normalises $U$.'
   related_uses:
-  - '[[grp.sylow.normaliser-self-normalising]]; that a normal Sylow subgroup is the only subgroup of its
-    order rests on [[grp.sylow.conjugacy]]; the proof by flags is in [[grp.linear.borel-self-normalising.proof-recover-the-flag-from-the-subgroup]].'
+  - '[[grp.sylow.normaliser-self-normalising]]; that a normal Sylow subgroup is the only subgroup of its order rests
+    on [[grp.sylow.conjugacy]]; the proof by flags is in [[grp.linear.borel-self-normalising.proof-recover-the-flag-from-the-subgroup]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B16.lean
+  declaration: Arche.Lessons.Sol.L4.B16.borelNormaliser
+  scope: 'For GL_n over a finite field of characteristic p: U is the only subgroup of B of the same order as U,
+    B is its own normaliser, and for every finite group the normaliser of a subgroup of p-part order is its own
+    normaliser. The remark about infinite fields is not formalised.'

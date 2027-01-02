@@ -17,6 +17,16 @@ references:
 - grp.actions.normal-subgroup-is-union-of-classes
 - grp.cosets.centre
 - grp.homs.characteristic-subgroup
+requires:
+- atom: grp.cosets.centre
+  capability: apply
+  reason: It gives $Z(G)$ as a subgroup and the condition $g z g^{-1} = z$ for every $g$.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: It identifies $\mathrm{cl}(z)$ and $\mathrm{cl}(a)$ with the conjugacy classes used in both directions.
+- atom: grp.actions.normal-subgroup-is-union-of-classes
+  capability: apply
+  reason: It turns being a subgroup and a union of conjugacy classes into normality of $Z(G)$.
 annotations:
   technique_note:
   - None from the registry. Part (a) unwinds the definitions of centre and class; part (b) applies a theorem

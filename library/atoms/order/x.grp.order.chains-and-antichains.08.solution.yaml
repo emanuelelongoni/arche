@@ -22,10 +22,17 @@ references:
 - grp.order.eg-conjugating-into-is-a-monoid
 - grp.order.false-conjugate-inside-is-equal
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.cosets.conjugate-subset
+  capability: read
+  reason: The answer and its counterexample work with $gHg^{-1}$ and $g^{-1}Hg$, so conjugates of subsets must be understood.
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: read
+  reason: The discussion of the claim that conjugation by $g$ is injective uses that it gives a bijection from $H$ to $gHg^{-1}$, while for infinite $H$ this does not force equality.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]]: the counting step is tested against an infinite group and
     breaks there.'
   related_uses:
-  - Proof A of [[grp.order.conjugates-form-antichain]], where the same count is used with $H$ finite;
+  - The size proof of [[grp.order.conjugates-form-antichain]], where the same count is used with $H$ finite;
     [[grp.order.eg-conjugating-into-is-a-monoid]].

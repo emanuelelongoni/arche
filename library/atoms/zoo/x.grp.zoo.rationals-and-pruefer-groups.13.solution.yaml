@@ -15,9 +15,19 @@ techniques: []
 references:
 - grp.foundations.subgroup
 - grp.zoo.q-subgroup-classification
+requires:
+- atom: grp.zoo.q-subgroup-denominators
+  capability: read
+  reason: The supplied step identifies the reduced denominator $d''$ of $n/l$ by reducing $(n/g)/(l/g)$.
 annotations:
   technique_note:
   - None from the registry. The solution applies the subgroup test ([[grp.foundations.subgroup]]).
   related_uses:
-  - $R$ is $S_{1,M}$, and this is Part 2 of [[grp.zoo.q-subgroup-classification]] for $z = 1$ and finite
-    exponents, written with reduced denominators; with every $m_p = 1$ it is Exercise 3(a).
+  - $R$ is $S_{1,M}$, and this is Part 2 of [[grp.zoo.q-subgroup-classification]] for $z = 1$ and finite exponents,
+    written with reduced denominators; with every $m_p = 1$ it is Exercise 3(a).
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B28.lean
+  declaration: Arche.Lessons.Sol.L8.B28.bounded_denominators
+  scope: The reduced denominator of n/l is l divided by gcd(n,l) and divides l, the set R is a subgroup of Q for
+    every exponent sequence, and the numerical example 1/6 + 1/10. The remark on what step 4 would bound without
+    this step is left out.

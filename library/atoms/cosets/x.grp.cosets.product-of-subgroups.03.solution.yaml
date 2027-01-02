@@ -30,7 +30,9 @@ references:
 - grp.cosets.set-product-laws
 annotations:
   related_uses:
-  - The same identity $(HK)^{-1} = KH$ proves [[grp.cosets.factorisation-reverses]], and the rule $(gH)^{-1} = H g^{-1}$ behind the bijection of [[grp.cosets.left-right-bijection]] is the same inversion rule with one factor a single element. The reversal is rule 3 of [[grp.cosets.set-product-laws]].
+  - The same identity $(HK)^{-1} = KH$ proves [[grp.cosets.factorisation-reverses]], and the rule $(gH)^{-1} = H
+    g^{-1}$ behind the bijection of [[grp.cosets.left-right-bijection]] is the same inversion rule with one factor
+    a single element. The reversal is rule 3 of [[grp.cosets.set-product-laws]].
 title: Reversing the product under inversion
 gist: The missing equality follows from reversing the factors under inversion.
 steps:
@@ -56,3 +58,7 @@ requires:
 - atom: grp.cosets.product-set
   capability: apply
   reason: Rules 2 and 3 for inverses of product sets.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B45.lean
+  declaration: Arche.Lessons.Sol.L1.B45.prod03
+  scope: The chain of equalities for the inverse of HK under HK = KH, and that HK is then a subgroup, for all groups.

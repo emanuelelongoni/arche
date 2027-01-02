@@ -30,6 +30,25 @@ references:
 - grp.permutations.alternating-group
 - tech.identify-a-quotient-by-a-surjection
 - tech.show-normal-as-a-kernel
+requires:
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: It gives $\det(AB)=\det(A)\det(B)$ and that invertibility is equivalent to non-zero determinant, so $\det$ is a homomorphism.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: It supplies the definitions by which $\det:GL_n(\mathbb{R})\to\mathbb{R}^{\times}$ is a homomorphism and its kernel is the set of determinant-$1$ matrices.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: A kernel is normal, which gives $SL_n(\mathbb{R})\trianglelefteq GL_n(\mathbb{R})$ as the kernel of $\det$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It yields $A\,SL_n(\mathbb{R})\mapsto\det A$ as an isomorphism from $GL_n(\mathbb{R})/SL_n(\mathbb{R})$ to $\mathbb{R}^{\times}$.
+- atom: grp.homs.order-of-image-finite-domain
+  capability: apply
+  reason: It gives $\lvert GL_2(\mathbb{F}_p)\rvert=\lvert SL_2(\mathbb{F}_p)\rvert\cdot(p-1)$ from the homomorphism onto $\mathbb{F}_p^{\times}$.
+- atom: ring.witt.field
+  capability: read
+  reason: It ensures that the non-zero elements $\mathbb{R}^{\times}$ and $\mathbb{F}_p^{\times}$ form groups under field multiplication.
 annotations:
   technique_note:
   - '[[tech.identify-a-quotient-by-a-surjection]], [[tech.show-normal-as-a-kernel]].'

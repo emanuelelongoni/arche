@@ -3,7 +3,7 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof B of the classification: the exponents of $e$ form a subgroup of the integers.**
+  **Proof of the classification: the exponents of $e$ form a subgroup of the integers.**
 
   *Idea.* The integers $k$ with $g^k = e$ form a subgroup $m\mathbb{Z}$ of $\mathbb{Z}$, and two exponents give the same power exactly when they differ by an element of it. Both cases of the theorem are then one case, $m = 0$ or $m \ge 1$.
 
@@ -51,8 +51,7 @@ annotations:
 requires:
 - atom: grp.foundations.laws-of-exponents
   capability: apply
-  reason: Check closure under differences, compare equal powers, and prove that the exponent map preserves
-    the operations.
+  reason: Check closure under differences, compare equal powers, and prove that the exponent map preserves the operations.
 - atom: grp.foundations.subgroup-tests
   capability: apply
   reason: Use zero and subtraction closure to recognise a subgroup of the integers.
@@ -65,3 +64,9 @@ requires:
 - atom: grp.foundations.eg-residues-under-addition
   capability: apply
   reason: Use equality modulo n for well-definedness and injectivity in the finite case.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/CyclicModels.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.CyclicModels.exponentsOfIdentity
+  scope: Both exponent maps are isomorphisms onto G, the finite one being well defined. The exponents of the identity
+    are shown to be a subgroup of the integers, the least positive element and division with remainder give the
+    multiples of the order of g, and one map on the integers modulo m serves both cases, m = 0 being the integers.

@@ -1,0 +1,27 @@
+id: logic.self.church
+kind: statement
+cluster: logic-self
+status: draft
+title: No machine finds out what follows
+gist: There is a small language for which no algorithm decides whether a sentence is true in all structures.
+body: |-
+  There is a language with one constant, finitely many function symbols with one place and one relation symbol with two places such that no algorithm decides for every sentence $\varphi$ of this language whether $\varphi$ is true in all structures.
+
+  This is a theorem of Church and of Turing, from 1936.
+
+  *What a machine can do.* By [[logic.truth.completeness]] the sentences that are true in all structures are those that can be derived, and a program can list all derivations. So a yes is found by waiting. By the theorem no waiting time that can be computed is enough.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.rewriting
+  capability: read
+  reason: Rules for words for which no algorithm decides what can be reached.
+- atom: logic.truth.completeness
+  capability: compare
+  reason: What is true in all structures can be derived.
+relations:
+- relation: uses
+  target: logic.diagonal.rewriting
+  reason: The question about words is translated into one about sentences.

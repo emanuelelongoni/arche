@@ -29,8 +29,15 @@ annotations:
 requires:
 - atom: grp.extensions.linear-representation
   capability: apply
-  reason: Check that composing with the quotient and multiplying by nonzero scalars preserve the action law
-    and the invariant subspaces.
+  reason: Check that composing with the quotient and multiplying by nonzero scalars preserve the action law and
+    the invariant subspaces.
 - atom: grp.extensions.elementary-trace-identities
   capability: apply
   reason: Pull a multiplying scalar out of the trace to get the twisted character.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ExtensionsCharacters2/NewCharacters.lean
+  declaration: Arche.Lessons.GroupProofs.ExtensionsCharacters2.NewCharacters.new_characters
+  scope: 'Both parts, for any group and any complex space (the character is the trace, which Lean sets to 0 in infinite
+    dimension): the lift from a quotient and the product with a linear character are representations with the stated
+    characters, N lies in the kernel of the lift, the invariant subspaces are the same, and irreducibility is equivalent.
+    The proof is that of the text.'

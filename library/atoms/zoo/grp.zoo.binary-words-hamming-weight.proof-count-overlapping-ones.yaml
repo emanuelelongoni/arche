@@ -3,7 +3,7 @@ kind: proof
 cluster: zoo
 status: draft
 body: |-
-  **Proof A of the theorem on binary words: sort the positions into four kinds.**
+  **Proof of the theorem on binary words: sort the positions into four kinds.**
 
   *Idea.* Check the group axioms letter by letter; then count the $1$s of $u \oplus v$ by sorting the positions according to the letters of $u$ and $v$ there.
 
@@ -56,3 +56,8 @@ requires:
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: Identifies the quotient by even words.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooKleinFourAndElementaryAbelian1/Words.lean
+  declaration: Arche.Lessons.Astra.ZooKleinFourAndElementaryAbelian1.Words.certificate
+  scope: All five parts for positive length in the direct product of ZMod 2, with letterwise XOR and AND, four overlap
+    cases, parity kernel, index, size and triangle inequality.

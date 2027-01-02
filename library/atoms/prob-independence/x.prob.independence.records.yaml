@@ -1,0 +1,30 @@
+id: x.prob.independence.records
+kind: problem
+cluster: prob-independence
+status: draft
+title: Records and peaks
+gist: Count the records and the local maxima of a list in random order, on average.
+body: |-
+  Let $n\ge2$ different numbers be written in a random order, all $n!$ orders being equally likely. A place is a *record* if its number is larger than all numbers before it. So the first place is always a record. A place is a *peak* if its number is larger than those of its neighbours, of which the first and the last place have only one.
+
+  (a) How many records are there on average?
+
+  (b) How many peaks are there on average?
+
+  (c) Let $1\le i<j\le n$. Show that the events "place $i$ is a record" and "place $j$ is a record" are independent. Are "place $i$ is a peak" and "place $i+1$ is a peak" independent?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.expectation
+  capability: apply
+  reason: The numbers to be counted are sums of variables with the values zero and one.
+exercises:
+- atom: prob.finite.expectation
+  capability: apply
+- atom: prob.chance.symmetry
+  capability: explain
+cue: hinted
+difficulty:
+- idea

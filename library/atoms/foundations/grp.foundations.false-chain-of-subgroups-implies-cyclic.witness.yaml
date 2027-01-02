@@ -13,3 +13,24 @@ source:
 refutes: grp.foundations.false-chain-of-subgroups-implies-cyclic
 references:
 - x.grp.foundations.subgroup-lattice.16
+requires:
+- atom: grp.abelian.prufer-group
+  capability: read
+  reason: The object $\mu_{2^\infty}$ is the Prüfer $2$-group in its root-of-unity form, so the definition of the Prüfer group supplies the object and its finite element orders.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The assertion that each element has finite order uses the definition of the order of an element.
+- atom: grp.zoo.pruefer-group-subgroups
+  capability: apply
+  reason: The list of subgroups $\mu_1\subsetneq \mu_2\subsetneq \mu_4\subsetneq\cdots$ together with $\mu_{2^\infty}$ is the complete list given by the theorem on the subgroups of the Prüfer group.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The conclusion that $\mu_{2^\infty}$ is not cyclic uses the definition of a cyclic group.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Because it is infinite while every element has finite order, the theorem that a finite-order element generates a finite cyclic subgroup prevents any one element from generating the whole group.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B47.lean
+  declaration: Arche.Lessons.Sol.L1.B47.chainNotCyclic
+  scope: The group of 2-power roots of unity in the complex numbers has a chain of subgroups, is infinite with all
+    elements of finite order and is not cyclic, so the claim is false; also the Z example.

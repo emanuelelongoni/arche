@@ -30,6 +30,19 @@ references:
 - grp.order.maps-induced-on-subgroups
 - tech.chase-one-element
 - tech.double-inclusion
+requires:
+- atom: grp.order.maps-induced-on-subgroups
+  capability: apply
+  reason: Part (a) uses that the image map is order-preserving and the adjunction between $f(A) \le C$ and $A \le f^{-1}(C)$; part (e) uses both maps order-preserving.
+- atom: grp.order.image-and-preimage
+  capability: apply
+  reason: Part (b) is exactly the statement that taking preimages respects intersections.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: In part (e), $K=\ker f$ must be known to be a subgroup of $D$ and to contain $y^{-1}x$ whenever $f(x)=f(y)$.
+- atom: grp.foundations.join-of-subgroups
+  capability: apply
+  reason: The bound $A \vee A' \le f^{-1}(C)$ and the bound $B \vee B' \le f(D)$ use the defining property of the join as the smallest subgroup containing both.
 annotations:
   technique_note:
   - '[[tech.double-inclusion]] in (a) and (e); [[tech.chase-one-element]] in (b).'

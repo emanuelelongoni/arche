@@ -132,6 +132,58 @@ theorem zero_iff (hn : 1 ≤ n) (A : Matrix (Fin n) (Fin n) ℝ) :
       Fintype.card_unique] at this
     omega
 
+/-- For `n = 3`: the volume after the change, sorted by powers of `t`. -/
+theorem cubic (A H : Matrix (Fin 3) (Fin 3) ℝ) (t : ℝ) :
+    (A + t • H).det = A.det + D A H * t + D H A * t ^ 2 + H.det * t ^ 3 := by
+  simp only [D, Fin.sum_univ_three, det_fin_three, updateCol_apply, Matrix.add_apply,
+    Matrix.smul_apply, smul_eq_mul, col_apply, Fin.isValue, Fin.reduceEq, ite_true, ite_false]
+  ring
+
+/-- The coefficient of `t` is the derivative at `t = 0`. -/
+theorem slope (A H : Matrix (Fin 3) (Fin 3) ℝ) :
+    HasDerivAt (fun t : ℝ => (A + t • H).det) (D A H) 0 := by
+  have h := ((((hasDerivAt_id' (0 : ℝ)).const_mul (D A H)).const_add A.det).fun_add
+    ((hasDerivAt_pow 2 (0 : ℝ)).const_mul (D H A))).fun_add
+    ((hasDerivAt_pow 3 (0 : ℝ)).const_mul H.det)
+  simp only [cubic]
+  simpa using h
+
+/-- A column that is not `0` can stand at the `j`-th place of a matrix with a determinant that is not
+`0`. -/
+theorem exists_basis {v : Fin n → ℝ} (hv : v ≠ 0) (j : Fin n) :
+    ∃ M : Matrix (Fin n) (Fin n) ℝ, M.det ≠ 0 ∧ M.col j = v := by
+  obtain ⟨k, hk⟩ := Function.ne_iff.1 hv
+  have det : ((1 : Matrix (Fin n) (Fin n) ℝ).updateCol k v).det = v k := by
+    rw [← cramer_apply, cramer_one]
+    rfl
+  refine ⟨((1 : Matrix (Fin n) (Fin n) ℝ).updateCol k v).submatrix id (Equiv.swap j k), ?_, ?_⟩
+  · rw [det_permute', det]
+    refine mul_ne_zero ?_ hk
+    exact_mod_cast (Equiv.Perm.sign (Equiv.swap j k)).ne_zero
+  · ext i
+    simp [col_apply]
+
+/-- If the edges are not all `0`, two of them can be pushed such that `t²` appears. -/
+theorem exists_square {A : Matrix (Fin n) (Fin n) ℝ} (hA : A ≠ 0) : ∃ H, D H A ≠ 0 := by
+  obtain ⟨j, hj⟩ : ∃ j, A.col j ≠ 0 := by
+    by_contra! no
+    exact hA (by ext i j; exact congrFun (no j) i)
+  obtain ⟨M, hM, hc⟩ := exists_basis hj j
+  refine ⟨M.updateCol j 0, ?_⟩
+  rw [D, sum_eq_single j]
+  · convert hM
+    ext i k
+    by_cases hk : k = j
+    · subst hk
+      rw [updateCol_self, ← hc]
+      rfl
+    · rw [updateCol_ne hk, updateCol_ne hk]
+  · intro i _ hi
+    refine det_eq_zero_of_column_eq_zero j fun k => ?_
+    rw [updateCol_ne hi.symm, updateCol_self]
+    rfl
+  · exact fun h => absurd (mem_univ j) h
+
 /-- The claim `m6`. -/
 theorem certificate :
     -- the derivative at `A`, and where it is the zero map
@@ -140,8 +192,18 @@ theorem certificate :
       (∀ H, L H = ∑ j, (A.updateCol j (H.col j)).det) ∧
       (L = 0 ↔ 2 ≤ n ∧ A.rank ≤ n - 2)) ∧
     -- for `n = 2`
-    ∀ (A : Matrix (Fin 2) (Fin 2) ℝ) (L : Matrix (Fin 2) (Fin 2) ℝ →L[ℝ] ℝ),
-      HasFDerivAt (fun X : Matrix (Fin 2) (Fin 2) ℝ => X.det) L A → (L = 0 ↔ A = 0) := by
+    (∀ (A : Matrix (Fin 2) (Fin 2) ℝ) (L : Matrix (Fin 2) (Fin 2) ℝ →L[ℝ] ℝ),
+      HasFDerivAt (fun X : Matrix (Fin 2) (Fin 2) ℝ => X.det) L A → (L = 0 ↔ A = 0)) ∧
+    -- for `n = 3`, edges in a plane, but not on one line: `t` is the lowest power that can appear
+    (∀ A : Matrix (Fin 3) (Fin 3) ℝ, A.rank = 2 →
+      (∀ H, ∃ c d e : ℝ, ∀ t : ℝ, (A + t • H).det = c * t + d * t ^ 2 + e * t ^ 3) ∧
+      ∃ H, ∃ c d e : ℝ, c ≠ 0 ∧ HasDerivAt (fun t : ℝ => (A + t • H).det) c 0 ∧
+        ∀ t : ℝ, (A + t • H).det = c * t + d * t ^ 2 + e * t ^ 3) ∧
+    -- edges on one line, not all `0`: `t²` is the lowest power that can appear
+    ∀ A : Matrix (Fin 3) (Fin 3) ℝ, A.rank = 1 →
+      (∀ H, HasDerivAt (fun t : ℝ => (A + t • H).det) 0 0 ∧
+        ∃ c d : ℝ, ∀ t : ℝ, (A + t • H).det = c * t ^ 2 + d * t ^ 3) ∧
+      ∃ H, ∃ c d : ℝ, c ≠ 0 ∧ ∀ t : ℝ, (A + t • H).det = c * t ^ 2 + d * t ^ 3 := by
   have general (n : ℕ) (hn : 1 ≤ n) (A : Matrix (Fin n) (Fin n) ℝ) :
       ∃ L : Matrix (Fin n) (Fin n) ℝ →L[ℝ] ℝ,
       HasFDerivAt (fun X : Matrix (Fin n) (Fin n) ℝ => X.det) L A ∧
@@ -152,7 +214,29 @@ theorem certificate :
     rw [← zero_iff hn A]
     exact ⟨fun z H => by rw [← h, z]; rfl, fun z => ContinuousLinearMap.ext fun H => by
       rw [h, z]; rfl⟩
-  refine ⟨general, fun A L hL => ?_⟩
+  have flat {A : Matrix (Fin 3) (Fin 3) ℝ} (h : A.rank < 3) : A.det = 0 := by
+    by_contra hd
+    have := rank_of_isUnit A ((isUnit_iff_isUnit_det A).2 (isUnit_iff_ne_zero.2 hd))
+    rw [Fintype.card_fin] at this
+    omega
+  refine ⟨general, fun A L hL => ?_, fun A hA => ?_, fun A hA => ?_⟩
+  rotate_left
+  · have poly (H : Matrix (Fin 3) (Fin 3) ℝ) (t : ℝ) :
+        (A + t • H).det = D A H * t + D H A * t ^ 2 + H.det * t ^ 3 := by
+      rw [cubic, flat (by omega), zero_add]
+    refine ⟨fun H => ⟨_, _, _, poly H⟩, ?_⟩
+    obtain ⟨H, hH⟩ : ∃ H, D A H ≠ 0 := by
+      by_contra! no
+      have := ((zero_iff (by norm_num) A).1 no).2
+      omega
+    exact ⟨H, _, _, _, hH, slope A H, poly H⟩
+  · have zero := (zero_iff (by norm_num) A).2 ⟨by norm_num, by omega⟩
+    have poly (H : Matrix (Fin 3) (Fin 3) ℝ) (t : ℝ) :
+        (A + t • H).det = D H A * t ^ 2 + H.det * t ^ 3 := by
+      rw [cubic, flat (by omega), zero H, zero_mul, zero_add, zero_add]
+    refine ⟨fun H => ⟨zero H ▸ slope A H, _, _, poly H⟩, ?_⟩
+    obtain ⟨H, hH⟩ := exists_square (A := A) (by rintro rfl; simp at hA)
+    exact ⟨H, _, _, hH, poly H⟩
   obtain ⟨L', hL', -, h⟩ := general 2 one_le_two A
   open scoped Matrix.Norms.Elementwise in
   rw [HasFDerivAt.unique hL hL', h]

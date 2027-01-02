@@ -1,0 +1,52 @@
+id: logic.self.no-truth-predicate.proof
+kind: proof
+cluster: logic-self
+status: draft
+title: If this sentence is true, the moon is made of cheese
+gist: A sentence G that says "if G is true, then A" forces A.
+body: |-
+  *The argument*
+
+  This is Curry's paradox. Let $A$ be any sentence.
+
+  *Step 1.* There is a sentence $G$ such that $T$ proves $G\leftrightarrow(\operatorname{Tr}(\ulcorner G\urcorner)\to A)$. Apply [[logic.diagonal.fixed-point]] (b) to the formula $\operatorname{Tr}(x)\to A$.
+
+  *Step 2.* $T$ proves $A$. By assumption $T$ proves $G\leftrightarrow\operatorname{Tr}(\ulcorner G\urcorner)$. So it proves $G\leftrightarrow(G\to A)$. If $G$ were false, then $G\to A$ would be true, and so $G$ would be true. So $T$ proves $G$, then $G\to A$, and then $A$. $\blacksquare$
+
+  *Remarks*
+
+  In the proof of [[logic.modal.loeb]] the place of $\operatorname{Tr}(\ulcorner G\urcorner)$ is taken by $\Box G$, "there is a proof of $G$". From $G$ one may go to $\Box G$ if $G$ has been proved. In general one may not go back from $\Box G$ to $G$ inside the theory. Löb's theorem assumes such a step, from $\Box A$ to $A$, for the one sentence $A$.
+
+  Let $T$ be the set of all sentences that are true in $\mathbb N$. It does not prove the false sentence $0=S0$. So no formula $\operatorname{Tr}(x)$ is true of the numbers of exactly the true sentences. This is Tarski's theorem [[logic.diagonal.tarski]] for the language of $\mathrm{PA}$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.self.no-truth-predicate
+requires:
+- atom: logic.diagonal.fixed-point
+  capability: apply
+  reason: Sentences that speak about themselves.
+relations:
+- relation: same-idea-as
+  target: logic.modal.loeb.proof
+  reason: The same sentence with "can be proved" in place of "is true".
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There is a sentence $G$ such that $T$ proves $G\leftrightarrow(\operatorname{Tr}(\ulcorner G\urcorner)\to
+    A)$.
+  title: The sentence
+- id: s2
+  output: $T$ proves $A$.
+  title: It forces A
+lean:
+  path: lean/Arche/Lessons/Next/N8Self/NoTruthPredicate.lean
+  declaration: Arche.Lessons.Next.N8Self.NoTruthPredicate.no_truth_predicate
+  scope: The whole statement, for any set T of sentences that contains the axioms of PA. The diagonal sentence of
+    Tr(x)→A is taken from the certificate of logic.diagonal.fixed-point; the conclusions in T are drawn by completeness,
+    in the order of the prose. The remarks on Löb's and Tarski's theorems are not formalised.

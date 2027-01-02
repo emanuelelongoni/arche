@@ -2,9 +2,9 @@ id: grp.pgroups.extraspecial-classes.proof-average-the-centraliser-orders.compar
 kind: comparison
 cluster: pgroups
 status: draft
-body: '**Comparing the two proofs.** Proof A finds the non-central classes as cosets of $Z$. Its argument
+body: '**Comparing the two proofs.** The commutator proof finds the non-central classes as cosets of $Z$. Its argument
   also gives that the non-central classes are cosets of $G''$ whenever $|G''|=p$ and $G''\le Z(G)$: the
-  non-trivial image of $g\mapsto [x,g]$ is then all of $G''$ even if the centre is larger. Proof B counts
+  non-trivial image of $g\mapsto [x,g]$ is then all of $G''$ even if the centre is larger. The averaging proof counts
   the classes without finding them, and uses the form $f$ only to see that a non-central centraliser is
   a hyperplane. It is the method that still works when the classes are not cosets of one subgroup: the
   same average was used for the groups of order $p^3$ in [[grp.pgroups.non-abelian-order-p-cubed-shape.proof-classes-by-counting-commuting-pairs]].
@@ -19,3 +19,19 @@ source_proof_group:
 - grp.pgroups.extraspecial-classes.proof-average-the-centraliser-orders
 references:
 - grp.pgroups.non-abelian-order-p-cubed-shape.proof-classes-by-counting-commuting-pairs
+requires:
+- atom: grp.pgroups.extraspecial-classes.proof-commutators-with-a-fixed-element-fill-the-centre
+  capability: read
+  reason: The comparison takes from this proof that the non-central classes are cosets of $Z$, and that the same argument works when $|G'|=p$ and $G'\le Z(G)$.
+- atom: grp.pgroups.extraspecial-classes.proof-average-the-centraliser-orders
+  capability: read
+  reason: The comparison uses this proof's average count and the fact that it needs the form $f$ only to see that a non-central centraliser is a hyperplane.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The comparison identifies the two computations as two descriptions of $|C_G(x)|$, the order of a centraliser.
+- atom: grp.pgroups.extraspecial-symplectic-form
+  capability: read
+  reason: The form $f$ mentioned in the averaging proof is the commutator form on $G/Z$.
+- atom: lin.dual.hyperplane
+  capability: read
+  reason: A non-central centraliser is described in the comparison as a hyperplane of $V$.

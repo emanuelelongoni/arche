@@ -14,3 +14,14 @@ refutes: grp.zoo.false-odd-order-groups-are-abelian
 references:
 - grp.homs.aut-of-cyclic
 - grp.solvable.feit-thompson
+requires:
+- atom: grp.zoo.c7-c3
+  capability: read
+  reason: The definition of the order-$21$ group supplies the permutation model in which the displayed products $ab$ and $ba$ are computed as different maps.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B5.lean
+  declaration: Arche.Lessons.Sol.L8.B5.oddOrderWitness
+  scope: 'The affine maps x -> ax+b of Z/7 with a^3 = 1 form a solvable non-abelian group of order 21 with ab and
+    ba as stated, isomorphic to a non-trivial semidirect product C7 by C3; Aut(C7) has order 6 with x -> 2x of order
+    3, every non-trivial action gives a non-abelian semidirect product, and the claim is false. Left out: the Feit-Thompson
+    theorem and the pointer to Exercise 5.'

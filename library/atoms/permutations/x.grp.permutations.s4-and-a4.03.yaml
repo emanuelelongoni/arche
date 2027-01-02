@@ -15,3 +15,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The question names a double transposition, a $3$-cycle, a transposition and a $4$-cycle, so permutation cycles must be understood.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Every part asks for a smallest normal subgroup, so normality must be understood.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Part (c) asks for normal subgroups of $A_4$, so the alternating group must be known.

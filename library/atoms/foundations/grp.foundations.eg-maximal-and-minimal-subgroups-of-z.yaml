@@ -17,3 +17,13 @@ source:
 references:
 - grp.foundations.lattice-of-z
 - grp.foundations.q-no-maximal-subgroup
+requires:
+- atom: grp.foundations.lattice-of-z
+  capability: apply
+  reason: It says that the subgroups containing $n\mathbb{Z}$ are the $k\mathbb{Z}$ with $k$ dividing $n$, from which the maximal subgroups and the covers are read off.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The example decides which subgroups of $\mathbb{Z}$ are maximal and shows that none is minimal.
+- atom: grp.foundations.hasse-diagram
+  capability: read
+  reason: One part determines exactly when $m\mathbb{Z}$ covers $n\mathbb{Z}$ in the order by inclusion.

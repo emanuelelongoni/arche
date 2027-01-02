@@ -25,10 +25,27 @@ references:
 - grp.pgroups.counting-subgroups
 - grp.products.goursat
 - tech.argue-one-prime-at-a-time
+requires:
+- atom: grp.abelian.primary-component
+  capability: apply
+  reason: The identification $H_p = H \cap A_p$ uses that $A_p$ is the subgroup of elements of $A$ of $p$-power order.
+- atom: grp.abelian.primary-decomposition
+  capability: apply
+  reason: Part (a) applies primary decomposition to $H$ to express it as the internal direct product of the subgroups $H_p$ over the primes dividing $|H|$.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: When $p$ divides $|A|$ but not $|H|$, the triviality of $H \cap A_p$ uses that the order of its elements would have to divide $|H|$.
 annotations:
   technique_note:
   - '[[tech.argue-one-prime-at-a-time]].'
   related_uses:
   - The subgroups of an arbitrary direct product, such as the diagonal in (b), are described by [[grp.products.goursat]].
-    Part (a) reduces counting the subgroups of a finite abelian group to $p$-groups (Exercise 12), and
-    [[grp.pgroups.counting-subgroups]] counts them there.
+    Part (a) reduces counting the subgroups of a finite abelian group to $p$-groups (Exercise 12), and [[grp.pgroups.counting-subgroups]]
+    counts them there.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B3.lean
+  declaration: Arche.Lessons.Sol.L4.B3.exercise08
+  scope: 'All three verdicts: (a) in every finite abelian group as existence and uniqueness of the factorisation
+    inside H, with the trivial intersections for primes not dividing the order of H; (b) the subgroup generated
+    by xy is no product; (c) every subgroup of C4 x C3 is a product, with both components identified. In (b) the
+    four product subgroups are not listed separately.'

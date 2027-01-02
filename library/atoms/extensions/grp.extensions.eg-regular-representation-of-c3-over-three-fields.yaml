@@ -20,3 +20,13 @@ source:
   last: 418
 references:
 - grp.extensions.maschke-converse
+requires:
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The map $\rho(c)$ on the basis $e_e, e_c, e_{c^2}$ and the discussion of invariant subspaces use this definition.
+- atom: grp.extensions.maschke
+  capability: apply
+  reason: In characteristic $0$ the integer $|C_3|=3$ is invertible, so Maschke's theorem applies and gives an invariant complement to the invariant line spanned by $s$.
+- atom: grp.extensions.eg-invariant-inner-product-for-an-element-of-order-three
+  capability: read
+  reason: The matrix $M$ acting on the basis $b_1, b_2$ of $S$ is the matrix taken from this earlier example.

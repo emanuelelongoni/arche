@@ -1,0 +1,55 @@
+id: grp.quiet.one-element-test.proof
+kind: proof
+cluster: grp-quiet
+status: draft
+title: Look at the smallest group that is not nilpotent
+gist: In a smallest counterexample a cyclic p-group moves a normal q-group, and the first entry of the sequence
+  in the centraliser has an order that is a power of both primes, so it is the identity, which cannot be.
+body: |-
+  *The argument*
+
+  *Step 1.* We have $y_i\in\gamma_{i+1}(G)$ for all $i$. If $G$ is nilpotent, some $\gamma_{i+1}(G)$ is trivial, and then $y_i=e$.
+
+  *Step 2.* Suppose that every such sequence reaches $e$, but $G$ is not nilpotent, and let $G$ have as few elements as possible. The condition holds in every subgroup. So all proper subgroups of $G$ are nilpotent. By [[grp.nilpotent.schmidt-minimal-non-nilpotent]] there are primes $p\ne q$, a normal Sylow $q$-subgroup $Q$ and a cyclic Sylow $p$-subgroup $P=\langle x\rangle$ that is not normal, and $G=PQ$. Let $C$ be the subgroup of the elements of $Q$ that commute with $x$. Then $C\ne Q$. For otherwise $P$ would be normalised by $P$ and $Q$, and so by $G$.
+
+  *Step 3.* Take $y\in Q$ outside $C$. All $y_i$ lie in $Q$, because $Q$ is normal. Some $y_i$ is $e$ and so lies in $C$. Let $v$ be the entry just before the first one in $C$. So $v\notin C$, and $c=[v,x]$ lies in $C$. Since $v$ does not commute with $x$, we have $c\ne e$. Now
+  $$x^{-1}vx=vc,\qquad x^{-1}cx=c,\qquad\text{so}\quad x^{-k}vx^k=vc^k\quad\text{for all }k\ge0 .$$
+  For $k=o(x)$ this gives $c^k=e$. But $k$ is a power of $p$, and the order of $c\in Q$ is a power of $q$. So $c=e$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.quiet.one-element-test
+requires:
+- atom: grp.nilpotent.schmidt-minimal-non-nilpotent
+  capability: apply
+  reason: The shape of a group that is not nilpotent while all its proper subgroups are.
+- atom: grp.nilpotent.lower-central-series
+  capability: apply
+  reason: In a nilpotent group the terms of the sequence sink through this series.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $y_i\in\gamma_{i+1}(G)$ for all $i$.
+  title: One direction
+- id: s2
+  output: Suppose that every such sequence reaches $e$, but $G$ is not nilpotent, and let $G$ have as few elements
+    as possible.
+  title: A smallest counterexample
+- id: s3
+  output: Take $y\in Q$ outside $C$.
+  title: The last entry outside the centraliser
+hypotheses:
+- hypothesis: G is finite
+  used_in:
+  - s2
+  note: So that there is a smallest counterexample.
+lean:
+  path: lean/Arche/Lessons/Next/N11Quiet/OneElementTest.lean
+  declaration: Arche.Lessons.Next.N11Quiet.OneElementTest.nilpotent_iff_test
+  scope: 'The full equivalence for every finite group, with [a,b] = a⁻¹b⁻¹ab written out as in the prose. It follows
+    the three steps: yᵢ lies in γᵢ₊₁(G); a smallest counterexample is minimal non-nilpotent and Schmidt''s theorem
+    (our certificate of the cited atom) gives P = ⟨x⟩ and Q; the entry before the first one in C gives x⁻ᵏvxᵏ =
+    vcᵏ and c = e by coprime orders. The attribution to Zorn is not formalised.'

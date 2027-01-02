@@ -22,13 +22,18 @@ references:
 - x.grp.cosets.lagrange.14
 annotations:
   technique_note:
-  - None from the registry. Each part reduces the exponent modulo $\varphi(n)$ by Euler's theorem; part
-    (c) also uses that $a^{\varphi(n) - 1}$ inverts $a$.
+  - None from the registry. Each part reduces the exponent modulo $\varphi(n)$ by Euler's theorem; part (c) also
+    uses that $a^{\varphi(n) - 1}$ inverts $a$.
   related_uses:
-  - Part (c) found that $7^4 \equiv 1$ already, so the order of $7$ modulo $40$ is a proper divisor of
-    $\varphi(40)$; that the unit group modulo $40$ has no element of order $16$ is part of [[grp.zoo.units-mod-n]].
-    Reducing an exponent modulo the order of the group is how [[x.grp.cosets.lagrange.14]] computes.
+  - Part (c) found that $7^4 \equiv 1$ already, so the order of $7$ modulo $40$ is a proper divisor of $\varphi(40)$;
+    that the unit group modulo $40$ has no element of order $16$ is part of [[grp.zoo.units-mod-n]]. Reducing an
+    exponent modulo the order of the group is how [[x.grp.cosets.lagrange.14]] computes.
 requires:
 - atom: grp.cosets.fermat-euler
   capability: apply
   reason: Fermat's little theorem modulo 13 and Euler's theorem modulo 10 and 40 reduce the exponents.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B41.lean
+  declaration: Arche.Lessons.Sol.L1.B41.powers_modulo
+  scope: All three values with the intermediate congruences, the totients, the inverse 23 and its uniqueness from
+    1 to 39, and that the exponents 4m+3 all give 23 with 3 the smallest.

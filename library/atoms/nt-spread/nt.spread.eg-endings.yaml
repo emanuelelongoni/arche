@@ -1,0 +1,51 @@
+id: nt.spread.eg-endings
+kind: example
+cluster: nt-spread
+status: draft
+title: The four last digits of primes
+gist: Euclid's idea finds infinitely many primes that end in three or in seven, and cannot decide between the two.
+body: |-
+  *The group*
+
+  A prime other than $2$ and $5$ ends in $1$, $3$, $7$ or $9$. These four classes modulo $10$ form a cyclic group, because the powers of $3$ are $3,9,27,81$, which end in $3,9,7,1$. Its proper subgroups are $\{1\}$ and $\{1,9\}$.
+
+  *What the theorem gives*
+
+  For $H=\{1,9\}$ it gives infinitely many primes that end in $3$ or in $7$. For $H=\{1\}$ it gives infinitely many that do not end in $1$, which is less. So $3$ or $7$ occurs infinitely often as a last digit. Each of the two generates the group, so part (b) of [[nt.spread.outside]] cannot say more either.
+
+  *What is true*
+
+  By Dirichlet's theorem [[nt.analytic.dirichlet]] each of the four endings occurs infinitely often. Below one million there are $19617$ primes that end in $1$, $19665$ in $3$, $19621$ in $7$ and $19593$ in $9$.
+
+  *When a single class is left*
+
+  A proper subgroup of a finite group has at most half of its elements. So at least $\frac{\varphi(m)}2$ classes lie outside $H$. A single class can remain only if $\varphi(m)=2$, that is, for $m=3,4,6$. There the theorem gives infinitely many primes that are $2$ modulo $3$, $3$ modulo $4$ and $5$ modulo $6$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.spread.outside
+  capability: apply
+  reason: The theorem is applied to all proper subgroups of the classes modulo ten.
+relations:
+- relation: illuminates
+  target: nt.spread.outside
+  reason: The group of units modulo ten has two proper subgroups.
+parts:
+- id: the-group
+  title: The group
+- id: what-the-theorem-gives
+  title: What the theorem gives
+- id: what-is-true
+  title: What is true
+- id: when-a-single-class-is-left
+  title: When a single class is left
+lean:
+  path: lean/Arche/Lessons/Next/N5Primes/ClassExamples.lean
+  declaration: Arche.Lessons.Next.N5Primes.ClassExamples.endings
+  scope: The four endings, the powers of 3, the two proper subgroups, what the theorem gives for {1,9} and {1},
+    that 3 and 7 generate, the bound by one half, that a single class is left for some H exactly if φ(m) = 2, that
+    is m = 3, 4, 6, and the three infinite sets there. The sentence on all four endings uses Mathlib's theorem of
+    Dirichlet, which the prose cites. "Which is less" is formalised as a proper inclusion of the sets of primes.
+    The four counts below one million are not formalised.

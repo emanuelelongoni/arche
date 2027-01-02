@@ -375,6 +375,10 @@ theorem certificate :
         ((¬ ∃ j : ℕ, (4 : ℝ) ^ j ≤ n ∧ (n : ℝ) ≤ 4 ^ j + √(4 ^ j)) → partialSum a n = 0)) ∧
       Tendsto (fun n : ℕ => (∑ i ∈ range (n + 1), partialSum a i) / ((n : ℝ) + 1)) atTop (𝓝 0) ∧
       (∀ t : ℝ, 0 ≤ t → Summable fun n : ℕ => partialSum a n * t ^ n / n !) ∧
+      -- the reason: over a block, for `t = N`, the average is at least `1/e²`, and between two blocks,
+      -- for `t = 2 N` with `N ≥ 4`, it is at most `16/t`
+      (∀ j : ℕ, 1 / Real.exp 1 ^ 2 ≤ hump (partialSum a) (4 ^ j)) ∧
+      (∀ j : ℕ, 1 ≤ j → hump (partialSum a) (2 * 4 ^ j) ≤ 16 / (2 * 4 ^ j)) ∧
       ¬ ∃ l, Tendsto (hump (partialSum a)) atTop (𝓝 l) := by
   have form : ∀ (s : ℕ → ℝ) (t : ℝ), hump s t = Real.exp (-t) * ∑' n : ℕ, s n * t ^ n / n ! :=
     fun s t => by
@@ -391,7 +395,7 @@ theorem certificate :
     convert (cos_sum t).sub ((expSum t).mul_left (sinSums 0)) using 2 with n
     rw [partialSum_shift_terms]; ring
   refine ⟨form, ⟨terms sinSums, sine, fun t => (rest t).summable, fun n => ?_, ?_, ?_⟩,
-    terms rare, fun n => ?_, rare_average, fun t ht => ?_, ?_⟩
+    terms rare, fun n => ?_, rare_average, fun t ht => ?_, fun j => ?_, fun j hj => ?_, ?_⟩
   · rw [partialSum_shift_terms, partialSum_terms]; rfl
   · refine squeeze_zero_norm (fun t => ?_) (Real.tendsto_exp_neg_atTop_nhds_zero)
     rw [form, (sine t).tsum_eq, norm_mul, Real.norm_of_nonneg (Real.exp_pos _).le]
@@ -413,6 +417,11 @@ theorem certificate :
   · refine ((rare_summable ht).mul_left (Real.exp t)).congr fun n => ?_
     rw [partialSum_terms, weight, Real.exp_neg]
     field_simp
+  · have h := hump_high j
+    rw [Real.exp_neg, show (2 : ℝ) = (2 : ℕ) * 1 by norm_num, Real.exp_natCast_mul, ← one_div] at h
+    push_cast at h
+    simpa only [hump, partialSum_terms] using h
+  · simpa only [hump, partialSum_terms] using hump_low j hj
   · rintro ⟨l, h⟩
     exact rare_no_limit l (h.congr fun t => by simp only [hump, partialSum_terms])
 

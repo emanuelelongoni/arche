@@ -24,6 +24,31 @@ references:
 - grp.solvable.minimal-normal-elementary-abelian
 - tech.pass-through-a-characteristic-subgroup
 - tech.take-a-minimal-normal-subgroup
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Cauchy's theorem gives an element of order $p$ in $M[p]$, so $M[p]$ is not $\lbrace e\rbrace$.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The proof uses that $M[p]$ is characteristic in $M$ because automorphisms preserve the equation $x^p=e$.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: Since $M$ is normal in $G$, the fact that a characteristic subgroup of a normal subgroup is normal makes $M[p]$ normal in $G$.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Conjugation preserves cycle type, so the three double transpositions form part of one conjugacy type and $V$ is normal in $A_4$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugating by $(1\,2\,3)$ relabels the points and sends $(1\,2)(3\,4)$ to $(2\,3)(1\,4)$, so it moves the subgroups of order $2$.
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: The identification of $V$ as an abelian subgroup whose nonidentity elements have order $2$ comes from the theorem on the normal four-group.
+- atom: grp.pgroups.minimal-normal-order-p
+  capability: apply
+  reason: The comparison says that in a finite $p$-group a minimal normal subgroup has order $p$ and is central, unlike the minimal normal subgroup $V$ in $A_4$.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: apply
+  reason: In the abelian group $M$ the $p$-th power map is a homomorphism with kernel $M[p]$, so $M[p]$ is a subgroup.
 annotations:
   technique_note:
   - '[[tech.pass-through-a-characteristic-subgroup]]: $M[p]$ is characteristic in the normal subgroup

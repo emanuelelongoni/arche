@@ -14,6 +14,16 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: ana.measure.probability
+  capability: read
+  reason: The measure $\sigma$ on the circle $C$ is assumed to be a probability measure.
+- atom: ana.measure.space
+  capability: read
+  reason: The integral $\int\ln\frac1{|x-y|}\,d\sigma(y)$ is taken with respect to that measure.
+- atom: ana.potential.capacity
+  capability: read
+  reason: Part (b) asks for $\operatorname{cap}D=\operatorname{cap}C=r$ and for $\sigma$ to be the equilibrium measure of both sets.
 exercises:
 - atom: ana.potential.energy
   capability: apply

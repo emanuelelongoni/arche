@@ -20,6 +20,25 @@ references:
 - grp.cosets.prime-index-maximal
 - grp.solvable.eg-dihedral-groups-supersolvable
 - grp.solvable.eg-maximal-subgroups-of-s4
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The proof writes elements as rotations or $r^is$ and uses the multiplication rules for these forms in $D_5$ and $D_6$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: For $D_5$ the possible subgroup orders are read off from Lagrange as $1, 2, 5$ or $10$.
+- atom: grp.cosets.prime-index-maximal
+  capability: apply
+  reason: The listed subgroups all have prime index $2$, $3$ or $5$, which makes them maximal.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: For a subgroup $H$ of $D_6$ containing a reflection, $H \cap \langle r \rangle$ is the kernel of $H \to D_6/\langle r \rangle$ and has index $2$ in $H$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The intersection $H \cap \langle r \rangle$ is one of $\langle r^k \rangle$ for $k \in \{1, 2, 3, 6\}$, and these are the possible subgroups of the cyclic rotation group.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: The explicit products in the Klein four-group verify that the set $\{e, r^3, r^i s, r^{i+3}s\}$ is closed and hence a subgroup.
 annotations:
   technique_note:
   - None from the registry. The solution lists subgroups by order and uses that a subgroup of prime index

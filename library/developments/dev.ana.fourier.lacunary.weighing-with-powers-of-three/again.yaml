@@ -1,0 +1,24 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Multiply instead of adding'
+  ask: 'Why can one read off the shares of the product of the factors $1 + \cos2\pi\lambda_kx$, if $\lambda_{k + 1} \ge
+    3\lambda_k$?'
+  say: 'From each factor one takes $1$ or one of two waves, and the frequencies add up. All smaller weights together are less
+    than half of the next one, so no frequency arises in two ways. And the product is never negative and has the
+    integral $1$, so it is a weight for an average.'
+- part: 'A detector for all at once'
+  ask: '$f$ is continuous, has only the frequencies $\lambda_k$ with large gaps, and $|f| \le M$. Why is even the sum of all
+    sizes of its shares bounded?'
+  say: 'Let $\lambda_{k + 1} \ge 3\lambda_k$. For a finite sum of waves there is one weight that is never negative, has the total
+    $1$ and points in the directions of all its shares at once. The average of the finite sum with it is half of the sum of the
+    sizes. The averages $\sigma_Nf$ are such finite sums, and $|\sigma_Nf| \le M$. So their sums are at most $2M$, and for
+    $N \to \infty$ the same follows for each finite part of the shares of $f$. For smaller ratios one divides the frequencies
+    into classes with large gaps, with one weight for each class.'
+- part: 'Not smooth'
+  ask: 'The series converges uniformly, and there are only few waves. Why need the function not be smooth?'
+  say: 'Smoothness depends on how fast the shares fall compared with the frequencies. In $\sum2^{-k}e_{2^k}$ each wave is
+    half as high as the one before and twice as fast, so it is equally steep. Gaps do not help.'
+- part: 'If the averages converge'
+  ask: 'Usually averages converge more easily than sums. Why not in a series in which only terms with the numbers $n_1, n_2,
+    \dots$ occur, with $n_{j + 1} \ge qn_j$ and $q > 1$?'
+  say: 'A partial sum repeats itself for a long time, for a fixed part of all terms so far. If it were far from the limit of
+    the averages, it would drag the average with it. So the sums converge as soon as the averages do.'

@@ -19,3 +19,19 @@ source:
 references:
 - grp.products.false-exact-factorisation-is-semidirect
 - grp.products.sn-as-semidirect
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The statement and its table are phrased in $S_n$, $P_n$ and $S_{n-1}$, so that entry fixes the symmetric groups and their elements.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The word normal in the condition that $K$ is normal in $S_n$ decides the theorem, so the reader needs the normality condition for a subgroup.
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: The equality $S_n = K \rtimes P_n$ uses the internal semidirect decomposition defined there.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The table names $A_3$ as one of the possible subgroups $K$.
+- atom: grp.products.sn-as-semidirect
+  capability: read
+  reason: The table's subgroup $V$ is the subgroup of $S_4$ specified in that theorem, so the reader must know which subgroup is meant.

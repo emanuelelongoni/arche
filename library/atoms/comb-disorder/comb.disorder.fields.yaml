@@ -1,0 +1,21 @@
+id: comb.disorder.fields
+kind: statement
+cluster: comb-disorder
+status: draft
+title: Fermat's equation in finite fields
+gist: In every finite field that is large enough for n, the equation of Fermat has a solution without zero.
+body: |-
+  Let $n\ge1$, and let $F$ be a finite field with at least $T_n$ elements, where $T_1=3$ and $T_c=c\,(T_{c-1}-1)+2$. Then there are $x,y,z\in F$, all different from $0$, with
+  $$x^n+y^n=z^n.$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.disorder.many-colours
+  capability: read
+  reason: It defines the numbers T for which the theorem holds.
+relations:
+- relation: generalises
+  target: comb.ramsey.fermat
+  reason: There the fields have a prime number of elements.

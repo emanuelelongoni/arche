@@ -18,9 +18,30 @@ references:
 - grp.permutations.orders-in-a-quotient
 - grp.permutations.unique-subgroup-of-index-two.proof-index-two-contains-every-square
 - tech.work-in-a-quotient
+requires:
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: A subgroup of index $2$ is normal, which allows the quotient $S_5/K$ of order $2$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: In the quotient $S_5/K$ the coset $(gK)^2$ is the identity, so $g^2K=K$ and $g^2\in K$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The quotient $S_5/K$ has order $2$, so every element of it has square equal to the identity.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: A $3$-cycle has order $3$, hence $c=c^4$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The identities $c=c^4=(c^2)^2$ use the power laws for a permutation.
 annotations:
   technique_note:
   - '[[tech.work-in-a-quotient]]: in the quotient of order $2$ every square is trivial.'
   related_uses:
-  - This is [[grp.permutations.unique-subgroup-of-index-two.proof-index-two-contains-every-square]]; the
-    same argument shows that a subgroup of index $2$ of any group contains all elements of odd order ([[grp.permutations.orders-in-a-quotient]]).
+  - This is [[grp.permutations.unique-subgroup-of-index-two.proof-index-two-contains-every-square]]; the same argument
+    shows that a subgroup of index $2$ of any group contains all elements of odd order ([[grp.permutations.orders-in-a-quotient]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B19.lean
+  declaration: Arche.Lessons.Sol.L4.B19.iso04
+  scope: 'The missing step: a subgroup of index 2 in S_5 is normal, contains every square, and contains every 3-cycle,
+    each 3-cycle being a square. The marking remark is left out.'

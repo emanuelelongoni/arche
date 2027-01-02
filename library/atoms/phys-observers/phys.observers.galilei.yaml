@@ -1,0 +1,34 @@
+id: phys.observers.galilei
+kind: statement
+cluster: phys-observers
+status: draft
+title: What all steady observers agree on
+gist: Observers who move uniformly past each other agree on intervals of time, on simultaneous distances, on differences
+  of velocities and on accelerations, and on no velocity.
+body: |-
+  Let $V$ be a real vector space with a length, of finite dimension and not $0$, for example the space of shifts of a line, a plane or space. An *event* is a pair $(t,x)$ of a time $t\in\mathbb R$ and a place $x\in V$. A *steady change of observer* is a map
+  $$g(t,x)=(t+a,\;x+tw+b)$$
+  with $a\in\mathbb R$ and $w,b\in V$. The *path* of a body is a function $x:\mathbb R\to V$, and $g$ takes the set of the events $(t,x(t))$ to the set of the events of another path.
+
+  (a) The steady changes of observer form a group under composition.
+
+  (b) For two events $(t,x)$ and $(t',x')$ the time $t'-t$ is the same for all these observers. If $t'=t$, the shift $x'-x$ is the same for all too. If $t'\ne t$, then for every $y\in V$ there is an observer for whom the shift between the two events is $y$. In particular there is one for whom they happen at the same place.
+
+  (c) The path $x(t)=x_0+tv$ of a uniform motion becomes a uniform motion with the velocity $v+w$. So for each uniform motion there is an observer for whom the body is at rest. The difference of the velocities of two uniform motions is the same for all.
+
+  (d) If a path is twice differentiable, so is the changed one, and its acceleration at corresponding events is the same.
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+requires:
+- atom: ana.deriv.derivative
+  capability: apply
+  reason: Velocity and acceleration are derivatives, and a function that is linear in t has the second derivative 0.
+- atom: grp.foundations.group
+  capability: read
+  reason: Know what a group is.
+relations:
+- relation: illuminates
+  target: grp.actions.torsor
+  reason: Velocities, as observers measure them, have differences but no zero that is the same for all.

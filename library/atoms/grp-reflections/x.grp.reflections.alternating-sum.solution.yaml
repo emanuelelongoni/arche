@@ -18,6 +18,22 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: grp.reflections.length
+  capability: apply
+  reason: By definition $w$ is a product of $\ell(w)$ simple reflections, each a reflection, and this is the expression whose determinant is $(-1)^{\ell(w)}$.
+- atom: grp.linear.reflection-in-a-hyperplane
+  capability: read
+  reason: It gives that a reflection has eigenvalue $-1$ once and eigenvalue $1$ otherwise.
+- atom: lin.charpoly.trace-sum
+  capability: apply
+  reason: It turns the eigenvalues of a reflection into the determinant $-1$.
+- atom: lin.exterior.multiplicative
+  capability: apply
+  reason: It makes determinants multiply, so a product of $\ell(w)$ reflections has determinant $(-1)^{\ell(w)}$ and multiplication by $s$ changes the determinant's sign.
+- atom: grp.foundations.translations-are-bijections
+  capability: apply
+  reason: Left multiplication by the reflection $s$ is a bijection of $W$, so the terms can be paired as $w$ and $sw$.
 solves: x.grp.reflections.alternating-sum
 parts:
 - id: answer

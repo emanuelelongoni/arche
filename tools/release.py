@@ -3,6 +3,7 @@
 
     python3 tools/release.py draw --name NAME --n 7 TEXTS.txt    draw by lot what the owner reads of a batch
     python3 tools/release.py prepare --target REF --yes FILE     make the commit of a release, with the approved texts only
+    python3 tools/release.py target --work REF                   the working branch with what only the site has, to prepare from
     python3 tools/release.py groups --target REF                 what a release could bring besides texts, in groups, as JSON
     python3 tools/release.py log --release SHA --yes FILE        write a release into the log, after `online` has moved
     python3 tools/release.py show TEXT                           every publication of one text, with the command for its changes
@@ -201,6 +202,12 @@ def command_log(args):
     wrong += more
     if args.by_hand:
         lines[0]["by_hand"] = args.by_hand
+    import release_tree
+    bare = release_tree.held_atoms(old, new)
+    if args.unproved:
+        lines[0]["unproved"] = {"why": args.unproved, "atoms": len(bare)}
+    elif bare:
+        wrong.append(f"{len(bare)} atoms say something new and have no certificate, for example {bare[0]}. Only the owner can let them online (--unproved).")
     if wrong:
         sys.exit("release: nothing is written.\n" + "\n".join(wrong))
     if args.dry_run:
@@ -215,9 +222,13 @@ def command_prepare(args):
     old, new = astra.Tree(args.online), astra.Tree(args.target)
     yes = {u: mark for u, (mark, *_) in approvals(Path(args.yes).read_text(encoding="utf-8")).items()}
     site = args.site or release_tree.merged()
-    files, held, atoms, faults = release_tree.compose(old, new, yes, site)
+    files, held, atoms, faults = release_tree.compose(old, new, yes, site, bool(args.unproved))
+    if gone := release_tree.lost_tools(files, release_tree.listing(old.sha)):
+        faults.append(f"{len(gone)} tools that are online would vanish, for example {gone[0]}. Make the target with `release.py target` and give the same commit as --site.")
     if faults:
         sys.exit("release: nothing is made.\n" + "\n".join(faults))
+    if gone := release_tree.lost_files(files, release_tree.listing(old.sha)):
+        print(f"{len(gone)} other files of the site that are online are not in the release:\n" + "\n".join(gone), file=sys.stderr)
     made = {}
     read = lambda path: made.get(path) or astra.blob(files[path][1])  # noqa: E731
     linked, lost = release_tree.link(files, read, new.read, new.files, old)
@@ -240,6 +251,28 @@ def command_prepare(args):
         sys.exit("release: not ready. These approved texts use what is held back:\n" + "\n".join(wants))
 
 
+def command_target(args):
+    """The working branch with what only the site has, as a commit to hand to `prepare`."""
+    import release_tree
+    base = astra.git("merge-base", args.work, args.online).strip()
+    if astra.git("rev-parse", "--is-shallow-repository").strip() == "true":
+        sys.exit("release: this checkout has only part of the history, so nobody can say where the two parted. Run git fetch --unshallow.")
+    known = release_tree.listing(args.work)
+    if wrong := [p for p in args.ours if p not in known or p.startswith(("library/developments/", "library/drills/"))]:
+        sys.exit("release: --ours takes files of the working branch, and no part of a reading, which goes as a whole: " + ", ".join(wrong))
+    files, notes = release_tree.joined(*(release_tree.listing(ref) for ref in (args.work, args.online, base)),
+                                       release_tree.stood(args.work, base), release_tree.stood(args.online, base), args.ours)
+    written = {p: text for p, (_, text) in files.items() if "\n" in text}
+    sha = release_tree.commit(files, written, astra.git("rev-parse", args.work).strip(), "Target of a release: the working branch, with what only the site has")
+    print(sha)
+    for name, what in (("kept", "files that only the site has, kept"), ("newer", "files newer online, taken from there"), ("online", "texts changed on both sides, as they are online"),
+                       ("look", "of these are entries where the working branch has words of its own: compare, and name with --ours what to take from there"),
+                       ("both", "files changed on both sides, from the working branch"), ("site", "files of the site changed on both sides: look at each. One that a release only cut comes whole with --ours"), ("gone", "files taken away on the working branch")):
+        print(f"{len(notes[name])} {what}")
+        if args.list or name in ("look", "site"):
+            print("".join(f"    {path}\n" for path in notes[name]), end="")
+
+
 def command_draw(args):
     import yaml
     texts = Path(args.texts).read_text(encoding="utf-8").split()
@@ -255,7 +288,7 @@ def command_draw(args):
 
 def command_groups(args):
     import release_tree
-    print(json.dumps(release_tree.groups(astra.Tree(args.online), astra.Tree(args.target), args.site), ensure_ascii=False, indent=1))
+    print(json.dumps(release_tree.groups(astra.Tree(args.online), astra.Tree(args.target), args.site, args.unproved), ensure_ascii=False, indent=1))
 
 
 def command_show(args):
@@ -305,13 +338,21 @@ def main():
     p.add_argument("--at", help="when it was online, in UTC unless it names a zone; now if left out")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--by-hand", nargs="*", default=[], metavar="PATH", help="files of the site that were repaired in the release itself; the log names them")
+    p.add_argument("--unproved", metavar="WHY", help="only if the owner said so for this release: atoms without a certificate go online too, and the log keeps WHY")
+    p = sub.add_parser("target")
+    p.add_argument("--work", required=True, help="the working branch with main merged")
+    p.add_argument("--online", default="origin/online")
+    p.add_argument("--list", action="store_true", help="name each file")
+    p.add_argument("--ours", nargs="*", default=[], metavar="PATH", help="files that somebody compared and takes from the working branch")
     p = sub.add_parser("prepare")
     p.add_argument("--online", default="origin/online")
     p.add_argument("--target", required=True, help="the merged and checked commit that the texts are taken from")
     p.add_argument("--yes", required=True, help="what the desk copied when the owner approved the release")
     p.add_argument("--title")
     p.add_argument("--site", help="the commit or tree that the site itself is taken from; the working branch merged with main if left out")
+    p.add_argument("--unproved", metavar="WHY", help="only if the owner said so for this release: atoms without a certificate go online too, and the log keeps WHY")
     p = sub.add_parser("groups")
+    p.add_argument("--unproved", action="store_true", help="with the atoms that have no certificate")
     p.add_argument("--online", default="origin/online")
     p.add_argument("--target", required=True, help="the commit that holds everything that is written")
     p.add_argument("--site")

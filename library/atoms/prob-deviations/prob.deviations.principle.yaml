@@ -26,6 +26,28 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: top.base.metric
+  capability: read
+  reason: The space $X$ that carries the measures and the rate function is a metric space with its open sets.
+- atom: top.sep.closed-set
+  capability: read
+  reason: A rate function has closed sets $\{I\le c\}$, and condition (U) is asked of every closed $F\subseteq X$.
+- atom: top.family.compact
+  capability: read
+  reason: A rate function is called good when all the sets $\{I\le c\}$ are compact.
+- atom: ana.measure.space
+  capability: read
+  reason: The measures $\mu_n$ are defined on the Borel sets of $X$.
+- atom: ana.measure.probability
+  capability: read
+  reason: Each $\mu_n$ is a probability measure, that is, a measure of total mass one.
+- atom: ana.line.supremum
+  capability: read
+  reason: Conditions (U) and (L) use the upper and lower limits of $\frac1n\ln\mu_n$ and infima of $I$.
+- atom: prob.chance.law
+  capability: read
+  reason: The principle is also stated for random variables $Z_n$ whose law is $\mu_n$.
 parts:
 - id: two-remarks
   title: Two remarks

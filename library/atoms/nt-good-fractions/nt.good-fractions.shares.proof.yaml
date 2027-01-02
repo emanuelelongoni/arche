@@ -1,0 +1,57 @@
+id: nt.good-fractions.shares.proof
+kind: proof
+cluster: nt-good-fractions
+status: draft
+title: Measure from the last convergent
+gist: The numbers with given first digits are described by one free remainder, and their distance from the last
+  convergent has a simple formula.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. By (b) of [[nt.approx.convergents]] and by [[nt.good-fractions.recognise]] the numbers with the first digits $0,a_1,\ldots,a_k$ are the irrational numbers of the form
+  $$t(\omega)=\frac{p_k\omega+p_{k-1}}{q_k\omega+q_{k-1}}\qquad(\omega>1),$$
+  and $\omega$ is their remainder $\alpha_{k+1}$. The distance of $t(\omega)$ from $\frac{p_k}{q_k}$ is $\frac1{q_k(q_k\omega+q_{k-1})}=\frac1{q_k^2(\omega+\beta)}$, and all $t(\omega)$ lie on the same side. So the interval has the length $\frac1{q_k^2(1+\beta)}$. The condition $a_{k+1}>M$ says $\omega>M+1$, and this gives an interval of the length $\frac1{q_k^2(M+1+\beta)}$. The quotient is $\frac{1+\beta}{M+1+\beta}=1-\frac M{M+1+\beta}$, and this is at least $1-\frac M{M+1}$, because $\beta\ge0$.
+
+  *Step 2.* Part (b) holds. For $k=0$ the interval $(0,1)$ is enough. Suppose that finitely many intervals of total length at most $\bigl(\frac M{M+1}\bigr)^k$ are found, one for each choice of $a_1,\ldots,a_k\le M$. In each the numbers with $a_{k+1}\le M$ lie in what remains after the smaller interval is removed. By (a) this has at most the share $\frac M{M+1}$. It consists of the $M$ intervals that belong to $a_{k+1}=1,\ldots,M$, up to end points.
+
+  *Step 3.* Part (c) holds. For fixed $M$ the numbers in $(0,1)$ with all $a_k\le M$ lie, by (b), in intervals whose total length is as small as one likes. So they form a set of measure $0$. The union over all $M$ has measure $0$. A different $a_0$ only moves this set by an integer. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.good-fractions.shares
+requires:
+- atom: nt.approx.convergents
+  capability: apply
+  reason: It writes a number with its last two convergents and the remainder.
+- atom: nt.good-fractions.recognise
+  capability: apply
+  reason: Every remainder larger than one gives a number with these first digits.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The two intervals
+- id: s2
+  output: Part (b) holds.
+  title: Digit after digit
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Bounded digits
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N5GoodFractions/Shares.lean
+  declaration: Arche.Lessons.Next.N5GoodFractions.Shares.shares
+  scope: '(a) For integers M ≥ 1, k ≥ 0 and digits at least 1: the irrational numbers of (0,1) with the first digits
+    a_1, …, a_k are those of the open interval between p_k/q_k and t(1), those with a_(k+1) > M are those of the
+    interval between p_k/q_k and t(M+1), which lies in the first one, and the quotient of the lengths is (1+β)/(M+1+β)
+    ≥ 1/(M+1). (b) The irrational numbers of (0,1) with a_1, …, a_k ≤ M lie in finitely many open intervals of total
+    length at most (M/(M+1))^k, one for each choice of digits. (c) The irrational numbers with bounded partial quotients
+    have Lebesgue measure 0. The three steps of the prose. The digits are given as an infinite sequence of which
+    only the first k matter. That every irrational ω > 1 is a remainder is proved here from the theorem that every
+    sequence of digits belongs to a number, and not taken from nt.good-fractions.recognise.'

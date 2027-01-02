@@ -19,8 +19,27 @@ references:
 - grp.foundations.order-of-power-infinite.proof-distinct-powers
 - grp.foundations.powers-of-a-power
 - grp.foundations.subgroups-of-infinite-cyclic
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: In the accepted ordering, line E uses the laws of exponents for its step.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Line D uses the definition of infinite order to restrict the possible exponents of $g$.
+- atom: grp.foundations.order-of-power-infinite
+  capability: apply
+  reason: The answer affirms that line B is true by part 1 of this theorem, even though the proof never uses it.
+- atom: grp.foundations.powers-of-a-power
+  capability: apply
+  reason: The rejection of line F rests on this theorem requiring finite order $n$ and on its condition being $\gcd(n,k)=1$, not a statement about $k$ and $m$.
 annotations:
   technique_note:
   - None from the registry. The proof turns an equation between powers into an equation between exponents.
   related_uses:
   - '[[grp.foundations.order-of-power-infinite.proof-distinct-powers]]; [[grp.foundations.subgroups-of-infinite-cyclic]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B25.lean
+  declaration: Arche.Lessons.Sol.L1.B25.infinite_order_recover
+  scope: The proved statement, for g of infinite order, and the truth of line B. The lines C, E, D, A and G are
+    each stated as an implication from the lines it uses, with G independent of the others. The remarks on why B
+    and F do not belong, beyond the truth of B, and the marking rule are not formalised.

@@ -1,0 +1,22 @@
+id: comb.degrees.chvatal-sharp
+kind: statement
+cluster: comb-degrees
+status: draft
+title: Every list that fails can be beaten
+gist: If a list fails the test of Chvátal, then some graph has degrees that are at least as large, place by place,
+  and no cycle through all vertices.
+body: Let $n\ge3$, and let $d_1\le\cdots\le d_n\le n-1$ be integers. Suppose that $d_i\le i$ and $d_{n-i}\le n-i-1$
+  for some $i$ with $1\le i<\frac n2$. Then there is a graph with $n$ vertices and the ordered degrees $d'_1\le\cdots\le
+  d'_n$ such that $d_j\le d'_j$ for all $j$ and there is no cycle through all vertices.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.degrees.chvatal
+  capability: compare
+  reason: The statement shows that its condition cannot be weakened.
+relations:
+- relation: illuminates
+  target: comb.degrees.chvatal
+  reason: It shows where the condition comes from.

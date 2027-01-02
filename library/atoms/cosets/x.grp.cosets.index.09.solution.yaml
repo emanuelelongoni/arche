@@ -21,10 +21,40 @@ references:
 - grp.free.coset-enumeration
 - grp.free.dihedral-presentation
 - grp.zoo.dn
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: It supplies the normal form $r^i$ and $r^i s$ of the elements of $D_6$, the orders of $r$ and $s$, and the relation $srs^{-1}=r^{-1}$ used in the products.
+- atom: grp.cosets.coset
+  capability: apply
+  reason: The check of the transversals uses the left cosets of $H$ in $D_6$, of $K$ in $H$, and of $K$ in $D_6$.
+- atom: grp.cosets.transversal
+  capability: read
+  reason: A left transversal is a set with exactly one element in each left coset, which is what $S$ and $T$ must be.
+- atom: grp.cosets.transversal-product
+  capability: apply
+  reason: It says that the products $st$ with $s\in S$ and $t\in T$ meet every left coset of $K$ in $D_6$ exactly once.
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: From $srs^{-1}=r^{-1}$ it gives $sr^js^{-1}=r^{-j}$ for every $j$, hence $sr^j=r^{-j}s$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: It is used to compute $r\cdot r^{-2}ss=r^{-1}=r^5$ and $r\cdot r^{-4}s=r^{-3}s=r^3s$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It gives the number of cosets from the orders, so $H$ has two left cosets in $D_6$ and $K$ has three in $H$.
+- atom: grp.cosets.left-cosets-partition
+  capability: apply
+  reason: The left cosets partition $D_6$, so the elements with $i$ odd form the other left coset of $H$.
 annotations:
   technique_note:
-  - None from the registry. The products are computed from the relation $s r^j = r^{-j} s$ and compared
-    with a list of cosets.
+  - None from the registry. The products are computed from the relation $s r^j = r^{-j} s$ and compared with a list
+    of cosets.
   related_uses:
   - The relation $s r^j = r^{-j} s$ is the normal form of the dihedral group ([[grp.zoo.dn]], [[grp.free.dihedral-presentation]]).
     Computing with chosen coset representatives is also the first step of [[grp.free.coset-enumeration]].
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B52.lean
+  declaration: Arche.Lessons.Sol.L1.B52.index09
+  scope: The twelve elements, both transversals, the other coset of H, the six products and that they meet each
+    left coset of K once, with corners numbered 0 to 5.

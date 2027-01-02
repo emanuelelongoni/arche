@@ -17,3 +17,25 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.products.direct-factor
+  capability: read
+  reason: Part (a) starts with $A=H\times K$ and part (b) uses a direct product decomposition of $C_{p^a}\times C_{p^b}$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part (a) quantifies over a homomorphism $\varphi:K\to H$.
+- atom: grp.products.complement
+  capability: read
+  reason: The exercise asks about complements of $H$ and of $\langle x\rangle$.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Part (c) concerns an element of largest order in a finite abelian $p$-group $A$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (b) works in $C_{p^a}\times C_{p^b}=\langle x\rangle\times\langle y\rangle$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The notation $C_{p^a}$ and $C_{p^b}$ and the subgroups $\langle x\rangle$ and $\langle y\rangle$ refer to cyclic groups.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (c) uses an element $u$ of largest order in $A$.

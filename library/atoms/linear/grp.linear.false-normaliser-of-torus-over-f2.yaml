@@ -12,3 +12,13 @@ source:
   last: 746
 references:
 - grp.linear.monomial-group
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The diagonal subgroup $T$ of $GL_n(F)$ is the group whose normaliser is at issue.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The claim says the normaliser of $T$ equals the monomial group, so the normaliser is the object being computed.
+- atom: grp.linear.monomial-group
+  capability: read
+  reason: The theorem defines the monomial group $N$ over $F$ and states in statement 3 that $N$ is the normaliser of $T$ when $|F| \ge 3$; the false claim drops that hypothesis.

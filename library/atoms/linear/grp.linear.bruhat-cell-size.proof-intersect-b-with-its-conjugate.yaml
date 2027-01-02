@@ -58,8 +58,8 @@ requires:
   reason: Use the nonzero diagonal entries to count invertible upper triangular matrices.
 - atom: grp.actions.orbits-on-cosets-are-double-cosets
   capability: apply
-  reason: Compute the double coset order from the order of the triangular subgroup and its intersection with
-    its conjugate.
+  reason: Compute the double coset order from the order of the triangular subgroup and its intersection with its
+    conjugate.
 - atom: grp.linear.borel-subgroup
   capability: apply
   reason: Use the finite triangular subgroup order in the cell formula.
@@ -69,3 +69,8 @@ requires:
 - atom: grp.linear.flag-action
   capability: apply
   reason: Compare the sum with the index counted by the complete flag action.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearBorelAndBruhat1/Cells.lean
+  declaration: Arche.Lessons.Astra.LinearBorelAndBruhat1.Cells.certificate
+  scope: Conjugated entry condition, diagonal inclusion, independent free positions, double coset order via intersection,
+    partition and flag index, integral polynomial identity from prime fields and all natural evaluations.

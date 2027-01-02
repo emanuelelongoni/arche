@@ -21,9 +21,19 @@ references:
 - grp.products.internal-semidirect-product
 - grp.products.semidirect-unique-factorisation
 - tech.choose-a-section-and-measure-its-failure
+requires:
+- atom: grp.products.semidirect-unique-factorisation
+  capability: apply
+  reason: The theorem gives uniqueness of an expression as an element of $N$ times an element of $H$, so $d(h)\varphi_h(d(k))\cdot hk=d(l)l$ forces $l=hk$.
+- atom: grp.products.complement
+  capability: read
+  reason: The reasoning uses $N\cap H=\lbrace e\rbrace$ from the definition of a complement.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The equality $m'^{-1}m=h''h'^{-1}\in N\cap H$ needs closure under products and inverses in the subgroups $N$ and $H$.
 annotations:
   technique_note:
   - '[[tech.choose-a-section-and-measure-its-failure]].'
   related_uses:
-  - This is the computation in Proof A of [[grp.products.complements-and-crossed-homomorphisms]]; the
+  - This is the computation in the coset-point proof of [[grp.products.complements-and-crossed-homomorphisms]]; the
     same use of unique factorisation identifies the multiplication of [[grp.products.internal-semidirect-product]].

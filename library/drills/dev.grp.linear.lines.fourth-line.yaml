@@ -1,0 +1,127 @@
+owner: dev.grp.linear.lines.fourth-line
+piles:
+- name: frames
+  title: Good lines and bad lines
+  show: 3
+  place: before "Every line, and hardly any"
+  note: '*Which factors does it compare?* See first whether the vectors of all lines but the last form a basis. If they do, write the vector of the last line in
+    this basis. If a coefficient is $0$, the last line says nothing about the factor that belongs to it.'
+  items:
+  - id: dev.grp.linear.lines.fourth-line/which-are-frames
+    marks: {purpose: recognise-a-frame, capability: recognise, about: [grp.linear.projective-frames], needs: [], world: real space, load: 2, belief: Four
+        different lines that are not in one plane always form a frame.}
+    form: choice
+    many: true
+    question: Four vectors in real space of dimension $3$ span four lines through $0$. For which of these is it true that every three of the four lines
+      span the space?
+    options:
+    - $e_1,\ e_2,\ e_3,\ e_1 - 2e_2 + 5e_3$
+    - $e_1,\ e_2,\ e_3,\ e_1 - e_2$
+    - $e_1 + e_2,\ e_2 + e_3,\ e_1 + e_3,\ e_1 + e_2 + e_3$
+    - $e_1,\ e_1 + e_2,\ e_1 + e_2 + e_3,\ e_2 + e_3$
+    notes:
+    - ''
+    - Which three of them lie in one plane?
+    - ''
+    - Is one of the vectors a sum of two others?
+    answer:
+    - 0
+    - 2
+    explanation: In the second list $e_1, e_2, e_1 - e_2$ lie in one plane. In the last one $e_1 + e_2 + e_3 = e_1 + (e_2 + e_3)$. In the third list the
+      first three vectors are independent, and $2(e_1 + e_2 + e_3)$ is their sum, so no coefficient is $0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.linear.lines.fourth-line/over-two-elements
+    marks: {purpose: recognise-a-frame, capability: recognise, about: [grp.linear.projective-frames], needs: [], world: a field with two elements, load: 1,
+      belief: What is independent with real numbers is independent over every field.}
+    form: yesno
+    question: Calculate modulo $2$. Do every three of the four vectors $110$, $011$, $101$, $111$ span the space of dimension $3$ over the field with two
+      elements?
+    answer: false
+    explanation: Modulo $2$ we have $110 + 011 = 101$. So the first three lie in one plane. Over the real numbers they are independent.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.linear.lines.fourth-line/factors-left
+    marks: {purpose: which-factors-are-tied, capability: apply, about: [grp.invertible.false-four-lines], needs: [], world: real space, load: 2, belief: Each
+        further line removes exactly one freedom.}
+    form: numbers
+    question: The matrix $\operatorname{diag}(2, x, y, z)$ is known to keep the lines through $(1, 1, 0, 0)$ and $(0, 0, 3, -1)$ in real space of dimension
+      $4$.
+    rows:
+    - What is $x$?
+    - How many of the numbers $x, y, z$ can one still choose freely, one after the other, before all are settled?
+    - Now it also keeps the line through $(1, 0, 0, 7)$. What is $y$?
+    answer:
+    - 2
+    - 1
+    - 2
+    explanation: The first line gives $x = 2$. The second gives $y = z$, so one number is still free. The third line ties $z$ to $2$, and so $y = z = 2$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.linear.lines.fourth-line/matrix-from-three-lines
+    marks: {purpose: matrix-from-lines, capability: apply, about: [grp.linear.projective-frames], needs: [], world: the real plane, load: 2, belief: The
+        vectors on the lines can be mapped to each other as they are given.}
+    form: choice
+    question: Which matrix carries the lines through $(1, 0)$, $(0, 1)$, $(1, 1)$ to the lines through $(1, 0)$, $(1, 1)$, $(0, 1)$, in this order?
+    options:
+    - $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & -1 \\ 0 & -1 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 2 & 1 \\ 0 & 1 \end{pmatrix}$
+    notes:
+    - Where does $(1, 1)$ go?
+    - ''
+    - Look at the first column.
+    - Where does $(1, 1)$ go?
+    answer: 1
+    explanation: The columns are $a(1, 0)$ and $b(1, 1)$, and their sum $(a + b, b)$ has to be on the line of $(0, 1)$. So $b = -a$. With $a = 1$ this is
+      the matrix with the columns $(1, 0)$ and $(-1, -1)$.
+    lean:
+      status: open
+      scope: To be written.
+- name: centre
+  title: Commuting with many
+  show: 2
+  place: before the proof from memory
+  note: '*Who are the witnesses?* A matrix is asked to commute with some others. What each of them leaves alone must be kept.'
+  items:
+  - id: dev.grp.linear.lines.fourth-line/only-the-diagonal-ones
+    marks: {purpose: what-commuting-keeps, capability: explain, about: [grp.linear.centre-of-gl], needs: [], world: the real numbers, load: 2, belief: What
+        commutes with all diagonal matrices is a multiple of the identity.}
+    form: fault
+    question: Let $z$ be an invertible real $n \times n$ matrix, $n \ge 2$, that commutes with every invertible *diagonal* matrix. Which is the first step
+      that does not follow?
+    lines:
+    - There is an invertible diagonal matrix that fixes exactly the multiples of $e_i$.
+    - So $z$ sends $e_i$ to a multiple of $e_i$, for each $i$.
+    - So $z$ maps each of the axes to itself.
+    - So $z$ maps every line through $0$ to itself.
+    - So $z$ is a multiple of the identity.
+    answer: 3
+    explanation: The $n$ axes are not enough to conclude something about all lines. In fact every diagonal matrix commutes with all diagonal matrices, and
+      the one with $1, 2, \dots, n$ on the diagonal moves the line through $e_1 + e_2$. The last step is right. It would be enough to know that $z$ also keeps
+      the line through $e_1 + \dots + e_n$. But a diagonal matrix that fixes this vector is the identity, so none fixes exactly the multiples of it.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.linear.lines.fourth-line/how-many-movements
+    marks: {purpose: count-up-to-a-factor, capability: apply, about: [grp.linear.kernel-on-lines, grp.linear.projective-frames], needs: [], world: a finite
+        field, load: 2}
+    form: numbers
+    question: Over the field with $5$ elements look at the plane and at its lines through $0$.
+    rows:
+    - How many lines are there?
+    - In how many different ways do the invertible matrices move the lines?
+    - In how many of these ways do three chosen lines each stay where they are?
+    answer:
+    - 6
+    - 120
+    - 1
+    explanation: There are $24$ vectors other than $0$, four on each line. The $480$ invertible matrices fall into classes of $4$ that differ by a factor.
+      And a matrix that keeps three lines of the plane is a multiple of the identity, so it moves no line at all.
+    lean:
+      status: open
+      scope: To be written.

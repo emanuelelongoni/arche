@@ -1,0 +1,28 @@
+id: x.logic.self.slander
+kind: problem
+cluster: logic-self
+status: draft
+title: A theory that speaks ill of itself
+gist: One can add to arithmetic the axiom that arithmetic contradicts itself, and no contradiction follows.
+body: |-
+  For a theory $T$ as in [[logic.diagonal.second-incompleteness]] let $\operatorname{Con}_T$ be the sentence that says that $T$ does not prove $0=S0$. Let $T$ consist of the axioms of $\mathrm{PA}$ and of the sentence $\neg\operatorname{Con}_{\mathrm{PA}}$.
+
+  (a) Show that $T$ does not prove $0=S0$.
+
+  (b) Show that $T$ proves $\neg\operatorname{Con}_T$. So $T$ is free of contradiction and proves that it is not.
+
+  (c) Somebody shows you a proof of $\operatorname{Con}_{T'}$ from the axioms of a theory $T'$ as in [[logic.diagonal.second-incompleteness]]. What do you know about $T'$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.second-incompleteness
+  capability: apply
+  reason: Arithmetic does not prove that it is free of contradiction.
+exercises:
+- atom: logic.diagonal.second-incompleteness
+  capability: apply
+cue: hinted
+difficulty:
+- idea

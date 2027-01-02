@@ -23,6 +23,31 @@ references:
 - grp.pgroups.eg-order-27-subgroups-of-order-3
 - grp.pgroups.every-abelian-subgroup-cyclic
 - grp.pgroups.subgroups-of-order-p-squared-group
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The trivial group is cyclic, so the given group $G$ is not trivial.
+- atom: grp.pgroups.unique-subgroup-of-order-p
+  capability: apply
+  reason: The opening line uses it to rule out exactly one subgroup of order $p$ under the stated hypotheses.
+- atom: grp.pgroups.every-abelian-subgroup-cyclic
+  capability: apply
+  reason: Failure of condition (c) here produces a subgroup $E \cong C_p \times C_p$.
+- atom: grp.pgroups.subgroups-of-order-p-squared-group
+  capability: apply
+  reason: It gives the $p+1$ subgroups of order $p$ in $C_p \times C_p$.
+- atom: grp.pgroups.counting-subgroups
+  capability: apply
+  reason: With $k = 1$, it says that the number of subgroups of order $p$ is congruent to $1$ modulo $p$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The solutions of $g^p = e$ in $C_{p^2} \times C_p$ are counted as $p \cdot p$ pairs $(a,b)$.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: In $C_{p^2}$ there are $p$ elements satisfying $a^p = e$, while $C_p$ contributes $p$ such elements.
+- atom: grp.actions.count-of-elements-of-order-p
+  capability: apply
+  reason: The $p^2-1$ elements of order $p$ are shared out in blocks of $p-1$, giving $(p^2-1)/(p-1) = p+1$ subgroups.
 annotations:
   technique_note:
   - None from the registry in the first solution, which applies two statements of this lesson. The second

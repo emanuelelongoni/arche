@@ -1,0 +1,23 @@
+id: ana.waves.smooth-converse
+kind: statement
+cluster: ana-waves
+status: draft
+title: Coefficients that fall fast make a function smooth
+gist: If the coefficients fall so fast that they can be multiplied by a power of the frequency and still be summed,
+  the function has that many derivatives.
+body: |-
+  Let $f$ be continuous with period $1$.
+
+  (a) Let $k\ge0$ be an integer with $\sum_{n\in\mathbb Z}|n|^k|\hat f(n)|<\infty$. Then $f$ has $k$ continuous derivatives, and for $0\le j\le k$
+  $$f^{(j)}(x)=\sum_{n\in\mathbb Z}(2\pi in)^j\hat f(n)e^{2\pi inx}$$
+  with uniform convergence.
+
+  (b) The function $f$ has derivatives of all orders if and only if $n^k\hat f(n)\to0$ for $|n|\to\infty$, for every $k\ge0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.coefficients
+  capability: read
+  reason: The coefficients of a periodic function.

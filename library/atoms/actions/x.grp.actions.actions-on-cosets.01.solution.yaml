@@ -22,6 +22,28 @@ references:
 - grp.actions.coset-actions-isomorphic-iff-conjugate
 - grp.cosets.index-two-normal
 - x.grp.actions.subgroups-and-subsets.11
+requires:
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: It gives the multiplication of $Q_8$, from which $-1$ commutes with every element and $x^2\in\lbrace\pm1\rbrace$ for every $x\in Q_8$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: It shows that each of $\langle i\rangle$, $\langle j\rangle$ and $\langle k\rangle$, of index $2$, is normal in $Q_8$.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: Part 5 makes the kernel of the action on $Q_8/L$ the core of $L$, from which all the kernels are read off.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: It gives the conjugacy criterion for normality, used both to replace the core of a normal $L$ by $L$ and to make each normal subgroup a single conjugacy class.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: It says the action on $Q_8/L$ is faithful exactly when its kernel is trivial, so only $L=\lbrace1\rbrace$ qualifies.
+- atom: grp.actions.coset-actions-isomorphic-iff-conjugate
+  capability: apply
+  reason: It turns the six conjugacy classes of subgroups into the six transitive actions of $Q_8$ up to isomorphism.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It gives $[Q_8:L]=8/|L|$, producing the numbers of points $8,4,2,1$ for the six subgroups.
 annotations:
   technique_note:
   - None from the registry. The solution reads the kernel off part 5 of the theorem once it has shown

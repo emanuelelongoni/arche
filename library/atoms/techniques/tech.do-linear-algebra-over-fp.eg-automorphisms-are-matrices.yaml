@@ -21,3 +21,25 @@ references:
 - grp.linear.order-of-gl
 - grp.pgroups.elementary-abelian-automorphisms
 - grp.zoo.v4-automorphisms
+requires:
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The group $E = C_p^n$ and its additive description come from the elementary abelian group structure.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: The step that an automorphism is linear over $\mathbb{F}_p$ uses that an elementary abelian $p$-group is a vector space over that field.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The object being identified is $\operatorname{Aut}(E)$, the automorphism group of $E$.
+- atom: lin.maps.linear
+  capability: read
+  reason: The proof turns an automorphism into an invertible linear map and uses that a linear map respects sums and scalar multiples.
+- atom: lin.coords.basis
+  capability: read
+  reason: The identification with $GL_n(\mathbb{F}_p)$ is made by choosing a basis of $E$.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The target group in the isomorphism is $GL_n(\mathbb{F}_p)$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The displayed order $(p^n - 1)(p^n - p) \cdots (p^n - p^{n-1})$ is the order of $GL_n(\mathbb{F}_p)$.

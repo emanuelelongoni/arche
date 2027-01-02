@@ -21,10 +21,28 @@ references:
 - grp.permutations.false-union-of-classes-of-right-size-is-a-subgroup
 - grp.zoo.pair-class-sums-in-a4-and-a5
 - grp.zoo.s5-normal-subgroups-and-subgroups
+requires:
+- atom: grp.cosets.normal-union-of-classes
+  capability: apply
+  reason: 'It explains why step 1 gives only a necessary condition: a normal subgroup must be a union of classes, but such a union need not be a subgroup.'
+- atom: grp.permutations.disjoint-permutations-commutation
+  capability: apply
+  reason: It allows $(1\,2)(3\,4)(1\,2)(3\,5)=(3\,4)(3\,5)=(3\,5\,4)$ by moving the disjoint $(1\,2)$ past $(3\,4)$.
+- atom: grp.zoo.s5-normal-subgroups-and-subgroups
+  capability: apply
+  reason: It lists the only normal subgroups of $S_5$ as $\lbrace e\rbrace$, $A_5$ and $S_5$, so an order-$40$ normal subgroup is impossible.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: It requires the product of any two elements of a subgroup to lie in the subgroup, which $N$ fails since the product of two of its double transpositions is a $3$-cycle outside $N$.
 annotations:
   technique_note:
   - None from the registry. One product of two elements of the set is computed.
   related_uses:
   - '[[grp.permutations.false-class-arithmetic-proves-s5]] and [[grp.permutations.false-union-of-classes-of-right-size-is-a-subgroup]];
-    the pair [[grp.zoo.pair-class-sums-in-a4-and-a5]], where the same test is conclusive because it leaves
-    nothing.'
+    the pair [[grp.zoo.pair-class-sums-in-a4-and-a5]], where the same test is conclusive because it leaves nothing.'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B8.lean
+  declaration: Arche.Lessons.Sol.L8.B8.step_four_fails
+  scope: Steps 1 to 3, the failing product, that the set is not a subgroup, the normal subgroups of S5 and that
+    S5 has no subgroup of order 40 are proved. Double transpositions and five-cycles are described as the even elements
+    of order 2 and the elements of order 5, with their numbers 15 and 24.

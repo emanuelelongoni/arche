@@ -27,6 +27,13 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: ana.complex.fundamental-algebra
+  capability: apply
+  reason: For $z=w$ the polynomial $A+(B+C)z+Dz^2$ has two complex roots, and their product $A/D$ gives $|A|\ge|D|$.
+- atom: ring.seq.sizes
+  capability: apply
+  reason: The proof uses the modulus rules for complex numbers in $|1+aw|^2-|a+w|^2=(1-a^2)(1-|w|^2)$ and in the inequality $|(a+w)z|\le|1+aw|\,|z|<|1+aw|$.
 proves: prob.ising.contraction
 parts:
 - id: idea

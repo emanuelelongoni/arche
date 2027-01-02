@@ -30,6 +30,12 @@ annotations:
   - Only the definition of the product of two permutations; the lemma is proved here.
   packaging:
   - A lower bound by an invariant that moves by one at each step, matched by a greedy procedure.
+techniques:
+- atom: tech.find-an-invariant-of-the-moves
+  citation: Each swap of neighbours changes the number of inversions by exactly one. It is $0$ for the identity,
+    so a permutation with $k$ inversions needs at least $k$ swaps.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.permutations.inversions
   capability: apply
@@ -37,3 +43,12 @@ requires:
 - atom: grp.permutations.cycle
   capability: apply
   reason: Read right multiplication by a transposition as swapping two entries of the one-line notation.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSign/AdjacentLength.lean
+  declaration: Arche.Lessons.CertFour.PermSign.AdjacentLength.leastNumberOfAdjacentTranspositions
+  scope: 'Statement for every n: inv(s), the number of pairs i < j with s(i) > s(j), is the least length of a list
+    of adjacent transpositions with product s; inv(s) <= n(n-1)/2, with equality if and only if s is the reversal,
+    which attains it. Proof as in the atom: the bijection (p,q) -> (s_i p, s_i q) of the pairs other than (i,i+1),
+    so inv changes by exactly one; the lower bound by induction along the word; a descent exists for a permutation
+    other than e, and removing inversions one at a time gives the word; the count of pairs. Mathlib supplies only
+    that an increasing bijection of Fin n is the identity and the sum 0+...+(n-1).'

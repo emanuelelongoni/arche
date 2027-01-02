@@ -11,3 +11,13 @@ source:
   first: 286
   last: 294
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The hypothesis uses the external direct product $N\times(G/N)$ and its isomorphism type.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The expression $G/N$ must be read as the quotient group formed from the cosets of $N$.
+- atom: grp.products.complement
+  capability: read
+  reason: The asserted conclusion says that $N$ has a complement, meaning a subgroup meeting $N$ trivially and generating $G$ with it.

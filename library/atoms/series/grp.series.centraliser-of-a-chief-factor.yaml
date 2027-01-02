@@ -17,3 +17,16 @@ source:
 references:
 - grp.cosets.centraliser
 - grp.nilpotent.chief-factors-central
+requires:
+- atom: grp.series.chief-series
+  capability: read
+  reason: The definition is about a chief factor $H/K$ of $G$ and the action of $G$ on it by conjugation.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The elements acted on are cosets $hK$, and the condition for being central is read in $G/K$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: For $K=1$ the new object $C_G(H/K)$ is the ordinary centraliser $C_G(H)$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: A chief factor is central when $H/K$ lies in the centre $Z(G/K)$.

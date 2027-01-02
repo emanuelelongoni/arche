@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: Asking for a basis of $A$ uses free abelian groups and their bases.
+- atom: grp.cosets.index
+  capability: read
+  reason: The question asks for the index of $A$ in $\mathbb{Z}^2$.

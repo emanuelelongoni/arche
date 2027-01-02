@@ -1,0 +1,29 @@
+id: geo.walls.back
+kind: statement
+cluster: geo-walls
+status: draft
+title: From the middle of a face one can go in both directions
+gist: Near a point x of a polytope the equalities at x decide in which directions one can move, and they give the
+  smallest face with x.
+body: |-
+  Let $P=\{x\in\mathbb R^n:\langle a_i,x\rangle\le b_i,\ i=1,\dots,m\}$ be a nonempty polytope. For $x\in P$ let $I(x)$ be the set of the $i$ with $\langle a_i,x\rangle=b_i$, and for a set $I$ of indices let $P_I$ be the set of the $x\in P$ with $I\subseteq I(x)$. Let $x_0\in P$ and $I=I(x_0)$.
+
+  (a) For $x\in P$ we have $x\in P_I$ if and only if $x_0+\varepsilon(x_0-x)\in P$ for some $\varepsilon>0$.
+
+  (b) If a linear function is largest on $P$ at $x_0$, it is constant on $P_I$.
+
+  (c) $P_I$ is the smallest face that contains $x_0$. For each face $F$ there is a point $x_0\in F$ with $F=P_{I(x_0)}$.
+
+  (d) The dimension of $P_I$ is $n$ minus the rank of the vectors $a_i$ with $i\in I$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.polytopes.faces
+  capability: read
+  reason: It defines the faces and the sets given by equalities.
+relations:
+- relation: illuminates
+  target: geo.polytopes.faces
+  reason: This gives the main step of part (a) there without separation or cones.

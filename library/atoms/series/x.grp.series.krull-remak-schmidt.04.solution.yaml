@@ -25,6 +25,16 @@ references:
 - grp.nilpotent.upper-central-series
 - grp.series.eg-central-automorphisms-of-small-groups
 - tech.work-in-a-quotient
+requires:
+- atom: grp.series.central-automorphism
+  capability: apply
+  reason: The proof starts from the condition for an endomorphism to be central and applies it to the map $c_g$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient calculation translates the criterion into commutation of the coset $gZ$ with every element of the quotient.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The proof uses that elements of $Z(G)$ commute with everything, and that a trivial centre leaves only the identity central coset.
 annotations:
   technique_note:
   - '[[tech.work-in-a-quotient]]: the condition "lies in $Z(G)$" becomes an equation in $G/Z(G)$.'

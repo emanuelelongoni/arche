@@ -25,3 +25,46 @@ refutes: grp.linear.false-iwasawa-without-generation
 references:
 - grp.linear.a5-by-iwasawa
 - grp.linear.primitive-iff-maximal-stabiliser
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The witness builds $G = S \times S$ with the componentwise product of pairs.
+- atom: grp.actions.kernel-of-transitive-action
+  capability: read
+  reason: The faithfulness check uses that an action is faithful when no nonidentity element lies in its kernel.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: 'The witness identifies the stabiliser of $e$ with the diagonal subgroup $D = \lbrace (g, g) : g \in S \rbrace$.'
+- atom: grp.cosets.centre
+  capability: read
+  reason: The faithfulness proof uses the centre $Z(S)$ and the fact that it is a normal subgroup of $S$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The definition of a simple group is used to pass from the normal subgroup $Z(S)$ other than $S$ and from the nontrivial normal subgroup $M$ to $Z(S)$ trivial and $M = S$, and to see that $G$ is not simple.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The argument uses normality of $Z(S)$, of $M$ in $S$, and of $S \times \lbrace e \rbrace$ in $G$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The perfectness computation is about $G'$ and the subgroups $S' \times \lbrace e \rbrace$ and $\lbrace e \rbrace \times S'$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The proof computes $[(a, b), (c, d)] = ([a, c], [b, d])$ componentwise.
+- atom: grp.solvable.perfect-group
+  capability: read
+  reason: The bullet proving $G$ perfect uses the computation of $G'$ together with $S'=S$.
+- atom: grp.solvable.an-perfect
+  capability: apply
+  reason: The argument uses $S' = S$ for $S = A_5$.
+- atom: grp.linear.a5-by-iwasawa
+  capability: apply
+  reason: It supplies the simplicity of $S = A_5$ used in the faithfulness and maximality arguments.
+- atom: grp.linear.primitive-iff-maximal-stabiliser
+  capability: apply
+  reason: Primitivity is proved by showing that the stabiliser $D$ is a maximal subgroup of $G$.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B9.lean
+  declaration: Arche.Lessons.Sol.L4.B9.iwasawaWithoutGeneration
+  scope: For A5 x A5 acting on A5, the group is perfect, the action faithful, transitive and primitive with diagonal
+    stabiliser, the trivial A is abelian and normal in it, S x {e} is normal of order 60 in order 3600, so the group
+    is not simple; N is transitive, G = N G_e, NA is normal and proper. Also proves the negation of the false claim.

@@ -1,6 +1,8 @@
 import Arche.Developments.StairsAndDiagonal.Basic
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
 set_option autoImplicit false
 
@@ -132,6 +134,84 @@ theorem wave_long {n : ℕ} (hn : 1 ≤ n) :
     rw [abs_mul, Nat.abs_cast, abs_neg, abs_one, sub_neg_eq_add, add_comm _ (1 : ℝ)] at h
     exact h
 
+/-- Over one half turn the integral of `|cos|` is 2, wherever one begins. -/
+theorem abs_cos_turn (a : ℝ) : ∫ u in a..a + Real.pi, |Real.cos u| = 2 := by
+  have per : Function.Periodic (fun u => |Real.cos u|) Real.pi := fun u => by
+    simp [Real.cos_add_pi]
+  rw [per.intervalIntegral_add_eq a (-(Real.pi / 2)),
+    show -(Real.pi / 2) + Real.pi = Real.pi / 2 by ring]
+  have e : ∫ u in -(Real.pi / 2)..Real.pi / 2, |Real.cos u|
+      = ∫ u in -(Real.pi / 2)..Real.pi / 2, Real.cos u := by
+    refine intervalIntegral.integral_congr fun u hu => ?_
+    rw [uIcc_of_le (by linarith [Real.pi_pos])] at hu
+    exact abs_of_nonneg (Real.cos_nonneg_of_mem_Icc hu)
+  rw [e, integral_cos, Real.sin_neg, Real.sin_pi_div_two]
+  norm_num
+
+/-- Over `m` half turns it is `2m`. -/
+theorem abs_cos_turns (a : ℝ) (m : ℕ) : ∫ u in a..a + m * Real.pi, |Real.cos u| = 2 * m := by
+  have int (p q : ℝ) : IntervalIntegrable (fun u => |Real.cos u|) volume p q :=
+    Real.continuous_cos.abs.intervalIntegrable p q
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    rw [← intervalIntegral.integral_add_adjacent_intervals (int a (a + m * Real.pi)) (int _ _), ih,
+      show a + ((m + 1 : ℕ) : ℝ) * Real.pi = a + m * Real.pi + Real.pi by push_cast; ring,
+      abs_cos_turn]
+    push_cast
+    ring
+
+/-- The average of `|cos|` over an interval of the length `y` differs from `2/π` by at most
+`2/y`. -/
+theorem abs_cos_average (a : ℝ) {y : ℝ} (hy : 0 < y) :
+    |1 / y * (∫ u in a..a + y, |Real.cos u|) - 2 / Real.pi| ≤ 2 / y := by
+  have int (p q : ℝ) : IntervalIntegrable (fun u => |Real.cos u|) volume p q :=
+    Real.continuous_cos.abs.intervalIntegrable p q
+  have pi0 := Real.pi_pos
+  set m := ⌊y / Real.pi⌋₊
+  have h1 : (m : ℝ) * Real.pi ≤ y := (le_div_iff₀ pi0).1 (Nat.floor_le (by positivity))
+  have h2 : y < ((m + 1 : ℕ) : ℝ) * Real.pi := by
+    have := Nat.lt_floor_add_one (y / Real.pi)
+    rw [div_lt_iff₀ pi0] at this
+    exact_mod_cast this
+  have grow {p q : ℝ} (h : p ≤ q) :
+      ∫ u in a..a + p, |Real.cos u| ≤ ∫ u in a..a + q, |Real.cos u| := by
+    rw [← intervalIntegral.integral_add_adjacent_intervals (int a (a + p)) (int (a + p) (a + q))]
+    have := intervalIntegral.integral_nonneg (μ := volume) (by linarith : a + p ≤ a + q)
+      fun u _ => abs_nonneg (Real.cos u)
+    linarith
+  have l := grow h1
+  have r := grow h2.le
+  rw [abs_cos_turns] at l r
+  have l' : (m : ℝ) ≤ y / Real.pi := (le_div_iff₀ pi0).2 h1
+  have r' : y / Real.pi < (m : ℝ) + 1 := by
+    rw [div_lt_iff₀ pi0]; exact_mod_cast h2
+  push_cast at r
+  rw [show 1 / y * (∫ u in a..a + y, |Real.cos u|) - 2 / Real.pi
+      = ((∫ u in a..a + y, |Real.cos u|) - 2 * (y / Real.pi)) / y by field_simp,
+    abs_div, abs_of_pos hy]
+  gcongr
+  rw [abs_le]
+  constructor <;> linarith
+
+/-- So the integral of `|cos (n² x)|` over `[0, 1]` goes to `2/π`. -/
+theorem cos_integral_limit :
+    Tendsto (fun n : ℕ => ∫ x in (0 : ℝ)..1, |Real.cos ((n : ℝ) ^ 2 * x)|) atTop
+      (𝓝 (2 / Real.pi)) := by
+  have sq : Tendsto (fun n : ℕ => (n : ℝ) ^ 2) atTop atTop :=
+    (tendsto_pow_atTop two_ne_zero).comp tendsto_natCast_atTop_atTop
+  rw [tendsto_iff_norm_sub_tendsto_zero]
+  refine squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_
+    (sq.const_div_atTop 2)
+  filter_upwards [eventually_ge_atTop 1] with n hn
+  have pos : (0 : ℝ) < (n : ℝ) ^ 2 := by positivity
+  have h := abs_cos_average 0 pos
+  have e := intervalIntegral.integral_comp_mul_left (a := 0) (b := 1)
+    (fun u => |Real.cos u|) pos.ne'
+  rw [mul_zero, mul_one, smul_eq_mul] at e
+  rw [zero_add, one_div, ← e] at h
+  exact h
+
 /-- The claim `m7`. -/
 theorem certificate :
     -- the hint: `√(1 + u²)` has a slope between `-1` and `1`, so it changes by at most `|u - v|`
@@ -151,6 +231,11 @@ theorem certificate :
       n * (∫ x in (0 : ℝ)..1, |Real.cos ((n : ℝ) ^ 2 * x)|) - 1
         ≤ (∫ x in (0 : ℝ)..1, |slope (wave n) x|) ∧
       (n : ℝ) / 4 - 1 ≤ L (wave n)) ∧
+    -- the average of `|cos|` over long intervals is close to `2/π`
+    (∀ a y : ℝ, 0 < y →
+      |1 / y * (∫ u in a..a + y, |Real.cos u|) - 2 / Real.pi| ≤ 2 / y) ∧
+    Tendsto (fun n : ℕ => ∫ x in (0 : ℝ)..1, |Real.cos ((n : ℝ) ^ 2 * x)|) atTop
+      (𝓝 (2 / Real.pi)) ∧
     -- so the lengths go to infinity, and the limit has the length `√2`
     Tendsto (fun n => L (wave n)) atTop atTop ∧ L (fun x => x) = √2 := by
   have long {n : ℕ} (hn : 1 ≤ n) : (n : ℝ) / 4 - 1 ≤ L (wave n) := by
@@ -159,7 +244,8 @@ theorem certificate :
     linarith [h1.1, h1.2]
   refine ⟨fun u => ⟨sqrt_slope u, sqrt_slope_le u⟩, sqrt_change, fun f g => lengths,
     fun n hn => ⟨wave_smooth hn, wave_slope hn⟩, ?_,
-    fun n hn => ⟨(wave_long hn).1, (wave_long hn).2, long hn⟩, ?_, ?_⟩
+    fun n hn => ⟨(wave_long hn).1, (wave_long hn).2, long hn⟩,
+    fun a y hy => abs_cos_average a hy, cos_integral_limit, ?_, ?_⟩
   · refine Metric.tendstoUniformly_iff.2 fun ε hε => ?_
     filter_upwards [(tendsto_const_div_atTop_nhds_zero_nat (1 : ℝ)).eventually (gt_mem_nhds hε)]
       with n hn x

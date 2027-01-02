@@ -44,3 +44,25 @@ source:
 references:
 - grp.cosets.index-two-normal
 - grp.pgroups.normalisers-grow
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The first case computes $N_{D_4}(\langle s\rangle)$ from the products in $D_4$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The second case uses the dihedral group $D_8$, where $|r|=8$, and the conjugates $r^{2i}s$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The contrast in $S_3$ uses its transpositions and their conjugates.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The computations identify the elements $g$ satisfying $gsg^{-1}=s$ as the normaliser of $\langle s\rangle$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The example decides when a normaliser is a normal subgroup and when a subgroup is normal in the next term of the chain.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: A normaliser of index $2$ is normal and has the whole group as its own normaliser.
+- atom: grp.pgroups.normalisers-grow
+  capability: apply
+  reason: The answer uses this theorem to explain why in a $p$-group a proper subgroup always has a strictly larger normaliser.

@@ -19,8 +19,8 @@ source:
 solves: x.grp.cosets.cosets.02
 techniques:
 - atom: tech.partition-and-compare-sizes
-  citation: '[[tech.partition-and-compare-sizes]]: in (b) the set $KH$ is split into disjoint left cosets,
-    all of size $|H|$, and counted.'
+  citation: '[[tech.partition-and-compare-sizes]]: in (b) the set $KH$ is split into disjoint left cosets, all of
+    size $|H|$, and counted.'
 references:
 - grp.cosets.cosets-same-size
 - grp.cosets.lagrange
@@ -29,13 +29,18 @@ references:
 - tech.partition-and-compare-sizes
 annotations:
   technique_note:
-  - '[[tech.partition-and-compare-sizes]]: in (b) the set $KH$ is split into disjoint left cosets, all
-    of size $|H|$, and counted.'
+  - '[[tech.partition-and-compare-sizes]]: in (b) the set $KH$ is split into disjoint left cosets, all of size $|H|$,
+    and counted.'
   related_uses:
-  - The count $|KH| = |KH/H| \cdot |H|$ for two finite subgroups leads to [[grp.cosets.product-formula]];
-    when $KH$ is a subgroup is settled in [[grp.cosets.product-is-subgroup]]; the same splitting into
-    equal blocks proves [[grp.cosets.lagrange]].
+  - The count $|KH| = |KH/H| \cdot |H|$ for two finite subgroups leads to [[grp.cosets.product-formula]]; when $KH$
+    is a subgroup is settled in [[grp.cosets.product-is-subgroup]]; the same splitting into equal blocks proves
+    [[grp.cosets.lagrange]].
 requires:
 - atom: grp.cosets.cosets-same-size
   capability: apply
   reason: Each left coset has |H| elements, which gives |KH| = 2 * 2.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B36.lean
+  declaration: Arche.Lessons.Sol.L1.B36.cosets02
+  scope: All of parts (a) to (d) in S3, including the listed product sets, the coset counts, and that HK is the
+    union of H and the right coset H(1 3).

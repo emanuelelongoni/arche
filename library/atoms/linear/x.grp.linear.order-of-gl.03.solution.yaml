@@ -27,10 +27,44 @@ references:
 - grp.linear.sl-normal-in-gl
 - tech.recognise-a-product-from-inside
 - x.grp.linear.gl-and-sl.07
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: Membership in $SL_2(\mathbb{F}_4)$ is tested by the determinant condition, here $c^2 = 1$.
+- atom: lin.pivot.unit
+  capability: apply
+  reason: The determinant test says that an invertible matrix over $\mathbb{F}_2$ has a non-zero determinant, and only $1$ is non-zero there.
+- atom: grp.linear.sl-normal-in-gl
+  capability: apply
+  reason: It gives the index $|F^\ast|$ used in (b) and the normality of $SL_n(F)$ used in (c).
+- atom: lin.pivot.scale
+  capability: apply
+  reason: Scaling rows computes the determinants of scalar matrices, giving $c^2 = 1$ in (c) and $w^3 = 1$ in (d).
+- atom: grp.linear.order-of-sl
+  capability: apply
+  reason: It gives $|SL_2(\mathbb{F}_4)| = 60$, and the same formula yields the value $180 = |GL_2(\mathbb{F}_4)|$ used in the size check.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: Applied to an element of the order-$3$ group $\mathbb{F}_4^\ast$, it forces $c = 1$ once $c^2 = 1$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: It computes $|SL_2(\mathbb{F}_4)\,Z| = 60 \cdot 3 / 1 = 180$.
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: With both subgroups already shown normal, trivial intersection and $HK=G$ are the remaining requirements for an internal direct product, and a nontrivial intersection prevents one in (d).
+- atom: ring.splitting.names
+  capability: apply
+  reason: The arithmetic of $\mathbb{F}_4$ uses an element with $w^2 = w + 1$ to obtain $w^3 = 1$.
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]].'
   related_uses:
   - The same test, both normal, trivial intersection, product the whole group, settles [[x.grp.linear.gl-and-sl.07]].
-    The intersection $SL_n \cap Z$ is the centre of $SL_n$, the subject of [[grp.linear.centre-of-gl]],
-    and it is what is divided out to form $PSL_n$ ([[grp.linear.projective-groups]]).
+    The intersection $SL_n \cap Z$ is the centre of $SL_n$, the subject of [[grp.linear.centre-of-gl]], and it is
+    what is divided out to form $PSL_n$ ([[grp.linear.projective-groups]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B27.lean
+  declaration: Arche.Lessons.Sol.L4.B27.ex03
+  scope: All four verdicts, with (c) and (d) for every field with four elements and (d) refuted by a non-trivial
+    intersection. The orders |SL_2(F_4)| = 60 and |Z| = 3 used in the prose proof of (c) are not stated, because
+    (c) is proved by writing each matrix as a product.

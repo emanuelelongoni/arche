@@ -30,6 +30,10 @@ def one : ZFSet := {zero}
 /-- The number 2 as a set: `{0, 1}`. -/
 def two : ZFSet := {zero, one}
 
+/-- `{{0}, {0, 0}}` is `{{0}}`. -/
+theorem single : kZ zero zero = {{zero}} := by
+  simp [kZ]
+
 /-- The claim `m6`. -/
 theorem certificate :
     (∀ {α : Type*} (m n m' n' : α), k m n = k m' n' ↔ m = m' ∧ n = n') ∧
@@ -40,13 +44,20 @@ theorem certificate :
     -- the same if everything is a set
     (∀ m n m' n' : ZFSet, kZ m n = kZ m' n' ↔ m = m' ∧ n = n') ∧
     -- `k(0, 1) = {1, 2}`, so 1 and 2 are elements of it
-    (kZ zero one = {one, two} ∧ one ∈ kZ zero one ∧ two ∈ kZ zero one) := by
+    (kZ zero one = {one, two} ∧ one ∈ kZ zero one ∧ two ∈ kZ zero one) ∧
+    -- `k(0, 0) = {{0}} = {1}`, and 0 is not an element of it
+    (kZ zero zero = {{zero}} ∧ kZ zero zero = {one} ∧ zero ∉ kZ zero zero) := by
   refine ⟨fun m n m' n' => ⟨kuratowskiFaithful m n m' n', ?_⟩,
     fun m n a => (kuratowskiReadings m n a).1, fun m n a => (kuratowskiReadings m n a).2,
-    fun m n m' n' => ZFSet.pair_inj, rfl, ?_, ?_⟩
+    fun m n m' n' => ZFSet.pair_inj, ⟨rfl, ?_, ?_⟩, single, single, ?_⟩
   · rintro ⟨rfl, rfl⟩
     rfl
   · exact ZFSet.mem_pair.2 (Or.inl rfl)
   · exact ZFSet.mem_pair.2 (Or.inr rfl)
+  · rw [single, ZFSet.mem_singleton]
+    intro h
+    have self : zero ∈ ({zero} : ZFSet) := ZFSet.mem_singleton.2 rfl
+    rw [← h] at self
+    exact ZFSet.notMem_empty zero self
 
 end Arche.Developments.OneNumber.Claim6

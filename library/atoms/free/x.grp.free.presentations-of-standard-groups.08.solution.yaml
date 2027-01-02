@@ -37,6 +37,34 @@ references:
 - tech.compute-with-central-commutators
 - tech.rewrite-to-a-normal-form
 - x.grp.free.presentations-of-standard-groups.13
+requires:
+- atom: grp.free.heisenberg-presentation
+  capability: apply
+  reason: All products are computed with the formula $(a^ib^jc^k)(a^{i'}b^{j'}c^{k'})=a^{i+i'}b^{j+j'}c^{k+k'-ji'}$ and the uniqueness of the form $a^ib^jc^k$.
+- atom: grp.cosets.centre-from-generators
+  capability: apply
+  reason: An element is central exactly when it commutes with the generators $a$ and $b$, while $c$ is already central.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: The group with the relators of $G$ and $a^m,b^m$ is an image of $G$, so the identity for $c^m$ proved in $G$ holds in it.
+- atom: grp.free.consequence-of-relations
+  capability: apply
+  reason: Once $c^m=e$ follows from the other relators, adding $c^m$ does not change the presented group, so $G'=G_m$.
+- atom: grp.free.eg-heisenberg-modulo-2-and-3
+  capability: apply
+  reason: The induction formula $(a^ib^jc^k)^t=a^{ti}b^{tj}c^{tk-ij\binom{t}{2}}$ is used as in the indicated example.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The least positive $t$ with $(ab)^t=e$ is read off as the order of $ab$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: From $(ab)^{2m}=e$ one concludes that the order of $ab$ divides $2m$, while the divisibility condition shows that $m$ divides the order.
+- atom: grp.foundations.exponent-of-group
+  capability: apply
+  reason: The number $N$ is the least exponent killing every element of $G_m$.
+- atom: grp.foundations.exponent-and-element-orders
+  capability: apply
+  reason: Since all elements are killed by $t$, the exponent divides $t$, while it is a multiple of the order of $ab$, forcing equality.
 annotations:
   technique_note:
   - '[[tech.compute-with-central-commutators]], [[tech.rewrite-to-a-normal-form]], [[tech.check-on-generators]].'

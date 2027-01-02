@@ -13,8 +13,27 @@ source:
   last: 207
 references:
 - grp.free.infinite-dihedral-presentation
+requires:
+- atom: grp.free.free-product
+  capability: read
+  reason: The group $P = C_2 \ast C_2$ consists of reduced sequences, and its homomorphism to $D_\infty$ is induced by the universal property.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The first statement says that this homomorphism from $P$ to $D_\infty$ is an isomorphism.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The theorem says that $st$ has infinite order and identifies the elements of order $2$.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: You need the meaning of $\langle st \rangle$, which is claimed to be the set of elements of even length.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $\langle st \rangle$ is claimed to be normal in $P$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The subgroup $\langle st \rangle$ is claimed to have index $2$ in $P$.
 relations:
 - relation: uses
   target: grp.free.infinite-dihedral-presentation
-  reason: Proof A is the presentation theorem for C_2 = <s | s^2> twice, followed by the presentation
+  reason: The presentation proof is the presentation theorem for C_2 = <s | s^2> twice, followed by the presentation
     <s, t | s^2, t^2> of the infinite dihedral group.

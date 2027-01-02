@@ -3,9 +3,9 @@ kind: comparison
 cluster: pgroups
 status: draft
 body: |-
-  **Comparing the three proofs.** Proofs A and B both rest on [[grp.pgroups.centre-nontrivial]], which is the class equation in disguise; they differ in what they do with it, so they count as two ideas. Proof A works in the quotient $G/Z(G)$ and needs the lemma on cyclic quotients ([[grp.cosets.quotient-by-centre-cyclic]]). Proof B works with one element and its centraliser and needs only Lagrange's theorem. Both generalise in the same direction, to "the centre of a non-abelian group never has prime index" and so to [[grp.pgroups.centre-index-at-least-p-squared]]: Proof A because a quotient of prime order is cyclic, Proof B because a subgroup of prime index has nothing strictly between it and the whole group. Proof B also gives the finer information of the centraliser proposition, which is what settles the class sizes of a non-abelian group of order $p^3$.
+  **Comparing the three proofs.** The cyclic-quotient and centraliser proofs both rest on [[grp.pgroups.centre-nontrivial]], which is the class equation in disguise; they differ in what they do with it, so they count as two ideas. The cyclic-quotient proof works in the quotient $G/Z(G)$ and needs the lemma on cyclic quotients ([[grp.cosets.quotient-by-centre-cyclic]]). The centraliser proof works with one element and its centraliser. Once $Z(G) < C_G(x) < G$ is known, it needs only Lagrange's theorem. Both generalise in the same direction, to "the centre of a non-abelian group never has prime index" and so to [[grp.pgroups.centre-index-at-least-p-squared]]: the cyclic-quotient proof because a quotient of prime order is cyclic, the centraliser proof because a subgroup of prime index has nothing strictly between it and the whole group. The strict inclusions $Z(G) < C_G(x) < G$ of the centraliser proof say more in larger groups: in a non-abelian group of order $p^3$ they force the orders $p$, $p^2$ and $p^3$, so each class outside the centre has $p$ elements.
 
-  Proof C has a different skeleton. It never mentions the centre or conjugacy classes, and it proves at the same time that $G$ is isomorphic to $C_{p^2}$ or to $C_p \times C_p$ (though not that these two differ). It uses the normality of subgroups of the smallest prime index ([[grp.actions.smallest-prime-index]]), which is where the equality of the two primes enters: in a group of order $pq$ with $p < q$, a subgroup of order $q$ has index $p$ and is normal, but a subgroup of order $p$ has index $q$ and need not be ([[grp.pgroups.false-order-two-primes-abelian]]). Proof C does not extend to order $p^3$, where subgroups of order $p$ have index $p^2$.
+  The two-subgroups proof has a different skeleton. It never mentions the centre or conjugacy classes, and it proves at the same time that $G$ is isomorphic to $C_{p^2}$ or to $C_p \times C_p$ (though not that these two differ). It uses the normality of subgroups of the smallest prime index ([[grp.actions.smallest-prime-index]]), which is where the equality of the two primes enters: in a group of order $pq$ with $p < q$, a subgroup of order $q$ has index $p$ and is normal, but a subgroup of order $p$ has index $q$ and need not be ([[grp.pgroups.false-order-two-primes-abelian]]). The two-subgroups proof does not extend to order $p^3$, where subgroups of order $p$ have index $p^2$.
 source:
   path: lessons/groups/pgroups/02-order-p-squared.md
   first: 192
@@ -20,3 +20,25 @@ references:
 - grp.pgroups.centre-index-at-least-p-squared
 - grp.pgroups.centre-nontrivial
 - grp.pgroups.false-order-two-primes-abelian
+requires:
+- atom: grp.pgroups.order-p-squared.proof-quotient-by-centre-cyclic
+  capability: read
+  reason: The comparison describes this proof's work in the quotient $G/Z(G)$ and its use of the cyclic-quotient lemma.
+- atom: grp.pgroups.order-p-squared.proof-centraliser-too-big
+  capability: read
+  reason: The comparison describes this proof's work with one element and its centraliser.
+- atom: grp.pgroups.order-p-squared.proof-two-normal-subgroups-of-order-p
+  capability: read
+  reason: The comparison describes this proof's use of two normal subgroups of order $p$ without mentioning the centre.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: The cyclic-quotient and centraliser proofs both rely on this theorem to obtain a non-trivial centre.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: The cyclic-quotient proof applies this lemma to the quotient $G/Z(G)$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The centraliser proof needs only this theorem to control the index of the centraliser of an element.
+- atom: grp.actions.smallest-prime-index
+  capability: apply
+  reason: The two-subgroups proof uses this theorem to make subgroups of order $p$ normal at index $p$.

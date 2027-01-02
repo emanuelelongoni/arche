@@ -30,6 +30,31 @@ references:
 - grp.zoo.q8-classes-and-centre
 - tech.act-by-conjugation-on-elements
 - tech.define-on-generators-and-check-relations
+requires:
+- atom: grp.free.cyclic-and-abelian-presentations
+  capability: apply
+  reason: The isomorphism $\mathbb{Z} \times \mathbb{Z} \cong \langle a, b \mid a b a^{-1} b^{-1} \rangle$ turns homomorphisms into pairs satisfying $x y x^{-1} y^{-1} = e$.
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: This theorem says that a pair $(x,y)$ gives a homomorphism from the presentation exactly when it kills the relator, which is the commuting condition.
+- atom: grp.actions.conjugation-action-properties
+  capability: apply
+  reason: Under conjugation the orbit of $x$ is its conjugacy class $K_x$ and the stabiliser is $C_G(x)$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The entries summed as $\lvert C_G(x) \rvert$ are the numbers of elements commuting with $x$, which is what the centraliser collects.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The formula $\lvert C_G(x) \rvert = \lvert G \rvert / \lvert K_x \rvert$ is the finite orbit-stabiliser relation for the conjugation action.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: It gives the three classes of $S_3$ (identity, transpositions, $3$-cycles) used in $6 \cdot 3 = 18$.
+- atom: grp.zoo.s4-cycle-types
+  capability: apply
+  reason: It gives the five cycle-type classes of $S_4$ used in $24 \cdot 5 = 120$.
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: It gives the five classes $\lbrace I \rbrace$, $\lbrace -I \rbrace$, $\lbrace \pm A \rbrace$, $\lbrace \pm B \rbrace$, $\lbrace \pm C \rbrace$ of $Q_8$ used in $8 \cdot 5 = 40$.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-elements]], [[tech.define-on-generators-and-check-relations]].'

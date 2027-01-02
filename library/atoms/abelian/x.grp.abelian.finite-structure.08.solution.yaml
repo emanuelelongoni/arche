@@ -23,6 +23,28 @@ references:
 - grp.foundations.cyclic-classification
 - tech.compare-sizes-to-force-equality
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.abelian.elementary-divisors
+  capability: read
+  reason: The ordering argument refers to the same list of orders and to the count $|G| = q_1 \cdots q_s$, which comes from the primary cyclic decomposition.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The order $q_i$ of $h_i$ is what makes changing the exponent by a multiple of $q_i$ harmless, so the order of an element is used.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Line C is accepted once the product rule for a homomorphism is checked, and line H then uses that homomorphism, so the defining property is used.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The rejection of line E notes that equal exponents do not make a map injective, which uses what the exponent of a group is.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The justification of line H ends with an isomorphism, so the definition of an isomorphism as a bijective homomorphism is used.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: The explanation that $|G| = q_1 \cdots q_s$ in line H uses the fact that the order of an internal direct product is the product of the orders of its factors.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The counterexample to line G uses that $xy$ has order $4$ in $C_4 \times C_2$, which is the order rule for an element of a product.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]], [[tech.compare-sizes-to-force-equality]].'

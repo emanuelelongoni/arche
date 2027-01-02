@@ -38,10 +38,26 @@ techniques: []
 references:
 - grp.foundations.subgroup
 - grp.zoo.units-mod-n
+requires:
+- atom: grp.foundations.closed-subset
+  capability: read
+  reason: The tests for closure under addition, negation and multiplication rely on what it means for a subset to be closed under a binary or unary operation.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Part (a) uses $2^k 2^l = 2^{k+l}$ for integer exponents to check closure of the powers of $2$ under multiplication.
+- atom: nt.approx.root-two
+  capability: apply
+  reason: Part (c) uses the known irrationality of $\sqrt 2$ to show that irrational numbers fail closure under addition and multiplication.
 annotations:
   technique_note:
   - None from the registry. Each condition is checked from the definition, with a witness for each failure.
   related_uses:
-  - The subset test for subgroups ([[grp.foundations.subgroup]]) asks for exactly these checks with one
-    operation and its inverse. Part (b) is the set of residues congruent to $1$ modulo $3$, and closure
-    under multiplication of a class of residues reappears in the units modulo $n$ ([[grp.zoo.units-mod-n]]).
+  - The subset test for subgroups ([[grp.foundations.subgroup]]) asks for exactly these checks with one operation
+    and its inverse. Part (b) is the set of residues congruent to $1$ modulo $3$, and closure under multiplication
+    of a class of residues reappears in the units modulo $n$ ([[grp.zoo.units-mod-n]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B10.lean
+  declaration: Arche.Lessons.Sol.L1.B10.ex02_closed_subsets_of_reals
+  scope: All thirty entries of the table for the six subsets of the reals, the witnesses of the failures, and that
+    the last set is the carrier of a subring. The remark that equational laws such as distributivity are inherited
+    is represented only by that subring.

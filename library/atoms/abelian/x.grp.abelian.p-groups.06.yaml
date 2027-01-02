@@ -13,3 +13,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group is $B = C_9 \times C_9 = \langle x \rangle \times \langle y \rangle$.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The subgroup in the quotient is $N = \langle x^3 y^6 \rangle$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The question asks for the quotient group $B / N$ and for generators as cosets.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The answer is to be written as a product of cyclic groups.

@@ -5,9 +5,16 @@ status: draft
 body: |-
   **False: "if a prime $p$ divides the order of a normal subgroup $N$ of a finite group, then $N$ contains every element of order $p$" (the lemma on orders with the wrong divisibility condition).**
 
-  *Why it is tempting.* Proof C used the lemma in the form "$N$ contains all $24$ elements of order $5$", and in that proof $5$ did divide $|N|$. It is easy to remember the condition as one on $|N|$.
+  *Why it is tempting.* The element-counting proof used the lemma in the form "$N$ contains all $24$ elements of order $5$", and in that proof $5$ did divide $|N|$. It is easy to remember the condition as one on $|N|$.
 source:
   path: lessons/groups/permutations/10-a5-simple.md
   first: 458
   last: 466
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim concerns a normal subgroup $N$ of a finite group, so the reader needs the definition of normality.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The claim speaks of elements of order $p$, so the reader needs the definition of the order of an element.

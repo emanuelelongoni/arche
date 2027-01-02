@@ -29,11 +29,11 @@ source:
 solves: x.grp.foundations.generators-and-totient.17
 techniques:
 - atom: tech.count-elements-by-order
-  citation: '[[tech.tabulate-and-guess]] for (a) and (b); [[tech.count-elements-by-order]] in Step 2,
-    where the group $\mu_n$ is sorted by order and each class is identified.'
+  citation: '[[tech.tabulate-and-guess]] for (a) and (b); [[tech.count-elements-by-order]] in Step 2, where the
+    group $\mu_n$ is sorted by order and each class is identified.'
 - atom: tech.tabulate-and-guess
-  citation: '[[tech.tabulate-and-guess]] for (a) and (b); [[tech.count-elements-by-order]] in Step 2,
-    where the group $\mu_n$ is sorted by order and each class is identified.'
+  citation: '[[tech.tabulate-and-guess]] for (a) and (b); [[tech.count-elements-by-order]] in Step 2, where the
+    group $\mu_n$ is sorted by order and each class is identified.'
 references:
 - grp.foundations.elements-of-order-d-in-cyclic
 - grp.foundations.generators-of-cyclic
@@ -41,10 +41,40 @@ references:
 - grp.zoo.circle
 - tech.count-elements-by-order
 - tech.tabulate-and-guess
+requires:
+- atom: grp.zoo.roots-of-unity-cyclic
+  capability: apply
+  reason: The proof writes the elements of $\mu_n$ as $\zeta^0,\dots,\zeta^{n-1}$ and uses that $\mu_n$ is cyclic of order $n$ with $\zeta=\zeta_n$.
+- atom: grp.foundations.eg-number-systems
+  capability: apply
+  reason: The values $S(4)=i+(-i)=0$ and $S(6)=e^{i\pi/3}+e^{-i\pi/3}=2\cos(\pi/3)=1$ are computed in the complex number system.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Sorting $\mu_n$ by order and calling an element primitive when it has order $d$ uses the notion of the order of an element.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: It gives that every element of the cyclic group $\mu_n$ of order $n$ has order dividing $n$, so the elements can be collected by their order $d$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The identities $\zeta^n=1=\zeta^0$ and $z^n=(z^d)^{n/d}=1$ use the multiplication rules for powers in a group.
+- atom: nt.functions.mobius-function
+  capability: read
+  reason: The conjectured function $\mu(n)$ is $(-1)^s$ on products of $s$ distinct primes and $0$ when a prime square divides $n$, and its divisor sum is checked here.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: Writing the divisors with $\mu(d)\ne0$ as $e_S=\prod_{i\in S}p_i$, one for each subset of the distinct prime divisors of $n$, uses unique factorisation of $n$.
+- atom: comb.count.even-odd
+  capability: apply
+  reason: The cancellation $\sum_{S}(-1)^{|S|}=0$ for the nonempty set of prime divisors uses that there are as many even as odd subsets.
 annotations:
   technique_note:
-  - '[[tech.tabulate-and-guess]] for (a) and (b); [[tech.count-elements-by-order]] in Step 2, where the
-    group $\mu_n$ is sorted by order and each class is identified.'
+  - '[[tech.tabulate-and-guess]] for (a) and (b); [[tech.count-elements-by-order]] in Step 2, where the group $\mu_n$
+    is sorted by order and each class is identified.'
   related_uses:
-  - Proof A of [[grp.foundations.totient-sum]], which is Step 2 counted instead of summed; Exercise 16;
-    [[grp.zoo.circle]], whose finite-order elements are the roots of unity.
+  - The order-sorting proof of [[grp.foundations.totient-sum]], which is Step 2 counted instead of summed; Exercise
+    16; [[grp.zoo.circle]], whose finite-order elements are the roots of unity.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B21.lean
+  declaration: Arche.Lessons.Sol.L1.B21.ex_totient17
+  scope: The values of S(n) for n from 1 to 12, the sum of all n-th roots of unity, its decomposition into the sums
+    S(d), and S(n) equal to the Moebius function for every positive n. The closing remarks are left out.

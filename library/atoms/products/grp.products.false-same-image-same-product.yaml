@@ -12,3 +12,16 @@ source:
   last: 505
 references:
 - grp.products.semidirect-cyclic-acting-group
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Having the same image in $\operatorname{Aut}(N)$ is a condition on the homomorphisms describing the actions.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: '$\operatorname{Aut}(N)$ is the group in which the two images are compared.'
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The conclusion speaks about the two semidirect products of $N$ by $H$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The claim says that the two semidirect products are isomorphic.

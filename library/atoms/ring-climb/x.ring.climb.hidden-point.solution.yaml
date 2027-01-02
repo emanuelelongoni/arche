@@ -1,0 +1,61 @@
+id: x.ring.climb.hidden-point.solution
+kind: solution
+cluster: ring-climb
+status: draft
+title: One line and a point that can be seen in several ways
+gist: The line is the same for everybody, the prime ideal of the point too, but its component is not determined.
+  Two choices have different quotients, both with 25 elements.
+body: |-
+  *The answer*
+
+  (c) The prime ideals $(X)$ and $(5,X)$, and the component $(X)$. (d) At the point $(5,X)$ the number $5$ is zero. At this point $X$ is zero as a value, but not in the component there.
+
+  *The argument*
+
+  *Step 1.* We have $I=(X)\cap(5,X^2)$, and both ideals are primary. Clearly $I$ lies in both. Let $f=5g+X^2h$ be divisible by $X$. Then $5g(0)=0$, so $g=Xg_1$ and $f=5Xg_1+X^2h\in I$. The ideal $(X)$ is prime. In $\mathbb Z[X]/(5,X^2)$ each element is $c+dX$ with $c,d\in\mathbb Z/5$. It is nilpotent if $c=0$ and a unit if $c\ne0$. So if a product is $0$ and one factor is not nilpotent, the other factor is $0$. So $(5,X^2)$ is primary.
+
+  *Step 2.* We have $I=(X)\cap(X+5,X^2)$. As $5X=X(X+5)-X^2$, the ideal $I$ lies in both. Let $f=(X+5)g+X^2h$ be divisible by $X$. Then $5g(0)=0$, so $g=Xg_1$ and $f=X(X+5)g_1+X^2h\in I$. In $\mathbb Z[X]/(X+5,X^2)$ we may write $-5$ for $X$, so this ring is $\mathbb Z/25$. Its elements are nilpotent or units, so the ideal is primary. There $5\ne0$, so $5\notin(X+5,X^2)$.
+
+  *Step 3.* The prime ideals $(X)$ and $(5,X)$ and the component $(X)$ are determined. The radicals of the components are $(X)$ and $(5,X)$, since $X$ and $5$ have powers in $(5,X^2)$ and $(5,X)$ is maximal. They are different. Neither component can be left out, since $X\notin I$ and $5\notin I$, and $X\in(X)$, $5\in(5,X^2)$. So the decomposition is minimal. By part (b) of [[ring.primary.decomposition]] the prime ideals are determined, and by part (c) the component for $(X)$, because $(X)$ does not contain $(5,X)$. The other component is not determined. The decomposition of Step 2 is minimal too, because a power of $X$ and a power of $X+5$ lie in $(X+5,X^2)$, so its radical is $(5,X)$, and neither component can be left out, as $X\notin I$ and $X+5\notin I$.
+
+  *Step 4.* On the line $V(X)$, which is all of $V(I)$, the number $5$ is zero only at the point $(5,X)$. The value of $X$ is $0$ there as well. But modulo each of the two components, in $\mathbb Z[X]/(5,X^2)$ and in $\mathbb Z/25$, the class of $X$ is not $0$ and its square is $0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ring.climb.hidden-point
+requires:
+- atom: ring.primary.decomposition
+  capability: apply
+  reason: Parts (b) and (c) say what is determined.
+- atom: ring.chains.finitely-many
+  capability: read
+  reason: The ring of integer polynomials is Noetherian.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $I=(X)\cap(5,X^2)$, and both ideals are primary.
+  title: The first decomposition
+- id: s2
+  output: We have $I=(X)\cap(X+5,X^2)$.
+  title: The second decomposition
+- id: s3
+  output: The prime ideals $(X)$ and $(5,X)$ and the component $(X)$ are determined.
+  title: What everybody finds
+  after:
+  - s1
+- id: s4
+  output: On the line $V(X)$, which is all of $V(I)$, the number $5$ is zero only at the point $(5,X)$.
+  title: The hidden point
+lean:
+  path: lean/Arche/Lessons/Next/N9Climb/HiddenPoint.lean
+  declaration: Arche.Lessons.Next.N9Climb.HiddenPoint.hidden_point
+  scope: 'All four parts, by the steps of the prose, with Z[X]/(X+5,X^2) isomorphic to Z/25. What every minimal
+    decomposition has in common is taken from the certified theorem on primary decomposition; both decompositions
+    are shown to be minimal, so the component at (5,X) is not determined. In (d): V(I) = V(X), a prime ideal over
+    I contains 5 only if it is (5,X), and X lies in (5,X) but in neither component there, while X^2 lies in both.
+    That Z[X]/(5,X^2) also has 25 elements, as the summary line says, is not formalised.'

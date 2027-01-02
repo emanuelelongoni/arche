@@ -17,3 +17,19 @@ references:
 - grp.foundations.order-of-power
 - grp.foundations.order-of-power.proof-divisor-case-then-bezout
 - grp.foundations.powers-of-a-power
+requires:
+- atom: nt.division.euclid
+  capability: apply
+  reason: From $gcd(k,n)=1$ it gives integers $a,b$ with $ak+bn=1$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: It turns $(g^k)^a$ into a power of $g$ and combines the exponent identity $ak+bn=1$ with the order $|g|=n$ to obtain $g=(g^k)^a$.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: It makes the statement that $g$ is a power of $g^k$ and $g^k$ is a power of $g$ say that the two elements generate the same cyclic subgroup.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It defines the order $|g|=n$ that is compared with $|g^k|=|g|$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: It identifies the common order $|g^k|=|g|$ with the number of distinct powers of either generator.

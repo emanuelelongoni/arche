@@ -32,6 +32,31 @@ references:
 - grp.pgroups.maximal-subgroup-count
 - tech.do-linear-algebra-over-fp
 - tech.let-the-group-act
+requires:
+- atom: grp.pgroups.maximal-subgroup-count
+  capability: apply
+  reason: It identifies the maximal subgroups $M_1,M_2,M_3$ as the preimages of the three lines in $V=G/\Phi(G)$.
+- atom: grp.pgroups.aut-acts-on-frattini-quotient
+  capability: apply
+  reason: The text uses $\lvert\operatorname{Aut}(G)\rvert=\lvert K\rvert\cdot\lvert\rho(\operatorname{Aut}(G))\rvert$, with $\lvert K\rvert$ a power of $2$ and $\rho(\operatorname{Aut}(G))$ inside $\operatorname{Aut}(V)\cong GL_2(\mathbb{F}_2)$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The order of the image is restricted using $\lvert GL_2(\mathbb{F}_2)\rvert=6$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The possible orders of subgroups of a group of order $6$, and hence the orders $1,2,3,6$ for the image and $P$, follow from Lagrange's theorem.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: In a group of order $3$ every non-identity element has order $3$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The elements of order $3$ in the symmetric group on three objects are the two $3$-cycles.
+- atom: grp.pgroups.pair-d4-and-c4-times-c2
+  capability: apply
+  reason: It gives the maximal subgroups of $D_4$ and of $C_4\times C_2$, showing that in both cases they are not all isomorphic.
+- atom: grp.pgroups.aut-of-small-p-groups
+  capability: apply
+  reason: The automorphism groups of $D_4$ and of $C_4\times C_2$ both have order $8$.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]], [[tech.let-the-group-act]] (on the three maximal subgroups).'

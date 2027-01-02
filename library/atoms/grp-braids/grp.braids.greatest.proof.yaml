@@ -29,3 +29,7 @@ lean:
   scope: 'A finite partially ordered set with a least element, in which any two elements that cover the same element
     have a common upper bound, has a greatest element. The proof is that of the prose: a maximal common lower bound
     of two different maximal elements leads to a contradiction.'
+requires:
+- atom: grp.order.extremal-elements
+  capability: apply
+  reason: In a finite set every element lies below a maximal one, and maximal differs from greatest.

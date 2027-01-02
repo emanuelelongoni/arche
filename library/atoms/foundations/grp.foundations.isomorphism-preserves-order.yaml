@@ -10,7 +10,7 @@ body: |-
   3. $G$ is abelian if and only if $H$ is.
   4. $f(\langle x \rangle) = \langle f(x) \rangle$ for every $x \in G$. So $G$ is cyclic if and only if $H$ is, and an element $g$ generates $G$ if and only if $f(g)$ generates $H$.
 
-  Parts 1 and 4 need only that $f$ respects products; part 4's last sentence and parts 2 and 3 need the bijection as well ([[grp.foundations.false-product-respecting-map-keeps-orders]]). The converse of part 2 is false: a bijection that keeps every order need not respect products ([[grp.foundations.false-order-preserving-bijection-is-isomorphism]]).
+  Part 1 and the first sentence of part 4 need only that $f$ respects products; parts 2 and 3 and the last sentence of part 4 need the bijection as well ([[grp.foundations.false-product-respecting-map-keeps-orders]]). The converse of part 2 is false: a bijection that keeps every order need not respect products ([[grp.foundations.false-order-preserving-bijection-is-isomorphism]]).
 source:
   path: lessons/groups/foundations/10-cyclic-groups.md
   first: 148
@@ -18,6 +18,25 @@ source:
 references:
 - grp.foundations.false-order-preserving-bijection-is-isomorphism
 - grp.foundations.false-product-respecting-map-keeps-orders
+requires:
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The theorem starts from an isomorphism $f$, a bijection that respects products.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: Part 1 says that $f(x^k) = f(x)^k$ for every integer $k$, negative ones included.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part 2 says that $x$ and $f(x)$ have the same order, finite or infinite.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part 3 says that $G$ is abelian exactly when $H$ is.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Part 4 compares the image of $\langle x \rangle$ with the subgroup $\langle f(x) \rangle$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part 4 concludes that $G$ is cyclic exactly when $H$ is, and compares their generators.
 relations:
 - relation: generalises
   target: grp.foundations.order-of-conjugate

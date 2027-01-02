@@ -22,3 +22,28 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The puzzle uses the generators $a=(1\,2\,3)$ and $b=(1\,2)$ and the fact that every element is $a^i b^j$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The lines speak of automorphisms of $S_3$ and of $\mathrm{Aut}(S_3)$.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: Lines E and F ask about inner automorphisms.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Line C refers to the order of each element.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Line E uses the centre $Z(S_3)$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Line E uses the kernel of a homomorphism from $S_3$ to $\mathrm{Aut}(S_3)$.
+- atom: grp.permutations.cayley
+  capability: read
+  reason: Line H quotes Cayley's theorem for $S_3$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Line H claims $\mathrm{Aut}(S_3)\cong S_3$, so isomorphism of groups must be understood.

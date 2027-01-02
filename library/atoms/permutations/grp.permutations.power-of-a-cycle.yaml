@@ -15,6 +15,19 @@ source:
   first: 95
   last: 103
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The theorem describes the powers of a $k$-cycle and of a product of disjoint cycles.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The exponent in $c^j$ may be any integer, positive, negative or zero.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part 1 asserts that a $k$-cycle has order $k$.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: Part 3 describes the cycle type of $\sigma^m$ in terms of that of $\sigma$.
 relations:
 - relation: same-idea-as
   target: grp.foundations.order-of-power

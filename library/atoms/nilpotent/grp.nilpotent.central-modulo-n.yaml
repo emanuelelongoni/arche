@@ -12,3 +12,13 @@ source:
   first: 97
   last: 102
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The lemma decides which cosets lie in the centre of the quotient.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The cosets are elements of this group.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The criterion is that commutators lie in the normal subgroup.

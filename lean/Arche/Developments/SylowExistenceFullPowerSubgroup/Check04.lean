@@ -103,7 +103,8 @@ theorem lower {G X : Type*} [Group G] [MulAction G X] (hp : p.Prime) (hg : Nat.c
   rw [product, hg]
   exact dvd_mul_right _ _
 
-/-- Fourth step: the order of the stabiliser of a set with `d` elements divides `d`. -/
+/-- Fourth step: under left translation the order of the stabiliser of a set with `d` elements divides `d`. For a nonempty
+set the stabiliser is finite. For the empty set the statement is about `Nat.card` and `d = 0`. -/
 theorem upper {G : Type*} [Group G] {d : ℕ} (S : powersetCard G d) :
     Nat.card (stabilizer G S) ∣ d := by
   rw [stab]

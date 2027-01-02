@@ -12,3 +12,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The question counts homomorphisms from $D_4$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question counts homomorphisms, so the definition of a homomorphism is needed.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The second target group is $S_3$, whose elements are needed to understand the count.
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: read
+  reason: The first target group $C_2$ is the cyclic group of order $2$ built here.

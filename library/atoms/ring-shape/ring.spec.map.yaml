@@ -1,0 +1,31 @@
+id: ring.spec.map
+kind: statement
+cluster: ring-shape
+status: draft
+title: A ring map moves the points the other way
+gist: A homomorphism of rings gives a continuous map between the spaces of primes in the opposite direction. A quotient
+  gives a closed subset, and a ring of fractions gives the primes that contain no denominator.
+body: |-
+  Let $\varphi:R\to S$ be a homomorphism of commutative rings with $1$, and let $\varphi^*(Q)=\varphi^{-1}(Q)$ for $Q\in\operatorname{Spec}S$.
+
+  (a) $\varphi^*$ is a map from $\operatorname{Spec}S$ to $\operatorname{Spec}R$ and is continuous. For $a\in R$ the inverse image of $D(a)$ is $D(\varphi(a))$. If $\psi:S\to T$ is a second homomorphism, then $(\psi\varphi)^*=\varphi^*\psi^*$.
+
+  (b) If $\varphi$ is onto with the kernel $I$, then $\varphi^*$ is a homeomorphism from $\operatorname{Spec}S$ onto the closed set $V(I)$.
+
+  (c) If $S=M^{-1}R$ for a multiplicative set $M$ and $\varphi(a)=\frac a1$, then $\varphi^*$ is a homeomorphism from $\operatorname{Spec}S$ onto the set of the prime ideals $P$ of $R$ with $P\cap M=\varnothing$.
+
+  (d) The closure of the image of $\varphi^*$ is $V(\ker\varphi)$.
+
+  For example the maps from $\mathbb Z$ to $\mathbb Z/12$ and to $\mathbb Z[\frac1{12}]$ have the images $\{(2),(3)\}$ and all other points. The map $\mathbb Z\to\mathbb Q$ has the image $\{(0)\}$, whose closure is $\operatorname{Spec}\mathbb Z$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.open
+  capability: read
+  reason: The topology on the prime ideals is meant.
+relations:
+- relation: illuminates
+  target: ring.points.false-pullback
+  reason: With maximal ideals in place of prime ideals the map would not exist.

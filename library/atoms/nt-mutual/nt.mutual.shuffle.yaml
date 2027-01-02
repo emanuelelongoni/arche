@@ -1,0 +1,26 @@
+id: nt.mutual.shuffle
+kind: statement
+cluster: nt-mutual
+status: draft
+title: The Jacobi symbol as the sign of a shuffle
+gist: For every odd modulus the symbol of a is the sign of the permutation that multiplies all classes by a.
+body: |-
+  Let $n$ be an odd positive integer, and let $a$ be an integer that is coprime to $n$. Then
+  $$x\longmapsto ax$$
+  is a permutation of the $n$ classes modulo $n$, and its sign is the Jacobi symbol $\bigl(\frac an\bigr)$.
+
+  For $n=15$ and $a=2$ the permutation is
+  $$(1\,2\,4\,8)(3\,6\,12\,9)(5\,10)(7\,14\,13\,11).$$
+  It has four cycles of even length, so it is even, and $\bigl(\frac2{15}\bigr)=1$, although $2$ is not a square modulo $15$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.reciprocity.jacobi-symbol
+  capability: read
+  reason: The sign is compared with this symbol.
+relations:
+- relation: generalises
+  target: nt.reciprocity.zolotarev
+  reason: For a prime modulus this is the statement there.

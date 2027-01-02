@@ -16,14 +16,11 @@ source:
   last: 317
 cited_uses:
 - atom: grp.cosets.disjoint-normals-commute
-  citation: '[[grp.cosets.normal-intersection-and-product]], [[grp.cosets.disjoint-normals-commute]],
-    [[grp.products.internal-direct-product]].'
+  citation: '[[grp.cosets.normal-intersection-and-product]], [[grp.cosets.disjoint-normals-commute]], [[grp.products.internal-direct-product]].'
 - atom: grp.cosets.normal-intersection-and-product
-  citation: '[[grp.cosets.normal-intersection-and-product]], [[grp.cosets.disjoint-normals-commute]],
-    [[grp.products.internal-direct-product]].'
+  citation: '[[grp.cosets.normal-intersection-and-product]], [[grp.cosets.disjoint-normals-commute]], [[grp.products.internal-direct-product]].'
 - atom: grp.products.internal-direct-product
-  citation: '[[grp.cosets.normal-intersection-and-product]], [[grp.cosets.disjoint-normals-commute]],
-    [[grp.products.internal-direct-product]].'
+  citation: '[[grp.cosets.normal-intersection-and-product]], [[grp.cosets.disjoint-normals-commute]], [[grp.products.internal-direct-product]].'
 proves: grp.series.minimal-normal-subgroups-commute
 scope_review: reconciled
 references:
@@ -42,8 +39,14 @@ requires:
   reason: Form the normal intersection inside the minimal subgroup and the normal product of the two subgroups.
 - atom: grp.cosets.normal-subgroup
   capability: apply
-  reason: Place the same commutator in both subgroups by rewriting it as a product involving a conjugate in
-    each.
+  reason: Place the same commutator in both subgroups by rewriting it as a product involving a conjugate in each.
 - atom: grp.products.internal-direct-product
   capability: apply
   reason: Recognise the product as internal direct when the normal factors have trivial intersection.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/MinimalNormalTrap.lean
+  declaration: Arche.Lessons.GroupSeries.MinimalNormalTrap.inside_or_meet_trivially
+  scope: 'Both parts of the theorem, for an arbitrary group; that ML is the internal direct product says that the
+    set of products ml is a subgroup in which M and L are normal, generate everything and meet trivially. It follows
+    the prose: the intersection is normal, minimality leaves two cases, the commutator lies in both subgroups, and
+    part 2 comes from part 1. The example in the dihedral group of order 8 is the separate theorem minimality_needed.'

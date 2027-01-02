@@ -1,0 +1,64 @@
+id: grp.extensions.linear-characters.proof-squares-of-the-abelianisation
+kind: proof
+cluster: grp-rows
+status: draft
+title: Count the rows of the commutative quotient
+gist: The homomorphisms to the nonzero complex numbers are those of the commutative quotient, and for a commutative
+  group the sum of the squares of the degrees counts them.
+body: |-
+  *The argument*
+
+  *Step 1.* On a space of dimension $1$ each $g$ acts as multiplication by $\chi(g)$, and $\chi:G\to\mathbb C^\times$ is a homomorphism by [[grp.extensions.character-basic-properties]]. Conversely, a homomorphism $\lambda$ gives a representation on $\mathbb C$ with the character $\lambda$. A space of dimension $1$ has no subspaces except $0$ and itself, so these representations are irreducible. Isomorphic ones have the same character, and those with the same character are given by the same homomorphism, so every linear bijection between the two lines is an isomorphism.
+
+  *Step 2.* A homomorphism $\lambda:G\to\mathbb C^\times$ sends every commutator to $1$, because the numbers commute. So it is trivial on $G'$ and constant on the cosets of $G'$, and the homomorphisms $G\to\mathbb C^\times$ correspond to the homomorphisms $G/G'\to\mathbb C^\times$. The group $Q=G/G'$ is commutative. By [[grp.extensions.irreducibles-of-abelian-groups]] all its irreducible representations have dimension $1$. By Step 1 they correspond to the homomorphisms $Q\to\mathbb C^\times$. By [[grp.chars.group-algebra]] the squares of the dimensions add up to $|Q|$. So there are $|Q|=[G:G']$ of them, and this number divides $|G|$ by Lagrange's theorem.
+
+  *Step 3.* If $G$ is commutative, all irreducible characters have degree $1$ by [[grp.extensions.irreducibles-of-abelian-groups]]. Conversely, if all degrees are $1$, there are $|G|$ of them, since their squares add up to $|G|$. By Step 2 their number is $[G:G']$. So $G'$ is trivial and $G$ is commutative. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.extensions.linear-characters
+requires:
+- atom: grp.extensions.irreducibles-of-abelian-groups
+  capability: apply
+  reason: For a commutative group every irreducible representation has dimension one.
+- atom: grp.chars.group-algebra
+  capability: apply
+  reason: The squares of the degrees add up to the order.
+- atom: grp.solvable.abelianisation
+  capability: read
+  reason: The quotient by the derived subgroup.
+- atom: grp.extensions.character-basic-properties
+  capability: apply
+  reason: In dimension one the character is the homomorphism itself.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: On a space of dimension $1$ each $g$ acts as multiplication by $\chi(g)$, and $\chi:G\to\mathbb C^\times$
+    is a homomorphism by [[grp.extensions.character-basic-properties]].
+  title: Lines
+- id: s2
+  output: A homomorphism $\lambda:G\to\mathbb C^\times$ sends every commutator to $1$, because the numbers commute.
+  title: Count
+- id: s3
+  output: If $G$ is commutative, all irreducible characters have degree $1$ by [[grp.extensions.irreducibles-of-abelian-groups]].
+  title: Commutative groups
+hypotheses:
+- hypothesis: G is finite
+  used_in:
+  - s2
+  note: The sum of the squares is finite.
+lean:
+  path: lean/Arche/Lessons/Next/N11Rows/SquaresOfTheAbelianisation.lean
+  declaration: Arche.Lessons.Next.N11Rows.SquaresOfTheAbelianisation.linearCharacters
+  scope: 'For a finite group G, both parts and the closing sentence of the theorem: the characters of degree 1 are
+    the homomorphisms to ℂ^×, representations on lines are irreducible and isomorphic exactly if they are given
+    by the same homomorphism, there are [G:G''] of them, constant on the cosets of G'', and G is commutative if
+    and only if all irreducible characters have degree 1. The proof follows Steps 1 to 3: the irreducible representations
+    of G/G'' correspond to its homomorphisms to ℂ^× and are counted by the sum of the squares of the dimensions,
+    and the same count for G gives that G'' is trivial. The formula for the squares is imported from the certificate
+    of the permutation character, where it is part 4, instead of from the group algebra. In the last direction the
+    hypothesis is only on representations on ℂ^d, which is enough. That [G:G''] divides the order of G is Lagrange''s
+    theorem; the prose of this proof does not mention it.'

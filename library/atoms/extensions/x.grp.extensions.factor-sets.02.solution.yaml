@@ -36,6 +36,31 @@ references:
 - grp.pgroups.cyclic-maximal-subgroup
 - tech.distinguish-by-an-invariant
 - tech.take-an-outside-element-and-find-its-relations
+requires:
+- atom: grp.extensions.h2-of-cyclic
+  capability: apply
+  reason: The groups $H^2$ are computed from $A^Q/N(A)$ and from a lift $u$ with $u^2=a$, as the theorem for a cyclic quotient prescribes.
+- atom: grp.classification.order-8
+  capability: apply
+  reason: The names $C_8$, $C_4\times C_2$, $C_2^3$, $D_4$ and $Q_8$ are singled out using the classification of groups of order $8$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The arguments distinguishing elements of order $4$ and of order $8$ use the definition of the order of an element.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The proof counts involutions in the groups of order $8$, so the term involution must be understood.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: The identification of the group with five involutions as $D_4$ uses the element orders and involutions of $D_4$.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: The characterisation of the non-abelian group with a single involution as $Q_8$ uses that $Q_8$ has only one element of order two.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The middle groups are written as $C_4\rtimes C_2$ and $V_4\rtimes C_2$, so the semidirect product construction is needed.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The groups $V_4\times C_2$ and $C_4\times C_2$ are identified using the direct product operation.
 annotations:
   technique_note:
   - '[[tech.take-an-outside-element-and-find-its-relations]]: each class is pinned down by $u^2 \in A$

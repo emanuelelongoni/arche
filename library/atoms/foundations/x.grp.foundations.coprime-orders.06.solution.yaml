@@ -13,8 +13,8 @@ source:
 solves: x.grp.foundations.coprime-orders.06
 techniques:
 - atom: tech.test-against-infinite-groups
-  citation: '[[tech.test-against-infinite-groups]]: in a finite group every element is a torsion element
-    and the claim cannot fail, so a witness has to be infinite.'
+  citation: '[[tech.test-against-infinite-groups]]: in a finite group every element is a torsion element and the
+    claim cannot fail, so a witness has to be infinite.'
 references:
 - grp.foundations.commuting-powers
 - grp.foundations.false-product-of-finite-orders-finite
@@ -24,10 +24,31 @@ references:
 - grp.foundations.subgroup-tests
 - grp.zoo.infinite-dihedral
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: It identifies the missing hypothesis $ab=ba$ needed for $(ab)^N=a^N b^N$ in step (4).
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: It supplies the group of bijections of the real line in which the functions $s$ and $r$ are taken.
+- atom: grp.foundations.mixed-group
+  capability: read
+  reason: It supplies the finite-order elements and the first two subgroup properties used for them.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: It justifies the calculations $a^N=(a^m)^n$ and $b^N=(b^n)^m$ in step (3).
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: It is the subgroup test used in step (6).
 annotations:
   technique_note:
-  - '[[tech.test-against-infinite-groups]]: in a finite group every element is a torsion element and the
-    claim cannot fail, so a witness has to be infinite.'
+  - '[[tech.test-against-infinite-groups]]: in a finite group every element is a torsion element and the claim cannot
+    fail, so a witness has to be infinite.'
   related_uses:
-  - '[[grp.foundations.false-product-of-finite-orders-finite]]; [[grp.zoo.infinite-dihedral]]; Exercise
-    11, where the argument is carried out for abelian groups.'
+  - '[[grp.foundations.false-product-of-finite-orders-finite]]; [[grp.zoo.infinite-dihedral]]; Exercise 11, where
+    the argument is carried out for abelian groups.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B11.lean
+  declaration: Arche.Lessons.Sol.L1.B11.torsion_elements_argument
+  scope: Steps 1, 2, 3, 5 and 6 in every group, the conclusion when elements of finite order commute, and the witness
+    in the bijections of the real line with x to -x and x to 1-x, where the elements of finite order form no subgroup.

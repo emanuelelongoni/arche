@@ -41,8 +41,7 @@ references:
 - grp.homs.aut-of-cyclic
 annotations:
   uses_note:
-  - '[[grp.free.metacyclic-by-generators]], [[grp.extensions.z-group-converse]], [[grp.homs.aut-of-cyclic]],
-    [[grp.extensions.all-sylow-cyclic]].'
+  - '[[grp.free.metacyclic-by-generators]], [[grp.extensions.z-group-converse]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.all-sylow-cyclic]].'
   packaging:
   - Two directions, each direct.
 requires:
@@ -57,8 +56,13 @@ requires:
   reason: Read the conjugation action on the cyclic derived subgroup as a subgroup of the unit group.
 - atom: grp.free.metacyclic-by-generators
   capability: apply
-  reason: Use the power relation and uniqueness of the presentation after choosing another generator of the
-    cyclic complement.
+  reason: Use the power relation and uniqueness of the presentation after choosing another generator of the cyclic
+    complement.
 - atom: grp.extensions.all-sylow-cyclic
   capability: apply
   reason: Identify every Z-group with one of these presentations for the final classification.
+lean:
+  path: lean/Arche/Lessons/Astra/ExtensionsAllSylowCyclic1/Iso.lean
+  declaration: Arche.Lessons.Astra.ExtensionsAllSylowCyclic1.Iso.certificate
+  scope: Generator change and power action invariant. Equivalent local conditions, realization and unique classification
+    by triples.

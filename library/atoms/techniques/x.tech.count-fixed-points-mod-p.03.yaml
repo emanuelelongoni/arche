@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The permutation $\sigma$ is required to have order $3$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The question asks how many points of $\{1, \dots, 13\}$ the permutation fixes, so the definition of a fixed point of a permutation is needed.

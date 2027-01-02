@@ -11,6 +11,22 @@ source:
   first: 183
   last: 192
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The statements use the indices $[G:H]$ and $[G:H\cap K]$, so the definition of index is needed.
+- atom: grp.order.interval-and-down-set
+  capability: read
+  reason: The first assertion says the finite-index subgroups form an up-set of $\operatorname{Sub}(G)$, which uses the definition of an up-set.
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: Calling the family a sublattice of $\operatorname{Sub}(G)$ relies on the order on the subgroup lattice.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: read
+  reason: The assertion that the family is a sublattice uses the condition for a subset to be closed under joins and meets.
+- atom: grp.cosets.core
+  capability: read
+  reason: The last assertion concerns the normal core of a finite-index subgroup, so the definition of the core is needed.
 relations:
 - relation: specialises
   target: grp.order.finite-index-sublattice

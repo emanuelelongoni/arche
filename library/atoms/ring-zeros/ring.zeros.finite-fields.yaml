@@ -1,0 +1,28 @@
+id: ring.zeros.finite-fields
+kind: statement
+cluster: ring-zeros
+status: draft
+title: Complex solutions and solutions in finite fields
+gist: Integer equations are solvable over the complex numbers exactly if they are solvable in characteristic p for
+  almost all primes p.
+body: '(a) A field that is generated as a ring by finitely many elements is finite.
+
+
+  (b) Let $f_1,\ldots,f_m$ be polynomials in $n$ variables with integer coefficients. If they have a common zero
+  in $\mathbb C^n$, then for all prime numbers $p$ except finitely many they have a common zero in some finite field
+  of characteristic $p$.
+
+
+  (c) If they have no common zero in $\mathbb C^n$, then only for finitely many $p$ there is a field of characteristic
+  $p$ in which they have one.'
+source:
+  path: docs/proposals/levels/designs/nullstellensatz.yaml
+  original: true
+references: []
+requires:
+- atom: ring.comm.zariski
+  capability: read
+  reason: Know fields that are finitely generated as rings over a field.
+- atom: ring.comm.weak-nullstellensatz
+  capability: read
+  reason: Know equations without a common zero.

@@ -23,3 +23,25 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.products.goursat-common-quotient
+  capability: read
+  reason: The question uses the projections $A$, $B$, the axis parts $A_0$, $B_0$, and the map $\theta$ attached to a subgroup $L \le G \times H$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The expressions $aA_0$ and $bB_0$ in the definition of $\theta$ are cosets.
+- atom: grp.cosets.coset-equality
+  capability: read
+  reason: Lines (a) and (h) pass between membership such as $b^{-1}b' \in B_0$ and equality of cosets such as $bB_0 = b'B_0$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Line (e) asserts that normality of $A_0$ in $G$ makes $(a^{-1}a', e)$ commute with $(a, b)$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Lines (b), (c) and (e) multiply and invert pairs in $G \times H$ componentwise.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The lines use that a product or inverse of elements of $L$ remains in $L$, as required by $L \le G \times H$.
+- atom: tech.check-well-definedness
+  capability: read
+  reason: The task is to arrange a proof that $\theta$ is well defined and injective on the cosets $aA_0$, so independence of the chosen representative is needed.

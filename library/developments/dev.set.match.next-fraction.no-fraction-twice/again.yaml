@@ -1,0 +1,34 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: A place for everybody
+  ask: >-
+    Why is "first all whole numbers, then all halves, then all thirds" no list of the fractions, and what does one
+    do instead?
+  say: >-
+    In a list every element has a place with a finite number, and infinitely many numbers would stand before $\frac12$.
+    One orders the $\frac pq$ by $p+q$. For each value of the sum there are only finitely many, so everybody's turn
+    comes.
+- part: Walking back
+  ask: How can one know that an endless tree contains every positive fraction exactly once?
+  say: >-
+    Begin with a fraction in lowest terms and not with the top. It says itself whether it is a left or a right child,
+    and of which fraction. On this way back the sum of numerator and denominator becomes smaller, so it ends, and
+    it ends at $\frac11$. As the way never forks, there is only one place.
+- part: The thread
+  ask: Why does the rule $x\mapsto\frac1{2\lfloor x\rfloor+1-x}$ read the tree row by row?
+  say: >-
+    It leads from a left child to the right child of the same parent. And it leads from the right child of $x$ to
+    the left child of the number after $x$. So if it reads one row from left to right, it reads the next one too.
+    From the end $k$ of a row it leads to $\frac1{k+1}$, the beginning of the next one.
+- part: The way is a name
+  ask: What is often the quickest way to show that a set is countable?
+  say: >-
+    Say how to write down each of its elements as a finite word in a finite alphabet, different elements by different
+    words. All these words fit into one list: spell them with $0$ and $1$, put a $1$ in front, and read a number
+    in base two.
+- part: A list of lists
+  ask: >-
+    Where does the proof that a union of countably many countable sets is countable make a choice?
+  say: >-
+    It takes one list for each of the sets. If only their existence is known, these may be infinitely many choices
+    without a rule, and one uses the axiom of choice for a sequence of sets. If the lists are given, nothing is
+    chosen.

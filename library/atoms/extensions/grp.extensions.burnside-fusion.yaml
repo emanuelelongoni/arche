@@ -12,6 +12,13 @@ source:
   last: 163
 references:
 - grp.extensions.false-fusion-in-the-centraliser
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The hypothesis concerns an abelian Sylow $p$-subgroup $P$, so the notion of a Sylow subgroup is needed.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The conclusion replaces an arbitrary conjugator by an element of the normaliser $N_G(P)$.
 relations:
 - relation: same-idea-as
   target: grp.sylow.frattini-argument

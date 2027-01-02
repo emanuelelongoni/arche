@@ -1,0 +1,18 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: What you have in your hand
+  ask: 'What must one hand over to prove "$A$ and $B$", "$A$ or $B$", "if $A$, then $B$" and "not $A$"?'
+  say: 'A pair of proofs; one proof and a sign that says which of the two it proves; a function that makes a proof of $B$ out of each proof of $A$;
+    and a function that would make an element of the empty type out of a proof of $A$.'
+- part: The same rules twice
+  ask: 'Which rule of proof has no counterpart among the ways to make and to use objects, and what depends on it?'
+  say: 'The rule of contradiction: if "not $A$" leads to a contradiction, then $A$. It gives "$A$ or not $A$" for every $A$. For this one would have
+    to say for each statement which of the two it is.'
+- part: 'How does one show that there is no term?'
+  ask: 'There are infinitely many terms. How does one show that none of them proves "$P$ or not $P$" for a basic type $P$?'
+  say: 'Take more values than two, with an "if" that satisfies the rule: $c\le a\to b$ exactly when $c\land a\le b$. No rule loses anything there, so
+    what has a term without assumptions has the value $1$. With $0<\frac12<1$ and the value $\frac12$ for $p$, "$p$ or not $p$" has the value
+    $\frac12$.'
+- part: The merchant
+  ask: '"$P$ or not $P$" cannot be proved for a basic type $P$. Why can nobody refute it?'
+  say: 'Give whoever claims a refutation the side "not $P$". To use it they need a proof of $P$. With this very proof one hands them the other side.
+    So a refutation would refute itself. The proof calls it twice: $\lambda k.\,k(\operatorname{inr}(\lambda x.\,k(\operatorname{inl}x)))$.'

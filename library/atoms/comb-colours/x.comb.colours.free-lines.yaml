@@ -1,0 +1,28 @@
+id: x.comb.colours.free-lines
+kind: problem
+cluster: comb-colours
+status: draft
+title: Can every line go both ways?
+gist: Decide for which graphs all ways to direct the edges are free of round trips, and count how many are lost
+  for a cycle.
+body: |-
+  Somebody directs the edges of a finite graph with $m$ edges one after another. Each edge can be directed in two ways, and so they claim that there are $2^m$ orientations without a directed cycle.
+
+  (a) For which graphs is this right?
+
+  (b) Show that at least $2^{m-k+1}$ orientations have a directed cycle if the graph contains a cycle with $k$ edges.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Paths and cycles of a graph are used.
+relations:
+- relation: uses
+  target: comb.chromatic.reciprocity
+  reason: That theorem counts the orientations that remain.
+cue: named
+difficulty:
+- idea

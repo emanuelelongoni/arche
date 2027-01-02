@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The question counts nilpotent groups, so this is the governing definition.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The question counts up to isomorphism, so the notion of isomorphic groups is needed.

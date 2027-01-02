@@ -30,13 +30,16 @@ annotations:
   uses_note:
   - '[[grp.abelian.free-abelian-group]], [[grp.abelian.subgroups-of-free-abelian]].'
   packaging:
-  - An extremal choice (a largest independent set of generators), then an embedding into a free abelian
-    group.
+  - An extremal choice (a largest independent set of generators), then an embedding into a free abelian group.
 requires:
 - atom: grp.abelian.free-abelian-group
   capability: apply
   reason: A maximal independent set of generators is a basis of the free subgroup they generate.
 - atom: grp.abelian.subgroups-of-free-abelian
   capability: apply
-  reason: The image under multiplication by the common integer is a subgroup of a finite-rank free abelian
-    group and hence free of finite rank.
+  reason: The image under multiplication by the common integer is a subgroup of a finite-rank free abelian group
+    and hence free of finite rank.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianSmithNormalForm2/Torsion.lean
+  declaration: Arche.Lessons.Astra.AbelianSmithNormalForm2.Torsion.independent
+  scope: Multiply into the span of a maximal independent subfamily, then take a basis for the image

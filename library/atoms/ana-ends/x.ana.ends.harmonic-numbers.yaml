@@ -1,0 +1,22 @@
+id: x.ana.ends.harmonic-numbers
+kind: problem
+cluster: ana-ends
+status: draft
+title: The other solution of the chain
+gist: Find the solution that is not bounded, and see which numbers appear in it.
+body: Let $B(x)=\sum_{n\ge0}\frac{(-x)^n}{(n!)^2}$, a solution of $(xu')'+u=0$ for $x>0$. Find a solution of the form $u(x)=B(x)\ln
+  x+\sum_{n\ge1}d_nx^n$. Express $d_n$ by the numbers $H_n=1+\frac12+\cdots+\frac1n$.
+source:
+  path: docs/proposals/levels/designs/two-ends.yaml
+  original: true
+references: []
+requires:
+- atom: ana.ends.power-series
+  capability: read
+  reason: Know that a logarithm may appear.
+exercises:
+- atom: ana.ends.power-series
+  capability: reconstruct
+cue: named
+difficulty:
+- length

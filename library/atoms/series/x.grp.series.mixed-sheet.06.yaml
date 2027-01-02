@@ -18,3 +18,19 @@ task:
   marking: judged
   form: example-hunt
 references: []
+requires:
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The question's $r(G)$ is the number of indecomposable factors in the Remak decomposition named here.
+- atom: grp.series.chief-series
+  capability: read
+  reason: The number $\operatorname{cl}(G)$ is the length of the chief series described there.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The number $l(G)$ is the composition length defined there.
+- atom: grp.series.characteristic-series
+  capability: read
+  reason: The number $\operatorname{ch}(G)$ is the length of the characteristic series defined there.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Part (c) asks for a group that is not simple, so the reader needs the condition that its only normal subgroups are $\lbrace e\rbrace$ and the group itself.

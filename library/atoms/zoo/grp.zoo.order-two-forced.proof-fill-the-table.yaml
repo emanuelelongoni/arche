@@ -3,7 +3,7 @@ kind: proof
 cluster: zoo
 status: draft
 body: |-
-  **Proof A: fill in the table.**
+  **Proof: fill in the table.**
 
   *Idea.* Three of the four products are fixed by the identity axiom; the fourth, $a^2$, cannot be $a$, because cancelling one $a$ would give $a = e$.
 
@@ -33,3 +33,8 @@ requires:
 - atom: grp.foundations.cancellation-left
   capability: apply
   reason: Rules out the nonidentity element as its own square.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooCyclicGroupsAndIntegers1/Two.lean
+  declaration: Arche.Lessons.Astra.ZooCyclicGroupsAndIntegers1.Two.by_cancel
+  scope: For arbitrary groups of order two, derives the table by cancellation and constructs the isomorphism matching
+    the identities and other elements, including to additive Z/2.

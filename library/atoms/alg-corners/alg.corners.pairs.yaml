@@ -1,0 +1,27 @@
+id: alg.corners.pairs
+kind: statement
+cluster: alg-corners
+status: draft
+title: When two places at a time are enough
+gist: A class described by equations has a term that returns the majority of three entries exactly if every subalgebra
+  of a finite product is known from its projections to two places.
+body: |-
+  For a variety $\mathcal V$ the following are equivalent.
+
+  (a) There is a term $m(x,y,z)$ such that the identities
+  $$m(x,x,y)\approx m(x,y,x)\approx m(y,x,x)\approx x$$
+  hold in $\mathcal V$. It is called a *majority term*.
+
+  (b) Let $n\ge2$, let $A_1,\dots,A_n$ belong to $\mathcal V$, let $R$ be a subalgebra of $A_1\times\dots\times A_n$, and let $a\in A_1\times\dots\times A_n$. If for all $i<j$ there is a member of $R$ that agrees with $a$ at the places $i$ and $j$, then $a\in R$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: alg.universal.free
+  capability: read
+  reason: The free algebra on two letters.
+relations:
+- relation: contrasts-with
+  target: alg.corners.rectangles
+  reason: There p returns the entry that stands alone, if the two equal ones are neighbours.

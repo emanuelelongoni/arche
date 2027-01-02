@@ -12,3 +12,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The question asks when $G\times H$ is solvable.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Solvability of $G\times H$, $G$ and $H$ is the property being characterized.

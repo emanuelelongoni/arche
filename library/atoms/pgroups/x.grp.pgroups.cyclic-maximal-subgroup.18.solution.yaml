@@ -19,6 +19,16 @@ references:
 - grp.pgroups.order-p-cubed-models
 - grp.pgroups.units-mod-prime-power.proof-binomial-expansion-of-1-plus-p
 - tech.expand-one-plus-nilpotent-binomially
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: It places the residue of $5$ among the invertible residues modulo $64$, so its multiplicative order is an element order.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: It makes the order the least positive exponent, which is the number being determined.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: From $5^{16}\equiv1$ and $5^8\equiv33\not\equiv1\pmod{64}$ it yields that the order divides $16$ but not $8$, hence is $16$.
 annotations:
   technique_note:
   - '[[tech.expand-one-plus-nilpotent-binomially]]: $5 = 1 + 4$ is raised to a power by expanding, and

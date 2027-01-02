@@ -32,6 +32,14 @@ source:
   original: true
 references: []
 proves: ana.fourier-pointwise.uniqueness
+techniques:
+- atom: tech.guess-where-it-is-forbidden
+  citation: The series is integrated twice term by term, though it is known to converge only at each point. The
+    result $F$ should have second derivative $0$. Its second difference quotients do tend to $0$, so $F$ is a line.
+  distance: 2
+  span:
+  - s2
+  - s4
 requires:
 - atom: ana.fourier-pointwise.second-differences
   capability: apply

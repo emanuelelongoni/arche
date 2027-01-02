@@ -28,3 +28,11 @@ requires:
   capability: interpret
   reason: Use the definitions of span, independence and unique basis coordinates to count the forbidden choices
     at each step.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinBasics/CountTuples.lean
+  declaration: Arche.Lessons.CertFour.LinBasics.CountTuples.count
+  scope: 'For a finite field F with q = Nat.card F and 0 <= k <= n: the number of linearly independent k-tuples
+    in F^n is the product over i < k of q^n - q^i (in the natural numbers, where no subtraction is cut off). As
+    in the atom: an independent tuple extended by v is independent exactly when v avoids the span (both directions
+    proved from relations), the span has q^i elements by the bijection with coefficients, so there are q^n - q^i
+    extensions, and induction on k multiplies the choices. Mathlib''s own count card_linearIndependent is not used.'

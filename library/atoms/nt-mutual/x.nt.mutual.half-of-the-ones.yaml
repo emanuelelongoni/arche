@@ -1,0 +1,26 @@
+id: x.nt.mutual.half-of-the-ones
+kind: problem
+cluster: nt-mutual
+status: draft
+title: How often the symbol is wrong
+gist: For a product of two odd primes find the share of the classes with symbol one that are squares.
+body: |-
+  Let $p$ and $q$ be different odd primes, and let $n=pq$.
+
+  (a) For how many classes $a$ modulo $n$ is $\bigl(\frac an\bigr)=1$?
+
+  (b) How many of these classes are squares modulo $n$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.reciprocity.jacobi-symbol
+  capability: read
+  reason: The symbol for a composite modulus is a product.
+exercises:
+- atom: grp.products.crt-congruences
+  capability: apply
+cue: hinted
+difficulty:
+- length

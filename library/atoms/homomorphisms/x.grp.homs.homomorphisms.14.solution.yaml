@@ -50,6 +50,40 @@ references:
 - tech.compute-with-central-commutators
 - tech.search-the-small-groups-first
 - tech.tabulate-and-guess
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Every part asks whether the map $p_k\colon G\to G$ preserves products, so the defining condition for a homomorphism is used throughout.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The orders $1,2,3$ of the elements of $S_3$, the order $9$ of $a=(1,0)$ and the order $3$ of $b=(0,1)$ in $M$ are read with this definition.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: In (b), the sheet supplies the elements $t=(1\,2)$, $u=(1\,3)$ and the product $tu=(1\,3\,2)$ used in the table.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: In (c), cancelling $a$ on the left in $abab=aabb$ is used to pass toward $ba=ab$.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: In (c), cancelling $b$ on the right after the left cancellation completes the step from $abab=aabb$ to $ba=ab$.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: Part (d) uses that every element of $D_4$ satisfies $x^4=e$ and that $D_4$ is non-abelian.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The deductions from $x^6=e$ that $p_k$ depends only on $k$ modulo $6$, and the analogous reduction modulo $4$, use the addition of integer exponents.
+- atom: nt.division.congruence
+  capability: apply
+  reason: Well-definedness of the product $(i,j)(i',j')=(i+4^j i',\ j+j')$ uses that congruence modulo $9$ respects sums and products, together with $4^3=64\equiv1\pmod 9$.
+- atom: grp.homs.inversion-automorphism
+  capability: apply
+  reason: 'The converse in (a), the exclusion of $p_{-1}$ in (b), and the exclusion of $p_3$ in (d) use part 1: inversion is an automorphism, hence a homomorphism, only when the group is abelian.'
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: Part (d) uses the multiplication and elements of $Q_8$ to see that every element satisfies $x^4=e$.
+- atom: grp.zoo.q8-hamiltonian
+  capability: apply
+  reason: Part (d) uses that $Q_8$ is not abelian, so $p_2$ is not a homomorphism by (c).
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]] in (b) and (d); [[tech.search-the-small-groups-first]] in (d), testing

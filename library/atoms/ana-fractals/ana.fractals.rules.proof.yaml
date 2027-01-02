@@ -25,6 +25,22 @@ source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
 references: []
+requires:
+- atom: ana.fractals.measure
+  capability: read
+  reason: All five parts work with the definitions of $s$-dimensional Hausdorff measure, coverings and the dimension of a set.
+- atom: ana.line.supremum
+  capability: apply
+  reason: Choosing coverings whose sums exceed the truncated Hausdorff measure by prescribed small amounts uses the infimum property of that measure.
+- atom: ana.measure.space
+  capability: read
+  reason: The comparison with the volume of a ball uses monotonicity and subadditivity of the measure for coverings by the sets $U_i$.
+- atom: ana.lebesgue.existence
+  capability: apply
+  reason: The volume of a cube and the comparison between the volume of a ball and the volumes of balls covering it rely on Lebesgue measure having the stated box volumes.
+- atom: ana.lebesgue.linear
+  capability: apply
+  reason: The formula for the volume of a ball of radius $|U_i|$ as a constant times $|U_i|^d$ uses that scaling space multiplies volume by the scale raised to the power $d$.
 proves: ana.fractals.rules
 parts:
 - id: idea

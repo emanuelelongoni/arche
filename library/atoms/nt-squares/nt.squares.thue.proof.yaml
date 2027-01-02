@@ -20,6 +20,16 @@ source:
   path: docs/commissions/atoms-2026-12/b-number-theory.md
   original: true
 references: []
+requires:
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: Because $(k+1)^2>n$, two of the pairs $(i,j)$ have the same remainder modulo $n$ by the pigeonhole principle.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The number of available pairs $(i,j)$ is counted as $(k+1)^2$ from the $k+1$ choices in each coordinate.
+- atom: nt.division.congruence
+  capability: apply
+  reason: The congruence $i-aj\equiv i'-aj'\pmod n$ is rearranged to $x\equiv ay\pmod n$ for $x=i-i'$ and $y=j-j'$.
 proves: nt.squares.thue
 parts:
 - id: idea
@@ -45,6 +55,19 @@ hypotheses:
   - s1
   - s2
   note: It need not be prime to $n$.
+techniques:
+- atom: tech.more-things-than-places
+  citation: There are $(k+1)^2>n$ pairs $(i,j)$ of numbers from $0$ to $k$, but only $n$ remainders of $i-aj$. So
+    two different pairs give the same remainder.
+  distance: 1
+  span:
+  - s1
+- atom: tech.look-at-the-difference
+  citation: Two small pairs give the same remainder of $i-aj$ modulo $n$. Their difference $(x,y)$ then satisfies
+    $x\equiv ay$, and it is still small.
+  distance: 1
+  span:
+  - s2
 lean:
   path: lean/Arche/Lessons/SumsOfSquares/Thue.lean
   declaration: Arche.Lessons.SumsOfSquares.Thue.thue

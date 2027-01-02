@@ -1,0 +1,61 @@
+id: x.logic.truth.root-of-two.solution
+kind: solution
+cluster: logic-truth
+status: draft
+title: Whole at one place only
+gist: Polynomials with real coefficients and a whole constant term obey all rules, and the root of two times X is
+  among them.
+body: |-
+  *The answer*
+
+  (a) The world of the polynomials with whole coefficients. (b) The world of the polynomials with real coefficients whose constant term is whole.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. In the structure $P$ of [[logic.truth.eg-even-or-odd]] the counting rules hold and $\varepsilon$ is false. And $\rho$ is true there. If $p\cdot p=2q\cdot q$ with $q\ne0$, then the leading coefficients $a$ of $p$ and $b$ of $q$ would be positive whole numbers with $a^2=2b^2$. There are none. So by [[logic.sentences.soundness]] $\varepsilon$ cannot be derived.
+
+  *Step 2.* Let $Q$ consist of $0$ and of all polynomials in $X$ with real coefficients whose leading coefficient is positive and whose constant term is a whole number. With $+$, $\cdot$ and $<$ as in $P$ the counting rules hold in $Q$. The constant term of a sum, a difference or a product is the sum, the difference or the product of the constant terms, so it is whole. The rest is as in $P$. For the last rule note that a constant in $Q$ is a whole number.
+
+  *Step 3.* Part (b) holds. In $Q$ the sentence $\varepsilon$ is true. Let $p\in Q$ have the constant term $n$, and let $r\in\{0,1\}$ with $n-r$ even. Then $q=\frac12(p-r)$ has a whole constant term. If $p$ is no constant, $q$ has a positive leading coefficient. If $p=n$, then $q=\frac{n-r}2\ge0$. So $q\in Q$ and $p=q+q+r$. But $\rho$ is false in $Q$. Take $x=\sqrt2\,X$ and $y=X$. Both lie in $Q$, $y\ne0$, and $x\cdot x=2X^2=y\cdot y+y\cdot y$. $\blacksquare$
+
+  *Remarks*
+
+  The usual proof that $\sqrt2$ is no fraction first cancels until one of the two numbers is odd. In $Q$ this never ends, since $X$ can be halved for ever.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.logic.truth.root-of-two
+requires:
+- atom: logic.truth.eg-even-or-odd
+  capability: apply
+  reason: The polynomials with whole coefficients.
+- atom: logic.sentences.soundness
+  capability: apply
+  reason: One structure is enough.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The first world
+- id: s2
+  output: Let $Q$ consist of $0$ and of all polynomials in $X$ with real coefficients whose leading coefficient
+    is positive and whose constant term is a whole number.
+  title: The second world
+- id: s3
+  output: Part (b) holds.
+  title: Even or odd, and a fraction
+lean:
+  path: lean/Arche/Lessons/Next/N8Truth/RootOfTwo.lean
+  declaration: Arche.Lessons.Next.N8Truth.RootOfTwo.root_of_two
+  scope: 'Parts (a) and (b) with both sentences written as formulas, and their truth in ℕ, which the problem asserts.
+    (a) in the structure P of the example, by the leading coefficients; that a² = 2b² has no solution in whole numbers
+    with b ≠ 0 is taken from Mathlib''s irrationality of √2, as the prose takes it as known. (b) in the structure
+    Q of real polynomials with whole constant term: the counting rules by the same general theorem as for P, q =
+    (p - r)/2 for even or odd, and x = √2·X, y = X. The remark on cancelling for ever is not formalised.'

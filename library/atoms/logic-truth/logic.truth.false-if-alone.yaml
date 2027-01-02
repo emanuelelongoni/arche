@@ -1,0 +1,22 @@
+id: logic.truth.false-if-alone
+kind: refuted-claim
+cluster: logic-truth
+status: draft
+title: Do the axioms about if give every law about if?
+gist: It is claimed that every true sentence made with if alone follows from the two axioms that speak of if alone.
+body: |-
+  Let $A$ be a tautology in which only $\to$ occurs. Then $A$ can be derived from the axioms
+
+  (1) $A\to(B\to A)$,
+
+  (2) $(A\to(B\to C))\to((A\to B)\to(A\to C))$
+
+  with the rule "from $B$ and $B\to C$ get $C$".
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.models.propositional
+  capability: read
+  reason: The axioms and the rule.

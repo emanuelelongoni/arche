@@ -14,3 +14,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The groups in the question are built from the symmetric group $S_3$ on three letters, whose permutations determine its subgroups and order.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $S_3 \times S_3$ is the direct product in which subgroups of the form $A \times B$ are named.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question asks for a Sylow $2$-subgroup containing the chosen subgroup and for the numbers of Sylow $2$- and $3$-subgroups.

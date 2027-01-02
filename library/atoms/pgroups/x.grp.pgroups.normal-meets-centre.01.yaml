@@ -14,3 +14,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $G$ is the direct product $C_2\times D_4$, so its elements are pairs.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The task uses the centre $Z(G)$ and the stated four central elements.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: The question asks for all minimal normal subgroups of $G$.

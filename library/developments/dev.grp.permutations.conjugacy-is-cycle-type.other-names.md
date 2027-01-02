@@ -5,6 +5,8 @@ status: draft
 commission: the reading "when-two-permutations-conjugate" of the inquiry "cycles" in docs/proposals/levels (issue 1572)
 checks: dev.grp.permutations.conjugacy-is-cycle-type.other-names/checks/
 mathematics: dev.grp.permutations.conjugacy-is-cycle-type.other-names/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -76,6 +78,8 @@ Now read downwards: let $\sigma$ send $1$ to $0$, $2$ to $1$, $4$ to $2$, and so
 [^clara]: ![clara]
   The two cycles of the shuffle. Outside stand Anna's numbers, inside Clara's. The two places that stay are not drawn.
 
+::live grp-permutations/rename
+
 Nothing in this was special about the shuffle.
 
 :::atom grp.permutations.conjugacy-is-cycle-type | Conjugate means equal in shape
@@ -146,6 +150,8 @@ In $36$ as well. Each way to spell her permutation $\rho$, written under Anna's,
 
 The same $z$ appeared in both counts: *(how many are conjugate to $\tau$) times (how many commute with $\tau$) is $n!$*. In every finite group the two numbers have [the order of the group as their product](/read/dev.grp.actions.orbit-counting.conjugates). For $S_n$ one can see why. The $n!$ renamings of $\tau$ are shared out evenly among the permutations of its shape: each is reached by $z$ of them, as we saw for Clara.
 
+::live grp-permutations/rename show=unnoticed
+
 ::drills count
 
 ## Six cables
@@ -175,7 +181,7 @@ $$(SPS^{-1})(SQS^{-1}) = S\,(PQ)\,S^{-1} .$$
 
 The cables cancel in the middle, as they did in our proof. So the shape of the product does not depend on the cables. And it is not always the same: for different positions of the wheels $PQ$ can have different shapes. So the shape says something about the wheels alone, whatever the cables are.
 
-How could one know $PQ$ from the messages? Each message began with three letters that had been enciphered twice, one after the other. So the first and the fourth letter of the message came from the same unknown letter, and so did the second and the fifth, and the third and the sixth. From about eighty messages of one day one could read off the products for these three pairs of positions. The Polish mathematicians had made a catalogue of the three shapes for all positions of the wheels, and in it they looked up the three shapes of the day.
+How could one know $PQ$ from the messages? Each message began with three letters that had been enciphered twice, one after the other. So the first and the fourth letter of the message came from the same unknown letter, and so did the second and the fifth, and the third and the sixth. On one day all operators began this with the wheels in the same position and with the same cables, so the same six permutations acted on these letters in every message. From about eighty messages of one day one could read off the products for these three pairs of positions. The Polish mathematicians had made a catalogue of the three shapes for all positions of the wheels, and in it they looked up the three shapes of the day.
 
 :::note
 *Ask what cancels.* When something unknown is done before and undone after, multiply two such things. The unknown disappears between them.

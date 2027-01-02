@@ -7,7 +7,7 @@ body: |-
 
   *The list.* The elements of order $2$ are $a$, $b^2$, $ab^2$ (Exercise 1), giving three subgroups of order $2$. The elements of order $4$ are $b, b^3, ab, ab^3$, giving two cyclic subgroups of order $4$, $\langle b \rangle = \lbrace e, b, b^2, b^3 \rbrace$ and $\langle ab \rangle = \lbrace e, ab, b^2, ab^3 \rbrace$. A non-cyclic subgroup of order $4$ consists of $e$ and three elements of order $2$, and there are exactly three, giving $\Omega$. With $\lbrace e \rbrace$ and $G$ that is eight.
 
-  *Four are fully invariant.* $\langle b^2 \rangle = \lbrace x^2 : x \in G \rbrace$, since $(a^i b^j)^2 = b^{2j}$; so it is $G^2$ and fully invariant ([[grp.homs.power-subgroup-fully-invariant]]). $\Omega = \lbrace x : x^2 = e \rbrace$ is fully invariant by part 3 of [[grp.homs.centre-characteristic]] and the remark after Proof A. $\lbrace e \rbrace$ and $G$ are fully invariant in any group. Fully invariant subgroups are characteristic.
+  *Four are fully invariant.* $\langle b^2 \rangle = \lbrace x^2 : x \in G \rbrace$, since $(a^i b^j)^2 = b^{2j}$; so it is $G^2$ and fully invariant ([[grp.homs.power-subgroup-fully-invariant]]). $\Omega = \lbrace x : x^2 = e \rbrace$ is fully invariant by part 3 of [[grp.homs.centre-characteristic]] and the remark after the direct proof. $\lbrace e \rbrace$ and $G$ are fully invariant in any group. Fully invariant subgroups are characteristic.
 
   *The other four move.* A homomorphism out of $G$ may be given by images $\alpha$ of $a$ and $\beta$ of $b$ that commute and satisfy $\alpha^2 = \beta^4 = e$. The rule $a \mapsto a$, $b \mapsto ab$ gives an endomorphism whose image contains $a$ and $ab$, hence $b$, so it is onto and therefore bijective: an automorphism. It carries $\langle b \rangle$ to $\langle ab \rangle$, and $\langle ab \rangle$ to $\langle a \cdot ab \rangle = \langle b \rangle$. The rule $a \mapsto ab^2$, $b \mapsto b$ is an automorphism in the same way (its image contains $b$ and $ab^2$, hence $a$), and carries $\langle a \rangle$ to $\langle ab^2 \rangle$, and $\langle ab^2 \rangle$ to $\langle ab^2 \cdot b^2 \rangle = \langle a \rangle$. So none of these four subgroups is characteristic.
 source:
@@ -27,6 +27,46 @@ references:
 - grp.homs.power-subgroup-fully-invariant
 - tech.describe-by-an-invariant-property
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: x.grp.homs.characteristic-subgroups.01.solution
+  capability: apply
+  reason: The lists of elements of order $2$ and order $4$ in $C_2\times C_4$, namely $a$, $b^2$, $ab^2$ and $b$, $b^3$, $ab$, $ab^3$, are taken from Exercise 1.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The calculation $(a^i b^j)^2=b^{2j}$ uses componentwise multiplication in the direct product.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: A non-cyclic subgroup of order $4$ consists of $e$ and three elements of order $2$, as the classification of groups of order $4$ shows.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Elements of order $4$ give cyclic subgroups of order $4$, and elements of order $2$ give subgroups of order $2$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange limits the possible subgroup orders, so the count of eight subgroups is complete.
+- atom: grp.homs.power-subgroup-fully-invariant
+  capability: apply
+  reason: The description $\langle b^2\rangle$ as the set of $x^2$ with $x\in G$ exhibits it as $G^2$, which is fully invariant.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Deciding that the remaining four subgroups are not characteristic uses the definition of a characteristic subgroup.
+- atom: grp.homs.fully-invariant-subgroup
+  capability: read
+  reason: The conclusion that fully invariant subgroups are characteristic uses the definition of full invariance.
+- atom: grp.products.homs-out-of-product
+  capability: apply
+  reason: A homomorphism out of $G$ is specified by the images $\alpha$ and $\beta$ of $a$ and $b$ that commute.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: The rules sending $a$ to $a$ and $b$ to $ab$ are defined on cyclic factors by prescribed generator images satisfying $\alpha^2=\beta^4=e$.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The image contains $a$ and $ab$, hence $b$, and being a subgroup it must therefore be all of $G$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: Once the endomorphism of the finite group $G$ is onto, the finite-set criterion makes it bijective and hence an automorphism.
+- atom: grp.homs.centre-characteristic.proof-push-the-property
+  capability: apply
+  reason: For $\Omega=\{x\in G:x^2=e\}$ the proof gives $f(x)^2=f(x^2)=e$ for every endomorphism $f$ and notes that bijectivity was never used, so $\Omega$ is fully invariant.
 annotations:
   technique_note:
   - '[[tech.describe-by-an-invariant-property]], [[tech.pin-down-a-map-by-generator-images]].'

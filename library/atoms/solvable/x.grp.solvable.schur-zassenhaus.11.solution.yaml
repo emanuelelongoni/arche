@@ -15,16 +15,50 @@ source:
 solves: x.grp.solvable.schur-zassenhaus.11
 techniques:
 - atom: tech.drop-a-hypothesis
-  citation: '[[tech.drop-a-hypothesis]]: running Proof A without coprimality shows the one line that needs
+  citation: '[[tech.drop-a-hypothesis]]: running the averaging proof without coprimality shows the one line that needs
     it.'
 references:
 - grp.solvable.false-complements-conjugate-without-coprimality
 - grp.solvable.false-normal-subgroup-has-complement
 - grp.solvable.schur-zassenhaus-abelian-case
 - tech.drop-a-hypothesis
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: It supplies an element of order $p$ in $N$ when a prime $p$ divides both $m$ and $|N|$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It shows that an element of order $p$ is sent to $e$ by $n\mapsto n^m$ when $p$ divides $m$.
+- atom: grp.foundations.integer-powers
+  capability: apply
+  reason: It supplies the meaning of $n\mapsto n^m$ and of $m$-th roots used in the calculation.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: A non-injective map on the finite group $N$ cannot be onto, so the power map is not a bijection.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It bounds the possible element orders in $N$ and supports the coprimality test for $n\mapsto n^m$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: In $C_4$ it makes $N$ the only subgroup of order $2$, so no distinct complement exists.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: It makes the cyclic group $C_4$ abelian, hence its subgroup $N$ abelian.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: It makes $N$ normal in $C_4$, so the counterexample meets the normal hypothesis.
+- atom: grp.products.complement
+  capability: apply
+  reason: It defines what it means for $N$ to have no complement.
+- atom: grp.products.section-of-quotient-map
+  capability: apply
+  reason: The chosen values $s(N)=0$ and $s(1+N)=1$ are exactly the section used in the counterexample.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The notations $N$ and $1+N$ in $C_4$ are cosets in the quotient by $N$.
 annotations:
   technique_note:
-  - '[[tech.drop-a-hypothesis]]: running Proof A without coprimality shows the one line that needs it.'
+  - '[[tech.drop-a-hypothesis]]: running the averaging proof without coprimality shows the one line that needs it.'
   related_uses:
   - '[[grp.solvable.false-normal-subgroup-has-complement]]; [[grp.solvable.false-complements-conjugate-without-coprimality]],
     where the same root fails in Step 8.'

@@ -25,6 +25,22 @@ source:
   last: 243
 references:
 - grp.pgroups.false-index-two-cyclic-outside-2-groups
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis is that $G$ has a cyclic subgroup of index $p$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The classification applies to groups that contain a large cyclic subgroup.
+- atom: grp.pgroups.modular-group
+  capability: read
+  reason: The group $M_{p^n}$ is the only possibility for odd $p$ and one of the four for $p = 2$ and $n \ge 4$.
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: read
+  reason: It defines the dihedral, generalised quaternion and semidihedral groups that complete the list for $p = 2$.
+- atom: grp.pgroups.cyclic-index-p-normal-form
+  capability: state
+  reason: The table describes each group by the data $(r, s)$ modulo $p^{n-1}$ whose meaning this theorem fixes.
 relations:
 - relation: generalises
   target: grp.classification.nonabelian-order-8

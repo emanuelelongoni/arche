@@ -1,0 +1,25 @@
+id: logic.compact.commutative
+kind: statement
+cluster: logic-compact
+status: draft
+title: Commutative groups pass the test
+gist: In a commutative group without elements of finite order a good choice of signs can be continued to one more
+  element.
+body: |-
+  Let $G$ be a commutative group, written with $+$, in which only $0$ has finite order.
+
+  (a) Let $h_1,\ldots,h_k\in G$ be such that no sum of one or more of them, with repetitions allowed, is $0$. Let $g\ne0$ be an element of $G$. Then the same holds for $h_1,\ldots,h_k,g$ or for $h_1,\ldots,h_k,-g$.
+
+  (b) There is a total order on $G$ for which $x<y$ implies $g+x<g+y$ for all $g$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.compact.signs
+  capability: apply
+  reason: The test by signs.
+relations:
+- relation: specialises
+  target: logic.models.ordered-groups
+  reason: Part (b) there, with a proof that does not use the structure of finitely generated groups.

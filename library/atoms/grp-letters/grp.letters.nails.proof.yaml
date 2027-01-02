@@ -1,0 +1,42 @@
+id: grp.letters.nails.proof
+kind: proof
+cluster: grp-letters
+status: draft
+title: A new nail and its commutator
+gist: At the three places where the parts of the new word meet stands the new letter, so nothing cancels, and without
+  any one letter one of the two parts of a commutator is the identity.
+body: |-
+  *The argument*
+
+  *Step 1.* We show (a) by induction on $n$. The word $w_1=x_1$ is reduced, and its length is $1=3\cdot1-2$. Let the claim hold for $n$. The words $w_n$ and $w_n^{-1}$ are reduced, not empty, and do not contain $x_{n+1}$. So in $w_nx_{n+1}w_n^{-1}x_{n+1}^{-1}$ no letter stands beside its inverse. The word is reduced, and its length is $2(3\cdot2^{n-1}-2)+2=3\cdot2^n-2$. A reduced word that is not empty is not $e$ by [[grp.free.reduced-words-form-a-group]].
+
+  *Step 2.* We show (b) by induction on $n$. For $n=1$ the word $x_1$ goes to $e$. Let the claim hold for $n$, and let $f$ be the homomorphism of $F_{n+1}$ that sends $x_i$ to $e$ and fixes the other letters ([[grp.free.universal-property]]). If $i=n+1$, then $f(w_n)=w_n$ and $f(w_{n+1})=w_n\,e\,w_n^{-1}\,e=e$. If $i\le n$, then $f(w_n)=e$ by the claim for $n$, because $w_n$ contains only the first $n$ letters. So $f(w_{n+1})=e\,x_{n+1}\,e\,x_{n+1}^{-1}=e$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.letters.nails
+requires:
+- atom: grp.free.reduced-words-form-a-group
+  capability: apply
+  reason: Different reduced words are different elements.
+- atom: grp.free.universal-property
+  capability: apply
+  reason: The homomorphisms are given by the images of the letters.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We show (a) by induction on $n$.
+  title: The word is reduced
+- id: s2
+  output: We show (b) by induction on $n$.
+  title: One letter disappears
+lean:
+  path: lean/Arche/Lessons/Next/N2Letters/Nails.lean
+  declaration: Arche.Lessons.Next.N2Letters.Nails.nails
+  scope: 'Both parts of grp.letters.nails for every number n + 1 ≥ 1 of nails, by the two inductions of the prose:
+    the word is reduced, has length 3·2^n − 2 and is not e, and it becomes e when any one letter is sent to e. The
+    words are lists of letters, with the numbers 0 to n for the letters. The example w3 of length 10 is included.
+    That a non-empty reduced word is not e is taken from Mathlib, as the prose cites it.'

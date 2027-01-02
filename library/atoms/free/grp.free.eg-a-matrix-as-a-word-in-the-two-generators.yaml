@@ -15,9 +15,25 @@ body: |-
 
   This is an alternating product of ten factors, the image under $f$ of the reduced sequence $[s, u, s, u^2, s, u, s, u, s, u^2]$, and by the theorem it is the only way to write $\overline{M}$ as such a product. In $SL_2(\mathbb{Z})$ itself, $SU = -T$ and $SU^2 = -L$, so the product of the ten matrices is $(-1)^5 M = -M$, and $M = S^2 \cdot SU \cdot SU^2 \cdot SU \cdot SU \cdot SU^2$.
 
-  A product of $T$'s and $L$'s with positive exponents corresponds to an alternating word with no cancellation at all. That is the observation behind Proof B.
+  A product of $T$'s and $L$'s with positive exponents corresponds to an alternating word with no cancellation at all. That is the observation behind the non-negative-matrix proof.
 source:
   path: lessons/groups/free/12-ping-pong.md
   first: 664
   last: 678
 references: []
+requires:
+- atom: grp.linear.sl2-over-the-integers
+  capability: read
+  reason: The matrix $M$ and the row operations take place in the integer group $SL_2(\mathbb{Z})$.
+- atom: grp.linear.eg-euclid-on-a-matrix-of-sl2-z
+  capability: read
+  reason: The row subtractions are the Euclidean reduction written with the elementary matrices $T$ and $L$.
+- atom: grp.free.psl2z-is-free-product
+  capability: apply
+  reason: Passing to $PSL_2(\mathbb{Z})$ and the uniqueness of the reduced sequence $[s,u,s,u^2,s,u,s,u,s,u^2]$ use the free-product theorem for $PSL_2(\mathbb{Z})$.
+- atom: grp.free.free-product
+  capability: read
+  reason: The list $[s,u,s,u^2,s,u,s,u,s,u^2]$ is treated as a reduced sequence, so the definition of reduced sequences is used.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The bars in $\overline{T}$ and $\overline{M}$ denote cosets in the quotient group $PSL_2(\mathbb{Z})$.

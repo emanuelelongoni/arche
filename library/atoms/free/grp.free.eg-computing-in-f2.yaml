@@ -16,3 +16,16 @@ source:
   first: 378
   last: 387
 references: []
+requires:
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The cancellations of $a^{-1} a$ and $b b^{-1}$ and the formal inverses of $u$ and $v$ use inverse pairs and reduced words.
+- atom: grp.free.reduced-product-length
+  capability: apply
+  reason: The calculation $3 + 4 - 2 \cdot 2 = 3$, with cancelled block $c = b a^{-1}$, is an application of the theorem on cancellation at the junction.
+- atom: grp.free.homs-from-a-free-group
+  capability: apply
+  reason: Defining $f$ by its values on $a$ and $b$ and evaluating it on products rests on the theorem on homomorphisms out of a free group.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The verification that the image of the product agrees with the product of the images, and that a nonidentity image of the commutator proves $ab \ne ba$, uses the defining properties of a homomorphism.

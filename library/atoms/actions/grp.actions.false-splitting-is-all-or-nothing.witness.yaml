@@ -15,3 +15,25 @@ source:
 refutes: grp.actions.false-splitting-is-all-or-nothing
 references:
 - grp.actions.class-splitting-in-normal-subgroup
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: It defines conjugacy classes, the objects whose splitting inside $N$ the counterexample describes.
+- atom: grp.zoo.dn-conjugacy-classes
+  capability: apply
+  reason: It gives the class of $r^2$ in $D_6$ as $\lbrace r^2, r^4 \rbrace$.
+- atom: grp.actions.normal-subgroup-is-union-of-classes
+  capability: apply
+  reason: Since $N$ is made of the classes displayed in the witness, this criterion shows $N$ is normal in $D_6$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Index counts the left cosets of $N$ in $D_6$, and here there are $4$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem turns the orders of $D_6$ and its three-element subgroup $N$ into the index $4$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The subgroup $N = \langle r^2 \rangle$ is cyclic and therefore abelian, as the witness states.
+- atom: grp.cosets.class-of-central-element
+  capability: apply
+  reason: In the abelian $N$, the elements $r^2$ and $r^4$ each commute with every element, so their classes in $N$ are singletons.

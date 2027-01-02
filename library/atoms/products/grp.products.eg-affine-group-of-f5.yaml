@@ -18,3 +18,25 @@ references:
 - grp.products.affine-group-classes
 - grp.products.holomorph-of-cyclic
 - grp.zoo.f20
+requires:
+- atom: grp.products.affine-group
+  capability: read
+  reason: The example studies the affine group $\operatorname{Aff}(\mathbb{F}_5)$ of maps of the line over $\mathbb{F}_5$.
+- atom: grp.products.affine-group-classes
+  capability: apply
+  reason: The class decomposition $20 = 1 + 4 + 5 + 5 + 5$ and the class description come from this theorem.
+- atom: grp.cosets.class-of-central-element
+  capability: apply
+  reason: Because the identity is alone in its class, the example concludes that the centre is trivial.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The example states that the derived subgroup is $T$, the translation subgroup of order $5$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The maps with multiplier $\pm 1$ form a subgroup that the example identifies as a copy of $D_5$.
+- atom: grp.products.holomorph-of-cyclic
+  capability: apply
+  reason: The example identifies the whole affine group as the holomorph of $C_5$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The identification with the holomorph uses that $\mathbb{F}_5^\times$ is the whole automorphism group of the additive group of $\mathbb{F}_5$.

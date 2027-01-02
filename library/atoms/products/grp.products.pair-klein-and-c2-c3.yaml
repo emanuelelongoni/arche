@@ -37,3 +37,22 @@ references:
 - grp.homs.homs-between-cyclic
 - grp.products.aut-of-product-factorwise
 - grp.products.endomorphisms-as-matrices
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: Both cases write elements as pairs in $C_2\times C_2$ or $C_2\times C_3$ and use their coordinate factors.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The arrays record automorphisms, and the comparison counts and classifies them.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: A homomorphism is fixed by $\varphi(e_1)$ and $\varphi(e_2)$, and in Case 2 by the images of $(1,0)$ and $(0,1)$.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: In $C_2\times C_3$ the coordinate orders single out $(1,0)$ as the only element of order $2$ and $(0,1),(0,2)$ as the elements of order $3$.
+- atom: grp.homs.automorphisms-permute-classes
+  capability: apply
+  reason: An automorphism preserves the order of every element, which limits its images in $C_2\times C_3$.
+- atom: grp.homs.homs-between-cyclic
+  capability: apply
+  reason: The off-diagonal entries are homomorphisms $C_3\to C_2$ and $C_2\to C_3$, and both are trivial.

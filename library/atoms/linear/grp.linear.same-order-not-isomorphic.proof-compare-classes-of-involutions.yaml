@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  **Proof A that $PSL_3(\mathbb{F}_4) \not\cong A_8$: one class of elements of order $2$ against two.**
+  **Proof that $PSL_3(\mathbb{F}_4) \not\cong A_8$: one class of elements of order $2$ against two.**
 
   *Idea.* An isomorphism carries conjugacy classes to conjugacy classes and preserves orders, so the number of classes of elements of order $2$ is an invariant ([[tech.distinguish-by-an-invariant]]). In characteristic $2$ an element of order $2$ of $SL_3$ is a transvection, and those are all conjugate.
 
@@ -61,8 +61,8 @@ annotations:
   - '[[grp.linear.transvection-properties]], [[grp.linear.transvections-conjugate]], [[grp.linear.centre-of-gl]],
     [[grp.linear.order-of-sl]], [[grp.linear.psl-simple]], [[grp.permutations.an-simple]], [[grp.permutations.conjugacy-is-cycle-type]].'
   packaging:
-  - Direct. The counts $315$ and $210 + 105$ of statement 2 are not needed for this proof; the count in
-    $PSL_3(\mathbb F_4)$ is derived in Proof B.
+  - Direct. The counts $315$ and $210 + 105$ of statement 2 are not needed for this proof; the count in $PSL_3(\mathbb
+    F_4)$ is derived in the order-6 proof.
 requires:
 - atom: grp.linear.orders-of-simple-psl
   capability: apply
@@ -75,8 +75,7 @@ requires:
   reason: Bound the rank of the square-zero part of the lifted involution by its kernel dimension.
 - atom: grp.linear.transvection-properties
   capability: apply
-  reason: Identify a lift as a transvection by its rank-one square-zero part and order two in characteristic
-    two.
+  reason: Identify a lift as a transvection by its rank-one square-zero part and order two in characteristic two.
 - atom: grp.linear.eg-counting-transvections
   capability: apply
   reason: Obtain the total number of transvections from the vector and linear-form count.
@@ -86,3 +85,9 @@ requires:
 - atom: grp.permutations.conjugacy-is-cycle-type
   capability: apply
   reason: Use the two cycle types and an even conjugator to count the alternating group involution classes.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearExceptionalIsomorphisms1/Involutions.lean
+  declaration: Arche.Lessons.Astra.LinearExceptionalIsomorphisms1.Involutions.classes
+  scope: For any field of order four proves both group orders, identifies and counts projective involutions via
+    transvections, and separates their single conjugacy class of 315 from the two alternating classes of sizes 210
+    and 105. Includes nonisomorphism.

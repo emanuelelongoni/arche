@@ -17,7 +17,7 @@ body: |-
 
   So $K$ is an abelian group in which every element other than $e$ has order $p$: an elementary abelian $p$-group ([[grp.pgroups.elementary-abelian]]).
 
-  *Check against the examples.* For $S_n$ acting on $n$ points the hypothesis on the stabiliser holds, so a normal complement can exist only when $n$ is a prime power; this excludes $n = 6, 10, 12, \dots$ but not $n = 5, 7, 8, 9$, which Proof B of [[grp.products.point-stabiliser-normal-complement]] excludes with a finer argument using two fixed elements.
+  *Check against the examples.* For $S_n$ acting on $n$ points the hypothesis on the stabiliser holds, so a normal complement can exist only when $n$ is a prime power; this excludes $n = 6, 10, 12, \dots$ but not $n = 5, 7, 8, 9$, which the stabiliser proof of [[grp.products.point-stabiliser-normal-complement]] excludes with a finer argument using two fixed elements.
 source:
   path: lessons/groups/products/10-semidirect-families.md
   first: 1273
@@ -47,6 +47,37 @@ references:
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.frattini-argument
 - tech.pass-through-a-characteristic-subgroup
+requires:
+- atom: grp.products.semidirect-decomposition
+  capability: apply
+  reason: Step 1 uses $G = K \rtimes G_{x_0}$ and $K \cap G_{x_0} = \lbrace e \rbrace$ to show that $k \mapsto k(x_0)$ is a bijection from $K$ to $X$.
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: An element $h \in G_{x_0}$ fixes $x_0$, which gives $h k h^{-1}(x_0) = h(\beta(k))$ in Step 2.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality of $K$ is what allows conjugation by an element of $G_{x_0}$ to be restricted to an automorphism of $K$.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: The maps $\gamma_h$ in Step 2 are conjugations, hence automorphisms of $K$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Step 3 speaks of the common order of the elements of $K$ and of an element of order $p$.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: Because an automorphism preserves element order, Step 3 concludes that all elements of $K$ other than $e$ have one common order.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Cauchy's theorem supplies elements of prime order in $K$ and rules out two distinct prime divisors of $|K|$.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: Once $|K|$ is a prime power, Step 4 uses that $K$ has a nontrivial centre.
+- atom: grp.homs.centre-characteristic
+  capability: apply
+  reason: An automorphism of $K$ carries its centre to itself, so the conjugates of a central element remain central.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The conclusion that every element is central and hence that $K$ is abelian uses the definition of the centre $Z(K)$.
 annotations:
   technique_note:
   - '[[tech.frattini-argument]] in step 1; [[tech.act-on-normal-subgroup-by-automorphisms]] in steps 2

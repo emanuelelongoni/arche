@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-can-cancelled" of the inquiry "through-maps" in docs/proposals/levels, lane categories of docs/commissions/first-readings/README.md
 checks: dev.cat.cancel.iso-criteria.what-decides/checks/
 mathematics: dev.cat.cancel.iso-criteria.what-decides/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -16,6 +18,8 @@ Go on in this way. Suppose I tell you all the values at $1, 2, 3, \dots$ Then yo
 
 [^decide]: ![decide]
   Some positive fractions. You are told the values in the left column. The others follow. A gap stands where the fraction can be reduced.
+
+::live cat-cancel/told
 
 With an arbitrary function this would be absurd. Whoever knows the ages of the people whose names begin with A knows nothing about the others. What a part decides about the whole depends on which functions one admits. We shall see that this is an old friend in disguise: it is what becomes of "reaching everything" when one is no longer allowed to look at elements.
 
@@ -50,6 +54,8 @@ A map between sets is monic if and only if it is one-to-one.
 
 With numbers one *cancels* $3$ when one concludes $u = v$ from $3u = 3v$. A monic arrow is one that can be cancelled when it is done last.
 
+::live cat-cancel/probe show=mono
+
 :::pause
 And when it is done first? Suppose that $u \circ f = v \circ f$ implies $u = v$, for all sets $Y$ and all maps $u, v : B \to Y$. What does this say about a map $f : A \to B$ between sets?
 +++
@@ -72,6 +78,8 @@ A map between sets is epic if and only if it reaches every element.
 :::
 
 In words: $f$ is epic if an arrow out of $B$ is decided by what it does after $f$. The game with the fractions was of this kind, though not with sets and arbitrary maps. We shall come back to it.
+
+::live cat-cancel/probe show=epi
 
 ::drills cancel
 
@@ -137,7 +145,7 @@ What has become of blue and gold? One may still paint $\tfrac12$ gold. But the p
 So to be epic means that what one reaches is enough to decide the rest. For sets, nothing ever decides anything about another element. So there one has to reach everything. In other categories one has to look again.
 
 - A continuous function from the real numbers to the real numbers is decided [by its values at the fractions](/read/dev.top.base.construct.countable-lists). Here a small part is enough.
-- A linear map is decided by its values on [any set of vectors that spans the space](/read/dev.lin.bases.maps.any-values). But the image of a linear map is itself a subspace. If it spans the space, it is the space. So here again one has to reach everything.
+- The linear maps from a space to all other spaces are decided by their values on [a set of vectors](/read/dev.lin.bases.maps.any-values) exactly if this set spans the space. But the image of a linear map is itself a subspace. If it spans the space, it is the space. So here again one has to reach everything.
 - For groups the image $K$ of a homomorphism is closed under products and inverses. Do the elements of $K$ decide more than themselves? They do not: [for groups, epic arrows reach everything](/atom/cat.group.epis). But simple paint does not show it. One has to build [two homomorphisms that agree exactly on $K$][^cosets].
 
 [^cosets]: *The idea.* Let the group permute the left cosets of $K$, together with one more point that never moves. That is one homomorphism to a group of permutations. For the other, let this point and the coset $K$ first change places. An element $g$ acts in the same way both times exactly if $gK = K$, that is, if $g$ is in $K$.

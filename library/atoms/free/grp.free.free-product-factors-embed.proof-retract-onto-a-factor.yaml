@@ -3,7 +3,7 @@ kind: proof
 cluster: free
 status: draft
 body: |-
-  **Proof A of the theorem on the factors: map back onto a factor.**
+  **Proof of the theorem on the factors: map back onto a factor.**
 
   *Idea.* The identity of $G$ and the trivial homomorphism of $H$ are a pair of homomorphisms into $G$, so they combine to a homomorphism $P \to G$ that undoes $j_G$. A map with a left inverse is injective, and everything else is read off from this one homomorphism.
 
@@ -21,28 +21,22 @@ source:
 cited_uses:
 - atom: grp.cosets.normal-closure
   citation: '[[grp.free.free-product]], [[grp.free.free-product-unique]], [[grp.homs.quotient-universal-property]],
-    [[grp.cosets.normal-closure]], [[grp.products.direct-product]]; for the last sentence of statement
-    4, [[grp.free.free-product-normal-form]].'
+    [[grp.cosets.normal-closure]], [[grp.products.direct-product]]; for the last sentence of statement 4, [[grp.free.free-product-normal-form]].'
 - atom: grp.free.free-product
   citation: '[[grp.free.free-product]], [[grp.free.free-product-unique]], [[grp.homs.quotient-universal-property]],
-    [[grp.cosets.normal-closure]], [[grp.products.direct-product]]; for the last sentence of statement
-    4, [[grp.free.free-product-normal-form]].'
+    [[grp.cosets.normal-closure]], [[grp.products.direct-product]]; for the last sentence of statement 4, [[grp.free.free-product-normal-form]].'
 - atom: grp.free.free-product-normal-form
   citation: '[[grp.free.free-product]], [[grp.free.free-product-unique]], [[grp.homs.quotient-universal-property]],
-    [[grp.cosets.normal-closure]], [[grp.products.direct-product]]; for the last sentence of statement
-    4, [[grp.free.free-product-normal-form]].'
+    [[grp.cosets.normal-closure]], [[grp.products.direct-product]]; for the last sentence of statement 4, [[grp.free.free-product-normal-form]].'
 - atom: grp.free.free-product-unique
   citation: '[[grp.free.free-product]], [[grp.free.free-product-unique]], [[grp.homs.quotient-universal-property]],
-    [[grp.cosets.normal-closure]], [[grp.products.direct-product]]; for the last sentence of statement
-    4, [[grp.free.free-product-normal-form]].'
+    [[grp.cosets.normal-closure]], [[grp.products.direct-product]]; for the last sentence of statement 4, [[grp.free.free-product-normal-form]].'
 - atom: grp.homs.quotient-universal-property
   citation: '[[grp.free.free-product]], [[grp.free.free-product-unique]], [[grp.homs.quotient-universal-property]],
-    [[grp.cosets.normal-closure]], [[grp.products.direct-product]]; for the last sentence of statement
-    4, [[grp.free.free-product-normal-form]].'
+    [[grp.cosets.normal-closure]], [[grp.products.direct-product]]; for the last sentence of statement 4, [[grp.free.free-product-normal-form]].'
 - atom: grp.products.direct-product
   citation: '[[grp.free.free-product]], [[grp.free.free-product-unique]], [[grp.homs.quotient-universal-property]],
-    [[grp.cosets.normal-closure]], [[grp.products.direct-product]]; for the last sentence of statement
-    4, [[grp.free.free-product-normal-form]].'
+    [[grp.cosets.normal-closure]], [[grp.products.direct-product]]; for the last sentence of statement 4, [[grp.free.free-product-normal-form]].'
 proves: grp.free.free-product-factors-embed
 scope_review: reconciled
 references:
@@ -55,12 +49,10 @@ references:
 - tech.retract-onto-a-factor
 annotations:
   uses_note:
-  - '[[grp.free.free-product]], [[grp.free.free-product-unique]], [[grp.homs.quotient-universal-property]],
-    [[grp.cosets.normal-closure]], [[grp.products.direct-product]]; for the last sentence of statement
-    4, [[grp.free.free-product-normal-form]].'
+  - '[[grp.free.free-product]], [[grp.free.free-product-unique]], [[grp.homs.quotient-universal-property]], [[grp.cosets.normal-closure]],
+    [[grp.products.direct-product]]; for the last sentence of statement 4, [[grp.free.free-product-normal-form]].'
   packaging:
-  - Direct; each statement is a consequence of the existence and uniqueness of one induced homomorphism
-    ([[tech.retract-onto-a-factor]]).
+  - Direct; each statement is a consequence of the existence and uniqueness of one induced homomorphism ([[tech.retract-onto-a-factor]]).
 requires:
 - atom: grp.free.free-product
   capability: apply
@@ -77,3 +69,12 @@ requires:
 - atom: grp.free.free-product-reduced-sequence-universal-property
   capability: apply
   reason: Recognise the nonempty alternating commutator word as a nonidentity element.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeProducts1/Retract.lean
+  declaration: Arche.Lessons.GroupProofs.FreeProducts1.Retract.factors_embed
+  scope: 'All four statements for any free product of two groups, given by its universal property: the unique retraction,
+    the embedding, the trivial intersection, the kernel and the quotient, and the map to the direct product with
+    its coordinates, surjectivity and the commutators in its kernel. Also the formula for the retraction on reduced
+    sequences, and the unique retraction with its kernel for each factor of a free product of any family. The route
+    is that of the text: the quotient map composed with the inclusion is onto and has a left inverse, and only the
+    commutator being different from the identity uses the reduced sequence of length four.'

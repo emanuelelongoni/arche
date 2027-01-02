@@ -15,3 +15,10 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: lin.pivot.product
+  capability: read
+  reason: Filling the blank and checking the product $gug^{-1}$ require the row-by-column rule for multiplying matrices.
+- atom: ring.witt.field
+  capability: read
+  reason: The expressions involve division by $a$ and $d$ and the assumption $a,d\in F^\ast$, so the field operations are used.

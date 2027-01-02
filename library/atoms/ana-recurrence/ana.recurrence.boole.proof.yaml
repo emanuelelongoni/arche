@@ -1,0 +1,62 @@
+id: ana.recurrence.boole.proof
+kind: proof
+cluster: ana-recurrence
+status: draft
+title: Two roots with a fixed sum
+gist: The two points that are sent to c have the sum c, so together they move exactly as fast as c.
+body: |-
+  *The idea*
+
+  Solve $T(y)=c$. There are two solutions, one on each side of $0$, and their sum is $c$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $y\ne0$ the equation $T(y)=c$ says $y^2-cy-1=0$. Its solutions are $y_\pm(c)=\frac12\bigl(c\pm\sqrt{c^2+4}\bigr)$, with $y_-(c)<0<y_+(c)$. Both are continuous and strictly increasing in $c$, since the derivative $\frac12\bigl(1\pm\frac c{\sqrt{c^2+4}}\bigr)$ is positive. So for $a<b$ the set $T^{-1}([a,b])$ consists, up to the point $0$, of the intervals from $y_-(a)$ to $y_-(b)$ and from $y_+(a)$ to $y_+(b)$. As $y_-(c)+y_+(c)=c$, their lengths have the sum $b-a$. For $M>0$ the measures $B\mapsto|T^{-1}(B\cap[-M,M])|$ and $B\mapsto|B\cap[-M,M]|$ are finite and agree on all closed intervals, on single points, on the empty set and on the whole line, and these sets are closed under intersections. By [[ana.measure.generator]] they agree on all Borel sets. Let $M\to\infty$.
+
+  *Step 2.* Part (b) holds. It is enough to show that an orbit that begins with $|x|>1$ comes to $A$. For $|y|>1$ the number $T(y)$ has the sign of $y$, and $|T(y)|=|y|-\frac1{|y|}$. So as long as the orbit is outside $A$, its absolute value falls in each step by at least $\frac1{|x|}$. This can happen only finitely often.
+
+  *Step 3.* Part (c) holds. Let $0<|x|\le1$ and $h=|T(x)|=\frac1{|x|}-|x|$. For $|y|>1$ we have $|T(y)|^2=y^2-2+\frac1{y^2}>y^2-2$. So as long as the orbit is outside $A$, the square of the absolute value falls by less than $2$ in each step. If $x$ is in $A$ for the first time after $1+k$ steps, then $h^2-2k\le1$. So
+  $$r_A(x)=1+k\ge\frac{h^2+1}2=\frac1{2x^2}-\frac12+\frac{x^2}2 .$$
+  The function $\frac1{x^2}$ has an infinite integral over $A$.
+
+  *Step 4.* Part (d) holds. By (b) every point visits $A$, and $A$ has the length $2$. Use [[ana.recurrence.criterion]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ana.recurrence.boole
+requires:
+- atom: ana.measure.generator
+  capability: apply
+  reason: Two finite measures that agree on intervals agree on all Borel sets.
+- atom: ana.recurrence.criterion
+  capability: apply
+  reason: A window of finite measure that almost every point visits makes almost every point of every set return.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Length is preserved
+- id: s2
+  output: Part (b) holds.
+  title: Every start comes to the middle
+- id: s3
+  output: Part (c) holds.
+  title: The waits are long near zero
+- id: s4
+  output: Part (d) holds.
+  title: Almost every point returns
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N14Return/Boole.lean
+  declaration: Arche.Lessons.Next.N14Return.Boole.boole
+  scope: 'All four parts, with Lebesgue measure on the Borel sets of the real line. The proof follows the text:
+    the two roots with the sum c and their positive derivatives, the finite measures cut to [-M,M] (M a natural
+    number) that agree on closed intervals, the fall of |x| and of x², and the criterion. In part (c) the lower
+    bound and the integral are stated in [0,∞]; the bound with the extra term x²/2 is the lemma `long`.'

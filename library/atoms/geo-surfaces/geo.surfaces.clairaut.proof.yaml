@@ -16,6 +16,22 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: geo.surfaces.patch
+  capability: read
+  reason: The parametrization $X(u,v)=(r(v)\cos u,r(v)\sin u,z(v))$ and its coordinate vector $X_u$ are the surface-patch description.
+- atom: geo.surfaces.geodesics
+  capability: apply
+  reason: The equality $\langle\gamma'',X_u\rangle=0$ uses that the acceleration of a geodesic is a multiple of the normal.
+- atom: lin.rail.inner
+  capability: read
+  reason: The quantity $\langle\gamma',X_u\rangle=r\cos\alpha$ is an inner product of vectors along the curve.
+- atom: lin.wedge.eg-cross
+  capability: read
+  reason: The relation $X_u=e_3\times X$ uses the vector cross product in space.
+- atom: ana.linearise.product
+  capability: apply
+  reason: Differentiating $\langle\gamma',e_3\times\gamma\rangle$ uses the product rule for the bilinear inner product.
 proves: geo.surfaces.clairaut
 parts:
 - id: idea
@@ -26,6 +42,12 @@ steps:
 - id: s1
   output: The number $\langle\gamma',X_u\rangle=r\cos\alpha$ is constant.
   title: Conservation
+techniques:
+- atom: tech.let-the-derivative-judge
+  citation: Along a geodesic $r\cos\alpha$ is the product of $\gamma'$ with the direction of the circles. Its derivative
+    is $0$, because $\gamma''$ is a multiple of the normal. So the number is constant.
+  distance: 1
+  span: whole
 lean:
   path: lean/Arche/Lessons/Surfaces/Clairaut.lean
   declaration: Arche.Lessons.Surfaces.Clairaut.clairaut

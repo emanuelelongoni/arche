@@ -17,3 +17,19 @@ source:
 references:
 - grp.cosets.centraliser
 - grp.order.finite-poset-has-maximal
+requires:
+- atom: grp.order.finite-poset-has-maximal
+  capability: apply
+  reason: It guarantees a maximal abelian subgroup in the finite groups $S_3$, $D_4$ and $Q_8$ without Zorn's lemma.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The conclusion that certain abelian subgroups are maximal abelian uses the definition of a maximal subgroup together with the containment checks.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: It makes the subgroups of $S_3$ of prime order cyclic and hence abelian.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: It says a subgroup of order $4$ is cyclic or a copy of $V_4$, hence abelian in both $D_4$ and $Q_8$.
+- atom: grp.cosets.prime-index-maximal
+  capability: apply
+  reason: The order-$4$ subgroups of $D_4$ and $Q_8$ have index $2$, so this theorem makes them maximal subgroups.

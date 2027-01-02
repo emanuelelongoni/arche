@@ -1,0 +1,241 @@
+{
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "small pivot, three digits": {
+  "as given (x, y)": [
+   "0E+4",
+   "1"
+  ],
+  "exchanged (x, y)": [
+   "1",
+   "1"
+  ]
+ },
+ "two lines by a rotation, three digits": {
+  "r c s": [
+   "1.41",
+   "0.709",
+   "0.702"
+  ],
+  "triangle": [
+   "1.40",
+   "1.40",
+   "0.014"
+  ],
+  "right side": [
+   "2.81",
+   "0.01"
+  ],
+  "answer": [
+   "1.29",
+   "0.714"
+  ],
+  "residual": [
+   "-0.00686",
+   "-0.0011"
+  ]
+ },
+ "A^T A of the two lines, three digits": [
+  "1.98",
+  "1.98"
+ ],
+ "doubling matrix": [
+  {
+   "n": 10,
+   "condition": 4.38,
+   "largest entry": 512.0,
+   "swaps": 0,
+   "relative error, elimination": 1.956132972640408e-15,
+   "relative error, rotations": 2.2898932511786777e-16
+  },
+  {
+   "n": 20,
+   "condition": 8.83,
+   "largest entry": 524288.0,
+   "swaps": 0,
+   "relative error, elimination": 2.6639455018476497e-12,
+   "relative error, rotations": 7.068448799158054e-16
+  },
+  {
+   "n": 30,
+   "condition": 13.32,
+   "largest entry": 536870912.0,
+   "swaps": 0,
+   "relative error, elimination": 5.669080574649907e-10,
+   "relative error, rotations": 6.171389821401922e-16
+  },
+  {
+   "n": 40,
+   "condition": 17.81,
+   "largest entry": 549755813888.0,
+   "swaps": 0,
+   "relative error, elimination": 9.39418378255531e-08,
+   "relative error, rotations": 6.166637212301045e-16
+  },
+  {
+   "n": 50,
+   "condition": 22.31,
+   "largest entry": 562949953421312.0,
+   "swaps": 0,
+   "relative error, elimination": 0.0012110618807449568,
+   "relative error, rotations": 9.614174096109825e-16
+  },
+  {
+   "n": 60,
+   "condition": 26.8,
+   "largest entry": 5.764607523034235e+17,
+   "swaps": 0,
+   "relative error, elimination": 0.5550155165984806,
+   "relative error, rotations": 9.709301309897445e-16
+  }
+ ],
+ "two lines by a rotation, double": {
+  "answer": [
+   1.0000000000000002,
+   1.0
+  ],
+  "relative error": 1.570092458683775e-16
+ },
+ "rounds until the largest error is at most 0.001": {
+  "Jacobi": 757,
+  "Gauss-Seidel": 379
+ },
+ "two lines, start (0,0), steps until the A-norm of the error has fallen to a thousandth": {
+  "fixed": 846,
+  "steepest": 3,
+  "conjugate": 2
+ },
+ "the same bowl from its worst start for steepest descent": {
+  "fixed": 1371,
+  "steepest": 688,
+  "conjugate": 2
+ },
+ "chain of 100 unknowns, steps to a millionth in the A-norm": {
+  "condition": 4133.6,
+  "fixed": 31700,
+  "conjugate": 100
+ },
+ "twelve eigenvalues from 1 to 10^8, relative A-norm of the error after k steps": {
+  "6": 0.005346367259932636,
+  "12": 0.0007881469701148343,
+  "18": 0.00018255854077322455,
+  "24": 5.516231766786599e-05,
+  "31": 1.2569427398338003e-14,
+  "40": 2.0477405132102865e-16
+ },
+ "solving with the two lines again and again from (1,0)": [
+  {
+   "solution": [
+    50.25125628140711,
+    -49.74874371859305
+   ],
+   "quotient of its entries": -0.9900000000000002
+  },
+  {
+   "solution": [
+    70.71157090206601,
+    -70.70799979096546
+   ],
+   "quotient of its entries": -0.9999494975001262
+  },
+  {
+   "solution": [
+    70.7106870688645,
+    -70.71066912335603
+   ],
+   "quotient of its entries": -0.9999997462122174
+  },
+  {
+   "solution": [
+    70.71067816374354,
+    -70.71067807356509
+   ],
+   "quotient of its entries": -0.9999999987246841
+  }
+ ],
+ "symmetric matrix with the eigenvalues 1..20, largest error of the eigenvalues": 1.4210854715202004e-14,
+ "coefficient of x^19": -210,
+ "rate at which the zero z moves when the coefficient of x^19 changes": {
+  "1": 8.22063524662433e-18,
+  "5": 0.6077419703658276,
+  "10": 7594058.428126623,
+  "14": 1332968434.1518219,
+  "15": 2119065222.1045718,
+  "16": 2407513979.7441506,
+  "20": 43099804.12182177
+ },
+ "zeros found from the rounded coefficients": [
+  1.0,
+  2.0,
+  3.0,
+  4.0,
+  5.0,
+  6.0,
+  7.0001,
+  7.9994,
+  9.0029,
+  9.9904,
+  11.025,
+  11.9533,
+  13.0743,
+  13.9148,
+  15.0755,
+  15.9463,
+  17.0254,
+  17.9909,
+  19.0019,
+  19.9998
+ ],
+ "repeated factorisation of (2 1; 1 2)": [
+  [
+   [
+    2.0,
+    1.0
+   ],
+   [
+    1.0,
+    2.0
+   ]
+  ],
+  [
+   [
+    2.8,
+    0.6
+   ],
+   [
+    0.6,
+    1.2
+   ]
+  ],
+  [
+   [
+    2.97561,
+    0.21951
+   ],
+   [
+    0.21951,
+    1.02439
+   ]
+  ],
+  [
+   [
+    2.99726,
+    0.07397
+   ],
+   [
+    0.07397,
+    1.00274
+   ]
+  ],
+  [
+   [
+    2.9997,
+    0.02469
+   ],
+   [
+    0.02469,
+    1.0003
+   ]
+  ]
+ ]
+}

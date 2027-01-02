@@ -13,3 +13,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: Both normal subgroups $A$ and $B$ are required to be supersolvable, and $G$ is required not to be, so the definition is used.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conditions ask that $A$ and $B$ be normal subgroups of $G$, so normality of a subgroup is used directly.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The condition $G=AB$ is the product of the two subsets $A$ and $B$ in the group.

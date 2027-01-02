@@ -3,8 +3,8 @@ kind: proof
 cluster: geo-cauchy
 status: draft
 title: Signs at the edges
-gist: Mark each edge at which the angle between the faces has changed; every vertex would then see four changes,
-  which Euler's formula forbids.
+gist: Mark each edge at which the angle between the faces has changed; every vertex on a marked edge would then
+  see at least four changes, which Euler's formula forbids.
 body: |-
   *The idea*
 
@@ -94,3 +94,9 @@ hypotheses:
   - s1
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/Astra/GeoCauchyNMissingGeometry1/Rigidity.lean
+  declaration: Arche.Lessons.Astra.GeoCauchyNMissingGeometry1.Rigidity.certificate
+  scope: Full 3D theorem from vertex bijection, edge-or-facet incidence and facet distances. Vertex figures, local
+    orientation correction, four changes and Euler count, then gluing via the equal-angle case of no-opening and
+    taking convex hulls.

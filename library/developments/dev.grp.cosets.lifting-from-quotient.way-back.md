@@ -7,6 +7,8 @@ purpose: >-
   For a reader who can calculate in a quotient group: which facts about $N$ and $G/N$ give a fact about $G$, why the
   quotient by the centre is never cyclic unless it is trivial, and when a coset of order $k$ contains an element of
   order $k$.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.cosets.quotient-group, capability: apply}
   - {atom: grp.cosets.order-in-quotient, capability: apply}
@@ -90,9 +92,11 @@ The same holds for the group $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$,
 :::
 
 [^petals]: ![petals]
-  $D_4$ as three abelian subgroups. The circle in the middle is the centre, which they share.
+  $D_4$ as three abelian subgroups. The two light dots in the middle are the centre, which they share.
 
 This fits the statement *Cyclic over central*. If one coset $gZ$ generated the quotient, $Z$ and $g$ together would generate the whole group. But here they generate only one of the three abelian subgroups, with four of the eight elements.
+
+::live grp-cosets/climb
 
 :::atom grp.pgroups.false-abelian-central-quotient | Abelian is not enough
 *"If $G/Z(G)$ is abelian, then $G$ is abelian."*
@@ -186,10 +190,12 @@ $g^k$ lies in $N$. Let $d$ be its order. It divides $|N|$, so $d$ and $k$ have n
 *Its order is $k$.* We have $(g^s)^k = (g^k)^s = e$, since $d$ divides $s$. So the order of $g^s$ divides $k$. It is also a multiple of $k$, since the coset $g^sN = gN$ has order $k$.
 :::
 
-In the example $g = 1$, $k = 4$, and $g^k$ is $4$, which has order $d = 3$. So $s$ must be a multiple of $3$ and leave the remainder $1$ on division by $4$. The least such $s$ is $9$. So we have [found the residue $9$ again][^lift].
+In the example $g = 1$, $k = 4$, and $g^k$ is $4$, which has order $d = 3$. So $s$ must be a multiple of $3$ and leave the remainder $1$ on division by $4$. The least positive such $s$ is $9$. So we have [found the residue $9$ again][^lift].
 
 [^lift]: ![lift]
   The residues modulo $12$. The dark dots are $N = \lbrace 0, 4, 8 \rbrace$, and the light filled ones the coset $\lbrace 1, 5, 9 \rbrace$. In steps of $9$ one is back at $0$ after four steps.
+
+::live grp-cosets/climb show=orders
 
 ::drills a-good-member
 

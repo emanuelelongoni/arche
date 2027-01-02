@@ -27,7 +27,7 @@ readings:
     needs:
       group-laws/doing-and-undoing: Composition of maps, and what a neutral element does.
     helps:
-      homs/isomorphism: Homomorphisms, the arrows of the most used example.
+      homs/isomorphism: Groups and homomorphisms form a category, because one homomorphism after another respects products again. The isomorphisms of this category are the homomorphisms that are bijections.
     atoms: [cat.examples.concrete-laws, cat.examples.matrices, cat.order.thin, cat.examples.relations, cat.iso.identity-unique]
     shows:
       terms: [cat.products.arrows, cat.examples.concrete, cat.examples.monotone-maps, grp.foundations.monoid]
@@ -49,7 +49,7 @@ readings:
       cat.graphs.underlying: What is left of a category without composition. An exercise after the refuted claim.
     leads:
       same-everywhere/what-functor: Maps between categories.
-      elimination/same-form: An invertible matrix is an isomorphism between two numbers.
+      elimination/same-form: Row operations turn a matrix $A$ over a field into $B$ exactly if $B = PA$ with an invertible matrix $P$. In the category of matrices this says that $B$ is $A$, followed by an isomorphism.
       through-maps/group-category: What is a category with a single object?
     note: >-
       Facts from elsewhere that the page may use: functions between sets and their composition, what a homomorphism of groups is, and that a matrix acts on columns. For matrices take real numbers. The atom allows a
@@ -76,7 +76,7 @@ readings:
       through-maps/what-maps-must-do: Composition and identities, in which the definition is written.
     helps:
       homs/isomorphism: The case of groups, with what an isomorphism keeps.
-      opens/what-open-sets-keep: Continuous maps, for the example of the circle.
+      opens/what-open-sets-keep: 'Wind the interval $0 \le t < 1$ once round a circle. This map is a continuous bijection, but the way back is not continuous: the points with $t < \frac12$ form an open set of the interval, and their images form no open set of the circle.'
     atoms: [cat.iso.inverse-unique, cat.iso.closure, cat.iso.equivalence-relation, cat.iso.concrete, cat.arrows.reversible]
     shows:
       terms: [cat.iso.isomorphic, cat.iso.category-of-functions, top.limits.continuity]
@@ -171,7 +171,7 @@ readings:
     leads:
       arrows-first/why-knowing-all-maps-out: The same argument for every functor to sets. This is Yoneda's lemma.
       uniqueness/product-by-its-arrows: A product is described by the maps into it, and this theorem says why that is enough.
-      direct/cancelling: Counting homomorphisms decides that a common finite factor may be cancelled.
+      direct/cancelling: For finite groups $A \times G \cong B \times G$ implies $A \cong B$. Count the homomorphisms from any finite group into both sides, and divide by the number of those into $G$. So $A$ and $B$ receive equally many, and these numbers determine a finite group.
     note: >-
       The proof of the theorem on counts is not given here. It stands with products of groups, and the page says only that it counts injective homomorphisms. The picture: an object in the middle, arrows arriving from all sides, and the loop of the identity drawn heavily. The tempting argument
       for the refuted claim breaks at one place: from equal numbers one may choose a bijection for each $X$, but the chosen bijections need not respect composition, so the arrow that belongs to the identity need not have an inverse. The hypothesis that all counts are finite makes the
@@ -195,7 +195,7 @@ readings:
       through-maps/when-same: Isomorphisms, their composites and inverses.
       fibres/orbit-map: Orbits, stabilisers and the coset of all elements that carry one point to another.
     helps:
-      affine/averages-need-no-origin: Torsors, met there with points and shifts.
+      affine/averages-need-no-origin: From each point of a plane to each point there leads exactly one shift, so the points form a torsor under the shifts. In the same way the isomorphisms from $A$ to $B$, if there are any, form a torsor under the symmetries of $B$.
       fibres/origin: A group that has forgotten its identity.
     atoms: [cat.group.one-object, cat.group.monoid, cat.group.invertible, cat.maps.isomorphisms-torsor, cat.maps.action-groupoid]
     shows:
@@ -208,7 +208,7 @@ readings:
       grp.actions.action-as-functor: An action as a functor, shown in the next inquiry.
     leads:
       coverings/how-coverings-match-subgroups: The paths in a space, up to homotopy, form a groupoid. Its groups of symmetries are the fundamental groups, and a path from one base point to another gives a matching of their groups.
-      fibres/transversals: In the groupoid of an action, choosing one arrow from a fixed point to each point of its orbit is choosing an element in every coset of the stabiliser.
+      fibres/transversals: Let $G$ act on a set, and let $H$ be the stabiliser of a point $x$. The elements that carry $x$ to a given point of its orbit form a coset $gH$. So choosing one for each point is choosing an element in every coset.
       through-maps/known-by-maps: With one object the theorem says which bijections of a group to itself respect multiplication from the right. They are the multiplications from the left.
     note: >-
       Torsors are met here for the second time, or for the first if the reader comes from sets. Say it: a set of matchings is a group that has forgotten its identity, and choosing one matching is choosing an origin. The arrows of the category made from a group are its elements, and composition is

@@ -1,0 +1,59 @@
+id: x.mod.lost.rational.solution
+kind: solution
+cluster: mod-lost
+status: draft
+title: Move the coefficients a little
+gist: Over the integers only the zero group is flat among the finite cyclic groups, and in a combination of integer
+  solutions the real coefficients may be replaced by rational ones close to them.
+body: |-
+  *The answer*
+
+  (a) Only for $n=1$. Over $\mathbb Z/4$ no, over $\mathbb Z/6$ yes.
+
+  *The argument*
+
+  *Step 1.* The equation $ny=0$ has only the solution $0$ in $\mathbb Z$, but $1$ solves it in $\mathbb Z/n$. For $n>1$ this is not $0$. For $n=1$ the module is $0$, which is flat. Over $\mathbb Z/4$ the solutions of $2y=0$ in the ring are $0$ and $2$, and both kill $\mathbb Z/2$. So the solution $1\in\mathbb Z/2$ is no combination of them. Over $\mathbb Z/6$ the module $\mathbb Z/2$ is projective by [[mod.lost.residues-projective]], so it is flat by [[mod.exact.flat]].
+
+  *Step 2.* The group $\mathbb R$ has no torsion, so it is flat over $\mathbb Z$ by [[mod.exact.flat]]. Now use (b) of [[mod.lost.flat-equations]].
+
+  *Step 3.* Let $y=s_1z_1+\dots+s_qz_q$ with integer solutions $s_l$ and real numbers $z_l$. Replace each $z_l$ by a rational number so close to it that all entries stay positive. The result is a rational solution with positive entries. Multiply it by a common denominator. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.mod.lost.rational
+requires:
+- atom: mod.lost.flat-equations
+  capability: apply
+  reason: Parts (b) and (c).
+- atom: mod.exact.flat
+  capability: apply
+  reason: Torsion-free modules over the integers and projective modules are flat.
+- atom: mod.lost.residues-projective
+  capability: apply
+  reason: Over Z/6 the group with two elements is projective.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The equation $ny=0$ has only the solution $0$ in $\mathbb Z$, but $1$ solves it in $\mathbb Z/n$.
+  title: Cyclic groups
+- id: s2
+  output: The group $\mathbb R$ has no torsion, so it is flat over $\mathbb Z$ by [[mod.exact.flat]].
+  title: Real combinations
+- id: s3
+  output: Let $y=s_1z_1+\dots+s_qz_q$ with integer solutions $s_l$ and real numbers $z_l$.
+  title: Positive entries
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N9Lost/Rational.lean
+  declaration: Arche.Lessons.Next.N9Lost.Rational.rational
+  scope: All answers of (a), (b) and (c), by the steps of the prose; over Z/4 and Z/6 the result is proved for every
+    module structure on Z/2, and that one exists. That Z/2 is flat over Z/6 is proved from an explicit direct summand
+    of the ring instead of citing mod.lost.residues-projective; that the reals are flat over the integers, being
+    without torsion, comes from Mathlib. The rational coefficients close to the real ones come from the density
+    of the rational points.

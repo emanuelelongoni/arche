@@ -25,3 +25,22 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The proof begins with Sylow $7$-subgroups and later takes a Sylow $2$-subgroup $P$ of $G$.
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: It ensures the Sylow $7$-subgroups have order $7$ and the Sylow $2$-subgroup has order $8$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It gives that two different Sylow $7$-subgroups meet in a subgroup whose order divides $7$ and is not $7$, hence is trivial.
+- atom: grp.sylow.containment
+  capability: apply
+  reason: It puts every element of order $7$ inside one of the eight Sylow $7$-subgroups, so the count of $48$ elements is exhaustive.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: For $P$ of order $8$ it shows each element order divides $8$, so no element of $P$ has order $7$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Step (6) infers normality from the uniqueness of the Sylow $2$-subgroup.

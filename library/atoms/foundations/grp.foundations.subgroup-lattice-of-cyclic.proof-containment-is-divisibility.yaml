@@ -3,7 +3,7 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof A of the theorem on the lattice: replace each exponent by its gcd with $n$.**
+  **Proof of the theorem on the lattice: replace each exponent by its gcd with $n$.**
 
   *Idea.* $g^a$ and $g^{\gcd(n, a)}$ generate the same subgroup, so it is enough to compare subgroups $\langle g^c \rangle$ with $c \mid n$. For those, containment is divisibility of exponents. Orders and the two indexings follow, and meets and joins are carried over from the divisors of $n$.
 
@@ -66,6 +66,12 @@ annotations:
     [[grp.foundations.lattice-of-z]].'
   packaging:
   - Direct.
+techniques:
+- atom: tech.choose-coordinates-that-fit
+  citation: One subgroup $\langle g^a\rangle$ has many exponents a. The exponent gcd(n, a), a divisor of n, is chosen
+    to describe it, and then containment of subgroups is divisibility of exponents.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.foundations.powers-of-a-power-gcd
   capability: apply
@@ -85,3 +91,11 @@ requires:
 - atom: grp.foundations.order-isomorphism-preserves-bounds
   capability: apply
   reason: Transport the gcd and lcm of divisors through both subgroup indexings.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/LatticeOfCyclicGroup.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.LatticeOfCyclicGroup.lattice_by_divisibility
+  scope: All four parts for a cyclic group with a generator of finite order n, with both order isomorphisms from
+    the divisors of n under divisibility and the replacement of an exponent by its gcd with n. As in the prose,
+    exponents are replaced by divisors of n, containment becomes divisibility, and meets and joins are carried over
+    from the gcd and lcm of divisors. That order isomorphisms preserve meets and joins, which the prose cites, comes
+    from Mathlib.

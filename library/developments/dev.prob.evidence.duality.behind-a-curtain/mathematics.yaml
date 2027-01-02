@@ -1,0 +1,36 @@
+# The mathematics that the reading states in its own prose and that no atom holds.
+- id: m1
+  place: '"One table, two directions"'
+  claim: For N >= 30 the quotient binom(30,4)/binom(N,4) is larger than 1/20 exactly for N <= 61.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevProbEvidenceDualityBehindACurtain1/Tickets.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevProbEvidenceDualityBehindACurtain1.Tickets.certificate
+    scope: "Exact strict cutoff for every N at least 30, plus bounds giving the two displayed rounded probabilities."
+- id: m2
+  place: '"It never happened"'
+  claim: For t in [0,1], (1-t)^100 > 0.05 exactly for t < 1 - 0.05^(1/100), which lies between 0.0295 and 0.0296; and (1-t)^n < 0.05 for n >= 1 and 3/n <= t <= 1.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevProbEvidenceDualityBehindACurtain1/Never.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevProbEvidenceDualityBehindACurtain1.Never.certificate
+    scope: "Threshold, strict decimal bounds and rule of three for the probability t in [0,1] and positive trial count n as in the reading."
+- id: m3
+  place: '"Without knowing the law"'
+  claim: For six independent observations of a law without atoms, with the median m, the chance that m lies strictly between
+    the smallest and the largest is 31/32. For n >= 4 observations the chance that at least two lie on each side is 1 -
+    2(1+n)/2^n.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevProbEvidenceDualityBehindACurtain1/Median.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevProbEvidenceDualityBehindACurtain1.Median.certificate
+    scope: "Exact probabilities for strict containment with six observations and at least two on each side for every n at least four under the specified independent common law."
+- id: m4
+  place: '"Can one do better behind the curtain?"'
+  claim: For each function g from pairs of reals to the reals and each K >= 1 there is t in {0,2,...,2K-2} such that g(X1,X2)
+    = t has at most the chance 3/4 + 1/(4K), where X1, X2 are independent, each t+1 or t-1 with chance 1/2.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevProbEvidenceDualityBehindACurtain1/Game.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevProbEvidenceDualityBehindACurtain1.Game.certificate
+    scope: "All rules on ordered real pairs. The four equally likely outcomes give the finite bound, the epsilon consequence and the opening rule with success probability three quarters."

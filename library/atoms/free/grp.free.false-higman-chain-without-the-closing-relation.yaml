@@ -26,5 +26,9 @@ parts:
   title: Why it is tempting
 references:
 - grp.free.higman-relations-no-finite-quotients
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The hypothesis places the elements $x_1, \dots, x_n$ in a finite group, so the definition of a finite group is needed.
 source:
   path: library/migration/source/blueprint/grp.free.yaml

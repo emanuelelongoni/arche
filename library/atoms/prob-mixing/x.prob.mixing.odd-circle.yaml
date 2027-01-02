@@ -1,0 +1,39 @@
+id: x.prob.mixing.odd-circle
+kind: problem
+cluster: prob-mixing
+status: draft
+title: Which cities make one forget?
+gist: On some street maps the walker's start leaves a trace for ever, and on others it does not.
+body: |-
+  Let $G$ be a finite connected graph with at least one edge. In each step a walker goes from a vertex to one of its neighbours, each with the same chance.
+
+  (a) Show that the walk forgets its start, in the sense of [[prob.mixing.forgets]] (a), exactly if $G$ has a closed walk of odd length.
+
+  (b) A knight and a king move at random on an empty chessboard. Which of them forgets where he began?
+
+  (c) Suppose that $G$ has no closed walk of odd length. Show that the only thing that the walk does not forget is the side on which it began: if a walk of even length leads from $x$ to $y$, then the chances for the starts $x$ and $y$ still have differences that tend to $0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: The question concerns walks on a finite connected graph, closed walks of odd length, and edges between neighbours, so the notions of graph and walk are needed.
+- atom: prob.chains.chain
+  capability: read
+  reason: Moving from a vertex to a random neighbour gives a chain whose next state depends only on the present one.
+- atom: prob.mixing.forgets
+  capability: state
+  reason: Part (a) explicitly uses part (a) of this exact criterion for a chain to forget its start, and part (c) continues with the remaining invariant.
+- atom: ana.line.supremum
+  capability: read
+  reason: Part (c) says that the differences of chances tend to $0$ for walks of even length from $x$ to $y$, so convergence of real sequences is needed.
+exercises:
+- atom: prob.mixing.forgets
+  capability: apply
+- atom: comb.graphs.bipartite
+  capability: recognise
+cue: unnamed
+difficulty:
+- idea

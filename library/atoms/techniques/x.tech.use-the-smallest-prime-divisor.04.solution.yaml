@@ -64,6 +64,49 @@ references:
 - tech.pass-through-a-characteristic-subgroup
 - tech.track-a-parity-invariant
 - tech.use-the-smallest-prime-divisor
+requires:
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: An element g of order 4 generates a cyclic subgroup of order 4, and the order of an element is used again for subgroups of order 3.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The conclusion produces a normal subgroup of order 3 and uses normality when conjugates of K are shown to equal K.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A subgroup of order $3$ has only itself and $\{e\}$ as subgroups, so two distinct such subgroups meet only in $e$ and each supplies two elements of order $3$.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: In Burnside's argument and in the counting argument the conjugation map $N_G(P)/C_G(P)\to\operatorname{Aut}(P)$ is used.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: For the cyclic group $P$ of order $4$ one has $|\operatorname{Aut}(P)|=2$.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Since $P\le C_G(P)\le N_G(P)$, the index $[N_G(P):C_G(P)]$ divides $[N_G(P):P]$, which divides $3$.
+- atom: grp.extensions.burnside-normal-complement
+  capability: apply
+  reason: Once $N_G(P)=C_G(P)$, Burnside's normal $p$-complement theorem supplies a normal subgroup $K$ of order $3$.
+- atom: grp.permutations.order-twice-odd
+  capability: apply
+  reason: This theorem gives the index-2 subgroup E as the kernel of the sign of the regular representation in the stated odd-quotient situation.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Cauchy's theorem supplies a subgroup K of order 3 inside E.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The order-3 subgroup K has index 2 in E and is therefore normal in E.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The Sylow 3-subgroup of E is the only subgroup of order 3, which makes every G-conjugate of K equal to K.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The counting proof obtains $n_3\in\{1,4\}$ from $n_3\mid 4$ and $n_3\equiv 1\pmod 3$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Since $P\cap Q=\{e\}$, the formula for $|PQ|$ gives $|PQ|=4\cdot3=12$ and hence $G=PQ$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Once $G$ is shown abelian, every subgroup is normal, in particular a Sylow $3$-subgroup, contradicting $n_3=4$.
 annotations:
   technique_note:
   - '[[tech.use-the-smallest-prime-divisor]] in the first proof; in the second [[tech.act-on-itself-by-translation]],

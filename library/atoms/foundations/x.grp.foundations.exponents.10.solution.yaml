@@ -19,11 +19,11 @@ source:
 solves: x.grp.foundations.exponents.10
 techniques:
 - atom: tech.ask-what-the-proof-used
-  citation: '[[tech.ask-what-the-proof-used]] in (a): reading Proof B for where its hypothesis is used
-    shows that three elements suffice. [[tech.search-the-small-groups-first]] in (b).'
+  citation: '[[tech.ask-what-the-proof-used]] in (a): reading the conjugation proof for where its hypothesis is
+    used shows that three elements suffice. [[tech.search-the-small-groups-first]] in (b).'
 - atom: tech.search-the-small-groups-first
-  citation: '[[tech.ask-what-the-proof-used]] in (a): reading Proof B for where its hypothesis is used
-    shows that three elements suffice. [[tech.search-the-small-groups-first]] in (b).'
+  citation: '[[tech.ask-what-the-proof-used]] in (a): reading the conjugation proof for where its hypothesis is
+    used shows that three elements suffice. [[tech.search-the-small-groups-first]] in (b).'
 references:
 - grp.foundations.commuting-powers
 - grp.foundations.exponent-two-abelian
@@ -32,9 +32,27 @@ references:
 - grp.foundations.inverse-of-product
 - tech.ask-what-the-proof-used
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: In (a) the reversal rule gives $(ab)^{-1}=b^{-1}a^{-1}$, which with $a=a^{-1}$ and $b=b^{-1}$ yields $ba$.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: Part (c) cites this theorem to obtain $(ab)^2=a^2b^2$ from $ab=ba$.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: Part (b) uses the six elements of $S_3$, its transpositions and $3$-cycles, and the fact that $S_3$ is not abelian.
+- atom: grp.permutations.cycle-as-transpositions
+  capability: apply
+  reason: The displayed products $(1\,2\,3)=(1\,3)(1\,2)$ and $(1\,3\,2)=(1\,2)(1\,3)$ express the two $3$-cycles as products of transpositions.
 annotations:
   technique_note:
-  - '[[tech.ask-what-the-proof-used]] in (a): reading Proof B for where its hypothesis is used shows that
-    three elements suffice. [[tech.search-the-small-groups-first]] in (b).'
+  - '[[tech.ask-what-the-proof-used]] in (a): reading the conjugation proof for where its hypothesis is used shows
+    that three elements suffice. [[tech.search-the-small-groups-first]] in (b).'
   related_uses:
   - '[[grp.foundations.exponent-two-abelian.proof-inversion-is-the-identity-map]]; [[grp.foundations.false-involutions-commute]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B16.lean
+  declaration: Arche.Lessons.Sol.L1.B16.involutions_true_false
+  scope: (a) proved in every group, (b) refuted by S3, where every element is a product of two elements squaring
+    to 1, (c) proved in every group, and the equivalence of ab=ba with (ab)^2=1 when a^2=b^2=1.

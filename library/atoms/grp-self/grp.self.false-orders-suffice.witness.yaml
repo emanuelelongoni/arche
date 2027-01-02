@@ -1,0 +1,37 @@
+id: grp.self.false-orders-suffice.witness
+kind: witness
+cluster: grp-self
+status: draft
+title: A 3-cycle and a 4-cycle in S4
+gist: The pairs (1 2 3), (1 2 3 4) and (1 3 2), (1 2 3 4) both generate the symmetric group on four points, but
+  the products of the two pairs have the orders four and two.
+body: |-
+  In $S_4$ let $x=(1\,2\,3)$, $x'=x^{-1}=(1\,3\,2)$ and $y=y'=(1\,2\,3\,4)$. The orders are $3$, $3$ and $4$, $4$.
+
+  *Both pairs generate $S_4$.* They generate the same subgroup $H$, because $x'=x^{-1}$. Its order is divisible by $3$ and by $4$, so it is $12$ or $24$. If it were $12$, then $H$ would have index $2$, so it would be normal ([[grp.cosets.index-two-normal]]) with a quotient of order $2$. An element $z$ of order $3$ is the square of $z^2$, so it would lie in $H$. So all eight $3$-cycles would lie in $H$, and with them the group $A_4$ that they generate, which has $12$ elements. Then $H=A_4$. But $y$ is odd. So $H=S_4$.
+
+  *No automorphism.* With the right factor first we find
+  $$xy=(1\,2\,3)(1\,2\,3\,4)=(1\,3\,4\,2),\qquad x'y'=(1\,3\,2)(1\,2\,3\,4)=(3\,4) .$$
+  An automorphism with $x\mapsto x'$ and $y\mapsto y'$ would send $xy$, of order $4$, to $x'y'$, of order $2$. This is impossible.
+
+  *Where the argument fails.* An automorphism is fixed by the images of generators, but these must satisfy every relation that $x$ and $y$ satisfy, also those in which both occur, such as $(x^{-1}y)^2=e$. Here $x^{-1}y=(3\,4)$ has order $2$, but $x'^{-1}y'=xy$ has order $4$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: grp.self.false-orders-suffice
+requires:
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: The orders of the two products are read from their cycles.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: A subgroup of index two contains the elements of odd order.
+lean:
+  path: lean/Arche/Lessons/Next/N2Self/OrdersSuffice.lean
+  declaration: Arche.Lessons.Next.N2Self.OrdersSuffice.orders_do_not_suffice
+  scope: 'In S4, on the points 0 to 3 instead of 1 to 4: both pairs generate, the orders are 3, 3, 4, 4, the products
+    are (1 3 4 2) of order 4 and (3 4) of order 2, and no automorphism carries one pair to the other; so the general
+    claim about finite groups is false. Generation follows the prose (order 12 or 24, index two, 3-cycles as squares,
+    A4, y odd). Of the closing remark only this is formalised: the relation (x^-1 y)^2 = e holds for the first pair
+    and fails for the second.'

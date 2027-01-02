@@ -2,16 +2,9 @@ id: grp.zoo.a5-normal-subgroups.proof-reach-a-three-cycle.comparison
 kind: comparison
 cluster: zoo
 status: draft
-body: '**Comparing the two proofs.** Proof A uses only numbers: the class sizes and the divisors of $60$.
-  It does not even need the splitting of the $5$-cycles: with sizes $1, 15, 20, 24$ the possible sums
-  are $1, 16, 21, 25, 36, 40, 45, 60$, and still only $1$ and $60$ divide $60$. But it says nothing about
-  why, and it fails for $S_5$, where the sum $1 + 15 + 24 = 40$ passes the test without belonging to a
-  subgroup (Exercise 7). Proof B uses the elements: it shows how any non-identity element of a normal
-  subgroup leads to a $3$-cycle. Its two moves, a commutator that moves few points and then the class
-  of $3$-cycles, are the proof of [[grp.permutations.an-simple]] for every $n \ge 5$, while Proof A has
-  to be redone, with new arithmetic, for each group. The class-size test is the quickest way to prove
-  a particular small group simple; it is how [[grp.zoo.psl2-f7-classes-and-simplicity]] is proved for
-  the group of order $168$.'
+body: '**Comparing the two proofs.** The class-size proof uses only numbers: the class sizes and the divisors of $60$.
+  One can do without the splitting of the $5$-cycles into two classes of $12$. The subgroups of order $5$ of $A_5$ are conjugate in $A_5$, so a normal subgroup that contains one $5$-cycle contains all these subgroups, and so all $24$ five-cycles. So the order of a normal subgroup is $1$ plus some of $15, 20, 24$, that is, one of $1, 16, 21, 25, 36, 40, 45, 60$, and still only $1$ and $60$ divide $60$. The test excludes every order between, but it does not decide every group. In $S_5$ the identity, the $15$ double transpositions and the $24$ five-cycles make $40$ elements, and $40$ divides $120$, but this union is not closed under products (Exercise 7). The 3-cycle proof uses the elements: it shows how any non-identity element of a normal
+  subgroup leads to a $3$-cycle. Its two moves, a commutator that moves few points and then the class of $3$-cycles, are also the main moves in the proof of [[grp.permutations.an-simple]] for every $n \ge 5$. There one sometimes needs two commutators, or the square of an element. The class-size proof has to be redone, with new arithmetic, for each group. It is a quick way to prove that a particular group is simple if its class sizes are known and no sum between the two extremes passes. This is how [[grp.zoo.psl2-f7-classes-and-simplicity]] is proved for $\mathrm{PSL}_2(\mathbb{F}_7)$, which has order $168$.'
 source:
   path: lessons/groups/zoo/11-a5-and-s5.md
   first: 359
@@ -22,3 +15,10 @@ source_proof_group:
 references:
 - grp.permutations.an-simple
 - grp.zoo.psl2-f7-classes-and-simplicity
+requires:
+- atom: grp.zoo.a5-normal-subgroups.proof-class-sizes-and-lagrange
+  capability: read
+  reason: The comparison says this proof uses only the class sizes and divisors of $60$, and checks the possible sums such as $1+15+24=40$.
+- atom: grp.zoo.a5-normal-subgroups.proof-reach-a-three-cycle
+  capability: read
+  reason: The comparison says this proof uses the elements and a commutator to lead any non-identity element of a normal subgroup to a $3$-cycle.

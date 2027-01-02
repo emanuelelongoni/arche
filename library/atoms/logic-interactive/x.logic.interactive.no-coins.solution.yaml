@@ -18,6 +18,16 @@ source:
   path: docs/commissions/atoms-2026-12/l-missing-computation.md
   original: true
 references: []
+requires:
+- atom: logic.interactive.proof
+  capability: apply
+  reason: For each fixed value of the prover's random choice $\rho$ the prover has no random choices, so against a verifier without random choices the conversation is determined and acceptance has probability $0$ or $1$.
+- atom: logic.complexity.np
+  capability: apply
+  reason: Membership in $\mathbf{NP}$ is exactly the existence of the list $a_1,\ldots,a_k$ of prover answers, of length bounded by a polynomial in $|x|$, that the verifier can check in polynomial time.
+- atom: logic.complexity.machine
+  capability: read
+  reason: It defines $|x|$ as the length of the input word and polynomial time as a bound on the number of steps, which are the two measures used for the certificate and its checking.
 solves: x.logic.interactive.no-coins
 parts:
 - id: answer

@@ -1,0 +1,34 @@
+id: x.prob.entropy.written-three-times
+kind: problem
+cluster: prob-entropy
+status: draft
+title: Everything three times
+gist: Each single digit of a row can be hard to guess although the row can be squeezed to a third.
+body: |-
+  A fair coin is tossed again and again, and each result, $0$ or $1$, is written three times. So the row begins, for example, with $000111111000$.
+
+  (a) Find the entropy of a single digit of the row.
+
+  (b) The rows of $3m$ digits that can occur are to be written with a prefix code. Find the least average length.
+
+  (c) Now let the coin show $1$ with the chance $\frac1{10}$. How many bits for each digit does the best code need, if $m$ is large? Why does this not contradict [[prob.entropy.blocks]]?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.entropy
+  capability: read
+  reason: Part (a) asks for the entropy of a single digit of the row, and part (c) compares code length with entropy.
+- atom: prob.finite.source-coding
+  capability: read
+  reason: Part (b) asks for a prefix code of the rows of $3m$ digits and its least average length.
+- atom: prob.entropy.blocks
+  capability: read
+  reason: Part (c) asks why the answer does not contradict the statement about coding many independent letters together, so that linked statement must be understood.
+exercises:
+- atom: prob.entropy.blocks
+  capability: apply
+cue: named
+difficulty:
+- idea

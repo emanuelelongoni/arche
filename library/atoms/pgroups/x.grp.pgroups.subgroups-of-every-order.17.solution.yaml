@@ -19,6 +19,19 @@ references:
 - grp.pgroups.false-characteristic-subgroup-of-every-order
 - grp.pgroups.false-normality-transitive
 - grp.pgroups.normal-subgroups-around-a-normal-subgroup
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The witness is written inside $D_4$, where $r$ and $s$ satisfy $r s r^{-1} = r^2 s$, so the reader needs the elements and relations of $D_4$ to identify $N$ and $M$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The argument establishes that $N$ has index $2$ in $D_4$ and that $M$ has index $2$ in $N$.
+- atom: grp.cosets.normality-at-index-two
+  capability: apply
+  reason: These index-$2$ statements make $N$ normal in $D_4$ and $M$ normal in $N$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: 'Non-normality of $M$ in $D_4$ is checked by the condition on conjugates: $r s r^{-1} = r^2 s$ lies outside $M$.'
 annotations:
   technique_note:
   - None from the registry. Each step is tested against its stated reason.

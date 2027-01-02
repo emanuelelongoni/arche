@@ -16,3 +16,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: Both parts ask for decompositions into irreducible invariant subspaces, and the terms representation, invariant subspace and irreducible are those defined there.
+- atom: grp.permutations.regular-representation
+  capability: read
+  reason: Part (b) uses the left regular representation of $C_4$, which that entry defines as left multiplication on the group; together with the basis $e_{c^j}$ it gives $c\cdot c^j=c^{j+1}$.
+- atom: lin.maps.direct
+  capability: read
+  reason: The required decomposition of $\mathbb{C}^3$ and of the regular representation is a direct sum of subspaces as defined there.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: Since a basis of each summand is required, that entry defines what the vectors supplied for each summand must satisfy.

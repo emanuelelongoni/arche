@@ -17,6 +17,10 @@ source:
 references:
 - grp.homs.false-coprime-without-normal
 - grp.homs.false-normal-is-characteristic
+requires:
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Part 3 asserts that $H$ is characteristic in $G$, so invariance of a subgroup under every automorphism is used.
 relations:
 - relation: generalises
   target: grp.sylow.normal-iff-unique
@@ -26,5 +30,5 @@ relations:
     The other direction, that a unique Sylow p-subgroup is normal, is not generalised.'
 - relation: uses
   target: grp.homs.second-isomorphism
-  reason: Proof B squeezes the order of KH/H, which is the order of K/(K cap H) by the second isomorphism
+  reason: The image-order proof squeezes the order of KH/H, which is the order of K/(K cap H) by the second isomorphism
     theorem.

@@ -3,15 +3,15 @@ kind: proof
 cluster: ana-line
 status: draft
 title: A ruler that is fine enough
-gist: If the marks of a ruler are closer together than the two points, one of them falls between.
+gist: If neighbouring marks of a ruler are closer together than the two points, a mark falls between them.
 body: |-
   *The idea*
 
-  Take a ruler with marks at the multiples of $\frac1n$, where $\frac1n$ is less than $y-x$. The first mark after $x$ cannot be beyond $y$. For an irrational number shift the ruler by $\sqrt2$.
+  Take a ruler with marks at all integer multiples of $\frac1n$, where $\frac1n$ is less than $y-x$. The first mark after $x$ is at most $\frac1n$ after $x$, so it lies before $y$. For an irrational number shift the ruler by $\sqrt2$.
 
   *The argument*
 
-  *Step 1.* There is a rational $r$ with $x<r<y$. By [[ana.line.archimedean]] there is $n\ge1$ with $\frac1n<y-x$, and there are integers below and above $nx$. So there is a least integer $m$ with $m>nx$. Then $m-1\le nx$, and $x<\frac mn\le x+\frac1n<y$.
+  *Step 1.* There is a rational $r$ with $x<r<y$. By [[ana.line.archimedean]] there is $n\ge1$ with $\frac1n<y-x$, and there are natural numbers above $nx$ and above $-nx$. So there are integers below and above $nx$, with finitely many integers between them, and there is a least integer $m$ with $m>nx$. Then $m-1\le nx$, and $x<\frac mn\le x+\frac1n<y$.
 
   *Step 2.* There is an irrational $t$ with $x<t<y$. By the first step there is a rational $r$ with $x-\sqrt2<r<y-\sqrt2$. Put $t=r+\sqrt2$. If $t$ were rational, so would be $t-r=\sqrt2$, against [[nt.approx.root-two]]. $\blacksquare$
 source:
@@ -19,13 +19,20 @@ source:
   original: true
 references: []
 proves: ana.line.dense
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: Among the integers greater than $nx$ the least one, $m$, is taken. So $m-1\le nx$, and $m/n$ is beyond
+    $x$ by at most $1/n$, which is less than $y-x$.
+  distance: 2
+  span:
+  - s1
 requires:
 - atom: ana.line.archimedean
   capability: apply
   reason: Choose a denominator that is large enough.
 - atom: nt.approx.root-two
   capability: apply
-  reason: Shift by a multiple of an irrational number.
+  reason: Shift by the irrational number $\sqrt2$.
 parts:
 - id: idea
   title: The idea

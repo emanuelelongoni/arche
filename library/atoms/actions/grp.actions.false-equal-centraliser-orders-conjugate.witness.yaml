@@ -16,3 +16,13 @@ refutes: grp.actions.false-equal-centraliser-orders-conjugate
 references:
 - grp.cosets.quotient-by-centre-cyclic
 - x.grp.actions.class-equation.08
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The counterexample takes the group $C_2$ with its two elements.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Both elements of $C_2$ have centraliser $C_2$, so the compared orders are equal.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The two distinct elements of $C_2$ are not conjugate by any element of $C_2$.

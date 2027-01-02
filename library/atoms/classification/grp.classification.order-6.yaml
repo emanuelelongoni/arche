@@ -11,8 +11,24 @@ source:
   first: 145
   last: 147
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: An abelian group of order $6$ is claimed to be cyclic.
+- atom: grp.zoo.s3
+  capability: read
+  reason: A non-abelian group of order $6$ is identified with $S_3$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The two cases of the theorem are the abelian and the non-abelian groups.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The relations are stated for an element $a$ of order $3$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Each group of order $6$ is claimed to be isomorphic to exactly one of $C_6$ and $S_3$.
 relations:
 - relation: specialises
   target: grp.classification.order-2p
-  reason: The groups of order 6 are the case p = 3 of the groups of order 2p, C_6 and D_3; Proof A here
+  reason: The groups of order 6 are the case p = 3 of the groups of order 2p, C_6 and D_3; the largest-order proof here
     is the general proof with p = 3, where t squared congruent to 1 mod 3 leaves only t = 1 and t = 2.

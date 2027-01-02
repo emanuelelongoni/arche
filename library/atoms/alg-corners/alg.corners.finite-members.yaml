@@ -1,0 +1,25 @@
+id: alg.corners.finite-members
+kind: statement
+cluster: alg-corners
+status: draft
+title: Laws from some point on
+gist: A class of finite algebras that is closed under parts, images and finite products consists of the finite algebras
+  that satisfy all but finitely many identities of one endless list.
+body: |-
+  Fix a signature with finitely many symbols. All algebras here are not empty. Let $\mathcal P$ be a class of finite algebras that contains with an algebra all algebras isomorphic to it. The following are equivalent.
+
+  (a) $\mathcal P$ contains the algebras with one element, and with its members their subalgebras, their images under homomorphisms and the products of any two of them.
+
+  (b) (Eilenberg and Schützenberger) There is a sequence of identities $e_1,e_2,e_3,\dots$ such that a finite algebra belongs to $\mathcal P$ if and only if all but finitely many of them hold in it.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: alg.universal.free
+  capability: read
+  reason: Free algebras of a class.
+relations:
+- relation: contrasts-with
+  target: alg.universal.birkhoff
+  reason: There all products are allowed, and all identities hold.

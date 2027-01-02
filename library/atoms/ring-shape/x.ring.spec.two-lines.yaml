@@ -1,0 +1,34 @@
+id: x.ring.spec.two-lines
+kind: problem
+cluster: ring-shape
+status: draft
+title: Two copies of the primes, joined at 5
+gist: Study the ring of the pairs of integers that agree modulo 5, find its primes and the elements that are killed
+  by a nonzero element, and show that it is no product of two nonzero rings.
+body: |-
+  Let $R$ be the ring of all pairs $(a,b)$ of integers with $a\equiv b\pmod5$, with addition and multiplication entry by entry. Let $p$ be $0$ or a prime number, and put
+  $$P_p=\{(a,b)\in R:p\mid a\},\qquad Q_p=\{(a,b)\in R:p\mid b\}.$$
+
+  (a) Show that these are all prime ideals of $R$, that $P_5=Q_5$, and that all others are different.
+
+  (b) Which are the minimal prime ideals, and for which elements $r$ of $R$ is there an element $s\ne0$ with $rs=0$?
+
+  (c) We have $(5,0)\cdot(0,5)=(0,0)$. Show that nevertheless $R$ is not a product of two nonzero rings.
+
+  (d) Show that $R\cong\mathbb Z[X]/(X^2-5X)$.
+
+  *Hint for (a).* A prime ideal contains $(5,0)$ or $(0,5)$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.minimal
+  capability: apply
+  reason: Without nilpotent elements the minimal primes consist of the elements that a nonzero element kills.
+- atom: ring.spec.pieces
+  capability: apply
+  reason: A space in one piece belongs to a ring with trivial idempotents.
+cue: hinted
+difficulty:
+- coordination

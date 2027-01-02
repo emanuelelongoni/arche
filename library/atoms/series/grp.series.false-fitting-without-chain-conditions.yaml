@@ -13,7 +13,7 @@ body: |-
 
   Both groups are abelian, so both maps are normal. Both groups are indecomposable ([[grp.series.indecomposable-cyclic-groups]], part 3), and in each the map is neither nilpotent nor an automorphism; so the dichotomy fails as well when either chain condition is missing. For $p = 2$ these are the two maps of [[grp.series.pair-doubling-on-z-and-on-the-prufer-group]].
 
-  *Where the argument fails.* At the choice of $n$ in Proof A. In $\mathbb{Z}$ there is no $n_2$ with $I_{n_2} = I_{n_2 + 1}$, and part 4 (a) of the theorem on the two chains then says that $G = I_n K_n$ fails for every $n \ge 1$. In $\mathbb{Z}(p^\infty)$ there is no $n_1$ with $K_{n_1} = K_{n_1+1}$, and part 4 (b) says that $I_n \cap K_n = 1$ fails for every $n \ge 1$.
+  *Where the argument fails.* At the choice of $n$ in the two-chain proof. In $\mathbb{Z}$ there is no $n_2$ with $I_{n_2} = I_{n_2 + 1}$, and part 4 (a) of the theorem on the two chains then says that $G = I_n K_n$ fails for every $n \ge 1$. In $\mathbb{Z}(p^\infty)$ there is no $n_1$ with $K_{n_1} = K_{n_1+1}$, and part 4 (b) says that $I_n \cap K_n = 1$ fails for every $n \ge 1$.
 source:
   path: lessons/groups/series/12-fitting-lemma.md
   first: 561
@@ -23,3 +23,25 @@ references:
 - grp.series.indecomposable-cyclic-groups
 - grp.series.max-and-min-are-independent
 - grp.series.pair-doubling-on-z-and-on-the-prufer-group
+requires:
+- atom: grp.series.fitting-lemma
+  capability: state
+  reason: The claim asserts that Fitting's lemma still holds without both chain conditions, so its exact statement about normal endomorphisms is what is being changed.
+- atom: grp.series.normal-endomorphism
+  capability: read
+  reason: The claim is quantified over every normal endomorphism of every group, so normality of an endomorphism must be understood.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Both the claim and the first witness concern endomorphisms of a group, so a homomorphism from the group to itself is the relevant map.
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: The claim speaks of Max-n and Min-n and of retaining only one of them, so both normal-subgroup chain conditions are needed.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The witness computes the kernel and the image of the powers of $f$, so kernel and image of a homomorphism are used.
+- atom: grp.series.max-and-min-are-independent
+  capability: apply
+  reason: The first witness starts from the fact that the additive group of integers satisfies Max and not Min, which is part 1 of the theorem on their independence.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The witness shows that the image and kernel do not sum to the whole group, so the condition for the two subgroups to form a direct factor is checked.

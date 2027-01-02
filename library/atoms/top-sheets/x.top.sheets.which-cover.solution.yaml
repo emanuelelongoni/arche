@@ -1,0 +1,66 @@
+id: x.top.sheets.which-cover.solution
+kind: solution
+cluster: top-sheets
+status: draft
+title: Look for a group, and for a missing point
+gist: The first and the third map are quotients by groups, and in the second no small disc around 1 is evenly covered.
+body: |-
+  *The answer*
+
+  (a) and (c) are coverings with countably infinitely many sheets. (b) is not a covering.
+
+  *The argument*
+
+  *Step 1.* The map in (a) is a covering. The group $\mathbb Z$ acts on $\mathbb C$ by $z\mapsto z+2\pi ik$, and a disc of radius $1$ is moved off itself by every $k\ne0$. The fibres of the exponential map are the orbits. By assumption it is locally a homeomorphism onto open sets, so it is an open map. So it induces a homeomorphism from the space of orbits to $\mathbb C\setminus\{0\}$. By [[top.coverings.free-quotient]] it is a covering. Each orbit is countably infinite.
+
+  *Step 2.* The map in (b) is not a covering, although all fibres are countably infinite. Suppose that the open set $U$ contains $1$ and is evenly covered. Let $D$ be the open disc of radius $1$ around $0$. As the exponential map is open, $U$ contains an open disc $A$ around $1$ with $A\subseteq\exp(D)$. The disc $A$ is evenly covered too, because one can intersect the sheets over $U$ with the inverse image of $A$. Let $a\in A$ with $a\ne1$, and let $z\in D$ with $e^z=a$. Then $z\ne0$, so $z$ lies in a sheet $V$ over $A$. As $V$ is homeomorphic to $A$, it is connected. The inverse image of $A$ under the exponential map lies in the union of the discs $D+2\pi ik$ with $k\in\mathbb Z$. These are open and disjoint. So $V$ lies in $D$. But the only point of $D$ over $1$ is $0$, and this point has been taken out. This contradicts that $V$ is mapped onto $A$.
+
+  *Step 3.* The map in (c) is a covering. Let $G$ be the group of the maps $z\mapsto\pm z+2\pi k$ with $k\in\mathbb Z$. We have $\cos z-\cos w=-2\sin\frac{z+w}2\sin\frac{z-w}2$. So $\cos z=\cos w$ exactly if $z+w$ or $z-w$ is in $2\pi\mathbb Z$, that is, if $z$ and $w$ are in one orbit. The set $\mathbb C\setminus\pi\mathbb Z$ is a union of orbits. On it only the identity has a fixed point, for $-z+2\pi k=z$ gives $z=\pi k$. Let $z$ be a point of this set. Only finitely many points of its orbit lie in a given disc, so there is $r>0$ such that all points $gz$ with $g\ne1$ have a distance of at least $2r$ from $z$. The elements of $G$ preserve distances. So the disc of radius $r$ around $z$, intersected with $\mathbb C\setminus\pi\mathbb Z$, is moved off itself by every $g\ne1$. Again the cosine is an open map whose fibres are the orbits, and [[top.coverings.free-quotient]] applies. $\blacksquare$
+
+  *Remarks*
+
+  For a local homeomorphism from a Hausdorff space to $X$ whose fibres all have the same finite number of points the answer is always yes, by [[top.sheets.finite-fibres]]. Part (b) shows that finite cannot be left out.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.sheets.which-cover
+requires:
+- atom: top.coverings.covering
+  capability: apply
+  reason: Sheets are homeomorphic to the set below.
+- atom: top.coverings.free-quotient
+  capability: apply
+  reason: The orbits of a group that moves small neighbourhoods off themselves give a covering.
+relations:
+- relation: illuminates
+  target: top.sheets.finite-fibres
+  reason: For finite fibres of equal size the answer is always yes.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The map in (a) is a covering.
+  title: The exponential map
+- id: s2
+  output: The map in (b) is not a covering, although all fibres are countably infinite.
+  title: One point is missing
+  after:
+  - s1
+- id: s3
+  output: The map in (c) is a covering.
+  title: The cosine
+lean:
+  path: lean/Arche/Lessons/Next/N4Sheets/WhichCover.lean
+  declaration: Arche.Lessons.Next.N4Sheets.WhichCover.whichCover
+  scope: 'Parts (a), (b) and (c): which maps are coverings, that all fibres are countably infinite, and that the
+    maps are surjective. The group of translations and the group of the maps ±z + 2πk are subgroups of the permutations
+    of the plane, and the discs that they move off themselves and the connected sheet in (b) are those of the prose.
+    That the map in (b) is a local homeomorphism is stated too; for (a) and (c) it follows from the covering. The
+    openness of the exponential map, which the exercise assumes, is taken from Mathlib, and that of the cosine from
+    the inverse function theorem.'

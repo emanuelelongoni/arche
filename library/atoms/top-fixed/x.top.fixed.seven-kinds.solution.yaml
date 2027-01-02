@@ -1,0 +1,44 @@
+id: x.top.fixed.seven-kinds.solution
+kind: solution
+cluster: top-fixed
+status: draft
+title: A power for the size, and five questions
+gist: Powers match the maps within one set, and five properties that every change of names keeps tell the sets apart.
+body: |-
+  *The argument*
+
+  *Step 1.* If $\lambda$ and $\mu$ lie in the same set, the maps are conjugate. If the set has one element, there is nothing to prove. Otherwise $\lambda$ and $\mu$ have the same sign, and $|\lambda|$ and $|\mu|$ are both in $(0,1)$ or both greater than $1$. So $\alpha=\frac{\ln|\mu|}{\ln|\lambda|}>0$ and $|\lambda|^\alpha=|\mu|$. Let $h(x)=x^\alpha$ for $x\ge0$ and $h(x)=-|x|^\alpha$ for $x<0$. This is a homeomorphism, and $h(\lambda x)=\mu h(x)$ holds for all $x$: the absolute values agree by the choice of $\alpha$, and the signs agree because $\lambda$ and $\mu$ have the same sign.
+
+  *Step 2.* Let $h$ be a homeomorphism with $h\circ m_\lambda=m_\mu\circ h$. Then $\lambda=0$ exactly if $\mu=0$, $\lambda=1$ exactly if $\mu=1$, and $\lambda=-1$ exactly if $\mu=-1$. The map $m_\lambda$ is constant exactly for $\lambda=0$. It is the identity exactly for $\lambda=1$. It is different from the identity and has the identity as its square exactly for $\lambda=-1$. A conjugacy keeps these three properties.
+
+  *Step 3.* If neither of the numbers is $0$, $1$ or $-1$, then they have the same sign, and $|\lambda|<1$ exactly if $|\mu|<1$. Both maps have $0$ as their only fixed point, so $h(0)=0$. As $h$ is a homeomorphism of the line, it is strictly monotone. So it carries two points on different sides of $0$ to points on different sides of $0$. The numbers $x$ and $\lambda x$ with $x\ne0$ lie on different sides exactly for $\lambda<0$. Hence $\lambda$ and $\mu$ have the same sign. We have $|\lambda|<1$ exactly if $m_\lambda^n(x)\to0$ for all $x$. A homeomorphism with $h(0)=0$ keeps this property.
+
+  *Step 4.* If the maps are conjugate, $\lambda$ and $\mu$ lie in the same set. By Step 2 this is true if one of them is $0$, $1$ or $-1$. Otherwise it follows from Step 3. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.fixed.seven-kinds
+requires:
+- atom: top.fixed.false-sees-number
+  capability: apply
+  reason: The witness there gives the form of the change of names.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\lambda$ and $\mu$ lie in the same set, the maps are conjugate.
+- id: s2
+  output: Let $h$ be a homeomorphism with $h\circ m_\lambda=m_\mu\circ h$.
+- id: s3
+  output: If neither of the numbers is $0$, $1$ or $-1$, then they have the same sign, and $|\lambda|<1$ exactly
+    if $|\mu|<1$.
+- id: s4
+  output: If the maps are conjugate, $\lambda$ and $\mu$ lie in the same set.
+lean:
+  path: lean/Arche/Lessons/Next/N14Fixed/SevenKinds.lean
+  declaration: Arche.Lessons.Next.N14Fixed.SevenKinds.seven_kinds
+  scope: 'The whole equivalence for all real λ and μ. The lemmas follow Steps 1 to 4: the power with α = ln|μ|/ln|λ|,
+    the three properties constant, identity and involution, and then the sign by strict monotonicity and the size
+    by the orbits that tend to 0.'

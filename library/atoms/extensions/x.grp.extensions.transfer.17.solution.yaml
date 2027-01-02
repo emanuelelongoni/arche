@@ -36,6 +36,37 @@ references:
 - tech.act-on-cosets
 - tech.count-fixed-points-mod-p
 - tech.use-the-transfer
+requires:
+- atom: grp.extensions.transfer
+  capability: apply
+  reason: The proof uses the transfer from $G$ into the abelian subgroup $P$, and treats $V$ as a homomorphism.
+- atom: grp.extensions.transfer-cycle-formula
+  capability: apply
+  reason: The value $V(x)$ is written as the product of the factors coming from the cycles of $x$, by the cycle formula.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The proof takes the order of $P$ to be a power $2^a$ and the index to be odd, from the Sylow hypothesis.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It uses the unique subgroup of each order in a cyclic group to identify $P^2$ as the elements whose orders divide $2^{a-1}$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: The quotient by $P^2$ is available because every subgroup of the abelian group $P$ is normal.
+- atom: grp.foundations.order-of-conjugate
+  capability: apply
+  reason: Each $y_j$ is a conjugate of a power of $x$, so its order is the same as that power's order.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient map onto $P/P^2$ and the group of order $2$ there require the quotient-group construction.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Since the composite with the quotient map is onto a group of order $2$, its kernel has index $2$ by the first isomorphism theorem.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The abelianness of $P$ makes its derived subgroup trivial, so the transfer takes values in $P$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The cycle lengths of the permutation induced by $x$ divide its order $2^a$, so they are $1$ or even.
 annotations:
   technique_note:
   - '[[tech.use-the-transfer]], [[tech.count-fixed-points-mod-p]], [[tech.act-on-cosets]].'

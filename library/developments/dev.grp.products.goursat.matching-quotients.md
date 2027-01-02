@@ -6,6 +6,8 @@ commission: subgroups in docs/proposals/levels/designs/direct.yaml
 purpose: >-
   For a reader who knows direct products and quotient groups: how every subgroup of a product of two groups is given
   by a quotient on each side and an isomorphism between them, and how one lists, counts and builds with it.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.products.direct-product, capability: apply}
   - {atom: grp.cosets.quotient-group, capability: apply}
@@ -87,6 +89,8 @@ In plain words: divide $A$ by $A_0$ and $B$ by $B_0$, and the same is left on bo
 
 [^blocks]: ![blocks]
   The dark pairs $(x, y)$ in $C_6 \times C_9$ are those in which $x$ (to the right) and $y$ (upwards) leave the same remainder on division by $3$. On both sides the residues are sorted by this remainder. Here $A_0 = \lbrace 0, 3 \rbrace$ and $B_0 = \lbrace 0, 3, 6 \rbrace$, and each block is a coset next to a coset.
+
+::live grp-products/goursat
 
 ::drills sizes
 

@@ -22,9 +22,21 @@ references:
 - grp.zoo.sl2-f3-quaternion-subgroup
 - grp.zoo.sl2-trace-count
 - tech.count-by-successive-choices
+requires:
+- atom: grp.linear.two-by-two-trace-determinant-identity
+  capability: apply
+  reason: Writing the matrix as $\begin{pmatrix} x & y \\ z & -x \end{pmatrix}$, the solution uses the determinant formula $-x^2-yz$ to turn the condition into $yz = -1 - x^2$.
+- atom: lin.charpoly.cayley-hamilton
+  capability: apply
+  reason: The last step invokes Cayley–Hamilton in the form $g^2 - 0 \cdot g + I = 0$ to conclude $g^2 = -I$ for every matrix found.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]].'
   related_uses:
-  - The same choice of the diagonal first is the proof of [[grp.zoo.sl2-trace-count]]; these six matrices
-    with $\pm I$ form the quaternion subgroup [[grp.zoo.sl2-f3-quaternion-subgroup]].
+  - The same choice of the diagonal first is the proof of [[grp.zoo.sl2-trace-count]]; these six matrices with $\pm
+    I$ form the quaternion subgroup [[grp.zoo.sl2-f3-quaternion-subgroup]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B23.lean
+  declaration: Arche.Lessons.Sol.L8.B23.det_one_trace_zero
+  scope: The matrices over F_3 of determinant 1 and trace 0 are exactly the six listed, they are distinct, and each
+    squares to -I.

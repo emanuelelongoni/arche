@@ -1,0 +1,29 @@
+id: phys.observers.elastic
+kind: statement
+cluster: phys-observers
+status: draft
+title: A collision on a line without loss is a reflection
+gist: 'On a line, momentum and kinetic energy leave two possibilities: nothing happens, or both velocities are reflected
+  in the common one.'
+body: |-
+  Two bodies with the masses $m_1,m_2>0$ move on a line with the velocities $v_1,v_2\in\mathbb R$. Let
+  $$c=\frac{m_1v_1+m_2v_2}{m_1+m_2}.$$
+  (a) Real numbers $v'_1,v'_2$ satisfy
+  $$m_1v'_1+m_2v'_2=m_1v_1+m_2v_2,\qquad m_1v_1'^2+m_2v_2'^2=m_1v_1^2+m_2v_2^2$$
+  if and only if $(v'_1,v'_2)=(v_1,v_2)$ or $(v'_1,v'_2)=(2c-v_1,\,2c-v_2)$.
+
+  (b) In the second case $v'_2-v'_1=-(v_2-v_1)$. If the bodies return with these velocities, that is, with $-v'_1$ and $-v'_2$, and collide in the same way, they leave with $-v_1$ and $-v_2$.
+
+  (c) If $m_1=m_2$, the bodies exchange their velocities in the second case.
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+requires: []
+relations:
+- relation: illuminates
+  target: lin.involution.split
+  reason: The map that takes the velocities before to those after is linear, and doing it twice is the identity.
+- relation: illuminates
+  target: phys.observers.energy-momentum
+  reason: The first equation follows from the second one, if every steady observer finds the second one true.

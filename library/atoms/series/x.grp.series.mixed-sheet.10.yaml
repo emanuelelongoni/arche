@@ -18,3 +18,25 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.maximal-normal-subgroup
+  capability: read
+  reason: The definition of $R(G)$ uses maximal normal subgroups.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Parts (a) and (b) ask about direct products of simple groups.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotients $G/R(G)$ and $G/N$ are used throughout the question.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The phrases direct product of simple groups use the direct product defined there.
+- atom: grp.series.completely-reducible-groups
+  capability: read
+  reason: Part (c) asks when $G$ is completely reducible.
+- atom: grp.series.socle
+  capability: read
+  reason: Part (d) asks for the order of $\operatorname{Soc}(G)$.
+- atom: grp.zoo.sl2-f3
+  capability: read
+  reason: It names the group $SL_2(\mathbb{F}_3)$ whose values are asked for in part (d).

@@ -1,0 +1,37 @@
+id: ring.gauss.directions
+kind: statement
+cluster: ring-gaussian
+status: draft
+title: The directions of the grid points
+gist: Every direction of a grid point is built in one way from an eighth of a turn and one angle for each prime
+  number that leaves the remainder 1 modulo 4.
+body: |-
+  We say that two nonzero Gaussian integers have the same *direction* if one is a positive real number times the other. Directions are multiplied by multiplying the numbers, and the angles are then added. For each prime number $p\equiv1\pmod4$ choose a Gaussian integer $\pi_p$ with $N(\pi_p)=p$. The direction of $\bar\pi_p$ is inverse to that of $\pi_p$, so negative exponents make sense for directions.
+
+  (a) Each nonzero Gaussian integer has the direction of
+  $$(1+i)^e\prod_p\pi_p^{\,n_p}$$
+  for exactly one $e\in\{0,1,\dots,7\}$ and exactly one family of integers $n_p$, almost all of them $0$.
+
+  (b) So the directions form an abelian group, the product of a cyclic group of order $8$ and a free abelian group with the directions of the $\pi_p$ as a basis.
+
+  (c) Let $a,b$ be integers, not both $0$. The angle of $a+bi$ is a rational multiple of $\pi$ if and only if $a=0$, $b=0$ or $|a|=|b|$.
+
+  For example, with $\pi_5=2+i$ the direction of $3+i=(1+i)(2-i)$ has $e=1$ and $n_5=-1$. The direction of $3$ is that of $1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.whole.gaussian-table
+  capability: read
+  reason: Each prime number p of this kind is the norm of a Gaussian prime.
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: Coordinates that are integers, almost all of them zero, describe a free abelian group.
+relations:
+- relation: uses
+  target: ring.gauss.conjugate
+  reason: Only these primes are not associated to their mirror images.
+- relation: illuminates
+  target: x.nt.whole.angles
+  reason: There the cosine is rational, and here the tangent.

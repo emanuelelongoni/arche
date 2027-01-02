@@ -32,7 +32,7 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
-  place: The picture of four parts of the plane, and "Two subspaces have a part in common"
+  place: The picture of four parts of the plane, and the end of "Parts that are closed"
   claim: 'In the plane R^2: a line through 0 is a subspace. A line that does not pass through 0 is not, since it lacks 0. The quarter with x >= 0 and y
     >= 0 contains 0 and is closed under sums, but not under multiples. The union of the two axes contains 0 and is closed under multiples, but not under
     sums. In any space the intersection of any family of subspaces is a subspace, and the triples with x + y + z = 0 and x = 2y form one.'
@@ -125,3 +125,24 @@
     - Classical.choice
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: >-
+    What the tool "own-list" says under "Why eleven?", with remainders by 19 and 29
+  claim: >-
+    Let a_1, a_2, ... be a sequence of integers with a_{n+2} = a_{n+1} + a_n for all n >= 1. The sum of its first 18 terms is divisible by 19, and the sum
+    of its first 14 terms is divisible by 29. For p = 11, 19, 29 and k = 10, 18, 14 in this order, the sum of the first m terms of every such sequence is
+    divisible by p whenever k divides m.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinSpacesLawsAddingAndScaling1/Blocks.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinSpacesLawsAddingAndScaling1.Blocks.certificate
+    scope: "Proves both individual sums and all three divisibility rules for arbitrary integer sequences satisfying the recurrence from index one, including empty sums."
+- id: m10
+  place: '"Can every group be scaled?", after the false claim, with its picture'
+  claim: 'Let V be a vector space over a field K and r in K. If r = 0, then rv = 0 for all v in V. If r is not 0, then v -> rv is a bijection from V to
+    V, and v -> r^(-1) v undoes it. For every natural number n >= 1 the sum of n copies of v is the multiple of v by the element 1 + ... + 1 (n terms) of
+    K. So if a commutative group can be made a vector space over some field with its own addition, then for each n >= 1 the map that sends v to the sum of
+    n copies of v sends everything to 0 or is a bijection. Among the remainders on division by 4 doubling is neither: it sends 1 to 2, and 0 and 2 to 0,
+    and nothing to 1. Among the remainders on division by 3 doubling is a bijection, as it is by 5 and by 9.'
+  lean:
+    status: open

@@ -21,6 +21,19 @@ references:
 - grp.free.free-equivalence-by-reduced-form
 - grp.free.presentation
 - grp.free.reduced-words-form-a-group
+requires:
+- atom: grp.free.word-monoid
+  capability: read
+  reason: The concatenations $u = p\, y\, y^{-1} q$ and $uv = p\, y\, y^{-1} (qv)$ use the monoid of words and its concatenation.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The replacement of $p\, y\, y^{-1} q$ by $pq$ and the notion of a reduced word used in the reduction argument are defined there.
+- atom: grp.free.free-equivalence
+  capability: apply
+  reason: Combining the two lists of steps by transitivity to get $u_1 v_1 \sim u_2 v_2$ uses free equivalence.
+- atom: grp.free.free-equivalence-by-reduced-form
+  capability: apply
+  reason: The conclusion $\rho(uv) = \rho(\rho(u)\, \rho(v))$ follows because $uv \sim \rho(u)\, \rho(v)$ and free equivalence is decided by the reduced form.
 annotations:
   technique_note:
   - None from the registry. The proof checks that each kind of step is compatible with concatenation and

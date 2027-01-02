@@ -20,6 +20,19 @@ references:
 - grp.foundations.commuting-coprime-orders
 - grp.sylow.false-presentation-with-any-t
 - tech.bezout-on-exponents
+requires:
+- atom: nt.division.euclid
+  capability: apply
+  reason: Bézout's identity supplies integers $u,v$ with $26u+7v=1$, for instance $3 \cdot 26 - 11 \cdot 7$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The laws of exponents turn $a^{3 \cdot 26 - 11 \cdot 7}$ into $(a^{26})^3 (a^7)^{-11}$ and justify the negative exponent.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The criterion turns $a^{26}=e$ and $a^7=e$ into the statement that the order of $a$ divides both $26$ and $7$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The order of $a$ is the least positive exponent that makes $a$ equal to the identity.
 annotations:
   technique_note:
   - '[[tech.bezout-on-exponents]].'

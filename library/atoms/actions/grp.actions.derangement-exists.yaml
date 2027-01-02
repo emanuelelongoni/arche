@@ -13,6 +13,13 @@ source:
 references:
 - grp.actions.false-derangement-in-infinite-groups
 - grp.actions.false-no-common-fixed-point-gives-a-derangement
+requires:
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The theorem assumes that $G$ acts transitively on $X$.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The conclusion is that some element of $G$ has no fixed point in $X$.
 relations:
 - relation: equivalent-to
   target: grp.actions.union-of-conjugates

@@ -13,3 +13,10 @@ source:
 refutes: grp.classification.false-any-twist-allowed
 references:
 - grp.classification.twist-congruence
+requires:
+- atom: grp.classification.twist-congruence
+  capability: apply
+  reason: Since $b^3=e$, part 1 with $k=3$, $i=1$ and $t=3$ gives $a=b^3 a b^{-3}=a^{27}$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Since $27 \equiv 6 \pmod 7$ gives $a^5 = e$, combining this with $a^7 = e$ gives $a = e$, contradicting $|a| = 7$.

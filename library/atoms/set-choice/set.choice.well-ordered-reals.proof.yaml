@@ -1,0 +1,39 @@
+id: set.choice.well-ordered-reals.proof
+kind: proof
+cluster: set-choice
+status: draft
+title: A rational number after each element
+gist: The gaps after the elements are disjoint intervals, and each contains a rational number.
+body: |-
+  *The argument*
+
+  *Step 1.* Every $w\in W$ that is not the largest element has a next element $w'$ in $W$, and the open intervals $(w,w')$ are disjoint. The set of the elements of $W$ larger than $w$ is not empty, and $w'$ is its least element. If $v<w$ are in $W$, then $v'\le w$, so $(v,v')$ and $(w,w')$ have no common point.
+
+  *Step 2.* The set $W$ is countable. Fix a list of all rational numbers. Give to $w$ the first number in the list that lies in $(w,w')$. By Step 1 different elements get different numbers. This is an injective map to $\mathbb Q$ from $W$, or from $W$ without its largest element if there is one. One more element does not matter. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: set.choice.well-ordered-reals
+requires:
+- atom: set.size.same-size
+  capability: apply
+  reason: A subset of a countable set is countable.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every $w\in W$ that is not the largest element has a next element $w'$ in $W$, and the open intervals
+    $(w,w')$ are disjoint.
+  title: Gaps
+- id: s2
+  output: The set $W$ is countable.
+  title: Names
+lean:
+  path: lean/Arche/Lessons/Next/N8Choice/WellOrderedReals.lean
+  declaration: Arche.Lessons.Next.N8Choice.WellOrderedReals.countable_of_wellOrdered
+  scope: 'The full statement, for a set of real numbers in which every non-empty subset has a least element, by
+    the two steps of the prose: next elements and disjoint intervals, then the first number of a fixed list of the
+    rationals in each interval, and one more element for the largest. The map is given by explicit rules, as in
+    the prose, but Lean''s logic contains choice, so "without the axiom of choice" is not certified.'

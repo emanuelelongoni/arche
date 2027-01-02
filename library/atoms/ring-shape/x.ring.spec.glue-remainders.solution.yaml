@@ -1,0 +1,65 @@
+id: x.ring.spec.glue-remainders.solution
+kind: solution
+cluster: ring-shape
+status: draft
+title: First the powers, then the sum
+gist: One is a combination of high powers of the denominators, and before it is used on the numerators the fractions
+  have to be rewritten.
+body: |-
+  *The argument*
+
+  *Step 1.* We solve (a). In the expansion of $1=(X+(1-X))^9$ each term contains $X^5$ or $(1-X)^5$. So $1=uX^5+v(1-X)^5$ with the polynomials
+  $$u=\sum_{k=5}^{9}\binom9kX^{k-5}(1-X)^{9-k},\qquad v=\sum_{k=0}^{4}\binom9kX^k(1-X)^{4-k}.$$
+  Hence $r=u\cdot X^5r+v\cdot(1-X)^5r$ is a polynomial.
+
+  *Step 2.* We solve (b). If $2$ becomes invertible in $\mathbb Z/6$, then $3=0$ because $2\cdot3=0$, and in $\mathbb Z/3$ the number $2$ is invertible. So the first ring is $\mathbb Z/3$. In the same way the second is $\mathbb Z/2$. On the overlap $6=0$ would be invertible, so the ring there is the zero ring, and any two elements agree in it. Every prime ideal of $\mathbb Z/6$ misses $2$ or $3$. So the theorem says that for each remainder modulo $3$ and each remainder modulo $2$ there is exactly one class modulo $6$ with these remainders. This is the Chinese remainder theorem for the moduli $3$ and $2$.
+
+  *Step 3.* We begin with (c). By [[ring.localisation.relation]] the fractions $\frac X2$ and $\frac03$ are equal in $R_6$ if some power of $6$ kills $3\cdot X-2\cdot0=3X$. Since $6X=0$, the factor $6$ does.
+
+  *Step 4.* The element $-X$ is not $0$ in $R_3$. This would mean that $3^kX$ is a multiple of $6X$ in $\mathbb Z[X]$ for some $k\ge0$, but $3^k$ is odd. So $-X$ does not belong to $\frac03$.
+
+  *Step 5.* We rewrite the fractions as $\frac{2X}4$ and $\frac09$. Now $9\cdot2X-4\cdot0=18X=0$ without a further factor. From $1=(-2)\cdot4+1\cdot9$ we get $s=(-2)\cdot2X+1\cdot0=-4X=2X$. Indeed $3s=6X=0$, so $s=0$ in $R_3$. Moreover $2(2s-X)=6X=0$, so $s=\frac X2$ in $R_2$. By [[ring.spec.glue]] $s$ is the only such element. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ring.spec.glue-remainders
+requires:
+- atom: ring.localisation.relation
+  capability: apply
+  reason: Fractions are compared after multiplication by a denominator.
+- atom: ring.spec.glue
+  capability: apply
+  reason: There is exactly one element that belongs to the fractions.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We solve (a).
+  title: Two powers
+- id: s2
+  output: We solve (b).
+  title: Fractions modulo 6
+- id: s3
+  output: We begin with (c).
+  title: The two fractions agree
+- id: s4
+  output: The element $-X$ is not $0$ in $R_3$.
+  title: The first attempt
+  after:
+  - s3
+- id: s5
+  output: We rewrite the fractions as $\frac{2X}4$ and $\frac09$.
+  title: The element
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N1Shape/GlueRemainders.lean
+  declaration: Arche.Lessons.Next.N1Shape.GlueRemainders.glue_remainders
+  scope: '(a) over every field K, for r in the field of rational functions: 1 = uX^5 + v(1-X)^5 with the two sums
+    of the prose, and r = u(X^5 r) + v((1-X)^5 r). (b) the isomorphisms of the two rings of fractions of Z/6 with
+    Z/3 and Z/2 compatible with the maps from Z/6, the zero ring on the overlap, the covering, and exactly one class
+    modulo 6 for each pair of remainders, deduced from the certified gluing theorem. (c) in Z[X]/(6X) the fractions
+    X/2 and 0/3 agree in the ring of fractions of 6, -X does not belong to 0/3, the fractions are rewritten as 2X/4
+    and 0/9, and 2X is the only element that belongs to both; uniqueness comes from the certified gluing theorem.'

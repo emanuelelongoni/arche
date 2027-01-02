@@ -1,0 +1,51 @@
+id: geo.table.focal-ray.proof
+kind: proof
+cluster: geo-table
+status: draft
+title: Two half angles in one triangle
+gist: The product of the tangents of two half angles of a triangle depends only on the sides, and here the sides
+  have a fixed sum.
+body: |-
+  *The argument*
+
+  *Step 1.* In a triangle with the perimeter $2s$ let $\theta$ and $\varphi$ be the angles at the ends of a side of the length $q$; then $\tan\frac\theta2\tan\frac\varphi2=\frac{s-q}s$. Let $r$ be the radius of the inscribed circle, and let $x$, $y$, $z$ be the lengths of the tangents to it from the three corners, with $x$ and $y$ at the ends of the side. So $q=x+y$, $s=x+y+z$, $\tan\frac\theta2=\frac rx$ and $\tan\frac\varphi2=\frac ry$. The area is $rs$, and by Heron's formula its square is $sxyz$. So $r^2s=xyz$, and $\frac{r^2}{xy}=\frac zs$.
+
+  *Step 2.* We have $\tan\frac{\theta_1}2=\frac{a+c}{a-c}\tan\frac{\theta_0}2$. Let $P$ be the first point of reflection. By [[geo.conics.reflection]] the ray goes from $P$ through $F_2$. The triangle $F_1F_2P$ has the sides $2c$ and two others with the sum $2a$, so $s=a+c$ and $s-2c=a-c$. Let $\varphi$ be its angle at $F_2$. By the first step $\tan\frac{\theta_0}2\tan\frac\varphi2=\frac{a-c}{a+c}$. The direction of the ray in $F_2$ is opposite to the direction to $P$. So $\theta_1=\pi-\varphi$, and $\tan\frac{\theta_1}2$ is the inverse of $\tan\frac\varphi2$.
+
+  *Step 3.* The claims hold. Repeat the second step, with the foci exchanged each time. As $c>0$, the factor is greater than $1$, so $\tan\frac{\theta_k}2$ tends to infinity. For $a=4$, $b=3$ we have $c=\sqrt7$ and the factor $\frac{23+8\sqrt7}9\approx4.907$. For $\theta_0=90^\circ$ the angle with the axis after $k$ reflections is $\pi-\theta_k$, and the tangent of its half is the $k$-th power of $\frac1{4.907}$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.table.focal-ray
+requires:
+- atom: geo.conics.reflection
+  capability: apply
+  reason: The reflected ray goes to the other focus.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In a triangle with the perimeter $2s$ let $\theta$ and $\varphi$ be the angles at the ends of a side of
+    the length $q$; then $\tan\frac\theta2\tan\frac\varphi2=\frac{s-q}s$.
+  title: Two half angles
+- id: s2
+  output: We have $\tan\frac{\theta_1}2=\frac{a+c}{a-c}\tan\frac{\theta_0}2$.
+  title: One reflection
+  after:
+  - s1
+- id: s3
+  output: The claims hold.
+  title: Many reflections
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N10Table/FocalRay.lean
+  declaration: Arche.Lessons.Next.N10Table.FocalRay.focal_ray
+  scope: All claims, along the three steps. The path is a sequence of points of S and directions, each direction
+    being the mirror image of the last one in the tangent; it exists for every start, and after k reflections the
+    ray passes through a focus. F₁ is (c, 0); the other choice follows by symmetry. Formula, limit π and the four
+    rounded angles are proved. In the first step r is defined as the area divided by s and x, y, z as s minus a
+    side; that they are the radius of the inscribed circle and the lengths of its tangents is not formalised. Heron's
+    formula is derived.

@@ -12,3 +12,16 @@ source:
   last: 278
 refutes: grp.abelian.false-finite-unit-group-of-ring-cyclic
 references: []
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The classes $1,3,5,7$ modulo $8$ are the units of $\mathbb{Z}/8$, and they form a group under multiplication.
+- atom: grp.abelian.exponent-of-a-group
+  capability: read
+  reason: Since $3^2,5^2,7^2\equiv1\pmod8$, the group of units has exponent $2$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The question is whether this group of units of order $4$ is cyclic.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: A cyclic group of order $4$ would have an element of order $4$, which the exponent $2$ forbids.

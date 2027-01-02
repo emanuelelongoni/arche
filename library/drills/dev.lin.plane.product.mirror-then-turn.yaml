@@ -1,0 +1,276 @@
+owner: dev.lin.plane.product.mirror-then-turn
+piles:
+- name: multiply
+  title: Row times column
+  show: 2
+  place: before "Rolls, flour and shops"
+  note: '*One column at a time.* To get a column of $AB$, take the same column of $B$ and apply $A$ to it. Only what stands
+    in this column matters.'
+  items:
+  - id: dev.lin.plane.product.mirror-then-turn/one-product
+    marks:
+      purpose: multiply-tables
+      capability: apply
+      about:
+      - lin.plane.product
+      needs: []
+      world: the plane
+      load: 1
+      belief: Tables are multiplied entry by entry.
+    form: numbers
+    question: Calculate $\begin{pmatrix}1&2\\0&3\end{pmatrix}\begin{pmatrix}4&-1\\1&2\end{pmatrix}$.
+    rows:
+    - First row, first column
+    - First row, second column
+    - Second row, first column
+    - Second row, second column
+    answer:
+    - 6
+    - 3
+    - 3
+    - 6
+    explanation: The first column is $4\cdot(1,0)+1\cdot(2,3)=(6,3)$, and the second one is $-1\cdot(1,0)+2\cdot(2,3)=(3,6)$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.plane.product.mirror-then-turn/which-comes-first
+    marks:
+      purpose: order-of-application
+      capability: explain
+      about:
+      - lin.plane.product
+      needs: []
+      world: the plane
+      load: 2
+      belief: In $AB$ the table $A$ acts first.
+    form: choice
+    question: Let $S$ be the stretching to the side by $2$ and $Q$ the quarter turn to the left. Which equation is true and names the table that stretches first and then turns?
+    options:
+    - $QS=\begin{pmatrix}0&-1\\2&0\end{pmatrix}$
+    - $SQ=\begin{pmatrix}0&-2\\1&0\end{pmatrix}$
+    - $SQ=\begin{pmatrix}0&-1\\2&0\end{pmatrix}$
+    - $QS=\begin{pmatrix}0&-2\\1&0\end{pmatrix}$
+    notes:
+    - ''
+    - This turns first. Then it stretches.
+    - $Q$ stands next to the point here, so $SQ$ turns first. The numbers are those of $QS$.
+    - The order is right. But $(1,0)$ goes to $(2,0)$ and then to $(0,2)$.
+    answer: 0
+    explanation: What acts first stands on the right, next to the point. $(1,0)$ goes to $(2,0)$ and then to $(0,2)$. $(0,1)$
+      stays and then goes to $(-1,0)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MirrorThenTurn.lean
+      declaration: Arche.Drills.Items.MirrorThenTurn.which_comes_first
+      scope: "S and Q are given by what they do to every point. The only table that stretches first and then turns is QS,
+        with the rows 0,-1 and 2,0. SQ turns first and has the rows 0,-2 and 1,0, so the equations of the
+        third and the fourth option are false. Also the images of (1,0) and (0,1)."
+  - id: dev.lin.plane.product.mirror-then-turn/sizes
+    marks:
+      purpose: sizes-of-products
+      capability: recognise
+      about:
+      - lin.plane.product
+      needs: []
+      world: tables
+      load: 2
+      belief: Only tables of the same size can be multiplied.
+    form: choice
+    question: $A$ has $2$ rows and $5$ columns, $B$ has $5$ rows and $3$ columns. Which products exist?
+    options:
+    - $AB$, with $2$ rows and $3$ columns
+    - $BA$, with $5$ rows and $5$ columns
+    - Both $AB$ and $BA$
+    - $AB$, with $5$ rows and $5$ columns
+    notes:
+    - ''
+    - $A$ gives out $2$ numbers, and $B$ wants $3$.
+    - For $BA$ the sizes do not fit.
+    - The $5$ is the number of what is handed over. It does not occur in the result.
+    answer: 0
+    explanation: $B$ takes $3$ numbers and gives out $5$, $A$ takes these $5$ and gives out $2$.
+    lean:
+      scope: To be written.
+      status: open
+- name: order
+  title: Does the order matter?
+  show: 2
+  place: before "The same move again and again"
+  note: '*Think of the moves before you calculate.* If you see what the two tables do, you often know at once if they can
+    be exchanged.'
+  items:
+  - id: dev.lin.plane.product.mirror-then-turn/which-commute
+    marks:
+      purpose: commuting-tables
+      capability: recognise
+      about:
+      - lin.plane.product
+      - lin.plane.false-commute
+      needs: []
+      world: the plane
+      load: 2
+      belief: Tables never commute.
+    form: choice
+    many: true
+    question: In which pairs does the order not matter?
+    options:
+    - Two turns about $0$
+    - A turn by $30°$ and the mirror in the first axis
+    - Any table and its own square
+    - Two slides to the side
+    notes:
+    - ''
+    - The mirror reverses the sense of the turn.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: Turns add their angles, and slides to the side add their amounts. A table and
+      its square do the same move three times in both orders. In the second pair the mirror reverses the sense of the turn.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.plane.product.mirror-then-turn/undo-a-product
+    marks:
+      purpose: inverse-of-a-product
+      capability: apply
+      about:
+      - lin.plane.product
+      needs: []
+      world: the plane
+      load: 2
+      belief: $(AB)^{-1}=A^{-1}B^{-1}$.
+    form: choice
+    question: Which of these is $(AB^{-1})^{-1}$ for all square tables $A$ and $B$ of the same size that can be undone?
+    options:
+    - $BA^{-1}$
+    - $A^{-1}B$
+    - $B^{-1}A$
+    - $AB$
+    notes:
+    - ''
+    - Both were undone, but in the old order. What was done last must be undone first.
+    - '$A$ was not undone here. If $B$ does nothing and $A$ doubles every arrow, this doubles too, but it should halve.'
+    - Only the small sign was taken away. If $B$ does nothing and $A$ doubles every arrow, this doubles too, but it should halve.
+    answer: 0
+    explanation: 'The product is undone backwards: $(B^{-1})^{-1}A^{-1}=BA^{-1}$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.plane.product.mirror-then-turn/false-school-formula
+    marks:
+      purpose: commuting-tables
+      capability: recognise
+      about:
+      - lin.plane.product
+      - lin.plane.false-commute
+      needs: []
+      world: tables
+      load: 2
+      belief: $(A+B)^2=A^2+2AB+B^2$ holds for tables.
+    form: fault
+    question: Somebody calculates with two tables $A$ and $B$ of the same size, with two rows and two columns. Which is
+      the first line that need not be true?
+    lines:
+    - $(A+B)^2=(A+B)(A+B)$
+    - $=A(A+B)+B(A+B)$
+    - $=A^2+AB+BA+B^2$
+    - $=A^2+2AB+B^2$
+    answer: 3
+    explanation: The brackets may be multiplied out, as with numbers. But $AB+BA=2AB$ holds only if $AB=BA$.
+    lean:
+      scope: To be written.
+      status: open
+- name: powers
+  title: Powers
+  show: 2
+  place: before "What to take with you"
+  note: '*What does it do, and what does it do twice?* A table with a clear meaning has clear powers, and then nobody has
+    to multiply.'
+  items:
+  - id: dev.lin.plane.product.mirror-then-turn/high-powers
+    marks:
+      purpose: powers-of-tables
+      capability: apply
+      about:
+      - lin.plane.product
+      needs: []
+      world: the plane
+      load: 2
+      belief: For a high power one must multiply many times.
+    form: choice
+    question: What is $\begin{pmatrix}0&-1\\1&0\end{pmatrix}^{102}$?
+    options:
+    - $\begin{pmatrix}-1&0\\0&-1\end{pmatrix}$
+    - $\begin{pmatrix}1&0\\0&1\end{pmatrix}$
+    - $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$
+    - $\begin{pmatrix}0&1\\1&0\end{pmatrix}$
+    notes:
+    - ''
+    - This would be right for the power $100$, which is a multiple of $4$. Two quarter turns are left.
+    - This is the power $101$. One more quarter turn is missing.
+    - This is a mirror, and no power of a turn.
+    answer: 0
+    explanation: It is a quarter turn, $102$ times. Four of them do nothing, and $102=4\cdot25+2$. So half a turn is left.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.plane.product.mirror-then-turn/power-of-a-slide
+    marks:
+      purpose: powers-of-tables
+      capability: apply
+      about:
+      - lin.plane.product
+      needs: []
+      world: the plane
+      load: 2
+      belief: All entries are raised to the power.
+    form: numbers
+    question: Calculate $\begin{pmatrix}1&3\\0&1\end{pmatrix}^{50}$.
+    rows:
+    - First row, second column
+    - First row, first column
+    answer:
+    - 150
+    - 1
+    explanation: The slide moves each point by $3$ times its height to the side and does not change the height. Fifty slides
+      move it by $150$ times its height.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MirrorThenTurn.lean
+      declaration: Arche.Drills.Items.MirrorThenTurn.power_of_a_slide
+      scope: "The fiftieth power has the rows 1,150 and 0,1, and the n-th power the rows 1,3n and 0,1. Also that the table
+        carries (x,y) to (x+3y,y) and its fiftieth power carries it to (x+150y,y)."
+  - id: dev.lin.plane.product.mirror-then-turn/square-is-zero
+    marks:
+      purpose: zero-products
+      capability: recognise
+      about:
+      - lin.plane.product
+      needs: []
+      world: tables
+      load: 3
+      belief: If $A^2$ consists of zeros, so does $A$.
+    form: choice
+    many: true
+    question: For which tables does $A^2$ consist of zeros?
+    options:
+    - $\begin{pmatrix}0&5\\0&0\end{pmatrix}$
+    - $\begin{pmatrix}1&-1\\1&-1\end{pmatrix}$
+    - $\begin{pmatrix}0&1\\1&0\end{pmatrix}$
+    - $\begin{pmatrix}1&0\\0&0\end{pmatrix}$
+    notes:
+    - ''
+    - ''
+    - Its square does nothing, and that is not the same as zeros.
+    - It is its own square.
+    answer:
+    - 0
+    - 1
+    explanation: The first carries every arrow $(x,y)$ to $(5y,0)$, and this goes to $0$. The second carries every arrow to a multiple
+      of $(1,1)$, and $(1,1)$ goes to $0$.
+    lean:
+      scope: To be written.
+      status: open

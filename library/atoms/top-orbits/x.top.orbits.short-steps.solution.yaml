@@ -1,0 +1,48 @@
+id: x.top.orbits.short-steps.solution
+kind: solution
+cluster: top-orbits
+status: draft
+title: Every limit point rests
+gist: If the steps tend to zero, every point of the limit set is fixed, and with finitely many fixed points the
+  limit set can only be one of them.
+body: |-
+  *Answer*
+
+  (a) The orbit converges to a fixed point. (b) All points of the rim are fixed, and these are infinitely many.
+
+  *The argument*
+
+  *Step 1.* Every point $p\in\omega(x)$ is a fixed point. Let $T^{n_k}(x)\to p$ with $n_1<n_2<\cdots$. By continuity $T^{n_k+1}(x)\to T(p)$. So $d(p,T(p))$ is the limit of $d(T^{n_k}(x),T^{n_k+1}(x))$, which is $0$.
+
+  *Step 2.* The orbit of $x$ converges to a fixed point. By Step 1 the limit set is finite, so by [[top.orbits.finite-limit-set]] it is one cycle. This cycle contains a fixed point, so it has only one point, and the orbit converges to it. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.orbits.short-steps
+requires:
+- atom: top.orbits.limit-set
+  capability: apply
+  reason: A limit point is a limit along increasing times.
+- atom: top.orbits.finite-limit-set
+  capability: apply
+  reason: A finite limit set is a cycle, and the orbit follows it.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every point $p\in\omega(x)$ is a fixed point.
+- id: s2
+  output: The orbit of $x$ converges to a fixed point.
+lean:
+  path: lean/Arche/Lessons/Next/N14Orbits/ShortSteps.lean
+  declaration: Arche.Lessons.Next.N14Orbits.ShortSteps.short_steps
+  scope: 'Both parts. (a) follows Steps 1 and 2: every limit point is fixed by a limit along increasing times, so
+    the limit set is finite, hence one cycle by top.orbits.finite-limit-set, and a cycle with a fixed point is one
+    point, to which the orbit converges. (b) For the map on the cylinder of top.orbits.false-small-steps the fixed
+    points are exactly the rim and are infinitely many, while the space is compact, the map continuous, the steps
+    tend to 0 and the orbit does not converge; the cylinder carries the maximum of the two distances instead of
+    their sum.'

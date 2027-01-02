@@ -17,6 +17,19 @@ techniques: []
 references:
 - grp.products.retraction-gives-direct-factor
 - grp.products.semidirect-by-retraction
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The identities checked in the proposed proof use the definitions of kernel and image and the product rule for a homomorphism.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The subgroup $H$ is identified as the image of $r$ while $N$ is its kernel.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The normality of the kernel $N$ is needed for the resulting semidirect decomposition.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: The final combination of normality of $N$, trivial intersection and full product recognises the semidirect decomposition.
 annotations:
   technique_note:
   - None from the registry. The proof splits $g$ as a kernel element times an image element, which is

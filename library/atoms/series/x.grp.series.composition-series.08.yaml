@@ -20,3 +20,16 @@ task:
   form: fill-step
 references:
 - grp.permutations.an-simple
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The claim concerns the composition series of a simple group $S$ and of $S_n$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The proof argues from the definition of a simple group that a normal subgroup $G_1$ of $S$ is $1$ or $S$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The series $S_n > A_n > 1$ and the order of $S_n/A_n$ involve the alternating group $A_n$.
+- atom: grp.permutations.an-simple
+  capability: read
+  reason: Part (ii) applies that $A_n$ is simple for $n \ge 5$.

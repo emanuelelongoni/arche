@@ -30,12 +30,12 @@ solves: x.grp.foundations.group-axioms.16
 techniques:
 - atom: tech.look-at-the-smallest-case
   citation: '[[tech.look-at-the-smallest-case]], working up from $n = 1$; [[tech.realise-inside-a-concrete-group]]
-    for the two tables of order $4$, whose associativity is borrowed from symmetric difference and from
-    addition mod $4$.'
+    for the two tables of order $4$, whose associativity is borrowed from symmetric difference and from addition
+    mod $4$.'
 - atom: tech.realise-inside-a-concrete-group
   citation: '[[tech.look-at-the-smallest-case]], working up from $n = 1$; [[tech.realise-inside-a-concrete-group]]
-    for the two tables of order $4$, whose associativity is borrowed from symmetric difference and from
-    addition mod $4$.'
+    for the two tables of order $4$, whose associativity is borrowed from symmetric difference and from addition
+    mod $4$.'
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.classification.order-up-to-7
@@ -46,13 +46,51 @@ references:
 - grp.zoo.v4
 - tech.look-at-the-smallest-case
 - tech.realise-inside-a-concrete-group
+requires:
+- atom: grp.foundations.group
+  capability: apply
+  reason: The opening argument uses multiplication by inverses and regrouping to derive cancellation and uniqueness of inverses in a group.
+- atom: grp.foundations.neutral-element-unique
+  capability: apply
+  reason: It justifies the assertion that the identity of a group is unique before counting operations for each chosen identity.
+- atom: grp.foundations.transport-of-structure
+  capability: apply
+  reason: Transport carries known group tables across the various renamings used for $\mathbb{Z}/2$, $\mathbb{Z}/3$ and $\mathbb{Z}/4$.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: The forced tables for $n = 2$ and $n = 3$, and the Case 2 table, are identified with the additive residue groups modulo $2$, $3$ and $4$.
+- atom: grp.foundations.eg-symmetric-difference
+  capability: apply
+  reason: The Case 1 table is identified with symmetric difference on the subsets of a two-element set.
+- atom: grp.foundations.powers-in-a-monoid
+  capability: apply
+  reason: It gives $u^i u^j = u^{i + j}$, so the Case 2 table is governed by exponents read modulo $4$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: An automorphism is the operation-preserving bijection that makes two bijections yield the same transported table.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The checks $3!/2 = 3$ and $24/2 = 12$ use the two automorphisms of the cyclic groups involved.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: The Case 1 contribution $24/6 = 4$ uses the six automorphisms permuting its three non-identity elements.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The $n!$ bijections are partitioned into equal classes of size the number of automorphisms, so the count is $n!$ divided by that size.
 annotations:
   technique_note:
-  - '[[tech.look-at-the-smallest-case]], working up from $n = 1$; [[tech.realise-inside-a-concrete-group]]
-    for the two tables of order $4$, whose associativity is borrowed from symmetric difference and from
-    addition mod $4$.'
+  - '[[tech.look-at-the-smallest-case]], working up from $n = 1$; [[tech.realise-inside-a-concrete-group]] for the
+    two tables of order $4$, whose associativity is borrowed from symmetric difference and from addition mod $4$.'
   related_uses:
-  - 'The two tables of order $4$ are [[grp.zoo.v4]] and [[grp.zoo.cn]] with $n = 4$; that there are no
-    others is part of [[grp.classification.order-up-to-7]]. The count of structures as $n!$ over the number
-    of automorphisms is an orbit count: the symmetric group of the set acts on the group operations, and
-    [[grp.actions.orbit-stabiliser-finite-count]] gives the size of each orbit.'
+  - 'The two tables of order $4$ are [[grp.zoo.v4]] and [[grp.zoo.cn]] with $n = 4$; that there are no others is
+    part of [[grp.classification.order-up-to-7]]. The count of structures as $n!$ over the number of automorphisms
+    is an orbit count: the symmetric group of the set acts on the group operations, and [[grp.actions.orbit-stabiliser-finite-count]]
+    gives the size of each orbit.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B22.lean
+  declaration: Arche.Lessons.Sol.L1.B22.countGroupOperations
+  scope: The number of group operations on 1, 2, 3, 4 and 5 element sets is 1, 2, 3, 16, 30, and for every finite
+    group G the operations carried from G along bijections number n! divided by the number of automorphisms. Also
+    the automorphism counts 2 for Z/3 and Z/4, 6 for the Klein group and 4 for every group of order 5 (which is
+    cyclic), the contributions 12 and 4 for n = 4, and the predictions 3 and 30. The split of the count by choice
+    of identity element is not stated.

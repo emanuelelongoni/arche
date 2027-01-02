@@ -24,6 +24,7 @@ source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
 references: []
+requires: []
 proves: ana.ineq.cauchy-schwarz
 parts:
 - id: idea
@@ -53,6 +54,11 @@ techniques:
   citation: The double sum of squares expands into the two products.
   span:
   - s1
+- atom: tech.a-square-is-never-negative
+  citation: The difference of the two sides is half the sum of all $(a_ib_j-a_jb_i)^2$. So it is not negative, and
+    it is $0$ exactly if the lists are proportional.
+  distance: 1
+  span: whole
 lean:
   path: lean/Arche/Lessons/Inequalities/CauchySchwarz.lean
   declaration: Arche.Lessons.Inequalities.CauchySchwarz.identityProof

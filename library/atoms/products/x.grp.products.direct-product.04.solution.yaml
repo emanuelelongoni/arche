@@ -22,6 +22,22 @@ references:
 - grp.products.crt
 - grp.products.order-in-product
 - grp.products.product-abelian-iff
+requires:
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The theorem computes the order of $(g, h)$ and supplies the least-common-multiple test in (b) and (d).
+- atom: grp.foundations.cyclic-group
+  capability: apply
+  reason: The statements about $C_2$, $C_2 \times C_2$ not being cyclic, and the image of $G \times H$ being cyclic all turn on the definition of a cyclic group.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The proof of (c) uses the projection $p_1$ and the product operation of $G \times H$.
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: The counterexample in (b) takes the entries $1$ in $\mathbb{Z}/2$ and $\mathbb{Z}/3$, whose orders are $2$ and $3$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: It justifies that every element of the image of a generator is a power of the image of the generator, as used in (c).
 annotations:
   technique_note:
   - None from the registry. Parts (a), (b) and (d) are settled by a witness from the pair at the start

@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The question asks how many conjugacy classes $A_n$ has, so the definition of conjugacy classes is needed.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The groups whose class numbers are sought are the alternating groups $A_n$, so their definition is needed.

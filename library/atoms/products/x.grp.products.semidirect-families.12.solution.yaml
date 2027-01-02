@@ -30,11 +30,33 @@ references:
 - tech.identify-a-quotient-by-a-surjection
 - tech.let-the-group-act
 - tech.show-normal-as-a-kernel
+requires:
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: Line C obtains $\theta$ by viewing the action on the three pairings as a homomorphism.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The groups $S_4$ and $S_3$, used in the quotient and in the final isomorphism, are symmetric groups on four and three points.
+- atom: grp.homs.order-of-image-finite-domain
+  capability: apply
+  reason: Line A's count of the kernel uses the order of the image of a homomorphism from a finite group.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Line F applies the first isomorphism theorem to identify $S_4/V$ with the image of $\theta$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Line D ends by observing that a kernel is a normal subgroup.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: Line B is discarded because $S_4/V\cong S_3$ is not abelian.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Line I is refuted by computing that $(1\,2)$ carries $\Pi_1$ to $\Pi_2$.
 annotations:
   technique_note:
   - '[[tech.let-the-group-act]]; [[tech.show-normal-as-a-kernel]]; [[tech.identify-a-quotient-by-a-surjection]].'
   related_uses:
-  - This is Proof B of part 3 of [[grp.products.sn-as-semidirect]], and it is [[grp.permutations.s4-modulo-v4]]
+  - This is the pairing-action proof of part 3 of [[grp.products.sn-as-semidirect]], and it is [[grp.permutations.s4-modulo-v4]]
     in the cluster on permutations. The same three moves identify $G/Z(G)$ with the group of inner automorphisms
     ([[grp.homs.inner-automorphisms]]), and the action of a group on the cosets of a subgroup gives a
     normal subgroup as a kernel in [[grp.actions.coset-action]].

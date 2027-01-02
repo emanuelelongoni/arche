@@ -1,0 +1,63 @@
+id: logic.self.case-by-case.proof
+kind: proof
+cluster: logic-self
+status: draft
+title: A program that waits for a proof about itself
+gist: The program v looks for a proof that v never stops, and stops when it finds one.
+body: |-
+  *The argument*
+
+  *Step 1.* There is $v$ such that $\varphi_v(x)=0$ if $T$ proves $\nu(x)$, and $\varphi_v(x)$ is not defined otherwise. The number of $\nu(x)$ can be computed from $x$, and the set of the numbers of provable sentences is the domain of a computable partial function by [[logic.diagonal.listable]].
+
+  *Step 2.* Part (b) holds. Suppose that $T$ proves $\nu(v)$. Then $\varphi_v(v)=0$. So there is $n$ with $C(v,v,n)=1$, and by [[logic.diagonal.fixed-point]] (a) $\mathrm{PA}$ proves $C(\overline v,\overline v,\overline n)=S0$. From $\nu(v)$ follows $C(\overline v,\overline v,\overline n)=0$. So $T$ proves $0=S0$, which was excluded.
+
+  *Step 3.* Part (a) holds. By (b) $\varphi_v(v)$ is not defined. So $C(v,v,n)=0$ for all $n$, and $\nu(v)$ is true. Each of these equations is a true equation between terms without variables, and by [[logic.diagonal.fixed-point]] (a) $\mathrm{PA}$ proves it.
+
+  *Step 4.* Part (c) holds. By (a) the sentence $\neg\nu(v)$ is false. $\blacksquare$
+
+  *Remarks*
+
+  That $T$ proves only true sentences is not used. It is enough that $T$ is free of contradiction. For (a) and (b) this suffices, but it does not exclude that $T$ proves the false sentence $\neg\nu(v)$. Without the assumption in (c) one needs another sentence, see [[logic.self.undecided]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.self.case-by-case
+requires:
+- atom: logic.diagonal.fixed-point
+  capability: apply
+  reason: True equations between terms without variables can be proved.
+- atom: logic.diagonal.listable
+  capability: apply
+  reason: A set that a program can list is the domain of a computable partial function.
+relations:
+- relation: same-idea-as
+  target: logic.self.blind-spot.proof
+  reason: The theory is the tester, and a proof of the sentence is its answer.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There is $v$ such that $\varphi_v(x)=0$ if $T$ proves $\nu(x)$, and $\varphi_v(x)$ is not defined otherwise.
+  title: The program
+- id: s2
+  output: Part (b) holds.
+  title: Not provable
+- id: s3
+  output: Part (a) holds.
+  title: Every case
+- id: s4
+  output: Part (c) holds.
+  title: True theorems
+lean:
+  path: lean/Arche/Lessons/Next/N8Self/CaseByCase.lean
+  declaration: Arche.Lessons.Next.N8Self.CaseByCase.case_by_case
+  scope: 'Parts (a), (b), (c) for each set T of sentences that contains the axioms of PA, whose theorems a program
+    can list, and that does not prove 0=S0, and for each function symbol for the clock (one exists). The number
+    v is found as in the prose, by a program that waits for a proof of ν(x); part (c) is Step 4. The paragraph ''More
+    axioms do not help'' is included: for true recognisable axioms T+ν(v) has the same properties and a v'' of its
+    own with another sentence. That a program can list the axioms of PA and what follows from listable axioms is
+    proved in the file. The remark after the proof is not formalised.'

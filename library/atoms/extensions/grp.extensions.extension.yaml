@@ -26,6 +26,10 @@ source:
 references:
 - grp.extensions.equivalence-is-isomorphism
 - grp.homs.first-isomorphism
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: An extension consists of an injective homomorphism $\iota$ and a surjective homomorphism $\pi$ with $\iota(N) = \ker \pi$.
 relations:
 - relation: generalises
   target: grp.products.semidirect-product

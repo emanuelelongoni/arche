@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-can-sequences-see" of the inquiry "convergence" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.filters.first-countable.a-lamp-for-every-number/checks/
 mathematics: dev.top.filters.first-countable.a-lamp-for-every-number/mathematics.yaml
+raised: 2026-12-28
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -25,7 +27,9 @@ You are as near as can be, and there is no way there. How is that possible?
 
 ## The space of all pictures
 
-Let us say it with open sets. A picture is a function $x$ that gives each real number $t$ a value $x(t)$, which is $1$ if the lamp $t$ is on and $0$ if it is off. The set $X$ of all pictures is a product, with one coordinate for each lamp. [An open set around a picture][^open] $x$ always contains, for some finite list of lamps, all pictures that agree with $x$ at these lamps. This is the inspector.
+Let us say it with open sets. A picture is a function $x$ that gives each real number $t$ a value $x(t)$, which is $1$ if the lamp $t$ is on and $0$ if it is off. The set $X$ of all pictures is a product, with one coordinate for each lamp. [An open set around a picture][^open] $x$ always contains, for some finite list of lamps, all pictures that agree with $x$ at these lamps. This is [the inspector][^elsewhere].
+
+[^elsewhere]: *For those who know dual spaces.* The same inspector visits [the second dual](/read/dev.lin.dual.second.baskets-and-prices). For each $\Phi$ in it and any finitely many linear functions $f_i$ there is a vector $v$ with $f_i(v) = \Phi(f_i)$ for all of them. But in infinite dimension some $\Phi$ comes from no vector.
 
 [^open]: More exactly: a set $U$ of pictures is open if for each $x$ in $U$ there are finitely many lamps such that every picture that agrees with $x$ at these lamps is in $U$. This is the product topology. [How many coordinates may an open set restrict?](/read/dev.top.built.product-map.all-coordinates)
 
@@ -56,6 +60,8 @@ Such a list is called [a countable local base][^local]. With lamps for $1, 2, 3,
 
 [^local]: *Countable* means that it can be put on a finite or infinite list. A *local base* at $x$ is a family of open sets around $x$ such that every open set around $x$ contains one of them. In a space with a distance the balls with the radii $1, \frac 12, \frac 13, \dots$ around $x$ form one. [What do countable lists buy?](/read/dev.top.base.construct.countable-lists)
 
+In any space the two words that we need are explained by open sets. A sequence [converges](/atom/top.infinity.tail) to $x$ if every open set around $x$ contains all its terms from some place on. A function $f$ is [continuous at](/atom/top.nearness.at-a-point) $x$ if for every open set $W$ around $f(x)$ some open set around $x$ is sent into $W$.
+
 :::atom top.filters.first-countable | Where sequences suffice
 Let $X$ be a space in which every point has a countable local base.
 
@@ -72,6 +78,8 @@ $$V_1 = B_1, \qquad V_2 = B_1 \cap B_2, \qquad V_3 = B_1 \cap B_2 \cap B_3, \qua
 
 [^shrink]: ![shrink]
   Each set lies in the one before. A point is chosen from each, and the points have no choice but to arrive.
+
+::live top-filters/own-choice
 
 Now the three statements are quickly shown.
 
@@ -92,6 +100,8 @@ If $f$ is continuous at $x$, then $f(x_n) \to f(x)$ whenever $x_n \to x$, in eve
 ## A function that deceives every sequence
 
 In the space with a lamp for every real number there is no countable local base at $u$. This follows from the proof of the first statement. It uses the list only at the point $x$ itself, so with a list at $u$ some sequence in $A$ would converge to $u$. It is good to see it directly as well. Suppose that somebody gives you a list $B_1, B_2, \dots$ of open sets around $u$. For each $B_n$ there are finitely many lamps such that $B_n$ contains all pictures in which these are on. All these lamps together can be listed. So there is a lamp $t$ that is not among them. The pictures in which the lamp $t$ is on form an open set around $u$. But it contains none of the $B_n$. For in $B_n$ there is a picture in which only the finitely many lamps for $B_n$ are on, and there the lamp $t$ is off.
+
+::proofs two-proofs
 
 This makes it possible to deceive all sequences at once. Take only the pictures in $A$ and the one picture $u$, as a part $Y$ of $X$. Define a real function $f$ on $Y$ by
 
@@ -138,7 +148,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - If each point has a countable local base, then sequences find the closure of every set and test every function for continuity.
 - The proof: make the sets of the base shrink, and choose one point from each.
 - In some other spaces a point can touch a set without being the limit of any sequence in it.
-- From a limit to a statement on open sets one gets in every space. For the way back a list is enough, and without one it can fail.
+- In every space the limit of a sequence in $A$ lies in the closure of $A$, and a continuous function respects limits of sequences. For the converse of each, a countable local base at the point is enough. Without one, each converse can fail.
 :::
 
 ## Problems
@@ -178,9 +188,9 @@ When is $\cos(m!\,\pi t)$ equal to $1$ or $-1$?
 +++
 Let $f$ be any function. An open set around $f$ contains, for some finitely many places $t_1, \dots, t_k$, all functions that have the same values there as $f$. There is a continuous function with these values, for example a polynomial. So every open set around $f$ contains a continuous function.
 
-The number $\cos(m!\,\pi t)$ is $1$ or $-1$ if $m!\,t$ is a whole number, and otherwise its absolute value is smaller than $1$. So for $n \to \infty$ the powers converge to $g_m(t)$, where $g_m(t) = 1$ if $m!\,t$ is a whole number, and $g_m(t) = 0$ if not.
+The number $\cos(m!\,\pi t)$ is $1$ or $-1$ if $m!\,t$ is an integer, and otherwise its absolute value is smaller than $1$. So for $n \to \infty$ the powers converge to $g_m(t)$, where $g_m(t) = 1$ if $m!\,t$ is an integer, and $g_m(t) = 0$ if not.
 
-If $t = \frac pq$ with whole numbers $p$ and $q > 0$, then $m!\,t$ is a whole number for all $m \ge q$, since $q$ divides $m!$. So $g_m(t) = 1$ from there on. If $t$ is not rational, then $m!\,t$ is never a whole number, and $g_m(t) = 0$ for all $m$. So $g_m \to g$.
+If $t = \frac pq$ with an integer $p$ and a positive integer $q$, then $m!\,t$ is an integer for all $m \ge q$, since $q$ divides $m!$. So $g_m(t) = 1$ from there on. If $t$ is not rational, then $m!\,t$ is never an integer, and $g_m(t) = 0$ for all $m$. So $g_m \to g$.
 
-So $g$ is reached from the continuous functions in two steps. It is a theorem, which we do not prove here, that no single sequence of continuous functions converges to $g$. With sequences it can make a difference whether one goes once or twice. With the closure it makes none: the closure of a closure is the closure.
+So $g$ is reached from the continuous functions in two steps. But [no single sequence of continuous functions converges to $g$](/atom/top.most.false-one-limit.witness): the limit of such a sequence is continuous at some point, and $g$ is continuous nowhere. With sequences it can make a difference whether one goes once or twice. With the closure it makes none: the closure of a closure is the closure.
 :::

@@ -26,10 +26,28 @@ references:
 - grp.foundations.eg-subgroups-of-small-groups
 - grp.foundations.false-lattice-determines-group
 - grp.foundations.false-maximal-subgroups-same-order
+requires:
+- atom: grp.foundations.eg-subgroups-of-small-groups
+  capability: apply
+  reason: The solution starts from the list of the six subgroups of $S_3$ given in this example.
+- atom: grp.foundations.hasse-diagram
+  capability: read
+  reason: The subgroup diagram is drawn using covers in the subgroup lattice.
+- atom: grp.foundations.subgroups-form-a-complete-lattice
+  capability: read
+  reason: The joins and the meet in the question are computed in the lattice of subgroups.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The last step identifies the four middle subgroups as maximal and minimal using the definition of these terms.
 annotations:
   technique_note:
   - None from the registry. The diagram is drawn from the known list of subgroups.
   related_uses:
   - The same shape, a bottom, four atoms and a top, appears for $C_3 \times C_3$ in [[grp.foundations.false-lattice-determines-group]],
-    and the family of such shapes is the subject of Exercise 15. That $S_3$ has maximal subgroups of two
-    orders is [[grp.foundations.false-maximal-subgroups-same-order]].
+    and the family of such shapes is the subject of Exercise 15. That $S_3$ has maximal subgroups of two orders
+    is [[grp.foundations.false-maximal-subgroups-same-order]].
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B26.lean
+  declaration: Arche.Lessons.Sol.L1.B26.lat02
+  scope: The six subgroups of S3, no containments among the four middle ones, the two joins and the meet, and that
+    the maximal and the minimal subgroups are exactly the four middle ones.

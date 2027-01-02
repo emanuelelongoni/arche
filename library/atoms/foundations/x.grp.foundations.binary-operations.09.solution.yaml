@@ -7,7 +7,7 @@ body: |-
 
   The outermost product of a bracketing may split the factors anywhere, not only before the last one. For $n = 3$ the bracketing $a_1 (a_2 a_3)$ has outer parts $a_1$ and $a_2 a_3$; its right part is not the single factor $a_3$, and step (3) does not apply to it. Every other step is a definition, the induction hypothesis, or a correct count.
 
-  There is a quick way to see that something must be wrong: the argument never uses the associative law. If it were correct it would prove the claim for every binary operation, and the claim fails for subtraction on $\mathbb{Z}$: $1 - (1 - 1) = 1$, while $L(1, 1, 1) = (1 - 1) - 1 = -1$. The step that should have used associativity is the one that pretends all bracketings have the shape $q\, a_n$. Proof A of [[grp.foundations.generalised-associativity]] handles a split after any $a_k$ with a lemma, and that lemma is where the associative law enters.
+  There is a quick way to see that something must be wrong: the argument never uses the associative law. If it were correct it would prove the claim for every binary operation, and the claim fails for subtraction on $\mathbb{Z}$: $1 - (1 - 1) = 1$, while $L(1, 1, 1) = (1 - 1) - 1 = -1$. The step that should have used associativity is the one that pretends all bracketings have the shape $q\, a_n$. The left-normed proof of [[grp.foundations.generalised-associativity]] handles a split after any $a_k$ with a lemma, and that lemma is where the associative law enters.
 source:
   path: lessons/groups/foundations/01-binary-operations.md
   first: 710
@@ -15,18 +15,24 @@ source:
 solves: x.grp.foundations.binary-operations.09
 techniques:
 - atom: tech.ask-what-the-proof-used
-  citation: '[[tech.ask-what-the-proof-used]]: noticing that the hypothesis of associativity is never
-    used points to the step where it should have been.'
+  citation: '[[tech.ask-what-the-proof-used]]: noticing that the hypothesis of associativity is never used points
+    to the step where it should have been.'
 references:
 - grp.actions.false-monoid-orbit-stabiliser
 - grp.foundations.false-inverses-agree-without-associativity
 - grp.foundations.generalised-associativity
 - tech.ask-what-the-proof-used
+requires: []
 annotations:
   technique_note:
-  - '[[tech.ask-what-the-proof-used]]: noticing that the hypothesis of associativity is never used points
-    to the step where it should have been.'
+  - '[[tech.ask-what-the-proof-used]]: noticing that the hypothesis of associativity is never used points to the
+    step where it should have been.'
   related_uses:
-  - The same test, "which hypothesis did the proof use, and does the conclusion fail without it?", is
-    applied to the orbit–stabiliser theorem with inverses dropped ([[grp.actions.false-monoid-orbit-stabiliser]])
-    and in [[grp.foundations.false-inverses-agree-without-associativity]].
+  - The same test, "which hypothesis did the proof use, and does the conclusion fail without it?", is applied to
+    the orbit–stabiliser theorem with inverses dropped ([[grp.actions.false-monoid-orbit-stabiliser]]) and in [[grp.foundations.false-inverses-agree-without-associativity]].
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B10.lean
+  declaration: Arche.Lessons.Sol.L1.B10.ex09_wrong_step_is_three
+  scope: 'Bracketed products are modelled by free magma words: there is only one word with at most two given factors,
+    step (5) follows from the form in step (3), step (3) fails for a1(a2 a3), and the claim is false for subtraction
+    of integers. The pointer to the correct proof is left out.'

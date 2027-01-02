@@ -13,3 +13,16 @@ source:
 refutes: grp.pgroups.false-derived-of-order-p-extraspecial
 references:
 - x.grp.pgroups.class-two-and-order-p-cubed.16
+requires:
+- atom: grp.pgroups.extraspecial-group
+  capability: read
+  reason: It supplies the defining condition on the centre and derived subgroup that an extraspecial $p$-group must satisfy, and here the centre has order $4$ instead of $2$.
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: It gives $G'=\lbrace 0\rbrace\times\langle r^2\rangle$ and $Z(G)=C_2\times\langle r^2\rangle$ for $C_2\times D_4$.
+- atom: grp.zoo.d4-quotient-by-centre
+  capability: apply
+  reason: It supplies the commutator subgroup and squares of $D_4$ needed to identify $G'$ and to check that every square lies in it.
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: Since every square $(a,g)^2=(0,g^2)$ lies in $G'$, this theorem yields $\Phi(G)=G'$.

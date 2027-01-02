@@ -24,6 +24,34 @@ references:
 - grp.sylow.counting
 - lesson.grp.sylow.conjugacy-and-counting
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The example's $x=(1\,3)(2\,4)$ and $y=(1\,2)(3\,4)$ are conjugate in $S_4$ because they have the same cycle type.
+- atom: grp.zoo.s4-sylow-subgroups
+  capability: apply
+  reason: It gives the three Sylow $2$-subgroups of $S_4$ used to identify $N_{S_4}(P)$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The counting theorem turns the three Sylow $2$-subgroups into index $3$ for $N_{S_4}(P)$ and supplies the congruences used in the lower bound.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The step from index $3$ for $N_{S_4}(P)$ to equality with $P$ uses Lagrange's formula relating a subgroup's order to its index.
+- atom: grp.extensions.burnside-fusion
+  capability: apply
+  reason: 'The fusion lemma is applied in contrapositive form: a conjugacy in $G$ that persists outside $N_G(P)$ forces $P$ not to be abelian.'
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: The lower bound $|P|\ge p^3$ uses that groups of order $p^2$ are abelian.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The assertion that groups of order $p$ are abelian begins with the prime-order cyclic theorem.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: It supplies the fact that the cyclic group of prime order is abelian, so $P$ cannot have order $p$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The step saying $P$ is not normal in $G$ uses normality to conclude that otherwise $N_G(P)=G$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

@@ -28,6 +28,16 @@ references:
 - grp.products.product-of-cyclics-cyclic-iff
 - grp.products.product-of-cyclics-cyclic-iff.proof-orders-of-elements
 - tech.compute-order-as-lcm
+requires:
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The proof begins with the fact that $o_i=|a_i|$ divides $|G_i|=n_i$.
+- atom: grp.products.lcm-equals-product
+  capability: apply
+  reason: Both directions use the lemma that $\operatorname{lcm}(n_1,\dots,n_m)=n_1\cdots n_m$ exactly when the $n_i$ are pairwise coprime.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The characterization of generating tuples uses $|a|=\operatorname{lcm}(o_1,\dots,o_m)$ for $a=(a_1,\dots,a_m)$ in a product.
 annotations:
   technique_note:
   - '[[tech.compute-order-as-lcm]].'

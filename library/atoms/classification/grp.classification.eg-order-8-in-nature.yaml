@@ -24,3 +24,25 @@ references:
 - grp.zoo.d4
 - grp.zoo.sl2-f3
 - grp.zoo.units-mod-n
+requires:
+- atom: grp.zoo.units-mod-n
+  capability: apply
+  reason: The example identifies $C_4\times C_2$ with the units modulo $16$ and computes the powers of $3$ and $15$ there.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The conclusion that the abelian group is the internal direct product of $\langle 3 \rangle$ and $\langle 15 \rangle$ uses the recognition of an internal direct product.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The bullet for $D_4$ points to the symmetries of a square.
+- atom: grp.classification.order-8.proof-largest-element-order
+  capability: read
+  reason: The eight matrices $\pm \mathbf{1}, \pm I, \pm J, \pm K$ for $Q_8$ come from the existence part of this proof.
+- atom: grp.zoo.sl2-f3
+  capability: read
+  reason: The definition supplies $SL_2(\mathbb{F}_3)$ and names $a$, $b$ and $c$, which are the matrices $X$, $Y$ and $XY$ of the example.
+- atom: grp.classification.dihedral-or-quaternion-from-index-two-relations
+  capability: apply
+  reason: With $a=X$, $b=Y$ and $b^2=a^2$, this lemma identifies the subgroup as $Q_8$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The powers of $3$ and the one involution $-\mathbf{1}$ are read with the order of an element.

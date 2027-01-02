@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis speaks of an element of order $2^a$, so the definition of the order of an element is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The required conclusion is a normal subgroup of order $m$, so the definition of a normal subgroup is needed.

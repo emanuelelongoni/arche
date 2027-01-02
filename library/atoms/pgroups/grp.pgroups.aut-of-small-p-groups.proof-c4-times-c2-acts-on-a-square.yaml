@@ -46,5 +46,13 @@ requires:
   reason: The allowed generator images give a product of cyclic subgroups of the specified orders.
 - atom: grp.zoo.d4
   capability: apply
-  reason: The eight permutations of four corners preserving the opposite pairs form the dihedral group
-    of order eight.
+  reason: The eight permutations of four corners preserving the opposite pairs form the dihedral group of order
+    eight.
+lean:
+  path: lean/Arche/Lessons/PGroups/AutActsOnASquare.lean
+  declaration: Arche.Lessons.PGroups.AutActsOnASquare.c4_times_c2_acts_on_a_square
+  scope: The automorphism group of Z/4 x Z/2 (written multiplicatively) is isomorphic to the dihedral group of order
+    eight. As in the prose, the automorphisms are counted by the pairs (u, v) of images of the two generators, they
+    permute the four elements of order 4 and commute with inversion, and this gives a faithful action on a square
+    whose symmetries are the eight permutations of the corners that respect the diagonals; statements about single
+    elements of the group of order eight are settled by finite checks.

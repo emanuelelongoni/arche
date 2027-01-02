@@ -19,3 +19,13 @@ source:
   first: 681
   last: 693
 references: []
+requires:
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: Fixing $\infty$ and $k$, or the points with $(z-k)^2=1$ and $(z-k)^2=-1=4$, is read for Möbius maps on the projective line.
+- atom: grp.sylow.containment
+  capability: apply
+  reason: The fact that every subgroup of order $4$ lies in a Sylow $2$-subgroup shows that $V_k$ are the only such subgroups.
+- atom: grp.linear.psl2-f5-is-a5
+  capability: apply
+  reason: The theorem defines $V_k$, $r_k$, $s_k$, $u_k$ and $\rho(g)$, and its last sentence says the five $V_k$ are all the Sylow $2$-subgroups.

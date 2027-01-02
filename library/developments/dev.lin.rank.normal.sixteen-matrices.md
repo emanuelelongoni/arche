@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-two-free-bases-leave" of the inquiry "rank" in docs/proposals/levels (issue 1297)
 checks: dev.lin.rank.normal.sixteen-matrices/checks/
 mathematics: dev.lin.rank.normal.sixteen-matrices/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -75,6 +77,8 @@ where $J_r$ is the $m$ by $n$ matrix whose entries at the positions $(1,1), \dot
 
 The matrix $P$ collects the row operations and $Q$ the column operations. (To find $P$, do the row operations on an identity matrix too. In the same way one finds $Q$.) This is the same theorem as before, for the map $v \mapsto Av$. But the two proofs give different things. The proof with operations is a procedure: one can follow it with a pencil and finds $P$ and $Q$. The proof with bases *explains* the result: the last $n - r$ columns of $Q$ are a basis of the kernel, and this is why the last $n - r$ columns of $J_r$ are $0$.
 
+::proofs two-proofs
+
 ## A list without gaps
 
 :::atom lin.rank.equivalence | Rank decides equivalence of matrices
@@ -94,7 +98,9 @@ So of the ten by ten matrices $11$ are left. And of our sixteen matrices there r
 - Rank $1$: the others, $16 - 1 - 6 = 9$.
 
 [^two]: ![sixteen]
-  All sixteen matrices, in their three classes. Green is $1$, white is $0$.
+  All sixteen matrices, in their three classes. A filled square is $1$, an empty one is $0$.
+
+::live lin-rank/coin-steps
 
 :::pause
 There is a reason for the $9$ that one can see. Find a description of the matrices of rank $1$ that gives $9 = 3 \cdot 3$.
@@ -151,7 +157,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - If both bases are free, every linear map between spaces of finite dimension becomes: some basis vectors to basis vectors, the others to $0$.
 - The good basis of the source is built from the kernel, and the good basis of the target from the image.
-- Two maps between the same two spaces are the same up to isomorphisms of source and target exactly if their ranks agree.
+- Two maps between the same two spaces of finite dimension are the same up to isomorphisms of source and target exactly if their ranks agree.
 - If source and target are one space, described with one basis, the rank alone no longer decides in general.
 :::
 

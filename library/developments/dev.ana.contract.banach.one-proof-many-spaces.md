@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-many-theorems-one-contraction" of the inquiry "contraction" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.contract.banach.one-proof-many-spaces/checks/
 mathematics: dev.ana.contract.banach.one-proof-many-spaces/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -65,6 +67,8 @@ $K$ lies in each sheet, so $T(K)$ lies in each sheet from the second on. So $T(K
 Now let $x$ be in $K$. Each sheet $T^{n+1}(Q)$ consists of three copies of $T^n(Q)$. One of the three copies contains $x$ for infinitely many $n$, and hence for all $n$, since the sheets shrink. Go back from $x$ to the point of which it is the copy. This point lies in $T^n(Q)$ for all $n$, so it lies in $K$. And $x$ is its copy.
 :::
 
+::live ana-contract/machine
+
 Nothing depends on the number three, or on halving. The maps need not even keep the shape.
 
 > Let $S_1, \dots, S_m$ be maps of the plane to itself, with $m \ge 1$ and one $q < 1$ such that $|S_i(x) - S_i(y)| \le q\,|x - y|$ for all $x$, $y$ and $i$. Then there is exactly one picture $K$ with $K = S_1(K) \cup \cdots \cup S_m(K)$. From every picture the walk comes as close to $K$ as you like.
@@ -111,6 +115,8 @@ For $p$ in $B$ the distance of $T(p)$ from $a$ is [at most][^room] $d(T(p), T(a)
 For the lens let $a = 0$ and $r = 1$. The first step goes from $0$ to $y$. So for each $y$ with $|y| \le \tfrac23$ there is exactly one $p$ in the disc with $f(p) = y$, and a few steps find it: from $y = \tfrac12$ on a line through the middle one gets $0.5$, $0.5139$, $0.5151$, $0.5152$.
 
 (The condition is cautious. The lens sends the edge of the disc to $|y| = \tfrac89$. And for each $y$ up to there the walk has room: $|T(p)| \le \tfrac89 + \tfrac19 = 1$.)
+
+::live ana-contract/undo-lens
 
 ## Without an edge
 
@@ -223,16 +229,18 @@ A point is a continuous function with $f(x + 1) = f(x)$. The step is $(Tf)(x) = 
 Nothing is missing, each time for a reason of its own: closed sheets lie inside each other, $\mathbb R^n$ is complete, there are finitely many remainders, and if continuous functions come close to a function everywhere at once, it is continuous too.
 :::
 
-[The solution][^mountain] is a mountain. On each slope stands a smaller mountain, and on its slopes smaller ones. It is described by one line, and like the first picture of this page, it is made of itself.
+[The solution][^mountain] is a mountain. On each slope stands a smaller mountain, and on its slopes smaller ones. It is described by one line, and like the first picture above, it is made of itself.
 
 [^mountain]: ![mountain]
   Three steps from $0$, and the function to which they lead.
 
 ::drills fit
 
+::live ana-contract/mountain
+
 ::proofs what-is-used
 
-So how many theorems is one contraction? The question is badly put. There is one thought: two walkers come closer by one factor. What a walker is, what near means, and why there is ground under the last step, you say anew each time. An equation $x = T(x)$ determines $x$ if the right side depends on $x$ only a little and nothing is missing. And you may choose the sense of "a little".
+So how many theorems is one contraction? The question is badly put. There is one thought: two walkers come closer by one factor. What a walker is, what near means, and why there is ground under the last step, you say anew each time. An equation $x = T(x)$ determines $x$ if the right side depends on $x$ only a little, the step does not lead out of the space, and nothing is missing there. And you may choose the sense of "a little".
 
 :::note
 *Without looking back.* Bring the unknown to both sides, so that what stands on the right has a factor below $1$. Then let two walkers go.
@@ -255,7 +263,7 @@ Further $p - p' = \bigl(f(p) - f(p')\bigr) + \bigl(\varphi(p) - \varphi(p')\bigr
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- An unknown may stand on both sides of its own equation. If the right side depends on it only a little, and nothing is missing from the space, it is determined.
+- An unknown may stand on both sides of its own equation. If the right side depends on it only a little, the step does not lead out of the space, and nothing is missing there, it is determined.
 - To solve an equation, undo the part that you can undo. What is left over should have a factor below $1$.
 - Before you walk, ask whether there is room: is the first step at most $(1 - q)\,r$?
 - A point may be a picture, a function or a remainder. Ask what near means, and whether something is missing.

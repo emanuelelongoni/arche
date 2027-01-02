@@ -1,0 +1,17 @@
+id: lin.numeric.few-eigenvalues
+kind: statement
+cluster: lin-numeric
+status: draft
+title: Conjugate gradients count the different eigenvalues
+gist: Without rounding the method ends after as many steps as the matrix has different eigenvalues, or earlier.
+body: Let $A$ be a symmetric real $n$ by $n$ matrix whose eigenvalues are all positive, and let $d$ be the number
+  of its different eigenvalues. Let $b\in\mathbb R^n$ and $Ax_*=b$. Then $x_*$ lies in the span of $b,Ab,\ldots,A^{d-1}b$.
+  So in exact calculation the method of conjugate gradients from $x_0=0$ reaches $x_k=x_*$ for some $k\le d$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.optimisation.conjugate
+  capability: read
+  reason: The method, and the subspaces in which it finds the best point.

@@ -3,7 +3,7 @@ kind: proof
 cluster: series
 status: draft
 body: |-
-  **Proof A (split off a minimal normal subgroup).** We prove (i) $\Rightarrow$ (iii) $\Rightarrow$ (ii) $\Rightarrow$ (i).
+  **Proof (split off a minimal normal subgroup).** We prove (i) $\Rightarrow$ (iii) $\Rightarrow$ (ii) $\Rightarrow$ (i).
 
   *Idea.* A minimal normal subgroup either lies inside a given normal subgroup or meets it only in the identity. So minimal normal subgroups can be added to a normal subgroup one at a time, keeping a product direct, and split off one at a time when every normal subgroup has a complement.
 
@@ -23,29 +23,23 @@ source:
   last: 315
 cited_uses:
 - atom: grp.cosets.dedekind-law
-  citation: '[[grp.series.minimal-normal-subgroups-commute]]; [[grp.series.minimal-normal-subgroup-exists]];
-    [[grp.series.direct-factors-and-normality]]; [[grp.cosets.dedekind-law]]; [[grp.products.internal-direct-product]];
-    [[grp.series.direct-factors-compose]].'
+  citation: '[[grp.series.minimal-normal-subgroups-commute]]; [[grp.series.minimal-normal-subgroup-exists]]; [[grp.series.direct-factors-and-normality]];
+    [[grp.cosets.dedekind-law]]; [[grp.products.internal-direct-product]]; [[grp.series.direct-factors-compose]].'
 - atom: grp.products.internal-direct-product
-  citation: '[[grp.series.minimal-normal-subgroups-commute]]; [[grp.series.minimal-normal-subgroup-exists]];
-    [[grp.series.direct-factors-and-normality]]; [[grp.cosets.dedekind-law]]; [[grp.products.internal-direct-product]];
-    [[grp.series.direct-factors-compose]].'
+  citation: '[[grp.series.minimal-normal-subgroups-commute]]; [[grp.series.minimal-normal-subgroup-exists]]; [[grp.series.direct-factors-and-normality]];
+    [[grp.cosets.dedekind-law]]; [[grp.products.internal-direct-product]]; [[grp.series.direct-factors-compose]].'
 - atom: grp.series.direct-factors-and-normality
-  citation: '[[grp.series.minimal-normal-subgroups-commute]]; [[grp.series.minimal-normal-subgroup-exists]];
-    [[grp.series.direct-factors-and-normality]]; [[grp.cosets.dedekind-law]]; [[grp.products.internal-direct-product]];
-    [[grp.series.direct-factors-compose]].'
+  citation: '[[grp.series.minimal-normal-subgroups-commute]]; [[grp.series.minimal-normal-subgroup-exists]]; [[grp.series.direct-factors-and-normality]];
+    [[grp.cosets.dedekind-law]]; [[grp.products.internal-direct-product]]; [[grp.series.direct-factors-compose]].'
 - atom: grp.series.direct-factors-compose
-  citation: '[[grp.series.minimal-normal-subgroups-commute]]; [[grp.series.minimal-normal-subgroup-exists]];
-    [[grp.series.direct-factors-and-normality]]; [[grp.cosets.dedekind-law]]; [[grp.products.internal-direct-product]];
-    [[grp.series.direct-factors-compose]].'
+  citation: '[[grp.series.minimal-normal-subgroups-commute]]; [[grp.series.minimal-normal-subgroup-exists]]; [[grp.series.direct-factors-and-normality]];
+    [[grp.cosets.dedekind-law]]; [[grp.products.internal-direct-product]]; [[grp.series.direct-factors-compose]].'
 - atom: grp.series.minimal-normal-subgroup-exists
-  citation: '[[grp.series.minimal-normal-subgroups-commute]]; [[grp.series.minimal-normal-subgroup-exists]];
-    [[grp.series.direct-factors-and-normality]]; [[grp.cosets.dedekind-law]]; [[grp.products.internal-direct-product]];
-    [[grp.series.direct-factors-compose]].'
+  citation: '[[grp.series.minimal-normal-subgroups-commute]]; [[grp.series.minimal-normal-subgroup-exists]]; [[grp.series.direct-factors-and-normality]];
+    [[grp.cosets.dedekind-law]]; [[grp.products.internal-direct-product]]; [[grp.series.direct-factors-compose]].'
 - atom: grp.series.minimal-normal-subgroups-commute
-  citation: '[[grp.series.minimal-normal-subgroups-commute]]; [[grp.series.minimal-normal-subgroup-exists]];
-    [[grp.series.direct-factors-and-normality]]; [[grp.cosets.dedekind-law]]; [[grp.products.internal-direct-product]];
-    [[grp.series.direct-factors-compose]].'
+  citation: '[[grp.series.minimal-normal-subgroups-commute]]; [[grp.series.minimal-normal-subgroup-exists]]; [[grp.series.direct-factors-and-normality]];
+    [[grp.cosets.dedekind-law]]; [[grp.products.internal-direct-product]]; [[grp.series.direct-factors-compose]].'
 proves: grp.series.finite-complete-reducibility-equivalences
 scope_review: reconciled
 references:
@@ -60,9 +54,9 @@ annotations:
   - '[[grp.series.minimal-normal-subgroups-commute]]; [[grp.series.minimal-normal-subgroup-exists]]; [[grp.series.direct-factors-and-normality]];
     [[grp.cosets.dedekind-law]]; [[grp.products.internal-direct-product]]; [[grp.series.direct-factors-compose]].'
   packaging:
-  - 'Two moves. To build a complement: take a normal subgroup that is as large as possible subject to
-    meeting $N$ only in the identity, and show that a minimal normal subgroup outside $NK$ would enlarge
-    it. To pass (ii) to a direct factor: cut a complement in $G$ down to $K$ with Dedekind''s law.'
+  - 'Two moves. To build a complement: take a normal subgroup that is as large as possible subject to meeting $N$
+    only in the identity, and show that a minimal normal subgroup outside $NK$ would enlarge it. To pass (ii) to
+    a direct factor: cut a complement in $G$ down to $K$ with Dedekind''s law.'
 requires:
 - atom: grp.series.minimal-normal-subgroups-commute
   capability: apply
@@ -75,8 +69,8 @@ requires:
   reason: Choose a nontrivial minimal normal subgroup for the induction.
 - atom: grp.series.direct-factors-and-normality
   capability: apply
-  reason: Pass normality from each direct factor to the whole group, so the first factor is simple and the
-    second inherits the complement condition.
+  reason: Pass normality from each direct factor to the whole group, so the first factor is simple and the second
+    inherits the complement condition.
 - atom: grp.cosets.dedekind-law
   capability: apply
   reason: Intersect a direct complement decomposition of the whole group with the factor in which the induction
@@ -84,3 +78,9 @@ requires:
 - atom: grp.series.direct-factors-compose
   capability: apply
   reason: Combine the simple factor with the smaller group's simple factors.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesMixedSheet1/Reducible.lean
+  declaration: Arche.Lessons.Astra.SeriesMixedSheet1.Reducible.bySplitting
+  scope: The three conditions by maximal disjoint normal subgroup and induction on the order of a direct factor
+    inside the ambient group. Dedekind restricts complements. Includes the coordinate refinement via the companion
+    coordinate lemma.

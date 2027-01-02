@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: A tensor is a table
+  ask: 'How does one see from the table of a tensor whether it is one product $x \otimes y$?'
+  say: 'The number in row $i$ and column $j$ is then $x_iy_j$, so all rows are multiples of one row. For two rows and two columns this is the equation $c_{11}c_{22}
+    = c_{12}c_{21}$. Most tables do not satisfy it, so the products span the space but do not fill it.'
+- part: The least number
+  ask: 'Why is the least number of products for a tensor in $U \otimes V$ the rank of its table, for finite dimensions?'
+  say: 'A sum of $r$ products is a factorisation $C = PQ$ through width $r$, and the least width is the rank of $C$. A sum $\sum a_k \otimes b_k$ is a shortest
+    one exactly if the $a_k$ are independent and the $b_k$ are independent. Otherwise one vector can hand its partner over to the others.'
+- part: Three factors
+  ask: 'What is lost when a tensor has three factors in place of two?'
+  say: 'The rank is still the least number of products. But no method is known that finds it quickly for every such tensor. It counts multiplications: three
+    real ones are enough for a product of two complex numbers, and seven for a product of two matrices of size two.'

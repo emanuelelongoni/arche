@@ -22,3 +22,13 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: The question is about a group satisfying Min and uses the minimal-member formulation of that condition.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The lines speak of finite order $n>1$ and of an element of infinite order.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The notations $\langle x\rangle$ and $\langle x^{n/p}\rangle$ are the generated subgroups defined there.

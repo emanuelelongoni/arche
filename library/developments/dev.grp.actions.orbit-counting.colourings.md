@@ -6,6 +6,9 @@ commission: colourings in docs/proposals/levels/designs/orbit-counting.yaml
 purpose: >-
   For a reader who can count orbits by averaging fixed points: how the cycles of a symmetry tell how many colourings
   it leaves unchanged, and how one counts necklaces, bracelets and coloured cubes from this without drawing them.
+mathematics: dev.grp.actions.orbit-counting.colourings/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: grp.actions.orbit-counting, capability: apply}
   - {atom: grp.actions.free-action, capability: read}
@@ -100,6 +103,8 @@ $$\frac{1}{6}\left(1 \cdot 2^6 + 1 \cdot 2^3 + 2 \cdot 2^2 + 2 \cdot 2^1\right) 
 
 ::drills necklaces
 
+::live grp-actions/necklace
+
 The formula for a prime says something else on the side. The number of necklaces is a whole number. So $p$ divides $k^p - k$ for every prime $p$ and every positive integer $k$. This is Fermat's little theorem, and we have proved it with beads.
 
 ## Bracelets
@@ -144,6 +149,8 @@ Go round clockwise, and count the white beads between one black bead and the nex
 :::
 
 ::drills bracelets
+
+::live grp-actions/necklace show=mirror
 
 ## Cubes
 
@@ -215,7 +222,7 @@ $$\frac{k(k - 1) \cdots (k - n + 1)}{|G|}$$
 orbits.
 :::
 
-For the first point there are $k$ colours to choose from, for the next $k - 1$, and so on. This gives the numerator. If all colours are different, a symmetry that moves some point changes the colouring. So only the identity leaves such a colouring unchanged, each orbit has $|G|$ members, and one may simply divide. For the die this gives $720/24 = 30$.
+For the first point there are $k$ colours to choose from, for the next $k - 1$, and so on. This gives the numerator. If all colours are different, a symmetry that moves some point changes the colouring. So only the identity leaves such a colouring unchanged, each orbit has $|G|$ members, and one may simply divide. For the die this gives $720/24 = 30$. If some other symmetry leaves a thing unchanged, simple division gives too little: the identity alone already contributes the number of all things to the sum.
 
 ::drills plain-division
 

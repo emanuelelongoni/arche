@@ -3,7 +3,7 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof B: conjugate the words.**
+  **Proof: conjugate the words.**
 
   *Idea.* The elements of $\langle S \rangle$ are the words in elements of $S$ and their inverses, and conjugating a word conjugates each letter.
 
@@ -13,7 +13,7 @@ body: |-
 
   which is a word in elements of $g S g^{-1}$ and their inverses. So $g \langle S \rangle g^{-1} \subseteq \langle g S g^{-1} \rangle$. Conversely, every word in elements $g s_j g^{-1}$ of $g S g^{-1}$ and their inverses is, read from right to left in the display, $g w g^{-1}$ for the word $w = s_1^{\varepsilon_1} \cdots s_m^{\varepsilon_m}$ in $\langle S \rangle$. So the two sets are equal.
 
-  For intersections: $y \in \bigcap g H_i g^{-1}$ if and only if $g^{-1} y g \in H_i$ for every $i$, if and only if $g^{-1} y g \in \bigcap H_i$, if and only if $y \in g\bigl(\bigcap H_i\bigr) g^{-1}$. Here $y \in g H g^{-1}$ if and only if $g^{-1} y g \in H$, because $y = g h g^{-1}$ and $h = g^{-1} y g$ say the same thing. The formula for joins follows from the one for $\langle S \rangle$ as in Proof A. $\blacksquare$
+  For intersections: $y \in \bigcap g H_i g^{-1}$ if and only if $g^{-1} y g \in H_i$ for every $i$, if and only if $g^{-1} y g \in \bigcap H_i$, if and only if $y \in g\bigl(\bigcap H_i\bigr) g^{-1}$. Here $y \in g H g^{-1}$ if and only if $g^{-1} y g \in H$, because $y = g h g^{-1}$ and $h = g^{-1} y g$ say the same thing. The formula for joins follows from the one for $\langle S \rangle$ as in the inclusion proof. $\blacksquare$
 source:
   path: lessons/groups/cosets/07-conjugation.md
   first: 354
@@ -43,3 +43,11 @@ requires:
 - atom: grp.foundations.generated-subgroup
   capability: apply
   reason: Describes subgroup elements as words in the generators and their inverses.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/ConjugateSubgroups.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.ConjugateSubgroups.meets_and_joins_by_words
+  scope: 'For any g and any subset S of an arbitrary group, any indexed family of subgroups and any two subgroups:
+    conjugation respects the generated subgroup, the intersection and join of the family, and the intersection and
+    join of two subgroups. The family may also be empty, the intersection then being the whole group. As in the
+    prose, elements of the generated subgroup are values of words, and conjugating a word conjugates each letter;
+    the description by words is imported from the certificate of the cited theorem.'

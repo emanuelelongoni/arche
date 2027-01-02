@@ -18,3 +18,34 @@ refutes: grp.classification.false-statistics-and-class-equation-complete
 references:
 - grp.actions.class-equation
 - grp.free.metacyclic-by-generators
+requires:
+- atom: grp.free.metacyclic-by-generators
+  capability: apply
+  reason: The presentation $M=\langle a,b\mid a^4=b^4=e,\ b a b^{-1}=a^{-1}\rangle$ is recognised as a group of order $16$ with elements $a^i b^j$ by this theorem.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The comparison group $C_2\times Q_8$ uses the quaternion group $Q_8$, whose elements and squares are needed for the order counts.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: In $C_2\times Q_8$ an element $(c,q)$ has order $2$ exactly when $q=a^2$ or $q=e$, which uses the multiplication and squares in $Q_8$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $C_2\times Q_8$ is written through pairs $(c,q)$, and an element $(c,q)$ has order $2$ by the componentwise product.
+- atom: grp.classification.order-statistics
+  capability: read
+  reason: The witness records the order statistics as $2{:}3,\ 4{:}12$ and compares the numbers of elements of each order.
+- atom: grp.actions.class-equation
+  capability: apply
+  reason: The computation of the centraliser order $8$ gives classes of size $16/8=2$ and hence the displayed class equation.
+- atom: grp.cosets.centre
+  capability: read
+  reason: 'The centre is computed as $\lbrace a^i b^j : i,j \text{ even}\rbrace$ and as $C_2\times\lbrace e,a^2\rbrace$.'
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: For $x$ outside the centre the argument examines the centraliser $C(x)$ and bounds its order.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of $C(x)$ is said to divide $16$, which uses Lagrange's theorem for the subgroup $C(x)$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: The statement that the number of squares is an isomorphism invariant is what yields $M\not\cong C_2\times Q_8$.

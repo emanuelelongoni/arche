@@ -14,17 +14,17 @@ source:
   last: 325
 cited_uses:
 - atom: grp.extensions.burnside-normal-complement
-  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]],
-    [[grp.foundations.commuting-coprime-orders]], Step 1 of Proof A.'
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]], [[grp.foundations.commuting-coprime-orders]],
+    Step 1 of the trivial-intersection proof.'
 - atom: grp.foundations.commuting-coprime-orders
-  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]],
-    [[grp.foundations.commuting-coprime-orders]], Step 1 of Proof A.'
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]], [[grp.foundations.commuting-coprime-orders]],
+    Step 1 of the trivial-intersection proof.'
 - atom: grp.homs.aut-of-cyclic
-  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]],
-    [[grp.foundations.commuting-coprime-orders]], Step 1 of Proof A.'
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]], [[grp.foundations.commuting-coprime-orders]],
+    Step 1 of the trivial-intersection proof.'
 - atom: grp.homs.n-over-c
-  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]],
-    [[grp.foundations.commuting-coprime-orders]], Step 1 of Proof A.'
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]], [[grp.foundations.commuting-coprime-orders]],
+    Step 1 of the trivial-intersection proof.'
 proves: grp.classification.coprime-totient-implies-cyclic
 scope_review: reconciled
 references:
@@ -35,20 +35,20 @@ references:
 - grp.homs.n-over-c
 annotations:
   uses_note:
-  - '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]],
-    [[grp.foundations.commuting-coprime-orders]], Step 1 of Proof A.'
+  - '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]], [[grp.foundations.commuting-coprime-orders]],
+    Step 1 of the trivial-intersection proof.'
   packaging:
   - Induction on $n$.
 relations:
 - relation: uses
   target: grp.extensions.burnside-normal-complement
-  reason: Proof B splits off a Sylow subgroup of prime order, which is central in its normaliser by the
-    coprimality condition, with Burnside's theorem.
+  reason: The normal-complement proof splits off a Sylow subgroup of prime order, which is central in its normaliser
+    by the coprimality condition, with Burnside's theorem.
 requires:
 - atom: grp.foundations.totient-multiplicative
   capability: apply
-  reason: Show the group order is squarefree and that the totient of the complement order divides the totient
-    of the full order.
+  reason: Show the group order is squarefree and that the totient of the complement order divides the totient of
+    the full order.
 - atom: grp.sylow.existence
   capability: apply
   reason: Choose a Sylow subgroup of prime order in the induction step.
@@ -64,3 +64,8 @@ requires:
 - atom: grp.foundations.commuting-coprime-orders
   capability: apply
   reason: Take the product of the commuting cyclic generators to obtain a generator of the full group.
+lean:
+  path: lean/Arche/Lessons/Astra/ClassificationOrdersToAndCounting1/Cyclic.lean
+  declaration: Arche.Lessons.Astra.ClassificationOrdersToAndCounting1.Cyclic.normal
+  scope: Induction on order via centrality in the Sylow normalizer, Burnside normal complement and trivial action
+    on the cyclic complement for every order coprime to its totient.

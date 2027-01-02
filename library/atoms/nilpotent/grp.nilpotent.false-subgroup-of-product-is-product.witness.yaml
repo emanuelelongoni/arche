@@ -13,3 +13,10 @@ source:
 refutes: grp.nilpotent.false-subgroup-of-product-is-product
 references:
 - grp.products.false-subgroups-are-products
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The counterexample lives in $C_2 \times C_2$ and compares its diagonal subgroup with a product $A \times B$.
+- atom: grp.products.eg-subgroups-of-c2-c3-and-c2-c2
+  capability: read
+  reason: The count of $5$ subgroups of $C_2 \times C_2$ shows that the diagonal is not one of the four products $A \times B$.

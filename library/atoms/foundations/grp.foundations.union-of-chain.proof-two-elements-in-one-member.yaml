@@ -29,8 +29,21 @@ annotations:
   - '[[grp.foundations.subgroup-tests]].'
   packaging:
   - Direct.
+techniques:
+- atom: tech.reduce-to-finitely-many
+  citation: The subgroup test looks at only two elements $a,b$ of the union at a time. Both lie in one subgroup
+    of the chain, the larger of two, and there $ab^{-1}$ is known to stay inside.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.subgroup-tests
   capability: apply
-  reason: Use the one-step criterion inside the larger of the two chosen chain members and apply it to
-    the whole union.
+  reason: Use the one-step criterion inside the larger of the two chosen chain members and apply it to the whole
+    union.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/UnionsAndUniqueElements.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.UnionsAndUniqueElements.union_of_chain
+  scope: The union of a non-empty chain of subgroups, indexed by any set, is a subgroup, and so is the union of
+    an increasing sequence. Two elements are put in the larger of two members and the one-step subgroup test is
+    applied, as in the prose. The closing remarks on unions that are not subgroups, which belong to other atoms,
+    are left out.

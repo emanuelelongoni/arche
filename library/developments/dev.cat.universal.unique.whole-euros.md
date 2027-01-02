@@ -5,6 +5,8 @@ status: draft
 commission: the reading "best-approximation" of the inquiry "best-solution" in docs/proposals/levels, lane categories of docs/commissions/first-readings/README.md
 checks: dev.cat.universal.unique.whole-euros/checks/
 mathematics: dev.cat.universal.unique.whole-euros/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -36,6 +38,8 @@ You know many examples. If $P$ consists of all subsets of the plane, and $C$ of 
 But a best solution does not always exist.
 
 ::drills smallest
+
+::live cat-universal/payment
 
 ## Then with groups
 
@@ -74,7 +78,7 @@ One says that $X$, with $u$, has a *universal property*.
 [^functor]: It sends objects to objects and arrows to arrows, and keeps identities and composites. [More about it](/read/dev.cat.natural.preserves.through-and-back).
 
 [^fan]: ![fan]
-  Every arrow $f_k$ that begins at $A$ is $u$, followed by $F(h_k)$ for exactly one $h_k$. These are the dashed arrows.
+  Every arrow $f_k$ from $A$ to an $F(B_k)$ is $u$, followed by $F(h_k)$ for exactly one $h_k$. The arrows $F(h_k)$ are dashed. The arrow $f_2$ is not drawn.
 
 - **Coins.** An order is a category with one arrow $x \to y$ if $x \le y$, and none otherwise. $F$ is the inclusion of the whole numbers in the real numbers, $A$ is $3.40$, and $X$ is $4$.
 - **Commutative groups.** $F$ is the inclusion of the commutative groups in all groups, $A$ is $H$, and $X$ is $H^{\mathrm{ab}}$ with the projection.

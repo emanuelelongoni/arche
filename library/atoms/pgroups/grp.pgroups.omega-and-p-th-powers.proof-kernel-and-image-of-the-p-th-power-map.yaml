@@ -27,20 +27,20 @@ source:
   last: 415
 cited_uses:
 - atom: grp.cosets.quotient-group
-  citation: '[[grp.homs.homomorphism]], [[grp.homs.first-isomorphism]], [[grp.homs.characteristic-subgroup]],
-    [[grp.cosets.quotient-group]], [[grp.products.direct-product]].'
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.first-isomorphism]], [[grp.homs.characteristic-subgroup]], [[grp.cosets.quotient-group]],
+    [[grp.products.direct-product]].'
 - atom: grp.homs.characteristic-subgroup
-  citation: '[[grp.homs.homomorphism]], [[grp.homs.first-isomorphism]], [[grp.homs.characteristic-subgroup]],
-    [[grp.cosets.quotient-group]], [[grp.products.direct-product]].'
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.first-isomorphism]], [[grp.homs.characteristic-subgroup]], [[grp.cosets.quotient-group]],
+    [[grp.products.direct-product]].'
 - atom: grp.homs.first-isomorphism
-  citation: '[[grp.homs.homomorphism]], [[grp.homs.first-isomorphism]], [[grp.homs.characteristic-subgroup]],
-    [[grp.cosets.quotient-group]], [[grp.products.direct-product]].'
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.first-isomorphism]], [[grp.homs.characteristic-subgroup]], [[grp.cosets.quotient-group]],
+    [[grp.products.direct-product]].'
 - atom: grp.homs.homomorphism
-  citation: '[[grp.homs.homomorphism]], [[grp.homs.first-isomorphism]], [[grp.homs.characteristic-subgroup]],
-    [[grp.cosets.quotient-group]], [[grp.products.direct-product]].'
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.first-isomorphism]], [[grp.homs.characteristic-subgroup]], [[grp.cosets.quotient-group]],
+    [[grp.products.direct-product]].'
 - atom: grp.products.direct-product
-  citation: '[[grp.homs.homomorphism]], [[grp.homs.first-isomorphism]], [[grp.homs.characteristic-subgroup]],
-    [[grp.cosets.quotient-group]], [[grp.products.direct-product]].'
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.first-isomorphism]], [[grp.homs.characteristic-subgroup]], [[grp.cosets.quotient-group]],
+    [[grp.products.direct-product]].'
 proves: grp.pgroups.omega-and-p-th-powers
 scope_review: reconciled
 references:
@@ -52,8 +52,8 @@ references:
 - grp.products.direct-product
 annotations:
   uses_note:
-  - '[[grp.homs.homomorphism]], [[grp.homs.first-isomorphism]], [[grp.homs.characteristic-subgroup]],
-    [[grp.cosets.quotient-group]], [[grp.products.direct-product]].'
+  - '[[grp.homs.homomorphism]], [[grp.homs.first-isomorphism]], [[grp.homs.characteristic-subgroup]], [[grp.cosets.quotient-group]],
+    [[grp.products.direct-product]].'
   packaging:
   - Direct.
 requires:
@@ -68,5 +68,9 @@ requires:
   reason: The quotient by the kernel is the image, so their sizes determine the size of the original group.
 - atom: grp.products.direct-product
   capability: apply
-  reason: The power map is componentwise, and each cyclic prime-power factor contributes p elements to
-    its kernel.
+  reason: The power map is componentwise, and each cyclic prime-power factor contributes p elements to its kernel.
+lean:
+  path: lean/Arche/Lessons/Astra/PgroupsElementaryAbelian1/Power.lean
+  declaration: Arche.Lessons.Astra.PgroupsElementaryAbelian1.Power.certificate
+  scope: All five parts via the power homomorphism and the first isomorphism theorem, counting exponents in each
+    cyclic factor. Elementary means exponent dividing p in a commutative group.

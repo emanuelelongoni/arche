@@ -21,6 +21,16 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: geo.varieties.projective
+  capability: read
+  reason: The surface is a cubic in $P^3$, so projective coordinates and lines are used.
+- atom: lin.exterior.vandermonde
+  capability: apply
+  reason: The determinant of the coefficient rows of $l_i^3$ is evaluated as $9\prod_{i<j}(a_ib_j-a_jb_i)$.
+- atom: fld.unity.separable-iff
+  capability: apply
+  reason: The roots of $x^3-1$ are distinct because $3\ne0$ in $K$, giving the three choices for $\omega$ and $\omega'$.
 proves: geo.varieties.lines
 parts:
 - id: idea

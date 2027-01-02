@@ -5,10 +5,26 @@ status: draft
 body: |-
   $A_4$, of order $12 = 3 \cdot 4$ with $p = 3$, $m = 4$. The only prime factor of $m$ is $2 < 3$, and $n_3(A_4) = 4$. It is the smallest witness: below $12$, every order $p^a m$ with all prime factors of $m$ less than $p$ and $m > 1$ has $m < p$ (the orders $6$ at $3$ and $10$ at $5$). Dropping the hypothesis altogether gives an even smaller witness: $S_3$, of order $2 \cdot 3$ with $p = 2$ and $m = 3 > 2$, has $n_2 = 3$.
 
-  *Where the argument fails.* Proof A needs every divisor of $m$ to be less than $p + 1$. A product of small primes can be large: $4 = 3 + 1$.
+  *Where the argument fails.* The order proof needs every divisor of $m$ to be less than $p + 1$. A product of small primes can be large: $4 = 3 + 1$.
 source:
   path: lessons/groups/sylow/07-forcing-a-normal-sylow.md
   first: 309
   last: 317
 refutes: grp.sylow.false-prime-factors-below-p
 references: []
+requires:
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The counterexample uses $A_4$ of order $12=3\cdot4$, so the alternating group and its order are needed.
+- atom: grp.permutations.subgroups-of-a4
+  capability: apply
+  reason: The theorem gives the four subgroups of $A_4$ of order $3$, which are the four Sylow $3$-subgroups counted here.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The number $n_3(A_4)=4$ counts the Sylow $3$-subgroups whose normality is at issue.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Since there are four Sylow $3$-subgroups rather than one, the criterion shows that such a subgroup is not normal.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The counterexample denies normality to the Sylow $3$-subgroup, so the meaning of normal must be available.

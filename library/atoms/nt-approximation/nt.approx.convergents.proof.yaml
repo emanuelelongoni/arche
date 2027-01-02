@@ -24,6 +24,13 @@ source:
   original: true
 references: []
 proves: nt.approx.convergents
+techniques:
+- atom: tech.find-an-invariant-of-the-moves
+  citation: Going from one convergent to the next only changes the sign of $p_kq_{k-1}-p_{k-1}q_k$. It begins with
+    $-1$, so it is always $1$ or $-1$, and this is the numerator of the error.
+  distance: 2
+  span:
+  - s1
 requires:
 - atom: nt.approx.continued-fraction
   capability: apply

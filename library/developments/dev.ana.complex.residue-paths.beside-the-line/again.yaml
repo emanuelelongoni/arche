@@ -1,0 +1,24 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Close the line'
+  ask: 'A residue tells what a round trip costs. How does one get an integral over the line from it?'
+  say: 'One goes back on a large half circle. If the function falls fast enough, as $\frac pq$ does if the degree of $q$ is
+    larger by at least $2$, this way back costs nothing in the limit. If moreover the function is holomorphic
+    on an open set that contains the line and all that lies above it, except for finitely many poles above the line, the integral is $2\pi i$ times the sum of the residues above it.'
+- part: 'The wrong function'
+  ask: 'For $\int\frac{\cos x}{1 + x^2}\,dx$ one must not take $\frac{\cos z}{1 + z^2}$ on the half circle. Why, and what
+    does one take?'
+  say: 'The cosine is bounded on the line, but above it it grows like $e^y$. So the usual estimate fails there. And the round trip costs
+    $\pi\cos i \approx 4.85$, while the line gives at most $\pi$. So the way back is not free. The function
+    $e^{iz}$ has the absolute value $e^{-y}$, at most $1$ above the line, and its real part on the line is the
+    cosine.'
+- part: 'A piece of the cake'
+  ask: 'For $\frac1{1 + x^3}$ on the half line one comes back on a ray. Why on the one with the angle $\frac{2\pi}3$?'
+  say: 'There $z^3$ has the same values as on the line. So the way back is not free, but it costs a known multiple of the
+    integral that we want. That is just as good.'
+- part: 'Sums as round trips'
+  ask: 'How does a sum $\sum f(n)$ over all whole numbers become a round trip?'
+  say: 'The function $\pi\cot\pi z$ has a pole with the residue $1$ at each whole number. So $f(n)$ is the residue of
+    $f(z)\pi\cot\pi z$ at $n$, if $f$ is holomorphic near $n$. Let $f$ be holomorphic on the plane except for finitely many poles,
+    none of them at a whole number. If the integrals of $f(z)\pi\cot\pi z$ over the circles $|z| = N + \frac12$ tend to $0$, the sum of
+    the $f(n)$ from $-N$ to $N$ tends to minus the sum of the residues of $f(z)\pi\cot\pi z$ at the poles of $f$. If the
+    series converges absolutely, this is its sum.'

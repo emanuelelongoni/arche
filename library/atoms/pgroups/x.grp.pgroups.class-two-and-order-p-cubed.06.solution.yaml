@@ -22,11 +22,36 @@ references:
 - grp.pgroups.class-two-identities
 - tech.compute-with-central-commutators
 - x.grp.pgroups.counting-subgroups.10
+requires:
+- atom: grp.pgroups.class-two-identities
+  capability: apply
+  reason: Part 2 gives $[x,yz]=[x,y][x,z]$, which makes the map sending $y$ to $[x,y]$ a homomorphism.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The proof identifies $[x,y]=e$ with $xy=yx$ and also uses $[g,x]=[x,g]^{-1}$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The elements $y$ with $xy=yx$ are recognised as the centraliser $C_G(x)$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The values of the map lie in $G'$, and $I_x$ is later treated as a subgroup of $G'$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The solution uses the homomorphism sending $y$ to $[x,y]$, together with its kernel and image $I_x$.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The image $I_x$ is a subgroup, so it is closed under taking inverses and Lagrange applies to it.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem shows that $|I_x|$ divides $|G'|$, so when $|G'|=p$ only $1$ and $p$ remain.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: Right multiplication by $x$ is injective by cancellation, so the class has exactly $|I_x|$ elements.
 annotations:
   technique_note:
   - '[[tech.compute-with-central-commutators]].'
   related_uses:
-  - Proof B of [[grp.pgroups.central-quotient-of-order-p-squared]] uses the same homomorphism; the solution
+  - The class-size proof of [[grp.pgroups.central-quotient-of-order-p-squared]] uses the same homomorphism; the solution
     of [[x.grp.pgroups.counting-subgroups.10]] uses it to rule out abelian subgroups. In every group the
     class of $x$ lies in the coset $G' x$, since $g x g^{-1} = [g, x]\, x$; what fails without $G' \le
     Z(G)$ is that the class is $I x$ for a subgroup $I$. In $S_3$ the class of $(1\,2\,3)$ is $\lbrace

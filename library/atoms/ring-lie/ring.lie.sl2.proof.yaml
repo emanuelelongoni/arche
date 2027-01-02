@@ -58,3 +58,10 @@ lean:
     forces the highest weight, giving a basis in the irreducible case and uniqueness by dimension. The companion
     theorems model, relations, irreducible and embedding construct the coordinate representation, prove irreducibility
     by raising and lowering, and embed it for every highest vector.
+requires:
+- atom: ring.lie.algebra
+  capability: read
+  reason: It defines the representations that are classified.
+- atom: lin.turn.eigen
+  capability: apply
+  reason: Over the complex numbers a linear map has an eigenvector, and eigenvectors for different eigenvalues are independent.

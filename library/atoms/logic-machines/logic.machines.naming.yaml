@@ -1,0 +1,21 @@
+id: logic.machines.naming
+kind: statement
+cluster: logic-machines
+status: draft
+title: What a change of names can do
+gist: If names of one kind can be translated into names of another by a program, then what can be decided from the
+  second can be decided from the first.
+body: |-
+  Let $X$ be a set, and let $\nu,\mu:\mathbb N\to X$ be surjective. We say that $n$ is a $\nu$-*name* of $\nu(n)$ and a $\mu$-name of $\mu(n)$. A subset $A\subseteq X$ is *decidable for* $\nu$ if $\nu^{-1}(A)$ is decidable.
+
+  (a) If there is a total computable function $h$ with $\mu(h(n))=\nu(n)$ for all $n$, then every subset of $X$ that is decidable for $\mu$ is decidable for $\nu$.
+
+  (b) If there are such functions in both directions, then the same subsets of $X$ are decidable for $\nu$ and for $\mu$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.computable
+  capability: read
+  reason: Know computable functions and decidable sets.

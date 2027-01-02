@@ -20,6 +20,19 @@ references:
 - grp.homs.correspondence
 - grp.homs.false-image-of-normal-is-normal
 - grp.homs.image-preimage-formulas
+requires:
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: The solution reads $f^{-1}(L)$, $f(f^{-1}(L))$ and $\operatorname{im} f$ as the preimage and image of a subset.
+- atom: grp.homs.image-preimage-formulas
+  capability: apply
+  reason: It supplies the correct formula $f(f^{-1}(L)) = L \cap \operatorname{im} f$, which identifies the false claim and settles the surjective case.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The witness is placed in the symmetric group $S_3$ and uses its elements.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The witness writes its elements as the cycles $(1\,2)$ and $(1\,3)$, whose meaning is needed.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against the definitions of image and preimage.

@@ -15,6 +15,22 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: grp.finite-linear.setting
+  capability: read
+  reason: The problem works with $G=GL_2(F)$ over a finite field of $q$ elements, the setting described there.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The group $G=GL_2(F)$ is the general linear group, so its definition is required.
+- atom: grp.abelian.character
+  capability: read
+  reason: The given nontrivial character of the additive group $F$ must be understood, including its values.
+- atom: grp.chars.induced
+  capability: read
+  reason: Part (a) asks what the induced representation from $U$ to $G$ contains, so its construction is required.
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The question speaks of irreducible representations of degree greater than $1$ and of degree $1$, so those notions are needed.
 exercises:
 - atom: grp.finite-linear.table
   capability: apply

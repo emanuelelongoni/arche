@@ -14,3 +14,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.free-product
+  capability: read
+  reason: The question works in the free product of $C_2$ and $C_3$ and asks for products and inverses given as reduced sequences.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors are the cyclic groups $C_2$ and $C_3$ whose elements are written with $a$ and powers of $b$.
+- atom: grp.free.cyclically-reduced-sequence
+  capability: read
+  reason: Part (d) asks for a cyclically reduced sequence $c$ and a conjugating element $y$.

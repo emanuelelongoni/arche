@@ -28,6 +28,43 @@ references:
 - grp.permutations.a5-simple
 - tech.lift-from-a-quotient
 - tech.take-a-maximal-object-by-zorn
+requires:
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: In C the finitely many generators must lie in one member of the chain if their union were the whole group.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: C needs each member of the family to be normal so that its union is normal.
+- atom: grp.order.union-of-chain-of-subgroups
+  capability: apply
+  reason: It supplies the fact used in C that the union of a chain of subgroups is a subgroup.
+- atom: grp.order.zorn
+  capability: apply
+  reason: E applies Zorn's lemma to the family to obtain a maximal element $M$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: D uses the correspondence theorem to identify the normal subgroups of $G/M$ with those coming from subgroups between the relevant normal subgroup and the whole group.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: B uses that the quotient map onto $G/M$ is onto and has kernel $M$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: D and B check that $G/M$ has no normal subgroups other than the two trivial ones and is not trivial, which is simplicity.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: D and B work with the quotient group $G/M$.
+- atom: grp.permutations.a5-simple
+  capability: read
+  reason: In the objection to F, $A_5$ is simple, so the trivial subgroup is maximal among its proper normal subgroups.
+- atom: grp.zoo.a5-subgroups
+  capability: apply
+  reason: It gives the subgroup $\langle (1\,2\,3)\rangle$ of $A_5$, showing that the trivial subgroup is not a maximal subgroup.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The objection to F distinguishes maximal among normal subgroups from maximal among all subgroups.
+- atom: grp.free.fg-subgroup-not-fg
+  capability: apply
+  reason: It shows that G is a false reason, since a subgroup of a finitely generated group need not be finitely generated.
 annotations:
   technique_note:
   - '[[tech.take-a-maximal-object-by-zorn]] (lines A, C, E); [[tech.lift-from-a-quotient]] (line D).'

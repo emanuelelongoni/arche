@@ -23,3 +23,19 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: The hypothesis Min-n and line B require the definition of the descending-chain condition on normal subgroups.
+- atom: grp.series.normal-endomorphism
+  capability: read
+  reason: The statement and several lines concern a normal endomorphism and its powers.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The lines use images and kernels of powers of an endomorphism.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Lines D and G assert that the subgroups $I_k$ are normal.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The conclusion $G=(\operatorname{im} f^n)(\ker f^n)$ uses the product of two subsets.

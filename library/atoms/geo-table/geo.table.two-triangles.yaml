@@ -1,0 +1,22 @@
+id: geo.table.two-triangles
+kind: statement
+cluster: geo-table
+status: draft
+title: Two triangles in one conic lie around another
+gist: If the six corners of two triangles are on one conic, their six sides are tangents of one conic.
+body: |-
+  For an invertible symmetric real $3$ by $3$ matrix $M$ let $\Gamma_M$ be the set of the points $x$ of $P^2(\mathbb R)$ with $x^TMx=0$. Its tangent at $x$ is the line of the points $y$ with $x^TMy=0$.
+
+  Let $A,B,C,A',B',C'$ be six different points of $\Gamma_M$. Then there is an invertible symmetric real matrix $N$, unique up to a factor, such that the six sides of the triangles $ABC$ and $A'B'C'$ are tangents of $\Gamma_N$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.conics.brianchon
+  capability: read
+  reason: It defines the tangents of a conic.
+relations:
+- relation: illuminates
+  target: geo.conics.brianchon
+  reason: Points and lines change places in the same way.

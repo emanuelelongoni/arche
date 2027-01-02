@@ -26,6 +26,28 @@ references:
 - grp.linear.order-of-sl
 - tech.count-by-successive-choices
 - tech.fibres-are-cosets
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The solution uses the kernel, the trivial homomorphism and the two fibres described by a homomorphism, so the definitions of kernel and image are applied.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: Part (b) concludes that the two fibres have equal size and together cover the group from the result that the fibres are cosets of the kernel.
+- atom: grp.linear.general-linear-group
+  capability: apply
+  reason: Parts (a) and (c) count the invertible matrices in the general linear groups and use the criterion for invertibility of a two by two matrix over a field.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The solution uses the determinant values of the identity matrix and of the diagonal matrix with entries $2, 1$, as well as multiplicativity of the determinant.
+- atom: ring.residues.classes
+  capability: apply
+  reason: The counts and determinant values use residue arithmetic in the fields with three and two elements.
+- atom: grp.foundations.order-of-group
+  capability: apply
+  reason: The answers $48$, $24$ and $6$ are statements about the orders of the groups, so the meaning of group order is applied.
+- atom: grp.linear.linear-independence
+  capability: apply
+  reason: Choosing a second row that is not a multiple of the first is the criterion for two rows to be linearly independent, so that definition is applied.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]] in (a); [[tech.fibres-are-cosets]] in (b).'

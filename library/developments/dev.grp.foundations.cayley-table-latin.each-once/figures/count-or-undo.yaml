@@ -1,0 +1,45 @@
+# The two proofs that each element stands once in every row. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise from one ground and meet at the top. The ground: a has an inverse, and brackets do not matter. Left stem: one can cancel a, so no element
+  stands twice in the row; there are as many places as elements, so each stands there. Right stem: multiplying by the inverse of a undoes multiplying by a; so the map
+  that sends x to ax is a bijection. At the top: each element stands exactly once in the row of a.
+caption: 'On the left the inverse serves to cancel, and one has to count: the group must be finite. On the right it gives the way back, and nothing is counted.'
+height: {wide: 580, narrow: 640}
+ground: {wide: 424, narrow: 470}
+rooms:
+  goal:
+    text: 'In the row of $a$ each<br>element stands once'
+    wide: [50, 46, 42, 72]
+    narrow: [50, 44, 70, 72]
+    tone: goal
+  count:
+    text: 'As many places<br>as elements: each<br>stands there'
+    wide: [23, 196, 36, 96]
+    narrow: [22.5, 196, 43, 108]
+  twice:
+    text: 'If $ab = ac$,<br>then $b = c$: none<br>stands twice'
+    wide: [23, 344, 36, 96]
+    narrow: [22.5, 360, 43, 108]
+  map:
+    text: '$x \mapsto ax$<br>is a bijection'
+    wide: [77, 196, 36, 96]
+    narrow: [77.5, 196, 43, 108]
+  undo:
+    text: '$x \mapsto a^{-1}x$<br>undoes $x \mapsto ax$'
+    wide: [77, 344, 36, 96]
+    narrow: [77.5, 360, 43, 108]
+  root:
+    text: '$a$ has an inverse, and<br>brackets do not matter'
+    wide: [50, 508, 52, 84]
+    narrow: [50, 566, 84, 88]
+    tone: ground
+struts:
+  - [count, goal, 15, -30]
+  - [map, goal, 15, 30]
+  - [twice, count, 14, 0]
+  - [undo, map, 14, 0]
+  - [root, twice, 17, -60]
+  - [root, undo, 17, 60]
+routes:
+  - {text: by<br> counting, wide: [7, 430], narrow: [12, 452]}
+  - {text: by going<br> back, wide: [93, 430], narrow: [88, 452]}

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-is-reached" of the inquiry "adding-scaling" in docs/proposals/levels (issue 1297)
 checks: dev.lin.spaces.span.what-is-reached/checks/
 mathematics: dev.lin.spaces.span.what-is-reached/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -15,6 +17,8 @@ Three lamps stand in a triangle, and [between any two of them there is a switch]
 
 Try it for a minute. You will get no lamp or two, however long you press.
 
+::live lin-spaces/lamps
+
 Now replace each switch by a dial, and let the brightness of each lamp be a number, at first $0$. A dial raises both of its lamps by the same amount, or lowers them by the same amount. A lamp may even go below zero for a while. Can you now bring one lamp to $1$ and leave the others at $0$?
 
 :::pause yes
@@ -22,6 +26,8 @@ Is it possible with dials?
 +++
 Raise the two dials beside your lamp by $\tfrac12$ each. Your lamp stands at $1$ and the others at $\tfrac12$. Now lower the third dial, the one between the others, by $\tfrac12$.
 :::
+
+::live lin-spaces/lamps show=dials
 
 The same three lamps, and the same three connections. What makes the difference?
 
@@ -64,6 +70,8 @@ Count the lamps that are lit. Each switch changes this number by $2$, by $0$ or 
 
 Such a map is a *witness*. It proves in one line what would otherwise need a trial of all combinations. Is there a witness for every vector that is out of reach? This is a good question, and the answer is yes, but we do not have the means yet to prove it.
 
+::live lin-spaces/lamps show=network
+
 ::drills lamps
 
 ## The smallest subspace
@@ -86,7 +94,7 @@ In the same way one sees three facts, and none needs a calculation.
 
 Any way of enlarging sets that obeys these three rules is called a *closure*. [Other subjects have closures of their own][^generated], and wherever you find one, the short proofs come with it.
 
-[^generated]: If you know groups: [the smallest subgroup that contains a set](/atom/grp.foundations.generated-subgroup) obeys the same rules. Its elements are products of any length. Sums are easier. Each vector is needed only once, since $rs + r's = (r + r')s$, while in a group $ghgh$ can in general not be shortened.
+[^generated]: If you know groups: [the smallest subgroup that contains a set](/atom/grp.foundations.generated-subgroup) obeys the same rules. Its elements are products of any length, made of elements of the set and their inverses. Sums are easier. Each vector is needed only once, since $rs + r's = (r + r')s$, while in a group $ghgh$ can in general not be shortened.
 
 :::pause no
 The vectors $e_0 = (1, 0, 0, \dots)$, $e_1 = (0, 1, 0, \dots)$, $e_2 = (0, 0, 1, \dots)$ and so on lie in the space of all endless lists of numbers. Is the list $(1, 1, 1, \dots)$ in their span?
@@ -132,7 +140,7 @@ Every vector of $U + W$ is $u + w$ in only one way, with $u$ in $U$ and $w$ in $
 If moreover $U \oplus W$ is the whole space $V$, then $U$ and $W$ are called *complements* of each other: every vector has one part in $U$ and one in $W$. A line through $0$ in the plane has many complements. Every other line through $0$ is one.
 
 :::note
-*If you know groups.* For subgroups $H$ and $K$, every element of $HK$ is $hk$ in exactly as many ways as $H \cap K$ has elements. It is [the same argument](/read/dev.grp.cosets.product-formula.size), written with a dot instead of a plus.
+*If you know groups.* For subgroups $H$ and $K$, every element of $HK$ is $hk$ in exactly as many ways as $H \cap K$ has elements. It is [the same argument](/atom/grp.cosets.product-fibres), written with a dot instead of a plus.
 :::
 
 ::drills parts

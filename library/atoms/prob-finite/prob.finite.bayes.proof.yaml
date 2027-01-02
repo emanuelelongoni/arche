@@ -16,6 +16,10 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: prob.finite.space
+  capability: apply
+  reason: The proof uses finite additivity for the disjoint union of the $A\cap B_j$ and the product formula $P(A\cap B_j)=P(A\mid B_j)P(B_j)$.
 proves: prob.finite.bayes
 parts:
 - id: idea
@@ -33,6 +37,12 @@ hypotheses:
 - hypothesis: $P(A)>0$ and $P(B_j)>0$ for all $j$.
   used_in:
   - s1
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: The probability of $A\cap B_i$ is written twice, as $P(A\mid B_i)P(B_i)$ and as $P(B_i\mid A)P(A)$.
+    Dividing by $P(A)$ gives the formula.
+  distance: 1
+  span: whole
 lean:
   path: lean/Arche/Lessons/FiniteChance/Bayes.lean
   declaration: Arche.Lessons.FiniteChance.Bayes.bayes

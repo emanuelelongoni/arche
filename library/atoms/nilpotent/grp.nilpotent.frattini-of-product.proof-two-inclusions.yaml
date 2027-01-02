@@ -3,7 +3,7 @@ kind: proof
 cluster: nilpotent
 status: draft
 body: |-
-  **Proof A of the product theorem: two inclusions.**
+  **Proof of the product theorem: two inclusions.**
 
   *Idea.* Each maximal subgroup $M$ of $G$ gives a maximal subgroup $M \times H$ of the product, and these cut $\Phi(G \times H)$ down to $\Phi(G) \times \Phi(H)$. For the other inclusion, $G \times 1$ is a normal subgroup of the product, and the Frattini subgroup of a normal subgroup lies in the Frattini subgroup of the group.
 
@@ -18,14 +18,11 @@ source:
   last: 375
 cited_uses:
 - atom: grp.nilpotent.frattini-of-normal-subgroup
-  citation: '[[grp.products.direct-product]], [[grp.nilpotent.frattini-of-normal-subgroup]]. Technique:
-    [[tech.project-onto-a-factor]].'
+  citation: '[[grp.products.direct-product]], [[grp.nilpotent.frattini-of-normal-subgroup]]. Technique: [[tech.project-onto-a-factor]].'
 - atom: grp.products.direct-product
-  citation: '[[grp.products.direct-product]], [[grp.nilpotent.frattini-of-normal-subgroup]]. Technique:
-    [[tech.project-onto-a-factor]].'
+  citation: '[[grp.products.direct-product]], [[grp.nilpotent.frattini-of-normal-subgroup]]. Technique: [[tech.project-onto-a-factor]].'
 - atom: tech.project-onto-a-factor
-  citation: '[[grp.products.direct-product]], [[grp.nilpotent.frattini-of-normal-subgroup]]. Technique:
-    [[tech.project-onto-a-factor]].'
+  citation: '[[grp.products.direct-product]], [[grp.nilpotent.frattini-of-normal-subgroup]]. Technique: [[tech.project-onto-a-factor]].'
 proves: grp.nilpotent.frattini-of-product
 scope_review: reconciled
 references:
@@ -40,12 +37,17 @@ annotations:
 requires:
 - atom: grp.products.direct-product
   capability: apply
-  reason: Projections identify the factors and their product subgroups with the corresponding subgroups
-    of the product.
+  reason: Projections identify the factors and their product subgroups with the corresponding subgroups of the product.
 - atom: grp.homs.correspondence
   capability: apply
   reason: A maximal subgroup of a factor lifts to a maximal subgroup of the product under projection.
 - atom: grp.nilpotent.frattini-of-normal-subgroup
   capability: apply
-  reason: The Frattini subgroups of the two normal embedded factors lie in the Frattini subgroup of their
-    product.
+  reason: The Frattini subgroups of the two normal embedded factors lie in the Frattini subgroup of their product.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/FrattiniOfProduct.lean
+  declaration: Arche.Lessons.Nilpotent.FrattiniOfProduct.twoInclusions
+  scope: 'Phi(G x H) lies in Phi(G) x Phi(H) for all groups, and equality holds for finite groups, by the two inclusions
+    of the prose: M x H is maximal in G x H for M maximal in G, and Phi of the normal subgroup G x 1 lies in Phi(G
+    x H). The formula for k finite factors, which the statement asserts by induction, is proved by that induction
+    for the group of tuples (x_1, ..., x_k).'

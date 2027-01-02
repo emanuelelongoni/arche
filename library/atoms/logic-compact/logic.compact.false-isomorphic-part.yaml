@@ -1,0 +1,19 @@
+id: logic.compact.false-isomorphic-part
+kind: refuted-claim
+cluster: logic-compact
+status: draft
+title: Is a part that looks like the whole elementary?
+gist: It is claimed that a part that is isomorphic to the whole agrees with it on all statements about its elements.
+body: Let $M$ be a structure and $N$ a substructure of $M$ that is isomorphic to $M$. Then every formula has the
+  same truth value in $N$ and in $M$ for all values in $N$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.models.structure
+  capability: read
+  reason: Elementary substructures.
+- atom: logic.sentences.isomorphism
+  capability: compare
+  reason: Isomorphic structures have the same true sentences.

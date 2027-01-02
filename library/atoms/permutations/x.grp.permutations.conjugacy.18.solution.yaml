@@ -30,6 +30,19 @@ references:
 - grp.permutations.power-of-a-cycle
 - grp.zoo.dn
 - tech.realise-inside-a-concrete-group
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The construction starts from a $k$-cycle $c=(a_0 a_1 \ldots a_{k-1})$ and defines permutations on its support.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: An arbitrary $\sigma$ is written as a product of disjoint cycles $c_1 \cdots c_r$, fixed points included.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: The factors of $s$ and $t$ have disjoint supports, so their products square to the identity and $ts=\sigma$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The final identity $s\sigma s^{-1}=\sigma^{-1}$ shows that $\sigma$ is conjugate to its inverse.
 annotations:
   technique_note:
   - '[[tech.realise-inside-a-concrete-group]].'

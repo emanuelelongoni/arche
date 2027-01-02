@@ -33,11 +33,10 @@ references:
 - tech.split-with-a-section
 annotations:
   uses_note:
-  - '[[grp.abelian.homomorphisms-into-divisible-extend]], and through it Zorn''s lemma ([[grp.order.zorn]]);
-    [[grp.products.internal-direct-product]].'
+  - '[[grp.abelian.homomorphisms-into-divisible-extend]], and through it Zorn''s lemma ([[grp.order.zorn]]); [[grp.products.internal-direct-product]].'
   packaging:
-  - 'Direct, given the extension theorem. The technique is [[tech.split-with-a-section]]: the inclusion
-    of $D$ in $G$ is split by the map $r$ back.'
+  - 'Direct, given the extension theorem. The technique is [[tech.split-with-a-section]]: the inclusion of $D$ in
+    $G$ is split by the map $r$ back.'
 requires:
 - atom: grp.abelian.homomorphisms-into-divisible-extend
   capability: apply
@@ -51,3 +50,8 @@ requires:
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: Every complement maps isomorphically to the quotient by D.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianDivisible1/Extension.lean
+  declaration: Arche.Lessons.Astra.AbelianDivisible1.Extension.summand
+  scope: Extend the projection on D + K, take its kernel as complement containing K, and identify every complement
+    with G/D by restriction of the quotient map.

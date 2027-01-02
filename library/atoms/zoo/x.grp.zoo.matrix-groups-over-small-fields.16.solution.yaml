@@ -31,9 +31,39 @@ references:
 - grp.zoo.psl2-f7-classes-and-simplicity
 - tech.compare-the-order-with-n-factorial
 - tech.list-the-possible-kernels
+requires:
+- atom: grp.zoo.psl2-f7-classes-and-simplicity
+  capability: apply
+  reason: The proof starts from the order $168$ and simplicity of $G=PSL_2(\mathbb{F}_7)$ and uses its $48$ elements of order $7$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The index $2$ cases, for a subgroup of order $84$ and for $K$ in a subgroup of order $14$, use that a subgroup of index $2$ is normal.
+- atom: grp.actions.n-factorial
+  capability: apply
+  reason: For subgroups of index $3$ and $6$, the $n!$ theorem embeds the quotient by the core in $S_3$ or $S_6$, giving the bounds $6$ and $720$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The contradictions use Lagrange's theorem when $168$ would have to divide $720$ and when $14$ would have to divide $21$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: For a subgroup of order $14$, Cauchy's theorem produces its subgroup $K$ of order $7$.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: The count $48/6=8$ of subgroups of order $7$ uses that each contains six elements of order $7$ and distinct ones meet in $e$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The normaliser of a Sylow $7$-subgroup is read as $168/8=21$ from the number $8$ of such subgroups.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: The inclusion of $H$ in the normaliser of $K$ from the normality of $K$ in $H$ uses the definition of the normaliser of $K$.
 annotations:
   technique_note:
   - '[[tech.compare-the-order-with-n-factorial]], [[tech.list-the-possible-kernels]].'
   related_uses:
   - The same argument shows that $A_5$ has no subgroup of order $15$, $20$ or $30$ ([[grp.zoo.a5-missing-subgroup-orders]]);
     [[grp.actions.n-factorial]] is the general statement.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B25.lean
+  declaration: Arche.Lessons.Sol.L8.B25.psl27_missing_orders
+  scope: 'PSL_2(F_7) has no subgroup of order 14, 28, 56, 84 or 42. Left out: the alternative argument for order
+    28 through A_6, and the remark that every remaining divisor of 168 occurs as the order of a subgroup.'

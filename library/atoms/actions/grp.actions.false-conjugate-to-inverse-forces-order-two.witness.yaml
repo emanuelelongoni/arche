@@ -5,7 +5,7 @@ status: draft
 body: |-
   In $S_3$, $(1\,2)(1\,2\,3)(1\,2)^{-1} = (2\,1\,3) = (1\,3\,2) = (1\,2\,3)^{-1}$, and $(1\,2\,3)$ has order $3$.
 
-  *Where the argument fails.* In Proof B of [[grp.actions.self-inverse-classes]], $g^2 \in C_G(x)$ still holds: here $g = (1\,2)$ and $g^2 = e$. The next step, that $g$ is a power of $g^2$, needs $g$ to have odd order, and $(1\,2)$ has order $2$.
+  *Where the argument fails.* In the squared-conjugator proof of [[grp.actions.self-inverse-classes]], $g^2 \in C_G(x)$ still holds: here $g = (1\,2)$ and $g^2 = e$. The next step, that $g$ is a power of $g^2$, needs $g$ to have odd order, and $(1\,2)$ has order $2$.
 source:
   path: lessons/groups/actions/11-classes-and-subgroups.md
   first: 502
@@ -13,3 +13,16 @@ source:
 refutes: grp.actions.false-conjugate-to-inverse-forces-order-two
 references:
 - grp.actions.self-inverse-classes
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The witness writes the permutations of $S_3$ in cycle notation.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugating a permutation relabels its points and gives the displayed equality taking the $3$-cycle to its inverse.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: That displayed equality shows that the $3$-cycle is conjugate to its inverse.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The order of a disjoint cycle is its length, so the displayed $3$-cycle has order $3$ and is not of order $2$.

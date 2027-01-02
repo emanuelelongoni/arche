@@ -1,0 +1,111 @@
+id: tech.linearise
+kind: technique
+cluster: techniques
+status: draft
+title: Keep the linear part
+gist: Take a small step from a known place, expand, and keep only the terms with one small factor. Show that all others
+  do no harm.
+body: |-
+  *What one sees*
+
+  An equation or a map is curved, and nothing can be read off directly. But at one place it is known, and one asks only what happens a small step away. If the sides of a square of side $1$ grow by $0.01$, the area becomes $1.0201$. Two thin strips give $0.02$, and the corner gives only $0.0001$. In whole numbers there is the same sight: $(1+7a)(1+7b)$ and $1+7(a+b)$ differ by $49ab$, and modulo $49$ this is nothing.
+
+  *The move*
+
+  (a) Choose a place where everything is known. Write the thing you want as this place plus a small step.
+
+  (b) Expand, and sort the terms: those without the step, those that contain it once, and those that contain it more often.
+
+  (c) Show that the terms of the third kind do no harm. They are small compared with the step, or divisible by a higher power of a prime, or $0$.
+
+  (d) Solve the linear question that remains. It is a matter of adding, and often of inverting one number or one matrix.
+
+  (e) Go back to the real question. Either the error is too small to matter, or one begins again at the new place.
+
+  The hard step is (c). Ask what "small" means here, and whether a product of two small things is smaller than each of them. One must check in (d) that the linear part is not $0$, or can be inverted, if one wants to solve for the step.
+
+  *The same move in different places*
+
+  | | The small step | What stays | What is left out |
+  |---|---|---|---|
+  | [[ana.linearise.product.proof|The derivative of a product]] | changes $k$ and $l$ of the two factors | the change of one factor times the other factor | the product of $k$ and $l$, of second order |
+  | [[ana.deriv.newton.proof|A better guess for a zero $z$]] | from the guess $x$ to $z$ | the tangent $f(x)+f'(x)(z-x)$ | a bounded number times $(z-x)^2$ |
+  | [[nt.padic.simple-root.proof-one-digit-at-a-time|The next digit of a root modulo $p^{n+1}$]] | $tp^n$ with a digit $t$ | $tp^nf'(c)$ | multiples of $p^{2n}$, which are $0$ modulo $p^{n+1}$ |
+  | [[grp.linear.finite-subgroups-of-integer-matrices.proof-expand-a-prime-power-of-one-plus-a-multiple|Has $I+p^kA$ finite order?]] | $p^kA$, with $p$ odd and $p\nmid A$ | $rp^kA$ in the $r$-th power | terms divisible by a higher power of $p$ than $rp^kA$ |
+  | [[ring.differentials.square-zero.proof|Two ring maps that agree modulo an ideal $N$ with $N^2=0$]] | their difference $D$ | $\psi(b)D(b')+\psi(b')D(b)$ | $D(b)D(b')$, which is exactly $0$ |
+
+  From row to row the word "small" changes its meaning: short, divisible by a high power of $p$, element of an ideal. What is used is always the same: a product of two small things is smaller still. In the last row nothing at all is lost, and the product rule for derivatives appears as the exact condition for $\psi+D$ to respect products. No limit occurs there.
+
+  *Where it fails*
+
+  *The linear part may be zero.* Let $f(x)=x^2-p$ for a prime $p$. Then $f(0)$ is divisible by $p$, as in the third row. But $f'(0)=0$, and $f(tp)=t^2p^2-p$ is not divisible by $p^2$ for any whole number $t$. No next digit exists. In step (d) there is nothing to divide by.
+
+  *The square may be as large as the linear part.* For $p=2$, $k=1$ and $A=-I$ the matrix $I+2A=-I$ has the order $2$. In $(I+2A)^2=I+4A+4A^2$ the linear term is $-4I$ and the last one is $4I$. They cancel, and step (c) is false. See [[grp.linear.false-kernel-modulo-two-torsion-free]].
+
+  *The error may be small in each direction and not in all together.* Let $f(x,y)=1$ on the parabola $y=x^2$ without the origin, and $f=0$ elsewhere. Along every line through the origin $f$ is $0$ near the origin. But $f\bigl(\frac1n,\frac1{n^2}\bigr)=1$ for all $n\ge1$. So no linear map describes $f$ near the origin, and step (c) fails. See [[ana.linearise.false-directions.witness]].
+
+  *Not the same*
+
+  Ask how far you want to go. If the claim is about one place and its neighbourhood, keep the linear part. If it is about a whole interval, see [[tech.let-the-derivative-judge]]. If the step is to be repeated until nothing changes, the question of convergence is the one in [[tech.iterate-until-it-settles]].
+
+  *Try it*
+
+  - [[ana.linearise.determinant]]: how does $\det(1+H)$ begin? Expand for two rows and two columns first, and count how often entries of $H$ occur in each term.
+  - [[ana.contract.inverse-function]]: a curved equation $f(x)=y$ is to be solved near $a$. You have a guess and see its error. How do you correct it?
+  - [[ana.ode.linearise]]: a motion near a point of rest. Which part of the law pulls back, and how small must the distance be so that the rest of the law cannot win?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- ana.contract.inverse-function
+- ana.deriv.newton.proof
+- ana.linearise.determinant
+- ana.linearise.false-directions.witness
+- ana.linearise.product.proof
+- ana.ode.linearise
+- grp.linear.false-kernel-modulo-two-torsion-free
+- grp.linear.finite-subgroups-of-integer-matrices.proof-expand-a-prime-power-of-one-plus-a-multiple
+- nt.padic.simple-root.proof-one-digit-at-a-time
+- ring.differentials.square-zero.proof
+- tech.iterate-until-it-settles
+- tech.let-the-derivative-judge
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.linearise
+  name: Keep the linear part
+  cue: Near one place the thing looks almost like a straight one, and the product of two small changes is smaller still.
+  move: Take a small step from a known place, expand, and keep only the terms with one small factor. Show that all others
+    do no harm.
+  near:
+  - tech.let-the-derivative-judge
+  - tech.iterate-until-it-settles
+  - tech.work-in-a-quotient
+requires:
+- atom: ana.deriv.derivative
+  capability: read
+  reason: Says for functions of one variable what it means that a linear part describes a function near a point.
+relations:
+- relation: confusable-with
+  target: tech.let-the-derivative-judge
+  reason: There the derivative is known on a whole interval and one learns about distant values. Here one stays close
+    to one place, and the error has to be controlled.
+- relation: confusable-with
+  target: tech.iterate-until-it-settles
+  reason: There one repeats a step until nothing changes any more. A linear part is one good source of such a step.
+- relation: confusable-with
+  target: tech.work-in-a-quotient
+  reason: There a part is made invisible because it is already understood. Here the products of two small things are
+    left out because they are small.

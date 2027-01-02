@@ -19,3 +19,16 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The question concerns $G=GL_2(\mathbb{F}_p)$ and the given shear matrices.
+- atom: grp.linear.projective-space-action
+  capability: read
+  reason: The action is on the $p+1$ lines through the origin of $\mathbb{F}_p^2$.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The entries are in the field $\mathbb{F}_p$ of residues modulo the prime $p$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Parts (b) and (c) concern a Sylow $p$-subgroup of $G$.

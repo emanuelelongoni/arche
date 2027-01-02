@@ -34,6 +34,31 @@ references:
 - tech.narrow-the-sylow-count
 - tech.normalise-a-sylow-intersection
 - tech.use-the-smallest-prime-divisor
+requires:
+- atom: grp.sylow.counting-mod-higher-power
+  capability: apply
+  reason: 'Part 2 with $j=2$ would give $n_p \equiv 1 \pmod{p^2}$ if every $R \ne S$ had $[S : S\cap R] \ge p^2$.'
+- atom: grp.cosets.index
+  capability: apply
+  reason: 'The indices $[S : S\cap R]$ and $[S : D]$ are the quantities used to find the index $p$.'
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: The equality $|R|=|S|$ follows because Sylow $p$-subgroups have the full power of $p$.
+- atom: grp.cosets.normaliser-universal-property
+  capability: apply
+  reason: The passages between normality and $S\le N_G(D)$, $R\le N_G(D)$, and finally $N_G(D)=G$, use the normaliser criterion.
+- atom: grp.actions.smallest-prime-index
+  capability: apply
+  reason: 'The index $[S : D]=p$ in the $p$-group $S$ is the smallest prime divisor of $|S|$, so $D$ is normal in $S$.'
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem makes $|M|$ a multiple of $9$ dividing $36$ from $S \le M \le G$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: If $|M|$ were $9$ or $18$, then $n_3(M)$ would divide $1$ or $2$ and would be $1$ modulo $3$.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: The subgroup $D=S\cap R$ is an intersection of subgroups to which the index and normality arguments apply.
 annotations:
   technique_note:
   - '[[tech.normalise-a-sylow-intersection]], [[tech.use-the-smallest-prime-divisor]], [[tech.narrow-the-sylow-count]]

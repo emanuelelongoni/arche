@@ -22,9 +22,28 @@ references:
 - grp.zoo.dn-derived-subgroup-and-quotients
 - grp.zoo.dn-normal-subgroups
 - grp.zoo.false-dn-splits-off-its-centre
+requires:
+- atom: grp.zoo.dn-normal-subgroups
+  capability: apply
+  reason: 'The normal subgroup theorem lists every possible $N$: a subgroup $R_d$ of the rotations, $D_n$ itself, and, for even $n$, $H_{2,0}$ or $H_{2,1}$.'
+- atom: grp.zoo.dn-derived-subgroup-and-quotients
+  capability: apply
+  reason: For $N = R_d$ this theorem identifies the quotient $D_n / N$ as $D_d$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient group notion gives the trivial quotient for $N = D_n$ and order $2$ for the index-two subgroups.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A quotient of order $2$ is cyclic, giving the second alternative in the statement.
 annotations:
   technique_note:
   - None from the registry. The answer runs through the list of normal subgroups and names each quotient.
   related_uses:
   - '[[grp.homs.first-isomorphism]], which turns this into a list of homomorphic images; [[grp.zoo.false-dn-splits-off-its-centre]];
     the quotients of $S_4$ ([[grp.permutations.normal-subgroups-of-s4]]).'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B21.lean
+  declaration: Arche.Lessons.Sol.L8.B21.dihedral_quotients
+  scope: For every n at least 1, every quotient and homomorphic image of D_n is trivial, of order 2 or some D_d
+    with d dividing n; D_1 is cyclic of order 2 and is the quotient by the rotations; and the images of D_6 are
+    as listed, of orders 1, 2, 4, 6, 12.

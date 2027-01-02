@@ -28,7 +28,7 @@ body: |-
 
   Both actions come from conjugation on a set of Sylow subgroups. The kernel of each is a normal subgroup of $A_5$, and it is not all of $A_5$ because the Sylow subgroups are conjugate and there is more than one; since $A_5$ is simple, the kernel is $\lbrace e \rbrace$. Both images are even because $A_5$ has no subgroup of index $2$.
 
-  They part in what the image looks like. In Case 1 it is $A_5$ itself, acting on five points. In Case 2 it fixes no point, so it is not the group of even permutations of five of the six points, although it is isomorphic to $A_5$. Each case is one of the two proofs below that a simple group $G$ of order $60$ is $A_5$. Proof A finds a subgroup of index $5$ (here the normaliser of $V_5$) and lets $G$ act on its five cosets; the image is a subgroup of $A_5$ of order $60$, so it is all of $A_5$. Proof B uses the six Sylow $5$-subgroups, which gives a subgroup $K$ of $A_6$ of index $6$ like the one in Case 2; then $A_6$ acts on the six cosets of $K$, and in that action $K$ becomes exactly the stabiliser of a point, the even permutations of the other five. Exercise 16 shows that $A_6$ has two classes of subgroups isomorphic to $A_5$, one made of point stabilisers and one containing the image of Case 2.
+  They part in what the image looks like. In Case 1 it is $A_5$ itself, acting on five points. In Case 2 it fixes no point, so it is not the group of even permutations of five of the six points, although it is isomorphic to $A_5$. Each case is one of the two proofs below that a simple group $G$ of order $60$ is $A_5$. The index-5 proof finds a subgroup of index $5$ (here the normaliser of $V_5$) and lets $G$ act on its five cosets; the image is a subgroup of $A_5$ of order $60$, so it is all of $A_5$. The six-subgroups proof uses the six Sylow $5$-subgroups, which gives a subgroup $K$ of $A_6$ of index $6$ like the one in Case 2; then $A_6$ acts on the six cosets of $K$, and in that action $K$ becomes exactly the stabiliser of a point, the even permutations of the other five. Exercise 16 shows that $A_6$ has two classes of subgroups isomorphic to $A_5$, one made of point stabilisers and one containing the image of Case 2.
 
   </details>
 source:
@@ -37,3 +37,28 @@ source:
   last: 172
 references:
 - grp.sylow.eg-a5
+requires:
+- atom: grp.sylow.eg-a5
+  capability: read
+  reason: The five Sylow $2$-subgroups $V_i$ and the six Sylow $5$-subgroups are taken from the computed list for $A_5$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: Both cases are conjugation actions of $A_5$ on families of its Sylow subgroups.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: The kernel is not all of $A_5$ because the Sylow subgroups are conjugate and there is more than one.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The acting group $A_5$ and the ambient image $A_6$ are alternating groups acting on even permutations.
+- atom: grp.permutations.a5-simple
+  capability: apply
+  reason: The kernel of each conjugation action is trivial because $A_5$ is simple.
+- atom: grp.permutations.an-has-no-subgroup-of-index-two
+  capability: apply
+  reason: The images are even because $A_5$ has no subgroup of index $2$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The kernel statements use the kernel of the homomorphism from the action.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The kernel of each action is normal and is therefore either trivial or all of $A_5$.

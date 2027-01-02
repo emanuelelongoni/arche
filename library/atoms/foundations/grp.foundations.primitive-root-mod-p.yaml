@@ -20,6 +20,19 @@ references:
 - grp.foundations.order-of-cyclic-group
 - grp.homs.cyclic-unit-groups
 - grp.homs.primitive-root
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The theorem is about the group $(\mathbb{Z}/p)^\times$ of invertible classes mod $p$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part 1 says that this group is cyclic, and a primitive root is a number whose class generates it.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: A primitive root is a class of order $p - 1$, and part 2 counts the elements of each order $d$.
+- atom: grp.foundations.totient
+  capability: read
+  reason: Part 2 gives the numbers of primitive roots and of elements of order $d$ as values $\varphi(p - 1)$ and $\varphi(d)$.
 relations:
 - relation: uses
   target: grp.foundations.element-of-lcm-order
@@ -31,7 +44,7 @@ relations:
     of the general theorem, with the root bound proved for Z/p instead of quoted.
 - relation: uses
   target: grp.foundations.element-of-lcm-order
-  reason: Proof B takes an element of largest order and uses the lcm construction to show that its order
+  reason: The largest-order proof takes an element of largest order and uses the lcm construction to show that its order
     is a multiple of every other order.
 - relation: illuminates
   target: grp.homs.aut-of-cyclic

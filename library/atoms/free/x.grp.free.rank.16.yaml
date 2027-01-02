@@ -16,3 +16,28 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: It supplies the cyclic group $C_n$ occurring in parts (a) and (b).
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: It fixes what ordered pairs generating $C_n$ and two elements generating a quotient mean.
+- atom: grp.free.free-group
+  capability: read
+  reason: It supplies the free group $F(a,b)$ whose normal subgroups and quotients are counted.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: It supplies the normal subgroups $N$ in parts (b) and (d).
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: It supplies the quotients $F(a,b)/N$ and the phrase quotient of $F(a,b)$.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: It supplies the groups $C_2^k$ in part (c).
+- atom: grp.zoo.s3
+  capability: read
+  reason: It supplies the symmetric group $S_3$ used in parts (c) and (d).
+- atom: grp.products.direct-product
+  capability: read
+  reason: It supplies the direct products $S_3\times S_3$, $S_3\times S_3\times S_3$ and $G^k$.

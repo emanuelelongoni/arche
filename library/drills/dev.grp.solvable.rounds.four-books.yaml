@@ -1,0 +1,221 @@
+owner: dev.grp.solvable.rounds.four-books
+piles:
+- name: series
+  title: How many rounds?
+  show: 2
+  place: before "Taking apart and putting together"
+  note: '*The smallest number of rounds* that is enough for every choice.'
+  items:
+  - id: dev.grp.solvable.rounds.four-books/derived-length
+    marks:
+      purpose: find-the-derived-length
+      capability: apply
+      about:
+      - grp.solvable.derived-series-descends-fastest
+      needs: []
+      world: several
+      load: 2
+      belief: The derived length grows with the number of elements.
+    form: numbers
+    question: How many rounds of commutators are enough, whatever one begins with? Give the smallest number.
+    rows:
+    - the integers modulo $60$
+    - the $10$ symmetries of a pentagon
+    - $S_4$
+    - $A_4$
+    answer:
+    - 1
+    - 2
+    - 3
+    - 2
+    explanation: A commutative group needs one, if it has more than one element. For the pentagon the rotations form a commutative normal subgroup, and the quotient has two elements, so two are enough. One is not enough, because a reflection and a rotation by a fifth of a turn do not commute. $S_4$ needs three, since $S_4' = A_4$, $A_4' = V$ and $V' = \{e\}$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.solvable.rounds.four-books/is-it-a-good-chain
+    marks:
+      purpose: is-it-an-abelian-chain
+      capability: recognise
+      about:
+      - grp.solvable.solvable-equivalent-definitions
+      needs: []
+      world: S_4
+      load: 2
+      belief: Each term must be normal in the whole group.
+    form: choice
+    many: true
+    question: Let $V$ be the normal subgroup of $A_4$ with four elements, and $C = \{e, (1\,2)(3\,4)\}$. In which chains is each term normal in the one before, with commutative quotient?
+    options:
+    - $S_4 \supset A_4 \supset V \supset \{e\}$
+    - $S_4 \supset A_4 \supset V \supset C \supset \{e\}$
+    - $S_4 \supset V \supset \{e\}$
+    - $S_4 \supset A_4 \supset C \supset \{e\}$
+    notes:
+    - ''
+    - ''
+    - $[(1\,2), (1\,3)] = (1\,2\,3)$ does not lie in $V$, so $S_4/V$ is not commutative.
+    - $C$ is not normal in $A_4$.
+    answer:
+    - 0
+    - 1
+    explanation: Each term must be normal in the one before, with commutative quotient. $C$ is not normal in $S_4$, but it
+      is in $V$, and this is enough. The first two chains show at once that $S_4$ is solvable. For the third one would have to look into $S_4/V$ too.
+    lean:
+      scope: To be written.
+      status: open
+- name: parts
+  title: From the parts to the whole
+  show: 2
+  place: before "The fifth book"
+  note: '*Look at both parts,* the normal subgroup and the quotient.'
+  items:
+  - id: dev.grp.solvable.rounds.four-books/which-conclusion
+    marks:
+      purpose: extension-of-solvable-groups
+      capability: state
+      about:
+      - grp.solvable.closure-properties
+      needs: []
+      world: any group
+      load: 2
+      belief: If a normal subgroup is solvable, the group is.
+    form: choice
+    many: true
+    question: $N$ is a normal subgroup of $G$. From which facts does it follow that $G$ is solvable?
+    options:
+    - $N$ is solvable.
+    - $G/N$ is solvable.
+    - $N$ and $G/N$ are commutative.
+    - $N$ is solvable, and $G/N$ has a prime number of elements.
+    notes:
+    - Take $N = \{e\}$ in $S_5$.
+    - Take $N = A_5$ in $S_5$.
+    - ''
+    - ''
+    answer:
+    - 2
+    - 3
+    explanation: One needs both parts. $\{e\}$ is a solvable normal subgroup of $S_5$, and $S_5/A_5$ is solvable.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.solvable.rounds.four-books/bounds-for-length
+    marks:
+      purpose: bounds-for-the-derived-length
+      capability: apply
+      about:
+      - grp.solvable.closure-properties
+      - grp.solvable.false-derived-length-is-additive
+      needs: []
+      world: any solvable group
+      load: 3
+      belief: Derived lengths add up.
+    form: choice
+    question: $N$ has the derived length $2$ and $G/N$ has $3$. What do you know about the derived length of $G$?
+    options:
+    - It lies from $3$ to $5$, and for some such $G$ it is $3$.
+    - It is always $5$.
+    - It is at most $5$, and for some such $G$ it is smaller than $3$.
+    notes:
+    - ''
+    - For a direct product it is $3$.
+    - A quotient never needs more rounds than the group.
+    answer: 0
+    explanation: At least $3$, since a game in $G/N$ is the picture of one in $G$. At most $2 + 3$. For $G = N \times (G/N)$
+      it is $3$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.solvable.rounds.four-books/rounds-of-a-product
+    marks:
+      purpose: derived-length-of-a-product
+      capability: apply
+      about:
+      - grp.solvable.closure-properties
+      needs: []
+      world: products
+      load: 2
+      belief: In a product the numbers of rounds add up.
+    form: numbers
+    question: How many rounds are always enough in the product? Give the smallest number.
+    rows:
+    - $S_4 \times S_3$
+    - $A_4 \times C_5$
+    - $S_3 \times S_3$
+    answer:
+    - 3
+    - 2
+    - 2
+    explanation: In a product one plays in both places at the same time. So one waits for the slower one, and the larger number
+      counts. $S_4$ needs $3$ rounds, $S_3$ and $A_4$ need $2$, and $C_5$ needs $1$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.solvable.rounds.four-books/inside-a-subgroup
+    marks:
+      purpose: derived-series-of-a-subgroup
+      capability: explain
+      about:
+      - grp.solvable.closure-properties
+      needs: []
+      world: any group
+      load: 3
+      belief: The derived subgroup of a part is the part of the derived subgroup.
+    form: choice
+    many: true
+    question: $U$ is a subgroup of $G$. After three rounds of commutators one is always at $e$ in $G$, but not always after
+      two. What is true for every such $U$?
+    options:
+    - $U' \subseteq G'$
+    - Three rounds are enough in $U$.
+    - If $U \ne G$, two rounds are enough in $U$.
+    - $U' = U \cap G'$
+    notes:
+    - ''
+    - ''
+    - Take $S_4$ in $S_4 \times C_2$.
+    - Take $\{e, (1\,2\,3), (1\,3\,2)\}$ in $S_4$.
+    answer:
+    - 0
+    - 1
+    explanation: 'Commutators of elements of $U$ are commutators of elements of $G$. So $U'' \subseteq G''$, and in the same
+      way in each round. Three rounds are enough for $U$. A smaller group may need just as many: $S_4$ lies in $S_4 \times
+      C_2$. And $U''$ can be smaller than $U \cap G''$. For $U = \{e, (1\,2\,3), (1\,3\,2)\}$ in $S_4$ the first is $\{e\}$.
+      The second is $U$, since $U$ lies in $S_4'' = A_4$.'
+    lean:
+      scope: To be written.
+      status: open
+- name: five
+  title: Two free places
+  show: 1
+  place: before "What to take with you"
+  note: '*Follow the letters one by one,* from the right to the left.'
+  items:
+  - id: dev.grp.solvable.rounds.four-books/one-commutator
+    marks:
+      purpose: commutator-of-three-cycles
+      capability: apply
+      about:
+      - grp.solvable.an-perfect
+      needs: []
+      world: five letters
+      load: 2
+      belief: A commutator of two cycles of three is always a cycle of three.
+    form: choice
+    question: Compute $[(1\,2\,4), (1\,3\,5)]$, with the factor on the right acting first.
+    options:
+    - $(1\,2\,3)$
+    - $(1\,3\,2)$
+    - $(1\,2)(3\,4)$
+    - $e$
+    notes:
+    - ''
+    - Where does $1$ go?
+    - 'This is $[(1\,2\,3), (1\,2\,4)]$, whose cycles share two letters. The two cycles here share only the letter $1$.'
+    - The two cycles do not commute.
+    answer: 0
+    explanation: 'By the rule with $a, b, c, d, e = 1, 2, 3, 4, 5$ it is $(1\,2\,3)$. Check one letter: $1 \to 5 \to 5 \to
+      1 \to 2$.'
+    lean:
+      scope: To be written.
+      status: open

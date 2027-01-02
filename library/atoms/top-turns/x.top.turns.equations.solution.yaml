@@ -1,0 +1,53 @@
+id: x.top.turns.equations.solution
+kind: solution
+cluster: top-turns
+status: draft
+title: The largest power decides
+gist: On a large circle the higher power gives n or -m turns, and both are different from zero.
+body: |-
+  *The answer*
+
+  (a) and (b) hold. In (c) take $c=i$. In (d) the map does not turn at all.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $F(z)=(2z)^3+(2\overline z)^2+2\cos|2z|$ for $|z|\le1$. On the rim the first term has the absolute value $8$, and the two others have together at most $4+2=6$. So by [[top.turns.zero-inside]] (a) $F$ makes three turns on the rim, and by (b) it has a zero $z$ in the open disc. Then $2z$ is a solution.
+
+  *Step 2.* Part (b) holds. If $n>m$, then $n\ge1$ and $\frac{\overline z^m+c}{|z|^n}\to0$ for $|z|\to\infty$. Use [[top.turns.zero-inside]] (c). If $m>n$, exchange $n$ and $m$ and take $\overline c$ in the place of $c$. This gives $z$ with $z^m+\overline z^n+\overline c=0$. The complex conjugate of this equation is the one that is wanted.
+
+  *Step 3.* Part (c) holds. The number $z^n+\overline z^n$ is always real, so it is never $-i$.
+
+  *Step 4.* In (d) we have $F(z)=\frac34$ on the rim, so the number of turns is $0$. The theorem says that a map that turns has a zero. It does not say that a map without turns has none. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.turns.equations
+requires:
+- atom: top.turns.zero-inside
+  capability: apply
+  reason: A smaller disturbance does not change the number of turns.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The first equation
+- id: s2
+  output: Part (b) holds.
+  title: Different powers
+- id: s3
+  output: Part (c) holds.
+  title: Equal powers
+- id: s4
+  output: In (d) we have $F(z)=\frac34$ on the rim, so the number of turns is $0$.
+  title: Zeros without turns
+lean:
+  path: lean/Arche/Lessons/Next/N4Turns/Equations.lean
+  declaration: Arche.Lessons.Next.N4Turns.Equations.equations
+  scope: Parts (a) to (d). In (c) the constant i has no solution for any n ≥ 0; in (d) the map has the zero 1/2
+    in the open disc and the number of turns 0. The route is that of the prose, with the three parts of the theorem
+    on zeros inside.

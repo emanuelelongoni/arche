@@ -28,6 +28,19 @@ references:
 - grp.actions.orbit-counting
 - grp.actions.stabilisers-conjugate
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: The proof moves $g^{-1}$ and $h$ through $g\cdot x=x$ and $(hgh^{-1})\cdot y=y$ using the action laws.
+- atom: grp.actions.fixed-points
+  capability: apply
+  reason: The argument works throughout with $\mathrm{Fix}(g)$, $\mathrm{Fix}(g^{-1})$ and the condition $h^{-1}\cdot y\in\mathrm{Fix}(g)$.
+- atom: grp.actions.two-forms-agree
+  capability: apply
+  reason: Part (d) uses that $x\mapsto h\cdot x$ is a bijection of $X$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The witness for part (c) takes $g=(1\,2)$ and $h=(1\,3)$ in $S_3$ acting on $\{1,2,3\}$, giving $hgh^{-1}=(2\,3)$.
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]].'

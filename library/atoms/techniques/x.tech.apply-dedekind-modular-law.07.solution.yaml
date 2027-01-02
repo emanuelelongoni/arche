@@ -27,10 +27,29 @@ references:
 - tech.apply-dedekind-modular-law
 - tech.apply-dedekind-modular-law.eg-overgroups-of-a-four-cycle
 - tech.multiply-by-a-normal-subgroup
+requires:
+- atom: grp.zoo.dn
+  capability: apply
+  reason: The normal forms of $D_6$ give $\langle r\rangle\cap\langle s\rangle=\lbrace e\rbrace$ and the rule $s r^k s^{-1}=r^{-k}$ used to show $X$ is normalised.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Because $\langle r\rangle$ and $\langle s\rangle$ meet in $\lbrace e\rbrace$ and $6\cdot 2=12$, the product formula gives $D_6=\langle s\rangle\langle r\rangle$ and also gives the listed orders.
+- atom: grp.cosets.dedekind-intermediate
+  capability: apply
+  reason: With $D_6=\langle s\rangle\langle r\rangle$ and $\langle s\rangle\le L$, the intermediate-subgroup form of the modular law yields $L=\langle s\rangle(\langle r\rangle\cap L)$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The subgroups of the cyclic group $\langle r\rangle$ are exactly $\lbrace e\rbrace$, $\langle r^3\rangle$, $\langle r^2\rangle$ and $\langle r\rangle$, which supplies the possible $X$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion that $X$ is normal in $D_6$ from its invariance under $r$ and $s$ uses the conjugation condition defining normality.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Once $X$ is normal in $D_6$, the product $\langle s\rangle X$ is a subgroup, and these products are the four subgroups found.
 annotations:
   technique_note:
   - '[[tech.apply-dedekind-modular-law]], to show that there are no others; [[tech.multiply-by-a-normal-subgroup]],
     to show that these are subgroups.'
   related_uses:
-  - '[[grp.zoo.dn]]; Problem 1 of this lesson, the same correspondence for a direct product; [[tech.apply-dedekind-modular-law.eg-overgroups-of-a-four-cycle]],
+  - '[[grp.zoo.dn]]; [[tech.apply-dedekind-modular-law.eg-overgroups-of-a-four-cycle]],
     where not every subgroup of the second factor is reached.'

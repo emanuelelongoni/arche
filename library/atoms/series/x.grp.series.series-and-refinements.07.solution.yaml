@@ -23,6 +23,16 @@ references:
 - grp.series.order-from-factors
 - grp.series.poly-x
 - tech.choose-an-extremal-object
+requires:
+- atom: grp.series.order-from-factors
+  capability: apply
+  reason: Part (a) starts from the formula that $|G|$ is the product of the orders of the $k$ non-trivial factors.
+- atom: grp.series.equivalence-ignores-trivial-factors
+  capability: apply
+  reason: The proof uses that deleting repeated terms keeps a series subnormal and that a series without repetition with $t$ terms has $t - 1$ non-trivial factors.
+- atom: grp.series.refinement
+  capability: apply
+  reason: The contradiction turns on a proper subnormal refinement whose terms include every term of the chosen series and at least one new subgroup.
 annotations:
   technique_note:
   - '[[tech.choose-an-extremal-object]].'

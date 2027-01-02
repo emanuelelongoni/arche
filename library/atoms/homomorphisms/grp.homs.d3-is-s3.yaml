@@ -13,6 +13,22 @@ source:
   first: 170
   last: 176
 references: []
+requires:
+- atom: grp.homs.pair-triangle-and-powers-of-two
+  capability: read
+  reason: The rotation $r$ and the reflection $s$ of the triangle in the formula for $\varphi$ are the ones fixed in Case 1 there.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The groups $D_3$ and $D_n$ are the symmetry groups of regular polygons.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The maps of the theorem go into $S_3$ and $S_n$, the groups of all permutations of the corners.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The formula $\varphi(s^i r^k) = (2\,3)^i (1\,2\,3)^k$ is written in cycle notation.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The theorem claims that $D_3$ is isomorphic to $S_3$ and that $D_n$ is not isomorphic to $S_n$ for $n \ge 4$.
 relations:
 - relation: contrasts-with
   target: grp.permutations.cayley

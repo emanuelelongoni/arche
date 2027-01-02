@@ -1,0 +1,25 @@
+id: top.orbits.watched-quantity
+kind: statement
+cluster: top-orbits
+status: draft
+title: Watch a quantity that never grows
+gist: A continuous function that never increases along orbits is constant on each limit set, and this often tells
+  where the orbit ends.
+body: |-
+  Let $X$ be a metric space, $T:X\to X$ continuous, and let $V:X\to\mathbb R$ be continuous with $V(T(y))\le V(y)$ for all $y\in X$. Let $x\in X$.
+
+  (a) $V$ is constant on $\omega(x)$. So $V(T(q))=V(q)$ for every $q\in\omega(x)$.
+
+  (b) Suppose that $X$ is compact, that $V(T(y))<V(y)$ for every $y$ that is not a fixed point, and that for each real $c$ there are only finitely many fixed points $y$ with $V(y)=c$. Then the orbit of $x$ converges to a fixed point.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.orbits.limit-set
+  capability: read
+  reason: Know what the limit set is.
+relations:
+- relation: contrasts-with
+  target: ana.plane-flows.lasalle
+  reason: The same principle for solutions of differential equations.

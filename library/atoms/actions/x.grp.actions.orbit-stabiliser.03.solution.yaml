@@ -23,6 +23,16 @@ references:
 - grp.linear.finite-subgroups-of-so3
 - grp.sylow.simple-of-order-60
 - tech.let-the-group-act
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: Part (b) studies the orbit of a vertex under the rotations carrying the dodecahedron to itself.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The proof estimates the stabiliser of a vertex and the stabiliser of a face.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: From the order sixty and the bound on a vertex stabiliser, the solution gets an orbit of size at least twenty.
 annotations:
   technique_note:
   - '[[tech.let-the-group-act]].'

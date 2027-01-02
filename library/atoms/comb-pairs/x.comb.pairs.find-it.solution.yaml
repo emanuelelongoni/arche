@@ -1,0 +1,57 @@
+id: x.comb.pairs.find-it.solution
+kind: solution
+cluster: comb-pairs
+status: draft
+title: Take away what is not needed
+gist: Go through the edges once and remove every edge without which a perfect matching still exists.
+body: |-
+  *The answer*
+
+  (a) Ask for $G$, and then go through the edges one after another. Remove an edge for ever if the machine says that a perfect matching exists without it. (b) The first answer may be a wrong no, or too many edges may be left in the end. The probability that one of these happens is at most $(m+1)\varepsilon$.
+
+  *The argument*
+
+  *Step 1.* If the first answer is yes and there are no mistakes, then at each moment the graph that is left has a perfect matching. An edge is removed only if this remains true.
+
+  *Step 2.* In the end exactly the edges of a perfect matching are left. Let $M$ be a perfect matching of the graph that is left in the end, and suppose that an edge $e\notin M$ is left. When $e$ was tested, the graph still contained all edges that are left in the end, and so it contained $M$. Without $e$ it still had the perfect matching $M$. So the answer was yes, and $e$ was removed. This is a contradiction.
+
+  *Step 3.* With mistakes the graph that is left still has a perfect matching, if the first answer is yes, because a yes is always right. The first two steps show that the result is correct if no answer is wrong. There are at most $m+1$ questions. So the probability of a wrong answer is at most $(m+1)\varepsilon$. A wrong no for an edge can only have the effect that too many edges are left, and one sees this in the result. If $G$ has no perfect matching, the first answer is no, and it is right. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.comb.pairs.find-it
+requires:
+- atom: comb.matchings.matching
+  capability: apply
+  reason: A perfect matching covers every vertex by exactly one edge.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If the first answer is yes and there are no mistakes, then at each moment the graph that is left has a
+    perfect matching.
+  title: The procedure
+- id: s2
+  output: In the end exactly the edges of a perfect matching are left.
+  title: The edges that are left
+  after:
+  - s1
+- id: s3
+  output: With mistakes the graph that is left still has a perfect matching, if the first answer is yes, because
+    a yes is always right.
+  title: A machine that makes mistakes
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N7Pairs/Ones.lean
+  declaration: Arche.Lessons.Next.N7Pairs.Ones.findIt
+  scope: The procedure is a program that asks for G and then goes through the edges in any order. Without mistakes
+    it asks at most m+1 questions and gives a perfect matching, or says that there is none. With mistakes the answers
+    are random and may depend on all that has happened before; then the result fails only by a wrong first no or
+    by too many edges, and with a probability of at most (m+1)ε. The three steps are those of the prose. That both
+    mistakes can really occur is not shown by an example.

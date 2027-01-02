@@ -18,3 +18,28 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The definition and every question concern homomorphisms $f:G\to H$ and their kernels.
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: The condition compares the images $f(A\cap B)$, $f(A)$ and $f(B)$ of subgroups.
+- atom: grp.permutations.sign
+  capability: read
+  reason: Part (b) asks about the sign homomorphisms on $S_3$ and on $S_4$.
+- atom: grp.homs.canonical-projection
+  capability: read
+  reason: Part (b) includes the projections of $D_4$ and $Q_8$ onto quotients by their centres.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The quotients in part (b) are taken by the centre of $D_4$ and of $Q_8$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (b) asks about the projection of $D_4$ by its centre.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (b) asks about the projection of $Q_8$ by its centre.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Part (b) asks about reductions between the groups $\mathbb{Z}/4\mathbb{Z}$, $\mathbb{Z}/6\mathbb{Z}$, $\mathbb{Z}/3\mathbb{Z}$ and $\mathbb{Z}/2\mathbb{Z}$.

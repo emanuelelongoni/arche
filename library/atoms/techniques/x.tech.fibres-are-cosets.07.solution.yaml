@@ -21,8 +21,26 @@ references:
 - grp.actions.transitive-orbit-stabiliser
 - grp.actions.transporter-is-coset
 - tech.fibres-are-cosets
+requires:
+- atom: grp.actions.transitive-action
+  capability: apply
+  reason: The fact that the orbit of $x$ is all six points and that some $h$ carries $x$ to $y$ uses the definition of a transitive action.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The equality $|G_x|=24/6=4$ is exactly the finite orbit-stabiliser formula.
+- atom: grp.actions.transporter-is-coset
+  capability: apply
+  reason: The elements carrying $x$ to $y$ form the left coset $hG_x$ by the transporter-is-coset statement.
+- atom: grp.cosets.cosets-same-size
+  capability: apply
+  reason: The coset $hG_x$ has $4$ elements because every coset of a subgroup has the same size as the subgroup.
 annotations:
   technique_note:
   - '[[tech.fibres-are-cosets]].'
   related_uses:
   - '[[grp.actions.transporter-is-coset]]; [[grp.actions.transitive-orbit-stabiliser]].'
+lean:
+  path: lean/Arche/Lessons/EasyPieces/ThreeCarriers.lean
+  declaration: Arche.Lessons.EasyPieces.ThreeCarriers.main
+  scope: 'For groups and sets in Type: stabilisers have order 4, the elements that carry x to y form a coset of
+    the stabiliser and are four, so there is no such group; S4 acts transitively on the six two-element subsets.'

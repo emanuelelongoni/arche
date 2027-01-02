@@ -18,3 +18,22 @@ source:
   last: 709
 references:
 - grp.free.conjugates-free-of-infinite-rank
+requires:
+- atom: grp.free.schreier-index-formula
+  capability: apply
+  reason: It gives the rank formula used for index $k$ in $F_2$ and $F_3$ and the index $(m - 1)/(n - 1)$ when the index is finite.
+- atom: grp.free.rank
+  capability: read
+  reason: It defines the rank of a free group, the quantity whose values $3, 4, 7$ and $5, 7, 13$ the formulas produce.
+- atom: grp.cosets.index
+  capability: read
+  reason: It defines the index of a subgroup, including infinite index, which is what the formulas compute and compare.
+- atom: grp.free.conjugates-free-of-infinite-rank
+  capability: apply
+  reason: It provides free subgroups of every required rank inside $F_2$, so the rank-$4$ subgroup of $F_3$ exists.
+- atom: grp.free.universal-property
+  capability: apply
+  reason: It ensures that the assignments $a \mapsto 1$, $b \mapsto 0$ define the homomorphism $F_2 \to C_k$ used to produce finite-index kernels.
+- atom: grp.homs.order-of-image-index
+  capability: apply
+  reason: Since the map $F_2 \to C_k$ is onto, it makes the kernel have index $k$, giving subgroups of every index.

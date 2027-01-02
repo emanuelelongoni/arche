@@ -12,10 +12,17 @@ source:
   last: 243
 references:
 - grp.order.interval-and-down-set
+requires:
+- atom: grp.order.interval-and-down-set
+  capability: read
+  reason: The map $x\mapsto\downarrow x$ is built from the principal down-set $\downarrow x$ supplied by that definition.
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: The conclusion that $P$ is isomorphic to the family of its principal down-sets uses the definition of an order isomorphism and the fact that an order embedding is an order isomorphism onto its image.
 relations:
 - relation: uses
   target: grp.order.interval-and-down-set
-  reason: The embedding sends each element to its principal down-set, defined here, and Proof B of the
+  reason: The embedding sends each element to its principal down-set, defined here, and the lower-set proof of the
     statement on preorders already uses the same map.
 - relation: same-idea-as
   target: grp.permutations.cayley

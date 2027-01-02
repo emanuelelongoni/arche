@@ -2,11 +2,15 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState, type ComponentType } from "react";
+import { sheet } from "../../lib/sheets";
 import { dateAt, FAMILIES, FIRST, inWords, plus, short, shownOn, type PostId } from "../../lib/days/days";
+import { FIRST_FACE } from "../../lib/faces/faces";
 import { DOORS, useDoor, type Door } from "../../lib/study/door";
 import { trail } from "../../lib/study/trail";
-import { Days } from "./Days";
+import { Face } from "../faces/Face";
+import { dayHref, Days } from "./Days";
 import { Mine, WhereYouWere } from "./Mine";
 import type { PostProps } from "./Stage";
 import { useBegun, Yours } from "./Yours";
@@ -49,13 +53,14 @@ const STORIES: Partial<Record<PostId, ComponentType>> = {
   fifths: dynamic(() => import("./stories/Fifths")),
   nails: dynamic(() => import("./stories/Nails")),
 };
-const hrefOf = (date: string, today: string) => (date === today ? "/" : `/day/${date}`);
 
 /**
  * What stands at the front, or the page of an earlier day. `date` is what the server took for the reader's date; the browser knows better.
- * `hello` and `welcome` are for visitors. Somebody who studies here has their own day in its place.
+ * Under it stands Reference with the face of that day. At the front that is for visitors: somebody who studies here has their own day in its place.
  */
-export function DayPage({ date, home = false, hello, welcome }: { date: string; home?: boolean; hello?: ReactNode; welcome?: ReactNode }) {
+export function DayPage({ date, home = false }: { date: string; home?: boolean }) {
+  // Both the guest home and /day follow local midnight. A dated bookmark stays on its date.
+  const live = usePathname() === "/day" || home;
   const begun = useBegun();
   // Whoever has read one page has something to go back to, and may choose what the front page opens with.
   const [been, setBeen] = useState(false);
@@ -79,10 +84,10 @@ export function DayPage({ date, home = false, hello, welcome }: { date: string; 
       clearTimeout(wait);
       const now = new Date();
       const local = dateAt(now.getTime());
-      if (first || !touched.current || !home) {
+      if (first || !touched.current || !live) {
         setToday(local);
         // A page that turns closes its story. The first look only corrects the server's date.
-        if (!first && home && local !== shows.current) tell(false);
+        if (!first && live && local !== shows.current) tell(false);
         shows.current = local;
       }
       else setTurned(local);
@@ -94,9 +99,9 @@ export function DayPage({ date, home = false, hello, welcome }: { date: string; 
     look();
     document.addEventListener("visibilitychange", back);
     return () => (clearTimeout(wait), document.removeEventListener("visibilitychange", back));
-  }, [home]);
+  }, [live]);
 
-  const at = home ? today : date;
+  const at = live ? today : date;
   useEffect(() => {
     const look = () => tell(location.hash === STORY);
     if (early.current || location.hash === STORY) tell(true);
@@ -117,27 +122,30 @@ export function DayPage({ date, home = false, hello, welcome }: { date: string; 
   };
   const shown = shownOn(at);
   const mine = home && door !== null && door !== "day";
-  if (!shown || (!home && date > today))
+  if (!shown || (!live && date > today))
     return (
       <main className="page">
         <h1 className="t-h1">This day has not come yet</h1>
         <p>
-          <Link href="/">See today’s page</Link>
+          <Link href="/day">See today’s page</Link>
         </p>
       </main>
     );
   const Show = SHOWS[shown.post.id];
   const Tells = STORIES[shown.post.id];
   const post = Tells || shown.post.read.href !== STORY ? shown.post : { ...shown.post, read: { href: shown.post.ways[0].href, text: "Go one step further" } };
+  // A visitor finds the page of the day and Reference, and nothing that speaks about them. A day before the first face stays as it was.
+  const visits = home && !begun;
+  const faced = visits || (!home && at >= FIRST_FACE);
   const [before, after] = [plus(at, -1), plus(at, 1)];
   return (
     <main className="front">
       {home && (
         <div className="front__mine">
-          {(door === null || mine) && <Mine />}
           {mine && <Yours were={false} />}
+          {(door === null || mine) && <Mine />}
           {mine && door === "work" && (
-            <Link href={`/day/${at}`} className="today">
+            <Link href="/day" className="today">
               <img src={`/days/${shown.post.id}.jpg`} alt="" width={480} height={320} />
               <span>
                 <small>
@@ -149,7 +157,7 @@ export function DayPage({ date, home = false, hello, welcome }: { date: string; 
           )}
           {mine && door === "only" && (
             <p className="front__quiet">
-              <Link href={`/day/${at}`}>The page of the day</Link>
+              <Link href="/day">The page of the day</Link>
             </p>
           )}
         </div>
@@ -171,7 +179,7 @@ export function DayPage({ date, home = false, hello, welcome }: { date: string; 
           <div className="dateline">
             <nav aria-label="Days">
               {before >= FIRST ? (
-                <Link href={hrefOf(before, today)} aria-label={`The day before, ${short(before)}`} prefetch={false}>
+                <Link href={dayHref(before, today)} aria-label={`The day before, ${short(before)}`} prefetch={false}>
                   ‹
                 </Link>
               ) : (
@@ -179,7 +187,7 @@ export function DayPage({ date, home = false, hello, welcome }: { date: string; 
               )}
               <Days at={at} today={today} />
               {after <= today ? (
-                <Link href={hrefOf(after, today)} aria-label={`The day after, ${short(after)}`} prefetch={false}>
+                <Link href={dayHref(after, today)} aria-label={`The day after, ${short(after)}`} prefetch={false}>
                   ›
                 </Link>
               ) : (
@@ -217,58 +225,60 @@ export function DayPage({ date, home = false, hello, welcome }: { date: string; 
             (begun ? (
               <Yours />
             ) : (
-              <>
-                <WhereYouWere />
-                {hello}
-              </>
+              <WhereYouWere />
             ))}
           {Tells && told && (
             <div className="told" ref={goTo} tabIndex={-1}>
               <Tells />
-              <p data-style={shown.post.id}>
+              <p className={sheet("story", shown.post.id)} data-style={shown.post.id}>
                 <button type="button" onClick={close}>
                   Close the story
                 </button>
               </p>
             </div>
           )}
-          <section className="day-ways">
-            <h2>From here into the library</h2>
-            <ul>
-              {shown.post.ways.map((w, n) => (
-                <li key={w.href}>
-                  <Link href={w.href} prefetch={false} data-style={shown.post.id}>
-                    <img src={`/days/cards/${shown.post.id}-${n}.svg`} alt="" width={600} height={400} loading="lazy" />
-                    <small>{w.step}</small>
-                    <h3>{w.title}</h3>
-                    <p>{w.why}</p>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
+          {!visits && (
+            <section className="day-ways">
+              <h2>From here into the library</h2>
+              <ul>
+                {shown.post.ways.map((w, n) => (
+                  <li key={w.href}>
+                    <Link href={w.href} prefetch={false} data-style={shown.post.id}>
+                      <img src={`/days/cards/${shown.post.id}-${n}.svg`} alt="" width={600} height={400} loading="lazy" />
+                      <small>{w.step}</small>
+                      <h3>{w.title}</h3>
+                      <p>{w.why}</p>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
       )}
-      {home && !begun && welcome}
-      <section className="library">
-        <Link href="/map" prefetch={false} aria-label="Open the map of the library">
-          <img src="/map/small" alt="" loading="lazy" width={1040} height={600} />
-        </Link>
-        <div>
-          <h2>The whole library</h2>
-          <p>All of it as one plant, seen from above. Open it when you want to see how things lie. The texts are drafts written by AI.</p>
-          <p>
-            <Link href="/map" prefetch={false}>
-              Open the map
-            </Link>
-            {begun && (
-              <Link href="/about" prefetch={false}>
-                What Archē is
+      {faced ? (
+        <Face date={at} touch={() => void (touched.current ||= !mine)} />
+      ) : (
+        <section className="library">
+          <Link href="/map" prefetch={false} aria-label="Open the map of the library">
+            <img src="/map/small" alt="" loading="lazy" width={1040} height={600} />
+          </Link>
+          <div>
+            <h2>The whole library</h2>
+            <p>All of it as one plant, seen from above. Open it when you want to see how things lie. The texts are drafts written by AI.</p>
+            <p>
+              <Link href="/map" prefetch={false}>
+                Open the map
               </Link>
-            )}
-          </p>
-        </div>
-      </section>
+              {begun && (
+                <Link href="/about" prefetch={false}>
+                  What Archē is
+                </Link>
+              )}
+            </p>
+          </div>
+        </section>
+      )}
       {home && door && (begun || been) && (
         <form className="door">
           <fieldset>

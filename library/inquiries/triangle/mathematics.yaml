@@ -1,0 +1,133 @@
+# What the text states in its own words, and what no atom was found to hold in this form.
+- id: map
+  place: 'Try viviani and try circle'
+  claim: 'The map that sends a point inside an equilateral triangle of height $180$ to its distances from the three sides is a bijection onto the triples of positive numbers with the sum $180$. If three points are chosen independently and evenly on a circle, the angles of their triangle are evenly distributed on this set, and the centre lies inside with probability $\frac14$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: arcs
+  place: 'Try arcs, try calm and try rest'
+  claim: 'Let a triangle with the angles $\alpha, \beta, \gamma$ (in degrees) and counterclockwise corners $A, B, C$ lie in a circle. The middles of the arcs opposite to its corners form a triangle with the angles $90 - \frac\alpha2$, $90 - \frac\beta2$, $90 - \frac\gamma2$. If the step is repeated, the triangles after an even number of steps converge to an equilateral triangle whose first corner is $A$, turned about the centre by $\frac23(\gamma - \beta)$ degrees, and those after an odd number of steps to the opposite one.'
+  lean:
+    status: open
+    scope: To be written.
+- id: directions
+  place: 'Try directions'
+  claim: 'Let the lines $BC$, $CA$, $AB$ of a triangle without a right angle have the directions $x, y, z$ modulo $180^\circ$, and let $E$, $F$ be the feet of the heights on $CA$ and $AB$. Then the line $EF$ has the direction $y + z - x$ modulo $180^\circ$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: feet
+  place: 'Try feet and try fold'
+  claim: 'The triangle of the feet of the heights has the angles $180 - 2\alpha$, $180 - 2\beta$, $180 - 2\gamma$ (in degrees) if the triangle is acute, and $2\alpha - 180$, $2\beta$, $2\gamma$ if $\alpha > 90$. On the set of triples of positive numbers with the sum $180$ each of the four open parts (acute, obtuse at $A$, at $B$, at $C$) is mapped onto the whole set by a similarity with the factor $2$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: undo
+  place: 'Try undo'
+  claim: 'For a triangle $DEF$ let $J_1, J_2, J_3$ be the centres of the three circles that touch its side lines from outside, opposite to $D$, $E$, $F$, and $I$ the centre of its inner circle. Each three of the four points $J_1, J_2, J_3, I$ form a triangle whose feet of the heights are $D, E, F$. The triangle $J_1J_2J_3$ is acute, and the three others are obtuse at $I$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: words
+  place: 'Try same and try dice'
+  claim: 'Give each shape without a right angle the letter O if it is acute and otherwise the name of its obtuse corner, and write down the letters of the shapes that one gets by the step of the heights. The shapes whose word begins with $n$ given letters fill an open triangle of the map that is $2^n$ times smaller, so its share of the area is $4^{-n}$. Two shapes with the same endless word are equal.'
+  lean:
+    status: open
+    scope: To be written.
+- id: returns
+  place: 'Try one and try count'
+  claim: 'For $n \ge 1$ there are exactly $4^n - 3\cdot2^n + 3$ shapes with named corners that are the same after $n$ steps of the heights (all steps being defined).'
+  lean:
+    status: open
+    scope: To be written.
+- id: returns-unnamed
+  place: 'Try names'
+  claim: 'For $n \ge 1$ there are exactly $4^n - 2^n$ triangles up to similarity (mirror images included) that are similar to the triangle that one gets from them after $n$ steps of the heights.'
+  lean:
+    status: open
+    scope: To be written.
+- id: heptagon
+  place: 'Try seven'
+  claim: 'Apart from the equilateral one, the shapes for which one step of the heights gives at $A$, $B$, $C$ the old angles at $B$, $C$, $A$ are those whose angles at $A$, $B$, $C$ are $\frac{180}7$, $\frac{360}7$, $\frac{720}7$ degrees or a cyclic shift of these. The shapes for which the step gives the same three angles, but at every corner another value than before, are those with these three angles at the corners in any order.'
+  lean:
+    status: open
+    scope: To be written.
+- id: whole-angles
+  place: 'Try whole'
+  claim: 'If all angles of a triangle are rational numbers of degrees, the sequence of its shapes under the step of the heights ends with a right angle or is periodic from some place on. If the angles are whole numbers of degrees, it has at most $14$ different shapes.'
+  lean:
+    status: open
+    scope: To be written.
+- id: thirds
+  place: 'Try thirds'
+  claim: 'If one replaces a triangle twice by the points that divide its sides $AB$, $BC$, $CA$ in the ratio $1 : 2$ from the first end, one gets the triangle with the corners $-\frac c3, -\frac a3, -\frac b3$ relative to the centroid.'
+  lean:
+    status: open
+    scope: To be written.
+- id: turn-of-the-disc
+  place: 'Try turning'
+  claim: 'Let $0 < t < 1$, $\omega = e^{2\pi i/3}$ and $\lambda = 1 - t + t\omega$. If $a = Q + P$, $b = \omega Q + \omega^2P$, $c = \omega^2Q + \omega P$, then the points $(1 - t)a + tb$, $(1 - t)b + tc$, $(1 - t)c + ta$ have the parts $\lambda Q$ and $\bar\lambda P$. So $\frac PQ$ is multiplied by $\frac{\bar\lambda}\lambda$ if $Q \ne 0$. This number has the absolute value $1$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: quarter
+  place: 'Try quarter and try nearly'
+  claim: 'The number $\mu = \frac{11 - 5\sqrt3i}{14}$ is not a root of unity. So under the step with $t = \frac14$ no triangle with counterclockwise corners except the equilateral one ever has its first shape again with the same names, and for $0 < |q| < 1$ the points $\mu^nq$ are dense in the circle through $q$ around $0$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: momentum
+  place: 'Try momentum and try cat'
+  claim: 'Let $Q, P : I \to \mathbb C$ be differentiable, and let $a, b, c$ be the corners made of them. Then $\operatorname{Im}(\bar aa'' + \bar bb'' + \bar cc'') = 3\operatorname{Im}(\bar QQ'' + \bar PP'')$. If this is $0$ throughout and $\frac PQ$ runs once counterclockwise around the circle with the radius $\rho < 1$ about $0$, then $Q$ is turned by $-\frac{2\pi\rho^2}{1 + \rho^2}$ in all.'
+  lean:
+    status: open
+    scope: To be written.
+- id: half-the-area
+  place: 'Try area'
+  claim: 'In the same situation let $\frac PQ = \rho(\chi)e^{i\chi}$ for $0 \le \chi \le 2\pi$ with a differentiable $\rho$, $0 < \rho < 1$ and $\rho(0) = \rho(2\pi)$. Then the last triangle is the first one, turned about the centroid by minus half the area that the loop surrounds on the sphere of shapes, on the side of the equilateral shape, and multiplied from the centroid by the quotient of the last and the first value of $|Q|$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: not-the-same
+  place: 'Try nomap'
+  claim: 'Let $M$ be the set of the shapes that never reach a right angle under the step of the heights. There is no bijection from $M$ to a set of shapes that turns the step of the heights into the step of the arcs or into the step with a part $t$ of the sides. There is no bijection of the set of all shapes with the whole disc $|q| < 1$ that turns the step of the arcs into a step with a part $t$ of the sides.'
+  lean:
+    status: open
+    scope: To be written.
+- id: bisectors
+  place: 'Try bisector and try hidden'
+  claim: 'Let a triangle have the base $a$ and two sides $b$, and let $u = \frac{a^2}{b^2}$. The triangle of the feet of its bisectors has two equal sides, too, and its number is $u'' = \frac4{5 - u}$. With $w = \frac{u - 1}{4 - u}$ this is $w'' = \frac w4$. So the shapes tend to the equilateral one.'
+  lean:
+    status: open
+    scope: To be written.
+- id: otherway
+  place: 'Try otherway'
+  claim: 'Going the part $t$ of each side and then the part $1 - t$ in the same sense gives the triangle with the corners $b, c, a$, multiplied from the centroid by $1 - 3t + 3t^2$. Going the part $t$ and then the part $t$ in the other sense gives the corners $a, b, c$, multiplied by the same number.'
+  lean:
+    status: open
+    scope: To be written.
+- id: right-after-five
+  place: 'Try exact'
+  claim: 'The shapes whose word is OOOOO, followed by a right angle, are the points of the three sides, without their ends, of the triangle that one gets from the triangle of the right shapes by the homothety with the centre $(60, 60, 60)$ and the ratio $-\frac1{32}$. All their angles differ from $60^\circ$ by less than $1.875^\circ$, and one angle by exactly $0.9375^\circ$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: resting-morley
+  place: 'Try morley'
+  claim: 'The equilateral triangles to which the triangles of the middles of the arcs tend have sides parallel to those of Morley''s triangle. If $A, B, C$ run counterclockwise, each of these sides is turned from the line $BC$ by $\frac{\beta - \gamma}3$, up to multiples of $60^\circ$, and otherwise by the opposite angle.'
+  lean:
+    status: open
+    scope: To be written.
+- id: fractions
+  place: 'Try fractions'
+  claim: 'Let $0 < t < 1$ be rational. Under the step with the part $t$ of each side a triangle that is not equilateral has its first shape again with the same names after some number $n \ge 1$ of steps if and only if $t$ is $\frac13$, $\frac12$ or $\frac23$, and then the least $n$ is $6$, $3$ or $2$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: round
+  place: 'Try round'
+  claim: 'Let $p > 3$ be a prime number and let the angles of a triangle be whole multiples of $\frac{180^\circ}p$. Then under the step of the heights the angles at the corners are the same as at the beginning after $\frac{p - 1}2$ steps.'
+  lean:
+    status: open
+    scope: To be written.

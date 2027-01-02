@@ -1,0 +1,27 @@
+id: x.cat.match.zigzag
+kind: problem
+cluster: cat-match
+status: draft
+title: Five clocks
+gist: Write the limit of a zigzag of five remainders as one equation between two maps, and count its elements.
+body: |-
+  Consider the diagram of groups
+  $$\mathbb Z/4\to\mathbb Z/2\leftarrow\mathbb Z/6\to\mathbb Z/3\leftarrow\mathbb Z/9$$
+  in which each arrow sends the class of $1$ to the class of $1$.
+
+  (a) How many lists $(a,b,c,d,e)$ with one entry from each group are there? Write down the maps $v$ and $w$ of [[cat.complete.equaliser-of-products]] for this diagram.
+
+  (b) Show that the limit has $36$ elements and is isomorphic to $\mathbb Z/36$.
+
+  (c) Somebody keeps all five entries, but replaces the two conditions at $\mathbb Z/2$ by the one condition that $a$ and $c$ have the same class modulo $2$. How many lists satisfy the conditions now?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.complete.equaliser-of-products
+  capability: apply
+  reason: The limit is an equaliser between two products.
+cue: named
+difficulty:
+- coordination

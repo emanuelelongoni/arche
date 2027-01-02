@@ -1,0 +1,21 @@
+id: grp.rows.smallest-degree
+kind: statement
+cluster: grp-rows
+status: draft
+title: No small matrices for the two by two matrices modulo p
+gist: Every complex representation of the group of two by two matrices of determinant one modulo an odd prime p
+  that is irreducible and not trivial has dimension at least half of p minus one.
+body: Let $p$ be an odd prime. Every irreducible complex representation of $SL_2(\mathbb F_p)$ that is not trivial
+  has dimension at least $\frac{p-1}2$. (Frobenius)
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.extensions.character-values
+  capability: compare
+  reason: Eigenvalues are roots of unity.
+relations:
+- relation: contrasts-with
+  target: grp.finite-linear.psl
+  reason: There all degrees are found, with much more work.

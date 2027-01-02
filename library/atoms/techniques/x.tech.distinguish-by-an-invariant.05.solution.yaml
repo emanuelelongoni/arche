@@ -35,6 +35,25 @@ references:
 - tech.abelianise
 - tech.distinguish-by-an-invariant
 - tech.distinguish-by-an-invariant.eg-two-presentations
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: Both groups are given only by presentations, so the relators are read before passing to the abelianisation.
+- atom: grp.solvable.abelianisation
+  capability: read
+  reason: The proof computes $G^{\mathrm{ab}}$ and $H^{\mathrm{ab}}$ from the relators.
+- atom: grp.free.invariants-from-presentations
+  capability: apply
+  reason: This theorem allows the abelianisation to be read from a presentation and makes it an isomorphism invariant.
+- atom: grp.zoo.v4-data
+  capability: apply
+  reason: '$C_2 \times C_2$ has three involutions, because all three non-identity elements of $V_4$ have order $2$.'
+- atom: grp.foundations.involution
+  capability: read
+  reason: The final distinction is made by counting involutions in $C_2 \times C_2$ and $C_4$.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: The cyclic group $C_4$ has one involution.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]], with the abelianisation as the invariant; [[tech.abelianise]]

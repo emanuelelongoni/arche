@@ -58,11 +58,10 @@ annotations:
   - '[[grp.free.von-dyck]], [[grp.free.presentation-is-largest-model]], [[grp.foundations.check-on-generators]],
     [[grp.free.free-product-unique]], [[grp.free.cyclic-and-abelian-presentations]], [[grp.free.every-group-a-quotient]].'
   packaging:
-  - 'Direct: the universal property is verified, and uniqueness of free products does the identification
-    ([[tech.universal-property-uniqueness]]). Only one proof is given. A second would define mutually
-    inverse homomorphisms between $P$ and the group of reduced sequences on generators; it rests on the
-    same two facts (von Dyck''s theorem one way, the universal property of the free product the other
-    way), so it is the same idea in other packaging.'
+  - 'Direct: the universal property is verified, and uniqueness of free products does the identification ([[tech.universal-property-uniqueness]]).
+    Only one proof is given. A second would define mutually inverse homomorphisms between $P$ and the group of reduced
+    sequences on generators; it rests on the same two facts (von Dyck''s theorem one way, the universal property
+    of the free product the other way), so it is the same idea in other packaging.'
 requires:
 - atom: grp.free.von-dyck
   capability: apply
@@ -78,5 +77,9 @@ requires:
   reason: Substitute the presentations of cyclic groups to get the named product examples.
 - atom: grp.free.every-group-a-quotient
   capability: apply
-  reason: Choose a presentation for each arbitrary factor; tagging the generators makes the alphabets
-    disjoint.
+  reason: Choose a presentation for each arbitrary factor; tagging the generators makes the alphabets disjoint.
+lean:
+  path: lean/Arche/Lessons/Astra/FreeFreeProducts1/Presentation.lean
+  declaration: Arche.Lessons.Astra.FreeFreeProducts1.Presentation.certificate
+  scope: Tagged union with unique generator maps and matching isomorphism, free and finite rank sums, copies of
+    integers, cyclic pairs including infinite second factor and existence for all families by presentations

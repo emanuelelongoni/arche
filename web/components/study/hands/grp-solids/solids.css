@@ -1,0 +1,97 @@
+.solid {
+  overflow: hidden;
+}
+.solid path {
+  fill: none;
+  stroke: var(--canopy);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.solid path.axis {
+  stroke: var(--other);
+  stroke-width: 3;
+  opacity: 0.8;
+}
+.solid path.axis--half {
+  stroke-dasharray: 7 5;
+}
+.solid circle {
+  fill: var(--air);
+  stroke: var(--canopy);
+  stroke-width: 1.8;
+}
+.solid circle.spot9 {
+  fill: var(--canopy);
+}
+.solid circle.ring {
+  fill: none;
+  stroke-width: 2;
+}
+.solid path.stays,
+.solid circle.stays {
+  stroke: var(--other);
+  stroke-width: 6;
+}
+.solid path.pane {
+  fill: var(--air);
+}
+.solid path.pane:not([class*="paint"]) {
+  fill-opacity: 0.4;
+}
+.solid path.paint-0 {
+  fill: var(--canopy);
+}
+.solid path.paint-1 {
+  fill: var(--other);
+}
+.solid .seat--free {
+  cursor: pointer;
+}
+.solid path.line-1,
+.solid path.line-3 {
+  stroke: var(--other);
+}
+.solid path.line-2,
+.solid path.line-3 {
+  stroke-dasharray: 8 5;
+}
+.choose--tall {
+  flex-direction: column;
+  align-items: stretch;
+}
+.sums .all {
+  fill: var(--air);
+  stroke: var(--canopy);
+  stroke-width: 1.5;
+}
+.sums .part {
+  fill: var(--canopy);
+}
+.sums .part--odd {
+  fill: var(--other);
+}
+.small-matrix {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  gap: 0 0.7em;
+  padding: 0.1em 0.5em;
+  border-inline: 1.5px solid currentColor;
+  border-radius: 9px;
+  text-align: center;
+  vertical-align: middle;
+}
+.small-matrix--big {
+  gap: 6px;
+  margin: 10px 0;
+  padding: 6px 12px;
+}
+.small-matrix--big button {
+  min-width: 48px;
+  min-height: 44px;
+  border: 1.5px solid var(--canopy);
+  border-radius: 9px;
+  background: var(--air);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}

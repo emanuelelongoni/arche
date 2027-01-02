@@ -1,0 +1,34 @@
+id: x.mod.lost.extend
+kind: problem
+cluster: mod-lost
+status: draft
+title: Rings that are injective over themselves, and maps that see
+gist: Decide for three rings whether they are injective over themselves, count the maps from a finite group to Q/Z,
+  and embed every abelian group in a product of copies of Q/Z.
+body: |-
+  Let $K$ be a field.
+
+  (a) Which of the rings $\mathbb Z$, $K[x]/(x^2)$ and $K[x,y]/(x^2,xy,y^2)$ are injective as modules over themselves?
+
+  (b) Let $A=\mathbb Z/4\oplus\mathbb Z/6$. How many homomorphisms $A\to\mathbb Q/\mathbb Z$ are there? Find one that is not $0$ at $(2,0)$ and one that is not $0$ at $(0,2)$.
+
+  (c) Show that every abelian group is isomorphic to a subgroup of a product of copies of $\mathbb Q/\mathbb Z$, and that such a product is injective over $\mathbb Z$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.baer
+  capability: apply
+  reason: It is enough to extend maps from ideals.
+- atom: mod.lost.dual-test
+  capability: apply
+  reason: Maps to Q/Z separate elements.
+exercises:
+- atom: mod.exact.baer
+  capability: apply
+- atom: mod.lost.dual-test
+  capability: apply
+cue: hinted
+difficulty:
+- idea

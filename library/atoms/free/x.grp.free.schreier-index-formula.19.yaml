@@ -17,3 +17,10 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.free.labelled-graph
+  capability: read
+  reason: The question concerns a complete folded $X$-graph, an edge from $u$ to $u \cdot x$, and forward steps of a walk.
+- atom: grp.free.walks-in-folded-graphs
+  capability: read
+  reason: The argument reads $x$ repeatedly from $u$ and concludes properties of the resulting closed walk.

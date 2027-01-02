@@ -57,6 +57,28 @@ references:
 - tech.distinguish-by-an-invariant
 - tech.evaluate-a-word-on-lifts
 - tech.take-an-outside-element-and-find-its-relations
+requires:
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The theorem says $\operatorname{Aut}(\mathbb{Z}/4)$ has only the identity and $x\mapsto -x$, so there are two actions.
+- atom: grp.extensions.factor-set
+  capability: apply
+  reason: Item 4 identifies the classes with the given action with the elements of $H^2(Q,A)$.
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: The trivial action makes the extension central, so the kernel lies in the centre and the central classification applies.
+- atom: grp.extensions.central-extensions-of-cyclic
+  capability: apply
+  reason: For the trivial action the theorem parametrises the extensions by $A/4A=A$ through $u^4=\iota(a_u)$, giving four classes.
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: The list of abelian groups of order $16$, and its element orders, shows that the case $a_u=2$ gives $C_8\times C_2$ and no larger order.
+- atom: grp.extensions.h2-of-cyclic
+  capability: apply
+  reason: For inversion the theorem gives $H^2(Q,A)\cong A^Q/N(A)$, which has the two values $0$ and $2$.
+- atom: grp.extensions.metacyclic-group
+  capability: recognise
+  reason: The relations $a^4=u^4=e$, $uau^{-1}=a^3$ and $u^8=b^2=e$, $bub^{-1}=u^5$ identify the two non-abelian middle groups as $G(4,4,3)$ and $G(8,2,5)$.
 annotations:
   technique_note:
   - '[[tech.evaluate-a-word-on-lifts]]: the relation $t^4 = e$ evaluated on a lift is the whole invariant.

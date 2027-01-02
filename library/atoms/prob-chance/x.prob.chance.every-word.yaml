@@ -1,0 +1,32 @@
+id: x.prob.chance.every-word
+kind: problem
+cluster: prob-chance
+status: draft
+title: Every word appears sooner or later
+gist: Look at the endless sequences of tosses in which a given word never occurs.
+body: |-
+  Toss a fair coin for ever, and write the result as a sequence of zeros and ones, with the chances of endless tossing.
+
+  (a) Let $w$ be a word of length $k\ge1$. Show that the event that $w$ occurs nowhere in the sequence has the chance $0$.
+
+  (b) Show that the chance is $1$ that all finite words occur, each of them infinitely often. So the sequence almost surely contains the text of every book, in any code, infinitely often.
+
+  (c) Show that there are uncountably many sequences in which the word $11$ does not occur. So a set of sequences can have the chance $0$ without being countable.
+
+  (d) In how many sequences does the word $10$ not occur?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.chance.endless
+  capability: apply
+  reason: The chances of sets of sequences are estimated by their beginnings.
+exercises:
+- atom: prob.chance.endless
+  capability: apply
+- atom: prob.chance.false-zero
+  capability: explain
+cue: unnamed
+difficulty:
+- idea

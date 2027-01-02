@@ -3,11 +3,11 @@ kind: proof
 cluster: ana-series
 status: draft
 title: Blocks of terms
-gist: A block of the smaller series is bounded by the same block of the larger one.
+gist: The absolute value of the sum of a late block is at most the sum of the same block of the larger series.
 body: |-
   *The idea*
 
-  Cauchy's criterion speaks about blocks of terms, and a block of $\sum a_n$ is at most as large as the same block of $\sum|a_n|$, which is at most as large as that of $\sum b_n$.
+  Cauchy's criterion speaks about late blocks of terms. The absolute value of the sum of a late block of $\sum a_n$ is at most the sum of the same block of $\sum|a_n|$, and this is at most that of $\sum b_n$.
 
   *The argument*
 
@@ -19,6 +19,12 @@ source:
   original: true
 references: []
 proves: ana.series.comparison-test
+techniques:
+- atom: tech.compare-with-a-known-one
+  citation: The absolute value of the sum of a late block of $\sum a_n$ is at most the sum of the same block of the convergent series $\sum
+    b_n$. So late blocks are small, and Cauchy's criterion holds.
+  distance: 1
+  span: whole
 requires:
 - atom: ana.series.sum
   capability: apply
@@ -33,7 +39,7 @@ steps:
   output: Both $\sum|a_n|$ and $\sum a_n$ converge.
   title: Compare blocks
 hypotheses:
-- hypothesis: $\sum b_n$ converges.
+- hypothesis: $\sum b_n$ converges, and $b_n\ge0$.
   used_in:
   - s1
 - hypothesis: $|a_n|\le b_n$ for all large $n$.

@@ -3,7 +3,7 @@ kind: proof
 cluster: zoo
 status: draft
 body: |-
-  **Proof A that $\mathbb{Z}/n$ is a group: everything comes down from $\mathbb{Z}$.**
+  **Proof that $\mathbb{Z}/n$ is a group: everything comes down from $\mathbb{Z}$.**
 
   *Idea.* Taking remainders is compatible with addition: $r_n(a + b) = r_n(r_n(a) + r_n(b))$. That one identity makes $\pi$ respect addition, and then each axiom for $\mathbb{Z}/n$ is the same axiom in $\mathbb{Z}$, carried down by $\pi$.
 
@@ -42,8 +42,7 @@ references:
 - grp.homs.homomorphism
 annotations:
   uses_note:
-  - Division with remainder in $\mathbb{Z}$, [[grp.foundations.group]], [[grp.foundations.cyclic-group]],
-    [[grp.homs.homomorphism]].
+  - Division with remainder in $\mathbb{Z}$, [[grp.foundations.group]], [[grp.foundations.cyclic-group]], [[grp.homs.homomorphism]].
   packaging:
   - Direct.
 requires:
@@ -53,3 +52,8 @@ requires:
 - atom: grp.homs.homomorphism
   capability: apply
   reason: Interprets the surjective reduction map and its kernel.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooCyclicGroupsAndIntegers1/ResidueGroup.lean
+  declaration: Arche.Lessons.Astra.ZooCyclicGroupsAndIntegers1.ResidueGroup.reduce
+  scope: All three numbered parts on explicit integer representatives by reducing integer addition, including inverse
+    formulas, signed multiples, kernel and order for n = 1 too. Excludes the incorrect non-closure aside.

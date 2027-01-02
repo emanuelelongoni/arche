@@ -36,3 +36,22 @@ references:
 - grp.foundations.subgroups-of-cyclic
 - grp.homs.correspondence
 - grp.homs.eg-s4-modulo-v4
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: read
+  reason: Case 1 takes its six subgroups from the theorem describing the subgroups of a cyclic group.
+- atom: grp.cosets.eg-normal-subgroups-of-s4
+  capability: read
+  reason: Case 2 takes the list of normal subgroups of $S_4$ from this worked example.
+- atom: grp.homs.eg-s4-modulo-v4
+  capability: read
+  reason: Case 2 uses this identification to say that $S_4/V_4$ is a copy of $S_3$ and to place $A_4/V_4$ of order $3$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Case 1 declares all subgroups normal because the group is abelian.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Both cases classify normal subgroups of the two groups, so the reader needs the definition of a normal subgroup.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The rows compare subgroups above $N$ with subgroups of the quotient, so the quotient group construction is needed.

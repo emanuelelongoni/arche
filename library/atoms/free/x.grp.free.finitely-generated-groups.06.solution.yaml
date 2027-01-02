@@ -31,6 +31,34 @@ references:
 - grp.free.schreier-lemma
 - grp.permutations.generators-of-sn
 - tech.rewrite-along-a-transversal
+requires:
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The condition that $kg^{-1}$ fixes $4$ is exactly membership in the stabiliser $H$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: It explains that $k\in Hg$ means $kg^{-1}\in H$, so the right coset is determined by $g^{-1}(4)$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: It shows that equal values of $g^{-1}(4)$ give equal right cosets and different values give different cosets.
+- atom: grp.cosets.transversal
+  capability: read
+  reason: The verification that $T$ meets each of the four right cosets exactly once uses the definition of a right transversal, and $\overline{g}$ is the chosen representative.
+- atom: grp.free.schreier-lemma
+  capability: read
+  reason: The notation $\overline{g}$ denotes the chosen representative in $T$, as fixed in Schreier's lemma, and is read off repeatedly in the calculations.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Powers such as $c^{-j}(4)$ and the fact $c^4=e$ are read from the cycle notation for $c=(1\,2\,3\,4)$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: It gives $c\tau c^{-1}=(c(1)\ c(2))=(2\,3)$ from the cycle $c$.
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: It says $(1\,2)$ and $(2\,3)$ already generate the symmetric group on $\lbrace 1,2,3\rbrace$, which is $H$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: It identifies $H$ with the group of all permutations of $\lbrace 1,2,3\rbrace$, of order $6$.
 annotations:
   technique_note:
   - '[[tech.rewrite-along-a-transversal]].'

@@ -1,7 +1,9 @@
 // Atom bodies and prose to HTML. The display conventions are those of tools/render_development.py.
 import katex from "katex";
 import { Marked } from "marked";
+import { once } from "./once";
 import { hasAtom, hasReading, loadAtom } from "./repo";
+import { onSite } from "./subjectKeys";
 
 const marked = new Marked({ gfm: true });
 
@@ -16,7 +18,8 @@ export function tex(src: string, displayMode = false): string {
 }
 
 const MATH = /\$\$([\s\S]+?)\$\$|\$([\s\S]+?)\$/g;
-const REF = /\[\[([A-Za-z][\w.\-]*)\]\]/g;
+/** `[[id]]`, or `[[id|words]]` where the sentence wants its own words. */
+const REF = /\[\[([A-Za-z][\w.\-]*)(?:\|([^\]]+))?\]\]/g;
 
 /** Applies `f` to the text between the mathematics and leaves the mathematics alone. */
 function outsideMath(md: string, f: (s: string) => string): string {
@@ -41,7 +44,7 @@ export function atomTitle(id: string, depth = 0): string {
   else if (a.kind === "witness" && a.refutes && depth === 0) t = "Witness for: " + atomTitle(a.refutes, depth + 1);
   else if (a.kind === "solution" && a.solves && depth === 0) t = "Solution of: " + atomTitle(a.solves, depth + 1);
   else return id;
-  return t.replace(REF, (_, r: string) => (depth === 0 ? atomTitle(r, depth + 1) : r));
+  return t.replace(REF, (_, r: string, w?: string) => w ?? (depth === 0 ? atomTitle(r, depth + 1) : r));
 }
 
 /**
@@ -62,13 +65,15 @@ export interface RenderOptions {
   onPage?: ReadonlySet<string>;
 }
 
+/** With words of its own a link may hold a formula, so those are looked for first, in the whole text. */
+const WORDED = /\[\[([A-Za-z][\w\-]*\.[\w.\-]+)\|([^\]]+)\]\]/g;
+
 function refs(md: string, { onPage }: RenderOptions): string {
-  return outsideMath(md, (s) =>
-    s.replace(REF, (whole, id: string) => {
-      if (!hasAtom(id)) return id.includes(".") ? `<span class="ref">${escapeHtml(id)}</span>` : whole;
-      const href = onPage?.has(id) ? `#${id}` : `/atom/${id}`;
-      return `<a class="ref" href="${href}">${linkText(id)}</a>`;
-    }),
+  const link = (id: string, words: () => string) =>
+    hasAtom(id) ? `<a class="ref" href="${onPage?.has(id) ? `#${id}` : `/atom/${id}`}">${words()}</a>` : `<span class="ref">${words()}</span>`;
+  return outsideMath(
+    once(md, (id) => (hasAtom(id) ? linkText(id) : null)).replace(WORDED, (_, id: string, words: string) => link(id, () => words)),
+    (s) => s.replace(REF, (whole, id: string) => (hasAtom(id) ? link(id, () => linkText(id)) : id.includes(".") ? link(id, () => escapeHtml(id)) : whole)),
   );
 }
 
@@ -87,7 +92,7 @@ export function shape(md: string): string {
 
 /** A link to a reading that is not here yet: its words stay, and say so. It is a link again as soon as the reading is there. */
 const toCome = (html: string) =>
-  html.replace(/<a href="\/read\/([\w.\-]+)(?:#[^"]*)?">([\s\S]*?)<\/a>/g, (whole, id: string, words: string) => (hasReading(id) ? whole : `${words} <span class="to-come">(to come)</span>`));
+  html.replace(/<a href="\/read\/([\w.\-]+)(?:#[^"]*)?">([\s\S]*?)<\/a>/g, (whole, id: string, words: string) => (hasReading(id) ? whole : !onSite(id) ? words : `${words} <span class="to-come">(to come)</span>`));
 
 /** Markdown with mathematics to HTML. */
 export function md(source: string, options: RenderOptions = {}): string {
@@ -119,8 +124,12 @@ export function bodyUnderTitle(id: string, options?: RenderOptions): string {
   return atomBody(a?.title || a?.kind === "refuted-claim" ? body : body.replace(/^\s*\*\*[\s\S]+?\*\*\s*(?=\S)/, ""), options);
 }
 
-/** One paragraph's worth of Markdown, without the paragraph. */
-export const inline = (s: string, options?: RenderOptions) => md(s, options).replace(/^\s*<p>([\s\S]*)<\/p>\s*$/, "$1");
+/** One paragraph's worth of Markdown, without the paragraph. Several paragraphs become lines, so that no tag is left without its partner. */
+export const inline = (s: string, options?: RenderOptions) =>
+  md(s, options).replace(/^\s*<p>([\s\S]*)<\/p>\s*$/, (whole, inner: string) => {
+    const lines = inner.replace(/<\/p>\s*<p>/g, "<br>");
+    return lines.includes("</p>") ? whole : lines;
+  });
 
 /** A title without links, for places that are links already. */
 export const titleHtml = (id: string) => inline(atomTitle(id)).replace(/<\/?a\b[^>]*>/g, "");
@@ -143,7 +152,7 @@ function label(id: string): string {
 }
 
 function firstWords(id: string, n = 9): string {
-  const body = (loadAtom(id)?.body ?? "").replace(/^\*[^*\n]+\*\s*$/gm, "").replace(REF, (_, r: string) => atomTitle(r));
+  const body = (loadAtom(id)?.body ?? "").replace(/^\*[^*\n]+\*\s*$/gm, "").replace(REF, (_, r: string, w?: string) => w ?? atomTitle(r));
   const paras = body.split(/\n{2,}/).map((p) => p.trim()).filter((p) => p && !p.startsWith("$$") && !p.startsWith("|"));
   // "Find:" says nothing by itself.
   const para = paras[0]?.endsWith(":") && paras[0].length < 16 ? paras.slice(0, 2).join(" ") : paras[0];
@@ -156,7 +165,7 @@ const SYMBOL: Record<string, string> = {
   cap: "∩", cup: "∪", cdot: "·", times: "×", rtimes: "⋊", ltimes: "⋉", to: "→", mapsto: "↦", le: "≤", leq: "≤", ge: "≥", ne: "≠", neq: "≠",
   in: "∈", notin: "∉", subseteq: "⊆", trianglelefteq: "⊴", triangleleft: "◁", cong: "≅", equiv: "≡", mid: "∣", nmid: "∤", lt: "<", gt: ">",
   langle: "⟨", rangle: "⟩", lbrace: "{", rbrace: "}", pi: "π", varphi: "φ", phi: "φ", psi: "ψ", rho: "ρ", sigma: "σ", tau: "τ", alpha: "α",
-  beta: "β", mu: "μ", Omega: "Ω", omega: "ω", ast: "∗", circ: "∘", infty: "∞", ker: "ker", gcd: "gcd", det: "det", dots: "…", ldots: "…", cdots: "⋯",
+  beta: "β", mu: "μ", Omega: "Ω", omega: "ω", ast: "∗", circ: "∘", infty: "∞", ker: "ker", gcd: "gcd", det: "det", dots: "…", ldots: "…", cdots: "⋯", ell: "ℓ",
   quad: " ", qquad: "  ", pm: "±", iff: "⇔", Rightarrow: "⇒", lvert: "|", rvert: "|", lambda: "λ", delta: "δ", theta: "θ", gamma: "γ",
 };
 const BB: Record<string, string> = { Z: "ℤ", Q: "ℚ", R: "ℝ", C: "ℂ", N: "ℕ", F: "𝔽" };
@@ -182,7 +191,16 @@ export function texText(s: string): string {
     .replace(/\\/g, "");
 }
 
-export const plainTitle = (id: string) => texText(label(id).replace(/\*+/g, ""));
+/** Takes the stars of Markdown away, which stand in pairs around words or begin a line, and leaves the star of a C*-algebra and those in formulas. */
+export const unstarred = (s: string) => {
+  const formulas: string[] = [];
+  return s
+    .replace(/\$\$[^]+?\$\$|\$[^$]+\$/g, (f) => `\uE000${formulas.push(f) - 1}\uE001`)
+    .replace(/^\s*\*\s+/gm, "")
+    .replace(/(?<![\p{L}\p{N}*])(\*{1,3})(?=[^\s*])((?:(?!\n\s*\n)[^])*?[^\s*])\1(?![\p{L}\p{N}*])/gu, "$2")
+    .replace(/\uE000(\d+)\uE001/g, (_, i: string) => formulas[Number(i)]);
+};
+export const plainTitle = (id: string) => texText(unstarred(label(id)));
 
 /** Markdown as plain text, for what is read aloud. */
-export const plainText = (s: string) => texText(s.replace(REF, (_, id: string) => plainTitle(id)).replace(/\*+/g, ""));
+export const plainText = (s: string) => texText(unstarred(s.replace(REF, (_, id: string, w?: string) => w ?? plainTitle(id))));

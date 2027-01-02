@@ -1,0 +1,22 @@
+id: comb.pairs.regular-infinite
+kind: statement
+cluster: comb-pairs
+status: draft
+title: Regular graphs with infinitely many points
+gist: If every point on both sides has the same finite number of lines, all points can be matched, however many
+  there are.
+body: Let $k\ge1$ be an integer, and let $A$ and $B$ be disjoint sets, finite or infinite. Let $E\subseteq A\times
+  B$ be such that every element of $A$ and every element of $B$ belongs to exactly $k$ pairs in $E$. Then there
+  is a bijection $f:A\to B$ with $(a,f(a))\in E$ for all $a\in A$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.order.regular
+  capability: compare
+  reason: This is the case of finite sets.
+relations:
+- relation: generalises
+  target: comb.order.regular
+  reason: The sets may be infinite, but the number of lines at each point is finite.

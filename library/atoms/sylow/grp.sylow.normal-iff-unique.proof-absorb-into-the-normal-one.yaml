@@ -15,7 +15,7 @@ body: |-
 
   So (i), (ii), (iii) are equivalent, and (iii) holds whenever (i) or (ii) does.
 
-  *(iv).* Assume (i). If $a$ is a $p$-element, then $\langle a \rangle$ is a $p$-subgroup (remark 2 of [[grp.sylow.sylow-subgroup]]), so $\langle a \rangle \le S$ by (iii) and $a \in S$. Conversely, every element of $S$ is a $p$-element by remark 3. $\blacksquare$
+  *(iv).* Assume (i). The identity lies in $S$, because $S$ is a subgroup. If $a$ is a $p$-element, then $\langle a \rangle$ is a $p$-subgroup (remark 2 of [[grp.sylow.sylow-subgroup]]), so $\langle a \rangle \le S$ by (iii) and $a \in S$. Conversely, every element of $S$ other than $e$ is a $p$-element by remark 3. $\blacksquare$
 
   *Where the hypotheses enter.* Normality of $S$ makes $ST$ a subgroup, and maximality of $S$ turns $S \le ST$ into $ST = S$. No Sylow theorem is used in either direction. The other proof, [[grp.sylow.normal-iff-unique.proof-conjugacy]], takes the step from normal to unique from the conjugacy of Sylow subgroups instead.
 source:
@@ -42,16 +42,23 @@ annotations:
   - '[[grp.sylow.product-with-normal-p-subgroup]], [[grp.sylow.first-facts]], [[grp.cosets.normal-subgroup]].'
   packaging:
   - A cycle of implications, each direct.
+techniques:
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: The normal subgroup $S$ is multiplied by any $p$-subgroup $T$. The product $ST$ is again a $p$-subgroup
+    and contains $S$, which is maximal, so $ST = S$ and $T$ lies in $S$.
+  distance: 1
+  span:
+  - absorb
 requires:
 - atom: grp.sylow.product-with-normal-p-subgroup
   capability: apply
-  reason: A normal Sylow subgroup multiplied by any p-subgroup gives a p-subgroup.
+  reason: A normal Sylow p-subgroup multiplied by any p-subgroup gives a p-subgroup.
 - atom: grp.sylow.sylow-subgroup
   capability: apply
-  reason: Maximality forces every p-subgroup into the normal Sylow subgroup.
+  reason: Maximality forces every p-subgroup into the normal Sylow p-subgroup.
 - atom: grp.sylow.first-facts
   capability: apply
-  reason: Conjugates of the unique Sylow subgroup are Sylow and hence equal to it.
+  reason: Conjugates of the unique Sylow p-subgroup are Sylow p-subgroups and hence equal to it.
 - atom: grp.cosets.normal-subgroup
   capability: apply
   reason: Normality of S says that every conjugate of S is S.
@@ -72,7 +79,7 @@ steps:
 - id: p-elements
   inputs:
   - S normal
-  output: The elements of S are exactly the elements of p-power order, (iv).
+  output: S consists of e and all the p-elements of G, (iv).
   after:
   - absorb
 lean:

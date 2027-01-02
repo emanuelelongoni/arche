@@ -26,8 +26,7 @@ annotations:
   - '[[tech.show-normal-by-uniqueness]].'
   related_uses:
   - '[[grp.cosets.unique-subgroup-of-its-order-normal]], where the conclusion is called normality; [[grp.sylow.normal-iff-unique]];
-    [[grp.foundations.subgroups-of-cyclic]], where every subgroup of a cyclic group is the only one of
-    its order.'
+    [[grp.foundations.subgroups-of-cyclic]], where every subgroup of a cyclic group is the only one of its order.'
 requires:
 - atom: grp.cosets.conjugate-subgroup
   capability: apply
@@ -41,3 +40,10 @@ requires:
 - atom: grp.foundations.cyclic-group
   capability: read
   reason: The property used in (b) is being cyclic of order n.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B36.lean
+  declaration: Arche.Lessons.Sol.L1.B36.conjugation12
+  scope: A subgroup that is the only one of its cardinality equals its conjugates, in any group; for n at least
+    3 the rotation subgroup of D_n is the only cyclic subgroup of order n and is normal, reflections have order
+    2, and D4 has exactly three subgroups of order 4, two of them not cyclic. The remark that other conjugation-invariant
+    properties would also work is left out.

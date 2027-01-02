@@ -22,6 +22,16 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: geo.motions.space
+  capability: read
+  reason: The proof uses the Euclidean length $|a|$, the scalar product $\langle a,Jc\rangle$ and the ball $\{|x|\le r\}$ in $\mathbb R^{2n}$.
+- atom: lin.factor.one-sided
+  capability: apply
+  reason: From $(-JA^TJ)A=1$ the proof concludes $A(-JA^TJ)=1$ because a square matrix with a one-sided inverse has a two-sided inverse.
+- atom: lin.nearest.cauchy-schwarz
+  capability: apply
+  reason: The crucial bound $1=|a^TJc|\le|a||c|$ is the Cauchy-Schwarz inequality.
 proves: geo.mechanics.squeezing
 parts:
 - id: idea

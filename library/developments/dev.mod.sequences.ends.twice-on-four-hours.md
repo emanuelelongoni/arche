@@ -5,6 +5,8 @@ status: draft
 commission: the reading "arrives-and-dies" of the inquiry "sequences" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.mod.sequences.ends.twice-on-four-hours/checks/
 mathematics: dev.mod.sequences.ends.twice-on-four-hours/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -48,6 +50,8 @@ On the clock with twelve hours $0, 3, 6, 9$ arrive. Multiplication by $4$ kills 
 :::
 
 ::drills middle
+
+::live mod-seq/passes
 
 ## A zero at the end
 
@@ -100,6 +104,8 @@ $$0 \to \mathbb{R} \to S \xrightarrow{\ \frac{d}{dx}\ } S \to 0$$
 is exact. Here a number goes to the constant function with this value.
 
 ::drills ends
+
+::live mod-seq/shadows
 
 ## What exactness is good for
 
@@ -168,7 +174,7 @@ Let $F$ be a field and $F[x]$ the vector space of the polynomials with coefficie
 +++ hint
 What does $D$ do with $x^0, x^1, x^2, x^3, x^4$ in each case?
 +++
-1. If $D(a_0 + a_1 x + \dots + a_n x^n) = 0$, then $k a_k = 0$ for all $k \ge 1$, so $a_k = 0$. Only the constants die. And $x^n = D\big(\frac{x^{n+1}}{n + 1}\big)$, so everything arrives.
+1. Only the number $0$ goes to the polynomial $0$, so the first map is injective. If $D(a_0 + a_1 x + \dots + a_n x^n) = 0$, then $k a_k = 0$ for all $k \ge 1$, so $a_k = 0$. Only the constants die, and these are what arrives from $F$. And $x^n = D\big(\frac{x^{n+1}}{n + 1}\big)$, so everything arrives.
 2. No. Now $D(x^2) = 2x = 0$, though $x^2$ is not constant, and $x$ does not arrive. In general $D$ sends $x^n$ to $0$ if $n$ is even, and to $x^{n-1}$ if $n$ is odd. So the polynomials with only even powers die, and exactly these arrive. It is like doubling on the clock with four hours.
 3. $D^2$. $D$ sends $x^n$ to $n x^{n - 1}$, and this is $0$ exactly when $3$ divides $n$. So the polynomials in $1, x^3, x^6, \dots$ die. And $D^2(x^n) = n(n-1) x^{n-2}$ is not $0$ only if $n$ leaves the remainder $2$, and then it is $2 x^{n-2}$, where $3$ divides $n - 2$. So exactly the same polynomials arrive.
 :::

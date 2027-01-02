@@ -23,6 +23,25 @@ references:
 - grp.linear.unitriangular-normal-in-triangular
 - tech.identify-a-quotient-by-a-surjection
 - tech.show-normal-as-a-kernel
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: apply
+  reason: The description of $B$ and of the matrices with rows $(a,b)$ and $(0,d)$ uses the triangular group definition, and the non-zero diagonal entries give invertibility.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: Multiplying the two matrices explicitly to get rows $(aa',ab'+bd')$ and $(0,dd')$ uses matrix multiplication.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Checking that the displayed map respects products, and using the operation in the target, uses the componentwise multiplication of the direct product.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The verification that the displayed map preserves products is what makes it a group homomorphism.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The conclusion that $U$ is a normal subgroup because it is a kernel uses that every kernel is normal.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The isomorphism between $B/U$ and the direct product is obtained from the first isomorphism theorem applied to the surjection with kernel $U$.
 annotations:
   technique_note:
   - '[[tech.identify-a-quotient-by-a-surjection]]; [[tech.show-normal-as-a-kernel]].'

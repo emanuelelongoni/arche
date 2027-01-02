@@ -5,9 +5,10 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Tactic
 
 /-! Certificates for the drills of
-`library/drills/dev.grp.classification.up-to-fifteen.twenty-eight-groups.yaml`. `C n` is the cyclic
-group with `n` elements: the residues modulo `n`, written multiplicatively. `DihedralGroup n` is the
-group of the `2n` symmetries of a regular polygon with `n` corners. `QuaternionGroup 2` is `Q₈`, with
+`library/drills/dev.grp.classification.up-to-fifteen.twenty-eight-groups.yaml`. `C n` is, for `n > 0`,
+the cyclic group with `n` elements: the residues modulo `n`, written multiplicatively. `DihedralGroup n`
+is, for `n ≥ 3`, the group of the `2n` symmetries of a regular polygon with `n` corners. By convention
+`DihedralGroup 1` has two elements and `DihedralGroup 2` is `C₂ × C₂`. `QuaternionGroup 2` is `Q₈`, with
 `i = a 1` and `j = xa 0`, and `QuaternionGroup 3` is `Dic₃`; `quaternion_names` and
 `dicyclic_of_rules` tie both to the descriptions in the drills. -/
 
@@ -37,7 +38,7 @@ theorem exists_outside (hn : 0 < n) (hG : Nat.card G = 2 * n) (ha : orderOf a = 
   rw [(eq_top_iff' _).2 h, index_top] at this
   omega
 
-/-- Half of the group and one element outside generate everything. -/
+/-- A cyclic subgroup of index two and one element outside it generate the whole group. -/
 theorem generate (hi : (zpowers a).index = 2) (hb : b ∉ zpowers a) : closure {a, b} = ⊤ := by
   have ma : a ∈ closure {a, b} := subset_closure (by simp)
   have mb : b ∈ closure {a, b} := subset_closure (by simp)
@@ -56,8 +57,8 @@ theorem as_power [Finite G] {x : G} (hx : x ∈ zpowers a) : ∃ t < orderOf a, 
   obtain ⟨t, ht, h⟩ := hx
   exact ⟨t, Finset.mem_range.1 ht, h⟩
 
-/-- If `b` commutes with `a`, and half of the group consists of powers of `a`, the group is
-commutative. -/
+/-- If half of the group consists of powers of `a`, and an element `b` outside this half commutes
+with `a`, the group is commutative. -/
 theorem comm_of_half (hi : (zpowers a).index = 2) (hb : b ∉ zpowers a) (h : b * a = a * b) :
     ∀ x y : G, x * y = y * x := by
   have key : ∀ x ∈ closure {a, b}, ∀ y ∈ closure {a, b}, x * y = y * x := by
@@ -77,8 +78,9 @@ theorem comm_of_half (hi : (zpowers a).index = 2) (hb : b ∉ zpowers a) (h : b 
   rw [generate hi hb] at key
   exact fun x y => key x trivial y trivial
 
-/-- If an element of order `2` outside inverts `a`, the group is that of the symmetries of a regular
-polygon. -/
+/-- Let a group with `2n` elements have an element `a` of order `n`. If an element of order `2`
+outside the powers of `a` inverts `a`, the group is the dihedral group, for `n ≥ 3` that of the
+symmetries of a regular polygon. -/
 theorem dihedral_of_rules [NeZero n] (hG : Nat.card G = 2 * n) (ha : orderOf a = n)
     (hb : b ∉ zpowers a) (h2 : b ^ 2 = 1) (h : b * a * b⁻¹ = a⁻¹) :
     Nonempty (G ≃* DihedralGroup n) := by
@@ -92,7 +94,8 @@ theorem dihedral_of_rules [NeZero n] (hG : Nat.card G = 2 * n) (ha : orderOf a =
   exact Split.iso ⟨hc, hi, ho, hd, surj_of_card hi ho hd (by rw [hG]; simp [mul_comm])⟩
     (split_dihedral n)
 
-/-- If an element of order `2` outside commutes with `a`, the group is `Cₙ × C₂`. -/
+/-- Let a group with `2n` elements have an element `a` of order `n`. If an element of order `2`
+outside the powers of `a` commutes with `a`, the group is `Cₙ × C₂`. -/
 theorem product_of_rules [NeZero n] (hG : Nat.card G = 2 * n) (ha : orderOf a = n)
     (hb : b ∉ zpowers a) (h2 : b ^ 2 = 1) (h : b * a * b⁻¹ = a) :
     Nonempty (G ≃* C n × C 2) := by
@@ -384,7 +387,7 @@ theorem card_sylow_three (hG : Nat.card G = 12) (P : Sylow 3 G) [Finite G] : Nat
     Nat.prime_three.factorization_pow]
   simp [Nat.factorization_eq_zero_of_not_dvd (show ¬ 3 ∣ 4 by norm_num)]
 
-/-- With one subgroup of order `3` there is an element of order `6`. -/
+/-- In a group with `12` elements that has only one subgroup of order `3` there is an element of order `6`. -/
 theorem six_of_one [Finite G] (hG : Nat.card G = 12) (P : Sylow 3 G) (hP : (P : Subgroup G).Normal) :
     ∃ a : G, orderOf a = 6 := by
   have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
@@ -439,7 +442,8 @@ theorem six_of_one [Finite G] (hG : Nat.card G = 12) (P : Sylow 3 G) (hP : (P : 
     rw [(show Commute t c from h).orderOf_mul_eq_mul_orderOf_of_coprime (by rw [ht, oc]; norm_num),
       ht, oc]⟩
 
-/-- With more than one subgroup of order `3`, the group is `A₄`. -/
+/-- A group with `12` elements and four subgroups of order `3` is isomorphic to `A₄`. By Sylow's theorem there are
+four if there is more than one. -/
 theorem alternating_of_four [Finite G] (hG : Nat.card G = 12) (h4 : Nat.card (Sylow 3 G) = 4) :
     Nonempty (G ≃* alternatingGroup (Fin 4)) := by
   have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
@@ -811,8 +815,8 @@ theorem force_the_quaternions :
 theorem order_six : orderOf ((finRotate 3, .ofAdd 1) : Equiv.Perm (Fin 3) × C 2) = 6 :=
   (orderOf_eq_iff (by norm_num)).2 ⟨by decide +kernel, by decide +kernel⟩
 
-/-- The symmetries of a regular hexagon that preserve one of the two inscribed triangles: the turns and
-the reflections with even numbers. -/
+/-- The symmetries of a regular hexagon that preserve one of the two equilateral triangles on every second corner:
+the turns and the reflections with even numbers. -/
 def triangle : Subgroup (DihedralGroup 6) where
   carrier := {x | x ∈ [.r 0, .r 2, .r 4, .sr 0, .sr 2, .sr 4]}
   one_mem' := by decide
@@ -841,7 +845,7 @@ not commutative; an element of order `3` and one of order `2` give an element of
 none; it has seven elements of order `2`, the `(x, e)` and `(x, h)` for the exchanges `x` and `(e, h)`, and
 `Dic₃` has one. Every group that is generated by `a` of order `6` and `b` with `b² = a³` and
 `b a b⁻¹ = a⁻¹` is `Dic₃`, and there is one. Every group with `12` elements is one of five. In `D₆` the six
-symmetries of an inscribed triangle form a subgroup isomorphic to `S₃`, and the half turn lies outside it,
+symmetries that preserve the equilateral triangle on every second corner form a subgroup isomorphic to `S₃`, and the half turn lies outside it,
 has order `2` and commutes with everything. -/
 theorem product_with_twelve :
     (Nat.card (Equiv.Perm (Fin 3) × C 2) = 12 ∧
@@ -1073,7 +1077,8 @@ theorem count_sets (m : ℕ) : subgroupsOfOrder G m = (closedSets G m).card := b
 
 end Sets
 
-/-- The number of subgroups that contain exactly half of the elements. -/
+/-- The number of subgroups that contain exactly half of the elements of a finite group. (For an infinite group
+`Nat.card` is `0`, and the equation does not say this.) -/
 noncomputable def halves (G : Type*) [Group G] : ℕ :=
   Nat.card {H : Subgroup G // 2 * Nat.card H = Nat.card G}
 

@@ -17,3 +17,16 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: lin.turn.fields
+  capability: read
+  reason: Algebraic integers are particular complex numbers, and the complex numbers are not among the basics.
+- atom: ring.poly.degree
+  capability: read
+  reason: The defining polynomial has leading coefficient $1$, that is, it is monic.
+- atom: ring.reduction.root
+  capability: read
+  reason: An algebraic integer is defined as a root of such a polynomial.
+- atom: lin.turn.eigen
+  capability: read
+  reason: Part (a) characterises algebraic integers as eigenvalues of integer matrices.

@@ -23,6 +23,10 @@ references:
 - grp.permutations.generators-of-sn.proof-conjugate-up-from-two-generators
 - grp.permutations.three-cycles-conjugate-in-an
 - tech.conjugate-by-relabelling
+requires:
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Each computation replaces every entry of a cycle by its image under the conjugating permutation, which is the relabelling rule used in (a), (b) and (c).
 annotations:
   technique_note:
   - '[[tech.conjugate-by-relabelling]].'

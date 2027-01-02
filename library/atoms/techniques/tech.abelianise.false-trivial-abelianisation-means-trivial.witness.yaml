@@ -20,3 +20,25 @@ references:
 - grp.solvable.order-below-60-solvable
 - grp.solvable.smallest-nonsolvable-group
 - grp.solvable.solvable-group
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: It supplies the presentation $G=\langle a, b\mid a^2,\ b^3,\ (ab)^5\rangle$ whose exponent-sum vectors are computed.
+- atom: grp.solvable.abelianisation
+  capability: read
+  reason: The conclusion that $G^{\mathrm{ab}}$ is trivial is the vanishing of every homomorphism from $G$ to an abelian group.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: It turns $a\mapsto(1\,2)(3\,4)$ and $b\mapsto(1\,3\,5)$ into a homomorphism once the relators are verified.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The elements $(1\,2)(3\,4)$, $(1\,3\,5)$ and their product $(1\,4\,3\,5\,2)$ are read in cycle notation.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The orders $2$, $3$ and $5$ are read from the cycle types of these permutations.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B35.lean
+  declaration: Arche.Lessons.Sol.L8.B35.trivial_abelianisation
+  scope: The presented group has trivial commutator quotient and is isomorphic to A5, the claim is false, and any
+    non-trivial finite perfect group has order at least 60, with equality only for this group. Uses the certificates
+    for polyhedral presentations and for the smallest non-solvable group.

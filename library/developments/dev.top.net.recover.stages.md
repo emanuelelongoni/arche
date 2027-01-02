@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-replaces-sequences-when-sequences" of the inquiry "opens" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.net.recover.stages/checks/
 mathematics: dev.top.net.recover.stages/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -35,6 +37,8 @@ A sequence has a first, a second and a third term, and so on. Which of its prope
 For the polygons a *stage* is a finite set $F$ of points on the circle, not empty. A stage $G$ is later than $F$ if $F \subseteq G$. At each stage $F$ we have a number $\ell(F)$, the length of the polygon. (For two points it is the chord there and back, for one point it is $0$.) And that $\ell(F)$ tends to $c$ shall mean: for each $\varepsilon > 0$ there is a stage $F$ such that $|\ell(G) - c| < \varepsilon$ for *every* stage $G$ later than $F$.
 
 Is it true here? Yes, if $c$ is the length of the circle, for [this length is][^length] the least number that is not smaller than any $\ell(F)$. So some $\ell(F)$ is greater than $c - \varepsilon$, and all later ones lie between $\ell(F)$ and $c$.
+
+::live top-net/polygons
 
 [^length]: This is how one defines the length of a curve. A polygon becomes no shorter when a point is added, because the way over the new point is no shorter than the direct one.
 
@@ -74,9 +78,9 @@ Now we can check that the common later stage does what we wanted. In a [Hausdorf
 
 ## Stages made to measure
 
-Why should one take such trouble, outside the length of a circle? Because sequences can be blind. Take the real numbers, and call a set open if it is empty or if one can list the numbers that are missing from it, in a finite or infinite sequence. (Several lists can be joined into one, so this is a topology.) Let $A$ be the set of all numbers except $0$. Every open set around $0$ contains numbers from $A$, since [the real numbers cannot be listed](/atom/top.trace.interval-uncountable). So $A$ comes as near to $0$ as can be. But no sequence in $A$ converges to $0$. For if $x_1, x_2, \dots$ are in $A$, then what remains after taking them away is an open set around $0$ that contains none of them.
+Why should one take such trouble, outside the length of a circle? Because sequences can be blind. Take the real numbers, and call a set open if it is empty or if one can list the numbers that are missing from it, in a finite or infinite sequence. (Two lists can be joined into one, and a part of a list can again be listed. The first gives the intersection of two open sets and the second the unions, so this is a topology.) Let $A$ be the set of all numbers except $0$. Every open set around $0$ contains numbers from $A$, since [the real numbers cannot be listed](/atom/top.trace.interval-uncountable). So $A$ comes as near to $0$ as can be. But no sequence in $A$ converges to $0$. For if $x_1, x_2, \dots$ are in $A$, then what remains after taking them away is an open set around $0$ that contains none of them.
 
-Whatever sequence of open sets around $0$ we take, some open set around $0$ contains none of them. The places $1, 2, 3, \dots$ are not enough. So let us use [the open sets themselves as stages][^nested].
+Whatever sequence $U_1, U_2, \dots$ of open sets around $0$ we take, some open set around $0$ contains none of them. For we can choose a number $x_n \ne 0$ in each $U_n$ and take all these numbers away from the line. What remains is an open set around $0$, and no $U_n$ lies in it. The places $1, 2, 3, \dots$ are not enough. So let us use [the open sets themselves as stages][^nested].
 
 [^nested]: ![nested]
   A smaller set is a later stage. The intersection of $U$ and $V$, here shaded, is later than both.

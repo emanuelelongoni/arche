@@ -14,3 +14,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.pgroups.linear-code
+  capability: read
+  reason: The problem asks for the codewords of $H_3$ in $\mathbb{F}_2^7$, so the definition of binary linear and Hamming codes is needed.
+- atom: grp.zoo.binary-words-hamming-weight
+  capability: read
+  reason: It asks for the number of codewords of each weight and for the positions carrying weight $3$, so Hamming weight must be understood.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: It asks to show that the codewords form a subgroup of order $16$, so the definition of a subgroup is needed.

@@ -28,10 +28,40 @@ references:
 - grp.linear.eg-gl2-f2-is-s3
 - tech.count-orbits-by-averaging
 - tech.count-two-ways
+requires:
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: For each $x$, the elements $y$ with $xy=yx$ are counted as the centraliser $C_G(x)$.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The elements $x$ are grouped by conjugacy class, which is the orbit under conjugation.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The class of $x$ has $|G|/|C_G(x)|$ elements by orbit–stabiliser, so each class contributes $|G|$ to the sum.
+- atom: grp.cosets.centraliser-of-conjugate
+  capability: apply
+  reason: Elements of one conjugacy class have centralisers of the same order because centralisers of conjugate elements are conjugate.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The formula $|GL_2(\mathbb{F}_q)|=(q^2-1)(q^2-q)=q(q-1)^2(q+1)$ is used in the pair count and fraction.
+- atom: grp.linear.eg-gl2-f2-is-s3
+  capability: apply
+  reason: The direct check for $q=2$ identifies $GL_2(\mathbb{F}_2)$ with $S_3$, in which the commuting counts are then computed.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: The $S_3$ check uses that besides the identity there are $3$ transpositions and $2$ three-cycles.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The number of commuting pairs is obtained by adding the contributions $6+3\cdot 2+2\cdot 3=18$ over the classes.
 annotations:
   technique_note:
   - '[[tech.count-two-ways]], [[tech.count-orbits-by-averaging]].'
   related_uses:
-  - The identity "commuting pairs = classes × order" is [[grp.actions.commuting-pairs]]; the bound of
-    $5/8$ on the fraction for non-abelian groups is [[grp.cosets.commuting-probability]]. The $q^2 - 1$
-    classes of $GL_2(\mathbb{F}_q)$ are found in [[grp.linear.conjugacy-classes-of-gl2]].
+  - The identity "commuting pairs = classes × order" is [[grp.actions.commuting-pairs]]; the bound of $5/8$ on the
+    fraction for non-abelian groups is [[grp.cosets.commuting-probability]]. The $q^2 - 1$ classes of $GL_2(\mathbb{F}_q)$
+    are found in [[grp.linear.conjugacy-classes-of-gl2]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B28.lean
+  declaration: Arche.Lessons.Sol.L4.B28.order_of_gl_15_all
+  scope: 'The count k The direct check for q = 2: 18 pairs, with the centraliser sizes of the identity, the three
+    involutions and the two elements of order 3. The isomorphism with S_3 is not stated.'

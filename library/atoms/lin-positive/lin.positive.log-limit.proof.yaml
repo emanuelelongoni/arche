@@ -1,0 +1,42 @@
+id: lin.positive.log-limit.proof
+kind: proof
+cluster: lin-positive
+status: draft
+title: A good guess for all $h$ at once
+gist: The eigenvector for maximum and plus becomes a guess for the matrix with exponentials.
+body: |-
+  *The idea*
+
+  A sum of $n$ numbers that are not negative lies between the greatest of them and $n$ times the greatest.
+
+  *The argument*
+
+  *Step 1.* There are real numbers $x_1,\ldots,x_n$ with $\max_j(b_{ij}+x_j)=\mu+x_i$ for all $i$. Apply [[geo.tropical.eigenvalue]] to the matrix $-B$, whose missing entries are $\infty$. It is irreducible in the sense of that theorem, and the direction in which its arrows are drawn changes no round trip except by turning it round. Its least mean of a cycle is $-\mu$. So there are real $y_i$ with $\min_j(-b_{ij}+y_j)=-\mu+y_i$. Put $x_i=-y_i$.
+
+  *Step 2.* Both inequalities hold. Let $w_i=e^{hx_i}$. Then $(A_hw)_i=\sum_je^{h(b_{ij}+x_j)}$. The greatest term is $e^{h(\mu+x_i)}=e^{h\mu}w_i$, and there are $n$ terms, none of them negative. So $e^{h\mu}\le\frac{(A_hw)_i}{w_i}\le n\,e^{h\mu}$ for all $i$. By [[lin.positive.collatz-wielandt]] $e^{h\mu}\le\rho(A_h)\le n\,e^{h\mu}$. Take logarithms and divide by $h$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/positive-matrices.yaml
+  original: true
+references: []
+proves: lin.positive.log-limit
+requires:
+- atom: geo.tropical.eigenvalue
+  capability: apply
+  reason: Find the vector for maximum and plus.
+- atom: lin.positive.collatz-wielandt
+  capability: apply
+  reason: Turn the guess into bounds.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are real numbers $x_1,\ldots,x_n$ with $\max_j(b_{ij}+x_j)=\mu+x_i$ for all $i$.
+  title: The guess
+- id: s2
+  output: Both inequalities hold.
+  title: The two bounds
+  after:
+  - s1

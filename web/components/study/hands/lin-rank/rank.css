@@ -1,0 +1,41 @@
+.crossing {
+  text-align: center;
+}
+.crossing [data-lit] .scrub {
+  color: var(--air);
+  background: var(--canopy);
+}
+.page .plate .crossing .steps {
+  justify-content: center;
+}
+.coins {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 56px);
+  gap: 7px;
+  margin-bottom: 18px;
+}
+.coins button {
+  height: 56px;
+  font: inherit;
+  font-size: 1.2em;
+  color: inherit;
+  background: var(--air-2);
+  border: 0;
+  border-radius: var(--r-md);
+  cursor: pointer;
+}
+.coins button[aria-pressed="true"] {
+  color: var(--air);
+  background: var(--canopy);
+}
+.width [data-lit] :is(.scrub, span),
+.width .tab span[data-lit] {
+  color: var(--air);
+  background: var(--canopy);
+}
+
+.width .tab span[data-lit] {
+  display: block;
+  min-width: 1.6em;
+  border-radius: var(--r-md);
+}

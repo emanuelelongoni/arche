@@ -1,0 +1,32 @@
+id: x.prob.chance.bad-luck
+kind: problem
+cluster: prob-chance
+status: draft
+title: How long until somebody has worse luck than I?
+gist: The first of many numbers in random order waits for a larger one.
+body: |-
+  You had to wait for the bus, and now you ask friends, one after the other, until somebody had to wait longer.
+
+  (a) Let $m\ge1$ different numbers be written in a random order, where all $m!$ orders are equally likely. Let $1\le n\le m$. Show that the first of the numbers is the largest among the first $n$ with the chance $\frac1n$.
+
+  (b) This suggests the following law for the number $N$ of the friends whom you have to ask: $P(N=n)=\frac1{n(n+1)}$ for $n\ge1$. Show that these weights have the sum $1$ and that $P(N\ge n)=\frac1n$. Compare with (a).
+
+  (c) Show that $E(N)=\infty$.
+
+  (d) You stop after $m\ge1$ friends in any case. How many do you ask on average?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.chance.tail-sum
+  capability: apply
+  reason: The mean of the waiting time is found from the chances of a long wait.
+exercises:
+- atom: prob.chance.tail-sum
+  capability: apply
+- atom: prob.chance.symmetry
+  capability: apply
+cue: hinted
+difficulty:
+- idea

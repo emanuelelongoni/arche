@@ -5,6 +5,8 @@ status: draft
 commission: the reading "when-same" of the inquiry "through-maps" in docs/proposals/levels, lane categories of docs/commissions/first-readings/README.md
 checks: dev.cat.iso.concrete.there-and-back/checks/
 mathematics: dev.cat.iso.concrete.there-and-back/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -82,7 +84,7 @@ You have seen this argument before, more than once. Where?
 Two candidates for the identity of an object, or [of a group](/read/dev.grp.foundations.units-of-a-monoid.undo), meet in one composite, and each of them says that the other is the result. Two inverses of an element of a group are compared in the same way, with the element between them. Each time, two things that seem to have nothing to do with each other are brought together in one expression, and it is read in two ways.
 :::
 
-So we may speak of *the* inverse $f^{-1}$. And the rules are those that one knows from groups. An identity is an isomorphism. If $f$ is one, so is $f^{-1}$. If $f : A \to B$ and $g : B \to C$ are isomorphisms, so is $g \circ f$, and [$(g \circ f)^{-1} = f^{-1} \circ g^{-1}$](/atom/cat.iso.closure): what was done last is undone first, and in $f^{-1} \circ g^{-1} \circ g \circ f$ everything cancels from the middle. For the objects this says that $A \cong A$, that $A \cong B$ implies $B \cong A$, and that $A \cong B$ and $B \cong C$ imply $A \cong C$. This is what one expects of a word like "the same".
+So we may speak of *the* inverse $f^{-1}$. And the rules are those that one knows from groups. An identity is an isomorphism. If $f$ is one, so is $f^{-1}$. If $f : A \to B$ and $g : B \to C$ are isomorphisms, so is $g \circ f$, and [$(g \circ f)^{-1} = f^{-1} \circ g^{-1}$](/atom/cat.iso.closure): what was done last is undone first. In $f^{-1} \circ g^{-1} \circ g \circ f$ everything cancels from the middle, and so it does in $g \circ f \circ f^{-1} \circ g^{-1}$. For the objects this says that $A \cong A$, that $A \cong B$ implies $B \cong A$, and that $A \cong B$ and $B \cong C$ imply $A \cong C$. This is what one expects of a word like "the same".
 
 ::drills halves
 
@@ -114,12 +116,16 @@ A homomorphism makes no such promise either. It says: if $ab = c$, then $f(a)f(b
 
 > A bijection that respects a *relation* may make new pairs true. A bijection that respects an *operation* cannot: for all $a$ and $b$ the result was already there, and there is no room for a second one.
 
+::proofs one-result
+
 The map from the divisors of $6$ to those of $8$ made one more pair true. $2$ does not divide $3$, but the image $2$ divides the image $4$. [There was room for it][^room]. This is why nothing has to be checked on the way back for [monoids][^monoid], rings and vector spaces. They are described by operations. For orders and for spaces something has to be checked, because in them some things may hold or not hold.
 
 [^room]: ![room]
   A large dot in row $a$ and column $b$ means that $a$ divides $b$. There are nine for the divisors of $6$ and ten for those of $8$. The new one is ringed.
 
 [^monoid]: A monoid has a product with $(ab)c = a(bc)$ and an identity. Maps between monoids are asked to respect both.
+
+::live cat-iso/divisors
 
 :::pause
 If you know continuous maps: can a continuous map be one-to-one and reach everything, although the way back is not continuous?
@@ -133,9 +139,9 @@ Yes. [Wind the interval from $0$ to $1$, without its right end, around a circle.
 
 Is the real line the same as the interval of all numbers between $-1$ and $1$? [For someone who cares only about continuous maps, it is.](/read/dev.top.nearness.homeomorphism-tests.the-same-space) For someone who measures lengths, it is not, since in the interval no two points are $5$ apart. The question has no answer until it is said which maps are allowed. *An object does not know by itself what it is the same as.*
 
-The more is allowed, the more is the same. If all maps between sets are allowed, two finite sets are the same as soon as they have equally many elements. One can also go to places where the arrows are not maps. Take the integers, with one arrow from $a$ to $b$ if $a$ divides $b$, and no others. Then $a$ and $b$ are isomorphic when each divides the other, as $2$ and $-2$ do. And let the arrows be [matrices][^matrices]. Then an isomorphism is an invertible matrix, and it exists only from a number to itself.
+If more is allowed, more things may be the same, and never fewer. If all maps between sets are allowed, two finite sets are the same as soon as they have equally many elements. One can also go to places where the arrows are not maps. Take the integers, with one arrow from $a$ to $b$ if $a$ divides $b$, and no others. Then $a$ and $b$ are isomorphic when each divides the other, as $2$ and $-2$ do. And let the arrows be [matrices][^matrices]. Then an isomorphism is an invertible matrix, and it exists only from a number to itself.
 
-[^matrices]: The objects are the numbers $1, 2, 3, \dots$, an arrow from $m$ to $n$ is a table of real numbers with $n$ rows and $m$ columns, and composing is multiplying. That an [invertible matrix](/atom/lin.pivot.invertible) has as many rows as columns is a theorem of linear algebra.
+[^matrices]: The objects are the numbers $1, 2, 3, \dots$, an arrow from $m$ to $n$ is a table of real numbers with $n$ rows and $m$ columns, and composing is multiplying. An [invertible matrix](/atom/lin.pivot.invertible) is square by definition. That a table with $n$ rows and $m$ columns can satisfy the two equations only if $m = n$ is a theorem of linear algebra.
 
 What does one gain from an isomorphism? Arrows can be carried across. Let $f : A \to B$ be an isomorphism, and take any object $X$. An arrow $u : X \to A$ gives an arrow $f \circ u : X \to B$, and $f^{-1} \circ v$ leads back from $v : X \to B$ to an arrow $X \to A$. There and back nothing changes, by the two equations. So the arrows into $A$ [are matched one to one with the arrows into $B$][^matched], and in the same way the arrows out of them.
 

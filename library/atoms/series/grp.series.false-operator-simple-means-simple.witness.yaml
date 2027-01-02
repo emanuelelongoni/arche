@@ -13,3 +13,22 @@ source:
 refutes: grp.series.false-operator-simple-means-simple
 references:
 - grp.classification.order-up-to-7
+requires:
+- atom: grp.series.operator-group
+  capability: read
+  reason: '$V_4$ with the operator set $W=A_4$ acting by conjugation is a group with operators.'
+- atom: grp.series.operator-composition-series
+  capability: read
+  reason: The claim is about a $W$-simple group, so the definition of $W$-simplicity and of $W$-subgroups is used.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: '$V_4$ has three subgroups of order $2$, which are its only proper non-trivial subgroups.'
+- atom: grp.zoo.a4
+  capability: apply
+  reason: The $3$-cycle $t=(1\,2\,3)$ is an element of $A_4$, and $a,b,c$ are the named non-identity elements of its Klein four subgroup $V$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: '$V_4$ has proper non-trivial normal subgroups of order $2$, so it is not simple.'
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Conjugation by an element of $A_4$ gives an automorphism of $V_4$, so it qualifies as an operator on $V_4$.

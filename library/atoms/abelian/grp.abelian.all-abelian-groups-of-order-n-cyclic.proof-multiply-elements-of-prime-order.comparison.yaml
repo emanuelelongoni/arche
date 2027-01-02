@@ -2,10 +2,10 @@ id: grp.abelian.all-abelian-groups-of-order-n-cyclic.proof-multiply-elements-of-
 kind: comparison
 cluster: abelian
 status: draft
-body: '**Comparing the two proofs.** Proof A is one line once the count is known, and the count rests
-  on the whole structure theory. Proof B uses only Cauchy''s theorem for abelian groups and the order
+body: '**Comparing the two proofs.** The counting proof is one line once the count is known, and the count rests
+  on the whole structure theory. The generator proof uses only Cauchy''s theorem for abelian groups and the order
   of a product of commuting elements, and it shows more: it names a generator, and it names a non-cyclic
-  group of every non-squarefree order. Proof B''s first half is also the place where commutativity enters
+  group of every non-squarefree order. The generator proof''s first half is also the place where commutativity enters
   visibly: the product $g_1 \cdots g_k$ has the right order only because the $g_i$ commute, and in $S_3$
   a transposition times a $3$-cycle is again a transposition ([[grp.abelian.false-squarefree-order-cyclic-nonabelian]]).'
 source:
@@ -17,3 +17,16 @@ source_proof_group:
 - grp.abelian.all-abelian-groups-of-order-n-cyclic.proof-multiply-elements-of-prime-order
 references:
 - grp.abelian.false-squarefree-order-cyclic-nonabelian
+requires:
+- atom: grp.abelian.all-abelian-groups-of-order-n-cyclic.proof-from-the-count
+  capability: read
+  reason: The comparison starts from the counting proof and characterises it as one line once the count is known and as resting on the whole structure theory.
+- atom: grp.abelian.all-abelian-groups-of-order-n-cyclic.proof-multiply-elements-of-prime-order
+  capability: read
+  reason: The generator proof is the other proof compared, and the comparison describes its generator and its two ingredients.
+- atom: grp.abelian.cauchy-abelian
+  capability: read
+  reason: The comparison says that the generator proof uses Cauchy's theorem for abelian groups.
+- atom: grp.foundations.order-of-several-commuting-product
+  capability: read
+  reason: The comparison quotes the order of a product of commuting elements and uses it to explain why the product of those commuting elements has the required order.

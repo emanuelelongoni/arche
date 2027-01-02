@@ -18,3 +18,13 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $C_m \times C_n$ and the products in (d) are direct products whose elements and generating sets are read coordinatewise.
+- atom: grp.abelian.minimal-number-of-generators
+  capability: read
+  reason: The quantity $d(C_m \times C_n)$ is the least number of generators from this definition.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors $C_m$ and $C_n$ are cyclic groups, so the reader needs the definition of a cyclic group and of its generator.

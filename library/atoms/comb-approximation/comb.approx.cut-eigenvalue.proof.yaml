@@ -1,0 +1,59 @@
+id: comb.approx.cut-eigenvalue.proof
+kind: proof
+cluster: comb-approximation
+status: draft
+title: Look at one coordinate at a time
+gist: The value of the vectors is a sum over the coordinates, and each coordinate gives a vector to which the eigenvalue
+  applies.
+body: |-
+  *Step 1.* For $c\in\mathbb R^n$, with a coordinate $c_x$ for each vertex, $c^{\mathsf T}Lc=\sum_{xy\in E}w_{xy}(c_x-c_y)^2\le\lambda|c|^2$. Multiply out: the square $c_x^2$ gets the weights of all edges at $x$, and each edge gives $-2w_{xy}c_xc_y$. The inequality holds since $L$ is symmetric. In an orthonormal basis of eigenvectors the form is a sum of squares with the eigenvalues as factors.
+
+  *Step 2.* We have $\sigma(G)\le\frac{n\lambda}4$. Let $v_x$ be unit vectors with $W(v)=\sigma(G)$. As $|v_x-v_y|^2=2-2\langle v_x,v_y\rangle$, we have $\frac{1-\langle v_x,v_y\rangle}2=\frac14|v_x-v_y|^2$. For $1\le i\le n$ let $c_i\in\mathbb R^n$ have the $i$-th coordinate of $v_x$ at the place $x$. By the first step
+  $$W(v)=\frac14\sum_{i=1}^n\sum_{xy\in E}w_{xy}\bigl((c_i)_x-(c_i)_y\bigr)^2\le\frac\lambda4\sum_{i=1}^n|c_i|^2=\frac\lambda4\sum_x|v_x|^2=\frac{n\lambda}4.$$
+  With $\operatorname{mc}(G)\le\sigma(G)$ from [[comb.approx.goemans-williamson]] this is the claim.
+
+  *Step 3.* For the pentagon the bound is attained. The vectors $(1,\zeta,\zeta^2,\zeta^3,\zeta^4)$ with $\zeta^5=1$ are eigenvectors of $L$ over $\mathbb C$ with the eigenvalues $2-\zeta-\zeta^{-1}$, and these five vectors form a basis. So the eigenvalues are $2-2\cos\frac{2\pi k}5$ for $0\le k\le4$. The largest one is $2-2\cos\frac{4\pi}5=2+\frac{1+\sqrt5}2=\frac{5+\sqrt5}2$. The bound is $\frac54\cdot\frac{5+\sqrt5}2=\frac{25+5\sqrt5}8$. By [[comb.approx.eg-pentagon]] this value is reached by unit vectors in a plane, and one can add three coordinates $0$.
+
+  *Step 4.* If any two of $n\ge2$ vertices are joined by an edge of weight $1$, then $\lambda=n$. Here $Lc=nc-(\sum_xc_x)(1,\ldots,1)$. So $L$ is $0$ on the multiples of $(1,\ldots,1)$ and multiplies the vectors with the sum $0$ by $n$. The bound is $\frac{n^2}4$. For even $n$ two halves give $\frac n2\cdot\frac n2$ separated edges. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: comb.approx.cut-eigenvalue
+requires:
+- atom: comb.approx.goemans-williamson
+  capability: apply
+  reason: The first inequality is part (a) there.
+- atom: comb.spectra.laplace
+  capability: read
+  reason: The same formula for the quadratic form, there with all weights $1$.
+- atom: comb.approx.eg-pentagon
+  capability: apply
+  reason: Five unit vectors with the value $\frac{25+5\sqrt5}8$.
+steps:
+- id: s1
+  output: For $c\in\mathbb R^n$, with a coordinate $c_x$ for each vertex, $c^{\mathsf T}Lc=\sum_{xy\in E}w_{xy}(c_x-c_y)^2\le\lambda|c|^2$.
+  title: The quadratic form
+- id: s2
+  output: We have $\sigma(G)\le\frac{n\lambda}4$.
+  title: The sum over the coordinates
+  after:
+  - s1
+- id: s3
+  output: For the pentagon the bound is attained.
+  title: The pentagon
+  after:
+  - s2
+- id: s4
+  output: If any two of $n\ge2$ vertices are joined by an edge of weight $1$, then $\lambda=n$.
+  title: All pairs joined
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N13NearlyBest/CutEigenvalue.lean
+  declaration: Arche.Lessons.Next.N13NearlyBest.CutEigenvalue.cut_eigenvalue
+  scope: 'mc(G) ≤ σ(G) ≤ nλ/4 for all finite graphs with weights ≥ 0, where λ is the largest real eigenvalue of
+    L (it exists), and both examples: the pentagon with λ = (5+√5)/2 and σ = (25+5√5)/8, and all pairs joined with
+    λ = n, n(n−1)/2 edges, no cut above n²/4, and halves for even n. The steps are those of the prose; for the pentagon
+    the five vectors of powers of ζ form a basis by the Vandermonde determinant, and an eigenvector for the largest
+    eigenvalue is given by the cosines of 4πx/5.'

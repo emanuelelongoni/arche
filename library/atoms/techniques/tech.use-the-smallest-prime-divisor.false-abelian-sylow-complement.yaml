@@ -18,3 +18,16 @@ source:
   last: 214
 references:
 - grp.extensions.false-smallest-prime-abelian-sylow
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Both false statements concern a Sylow subgroup and what its being abelian or cyclic would imply.
+- atom: grp.extensions.normal-p-complement
+  capability: read
+  reason: The claim asserted is that such a Sylow subgroup has a normal $p$-complement.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The second false assertion drops the word smallest and allows a cyclic Sylow subgroup for any prime.
+- atom: grp.zoo.a4
+  capability: apply
+  reason: 'The first witness uses $A_4$ with $p=2$: the Sylow $2$-subgroup $V_4$ is abelian and the four subgroups of order $3$ exclude a normal $2$-complement.'

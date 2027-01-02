@@ -16,3 +16,25 @@ source:
   last: 442
 references:
 - grp.zoo.cn-generators
+requires:
+- atom: grp.zoo.cn
+  capability: read
+  reason: The example computes in $\mathbb{Z}/6$ as the cyclic group of order $6$.
+- atom: grp.zoo.cn-generators
+  capability: apply
+  reason: The table of element orders and the generators $1$ and $5$ come from the theorem on orders and generators in $\mathbb{Z}/n$.
+- atom: grp.zoo.cn-subgroup-lattice
+  capability: apply
+  reason: It gives the four subgroups one for each divisor $1,2,3,6$.
+- atom: grp.zoo.cn-quotients
+  capability: apply
+  reason: It makes the quotients by $\lbrace0,3\rbrace$ and $\lbrace0,2,4\rbrace$ cyclic of orders $3$ and $2$.
+- atom: grp.zoo.cn-automorphisms
+  capability: apply
+  reason: The two automorphisms are read off as $x\mapsto x$ and $x\mapsto5x=-x$.
+- atom: grp.products.internal-direct-product
+  capability: recognise
+  reason: The subgroups $\lbrace0,3\rbrace$ and $\lbrace0,2,4\rbrace$ meet in $0$ and generate $\mathbb{Z}/6$, so the internal direct product criterion gives the final isomorphism.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The notation $\varphi(1)=1$, $\varphi(2)=1$, $\varphi(3)=2$ and $\varphi(6)=2$ is Euler's function.

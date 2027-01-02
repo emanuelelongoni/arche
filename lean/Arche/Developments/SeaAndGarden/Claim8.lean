@@ -159,6 +159,57 @@ theorem common_point {n : ℕ} {P : Fin (n + 2) → Fin n → ℝ} {c : Fin (n +
     · rw [← Finset.sum_div, Finset.sum_neg_distrib, ← eq_neg_of_add_eq_zero_left h1, div_self hs.ne']
     · exact subset_convexHull ℝ _ ⟨i, (Finset.mem_filter.1 hi).2, rfl⟩
 
+/-- There are `n + 1` points of `ℝⁿ` that lie in no smaller flat. -/
+theorem exists_frame (n : ℕ) : ∃ P : Fin (n + 1) → Fin n → ℝ, AffineIndependent ℝ P := by
+  obtain ⟨b⟩ := AffineBasis.exists_affineBasis_of_finiteDimensional (ι := Fin (n + 1)) (k := ℝ)
+    (P := Fin n → ℝ) (by simp)
+  exact ⟨b, b.ind⟩
+
+/-- Part 3: the machine can succeed for `n + 1` such points and every marking with both colours. -/
+theorem good_marking {n : ℕ} {P : Fin (n + 1) → Fin n → ℝ} (hP : AffineIndependent ℝ P)
+    {blue : Set (Fin (n + 1))} (nb : blue.Nonempty) (nr : blueᶜ.Nonempty) :
+    Succeeds (P '' blueᶜ) (P '' blue) := by
+  obtain ⟨f, -, h1, h2⟩ := frame_function hP blue
+  refine ⟨f, ?_, ?_, ?_⟩
+  · obtain ⟨i, hi⟩ := nb
+    obtain ⟨j, hj⟩ := nr
+    exact ⟨P i, P j, by rw [h1 i hi, h2 j hj]; norm_num⟩
+  · rintro _ ⟨i, hi, rfl⟩
+    rw [h2 i hi]; norm_num
+  · rintro _ ⟨i, hi, rfl⟩
+    rw [h1 i hi]; norm_num
+
+/-- Part 4: a marking of `n + 2` points for which the machine cannot succeed. -/
+theorem bad_marking {n : ℕ} (P : Fin (n + 2) → Fin n → ℝ) :
+    ∃ blue : Set (Fin (n + 2)), blue.Nonempty ∧ blueᶜ.Nonempty ∧
+      (convexHull ℝ (P '' blueᶜ) ∩ convexHull ℝ (P '' blue)).Nonempty ∧
+      ¬ Succeeds (P '' blueᶜ) (P '' blue) := by
+  obtain ⟨c, h0, h1, h2⟩ := exists_relation P
+  have key : {i | c i < 0} ⊆ {i | 0 < c i}ᶜ := fun i hi =>
+    not_lt.2 (le_of_lt (show c i < 0 from hi))
+  obtain ⟨⟨p, hp⟩, ⟨q, hq⟩, -, -, m1, m2⟩ := common_point h0 h1 h2
+  have ne : (convexHull ℝ (P '' {i | 0 < c i}ᶜᶜ) ∩
+      convexHull ℝ (P '' {i | 0 < c i}ᶜ)).Nonempty :=
+    ⟨_, by rwa [compl_compl], convexHull_mono (image_mono key) m2⟩
+  refine ⟨{i | 0 < c i}ᶜ, ⟨q, key hq⟩, ⟨p, by simpa using hp⟩, ne, ?_⟩
+  rintro ⟨f, -, hR, hB⟩
+  exact ne.ne_empty (hulls_disjoint f hR hB).2.2
+
+/-- One can mark longer lists so that the machine cannot succeed, too: mark `n + 2` of the points in this way and the others red. -/
+theorem longer {n m : ℕ} (hm : n + 2 ≤ m) (P : Fin m → Fin n → ℝ) :
+    ∃ blue : Set (Fin m), blue.Nonempty ∧ blueᶜ.Nonempty ∧
+      ¬ Succeeds (P '' blueᶜ) (P '' blue) := by
+  have hi := Fin.castLE_injective hm
+  obtain ⟨blue, nb, ⟨r, hr⟩, -, hs⟩ := bad_marking (P ∘ Fin.castLE hm)
+  refine ⟨Fin.castLE hm '' blue, nb.image _, ⟨Fin.castLE hm r, fun h' => hr ?_⟩, ?_⟩
+  · exact hi.mem_set_image.1 h'
+  · rintro ⟨f, hf, h1, h2⟩
+    refine hs ⟨f, hf, ?_, ?_⟩
+    · rintro _ ⟨i, hib, rfl⟩
+      exact h1 _ ⟨_, fun h' => hib (hi.mem_set_image.1 h'), rfl⟩
+    · rintro _ ⟨i, hib, rfl⟩
+      exact h2 _ ⟨_, ⟨i, hib, rfl⟩, rfl⟩
+
 open Classical in
 /-- The claim `m8`. -/
 theorem certificate (n : ℕ) :
@@ -183,7 +234,7 @@ theorem certificate (n : ℕ) :
         -- and the machine can succeed
         Succeeds (P '' blueᶜ) (P '' blue)) ∧
     -- 4. any `n + 2` points of `ℝⁿ` satisfy a relation, ...
-    ∀ P : Fin (n + 2) → Fin n → ℝ,
+    (∀ P : Fin (n + 2) → Fin n → ℝ,
       (∃ c : Fin (n + 2) → ℝ, c ≠ 0 ∧ ∑ i, c i = 0 ∧ ∑ i, c i • P i = 0) ∧
       -- ... for each relation both signs occur, and the point of the solution is in both hulls,
       (∀ c : Fin (n + 2) → ℝ, c ≠ 0 → ∑ i, c i = 0 → ∑ i, c i • P i = 0 →
@@ -195,9 +246,17 @@ theorem certificate (n : ℕ) :
       -- and so there is a marking with both colours for which the machine cannot succeed
       ∃ blue : Set (Fin (n + 2)), blue.Nonempty ∧ blueᶜ.Nonempty ∧
         (convexHull ℝ (P '' blueᶜ) ∩ convexHull ℝ (P '' blue)).Nonempty ∧
-        ¬ Succeeds (P '' blueᶜ) (P '' blue) := by
+        ¬ Succeeds (P '' blueᶜ) (P '' blue)) ∧
+    -- for every list of more than `n + 1` points some marking with both colours fails, ...
+    (∀ m : ℕ, n + 2 ≤ m → ∀ P : Fin m → Fin n → ℝ, ∃ blue : Set (Fin m), blue.Nonempty ∧
+      blueᶜ.Nonempty ∧ ¬ Succeeds (P '' blueᶜ) (P '' blue)) ∧
+    -- ... and `n + 1` is the largest number of points for which there is a list of so many points,
+    -- all different, where the machine can succeed for every marking with both colours
+    IsGreatest {m : ℕ | ∃ P : Fin m → Fin n → ℝ, Function.Injective P ∧
+      ∀ blue : Set (Fin m), blue.Nonempty → blueᶜ.Nonempty →
+        Succeeds (P '' blueᶜ) (P '' blue)} (n + 1) := by
   refine ⟨fun R B => succeeds_iff, ⟨square.1, square.2, ?_⟩, span_iff, fun P hP =>
-    ⟨fun Q => ?_, fun blue nb nr => ?_⟩, fun P => ?_⟩
+    ⟨fun Q => ?_, fun blue nb nr => ?_⟩, fun P => ?_, fun m => longer, ?_, ?_⟩
   · rintro ⟨f, -, hR, hB⟩
     exact (hulls_disjoint f hR hB).2.2.le square
   · let b : AffineBasis (Fin (n + 1)) ℝ (Fin n → ℝ) := ⟨P, hP, (span_iff P).2 hP⟩
@@ -208,26 +267,16 @@ theorem certificate (n : ℕ) :
     rw [← Finset.affineCombination_eq_linear_combination _ P l h1]
     exact (b.coord_apply_combination_of_mem (Finset.mem_univ i) h1).symm
   · obtain ⟨f, hf, h1, h2⟩ := frame_function hP blue
-    refine ⟨⟨f, hf, h1, h2⟩, f, ?_, ?_, ?_⟩
-    · obtain ⟨i, hi⟩ := nb
-      obtain ⟨j, hj⟩ := nr
-      exact ⟨P i, P j, by rw [h1 i hi, h2 j hj]; norm_num⟩
-    · rintro _ ⟨i, hi, rfl⟩
-      rw [h2 i hi]; norm_num
-    · rintro _ ⟨i, hi, rfl⟩
-      rw [h1 i hi]; norm_num
-  · have key : ∀ c : Fin (n + 2) → ℝ, {i | c i < 0} ⊆ {i | 0 < c i}ᶜ := fun c i hi =>
-      not_lt.2 (le_of_lt (show c i < 0 from hi))
-    refine ⟨exists_relation P, fun c h0 h1 h2 => ?_, ?_⟩
-    · obtain ⟨a, b, s, e, m1, m2⟩ := common_point h0 h1 h2
-      exact ⟨a, b, s, e, m1, convexHull_mono (image_mono (key c)) m2⟩
-    · obtain ⟨c, h0, h1, h2⟩ := exists_relation P
-      obtain ⟨⟨p, hp⟩, ⟨q, hq⟩, -, -, m1, m2⟩ := common_point h0 h1 h2
-      have ne : (convexHull ℝ (P '' {i | 0 < c i}ᶜᶜ) ∩
-          convexHull ℝ (P '' {i | 0 < c i}ᶜ)).Nonempty :=
-        ⟨_, by rwa [compl_compl], convexHull_mono (image_mono (key c)) m2⟩
-      refine ⟨{i | 0 < c i}ᶜ, ⟨q, key c hq⟩, ⟨p, by simpa using hp⟩, ne, ?_⟩
-      rintro ⟨f, -, hR, hB⟩
-      exact ne.ne_empty (hulls_disjoint f hR hB).2.2
+    exact ⟨⟨f, hf, h1, h2⟩, good_marking hP nb nr⟩
+  · refine ⟨exists_relation P, fun c h0 h1 h2 => ?_, bad_marking P⟩
+    obtain ⟨a, b, s, e, m1, m2⟩ := common_point h0 h1 h2
+    exact ⟨a, b, s, e, m1, convexHull_mono (image_mono fun i hi =>
+    not_lt.2 (le_of_lt (show c i < 0 from hi))) m2⟩
+  · obtain ⟨P, hP⟩ := exists_frame n
+    exact ⟨P, hP.injective, fun blue => good_marking hP⟩
+  · rintro m ⟨P, -, h⟩
+    by_contra hm
+    obtain ⟨blue, nb, nr, hs⟩ := longer (by omega) P
+    exact hs (h blue nb nr)
 
 end Arche.Developments.SeaAndGarden.Claim8

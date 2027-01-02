@@ -21,11 +21,11 @@ source:
 solves: x.grp.cosets.dedekind-law.04
 techniques:
 - atom: tech.drop-a-hypothesis
-  citation: '[[tech.drop-a-hypothesis]], in (b); [[tech.search-the-small-groups-first]], for the witnesses
-    in $S_3$, $V_4$ and $D_4$.'
+  citation: '[[tech.drop-a-hypothesis]], in (b); [[tech.search-the-small-groups-first]], for the witnesses in $S_3$,
+    $V_4$ and $D_4$.'
 - atom: tech.search-the-small-groups-first
-  citation: '[[tech.drop-a-hypothesis]], in (b); [[tech.search-the-small-groups-first]], for the witnesses
-    in $S_3$, $V_4$ and $D_4$.'
+  citation: '[[tech.drop-a-hypothesis]], in (b); [[tech.search-the-small-groups-first]], for the witnesses in $S_3$,
+    $V_4$ and $D_4$.'
 references:
 - grp.cosets.dedekind-law
 - grp.cosets.eg-pentagon-in-d4
@@ -37,11 +37,11 @@ references:
 - tech.search-the-small-groups-first
 annotations:
   technique_note:
-  - '[[tech.drop-a-hypothesis]], in (b); [[tech.search-the-small-groups-first]], for the witnesses in
-    $S_3$, $V_4$ and $D_4$.'
+  - '[[tech.drop-a-hypothesis]], in (b); [[tech.search-the-small-groups-first]], for the witnesses in $S_3$, $V_4$
+    and $D_4$.'
   related_uses:
-  - '[[grp.cosets.false-product-is-subgroup]], which (e) extends; [[grp.order.lattice-inequalities]],
-    where (d) appears as the distributive inequality for lattices.'
+  - '[[grp.cosets.false-product-is-subgroup]], which (e) extends; [[grp.order.lattice-inequalities]], where (d)
+    appears as the distributive inequality for lattices.'
 requires:
 - atom: grp.zoo.v4
   capability: read
@@ -49,3 +49,8 @@ requires:
 - atom: grp.cosets.eg-pentagon-in-d4
   capability: apply
   reason: The subgroups of D_4 used as the witness for (e).
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B52.lean
+  declaration: Arche.Lessons.Sol.L1.B52.dedekind04
+  scope: All five verdicts, the true ones for every group and the false ones by witnesses in S_3, the Klein four
+    group and the dihedral group of order 8.

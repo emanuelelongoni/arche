@@ -28,6 +28,31 @@ references:
 - grp.sylow.order-pqr
 - tech.compare-sizes-to-force-equality
 - tech.use-the-smallest-prime-divisor
+requires:
+- atom: grp.sylow.order-pqr
+  capability: apply
+  reason: Existence of a subgroup of order $qr$, normality of the subgroup of order $r$, and the product $QR$ are taken from the theorem on groups of order $pqr$.
+- atom: grp.actions.smallest-prime-index
+  capability: apply
+  reason: Normality of a subgroup of order $qr$ follows because its index is $p$, the smallest prime dividing $pqr$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Subgroups of orders $q$ and $r$ inside $H$ are produced by Cauchy's theorem.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The proof uses the defining stability under conjugation of a normal subgroup when it says that a normal $H$ contains all conjugates of its Sylow subgroups.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: A normal subgroup containing one Sylow $q$-subgroup or $r$-subgroup contains all of them by conjugacy of Sylow subgroups.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Calling the order-$q$ and order-$r$ subgroups of $G$ Sylow subgroups uses the definition of a Sylow $p$-subgroup.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient groups $N_2/N_1$ and $G/N_2$, whose orders are $q$ and $p$, use the quotient construction and its index formula.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The orders $q$ and $p$ of those quotients follow by Lagrange's theorem for $N_1<N_2$ and $N_2<G$.
 annotations:
   technique_note:
   - '[[tech.use-the-smallest-prime-divisor]], [[tech.compare-sizes-to-force-equality]].'

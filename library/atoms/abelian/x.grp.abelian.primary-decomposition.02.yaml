@@ -16,3 +16,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.units-mod-n
+  capability: read
+  reason: The group $A$ is the group of units modulo $35$ under multiplication.
+- atom: grp.abelian.primary-component
+  capability: read
+  reason: Parts (a) and (b) ask for the primary components $A_2$ and $A_3$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (b) asks for the orders of $a$ and $b$.

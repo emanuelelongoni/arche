@@ -22,6 +22,19 @@ source:
   original: true
 references: []
 proves: top.compact.ultrafilter
+techniques:
+- atom: tech.take-a-maximal-object-by-zorn
+  citation: A maximal proper filter containing $\mathcal F$ is taken. If $A$ meets all its sets, $A$ could be added,
+    so $A$ already belongs to it. Otherwise the complement of $A$ belongs to it.
+  distance: 1
+  span:
+  - s1
+- atom: tech.finitely-many-choices-suffice
+  citation: If an ultrafilter had no limit, each point would have an open set $U_x$ whose complement is in the ultrafilter.
+    Finitely many $U_x$ cover $X$, and their complements would have the empty set as intersection.
+  distance: 2
+  span:
+  - s2
 requires:
 - atom: grp.order.zorn
   capability: apply

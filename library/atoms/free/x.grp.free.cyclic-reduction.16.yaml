@@ -14,3 +14,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The question is stated for words $x,y,z$ over an alphabet and uses concatenation in $xz=zy$.
+- atom: grp.free.cyclically-reduced-word
+  capability: read
+  reason: The last sentence asserts that $y$ is a rotation of $x$, and that entry defines the rotations of a word as the words $qp$ for which $w=pq$.

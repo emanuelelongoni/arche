@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The classes $2, 3, 4, 5$ and $12$ are elements of the group $(\mathbb{Z}/13)^\times$ of invertible classes modulo $13$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question asks for the order of each of the listed classes in the group.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The second task is to decide which classes generate the whole group $(\mathbb{Z}/13)^\times$.

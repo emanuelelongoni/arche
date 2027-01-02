@@ -1,0 +1,29 @@
+id: x.top.sheets.cone
+kind: problem
+cluster: top-sheets
+status: draft
+title: A tent over shrinking rings
+gist: Over shrinking rings one can put a tent, and then the space is simply connected although small neighbourhoods
+  are not.
+body: |-
+  Let $H$ be the union of the circles $C_m$ in the plane with the centres $(\frac1m,0)$ and the radii $\frac1m$, $m\ge1$. Let $Z$ be the space that one gets from $H\times[0,1]$ by identifying all points $(x,1)$ to one point, the tip.
+
+  (a) Show that $Z$ is simply connected. Conclude that every point of $Z$ has a neighbourhood whose loops can be contracted in $Z$.
+
+  (b) Show that the point $(0,0)\in Z$, where the first $0$ is the point $(0,0)$ of the plane, has a neighbourhood $N$ such that no neighbourhood of the point inside $N$ is simply connected.
+
+  (c) How many coverings with a nonempty path connected space above does $Z$ have, up to isomorphism?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.coverings.universal
+  capability: read
+  reason: The condition on small loops.
+exercises:
+- atom: top.sheets.false-universal.witness
+  capability: apply
+- atom: top.coverings.fibre-action
+  capability: apply
+cue: hinted

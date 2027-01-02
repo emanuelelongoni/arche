@@ -21,3 +21,19 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis that $H$ has index $2$ uses the number of left cosets, which is why the two cosets can only be $H$ and $G \setminus H$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The proof sentences compare the left coset $gH$ and the right coset $Hg$ of $H$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion $gHg^{-1}=H$ for every $g \in G$ is the normality condition that the proof is aiming at.
+- atom: grp.homs.canonical-projection
+  capability: read
+  reason: One candidate sentence names the quotient map $G \to G/H$ and speaks of its kernel.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The sentence about every element outside $H$ having order $2$ concerns the order of an element of the group.

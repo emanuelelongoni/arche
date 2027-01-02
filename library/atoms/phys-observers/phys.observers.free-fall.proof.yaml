@@ -1,0 +1,51 @@
+id: phys.observers.free-fall.proof
+kind: proof
+cluster: phys-observers
+status: draft
+title: Exchange the two times
+gist: The time t and the time h may be exchanged, and this fixes the velocity.
+body: |-
+  *The argument*
+
+  *Step 1.* The left side $s(t+h)$ does not change when $t$ and $h$ are exchanged. So $h\,v(t)=t\,v(h)$ for all $t,h\ge0$. With $h=1$ and $c=\frac12v(1)$ we get $v(t)=2t\,c$.
+
+  *Step 2.* Let $r(t)=s(t)-t^2c$. Then
+  $$r(t+h)=s(t)+2th\,c+s(h)-(t+h)^2c=r(t)+r(h).$$
+  Moreover $\frac{r(h)}h=\frac{s(h)}h-hc\to0$ for $h\to0$.
+
+  *Step 3.* Let $t>0$. By Step 2 $r(t)=n\,r(\frac tn)$ for all integers $n\ge1$. So
+  $$r(t)=t\cdot\frac{r(t/n)}{t/n}\to0\qquad(n\to\infty),$$
+  and $r(t)=0$. For $t=0$ the equation $r(0)=r(0)+r(0)$ gives $r(0)=0$. Hence $s(t)=t^2c$. Since $c=s(1)$, there is only one such $c$.
+
+  *Step 4.* Conversely $(t+h)^2c=t^2c+h\cdot2tc+h^2c$, and $\frac{h^2c}h=hc\to0$. $\blacksquare$
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+proves: phys.observers.free-fall
+requires: []
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $v(t)=2t\,c$.
+  title: The velocity
+- id: s2
+  output: $r(t+h)=r(t)+r(h)$.
+  title: What is left is additive
+  after:
+  - s1
+- id: s3
+  output: $r(t)=0$.
+  title: What is left is nothing
+  after:
+  - s2
+- id: s4
+  output: These functions have the properties.
+  title: The converse
+lean:
+  path: lean/Arche/Lessons/Physics/Frames.lean
+  declaration: Arche.Lessons.Physics.Frames.free_fall
+  scope: Existence and uniqueness of c and the converse, by exchanging t and h, subtracting t² c and showing that the
+    additive rest is 0 along t/n. Functions on [0, ∞) are functions on ℝ of which only the values at t ≥ 0 are used.

@@ -1,0 +1,194 @@
+owner: ring.crt.preimage
+piles:
+- name: occur
+  title: Does the pair occur?
+  show: 3
+  place: after the table of handles
+  note: '*Look for a clash.* Two conditions can contradict each other only through something that both of them know. What
+    do the remainders modulo $8$ and modulo $12$ both know about a number?'
+  items:
+  - id: ring.crt.preimage/which-pairs
+    marks: {purpose: does-it-occur, capability: recognise, about: [ring.crt.preimage, ring.crt.image], needs: [], world: integers,
+      load: 2, belief: Two conditions with a common divisor never fit together.}
+    form: choice
+    many: true
+    question: For which of these is there an integer $x$ with both remainders?
+    options:
+    - $1$ modulo $4$ and $3$ modulo $6$
+    - $1$ modulo $4$ and $2$ modulo $6$
+    - $5$ modulo $7$ and $0$ modulo $9$
+    - $2$ modulo $6$ and $5$ modulo $9$
+    - $3$ modulo $8$ and $6$ modulo $12$
+    notes:
+    - ''
+    - The first says that $x$ is odd, the second that $x$ is even.
+    - ''
+    - ''
+    - The first says that $x$ is odd, the second that $x$ is even.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: If a number $d$ divides both moduli, both conditions prescribe the remainder modulo $d$, and the two must
+      agree. The other three pairs occur, for example for $x = 9$, $x = 54$ and $x = 14$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoRemainders.lean
+      declaration: Arche.Drills.Items.TwoRemainders.which_pairs
+      scope: The options 0, 2 and 3 have the solutions 9, 54 and 14, and the options 1 and 4 have none, with the clash of
+        odd and even from the notes. For all integers the two conditions have a common solution exactly when the prescribed
+        remainders agree modulo the greatest common divisor.
+  - id: ring.crt.preimage/find-the-handles
+    marks: {purpose: build-the-handles, capability: apply, about: [ring.crt.preimage], needs: [], world: integers, load: 2,
+      belief: One must try all numbers.}
+    form: numbers
+    question: All numbers are to be taken from $0, \dots, 27$.
+    rows:
+    - the number that is $1$ modulo $4$ and $0$ modulo $7$
+    - the number that is $0$ modulo $4$ and $1$ modulo $7$
+    - the number that is $3$ modulo $4$ and $5$ modulo $7$
+    answer:
+    - 21
+    - 8
+    - 19
+    explanation: Among the multiples $0, 7, 14, 21$ of $7$ only $21$ leaves $1$ modulo $4$. Among the multiples of $4$ only
+      $8$ leaves $1$ modulo $7$. Then $3 \cdot 21 + 5 \cdot 8 = 103$, and $103 - 3 \cdot 28 = 19$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoRemainders.lean
+      declaration: Arche.Drills.Items.TwoRemainders.find_the_handles
+      scope: Among 0, …, 27 exactly 21, 8 and 19 have the three pairs of remainders. The list of multiples of 7 and the
+        calculation of 19 from the handles are checked too.
+  - id: ring.crt.preimage/integer-polynomial
+    marks: {purpose: does-it-occur, capability: apply, about: [ring.crt.preimage, ring.crt.values-at-one-and-minus-one],
+      needs: [], world: polynomials, load: 3, belief: Two values of a polynomial can always be prescribed.}
+    form: yesno
+    question: Is there a polynomial $f$ with integer coefficients, $f(1) = 1$ and $f(-1) = 0$?
+    answer: false
+    explanation: 'The powers of $1$ and of $-1$ are all odd. So $f(1)$ and $f(-1)$ are both even or both odd, according
+      to the sum of the coefficients. With rational coefficients there is one: $\tfrac12(1 + X)$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoRemainders.lean
+      declaration: Arche.Drills.Items.TwoRemainders.integer_polynomial
+      scope: No polynomial with integer coefficients has the values 1 at 1 and 0 at −1. For every such polynomial both values
+        are even exactly when the sum of the coefficients is even. The rational polynomial (1 + X)/2 has the two values.
+- name: columns
+  title: Calculate in two columns
+  show: 3
+  place: after the claim on the roots of one
+  note: '*Go down, and come back once.* Do the whole calculation modulo each of the coprime factors. Only the last pair
+    has to be put together.'
+  items:
+  - id: ring.crt.preimage/large-power
+    marks: {purpose: solve-in-parts, capability: apply, about: [ring.crt.preimage], needs: [], world: integers, load: 2,
+      belief: For the remainder of a large power one needs the power.}
+    form: numbers
+    question: What is the remainder of $2^{99}$?
+    rows:
+    - modulo $3$
+    - modulo $5$
+    - modulo $15$
+    answer:
+    - 2
+    - 3
+    - 8
+    explanation: Modulo $3$ the number $2$ is $-1$, and $99$ is odd. Modulo $5$ we have $2^4 = 16$, so $1$, and $99 = 4
+      \cdot 24 + 3$. So the remainder is that of $2^3$. Then $10 \cdot 2 + 6 \cdot 3 = 38$, and $38 - 30 = 8$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoRemainders.lean
+      declaration: Arche.Drills.Items.TwoRemainders.large_power
+      scope: The remainders of 2^99 modulo 3, 5 and 15 are 2, 3 and 8, and the steps of the explanation are checked.
+  - id: ring.crt.preimage/count-roots
+    marks: {purpose: solve-in-parts, capability: apply, about: [ring.crt.preimage], needs: [], world: integers, load: 2,
+      belief: An equation of degree two has at most two solutions.}
+    form: numbers
+    question: How many of the numbers $0, \dots, n - 1$ satisfy $x^2 = x$ modulo $n$?
+    rows:
+    - $n = 15$
+    - $n = 30$
+    - $n = 9$
+    answer:
+    - 4
+    - 8
+    - 2
+    explanation: Modulo a prime number only $0$ and $1$ satisfy $x(x - 1) = 0$. So there are $2 \cdot 2$ modulo $15$ and
+      $2 \cdot 2 \cdot 2$ modulo $30$. The number $9$ is not a product of coprime smaller ones. Of $x$ and $x - 1$ only
+      one can be divisible by $3$, so $9$ divides one of them.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoRemainders.lean
+      declaration: Arche.Drills.Items.TwoRemainders.count_roots
+      scope: 'The numbers of solutions of x² = x modulo 15, 30 and 9 are 4, 8 and 2. The reasons are proved too: 0 and 1
+        are the only solutions modulo a prime, the numbers of solutions multiply for coprime moduli, 9 is not a product
+        of coprime smaller numbers, and if 9 divides x(x − 1) it divides x or x − 1.'
+  - id: ring.crt.preimage/sixty
+    marks: {purpose: intersection-or-product, capability: explain, about: [ring.crt.preimage], needs: [], world: integers,
+      load: 2, belief: 'What two numbers divide, their product divides.'}
+    form: fault
+    question: 'Someone claims: *if $x$ and $y$ have the same remainder modulo $6$ and the same remainder modulo $10$, they
+      have the same remainder modulo $60$.* Which is the first line of the argument that does not follow?'
+    lines:
+    - The difference $x - y$ is divisible by $6$ and by $10$.
+    - So it is divisible by $6 \cdot 10 = 60$.
+    - So $x$ and $y$ have the same remainder modulo $60$.
+    answer: 1
+    explanation: $30$ is divisible by $6$ and by $10$, and not by $60$. So $0$ and $30$ are a counterexample. What follows
+      is that the least common multiple $30$ divides $x - y$. It is the product only if the two numbers are coprime.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoRemainders.lean
+      declaration: Arche.Drills.Items.TwoRemainders.sixty
+      scope: The first line follows from the assumption and the third from the second. The second does not follow from the
+        first, and 0 and 30 refute the claim. What follows is divisibility by 30, and for positive numbers the least common
+        multiple is the product exactly when they are coprime.
+- name: change
+  title: More conditions
+  show: 2
+  place: after the claim on infinitely many conditions
+  note: '*Two at a time.* For finitely many conditions on integers it is enough to look at each two of them. With infinitely
+    many, ask what a solution would have to be.'
+  items:
+  - id: ring.crt.preimage/three-moduli
+    marks: {purpose: does-it-occur, capability: apply, about: [ring.crt.preimage], needs: [], world: integers, load: 3,
+      belief: 'If no prime divides all the moduli, the remainders are free.'}
+    form: choice
+    many: true
+    question: The moduli are $6$, $10$ and $15$, in this order. For which prescribed remainders is there an integer?
+    options:
+    - $1, 1, 1$
+    - $1, 3, 13$
+    - $1, 2, 7$
+    - $0, 0, 5$
+    notes:
+    - ''
+    - ''
+    - One of them says odd and one says even.
+    - $0$ modulo $6$ is $0$ modulo $3$, and $5$ modulo $15$ is $2$ modulo $3$.
+    answer:
+    - 0
+    - 1
+    explanation: The first is fulfilled by $1$, the second by $13$. In the third the first two contradict each other modulo
+      $2$. In the fourth the first and the third contradict each other modulo $3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoRemainders.lean
+      declaration: Arche.Drills.Items.TwoRemainders.three_moduli
+      scope: The numbers 1 and 13 solve the first two options. The last two have no solution, with the clashes modulo 2
+        and modulo 3 that the notes name.
+  - id: ring.crt.preimage/one-for-each-prime
+    marks: {purpose: infinitely-many, capability: explain, about: [ring.crt.preimage], needs: [], world: integers, load: 3,
+      belief: What holds for any finite number of conditions holds for all of them.}
+    form: yesno
+    question: For each prime number $p$ let the remainder $1$ modulo $p$ be prescribed, except for $p = 2$, where it is
+      to be $0$. Is there an integer with all these remainders?
+    answer: false
+    explanation: Such an $x$ would have $x - 1$ divisible by every odd prime. Only $0$ is divisible by infinitely many primes,
+      so $x = 1$. But $1$ is odd. Any finite number of these conditions can be fulfilled.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoRemainders.lean
+      declaration: Arche.Drills.Items.TwoRemainders.one_for_each_prime
+      scope: 'No integer is 0 modulo 2 and 1 modulo every odd prime. The reasons are proved: only 0 is divisible by infinitely
+        many primes, so x would be 1. Any finite number of these conditions have a common solution.'

@@ -1,0 +1,25 @@
+id: prob.independence.product
+kind: statement
+cluster: prob-independence
+status: draft
+title: Independence of two variables in four forms
+gist: That one variable says nothing about the other can be seen in the table of the pair, in its columns, in its
+  rectangles and in expectations.
+body: |-
+  Let $X:\Omega\to S$ and $Y:\Omega\to T$ be random variables on a countable probability space, and let $W(s,t)=P(X=s,\,Y=t)$. The following are equivalent.
+
+  (a) $X$ and $Y$ are independent: $W(s,t)=P(X=s)P(Y=t)$ for all $s\in S$, $t\in T$.
+
+  (b) What $X$ is does not change the law of $Y$: for each $t\in T$ the number $P(Y=t\mid X=s)$ is the same for all $s\in S$ with $P(X=s)>0$.
+
+  (c) $W(s,t)\,W(s',t')=W(s,t')\,W(s',t)$ for all $s,s'\in S$ and $t,t'\in T$.
+
+  (d) $E(f(X)g(Y))=E(f(X))\,E(g(Y))$ for all bounded functions $f:S\to\mathbb R$ and $g:T\to\mathbb R$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.independence.definition
+  capability: read
+  reason: The first form is the definition of independence.

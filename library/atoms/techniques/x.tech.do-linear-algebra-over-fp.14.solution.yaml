@@ -30,6 +30,22 @@ references:
 - tech.do-linear-algebra-over-fp
 - tech.do-linear-algebra-over-fp.eg-burnside-basis
 - tech.do-linear-algebra-over-fp.false-irredundant-sets-have-one-size
+requires:
+- atom: grp.pgroups.p-group
+  capability: recognise
+  reason: A group of order $16$ is a finite $2$-group, so the Frattini-quotient argument applies.
+- atom: tech.do-linear-algebra-over-fp.eg-burnside-basis
+  capability: apply
+  reason: For $V=G/\Phi(G)$ it says a subset of $G$ generates $G$ exactly when its image spans $V$.
+- atom: grp.foundations.generating-set
+  capability: apply
+  reason: Because $S$ is irredundant, deleting any element $s$ from it leaves a set that does not generate $G$.
+- atom: lin.bases.dependent
+  capability: apply
+  reason: If two images coincided or one lay in the span of the others, one vector could be removed from the spanning set, so $S\setminus\{s\}$ would still generate.
+- atom: lin.coords.basis
+  capability: apply
+  reason: The image of $S$ is an independent spanning family, hence a basis of $V$.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]], with [[tech.discard-non-generators]] inside the cited instance.'

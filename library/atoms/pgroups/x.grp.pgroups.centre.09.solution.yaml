@@ -23,6 +23,22 @@ references:
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.count-fixed-points-mod-p
 - x.grp.pgroups.centre.08
+requires:
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: It gives $p^m\equiv0$ modulo $p$ for the common fixed elements, so $|F|$ is at least $p$.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: It shows each conjugation $x\mapsto gxg^{-1}$ is an automorphism of the group, used in (b) and (c).
+- atom: grp.actions.conjugation-action-properties
+  capability: apply
+  reason: It identifies the elements fixed by all conjugations with the centre and with $N\cap Z(G)$ after restricting to $N$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality of $N$ makes conjugation by elements of $G$ restrict to automorphisms of $N$.
+- atom: grp.pgroups.p-group
+  capability: apply
+  reason: A non-trivial subgroup of a finite $p$-group is again a non-trivial finite $p$-group.
 annotations:
   technique_note:
   - '[[tech.count-fixed-points-mod-p]], [[tech.act-on-normal-subgroup-by-automorphisms]].'

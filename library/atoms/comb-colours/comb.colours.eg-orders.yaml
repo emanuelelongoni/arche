@@ -1,0 +1,41 @@
+id: comb.colours.eg-orders
+kind: example
+cluster: comb-colours
+status: draft
+title: Choices with and without repetition
+gist: For a complete graph the orientations are the orders of the vertices, and the theorem turns choices without
+  repetition into choices with repetition.
+body: |-
+  *The numbers*
+
+  Let $G$ be the complete graph with $n\ge1$ vertices. It has $P(q)=q(q-1)\cdots(q-n+1)=n!\binom qn$ colourings with $q$ colours. An acyclic orientation has a directed path through all vertices, and so it puts them in an order. There are $n!$ of them, and $(-1)^nP(-1)=1\cdot2\cdots n$. For $n=3$ three planes through one line divide the space into six regions, one for each order of the three coordinates.
+
+  *What it shows*
+
+  For $q\ge1$ and one order $v_1\to v_2\to\cdots\to v_n$ the maps with $f(v_1)\ge f(v_2)\ge\cdots\ge f(v_n)$ are the choices of $n$ numbers from $\{1,\ldots,q\}$ in which numbers may be repeated. So [[comb.chromatic.reciprocity]] says that there are
+  $$(-1)^n\binom{-q}n=\frac{q(q+1)\cdots(q+n-1)}{n!}=\binom{q+n-1}n$$
+  such choices. Choices without repetition for the number $-q$ are, up to the sign, choices with repetition for the number $q$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.chromatic.reciprocity
+  capability: compare
+  reason: This is the case in which all vertices are joined.
+- atom: comb.colours.regions
+  capability: compare
+  reason: The space is divided by the order of the coordinates.
+parts:
+- id: the-numbers
+  title: The numbers
+- id: what-it-shows
+  title: What it shows
+lean:
+  path: lean/Arche/Lessons/Next/N7Colours/Regions.lean
+  declaration: Arche.Lessons.Next.N7Colours.Regions.orders
+  scope: 'All numbers of the example for every n >= 1: the colourings of the complete graph, the unique directed
+    path through all vertices in each acyclic orientation, their number n!, the value (-1)^n P(-1)=1*2*...*n, the
+    regions as orders of the coordinates, and for n=3 the six regions and the common line of the three planes. For
+    q >= 1 and each order the maps that do not increase correspond to the multisets of n colours, and their number
+    is derived from the certified reciprocity theorem in the three forms of the prose.'

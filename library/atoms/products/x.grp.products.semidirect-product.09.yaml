@@ -21,3 +21,19 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The candidate lines use the pair notation and multiplication of a semidirect product.
+- atom: grp.products.semidirect-product-is-a-group
+  capability: apply
+  reason: Line (b) uses the inverse formula $g^{-1}$ for an element of a semidirect product.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The aim is to prove that the coordinate copy is normal in $G$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Lines (d) and (e) appeal to the twist being a homomorphism and to an automorphism of $N$ being a homomorphism.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Line (a) assumes that $N$ is abelian, which is why the solution can reject it.

@@ -1,0 +1,36 @@
+id: grp.portrait.reversed-half
+kind: statement
+cluster: grp-portraits
+status: draft
+title: One question after the reversal
+gist: If the powers of a are half of a group and b reverses a, then the group is dihedral or dicyclic, and the square
+  of b decides which.
+body: |-
+  Let $G$ be a group with elements $a$ and $b$ such that
+
+  - the powers of $a$ form a subgroup $\langle a\rangle$ of index $2$ in $G$, and $b\notin\langle a\rangle$,
+  - $bab^{-1}=a^{-1}$.
+
+  Write $\mathrm{Dic}_n$ for the dicyclic group of order $4n$ ([[grp.zoo.dicn]]), with $\mathrm{Dic}_1$ cyclic of order $4$.
+
+  (a) Then $b^4=e$. If $a$ has infinite order or odd order, then $b^2=e$. If $a$ has order $2n$, then $b^2$ is $e$ or $a^n$.
+
+  (b) If $b^2=e$, then $G$ is isomorphic to $D_m$ if $a$ has finite order $m$, and to $D_\infty$ if $a$ has infinite order. Here $D_1$ has two elements, and $D_2$ is the Klein four-group.
+
+  (c) If $b^2\ne e$, then $a$ has an even order $2n$, and $G$ is isomorphic to $\mathrm{Dic}_n$.
+
+  (d) Every element of $G$ outside $\langle a\rangle$ has the same square as $b$. For every $n\ge1$ the groups $D_{2n}$ and $\mathrm{Dic}_n$ are not isomorphic, because the first has $2n+1$ elements of order $2$ and the second has one.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.zoo.dn
+  capability: recognise
+  reason: The dihedral groups are the first answer.
+- atom: grp.zoo.dicn
+  capability: recognise
+  reason: The dicyclic groups are the second answer.
+- atom: grp.zoo.infinite-dihedral
+  capability: recognise
+  reason: The answer for an element of infinite order.

@@ -18,6 +18,31 @@ references:
 - grp.solvable.eg-s4-has-subgroups-of-every-order
 - grp.solvable.p-groups-supersolvable
 - grp.solvable.supersolvable-closure
+requires:
+- atom: grp.zoo.s4-subgroups
+  capability: apply
+  reason: The counts $9$ of order $2$, $4$ of order $3$, $7$ of order $4$, $4$ of order $6$, $3$ of order $8$ and the remaining subgroups come from the list of the $30$ subgroups of $S_4$.
+- atom: grp.solvable.p-groups-supersolvable
+  capability: apply
+  reason: Subgroups of order $1,2,3,4$ or $8$ have prime-power order and are therefore supersolvable.
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: The chain $S_3>A_3>1$ shows supersolvability only when read against the definition by cyclic factors of a normal series.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroup $A_3$ is normal in $S_3$ because it is a subgroup of index two.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The two cyclic factors of $S_3>A_3>1$ are cyclic by the theorem on groups of prime order.
+- atom: grp.solvable.eg-a4-not-supersolvable
+  capability: apply
+  reason: The subgroup $A_4$ of order $12$ is not supersolvable by this example.
+- atom: grp.solvable.eg-s4-has-subgroups-of-every-order
+  capability: apply
+  reason: The whole group $S_4$ is not supersolvable by this example.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: The theorem on the subgroups of $S_3$ supplies the subgroup $A_3$ of order $3$ used in the normal series $S_3>A_3>1$.
 annotations:
   technique_note:
   - None from the registry. The subgroups are sorted by order, and each class is settled by a theorem

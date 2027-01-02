@@ -13,3 +13,12 @@ source:
 refutes: grp.foundations.false-torsion-or-torsion-free
 references:
 - grp.foundations.eg-neither-torsion-nor-torsion-free
+requires:
+- atom: grp.foundations.eg-neither-torsion-nor-torsion-free
+  capability: apply
+  reason: The first object is the group of non-zero reals under multiplication, where $-1$ has order $2$ and $2$ has infinite order, so it is neither torsion nor torsion-free.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B09.lean
+  declaration: Arche.Lessons.Sol.L1.B09.neither_torsion_nor_torsion_free
+  scope: In the non-zero reals -1 has order 2 and 2 has infinite order, so the group is neither; every trivial group
+    is both; the false claim fails.

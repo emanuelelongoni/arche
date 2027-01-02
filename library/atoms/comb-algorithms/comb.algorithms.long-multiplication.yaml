@@ -1,0 +1,33 @@
+id: comb.algorithms.long-multiplication
+kind: statement
+cluster: comb-algorithms
+status: draft
+title: Long numbers can be multiplied faster than at school
+gist: With the carries counted, the method from school needs a number of steps that grows like the square of the
+  number of digits, and three products of halves need fewer than 38 times its power with the exponent 1.585.
+body: |-
+  Let $B\ge2$ be an integer. Whole numbers are given by their digits in base $B$. One *step* does one of these things with two digits:
+
+  - it multiplies them, which gives a number with two digits,
+  - it adds or subtracts them, together with a carry $0$ or $1$, which gives a digit and a new carry,
+  - it compares them.
+
+  Copying, shifting and filling up with zeros cost nothing. Let $n\ge1$, and let $a,b\ge0$ be two integers with at most $n$ digits.
+
+  (a) The method from school finds $ab$ with at most $3n^2-1$ steps, of which $n^2$ are multiplications.
+
+  (b) If $n=2^k$ with $k\ge0$, then $3^k$ multiplications of digits and at most $\frac12(23\cdot3^k-22\cdot2^k-1)$ other steps are enough.
+
+  (c) For every $n\ge1$ fewer than $38\,n^{\log_23}$ steps are enough, where $\log_23<1.59$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: comb.algorithms.model
+  capability: read
+  reason: Know what it means to count the steps of an algorithm in the worst case.
+relations:
+- relation: illuminates
+  target: comb.algorithms.karatsuba
+  reason: There the operations on coefficients are counted, and here also the carries.

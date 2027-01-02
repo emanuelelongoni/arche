@@ -3,11 +3,10 @@ kind: solution
 cluster: zoo
 status: draft
 body: '**True.** The maximal subgroups are $V$ and the four subgroups $P_1, \dots, P_4$ of order 3 ([[grp.zoo.a4-subgroup-lattice]]).
-  An element of order 2 lies in $V$ and in no $P_i$, since $P_i$ has odd order. A 3-cycle $t$ lies in
-  $\langle t \rangle$, which is one of the $P_i$, and in no other: two distinct subgroups of order 3 meet
-  in a subgroup of order dividing 3 and less than 3, so only in $e$. It does not lie in $V$, which has
-  no element of order 3. So the five maximal subgroups split the eleven non-identity elements as $3 +
-  2 + 2 + 2 + 2$.'
+  An element of order 2 lies in $V$ and in no $P_i$, since $P_i$ has odd order. A 3-cycle $t$ lies in $\langle t
+  \rangle$, which is one of the $P_i$, and in no other: two distinct subgroups of order 3 meet in a subgroup of
+  order dividing 3 and less than 3, so only in $e$. It does not lie in $V$, which has no element of order 3. So
+  the five maximal subgroups split the eleven non-identity elements as $3 + 2 + 2 + 2 + 2$.'
 source:
   path: lessons/groups/zoo/09-alternating-group-a4.md
   first: 648
@@ -18,9 +17,36 @@ references:
 - grp.zoo.a4-subgroup-lattice
 - grp.zoo.f20
 - grp.zoo.v4
+requires:
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: That entry lists the ten subgroups of $A_4$, including $V$ and the four subgroups $P_1, \dots, P_4$ of order $3$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The identification of $V$ and the four $P_i$ as the maximal subgroups uses the definition of a maximal subgroup.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The phrases element of order $2$ and element of order $3$ use the definition of the order of an element.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: An element of order $2$ cannot lie in an odd-order subgroup such as $P_i$, and $V$ has no element of order $3$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: A $3$-cycle $t$ generates a subgroup $\langle t \rangle$ of order $3$, which is one of the $P_i$.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: The intersection of two distinct subgroups of order $3$ is a subgroup, hence has order dividing $3$ and less than $3$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The intersection is contained in a subgroup of order $3$, so its order divides $3$; since the two subgroups of order $3$ are distinct, the intersection is proper and has order $1$.
 annotations:
   technique_note:
   - None from the registry. The solution reads the containments off the subgroup list.
   related_uses:
   - The same kind of splitting, a group as a union of subgroups meeting only in $e$, holds in $V_4$ ([[grp.zoo.v4]])
     and in the Frobenius group of order 20 ([[grp.zoo.f20]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B10.lean
+  declaration: Arche.Lessons.Sol.L8.B10.sol06
+  scope: 'The verdict True: the maximal subgroups are exactly V and the four distinct subgroups of order 3, every
+    non-identity element lies in exactly one maximal subgroup, and the elements split as 3+2+2+2+2.'

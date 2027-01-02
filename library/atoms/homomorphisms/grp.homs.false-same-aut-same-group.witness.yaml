@@ -12,3 +12,16 @@ source:
   last: 507
 refutes: grp.homs.false-same-aut-same-group
 references: []
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The witness compares automorphism groups by counting the automorphisms of $C_3$, $C_4$ and $C_6$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The statement that $C_3$, $C_4$ and $C_6$ each have exactly two automorphisms comes from the theorem on automorphisms of a cyclic group.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Each two-element automorphism group is cyclic of prime order, which is why these groups are all copies of $C_2$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Part 1 says isomorphic groups have the same number of elements, and $C_3$ and $C_4$ do not, so their isomorphic automorphism groups do not make them isomorphic.

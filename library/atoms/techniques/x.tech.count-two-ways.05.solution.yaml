@@ -37,6 +37,31 @@ references:
 - tech.count-two-ways
 - tech.count-two-ways.eg-orbit-stabiliser
 - x.grp.permutations.cycles.15
+requires:
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The counted permutations are precisely those of type $(3,3)$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The notation $(1\,b\,c)$ and the two disjoint three-cycles uses the definition of cycles and their supports.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: Uniqueness of the disjoint cycle decomposition makes different choices give different permutations.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Conjugacy in $S_6$ being cycle type makes the conjugates of $\pi$ exactly the $40$ permutations of type $(3,3)$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The elements with $\sigma\pi\sigma^{-1}=\pi$ are $C_{S_6}(\pi)$, whose order is calculated.
+- atom: grp.cosets.centraliser-is-subgroup
+  capability: apply
+  reason: The set $C_{S_6}(\pi)$ of elements commuting with $\pi$ is a subgroup, so its left cosets are defined.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The elements giving a fixed conjugate form the left coset $\sigma_0 C_{S_6}(\pi)$.
+- atom: grp.cosets.cosets-same-size
+  capability: apply
+  reason: Every left coset of $C_{S_6}(\pi)$ has $|C_{S_6}(\pi)|$ elements, making each batch the same size.
 annotations:
   technique_note:
   - '[[tech.count-two-ways]] for the centraliser: $S_6$ counted directly and sorted by the conjugate of

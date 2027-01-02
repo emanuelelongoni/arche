@@ -18,6 +18,22 @@ references:
 - grp.extensions.simple-group-order-restriction
 - grp.sylow.no-simple-below-60
 - grp.sylow.simple-embeds-in-alternating
+requires:
+- atom: grp.extensions.simple-group-order-restriction
+  capability: apply
+  reason: The tests of $30$, $105$, $140$, $220$ and $1001$ are exactly the two alternatives of the restriction on the order of a simple group.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: For a group of order $200$ the counting theorem forces the number of Sylow $5$-subgroups to be $1$, and for order $300$ it leaves only $1$ or $6$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The conclusion that the Sylow $5$-subgroup of order $200$ is normal because its number is $1$ uses uniqueness.
+- atom: grp.sylow.simple-embeds-in-alternating
+  capability: apply
+  reason: For $300$ the action on the six Sylow $5$-subgroups would embed the simple group in $A_6$, of order $360$, which $300$ does not divide.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Both exclusions suppose the group is non-abelian simple, so a proper normal Sylow subgroup or a kernel of the action contradicts simplicity.
 annotations:
   technique_note:
   - None from the registry. The solution applies the theorem directly, one factorisation at a time.

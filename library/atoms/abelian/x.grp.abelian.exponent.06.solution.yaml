@@ -22,6 +22,22 @@ references:
 - grp.abelian.torsion-subgroup
 - grp.zoo.infinite-dihedral
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The group of all bijections of $\mathbb{Z}$ under composition in which $s$ and $t$ are taken is the symmetric group defined there.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Self-inverse non-identity maps have order $2$, and the shift by $1$ has infinite order because no positive power fixes $0$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The final argument begins with the commuting hypothesis $ab=ba$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: It rewrites $(a^m)^n$ and $(b^n)^m$ in the displayed calculation.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It shows that the finite order of $ab$ divides $mn$ once $(ab)^{mn}=e$.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]].'

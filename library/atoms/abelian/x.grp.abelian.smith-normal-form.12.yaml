@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group is written as the product $G = \mathbb{Z}^s \times C_{d_1} \times \cdots \times C_{d_r}$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The cyclic factors $C_{d_1}, \dots, C_{d_r}$ in the statement are cyclic groups.
+- atom: grp.abelian.minimal-number-of-generators
+  capability: read
+  reason: The question asks for the least number of elements that generate $G$, namely $s + r$.

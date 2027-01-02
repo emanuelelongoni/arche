@@ -36,3 +36,19 @@ source:
 references:
 - grp.abelian.finitely-generated-structure
 - grp.abelian.torsion-primary-decomposition
+requires:
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The two groups compared are $\mathbb{Q}$ and $\mathbb{Q}/\mathbb{Z}$, which are defined there along with the subgroups $\mathbb{Z}(p^\infty)$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The comparison uses cyclic subgroups such as $\langle x \rangle$ and asks whether $\mathbb{Q}$ or $\mathbb{Q}/\mathbb{Z}$ is cyclic.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The elements $\overline{2/3}$ and $\overline{3/4}$ are distinguished by their orders $3$ and $4$, and the contradiction takes $c$ of order $n > 1$.
+- atom: grp.abelian.torsion-primary-decomposition
+  capability: apply
+  reason: The decomposition of $\overline{5/12}$ and of every coset into primary components is an application of this theorem.
+- atom: grp.products.internal-direct-sum
+  capability: read
+  reason: The contradiction supposes $\mathbb{Q}/\mathbb{Z} = \langle c \rangle \oplus K$ and uses that this is an internal direct sum decomposition.

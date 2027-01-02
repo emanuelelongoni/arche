@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The group $G$ is assumed finite simple, so the definition of a simple group is part of the hypothesis.
+- atom: grp.cosets.index
+  capability: read
+  reason: The subgroup $H$ has prime index $p$, and the conclusions concern divisibility of $|G|$, so index is used.

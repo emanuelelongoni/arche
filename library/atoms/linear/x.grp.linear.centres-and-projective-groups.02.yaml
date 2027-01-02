@@ -12,3 +12,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The question asks for the centre of the group $SL_n(F)$ defined there.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The word centre in the question means the set $Z(G)$ defined in that entry.
+- atom: lin.turn.fields
+  capability: read
+  reason: The field $\mathbb{C}$ occurring among $\mathbb{R}$, $\mathbb{C}$ and $\mathbb{Q}$ is described there.

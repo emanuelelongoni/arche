@@ -23,3 +23,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The group is assumed simple in all five questions, so the definition of a simple group is needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Parts (d) and (e) ask for existence of elements of order $6$ and $4$.

@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The question concerns the free group on the two letters $a$ and $b$, so the reader needs its definition.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Asking for a normal subgroup of index $n!$ requires the definition of a normal subgroup.
+- atom: grp.cosets.index
+  capability: read
+  reason: The condition that the subgroup have index $n!$ requires the definition of the index of a subgroup.

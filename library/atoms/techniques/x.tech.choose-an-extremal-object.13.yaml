@@ -15,3 +15,19 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The quantities $m(G)$ and $\exp(G)$ are defined from the finite orders of elements, so the order of an element is the basic value computed throughout.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (b) starts from the class of abelian groups, whose defining commutativity is the condition a larger class must extend.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The groups $D_4$ and $D_6$ in part (a) are dihedral groups, whose element orders depend on the convention for $D_n$ and its rotations and reflections.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The list in part (a) includes the quaternion group $Q_8$, whose elements of orders $1$, $2$ and $4$ must be known to compute $m(Q_8)$ and $\exp(Q_8)$.
+- atom: grp.zoo.a4
+  capability: read
+  reason: The list includes $A_4$, the even permutations of four points, so its elements of orders $2$ and $3$ are needed for the two invariants.

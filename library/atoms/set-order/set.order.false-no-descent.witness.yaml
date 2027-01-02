@@ -1,0 +1,42 @@
+id: set.order.false-no-descent.witness
+kind: witness
+cluster: set-order
+status: draft
+title: The prime numbers backwards
+gist: Divisibility never descends for ever, and still the prime numbers can be ranked from large to small.
+body: |-
+  *The example*
+
+  *Step 1.* The claim fails for the positive whole numbers, ordered by divisibility. A proper divisor is smaller, so nothing descends for ever. Put $1$ first, then the prime numbers from large to small, $\ldots,7,5,3,2$, and then all other numbers by size. This is a total order. It contains divisibility: a proper divisor of a prime number is $1$, and a proper divisor of a number in the last group is smaller and lies in an earlier group or in the same one. The set of the prime numbers has no first element.
+
+  *Where the argument stops*
+
+  *Step 2.* A ranking decides about incomparable elements as well. An infinite antichain leaves infinitely many decisions free, and together these can make an endless descent.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: set.order.false-no-descent
+requires:
+- atom: set.order.wqo-rankings
+  capability: compare
+  reason: An infinite antichain is an obstacle too.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-stops
+  title: Where the argument stops
+steps:
+- id: s1
+  output: The claim fails for the positive whole numbers, ordered by divisibility.
+  title: A ranking without a first prime
+- id: s2
+  output: A ranking decides about incomparable elements as well.
+  title: What goes wrong
+lean:
+  path: lean/Arche/Lessons/Next/N8Order/PrimesBackwards.lean
+  declaration: Arche.Lessons.Next.N8Order.PrimesBackwards.primes_backwards
+  scope: 'All of Step 1: divisibility on the positive whole numbers has no infinite descent, the order with 1 first,
+    then the prime numbers from large to small, then all other numbers by size is a total order that contains divisibility,
+    and the prime numbers have no first element in it; so the refuted claim, for all partial orders, is false. Of
+    Step 2, which is an explanation, only the fact that the prime numbers are an infinite antichain is formalised.'

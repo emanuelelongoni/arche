@@ -38,6 +38,37 @@ references:
 - grp.order.false-acc-implies-dcc
 - grp.order.subgroups-of-cyclic-as-divisors
 - tech.dualise-the-statement
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Part (a) uses that a cyclic group $C_n = \langle g \rangle$ has exactly one subgroup $H_d$ of each order $d \mid n$, with $H_d \le H_{d'}$ exactly when $d \mid d'$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Part (a) uses Lagrange's theorem for inclusion implying divisibility, and part (b) uses it to show $nx = 0$ on a subgroup of order $n$.
+- atom: grp.zoo.z-subgroups
+  capability: apply
+  reason: Part (b) uses that the non-zero subgroups of $\mathbb{Z}$ are the $n\mathbb{Z}$, with $m\mathbb{Z} \le n\mathbb{Z}$ exactly when $n \mid m$.
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: Parts (b) and (d) work in $\mathbb{Q}/\mathbb{Z}$ and use its elements written as classes $\overline{q}$.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Part (b) identifies $F_n = \langle \overline{1/n} \rangle$ and uses that a subgroup contains $F_m$ exactly when it contains the generator $\overline{1/m}$.
+- atom: grp.abelian.subgroups-of-prufer
+  capability: apply
+  reason: Part (c) uses part 3 for the complete list of subgroups of $\mathbb{Z}(p^\infty)$ and part 1 for the kernel $L_k$ of multiplication by $p^k$.
+- atom: grp.foundations.order-of-commuting-product
+  capability: apply
+  reason: Part (d) uses that the order of $x + y$ divides the least common multiple of the orders of $x$ and $y$, so $T_\Pi$ is a subgroup.
+- atom: grp.zoo.q-mod-z-torsion
+  capability: apply
+  reason: Part (d) uses that $\overline{1/p}$ has order $p$ in $\mathbb{Q}/\mathbb{Z}$, so it lies in $T_\Pi$ exactly when $p \in \Pi$.
+- atom: nt.primes.infinite
+  capability: apply
+  reason: Part (d) needs that there are infinitely many primes so that the set of primes is infinite.
+- atom: set.size.continuum
+  capability: apply
+  reason: Part (d) uses that an infinite countable set has uncountably many subsets, giving uncountably many subgroups $T_\Pi$.
 annotations:
   technique_note:
   - '[[tech.dualise-the-statement]]: the exercise asks when reversing inclusions carries one group''s

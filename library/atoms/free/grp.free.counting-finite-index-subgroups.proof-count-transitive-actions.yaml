@@ -28,20 +28,17 @@ source:
   last: 541
 cited_uses:
 - atom: grp.free.coset-graph
-  citation: '[[grp.free.folded-graph-embeds]], statements 2 and 3; [[grp.free.coset-graph]]. Step 1 is
-    statement 1 of [[grp.free.finitely-many-subgroups-of-index-n]] for the group $F_n$, proved there for
-    any finitely generated group in the language of actions; with it, Step 1 can be quoted instead of
-    proved.'
+  citation: '[[grp.free.folded-graph-embeds]], statements 2 and 3; [[grp.free.coset-graph]]. Step 1 is statement
+    1 of [[grp.free.finitely-many-subgroups-of-index-n]] for the group $F_n$, proved there for any finitely generated
+    group in the language of actions; with it, Step 1 can be quoted instead of proved.'
 - atom: grp.free.finitely-many-subgroups-of-index-n
-  citation: '[[grp.free.folded-graph-embeds]], statements 2 and 3; [[grp.free.coset-graph]]. Step 1 is
-    statement 1 of [[grp.free.finitely-many-subgroups-of-index-n]] for the group $F_n$, proved there for
-    any finitely generated group in the language of actions; with it, Step 1 can be quoted instead of
-    proved.'
+  citation: '[[grp.free.folded-graph-embeds]], statements 2 and 3; [[grp.free.coset-graph]]. Step 1 is statement
+    1 of [[grp.free.finitely-many-subgroups-of-index-n]] for the group $F_n$, proved there for any finitely generated
+    group in the language of actions; with it, Step 1 can be quoted instead of proved.'
 - atom: grp.free.folded-graph-embeds
-  citation: '[[grp.free.folded-graph-embeds]], statements 2 and 3; [[grp.free.coset-graph]]. Step 1 is
-    statement 1 of [[grp.free.finitely-many-subgroups-of-index-n]] for the group $F_n$, proved there for
-    any finitely generated group in the language of actions; with it, Step 1 can be quoted instead of
-    proved.'
+  citation: '[[grp.free.folded-graph-embeds]], statements 2 and 3; [[grp.free.coset-graph]]. Step 1 is statement
+    1 of [[grp.free.finitely-many-subgroups-of-index-n]] for the group $F_n$, proved there for any finitely generated
+    group in the language of actions; with it, Step 1 can be quoted instead of proved.'
 proves: grp.free.counting-finite-index-subgroups
 scope_review: reconciled
 references:
@@ -52,21 +49,26 @@ references:
 - tech.partition-and-compare-sizes
 annotations:
   uses_note:
-  - '[[grp.free.folded-graph-embeds]], statements 2 and 3; [[grp.free.coset-graph]]. Step 1 is statement
-    1 of [[grp.free.finitely-many-subgroups-of-index-n]] for the group $F_n$, proved there for any finitely
-    generated group in the language of actions; with it, Step 1 can be quoted instead of proved.'
+  - '[[grp.free.folded-graph-embeds]], statements 2 and 3; [[grp.free.coset-graph]]. Step 1 is statement 1 of [[grp.free.finitely-many-subgroups-of-index-n]]
+    for the group $F_n$, proved there for any finitely generated group in the language of actions; with it, Step
+    1 can be quoted instead of proved.'
   packaging:
   - 'Direct; the recursion comes from counting one set in two ways. The techniques are [[tech.classify-actions-up-to-equivalence]]
-    in Step 1 and [[tech.partition-and-compare-sizes]] in Step 2. Only one proof is given: the lesson
-    found no second idea short of generating functions, which the library does not have.'
+    in Step 1 and [[tech.partition-and-compare-sizes]] in Step 2. Only one proof is given: the lesson found no second
+    idea short of generating functions, which the library does not have.'
 requires:
 - atom: grp.permutations.symmetric-group
   capability: apply
   reason: Count the permutations on a labelled vertex set and identify the relabelling action.
 - atom: grp.free.folded-graph-embeds
   capability: apply
-  reason: Classify the connected tuples by their based labelled graphs, compute the subgroup index and
-    exclude nonidentity based automorphisms.
+  reason: Classify the connected tuples by their based labelled graphs, compute the subgroup index and exclude nonidentity
+    based automorphisms.
 - atom: grp.free.coset-graph-properties
   capability: apply
   reason: Realise every subgroup of the prescribed index by numbering its coset graph.
+lean:
+  path: lean/Arche/Lessons/Astra/FreeSchreierIndexFormula1/Counting.lean
+  declaration: Arche.Lessons.Astra.FreeSchreierIndexFormula1.Counting.certificate
+  scope: Transitive permutation tuple count via numbered cosets, orbit decomposition, recurrence and all numerical
+    values. Counts a variable marked point and cancels its multiplicity, using left actions.

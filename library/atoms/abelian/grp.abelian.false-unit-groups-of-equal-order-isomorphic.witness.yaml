@@ -14,3 +14,10 @@ refutes: grp.abelian.false-unit-groups-of-equal-order-isomorphic
 references:
 - grp.abelian.false-finite-unit-group-of-ring-cyclic
 - grp.abelian.finite-subgroup-of-field-cyclic
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The witness examines the two unit groups modulo $20$ and $24$, so their group law must be known.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: Since $x^2 = 1$ has four solutions modulo $20$ and eight modulo $24$, an isomorphism would have to preserve these element orders, so the two groups are not isomorphic.

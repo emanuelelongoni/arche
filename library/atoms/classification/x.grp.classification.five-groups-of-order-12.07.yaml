@@ -21,3 +21,19 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.zoo.dic3
+  capability: read
+  reason: The step refers to $\mathrm{Dic}_3 = \langle a, b \rangle$ and the order $6$ of $a$, so its definition is required.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The step refers to $D_6 = \langle r, s \rangle$ and the order $6$ of $r$, so its definition is required.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The first step states that $a$ and $r$ have order $6$, and later powers and inverses are compared modulo that order.
+- atom: grp.foundations.distinct-powers
+  capability: read
+  reason: The uniqueness in the normal form $a^i b^j$ and the reduction of the exponent $i$ modulo $6$ use that the powers of an element of order $6$ repeat only after $6$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Step 7 speaks of a bijective homomorphism being an isomorphism, so the definition of isomorphic groups is needed.

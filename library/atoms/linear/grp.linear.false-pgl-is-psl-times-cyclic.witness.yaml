@@ -13,3 +13,22 @@ source:
 refutes: grp.linear.false-pgl-is-psl-times-cyclic
 references:
 - grp.linear.projective-groups-centreless
+requires:
+- atom: grp.linear.projective-groups-centreless
+  capability: apply
+  reason: The counterexample uses the triviality of the centre of $PGL_2(\mathbb{F}_3)$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The element $(1, c)$ is central in $PSL_2(\mathbb{F}_3) \times C_2$, so the product has a non-trivial centre.
+- atom: grp.products.direct-product
+  capability: read
+  reason: In the direct product $PSL_2(\mathbb{F}_3) \times C_2$ the element $(1, c)$ commutes with both factors.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The element $c$ is the generator of $C_2$, which makes $(1,c)$ central in the second factor.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B10.lean
+  declaration: Arche.Lessons.Sol.L4.B10.pgl_not_direct
+  scope: PGL_2(F_3) has trivial centre while PSL_2(F_3) x C_2 does not, so they are not isomorphic. For every finite
+    field and n at least 2 with gcd(n, q - 1) > 1 the same holds, and a cyclic group of order 4 shows that a normal
+    subgroup with cyclic quotient need not be a direct factor.

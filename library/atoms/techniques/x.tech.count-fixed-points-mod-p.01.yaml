@@ -13,3 +13,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The question concerns a group of order $25$ acting on a $12$-point set, so the meaning of an action is required.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: It asks for points fixed by the whole group, which is the global fixed-point set of the action.

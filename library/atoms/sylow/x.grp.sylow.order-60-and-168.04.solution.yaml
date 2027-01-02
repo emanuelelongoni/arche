@@ -23,6 +23,16 @@ references:
 - grp.sylow.order-60-sylow-numbers
 - grp.sylow.sylow-of-dihedral
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The description of $D_{30}$ as the elements $r^i$ and $sr^i$ with $srs^{-1}=r^{-1}$, and the orders of rotations and reflections, comes from the normal form in the dihedral group.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The step from $n_2\ge 15$ together with $n_2$ dividing $15$ to $n_2=15$ uses the Sylow counting theorem.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: Part (c) shows that a subgroup of order $2^2$ in a group of order $60$ is a Sylow $2$-subgroup, so the constructed order-$4$ subgroups are Sylow $2$-subgroups.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]].'

@@ -13,16 +13,41 @@ source:
 solves: x.grp.zoo.alternating-group-a4.12
 techniques:
 - atom: tech.conjugate-by-relabelling
-  citation: '[[tech.conjugate-by-relabelling]]: the conjugate of a cycle is found by applying the conjugating
-    permutation to its entries.'
+  citation: '[[tech.conjugate-by-relabelling]]: the conjugate of a cycle is found by applying the conjugating permutation
+    to its entries.'
 references:
 - grp.zoo.a5
 - grp.zoo.dn
 - tech.conjugate-by-relabelling
+requires:
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: Part (a) tracks the class of $k$ into the class of $\varphi(k)$, which uses the description of a conjugacy class through elements $gkg^{-1}$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The notation $\varphi(g)\varphi(k)\varphi(g)^{-1}$ and the passage from $\varphi$ to $\varphi^{-1}$ require $\varphi$ to be a bijective homomorphism, that is, an automorphism.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The step sending $(1\,2\,3)$ by conjugation with $(1\,2)$ to $(1\,3\,2)$ is a relabelling of the points.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: Conjugation by the odd permutation $(1\,2)$ stays inside $A_4$ because $A_4$ is normal in $S_4$.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: The conjugation by $(1\,2)$ restricted to $A_4$ is an automorphism of $A_4$, using that conjugation by an element is an automorphism.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: The assertion that the class of $(1\,2\,3)$ has the four members $(1\,2\,3)$, $(1\,4\,2)$, $(1\,3\,4)$ and $(2\,4\,3)$ uses the known classes of $A_4$.
 annotations:
   technique_note:
-  - '[[tech.conjugate-by-relabelling]]: the conjugate of a cycle is found by applying the conjugating
-    permutation to its entries.'
+  - '[[tech.conjugate-by-relabelling]]: the conjugate of a cycle is found by applying the conjugating permutation
+    to its entries.'
   related_uses:
-  - Relabelling also produces the outer automorphisms of the dihedral groups ([[grp.zoo.dn]]) and shows
-    that conjugation by a transposition is an automorphism of $A_5$ that is not inner ([[grp.zoo.a5]]).
+  - Relabelling also produces the outer automorphisms of the dihedral groups ([[grp.zoo.dn]]) and shows that conjugation
+    by a transposition is an automorphism of $A_5$ that is not inner ([[grp.zoo.a5]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B11.lean
+  declaration: Arche.Lessons.Sol.L8.B11.sol12
+  scope: 'Both verdicts: every automorphism of A4 maps the class of k onto the class of its image; conjugation by
+    the transposition of the first two points is an automorphism that moves the class of (123), of four listed elements,
+    and is not inner. The points 1 to 4 are written 0 to 3.'

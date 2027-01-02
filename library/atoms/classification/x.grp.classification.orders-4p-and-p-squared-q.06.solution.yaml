@@ -25,6 +25,34 @@ references:
 - grp.classification.pair-order-20-and-order-28
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.compute-order-as-lcm
+requires:
+- atom: grp.classification.order-4p
+  capability: apply
+  reason: It gives the unique normal subgroup of order $11$ in part (a) and the unique subgroup of order $13$ inside $F_{52}$ in part (b).
+- atom: grp.sylow.existence
+  capability: apply
+  reason: It supplies the Sylow $2$-subgroup $Q$ of order $4$ used in part (a).
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: Every element of $Q$ has order dividing $|Q|=4$, which bounds the possible twists.
+- atom: grp.classification.twist-congruence
+  capability: apply
+  reason: Conjugation by an element of $Q$ gives $t^4\equiv1\pmod{11}$, and the twists form a homomorphism into the possible units.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: It gives that $z=b^2$ is an involution when $Q=\langle b\rangle$ is cyclic, and that powers of an element of order $26$ have orders $13$ and $2$.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: The order-$4$ group $Q$ is either cyclic or $V_4$, in which every nonidentity element is an involution.
+- atom: grp.foundations.commuting-coprime-product-order
+  capability: apply
+  reason: The commuting elements $a$ and $z$, of coprime orders $11$ and $2$, have product $az$ of order $22$.
+- atom: grp.classification.f4p
+  capability: read
+  reason: Part (b) uses the presentation of $F_{52}=F_{4p}$ with $b^2$ acting as the twist $5^2\equiv-1\pmod{13}$.
+- atom: grp.classification.order-4p-distinct.proof-centre-and-sylow-2
+  capability: apply
+  reason: The proof supplies the description of every involution of $F_{52}$ as $a^k b^2$ and the fact that it inverts $a$.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.compute-order-as-lcm]].'

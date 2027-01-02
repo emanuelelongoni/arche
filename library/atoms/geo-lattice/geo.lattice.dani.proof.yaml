@@ -33,6 +33,20 @@ source:
   original: true
 references: []
 proves: geo.lattice.dani
+techniques:
+- atom: tech.integer-between-zero-and-one
+  citation: If two lattice vectors are both shorter than $1$, their determinant is a whole number with an absolute
+    value below $1$. So it is $0$, and the two vectors lie on one line.
+  distance: 3
+  span:
+  - s5
+- atom: tech.open-and-closed
+  citation: For each integer vector take the times at which it is shorter than $1$. These sets are open, and disjoint
+    for different $\pm v$, since the determinant is an integer. They cover an interval, so one vector stays short
+    for ever.
+  distance: 2
+  span:
+  - s5
 requires:
 - atom: geo.lattice.mahler
   capability: apply

@@ -13,3 +13,10 @@ source:
 refutes: grp.abelian.false-every-basis-of-h-is-aligned
 references:
 - grp.abelian.bases-and-unimodular-matrices
+requires:
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: The witness compares two lists of vectors in $\mathbb{Z}^2$ as bases of the same subgroup $H$, and a basis of a free abelian group is exactly what is tested.
+- atom: grp.abelian.bases-and-unimodular-matrices
+  capability: apply
+  reason: The determinant $8$ shows that the two displayed vectors are independent, and the conclusion that $f, f'$ is not a basis uses the criterion that a basis of $\mathbb{Z}^2$ has determinant $\pm 1$.

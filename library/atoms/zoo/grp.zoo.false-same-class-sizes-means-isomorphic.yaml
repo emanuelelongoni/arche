@@ -11,3 +11,10 @@ source:
   first: 487
   last: 495
 references: []
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The hypothesis speaks about the sizes of conjugacy classes, so the definition of conjugacy classes is needed.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The conclusion asserts that groups with those class sizes are isomorphic, so the definition of isomorphic groups is the relation being claimed.

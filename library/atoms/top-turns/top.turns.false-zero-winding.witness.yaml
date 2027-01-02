@@ -1,0 +1,38 @@
+id: top.turns.false-zero-winding.witness
+kind: witness
+cluster: top-turns
+status: draft
+title: Once around and once back
+gist: Around each nail the wire goes once in one direction and once in the other.
+body: |-
+  Let $P=\{2,-2\}$ and $\gamma=a\cdot b\cdot\overline a\cdot\overline b$ as in [[top.turns.two-nails]]. For $p\in P$ the map $w\mapsto\frac{w-p}{|w-p|}$ sends products of loops to products and reversed loops to reversed loops. By [[top.turns.circle-integers]] degrees are added, and the degree of a reversed loop is the negative. So the contributions of $a$ and $\overline a$ cancel, and those of $b$ and $\overline b$ too. The degree is $0$ for both points. But $\gamma$ is not homotopic to a constant loop.
+
+  *What is true*
+
+  For a set $P$ with only one point $p$ the claim holds. Write $\gamma(s)-p=\rho(s)\,e(\theta(s))$ with $\rho>0$ and a lift $\theta$. If the degree is $0$, then $\theta(1)=\theta(0)$. So one can average $\rho$ and $\theta$ with their first values, and the ends stay fixed.
+
+  *Where the argument breaks.* With one missing point one averages the angle of $\gamma$ with a constant angle. With two missing points there are two angles, and both can be averaged. But not every pair of angles belongs to a point of the plane, so the averages need not come from points on the way.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: top.turns.false-zero-winding
+requires:
+- atom: top.turns.two-nails
+  capability: apply
+  reason: The loop on two nails cannot be contracted.
+- atom: top.turns.circle-integers
+  capability: apply
+  reason: The degree of a product of loops is the sum of the degrees.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N4Turns/FalseZeroWinding.lean
+  declaration: Arche.Lessons.Next.N4Turns.FalseZeroWinding.false_zero_winding
+  scope: 'The loop γ of TwoNails.lean has the degree 0 around 2 and around -2 and is not homotopic to a constant
+    loop; so the claim, stated for every finite set P and every loop in its complement, is false. Degrees are those
+    of CircleIntegers.lean; they are added for products and change the sign for reversed loops, as in the prose.
+    The paragraph "What is true" is the third part: for one missing point p a loop of degree 0 is homotopic to a
+    constant loop, by averaging the distance from p and a lift of the angle with their first values. The paragraph
+    "Where the argument breaks" is not formalised.'

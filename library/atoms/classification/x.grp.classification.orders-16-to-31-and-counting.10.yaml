@@ -10,7 +10,7 @@ body: |-
   - **C.** The number of subgroups of order $3$ divides $85$ and is congruent to $1$ modulo $3$, so it is $1$.
   - **D.** Conjugation gives a homomorphism from $G$ to $\mathrm{Aut}(P)$, whose order is $16$; the order of the image divides both $255$ and $16$.
   - **E.** The number of subgroups of order $17$ divides $15$ and is congruent to $1$ modulo $17$, so it is $1$: $G$ has a normal subgroup $P$ of order $17$.
-  - **F.** An abelian group of order $255$ has elements of orders $3$, $5$ and $17$; they commute, so their product has order $255$.
+  - **F.** As $G$ is abelian, elements of $G$ of orders $3$, $5$ and $17$ commute, and there are such elements by Cauchy's theorem. So their product has order $255$, and $G$ is cyclic.
   - **G.** As $P$ lies in the centre of $G$, the group $G/Z(G)$ is a quotient of $G/P$, which has order $15$.
   - **H.** Since $17$ is the largest prime factor of $255$, the class equation puts $P$ in the centre.
 source:
@@ -22,3 +22,40 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.sylow.counting
+  capability: state
+  reason: Lines C and E quote the Sylow counting rule that the number of subgroups of order $3$, respectively $17$, divides the complementary factor and is $1$ modulo the prime.
+- atom: grp.cosets.prime-order-cyclic
+  capability: read
+  reason: The subgroup $P$ of order $17$ is cyclic by the theorem on groups of prime order, which lets the automorphism count apply.
+- atom: grp.homs.aut-of-cyclic
+  capability: state
+  reason: Line D uses that $\operatorname{Aut}(P)$ has order $16$ for the subgroup $P$ of order $17$, which is the count given by the theorem on automorphisms of a cyclic group.
+- atom: grp.cosets.lagrange
+  capability: state
+  reason: Line D's claim that the image order divides both $255$ and $16$ rests on Lagrange's theorem for a quotient and a subgroup.
+- atom: grp.homs.conjugation-automorphism
+  capability: read
+  reason: Line D's map from $G$ to $\operatorname{Aut}(P)$ is given by conjugation, which is a homomorphism by the theorem on conjugation automorphisms.
+- atom: grp.homs.first-isomorphism
+  capability: read
+  reason: The image of that homomorphism is a quotient of $G$, so the first isomorphism theorem is what makes its order divide $255$.
+- atom: grp.classification.eg-order-15
+  capability: read
+  reason: Line B quotes that every group of order $15$ is cyclic.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: read
+  reason: Line B passes from a cyclic group $G/P$ to the quotient $G/Z(G)$, which is cyclic only because quotients of cyclic groups are cyclic.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: read
+  reason: Line B concludes that $G$ is abelian from $G/Z(G)$ being cyclic, which is the theorem on a cyclic quotient by the centre.
+- atom: grp.actions.cauchy
+  capability: read
+  reason: Line F needs elements of orders $3$, $5$ and $17$ in the abelian group of order $255$, which are supplied by Cauchy's theorem.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: read
+  reason: Line F's assertion that the product of these commuting elements has order $255$ uses the theorem on commuting elements of coprime orders.
+- atom: grp.actions.class-equation
+  capability: read
+  reason: Line H appeals to the class equation, so the reader needs to know what the class equation says in order to see that it does not put $P$ in the centre.

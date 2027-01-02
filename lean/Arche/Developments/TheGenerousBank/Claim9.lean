@@ -107,6 +107,8 @@ theorem certificate :
       (n : ℝ) * (1 / n) * (1 - 1 / n) ^ (n - 1) = 1 / x (n - 1) ∧
       1 / x n < 1 / x (n - 1) ∧ 1 / Real.exp 1 < 1 / x (n - 1) ∧
       (1 - 1 / n : ℝ) ^ n < n * (1 / n) * (1 - 1 / n) ^ (n - 1)) ∧
+    -- it is `n/(n - 1)` times as likely as never to win
+    (∀ n : ℕ, 2 ≤ n → 0 < wins n 0 ∧ wins n 1 = (n : ℝ) / (n - 1) * wins n 0) ∧
     Tendsto (fun n : ℕ => (n : ℝ) * (1 / n) * (1 - 1 / n) ^ (n - 1)) atTop
       (𝓝 (1 / Real.exp 1)) ∧
     -- 3. to win exactly `k` times; the limits add up to 1
@@ -116,7 +118,8 @@ theorem certificate :
     1 / Real.exp 1 ∈ Set.Ico (0.3678 : ℝ) 0.3679 := by
   have e0 : 0 < Real.exp 1 := Real.exp_pos 1
   refine ⟨fun n hn => ⟨by simp [wins], ?_, never_rises n (by omega), never_lt n (by omega)⟩,
-    never_tendsto, fun n hn => ⟨by simp [wins], once_eq n hn, ?_, ?_, ?_⟩, ?_, fun k => ?_, ?_, ?_⟩
+    never_tendsto, fun n hn => ⟨by simp [wins], once_eq n hn, ?_, ?_, ?_⟩, fun n hn => ?_, ?_,
+    fun k => ?_, ?_, ?_⟩
   · rw [turned n hn, inv_pow, one_div, inv_inv, y, Nat.sub_add_cancel (by omega)]
   · have h := x_rises (n - 1) (by omega)
     rw [Nat.sub_add_cancel (by omega)] at h
@@ -125,6 +128,19 @@ theorem certificate :
   · rw [once_eq n hn]
     exact (never_lt n (by omega)).trans
       (one_div_lt_one_div_of_lt (by unfold x; positivity) (x_lt (n - 1) (by omega)))
+  · obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
+    have m0 : (0 : ℝ) < m := by exact_mod_cast (by omega : 0 < m)
+    have q : (1 - 1 / ((m + 1 : ℕ) : ℝ)) = m / (m + 1) := by push_cast; field_simp; ring
+    have w0 : wins (m + 1) 0 = (m / (m + 1) : ℝ) ^ (m + 1) := by simp [wins, ← q]
+    have w1 : wins (m + 1) 1 = (m / (m + 1) : ℝ) ^ m := by
+      rw [wins, q, Nat.choose_one_right, Nat.add_sub_cancel, pow_one,
+        mul_one_div_cancel (by positivity), one_mul]
+    rw [w0, w1]
+    refine ⟨by positivity, ?_⟩
+    rw [pow_succ]
+    push_cast
+    rw [add_sub_cancel_right]
+    field_simp
   · have h := (tendsto_const_nhds (x := (1 : ℝ))).div
       (x_tendsto.comp (tendsto_sub_atTop_nat 1)) e0.ne'
     refine h.congr' ?_

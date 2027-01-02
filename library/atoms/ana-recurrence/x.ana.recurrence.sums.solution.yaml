@@ -1,0 +1,43 @@
+id: x.ana.recurrence.sums.solution
+kind: solution
+cluster: ana-recurrence
+status: draft
+title: Make the next time serve all the old ones
+gist: Only finitely many maps have been used so far, so by continuity all of them forgive one small error.
+body: |-
+  *The answer*
+
+  (a) Choose $n_{j+1}$ so large and so good that $T^{n_{j+1}}(x)$ lies where the finitely many maps found before still send it near $x$. (b) Two times that carry $x$ by nearly $\varepsilon$ in the same direction add up to nearly $2\varepsilon$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $n_1<\cdots<n_j$ be found such that $d(T^s(x),x)<\varepsilon$ for each $s$ in the finite set $\Sigma$ of all sums of different ones of them, where $\Sigma$ also contains the empty sum $0$. For $j=0$ this is true. Each $T^s$ with $s\in\Sigma$ is continuous at $x$. So there is $\delta>0$ such that $d(z,x)<\delta$ implies $d(T^s(z),x)<\varepsilon$ for all $s\in\Sigma$. Choose $n_{j+1}>n_j$, and at least $1$, with $d(T^{n_{j+1}}(x),x)<\delta$. The new sums are $s+n_{j+1}$ with $s\in\Sigma$, and $T^{s+n_{j+1}}(x)=T^s\bigl(T^{n_{j+1}}(x)\bigr)$ has a distance less than $\varepsilon$ from $x$.
+
+  *Step 2.* Part (b) holds. Measure the circle by $\mathbb R/\mathbb Z$, so $0<\varepsilon<\frac14$, and let the angle be $\alpha$. By [[nt.approx.kronecker]] there are different $n$ and $n'$ for which the fractional parts of $n\alpha$ and $n'\alpha$ lie between $\frac\varepsilon2$ and $\varepsilon$, for example one in the lower half of this interval and one in the upper half. After $n$ and after $n'$ steps the distance from $x$ is less than $\varepsilon$. After $n+n'$ steps $x$ has moved by an amount between $\varepsilon$ and $2\varepsilon<\frac12$. So the distance is greater than $\varepsilon$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ana.recurrence.sums
+requires:
+- atom: nt.approx.kronecker
+  capability: apply
+  reason: The multiples of an irrational number come near every place.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: One time after another
+- id: s2
+  output: Part (b) holds.
+  title: Two good times with a bad sum
+lean:
+  path: lean/Arche/Lessons/Next/N14Return/Sums.lean
+  declaration: Arche.Lessons.Next.N14Return.Sums.sumsOfTimes
+  scope: Both parts. (a) chooses the times one after another, with one δ for the finitely many sums found before.
+    (b) is stated on the circle ℝ/ℤ with ε < 1/4 and takes the two times from Archē's certificate of Kronecker's
+    theorem, with fractional parts in (ε/2, 3ε/4) and in (3ε/4, ε), so that they are different.

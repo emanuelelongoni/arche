@@ -1,0 +1,16 @@
+id: lin.numeric.false-residual
+kind: refuted-claim
+cluster: lin-numeric
+status: draft
+title: Does a small residual mean a small error?
+gist: One puts an answer into the equations and is content if they are almost satisfied.
+body: Let $A$ be an invertible real matrix and $Ax=b$. Of two columns $y$ and $z$, let $y$ satisfy the equations
+  better, so that $\|b-Ay\|<\|b-Az\|$. Then $y$ is nearer to $x$ than $z$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: lin.numeric.residual
+  capability: read
+  reason: Know what the residual is.

@@ -13,3 +13,22 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The sought group must have a subgroup of index $2$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The group found must be isomorphic neither to $S_6$ nor to $A_6\times C_2$, and the subgroup must be isomorphic to $A_6$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The first excluded group is $S_6$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The required subgroup is $A_6$ and the other excluded group contains $A_6$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The second excluded group is the direct product $A_6\times C_2$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factor $C_2$ is a cyclic group of order $2$.

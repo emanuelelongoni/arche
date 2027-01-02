@@ -29,11 +29,11 @@ source:
 solves: x.grp.foundations.generated-subgroup.17
 techniques:
 - atom: tech.rewrite-to-a-normal-form
-  citation: '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.rewrite-to-a-normal-form]] in (c), where
-    every element is pushed into the shape $c^k$ or $c^k a$.'
+  citation: '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.rewrite-to-a-normal-form]] in (c), where every element
+    is pushed into the shape $c^k$ or $c^k a$.'
 - atom: tech.tabulate-and-guess
-  citation: '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.rewrite-to-a-normal-form]] in (c), where
-    every element is pushed into the shape $c^k$ or $c^k a$.'
+  citation: '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.rewrite-to-a-normal-form]] in (c), where every element
+    is pushed into the shape $c^k$ or $c^k a$.'
 references:
 - grp.foundations.check-on-generators
 - grp.foundations.distinct-powers
@@ -45,9 +45,39 @@ references:
 - grp.zoo.infinite-dihedral
 - tech.rewrite-to-a-normal-form
 - tech.tabulate-and-guess
+requires:
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The orders $3$, $2$ and $4$ of the cycles and products listed in part (a) follow from their cycle lengths by this theorem.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: The second example uses that the disjoint permutations $a$ and $b$ commute.
+- atom: grp.foundations.generated-by-commuting
+  capability: apply
+  reason: The equality listing the identity, $a$, $b$ and $ab$ as the generated group in the second example rests on this theorem.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The identity $c^{-1} = b^{-1} a^{-1} = ba$ uses this theorem on inverses of products.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The formula for conjugating a power of $c$ by $a$, and the closure products of powers, use the laws of integer exponents.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The verification that the displayed set is closed under products and inverses and contains the identity, so that it is a subgroup, uses this subgroup test.
+- atom: grp.foundations.check-on-generators
+  capability: apply
+  reason: Once the set is a subgroup containing $a$ and $b$, part 1 gives containment of the generated group in it.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: When $c$ has finite order $n$, this proposition says its generated subgroup has $n$ elements and hence the whole group has $2n$ elements.
 annotations:
   technique_note:
-  - '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.rewrite-to-a-normal-form]] in (c), where every
-    element is pushed into the shape $c^k$ or $c^k a$.'
+  - '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.rewrite-to-a-normal-form]] in (c), where every element is
+    pushed into the shape $c^k$ or $c^k a$.'
   related_uses:
   - '[[grp.zoo.dn]]; [[grp.free.dihedral-presentation]]; [[grp.permutations.false-two-involutions-generate-sn]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B49.lean
+  declaration: Arche.Lessons.Sol.L1.B49.generatedSubgroup17
+  scope: All three computations with the listed elements, the real reflections, and for every group the normal form,
+    the order formula, the infinite case and the isomorphism with the dihedral group of parameter |ab|.

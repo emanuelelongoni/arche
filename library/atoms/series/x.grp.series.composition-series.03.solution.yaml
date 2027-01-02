@@ -25,10 +25,26 @@ references:
 - grp.series.eg-s3-a4-s4
 - grp.series.splicing-series
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It turns refinements between $G$ and a normal subgroup $N$ into composition series of the quotient $G/N$.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: In both parts the non-abelian quotient of order $6$ is thereby identified as $S_3$.
+- atom: grp.series.eg-s3-a4-s4
+  capability: apply
+  reason: It gives the unique composition series of $S_3$ and the position of $A_4/V_4$ in $S_4/V_4$.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: The three subgroups of order $2$ of $V_4$ give the three choices of $K$ below $V_4$ in part (a).
+- atom: grp.products.dihedral-as-semidirect
+  capability: read
+  reason: It gives the dihedral relation in $D_6$ used to compute $s r s^{-1} r^{-1} = r^{-2}$ and the image of $r^2$ in $D_6/Z$.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]].'
   related_uses:
-  - The count "number of composition series of $G/N$ times number for $N$" is the remark after Proof B
+  - The count "number of composition series of $G/N$ times number for $N$" is the remark after the splicing proof
     of [[grp.series.composition-series-through-a-normal-subgroup]]; lifting a series from a quotient is
     [[grp.series.splicing-series]].

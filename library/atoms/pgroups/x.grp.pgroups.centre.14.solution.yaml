@@ -28,6 +28,37 @@ references:
 - grp.pgroups.order-p-cubed
 - tech.class-equation
 - tech.rule-out-cyclic-central-quotient
+requires:
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The proof uses $Z(G)$ as a normal subgroup and passes to $G/Z(G)$, and it excludes $Z(G)$ being all of $G$ because $G$ is not abelian.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: It rules out the value $1$ for the order of $Z(G)$ in the group of order $p^3$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It makes $|Z(G)|$ a power of $p$ and makes the quotient $G/Z(G)$ have order $p$ when $|Z(G)|=p^2$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A quotient $G/Z(G)$ of order $p$ is cyclic by the prime-order result.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: A cyclic quotient by the centre makes $G$ abelian, ruling out $|Z(G)|=p^2$.
+- atom: grp.pgroups.class-sizes-powers-of-p
+  capability: apply
+  reason: It gives every non-central class size $p$ in the order $p^3$ case, using the text's bound $p^k$ with $1 \le k \le 3-2=1$.
+- atom: grp.cosets.class-of-central-element
+  capability: apply
+  reason: It makes each of the $p$ central elements its own class, giving $p$ central classes.
+- atom: grp.pgroups.class-number-congruence
+  capability: apply
+  reason: For $p^2+p-1$ the theorem checks the required congruence modulo $p-1$.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: It gives $D_4$ a centre of order $2$ and five classes, matching the $p=2$ answer.
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: It gives $Q_8$ a centre of order $2$ and five classes, matching the $p=2$ answer.
 annotations:
   technique_note:
   - '[[tech.class-equation]], [[tech.rule-out-cyclic-central-quotient]].'

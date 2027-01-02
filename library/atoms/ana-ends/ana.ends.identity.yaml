@@ -1,0 +1,22 @@
+id: ana.ends.identity
+kind: statement
+cluster: ana-ends
+status: draft
+title: What two solutions exchange
+gist: The difference of two products is a derivative, so only the ends matter, and suitable conditions make the ends silent.
+body: |-
+  Let $L$ be as in [[ana.ends.problem]], and let $u,v:[a,b]\to\mathbb C$ have continuous second derivatives. Let $W=p\,(uv'-u'v)$.
+
+  (a) (Lagrange) $W'=v\,Lu-u\,Lv$. So $\displaystyle\int_a^b(v\,Lu-u\,Lv)\,dx=W(b)-W(a)$.
+
+  (b) If $u$ and $v$ satisfy the same condition at $a$, then $W(a)=0$. The same is true at $b$. So $\int_a^bv\,Lu\,dx=\int_a^bu\,Lv\,dx$ for admissible $u$ and $v$.
+
+  (c) Let $\lambda\in\mathbb C$, $Lu=\lambda wu$ and $Lv=\lambda wv$. Then $W$ is constant. It is $0$ exactly if $u$ and $v$ are linearly dependent.
+source:
+  path: docs/proposals/levels/designs/two-ends.yaml
+  original: true
+references: []
+requires:
+- atom: ana.ends.problem
+  capability: read
+  reason: Know the equation and the conditions.

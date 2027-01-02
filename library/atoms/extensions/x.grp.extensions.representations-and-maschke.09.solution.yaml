@@ -36,6 +36,28 @@ references:
 - grp.zoo.a4-derived-subgroup-and-quotient
 - tech.abelianise
 - tech.pass-to-the-character-group
+requires:
+- atom: grp.extensions.eg-one-dimensional-representations
+  capability: apply
+  reason: It identifies the one-dimensional representations of each group up to isomorphism with homomorphisms $G \to \mathbb{C}^\times$.
+- atom: grp.solvable.abelianisation-universal-property
+  capability: apply
+  reason: Since $\mathbb{C}^\times$ is abelian, it makes homomorphisms $G \to \mathbb{C}^\times$ correspond one to one with homomorphisms $G/G' \to \mathbb{C}^\times$.
+- atom: grp.abelian.dual-group
+  capability: apply
+  reason: For the finite abelian group $G/G'$ it gives exactly $|G/G'|$ homomorphisms to $\mathbb{C}^\times$.
+- atom: grp.solvable.eg-derived-subgroup-of-symmetric-groups
+  capability: apply
+  reason: It gives $S_3' = A_3$, whose index is $2$, so $S_3$ has two such representations.
+- atom: grp.zoo.a4-derived-subgroup-and-quotient
+  capability: apply
+  reason: It gives $A_4' = V$, the Klein four-group of index $3$, which yields the count $3$.
+- atom: grp.solvable.eg-derived-subgroup-of-q8
+  capability: apply
+  reason: It gives $Q_8' = \lbrace \pm 1 \rbrace$, of index $4$, which yields the count $4$.
+- atom: grp.solvable.eg-derived-subgroup-of-dihedral-groups
+  capability: apply
+  reason: It gives $D_4' = \langle r^2 \rangle$, of index $4$, which yields the count $4$ for $D_4$.
 annotations:
   technique_note:
   - '[[tech.abelianise]], [[tech.pass-to-the-character-group]].'

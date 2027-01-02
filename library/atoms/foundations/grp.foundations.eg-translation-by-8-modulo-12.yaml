@@ -3,7 +3,7 @@ kind: example
 cluster: foundations
 status: draft
 body: |-
-  **Example (the cycles of translation by 8 modulo 12).** In the residues modulo $12$ under addition, let $g = 8$, of order $3$ (pair above). The cycles of Proof A of [[grp.foundations.order-divides-group-order]] are the sets $\lbrace x, x + 8, x + 16 \rbrace$ reduced modulo $12$:
+  **Example (the cycles of translation by 8 modulo 12).** In the residues modulo $12$ under addition, let $g = 8$, of order $3$ (pair above). The cycles of the cycle proof of [[grp.foundations.order-divides-group-order]] are the sets $\lbrace x, x + 8, x + 16 \rbrace$ reduced modulo $12$:
 
   $$\lbrace 0, 8, 4 \rbrace, \quad \lbrace 1, 9, 5 \rbrace, \quad \lbrace 2, 10, 6 \rbrace, \quad \lbrace 3, 11, 7 \rbrace .$$
 
@@ -16,3 +16,13 @@ references:
 - grp.foundations.order-divides-group-order
 - grp.foundations.order-of-power
 - grp.permutations.cycle-decomposition
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The statement that $g=8$ has order $3$ uses the definition of the order of an element.
+- atom: grp.foundations.order-divides-group-order.proof-cycles-of-translation
+  capability: apply
+  reason: The four sets $\lbrace 0,8,4\rbrace$, $\lbrace 1,9,5\rbrace$, $\lbrace 2,10,6\rbrace$ and $\lbrace 3,11,7\rbrace$ are obtained as the cycles of the construction in the cycle proof of the order theorem.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: The theorem identifies the four $3$-cycles as the disjoint cycle decomposition of $\sigma^8$, a power of the $12$-cycle $\sigma$.

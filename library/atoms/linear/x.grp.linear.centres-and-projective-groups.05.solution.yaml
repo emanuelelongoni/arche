@@ -9,7 +9,7 @@ body: |-
 
   (a) In any field, $a^4 - 1 = (a^2 - 1)(a^2 + 1)$, and a product of two elements of a field is $0$ only if one of them is; so $a^4 = 1$ exactly when $a^2 = 1$ or $a^2 = -1$. Likewise $a^2 = 1$ means $(a - 1)(a + 1) = 0$, that is, $a = \pm 1$, and if $-1 = b^2$ then $a^2 = -1$ means $(a - b)(a + b) = 0$, that is, $a = \pm b$. In $\mathbb{F}_{13}$: $5^2 = 25 = -1$, so the solutions are $\pm 1$ and $\pm 5$, that is $1, 12, 5, 8$. In $\mathbb{F}_9$: $i^2 = -1$, so the solutions are $\pm 1$ and $\pm i$, that is $1, 2, i, 2i$. In $\mathbb{F}_7$: $a^6 = 1$ for every $a \ne 0$, so $a^4 = 1$ gives $a^2 = a^6 \cdot (a^4)^{-1} = 1$, so $a = \pm 1$, that is $1$ or $6$. In $\mathbb{F}_8$: $a^7 = 1$ for $a \ne 0$, so $a^4 = 1$ gives $a = a^8 \cdot (a^7)^{-1} = a^8 = (a^4)^2 = 1$.
 
-  (b) The group $\mathbb{F}_q^\ast$ is cyclic of order $q - 1$, since every finite subgroup of the multiplicative group of a field is cyclic. In a cyclic group $\langle \gamma \rangle$ of order $m$, the element $\gamma^j$ satisfies $(\gamma^j)^n = 1$ exactly when $m$ divides $jn$, that is, when $m/\gcd(n, m)$ divides $j$ (divide $m$ and $jn$ by $\gcd(n, m)$, and use that $m/\gcd(n, m)$ and $n/\gcd(n, m)$ are coprime, as in Proof A of [[grp.linear.centre-of-gl]]); there are $\gcd(n, m)$ such $j$ with $0 \le j < m$. With $m = q - 1$ this gives $\gcd(n, q - 1)$ solutions, all non-zero. The values in (a) agree: $\gcd(4, 12) = 4$, $\gcd(4, 8) = 4$, $\gcd(4, 6) = 2$, $\gcd(4, 7) = 1$.
+  (b) The group $\mathbb{F}_q^\ast$ is cyclic of order $q - 1$, since every finite subgroup of the multiplicative group of a field is cyclic. In a cyclic group $\langle \gamma \rangle$ of order $m$, the element $\gamma^j$ satisfies $(\gamma^j)^n = 1$ exactly when $m$ divides $jn$, that is, when $m/\gcd(n, m)$ divides $j$ (divide $m$ and $jn$ by $\gcd(n, m)$, and use that $m/\gcd(n, m)$ and $n/\gcd(n, m)$ are coprime, as in the transvection proof of [[grp.linear.centre-of-gl]]); there are $\gcd(n, m)$ such $j$ with $0 \le j < m$. With $m = q - 1$ this gives $\gcd(n, q - 1)$ solutions, all non-zero. The values in (a) agree: $\gcd(4, 12) = 4$, $\gcd(4, 8) = 4$, $\gcd(4, 6) = 2$, $\gcd(4, 7) = 1$.
 
   (c) By [[grp.linear.centre-of-gl]] the centre is the set of $aI$ with $a^4 = 1$, and (a) lists those $a$ in $\mathbb{F}_9$.
 source:
@@ -26,9 +26,38 @@ references:
 - grp.linear.centre-of-gl
 - grp.linear.centre-of-gl.proof-commute-with-elementary-matrices
 - tech.count-elements-by-order
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: It is the field rule that a product is zero only if one factor is, used to solve $a^4 - 1 = 0$.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: It makes $\mathbb{F}_q^\ast$ cyclic of order $q - 1$, which underlies the counting in (b).
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: It gives $a^6 = 1$ for $a \ne 0$ in $\mathbb{F}_7$ and $a^7 = 1$ in $\mathbb{F}_8$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It converts $(\gamma^j)^n = 1$ into the divisibility $m \mid jn$ used in the count.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: It makes the powers $\gamma^j$ for $0 \le j < m$ run through the cyclic group once, so counting such $j$ counts the solutions.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: It justifies rewriting $a^2 = a^6 \cdot (a^4)^{-1}$ and the analogous computation in $\mathbb{F}_8$.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: It identifies the centre of $SL_4(\mathbb{F}_9)$ with the scalars $aI$ satisfying $a^4 = 1$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'
   related_uses:
   - The same count of solutions of $x^n = e$ in a cyclic group is used in [[grp.linear.centre-of-gl.proof-commute-with-elementary-matrices]],
     and it is the heart of [[grp.foundations.cyclic-by-counting]] and [[grp.homs.aut-of-cyclic]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B18.lean
+  declaration: Arche.Lessons.Sol.L4.B18.sol05
+  scope: The four lists of fourth roots of 1 (F_13 and F_7 as ZMod; any field of 8 or 9 elements, with existence
+    of i), the count gcd(n, q-1) of solutions of a^n = 1 for every finite field and n >= 1, and the centre of SL_4
+    over any field of 9 elements. The intermediate reduction a^2 = 1 or -1 and the arithmetic check of the four
+    gcd values are not stated.

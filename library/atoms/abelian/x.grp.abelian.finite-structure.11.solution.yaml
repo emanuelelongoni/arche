@@ -27,6 +27,19 @@ references:
 - grp.series.krull-remak-schmidt
 - tech.study-the-nth-power-map
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: In $X\times Y$ the powers are componentwise, so $(X\times Y)[n]=X[n]\times Y[n]$ and its size is the product of the two sizes.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The subgroups $X[n]$ and $Y[n]$ are the $n$-torsion subgroups used in the cardinality test.
+- atom: grp.abelian.isomorphism-criterion
+  capability: apply
+  reason: It identifies isomorphism of finite abelian groups with equality of all $|G[n]|$, and is used in both directions in parts (a) and (b).
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (c) proves $F\times\mathbb{Z}\cong F$ and $F\times\{0\}\cong F$ by exhibiting bijective homomorphisms and their inverses.
 annotations:
   technique_note:
   - '[[tech.study-the-nth-power-map]], [[tech.test-against-infinite-groups]].'

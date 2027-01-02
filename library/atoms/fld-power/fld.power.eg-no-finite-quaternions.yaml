@@ -1,0 +1,53 @@
+id: fld.power.eg-no-finite-quaternions
+kind: example
+cluster: fld-power
+status: draft
+title: Quaternions modulo a prime
+gist: If the coefficients of the quaternions are taken modulo a prime, some nonzero element has no inverse.
+body: |-
+  Take the quaternions $\alpha=x+yi+zj+wk$ with coefficients in the field $\mathbb F_p$, with $i^2=j^2=k^2=-1$ and $ij=k=-ji$. There are $p^4$ of them. For $\alpha$ put $\bar\alpha=x-yi-zj-wk$. Then $\alpha\bar\alpha=x^2+y^2+z^2+w^2$. If this number is not $0$, then $\alpha$ has an inverse. So one asks whether a sum of four squares can vanish when not all four numbers are $0$.
+
+  *Modulo 3 and modulo 7*
+
+  Modulo $3$ take $\alpha=1+i+j$. Then $\alpha\bar\alpha=1+1+1=0$. Modulo $7$ take $\alpha=1+2i+3j$. Then $\alpha\bar\alpha=1+4+9=14=0$.
+
+  *Every odd prime*
+
+  There are $\frac{p+1}2$ squares modulo $p$, namely $0$ and $\frac{p-1}2$ others, because $y$ and $-y$ have the same square and no other element has it. So the numbers $-1-z^2$ also take $\frac{p+1}2$ values. Together this is more than $p$, so some value occurs twice: $y^2=-1-z^2$. Put $\alpha=1+yi+zj$. Then $\alpha\ne0$ and $\alpha\bar\alpha=1+y^2+z^2=0$. If $\beta\alpha=1$ for some $\beta$, then $\bar\alpha=\beta\alpha\bar\alpha=0$, which is false. So $\alpha$ has no inverse.
+
+  *Modulo 2*
+
+  Here $-1=1$, so $ij=ji$ and the ring commutes. But $(1+i)^2=1+2i+i^2=0$, so $1+i$ has no inverse.
+
+  *What this shows*
+
+  This is one attempt that fails, for every prime. By [[ring.witt.wedderburn]] every other attempt fails too.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.root-bound
+  capability: read
+  reason: A residue has at most two square roots.
+relations:
+- relation: illuminates
+  target: ring.witt.wedderburn
+  reason: One attempt to make a finite division ring that does not commute, and the place where it fails.
+parts:
+- id: modulo-3-and-modulo-7
+  title: Modulo 3 and modulo 7
+- id: every-odd-prime
+  title: Every odd prime
+- id: modulo-2
+  title: Modulo 2
+- id: what-this-shows
+  title: What this shows
+lean:
+  path: lean/Arche/Lessons/Next/N3Finite/NoFiniteQuaternions.lean
+  declaration: Arche.Lessons.Next.N3Finite.NoFiniteQuaternions.no_finite_quaternions
+  scope: 'All claims for the quaternions over ZMod p: p^4 elements, the rules for i, j, k, the product with the
+    conjugate and the inverse if it is not 0, the examples modulo 3 and 7, the count of the squares and of the values
+    -1 - z^2 (written as 2N = p + 1), a common value, the element 1 + yi + zj without inverse, and the commutative
+    case p = 2. The last sentence, that by Wedderburn''s theorem every other attempt fails too, is a reference and
+    is not formalised.'

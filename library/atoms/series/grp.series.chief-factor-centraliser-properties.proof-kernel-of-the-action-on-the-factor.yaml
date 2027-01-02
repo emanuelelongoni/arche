@@ -52,11 +52,11 @@ references:
 - tech.transport-structure-along-an-isomorphism
 annotations:
   uses_note:
-  - '[[grp.homs.automorphism-group]], [[grp.homs.first-isomorphism]], [[grp.homs.centre-characteristic]],
-    [[grp.homs.characteristic-in-normal]], [[grp.series.chief-iff-minimal-normal-factors]], [[grp.homs.simple-abelian]].'
+  - '[[grp.homs.automorphism-group]], [[grp.homs.first-isomorphism]], [[grp.homs.centre-characteristic]], [[grp.homs.characteristic-in-normal]],
+    [[grp.series.chief-iff-minimal-normal-factors]], [[grp.homs.simple-abelian]].'
   packaging:
-  - Direct. Part 1 is [[tech.act-on-normal-subgroup-by-automorphisms]] applied to the normal subgroup
-    $H/K$ of $G/K$; part 2 is [[tech.pass-through-a-characteristic-subgroup]]; part 4 is [[tech.transport-structure-along-an-isomorphism]].
+  - Direct. Part 1 is [[tech.act-on-normal-subgroup-by-automorphisms]] applied to the normal subgroup $H/K$ of $G/K$;
+    part 2 is [[tech.pass-through-a-characteristic-subgroup]]; part 4 is [[tech.transport-structure-along-an-isomorphism]].
     One idea; no second proof is given.
 requires:
 - atom: grp.series.chief-series
@@ -80,5 +80,13 @@ requires:
     arguments.
 - atom: grp.homs.simple-abelian
   capability: apply
-  reason: Infer prime-order cyclicity from there being just the trivial and full subgroups when the action
-    is trivial.
+  reason: Infer prime-order cyclicity from there being just the trivial and full subgroups when the action is trivial.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/ChiefFactorCentralisers.lean
+  declaration: Arche.Lessons.GroupSeries.ChiefFactorCentralisers.centraliser_properties
+  scope: 'All four parts, for an arbitrary group. The proof is that of the text: the centraliser is the kernel of
+    the action by conjugation, the centre of H/K is (H ∩ C)/K and is trivial or everything by minimality, a trivial
+    action moves no subgroup of H/K, and a G-isomorphism carries one action to the other. The example of the remark
+    on part 3, the subgroup of order 3 of S_3, is the separate theorem converse_of_part_three_fails; the remarks
+    on the converse of part 4 and on the centralisers in different chief series belong to other atoms and are not
+    formalised.'

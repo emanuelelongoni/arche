@@ -23,3 +23,13 @@ relations:
   target: grp.products.semidirect-product
   reason: For the zero cocycle the product (a, x)(b, y) = (a + x.b + f(x, y), xy) is the multiplication
     of the semidirect product A x| Q.
+requires:
+- atom: grp.extensions.two-cocycle
+  capability: read
+  reason: It defines the functions from which the groups are built.
+- atom: grp.extensions.extension
+  capability: read
+  reason: The group that is built is an extension.
+- atom: grp.products.semidirect-product
+  capability: recognise
+  reason: For the zero cocycle the product is the one of a semidirect product.

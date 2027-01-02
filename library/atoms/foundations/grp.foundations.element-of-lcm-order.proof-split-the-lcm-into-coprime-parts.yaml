@@ -3,7 +3,7 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof A of the lcm theorem: split $\operatorname{lcm}(m, n)$ into coprime parts taken from $m$ and from $n$.**
+  **Proof of the lcm theorem: split $\operatorname{lcm}(m, n)$ into coprime parts taken from $m$ and from $n$.**
 
   *Idea.* Powers of $a$ and of $b$ commute, and suitable powers have coprime orders $m'$ and $n'$ with $m'n' = \operatorname{lcm}(m, n)$. Then the coprime-orders theorem applies.
 
@@ -41,6 +41,12 @@ annotations:
     prime factorisation.'
   packaging:
   - Direct; a construction.
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: Each prime is given to that one of $m$ and $n$ which contains it to the higher power. This splits the
+    lcm into coprime parts $m'$ and $n'$, one taken from $a$ and one from $b$.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.foundations.order-of-power-finite
   capability: apply
@@ -51,3 +57,11 @@ requires:
 - atom: grp.foundations.commuting-coprime-product-order
   capability: apply
   reason: Compute the order of the product by multiplying the two coprime portions.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/LcmOrderAndExponent.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.LcmOrderAndExponent.lcm_order_by_coprime_parts
+  scope: 'The whole theorem, with m'' and n'' defined by the displayed products over primes: the two divisibilities,
+    coprimality, m''n'' = lcm(m, n), the order of the displayed product, and the existence statement. The four properties
+    are proved by comparing exponents of primes as in the prose; Mathlib supplies the cited theorems on the order
+    of a power and of a product of commuting elements of coprime orders. The remarks on the product ab and on the
+    simpler choice of m'' and n'' are left out.'

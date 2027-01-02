@@ -11,3 +11,13 @@ source:
   first: 798
   last: 806
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: '$F(a, b)$ is the ambient free group of the statement.'
+- atom: grp.cosets.index
+  capability: read
+  reason: The phrase the same finite index uses the index of a subgroup, including the case of infinitely many cosets.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The conclusion asks whether two subgroups are conjugate, so the notion of conjugate subgroups is needed.

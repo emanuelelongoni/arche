@@ -23,11 +23,24 @@ references:
 - grp.zoo.f20-not-dicyclic
 - grp.zoo.false-nontrivial-semidirect-products-of-same-factors-are-isomorphic
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.products.semidirect-isomorphism-criterion
+  capability: apply
+  reason: It states the criterion that makes the first half of step (5) true, so that only the claim about carrying $\psi$ to $\varphi$ remains in question.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It gives that the automorphisms of $C_4$ are only $g\mapsto g$ and $g\mapsto g^{-1}$, and that the automorphisms of $\mathbb{Z}/5$ form an abelian group.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]].'
   related_uses:
   - The size of the image of the acting group is the invariant behind [[grp.zoo.false-nontrivial-semidirect-products-of-same-factors-are-isomorphic]];
     with the same image, or conjugate images, and a finite cyclic acting group the products do agree ([[grp.products.semidirect-cyclic-acting-group]]),
-    but images of the same size are not enough, as the three actions of $C_2$ on $C_8$ in that false statement
-    show. Another pair of semidirect products told apart by an invariant is in [[grp.products.false-same-image-same-product]].
+    but images of the same size are not enough, as the three actions of $C_2$ on $C_8$ in that false statement show.
+    Another pair of semidirect products told apart by an invariant is in [[grp.products.false-same-image-same-product]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B30.lean
+  declaration: Arche.Lessons.Sol.L8.B30.solution10
+  scope: Steps (1) to (4), the true half of step (5), that the two moves in any sequence never carry psi to phi,
+    and that F_20 and Dic_5 have centres of order 1 and 2 and are not isomorphic. Dic_5 is taken as the Mathlib
+    quaternion group of order 20.

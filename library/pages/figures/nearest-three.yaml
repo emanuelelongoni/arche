@@ -1,0 +1,46 @@
+# How the three proofs on the page of the nearest point hang together (web/lib/proofmap.ts). A strut from below
+# says that the statement above uses the one below.
+alt: >-
+  Three proofs that exactly one point p of U is nearest to v, and that v - p is perpendicular to U, drawn as three stems that meet at
+  the top. A good basis and equations each give a perpendicular difference, and so the nearest point. Going as near as possible gives
+  the nearest point, and so a perpendicular difference. All three stand on one statement: nearest means perpendicular, and there is at most
+  one such point. It rests on the fact that a vector other than 0 has a positive product with itself.
+caption: 'All three proofs cross the same bridge: the first two from *perpendicular* to *nearest*, the third from *nearest* to *perpendicular*.'
+height: {wide: 660, narrow: 810}
+ground: {wide: 540, narrow: 684}
+rooms:
+  goal:
+    text: 'Exactly one point $p$ of $U$ is nearest<br>to $v$, and $v - p \perp U$'
+    wide: [50, 50, 52, 88]
+    narrow: [50, 50, 84, 92]
+    tone: goal
+  basis:
+    text: '**A good basis**<br>$v - p \perp U$,<br>so $p$ is nearest'
+    wide: [17, 220, 28, 116]
+    narrow: [23, 204, 43, 118]
+  equations:
+    text: '**Equations**<br>$v - p \perp U$,<br>so $p$ is nearest'
+    wide: [50, 220, 28, 116]
+    narrow: [50, 372, 37, 116]
+  near:
+    text: '**As near as possible**<br>$p$ is nearest,<br>so $v - p \perp U$'
+    wide: [83, 220, 28, 116]
+    narrow: [77, 204, 44, 118]
+  bridge:
+    text: 'For $p$ in $U$, *nearest* means *perpendicular*,<br>and there is at most one such $p$'
+    wide: [50, 430, 54, 96]
+    narrow: [50, 560, 92, 100]
+    tone: shared
+  positive:
+    text: '$\langle w, w \rangle > 0$ for $w \ne 0$'
+    wide: [50, 606, 50, 72]
+    narrow: [50, 756, 76, 74]
+    tone: ground
+struts:
+  - [basis, goal, 14, -20]
+  - [equations, goal, 14]
+  - [near, goal, 14, 20]
+  - [bridge, basis, 14, [-20, -120]]
+  - [bridge, equations, 14]
+  - [bridge, near, 14, [20, 120]]
+  - [positive, bridge, 15]

@@ -14,3 +14,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.permutations.pair-pairings-and-double-transpositions
+  capability: read
+  reason: The symbols $d_1,d_2,d_3$ are the double transpositions attached to the three pairings, so that identification is needed.
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: The problem uses the subgroup $V$ and asks about its normality, so the normal four-group must be known.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The first part asks for conjugates and the second for conjugacy classes, so conjugacy must be understood.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Deducing that $V$ is normal requires the definition of a normal subgroup.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The second part asks for left cosets of $V$ in $A_4$, so cosets must be understood.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The group $A_4$ in the second part must be known as the alternating group.

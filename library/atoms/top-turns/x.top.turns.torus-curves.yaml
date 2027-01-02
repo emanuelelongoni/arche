@@ -1,0 +1,29 @@
+id: x.top.turns.torus-curves
+kind: problem
+cluster: top-turns
+status: draft
+title: Curves on a tyre
+gist: A curve that winds p times and q times around a torus with coprime p and q is a retract, a small circle is
+  not, and no curve is a deformation retract.
+body: |-
+  Let $T=S^1\times S^1$.
+
+  (a) Let $p$ and $q$ be integers without a common divisor greater than $1$. Show that $z\mapsto(z^p,z^q)$ is a homeomorphism from $S^1$ to a subset $C_{p,q}$ of $T$, and that $C_{p,q}$ is a retract of $T$.
+
+  (b) Let $K$ be the small circle of all points $\bigl(e(\frac14\cos\theta),e(\frac14\sin\theta)\bigr)$ with $\theta\in\mathbb R$. Show that $K$ is not a retract of $T$.
+
+  (c) Show that no $C_{p,q}$ is a deformation retract of $T$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.homotopy.deformation-retract
+  capability: read
+  reason: Retracts and deformation retracts.
+exercises:
+- atom: top.turns.homotopy-invariance
+  capability: apply
+- atom: top.loops.degree-homotopy
+  capability: apply
+cue: hinted

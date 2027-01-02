@@ -27,6 +27,31 @@ references:
 - grp.solvable.minimal-normal-irreducible-action
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.use-the-smallest-prime-divisor
+requires:
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The subgroup $N$ of order $p$ is cyclic of order $p$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The action by conjugation on $N$ uses that $N$ is normal in $G$.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: Conjugation gives a homomorphism $G \to \operatorname{Aut}(N)$ with kernel $C_G(N)$, so $G/C_G(N)$ embeds as a subgroup of $\operatorname{Aut}(N)$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The automorphism group of the cyclic group $N$ of order $p$ has order $p - 1$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of $G/C_G(N)$ divides $|G|$ and also divides $p-1$, the order of $\operatorname{Aut}(N)$, because $G/C_G(N)$ is isomorphic to a subgroup of $\operatorname{Aut}(N)$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The solution forms $C_G(N)$ as the kernel and also uses $C_{S_3}(A_3)$ in the $S_3$ example.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: From $C_G(N) = G$ it concludes that every element of $N$ commutes with every element of $G$, so $N \le Z(G)$.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The example uses that in $S_3$ the subgroup $A_3$ is normal of order $3$ while $Z(S_3) = 1$.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.use-the-smallest-prime-divisor]].'

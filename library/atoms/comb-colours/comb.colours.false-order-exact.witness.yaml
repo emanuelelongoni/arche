@@ -1,0 +1,35 @@
+id: comb.colours.false-order-exact.witness
+kind: witness
+cluster: comb-colours
+status: draft
+title: Everybody on the left knows everybody on the right
+gist: If two groups of m people know each other completely, the best order promises m + 1 colours, and two are enough.
+body: |-
+  *The example*
+
+  Let $m\ge2$. Take $m$ vertices on the left and $m$ on the right, and join each one on the left to each one on the right. Two colours are enough, one for each side. But $c=m$. The set of all vertices has $\delta=m$, and no vertex has more than $m$ neighbours, so $\delta(U)\le m$ for every $U$. So $c+1=m+1\ge3$.
+
+  *Where the argument breaks*
+
+  A vertex can have $c$ neighbours before it that all have the same colour. Then they forbid only one colour and not $c$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: comb.colours.false-order-exact
+requires:
+- atom: comb.colours.order
+  capability: compare
+  reason: The number c is m here.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/Next/N7Colours/Order.lean
+  declaration: Arche.Lessons.Next.N7Colours.Order.falseOrderExact
+  scope: 'For all m >= 2 the complete bipartite graph with m vertices on each side has chromatic number 2, delta
+    of the whole vertex set is m, c = m and c + 1 >= 3; the case m = 2 refutes the claim. The remark under "Where
+    the argument breaks" is also proved for this graph: in some order some vertex has c neighbours before it, and
+    a colouring with two colours gives them all the same colour.'

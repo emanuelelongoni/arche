@@ -1,0 +1,26 @@
+id: set.match.missing-set
+kind: statement
+cluster: set-match
+status: draft
+title: No list of subsets, one for each element, is complete
+gist: Whoever attaches a subset to every element of a set has missed one, and one can write down such a subset.
+body: |-
+  Let $X$ be a set, and let $\varphi$ be a map that assigns to each $x\in X$ a subset $\varphi(x)$ of $X$.
+
+  (a) The set $D=\{x\in X:x\notin\varphi(x)\}$ is not a value of $\varphi$.
+
+  (b) More generally let $\sigma:X\to X$ be injective. Then $D_\sigma=\{\sigma(x):x\in X,\ \sigma(x)\notin\varphi(x)\}$ is not a value of $\varphi$.
+
+  (c) $|X|<|\mathcal P(X)|$, where $\mathcal P(X)$ is the set of all subsets of $X$. So there is no largest set.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.size.same-size
+  capability: read
+  reason: The signs for "at most as large" and "smaller" are explained there.
+relations:
+- relation: illuminates
+  target: cat.transpose.cantor
+  reason: The same theorem for functions with values in any set with at least two members.

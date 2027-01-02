@@ -15,9 +15,28 @@ techniques: []
 references:
 - grp.linear.centraliser-of-elementary-matrices.proof-compare-entries
 - grp.linear.transvections-generate
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The group $GL_n(F)$ and the scalar matrix $a_{11}I$ in line F use the matrix and scalar-matrix notions.
+- atom: grp.linear.transvection
+  capability: apply
+  reason: It defines the elementary transvections $E_{ij}(1)$ used in the comparison of the lines.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The claim that every product of the $E_{ij}(1)$ has determinant $1$ uses multiplicativity of the determinant.
+- atom: lin.pivot.adjust
+  capability: apply
+  reason: Each $E_{ij}(1)$ itself has determinant $1$ because it is obtained from $I$ by adding one row to another.
 annotations:
   technique_note:
   - None from the registry. The proof compares entries.
   related_uses:
-  - This is [[grp.linear.centraliser-of-elementary-matrices.proof-compare-entries]]. Which matrices are
-    products of elementary transvections is the subject of [[grp.linear.transvections-generate]].
+  - This is [[grp.linear.centraliser-of-elementary-matrices.proof-compare-entries]]. Which matrices are products
+    of elementary transvections is the subject of [[grp.linear.transvections-generate]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B18.lean
+  declaration: Arche.Lessons.Sol.L4.B18.sol12
+  scope: For n >= 2 the claims of lines A to F, including the equivalence in B; every product of the E_ij(1) has
+    determinant 1, so they do not generate GL_n over a field with at least three elements, but do over F_2; the
+    conclusion of G is true. The ordering of the lines itself is not a formal statement.

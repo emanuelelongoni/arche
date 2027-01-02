@@ -20,10 +20,17 @@ source:
 references:
 - grp.nilpotent.commutator-subgroup-basics
 - grp.nilpotent.false-three-subgroups-without-normality
+requires:
+- atom: grp.solvable.commutator-of-subgroups
+  capability: read
+  reason: The hypotheses and the conclusion are inclusions of iterated commutator subgroups such as $[H, K, L] = [[H, K], L]$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The lemma requires $N$ to be normal in $G$.
 relations:
 - relation: uses
   target: grp.nilpotent.hall-witt
-  reason: Proof A reads the identity in the quotient by N, where two of its three factors are the identity.
+  reason: The Hall–Witt proof reads the identity in the quotient by N, where two of its three factors are the identity.
 - relation: uses
   target: grp.solvable.commutator-identities
   reason: The three subgroups lemma is about subgroups [[H,K],L] in the sense of grp.solvable.commutator-of-subgroups,

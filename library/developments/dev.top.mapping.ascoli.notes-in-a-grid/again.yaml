@@ -1,0 +1,31 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Why the list is good enough
+  ask: Which three terms show that finitely many notes nearly determine a function?
+  say: From $x$ to a noted place, from one function to the other at this place, and back to $x$. The outer terms are small
+    because all functions hesitate together.
+- part: A subsequence that converges at many places
+  ask: What does the diagonal give, and what not?
+  say: A subsequence that converges at every place of a list, for example at all $\frac m{2^i}$. Alone it proves nothing about
+    the places between. The functions $\frac12 \bigl( 1 + \sin(2^j \pi x) \bigr)$ are $\frac12$ in the end at all $\frac m{2^i}$
+    and do not converge at $\frac13$.
+- part: One margin for all functions
+  ask: What is a common margin?
+  say: For a place $x$ and an error $\varepsilon > 0$ an open set $U$ around $x$ such that *every* function $f$ of the set
+    satisfies $d(f(y), f(x)) < \varepsilon$ at every $y \in U$. If there is one at each place for each error, the set is called
+    equicontinuous.
+- part: Is it necessary?
+  ask: Why does a compact set of maps have common margins?
+  say: The value $f(y)$ is continuous in $y$ and $f$ together, and the maps form a compact set. The tube lemma gives one neighbourhood
+    of $x$ that serves for all of them.
+- part: Without choosing one after the other
+  ask: For each place take a compact set that contains all values there. What do the common margins do in the product of these
+    compact sets?
+  say: The distance of the values at two fixed places is continuous on the product. So if it is at most $\frac\varepsilon2$
+    for all maps of the set, it is at most $\frac\varepsilon2$ on the closure too. Hence a common margin for the error $\frac\varepsilon2$
+    is one for the error $\varepsilon$ on the closure. So on this closure nearness at finitely many well chosen places gives
+    nearness everywhere. The closure is a closed part of a compact product, so it is compact, and it stays compact if one
+    measures by the greatest distance. For the whole product this is false as a rule.
+- part: What is each condition for?
+  ask: Give three sequences without a uniformly convergent subsequence, one for each missing condition.
+  say: The constants $1, 2, 3, \dots$ for the values, tents that wander along the line for the places, and the sines $\sin(2^j
+    \pi x)$ for the common margin.

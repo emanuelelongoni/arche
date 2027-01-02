@@ -6,8 +6,8 @@ source:
   path: lessons/groups/foundations/03-first-consequences.md
   first: 231
   last: 242
-body: Apply the general translation theorem to G. A bijection takes any list containing each group element
-  once to another such list.
+body: Apply the general translation theorem to G. A bijection takes any list containing each group element once
+  to another such list.
 proves: grp.foundations.translations-are-bijections-finite
 references:
 - grp.foundations.translations-are-bijections
@@ -15,3 +15,9 @@ requires:
 - atom: grp.foundations.translations-are-bijections
   capability: apply
   reason: Both translations are bijections on the underlying set.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/TranslationsAndTransport.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.TranslationsAndTransport.finite_translations_by_specialisation
+  scope: For a finite group, left and right translation by any element are bijections. As in the prose this is the
+    general theorem applied to the group; the second sentence of the proof is included, that each translation carries
+    a list containing every element exactly once to another such list.

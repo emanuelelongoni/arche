@@ -16,6 +16,19 @@ source:
 references:
 - grp.free.eg-fibre-product
 - grp.free.false-intersections-of-fg-subgroups-in-any-group
+requires:
+- atom: grp.free.labelled-graph
+  capability: read
+  reason: The hypotheses use connected folded based $X$-graphs and the subgroup $L(\Delta,v)$ read from walks.
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: Statement 2 says that the intersection of two finitely generated subgroups of a free group is finitely generated.
+- atom: grp.free.core-graph
+  capability: read
+  reason: The rank formula takes the cores of $\Delta_1$ and $\Delta_2$ for $H_1\cap H_2$.
+- atom: grp.free.rank
+  capability: read
+  reason: The value $|E(\Pi)|-|V(\Pi)|+1$ is asserted to be the rank of the subgroup $H_1\cap H_2$.
 relations:
 - relation: uses
   target: grp.free.core-graph

@@ -24,6 +24,37 @@ references:
 - grp.sylow.eg-affine-maps
 - grp.zoo.a4
 - tech.realise-inside-a-concrete-group
+requires:
+- atom: fld.power.one-field
+  capability: read
+  reason: The construction works with matrices and vectors over $\mathbb{F}_5$, a field of prime-power order.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: The entry uses the determinants of the displayed matrix and of $A - I$.
+- atom: lin.bilinear.trace
+  capability: read
+  reason: The value called the trace, namely $-1$, is used for the displayed matrix.
+- atom: lin.turn.det
+  capability: apply
+  reason: The trace $-1$ and determinant $1$ are read through the characteristic polynomial $x^2 + x + 1$ of the displayed two by two matrix.
+- atom: lin.charpoly.cayley-hamilton
+  capability: apply
+  reason: Cayley–Hamilton gives $A^2 + A + I = 0$, from which $A^3 - I = 0$ follows.
+- atom: lin.volume.invertible
+  capability: apply
+  reason: The determinant $3 \ne 0$ in $\mathbb{F}_5$ makes $A - I$ invertible, so $A$ fixes only the zero vector.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The argument uses the order of an element, and the exponent criterion, to conclude from $A^3=I$ and $A \ne I$ that $A$ has order $3$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The congruence $25 \equiv 1 \pmod{3}$ together with the divisor condition leaves $n_3 = 1$ or $25$, and non-normality forces $n_3 = 25$.
+- atom: grp.sylow.sylow-subgroup
+  capability: recognise
+  reason: The subgroup $P$ of order $3$ is a Sylow $3$-subgroup because $75 = 3 \cdot 25$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The conjugate $v \mapsto A(v - b) + b$ is shown not to lie in $P$, which proves that $P$ is not normal.
 annotations:
   technique_note:
   - '[[tech.realise-inside-a-concrete-group]].'

@@ -12,3 +12,10 @@ source:
   last: 586
 references:
 - grp.actions.transitive-subgroup-factorisation
+requires:
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The hypothesis says that $G$ is transitive on the finite set $X$, so the definition of a transitive action is required.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The inequality uses $G_x$, the stabiliser of a point, so that notion must be understood.

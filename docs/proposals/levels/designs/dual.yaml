@@ -33,7 +33,7 @@ readings:
       mod.free.dual-sum: The same for a direct sum of modules. It is the general form of the remark that a functional may have any values on an infinite basis.
     leads:
       dual/why-only-second-dual-come: The matching of a basis with its dual basis depends on the basis. One asks whether anything can be matched without a choice.
-      fourier-series/why-coefficients-determine-function: On a space of functions the coefficients are measurements too, and one asks which measurements recover the function.
+      fourier-series/why-coefficients-determine-function: Each Fourier coefficient of a continuous periodic function is a linear measurement. All of them together determine the function, as the values of a dual basis determine a vector. But the function need not be a finite combination of the waves $e^{inx}$.
     note: >-
       What the definition is for: a functional is a question about a vector that has a number as its answer, and the questions can themselves be added and scaled. For an infinite basis the dual vectors are independent and do not span: the functional $s$ with the value $1$ at every basis vector is missing. Show this in two lines, since $s$ returns in two later readings. The cubic $x(x-\frac12)(x-1)$ is zero at all three samples and has the integral $0$, and this explains the bonus in degree $3$. The refuted claim breaks when the unit of length is doubled: the dual vector is then halved, and the two changes do not cancel.
       The integral of a polynomial is school mathematics. Problem: x.lin.dual.two-readings. Picture: two bases of the plane with the same first vector, and the lines on which the first dual vector is $0$, $1$ and $2$ for each of them.
@@ -64,8 +64,8 @@ readings:
       examples: [lin.dual.false-closed.witness]
       refutes: [lin.dual.false-closed]
     leads:
-      projective/what-point-at-infinity: In the projective plane points and lines can change places in every theorem on incidence. For three-dimensional spaces the annihilator is what makes them do so.
-      galois/why-nothing-lost-either-direction: Subgroups and fields correspond with inclusions reversed. The form is the same, and it is proved by other means.
+      projective/what-point-at-infinity: There the points of a projective plane are the lines through zero of a space $V$ of dimension $3$. Its lines are the planes through zero. Annihilators turn these planes into the lines through zero of $V^*$, so points and lines change places.
+      galois/why-nothing-lost-either-direction: In a finite Galois extension the subgroups of its group and the fields between correspond one to one, and a larger subgroup belongs to a smaller field. Subspaces and their annihilators do the same in finite dimension. The proofs are different.
     note: >-
       Duality is met here by name: a statement about subspaces has a partner about annihilators, with sums and intersections exchanged and inclusions reversed. The refuted claim is true for a space of functionals of finite dimension. It breaks because a combination of the entries looks at finitely many places, and the sum of all entries looks at all of them, although it is a finite sum for each single sequence. The proof on
       combinations quotes lin.factor.same-loss from the first reading on rank. The last paragraph of lin.further.annihilators, on the double dual, belongs to the last reading and is left out here. The reader may be asked for the equations of the span of $(1,1,0)$ and $(0,1,1)$. Picture: subspaces of $V$ and of $V^*$ as two ladders side by side, one upside down.
@@ -95,7 +95,7 @@ readings:
       proofs: [lin.maps.dual-kernel.proof, lin.dual.image.proof, lin.dual.quotient.proof]
     leads:
       rank/why-row-rank-column-rank: The matrix of the dual map is the transposed one, and the two maps have the same rank.
-      uniqueness/product-by-its-arrows: Turning all arrows round is a step that can be taken in any category, and maps into a thing become maps out of it.
+      uniqueness/product-by-its-arrows: The dual map goes the other way. So the two inclusions of $V$ and $W$ into $V\oplus W$ become two maps from $(V\oplus W)^*$ to $V^*$ and to $W^*$. With them $(V\oplus W)^*$ is a product of $V^*$ and $W^*$.
     note: >-
       The page derives that the matrix of the dual map in the dual bases is the transpose, in three lines: the coefficient of $b_j^*$ in $T^*(c_i^*)$ is $c_i^*(T(b_j))=a_{ij}$. The problem is x.lin.dual.lights. Say that the statement on combinations is the case of this one in which $T$ is the map of all readings. Its solution uses lin.systems.obstruction, which says that $Ax=b$ has a solution exactly if every row $y$ with $yA=0$ has $yb=0$. The page may state it as the case of a matrix of the statement on the kernel of the dual map together with the separation of a vector from a subspace. The field with two
       elements must be recalled there, with $1+1=0$. Picture: $V\to Y$ over $V^*\leftarrow Y^*$, with kernel and image in matching colours; and a small graph with lit and unlit lamps.
@@ -129,7 +129,7 @@ readings:
       cat.bidual.variance: That taking duals is a functor that turns arrows round. The page says it in words.
       cat.bidual.forward: The first dual made into a functor that keeps directions, by using only invertible maps.
     leads:
-      same-everywhere/when-categories-same: A passage between categories that can be undone up to such matchings is an equivalence, and the second dual is the first example of a matching that nobody has to choose.
+      same-everywhere/when-categories-same: For spaces of finite dimension evaluation is a natural isomorphism $V\to V^{**}$. So to take the dual twice is, up to natural isomorphism, to do nothing. Hence taking duals is an equivalence between these spaces with linear maps and the same spaces with all arrows reversed.
       duality-ab/why-double-dual-give-group: For finite abelian groups the roots of unity take the place of the field, and again the second dual gives the group back by evaluation. The pattern is the same, and the theorem is another one.
     note: >-
       To fit a linear map $f$ means that both ways round a square agree. For the first dual $f^*$ goes backwards, so the only way round is $f^*\circ\varphi_W\circ f=\varphi_V$. Say this before the refuted claim. Say that a family of maps is called natural if it fits all linear maps, and leave the general definition to categories. The first refuted claim breaks at the zero map, or at any map that is not injective. The second breaks because there is a functional on $V^*$ with the value $0$ at all coordinate functionals and $1$ at the sum of the coordinates. Its witness uses Zorn's lemma. The part on countable sets may be left out. The

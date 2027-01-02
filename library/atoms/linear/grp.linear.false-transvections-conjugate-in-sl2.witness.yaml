@@ -13,3 +13,29 @@ source:
 refutes: grp.linear.false-transvections-conjugate-in-sl2
 references:
 - grp.linear.conjugacy-of-transvections
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The matrices $E_{12}(1)$ and $E_{12}(-1)$ lie in $SL_2(\mathbb{F}_3)$.
+- atom: grp.linear.conjugacy-of-transvections
+  capability: apply
+  reason: Part 2 of the lemma decides that $E_{12}(1)$ and $E_{12}(-1)$ are not conjugate once $-1 = 2$ is not a square.
+- atom: grp.linear.order-of-sl
+  capability: apply
+  reason: The quoted value $24$ in $24/6 = 4$ is the order of $SL_2(\mathbb{F}_3)$.
+- atom: grp.linear.eg-counting-transvections
+  capability: apply
+  reason: The final quoted count of $8$ transvections in $SL_2(\mathbb{F}_3)$ comes from this counting.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The direct computation counts the matrices commuting with $E_{12}(1)$, which is its centraliser.
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: For the finite group $SL_2(\mathbb{F}_3)$ it gives $|\mathrm{cl}(E_{12}(1))| = |SL_2(\mathbb{F}_3)|/|C_{SL_2(\mathbb{F}_3)}(E_{12}(1))| = 24/6 = 4$.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B13.lean
+  declaration: Arche.Lessons.Sol.L4.B13.transvectionsNotConjugate
+  scope: E12(1) and E12(-1) are not conjugate in SL_2(F_3) nor in SL_2(R), -1 is not a square in either, the centraliser
+    of E12(1) over F_3 is as described with 6 elements, its class has 4 of the 8 transvections, rescaling the first
+    basis vector turns E12(delta) into E12(1), and the claim is refuted. The statements that for n at least 3 another
+    kernel vector can be rescaled and that the square class cannot be removed in general are left out.

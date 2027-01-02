@@ -36,6 +36,55 @@ references:
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.distinguish-by-an-invariant
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: apply
+  reason: Since $P$ has order $3$ and index $4$, the definition makes it a normal Hall subgroup of $G$.
+- atom: grp.solvable.complement-of-normal-hall-subgroup-by-order
+  capability: apply
+  reason: It turns any subgroup of order $4=[G:P]$ into a complement of $P$, and conversely identifies the complements with the subgroups of order $4$.
+- atom: grp.products.complement
+  capability: apply
+  reason: It gives the meaning of the complement $H$ used to write $G\cong P\rtimes H$ and to count complements.
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: A Sylow $2$-subgroup has order $4$ in $G$, and the Sylow counts give $1$ or $3$ Sylow $2$-subgroups.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: From the normal subgroup $P$ and its complement $H$ it gives $G\cong P\rtimes H$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It gives $\operatorname{Aut}(P)\cong C_2$ for the group $P$ of order $3$.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: It makes a homomorphism out of the cyclic group $H=C_4$ determined by the image of a generator, giving the unique nontrivial map.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: It says that a group of order $4$ is $C_4$ or $V_4$.
+- atom: grp.products.crt
+  capability: apply
+  reason: It gives $C_3\times C_4\cong C_{12}$ and $C_3\times C_2\cong C_6$; with $V_4=C_2\times C_2$ this also yields $C_3\times V_4\cong C_6\times C_2$.
+- atom: grp.products.semidirect-direct-iff-trivial-action
+  capability: apply
+  reason: When $\varphi$ is trivial, it turns $P\rtimes H$ into the direct product.
+- atom: grp.zoo.s3-realisations
+  capability: apply
+  reason: It gives the isomorphism $D_3\cong S_3$, which identifies $P\langle a\rangle$ with $S_3$ once $P\langle a\rangle$ is recognised as $D_3$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Because $P\langle a\rangle$ has index $2$, this result makes it normal in $G$.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: With $\langle b\rangle$ central and meeting $P\langle a\rangle$ only in $e$, it gives $G=P\langle a\rangle\times\langle b\rangle$.
+- atom: grp.classification.standard-invariants
+  capability: apply
+  reason: It is the principle that an isomorphism preserves the list of element orders used to separate the four groups.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: It computes the element orders in $C_6\times C_2$ and $S_3\times C_2$ from those of the factors.
+- atom: grp.products.conjugates-of-a-complement
+  capability: apply
+  reason: It supplies the count $[P:C_P(H)]=3$ of complements when the complement acts nontrivially on $P$.
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]], [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.distinguish-by-an-invariant]].'

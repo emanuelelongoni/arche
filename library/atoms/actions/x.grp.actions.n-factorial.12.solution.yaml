@@ -33,6 +33,31 @@ references:
 - grp.sylow.simple-of-order-60
 - tech.compare-the-order-with-n-factorial
 - tech.list-the-possible-kernels
+requires:
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The proof uses that $|A_n| = n!/2$ and that $A_n$ has index $2$ in $S_n$.
+- atom: grp.permutations.an-simple
+  capability: apply
+  reason: For $n$ at least $5$ the argument begins with the simplicity of $A_n$.
+- atom: grp.actions.simple-group-embeds-in-an
+  capability: apply
+  reason: Simplicity and a subgroup of index $m$ embed $A_n$ in $A_m$, which yields the inequality $n!/2$ at most $m!/2$.
+- atom: grp.cosets.index
+  capability: read
+  reason: 'Part (c) compares the indices $[A_n : K]$ and $[S_n : H]$ and uses that the index of $A_n$ in $S_n$ is $2$.'
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The injectivity of the map on cosets uses the criterion $aH = bH$ exactly when $a^{-1}b$ lies in $H$, and similarly for $K$.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The final calculation uses $[S_n:A_n] = [S_n:H][H:A_n]$ to force $m=2$ and hence $H=A_n$.
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: In $A_4$ the subgroup $V$ of order $4$ has index $3$, supplying the counterexample to part (b) for $n=4$.
+- atom: grp.actions.eg-s4-on-cosets-of-d4
+  capability: read
+  reason: The counterexample in $S_4$ uses the copy of $D_4$ described there, whose index is $3$ and which is not $A_4$.
 annotations:
   technique_note:
   - '[[tech.list-the-possible-kernels]], through [[grp.actions.simple-group-embeds-in-an]]: the kernel

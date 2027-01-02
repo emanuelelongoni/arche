@@ -17,3 +17,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Parts (a) and (c) ask whether a given action carries every point to every other point.
+- atom: grp.actions.regular-action
+  capability: read
+  reason: Parts (a) and (c) ask whether the action is regular, meaning transitive and free.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: Part (b) asks whether a faithful action of a group of prime order must be free.
+- atom: grp.actions.free-action
+  capability: read
+  reason: Parts (a) and (b) concern actions in which only the identity can fix a point.

@@ -2,13 +2,12 @@ id: grp.pgroups.normal-of-order-p-squared.proof-class-inside-a-coset.comparison
 kind: comparison
 cluster: pgroups
 status: draft
-body: '**Comparing the two proofs.** Proof A needs to know both groups of order $p^2$ and to count their
-  automorphisms; Proof B needs neither, and proves on the way that $N$ is abelian. Proof B also shows
+body: '**Comparing the two proofs.** The automorphism proof needs to know both groups of order $p^2$ and to count their
+  automorphisms; the class proof needs neither, and proves on the way that $N$ is abelian. The class proof also shows
   a little more: when $N$ is not central, $C_G(N)$ is the centraliser of any single element of $N$ outside
-  the centre. (That the index is then exactly $p$ is part of the theorem, and Proof A gives it too.) Proof
-  A generalises differently: for a normal subgroup $N$ of any order, $[G : C_G(N)]$ divides the highest
+  the centre. (That the index is then exactly $p$ is part of the theorem, and the automorphism proof gives it too.) The automorphism proof generalises differently: for a normal subgroup $N$ of any order, $[G : C_G(N)]$ divides the highest
   power of $p$ dividing $|\mathrm{Aut}(N)|$, which is how Exercises 12 and 18 bound the order of $G$.
-  Proof B generalises to a normal subgroup $N$ with $[N : N \cap Z(G)] = p$, giving $[G : C_G(N)] \le
+  The class proof generalises to a normal subgroup $N$ with $[N : N \cap Z(G)] = p$, giving $[G : C_G(N)] \le
   |N \cap Z(G)|$ by the same argument.'
 source:
   path: lessons/groups/pgroups/03-normal-meets-centre.md
@@ -18,3 +17,16 @@ source_proof_group:
 - grp.pgroups.normal-of-order-p-squared.proof-p-part-of-the-automorphism-group
 - grp.pgroups.normal-of-order-p-squared.proof-class-inside-a-coset
 references: []
+requires:
+- atom: grp.pgroups.normal-of-order-p-squared.proof-class-inside-a-coset
+  capability: read
+  reason: The comparison sets out this proof's use of a conjugacy class lying in one coset of the centraliser.
+- atom: grp.pgroups.normal-of-order-p-squared.proof-p-part-of-the-automorphism-group
+  capability: read
+  reason: The comparison sets out this proof's dependence on the groups of order $p^2$ and on their automorphism groups.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The comparison works with $C_G(N)$ and with the centraliser of a single element of $N$ outside the centre.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: read
+  reason: The automorphism proof is said to need the two groups of order $p^2$, which this classification identifies.

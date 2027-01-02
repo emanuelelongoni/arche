@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-countable-lists-buy" of the inquiry "opens" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.base.construct.countable-lists/checks/
 mathematics: dev.top.base.construct.countable-lists/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -100,6 +102,8 @@ $$d(y, x) \le d(y, a) + d(a, x) < 2r \le \varepsilon .$$
 
 So $x \in B(a, r) \subseteq U$, as we wanted.
 
+::live top-base/two-tasks
+
 :::atom top.base.construct | A countable base from a countable dense set
 Let $X$ be a space with a distance, and $D$ a countable dense subset. The balls $B(a, \tfrac1n)$ with $a$ in $D$ and $n = 1, 2, 3, \dots$ form a countable base of $X$.
 :::
@@ -127,7 +131,7 @@ That settles the dust as well. No countable set of grains is dense, so no list o
 :::pause
 One of the two proofs needs a distance. What exactly does it use of it?
 +++
-The way back speaks of open sets alone, so it holds in every space. The way from points to sets uses balls, and it uses both that $d(x, a) = d(a, x)$ and the triangle inequality.
+The way back speaks of open sets alone, so it holds in every space. The way from points to sets uses balls. It uses that $d(x, x) = 0$, so that a ball contains its centre, that $d(x, a) = d(a, x)$, and the triangle inequality.
 :::
 
 ## When there is no distance
@@ -167,7 +171,7 @@ Suppose that every point of a space has a countable local base. Must the space h
 
 [^local]: This is the general form of an old mistake: something exists *for each point*, but nothing single serves *for all points*.
 
-What does the local list buy? It lets one go towards $p$ in steps. Let $V_1, V_2, \dots$ be the list, in which we repeat the last member without end if there are only finitely many. Suppose that every open set around $p$ contains a point of a certain set $A$. Choose $x_1$ in $A$ from $V_1$, then $x_2$ in $A$ from $V_1 \cap V_2$, then $x_3$ in $A$ from $V_1 \cap V_2 \cap V_3$, and so on. [This sequence converges to $p$][^steps]. So where there are countable local bases, sequences reach every point $p$ that $A$ comes near, in the sense that every open set around $p$ meets $A$. Without such lists [they may fail to](/atom/top.filters.false-sequences-suffice), and something else has to take their place.
+What does the local list buy? It lets one go towards $p$ in steps. Let $V_1, V_2, \dots$ be the list, in which we repeat the last member without end if there are only finitely many. Suppose that every open set around $p$ contains a point of a certain set $A$. Choose $x_1$ in $A$ from $V_1$, then $x_2$ in $A$ from $V_1 \cap V_2$, then $x_3$ in $A$ from $V_1 \cap V_2 \cap V_3$, and so on. [This sequence converges to $p$][^steps]. So where there are countable local bases, sequences reach every point $p$ that $A$ comes near, in the sense that every open set around $p$ meets $A$. Without such lists [they may fail to](/atom/top.filters.eg-many-coordinates), and something else has to take their place.
 
 [^steps]: An open set around $p$ contains some $V_k$. From $x_k$ on, all points of the sequence lie in $V_k$.
 
@@ -243,5 +247,5 @@ Clearly $d(s, t) = d(t, s)$, and it is $0$ only for $s = t$. If $s$ and $t$ firs
 
 $d(s, t) < \tfrac1n$ says that the first difference comes after the place $n$. So $B(s, \tfrac1n)$ consists of all sequences that begin with the same $n$ digits as $s$. The sequences that have only zeros from some place on form a dense set, for every finite beginning can be continued by zeros. They are countable, because each is given by the finite string before the last zeros begin, and there are $2^n$ strings of length $n$. So, by what we proved about dense sets, the balls around them with the radii $\tfrac1n$ form a countable base. It consists of the sets of all sequences with a given beginning of at least one digit.
 
-There are countably many of these balls, one for each finite string. But there are uncountably many points. Given any list of sequences, the sequence whose $n$-th digit differs from the $n$-th digit of the $n$-th one is not on the list.
+There are countably many of these balls, one for each finite string of at least one digit. But there are uncountably many points. Given any list of sequences, the sequence whose $n$-th digit differs from the $n$-th digit of the $n$-th one is not on the list.
 :::

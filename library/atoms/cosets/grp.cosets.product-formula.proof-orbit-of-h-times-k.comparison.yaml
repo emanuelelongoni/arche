@@ -15,9 +15,9 @@ body: |-
 
   *The fibres correspond.* Let $\Delta = \lbrace (x, x) : x \in H \cap K \rbrace$ be the stabiliser of $e$. By [[grp.cosets.product-fibres]] the fibre of $\mu$ through $(h, k)$ is $\lbrace (hx, x^{-1}k) : x \in H \cap K \rbrace$. Its image under $J$ is
   $$\lbrace (hx, k^{-1}x) : x \in H \cap K \rbrace = (h, k^{-1})\,\Delta ,$$
-  a left coset of the stabiliser, which is the fibre of $\pi$ through $J(h, k)$ ([[grp.actions.transporter-is-coset]]). So $J$ carries the fibres of $\mu$ one to one onto the fibres of $\pi$, and each has $|H \cap K|$ elements for the same reason.
+  a left coset of the stabiliser, which is the fibre of $\pi$ through $J(h, k)$ ([[grp.actions.transporter-is-coset]]). So $J$ carries the non-empty fibres of $\mu$ one to one onto the non-empty fibres of $\pi$, and each of these has $|H \cap K|$ elements for the same reason.
 
-  *What differs.* The fibre proof establishes the size of each fibre by hand, solving $hk = h'k'$ for the overlap. The orbit proof gets it from the structure: a fibre of an orbit map is a coset of the stabiliser, and all cosets of one subgroup have one size. The fibre proof cannot get it that way, because the fibres of $\mu$ are not cosets of a subgroup of $H \times K$ in general: $\mu^{-1}(e) = \lbrace (x, x^{-1}) : x \in H \cap K \rbrace$ is closed under the product of $H \times K$ only when the elements of $H \cap K$ commute with one another, since $(x, x^{-1})(y, y^{-1}) = (xy, x^{-1}y^{-1})$.
+  *What differs.* The fibre proof establishes the size of each fibre by hand, solving $hk = h'k'$ for the overlap. The orbit proof gets it from the structure: a non-empty fibre of an orbit map is a left coset of the stabiliser, and all cosets of one subgroup have one size. The fibre proof cannot get it that way, because the fibres of $\mu$ are not cosets of a subgroup of $H \times K$ in general: $\mu^{-1}(e) = \lbrace (x, x^{-1}) : x \in H \cap K \rbrace$ is closed under the product of $H \times K$ only when the elements of $H \cap K$ commute with one another, since $(x, x^{-1})(y, y^{-1}) = (xy, x^{-1}y^{-1})$.
 
   *What $J$ is not.* $J$ is a bijection and not, in general, a homomorphism: $J$ of a product is $(hh', k'^{-1}k^{-1})$ while the product of the $J$'s is $(hh', k^{-1}k'^{-1})$, and these agree for all pairs exactly when $K$ is abelian. So in general the correspondence matches the fibres only as sets. When $K$ is abelian, $J$ is an automorphism of the group $H \times K$, and it carries the subgroup $\mu^{-1}(e)$ onto the stabiliser $\Delta$; for $H = K = C_3$, for instance, it carries $\lbrace (x, x^{-1}) \rbrace$ onto the diagonal. The inverse in the action is the price of making $\pi$ an orbit map, and $J$ is the bookkeeping that undoes it.
 source:
@@ -56,7 +56,7 @@ relations:
 lean:
   declaration: Arche.Lessons.Cosets.ProductFormulaOrbit.comparison
   path: lean/Arche/Lessons/Cosets/ProductFormulaOrbit.lean
-  scope: 'For arbitrary subgroups H and K: mu = pi o J, J maps each fibre of mu onto a left coset of the
+  scope: 'For arbitrary subgroups H and K: mu = pi o J, J maps each non-empty fibre of mu onto a left coset of the
     stabiliser of 1, mu^-1(e) is closed under products iff the elements of H n K commute, and J is multiplicative
     iff K is abelian. The formal proof transports the fibre through mu = pi o J rather than parametrising
     it first.'

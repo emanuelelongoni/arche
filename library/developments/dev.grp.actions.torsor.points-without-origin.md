@@ -5,6 +5,8 @@ status: draft
 commission: the reading "averages-need-no-origin" of the inquiry "affine" in docs/proposals/levels, written as one of four sample readings (docs/proposals/courses/README.md)
 checks: dev.grp.actions.torsor.points-without-origin/checks/
 mathematics: dev.grp.actions.torsor.points-without-origin/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -18,7 +20,7 @@ So people who disagree about where zero is, and even about the size of a degree,
 ::drills degrees
 
 :::note
-*Two witnesses.* To see whether a statement is about the thing itself, let two people who describe it differently both check it.
+*Two witnesses.* To see whether a statement is about the thing itself, let two people who describe it differently both check it. If they disagree, it is not. If they agree, ask whether everybody else would: $-40$ degrees is the same number in Celsius and in Fahrenheit, but not in every scale.
 :::
 
 :::write guess line
@@ -65,6 +67,8 @@ If the weights add up to $0$, one leaves out the first $O$, and everybody finds 
 
 ::drills weights
 
+::live grp-actions/origins
+
 ## The point where the pulls cancel
 
 We defined an average with the help of an origin and then showed that the origin does not matter. It is more satisfying to find a description in which none occurs.
@@ -104,6 +108,8 @@ Each point has exactly one such triple. None of the three corners is special, an
   The signs of $a$, $b$, $c$. Which combination of signs occurs nowhere?
 
 ::drills triples
+
+::live grp-actions/origins show=three
 
 ## Maps that respect averages
 
@@ -162,10 +168,10 @@ If $s = 1$, then $S' = S$ for every $c$. If $s \ne 1$, choose $c \ne 0$, which i
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- To find what belongs to a thing, let two descriptions of it disagree, and keep what they agree on.
+- To find what belongs to a thing, change its description in every allowed way, and keep what never changes.
 - If a zero has been put in by hand, calculate with it, and check at the end that it has gone.
 - Add up the weights before you believe a formula with points. The sum must be $1$ for a point and $0$ for a shift.
-- A sum that may be bracketed in several ways proves that several lines meet.
+- Put masses together in different orders. If their total is not $0$, this can prove that several lines meet.
 - When something has no place where you are, a larger space may have one for it.
 :::
 
@@ -190,7 +196,7 @@ You have already met the two averages that you need, in the proof that $L$ is li
 +++
 $0 = O - O$ lies in $W$. Let $v = P - O$ and $w = Q - O$ be in $W$. The average $P + Q - O$ lies in $F$, and it is $O + v + w$, so $v + w \in W$. The average $\lambda P + (1 - \lambda)O = O + \lambda v$ lies in $F$, so $\lambda v \in W$. Hence $W$ is a subspace, and $F$ consists of the points $O + w$ with $w \in W$.
 
-The plane has subspaces of dimension $0$, $1$ and $2$. So $F$ is a single point, a line, or the whole plane.
+The plane has subspaces of dimension $0$, $1$ and $2$. So $F$ is a single point, a line, or the whole plane. And all of these are closed under averages: if $W$ is a subspace and all $w_i$ lie in $W$, the average of the points $O + w_i$ is $O + \lambda_1w_1 + \cdots + \lambda_nw_n$, which lies in $O + W$.
 :::
 
 :::write mod-three proof | A world in which 3 is 0

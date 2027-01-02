@@ -27,6 +27,13 @@ references:
 - grp.free.word-problem
 - grp.permutations.conjugacy-is-cycle-type
 - tech.abelianise
+requires:
+- atom: grp.free.cyclically-reduced-word
+  capability: apply
+  reason: The solution recognizes the words as cyclically reduced, lists rotations, and takes the cyclic reduction $abba$ in part (c), so it uses the entry's criterion and rotation rule.
+- atom: grp.free.conjugacy-in-free-groups
+  capability: apply
+  reason: Statements about $y = pq$ and $x = qp$ decide conjugacy and produce $g$, so statement 1 of the theorem is applied.
 annotations:
   technique_note:
   - None from the registry. Each part cyclically reduces and compares rotations, as [[grp.free.conjugacy-in-free-groups]]

@@ -1,0 +1,71 @@
+id: x.alg.corners.same-laws.solution
+kind: solution
+cluster: alg-corners
+status: draft
+title: Each built from the other, one lattice, both ways
+gist: Each group is built from the other, only the lattice with two elements is left, and both lattices with five
+  elements are irreducible.
+body: |-
+  *The answer*
+
+  (b) Only the lattices with two elements.
+
+  *The argument*
+
+  *Step 1.* The group $\mathbb Z/4$ is isomorphic to a subgroup of $\mathbb Z/4\oplus\mathbb Z/2$. And $\mathbb Z/4\oplus\mathbb Z/2$ is isomorphic to the subgroup of $\mathbb Z/4\oplus\mathbb Z/4$ in which the second entry is even.
+
+  *Step 2.* Lattices have the majority term $(x\wedge y)\vee(y\wedge z)\vee(z\wedge x)$. By [[alg.corners.small-pieces]] such a lattice is an image of a sublattice of $\{0,1\}$. It has more than one element, so it has two. Conversely every lattice with two elements is isomorphic to $\{0,1\}$ and is irreducible, since it has only two congruences.
+
+  *Step 3.* The pentagon is irreducible, and the least congruence other than equality relates only $a$ and $c$. This is a congruence, because $x\wedge a$ and $x\wedge c$ are equal or are $a$ and $c$ for every $x$, and the same holds for $x\vee a$ and $x\vee c$. Now let a congruence relate two different elements $x$ and $y$. Then it relates $x\wedge y$ and $x\vee y$, and also all elements between them. So it relates $a$ and $c$, or one of the pairs $0,a$ or $c,1$ or $0,b$ or $b,1$. If $0$ and $b$ are related, so are $a=0\vee a$ and $1=b\vee a$, and with them $c$. If $b$ and $1$ are related, so are $0=b\wedge c$ and $c=1\wedge c$, and with them $a$. If $0$ and $a$ are related, so are $b$ and $1$, and if $c$ and $1$ are related, so are $0=c\wedge b$ and $b$. So $a$ and $c$ are related in every case.
+
+  *Step 4.* The diamond is irreducible, because only equality and the relation of all pairs are congruences. Let a congruence relate two different elements. As in Step 3 it relates $0$ and one of the middle elements, or one of these and $1$. Say $0$ and $p$ are related. Then $q=0\vee q$ and $1=p\vee q$ are related, and so are $0=q\wedge r$ and $r=1\wedge r$. With $r$ also $p=0\vee p$ and $1=r\vee p$ are related. So $0$, $p$ and $1$ are related, and with them all elements. If $p$ and $1$ are related, then $0=p\wedge q$ and $q$ are, and the same argument applies.
+
+  *Step 5.* If all laws of the pentagon held in the diamond, the diamond would be an image of a sublattice of the pentagon by [[alg.corners.small-pieces]]. Both have five elements, so they would be isomorphic. But only in the pentagon are there three elements between $0$ and $1$ of which two are comparable. The same argument applies with the roles exchanged. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.alg.corners.same-laws
+requires:
+- atom: alg.corners.small-pieces
+  capability: apply
+  reason: Parts (a) and (b).
+- atom: alg.laws.preserved
+  capability: apply
+  reason: Laws pass to parts and products.
+- atom: alg.structures.irreducible-pieces
+  capability: apply
+  reason: Irreducible means that there is a least congruence other than equality.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The group $\mathbb Z/4$ is isomorphic to a subgroup of $\mathbb Z/4\oplus\mathbb Z/2$.
+  title: Two groups
+- id: s2
+  output: Lattices have the majority term $(x\wedge y)\vee(y\wedge z)\vee(z\wedge x)$.
+  title: The smallest lattice
+- id: s3
+  output: The pentagon is irreducible, and the least congruence other than equality relates only $a$ and $c$.
+  title: The pentagon
+- id: s4
+  output: The diamond is irreducible, because only equality and the relation of all pairs are congruences.
+  title: The diamond
+- id: s5
+  output: If all laws of the pentagon held in the diamond, the diamond would be an image of a sublattice of the
+    pentagon by [[alg.corners.small-pieces]].
+  title: Both directions
+  after:
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Next/N9Corners/SameLaws.lean
+  declaration: Arche.Lessons.Next.N9Corners.SameLaws.same_laws
+  scope: (a) Both embeddings and the equality of the laws of abelian groups written additively with 0, - and +;
+    (b) for all lattices, that being subdirectly irreducible with the laws of {0,1} means having two elements; (c)
+    the least congruence of the pentagon, the congruences of the diamond, and the two laws, which exist by alg.corners.small-pieces
+    and are not written down, as in the prose. The step that a congruence on the diamond relating two elements relates
+    all is taken from the certificate of x.alg.structures.diamond.solution.

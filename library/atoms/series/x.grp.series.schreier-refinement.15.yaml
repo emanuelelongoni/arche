@@ -21,3 +21,22 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: Line B says that a subnormal subgroup has a chain with each term normal in the previous, which is the defining property of subnormality.
+- atom: grp.series.composition-series
+  capability: read
+  reason: Lines A, C and E speak about composition series of $G$ and of $T$.
+- atom: grp.series.refinement
+  capability: read
+  reason: Line F uses a refinement of the series without repetition, and the reader must know when old terms remain in a refinement.
+- atom: grp.series.refine-to-composition-series
+  capability: read
+  reason: Line F quotes the theorem that a series can be refined to a composition series while keeping its terms.
+- atom: grp.series.jordan-holder
+  capability: read
+  reason: Line C appeals to the Jordan–Hölder theorem in its claim about every composition series passing through $T$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Line G begins by assuming that $T$ is normal in $G$, which is not among the hypotheses.

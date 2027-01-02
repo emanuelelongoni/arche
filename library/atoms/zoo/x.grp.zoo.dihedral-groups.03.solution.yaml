@@ -23,9 +23,21 @@ references:
 - grp.permutations.sign
 - grp.zoo.dn-normal-form
 - tech.rewrite-to-a-normal-form
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: This theorem gives the normal forms and multiplication rule, producing $\rho\sigma = \sigma\rho^{-1}$ and putting $\sigma^a\rho^k \cdot \sigma^b\rho^l \cdot \sigma^c\rho^m$ into the form $\sigma^{a+b+c}\rho^{t}$.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: The formula for the order of $\rho^2$ gives $n/\gcd(2,n)$, which is $n/2$ for even $n$.
 annotations:
   technique_note:
   - '[[tech.rewrite-to-a-normal-form]] for (a), (c) and (e).'
   related_uses:
   - The parity argument of (e), a homomorphism to a group of order $2$ that separates rotations from reflections,
     is the same as the sign of a permutation separating even from odd ([[grp.permutations.sign]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B17.lean
+  declaration: Arche.Lessons.Sol.L8.B17.dn03
+  scope: All six verdicts for every n at least 3 in Mathlib's DihedralGroup n, with the witness n = 4 for (f) and
+    that rho^2 has order n exactly when n is odd. The alternative determinant argument for (e) is left out.

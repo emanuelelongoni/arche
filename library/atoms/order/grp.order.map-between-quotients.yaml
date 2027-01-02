@@ -11,3 +11,22 @@ source:
   first: 146
   last: 150
 references: []
+requires:
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The first part uses equivalence relations on $X$ and $Y$ and the implication between related elements.
+- atom: grp.order.quotient-set
+  capability: read
+  reason: The classes $[x]$ of an equivalence relation and the quotient set form the domain and codomain of the induced map.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The group part begins with a homomorphism $f$ and uses the values and images of elements under it.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The rule $gN$ mapped to $f(g)M$ is stated on left cosets of $N$ and $M$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The last assertion distinguishes normal subgroups from arbitrary ones and separates existence of the map from the group structures.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The map from $G/N$ to $K/M$ is a homomorphism between quotient groups, so the quotient group structure on cosets of a normal subgroup is needed.

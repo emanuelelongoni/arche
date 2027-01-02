@@ -14,3 +14,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The ambient group is $GL_3(\mathbb{F}_3)$, so its elements and matrix form must be known.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Each part asks for the stabiliser of a vector, a line or a plane under the action.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: The line $\langle e_1 \rangle$ and the plane $\langle e_1, e_2 \rangle$ are given as spans.

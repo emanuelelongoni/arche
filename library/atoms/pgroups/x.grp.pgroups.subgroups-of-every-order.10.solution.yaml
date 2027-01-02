@@ -36,6 +36,34 @@ references:
 - tech.count-elements-by-order
 - tech.rule-out-cyclic-central-quotient
 - tech.use-the-smallest-prime-divisor
+requires:
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: The first line uses that $Z(G)$ is non-trivial for the group of order $p^3$.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: If the order of $Z(G)$ were $p^2$, this theorem makes the cyclic quotient $G/Z(G)$ force $G$ abelian.
+- atom: grp.pgroups.normal-of-order-p-central
+  capability: apply
+  reason: A normal subgroup of order $p$ is shown to lie in $Z(G)$, so it equals $Z(G)$.
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: The sentence that $Z(G)$ itself is normal uses that the centre is a normal subgroup.
+- atom: grp.actions.smallest-prime-index
+  capability: apply
+  reason: A subgroup $M$ of order $p^2$ has index $p$, the smallest prime divisor, hence is normal by this result.
+- atom: grp.pgroups.normal-meets-centre
+  capability: apply
+  reason: The intersection of $M$ with $Z(G)$ is non-trivial for the non-trivial normal subgroup $M$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Subgroups of $G$ of order $p^2$ containing $Z(G)$ correspond to subgroups of order $p$ of $G/Z(G)$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The index $p$ of $M$ and the order $p^2$ of $G/Z(G)$ use Lagrange's theorem.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The statement that each non-identity element of $G/Z(G)$ has order $p$ and generates a subgroup of that order uses the size of a cyclic subgroup.
 annotations:
   technique_note:
   - '[[tech.rule-out-cyclic-central-quotient]], [[tech.use-the-smallest-prime-divisor]], [[tech.count-elements-by-order]].'

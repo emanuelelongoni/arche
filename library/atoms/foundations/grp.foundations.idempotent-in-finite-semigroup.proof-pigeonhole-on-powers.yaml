@@ -2,9 +2,9 @@ id: grp.foundations.idempotent-in-finite-semigroup.proof-pigeonhole-on-powers
 kind: proof
 cluster: foundations
 status: draft
-body: Choose an element a. Among its positive powers there is a repetition aⁱ = aⁱ⁺ᵈ with i,d ≥ 1, by
-  finiteness. By repeated right multiplication by a, the equality aʲ = aʲ⁺ᵈ holds for every j ≥ i. Choose
-  a multiple m of d with m ≥ i. Advancing from m in steps of d reaches 2m, so (aᵐ)² = a²ᵐ = aᵐ.
+body: Choose an element a. Among its positive powers there is a repetition aⁱ = aⁱ⁺ᵈ with i,d ≥ 1, by finiteness.
+  By repeated right multiplication by a, the equality aʲ = aʲ⁺ᵈ holds for every j ≥ i. Choose a multiple m of d
+  with m ≥ i. Advancing from m in steps of d reaches 2m, so (aᵐ)² = a²ᵐ = aᵐ.
 source:
   path: migration/source/blueprint/grp.foundations.yaml
   first: 32
@@ -14,6 +14,11 @@ proves: grp.foundations.idempotent-in-finite-semigroup
 requires:
 - atom: grp.foundations.semigroup
   capability: apply
-  reason: Associativity makes positive powers unambiguous and permits multiplication of a repeated-power
-    equality.
+  reason: Associativity makes positive powers unambiguous and permits multiplication of a repeated-power equality.
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/IdempotentsAndIsomorphisms.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.IdempotentsAndIsomorphisms.finite_semigroup_has_idempotent
+  scope: 'Every nonempty finite semigroup has an element x with xx = x. The proof defines positive powers directly
+    and follows the prose: a repetition among the powers, its persistence for larger exponents, and steps of d from
+    a multiple m of d to 2m.'

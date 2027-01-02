@@ -27,12 +27,26 @@ techniques: []
 references:
 - grp.foundations.false-left-neutral-element-is-unique
 - grp.foundations.neutral-element-unique
+requires:
+- atom: grp.foundations.associativity
+  capability: read
+  reason: The associativity check compares $(x\ast y)\ast z$ with $x\ast(y\ast z)$ for the three possible values of $x$.
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: The rows of $p$ and $q$ repeat the column labels, showing that exactly those two elements are left neutral.
+- atom: grp.foundations.neutral-element-unique
+  capability: apply
+  reason: A right neutral element $r$ would satisfy $l=r$ and $l'=r$ for two different left neutral elements $l\ne l'$, which is impossible.
 annotations:
   technique_note:
-  - None from the registry. The example is built by giving two rows the left-neutral pattern and making
-    the third row constant so that associativity is quick to check; the second part applies the proposition.
+  - None from the registry. The example is built by giving two rows the left-neutral pattern and making the third
+    row constant so that associativity is quick to check; the second part applies the proposition.
   related_uses:
-  - The operation $a \ast b = b$ ([[grp.foundations.false-left-neutral-element-is-unique]]) has every
-    element left neutral. A semigroup with a left neutral element and right inverses need not be a group
-    (lesson 3, `grp.foundations.false-left-identity-with-right-inverses`), and the witness there is of
-    the same kind.
+  - The operation $a \ast b = b$ ([[grp.foundations.false-left-neutral-element-is-unique]]) has every element left
+    neutral. A semigroup with a left neutral element and right inverses need not be a group (lesson 3, `grp.foundations.false-left-identity-with-right-inverses`),
+    and the witness there is of the same kind.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B10.lean
+  declaration: Arche.Lessons.Sol.L1.B10.ex05_two_left_neutrals
+  scope: The three-element table is associative with exactly the left neutral elements p and q and no right neutral
+    one, and no operation on any set with two different left neutral elements has a right neutral element.

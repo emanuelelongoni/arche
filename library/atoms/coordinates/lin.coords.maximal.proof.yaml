@@ -12,15 +12,23 @@ body: |-
 
   *Step 2: an independent set that does not span can be enlarged.* Let $S$ be independent and suppose that it does not span $V$. Then there is a vector $v \in V$ outside the span of $S$. By [[lin.coords.adjoin]], the set $S \cup \lbrace v \rbrace$ is independent. It properly contains $S$, because every member of $S$ lies in the span of $S$ and $v$ does not.
 
-  *Step 3: conclude.* Step 1 shows that 1 implies 2. Now suppose 2. By step 2, $S$ must span $V$, since otherwise a larger subset of $V$ would be independent. So $S$ is a basis.
+  *Step 3: conclude.* Step 1 shows that 1 implies 2. Now suppose 2. By step 2, $S$ must span $V$, since otherwise a subset of $V$ that properly contains $S$ would be independent. So $S$ is a basis.
 
   *Step 4: the zero space.* Let $V = \lbrace 0 \rbrace$. The empty set is independent, since it has no vectors to form a nontrivial relation. The only other subset is $\lbrace 0 \rbrace$, and $1 \cdot 0 = 0$ is a nontrivial relation in it. So $\emptyset$ is the only independent subset, and it satisfies 2. $\blacksquare$
 
-  *Where the hypotheses enter.* That $K$ is a field is used in the cited lemma, where one solves for the new vector. No step assumes that $S$ or the dimension of $V$ is finite, and no step uses Zorn's lemma. That lemma is needed only to find a maximal independent set, not to recognise one.
+  *Where the hypotheses enter.* That $K$ is a field is used in the cited lemma, where one solves for the new vector. No step assumes that $S$ or the dimension of $V$ is finite, and no step uses Zorn's lemma. The general proof that a maximal independent set exists uses that lemma. To recognise a given one as a basis, as here, one does not need it.
 source:
   path: library/evidence/coordinates.md
 references:
 - grp.order.basis-exists.proof-maximal-independent-set
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: The candidates are the independent sets, ordered by inclusion. If one that lies in no larger one did not span the space,
+    a vector outside its span could be added, and the set would still be independent.
+  distance: 2
+  span:
+  - enlarge
+  - conclude
 requires:
 - atom: grp.linear.vector-space-basis
   capability: apply

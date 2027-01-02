@@ -55,3 +55,22 @@ source:
   first: 82
   last: 130
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: Case 1 works with the symmetries of an equilateral triangle and composes them.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Each symmetry is recorded as a permutation of the three corners, and the tables are compared with that of $S_3$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations of the corners are written and multiplied in cycle notation.
+- atom: grp.foundations.cayley-table
+  capability: read
+  reason: The comparison relabels one multiplication table of a finite group into another.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: Case 2 uses the group $\mathbb{Z}/4$ of integers modulo $4$ under addition.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The set $U$ of non-zero residues modulo $5$ is a group under multiplication modulo $5$.

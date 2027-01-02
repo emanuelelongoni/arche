@@ -13,3 +13,13 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: top.connected.components
+  capability: read
+  reason: The assertion that $\mathbb{R}^2 \setminus J$ has exactly two components uses the notion of connected component.
+- atom: top.nearness.closure-interior
+  capability: read
+  reason: The assertion that $J$ is the boundary of each component uses the definition of boundary.
+- atom: ana.near.maps
+  capability: read
+  reason: A simple closed curve is the image of an injective continuous map from the circle $S^1$ to $\mathbb{R}^2$, so the metric-space definition of continuity is needed.

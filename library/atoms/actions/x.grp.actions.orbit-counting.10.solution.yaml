@@ -39,6 +39,28 @@ references:
 - grp.permutations.conjugacy-is-cycle-type
 - tech.build-a-set-to-act-on
 - tech.count-orbits-by-averaging
+requires:
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: Part (a) turns the sum of the fixed-subset counts, namely $120$, into the conclusion that there is one orbit.
+- atom: grp.actions.orbits-on-pairs
+  capability: apply
+  reason: Part (b) uses the sum of the squared fixed-subset counts to get three orbits and checks the count through the stabiliser of a two-element subset.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The final paragraph classifies the ordered pairs into orbits according to whether the two subsets are equal, meet once or are disjoint.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The seven rows of the table are the conjugacy classes of $S_5$, indexed by their cycle types.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: The number of elements in each row, such as $10$ transpositions or $15$ double transpositions, comes from the count for that cycle type.
+- atom: comb.count.binomial
+  capability: apply
+  reason: The number of fixed two-element subsets is the binomial count of pairs among the fixed points plus the number of $2$-cycles.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The table reads the fixed points and $2$-cycles of a permutation from its cycle description.
 annotations:
   technique_note:
   - '[[tech.count-orbits-by-averaging]], [[tech.build-a-set-to-act-on]].'

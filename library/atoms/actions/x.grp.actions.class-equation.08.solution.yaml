@@ -23,6 +23,31 @@ references:
 - grp.pgroups.order-p-cubed
 - grp.pgroups.order-p-squared
 - tech.rule-out-cyclic-central-quotient
+requires:
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: This result gives $Z(G)\ne\lbrace e\rbrace$ for the group of order $p^2$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem restricts $|Z(G)|$ and later $|C_G(a)|$ to divisors of $p^2$.
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: The centre is normal, and $Z(G)=G$ exactly when $G$ is abelian.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $G/Z(G)$ is a group because $Z(G)$ is normal.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A quotient of order $p$ is cyclic.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: If $G/Z(G)$ is cyclic, then $G$ is abelian, contradicting $|Z(G)|=p$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The second proof uses the centraliser $C_G(a)$ of an element $a$.
+- atom: grp.cosets.centraliser-sandwich
+  capability: apply
+  reason: The second proof uses that $C_G(a)$ contains both $Z(G)$ and $a$.
 annotations:
   packaging:
   - Contradiction, after the centre's order is narrowed to two values.

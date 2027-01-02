@@ -14,6 +14,19 @@ source:
   last: 173
 references:
 - grp.actions.colouring-count
+requires:
+- atom: grp.actions.cycle-index
+  capability: read
+  reason: The formula replaces every $a_i$ in the cycle index $Z(G,X)$ by $p_i=y_1^i+\cdots+y_k^i$, so that cycle index must be defined.
+- atom: grp.actions.colouring-action
+  capability: read
+  reason: The monomial $w(f)=\prod_{x\in X}y_{f(x)}$ belongs to the colouring action whose orbits are being summed.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The sum runs over the orbits $O$ of colourings, and $w(O)$ is the monomial of any colouring in one orbit.
+- atom: fld.indets.slots
+  capability: read
+  reason: The substitution and extraction of the coefficient of $y_1^{m_1}\cdots y_k^{m_k}$ are assertions about polynomials in several variables.
 relations:
 - relation: generalises
   target: grp.actions.colouring-count

@@ -1,0 +1,117 @@
+id: tech.average-forces-a-good-one
+kind: technique
+cluster: techniques
+status: draft
+title: Let the average find a good one
+gist: Compute what the candidates achieve on average. One of them does at least as well, and one at most as well.
+body: |-
+  *What one sees*
+
+  Something good is wanted, there are very many candidates, and none of them suggests itself. For example, twenty people are to be sent into two rooms so that many friendships are separated. There are $2^{20}$ ways to do it. But for a single friendship it is easy to say in how many of the ways it is separated: in half of them.
+
+  *The move*
+
+  (a) Say what the candidates are, and measure each by a number. There must be finitely many candidates, at least one, or they must have positive weights with the sum $1$, for example probabilities or shares of a length.
+
+  (b) Compute the average of the numbers. Usually the number is a sum over small parts. Ask for each part what it contributes on average, and [[prob.finite.expectation|add the averages]]. This is allowed even if the parts influence one another.
+
+  (c) Some candidate has at least the average value, and some candidate has at most this value.
+
+  (d) Compare with what is known about the values. A whole number that is not negative and lies below $1$ is $0$. If one candidate lies above the average, another lies below it.
+
+  The hard step is (a). The average must be good, and one must be able to compute it. If many wishes are to be fulfilled at once, count the wishes that fail. If their average number is below $1$, some candidate fails in none. To choose at random is the same move: chance gives weights to the candidates.
+
+  *The same move in different places*
+
+  | | The candidates | What is averaged | What the average gives |
+  |---|---|---|---|
+  | [[prob.finite.max-cut.proof-by-chance|Separating friends]] | divisions of the vertices into two sets | separated edges: half of all | a division that separates at least half |
+  | [[grp.actions.derangement-exists.proof-average-one-and-the-identity-fixes-more|A symmetry that moves every point]] | the elements of a finite transitive group | fixed points: $1$ | the identity fixes more, so some element fixes none |
+  | [[ana.finfourier.sum-free.proof|Many numbers without sums among them]] | multipliers $r$ modulo a prime | how many $ra$ lie in the middle third: more than a third of all | an $r$ that brings so many there |
+  | [[ana.measure.crowded.proof|An interval that a set almost fills]] | short intervals that make up a slightly larger open set | the share that is filled, weighted by length: above $c$ | an interval filled to more than the share $c$ |
+  | [[geo.packing.minkowski-hlawka.proof|A lattice without short vectors]] | lattices from lines modulo a large prime | short vectors other than $0$: fewer than $2$ | a lattice with none, since they come in pairs $x,-x$ |
+  | [[logic.complexity.adleman.proof|Coins that are right for every input]] | lists of coin results | inputs with a wrong answer: at most $\frac12$ | a list with no wrong answer |
+
+  In three rows the average is already the answer. In the second, fifth and sixth row it only comes near, and a fact about whole numbers does the rest. No row tells which candidate is the good one.
+
+  *Where it fails*
+
+  *There may be no average.* Step (a) needs finitely many candidates, or weights. The invertible complex $2$ by $2$ matrices permute the lines through $0$ in $\mathbb C^2$, and every line can be sent to every other. A finite group that does this with at least two things has an element that moves them all, as in the second row. But each of these matrices has an eigenvector, so it keeps a line. See [[grp.actions.false-derangement-in-infinite-groups.witness]].
+
+  *Two wishes may be fulfilled by different candidates.* Let one candidate have the gain $2$ and the cost $2$, and another one the gain $0$ and the cost $0$. Both averages are $1$. But no candidate has a gain of at least $1$ and a cost of at most $1$. Step (c) speaks of one number, so average gain minus cost.
+
+  *Some does not mean many.* The numbers up to $x$ have about $\ln x$ divisors on average. Yet the share of those with at least $\frac12\ln x$ divisors tends to $0$ as $x$ grows. A few numbers with very many divisors make the average large. See [[nt.elementary-primes.false-divisors.witness]].
+
+  *Not the same*
+
+  Is it enough to count things and places? Then see [[tech.more-things-than-places]]. For finitely many things it is a special case: a place holds more than one thing on average. Is the average itself wanted, as an object? Then see [[tech.average-over-the-group]]. Can a candidate that falls short be improved? Then see [[tech.choose-an-extremal-object]]. Is only the total wanted? Then see [[tech.compute-one-thing-in-two-ways]].
+
+  *Try it*
+
+  - [[prob.finite.independent-set]]: many vertices without edges between them. A random set of vertices usually contains neighbours. What else can be chosen at random?
+  - [[prob.finite.tournament]]: for every group of $k$ players somebody has beaten them all. Which number should have an average below $1$?
+  - [[comb.probabilistic.crossing]]: part (a) is a weak bound, and part (b) is much stronger. To which drawings is (a) applied?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- ana.finfourier.sum-free.proof
+- ana.measure.crowded.proof
+- comb.probabilistic.crossing
+- geo.packing.minkowski-hlawka.proof
+- grp.actions.derangement-exists.proof-average-one-and-the-identity-fixes-more
+- grp.actions.false-derangement-in-infinite-groups.witness
+- logic.complexity.adleman.proof
+- nt.elementary-primes.false-divisors.witness
+- prob.finite.expectation
+- prob.finite.independent-set
+- prob.finite.max-cut.proof-by-chance
+- prob.finite.tournament
+- tech.average-over-the-group
+- tech.choose-an-extremal-object
+- tech.compute-one-thing-in-two-ways
+- tech.more-things-than-places
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.average-forces-a-good-one
+  name: Let the average find a good one
+  cue: No good candidate can be named, but one can work out what the candidates do on average.
+  move: Compute what the candidates achieve on average. One of them does at least as well, and one at most as well.
+  near:
+  - tech.more-things-than-places
+  - tech.average-over-the-group
+  - tech.choose-an-extremal-object
+  - tech.compute-one-thing-in-two-ways
+requires:
+- atom: prob.finite.expectation
+  capability: read
+  reason: Says that averages of sums may be computed term by term.
+relations:
+- relation: confusable-with
+  target: tech.more-things-than-places
+  reason: There one counts things and places and nothing else. Here every candidate has a value, and the average of the
+    values has to be computed.
+- relation: confusable-with
+  target: tech.average-over-the-group
+  reason: There the average is itself the object that was wanted. Here it is only a number, and it proves that some candidate
+    is good.
+- relation: confusable-with
+  target: tech.choose-an-extremal-object
+  reason: There one takes the best candidate and shows by improving it that it is good enough. Here nothing is improved,
+    and one does not learn which candidate is good.
+- relation: confusable-with
+  target: tech.compute-one-thing-in-two-ways
+  reason: There the total is what one wants to know. Here the total serves to find out something about a single member.

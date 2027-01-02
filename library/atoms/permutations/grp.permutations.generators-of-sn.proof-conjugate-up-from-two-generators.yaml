@@ -3,7 +3,7 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  **Proof C of parts (iv) and (v): conjugate one transposition around a cycle.**
+  **Proof of parts (iv) and (v): conjugate one transposition around a cycle.**
 
   *Idea.* Conjugating a transposition by a power of a cycle moves both of its points along the cycle. Going once round the cycle produces a whole known generating set.
 
@@ -20,11 +20,11 @@ source:
   last: 267
 cited_uses:
 - atom: grp.foundations.generated-subgroup
-  citation: '[[grp.permutations.conjugation-relabels]], [[grp.foundations.generated-subgroup]], and parts
-    (ii) and (iii), by any of Proofs A, B and D.'
+  citation: '[[grp.permutations.conjugation-relabels]], [[grp.foundations.generated-subgroup]], and parts (ii) and
+    (iii), by any of the transposition-trading, row-sorting and stabiliser proofs.'
 - atom: grp.permutations.conjugation-relabels
-  citation: '[[grp.permutations.conjugation-relabels]], [[grp.foundations.generated-subgroup]], and parts
-    (ii) and (iii), by any of Proofs A, B and D.'
+  citation: '[[grp.permutations.conjugation-relabels]], [[grp.foundations.generated-subgroup]], and parts (ii) and
+    (iii), by any of the transposition-trading, row-sorting and stabiliser proofs.'
 proves: grp.permutations.two-standard-generators-for-sn
 scope_review: reconciled
 references:
@@ -32,8 +32,8 @@ references:
 - grp.permutations.conjugation-relabels
 annotations:
   uses_note:
-  - '[[grp.permutations.conjugation-relabels]], [[grp.foundations.generated-subgroup]], and parts (ii)
-    and (iii), by any of Proofs A, B and D.'
+  - '[[grp.permutations.conjugation-relabels]], [[grp.foundations.generated-subgroup]], and parts (ii) and (iii),
+    by any of the transposition-trading, row-sorting and stabiliser proofs.'
   packaging:
   - Direct; reach a set already known to generate.
 requires:
@@ -45,5 +45,9 @@ requires:
   reason: Obtain the generating transpositions by relabelling one transposition along the long cycle.
 - atom: grp.permutations.standard-transpositions-generate-sn
   capability: apply
-  reason: Conclude generation when the resulting conjugates contain one of the known transposition generating
-    sets.
+  reason: Conclude generation when the resulting conjugates contain one of the known transposition generating sets.
+lean:
+  path: lean/Arche/Lessons/Astra/PermutationsGeneratorsOfSn1/Two.lean
+  declaration: Arche.Lessons.Astra.PermutationsGeneratorsOfSn1.Two.certificate
+  scope: Both generating pairs by powers of the rotation and of the cycle fixing the first letter. The second case
+    uses m+1 letters and cycles the last m.

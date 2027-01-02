@@ -15,6 +15,10 @@ references:
 - grp.solvable.abelian-quotient-criterion
 - grp.solvable.abelianisation-universal-property
 - grp.solvable.eg-derived-subgroup-of-symmetric-groups
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: A group is perfect when it equals its derived subgroup $G'$.
 relations:
 - relation: contrasts-with
   target: grp.solvable.solvable-group

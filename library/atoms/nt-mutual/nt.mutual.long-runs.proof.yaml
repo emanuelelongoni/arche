@@ -1,0 +1,56 @@
+id: nt.mutual.long-runs.proof
+kind: proof
+cluster: nt-mutual
+status: draft
+title: One remainder that suits all small primes
+gist: If a prime leaves the remainder one on division by eight and by all small odd primes, then by reciprocity
+  all small primes are squares for it.
+body: |-
+  *The argument*
+
+  Let $M$ be $8$ times the product of all odd primes $r\le N$.
+
+  *Step 1.* There are infinitely many primes $p\equiv1\pmod M$. This is [[nt.primes.one-mod-n]].
+
+  *Step 2.* For such a $p$ every prime $r\le N$ satisfies $\bigl(\frac rp\bigr)=1$. For $r=2$ this holds because $p\equiv1\pmod8$ [[nt.reciprocity.two]]. Let $r$ be odd. Since $p\equiv1\pmod r$, the primes $p$ and $r$ are different. Since $p\equiv1\pmod4$, the law [[nt.reciprocity.reciprocity]] gives $\bigl(\frac rp\bigr)=\bigl(\frac pr\bigr)$, and this is $\bigl(\frac1r\bigr)=1$.
+
+  *Step 3.* Every number from $1$ to $N$ is a square modulo $p$ and not divisible by $p$. It is a product of primes $r\le N$, or it is $1$. Each of them is a square modulo $p$ and not divisible by $p$, and so is the product. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.mutual.long-runs
+requires:
+- atom: nt.primes.one-mod-n
+  capability: apply
+  reason: There are infinitely many primes with the remainder one.
+- atom: nt.reciprocity.reciprocity
+  capability: apply
+  reason: The two symbols are equal, because the large prime is one modulo four.
+- atom: nt.reciprocity.two
+  capability: apply
+  reason: Two is a square, because the large prime is one modulo eight.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are infinitely many primes $p\equiv1\pmod M$.
+  title: The choice of the primes
+- id: s2
+  output: For such a $p$ every prime $r\le N$ satisfies $\bigl(\frac rp\bigr)=1$.
+  title: Small primes are squares
+  after:
+  - s1
+- id: s3
+  output: Every number from $1$ to $N$ is a square modulo $p$ and not divisible by $p$.
+  title: Small numbers are squares
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N5Mutual/LongRuns.lean
+  declaration: Arche.Lessons.Next.N5Mutual.LongRuns.longRuns
+  scope: 'For every N ≥ 1 infinitely many primes p have all of 1, …, N as squares modulo p, none divisible by p.
+    The proof has the three steps of the prose: primes that are 1 modulo M from our certificate of nt.primes.one-mod-n,
+    the symbols of the primes up to N from the law (certified by proof-by-difference) and from the criterion for
+    2, and products. The examples are included: 71 with 1 to 6 and the three equations, and 311 with 1 to 10.'

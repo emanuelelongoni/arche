@@ -20,6 +20,31 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: lin.exterior.determinant
+  capability: read
+  reason: The resultant is defined as the determinant of the linear map $\Phi$, and all matrices in the proof are read through this determinant.
+- atom: lin.volume.kernel
+  capability: apply
+  reason: The spaces $P_n\times P_m$ and $P_{m+n}$ both have dimension $m+n$, so the determinant vanishes exactly when $\Phi$ has a nonzero kernel.
+- atom: ring.gcd.euler
+  capability: apply
+  reason: If $f$ divides $vg$ and $f$ is relatively prime to $g$, the proof concludes that $f$ divides $v$.
+- atom: ring.poly.product-degree
+  capability: apply
+  reason: From $f=hf_1$ with $\deg h\ge1$, the degree bound defining the spaces $P_n\times P_m$ follows.
+- atom: lin.exterior.block-triangular
+  capability: apply
+  reason: In the new basis the matrix of $\Phi$ has a zero block below the diagonal blocks, so its determinant splits as a product.
+- atom: lin.exterior.multiplicative
+  capability: apply
+  reason: The change to the basis $X^{n-1}f,\ldots,f,X^{m-1},\ldots,1$ changes the determinant by a factor $a_m^n$.
+- atom: ring.poly.division
+  capability: apply
+  reason: Writing $vg=qf+r$ uses division by $f$ with remainder of degree less than $m$.
+- atom: ring.quotient.ring
+  capability: apply
+  reason: Part (c) works in the quotient ring $K[X]/(f)$, where the relation $h_m=0$ modulo $f$ is used.
 proves: ring.roots.resultant
 parts:
 - id: idea

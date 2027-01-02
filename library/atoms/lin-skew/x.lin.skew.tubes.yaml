@@ -1,0 +1,31 @@
+id: x.lin.skew.tubes
+kind: problem
+cluster: lin-skew
+status: draft
+title: Which tubes let the ball in?
+gist: A ball fits into some thin tubes and not into others, and the difference is which two coordinates are small.
+body: 'Let $0<\varepsilon<1$, and take the coordinates $q_1,q_2,p_1,p_2$ on $\mathbb R^4$.
+
+
+  (a) Find a symplectic matrix that maps the ball $\{|x|\le1\}$ into the tube $q_1^2+q_2^2\le\varepsilon^2$.
+
+
+  (b) Find a matrix with the determinant $1$ that maps this ball into the tube $q_1^2+p_1^2\le\varepsilon^2$.
+
+
+  (c) For which pairs of the four coordinates is there a symplectic matrix that maps the ball into the tube where
+  the sum of the squares of these two coordinates is at most $\varepsilon^2$?'
+source:
+  path: docs/proposals/levels/designs/symplectic.yaml
+  original: true
+references: []
+requires:
+- atom: geo.mechanics.squeezing
+  capability: read
+  reason: Know the tube that keeps the ball out.
+exercises:
+- atom: lin.skew.shadow
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

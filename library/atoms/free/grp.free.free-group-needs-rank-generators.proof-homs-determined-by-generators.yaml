@@ -3,7 +3,7 @@ kind: proof
 cluster: free
 status: draft
 body: |-
-  **Proof B of statement 1: a generating set limits the homomorphisms.**
+  **Proof of statement 1: a generating set limits the homomorphisms.**
 
   *Idea.* A homomorphism is fixed by where it sends a generating set. If $k$ elements generated $F_n$, there could be at most $2^k$ homomorphisms to $C_2$; there are $2^n$.
 
@@ -36,5 +36,9 @@ requires:
   reason: Bound the number of homomorphisms by the number of assignments to a proposed generating set.
 - atom: grp.free.homs-from-a-free-group
   capability: apply
-  reason: Count the homomorphisms into the group of order two exactly using assignments to the n free
-    generators.
+  reason: Count the homomorphisms into the group of order two exactly using assignments to the n free generators.
+lean:
+  path: lean/Arche/Lessons/Astra/FreeRank1/Generators.lean
+  declaration: Arche.Lessons.Astra.FreeRank1.Generators.byHoms
+  scope: Precomposition by the surjection from k letters injects assignments on n letters to C2 into assignments
+    on k letters, giving the minimum even when n is zero.

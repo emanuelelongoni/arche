@@ -9,7 +9,7 @@ body: |-
 
   *The hypothesis that fails* is primitivity. The orbits of $N$ are the three triangles $\lbrace 1, 4, 7 \rbrace$, $\lbrace 2, 5, 8 \rbrace$, $\lbrace 3, 6, 9 \rbrace$, which are blocks. Equivalently $G_1$ is not maximal: it lies in the subgroup $\langle r^3, s \rangle$ of order $6$. Hypotheses (i), (ii), (iii) all hold with $A = G_1$.
 
-  *Other answers.* $D_n$ on the vertices of an $n$-gon for any odd $n$ that is not prime; $SL_2(\mathbb{F}_3)$ on the $8$ non-zero vectors of $\mathbb{F}_3^2$ with $N = \lbrace I, -I \rbrace$; $SL_2(\mathbb{F}_5)$ on $24$ vectors ([[grp.linear.false-iwasawa-without-primitive]]). An answer is correct if the four stated properties are verified.
+  *Other answers.* $D_n$ on the vertices of an $n$-gon for any odd composite $n$; $SL_2(\mathbb{F}_3)$ on the $8$ non-zero vectors of $\mathbb{F}_3^2$ with $N = \lbrace I, -I \rbrace$; $SL_2(\mathbb{F}_5)$ on $24$ vectors ([[grp.linear.false-iwasawa-without-primitive]]). An answer is correct if the four stated properties are verified.
 source:
   path: lessons/groups/linear/09-iwasawa.md
   first: 873
@@ -17,16 +17,16 @@ source:
 solves: x.grp.linear.iwasawa.14
 techniques:
 - atom: tech.drop-a-hypothesis
-  citation: '[[tech.drop-a-hypothesis]]; [[tech.search-the-small-groups-first]] (the dihedral groups are
-    the first place to look for a transitive group with stabilisers of order $2$); [[tech.use-orbits-of-a-normal-subgroup-as-blocks]]
+  citation: '[[tech.drop-a-hypothesis]]; [[tech.search-the-small-groups-first]] (the dihedral groups are the first
+    place to look for a transitive group with stabilisers of order $2$); [[tech.use-orbits-of-a-normal-subgroup-as-blocks]]
     for naming what fails.'
 - atom: tech.search-the-small-groups-first
-  citation: '[[tech.drop-a-hypothesis]]; [[tech.search-the-small-groups-first]] (the dihedral groups are
-    the first place to look for a transitive group with stabilisers of order $2$); [[tech.use-orbits-of-a-normal-subgroup-as-blocks]]
+  citation: '[[tech.drop-a-hypothesis]]; [[tech.search-the-small-groups-first]] (the dihedral groups are the first
+    place to look for a transitive group with stabilisers of order $2$); [[tech.use-orbits-of-a-normal-subgroup-as-blocks]]
     for naming what fails.'
 - atom: tech.use-orbits-of-a-normal-subgroup-as-blocks
-  citation: '[[tech.drop-a-hypothesis]]; [[tech.search-the-small-groups-first]] (the dihedral groups are
-    the first place to look for a transitive group with stabilisers of order $2$); [[tech.use-orbits-of-a-normal-subgroup-as-blocks]]
+  citation: '[[tech.drop-a-hypothesis]]; [[tech.search-the-small-groups-first]] (the dihedral groups are the first
+    place to look for a transitive group with stabilisers of order $2$); [[tech.use-orbits-of-a-normal-subgroup-as-blocks]]
     for naming what fails.'
 references:
 - grp.linear.false-iwasawa-without-primitive
@@ -37,12 +37,71 @@ references:
 - tech.drop-a-hypothesis
 - tech.search-the-small-groups-first
 - tech.use-orbits-of-a-normal-subgroup-as-blocks
+requires:
+- atom: grp.zoo.dn
+  capability: apply
+  reason: The example is $G=D_9$, the symmetry group of a regular $9$-gon acting on its nine vertices.
+- atom: grp.zoo.dn-order
+  capability: apply
+  reason: The regular $9$-gon has $18$ symmetries, and the natural action on the nine vertices is transitive and faithful.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The relations in $D_9$ give $r$ of order $9$, $s^2=e$ and $srs^{-1}=r^{-1}$.
+- atom: grp.zoo.dn-axis-convention
+  capability: apply
+  reason: Since $9$ is odd, each of the nine reflections fixes exactly one vertex.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: The conjugates of $G_1$ are the stabilisers of the nine vertices.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A subgroup with at least $10$ elements of a group of order $18$ must have order $18$, hence equals $G$.
+- atom: grp.solvable.commutator
+  capability: apply
+  reason: The commutator $[r,s] = r\cdot sr^{-1}s^{-1}$ is computed using the definition of a commutator.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: Since $r^2$ generates $\langle r\rangle$ when $9$ is odd, the subgroup $\langle r\rangle$ lies in $G'$.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: The subgroup $N=\langle r^3\rangle$ has order $3$ by the formula for the order of a power.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The equality $sr^3s^{-1}=r^{-3}$ shows that $N$ is normal in $D_9$.
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: apply
+  reason: A nontrivial block gives failure of primitivity, and the orbits of $N$ are the three triangles.
+- atom: grp.actions.orbit
+  capability: apply
+  reason: The three triangles are the orbits of $N$ on the nine vertices.
+- atom: grp.linear.normal-subgroups-of-primitive-groups
+  capability: apply
+  reason: Because $N$ is normal, its orbits on the vertices are blocks.
+- atom: grp.linear.iwasawa
+  capability: apply
+  reason: The solution checks that hypotheses (i), (ii) and (iii) of the criterion hold with $A=G_1$.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Because the quotient $G/\langle r\rangle$ has order $2$, it is abelian, and the quotient criterion places $G'$ inside $\langle r\rangle$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A group of order $2$ is cyclic and hence abelian, which allows the quotient criterion to be applied.
 annotations:
   technique_note:
-  - '[[tech.drop-a-hypothesis]]; [[tech.search-the-small-groups-first]] (the dihedral groups are the first
-    place to look for a transitive group with stabilisers of order $2$); [[tech.use-orbits-of-a-normal-subgroup-as-blocks]]
+  - '[[tech.drop-a-hypothesis]]; [[tech.search-the-small-groups-first]] (the dihedral groups are the first place
+    to look for a transitive group with stabilisers of order $2$); [[tech.use-orbits-of-a-normal-subgroup-as-blocks]]
     for naming what fails.'
   related_uses:
-  - '[[grp.zoo.dn-derived-subgroup-and-quotients]] and [[grp.zoo.dn-normal-subgroups]] for the dihedral
-    facts; the orbits of $N$ as blocks are statement 1 of [[grp.linear.normal-subgroups-of-primitive-groups]];
-    [[grp.permutations.false-transitive-is-primitive]].'
+  - '[[grp.zoo.dn-derived-subgroup-and-quotients]] and [[grp.zoo.dn-normal-subgroups]] for the dihedral facts; the
+    orbits of $N$ as blocks are statement 1 of [[grp.linear.normal-subgroups-of-primitive-groups]]; [[grp.permutations.false-transitive-is-primitive]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B26.lean
+  declaration: Arche.Lessons.Sol.L4.B26.iwasawa_14_all
+  scope: 'For odd n with a proper divisor d (so n = 9, d = 3): D_n on Z/n is faithful and transitive, stabilisers
+    are abelian of order 2 and their conjugates generate, the derived subgroup is the rotations, and the subgroup
+    generated by r^d is normal of order n/d, misses the derived subgroup and has orbits that are blocks, so the
+    action is not primitive. Left out: the index 2 of the rotations. In D_9 the subgroup generated by r^3 and s
+    has order 6 and lies strictly between a point stabiliser and the whole group. The other answers SL_2, over any
+    field with 2 not zero (so F_3 and F_5): on non-zero vectors the action is faithful and transitive, stabilisers
+    are abelian with conjugates generating, and the subgroup generated by -I is normal, non-trivial and does not
+    contain the derived subgroup. There are 8 non-zero vectors over F_3 and 24 over F_5.'

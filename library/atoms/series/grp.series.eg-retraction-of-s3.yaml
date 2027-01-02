@@ -11,3 +11,28 @@ source:
   first: 545
   last: 549
 references: []
+requires:
+- atom: grp.series.normal-endomorphism
+  capability: read
+  reason: The claim that $\rho$ is not normal is the failure of $\rho(gxg^{-1}) = g\,\rho(x)\,g^{-1}$ for one choice
+    of $g$ and $x$.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: $\rho$ is built as the sign homomorphism followed by an isomorphism onto $\langle (1\,2) \rangle$, which
+    is why it is an endomorphism with kernel $A_3$.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: You need kernel and image of a homomorphism to read off $\ker \rho^k = A_3$ and $\operatorname{im} \rho^k
+    = \langle t \rangle$.
+- atom: grp.cosets.normal-subgroup
+  capability: recognise
+  reason: The image $\langle t \rangle$ fails to be normal because a conjugate of $t$ lies outside it.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The map $\rho$ is trivial exactly on $A_3$, and $S_3 = A_3 \langle t \rangle$.
+lean:
+  path: lean/Arche/Lessons/EasyPieces/RetractionOfS3.lean
+  declaration: Arche.Lessons.EasyPieces.RetractionOfS3.main
+  scope: 'The map is an endomorphism of S3 with the stated kernel and image, is idempotent and not normal; its image
+    is not a normal subgroup; kernels and images of all powers from the first on; A3 and the subgroup generated
+    by t are complements. Left out: the comparison with Fitting''s lemma in words.'

@@ -81,6 +81,37 @@ references:
 - tech.trap-a-commutator-in-two-normal-subgroups
 - tech.use-the-smallest-prime-divisor
 - x.grp.extensions.mixed-sheet.15
+requires:
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: The theorem makes $R$ abelian when $|R|=\ell^2$; when $|R|=\ell$, this is a group of prime order.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: Conjugation embeds $N_G(R)/C_G(R)$ into $\operatorname{Aut}(R)$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: For cyclic $R$ of order $\ell$ or $\ell^2$ it gives $|\operatorname{Aut}(R)|=\ell-1$ or $\ell(\ell-1)$.
+- atom: grp.zoo.elementary-abelian-automorphisms
+  capability: apply
+  reason: For $R\cong C_\ell\times C_\ell$ it identifies $\operatorname{Aut}(R)$ with $GL_2(\mathbb{F}_\ell)$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The formula gives $|GL_2(\mathbb{F}_\ell)|=\ell(\ell-1)^2(\ell+1)$.
+- atom: grp.cosets.index-two-contains-squares
+  capability: apply
+  reason: Item 2 says that a subgroup of index $2$ in $S_4$ contains every $3$-cycle.
+- atom: grp.solvable.commutator
+  capability: apply
+  reason: If the Sylow $3$-subgroup were also normal, the commutator $[x,y]$ would lie in $R\cap S=\{e\}$.
+- atom: grp.extensions.burnside-normal-complement
+  capability: apply
+  reason: Equality $N_G(R)=C_G(R)$ makes $G$ have a normal $\ell$-complement, which is the Sylow subgroup for the larger prime.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: In the exceptional order-$12$ case the Sylow counting congruence forces $n_3=4$.
+- atom: grp.sylow.order-p2q
+  capability: apply
+  reason: The theorem shows that counting Sylow subgroups gives the same normal Sylow subgroup, except for the pair $(2,3)$.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]] in (a) and (b). [[tech.use-the-smallest-prime-divisor]] and [[tech.act-on-normal-subgroup-by-automorphisms]]

@@ -28,9 +28,14 @@ annotations:
   technique_note:
   - '[[tech.turn-coset-equality-into-membership]].'
   related_uses:
-  - The same reduction from "a power of the coset is trivial" to "a power of the element lies in the subgroup"
-    proves [[grp.cosets.order-in-quotient]] and is used in [[grp.cosets.power-lands-in-finite-index]].
+  - The same reduction from "a power of the coset is trivial" to "a power of the element lies in the subgroup" proves
+    [[grp.cosets.order-in-quotient]] and is used in [[grp.cosets.power-lands-in-finite-index]].
 requires:
 - atom: grp.cosets.order-in-quotient
   capability: apply
   reason: The order of x + N is the least k with kx in N.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B54.lean
+  declaration: Arche.Lessons.Sol.L1.B54.cosetOrders
+  scope: The criterion for the order of a coset in an abelian group and every listed order, an infinite order being
+    stated as order 0.

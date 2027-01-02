@@ -14,6 +14,13 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: lin.forms.definite-minors
+  capability: read
+  reason: The comparison uses the notion of positive definiteness when it states that $BB^{\mathsf T}$ with invertible real $B$ is positive definite.
+- atom: lin.pivot.unit-triangular
+  capability: recognise
+  reason: The cutting route is described as giving a decomposition of the matrix into triangular factors, which here are unit triangular.
 compares:
 - comb.paths.hankel.proof-by-cutting
 - comb.paths.hankel.proof-by-disjoint-paths

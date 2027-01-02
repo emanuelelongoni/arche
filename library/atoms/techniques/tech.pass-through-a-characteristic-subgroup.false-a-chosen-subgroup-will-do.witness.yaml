@@ -13,3 +13,19 @@ source:
 refutes: tech.pass-through-a-characteristic-subgroup.false-a-chosen-subgroup-will-do
 references:
 - grp.sylow.frattini-argument
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: This supplies the dihedral group $D_6$ and its generators $r$ and $s$.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: It gives the multiplication rule and normal form for elements of $D_6$, from which the listed set $N$ and the displayed relation $r s r^{-1}=r^2 s$ come.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroup $N$ has index $2$, so this theorem makes it normal in $D_6$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: It identifies $P=\langle e,s\rangle$ as a Sylow $2$-subgroup of $N$, whose order is $6$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conjugate $r s r^{-1}=r^2 s$ lies outside $P$, so $P$ is not normal in $D_6$.

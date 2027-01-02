@@ -20,3 +20,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.foundations.poset
+  capability: read
+  reason: The family $P$ of proper subgroups is ordered by inclusion and called a poset.
+- atom: grp.foundations.union-of-chain
+  capability: read
+  reason: Step (3) cites the theorem on unions of chains of subgroups to claim that $U$ is a subgroup.
+- atom: grp.order.zorn
+  capability: state
+  reason: Step (5) applies Zorn's lemma to $P$, so its exact hypothesis about chains and upper bounds must be known.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Step (6) claims that the maximal element $M$ of $P$ is a maximal subgroup of $G$.

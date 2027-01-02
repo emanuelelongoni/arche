@@ -18,3 +18,28 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The question asks in each case whether the given subgroup is a normal Hall subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The term normal Hall subgroup requires the condition that $N$ contains all its conjugates.
+- atom: grp.products.complement
+  capability: read
+  reason: The question asks for the number of complements of $N$ and of their conjugacy classes.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: Conjugacy classes of complements are taken through the action on subgroups by conjugation.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The first group is written as $C_{12}=\mathbb{Z}/12$, a cyclic group.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Case (b) writes the group as the direct product $S_3\times C_3$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: It identifies the rotations $\langle r\rangle$ as the indicated subgroup of $D_4$.
+- atom: grp.products.affine-group
+  capability: read
+  reason: It supplies the group of maps $x\mapsto ax+b$ of $\mathbb{F}_5$ used in case (d).

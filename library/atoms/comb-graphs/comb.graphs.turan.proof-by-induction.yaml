@@ -22,6 +22,16 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: The proof counts edges inside a set $A$ of neighbours and neighbours of each remaining vertex in $A$, so it uses the graph notions of edge and neighbour.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The estimate adds the $\frac{r(r-1)}2$ edges inside $A$, at most $(n-r)(r-1)$ edges from the other vertices to $A$, and at most $t_r(n-r)$ edges outside $A$.
+- atom: comb.count.binomial
+  capability: apply
+  reason: The number $\frac{r(r-1)}2$ is the count of pairs of vertices in $A$, that is, of two-element subsets of its $r$ elements.
 proves: comb.graphs.turan
 parts:
 - id: idea

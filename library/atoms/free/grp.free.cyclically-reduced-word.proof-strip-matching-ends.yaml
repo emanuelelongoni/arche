@@ -41,8 +41,7 @@ annotations:
 requires:
 - atom: grp.free.word-monoid
   capability: apply
-  reason: Reverse formal inverses and use cancellation of concatenation to prove uniqueness of the conjugating
-    part.
+  reason: Reverse formal inverses and use cancellation of concatenation to prove uniqueness of the conjugating part.
 - atom: grp.free.elementary-reduction
   capability: apply
   reason: Test if a rotation, concatenation or inverse is reduced and strip inverse end pairs.
@@ -51,5 +50,14 @@ requires:
   reason: Interpret the reduced decomposition as the indicated product and conjugacy in the free group.
 - atom: grp.free.reduced-product-length
   capability: apply
-  reason: Identify the block at the junction of two copies that is cancelled by comparing its length with
-    the maximal one.
+  reason: Identify the block at the junction of two copies that is cancelled by comparing its length with the maximal
+    one.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreePresentations1/CyclicReduction.lean
+  declaration: Arche.Lessons.GroupProofs.FreePresentations1.CyclicReduction.cyclic_reduction
+  scope: 'All three statements for reduced words over any set of symbols, together with the conjugacy of w to its
+    cyclic reduction and the description of the cyclic reduction by deleting matching end letters. The proof follows
+    the text: rotations are blocks of ww, matching ends are stripped by induction on the length, a longer conjugating
+    part would leave matching ends on the middle, and the block cancelled in ww is found with the certified theorem
+    on the length of a product. That the powers of a cyclically reduced word are cyclically reduced is taken from
+    Mathlib.'

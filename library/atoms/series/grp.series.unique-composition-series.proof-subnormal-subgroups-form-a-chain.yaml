@@ -3,7 +3,7 @@ kind: proof
 cluster: series
 status: draft
 body: |-
-  **Proof B of (a) $\Leftrightarrow$ (c): the subnormal subgroups form a chain.**
+  **Proof of (a) $\Leftrightarrow$ (c): the subnormal subgroups form a chain.**
 
   *Idea.* Every subnormal subgroup lies on some composition series; and if the subnormal subgroups form a chain, each of them is trapped between two consecutive terms of any composition series and must equal one of them.
 
@@ -32,11 +32,16 @@ annotations:
 requires:
 - atom: grp.series.composition-series-through-a-normal-subgroup
   capability: apply
-  reason: Place every subnormal subgroup in some composition series to prove the chain condition when that
-    series is unique.
+  reason: Place every subnormal subgroup in some composition series to prove the chain condition when that series
+    is unique.
 - atom: grp.series.subnormal-closure-properties
   capability: apply
   reason: Restrict subnormality to an intermediate term and carry it to the quotient by the next term.
 - atom: grp.homs.simple-group
   capability: interpret
   reason: Rule out a proper nontrivial subnormal subgroup of a simple factor by peeling off normal steps.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesCompositionFactorsInPractice2/Chain.lean
+  declaration: Arche.Lessons.Astra.SeriesCompositionFactorsInPractice2.Chain.certificate
+  scope: Both directions for all finite groups and exact identification of terms with subnormal subgroups, using
+    the last containing term and the simple quotient.

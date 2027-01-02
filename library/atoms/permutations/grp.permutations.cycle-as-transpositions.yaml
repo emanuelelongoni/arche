@@ -14,3 +14,10 @@ source:
   last: 128
 references:
 - grp.permutations.eg-generators-not-unique
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The identities rewrite the cycle $(a_1\,a_2\,\cdots\,a_k)$ as a product of transpositions, which are cycles of length $2$.
+- atom: grp.permutations.cycle-decomposition
+  capability: read
+  reason: The count $n - c(\sigma)$ for a general $\sigma$ comes from its disjoint cycles, $c(\sigma)$ counting them with fixed points.

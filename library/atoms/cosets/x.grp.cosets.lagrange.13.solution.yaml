@@ -15,7 +15,7 @@ body: |-
 
   *Negative $a$.* Choose an integer $m$ with $a + mp \ge 0$. Then $a + mp \equiv a$, so $a^p \equiv (a + mp)^p \equiv a + mp \equiv a \pmod p$, using the case already proved.
 
-  *Deduction.* The prime $p$ divides $a^p - a = a (a^{p-1} - 1)$. By Euclid's lemma it divides one of the two factors, and it does not divide $a$, so $p$ divides $a^{p-1} - 1$, that is $a^{p-1} \equiv 1 \pmod p$. $\blacksquare$
+  *Deduction.* Now suppose that $p$ does not divide $a$. The prime $p$ divides $a^p - a = a (a^{p-1} - 1)$. By Euclid's lemma it divides one of the two factors. It does not divide $a$, so it divides $a^{p-1} - 1$, that is $a^{p-1} \equiv 1 \pmod p$. $\blacksquare$
 source:
   path: lessons/groups/cosets/02-lagrange.md
   first: 590
@@ -25,17 +25,31 @@ techniques: []
 references:
 - grp.cosets.fermat-euler.proof-multiply-all-units
 - grp.cosets.fermat-euler.proof-order-in-the-unit-group
+requires:
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: It supplies the step that a prime dividing the product $p!$ and not the factor $j!$ or $(p - j)!$ must divide $\binom{p}{j}$.
+- atom: comb.count.binomial
+  capability: read
+  reason: The coefficient $\binom{p}{j}$ written with factorials in the lemma is a binomial coefficient, whose counting definition fixes this notation.
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: The expansion of $(a + 1)^p$ into $a^p + \sum_{j=1}^{p-1} \binom{p}{j} a^j + 1$ is the binomial theorem.
 annotations:
   packaging:
   - Induction on $a$.
   technique_note:
   - None from the registry. The proof is an induction on the integer $a$, with the divisibility of binomial
     coefficients as its step. Other proofs that avoid groups are welcome, for instance one that counts
-    necklaces of $p$ beads in $a$ colours. Euclid's lemma is the cancellation law modulo $p$, which for
-    residues modulo $p$ amounts to $a$ having an inverse; so this solution avoids groups, but not the
+    the $a^p$ strings of $p$ beads in $a\ge0$ colours. Of these $a$ have only one colour, and the others fall into sets of $p$ strings that arise from one another by rotation, since $p$ is prime. Then one treats negative $a$ as above. Euclid's lemma says that modulo $p$ every residue $a\ne0$ can be cancelled, which amounts to $a$ having an inverse; so this solution avoids groups, but not the
     arithmetic that makes $(\mathbb{Z}/p)^\times$ a group.
   related_uses:
   - 'This is a third proof of Fermat''s little theorem, beside [[grp.cosets.fermat-euler.proof-order-in-the-unit-group]]
-    and [[grp.cosets.fermat-euler.proof-multiply-all-units]]. It gives Fermat''s theorem and not Euler''s:
-    for a composite $n$ the binomial coefficients $\binom{n}{j}$ need not be divisible by $n$ (for example
-    $\binom{4}{2} = 6$), and indeed $a^n \equiv a \pmod n$ fails for $n = 4$, $a = 2$.'
+    and [[grp.cosets.fermat-euler.proof-multiply-all-units]]. It gives Fermat''s theorem and not Euler''s: for a
+    composite $n$ the binomial coefficients $\binom{n}{j}$ need not be divisible by $n$ (for example $\binom{4}{2}
+    = 6$), and indeed $a^n \equiv a \pmod n$ fails for $n = 4$, $a = 2$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B41.lean
+  declaration: Arche.Lessons.Sol.L1.B41.fermat_by_induction
+  scope: The binomial lemma, Fermat for every integer by induction on naturals, and the deduction, with no group
+    theory used.

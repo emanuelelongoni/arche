@@ -19,6 +19,22 @@ techniques:
 references:
 - grp.foundations.cyclic-by-counting
 - tech.count-elements-by-order
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The elements $a^i b^j$ with $0 \le i < 2$ and $0 \le j < 4$ are read off from the direct product $G = \langle a \rangle \times \langle b \rangle$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The ranges $0 \le i < 2$ and $0 \le j < 4$ and the four powers $e,b,b^2,b^3$ are governed by the theorem on the order of a cyclic group.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: The assertion that a cyclic subgroup of order $4$ contains exactly two elements of order $4$ uses the characterization of the generating powers of a cyclic group.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: A subgroup of order $4$ that is not cyclic must have every nonidentity element of order $2$, since element orders divide the subgroup order.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: To see that $\lbrace e, a, b^2, ab^2 \rbrace$ is a subgroup it suffices to check the closure and inverse conditions of the subgroup tests.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

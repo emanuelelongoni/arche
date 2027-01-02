@@ -21,6 +21,20 @@ source:
   original: true
 references: []
 proves: nt.frobenius.factorisation
+techniques:
+- atom: tech.work-in-a-quotient
+  citation: Modulo $p$ the ring of integers becomes $\mathbb F_p[x]/(\bar f)$. The prime ideals that contain $p$
+    are visible there, one for each irreducible factor of $\bar f$.
+  distance: 1
+  span:
+  - s1
+  - s2
+- atom: tech.compare-sizes-to-force-equality
+  citation: An inclusion of ideals gives only $e_i'\le e_i$ for the exponents. The norm of $p\mathcal O$ gives $\sum
+    d_ie_i'=\sum d_ie_i$, so all $e_i'$ and $e_i$ are equal.
+  distance: 2
+  span:
+  - s3
 requires:
 - atom: nt.units.integers
   capability: apply

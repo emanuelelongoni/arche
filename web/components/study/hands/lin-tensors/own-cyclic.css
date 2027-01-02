@@ -1,0 +1,15 @@
+.crosstab {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 38px));
+  gap: 3px;
+  align-content: center;
+  justify-content: center;
+}
+.crosstab span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  font-feature-settings: "lnum";
+  background: color-mix(in srgb, var(--moss) var(--part), #fff);
+  border-radius: 4px;
+}

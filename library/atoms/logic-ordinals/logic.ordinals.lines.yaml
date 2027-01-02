@@ -1,0 +1,26 @@
+id: logic.ordinals.lines
+kind: statement
+cluster: logic-ordinals
+status: draft
+title: Which lines fit into the line of numbers?
+gist: An ordinal can be placed among the real numbers in its order exactly if it is countable, and then it can be
+  done so that limits go to limits.
+body: |-
+  (a) Let $\alpha$ be an ordinal. There is a map $f:\alpha\to\mathbb R$ for which $x<y$ implies $f(x)<f(y)$ if and only if $\alpha$ is finite or countable.
+
+  (b) If $\alpha$ is finite or countable, one can choose $f$ with values between $0$ and $2$ such that moreover
+  $$f(\lambda)=\sup_{x<\lambda}f(x)$$
+  for every limit ordinal $\lambda<\alpha$.
+
+  (c) Let $f$ be as in (b), and suppose that $\alpha$ has a largest element. Then the set of the values of $f$ is closed and bounded.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.sets.ordinals
+  capability: read
+  reason: Ordinals.
+- atom: set.choice.well-ordered-reals
+  capability: read
+  reason: Well-ordered sets of real numbers are countable.

@@ -12,8 +12,15 @@ source:
   first: 166
   last: 171
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The proposition compares an element $a$ with its value $f(a)$ under a homomorphism.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Both parts are about the order of $a$ and the order of $f(a)$.
 relations:
 - relation: uses
   target: grp.foundations.order-of-element
-  reason: Proof A turns f(a)^n = e into the statement that the order of f(a) divides n by the criterion
+  reason: The equation-pushing proof turns f(a)^n = e into the statement that the order of f(a) divides n by the criterion
     g^k = e iff the order of g divides k.

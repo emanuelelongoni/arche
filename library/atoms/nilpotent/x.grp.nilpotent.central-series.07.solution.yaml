@@ -23,6 +23,22 @@ references:
 - grp.homs.quotient-universal-property
 - grp.nilpotent.grun-lemma.proof-commutator-map-is-a-homomorphism
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.nilpotent.upper-central-series
+  capability: apply
+  reason: It controls the terms $Z_2/Z_1$ and $Z_1$ and the element criterion that yields $Z_2 = D_4$ in the witness.
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: Parts 4 and 6 give respectively the product expansion and the quotient-map commutator identity that, with the centrality from step (2), justify steps (3) and (2).
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: Step (4) uses it to factor a homomorphism whose kernel contains $Z_1$ through $Z_2/Z_1$.
+- atom: grp.zoo.d4-quotient-by-centre
+  capability: apply
+  reason: It gives the centre $\langle r^2 \rangle$ of $D_4$ and the quotient $D_4 / \langle r^2 \rangle$ of order $4$ that is not cyclic.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The falsity of step (5) and the witness depend on knowing what it means for $Z_2/Z_1$ or $D_4 / \langle r^2 \rangle$ to be cyclic.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

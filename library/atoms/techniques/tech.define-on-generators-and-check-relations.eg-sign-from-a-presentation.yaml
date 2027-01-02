@@ -18,3 +18,16 @@ references:
 - grp.free.symmetric-group-presentation
 - grp.permutations.conjugacy-is-cycle-type
 - grp.permutations.sign
+requires:
+- atom: grp.free.symmetric-group-presentation
+  capability: apply
+  reason: It supplies the generators $s_i$ with relators $s_i^2$, $(s_i s_{i+1})^3$ and $(s_i s_j)^2$, each containing an even number of letters.
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: Since every relator has value $1$ under $s_i\mapsto -1$, there is a homomorphism $\varepsilon\colon S_n\to\{1,-1\}$ with $\varepsilon(s_i)=-1$.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Every transposition is conjugate to $s_1=(1\,2)$, so it has the form $g s_1 g^{-1}$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: It gives $\varepsilon(g)\varepsilon(s_1)\varepsilon(g)^{-1}=\varepsilon(s_1)=-1$, since the target is abelian.

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "matrix-two-bases" of the inquiry "basis" in docs/proposals/levels (issue 1297)
 checks: dev.lin.bases.matrix.two-tables/checks/
 mathematics: dev.lin.bases.matrix.two-tables/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -67,7 +69,7 @@ The *identity matrix* has $1$ on the diagonal, from the upper left to the lower 
 Some laws are now free of charge. Is $(AB)C = A(BC)$? Yes, because for maps both sides mean: first $C$, then $B$, then $A$. Is $AB = BA$? Not in general, because for maps the order can matter.
 
 :::pause
-The turn by the angle $\alpha$ about $(0, 0)$ is linear, since it carries a parallelogram to a parallelogram. It sends $(1, 0)$ to $(\cos\alpha, \sin\alpha)$ and $(0, 1)$ to $(-\sin\alpha, \cos\alpha)$. First turn by $\beta$, then by $\alpha$. Write this in two ways, as matrices. What do you find?
+The turn by the angle $\alpha$ about $(0, 0)$ is linear, since it carries a parallelogram to a parallelogram, and a multiple of a vector to the same multiple of its image. It sends $(1, 0)$ to $(\cos\alpha, \sin\alpha)$ and $(0, 1)$ to $(-\sin\alpha, \cos\alpha)$. First turn by $\beta$, then by $\alpha$. Write this in two ways, as matrices. What do you find?
 +++
 The two turns together are the turn by $\alpha + \beta$. Compare the first columns. For the turn by $\alpha + \beta$ it is $(\cos(\alpha + \beta), \sin(\alpha + \beta))$. For the product it is
 
@@ -107,6 +109,8 @@ $$\begin{aligned} [T]_{E,E} &= \tfrac15 \begin{pmatrix} 1 & 2 \\ 2 & -1 \end{pma
 
 There are the four strange numbers. Nobody had to guess them.
 
+::live lin-bases/own-basis
+
 ::drills change
 
 ## What belongs to the map?
@@ -116,6 +120,8 @@ From now on let the map go from a space to itself, and let us use the same basis
 That there are zeros off the diagonal belongs to the basis: the mirror has such a table and one without zeros. But who reflects twice is back at the beginning: $T \circ T = 1$, where $1$ is the map that changes nothing. So in *every* basis the square of the matrix must be the identity matrix. Calculate it for the strange numbers, and it is.
 
 In general, let $A' = P^{-1}AP$. Then $A'A' = P^{-1}A\,PP^{-1}\,AP = P^{-1}A^2P$. So if $A^2 = 0$, then $A'^2 = 0$, and if $A^2 = A$, then $A'^2 = A'$. *What can be said with the map alone holds in every basis.*
+
+::live lin-bases/own-basis show=square
 
 We can choose the basis. How simple can the matrix become? For the mirror we found a table with zeros off the diagonal. Perhaps one can always do as well, or better, with only $0$ and $1$ on the diagonal.
 

@@ -3,7 +3,7 @@ kind: proof
 cluster: zoo
 status: draft
 body: |-
-  **Proof A of the orders, classes and centre: conjugate by $r$ and by $s$.**
+  **Proof of the orders, classes and centre: conjugate by $r$ and by $s$.**
 
   *Idea.* Conjugation by a product is the composite of conjugations, so a conjugacy class is the smallest set containing an element and closed under conjugation by the two generators.
 
@@ -39,3 +39,8 @@ requires:
 - atom: grp.zoo.d4
   capability: apply
   reason: Uses the generator relations to compute element orders and conjugates.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooDihedralGroupOfOrder1/Classes.lean
+  declaration: Arche.Lessons.Astra.ZooDihedralGroupOfOrder1.Classes.certificate
+  scope: All orders and counts, classes by generator closure, fixed axes and exact corner sets, centre, class equation
+    and centralisers. Finite calculations replace the centraliser order bounds.

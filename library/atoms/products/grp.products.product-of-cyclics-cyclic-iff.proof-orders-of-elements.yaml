@@ -3,7 +3,7 @@ kind: proof
 cluster: products
 status: draft
 body: |-
-  **Proof A of Theorem 4: orders of elements.**
+  **Proof of Theorem 4: orders of elements.**
 
   *Idea.* Each factor sits inside the product as a subgroup, so it inherits cyclicity. The order of an element of the product is an lcm of divisors of the $|G_i|$, so it reaches the product of the $|G_i|$ only when Lemma 3 allows it.
 
@@ -67,3 +67,8 @@ requires:
 - atom: grp.foundations.cyclic-classification
   capability: apply
   reason: Identify the cyclic result with the cyclic group of the product order.
+lean:
+  path: lean/Arche/Lessons/Astra/ProductsCrt1/Product.lean
+  declaration: Arche.Lessons.Astra.ProductsCrt1.Product.orders
+  scope: All finite groups by coordinate subgroups, tuple orders and the lcm criterion in Products.ChineseRemainder.
+    Includes cyclic models and the product-order isomorphism. See infiniteFactor for Exercise 6.

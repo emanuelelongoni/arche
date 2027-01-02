@@ -1,0 +1,56 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: frieze
+  title: The rules of a border
+  question: |-
+    A border pattern repeats without end to the left and to the right, as on the edge of a carpet. There is a shortest shift that carries it to itself. Its symmetries form a group.
+
+    1. Draw a row of the letter F, and one row each with the letters A, D, N and H, always at equal distances. Draw the letters so that F has no symmetry, A only an upright mirror line, D only a lying one, N only the half turn, and H both mirror lines. Draw also a row of footprints, left and right by turns, as somebody leaves them who walks along the border. A single foot has no symmetry, and half a shift together with a reflection in the middle line carries the row to itself. For each of the six rows find one, two or three symmetries from which all others can be put together.
+    2. Find rules that these symmetries obey. Write a presentation for each pattern, and prove that nothing is missing. For this bring every word into a standard form, and see that different forms move the pattern differently.
+    3. Some of the groups are isomorphic though the patterns look different. Which are they? For the others prove that they are not isomorphic.
+    4. Two borders are of the same kind if they have the same sorts of symmetries: upright mirror lines, a lying mirror line, half turns, and shifts with a reflection. There are seven kinds. Find the missing one, and say how many groups there are among the seven if isomorphic ones count as one.
+    5. For one of the infinite groups add a rule that makes it finite. Which object has the new group as its symmetries?
+  good:
+    - "For each list there are both halves, a calculation that shows how few elements there can be and the pattern that shows how many there are."
+    - "It is said clearly in which order two symmetries are carried out."
+    - "Two groups are told apart by something that an isomorphism keeps, for example by the elements of order two or by the largest commutative quotient."
+    - "Where two groups are isomorphic, the images of the generators are given and the rules are checked."
+  why: |-
+    *Rules that one has found oneself.* So far the list came first and the group had to be found. Here the group lies before you, and the list has to be found.
+- id: few-rules
+  title: With as few rules as possible
+  question: |-
+    A finite group needs at least as many relators as generators. Which groups manage with equally many?
+
+    1. Find such presentations for the cyclic groups, for $S_3$, for the quaternion group and for one more group that is not commutative.
+    2. Let $p$ and $q$ be whole numbers. Look at $\langle a, b \mid aba^{-1} = b^p, \; bab^{-1} = a^q \rangle$. Find the largest commutative quotient. Then look for the group itself for small $p$ and $q$. Count cosets by hand or with a program.
+    3. The groups $\langle a, b \mid (ab)^2 = a^3 = b^n \rangle$ with $n = 3, 4, 5$ are finite. How many elements do they have, and what lies in their centre? What changes for $n = 6$?
+    4. For the group $C_2 \times C_2$ two relators are not enough. [The proof](/atom/grp.obey.klein) uses a larger group that is not commutative: the eight symmetries of the square. If one forgets the half turn, which commutes with all of them, $C_2 \times C_2$ is left. Look for such a group for $C_3 \times C_3$ and for $C_2 \times C_3$. Where does the proof work, and where not?
+    5. Collect your results in a table, and make a conjecture on the finite commutative groups.
+  good:
+    - "For each group that is claimed to be finite there is a proof, or a table of cosets together with the steps by which it arose: which rows were invented, and why entries or rows had to be equal. It says which."
+    - "Take a table without gaps in which each letter moves the rows like a shuffle, so that no two rows lead to the same one, and its reverse undoes this. Let it also be so that every row can be reached from the first, every rule leads from each row back to it, and every generator of the subgroup leads from the first row back to it. By itself it shows only that the subgroup has at least so many cosets, and it is not taken for more. For $\\langle a \\mid \\; \\rangle$ and the subgroup $\\{e\\}$ one such row is a table of this kind, but there are infinitely many cosets."
+    - "If cosets of a larger subgroup were counted, it is also shown that this subgroup is finite."
+    - "The largest commutative quotient is used for what it can show, and not for more."
+    - "Claims that rest on a program are marked as such, and the program keeps a record of its steps."
+    - "The conjecture on commutative groups agrees with all of your examples and is tested on one more."
+  why: |-
+    *Counting rules, not elements.* The number of rules is the only thing that one sees at once, and it already says something about the group.
+- id: own-machine
+  title: A machine that fills tables
+  question: |-
+    Write a program that counts cosets, or play the machine yourself with paper and a pencil.
+
+    1. Describe exactly what happens when two rows turn out to be the same. What has to be changed, and what may follow from it?
+    2. Let the machine always fill the first gap. Settle beforehand in which order the columns stand, when the rules are run through and conclusions drawn, and which of two equal rows remains. Test it with the subgroup $\{e\}$ on $\langle a, b \mid a^2, b^3, (ab)^n \rangle$ for $n = 2, 3, 4, 5$ and on $\langle a, b \mid aba^{-1} = b^2, \; bab^{-1} = a^2 \rangle$. How many rows are invented in all, counting the first, how many are there at most at one time, and how many remain? What happens for $n = 6$?
+    3. Invent another way of choosing the next gap. For which lists is it better, for which worse?
+    4. For $\langle a, b, c \mid aba^{-1} = b^2, \; bcb^{-1} = c^2, \; cac^{-1} = a^2 \rangle$ the group is trivial. With the subgroup $\{e\}$, how many rows does your machine invent, and how many are there at most at one time, before the table collapses? Does this change with the choices that you have settled?
+    5. Filling gaps is not enough. Find for $\langle a \mid a \rangle$ and the subgroup $\{e\}$ a way to go on for ever in which every single gap is filled at some time. Which work is never done?
+    6. Let there be finitely many letters and rules, and finitely many generators of the subgroup. Suppose the subgroup has finitely many cosets, and of two equal rows the older one always remains. Show that the machine comes to an end if two things hold for every row that is never taken away. Each of its gaps is filled at some time. And each rule, in the first row also each generator of the subgroup, is at some time run through from this row to its end, and the conclusion is drawn. Why can the machine nevertheless not decide whether a group is finite?
+  good:
+    - "After two rows have been joined, all entries that named the vanished row are corrected, and new conclusions are drawn from this."
+    - "The program is tested on a group whose order is known for another reason."
+    - "Different ways of choosing are compared by the same measure, for example the greatest number of rows at one time."
+    - "The proof that the machine stops says where it is used that no gap is forgotten, and where that no rule is forgotten."
+    - "With every number of rows it says by which choices it was reached."
+  why: |-
+    *What a procedure can do and what not.* A machine that stops for every finite group, and still can never say that a group is infinite, is an example of something that one meets everywhere in the theory of computation.

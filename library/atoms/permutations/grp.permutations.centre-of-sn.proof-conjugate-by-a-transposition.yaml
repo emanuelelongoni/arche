@@ -3,7 +3,7 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  **Proof A that $Z(S_n)$ is trivial for $n \ge 3$: move one arrow.**
+  **Proof that $Z(S_n)$ is trivial for $n \ge 3$: move one arrow.**
 
   *Idea.* An element other than $e$ has an arrow $a \mapsto b$ with $a \ne b$. Conjugating by a transposition that moves $b$ but not $a$ redirects that arrow, so the element is not central.
 
@@ -31,11 +31,16 @@ annotations:
 requires:
 - atom: grp.permutations.cycle
   capability: apply
-  reason: Choose the transposition swapping the image of the moved point with a third point and fixing
-    the original point.
+  reason: Choose the transposition swapping the image of the moved point with a third point and fixing the original
+    point.
 - atom: grp.cosets.centre
   capability: apply
   reason: Use change under conjugation by a group element to rule out centrality.
 - atom: grp.permutations.order-of-sn
   capability: apply
   reason: Bound the symmetric group order by two for the small degrees.
+lean:
+  path: lean/Arche/Lessons/Astra/PermutationsConjugacy1/Swap.lean
+  declaration: Arche.Lessons.Astra.PermutationsConjugacy1.Swap.certificate
+  scope: Redirects a moved arrow by swapping its target with a third point. Proves the full centre and commutativity
+    for degrees at most two by counting elements.

@@ -15,8 +15,8 @@ source:
 solves: x.grp.foundations.subgroups-of-cyclic.06
 techniques:
 - atom: tech.search-the-small-groups-first
-  citation: '[[tech.search-the-small-groups-first]]: the unwarranted step is refuted by $V_4$, the first
-    non-cyclic group to try.'
+  citation: '[[tech.search-the-small-groups-first]]: the unwarranted step is refuted by $V_4$, the first non-cyclic
+    group to try.'
 references:
 - grp.foundations.cyclic-by-counting
 - grp.foundations.false-one-subgroup-per-order-abelian
@@ -24,11 +24,33 @@ references:
 - grp.foundations.order-divides-group-order
 - grp.foundations.roots-of-identity-among-powers
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The assertion that every element of $H$ satisfies $x^d=e$ is justified because the order of each element of $H$ divides $d$.
+- atom: grp.foundations.roots-of-identity-among-powers
+  capability: apply
+  reason: In a cyclic group of order $n$ with $d\mid n$, the number of powers solving $x^d=e$ is $\gcd(d,n)=d$.
+- atom: grp.foundations.cyclic-group
+  capability: apply
+  reason: In the comparison case every element is a power of one generator.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: A cyclic group of order $n$ has a generator of order $n$, which lets the count be applied to powers of that generator.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The counterexample $V_4$ has all four elements satisfying $x^2=e$ and three subgroups of order $2$.
 annotations:
   technique_note:
-  - '[[tech.search-the-small-groups-first]]: the unwarranted step is refuted by $V_4$, the first non-cyclic
-    group to try.'
+  - '[[tech.search-the-small-groups-first]]: the unwarranted step is refuted by $V_4$, the first non-cyclic group
+    to try.'
   related_uses:
   - '[[grp.foundations.false-one-subgroup-per-order-abelian]]; [[grp.foundations.false-solutions-of-x-to-the-m-count-gcd]],
-    the false count behind step (3); [[grp.foundations.cyclic-by-counting]], which shows that step (3),
-    in the weaker form "at most $d$", is exactly what makes a group cyclic.'
+    the false count behind step (3); [[grp.foundations.cyclic-by-counting]], which shows that step (3), in the weaker
+    form "at most $d$", is exactly what makes a group cyclic.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B27.lean
+  declaration: Arche.Lessons.Sol.L1.B27.cyclic_06
+  scope: Steps (1), (2) and (4), (5) hold in any finite group, the count in step (3) holds in finite cyclic groups
+    for d dividing the order, and it fails in the abelian group V4, where four elements satisfy x^2 = e and there
+    are three subgroups of order 2.

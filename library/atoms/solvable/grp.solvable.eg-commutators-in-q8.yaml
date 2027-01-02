@@ -17,3 +17,16 @@ source:
   last: 315
 references:
 - grp.zoo.q8
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The example uses the quaternion group $Q_8$ and writes its elements $\pm1,\pm i,\pm j,\pm k$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The conclusion about the values $[a,b]$ uses the definition of the commutator of two group elements.
+- atom: grp.solvable.commutator-trivial-iff-commute
+  capability: apply
+  reason: The exchange rule $ab = [a,b]\,ba$ converts $ab = -ba$ into $[a,b] = -1$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The final assertion that the two commutators form the centre uses the notion of the centre of a group.

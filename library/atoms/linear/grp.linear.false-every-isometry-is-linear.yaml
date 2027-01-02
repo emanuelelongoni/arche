@@ -5,9 +5,16 @@ status: draft
 body: |-
   **False: "every isometry of the plane is a linear map."**
 
-  *Why it is tempting.* The isometries met first, rotations and reflections about $0$, are matrices, and Proof B shows that isometries preserve dot products, which sounds like linearity.
+  *Why it is tempting.* The isometries met first, rotations and reflections about $0$, are matrices, and the dot-product proof shows that isometries preserve dot products, which sounds like linearity.
 source:
   path: lessons/groups/linear/13-plane-isometries.md
   first: 405
   last: 413
 references: []
+requires:
+- atom: grp.linear.plane-isometry
+  capability: read
+  reason: The word isometry in the claim refers to the isometries of the plane defined there.
+- atom: lin.maps.linear
+  capability: read
+  reason: The assertion that every such isometry is a linear map uses the definition of a linear map between vector spaces.

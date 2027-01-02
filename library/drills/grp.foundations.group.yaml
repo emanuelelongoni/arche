@@ -1,0 +1,277 @@
+owner: grp.foundations.group
+piles:
+- name: recognise
+  title: A group or not?
+  show: 4
+  note: '*Three questions, in this order.* Does the rule stay inside the set? Which element does nothing? Does every element
+    have a partner that leads back to it? Only then think about brackets.'
+  items:
+  - id: grp.foundations.group/four-candidates
+    marks:
+      purpose: group-or-not
+      capability: recognise
+      about:
+      - grp.foundations.group
+      needs: []
+      world: numbers
+      load: 2
+    form: choice
+    many: true
+    question: Which of these are groups?
+    options:
+    - the odd whole numbers under addition
+    - $\lbrace 1, -1 \rbrace$ under multiplication
+    - the real numbers under multiplication
+    - the positive rational numbers under multiplication
+    answer:
+    - 1
+    - 3
+    explanation: The sum of two odd numbers is even, so addition leads out of the first set. In the third, $0$ has no inverse.
+      In the second every product is $1$ or $-1$, and each is its own inverse. In the fourth the inverse of $\tfrac ab$
+      is $\tfrac ba$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Group.lean
+      declaration: Arche.Drills.Items.Group.four_candidates
+      scope: A set of numbers with a rule is called a group when the rule stays inside the set, brackets do not matter,
+        and the set contains an identity and inverses; this is proved to agree with Mathlib's groups. The second and the
+        fourth candidate are groups, the first and the third are not. The reasons and the inverses of the explanation are
+        proved.
+  - id: grp.foundations.group/shifted-addition
+    marks:
+      purpose: group-or-not
+      capability: recognise
+      about:
+      - grp.foundations.group
+      needs: []
+      world: Z
+      load: 2
+      belief: The identity of a rule on numbers is $0$ or $1$.
+    form: yesno
+    question: On the whole numbers let $a * b = a + b + 1$. Is this a group?
+    answer: true
+    explanation: 'Both $(a * b) * c$ and $a * (b * c)$ are $a + b + c + 2$. The number $-1$ does nothing: $a * (-1) = a$.
+      And $a * (-2 - a) = -1$, so $-2 - a$ is the inverse of $a$. The order does not matter, so one side is enough.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Group.lean
+      declaration: Arche.Drills.Items.Group.shifted_addition
+      scope: The whole numbers are a group under this rule. Both ways of setting brackets, the identity -1, the inverse
+        -2 - a and the fact that the order does not matter are proved.
+  - id: grp.foundations.group/all-maps
+    marks:
+      purpose: group-or-not
+      capability: recognise
+      about:
+      - grp.foundations.group
+      needs: []
+      world: maps
+      load: 1
+    form: yesno
+    question: Take all $27$ maps from $\lbrace 1, 2, 3 \rbrace$ to itself, and combine two of them by doing one after the
+      other. Is this a group?
+    answer: false
+    explanation: The map that does nothing is the identity, and brackets do not matter. But the map that sends everything
+      to $1$ cannot be undone. Only the $6$ permutations have an inverse.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Group.lean
+      declaration: Arche.Drills.Items.Group.all_maps
+      scope: The 27 maps are not a group, in whichever order the two maps are done. Brackets do not matter, the map that
+        does nothing is the identity, and no map to a single element can be undone. The maps with an inverse are the bijective
+        ones, and there are 6.
+  - id: grp.foundations.group/one-but-not-both
+    marks:
+      purpose: group-or-not
+      capability: recognise
+      about:
+      - grp.foundations.group
+      needs: []
+      world: sets
+      load: 3
+      belief: A rule on sets cannot have inverses, for one cannot take away more than there is.
+    form: yesno
+    question: Take all subsets of a set. Combine $A$ and $B$ to the set of those things that lie in exactly one of the two.
+      Is this a group?
+    answer: true
+    explanation: The empty set does nothing, and $A$ with $A$ gives the empty set, so each $A$ is its own inverse. For three
+      sets both ways of setting brackets give the things that lie in exactly one of them or in all three.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Group.lean
+      declaration: Arche.Drills.Items.Group.one_but_not_both
+      scope: Proved for the subsets of every set, finite or not. The empty set is the identity, each subset is its own inverse,
+        and for three subsets both ways of setting brackets give what lies in exactly one or in all three.
+- name: calculate
+  title: Which steps are allowed?
+  show: 4
+  note: '*Name the side.* Each time you multiply, say from which side, and do the same to both sides of the equation. Before
+    each step, ask which of the three laws allows it.'
+  items:
+  - id: grp.foundations.group/between-two
+    marks:
+      purpose: solve-in-a-group
+      capability: apply
+      about:
+      - grp.foundations.group
+      needs: []
+      world: any
+      load: 1
+      belief: Inverses may be collected on one side.
+    form: choice
+    question: In a group $axb = c$. What is $x$, in general?
+    options:
+    - $a^{-1}b^{-1}c$
+    - $ca^{-1}b^{-1}$
+    - $a^{-1}cb^{-1}$
+    - $b^{-1}ca^{-1}$
+    answer: 2
+    explanation: 'Multiply on the left by $a^{-1}$ and on the right by $b^{-1}$: $x = a^{-1}cb^{-1}$. Each inverse stays
+      on the side from which it came.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Group.lean
+      declaration: Arche.Drills.Items.Group.between_two
+      scope: In every group axb = c holds exactly for x = a⁻¹cb⁻¹. In the permutations of three things there is one example
+        in which all three other expressions differ from x.
+  - id: grp.foundations.group/square-of-a-product
+    marks:
+      purpose: solve-in-a-group
+      capability: explain
+      about:
+      - grp.foundations.group
+      needs: []
+      world: any
+      load: 2
+      belief: $(ab)^n = a^nb^n$ in every group.
+    form: fault
+    question: Someone wants to show that $(ab)^2 = a^2b^2$ for any two elements $a$, $b$ of any group. Find the first line
+      that does not follow.
+    lines:
+    - $(ab)^2 = (ab)(ab)$
+    - $(ab)(ab) = a(ba)b$
+    - $a(ba)b = a(ab)b$
+    - $a(ab)b = (aa)(bb)$
+    - So $(ab)^2 = a^2b^2$.
+    answer: 2
+    explanation: Lines 1 and 2 only write out the square and move brackets. Line 3 exchanges $b$ and $a$, and no law of
+      a group allows this. In fact, if $(ab)^2 = a^2b^2$, then cancelling $a$ on the left and $b$ on the right gives $ba
+      = ab$. So the claim holds exactly for elements that commute.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Group.lean
+      declaration: Arche.Drills.Items.Group.square_of_a_product
+      scope: In every group lines 1, 2 and 4 hold and line 5 follows from the lines before it. Line 3 holds exactly when
+        a and b commute, and so does the claim itself. Both fail for two permutations of three things.
+  - id: grp.foundations.group/own-square
+    marks:
+      purpose: solve-in-a-group
+      capability: apply
+      about:
+      - grp.foundations.group
+      needs: []
+      world: any
+      load: 1
+    form: yesno
+    question: In a group $xx = x$. Must $x$ be the identity?
+    answer: true
+    explanation: 'Multiply both sides by $x^{-1}$: then $x = e$. So to recognise the identity one does not have to try it
+      on all elements.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Group.lean
+      declaration: Arche.Drills.Items.Group.own_square
+      scope: 'Proved for every group: xx = x gives x = e.'
+  - id: grp.foundations.group/one-side-is-enough
+    marks:
+      purpose: solve-in-a-group
+      capability: apply
+      about:
+      - grp.foundations.group
+      needs: []
+      world: any
+      load: 1
+    form: yesno
+    question: In a group $ab = e$. Must $ba = e$?
+    answer: true
+    explanation: 'Multiply $ab = e$ on the left by $a^{-1}$: $b = a^{-1}$. So $ba = a^{-1}a = e$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Group.lean
+      declaration: Arche.Drills.Items.Group.one_side_is_enough
+      scope: 'Proved for every group: ab = e gives b = a⁻¹, and so ba = e.'
+- name: laws
+  title: What do the laws force?
+  show: 3
+  note: '*Let the laws do the work.* In a small group there is little left to choose. Ask of each product which elements
+    it cannot be, since one can cancel.'
+  items:
+  - id: grp.foundations.group/three-elements
+    marks:
+      purpose: what-the-laws-force
+      capability: explain
+      about:
+      - grp.foundations.group
+      needs: []
+      world: any
+      load: 3
+    form: choice
+    question: A group has exactly three elements $e$, $a$, $b$, and $e$ is the identity. What is $aa$?
+    options:
+    - $e$
+    - $a$
+    - $b$
+    - it depends on the group
+    answer: 2
+    explanation: If $aa = a$, then $a = e$. If $aa = e$, then $ab$ can be neither $e$ (that would give $ab = aa$, so $b
+      = a$), nor $a$ (then $b = e$), nor $b$ (then $a = e$). So $aa = b$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Group.lean
+      declaration: Arche.Drills.Items.Group.three_elements
+      scope: In every group whose elements are exactly e, a and b, all different, aa = b, and so neither e nor a, and it
+        does not depend on the group. The steps of the explanation are proved for every group, and a group with three elements
+        is given.
+  - id: grp.foundations.group/four-elements
+    marks:
+      purpose: what-the-laws-force
+      capability: recognise
+      about:
+      - grp.foundations.group
+      needs: []
+      world: any
+      load: 2
+      belief: There is only one group with a given number of elements.
+    form: yesno
+    question: A group has four elements. Must it contain an element whose powers are all four?
+    answer: false
+    explanation: Take the four ways to put a mattress, longer than it is wide, back on its bed, and do one after the other.
+      Each of the three that move it, done twice, leaves it as it was. So the powers of a move $x$ are only $e$ and $x$.
+      Among the remainders modulo $4$, under addition, there is such an element. So one cannot tell from the number of elements.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Group.lean
+      declaration: Arche.Drills.Items.Group.four_elements
+      scope: 'The mattress is a box whose length, width and thickness all differ, and the ways to put it back are the rotations
+        of space that bring the box into its own place. Proved: there are exactly four, each done twice is the identity,
+        the powers of x are only e and x, and so no element has all four as its powers. In the remainders modulo 4 the multiples
+        of 1 are all four. That a real mattress is such a box is left to judgement.'
+  - id: grp.foundations.group/twice-is-nothing
+    marks:
+      purpose: what-the-laws-force
+      capability: explain
+      about:
+      - grp.foundations.group
+      needs: []
+      world: any
+      load: 2
+    form: yesno
+    question: In a group $xx = e$ for every element $x$. Must $ab = ba$ for all $a$ and $b$?
+    answer: true
+    explanation: Every element is its own inverse. So $ab = (ab)^{-1} = b^{-1}a^{-1} = ba$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Group.lean
+      declaration: Arche.Drills.Items.Group.twice_is_nothing
+      scope: 'Proved for every group in which xx = e for all x: every element is its own inverse, each equality in the chain
+        of the explanation holds, and any two elements commute.'

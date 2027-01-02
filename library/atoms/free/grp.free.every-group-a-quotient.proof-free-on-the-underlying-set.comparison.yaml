@@ -2,9 +2,9 @@ id: grp.free.every-group-a-quotient.proof-free-on-the-underlying-set.comparison
 kind: comparison
 cluster: free
 status: draft
-body: '**Comparing the two proofs.** They are one idea in two forms. Proof A needs a generating set, and
+body: '**Comparing the two proofs.** They are one idea in two forms. The generating-set proof needs a generating set, and
   repays the choice: a small generating set gives a small free group, and statement 2 bounds the rank.
-  Proof B needs no choice, so it is canonical (an isomorphism $G \to G''$ induces one $F(X_G) \to F(X_{G''})$
+  The whole-group proof needs no choice, so it is canonical (an isomorphism $G \to G''$ induces one $F(X_G) \to F(X_{G''})$
   carrying $K_G$ to $K_{G''}$), and it leads to explicit relators: [[grp.free.multiplication-table-presentation]]
   shows that $K_G$ is the normal closure of the words $x_g x_h x_{gh}^{-1}$.'
 source:
@@ -16,3 +16,19 @@ source_proof_group:
 - grp.free.every-group-a-quotient.proof-free-on-the-underlying-set
 references:
 - grp.free.multiplication-table-presentation
+requires:
+- atom: grp.free.every-group-a-quotient.proof-free-on-a-generating-set
+  capability: read
+  reason: The comparison contrasts this proof's choice of a generating set and its bound on the rank with the whole-group proof.
+- atom: grp.free.every-group-a-quotient.proof-free-on-the-underlying-set
+  capability: read
+  reason: The comparison uses this proof's construction of the whole-group free group and its subgroup $K_G$.
+- atom: grp.free.every-group-a-quotient
+  capability: read
+  reason: The phrase statement 2 bounds the rank refers to the second assertion of this theorem.
+- atom: grp.free.multiplication-table-presentation
+  capability: read
+  reason: The comparison quotes this theorem for the identification of $K_G$ with the normal closure of the words $x_g x_h x_{gh}^{-1}$.
+- atom: grp.cosets.normal-closure
+  capability: read
+  reason: The claim that $K_G$ is the normal closure of those words uses this definition of the normal closure of a subset.

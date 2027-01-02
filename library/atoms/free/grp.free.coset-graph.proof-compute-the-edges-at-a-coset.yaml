@@ -40,8 +40,18 @@ requires:
   reason: Check the incoming and outgoing edges for completeness and read group words along labelled steps.
 - atom: grp.cosets.coset
   capability: apply
-  reason: Test equality of right cosets and translate a closed walk at a coset to a conjugate-subgroup
-    membership condition.
+  reason: Test equality of right cosets and translate a closed walk at a coset to a conjugate-subgroup membership
+    condition.
 - atom: grp.cosets.index
   capability: apply
   reason: Identify the right-coset count as the subgroup index.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeGraphs1/CosetGraph.lean
+  declaration: Arche.Lessons.GroupProofs.FreeGraphs1.CosetGraph.coset_graph_properties
+  scope: 'All three statements for any subgroup H of F(X): the coset graph is folded, complete and connected, and
+    reading w from Hg ends at Hgw; the words read along closed walks at Hg are those with value in g⁻¹Hg, which
+    is the subgroup of the graph at Hg; the vertices correspond to the cosets, their number is the index, and there
+    are kn edges when X has n elements and the index is k. The numbers are natural numbers with the value 0 for
+    infinite sets; the bijections with the cosets and with the pairs of a vertex and a symbol are stated as well.
+    The proof is the computation of the text; foldedness and the end of the walk that reads w are lemmas imported
+    from FreeUniversal2/CoreGraphs.'

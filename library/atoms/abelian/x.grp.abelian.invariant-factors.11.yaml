@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The question counts abelian groups of order $n$ and looks for the least such $n$, so the order of a group is the number being classified.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The phrase 'up to isomorphism' uses the notion of isomorphic groups.

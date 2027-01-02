@@ -135,20 +135,19 @@
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m9
   place: The note 'What is needed?'
-  claim: >
-    x -> x^3 is a bijection of R whose inverse is not differentiable at 0. The function h(x) = x + 2x^2 sin(1/x), h(0) =
-    0, is differentiable on R with h'(0) = 1, and it is injective on no neighbourhood of 0 (in every neighbourhood its derivative
-    takes positive and negative values).
+  claim: >-
+    x -> x^3 is a bijection of R whose inverse is not differentiable at 0. The function h(x) = x + 2x^2 sin(1/x), h(0) = 0, is differentiable on R with
+    h'(0) = 1. In every neighbourhood of 0 there are a point where its derivative is -1 and a point where it is 3, and h is injective on no neighbourhood
+    of 0.
   lean:
     path: lean/Arche/Developments/OneProof/Claim9.lean
     declaration: Arche.Developments.OneProof.Claim9.certificate
-    scope: All parts of the claim. In every neighbourhood of 0 there are points with the slope -1 and with the slope 3,
-      and hence h is not injective there.
+    scope: All parts of the claim. That the derivative takes positive and negative values in every neighbourhood of 0 is stated as well.
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m10
   place: '''Near can mean something else'''
@@ -276,3 +275,59 @@
     - Classical.choice
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m17
+  place: '''Without an edge'': the smallest factor of a matrix'
+  claim: >-
+    Let C be a square matrix over R or C with n >= 1 rows, and |p| the usual length. Among the numbers q with |Cp| <= q|p| for all p there is a smallest
+    one, ||C||. This is a norm on the n by n matrices, and ||AB|| <= ||A|| ||B||.
+  lean:
+    path: lean/Arche/Developments/OneProof/Claim17.lean
+    declaration: Arche.Developments.OneProof.Claim17.certificate
+    scope: All parts of the claim, for every n >= 1, over the real and over the complex numbers, with p from the space over the same numbers. For n = 0
+      every real number q would do, and there is no smallest one. That the number for a real matrix is the same with real and with complex p is not stated,
+      and neither is the last sentence of the brackets, on the factor of the step X -> 1 + CX.
+    status: certified
+    axioms:
+      - propext
+      - Classical.choice
+      - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m18
+  place: >-
+    The reader's own frames (web/components/study/hands/ana-contract/copier.ts)
+  claim: >-
+    Let a_1, a_2, a_3 be points of [0,1/2]^2 and T(K) the union of the three sets a_i + K/2. Then T maps nonempty
+    closed subsets of the unit square Q to such subsets, the Hausdorff distance satisfies d(T^n(Y), K) <= 2^(-n)
+    d(Y, K) <= 2^(-n) sqrt 2 for the nonempty compact K with T(K) = K and every nonempty closed Y in Q, and K lies
+    in the convex hull of the points 2a_1, 2a_2, 2a_3. In particular K is a point if the a_i are equal, and lies
+    on a line if they are collinear.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractBanachOneProofManySpaces1/Copier.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaContractBanachOneProofManySpaces1.Copier.certificate
+    scope: "Closed square preservation, unique compact fixed picture, both Hausdorff bounds, convex hull and the point and line cases. Nonempty closed subsets of the square are compact."
+- id: m19
+  place: >-
+    The walk of the lens for every place on the photograph (web/components/study/hands/ana-contract/bend.ts)
+  claim: >-
+    Let y be in the plane with |y| <= 1, p_0 = 0 and p_(k+1) = y + |p_k|^2 p_k/9. If |y| <= 8/9, all p_k lie in
+    the unit disc and converge to the only p in it with p - |p|^2 p/9 = y. If |y| > 8/9, there is no such p, and
+    some p_k lies outside of the disc.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractBanachOneProofManySpaces1/Lens.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaContractBanachOneProofManySpaces1.Lens.certificate
+    scope: "Disc containment, convergence and unique inversion through radius 8/9, nonexistence and escape above it. Works for every target in the plane."
+- id: m20
+  place: >-
+    The equation of the tents with another factor (web/components/study/hands/ana-contract/mountain.tsx)
+  claim: >-
+    Let s(x) be the distance from x to the nearest integer, c real, and F_n(x) the sum of c^k s(2^k x) over 0 <= k
+    < n. If |c| < 1, there is exactly one continuous f with f(x+1) = f(x) and f(x) = s(x) + c f(2x) for all x, and
+    |f(x) - F_n(x)| <= |c|^n/(2(1-|c|)). For c = 1/4 it is f(x) = 2x(1-x) for 0 <= x <= 1. If c >= 1, then
+    F_n(1/3) is unbounded.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractBanachOneProofManySpaces1/Tents.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaContractBanachOneProofManySpaces1.Tents.certificate
+    scope: "Unique continuous periodic solution and uniform error for absolute factor below one, the quadratic formula at one quarter, and unbounded sums at one third for factors at least one."

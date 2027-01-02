@@ -1,0 +1,27 @@
+id: alg.points.counts
+kind: statement
+cluster: alg-points
+status: draft
+title: What the irreducible elements count
+gist: In a finite distributive lattice every way from the bottom to the top has as many steps as there are irreducible
+  elements, and the lattice is Boolean exactly if no two of these are comparable.
+body: |-
+  Let $L$ be a finite distributive lattice that is not empty, and let $J$ be the set of its irreducible elements, with $k$ members.
+
+  (a) Every maximal chain in $L$ has exactly $k$ steps.
+
+  (b) $k+1\le|L|\le2^k$.
+
+  (c) $L$ is a Boolean algebra if and only if no two different elements of $J$ are comparable.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.order.birkhoff
+  capability: read
+  reason: The lattice as the lower sets of its irreducible elements.
+relations:
+- relation: specialises
+  target: grp.order.modular-chain-lengths
+  reason: In a finite distributive lattice the length from the bottom to the top is the number of irreducible elements.

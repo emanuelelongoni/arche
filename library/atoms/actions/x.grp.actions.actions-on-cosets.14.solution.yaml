@@ -31,6 +31,34 @@ references:
 - grp.zoo.s4
 - tech.frattini-argument
 - tech.restrict-the-action-to-a-subgroup
+requires:
+- atom: grp.actions.transitive-subgroup-factorisation
+  capability: apply
+  reason: Part 3 converts the condition $S_4=HK$ into transitivity of $H$ on the four points.
+- atom: grp.actions.transitive-is-coset-action
+  capability: apply
+  reason: The action of $S_4$ on four points is identified with $S_4/K$, where $K$ is the stabiliser of $4$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Orbit-stabiliser gives that every orbit size divides $|H|$, so a transitive subgroup has order divisible by $4$ and an intransitive subgroup of order $8$ has all orbits of size at most $2$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem restricts the order of $H$ to divisors of the order $24$ of $S_4$ once $4$ divides $|H|$.
+- atom: grp.zoo.s4
+  capability: read
+  reason: The count uses the elements and subgroup numbers of $S_4$, including the unique subgroup of order $12$ and the three of order $8$.
+- atom: grp.classification.order-4
+  capability: read
+  reason: A non-cyclic subgroup of order $4$ is a Klein four-group, consisting of the identity and three elements of order $2$.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: Disjoint permutations commute, so $(a b)$ commutes with $(c d)$ and hence also with their product $(a b)(c d)$.
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: The normal subgroup made of the identity and the three double transpositions supplies the transitive Klein four-group in $S_4$.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: A cyclic subgroup of order $4$ has two generators, so the six four-cycles give three cyclic subgroups of order $4$.
 annotations:
   technique_note:
   - '[[tech.restrict-the-action-to-a-subgroup]], [[tech.frattini-argument]].'

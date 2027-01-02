@@ -17,3 +17,16 @@ source:
 refutes: grp.products.false-swapping-denominators
 references:
 - grp.products.quotient-of-internal-product
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The witness writes $C_4=\langle c\rangle$ and $N_2=\langle c^2\rangle$, and the order $4$ of $c$ distinguishes $C_4$ from $C_2\times C_2$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The witness checks that $N_1$ and $N_2$ are normal in the groups whose quotients are formed.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The expressions $H_1/N_1$, $H_2/N_2$, $H_1/N_2$ and $H_2/N_1$ are quotient groups by normal subgroups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The two sides are direct products, and $C_2\times C_2$ is not isomorphic to $C_4$ because it has no element of order $4$.

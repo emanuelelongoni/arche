@@ -27,10 +27,37 @@ references:
 - grp.abelian.primary-decomposition
 - grp.zoo.units-mod-n
 - tech.bezout-on-exponents
+requires:
+- atom: grp.zoo.units-mod-n
+  capability: apply
+  reason: The group $A$ consists of the classes modulo $35$ that are prime to $35$.
+- atom: grp.abelian.primary-component
+  capability: apply
+  reason: Since $|A|=24=2^3\cdot3$, the solution uses $A_2=A[8]$ and $A_3=A[3]$.
+- atom: grp.abelian.primary-decomposition
+  capability: apply
+  reason: Part 2 gives the count in $A[8]$, and part 3 gives the components $2^9$ and $2^{-8}$ of $2$.
+- atom: grp.products.crt-units
+  capability: apply
+  reason: The condition $x^k\equiv1\pmod{35}$ is split into the conditions modulo $5$ and modulo $7$.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: Every unit modulo $5$ satisfies $x^4\equiv1$ and every unit modulo $7$ satisfies $x^6\equiv1$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The solution tests orders by checking $22^2\equiv29$, $29^2\equiv1$ and $16^3\equiv1$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The reductions $x^8=x^6x^2$, $2^{-8}=2^4$ and the modular powers use exponent laws in the group of units.
 annotations:
   technique_note:
   - '[[tech.bezout-on-exponents]].'
   related_uses:
-  - The split modulo $5$ and modulo $7$ is the Chinese remainder theorem for rings, the same tool as in
-    [[grp.abelian.eg-units-mod-21]]; the unit groups modulo $n$ are surveyed in [[grp.zoo.units-mod-n]].
-    Splitting an element into commuting parts of coprime orders is also the key step of [[grp.abelian.exponent]].
+  - The split modulo $5$ and modulo $7$ is the Chinese remainder theorem for rings, the same tool as in [[grp.abelian.eg-units-mod-21]];
+    the unit groups modulo $n$ are surveyed in [[grp.zoo.units-mod-n]]. Splitting an element into commuting parts
+    of coprime orders is also the key step of [[grp.abelian.exponent]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B2.lean
+  declaration: Arche.Lessons.Sol.L4.B2.primary_02
+  scope: The order 24 of the unit group mod 35, the full lists of A_2 and A_3, and 2 = 22 * 16 with orders 4 and
+    3 (product of order 12).

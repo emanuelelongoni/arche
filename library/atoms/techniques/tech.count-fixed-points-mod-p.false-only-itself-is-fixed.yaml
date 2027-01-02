@@ -5,9 +5,16 @@ status: draft
 body: |-
   **False: "for any $p$-subgroup $Q$ of a finite group, the number of conjugates of $Q$ is congruent to $1$ modulo $p$."**
 
-  *Why it is tempting.* It is the argument of Problem 2 with "Sylow" left out: let $Q$ act by conjugation on its conjugates, note that $Q$ is fixed, and conclude that the count is $1$ modulo $p$.
+  *Why it is tempting.* It is the argument for the number of Sylow $p$-subgroups with "Sylow" left out: let $Q$ act by conjugation on its conjugates, note that $Q$ is fixed, and conclude that the count is $1$ modulo $p$.
 source:
   path: lessons/techniques/count-fixed-points-mod-p.md
   first: 203
   last: 211
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The object counted is the set of conjugates of a $p$-subgroup $Q$ of a finite group.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The phrase conjugates of $Q$ needs the notion of conjugate subgroups and of equality among them.

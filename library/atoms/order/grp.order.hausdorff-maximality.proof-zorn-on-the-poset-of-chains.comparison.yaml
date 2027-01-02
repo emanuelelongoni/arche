@@ -3,10 +3,10 @@ kind: comparison
 cluster: order
 status: draft
 body: '**Comparing the two proofs.** Both work in the same poset $\mathcal{C}$ and both rest on the same
-  fact, that a union of a chain of chains is a chain. Proof A uses the axiom of choice exactly once, to
+  fact, that a union of a chain of chains is a chain. The fixed-point proof uses the axiom of choice exactly once, to
   pick the element $c(K^{+})$, and everything else is the fixed-point theorem, which needs no choice;
-  so it shows where choice enters. Proof B uses Zorn''s lemma and hides the work there. Together with
-  the first proof of Zorn''s lemma below, which derives it from Hausdorff''s principle, Proof B shows
+  so it shows where choice enters. The Zorn proof uses Zorn''s lemma and hides the work there. Together with
+  the first proof of Zorn''s lemma below, which derives it from Hausdorff''s principle, the Zorn proof shows
   that Hausdorff''s principle and Zorn''s lemma imply each other with no use of choice.'
 source:
   path: lessons/groups/order/08-zorn-equivalents.md
@@ -16,3 +16,25 @@ source_proof_group:
 - grp.order.hausdorff-maximality.proof-fixed-point-on-the-poset-of-chains
 - grp.order.hausdorff-maximality.proof-zorn-on-the-poset-of-chains
 references: []
+requires:
+- atom: grp.order.hausdorff-maximality.proof-fixed-point-on-the-poset-of-chains
+  capability: read
+  reason: The fixed-point side of the comparison refers to the choice of $c(K^{+})$ and to the appeal to the fixed-point theorem.
+- atom: grp.order.hausdorff-maximality.proof-zorn-on-the-poset-of-chains
+  capability: read
+  reason: The other compared proof is the Zorn's-lemma argument that hides the work in Zorn's lemma.
+- atom: grp.order.hausdorff-maximality
+  capability: read
+  reason: The conclusion that Hausdorff's principle and Zorn's lemma imply each other uses the statement of Hausdorff's principle.
+- atom: grp.order.zorn
+  capability: read
+  reason: The comparison contrasts a proof that applies Zorn's lemma with one that does not.
+- atom: grp.order.axiom-of-choice
+  capability: read
+  reason: The claim that choice is used exactly once, to pick $c(K^{+})$, requires the axiom of choice.
+- atom: grp.order.bourbaki-witt
+  capability: read
+  reason: The choice-free fixed-point theorem applied to the poset of chains is the Bourbaki-Witt fixed-point theorem.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: Both proofs rest on the fact that a union of a chain of chains is again a chain, so the notion of chain must be understood.

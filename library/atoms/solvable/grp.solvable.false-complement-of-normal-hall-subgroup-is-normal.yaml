@@ -11,3 +11,16 @@ source:
   first: 514
   last: 522
 references: []
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The claim concerns a normal Hall subgroup, so the definition of a Hall subgroup by its order and its complement's order must be available.
+- atom: grp.products.complement
+  capability: read
+  reason: Both the hypothesis that $N$ has a complement and the conclusion about $G$ use the definition of a complement of a normal subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion asks whether the complement is normal in $G$, so the meaning of a normal subgroup is needed.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: 'The conclusion that $G$ is the internal direct product of $N$ and its complement is read from the definition: both factors are normal, $NH=G$ and $N \cap H = \lbrace e \rbrace$.'

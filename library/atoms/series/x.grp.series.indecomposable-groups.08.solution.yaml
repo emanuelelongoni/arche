@@ -23,10 +23,32 @@ references:
 - grp.products.holomorph-of-complete-group
 - grp.series.complete-normal-subgroup-is-a-direct-factor
 - tech.act-on-normal-subgroup-by-automorphisms
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The step $x \mapsto g x g^{-1}$ uses normality of $N$ to keep each conjugate inside $N$.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: The map from $G$ to automorphisms given by conjugation is used to form the action on $N$ and to see that conjugation by $g$ is an automorphism of $N$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The assertion that $C$ is normal follows because $C$ is the kernel of the homomorphism from $G$ to $\operatorname{Aut}(N)$.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: The conclusion $n^{-1} g \in C$ is read from the defining condition that $n^{-1} g$ commute with every $x \in N$, which is membership in $C_G(N)$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The equality $N \cap C = Z(N)$ uses the centre as the elements of $N$ that commute with all of $N$.
+- atom: grp.homs.inner-automorphism
+  capability: apply
+  reason: The hypothesis that the automorphism of $N$ is inner produces an $n \in N$ whose conjugation agrees with conjugation by $g$.
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: The final line recognises $G = N \times C$ from $N$ and $C$ being normal with $NC = G$ and $N \cap C = 1$.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]]: $G$ acts on $N$ by conjugation, the kernel is $C_G(N)$,
     and what is known about $\operatorname{Aut}(N)$ (here: it is no larger than $N$ itself can account
     for) controls the rest of $G$.'
   related_uses:
-  - Proof A of [[grp.series.complete-normal-subgroup-is-a-direct-factor]]; [[grp.homs.n-over-c]]; [[grp.products.holomorph-of-complete-group]].
+  - The correcting proof of [[grp.series.complete-normal-subgroup-is-a-direct-factor]]; [[grp.homs.n-over-c]]; [[grp.products.holomorph-of-complete-group]].

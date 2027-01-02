@@ -33,3 +33,28 @@ source:
   first: 112
   last: 138
 references: []
+requires:
+- atom: grp.actions.subset-actions-preserve-size
+  capability: read
+  reason: Both cases move subsets by left multiplication and use that this action preserves size.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The subsets are classified by the set of $g$ with $gS = S$, the stabiliser.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The orbit sizes $2$, $6$ and $3$ are obtained as the group order divided by the stabiliser order.
+- atom: comb.count.binomial
+  capability: read
+  reason: The counts $\binom{6}{3} = 20$ and $\binom{6}{2} = 15$ use binomial coefficients.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: In Case 1 the acting group is $S_3$ and its elements are transpositions and $3$-cycles.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The elements $(1\,2\,3)$ and the transpositions are written in cycle notation.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: In Case 2 the group is $C_6 = \langle a \rangle$.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: The totals $20 = 2 + 6 + 6 + 6$ and $15 = 3 + 6 + 6$ add the orbit sizes because the orbits partition the set.

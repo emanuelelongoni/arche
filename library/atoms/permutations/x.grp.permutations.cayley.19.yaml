@@ -17,3 +17,13 @@ task:
   form: true-false
 references:
 - grp.permutations.eg-cayley-small-groups
+requires:
+- atom: grp.permutations.eg-cayley-small-groups
+  capability: read
+  reason: The question uses the labelling of $S_3$ supplied by the example to place $\lambda(S_3)$ and $\rho(S_3)$ inside $S_6$.
+- atom: grp.permutations.regular-representation
+  capability: read
+  reason: The symbols $\lambda$ and $\rho$ are the left and right regular representations, whose definition is needed to understand the subgroups compared.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The question asks whether $\lambda(S_3)$ is conjugate to $T$ and to $\rho(S_3)$, so the definition of conjugate subgroups is needed.

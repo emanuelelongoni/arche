@@ -12,3 +12,25 @@ source:
   first: 251
   last: 256
 references: []
+requires:
+- atom: grp.zoo.gl2-f3
+  capability: read
+  reason: The statement is about isomorphism properties of $GL_2(\mathbb{F}_3)$, so the reader needs its definition.
+- atom: grp.zoo.sl2-f3
+  capability: read
+  reason: The statement involves $SL_2(\mathbb{F}_3)$ and its subgroup $\lbrace \pm I \rbrace$, so their definition is needed.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The statement compares with the direct products $SL_2(\mathbb{F}_3) \times C_2$ and $S_4 \times C_2$, so the reader needs the definition of the direct product.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The statement speaks of the centre of $GL_2(\mathbb{F}_3)$ and of $SL_2(\mathbb{F}_3) \times C_2$, so the reader needs the definition of the centre.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: It says $SL_2(\mathbb{F}_3)$ is a normal subgroup of $GL_2(\mathbb{F}_3)$, so the reader needs the definition of a normal subgroup.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: It speaks of quotients $C_2$ and $S_4$, so the reader needs the definition of a quotient group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part 2 counts the elements of order $8$, so the reader needs the definition of the order of an element.

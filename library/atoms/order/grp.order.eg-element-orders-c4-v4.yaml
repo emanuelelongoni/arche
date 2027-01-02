@@ -14,3 +14,16 @@ source:
   first: 361
   last: 363
 references: []
+requires:
+- atom: grp.order.multiset
+  capability: read
+  reason: It specifies how the repetitions in the recorded list $1,4,2,4$ form a multiset.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The values $1,4,2,4$ for $e,r,r^2,r^3$ and the values $1,2,2,2$ in $V_4$ are the element orders that make up the two multisets.
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: An isomorphism preserves the order of each element, so the differing multiplicities of $4$ and $2$ rule out an isomorphism between $C_4$ and $V_4$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The conclusion that $C_4$ and $V_4$ are not isomorphic uses the definition of when two groups are isomorphic.

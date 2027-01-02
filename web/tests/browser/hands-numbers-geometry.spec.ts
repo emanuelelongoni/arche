@@ -70,15 +70,6 @@ test("a triangle and its lines: three points on the sides, met again by their ar
   await expect(water).toContainText("have the same height.");
 });
 
-test("the dog and the river: the same places are counted, and then enclose a point", async ({ page }) => {
-  await open(page, "/read/dev.geo.between.hull.the-dog-is-home");
-  const [walk, hull] = [0, 1].map((i) => page.locator(".plate").nth(i));
-  await expect(walk).toContainText("The dog swims four times.");
-  await press(walk, "on one bank");
-  await expect(walk).toContainText("The dog swims not once.");
-  await expect(hull.getByRole("button", { name: "on one bank" })).toHaveAttribute("aria-pressed", "true");
-});
-
 test("two rails: a common point on the ground, and one at infinity", async ({ page }) => {
   await open(page, "/read/dev.geo.infinity.height.two-rails");
   const lines = page.locator(".plate").nth(0);

@@ -1,6 +1,6 @@
 # The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
 - id: m1
-  place: '"Between two points", prose after the box'
+  place: '"Why it resists", last paragraph, and "More lamps", the paragraph after the box on convex sets'
   claim: >-
     In an ordered field every square is at least 0, 1 > 0 and -1 < 0; the field of complex numbers has no order that makes it an ordered field. In an affine
     space over an ordered field every flat, the empty set and every intersection of any collection of convex sets is convex. A ring {1 <= |x| <= 2} in the
@@ -17,59 +17,8 @@
       - Classical.choice
       - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
-- id: m2
-  place: '"A river has two sides", the example'
-  claim: >-
-    For f(x,y) = x + 2y - 6, P = (0,1), Q = (6,6): f(P) = -4, f(Q) = 12, f((1-t)P + tQ) = -4 + 16t for all t, and the segment [P,Q] meets the line f = 0 exactly in
-    the point with t = 1/4, that is (3/2, 9/4).
-  lean:
-    path: lean/Arche/Developments/TheDogIsHome/Claim2.lean
-    declaration: Arche.Developments.TheDogIsHome.Claim2.certificate
-    scope: All parts of the claim, in the plane K x K over every ordered field K, so in particular over the real numbers. It is also proved that f keeps averages
-      for any two points P and Q.
-    status: certified
-    axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
-    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
-- id: m3
-  place: '"The broken collar": the pause and the paragraph after it'
-  claim: >-
-    Let e_1, ..., e_n (n >= 1) be signs, read cyclically. The number of changes from + to - is equal to the number of changes from - to +, so the number of all changes
-    is even; and (-1)^m is the product of the e_i e_(i+1), which is 1. With the atom geo.between.polygon: a closed path with n >= 2 corners not on a hyperplane crosses
-    it as often in the one direction as in the other. In particular it does not cross 7 times. For every even number m with 0 <= m <= n there is such a path with
-    n corners and m crossings in the real plane.
-  lean:
-    path: lean/Arche/Developments/TheDogIsHome/Claim3.lean
-    declaration: Arche.Developments.TheDogIsHome.Claim3.certificate
-    scope: All parts of the claim. The signs and the path are lists read cyclically. The statement on closed paths holds in every affine space over an ordered field,
-      for every hyperplane given by an affine function that is not constant, and it needs that no corner lies on the hyperplane. The path with n corners and m crossings
-      in the real plane is given for n >= 2, and its corners are different.
-    status: certified
-    axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
-    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
-- id: m4
-  place: '"Between many": the pause on the three trees'
-  claim: >-
-    Let A, B, C be points not on one line in an affine plane over an ordered field. Let R_0 = {A, B, C} and R_(k+1) the union of all segments between points of R_k.
-    Then R_1 is the union of the three sides, and R_2 is the hull of A, B, C, and R_k = R_2 for k >= 2.
-  lean:
-    path: lean/Arche/Developments/TheDogIsHome/Claim4.lean
-    declaration: Arche.Developments.TheDogIsHome.Claim4.certificate
-    scope: 'All parts of the claim, and more generally for any three points of any affine space over an ordered field, so also for points on one line. The hull is
-      the set of the averages with weights at least 0. The reason of the page is included: every point of the hull is between A and a point of the side BC.'
-    status: certified
-    axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
-    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
-  place: '"Between many": the table'
+  place: '"More lamps", the two ways to reach the hull, and the averages with weights of any sign'
   claim: >-
     For a non-empty set S in an affine space over an ordered field: the intersection of all flats that contain S is the set of all averages of points of S (weights
     with sum 1, any sign); the intersection of all convex sets that contain S is the set of averages with weights >= 0. For a subset S of a group, the intersection
@@ -87,46 +36,10 @@
     - Classical.choice
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
-- id: m6
-  place: The exercise "The hull from below and from above"
-  claim: >-
-    The statement of the exercise as solved on the page: over an ordered field the averages with weights >= 0 of points of S form a convex set that contains S and
-    lies in every convex set that contains S. (Reuse the certificate of geo.between.hull.)
-  lean:
-    path: lean/Arche/Developments/TheDogIsHome/Claim6.lean
-    declaration: Arche.Developments.TheDogIsHome.Claim6.certificate
-    scope: 'All parts of the claim, for every set S in every affine space over every linearly ordered field: the averages of points of S with weights at least 0 form
-      a convex set that contains S and lies in every convex set that contains S. The proofs are taken from the certificate of geo.between.hull, which uses the same
-      steps as the solution on the page.'
-    status: certified
-    axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
-    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
-- id: m7
-  place: '"Between many", last paragraph: photographs'
-  claim: >-
-    Let a projective map of a real affine space with its points at infinity be given by a linear bijection of R x V, height first, and let h' be the height of the
-    image of (1, P), an affine function of P. If h' has no zero on [P, Q], then the image of [P, Q] is the segment between the images of P and Q. Example that it
-    fails otherwise: x -> 1/x on the real line with infinity sends [-1, 1] to the set of all y with |y| >= 1 together with infinity.
-  lean:
-    path: lean/Arche/Developments/TheDogIsHome/Claim7.lean
-    declaration: Arche.Developments.TheDogIsHome.Claim7.certificate
-    scope: 'All parts of the claim, for affine spaces of any dimension over every linearly ordered field, so in particular over the real numbers: the height h'' is
-      an affine function whose zeros are the points sent to infinity, and if it has no zero on [P, Q], then the image of [P, Q] is the segment between the images
-      of P and Q. In addition, if h'' has a zero on [P, Q], the image is not a segment of the affine space. The example of 1/x on the real line with its one point
-      at infinity is proved as stated. Only bijective projective maps are treated, so a photograph of a plane but not the projection of the whole space onto a picture.'
-    status: certified
-    axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
-    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m8
-  place: Problem "How many lamps does a screen need?"
+  place: '"The other half", lamp A carried across, and "Would a hundred lamps do?"'
   claim: >-
-    As in the solution. Part 2: if (1-s)D + sR = uG + vB with 0 < s < 1, u, v > 0, u + v = 1 and R, G, B affinely independent in a real plane, then the barycentric
+    Part 2: if (1-s)D + sR = uG + vB with 0 < s < 1, u, v > 0, u + v = 1 and R, G, B affinely independent in a real plane, then the barycentric
     coordinates of D are -s/(1-s), u/(1-s), v/(1-s), so D is on the other side of the line GB than R and not in the hull of R, G, B. Part 3: in a real inner product
     space, a point of the unit sphere that is an average with positive weights of points of the closed unit ball is equal to each of them; so no finite set of points
     of the closed unit disc in the plane has the disc as its hull.
@@ -144,3 +57,127 @@
     - Classical.choice
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: '"Why it resists"'
+  claim: >-
+    Let K be an ordered field, f an affine function on an affine space over K, and D the average of P_1, ..., P_n (n >= 1) with weights l_i >= 0 of
+    sum 1. Then min f(P_i) <= f(D) <= max f(P_i). If f(D) = min f(P_i), then f(P_i) has this value for every i with l_i > 0, and the same holds for
+    the maximum.
+  lean:
+    scope: To be written.
+    status: open
+- id: m10
+  place: '"The other half"'
+  claim: >-
+    Let A, B, C be points of an affine plane over an ordered field that are not on one line, and let D = aA + bB + cC with a + b + c = 1. D is an
+    average of A, B, C with weights >= 0 if and only if a, b, c >= 0. In every case, if the terms with negative weights are added to D on the left,
+    both sides are averages with weights >= 0 of the same point after division by the same positive number: with s the sum of the positive weights, (D
+    + sum over negative weights |w_i| P_i)/s = (sum over positive weights w_i P_i)/s. At least one weight is positive. For A = (6,2,2), B = (2,6,2), C
+    = (2,2,6) in the plane r + g + b = 10 the weights of (r,g,b) are (r-2)/4, (g-2)/4, (b-2)/4.
+  lean:
+    scope: To be written.
+    status: open
+- id: m11
+  place: '"Eight ways to place three lamps", the list of three equations, and what the tool there says'
+  claim: >-
+    Let A, B, C be points of an affine plane over an ordered field that are not on one line, and D = aA + bB + cC with a + b + c = 1. If a < 0 < b, c,
+    then [D,A] and [B,C] have a common point. If b, c < 0 < a, then A is an average of D, B, C with positive weights. If c = 0 and a, b > 0, then D is
+    an average of A and B with positive weights. If c = 0 and b < 0 < a, then A is an average of D and B with positive weights. The same holds with
+    the names exchanged.
+  lean:
+    scope: To be written.
+    status: open
+- id: m12
+  place: '"More lamps", the lamps switched on one after the other'
+  claim: >-
+    Let a_1, ..., a_n > 0 in an ordered field, s_k = a_1 + ... + a_k, and let M_k be the average of P_1, ..., P_k with the weights a_i/s_k. For k >= 2
+    one has M_k = (s_(k-1)/s_k) M_(k-1) + (a_k/s_k) P_k, a point of [M_(k-1), P_k]. So every set that contains the points and with any two points
+    their segment contains M_n.
+  lean:
+    scope: To be written.
+    status: open
+- id: m13
+  place: '"More lamps" and "How does one prove a no?", the fourth lamp'
+  claim: >-
+    In the plane r + g + b = 10 let A = (6,2,2), B = (2,6,2), C = (2,2,6), E = (0,7,3), D = (1,5,4), T = (1,4,5). Then 8D = 4E + B + 3C and 4D = -A +
+    3B + 2C. T is not in the convex hull of these four points: 2b - 3r is 7 at T and at most 6 at A, B, C, E; and b - r is 4 at T, and at most 4 at the
+    lamps, with equality only at C. For any four points of an affine plane no point of the plane has exactly one list of weights.
+  lean:
+    scope: To be written.
+    status: open
+- id: m14
+  place: '"How does one prove a no?", last paragraph'
+  claim: >-
+    Let S be a finite set of points of R^n and D a point that is not in the convex hull of S. Then there is an affine function f with f(D) > f(P) for
+    all P in S. If S is not empty, the hull has a point M nearest to D, and f(X) = <X, D - M> is such a function, with f(P) <= f(M) < f(D) for
+    all P in S.
+  lean:
+    scope: To be written.
+    status: open
+- id: m15
+  place: '"How does one prove a no?", after the box on shadows'
+  claim: >-
+    Let f be an affine function with real values on a real affine space and S a finite non-empty set of points. The set of values of f on the convex
+    hull of S is the closed interval from min f(S) to max f(S).
+  lean:
+    scope: To be written.
+    status: open
+- id: m16
+  place: '"Would a hundred lamps do?", the lamps evenly on the circle'
+  claim: >-
+    Let n >= 3. The convex hull of n points evenly spaced on the unit circle of the real plane contains the closed disc with the same centre and the
+    radius cos(pi/n). And cos(pi/23) > 0.99.
+  lean:
+    scope: To be written.
+    status: open
+- id: m17
+  place: 'Problem "Three other lamps"'
+  claim: >-
+    In the plane r + g + b = 10 the weights of (r,g,b) with respect to (5,5,0), (0,5,5), (5,0,5) are 1 - b/5, 1 - r/5, 1 - g/5. So (r,g,b) is in their
+    convex hull if and only if r, g, b <= 5.
+  lean:
+    scope: To be written.
+    status: open
+- id: m18
+  place: 'Problem "Three quantities"'
+  claim: >-
+    Let D = (r,g,b) be an average with weights >= 0 of points P_i = (r_i,g_i,b_i) with coordinates >= 0 in the real plane r + g + b = 10. Then
+    max(r,g,b) <= max over i of max(r_i,g_i,b_i), and it can be smaller than max(r_i,g_i,b_i) for every i. And rg >= min over i of r_i g_i, and rg can
+    be greater than r_i g_i for every i. The function r - b is affine.
+  lean:
+    scope: To be written.
+    status: open
+- id: m19
+  place: 'Problem "Lines through the corners"'
+  claim: >-
+    Let A, B, C be points of an affine plane over an ordered field that are not on one line, and D = aA + bB + cC with a + b + c = 1 and a, b, c all
+    different from 0. The line AD meets the segment [B,C] if and only if bc > 0, and in the same way for the other corners. The number of corners for
+    which this happens is 3 if a, b, c > 0 and 1 in all other cases.
+  lean:
+    scope: To be written.
+    status: open
+- id: m20
+  place: 'Problem "Lamps that nobody needs"'
+  claim: >-
+    Let S be a finite set of points of an affine space over an ordered field and N the set of all P in S that lie in the convex hull of S without P.
+    Then the convex hull of S without N is the convex hull of S.
+  lean:
+    scope: To be written.
+    status: open
+- id: m21
+  place: '"More lamps", the examples after the box on convex sets'
+  claim: >-
+    Every closed disc of the real plane is convex. So is the set of all averages of three points with weights >= 0.
+  lean:
+    scope: To be written.
+    status: open
+- id: m22
+  place: '"Would a hundred lamps do?", the three lamps around the disc'
+  claim: >-
+    Let three tangents of the unit circle of the real plane form a triangle that contains the closed unit disc. Then every point of the disc has
+    weights >= 0 with respect to the three corners. Let K be a convex set of points of an affine plane over an ordered field that contains three
+    points not on one line, and let X be a point of the plane outside K. Then X is an average of points of K, and every such average has a negative
+    weight.
+  lean:
+    scope: To be written. The statements about the tables of 1931 and the standard for screens are facts with a source and are not part of the theorem.
+    status: open

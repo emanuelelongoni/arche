@@ -1,22 +1,29 @@
 # For somebody who comes back: one question for each part, under its heading, and what to compare with.
-- part: Between two points
-  ask: 'Why has "between" a meaning over the real numbers and none, in this sense, over the complex numbers?'
-  say: 'The points between $P$ and $Q$ are the averages $(1 - t)P + tQ$ with $0 \le t \le 1$. This needs an order that respects sums and products.
-    In an ordered field squares are at least $0$ and $-1$ is negative, but in the complex numbers $-1$ is a square.'
-- part: A river has two sides
-  ask: 'A segment has its ends on the two open sides of a hyperplane. Why does it meet the hyperplane exactly once?'
-  say: 'An affine function that is $0$ exactly on the hyperplane changes at a constant rate along the segment, from a negative value to a positive
-    one. So it is $0$ for exactly one point, and this point lies between the ends.'
-- part: The broken collar
-  ask: 'A closed path of straight pieces has none of its corners in a hyperplane. Why does it cross the hyperplane an even number of times?'
-  say: 'A piece crosses exactly when its two corners are on different sides. Once round, one comes back to the first side. So there are as many
-    changes in one direction as in the other. Or multiply: in the product of the signs of all pairs of neighbours each sign occurs twice.'
-- part: Between many
-  ask: 'The convex hull of a set can be described in two ways. Which are they, and why do they give the same?'
-  say: 'It is the set of all averages of points of the set with weights that are not negative, and it is the smallest convex set that contains
-    the set. The averages form a convex set. And a convex set that contains the points contains all averages, by induction on their number, one
-    more point at a time.'
-- part: The country that does not exist
-  ask: 'The three lines through the sides of a triangle give each point outside them a list of three signs. Why are there only seven countries?'
-  say: 'The signs are those of the weights of the point, and the weights have the sum $1$. So not all three are negative. Every other list occurs:
-    take $-1$ for the negative ones, and share the rest among the others.'
+- part: Why it resists
+  ask: 'Somebody mixes lights and measures an affine function of them. Why can the mixture never read less than all of its lamps, and what follows if it reads exactly the lowest value?'
+  say: 'A mixture is an average with weights that are not negative. Subtract the lowest value $m$: then $f(D) - m$ is the sum of the terms $\lambda_i (f(P_i) - m)$, and none
+    of them is negative. If the sum is $0$, every term is $0$. So every lamp with a positive weight reads the lowest value.'
+- part: The other half
+  ask: 'The colours $A$, $B$, $C$ are not on one line, and $D$ has a negative weight with respect to them. What does the minus mean for somebody who wants to match $D$?'
+  say: 'A negative weight is a positive amount on the other side: this lamp must shine together with $D$. In this way every light of the plane can be matched. Since the three weights
+    are determined, a negative one also proves that $D$ is no mixture of $A$, $B$ and $C$.'
+- part: When does a lamp change sides?
+  ask: 'The ends of a segment lie on different open sides of a hyperplane. Why does the segment meet the hyperplane exactly once?'
+  say: 'An affine function that is $0$ exactly on the hyperplane changes evenly along the segment, from a negative value to a positive one or back. So it is $0$ for exactly one point, and this point
+    lies between the ends.'
+- part: Eight ways to place three lamps
+  ask: 'The three lines through the sides of a triangle give each point outside them a list of three signs. Why are there seven countries and not eight, and what does the country $-++$ say about $D$, $A$, $B$, $C$?'
+  say: 'The signs are those of the weights, and the weights have the sum $1$. So they are not all negative, and every other list occurs. In the country $-++$ a mixture of $D$ and $A$ is also a mixture of
+    $B$ and $C$, so the segments $[D, A]$ and $[B, C]$ have a common point.'
+- part: More lamps
+  ask: 'The word "convex" speaks only of two points at a time. Why does a convex set contain all mixtures of any finite number of its points?'
+  say: 'Leave out the points with the weight $0$ and add the others one after the other. Each new average lies between the one before and the new point, so it stays in the set. And a mixture of mixtures is a mixture.
+    So the set of all mixtures of the points of $S$ is the smallest convex set that contains $S$, its hull.'
+- part: How does one prove a "no"?
+  ask: 'With three lamps whose colours are not on one line a minus proves that a light cannot be mixed. Why is this not enough with four lamps in a plane, and what can prove it then?'
+  say: 'With four lamps the weights are not determined, and another recipe may have no minus. But an affine function that reads more at the light than at every lamp is a proof, for no mixture reads more than its
+    highest lamp.'
+- part: Would a hundred lamps do?
+  ask: 'Why can finitely many lamps with colours in a disc never show the whole disc?'
+  say: 'For a point $Z$ of the circle there is an affine function that has its highest value on the disc at $Z$ and nowhere else. A mixture with the colour $Z$ reads this value, so every lamp that shines in it reads it, and has
+    the colour $Z$. So each of the infinitely many points of the circle needs its own lamp.'

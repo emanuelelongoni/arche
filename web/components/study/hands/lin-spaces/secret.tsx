@@ -108,7 +108,7 @@ export default function Secret() {
           ) : sure ? (
             <>
               <p className="big">Now you know: circle 1 is {secret & 1 ? "" : "not "}marked.</p>
-              <p>{settled(asked.slice(0, -1)) ? "The answers before your last question told you this already." : "The answers before it left this open: as many of the sets that fitted them contained circle 1 as did not."}</p>
+              <p>{settled(asked.slice(0, -1)) ? "The answers before your last question told you this already." : "Before your last question this was open: of the sets that were still possible, as many contained circle 1 as did not."}</p>
             </>
           ) : (
             <>

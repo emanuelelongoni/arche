@@ -151,7 +151,7 @@ Here $\lambda \neq 0$, since $t$ is not in $R$. So one can divide, and $e = \lam
 
 > Let $S$ be a set of vectors in a vector space $V$ over $K$, and let $t$ be a vector that is not in the span of $S$. Then there is a linear map $T : V \to K$ that is zero on $S$ and has the value $1$ at $t$.
 
-*Proof, if $V$ is spanned by finitely many vectors $e_1, \dots, e_n$.* Begin with $R = \langle S \rangle$. Go through $e_1, \dots, e_n$. If one of them lies in $R$ already, pass over it. Refuse it if it would make $t$ possible. Otherwise add it to the board, and let $R$ grow to the new span. At the end $t$ is still not in $R$. Each $e_i$ that was not refused lies in $R$, and each one that was refused is $r + \mu t$ with $r$ in $R$ and a scalar $\mu$, as we have just seen. So every vector of $V$ is of the form
+*Proof, if $V$ is spanned by finitely many vectors $e_1, \dots, e_n$.* Begin with $R = \langle S \rangle$. Go through $e_1, \dots, e_n$. If $e_i$ lies in $R$ already, pass over it. If it would make $t$ possible, refuse it. Otherwise add it to the board, and let $R$ grow to the new span. At the end $t$ is still not in $R$. Each $e_i$ that was not refused lies in $R$, and each one that was refused is $r + \mu t$ with $r$ in $R$ and a scalar $\mu$, as we have just seen. So every vector of $V$ is of the form
 
 $$r + \lambda t \qquad \text{with } r \text{ in } R \text{ and } \lambda \text{ in } K ,$$
 
@@ -262,7 +262,7 @@ When can one tell from $u + w$ what $u$ and $w$ were? Two ways lead to the same 
 
 $$u - u' = w' - w .$$
 
-The left side lies in $U$ and the right side in $W$. So this vector lies in both. Conversely, whatever vector $x$ they can both make can be moved across: $u + w = (u + x) + (w - x)$. With these buttons they can both light lamp $3$ alone, and nothing else except $0$. So here each state of $U + W$ can come about in exactly two ways.
+The left side lies in $U$ and the right side in $W$. So this vector lies in both. Conversely, whatever vector $x$ they can both make can be moved across: $u + w = (u + x) + (w - x)$. With these buttons the only states that both can make are $0$ and lamp $3$ alone. So here each state of $U + W$ can come about in exactly two ways.
 
 :::atom lin.spaces.sum | When the parts can be told
 Every vector of $U + W$ is $u + w$ in only one way, with $u$ in $U$ and $w$ in $W$, if and only if $U \cap W = \{0\}$. Then the sum is called *direct*, and one writes $U \oplus W$.
@@ -303,7 +303,7 @@ For all subspaces $U$, $W$, $X$ of a vector space, $U \cap (W + X) = (U \cap W) 
 Take for $U$ the two states $0$ and $t$, and for $W$ and $X$ the two boards. On the left $W + X$ contains $t$, so the left side is $U$. On the right $U$ has only $0$ in common with each of the boards, so the right side is $\{0\}$. [Three different lines through $0$ in a plane][^trap] do the same over every field.
 
 [^trap]: ![trap]
-  $W + X$ is the whole plane. A vector on the line $U$, with its two parts. In coordinates: if $(a, b)$ and $(c, d)$ lie on two different lines through $0$, then $D = ad - bc$ is not $0$, and $(x, y) = \frac{dx - cy}{D}(a, b) + \frac{ay - bx}{D}(c, d)$.
+  $W + X$ is the whole plane. A vector on the line $U$, with its two parts. In coordinates: let $(p, q) \neq 0$ lie on $W$ and $(r, s) \neq 0$ on $X$. The lines are different, so $D = ps - qr$ is not $0$, and every $(x, y)$ is $\frac{sx - ry}{D}(p, q) + \frac{py - qx}{D}(r, s)$.
 
 Where does the argument for sets break? A point of $W \cup X$ lies in $W$ or in $X$. A vector of $W + X$ is $w + x$, and it may lie in neither.
 
@@ -323,7 +323,7 @@ Ben must build a dial that makes something new possible. Is there one that doesn
 No. With step $4$ one reaches the multiples of $4$, so Ben's step $w$ is not one of them. If $w$ leaves the remainder $2$ on division by $4$, he reaches $w - 4k = 2$ at once. If $w$ is odd, then $2w$ leaves the remainder $2$, and he reaches $2$ in the same way.
 :::
 
-The board is finished: every new dial loses. But there are no two halves any more. The multiples of $4$ are possible, and $2$ plus a multiple of $4$ is losing. But the odd steps lose too, and they lie in neither of the two sets. The step $1$ loses because twice $1$ is $2$, and nobody can turn this round and get $1$ from $2$.
+The board is finished: every new dial loses. But there are no two halves any more. The multiples of $4$ are possible, and $2$ plus a multiple of $4$ is losing. The odd steps lose too, and they lie in neither of the two sets. The step $1$ loses because twice $1$ is $2$, and nobody can turn this round and get $1$ from $2$.
 
 And there is no witness, at least not among the whole numbers. If a map $T$ from the whole numbers to themselves respects sums and $T(4) = 0$, then $4\,T(1) = 0$. So $T(1) = 0$, and $T$ is zero everywhere. What forbids the brightness $2$ is the remainder on division by $4$. Its values lie in another world, in which four times $1$ is $0$.
 

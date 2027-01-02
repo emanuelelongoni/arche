@@ -1,0 +1,53 @@
+id: x.nt.squares.four-times-the-product.solution
+kind: solution
+cluster: nt-squares
+status: draft
+title: A factor that cannot be there
+gist: Multiplied by four and increased by one, the number falls into two factors, and one prime in the first of them
+  settles the question.
+body: |-
+  *The answer*
+
+  For none.
+
+  *The argument*
+
+  *Step 1.* If $4xy - x - y = z^2$, then $(4x - 1)(4y - 1) = (2z)^2 + 1$. For $(4x - 1)(4y - 1) = 16xy - 4x - 4y + 1 = 4(4xy - x - y) + 1$.
+
+  *Step 2.* The number $4x - 1$ has a prime factor $q$ that is $3$ modulo $4$. It is odd and at least $3$. If all its prime factors were $1$ modulo $4$, their product would be $1$ modulo $4$ too. But $4x - 1$ is $3$ modulo $4$.
+
+  *Step 3.* There are no such $x$ and $y$. Otherwise $q$ would divide $(2z)^2 + 1^2$. By part (a) of [[nt.squares.which]] a prime that is $3$ modulo $4$ and divides a sum of two squares divides both numbers. So $q$ would divide $1$, and this cannot be. $\blacksquare$
+source:
+  path: docs/proposals/problems/README.md
+  original: true
+references: []
+solves: x.nt.squares.four-times-the-product
+requires:
+- atom: nt.squares.which
+  capability: apply
+  reason: A prime that is $3$ modulo $4$ and divides $(2z)^2 + 1^2$ would divide $1$.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Two factors
+  output: If $4xy - x - y = z^2$, then $(4x - 1)(4y - 1) = (2z)^2 + 1$.
+- id: s2
+  title: A bad prime
+  output: The number $4x - 1$ has a prime factor $q$ that is $3$ modulo $4$.
+- id: s3
+  title: The contradiction
+  output: There are no such $x$ and $y$.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $x$ is a positive integer.
+  used_in:
+  - s2
+- hypothesis: $y$ is a positive integer.
+  used_in: []
+  note: 'Not needed: the argument works for every integer $y$.'

@@ -159,8 +159,6 @@ There are [at least six proofs](/atom/ring.gauss.fermat.comparison) of Fermat's 
 
 :::write descent proof | The whole descent
 Let $p$ be an odd prime, and let some multiple $mp$ with $1 \le m < p$ be a sum of two squares. Prove that $p$ is a sum of two squares.
-+++ hint
-Take the smallest such $m$ and suppose that it is larger than $1$.
 +++
 Let $m$ be the smallest number with $1 \le m < p$ for which $mp = x^2 + y^2$, and suppose $m > 1$. Choose $u \equiv x$ and $v \equiv y$ modulo $m$ with $|u|, |v| \le \frac m2$. Then $u^2 + v^2 \equiv x^2 + y^2 \equiv 0$, so $u^2 + v^2 = mm'$ with $0 \le m' \le \frac m2$.
 
@@ -194,14 +192,40 @@ Modulo $218$ the smallest remainders of $469$ and $1$ are $33$ and $1$, and $33^
 Modulo $5$ the remainders of $71$ and $2$ are $1$ and $2$, with the sum of squares $5$. The new pair is $\frac{71 + 4}5 = 15$ and $\frac{142 - 2}5 = 28$. So $1009 = 15^2 + 28^2$.
 :::
 
+:::write twenty-seven proof | Twenty-seven
+$9^2 + 0^2 = 81 = 3 \cdot 27$, and $3 < 27$. Do the descent, to get a sum of two squares for $27$. What happens, and at which place does the proof need something that is missing here?
++++
+Modulo $3$ both remainders are $0$. So the new multiple is $0$, and the step says only $0 = 0^2 + 0^2$.
+
+In the proof $m^2$ would divide $mp$, so $m$ would divide $p$, and for a prime $p$ with $1 < m < p$ this cannot be. Here $3$ does divide $27$. *The proof needs that $p$ is a prime, and it needs it only here.* (And $27$ is in truth not a sum of two squares: $27$, $26$, $23$, $18$, $11$ and $2$, which are $27$ minus the squares up to $25$, are no squares.)
+:::
+
+:::write way-back proof | The way back
+The descent led from $469^2 \equiv -1$ modulo $1009$ to $1009 = 15^2 + 28^2$. Now somebody knows only $1009 = 15^2 + 28^2$. How do they find a number whose square is $-1$ modulo $1009$, without trying?
++++
+$28^2 \equiv -15^2$. If one could divide by $15$, then $\frac{28}{15}$ would be a square root of $-1$. Modulo a prime one can: one needs a $z$ with $15z \equiv 1$, and Euclid's algorithm finds it. $1009 = 67 \cdot 15 + 4$ and $15 = 4 \cdot 4 - 1$. So $1 = 4 \cdot 4 - 15 = 4 \cdot (1009 - 67 \cdot 15) - 15 = 4 \cdot 1009 - 269 \cdot 15$, and $z = -269$.
+
+Then $28z = -7532 \equiv 540$ modulo $1009$, since $8 \cdot 1009 = 8072$. And $540 = 1009 - 469$. So this is the number from before, up to the sign. In general from $p = a^2 + b^2$ one gets $\frac ab$ as a square root of $-1$ modulo $p$.
+:::
+
 :::write two-y proof | The form $x^2 + 2y^2$
 Let $p$ be an odd prime, and let $mp = x^2 + 2y^2$ with $1 < m < p$. Show that the descent works here too. So if $-2$ is a square modulo $p$, then $p = x^2 + 2y^2$ with integers $x, y$.
-+++ hint
-How large can $u^2 + 2v^2$ be, if $u$ and $v$ are at most $\frac m2$ in size?
 +++
 Choose $u \equiv x$ and $v \equiv y$ modulo $m$ with $|u|, |v| \le \frac m2$. Then $u^2 + 2v^2 \equiv 0$ modulo $m$, and $u^2 + 2v^2 \le \frac34m^2$. So $u^2 + 2v^2 = mm'$ with $m' \le \frac34m < m$. If $m' = 0$, then $m$ divides $x$ and $y$, and $m$ divides $p$, which cannot be.
 
 The rule for products with $n = 2$ gives $(xu + 2yv)^2 + 2(xv - yu)^2 = m^2m'p$. Modulo $m$ the first number is $x^2 + 2y^2 \equiv 0$ and the second $xy - yx = 0$. So one can divide by $m^2$, and $m'p$ is of this form.
 
 If $-2 \equiv x^2$ modulo $p$ with $|x| < \frac p2$, then $x^2 + 2 \cdot 1^2 = mp$ with $mp < \frac{p^2}4 + 2 < p^2$, so $1 \le m < p$. After finitely many steps the multiple is $1$.
+:::
+
+:::write exactly-half proof | Exactly half
+In each step the new multiple $m'$ is at most $\frac m2$. Let $p$ be an odd prime, $mp = x^2 + y^2$ and $1 < m < p$. For which $m$ can it happen that $m'$ is exactly $\frac m2$?
++++
+Look at when an estimate is sharp. The estimate was $u^2 + v^2 \le \frac{m^2}4 + \frac{m^2}4$. So $m' = \frac m2$ holds exactly if $u$ and $v$ are both $\pm\frac m2$. What does this say about $x$ and $y$?
+
+*The answer:* only for $m = 2$, and there always.
+
+If $u, v = \pm\frac m2$, then $m$ is even, and $x$ and $y$ are $\frac m2$ plus multiples of $m$. So $x = \frac m2a$ and $y = \frac m2b$ with odd $a, b$. Then $mp = \frac{m^2}4(a^2 + b^2)$, so $p = \frac m2 \cdot \frac{a^2 + b^2}2$, and the second factor is an integer. So $\frac m2$ divides the prime $p$. As $\frac m2 < p$, it is $1$, and $m = 2$.
+
+Conversely let $2p = x^2 + y^2$. Then $x$ and $y$ are both odd: they have the same parity, and if they were even, $4$ would divide $2p$. So the remainders modulo $2$ are $1$ and $1$, and $m' = 1$.
 :::

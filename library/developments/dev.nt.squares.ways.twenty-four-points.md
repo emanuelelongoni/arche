@@ -144,22 +144,44 @@ What would you take with you? Say it to yourself in a few words, and then compar
 
 ## Problems
 
+:::write sixteen-ways proof | Sixteen ways
+In how many ways is $1170$ a sum of two squares? Find all of them.
++++
+$1170 = 2 \cdot 3^2 \cdot 5 \cdot 13$. The $3$ occurs twice, and $5$ and $13$ once each. So there are $4 \cdot 2 \cdot 2 = 16$ ways.
+
+Each way $(x, y)$ gives others by changing order and signs. Here no entry is $0$ and the two are never equal in size, because $1170$ is neither a square nor twice a square. So eight ways belong together, and there are two kinds. Both entries are divisible by $3$, so look at $130 = 11^2 + 3^2 = 9^2 + 7^2$. This gives $1170 = 33^2 + 9^2 = 27^2 + 21^2$.
+:::
+
+:::write too-many proof | Too many ways
+$128\,000 = 2^{10} \cdot 5^3$ has $11 \cdot 4 = 44$ divisors. Somebody concludes that it is a sum of two squares in $4 \cdot 44 = 176$ ways. What has gone wrong, and how many ways are there?
++++
+The even divisors must not be counted: for them $\chi(d) = 0$. Only $1, 5, 25, 125$ are odd, and all four are $1$ modulo $4$. So there are $4 \cdot 4 = 16$ ways. The factors $2$ make the number larger, and they give no new way.
+:::
+
+:::write visible-points proof | Ways without a common factor
+Let $n = p^a$ with a prime $p \equiv 1$ modulo $4$ and $a \ge 1$. Show that exactly $8$ of the ways $(x, y)$ have no common factor.
++++
+Let $p = \pi\bar\pi$. A way is $z = \varepsilon\pi^s\bar\pi^{a-s}$ with $0 \le s \le a$ and $\varepsilon \in \{1, i, -1, -i\}$. A common prime factor of $x$ and $y$ has a square that divides $p^a$, so it is $p$. If $0 < s < a$, then $\pi\bar\pi = p$ divides $z$. For $s = a$ and $s = 0$ it does not, since $z$ would then have to contain both $\pi$ and $\bar\pi$, and the factorisation is unique. So two values of $s$ remain and four of $\varepsilon$, together $8$.
+:::
+
 :::write many-ways proof | As many ways as you like
 (a) Show that for each $k \ge 1$ there is a number with exactly $4k$ ways. (b) Which is the smallest number with $24$ ways?
-+++ hint
-For (a) one prime is enough. For (b) look at all products $\prod (a_p + 1) = 6$.
 +++
 (a) $5^{k-1}$ has the $k$ divisors $1, 5, \dots, 5^{k-1}$, all of them $1$ modulo $4$. So $r = 4k$.
 
 (b) We need $\prod(a_p + 1) = 6$. So either one prime occurs five times, and $n \ge 5^5 = 3125$, or one occurs twice and another one once. Let these two be $p < q$. Then $pq^2 > p^2q \ge 5^2 \cdot 13 = 325$, since $5$ and $13$ are the two smallest primes that are $1$ modulo $4$. Factors $2$ and squares of primes that are $3$ modulo $4$ make $n$ only larger. So it is $325$.
 :::
 
-:::write visible-points proof | Ways without a common factor
-Let $n = p^a$ with a prime $p \equiv 1$ modulo $4$ and $a \ge 1$. Show that exactly $8$ of the ways $(x, y)$ have no common factor.
-+++ hint
-When is $z = \varepsilon\pi^s\bar\pi^{a-s}$ divisible by $p$?
-+++
-Let $p = \pi\bar\pi$. A way is $z = \varepsilon\pi^s\bar\pi^{a-s}$ with $0 \le s \le a$ and $\varepsilon \in \{1, i, -1, -i\}$. A common prime factor of $x$ and $y$ has a square that divides $p^a$, so it is $p$. If $0 < s < a$, then $\pi\bar\pi = p$ divides $z$. For $s = a$ and $s = 0$ it does not, since $z$ would then have to contain both $\pi$ and $\bar\pi$, and the factorisation is unique. So two values of $s$ remain and four of $\varepsilon$, together $8$.
-:::
-
 ::problem x.nt.squares.two-representations
+
+:::write one-way-only proof | One way only
+Somebody has an odd number $n > 1$ and has looked for all ways to write it as a sum of two squares. Up to order and signs there is exactly one. Is $n$ a prime number? If this is not certain, what can you ask about the one way in order to decide it?
++++
+It is not certain: $9 = 3^2 + 0^2$ and $117 = 9^2 + 6^2$ have only one way each. In both the two entries have a common factor. This suggests the question: *do $x$ and $y$ have a common factor?* (We count a common factor of $3$ and $0$ too: it is $3$.) We claim that $n$ is a prime exactly if they have none.
+
+*If $n$ is a prime,* a common prime factor of $x$ and $y$ would have a square that divides $n$. So there is none.
+
+*If $x$ and $y$ have no common factor,* then neither is $0$, because $n > 1$. And they differ in size, because $n$ is odd. So order and signs make exactly $8$ ways of the one, and $r(n) = 4\prod(a_p + 1) = 8$. So exactly one prime $p$ that is $1$ modulo $4$ divides $n$, and it does so once. All other prime factors of the odd number $n$ are $3$ modulo $4$. But such a prime would divide both $x$ and $y$. So there is none, and $n = p$.
+
+Euler tested large numbers for primality in this way.
+:::

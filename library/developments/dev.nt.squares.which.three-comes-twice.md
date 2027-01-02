@@ -126,12 +126,34 @@ What would you take with you? Say it to yourself in a few words, and then compar
 
 ## Problems
 
+:::write repair proof | Repair 2024
+$2024 = 2^3 \cdot 11 \cdot 23$ is not a sum of two squares. Find the smallest positive integer $k$ for which $2024k$ is one, and write $2024k$ as such a sum.
++++
+$k = 11 \cdot 23 = 253$. In $2024k$ the primes $11$ and $23$ must occur an even number of times. They occur once each in $2024$, so each of them has to occur in $k$ an odd number of times, and $k$ is at least $253$.
+
+With $k = 253$ we have $2024k = 2^3 \cdot 253^2 = 2 \cdot 506^2 = 506^2 + 506^2$.
+:::
+
+:::write quick-answers proof | Two quick answers
+Somebody looks only at the remainders modulo $4$ and says: "$1\,000\,000\,007$ is not a sum of two squares, and $1\,000\,000\,005$ is one." Which of the two answers has been justified? Are both true?
++++
+The first one is justified. $1\,000\,000\,007$ is $3$ modulo $4$, and squares are $0$ or $1$ there, so a sum of two squares is never $3$.
+
+The second one is not. The remainder $1$ forbids nothing, but it promises nothing either, as $21$ shows. And the answer is false: the digits of $1\,000\,000\,005$ add up to $6$, so $3$ divides it. The quotient $333\,333\,335$ has the sum of digits $29$, so $3$ does not divide it again. The bad prime $3$ occurs exactly once.
+:::
+
 :::write coprime-divisors proof | Divisors of numbers without a common factor
 Let $x$ and $y$ be integers without a common prime factor. Show that every positive divisor of $x^2 + y^2$ is a sum of two squares.
-+++ hint
-Which primes can divide $x^2 + y^2$?
 +++
 If a bad prime divided $x^2 + y^2$, it would divide $x$ and $y$. They have no common prime factor. So $x^2 + y^2$ is a product of factors $2$ and of primes that are $1$ modulo $4$, and so is each of its divisors. By the theorem each of them is a sum of two squares.
 :::
 
 ::problem x.nt.squares.hypotenuses
+
+:::write primes-one proof | Do they run out?
+Are there infinitely many primes that are $1$ modulo $4$?
++++
+Yes. Euclid makes a number that none of the known primes divides. Here this is not enough, because its prime factors could all be $3$ modulo $4$. If one tries $4p_1 \cdots p_k + 1$, just this can happen: $4 \cdot 5 + 1 = 21 = 3 \cdot 7$. So one wants a number in which bad primes *cannot* occur. We know such numbers: sums $x^2 + 1^2$, because a bad prime that divides the sum would divide $1$.
+
+*A proof.* Let $p_1, \dots, p_k$ be primes that are $1$ modulo $4$. (For the beginning take $5$.) Put $x = 2p_1 \cdots p_k$ and $n = x^2 + 1$. Then $n > 1$ is odd. Let $q$ be a prime factor of $n$. It is not $2$. It is not $3$ modulo $4$, for otherwise it would divide $x$ and $1$. So $q$ is $1$ modulo $4$. And it is none of the $p_j$, since these divide $x$ and not $n$. So for each finite list there is one more such prime.
+:::

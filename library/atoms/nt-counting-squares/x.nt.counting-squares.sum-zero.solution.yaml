@@ -1,0 +1,53 @@
+id: x.nt.counting-squares.sum-zero.solution
+kind: solution
+cluster: nt-counting-squares
+status: draft
+title: Four that are really three
+gist: Adding one of the four numbers to each of the others turns the question into one about three squares.
+body: |-
+  *The answer*
+
+  Exactly $0$ and the positive even integers that are not of the form $4^a(8b + 7)$ with integers $a, b \ge 0$. The smallest even number that is missing is $28$.
+
+  *The argument*
+
+  *Step 1.* If $x + y + z + t = 0$, then $n = x^2 + y^2 + z^2 + t^2$ is even and a sum of three squares. An integer and its square have the same parity. So $n$ has the parity of $x + y + z + t = 0$. And
+  $$\begin{aligned}(x + y)^2 + (x + z)^2 + (x + t)^2 &= 3x^2 + 2x(y + z + t) + y^2 + z^2 + t^2\\ &= x^2 + y^2 + z^2 + t^2,\end{aligned}$$
+  because $y + z + t = -x$.
+
+  *Step 2.* If $n$ is even and $n = a^2 + b^2 + c^2$, then there are such $x, y, z, t$. Now $a + b + c$ has the parity of $n$ and is even. Put $x = \frac{a + b + c}2$, $y = a - x$, $z = b - x$ and $t = c - x$. These are integers with the sum $a + b + c - 2x = 0$. And $x + y = a$, $x + z = b$, $x + t = c$. So by the formula of the first step the sum of their squares is $a^2 + b^2 + c^2 = n$.
+
+  *Step 3.* The answer follows. By [[nt.quadratic.three-squares]] the positive sums of three squares are exactly the positive integers that are not of the form $4^a(8b + 7)$, and $0 = 0^2 + 0^2 + 0^2$. The numbers $4^a(8b + 7)$ below $28$ are $7, 15, 23$, and these are odd. $\blacksquare$
+source:
+  path: docs/proposals/problems/README.md
+  original: true
+references: []
+solves: x.nt.counting-squares.sum-zero
+requires:
+- atom: nt.quadratic.three-squares
+  capability: apply
+  reason: It says which numbers are sums of three squares.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: From four to three
+  output: If $x + y + z + t = 0$, then $n = x^2 + y^2 + z^2 + t^2$ is even and a sum of three squares.
+- id: s2
+  title: From three to four
+  output: If $n$ is even and $n = a^2 + b^2 + c^2$, then there are such $x, y, z, t$.
+  after:
+  - s1
+- id: s3
+  title: The numbers
+  output: The answer follows.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The four integers add up to $0$.
+  used_in:
+  - s1

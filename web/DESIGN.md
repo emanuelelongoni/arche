@@ -16,6 +16,8 @@ What `web/` looks like and why. Written before the code, and corrected where bui
 | `/atom/<atom>` | One atom of the catalogue, with what belongs to it. |
 | `/inquiry/<name>` | One inquiry: its question, the answer it teaches, its spine and its side branches, what it takes from other inquiries. |
 | `/inquiry/<name>/<number>` | One chapter of an inquiry that is written out: text, tasks with hints, things to work with, and its question, which is asked again as the reader knows more. Then `/inquiry/<name>` lists the chapters in place of the answer. |
+| `/practice/<inquiry>` | The end of a path: questions of which one says only the first move, mixed questions for review, the hard problems, and the way to the paper. Nothing says which tool is meant. Only sums of squares has one. |
+| `/practice/<inquiry>/paper` | A timed paper with a soft clock. What came in time and what came later are kept apart, the reader judges, and there is no score. |
 | `/plan`, `/plan/<tree>` | The whole plan: every subject with its treatises and inquiries, designed or only outlined, the ideas that run through several subjects, and the seven questions. |
 | `/treatise/<name>` | A treatise that has a text of its own: one argument beside one scene, which the text moves. |
 | `/subject/<tree>` | A subject that has a text of its own: its history beside one scene, then its neighbours, then its parts. |

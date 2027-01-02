@@ -101,6 +101,15 @@ export function ownFromMemory(id: string): Omit<Exercise, "id"> | null {
   return name === "from-memory" && more === undefined && fromMemory(page) ? written(page, name) : null;
 }
 
+/** A question at the end of a path, from library/problems/paths: `practice.<inquiry>/<part>.<name>`. */
+function practised(inquiry: string, name: string): Omit<Exercise, "id"> | null {
+  const [part, which, more] = name.split(".");
+  if (more !== undefined || part !== "review" || !listDir("library", "problems", "paths").includes(`${inquiry}.yaml`)) return null;
+  const all = parse(readText("library", "problems", "paths", `${inquiry}.yaml`)) as { review: { id: string; ask: string; answer: string }[] };
+  const q = all.review.find((x) => x.id === which);
+  return q ? { question: plain(q.ask), answer: plain(q.answer) } : null;
+}
+
 export function exercise(id: string): Exercise | null {
   const [page, name, more] = id.split("/");
   if (more !== undefined) return null;
@@ -114,6 +123,8 @@ export function exercise(id: string): Exercise | null {
     name !== undefined
       ? page.startsWith("inquiry.")
         ? asked(page.slice("inquiry.".length), name)
+        : page.startsWith("practice.")
+          ? practised(page.slice("practice.".length), name)
         : written(page, name)
       : problem?.kind === "problem"
         ? { question: plain(problem.body), answer: plain(incoming(id).solutions.map((s) => loadAtom(s)?.body ?? "").join("\n\n")) }

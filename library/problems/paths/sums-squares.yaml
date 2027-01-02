@@ -1,0 +1,191 @@
+# What stands at the end of the inquiry "sums-squares". The format is in library/problems/README.md. The ids never change: answers are kept under them.
+moves:
+- id: five-to-the-ten
+  ask: In how many ways is $5^{10} \cdot 13$ a sum of two squares? Order and signs count.
+  move: 'Do not search. The factors give the number: $4 \cdot 11 \cdot 2 = 88$.'
+  from:
+  - dev.nt.squares.ways.twenty-four-points
+- id: odd-squares
+  ask: Can the sum of the squares of two *odd* numbers be a square?
+  move: Remainders modulo $4$. Odd squares are $1$ there, so the sum is $2$, and no square is. So the answer is no.
+  from: []
+- id: power-of-two
+  ask: Can $2^{2027}$ be written as a sum of three squares of *positive* integers?
+  move: Look at the remainders modulo $4$. If a sum of three squares is divisible by $4$, all three numbers are even. So one can halve them, they stay positive, and one asks again. In the end $2$ is left, and $2 = 1 + 1 + 0$ needs a zero. So the answer is no.
+  from:
+  - dev.nt.squares.three.a-line-through-a-sphere
+- id: seven-times
+  ask: Find all integers with $x^2 + y^2 = 7(z^2 + w^2)$.
+  move: Count how often the prime $7$ occurs on each side. It is $3$ modulo $4$, so in a positive sum of two squares it occurs an even number of times. If the two sides were positive, it would occur an even number of times on the left and an odd number on the right. So both sides are $0$, and so are all four numbers.
+  from:
+  - dev.nt.squares.which.three-comes-twice
+- id: both-even
+  ask: About how many pairs of *even* integers $(x, y)$ have $x^2 + y^2 \le 10^8$?
+  move: 'Halve both numbers. Then you count all crossings in the disc with the radius $5000$, and this is nearly its area: $25\,000\,000\,\pi$, about $78.5$ million.'
+  from:
+  - dev.nt.squares.circle.three-hundred-and-sixteen
+- id: factor-2501
+  ask: We have $2501 = 50^2 + 1^2 = 49^2 + 10^2$. Find a proper factor of $2501$.
+  move: Two ways that differ in more than order and signs give a proper factor. For $a^2 + b^2 = c^2 + d^2$ take the largest common divisor of this number and $ad - bc$. With $(50, 1)$ and $(10, 49)$ this is $50 \cdot 49 - 1 \cdot 10 = 2440$, and the divisor is $61$. (In the other order one gets $451$ and the factor $41$.) So $2501 = 41 \cdot 61$.
+  from:
+  - dev.nt.squares.ways.twenty-four-points
+- id: largest-power
+  ask: Which power of $2$ has the most ways to be a sum of four squares? Order and signs count.
+  move: 'Halving. If a sum of four squares is divisible by $8$, all four numbers are even. So halving leads from each higher power down to $2$ or to $4$, and both have $24$ ways. No single power wins: $2, 4, 8, 16, \dots$ all have $24$, and only $1$ has fewer, namely $8$.'
+  from:
+  - dev.nt.squares.four-ways.eight-times
+- id: seven-fractions
+  ask: Is $7$ a sum of three squares of *fractions*?
+  move: Clear the denominators. Then $7q^2$ would be a sum of three squares of integers. Write $q = 2^au$ with an odd $u$. Then $7q^2 = 4^a \cdot 7u^2$, and $7u^2$ is $7$ modulo $8$. So the answer is no.
+  from:
+  - dev.nt.squares.three.a-line-through-a-sphere
+- id: odd-divisors
+  ask: Count the odd divisors of each number from $1$ to $1000$ and add up. How would you do this without going through the thousand numbers?
+  move: Change the order. Go through the odd numbers $d$ and count their multiples up to $1000$. The sum is $\left\lfloor\frac{1000}1\right\rfloor + \left\lfloor\frac{1000}3\right\rfloor + \left\lfloor\frac{1000}5\right\rfloor + \dots + \left\lfloor\frac{1000}{999}\right\rfloor$. (It is $3879$, but this is work for a computer. The change of order is the answer.)
+  from:
+  - dev.nt.squares.circle.three-hundred-and-sixteen
+- id: two-apart
+  ask: For which primes $p$ are both $p$ and $p + 2$ sums of two squares? Squares of $0$ are allowed.
+  move: Try remainders before theorems. If $p$ is odd, one of $p$ and $p + 2$ is $3$ modulo $4$, and a sum of two squares never is. So only $p = 2$ is left, and $2 = 1^2 + 1^2$, $4 = 2^2 + 0^2$.
+  from: []
+review:
+- id: around-a-million
+  title: Around a million
+  ask: How many squares does one need at least, to write each of the numbers $999\,998$, $999\,999$, $1\,000\,000$ and $1\,000\,001$ as a sum of squares? You may use $999\,998 = 2 \cdot 31 \cdot 127^2$, $999\,999 = 3^3 \cdot 7 \cdot 11 \cdot 13 \cdot 37$ and $1\,000\,001 = 101 \cdot 9901$. All the factors are primes.
+  answer: |-
+    $3$, $4$, $1$ and $2$.
+
+    $999\,998$: the prime $31$ is $3$ modulo $4$ and occurs once, so two squares are not enough. The number is $6$ modulo $8$, so it is not of the form $4^a(8b + 7)$, and three are enough.
+
+    $999\,999$ is one less than a multiple of $8$, so it is $7$ modulo $8$. Three squares are not enough, and four always are.
+
+    $1\,000\,000 = 1000^2$.
+
+    $1\,000\,001$ is not a square, since it lies between $1000^2$ and $1001^2$. It is $1000^2 + 1^2$. The factors are not needed.
+  back:
+  - dev.nt.squares.which.three-comes-twice
+  - dev.nt.squares.three.a-line-through-a-sphere
+- id: two-neighbours
+  title: Two neighbours
+  ask: Is there an integer $x$ for which $x^2 + (x + 1)^2$ is divisible by $2027$? And by $2017$? Both are primes.
+  answer: |-
+    *By $2027$: no.* It is $3$ modulo $4$. If it divided the sum, it would divide $x$ and $x + 1$, and so their difference $1$.
+
+    *By $2017$: yes.* It is $1$ modulo $4$, so there is an $a$ with $a^2 \equiv -1$. Twice the sum is $4x^2 + 4x + 2 = (2x + 1)^2 + 1$. So one needs $2x + 1 \equiv a$ modulo $2017$. Either $a$ or $a + 2017$ is odd, and this gives an integer $x$. Then $2017$ divides twice the sum, and since it is odd, the sum itself.
+  back:
+  - dev.nt.squares.which.three-comes-twice
+  - dev.nt.squares.descent.times-one-hundred-and-thirty
+- id: doubling
+  title: Doubling
+  ask: 'Compare the number of ways for $n$ and for $2n$, with $n \ge 1$: first as sums of two squares, then as sums of four squares. Order and signs count.'
+  answer: |-
+    *Two squares:* always the same number. The formula $4(d_1 - d_3)$ counts only odd divisors, and $n$ and $2n$ have the same ones. Or directly: $(x, y) \mapsto (x + y, x - y)$ makes each way for $2n$ from exactly one way for $n$.
+
+    *Four squares:* the number is $8$ times the sum of those divisors that are not multiples of $4$. Write $n = 2^ku$ with odd $u$. For $k = 0$ it goes from $8\sigma(u)$ to $24\sigma(u)$, so there are three times as many. For $k \ge 1$ it stays $24\sigma(u)$.
+  back:
+  - dev.nt.squares.ways.twenty-four-points
+  - dev.nt.squares.four-ways.eight-times
+- id: distances
+  title: Distances
+  ask: Two points of space have integer coordinates. Can their distance be $\sqrt{28}$? Can it be $\sqrt{2027}$? And what about points with four integer coordinates?
+  answer: |-
+    The square of the distance is a sum of three squares of integers, and each such sum occurs. $28 = 4 \cdot 7$ is of the form $4^a(8b + 7)$, so $\sqrt{28}$ is not a distance. $2027$ is $3$ modulo $8$, so it is not of this form, and $\sqrt{2027}$ is one. (For example $2027 = 45^2 + 1^2 + 1^2$.)
+
+    With four coordinates each $\sqrt n$ with an integer $n \ge 0$ is a distance.
+  back:
+  - dev.nt.squares.three.a-line-through-a-sphere
+  - dev.nt.squares.four.the-bad-case
+- id: many-and-none
+  title: Many and none
+  ask: Up to a million only about $22$ of a hundred numbers are sums of two squares. And still the average number of ways is about $\pi$. How many ways do those numbers have on average that have any? Say also why the average is $\pi$.
+  answer: |-
+    If one adds up the ways of all numbers from $1$ to $N$, one counts the crossings in the disc with the radius $\sqrt N$, without the centre. Their number is about the area $\pi N$. So the average is about $\pi$, and for $N = 10^6$ the error is very small.
+
+    The average is carried by $22$ per cent of the numbers. So these have about $\frac\pi{0.22} \approx 14$ ways each. (With the exact count $216\,341$ one gets about $14.5$.)
+  back:
+  - dev.nt.squares.circle.three-hundred-and-sixteen
+  - dev.nt.squares.ways.twenty-four-points
+  - dev.nt.squares.which.three-comes-twice
+- id: ways-to-order
+  title: Ways to order
+  ask: Is there a number that is divisible by $21$ and is a sum of two squares in exactly $8108 = 4 \cdot 2027$ ways? Order and signs count.
+  answer: Yes, for example $21^2 \cdot 5^{2026}$. The primes $3$ and $7$ occur twice each, and so they do no harm and give one choice each. The prime $5$ occurs $2026$ times and gives $2027$ choices. Together $4 \cdot 2027$.
+  back:
+  - dev.nt.squares.ways.twenty-four-points
+challenge:
+- x.nt.squares.four-times-the-product
+- x.nt.counting-squares.exactly-2027
+- x.nt.counting-squares.sum-zero
+- x.nt.squares.divide-by-the-product
+- x.nt.counting-squares.through-2027
+paper:
+  minutes: 90
+  choose: 2
+  first:
+  - id: four-numbers
+    ask: Which of the numbers $2028$, $2029$, $2030$, $2031$ are sums of two squares? Which are sums of three? Squares of $0$ are allowed. Give reasons.
+    answer: |-
+      *Two:* only $2029 = 45^2 + 2^2$. In $2028 = 2^2 \cdot 3 \cdot 13^2$ and $2031 = 3 \cdot 677$ the $3$ occurs once, and in $2030 = 2 \cdot 5 \cdot 7 \cdot 29$ the $7$.
+
+      *Three:* all but $2031$, which is $7$ modulo $8$. Modulo $8$ the numbers $2029$ and $2030$ are $5$ and $6$, and $2028 = 4 \cdot 507$, where $507$ is $3$ modulo $8$. So none of these three has the form $4^a(8b + 7)$.
+    back:
+    - dev.nt.squares.which.three-comes-twice
+    - dev.nt.squares.three.a-line-through-a-sphere
+  - id: six-hundred-and-fifty
+    ask: Find all integers $x, y$ with $0 \le x \le y$ and $x^2 + y^2 = 650$. How do you know that there are no others?
+    answer: |-
+      $(5, 25)$, $(11, 23)$ and $(17, 19)$.
+
+      $650 = 2 \cdot 5^2 \cdot 13$ has $4 \cdot 3 \cdot 2 = 24$ ways, if order and signs count. It is neither a square nor twice a square, so $x \ne 0$ and $x \ne y$. Each pair then stands for $8$ ways, and $24 : 8 = 3$.
+    back:
+    - dev.nt.squares.ways.twenty-four-points
+  - id: five-in-a-row
+    ask: Give an integer $n \ge 1$ for which none of $n + 1, \dots, n + 5$ is a sum of two squares. You need not work $n$ out. A formula is enough, or a system of congruences. Say why such an $n$ exists and why it does what it should.
+    answer: |-
+      Let $n + i \equiv q_i$ modulo $q_i^2$ with $q_i = 3, 7, 11, 19, 23$ for $i = 1, \dots, 5$. No two of the numbers $q_i^2$ have a common factor, so by the Chinese remainder theorem there is such an $n \ge 1$. The prime $q_i$ divides $n + i$, and $q_i^2$ does not. So a prime that is $3$ modulo $4$ occurs in $n + i$ exactly once, and $n + i$ is not a sum of two squares.
+
+      A small example with reasons is just as good. The smallest is $n = 74$: in $75 = 3 \cdot 5^2$, $76 = 2^2 \cdot 19$, $77 = 7 \cdot 11$, $78 = 2 \cdot 3 \cdot 13$ and the prime $79$ a prime that is $3$ modulo $4$ occurs exactly once.
+
+      There is a formula too: $n = \frac{m^2 - 1}4$ with the odd number $m = 3 \cdot 7 \cdot 11 \cdot 19$. Then $4(n + i) = m^2 + (4i - 1)$, and in $4i - 1 = 3, 7, 11, 15, 19$ one of the primes of $m$ occurs once. In $m^2$ it occurs twice, so in $4(n + i)$ exactly once, and so in $n + i$ too.
+    back:
+    - dev.nt.squares.next.fifteen-steps
+  - id: find-the-mistake
+    ask: '"Let $n = ab$ with positive integers $a, b$, and let $n$ be a sum of two squares. Then each prime that is $3$ modulo $4$ occurs in $n$ an even number of times. So it occurs in $a$ and in $b$ an even number of times. So $a$ and $b$ are sums of two squares." Find the mistake, show by an example that the claim is false, and add a condition on $a$ and $b$ under which it is true.'
+    answer: |-
+      The third sentence is wrong: an even number can be the sum of two odd ones. For example $9 = 3^2 + 0^2 = 3 \cdot 3$, and $3$ is not a sum of two squares.
+
+      It is true if $a$ and $b$ have no common prime factor. Then each prime occurs in only one of them, and there as often as in $n$. Other conditions are right too, for example that $a$ is a sum of two squares.
+    back:
+    - dev.nt.squares.which.three-comes-twice
+  second:
+  - id: without-three
+    title: Without three
+    ask: How many *positive* integers in a row can fail to be a sum of three squares? Does the longest case occur infinitely often?
+    answer: |-
+      Two at most, and this happens infinitely often.
+
+      *At most two.* The positive integers that fail are those of the form $4^a(8b + 7)$. If such a number is odd, it is $7$ modulo $8$, and if it is even, it is divisible by $4$. Among three integers in a row there are two even ones, which cannot both be divisible by $4$, or two odd ones, which cannot both be $7$ modulo $8$.
+
+      *Infinitely often.* Let $n = 128b + 111$ with $b \ge 0$. Then $n = 8(16b + 13) + 7$ and $n + 1 = 16(8b + 7)$. Both fail. The first pair of this kind is $111, 112$.
+    back:
+    - dev.nt.squares.three.a-line-through-a-sphere
+  - id: tilted-squares
+    title: Tilted squares
+    ask: On squared paper a square is drawn with its corners on crossings. It may be tilted. Which areas can it have? For a given integer $n \ge 1$, how many such squares have the area $n$, if two that differ only by a shift count as one?
+    answer: |-
+      Let one side lead $a$ to the right and $b$ up, where $a$ and $b$ may be negative. By Pythagoras the area is $a^2 + b^2$. Conversely each pair $(a, b) \ne (0, 0)$ gives a square, because the other sides are $(-b, a)$, $(-a, -b)$ and $(b, -a)$, with integers again. So the areas are exactly the positive sums of two squares: each prime that is $3$ modulo $4$ occurs in $n$ an even number of times.
+
+      If one goes round the square against the clock, each of its four sides can be the first. So each square belongs to exactly four of the ways to write $n$, and the number of squares is a quarter of the number of ways. This is the number of divisors of $n$ that are $1$ modulo $4$, minus the number of those that are $3$ modulo $4$. For $n = 25$ there are three.
+    back:
+    - dev.nt.squares.which.three-comes-twice
+    - dev.nt.squares.ways.twenty-four-points
+  - id: one-minus
+    title: One minus
+    ask: For which integers $n$, negative ones too, are there integers with $x^2 + y^2 - z^2 = n$? How many solutions are there?
+    answer: |-
+      For all $n$, and always infinitely many.
+
+      Choose any integer $x$ for which $n - x^2$ is odd, and write $n - x^2 = 2k + 1$. Then $(k + 1)^2 - k^2 = 2k + 1$, so $y = k + 1$ and $z = k$ give a solution. There are infinitely many such $x$.
+
+      None of the theorems on sums of squares is needed here. With this minus sign the question is easy, and seeing this was the task.
+    back: []

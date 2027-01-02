@@ -1,0 +1,11 @@
+follows: [dev.nt.squares.ways.twenty-four-points]
+size: days
+found: |-
+  The formula for the number of ways gives multiples of $4$ only, because four quarter turns around a crossing change nothing. To get $2027$ one has to destroy this symmetry and keep the formula. So one moves the centre by a fraction. After clearing denominators the crossings of the small circle become *some* of the crossings of a large one, namely those with the right remainders. With the denominator $3$ and $n = 25^k$ it is exactly one quarter of them.
+next:
+  ask: How many crossings lie on the circle around $\left(\frac13, 0\right)$ with the radius $\frac73$? And for which radii $\frac R3$ with a positive integer $R$ that is not divisible by $3$ is it exactly one?
+  answer: |-
+    The condition is $(3x - 1)^2 + (3y)^2 = 49$. Since $7$ is $3$ modulo $4$, the only ways are $(\pm7, 0)$ and $(0, \pm7)$. Here $3x - 1 = -7$ gives $x = -2$, and $3x - 1 = 7$ gives no integer. So it is exactly one, the crossing $(-2, 0)$.
+
+    In general $R^2$ is $1$ modulo $3$, so the count of the solution works as before: a quarter of the $r(R^2)$ ways is left. So it is exactly one if and only if $r(R^2) = 4$. Now $r(R^2)$ is $4$ times the product of the numbers $2a_p + 1$, where $p$ runs through the primes that are $1$ modulo $4$ and divide $R$, and $a_p$ is how often $p$ occurs in $R$. So it is exactly one if and only if no prime that is $1$ modulo $4$ divides $R$.
+origin: The theorem and both circles are due to Andrzej Schinzel. The words are ours.

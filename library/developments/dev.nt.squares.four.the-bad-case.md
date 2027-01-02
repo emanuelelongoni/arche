@@ -142,20 +142,48 @@ What would you take with you? Say it to yourself in a few words, and then compar
 
 ## Problems
 
+:::write forty-three proof | Forty-three
+$6^2 + 7^2 + 1^2 + 0^2 = 2 \cdot 43$. Do one step of the descent, and write $43$ as a sum of four squares.
++++
+Modulo $2$ the smallest remainders of $6, 7, 1, 0$ are $0, 1, 1, 0$, with the sum of squares $2 = 2 \cdot 1$. So the new multiple is $1$.
+
+Use the rule with $(a_1, a_2, a_3, a_4) = (6, 7, 1, 0)$ and $(b_1, b_2, b_3, b_4) = (0, -1, -1, 0)$:
+$$\begin{aligned}z_1 &= 0 + 7 + 1 - 0 = 8,\\ z_2 &= -6 + 0 + 0 - 0 = -6,\\ z_3 &= -6 - 0 + 0 + 0 = -6,\\ z_4 &= 0 - 7 + 1 + 0 = -6 .\end{aligned}$$
+Divide by $2$: $43 = 4^2 + 3^2 + 3^2 + 3^2$.
+
+(One may take $-1$ instead of $1$ as a remainder modulo $2$. Here this changes only the order and the signs.)
+:::
+
 :::write five-nonzero proof | Five squares, none of them zero
 Show that every integer $n > 169$ is a sum of five squares of *positive* integers. Use $169 = 13^2 = 12^2 + 5^2 = 12^2 + 4^2 + 3^2 = 10^2 + 8^2 + 2^2 + 1^2$.
-+++ hint
-Write $n - 169$ as a sum of four squares. How many of them are positive?
 +++
 $n - 169 > 0$ is a sum of four squares by the theorem, and at least one of them is positive. Leave out the zeros. Then $n - 169$ is a sum of one, two, three or four positive squares. Add $169$ as a sum of four, three, two or one positive squares. Together there are always five.
 :::
 
 :::write even-step proof | The separate step for even multiples
 Let $m$ be even and $mp = x_1^2 + x_2^2 + x_3^2 + x_4^2$. Show directly, without remainders modulo $m$, that $\frac m2p$ is a sum of four squares.
-+++ hint
-How many of the $x_j$ are odd? Then use $\left(\frac{x+y}2\right)^2 + \left(\frac{x-y}2\right)^2$.
 +++
 The sum is even, so an even number of the $x_j$ is odd. So one can order them in such a way that $x_1$ and $x_2$ are both even or both odd, and $x_3$ and $x_4$ too. Then $\frac{x_1 \pm x_2}2$ and $\frac{x_3 \pm x_4}2$ are integers, and the sum of their squares is $\frac{x_1^2 + x_2^2}2 + \frac{x_3^2 + x_4^2}2 = \frac m2p$.
 :::
 
 ::problem x.nt.counting-squares.two-doubled
+
+:::write three-y proof | The form $x^2 + 3y^2$
+Let $p > 3$ be a prime for which $-3$ is a square modulo $p$. Show that $p = x^2 + 3y^2$ with integers $x, y$.
++++
+Try the descent. [The rule for products holds for this form](/read/dev.nt.squares.descent.times-one-hundred-and-thirty), and one gets a beginning: choose $x$ with $x^2 \equiv -3$ and $|x| < \frac p2$. Then $x^2 + 3 \cdot 1^2 = mp$ with $0 < mp < \frac{p^2}4 + 3 < p^2$, so $1 \le m < p$.
+
+*One step.* Let $mp = x^2 + 3y^2$ with $1 < m < p$, and let $u, v$ be the smallest remainders of $x, y$ modulo $m$. Then $u^2 + 3v^2 = mm'$, and $mm' \le \frac{m^2}4 + 3\frac{m^2}4 = m^2$. As for four squares the estimate gives only $m' \le m$. So look at the bad case.
+
+If $m' = m$, then $u$ and $v$ are $\pm\frac m2$. So $x = \frac m2a$ and $y = \frac m2b$ with odd $a, b$. Modulo $4$ we have $a^2 + 3b^2 \equiv 1 + 3 \equiv 0$. So $x^2 + 3y^2 = \frac{m^2}4(a^2 + 3b^2)$ is a multiple of $m^2$, and $m$ divides $p$. This cannot be. If $m' = 0$, then $m$ divides $x$ and $y$, and again $m^2$ divides $mp$. So $1 \le m' < m$.
+
+The rule for products gives $(xu + 3yv)^2 + 3(xv - yu)^2 = m^2m'p$. Modulo $m$ the first number is $x^2 + 3y^2 \equiv 0$ and the second $xy - yx = 0$. So one can divide by $m^2$, and $m'p$ has the form. After finitely many steps the multiple is $1$.
+:::
+
+:::write four-nonzero proof | Four squares, none of them zero
+Every integer $n > 169$ is a sum of *five* squares of positive integers. Is there also a bound from which on *four* squares of positive integers are always enough?
++++
+To refute it one needs infinitely many numbers that fail. Single ones are easy to find: $8$, for example. But how does one get infinitely many, when large numbers usually have very many ways? One looks for numbers whose ways are all known, and they come from halving.
+
+*The answer is no.* All numbers $2 \cdot 4^k$ with $k \ge 0$ fail. For $2$ it is clear, since four positive squares add up to at least $4$. Let $k \ge 1$, and suppose that $2 \cdot 4^k = a^2 + b^2 + c^2 + d^2$ with positive integers. The sum is divisible by $8$. Odd squares are $1$ modulo $8$ and even ones $0$ or $4$. The number of odd entries is divisible by $4$, and four odd ones give $4$ modulo $8$. So all four are even. Halve them: then $2 \cdot 4^{k-1}$ is a sum of four squares of positive integers too. Going on, one comes down to $2$, and this cannot be.
+:::

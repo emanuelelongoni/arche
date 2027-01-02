@@ -201,6 +201,22 @@ What would you take with you? Say it to yourself in a few words, and then compar
 
 ## Problems
 
+:::write partners-nine proof | Two partners
+Let $u = 9$. Find the partner of $(k, l, x, e) = (2, 1, 1, 7)$ and of $(4, 1, 1, 5)$. For which of the two does one need a division?
++++
+$(2, 1, 1, 7)$: $7 = 4 \cdot 1 + 3$, so $t = 1$ and $e' = 3$. The partner is $(1, 2, 3, 1 + 2) = (1, 2, 3, 3)$, and $3 + 6 = 9$. Here a division was needed.
+
+$(4, 1, 1, 5)$: $5 < 8$, so $t = 0$. The partner is $(1, 4, 5, 1)$, and $5 + 4 = 9$. For the partner the condition is $5 < 2 \cdot 4$, and it holds.
+:::
+
+:::write a-million proof | A million
+In how many ways is $1\,000\,000$ a sum of four squares? Order and signs count.
++++
+$1\,000\,000 = 2^6 \cdot 5^6$. The divisors that are not multiples of $4$ are the divisors of $5^6$ and their doubles. The sum of the divisors of $5^6$ is $\frac{5^7 - 1}4 = 19531$. So there are $8 \cdot 3 \cdot 19531 = 468\,744$ ways.
+
+There are as many for $2 \cdot 5^6 = 31\,250$: from the first factor $2$ on, further ones change nothing.
+:::
+
 :::write prime-ways proof | Primes and four squares
 (a) Show that an integer $n \ge 2$ has at least $8(n + 1)$ ways, if it is odd. (b) For which odd $n$ are there exactly $8(n + 1)$?
 +++
@@ -209,12 +225,14 @@ What would you take with you? Say it to yourself in a few words, and then compar
 (b) Equality holds exactly if there are no other divisors, that is, if $n$ is an odd prime. *So counting quadruples can tell whether an odd number from $3$ on is prime.*
 :::
 
-:::write partners-nine proof | Two partners
-Let $u = 9$. Find the partner of $(k, l, x, e) = (2, 1, 1, 7)$ and of $(4, 1, 1, 5)$. For which of the two does one need a division?
-+++
-$(2, 1, 1, 7)$: $7 = 4 \cdot 1 + 3$, so $t = 1$ and $e' = 3$. The partner is $(1, 2, 3, 1 + 2) = (1, 2, 3, 3)$, and $3 + 6 = 9$. Here a division was needed.
-
-$(4, 1, 1, 5)$: $5 < 8$, so $t = 0$. The partner is $(1, 4, 5, 1)$, and $5 + 4 = 9$. The condition $5 < 8$ holds.
-:::
-
 ::problem x.nt.counting-squares.twenty-four
+
+:::write by-sixteen proof | Divisible by sixteen
+For $n = 1, \dots, 8$ the number of ways is $8, 24, 32, 24, 48, 96, 64, 24$. It is always divisible by $8$. For which $n \ge 1$ is it even divisible by $16$?
++++
+In the list it fails for $1, 2, 4, 8$. One could guess the powers of $2$. But $9$ has $8 \cdot 13 = 104$ ways, and this is not divisible by $16$ either. So the guess is wrong, and one has to look at the formula.
+
+*The answer:* for all $n$ except the squares and the doubles of squares.
+
+Write $n = 2^ku$ with odd $u$. The number of ways is $8\sigma(u)$ for $k = 0$ and $24\sigma(u)$ for $k \ge 1$. So it is divisible by $16$ exactly if $\sigma(u)$ is even. Now $\sigma(u)$ is a sum of odd numbers, one for each divisor of $u$. So it is odd exactly if $u$ has an odd number of divisors. The divisors come in pairs $d$ and $\frac ud$, and a divisor is its own partner exactly if $d^2 = u$. So $\sigma(u)$ is odd exactly if $u$ is a square. And $n = 2^ku$ with a square $u$ is a square for even $k$, and twice a square for odd $k$. Conversely, if $n$ is a square or twice a square, then each odd prime occurs in it an even number of times, and $u$ is a square.
+:::

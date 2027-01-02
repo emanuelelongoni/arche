@@ -14,6 +14,8 @@ import { Way } from "../../../components/Way";
 import { developments, readingOf } from "../../../lib/developments";
 import { againOf } from "../../../lib/hands";
 import { gathered, nextOf, placeOf, type Member, plan as plans } from "../../../lib/inquiries";
+import { hardAfter, practiceOf } from "../../../lib/problems";
+import "../../../components/study/practice.css";
 import { inline, md, plainText } from "../../../lib/render";
 import { movesIn } from "../../../lib/techniques";
 
@@ -44,6 +46,8 @@ export default async function Read({ params }: Props) {
   const place = placeOf(id);
   const next = place && nextOf(place.inquiry, place.member.handle);
   const back = `/map?at=${id}`;
+  const hard = hardAfter(id);
+  const together = place && practiceOf(place.inquiry.name) ? `/practice/${place.inquiry.name}` : null;
   const reading = dev && readingOf(dev);
   const certified =
     reading?.blocks.flatMap((b, i) =>
@@ -78,7 +82,22 @@ export default async function Read({ params }: Props) {
         )}
         {plan && <GatheredAtoms dev={plan} />}
         <Veil />
-        {reading && <Reading blocks={reading.blocks} id={id} again={againOf(id)} sections={reading.sections} />}
+        {reading && <Reading blocks={reading.blocks} id={id} again={againOf(id)} sections={reading.sections} exercises={!!together} />}
+        {dev && (hard.length > 0 || together) && (
+          <section className="more-wanted">
+            <h2>When you want more</h2>
+            {hard.map((h) => (
+              <p key={h.href}>
+                <Link href={h.href} prefetch={false} dangerouslySetInnerHTML={{ __html: h.title }} />. A problem. Nobody tells you how to begin.
+              </p>
+            ))}
+            {together && (
+              <p>
+                At the end of the path: <Link href={together}>all of it together</Link>, with mixed questions, problems and a paper.
+              </p>
+            )}
+          </section>
+        )}
         <ReadingBar text={place ? `${place.inquiry.name}/${place.member.handle}` : undefined} subject={place?.inquiry.tree} />
         {dev && <Moves moves={movesIn(id)} />}
         {next && (

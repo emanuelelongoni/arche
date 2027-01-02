@@ -166,12 +166,30 @@ $6 = \left(\frac73\right)^2 + \left(\frac23\right)^2 + \left(\frac13\right)^2$. 
 The nearest integer point is $(2, 1, 0)$. The difference is $\left(\frac13, -\frac13, \frac13\right)$, and the square of its length is $\frac13$. So the new denominator is $3 \cdot \frac13 = 1$. We have $y \cdot y - n = 5 - 6 = -1$, so $s' = -3$. The new point is $(2, 1, 0) - (1, -1, 1) = (1, 2, -1)$, and $6 = 1 + 4 + 1$.
 :::
 
+:::write seven-times proof | Seven times a square
+$2 = \left(\frac12\right)^2 + 7\left(\frac12\right)^2$. Is $2$ of the form $x^2 + 7y^2$ with integers too? Draw the line through $\left(\frac12, \frac12\right)$ and $(1, 0)$ and find the second point on the curve $x^2 + 7y^2 = 2$. What is different here?
++++
+No. For $y = 0$ one gets squares, and for $y \ne 0$ at least $7$.
+
+On the line the points are $(1, 0) + s\left(-\frac12, \frac12\right)$. Put this into the equation: $\left(1 - \frac s2\right)^2 + \frac{7s^2}4 = 2$, that is, $2s^2 - s - 1 = 0$. One solution is $s = 1$, so the other one is $-\frac12$. It gives the point $\left(\frac54, -\frac14\right)$. And $\frac{25}{16} + \frac7{16} = 2$.
+
+The line works as always, but the denominator has *grown* from $2$ to $4$. Here it is multiplied by the "distance" $x^2 + 7y^2$ of the two points, and this is $\frac14 + \frac74 = 2$. *Only if it is below $1$ can one be sure that the denominator falls.*
+:::
+
 :::write three-odd proof | Sums of three odd squares
 Which positive integers are sums of three squares of *odd* numbers?
-+++ hint
-What is such a sum modulo $8$?
 +++
 Exactly the numbers that are $3$ modulo $8$. An odd square is $1$ modulo $8$, so the sum is $3$ modulo $8$. Conversely such a number is not of the form $4^a(8b + 7)$, so it is a sum of three squares, and only $1 + 1 + 1$ gives $3$ modulo $8$ from the remainders $0, 1, 4$.
 :::
 
 ::problem x.nt.counting-squares.odd-numbers
+
+:::write exactly-2028 proof | Exactly 2028 points?
+On the circle $x^2 + y^2 = 3$ there is no point whose coordinates are both fractions. (Integers count as fractions.) Is there a positive integer $n$ for which the circle $x^2 + y^2 = n$ has exactly $2028$ such points?
++++
+With a point $(x, y)$ also $(-y, x)$, $(-x, -y)$ and $(y, -x)$ lie on the circle, so the number would have to be divisible by $4$. And $2028$ is. So symmetry does not answer the question. One needs a way to make new points from old ones, and the text has one: a line.
+
+*The answer is no.* If there is one such point, there are infinitely many. Let $P = (a, b)$ be one. Take a fraction $m$ and the line through $P$ with the slope $m$, the points $(a + s, b + ms)$. Put this into the equation: $(1 + m^2)s^2 + 2(a + bm)s = 0$. The solution $s = 0$ gives $P$. The other one is $s = -\frac{2(a + bm)}{1 + m^2}$, which is a fraction. So the second point has fractions as coordinates too. It is different from $P$ unless $a + bm = 0$, and this happens for at most one $m$, since $a$ and $b$ are not both $0$. Two different lines through $P$ have only $P$ in common, so different $m$ give different second points. There are infinitely many fractions $m$.
+
+*So such a circle has no point of this kind, or infinitely many.*
+:::

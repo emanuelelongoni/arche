@@ -1,0 +1,54 @@
+id: x.nt.counting-squares.through-2027.solution
+kind: solution
+cluster: nt-counting-squares
+status: draft
+title: A third of a large circle
+gist: Among the ways to write a power of five as a sum of two squares, one keeps those with the right remainders.
+body: |-
+  *The answer*
+
+  Yes, and there is one for each of the numbers $0, 1, 2, 3, \dots$
+
+  *The argument*
+
+  Let the crossings be the points with integer coordinates. For $n \ge 1$ let $r(n)$ be the number of pairs $(u, v)$ of integers with $u^2 + v^2 = n$. All divisors of $5^j$ are $1$ modulo $4$, and there are $j + 1$ of them. So $r(5^j) = 4(j + 1)$ by [[nt.q-series.two-squares]].
+
+  *Step 1.* For each $k \ge 0$ the circle around $\left(\frac13, 0\right)$ with the radius $\frac{5^k}3$ passes through exactly $2k + 1$ crossings. A crossing $(x, y)$ lies on it exactly if $(3x - 1)^2 + (3y)^2 = 5^{2k}$. So we count the pairs $(u, v)$ with $u^2 + v^2 = 5^{2k}$, where $u$ is $2$ modulo $3$ and $v$ is divisible by $3$. Altogether there are $r(5^{2k}) = 4(2k + 1)$ pairs. Modulo $3$ squares are $0$ or $1$, and $5^{2k} = 25^k$ is $1$. So exactly one of $u$ and $v$ is divisible by $3$. Exchanging $u$ and $v$ shows that in half of the pairs it is $v$. Among these $u$ is $1$ or $2$ modulo $3$, and $u \mapsto -u$ shows that each happens in half of them. So $2k + 1$ pairs are left.
+
+  *Step 2.* For each $k \ge 1$ the circle around $\left(\frac12, 0\right)$ with the radius $\frac12\sqrt{5^{k-1}}$ passes through exactly $2k$ crossings. A crossing $(x, y)$ lies on it exactly if $(2x - 1)^2 + (2y)^2 = 5^{k-1}$. So we count the pairs $(u, v)$ with $u^2 + v^2 = 5^{k-1}$, where $u$ is odd and $v$ is even. Altogether there are $r(5^{k-1}) = 4k$ pairs. The sum is odd, so exactly one of $u$ and $v$ is odd, and by exchanging them one sees that in half of the pairs it is $u$.
+
+  *Step 3.* Every integer $n \ge 0$ occurs. For odd $n$ take the first step with $k = \frac{n-1}2$, and for even $n \ge 2$ the second one with $k = \frac n2$. For $2027$ this is the radius $\frac13 \cdot 5^{1013}$. For $n = 0$ take a small circle that meets no crossing. $\blacksquare$
+source:
+  path: docs/proposals/problems/README.md
+  original: true
+references: []
+solves: x.nt.counting-squares.through-2027
+requires:
+- atom: nt.q-series.two-squares
+  capability: apply
+  reason: It gives the number of ways for a power of $5$.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Odd numbers
+  output: For each $k \ge 0$ the circle around $\left(\frac13, 0\right)$ with the radius $\frac{5^k}3$ passes through
+    exactly $2k + 1$ crossings.
+- id: s2
+  title: Even numbers
+  output: For each $k \ge 1$ the circle around $\left(\frac12, 0\right)$ with the radius $\frac12\sqrt{5^{k-1}}$ passes
+    through exactly $2k$ crossings.
+- id: s3
+  title: All numbers
+  output: Every integer $n \ge 0$ occurs.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The crossings are the points with integer coordinates.
+  used_in:
+  - s1
+  - s2

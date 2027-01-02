@@ -10,7 +10,7 @@ import { AnswerPlace, answering } from "./parts";
  * "answer:<id>", so the id must never change: that of the atom or reading, and "/" with a short
  * name where one of them asks several things or asks one with changing numbers.
  */
-export function Answer({ id, title, size = "proof", signs, question, name = "solution", unfolded = false }: { id: string; title: string; size?: Size; signs?: string[]; /** The question in words, only where it is made on the spot and cannot be found by its id. */ question?: string; name?: string; /** Whether the field is in sight from the start. */ unfolded?: boolean }) {
+export function Answer({ id, title, size = "proof", signs, question, name = "solution", unfolded = false, review = true }: { id: string; title: string; size?: Size; signs?: string[]; /** The question in words, only where it is made on the spot and cannot be found by its id. */ question?: string; name?: string; /** Whether the field is in sight from the start. */ unfolded?: boolean; /** Whether a review can be asked for here. */ review?: boolean }) {
   const [paper, change] = usePaper(`answer:${id}`, title);
   // The field, KaTeX and the rest are a third of all the scripts, and most answers on a page are never opened.
   const [times, open] = useState(unfolded ? 1 : 0);
@@ -25,7 +25,7 @@ export function Answer({ id, title, size = "proof", signs, question, name = "sol
       <summary onPointerEnter={answering} onFocus={answering}>
         {some ? `Your ${name}` : `Write your ${name}`}
       </summary>
-      {paper && times > 0 && <AnswerPlace.Show id={id} title={title} size={size} signs={signs} question={question} name={name} paper={paper} change={change} times={times} />}
+      {paper && times > 0 && <AnswerPlace.Show id={id} title={title} size={size} signs={signs} question={question} name={name} paper={paper} change={change} times={times} review={review} />}
     </details>
   );
 }

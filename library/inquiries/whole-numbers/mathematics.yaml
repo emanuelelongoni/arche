@@ -1,0 +1,166 @@
+# What the text states in its own words, for a certificate.
+- id: pell-power
+  place: 'Powers that come close, tasks why and odd'
+  claim: 'Let s_0 = 2, s_1 = 4, s_{n+2} = 4 s_{n+1} - s_n. Then s_n = (2+sqrt 3)^n + (2-sqrt 3)^n for all n >= 0, and for every n >= 1 the integer part of (2+sqrt 3)^n equals s_n - 1 and is odd.'
+  lean:
+    status: open
+- id: nines
+  place: 'Powers that come close, task nines'
+  claim: 'There is an integer m with m - 10^(-99) < (sqrt 2 + sqrt 3)^200 < m.'
+  lean:
+    status: open
+- id: halves
+  place: 'Companions, task halves'
+  claim: 'Let d be an odd integer that is not a square. Then (1+sqrt d)/2 (with either square root, complex if d < 0) is an algebraic integer iff d is congruent to 1 modulo 4.'
+  lean:
+    status: open
+- id: sums
+  place: 'Companions, law "Sums of powers"'
+  claim: 'Let f be a monic polynomial of degree n with integer coefficients and alpha_1, ..., alpha_n its complex roots with multiplicity. Then alpha_1^k + ... + alpha_n^k is an integer for every k >= 0.'
+  lean:
+    status: open
+- id: sums-prime
+  place: 'Companions, law "Primes in the sums"'
+  claim: 'With f and alpha_i as in the claim sums, and s_k the sum of the k-th powers: for every prime p, p divides s_p - s_1.'
+  lean:
+    status: open
+- id: cubic
+  place: 'Companions, task cubic'
+  claim: 'x^3 - x - 1 has exactly one real root rho, 1.3247 < rho < 1.3248, and the two other complex roots have absolute value 1/sqrt(rho) < 1. Their power sums satisfy s_0 = 3, s_1 = 0, s_2 = 2, s_{k+3} = s_{k+1} + s_k.'
+  lean:
+    status: open
+- id: perrin
+  place: 'Companions, after the law on primes'
+  claim: 'Let s_0 = 3, s_1 = 0, s_2 = 2, s_{k+3} = s_{k+1} + s_k. The smallest composite n >= 2 with n | s_n is 271441 = 521^2.'
+  lean:
+    status: open
+- id: product
+  place: 'Never small all round, law "Never small all round"'
+  claim: 'Let alpha be a nonzero algebraic integer and alpha_1, ..., alpha_n the complex roots of its minimal polynomial over Q. Then |alpha_1 ... alpha_n| >= 1.'
+  lean:
+    status: open
+- id: gap
+  place: 'Never small all round, task gap'
+  claim: 'For integers a, b, not both 0: |a + b sqrt 2| (|a| + |b| sqrt 2) >= 1.'
+  lean:
+    status: open
+- id: kronecker
+  place: 'Never small all round, law "All on the circle"'
+  claim: 'Let alpha be a nonzero algebraic integer such that all complex roots of its minimal polynomial over Q have absolute value at most 1. Then alpha^k = 1 for some k >= 1.'
+  lean:
+    status: open
+- id: turn
+  place: 'Never small all round, task turn'
+  claim: '((3+4i)/5)^k is not 1 for any k >= 1.'
+  lean:
+    status: open
+- id: two
+  place: 'Never small all round, law "Inside two"'
+  claim: 'Let alpha be an algebraic integer. All complex roots of its minimal polynomial over Q are real and lie in [-2, 2] iff alpha = 2 cos(2 pi r) for some rational number r.'
+  lean:
+    status: open
+- id: threehalves
+  place: 'Whoever comes near, task threehalves'
+  claim: 'For infinitely many n >= 1 the distance from (3/2)^n to the nearest integer is at least 1/5.'
+  lean:
+    status: open
+- id: pisot
+  place: 'Whoever comes near, law "Whoever comes near"'
+  claim: 'Let alpha > 1 be a real algebraic number such that the distance from alpha^n to the nearest integer tends to 0. Then alpha is an algebraic integer and every complex root of its minimal polynomial other than alpha has absolute value less than 1.'
+  lean:
+    status: open
+- id: pisot-back
+  place: 'Powers that come close and Whoever comes near'
+  claim: 'Let alpha > 1 be a real algebraic integer such that every complex root of its minimal polynomial other than alpha has absolute value less than 1. Then the distance from alpha^n to the nearest integer tends to 0.'
+  lean:
+    status: open
+- id: rim
+  place: 'Whoever comes near, task rim'
+  claim: 'Let alpha > 1 be a real algebraic integer such that every complex root of its minimal polynomial other than alpha has absolute value at most 1. Then for every eps > 0 there are infinitely many n such that the distance from alpha^n to the nearest integer is less than eps.'
+  lean:
+    status: open
+- id: salem
+  place: 'Whoever comes near, On the rim'
+  claim: 'x^4 - x^3 - x^2 - x + 1 is irreducible over Q. It has a real root alpha with 1.7220 < alpha < 1.7221, the root 1/alpha, and two non-real roots of absolute value 1.'
+  lean:
+    status: open
+- id: golden
+  place: 'Counting in the golden base, law "The golden base"'
+  claim: 'Let phi = (1+sqrt 5)/2. For all integers a, b with a + b phi > 0 there is a finite set S of integers, no two of them consecutive, such that a + b phi is the sum of phi^k for k in S.'
+  lean:
+    status: open
+- id: golden-two
+  place: 'Counting in the golden base, task circle'
+  claim: 'The only integers a, b with 0 <= a + b phi < 1 and -phi <= a + b(1-phi) <= 1, where phi = (1+sqrt 5)/2, are (0,0) and (-1,1).'
+  lean:
+    status: open
+- id: golden-fractions
+  place: 'Counting in the golden base, task half'
+  claim: 'Let phi = (1+sqrt 5)/2 and T(x) = phi x - floor(phi x) for 0 <= x < 1. For every rational x in [0,1) the sequence x, T(x), T(T(x)), ... is eventually periodic. For x = 1/2 one has T^3(x) = x with the digits floor(phi T^k(x)) equal to 0, 1, 0 for k = 0, 1, 2.'
+  lean:
+    status: open
+- id: unit
+  place: 'Rooms for families, task unit'
+  claim: 'Let alpha be an algebraic integer such that all complex roots of its minimal polynomial over Q are real and lie in [0, 1]. Then alpha is 0 or 1.'
+  lean:
+    status: open
+- id: chebyshev
+  place: 'Rooms for families, task polynomials'
+  claim: 'For each k >= 1 there is a monic polynomial C_k of degree k with integer coefficients such that C_k(z + 1/z) = z^k + 1/z^k for all complex z other than 0. For real x with |x| <= 2 one has |C_k(x)| <= 2.'
+  lean:
+    status: open
+- id: determinant
+  place: 'Rooms for families, task determinant'
+  claim: 'Let 0 < q < 1, n >= 1, m real, and let alpha_1, ..., alpha_n be real numbers in [m - 2q, m + 2q]. Then the determinant D of the n by n matrix with the entries alpha_i^k (k = 0, ..., n-1) satisfies |D| <= n! 2^(n-1) q^(n(n-1)/2).'
+  lean:
+    status: open
+- id: room
+  place: 'Rooms for families, law "A room shorter than four"'
+  claim: 'Let u < v be real numbers with v - u < 4. There are only finitely many algebraic integers alpha such that all complex roots of the minimal polynomial of alpha over Q are real and lie in [u, v].'
+  lean:
+    status: open
+- id: average
+  place: 'Rooms for families, task average'
+  claim: 'Let alpha be an algebraic integer such that all complex roots alpha_1, ..., alpha_n of its minimal polynomial over Q are real and positive. Then (alpha_1 + ... + alpha_n)/n >= 1, with equality only for alpha = 1.'
+  lean:
+    status: open
+- id: cosines
+  place: 'Rooms for families, task cosines'
+  claim: 'Let p be an odd prime. The numbers 4 cos^2(pi k/p) for 1 <= k <= (p-1)/2 are all the roots of the minimal polynomial over Q of 4 cos^2(pi/p), and their arithmetic mean is 2 - 2/(p-1).'
+  lean:
+    status: open
+- id: near-for-ever
+  place: 'Three halves, law "As near as you wish"'
+  claim: 'Let 0 < delta < 1/2. The set of real numbers alpha > 1 such that for every n >= 1 the distance from alpha^n to the nearest integer is at most delta is uncountable.'
+  lean:
+    status: open
+- id: mahler-one
+  place: 'Three halves, task mahler'
+  claim: 'Let Z be the set of real xi > 0 such that for every n >= 0 the fractional part of xi (3/2)^n is less than 1/2. For every integer m >= 0 at most one element of Z lies in [m, m+1).'
+  lean:
+    status: open
+- id: mahler-game
+  place: 'Three halves, task game'
+  claim: 'Let xi be in Z (as in mahler-one) and m_n the integer part of xi (3/2)^n. Then m_{n+1} = 3 m_n/2 if m_n is even and (3 m_n + 1)/2 if m_n is odd, there is no n with m_n and m_{n+1} both odd, and m_n is odd for infinitely many n.'
+  lean:
+    status: open
+- id: doubling
+  place: 'Your turn, task doubling'
+  claim: 'For every n >= 1 the smallest integer greater than (3+sqrt 5)^n is divisible by 2^n.'
+  lean:
+    status: open
+- id: field
+  place: 'Your turn, task field'
+  claim: 'Let d >= 2 be an integer that is not a square and a the integer part of sqrt d. Then the distance from (a + sqrt d)^n to the nearest integer tends to 0. For every n >= 1 there is an integer s with 0 < s - (3 + sqrt 7)^n < 1/2.'
+  lean:
+    status: open
+- id: product-fails
+  place: 'Your turn, task product'
+  claim: 'The distance from ((1+sqrt 5)/2 * (1+sqrt 2))^n to the nearest integer does not tend to 0.'
+  lean:
+    status: open
+- id: equal
+  place: 'Your turn, task equal'
+  claim: 'Let alpha be a nonzero algebraic integer and alpha_1, ..., alpha_n the complex roots of its minimal polynomial over Q. Then |alpha_1|^2 + ... + |alpha_n|^2 >= n, with equality iff alpha^k = 1 for some k >= 1.'
+  lean:
+    status: open

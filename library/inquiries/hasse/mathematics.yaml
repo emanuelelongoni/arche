@@ -1,0 +1,176 @@
+# What the text states in its own words, for a certificate.
+- id: rows
+  place: 'Panes of glass, rules'
+  claim: 'Say that nonzero integers a, b go together if there are integers x, y, z, not all 0, with z^2 = a x^2 + b y^2. Then (i) a, b go together iff b, a do; (ii) if a = m^2 with m nonzero then a goes together with every nonzero b; (iii) for every nonzero integer m, a and b go together iff m^2 a and b do.'
+  lean:
+    status: open
+- id: product
+  place: 'Panes of glass, law "Two yeses make a yes"'
+  claim: 'Let a, b, c be nonzero integers. If a and b go together and a and c go together, then a and bc go together. If a and b go together and a and c do not, then a and bc do not.'
+  lean:
+    status: open
+- id: table
+  place: 'Panes of glass, tasks threefive and nono, and the piece table'
+  claim: 'There are integers x, y, z, not all 0, with z^2 = 2x^2 + 7y^2. There are none for the pairs (a,b) = (3,5), (2,3), (2,5), (2,6), (3,2), (3,10), (2,15) in z^2 = a x^2 + b y^2.'
+  lean:
+    status: open
+- id: tidy-step
+  place: 'How a prime says no, task tidy'
+  claim: 'Let p be a prime and a'', b'', c nonzero integers with p not dividing c. Then p a'' x^2 + p b'' y^2 = c z^2 has an integer solution other than (0,0,0) iff a'' x^2 + b'' y^2 = p c z^2 has one.'
+  lean:
+    status: open
+- id: tidy
+  place: 'How a prime says no, task tidy'
+  claim: 'For all positive integers a, b, c there are positive squarefree pairwise coprime integers a'', b'', c'' such that a x^2 + b y^2 = c z^2 has an integer solution other than (0,0,0) iff a'' x^2 + b'' y^2 = c'' z^2 has one.'
+  lean:
+    status: open
+- id: objects-odd
+  place: 'How a prime says no, law "Where a prime can object"'
+  claim: 'Say that a prime p objects to a x^2 + b y^2 = c z^2 if there is e >= 1 such that for all integers x, y, z: p^e divides a x^2 + b y^2 - c z^2 only if p divides x, y and z. Let a, b, c be positive, squarefree and pairwise coprime, and p an odd prime. If p divides a, then p objects iff bc is not a square modulo p; if p divides b, iff ac is not a square modulo p; if p divides c, iff -ab is not a square modulo p. If p does not divide abc, p does not object.'
+  lean:
+    status: open
+- id: count
+  place: 'How a prime says no, task count'
+  claim: 'Let p be an odd prime and a, b, c integers not divisible by p. Then there are integers x, y with a x^2 + b y^2 congruent to c modulo p.'
+  lean:
+    status: open
+- id: nonsquares
+  place: 'How a prime says no, task cosets'
+  claim: 'Let p be an odd prime. If u and v are not squares modulo p, then uv is a square modulo p.'
+  lean:
+    status: open
+- id: odd-times
+  place: 'How a prime says no, after the piece squares'
+  claim: 'Let p be an odd prime, a an integer that is not a square modulo p (so p does not divide a), and b a nonzero integer. Then p objects to z^2 = a x^2 + b y^2 iff the exponent of p in b is odd.'
+  lean:
+    status: open
+- id: condition
+  place: 'Two in one drawer, task condition'
+  claim: 'Let a, b, c be positive, squarefree, pairwise coprime, such that no odd prime objects to a x^2 + b y^2 = c z^2. For each prime p dividing abc there is an integer m such that one of the following holds: for all integers x, y, z, y = m z mod p implies p | a x^2 + b y^2 - c z^2; or the same with z = m x; or the same with x = m y.'
+  lean:
+    status: open
+- id: identity
+  place: 'Two in one drawer, before the task rescue'
+  claim: 'For all integers a, b, x, y, z: a(xz+by)^2 + b(yz-ax)^2 = (z^2+ab)(a x^2 + b y^2).'
+  lean:
+    status: open
+- id: drawers
+  place: 'Two in one drawer, task counting'
+  claim: 'Let a, b, c be positive, squarefree, pairwise coprime, not all 1, such that no odd prime objects to a x^2 + b y^2 = c z^2. Then there are integers x, y, z, not all 0, with x^2 < bc, y^2 < ac, z^2 < ab and a x^2 + b y^2 - c z^2 equal to 0 or to abc.'
+  lean:
+    status: open
+- id: legendre
+  place: 'Two in one drawer, law "Nobody objects"'
+  claim: 'Let a, b, c be positive, squarefree, pairwise coprime integers such that no odd prime objects to a x^2 + b y^2 = c z^2. Then there are integers x, y, z, not all 0, with a x^2 + b y^2 = c z^2 and |z| < 2ab.'
+  lean:
+    status: open
+- id: fortysix
+  place: 'Two in one drawer, task stop, and Your turn, task neighbours'
+  claim: '39^2 = 46*1^2 + 59*5^2. There are no integers x, y, z, not all 0, with z^2 = 46 x^2 + 61 y^2.'
+  lean:
+    status: open
+- id: share-one
+  place: 'Two in one drawer, How full is the table?'
+  claim: 'Let p be an odd prime. Among the p^4 pairs (a,b) with 0 <= a, b < p^2 exactly p(p-1)^2 satisfy: (p | a, p^2 does not divide a, and b is not a square modulo p) or (p | b, p^2 does not divide b, and a is not a square modulo p). For positive integers a, b with this property p objects to z^2 = a x^2 + b y^2.'
+  lean:
+    status: open
+- id: empty
+  place: 'Two in one drawer, law "An emptier and emptier table"'
+  claim: 'Let T(N) be the number of pairs (a,b) with 1 <= a, b <= N that go together. Then T(N)/N^2 tends to 0 as N tends to infinity.'
+  lean:
+    status: open
+- id: counts
+  place: 'Two in one drawer, How full is the table?'
+  claim: 'With T(N) as before: T(15) = 112, T(100) = 3529, T(1000) = 209354.'
+  lean:
+    status: open
+- id: two-silent
+  place: 'Never just one, task silent'
+  claim: 'Let a, b, c be positive, squarefree, pairwise coprime integers such that no odd prime objects to a x^2 + b y^2 = c z^2. Then 2 does not object.'
+  lean:
+    status: open
+- id: two-at-pq
+  place: 'Never just one, task derive'
+  claim: 'Let p and q be two different odd primes. Then 2 objects to z^2 = p x^2 + q y^2 iff p and q are both congruent to 3 modulo 4.'
+  lean:
+    status: open
+- id: reciprocity-pairs
+  place: 'Never just one, task derive'
+  claim: 'Let p and q be two different odd primes. The number of those among the primes p, q, 2 that object to z^2 = p x^2 + q y^2 is even iff the law of quadratic reciprocity holds for p and q, that is: p is a square modulo q iff q is a square modulo p, except when both are 3 modulo 4, where exactly one of the two holds.'
+  lean:
+    status: open
+- id: half
+  place: 'Never just one, task half'
+  claim: 'Let p and q be two different primes, both congruent to 3 modulo 4. Then it is not true that p is a square modulo q and q is a square modulo p. (To be proved from Legendre''s theorem above and remainders modulo 4, without quadratic reciprocity.)'
+  lean:
+    status: open
+- id: examples
+  place: 'Never just one, tasks collect and build'
+  claim: 'Say that the size objects to z^2 = a x^2 + b y^2 if a and b are both negative. Exactly the following object: for (3,5): 3 and 5; (2,3): 2 and 3; (3,7): 2 and 7; (-1,-1): the size and 2; (6,10): nobody; (-6,-10): the size and 3; (5,7): 5 and 7; (-3,-1): the size and 3; (-3,-7): the size and 3.'
+  lean:
+    status: open
+- id: plane
+  place: 'Paper in space, task plane'
+  claim: 'Let k be a positive integer. There are perpendicular nonzero vectors v, w in Z^2 with |w|^2 = k |v|^2 iff k is a square.'
+  lean:
+    status: open
+- id: space
+  place: 'Paper in space, law "Paper in space"'
+  claim: 'Let k be a positive integer. There are perpendicular nonzero vectors v, w in Z^3 with |w|^2 = k |v|^2 iff k is a sum of three squares of integers.'
+  lean:
+    status: open
+- id: seven
+  place: 'Paper in space, task seven'
+  claim: 'Let k be congruent to 7 modulo 8. If x, y, z, n are integers and 8 divides x^2+y^2+z^2-k n^2, then x, y, z, n are all even. For every odd prime p and every e >= 1 there are integers x, y, z, n, not all divisible by p, with p^e | x^2+y^2+z^2-7n^2.'
+  lean:
+    status: open
+- id: four-five
+  place: 'Paper in space, task fourth'
+  claim: 'Let k be a positive integer. There are perpendicular nonzero v, w in Z^4 with |w|^2 = k |v|^2 iff there are such vectors in Z^3. For every positive integer k there are such vectors in Z^5.'
+  lean:
+    status: open
+- id: five
+  place: 'One more unknown, law "No odd prime forbids five"'
+  claim: 'Let a1, ..., a5 be nonzero integers and p an odd prime. For every e >= 1 there are integers x1, ..., x5, not all divisible by p, such that p^e divides a1 x1^2 + ... + a5 x5^2.'
+  lean:
+    status: open
+- id: only-three
+  place: 'One more unknown, task onlythree'
+  claim: 'If 9 divides x^2 + y^2 - 3z^2 - 21w^2 for integers x, y, z, w, then 3 divides all four. For every prime p other than 3 and every e >= 1 there are integers x, y, z, w, not all divisible by p, with p^e | x^2 + y^2 - 3z^2 - 21w^2.'
+  lean:
+    status: open
+- id: silence
+  place: 'One more unknown, law "Silence is enough"'
+  claim: 'Let n >= 2 and a1, ..., an nonzero integers, not all of the same sign, such that for every prime p and every e >= 1 there are integers x1, ..., xn, not all divisible by p, with p^e | a1 x1^2 + ... + an xn^2. Then there are integers x1, ..., xn, not all 0, with a1 x1^2 + ... + an xn^2 = 0. (A form of the library entry nt.quadratic.hasse-minkowski.)'
+  lean:
+    status: open
+- id: one
+  place: 'One more unknown, task one'
+  claim: 'Let a be a nonzero integer such that for every prime p and every e >= 1 there is an integer x with p^e | x^2 - a. Then a is a square.'
+  lean:
+    status: open
+- id: every
+  place: 'An objection that nobody makes, task everyone'
+  claim: 'For every positive integer n there is an integer x such that n divides (x^2-2)(x^2-17)(x^2-34). There is no rational x with (x^2-2)(x^2-17)(x^2-34) = 0.'
+  lean:
+    status: open
+- id: quartic
+  place: 'An objection that nobody makes, task quartic'
+  claim: 'There are no integers x, y, z, not all 0, with 2y^2 = x^4 - 17z^4.'
+  lean:
+    status: open
+- id: triangular
+  place: 'Your turn, task triangular'
+  claim: 'Let L be the set of all m e + n f with integers m, n, where e, f are vectors of length 1 in the plane at an angle of 60 degrees, and k a positive integer. There are perpendicular nonzero v, w in L with |w|^2 = k |v|^2 iff k = 3 t^2 for a rational number t, and this holds iff k = 3 s^2 for an integer s.'
+  lean:
+    status: open
+- id: sphere
+  place: 'Your turn, task sphere'
+  claim: 'There are no rational x, y, z with x^2+y^2+z^2 = 7, and infinitely many rational triples with x^2+y^2+7z^2 = 7.'
+  lean:
+    status: open
+- id: row
+  place: 'Your turn, task row'
+  claim: 'Let p be a prime congruent to 1 modulo 4 and q a prime other than p (q = 2 allowed). Then z^2 = p x^2 + q y^2 has an integer solution other than (0,0,0) iff q is a square modulo p.'
+  lean:
+    status: open

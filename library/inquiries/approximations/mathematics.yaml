@@ -1,0 +1,161 @@
+# What the text states in its own words, for a certificate.
+- id: distance-of-fractions
+  place: 'The law "Fractions keep their distance"'
+  claim: 'Let $a, c$ be integers and $b, d \ge 1$ integers with $\frac ab \ne \frac cd$. Then $\left|\frac ab - \frac cd\right| \ge \frac1{bd}$. Hence for every real $x$ and every integer $N \ge 1$ there is at most one rational number with a denominator at most $N$ whose distance from $x$ is less than $\frac1{2N^2}$.'
+  lean:
+    status: open
+- id: newspaper
+  place: 'Try friends'
+  claim: 'For $1 \le n \le 100$ there is an integer $k$ with $0.44185 \le \frac kn < 0.44195$ if and only if $n \in \{43, 86\}$. Then $\frac kn = \frac{19}{43}$.'
+  lean:
+    status: open
+- id: eleven
+  place: 'Try eleven'
+  claim: 'Let $1 \le n \le 90$ and let $k$ be an integer with $0.3635 \le \frac kn < 0.3645$. Then $11$ divides $n$.'
+  lean:
+    status: open
+- id: economy
+  place: 'Try economy'
+  claim: 'Every map from the set of rational numbers in $(0, 1)$ with a denominator at most $100$ to a set with $1000$ elements takes some value at least twice.'
+  lean:
+    status: open
+- id: mean-test
+  place: 'Try mean'
+  claim: 'There is no integer $s$ with $5.185 \le \frac s{28} < 5.195$. If $n \ge 100$, then for every real $u$ there is an integer $s$ with $u \le \frac sn < u + \frac1{100}$.'
+  lean:
+    status: open
+- id: half-of-all
+  place: 'After try mean'
+  claim: 'Exactly $50$ of the integers $n$ with $1 \le n \le 100$ have the property that no integer $s$ satisfies $5.185 \le \frac sn < 5.195$.'
+  lean:
+    status: open
+- id: simplest-fraction
+  place: 'The law "One fraction is the simplest", try whole, try turn'
+  claim: 'Let $I$ be an interval (an order-connected set) of positive real numbers that contains a rational number. Then there are integers $p, q \ge 1$ with $\frac pq \in I$ such that all integers $a, b \ge 1$ with $\frac ab \in I$ satisfy $a \ge p$ and $b \ge q$.'
+  lean:
+    status: open
+- id: simplest-examples
+  place: 'Try yourself, try neighbours'
+  claim: '(a) $\frac{19}{67} \in [0.2835, 0.2845)$, and every fraction $\frac ab$ in this interval with $a, b \ge 1$ has $b \ge 67$. (b) Let $m \ge 1$ be an integer. If $a, b \ge 1$ and $\frac1{m + 1} < \frac ab < \frac1m$, then $a \ge 2$ and $b \ge 2m + 1$, and $\frac2{2m + 1}$ lies in this interval. (c) If $a, b \ge 1$ and $\sqrt{m^2 + 1} < \frac ab < m + 1$, then $a \ge 2m + 1$ and $b \ge 2$, and $\frac{2m + 1}2$ lies in this interval.'
+  lean:
+    status: open
+- id: spare-digits
+  place: 'Try spare'
+  claim: 'There are at most $351$ integers $k$ with $0 \le k < 10^6$ for which some rational number $x \in [0, 1)$ with a denominator at most $26$ satisfies $\lfloor 10^6x \rfloor = k$. And $\lfloor 10^6 \cdot \frac7{26} \rfloor = 269230$.'
+  lean:
+    status: open
+- id: remainder-promise
+  place: 'The law "A remainder and a promise"'
+  claim: 'Let $M, N \ge 1$ be integers with $2N^2 < M$. Let $a, b, c, d$ be integers with $|a|, |c| \le N$ and $1 \le b, d \le N$, and let $r$ be an integer with $rb \equiv a$ and $rd \equiv c \pmod M$. Then $\frac ab = \frac cd$.'
+  lean:
+    status: open
+- id: euclid-stops
+  place: 'Try stop'
+  claim: 'Let $M, N, r$ be integers with $N \ge 1$, $2N^2 < M$ and $0 < r < M$. Put $(s_0, t_0) = (M, 0)$, $(s_1, t_1) = (r, 1)$ and $(s_{i+1}, t_{i+1}) = (s_{i-1}, t_{i-1}) - c_i(s_i, t_i)$ with $c_i = \lfloor s_{i-1}/s_i \rfloor$ as long as $s_i \ne 0$. Let $j$ be the smallest index with $s_j \le N$. If $a, b$ are coprime integers with $|a| \le N$, $1 \le b \le N$ and $rb \equiv a \pmod M$, then $(a, b) = (s_j, t_j)$ or $(a, b) = (-s_j, -t_j)$.'
+  lean:
+    status: open
+- id: hidden-remainders
+  place: 'Try hidden'
+  claim: 'Modulo $1009$ we have $78 \cdot 13 \equiv 5$, $655 \cdot 20 \equiv -17$ and $97 \cdot 21 \equiv 19$. These are the only coprime pairs $(b, a)$ with $1 \le b \le 22$, $|a| \le 22$ and $rb \equiv a$ for $r = 78, 655, 97$.'
+  lean:
+    status: open
+- id: chance-remainders
+  place: 'Try chance'
+  claim: 'More than $5900$ and fewer than $6050$ of the remainders $r$ with $0 \le r < 10007$ have the form $rb \equiv a \pmod{10007}$ with $|a| \le 70$ and $1 \le b \le 70$.'
+  lean:
+    status: open
+- id: divide-by-three
+  place: 'Try why, try notmultiple'
+  claim: 'For an integer $n$ with $0 \le n < 10^5$ let $r$ be the remainder of $66667n$ modulo $10^5$. If $n = 3k$, then $r = k$. And $3$ divides $n$ if and only if $r \le 33333$.'
+  lean:
+    status: open
+- id: doubling
+  place: 'Try double'
+  claim: 'In every commutative ring $1 - a\,x(2 - ax) = (1 - ax)^2$. Hence, if $a, x$ are integers and $10^k$ divides $1 - ax$, then $10^{2k}$ divides $1 - a\,x(2 - ax)$.'
+  lean:
+    status: open
+- id: near-last-digits
+  place: 'Try same'
+  claim: 'Let $p$ be a prime, $N, k \ge 1$, and let $a, b, c, d$ be integers with $|a|, |c| \le N$, $1 \le b, d \le N$, $p \nmid b$, $p \nmid d$ and $2N^2 < p^k$. If $p^k$ divides $ad - bc$, then $\frac ab = \frac cd$. And if $\frac ab \neq \frac cd$, the exponent of $p$ in $\frac ab - \frac cd$ is the exponent of $p$ in $ad - bc$.'
+  lean:
+    status: open
+- id: root-coefficients
+  place: 'Try coefficients, try rest'
+  claim: 'Let $b_0 = 1$, $b_1 = \frac12$ and $2b_m = -\sum_{i=1}^{m-1} b_ib_{m-i}$ for $m \ge 2$. Then for every $n \ge 0$: the denominator of $b_n$ is a power of $2$; $\sum_{i=1}^n |b_i| \le 1$; and for $n \ge 1$ the polynomial $S_n = \sum_{i=0}^n b_iX^i$ satisfies $S_n^2 = 1 + X + \sum_{m=n+1}^{2n} c_mX^m$, where all $c_m$ have powers of $2$ as denominators and $\sum |c_m| \le 1$.'
+  lean:
+    status: open
+- id: two-homes
+  place: 'The law "One list, two homes"'
+  claim: 'With $S_n$ as in the claim root-coefficients, $x = \frac79$ and $n \ge 1$: $\left|S_n(x) - \frac43\right| \le \left(\frac79\right)^{n+1}$, and the $7$-adic valuation of $S_n(x) + \frac43$ is at least $n + 1$. The $7$-adic valuation of $S_n(x) - \frac43$ is $0$.'
+  lean:
+    status: open
+- id: two-homes-every-prime
+  place: 'Try everyprime, try five'
+  claim: 'Let $p$ be an odd prime, $k \ge 1$, $a = \frac{p^k + 1}2$, $b = \frac{p^k - 1}2$ and $x = \frac{p^k}{b^2}$, and let $x < 1$. Then $1 + x = \frac{a^2}{b^2}$, the real sequence $S_n(x)$ converges to $\frac ab$, and the $p$-adic valuation of $S_n(x) + \frac ab$ is at least $n + 1$ for every $n \ge 1$. For every odd $p$ there is a $k$ with $x < 1$.'
+  lean:
+    status: open
+- id: one-home
+  place: 'Try geometric'
+  claim: 'Let $x \ne 1$ be rational. Then $(1 + x + \dots + x^n) - \frac1{1 - x} = -\frac{x^{n+1}}{1 - x}$ for all $n \ge 0$.'
+  lean:
+    status: open
+- id: nested-roots
+  place: 'Try nested, try one'
+  claim: '$x = \sqrt2 + \sqrt3$ satisfies $(x^2 - 5)^2 = 24$. And $\sqrt[3]{\sqrt5 + 2} - \sqrt[3]{\sqrt5 - 2} = 1$.'
+  lean:
+    status: open
+- id: pigeons-quadratic
+  place: 'Try pigeons'
+  claim: 'For every real $x$ with $0 \le x \le 1$ there are integers $a, b, c$, not all $0$, with $|a|, |b|, |c| \le 20$ and $|ax^2 + bx + c| < \frac1{150}$.'
+  lean:
+    status: open
+- id: quadratic-distance
+  place: 'The law "Solutions keep their distance", try resultant, try finishlaw'
+  claim: 'Let $H \ge 1$ be an integer and $\alpha \ne \beta$ irrational numbers in $(0, 1)$. Let $a, b, c, u, v, w$ be integers of absolute value at most $H$, $a \ne 0$, $u \ne 0$, with $a\alpha^2 + b\alpha + c = 0$ and $u\beta^2 + v\beta + w = 0$. Then $|\alpha - \beta| \ge \frac1{21H^4}$.'
+  lean:
+    status: open
+- id: pi-sum
+  place: 'Try plouffe'
+  claim: '$\pi = \sum_{k=0}^\infty \frac1{16^k}\left(\frac4{8k + 1} - \frac2{8k + 4} - \frac1{8k + 5} - \frac1{8k + 6}\right)$.'
+  lean:
+    status: open
+- id: four-roots
+  place: 'The law "Four roots", try fourroots'
+  claim: 'Let $N \ge 1$ and let $a, b, c, d$ be integers from $1$ to $N$ with $\sqrt a + \sqrt b \ne \sqrt c + \sqrt d$. Then $|\sqrt a + \sqrt b - \sqrt c - \sqrt d| \ge \frac1{384\,N^3\sqrt N}$.'
+  lean:
+    status: open
+- id: no-first-digit
+  place: 'Try thirds'
+  claim: 'For $k \ge 0$ let $u = 0.33\dots3$ and $v = 0.66\dots6$ be the decimal fractions with $k$ digits after the point. Then $u + v = 1 - 10^{-k}$, and $u + v + \frac4{10^{k+1}} + \frac7{10^{k+1}} = 1 + 10^{-k-1}$.'
+  lean:
+    status: open
+- id: signed-names
+  place: 'Try names'
+  claim: 'For every real $x$ with $|x| \le \frac12$ there are integers $x_1, x_2, \dots$ from $-5$ to $5$ with $x = \sum_{i \ge 1} x_i10^{-i}$.'
+  lean:
+    status: open
+- id: signed-addition
+  place: 'The law "Adding from the left", try carry'
+  claim: 'For integers $s$ with $|s| \le 12$ put $t(s) = 1$ if $s \ge 6$, $t(s) = -1$ if $s \le -6$, and $t(s) = 0$ otherwise. Let $x_i, y_i$ $(i \ge 1)$ be integers from $-6$ to $6$, $s_i = x_i + y_i$, and $z_i = s_i - 10t(s_i) + t(s_{i+1})$. Then $|z_i| \le 6$ for all $i$, and $\sum_{i \ge 1} x_i10^{-i} + \sum_{i \ge 1} y_i10^{-i} = t(s_1) + \sum_{i \ge 1} z_i10^{-i}$.'
+  lean:
+    status: open
+- id: no-question
+  place: 'Try questions'
+  claim: 'Let $D$ be the set of all sequences of integers from $-6$ to $6$ with $v(d) = \sum_{i \ge 1} d_i10^{-i} \in [-\frac12, \frac12]$. Let $f \colon D \to \{0, 1\}$ be a function such that for each $d \in D$ there is a $k$ with $f(e) = f(d)$ for all $e \in D$ that agree with $d$ in the first $k$ places, and such that $f(d) = f(e)$ whenever $v(d) = v(e)$. Then $f$ is constant.'
+  lean:
+    status: open
+- id: four-fifths
+  place: 'Try eighty'
+  claim: 'Let $k \ge 2$ and let $a \ge 0$, $b \ge 1$ be integers. It is impossible that $\frac ab < \frac{k - 1}k < \frac{a + 1}{b + 1}$. If $p, q$ are coprime integers with $0 < p < q - 1$, then there are integers $0 \le a < b$ with $\frac ab < \frac pq < \frac{a + 1}{b + 1}$.'
+  lean:
+    status: open
+- id: two-neighbours
+  place: 'Try twosevenths'
+  claim: 'Let $a, b$ be coprime integers with $|a| \le 700$ and $1 \le b \le 700$. If $142857\,b \equiv a \pmod{10^6}$, then $(a, b) = (-1, 7)$. If $142858\,b \equiv a \pmod{10^6}$, then $(a, b) = (6, 7)$.'
+  lean:
+    status: open
+- id: ten-by-ten
+  place: 'Try lengths'
+  claim: '(a) For all real $x, y$ there are integers $a, b, c$ with $|a|, |b| \le 10$, $(a, b) \ne (0, 0)$ and $|ax + by - c| \le \frac1{121}$. (b) If $a, b, c$ are integers with $a\log_{10}3 + b\log_{10}4 = c$, then $a = b = c = 0$.'
+  lean:
+    status: open

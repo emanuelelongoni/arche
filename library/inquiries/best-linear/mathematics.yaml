@@ -1,0 +1,81 @@
+# What the text states in its own words and no atom was found to hold.
+- id: distance
+  place: 'The law "How a distance changes", try tower'
+  claim: 'Let $v$ be a vector of the Euclidean plane with $r = |v| > 0$, and $u = v/r$. For every vector $h$ we have $|v + h| \ge r + u\cdot h$. If $|h| \le \frac r2$, then $|v + h| \le r + u\cdot h + \frac{|h|^2}r$.'
+  lean: { status: open }
+- id: only-one-derivative-of-the-sheet
+  place: 'Try arrows'
+  claim: 'For $F(x, y) = \left(x + \frac14\sin 2y, y + \frac15x^2\right)$ and all real $a, b, h, k$ the vector $F(a + h, b + k) - F(a, b) - h\left(1, \frac25a\right) - k\left(\frac12\cos 2b, 1\right)$ has Euclidean length at most $\frac12(h^2 + k^2)$.'
+  lean: { status: open }
+- id: ellipse
+  place: 'Try whisper'
+  claim: 'Let $A \ne B$ and $P$ be points of the Euclidean plane, $P$ not on the segment from $A$ to $B$, and $u = \frac{P - A}{|P - A|}$, $v = \frac{P - B}{|P - B|}$. Let $\gamma$ be a map from an open interval round $0$ to the plane with $\gamma(0) = P$, differentiable at $0$ with $\gamma''(0) = w$ (first derivative, $w$ a vector), such that $|\gamma(t) - A| + |\gamma(t) - B|$ is constant. Then $w\cdot(u + v) = 0$ and $u + v \ne 0$. Also the reflection $x \mapsto x - 2\frac{x\cdot(u + v)}{|u + v|^2}(u + v)$ takes $u$ to $-v$.'
+  lean: { status: open }
+- id: best-place
+  place: 'The law "The best place", tries three and best'
+  claim: 'Let $a_1, \dots, a_n$ be points of the Euclidean plane, not necessarily different, and $P$ a point different from all of them. Then $\sum|P - a_i| \le \sum|Q - a_i|$ for all points $Q$ if and only if $\sum\frac{P - a_i}{|P - a_i|} = 0$. If $n = 3$ and this sum is $0$, any two different summands have the inner product $-\frac12$.'
+  lean: { status: open }
+- id: equal-numbers
+  place: 'Try snell'
+  claim: 'Let $n \ge 1$, let $d_1, \dots, d_n > 0$, $v_1, \dots, v_n > 0$ and $x_0, x_n$ be real numbers. Suppose that $T(x_1, \dots, x_{n-1}) = \sum_{i=1}^n\frac1{v_i}\sqrt{(x_i - x_{i-1})^2 + d_i^2}$ is smallest at some point. Then at this point the numbers $\frac{x_i - x_{i-1}}{v_i\sqrt{(x_i - x_{i-1})^2 + d_i^2}}$, $i = 1, \dots, n$, are all equal.'
+  lean: { status: open }
+- id: string-on-a-vase
+  place: 'The law "The string on a vase", tries eta and constant'
+  claim: 'Let $\ell > 0$, let $r, m$ and $\theta$ be real functions on $[0, \ell]$ with continuous first derivatives (at the ends one-sided), with $r > 0$ and $r^2\theta''^2 + m''^2 = 1$ everywhere (here $\theta''$ and $m''$ are written for the first derivatives). Suppose that for every function $\eta$ on $[0, \ell]$ with a continuous first derivative and $\eta(0) = \eta(\ell) = 0$ and all real $\varepsilon$ the integral $\int_0^\ell\sqrt{r^2(\theta_1 + \varepsilon\eta_1)^2 + m_1^2}\,ds$ is at least $\ell$, where the index $1$ stands for the first derivative. Then $r^2\theta_1$ is constant on $[0, \ell]$.'
+  lean: { status: open }
+- id: peel
+  place: 'Try corners'
+  claim: 'Let $K$ be a convex polygon in the plane with nonempty interior, $A$ its area and $L$ the sum of the lengths of its sides. For every $t \ge 0$ the set of all points at distance at most $t$ from $K$ has the area $A + Lt + \pi t^2$.'
+  lean: { status: open }
+- id: bricks
+  place: 'The law "Roots of areas (Brunn, Minkowski)", tries bricks and wall'
+  claim: 'Let $K$ and $M$ each be a union of finitely many, at least one, closed rectangles with positive sides parallel to the axes, any two of the same union with disjoint interiors. Then the areas satisfy $\sqrt{|K + M|} \ge \sqrt{|K|} + \sqrt{|M|}$, where $K + M$ is the set of all sums.'
+  lean: { status: open }
+- id: fence
+  place: 'Try fence'
+  claim: 'If a convex polygon with nonempty interior has the area $A$ and sides whose lengths add up to $L$, then $L^2 \ge 4\pi A$.'
+  lean: { status: open }
+- id: moving-zero
+  place: 'The law "How a zero moves", tries rootmove and sign'
+  claim: 'Let $p$ and $q$ be real polynomials and $r$ a real number with $p(r) = 0$ and $p''(r) \ne 0$ (first derivative). There is an open interval $I$ containing $r$ and a $\delta_0 > 0$ such that for $|\delta| < \delta_0$ the polynomial $p + \delta q$ has exactly one zero $z(\delta)$ in $I$, and $\frac{z(\delta) - r}\delta \to -\frac{q(r)}{p''(r)}$ as $\delta \to 0$, $\delta \ne 0$.'
+  lean: { status: open }
+- id: wilkinson-speeds
+  place: 'Try who'
+  claim: 'For $r = 1, \dots, 20$ let $s(r) = \frac{r^{19}}{(r - 1)!\,(20 - r)!}$. Then $s(r) \le s(16)$ for all $r$, $s(16) > 2\,400\,000\,000$, $s(r) < 10^{-5}$ for $r \le 3$, and $s(r) > 300\,000\,000$ exactly for $13 \le r \le 19$. Moreover $s(r) = \frac{r^{19}}{|p''(r)|}$ for $p = \prod_{k=1}^{20}(x - k)$ (first derivative).'
+  lean: { status: open }
+- id: zeros-to-coefficients
+  place: 'Try collide'
+  claim: 'Let $r_1, \dots, r_n$ be real or complex numbers, $n \ge 1$, and $P_i = \prod_{j \ne i}(x - r_j)$. The linear map $(h_1, \dots, h_n) \mapsto -\sum h_iP_i$ to the polynomials of degree at most $n - 1$ is bijective if and only if the numbers $r_i$ are pairwise different.'
+  lean: { status: open }
+- id: only-turned
+  place: 'The law "Turned everywhere, turned by the same", try letters'
+  claim: 'Let $U$ be an open disc of the Euclidean plane and $F: U \to \mathbb R^2$ twice continuously differentiable. If $|DF(x)h| = |h|$ for all $x \in U$ and all vectors $h$, then $DF$ is constant and $|F(x) - F(y)| = |x - y|$ for all $x, y \in U$.'
+  lean: { status: open }
+- id: zigzag
+  place: 'Try zigzag'
+  claim: 'For every $n \ge 1$ there is a continuous map $F$ of the unit square $[0, 1]^2$ to the plane whose image is contained in a square with the side $\frac1n$, and which has at every point of the open unit square outside of finitely many lines a derivative that keeps the length of every vector.'
+  lean: { status: open }
+- id: nearest-point
+  place: 'The law "Whoever moves least does not matter", try envelope'
+  claim: 'Let $E$ be a nonempty compact subset of the Euclidean plane, $P \notin E$, and suppose that exactly one point $N$ of $E$ has the least distance $d(P)$ from $P$. Then the function $d$, the distance to $E$, is differentiable at $P$, and its derivative is $h \mapsto \frac{P - N}{|P - N|}\cdot h$.'
+  lean: { status: open }
+- id: ridge
+  place: 'Try ridge'
+  claim: 'Let $E$ be a nonempty compact subset of the Euclidean plane and $P \notin E$. If two different points of $E$ have the least distance from $P$, then the distance to $E$ is not differentiable at $P$.'
+  lean: { status: open }
+- id: best-at-a-house
+  place: 'Try attown'
+  claim: 'Let $A, B, C$ be points of the Euclidean plane with $B \ne A$ and $C \ne A$. Then $|A - B| + |A - C| \le |Q - A| + |Q - B| + |Q - C|$ for all points $Q$ if and only if $\frac{(B - A)\cdot(C - A)}{|B - A||C - A|} \le -\frac12$.'
+  lean: { status: open }
+- id: four-rods
+  place: 'Try rods'
+  claim: 'Let $a, b, c, d > 0$, let $J$ be an open interval of positive numbers $e$ and $\alpha, \gamma: J \to (0, \pi)$ with $e^2 = a^2 + b^2 - 2ab\cos\alpha(e) = c^2 + d^2 - 2cd\cos\gamma(e)$. If $\frac12ab\sin\alpha(e) + \frac12cd\sin\gamma(e)$ has a largest value on $J$ at $e_0$, then $\alpha(e_0) + \gamma(e_0) = \pi$.'
+  lean: { status: open }
+- id: directions-only
+  place: 'Try stretch'
+  claim: 'Let $f: \mathbb R^2 \to \mathbb R$ satisfy $f(tx) = tf(x)$ for all $x$ and all real $t$. If $f$ is differentiable at $0$, it is linear. The function $f(x, y) = \frac{x^3}{x^2 + y^2}$ for $(x, y) \ne 0$, $f(0, 0) = 0$, satisfies the condition and is not differentiable at $0$.'
+  lean: { status: open }
+- id: tree-height
+  place: 'Try height'
+  claim: 'Let $H > 0$. For $0 < \alpha < \frac\pi2$ and $d = \frac{H\cos\alpha}{\sin\alpha}$ the function $x \mapsto d\tan x$ has at $\alpha$ the derivative $\frac{2H}{\sin 2\alpha}$, and this is at least $2H$, with equality only for $\alpha = \frac\pi4$.'
+  lean: { status: open }

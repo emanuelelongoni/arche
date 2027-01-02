@@ -1,0 +1,113 @@
+# What the text states in its own words and no atom was found to hold.
+- id: string-two-nails
+  place: 'Two nails, try hangs; What the loop forgets, law A string that holds'
+  claim: 'In the free group on $l, r$ the word $lrl^{-1}r^{-1}$ is not $1$, but it becomes $1$ if $l$ is replaced by $1$, and also if $r$ is replaced by $1$.'
+  lean: { status: open }
+- id: string-n-nails
+  place: 'Two nails, try three'
+  claim: 'Call a word in the free group on $n$ letters good if it is not $1$ but becomes $1$ whenever any single letter is replaced by $1$. For $n = 3$ there is a good word with $10$ letters, and for each $n = 2^m$ with $m \ge 1$ there is a good word with $n^2$ letters, where letters and their inverses count.'
+  lean: { status: open }
+- id: string-two-of-three
+  place: 'Your turn, try twoofthree'
+  claim: 'In the free group on $a, b, c$ the word $abca^{-1}b^{-1}c^{-1}$ is not $1$. It is not $1$ if any single letter is replaced by $1$, and it is $1$ if any two letters are replaced by $1$.'
+  lean: { status: open }
+- id: power-trips
+  place: 'The one that charges, tries powers and general'
+  claim: 'For a whole number $k$ and each $r > 0$, the integral of $z^k$ once counterclockwise round the circle $|z| = r$ is $2\pi i$ if $k = -1$ and $0$ otherwise.'
+  lean: { status: open }
+- id: simple-residue
+  place: 'The one that charges, try simple'
+  claim: 'Let $p, q$ be holomorphic near $a$ with $q(a) = 0$ and $q''(a) \ne 0$. Then $\frac{p(z)}{q(z)} - \frac{p(a)}{q''(a)}\cdot\frac1{z - a}$, defined near $a$ for $z \ne a$, can be continued to a function holomorphic near $a$.'
+  lean: { status: open }
+- id: all-residues-cancel
+  place: 'All round everything, law Nothing outside'
+  claim: 'Let $P$ be a complex polynomial of degree $n \ge 2$ with leading coefficient $c$ and $n$ different roots, and let $Q$ be a polynomial. If $\deg Q \le n - 2$, then $\sum_{P(a) = 0}\frac{Q(a)}{P''(a)} = 0$. If $\deg Q = n - 1$ and $Q$ has the leading coefficient $b$, the sum is $\frac bc$.'
+  lean: { status: open }
+- id: three-numbers
+  place: 'All round everything, try game'
+  claim: 'For three different complex numbers $a, b, c$ and $S_k = \frac{a^k}{(a-b)(a-c)} + \frac{b^k}{(b-a)(b-c)} + \frac{c^k}{(c-a)(c-b)}$ we have $S_0 = S_1 = 0$, $S_2 = 1$ and $S_3 = a + b + c$.'
+  lean: { status: open }
+- id: reciprocal-roots
+  place: 'All round everything, try reciprocal'
+  claim: 'Let $P$ be a monic complex polynomial of degree $n \ge 1$ with $n$ different roots, none of them $0$. Then $\sum_{P(a) = 0}\frac1{a\,P''(a)} = -\frac1{P(0)}$.'
+  lean: { status: open }
+- id: races-recursion
+  place: 'Horses that arrive together, try count'
+  claim: 'Let $a_n$ be the number of ways to arrange $n$ different things in a row of nonempty groups (ordered partitions of a set with $n$ elements), with $a_0 = 1$. Then $a_n = \sum_{k=1}^n\binom nk a_{n-k}$ for $n \ge 1$, and $a_3 = 13$, $a_4 = 75$.'
+  lean: { status: open }
+- id: races-function
+  place: 'Horses that arrive together, try exponential'
+  claim: 'With $a_0 = 1$ and $a_n = \sum_{k=1}^n\binom nk a_{n-k}$ for $n \ge 1$ we have $\frac{a_n}{n!} \le 2^n$, and $\sum_{n \ge 0}\frac{a_n}{n!}z^n = \frac1{2 - e^z}$ for all complex $z$ with $|z| < \frac12$.'
+  lean: { status: open }
+- id: races-poles
+  place: 'Horses that arrive together, law Results of a race'
+  claim: 'With the same $a_n$ we have $a_n = \frac{n!}2\sum_{k \in \mathbb Z}\frac1{(\ln 2 + 2\pi ik)^{n+1}}$ for each $n \ge 1$, and the series converges absolutely.'
+  lean: { status: open }
+- id: races-rounding
+  place: 'Horses that arrive together, try exact'
+  claim: 'With the same $a_n$ we have $\left|a_n - \frac{n!}{2(\ln 2)^{n+1}}\right| < \frac12$ for all whole $n$ with $1 \le n \le 15$.'
+  lean: { status: open }
+- id: shower-border
+  place: 'The shower, try swing'
+  claim: 'The function $x(t) = \cos(\frac\pi2t)$ satisfies $x''(t) = -\frac\pi2x(t - 1)$ for all real $t$.'
+  lean: { status: open }
+- id: shower-zeros
+  place: 'The shower, try characteristic'
+  claim: 'Let $0 < k < \frac\pi2$ and $z \in \mathbb C$ with $z + ke^{-z} = 0$. Then the real part of $z$ is negative.'
+  lean: { status: open }
+- id: shower-calm
+  place: 'The shower, law A calm shower, first part'
+  claim: 'Let $0 < k < \frac\pi2$. Let $x: [-1, \infty) \to \mathbb R$ be continuous, and let $x$ be differentiable at each $t > 0$ with $x''(t) = -k\,x(t - 1)$. Then $x(t) \to 0$ for $t \to \infty$.'
+  lean: { status: open }
+- id: shower-grows
+  place: 'The shower, law A calm shower, second part'
+  claim: 'For each $k > \frac\pi2$ there are real $u > 0$ and $v$ with $\frac\pi2 < v < \pi$ such that $z = u + iv$ satisfies $z + ke^{-z} = 0$. The function $x(t) = e^{ut}\cos(vt)$ then satisfies $x''(t) = -k\,x(t - 1)$ for all real $t$ and is unbounded on $[0, \infty)$.'
+  lean: { status: open }
+- id: shower-no-swing
+  place: 'Your turn, try noswing'
+  claim: 'For $k > 0$ there is a real $u$ with $u + ke^{-u} = 0$ if and only if $k \le \frac1e$.'
+  lean: { status: open }
+- id: zeta-converges
+  place: 'Dots in a polygon, try firstzeta'
+  claim: 'Let $\Lambda = \{m + ni: m, n \in \mathbb Z\}$. For each $z \in \mathbb C \setminus \Lambda$ the series $\zeta(z) = \frac1z + \sum_{w \in \Lambda, w \ne 0}\left(\frac1{z-w} + \frac1w + \frac z{w^2}\right)$ converges absolutely, and $\zeta$ is holomorphic on $\mathbb C \setminus \Lambda$.'
+  lean: { status: open }
+- id: zeta-steps
+  place: 'Dots in a polygon, try damage'
+  claim: 'With this $\zeta$ we have $\zeta(-z) = -\zeta(z)$, $\zeta(iz) = -i\,\zeta(z)$, $\zeta(z + 1) = \zeta(z) + \pi$ and $\zeta(z + i) = \zeta(z) - \pi i$ for all $z \in \mathbb C \setminus \Lambda$.'
+  lean: { status: open }
+- id: weighed-dots
+  place: 'Dots in a polygon, law Weighed dots'
+  claim: 'Let $P$ be the closed region inside a simple closed polygon in $\mathbb R^2$ whose corners have whole coordinates. For $p \in \mathbb Z^2$ let $s(p)$ be the limit, for $r \to 0$, of the area of the part of the disc with centre $p$ and radius $r$ that lies in $P$, divided by $\pi r^2$. Then the area of $P$ is $\sum_{p \in \mathbb Z^2}s(p)$.'
+  lean: { status: open }
+- id: pick-simple
+  place: 'Dots in a polygon, try pick'
+  claim: 'Let $P$ be the closed region inside a simple closed polygon in $\mathbb R^2$ whose corners have whole coordinates, with $I$ points of $\mathbb Z^2$ inside and $B$ on the edge. Then its area is $I + \frac B2 - 1$. (The atom geo.lattice-polytopes.pick has the convex case.)'
+  lean: { status: open }
+- id: pick-window
+  place: 'Dots in a polygon, try window'
+  claim: 'Let $P$ be as in the claim before, and let $Q$ be another such region contained in the interior of $P$. Let $I$ be the number of points of $\mathbb Z^2$ in the interior of $P$ that are not in $Q$, and $B$ the number of those on the two edges together. Then the area of $P$ without $Q$ is $I + \frac B2$.'
+  lean: { status: open }
+- id: pyramid
+  place: 'Dots in a polygon, last paragraph'
+  claim: 'For each whole number $r \ge 1$ the tetrahedron with the corners $(0,0,0), (1,0,0), (0,1,0), (1,1,r)$ contains no point with whole coordinates except its four corners, and its volume is $\frac r6$.'
+  lean: { status: open }
+- id: logarithm-remembers
+  place: 'What the loop forgets, tries remember and holds'
+  claim: 'Let $\gamma: [0, 4] \to \mathbb C$ begin and end at $\frac12$ and run through the circle $|z| = \frac12$ counterclockwise, then $|z - 1| = \frac12$ counterclockwise, then $|z| = \frac12$ clockwise, then $|z - 1| = \frac12$ clockwise. Let $L$ be the continuous function on $[0, 4]$ with $e^{L(t)} = \gamma(t)$ and $L(0) = \ln\frac12$. Then $\int_0^4\frac{L(t)}{\gamma(t) - 1}\gamma''(t)\,dt = -4\pi^2$.'
+  lean: { status: open }
+- id: memory-count
+  place: 'What the loop forgets, piece memory and try invisible'
+  claim: 'For a word $s_1s_2\cdots s_n$ in the letters $l, r$ and their inverses let $M$ be the sum over all pairs $i < j$ where $s_i$ is $l$ or $l^{-1}$ and $s_j$ is $r$ or $r^{-1}$, of the product of the two exponents. Then $M$ does not change if one puts in or takes out a letter next to its inverse. For $lrl^{-1}r^{-1}$ it is $1$, and for $llrl^{-1}r^{-1}r^{-1}l^{-1}r$ the number $M$ and both sums of exponents are $0$, although this word is not $1$ in the free group.'
+  lean: { status: open }
+- id: letters
+  place: 'What the loop forgets, try letters'
+  claim: 'Let $R$ be the ring of formal power series with whole coefficients in two letters $X, Y$ that do not commute. The map from the free group on $l, r$ to the units of $R$ with $l \mapsto 1 + X$ and $r \mapsto 1 + Y$ is a homomorphism and is injective.'
+  lean: { status: open }
+- id: up-down
+  place: 'Your turn, try updown'
+  claim: 'If $\frac1{\cos z} = \sum_{m \ge 0}\frac{E_m}{(2m)!}z^{2m}$ near $0$, then $E_m = 2\,(2m)!\left(\frac2\pi\right)^{2m+1}\sum_{j \ge 0}\frac{(-1)^j}{(2j+1)^{2m+1}}$ for each $m \ge 1$. In particular $\sum_{j \ge 0}\frac{(-1)^j}{(2j+1)^3} = \frac{\pi^3}{32}$.'
+  lean: { status: open }
+- id: no-equal-triangle
+  place: 'Your turn, try triangle'
+  claim: 'There are no three different points of $\mathbb Z^2$ with equal distances from each other.'
+  lean: { status: open }

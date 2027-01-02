@@ -1,0 +1,85 @@
+# What the text states in its own words and no atom was found to hold.
+- id: net-freedom
+  place: 'A stiff net, tries fourth and formulas'
+  claim: 'A map $F$ from the knots $\{j + ik: 0 \le j \le m, 0 \le k \le n\}$ to $\mathbb C$ obeys the rule of the diagonals if $F(z+i) - F(z+1) = i\,(F(z+1+i) - F(z))$ for each mesh. For any values at the knots with $j = 0$ or $k = 0$ there is exactly one such map. The functions $1$, $z$ and $z^2$ obey the rule, and for $F(z) = z^3$ the left side minus the right side is $1 + i$ for each mesh.'
+  lean: { status: open }
+- id: net-push
+  place: 'A stiff net, try push'
+  claim: 'Let $F$ obey the rule of the diagonals for all $j, k \ge 0$, with $F(0) = e$ and $F(j) = F(ij) = 0$ for all $j \ge 1$. Then $F(1+i) = e$, $F(2+i) = -ie$, $F(1+2i) = ie$, $F(2+2i) = 3e$, $F(3+3i) = 13e$ and $F(4+4i) = 63e$.'
+  lean: { status: open }
+- id: net-round-trips
+  place: 'A round trip, tries mesh and borders'
+  claim: 'For a mesh with the values $a, b, c, d$ at its corners $z, z+1, z+1+i, z+i$ the sum $\frac{a+b}2 + \frac{b+c}2i - \frac{c+d}2 - \frac{d+a}2i$ is $0$ if and only if $d - b = i(c - a)$. For a finite set of meshes the sum over the border, counterclockwise, is the sum over the meshes.'
+  lean: { status: open }
+- id: square-trip
+  place: 'A round trip, try quarter'
+  claim: 'Let $f$ have a complex derivative at each point of an open set that contains a closed square $Q$. Then $\oint_{\partial Q}f(z)\,dz = 0$.'
+  lean: { status: open }
+- id: lifted-path
+  place: 'A round trip, try lift'
+  claim: 'For $b > 0$ we have $\int_{-\infty}^\infty e^{-x^2}\cos(2bx)\,dx = \sqrt\pi\,e^{-b^2}$.'
+  lean: { status: open }
+- id: no-cheap-waves
+  place: 'The rim knows, try waves'
+  claim: 'Let $b, M > 0$, and let $f$ be holomorphic with $|f| \le M$ on the set of all $z$ with $|\operatorname{Im}z| < b$. Then $|f''(x)| \le \frac Mb$ for all real $x$.'
+  lean: { status: open }
+- id: step-aside
+  place: 'The rim knows, try aside'
+  claim: 'Let $f$ be holomorphic in a disc around the real number $x$ and real at the real points of this disc. Then $\frac1h\operatorname{Im}f(x + ih) = f''(x) - \frac{h^2}6f''''''(x) + O(h^4)$ for real $h \to 0$, $h \ne 0$.'
+  lean: { status: open }
+- id: moved-rest
+  place: 'The law "States of rest can be moved"'
+  claim: 'Let $U, V \subseteq \mathbb C$ be open, $\varphi: U \to V$ and $F: V \to \mathbb C$ holomorphic, and $u = \operatorname{Re}F$ or $u = \operatorname{Im}F$. If the closed disc with the centre $a$ and the radius $r > 0$ lies in $U$, then $u(\varphi(a)) = \frac1{2\pi}\int_0^{2\pi}u(\varphi(a + re^{it}))\,dt$.'
+  lean: { status: open }
+- id: touching-circles
+  place: 'The tip of the needle, try touching'
+  claim: 'For $z \ne 0$ let $u(z) = 2\operatorname{Re}\frac1z - 1$. Then $u(z) = 0$ if and only if $|z - 1| = 1$, $u(z) = 1$ if and only if $\left|z - \frac12\right| = \frac12$, and $0 < u(z) < 1$ for all $z$ with $|z - 1| < 1$ and $\left|z - \frac12\right| > \frac12$.'
+  lean: { status: open }
+- id: corner
+  place: 'The tip of the needle, try corners'
+  claim: 'Let $0 < \beta \le 2\pi$ and $k = \frac\pi\beta$. On the set of all $z = re^{i\theta}$ with $r > 0$ and $0 < \theta < \beta$ the function $G(z) = r^ke^{ik\theta}$ is holomorphic, $\operatorname{Im}G = r^k\sin k\theta$ is positive and tends to $0$ for $\theta \to 0$ and for $\theta \to \beta$ with $r$ fixed, and $|G''(z)| = k\,r^{k-1}$.'
+  lean: { status: open }
+- id: pillar
+  place: 'The tip of the needle, try river'
+  claim: 'Let $F(z) = z + \frac1z$ for $z \ne 0$. For $|z| = 1$ the value $F(z)$ is real and $|F''(z)| \le 2$, with equality exactly for $z = \pm i$. We have $F''(z) = 0$ exactly for $z = \pm1$. And $F$ maps the set $|z| > 1$ bijectively to $\mathbb C$ without the segment $[-2, 2]$.'
+  lean: { status: open }
+- id: difference-on-the-rim
+  place: 'Whole values, try rim'
+  claim: 'Let $f$ be holomorphic on $\mathbb C$ and $n \ge 1$. Then $\sum_{k=0}^n(-1)^{n-k}\binom nkf(k) = \frac1{2\pi i}\oint_{|z| = 2n}\frac{n!\,f(z)}{z(z-1)\cdots(z-n)}\,dz$.'
+  lean: { status: open }
+- id: nothing-below
+  place: 'The law "Nothing below two to the z", tries estimate and rest'
+  claim: 'Let $f: \mathbb C \to \mathbb C$ be holomorphic with $f(n)$ an integer for each integer $n \ge 0$, and let $|f(z)| \le Ce^{a|z|}$ for all $z$, with real numbers $C$ and $a < \ln2$. Then $f$ is a polynomial.'
+  lean: { status: open }
+- id: no-slow-rabbits
+  place: 'Whole values, try rabbits'
+  claim: 'Let $F_0 = 0$, $F_1 = 1$ and $F_{n+2} = F_{n+1} + F_n$. There is no holomorphic $f: \mathbb C \to \mathbb C$ with $f(n) = F_n$ for all $n \ge 0$ and $|f(z)| \le C\cdot1.99^{|z|}$ for all $z$, for any real $C$. With $\phi = \frac{1+\sqrt5}2$ we have $F_n = \frac1{\sqrt5}\left(\phi^n - \cos(\pi n)\,\phi^{-n}\right)$.'
+  lean: { status: open }
+- id: where-it-stops
+  place: 'As far as it goes, try stops'
+  claim: 'For real $a$ the power series of $\frac1{1+x^2}$ in powers of $x - a$ has the radius of convergence $\sqrt{1 + a^2}$.'
+  lean: { status: open }
+- id: natural-edge
+  place: 'The law "A natural edge", try spikes'
+  claim: 'For $|z| < 1$ let $f(z) = \sum_{n \ge 0}z^{2^n}$. For each $\zeta$ with $|\zeta| = 1$ and each $\delta > 0$ the function $f$ is unbounded on the set of all $z$ with $|z| < 1$ and $|z - \zeta| < \delta$.'
+  lean: { status: open }
+- id: mirror
+  place: 'The law "The mirror cannot be reached", try mirror'
+  claim: 'For each polynomial $p$ with complex coefficients there is a $z$ with $|z| = 1$ and $|\bar z - p(z)| \ge 1$.'
+  lean: { status: open }
+- id: polynomial-growth
+  place: 'Your turn, try slow'
+  claim: 'Let $f: \mathbb C \to \mathbb C$ be holomorphic, $d \ge 0$ an integer and $|f(z)| \le C|z|^d$ for all $z$ with $|z| \ge 1$. Then $f$ is a polynomial of degree at most $d$.'
+  lean: { status: open }
+- id: kaleidoscope
+  place: 'Your turn, try kaleidoscope'
+  claim: 'Let $0 < \alpha < \pi$, and let $f: \mathbb C \to \mathbb C$ be holomorphic and real at all points $t$ and $te^{i\alpha}$ with real $t$. If $\frac\alpha\pi$ is irrational, then $f$ is constant. If $\frac\alpha\pi = \frac pq$ with coprime $p, q \ge 1$, then there is a holomorphic $g: \mathbb C \to \mathbb C$ with real coefficients and $f(z) = g(z^q)$, and each such function has the property.'
+  lean: { status: open }
+- id: wallpaper
+  place: 'Your turn, try wallpaper'
+  claim: 'Let $f: \mathbb C \to \mathbb C$ be holomorphic with $f(z+1) = f(z)$ and $f(z+i) = f(z)$ for all $z$. Then $f$ is constant.'
+  lean: { status: open }
+- id: least-area
+  place: 'Your turn, try area'
+  claim: 'Let $f$ be holomorphic and injective on the disc $|z| < 1$ with $f''(0) = 1$. Then the area of its image is at least $\pi$, where $\infty$ is allowed, and it is $\pi$ only if $f(z) = z + f(0)$.'
+  lean: { status: open }

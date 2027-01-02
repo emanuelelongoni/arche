@@ -1,0 +1,141 @@
+# What the text states in its own words, for a certificate.
+- id: odd-exponent
+  place: 'Try thousand, try odd'
+  claim: 'If $n = mk$ with $m > 1$ odd and $k \ge 1$, then $X^k + 1$ divides $X^n + 1$ in $\mathbb Z[X]$, and both factors have positive degree.'
+  lean:
+    status: open
+- id: prime-values-of-powers
+  place: 'Try fermat'
+  claim: 'If $n \ge 1$ and $2^n + 1$ is a prime number, then $n$ is a power of $2$. If $n \ge 2$ and $2^n - 1$ is a prime number, then $n$ is a prime number.'
+  lean:
+    status: open
+- id: common-divisor-of-ones
+  place: 'Try common'
+  claim: 'For $n \ge 1$ let $R_n$ be the number whose decimal digits are $n$ ones. Then $\gcd(R_m, R_n) = R_{\gcd(m, n)}$ for $m, n \ge 1$.'
+  lean:
+    status: open
+- id: landry
+  place: 'Try landry'
+  claim: '$2^{58} + 1 = (2^{29} - 2^{15} + 1)(2^{29} + 2^{15} + 1) = 5 \cdot 107367629 \cdot 536903681$, and these three factors are prime numbers.'
+  lean:
+    status: open
+- id: sophie
+  place: 'Try kinds, try sophie'
+  claim: 'For $n \ge 1$ the number $n^4 + 4^n$ is a prime number only for $n = 1$.'
+  lean:
+    status: open
+- id: which-seams
+  place: 'Try which'
+  claim: 'For a whole number $k \ge 1$ the polynomial $k^2Y^4 + 1$ is a product of two polynomials of positive degree with rational coefficients if and only if $2k$ is a square.'
+  lean:
+    status: open
+- id: cubic-family
+  place: 'Try cubic, try row'
+  claim: 'For a whole number $t$ the polynomial $X^3 - tX + 1$ is a product of two polynomials of positive degree with rational coefficients if and only if $t \in \{0, 2\}$.'
+  lean:
+    status: open
+- id: breaks-a-thousand-times
+  place: 'Try everywhere'
+  claim: 'Let $g = (t - 1)(t - 2) \cdots (t - 1000)$. The polynomial $X^2 - 1 - g(t)$ in $\mathbb Q(t)[X]$ is irreducible, and for each whole number $t$ from $1$ to $1000$ the polynomial $X^2 - 1 - g(t)$ in $\mathbb Q[X]$ is not.'
+  lean:
+    status: open
+- id: share-of-quadratics
+  place: 'Try lines, try share'
+  claim: 'For $N \ge 1$ there are at most $2N + 1 + 4N(1 + \log N)$ pairs of whole numbers $b, c$ from $-N$ to $N$ for which $X^2 + bX + c$ has a rational zero.'
+  lean:
+    status: open
+- id: most-hold
+  place: 'The law "Most of them hold", try clocks'
+  claim: 'Let $n \ge 1$, and let $s(N)$ be the share of the lists $(a_0, \dots, a_{n - 1})$ of whole numbers from $0$ to $N - 1$ for which $X^n + a_{n - 1}X^{n - 1} + \dots + a_0$ is a product of two polynomials of smaller degree in $\mathbb Q[X]$. Then $s(N) \to 0$ for $N \to \infty$.'
+  lean:
+    status: open
+- id: zero-minus-one
+  place: 'Try half'
+  claim: 'Let $m \ge 1$. Among the $4^m$ polynomials of degree $2m + 1$ with all coefficients $0$ or $1$ and the first and the last $1$, exactly $\binom{2m}m$ have the zero $-1$, and $\binom{2m}m < \frac{4^m}{\sqrt m}$.'
+  lean:
+    status: open
+- id: outlines
+  place: 'The law "Outlines are added", try corners'
+  claim: 'For a polynomial $f \neq 0$ in $X, Y$ over a field let $P(f) \subseteq \mathbb R^2$ be the convex hull of the points $(i, j)$ for which $X^iY^j$ has a coefficient other than $0$ in $f$. For $f, g \neq 0$ it is $P(fg) = \{u + v : u \in P(f), v \in P(g)\}$.'
+  lean:
+    status: open
+- id: coprime-triangle
+  place: 'Try coprime'
+  claim: 'Let $a, b \ge 1$ be coprime, and let $f$ be a polynomial over a field in $X, Y$ whose coefficients at $X^a$, $Y^b$ and $1$ are not $0$ and in which every other term $X^iY^j$ satisfies $\frac ia + \frac jb \le 1$. Then $f$ is not a product of two polynomials of positive degree.'
+  lean:
+    status: open
+- id: circle-holds
+  place: 'Try circle'
+  claim: '$X^2 + Y^2 - 1$ is irreducible in $\mathbb C[X, Y]$. Over the field with two elements $X^2 + Y^2 + 1 = (X + Y + 1)^2$.'
+  lean:
+    status: open
+- id: unit-square
+  place: 'Try choose'
+  claim: 'Let $a, b, c, d$ be elements other than $0$ of a field. Then $a + bX + cY + dXY$ is a product of two polynomials of positive degree if and only if $ad = bc$.'
+  lean:
+    status: open
+- id: three-cubes
+  place: 'Try cubes, try cubesum'
+  claim: 'Let $a, b, c$ be whole numbers that differ from each other by at least $2$, with $a + b + c \neq 1$. Then $a^3 + b^3 + c^3 - 3abc$ is not a prime number. For $4, 0, -3$ it is $37$.'
+  lean:
+    status: open
+- id: mirrored-with-a-minus
+  place: 'Try skew'
+  claim: 'For $A = (a_{ij})$ over a commutative ring with $a_{ii} = 0$ and $a_{ji} = -a_{ij}$ the determinant is $0$ if $A$ has three rows, and $(a_{12}a_{34} - a_{13}a_{24} + a_{14}a_{23})^2$ if it has four.'
+  lean:
+    status: open
+- id: determinant-holds
+  place: 'The law "The determinant holds together", try whole'
+  claim: 'Let $n \ge 1$ and let $F$ be a field. The determinant of the matrix $(x_{ij})$ is irreducible in the polynomial ring over $F$ in the $n^2$ letters $x_{ij}$.'
+  lean:
+    status: open
+- id: one-less
+  place: 'Try schur'
+  claim: 'For different whole numbers $a_1, \dots, a_n$, $n \ge 1$, the polynomial $(X - a_1) \cdots (X - a_n) - 1$ is not a product of two polynomials of positive degree in $\mathbb Z[X]$.'
+  lean:
+    status: open
+- id: powers-of-three
+  place: 'Try three'
+  claim: 'If $n \ge 1$ and $4^n + 2^n + 1$ is a prime number, then $n$ is a power of $3$.'
+  lean:
+    status: open
+- id: two-letters-apart
+  place: 'Try sums'
+  claim: 'Let $f \in F[X]$ and $g \in F[Y]$ have coprime degrees $a, b \ge 1$ over a field $F$. Then $f(X) + g(Y)$ is irreducible in $F[X, Y]$.'
+  lean:
+    status: open
+- id: nine-faces
+  place: 'Try nine'
+  claim: 'At most $80$ of the $729$ polynomials $aX^2 + bX + c$ with whole numbers $a, b, c$ from $1$ to $9$ have a rational zero. None of those with odd $a, b, c$ has one.'
+  lean:
+    status: open
+- id: three-ones
+  place: 'Try ones'
+  claim: 'For whole numbers $a > b \ge 1$ the polynomial $X^2 + X + 1$ divides $X^a + X^b + 1$ in $\mathbb Z[X]$ if and only if one of $a, b$ has the remainder $1$ and the other the remainder $2$ on division by $3$.'
+  lean:
+    status: open
+- id: one-zero-on-average
+  place: 'Try average'
+  claim: 'For a prime $p$ and $n \ge 1$ there are exactly $p^n$ pairs $(f, a)$ of a monic polynomial $f$ of degree $n$ over $\mathbb Z/p$ and an element $a$ with $f(a) = 0$.'
+  lean:
+    status: open
+- id: round-numbers
+  place: 'Try closed, try roundnumbers'
+  claim: 'A whole number has the form $a^3 + b^3 + c^3 - 3abc$ with whole numbers $a, b, c$ if and only if it is not divisible by $3$ or is divisible by $9$.'
+  lean:
+    status: open
+- id: two-lines
+  place: 'The law "Two lines", try twolines'
+  claim: 'Let $f = ax^2 + bxy + cy^2 + dx + ey + g \in \mathbb C[x, y]$ have degree $2$. Then $f$ is a product of two polynomials of degree $1$ if and only if the determinant of the matrix with the rows $(2a, b, d), (b, 2c, e), (d, e, 2g)$ is $0$.'
+  lean:
+    status: open
+- id: slopes-of-pairs
+  place: 'Try values, try ferrari, try slopes'
+  claim: 'Let $x_1, x_2, x_3, x_4$ be different complex numbers with the sum $0$ that are the zeros of $x^4 + px^2 + qx + r$, and let $m = -(x_1 + x_2)^2$. Then $y^2 + py + qx + r + m(x^2 - y)$ is a product of two polynomials of degree $1$.'
+  lean:
+    status: open
+- id: difference-of-squares
+  place: 'Try difference, try slow'
+  claim: 'For each odd composite number $n > 1$ there are whole numbers $k \ge 0$ and $X > k + 1$ with $n = X^2 - k^2$. If $n = 3p$ with a prime $p > 3$, then $X = \frac{p + 3}2$ is the only such $X$.'
+  lean:
+    status: open

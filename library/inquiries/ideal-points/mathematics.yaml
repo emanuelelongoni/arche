@@ -1,0 +1,111 @@
+# What the text states in its own words, for a certificate.
+- id: answers-are-places
+  place: 'The law "Whoever respects sums and products is somewhere", try constants, try found'
+  claim: 'Let $\varphi \colon C(\mathbb R) \to \mathbb R$ be a map on the ring of the continuous functions with $\varphi(f + g) = \varphi(f) + \varphi(g)$, $\varphi(fg) = \varphi(f)\varphi(g)$ and $\varphi(1) = 1$. Then there is exactly one $c \in \mathbb R$ with $\varphi(f) = f(c)$ for all $f$.'
+  lean:
+    status: open
+- id: maps-of-functions
+  place: 'Try maps'
+  claim: 'For each ring map $T \colon C(\mathbb R) \to C(\mathbb R)$ there is a continuous $h \colon \mathbb R \to \mathbb R$ with $T(f) = f \circ h$ for all $f$.'
+  lean:
+    status: open
+- id: gluing
+  place: 'The law "What gluing does", try node, try cusp, try ghosts'
+  claim: 'Consider the ring maps to $\mathbb R$ that fix the constants. For $R = \{f \in \mathbb R[t] : f(1) = f(-1)\}$ they correspond to the pairs $(u, v)$ with $v^2 = u^2(u + 1)$ by the values of $t^2 - 1$ and $t^3 - t$, each comes from the value at a real $t$, and two different $t$ give the same map only for $\{1, -1\}$. For $R = \{f : f''(0) = 0\}$ they correspond to the pairs with $v^2 = u^3$ by the values of $t^2$ and $t^3$, and to the real $t$. For the even polynomials they correspond to the real numbers $u$ by the value of $t^2$, and those with $u < 0$ do not come from a real $t$.'
+  lean:
+    status: open
+- id: magic
+  place: 'Try magic'
+  claim: 'For a whole number $n$ with $0 \le n \le 1000$ and the remainders $a, b, c$ on division by $7, 11, 13$, $n$ is the remainder of $715a + 364b + 924c$ on division by $1001$.'
+  lean:
+    status: open
+- id: no-such-fraction
+  place: 'Try infinite'
+  claim: 'There is no rational number $\frac ab$ such that $p \mid a - b$ for all primes $p \equiv 1$ mod $4$ that do not divide $b$, and $p \mid a + b$ for all primes $p \equiv 3$ mod $4$ that do not divide $b$.'
+  lean:
+    status: open
+- id: places-prime-ideals
+  place: 'The law "Places are prime ideals", try prime'
+  claim: 'In a commutative ring the prime ideals are exactly the kernels of the ring maps to fields.'
+  lean:
+    status: open
+- id: curves
+  place: 'The law "Curves on the map", try columns'
+  claim: 'Let $f, g \in \mathbb Z[x]$. If $f$ is not constant, infinitely many primes divide some value $f(n)$, $n \in \mathbb Z$. If $f$ and $g$ have no common factor of positive degree in $\mathbb Q[x]$, only finitely many primes $p$ divide both $f(n)$ and $g(n)$ for some $n \in \mathbb Z$.'
+  lean:
+    status: open
+- id: meeting
+  place: 'Try circle, try half'
+  claim: 'For a prime $p$ and $x = 7$, $x^2 + 1 = 0$ in $\mathbb Z/p$ if and only if $p$ is $2$ or $5$. For each prime $p \neq 2$ the only zero of $2x - 1$ in $\mathbb Z/p$ is the class of $\frac{p + 1}2$, and for $p = 2$ there is none.'
+  lean:
+    status: open
+- id: generic
+  place: 'Try generic'
+  claim: 'Let $E$ and $N$ be finite sets of whole numbers. If every element of $E$ is $0$ and no element of $N$ is, then for all primes $p$ but finitely many $p$ divides every element of $E$ and none of $N$. If this holds for infinitely many primes $p$, every element of $E$ is $0$ and none of $N$ is.'
+  lean:
+    status: open
+- id: hole
+  place: 'The law "The hole in the plane", try zeros'
+  claim: 'Let $f, g \in \mathbb C[x, y]$, $g \neq 0$, and suppose that for every $(a, b) \in \mathbb C^2$ other than $(0, 0)$ there are $f_1, g_1 \in \mathbb C[x, y]$ with $fg_1 = f_1g$ and $g_1(a, b) \neq 0$. Then $g$ divides $f$. A polynomial in $\mathbb C[x, y]$ that is not constant has infinitely many zeros in $\mathbb C^2$.'
+  lean:
+    status: open
+- id: closed-line
+  place: 'Try closed'
+  claim: 'If $p$ and $q$ are polynomials with coefficients in an infinite field and $p(x) = q\left(\frac1x\right)$ for all $x \neq 0$, both are constant.'
+  lean:
+    status: open
+- id: units
+  place: 'The law "Polynomials with an inverse", try unit'
+  claim: 'Let $R$ be a commutative ring. $\sum a_ix^i \in R[x]$ is a unit if and only if $a_0$ is a unit of $R$ and $a_i$ is nilpotent for every $i \ge 1$.'
+  lean:
+    status: open
+- id: enough-places
+  place: 'Try many'
+  claim: 'A polynomial with whole coefficients in finitely many letters that is $0$ for all whole numbers is the polynomial $0$.'
+  lean:
+    status: open
+- id: adjugate-twice
+  place: 'Try adjugate'
+  claim: 'For $n \ge 2$ and every $n \times n$ matrix $A$ over a commutative ring, $\operatorname{adj}(\operatorname{adj}A) = (\det A)^{n-2}A$.'
+  lean:
+    status: open
+- id: finite-field
+  place: 'Try residue'
+  claim: 'A field that is generated as a ring by finitely many elements is finite.'
+  lean:
+    status: open
+- id: no-gap
+  place: 'The law "No gap without a meeting", try written'
+  claim: 'For $n \ge 1$ every injective map $\mathbb C^n \to \mathbb C^n$ given by polynomials is surjective.'
+  lean:
+    status: open
+- id: fixed-point
+  place: 'Try involution, try order'
+  claim: 'Let $q$ be a prime, $n \ge 1$, and let $F \colon \mathbb C^n \to \mathbb C^n$ be given by polynomials, with the $q$-fold composition $F^q$ equal to the identity. Then $F$ has a fixed point.'
+  lean:
+    status: open
+- id: three-to-one
+  place: 'Try three, the passage on the determinant'
+  claim: 'Let $u = 1 + xy$, $w = 4 + 3xy$ and $F = (u^3z + y^2uw,\ y + 3xu^2z + 3xy^2w,\ 2x - 3x^2y - x^3z)$. The determinant of the matrix of the partial derivatives of $F$ is $-2$, and $F\left(0, 0, -\frac14\right) = F\left(1, -\frac32, \frac{13}2\right) = F\left(-1, \frac32, \frac{13}2\right) = \left(-\frac14, 0, 0\right)$.'
+  lean:
+    status: open
+- id: pairs
+  place: 'Try pairs'
+  claim: 'Each ring map $\mathbb R[t] \times \mathbb R[t] \to \mathbb R$ that sends $(r, r)$ to $r$ for all $r \in \mathbb R$ is $(f, g) \mapsto f(c)$ or $(f, g) \mapsto g(c)$ for some $c \in \mathbb R$.'
+  lean:
+    status: open
+- id: circle-count
+  place: 'Try circlepoints'
+  claim: 'For a prime $p \neq 2$ the number of pairs $(x, y)$ in $\mathbb Z/p$ with $x^2 + y^2 = 1$ is $p - 1$ if $-1$ is a square in $\mathbb Z/p$, and $p + 1$ otherwise.'
+  lean:
+    status: open
+- id: square-everywhere
+  place: 'Try square'
+  claim: 'Let $f \in \mathbb Z[x]$ be such that for every prime $p$ and every whole $a$ the number $f(a)$ is a square modulo $p$. Then $f(n)$ is the square of a whole number for every whole $n$.'
+  lean:
+    status: open
+- id: one-lie
+  place: 'Try lie'
+  claim: 'Let $k \ge 0$, let $p_1 < \dots < p_{3 + 2k}$ be primes with $p_1p_2p_3 \ge 1001$, and let a list of one remainder for each of them be given. If $m$ and $n$ are whole numbers from $0$ to $1000$ and the remainders of each of them differ from the list at no more than $k$ of the primes, then $m = n$.'
+  lean:
+    status: open

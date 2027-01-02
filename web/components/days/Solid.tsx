@@ -84,8 +84,10 @@ export default function Solid({ post }: PostProps) {
   now.current = view;
   useEffect(() => draw(canvas.current!, view), [view]);
   useEffect(() => {
-    const watch = new ResizeObserver(() => draw(canvas.current!, now.current));
-    watch.observe(canvas.current!);
+    // Kept here, since the canvas is heard once more when it leaves the page, and the ref is empty by then.
+    const on = canvas.current!;
+    const watch = new ResizeObserver(() => draw(on, now.current));
+    watch.observe(on);
     return () => watch.disconnect();
   }, []);
   const held = useRef<{ x: number; y: number; pointer: number } | null>(null);

@@ -63,7 +63,8 @@ function Shown({ view, data }: { view: SceneName; data: OrderIn }) {
   const way = useMemo(() => wayTo(order, goals, known), [order, goals, known]);
   const scene = useMemo(() => sceneOf(view, data, order, subject, wanted), [view, data, order, subject, wanted]);
 
-  useEffect(() => {
+  // A layout effect, since only its clean-up comes before the canvas and the panel leave the page: the picture hears of that as a new size, and would ask the panel where it is.
+  useLayoutEffect(() => {
     const s = new Space(
       canvas.current!,
       {

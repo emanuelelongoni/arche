@@ -1,0 +1,109 @@
+owner: dev.grp.abelian.inside.boxes-in-boxes
+piles:
+- name: fit
+  title: Does it fit?
+  show: 2
+  place: before "The same group in another position"
+  note: '*First cut, then sort, then compare.* Cut each factor into powers of primes, as $C_{36}$ into $C_4 \times C_9$. For each prime put the rows in order, the longest first. Only then compare the first with the first and the second with the second.'
+  items:
+  - id: dev.grp.abelian.inside.boxes-in-boxes/which-fit
+    marks: {purpose: which-types-lie-inside, capability: recognise, about: [grp.abelian.subgroup-and-quotient-types], needs: [], world: p-groups, load: 2, belief: A group
+        fits if its order and its exponent divide those of the large group.}
+    form: choice
+    many: true
+    question: Which groups are isomorphic to a subgroup of $C_{16} \times C_4 \times C_2$?
+    options:
+    - $C_8 \times C_8$
+    - $C_8 \times C_4$
+    - $C_4 \times C_2 \times C_2$
+    - $C_2 \times C_2 \times C_2 \times C_2$
+    answer:
+    - 1
+    - 2
+    explanation: The rows of the large group are $4, 2, 1$. The rows $3, 2$ and $2, 1, 1$ fit. In $3, 3$ the second row is too long, and $1, 1, 1, 1$ has a row too many.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.abelian.inside.boxes-in-boxes/types-of-an-order
+    marks: {purpose: which-types-lie-inside, capability: apply, about: [grp.abelian.subgroup-and-quotient-types], needs: [], world: p-groups, load: 3, belief: For each divisor there
+        is one type of subgroup.}
+    form: numbers
+    question: How many types of subgroups with the given number of elements has $C_8 \times C_4 \times C_2$? Isomorphic subgroups are counted once.
+    rows:
+    - $4$ elements
+    - $8$ elements
+    - $16$ elements
+    - $32$ elements
+    answer:
+    - 2
+    - 3
+    - 3
+    - 3
+    explanation: The rows are $3, 2, 1$. With two boxes one has $2$ and $1, 1$. With three boxes $3$, then $2, 1$, then $1, 1, 1$. With four boxes $3, 1$, then $2, 2$, then $2, 1, 1$. With five boxes $3, 2$, then
+      $3, 1, 1$, then $2, 2, 1$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.abelian.inside.boxes-in-boxes/quotients-too
+    marks: {purpose: which-types-are-quotients, capability: recognise, about: [grp.abelian.subgroup-and-quotient-types], needs: [], world: abelian groups, load: 2, belief: 'Quotients
+        obey other rules than subgroups, or each prime can be ignored.'}
+    form: choice
+    many: true
+    question: Onto which groups is there a surjective homomorphism from $C_4 \times C_{36}$?
+    options:
+    - $C_3 \times C_3$
+    - $C_2 \times C_{18}$
+    - $C_{12}$
+    - $C_8$
+    answer:
+    - 1
+    - 2
+    explanation: For the prime $2$ the group has the rows $2, 2$, and for the prime $3$ the row $2$. The group $C_3 \times C_3$ would need two rows for the prime $3$, and $C_8$ would need a row with three boxes. The other
+      two fit for both primes.
+    lean:
+      scope: To be written.
+      status: open
+- name: position
+  title: The same position or not
+  show: 2
+  place: before ":::write whole-proof"
+  note: '*Two different tasks.* That two subgroups lie in the same way, one shows with one automorphism. That they do not, one shows with one property that all automorphisms respect.'
+  items:
+  - id: dev.grp.abelian.inside.boxes-in-boxes/three-of-order-two
+    marks: {purpose: compare-positions, capability: recognise, about: [grp.abelian.false-quotient-type-determined], needs: [], world: C8xC2, load: 3, belief: Isomorphic subgroups
+        have isomorphic quotients.}
+    form: choice
+    many: true
+    question: Let $G = \mathbb{Z}/8 \times \mathbb{Z}/2$, with sums. For which subgroups $H$ with two elements is $G / H$ cyclic?
+    options:
+    - $H = \langle (4, 0) \rangle$
+    - $H = \langle (0, 1) \rangle$
+    - $H = \langle (4, 1) \rangle$
+    answer:
+    - 1
+    - 2
+    explanation: Dividing by $(0, 1)$ leaves $\mathbb{Z}/8$. Modulo $(4, 1)$ the class of $(1, 0)$ has the order $8$, because $(4, 0)$ does not lie in $H$. So this quotient is cyclic too. Modulo $(4, 0)$ every element has
+      an order that divides $4$, and the quotient has eight elements.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.abelian.inside.boxes-in-boxes/what-survives
+    marks: {purpose: properties-respected-by-automorphisms, capability: recognise, about: [grp.sums.false-types-give-position], needs: [], world: abelian groups, load: 2, belief: The position in
+        the coordinates is respected by automorphisms.}
+    form: choice
+    many: true
+    question: Let $f$ be an automorphism of $G = \mathbb{Z}/8 \times \mathbb{Z}/4 \times \mathbb{Z}/2$ and $g \in G$. Which of these properties does $f(g)$ have whenever $g$ has it?
+    options:
+    - It is four times some element of $G$.
+    - Its last entry is $0$.
+    - Its order is $4$.
+    - It is twice an element of order $4$.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: If $g = 4h$, then $f(g) = 4f(h)$. Orders are respected, and so is the last property, which speaks only of orders and sums. The last entry is not. The map $(a, b, c) \mapsto (a, b, c + a)$, with $a$ taken modulo $2$,
+      is an automorphism, and it carries $(1, 0, 0)$ to $(1, 0, 1)$.
+    lean:
+      scope: To be written.
+      status: open

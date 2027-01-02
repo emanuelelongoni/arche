@@ -8,6 +8,7 @@ readings:
   - id: what-exponent-which-element-has
     question: Is there one element that knows the orders of all the others?
     role: spine
+    exists: dev.grp.abelian.exponent.hundred-factors
     answer: >-
       In a finite commutative group, yes. The exponent of a group is the smallest $n\ge1$ with $g^n=e$ for all $g$, and in such a group a single element has this order. So the largest order is a multiple of all others.
     opening: >-
@@ -43,6 +44,7 @@ readings:
   - id: why-every-finite-abelian-group
     question: Why is every finite abelian group a product of cyclic groups?
     role: spine
+    exists: dev.grp.abelian.splitting.a-bad-partner
     answer: >-
       An element whose order is the exponent generates a direct factor. The rest is smaller, and its exponent divides the old one. So one takes one cyclic factor after another, and their orders divide one another.
     opening: >-
@@ -78,6 +80,7 @@ readings:
   - id: when-two-lists-cyclic-groups
     question: When are two lists of cyclic groups the same group?
     role: spine
+    exists: dev.grp.abelian.two-lists.counting-solutions
     answer: >-
       If the equation $x^n=e$ has the same number of solutions in both products for every $n$. For cyclic groups with $n_1,\dots,n_s$ elements this number is $\prod_i\gcd(n,n_i)$. Two forms make the answer visible, a list of prime powers, and a list in which each order divides the next.
     opening: >-
@@ -113,6 +116,7 @@ readings:
   - id: which-subgroups-quotients-finite-abelian
     question: Which groups lie inside a finite abelian group, and how?
     role: spine
+    exists: dev.grp.abelian.inside.boxes-in-boxes
     answer: >-
       Exactly those for which, for each prime, the list of its powers fits under that of the group, the largest below the largest, the second below the second. The same groups occur as quotients. But the lists do not say how a subgroup lies in the group.
     opening: >-
@@ -145,6 +149,7 @@ readings:
   - id: what-subgroups-free-abelian-group
     question: What are the subgroups of $\mathbb Z^n$?
     role: spine
+    exists: dev.grp.abelian.lattices.one-point-in-three
     answer: >-
       They look like $\mathbb Z^m$ with $m\le n$. A subgroup of $\mathbb Z^n$ has a basis with at most $n$ elements. Unlike a subspace it can have as many basis elements as the whole and still be smaller, and then a determinant says by how much.
     opening: >-
@@ -182,6 +187,7 @@ readings:
   - id: how-matrix-describe-abelian-group
     question: How does a matrix describe an abelian group?
     role: spine
+    exists: dev.grp.abelian.matrix.four-friends
     answer: >-
       Write the relations between the generators as rows of whole numbers. Changing the generators and the relations means operations on columns and rows without any division. They lead to a diagonal in which each entry divides the next. So every commutative group with finitely many generators is $\mathbb Z^s$ times a product of finite cyclic groups. The number $s$ and the entries other than $1$ and $0$ are determined by the group.
     opening: >-
@@ -226,6 +232,7 @@ readings:
   - id: how-many-subgroups-have
     question: Why are there as many small subgroups as large ones?
     role: bridge
+    exists: dev.grp.abelian.turned-over.the-same-from-behind
     answer: >-
       Because the subgroups of a finite commutative group can be turned upside down. A subgroup is a way to write one matrix as a product of two, up to a change of basis between them, and transposing exchanges the two. So there are as many subgroups of one type with a quotient of another type as with the types exchanged, and the counts multiply as in a commutative ring.
     opening: >-
@@ -258,6 +265,7 @@ readings:
   - id: what-does-a-random-matrix-give
     question: Which abelian group does a random matrix give?
     role: tangent
+    exists: dev.grp.abelian.random.coin-table
     answer: >-
       At a prime $p$, a large random matrix of whole numbers gives the group $M$ with a probability that is one over the number of symmetries of $M$, times the same factor for all. The more symmetries a group has, the more rarely one meets it.
     opening: >-
@@ -285,6 +293,7 @@ readings:
   - id: why-counts-polynomials
     question: Why does one formula count for all primes?
     role: tangent
+    exists: dev.grp.abelian.polynomials.one-formula
     answer: >-
       Because each type is a combination of products of the simplest ones, in which every element is killed by $p$, and for these the counting is about subspaces over the field with $p$ elements. Subspaces are counted by polynomials in $p$.
     opening: >-

@@ -1,0 +1,18 @@
+- part: One exponent for all
+  ask: How does one show that the exponent of a group is a certain number, and not smaller?
+  say: The numbers $n$ with $g^n = e$ for all $g$ are the multiples of the exponent. So first find one such $n$. A smaller
+    exponent would divide $\frac np$ for some prime $p$ that divides $n$. So it is enough to find, for each such prime, an
+    element whose power with the exponent $\frac np$ is not $e$.
+- part: Must there be such an element?
+  ask: Why does it not follow from the definition that some element has the exponent as its order?
+  say: The exponent, if there is one, is the least common multiple of all orders, and each order may come from another element.
+    In $S_3$ the orders are $1$, $2$ and $3$, and the exponent is $6$, but no element has the order $6$.
+- part: An element that cannot be beaten
+  ask: Why does every order divide the largest one, if the group is abelian and has an exponent?
+  say: If the order of $b$ does not divide the order $m$ of $a$, then some prime occurs more often in the order of $b$. Take
+    away from $a$ what it has at this prime, and multiply by the power of $b$ that has only this prime. The two parts commute
+    and their orders have no common divisor except $1$. So the orders multiply, and the product has an order larger than $m$.
+- part: What one order decides
+  ask: How can one show that a finite abelian group is cyclic without finding a generator?
+  say: Show that it has at most as many elements as its exponent $E$. Some element has the order $E$, and its $E$ powers are
+    then the whole group. In a field the bound comes for free, since all elements are roots of $X^E - 1$.

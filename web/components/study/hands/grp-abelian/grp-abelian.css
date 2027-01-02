@@ -1,0 +1,207 @@
+.art .ab-given {
+  fill: none;
+  stroke: var(--ink-4);
+  stroke-dasharray: 3 3;
+}
+/* The products of powers: the first rows hold each product once, the rows below repeat them. */
+.ab-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 46px));
+  justify-content: center;
+  gap: 4px;
+  font-size: 0.9em;
+  font-feature-settings: "tnum", "lnum";
+  text-align: center;
+}
+.ab-grid span {
+  padding: 5px 0;
+  color: var(--ink);
+  background: var(--moss-soft);
+  border-radius: 5px;
+}
+.ab-grid [data-in="u"] {
+  color: var(--air);
+  background: var(--canopy);
+}
+.ab-grid [data-in="again"] {
+  color: var(--ink-3);
+  background: none;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink-4) 40%, transparent);
+}
+.ab-grid [data-in="meet"] {
+  color: var(--ink);
+  background: var(--fruit);
+}
+@media (max-width: 720px) {
+  .ab-grid {
+    gap: 2px;
+    font-size: 0.76em;
+  }
+}
+.art .ab-box {
+  fill: none;
+  stroke: var(--ink-4);
+}
+.page .plate .ab-list {
+  margin: 0 0 0.9em;
+  font-size: 1.15em;
+}
+.ab-triple {
+  white-space: nowrap;
+}
+.art .ab-dust {
+  fill: var(--ink-5);
+}
+.art .ab-cell {
+  fill: color-mix(in srgb, var(--fruit) 16%, transparent);
+  stroke: var(--other);
+}
+.ab-plane circle {
+  pointer-events: none;
+}
+.ab-plane .grab circle {
+  pointer-events: auto;
+}
+.art .ab-seat {
+  cursor: pointer;
+  outline: none;
+}
+.ab-seat circle {
+  fill: var(--air-2);
+  stroke: var(--canopy);
+  stroke-width: 1.6;
+}
+.ab-seat:hover circle {
+  fill: var(--moss-soft);
+}
+.ab-seat:focus-visible circle {
+  stroke-width: 5;
+}
+.art:not(.art--square) .ab-seat .ab-coins {
+  font-size: 38px;
+  font-feature-settings: "lnum";
+  fill: var(--ink);
+}
+.ab-matrix {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 84px));
+  justify-content: center;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 6px 14px;
+  gap: 6px;
+  font-size: 1.35em;
+  font-feature-settings: "tnum", "lnum";
+  text-align: center;
+  border-inline: 2px solid var(--ink-3);
+  border-radius: 14px;
+}
+.ab-matrix > span {
+  min-width: 2.4em;
+  padding: 7px 0;
+  border-radius: 6px;
+}
+.ab-matrix [data-mark] {
+  background: #f3cf9f;
+}
+.art .ab-line {
+  fill: none;
+  stroke: var(--ink-5);
+  stroke-width: 0.9;
+}
+.art .ab-node {
+  cursor: pointer;
+  outline: none;
+}
+.art .ab-knot {
+  fill: var(--field);
+  stroke: var(--canopy);
+  stroke-width: 1.8;
+}
+.ab-node:hover .ab-knot {
+  fill: var(--moss);
+}
+.ab-node:focus-visible .hit {
+  stroke: var(--canopy);
+  stroke-width: 1.5;
+}
+.art .ab-over {
+  pointer-events: none;
+}
+.art .ab-ring {
+  fill: none;
+  stroke: var(--other);
+  stroke-width: 3;
+}
+.ab-small {
+  display: inline-grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 0 0.7em;
+  padding: 0 0.5em;
+  vertical-align: middle;
+  font-feature-settings: "tnum", "lnum";
+  text-align: center;
+  border-inline: 1.5px solid var(--ink-3);
+  border-radius: 8px;
+}
+.page .plate .ab-product {
+  margin: 0.8em 0;
+}
+.ab-unbroken {
+  white-space: nowrap;
+}
+/* One row for each group: its name, a bar, and how often it came. */
+.ab-tally {
+  margin: 0.6em 0 0.9em;
+}
+.ab-tally > div {
+  display: grid;
+  grid-template-columns: 6.6em 1fr 3.2em;
+  align-items: center;
+  gap: 0.7em;
+  min-height: 1.95em;
+  font-feature-settings: "tnum", "lnum";
+}
+.ab-tally > div > :last-child {
+  text-align: right;
+}
+.ab-track {
+  position: relative;
+  height: 1.05em;
+  border-radius: 4px;
+  background: var(--moss-soft);
+}
+.ab-bar {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--canopy);
+}
+.ab-expected {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 3px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--other);
+}
+.art .ab-row {
+  cursor: pointer;
+  outline: none;
+}
+.ab-row:focus-visible .hit {
+  stroke: var(--canopy);
+  stroke-width: 1.5;
+}
+.art .ab-gone {
+  fill: none;
+  stroke: var(--other);
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+}
+.art .ab-arc {
+  fill: none;
+  stroke: var(--other);
+  stroke-width: 2;
+}

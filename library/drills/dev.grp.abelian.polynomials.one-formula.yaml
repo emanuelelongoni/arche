@@ -1,0 +1,106 @@
+owner: dev.grp.abelian.polynomials.one-formula
+piles:
+- name: cut
+  title: Cutting boxes
+  show: 2
+  place: before "Minus signs"
+  note: '*Look upwards.* For each cut row go through all rows above it, one by one, and ask of each whether it is cut.'
+  items:
+  - id: dev.grp.abelian.polynomials.one-formula/exponent-of-a-choice
+    marks: {purpose: count-one-choice, capability: apply, about: [grp.hall.polynomials.proof], needs: [], world: diagrams, load: 2, belief: Only rows that are strictly longer
+        count.}
+    form: numbers
+    question: The abelian group $M$ has the type $(4, 3, 3, 1)$. How many subgroups killed by $p$ belong to the choice of cut rows? Give the exponent of $p$.
+    rows:
+    - The rows $2$ and $4$
+    - The rows $1$ and $3$
+    - The rows $3$ and $4$
+    answer:
+    - 3
+    - 1
+    - 4
+    explanation: Count the pairs of a cut row and an uncut row above it. For $2$ and $4$ they are $(2, 1), (4, 1), (4, 3)$. For $1$ and $3$ there is only $(3, 2)$. For $3$ and $4$ both have
+      the rows $1$ and $2$ above them.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.abelian.polynomials.one-formula/two-elements
+    marks: {purpose: count-by-quotient, capability: apply, about: [grp.hall.polynomials.proof], needs: [], world: finite-abelian, load: 3, belief: Each quotient type belongs to
+        one choice of rows.}
+    form: numbers
+    question: The group $C_8 \times C_4 \times C_4$ has $7$ subgroups with two elements. How many of them have the given quotient?
+    rows:
+    - $C_4 \times C_4 \times C_4$
+    - $C_8 \times C_4 \times C_2$
+    answer:
+    - 1
+    - 6
+    explanation: If the first row is cut, there is $2^0 = 1$ subgroup. If the second one is cut, there are $2^1$, and for the third one $2^2$. The last two choices leave the same type, and
+      $2 + 4 = 6$.
+    lean:
+      scope: To be written.
+      status: open
+- name: ring
+  title: Chains
+  show: 1
+  place: before "All types at once"
+  note: '*Too much, and then less.* A product of the simple symbols counts chains in several groups. The minus signs take away the groups that one does not want.'
+  items:
+  - id: dev.grp.abelian.polynomials.one-formula/chains-two-two
+    marks: {purpose: count-chains, capability: apply, about: [grp.hall.algebra], needs: [], world: finite-abelian, load: 3, belief: The number of chains is the product of the
+        numbers of boxes.}
+    form: numbers
+    question: How many chains $0 = N_0 \subset N_1 \subset N_2 \subset N_3 \subset N_4$ of subgroups with $|N_i| = p^i$ has the group $C_{p^2} \times C_{p^2}$?
+    rows:
+    - $p = 2$
+    - $p = 3$
+    answer:
+    - 15
+    - 28
+    explanation: The first cut leaves $(2, 1)$, in $1 + p$ ways. From there one gets to $(1, 1)$ in $1$ way and to $(2)$ in $p$ ways. From $(1, 1)$ there are $p + 1$ ways to the end and from
+      $(2)$ one. So there are $(p + 1)(2p + 1)$ chains.
+    lean:
+      scope: To be written.
+      status: open
+- name: triangular
+  title: Solving and concluding
+  show: 2
+  place: before ":::write whole-proof"
+  note: '*One polynomial, many primes.* Ask what a few values say about a polynomial, and what infinitely many say. And a coefficient may be negative.'
+  items:
+  - id: dev.grp.abelian.polynomials.one-formula/cyclic-symbol
+    marks: {purpose: solve-for-a-symbol, capability: apply, about: [grp.hall.polynomials], needs: [], world: diagrams, load: 2, belief: The symbol of a cyclic group is a power
+        of e_1.}
+    form: choice
+    question: In Hall's ring, how is the symbol $u_{(2)}$ of $C_{p^2}$ written with $e_1$ and $e_2$?
+    options:
+    - $e_1^2 - (p + 1)e_2$
+    - $e_1^2 - e_2$
+    - $e_1^2$
+    - $e_1^2 + (p + 1)e_2$
+    answer: 0
+    explanation: The product $e_1e_1$ counts subgroups with $p$ elements and a quotient with $p$ elements. In $C_{p^2}$ there is one, and in $C_p \times C_p$ there are $p + 1$. So $e_1^2 =
+      u_{(2)} + (p + 1)e_2$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.abelian.polynomials.one-formula/what-follows
+    marks: {purpose: use-the-polynomial, capability: recognise, about: [grp.hall.polynomials], needs: [], world: finite-abelian, load: 3, belief: A number of subgroups is given
+        by a polynomial without negative coefficients.}
+    form: choice
+    many: true
+    question: Fix types $\lambda, \mu, \nu$, and let $G(p)$ be the number of subgroups of type $\mu$ with a quotient of type $\nu$ in the abelian group of type $\lambda$ at the prime $p$. Which
+      statements are true for all choices of the types?
+    options:
+    - If $G(p) = 0$ for all primes $p > 100$, then $G(2) = 0$.
+    - If $G(2) = 1$, then $G(p) = 1$ for all primes $p$.
+    - $G(p)$ is a sum of powers of $p$ whose exponents do not depend on $p$.
+    - $G(p)$ does not change if $\mu$ and $\nu$ are exchanged.
+    answer:
+    - 0
+    - 3
+    explanation: The number $G(p)$ is the value of one polynomial. A polynomial with infinitely many zeros is $0$, so the first statement holds. Turning over gives the last one. The third
+      fails for $2p^2 + p - 1$. And $C_{p^3} \times C_p$ has $p - 1$ cyclic subgroups with $p^2$ elements and a cyclic quotient. This is $1$ for $p = 2$ and $2$ for $p = 3$.
+    lean:
+      scope: To be written.
+      status: open

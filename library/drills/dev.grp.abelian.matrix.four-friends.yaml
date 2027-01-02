@@ -1,0 +1,79 @@
+owner: dev.grp.abelian.matrix.four-friends
+piles:
+- name: reduce
+  title: Towards the diagonal
+  show: 2
+  place: before "The friends once more"
+  note: '*What can the first entry be?* No allowed operation changes the greatest common divisor of all entries. So it is the first number on the diagonal.'
+  items:
+  - id: dev.grp.abelian.matrix.four-friends/diagonal-form
+    marks: {purpose: find-the-diagonal-form, capability: apply, about: [grp.abelian.smith-normal-form], needs: [], world: integer matrices, load: 3, belief: 'A diagonal matrix is
+        already in its final form.'}
+    form: numbers
+    question: The matrix has the rows $(6, 0)$ and $(0, 10)$. Allowed operations lead to a diagonal with $d_1, d_2 \ge 1$ where $d_1$ divides $d_2$. Find these numbers.
+    rows:
+    - $d_1$
+    - $d_2$
+    answer:
+    - 2
+    - 30
+    explanation: The greatest common divisor of the entries is $2$, and the algorithm of Euclid reaches it. The absolute value of the determinant does not change, so $d_1d_2 = 60$ and $d_2 = 30$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.abelian.matrix.four-friends/allowed
+    marks: {purpose: allowed-operations, capability: recognise, about: [grp.abelian.false-diagonal-entries-are-invariants], needs: [], world: integer matrices, load: 2, belief: Every operation that
+        is allowed for real matrices is allowed here.}
+    form: choice
+    many: true
+    question: Which changes of a matrix of whole numbers leave the group that it describes the same up to isomorphism, for every matrix with two or more rows and columns?
+    options:
+    - To add the first row three times to the second
+    - To multiply the first column by $3$
+    - To replace the first two columns $u, v$ by $u + v, v$
+    - To replace the first two rows $u, v$ by $u + v, u - v$
+    answer:
+    - 0
+    - 2
+    explanation: The first and the third can be undone with whole numbers. If one multiplies a column by $3$, the trivial group with the rows $(1, 0)$ and $(0, 1)$ becomes a group with three elements. In the last
+      case one gets $2u$ and $2v$ back, but not $u$ and $v$. From $(1, 0)$ and $(0, 1)$ one gets $(1, 1)$ and $(1, -1)$, and the group has two elements.
+    lean:
+      scope: To be written.
+      status: open
+- name: groups
+  title: Reading the group
+  show: 2
+  place: before ":::write whole-proof"
+  note: '*Count the columns.* Each column is a generator. A column whose diagonal entry is $0$, or that has no diagonal entry at all, gives a factor $\mathbb{Z}$.'
+  items:
+  - id: dev.grp.abelian.matrix.four-friends/which-group
+    marks: {purpose: read-the-group, capability: apply, about: [grp.abelian.quotient-from-the-diagonal], needs: [], world: integer matrices, load: 2, belief: The number of relations gives the
+        number of infinite factors.}
+    form: choice
+    question: An abelian group has the generators $x, y, z$ and the relations $2x + 4y = 0$ and $6y + 6z = 0$. Which group is it?
+    options:
+    - $C_2 \times C_6 \times \mathbb{Z}$
+    - $C_2 \times C_6$
+    - $C_{12} \times \mathbb{Z}$
+    - $\mathbb{Z}^3$
+    answer: 0
+    explanation: With $u = x + 2y$ and $v = y + z$ the elements $u, y, v$ generate the same group, since $x = u - 2y$ and $z = v - y$. The relations are $2u = 0$ and $6v = 0$. So $u$ gives $C_2$, $v$
+      gives $C_6$, and $y$ is free.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.abelian.matrix.four-friends/five-friends
+    marks: {purpose: read-the-group, capability: apply, about: [grp.sums.coins], needs: [], world: coins, load: 3, belief: The number of classes is n to the power n - 1.}
+    form: numbers
+    question: Now five friends all know each other, and a move means to give one coin to each of the four others or to take one from each. The diagonal form is $1, 5, 5, 5, 0$.
+    rows:
+    - How many classes of positions are there for a given total?
+    - One friend has $c \ge 1$ coins, and the others have none. What is the smallest $c$ for which another friend can get all of them?
+    answer:
+    - 125
+    - 5
+    explanation: The group is $C_5 \times C_5 \times C_5 \times \mathbb{Z}$, and the last factor is the total. So there are $5^3$ classes. A move keeps the differences modulo $5$. If $c$ coins change hands, the
+      difference of the two numbers goes from $c$ to $-c$, so $5$ divides $2c$ and hence $c$. For $c = 5$ one friend gives and the other one takes.
+    lean:
+      scope: To be written.
+      status: open

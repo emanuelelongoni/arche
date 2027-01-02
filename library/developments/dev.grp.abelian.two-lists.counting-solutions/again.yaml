@@ -1,0 +1,20 @@
+- part: Something to count
+  ask: How many solutions has $x^n = e$ in a product of finite cyclic groups, and why does this help to compare two groups?
+  say: A tuple is a solution if each entry is, and in a cyclic group with $N$ elements there are $\gcd(n, N)$ solutions. So one multiplies the numbers
+    $\gcd(n, n_i)$. An isomorphism carries solutions to solutions, so different numbers mean that the groups are not isomorphic.
+- part: Is it enough to count?
+  ask: How can one read the cyclic factors of an abelian group with $p^a$ elements from the numbers of solutions?
+  say: Let $a_k$ be the number of solutions of $x^{p^k} = e$. Then $a_k / a_{k-1} = p^{c_k}$, where $c_k$ is the number of cyclic factors with at least
+    $p^k$ elements. So $c_k - c_{k+1}$ factors have exactly $p^k$ elements.
+- part: How little is too little?
+  ask: Which numbers do not suffice to determine a finite abelian group?
+  say: The number of elements and the exponent do not, as $C_4 \times C_4$ and $C_4 \times C_2 \times C_2$ show. The smallest number of generators added to
+    them does not either, as $C_8 \times C_8 \times C_2$ and $C_8 \times C_4 \times C_4$ show.
+- part: The two forms
+  ask: How does one get from the prime powers to the list in which each number divides the next?
+  say: One multiplies the largest elementary divisors for all primes, then the second largest, and so on. The first product is the exponent, and it stands
+    at the end of the list. The list is unique, because the elementary divisors are.
+- part: All of them
+  ask: How many abelian groups with $n$ elements are there up to isomorphism?
+  say: For $n = p^a$ there are as many as partitions of $a$, one for each diagram with $a$ boxes. For several primes one multiplies these numbers, because the
+    choices for the primes are independent.

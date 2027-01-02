@@ -1,0 +1,129 @@
+owner: dev.grp.abelian.random.coin-table
+piles:
+- name: symmetries
+  title: Lists and symmetries
+  show: 2
+  place: before "The columns have to hit"
+  note: '*Kernels have no names.* To compare two homomorphisms onto the same group, ask whether an automorphism carries the one to the other.'
+  items:
+  - id: dev.grp.abelian.random.coin-table/count-automorphisms
+    marks: {purpose: count-automorphisms, capability: apply, about: [grp.sums.surjections], needs: [], world: finite-abelian, load: 2, belief: A group with n elements has n - 1
+        automorphisms.}
+    form: numbers
+    question: How many automorphisms has the group?
+    rows:
+    - $C_5$
+    - $C_9$
+    - $C_3 \times C_3$
+    answer:
+    - 4
+    - 6
+    - 48
+    explanation: A generator of $C_5$ or $C_9$ goes to a generator, and there are $4$ and $6$ of them. In $C_3 \times C_3 = \mathbb{F}_3^2$ a basis goes to a basis. There are $8$ choices for
+      the first vector and $9 - 3 = 6$ for the second one.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.abelian.random.coin-table/same-kernel
+    marks: {purpose: when-kernels-agree, capability: recognise, about: [grp.sums.surjections], needs: [], world: modulo-five, load: 2, belief: Different homomorphisms onto the
+        same group have different kernels.}
+    form: choice
+    many: true
+    question: Let $f(x, y) = x + 2y$ as a homomorphism from $\mathbb{Z}^2$ onto the numbers modulo $5$. Which of these have the same kernel as $f$?
+    options:
+    - $2x + 4y$
+    - $3x + y$
+    - $2x + y$
+    - $x - 2y$
+    answer:
+    - 0
+    - 1
+    explanation: The automorphisms of $C_5$ multiply by $1, 2, 3$ or $4$. From $x + 2y$ they make $2x + 4y$, $3x + y$ and $4x + 3y$. The vector $(3, 1)$ lies in the kernel of $f$, but $2x + y$
+      sends it to $2$ and $x - 2y$ sends it to $1$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.abelian.random.coin-table/generating-pairs
+    marks: {purpose: generate-modulo-p, capability: apply, about: [grp.sums.surjections], needs: [], world: finite-abelian, load: 2, belief: Two elements generate a product of
+        two cyclic groups only if each of them generates one factor.}
+    form: choice
+    many: true
+    question: Write $C_4 \times C_2$ as the pairs $(a, b)$ with $a$ modulo $4$ and $b$ modulo $2$. Which pairs of elements generate this group?
+    options:
+    - $(1, 0)$ and $(3, 1)$
+    - $(2, 1)$ and $(1, 0)$
+    - $(1, 1)$ and $(3, 1)$
+    - $(1, 1)$ and $(2, 0)$
+    answer:
+    - 0
+    - 1
+    explanation: Look at $a$ and $b$ modulo $2$. The first two pairs become $(1, 0), (1, 1)$ and $(0, 1), (1, 0)$, and each of them is a basis of $\mathbb{F}_2^2$. The third becomes $(1, 1),
+      (1, 1)$ and the last one $(1, 1), (0, 0)$.
+    lean:
+      scope: To be written.
+      status: open
+- name: chances
+  title: Chances and names
+  show: 2
+  place: before "All the weights together"
+  note: '*Large tables.* The law with one over the number of automorphisms is the limit for many rows. The number of elements plays no role in it.'
+  items:
+  - id: dev.grp.abelian.random.coin-table/how-many-times
+    marks: {purpose: compare-chances, capability: apply, about: [grp.sums.random], needs: [], world: finite-abelian, load: 3, belief: The probability is proportional to one over
+        the number of elements.}
+    form: numbers
+    question: Fill square tables with random numbers from $0$ to $3^{20} - 1$, each with the same probability, and look at the factors whose order is a power of $3$. How many times as
+      often does the first group occur as the second, in the limit of larger and larger tables?
+    rows:
+    - The trivial group and $C_3$
+    - $C_3$ and $C_9$
+    - $C_9$ and $C_3 \times C_3$
+    answer:
+    - 2
+    - 3
+    - 8
+    explanation: The groups have $1$, $2$, $6$ and $48$ automorphisms, in the order trivial, $C_3$, $C_9$, $C_3 \times C_3$. The quotients are $\frac21$, $\frac62$ and $\frac{48}{6}$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.abelian.random.coin-table/tables-with-names
+    marks: {purpose: weights-from-names, capability: apply, about: [grp.actions.orbit-stabiliser-finite-count], needs: [], world: finite-abelian, load: 3, belief: Each group of
+        order n has n! tables.}
+    form: numbers
+    question: The elements of a group with $n$ elements get the names $1, \dots, n$ in all possible ways, and each time the table of the group is written down. How many different tables
+      are there?
+    rows:
+    - $C_3$
+    - $C_5$
+    - $C_6$
+    answer:
+    - 3
+    - 30
+    - 360
+    explanation: Two ways to give the names lead to the same table exactly if they differ by an automorphism. The three groups have $2$, $4$ and $2$ automorphisms. So there are $\frac62$,
+      $\frac{120}{4}$ and $\frac{720}{2}$ tables.
+    lean:
+      scope: To be written.
+      status: open
+- name: lists
+  title: Two sums over lists
+  show: 1
+  place: before ":::write whole-proof"
+  note: '*Order by order they differ.* The groups with $p^n$ elements on one side belong to the groups with $n$ factors on the other.'
+  items:
+  - id: dev.grp.abelian.random.coin-table/sum-over-an-order
+    marks: {purpose: sum-the-weights, capability: apply, about: [grp.sums.sizes-and-symmetries], needs: [], world: finite-abelian, load: 2, belief: The weights of the groups with
+        one order have the sum 1.}
+    form: choice
+    question: What is the sum of $\frac{1}{|\operatorname{Aut} M|}$ over the two abelian groups with $9$ elements?
+    options:
+    - $\frac{3}{16}$
+    - $\frac{2}{9}$
+    - $\frac{1}{54}$
+    - $1$
+    answer: 0
+    explanation: The groups $C_9$ and $C_3 \times C_3$ have $6$ and $48$ automorphisms, and $\frac16 + \frac1{48} = \frac{9}{48} = \frac{3}{16}$. The formula gives $\frac{1}{2} \cdot \frac{3}{8}$, which is
+      the same. The sum of $\frac{1}{|M|}$ is $\frac29$.
+    lean:
+      scope: To be written.
+      status: open

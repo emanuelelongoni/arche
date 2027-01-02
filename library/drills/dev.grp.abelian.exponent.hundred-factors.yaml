@@ -1,0 +1,136 @@
+owner: dev.grp.abelian.exponent.hundred-factors
+piles:
+- name: exponent
+  title: The smallest number that serves all
+  show: 2
+  place: before "Must there be such an element?"
+  note: '*All at once.* The exponent is a statement about every element. A single element can only bound it from below, and
+    a proof for all elements bounds it from above.'
+  items:
+  - id: dev.grp.abelian.exponent.hundred-factors/four-exponents
+    marks: {purpose: find-the-exponent, capability: apply, about: [grp.abelian.maximal-order-and-exponent], needs: [], world: groups,
+      load: 2, belief: The exponent of a product is the product of the exponents.}
+    form: numbers
+    question: Find the exponent of each group. Here $C_n$ is the cyclic group with $n$ elements.
+    rows:
+    - $C_4 \times C_6$
+    - $C_2 \times C_2 \times C_2$
+    - $C_8 \times C_{12} \times C_5$
+    - $C_9 \times C_6$
+    answer:
+    - 12
+    - 2
+    - 120
+    - 18
+    explanation: In a product $(g, h)^n$ is the identity exactly if $g^n$ and $h^n$ are. So the exponent of a product of cyclic
+      groups is the least common multiple of their numbers of elements.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.abelian.exponent.hundred-factors/two-equations
+    marks: {purpose: what-the-exponent-divides, capability: apply, about: [grp.abelian.maximal-order-and-exponent], needs: [], world: groups,
+      load: 2, belief: 'If two powers of everything are trivial, only the smaller one says something.'}
+    form: numbers
+    question: In a group $G$ we have $g^{84} = e$ and $g^{120} = e$ for all $g$. Which is the smallest number $n \ge 1$ such that
+      $g^n = e$ for all $g$ follows from this, whatever $G$ is?
+    rows:
+    - The number $n$
+    answer:
+    - 12
+    explanation: The exponent divides $84$ and $120$, so it divides their greatest common divisor $12$. So $g^{12} = e$ for all $g$.
+      No smaller number follows, because the cyclic group with $12$ elements satisfies both equations and has the exponent $12$.
+    lean:
+      scope: To be written.
+      status: open
+- name: trade
+  title: Better at one prime
+  show: 2
+  place: before "Which step used that the group is commutative?"
+  note: '*One prime at a time.* Taking a power removes something from an order and never adds. So first cut each order down to
+    what you want to keep, and multiply only then.'
+  items:
+  - id: dev.grp.abelian.exponent.hundred-factors/cut-down
+    marks: {purpose: build-the-largest-order, capability: apply, about: [grp.abelian.exponent.proof-larger-element], needs: [], world: groups,
+      load: 2, belief: The product of two elements has the least common multiple of their orders.}
+    form: numbers
+    question: Two elements $a$ and $b$ of an abelian group have the orders $40$ and $36$. Find the smallest numbers $k, l \ge 1$
+      such that $a^k$ has the order $40$ and $b^l$ has the order $9$. What is then the order of $a^kb^l$?
+    rows:
+    - $k$
+    - $l$
+    - The order of $a^kb^l$
+    answer:
+    - 1
+    - 4
+    - 360
+    explanation: The prime $2$ occurs three times in $40$ and twice in $36$, so it is taken from $a$, and so is $5$. The prime $3$ is
+      taken from $b$. The element $b^4$ has the order $36 / 4 = 9$. As $40$ and $9$ have no common divisor except $1$, the order of
+      $ab^4$ is $40 \cdot 9 = 360$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.abelian.exponent.hundred-factors/first-wrong-line
+    marks: {purpose: where-commuting-enters, capability: explain, about: [grp.abelian.false-exponent-attained-without-commuting], needs: [
+        ], world: S3, load: 2, belief: 'If the orders of two elements have no common divisor, they multiply in every group.'}
+    form: fault
+    question: "Here is a \"proof\" that the group $S_3$ of the permutations of three things has an element of order $6$. Which is the first
+      line that does not follow?"
+    lines:
+    - The element $a = (1\,2\,3)$ has the order $3$, and $b = (1\,2)$ has the order $2$.
+    - The numbers $3$ and $2$ have no common divisor except $1$.
+    - So the order of $ab$ is $3 \cdot 2 = 6$.
+    - So the powers of $ab$ are six different elements.
+    answer: 2
+    explanation: That orders without a common divisor multiply is true for elements that commute. But $ab \neq ba$ here, and $ab$ exchanges
+      two of the three things. So it has the order $2$. The last line would follow from the third.
+    lean:
+      scope: To be written.
+      status: open
+- name: one-number
+  title: Is it cyclic?
+  show: 2
+  place: before "What to take with you"
+  note: '*Compare two numbers.* A finite commutative group is cyclic exactly if its exponent is as large as the group. So a proof
+    that it is cyclic need not name a generator.'
+  items:
+  - id: dev.grp.abelian.exponent.hundred-factors/forced-to-be-cyclic
+    marks: {purpose: recognise-cyclic, capability: recognise, about: [grp.abelian.exponent], needs: [], world: groups, load: 3, belief: A
+        group with an element of each prime order is cyclic.}
+    form: choice
+    many: true
+    question: Let $G$ be an abelian group with $60$ elements. From which statements does it follow that $G$ is cyclic?
+    options:
+    - $G$ has elements of the orders $4$, $3$ and $5$.
+    - $G$ has elements of the orders $2$, $3$ and $5$.
+    - For every $n$ with $1 \le n < 60$ some $g \in G$ has $g^n \neq e$.
+    - $g^{30} = e$ for all $g \in G$.
+    answer:
+    - 0
+    - 2
+    explanation: In the first case the exponent is a multiple of $4$, $3$ and $5$, so it is $60$. The third statement says that the exponent is
+      $60$. The group $C_2 \times C_{30}$ has $60$ elements and is not cyclic. It has elements of the orders $2$, $3$ and $5$, and it satisfies
+      $g^{30} = e$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.abelian.exponent.hundred-factors/exponents-of-units
+    marks: {purpose: find-the-exponent, capability: apply, about: [grp.abelian.exponent], needs: [remainders], world: Z/n, load: 3, belief: The
+        exponent of the units is their number.}
+    form: numbers
+    question: The remainders modulo $n$ that have no common divisor with $n$ except $1$ form a group under multiplication. Find its exponent.
+    rows:
+    - $n = 13$
+    - $n = 16$
+    - $n = 35$
+    - $n = 24$
+    answer:
+    - 12
+    - 4
+    - 12
+    - 2
+    explanation: Modulo the prime $13$ the group is cyclic with $12$ elements. Modulo $16$ we have $a^4 = 1$ for every odd $a$, and $3^2 = 9$ is
+      not $1$. Modulo $35$ one looks modulo $5$ and modulo $7$, where the groups are cyclic with $4$ and $6$ elements, and the least common
+      multiple is $12$. Modulo $24$ every square of such a remainder is $1$.
+    lean:
+      scope: To be written.
+      status: open

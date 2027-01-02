@@ -394,7 +394,7 @@ The first term tends to $0$. The second one is $e^{8\sqrt L - (L - 1)/4}$, and $
 
 Notice what has been proved. We know nothing about the large simple groups. But we know that for almost every number nobody needs to look.
 
-Erdős asked how fast the share of the numbers that pass Sylow's conditions falls. In 2026 Eric Li gave [an answer in a manuscript](https://arxiv.org/abs/2606.24872): among the numbers up to $N$ it is about $e^{-c\sqrt{\ln N \cdot \ln\ln N}}$ with $c = \frac1{\sqrt{2\ln 2}}$, where "about" means that the exponent is right up to a factor that tends to $1$. This is the curve that you have seen.
+Erdős asked how fast the share of the numbers that pass Sylow's conditions falls. In 2026 Eric Li gave [an answer in a manuscript](https://arxiv.org/abs/2606.24872): among the numbers up to $N$ it is about $e^{-c\sqrt{\ln N}\,\ln\ln N}$ with $c = \frac1{2\sqrt{\ln 2}}$, where "about" means that the exponent is right up to a factor that tends to $1$. This is the curve that you have seen.
 
 For the simple groups themselves the truth is much more extreme. Up to a million there are only $56$ simple groups in which not all elements commute. One knows this from a list of all finite simple groups, and we shall speak of it at the end.
 

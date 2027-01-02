@@ -27,7 +27,7 @@ export default function Halves({ show = "match" }: { show?: "match" | "carry" })
   const choices = carry ? CARRY : MATCH;
   return (
     <>
-      <p>{carry ? "Each lamp may now stand on either side. Four parts of D shine on the left. Make the halves alike." : "Pull the amounts of the three lamps until the right half looks like the left one."}</p>
+      <p>{carry ? `Each lamp may now stand on either side. Four parts of D = ${shown(d)} shine on the left. Make the halves alike.` : "Pull the amounts of the three lamps until the right half looks like the left one."}</p>
       <Choose names={choices.map((c) => `D = ${shown(c)}`)} at={choices.findIndex((c) => String(c) === String(d))} on={(i) => change({ d: choices[i] })} label="The light on the left" />
       <div className="duo">
         <SplitField left={left} right={right} />

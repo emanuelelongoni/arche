@@ -73,7 +73,7 @@ We have met such equations. The points $A$, $B$, $C$ are not on one line, and so
 
 > A negative weight is a positive amount on the other side.
 
-So with three lamps that are not on one line *every* light can be matched. Calculate its three weights, and carry each lamp with a negative weight across. There is no other way, because there are no other weights. So a single negative weight also proves that $D$ is no mixture of the three lamps.
+So with three lamps that are not on one line *every* light can be matched. Calculate its three weights, and carry each lamp with a negative weight across. If each lamp stands on one side only, there is no other way, because there are no other weights. Only the brightness of the whole is free. So a single negative weight also proves that $D$ is no mixture of the three lamps.
 
 This proof is the old one. For a light with the red share $r$ the weight of $A$ is $a = \frac{r - 2}{4}$. It is negative exactly if there are less than $2$ tenths red.
 
@@ -81,7 +81,7 @@ This proof is the old one. For a light with the red share $r$ the weight of $A$ 
 If you wanted to take light away on the right, you were on the way: one takes it away there by adding it on the left. If you wanted another lamp, this helps as well, as we shall see. And if you saw no way, you were right about the right half alone.
 :::
 
-The human eye was measured like this. In the 1920s [William David Wright and John Guild](https://en.wikipedia.org/wiki/CIE_1931_color_space) let people compare the two halves of a round field, with light of a single wavelength on one side and three lamps on the other. If each of the three lamps has a single wavelength too, then for all other pure lights one of them has to be carried across, and so the tables contain negative numbers. That lights add up as we assume here is itself a law found by experiment. It is named after [Hermann Grassmann](https://en.wikipedia.org/wiki/Grassmann%27s_laws_%28color_science%29).
+The human eye was measured like this. In the 1920s [William David Wright and John Guild](https://en.wikipedia.org/wiki/CIE_1931_color_space) let people compare the two halves of a round field, with light of a single wavelength on one side and three lamps on the other. If each of the three lamps has a single wavelength too, then for nearly all other pure lights one of them has to be carried across, and so the tables contain negative numbers. That lights add up as we assume here is itself a law found by experiment. It is named after [Hermann Grassmann](https://en.wikipedia.org/wiki/Grassmann%27s_laws_%28color_science%29).
 
 ## When does a lamp change sides?
 
@@ -97,7 +97,7 @@ At the beginning lamp $A$ shines on the right, and at the end on the left. When 
 The weight of $A$ is $\frac12$ at the beginning and $-\frac14$ at the end, and at the time $t$ it is $\frac12 - \frac34 t$. This is $0$ for $t = \frac23$. At this moment the lamp is off.
 :::
 
-The weight of $A$ is an affine function, so it falls [evenly from $\frac12$ to $-\frac14$][^drift]. It is $0$ exactly once, after two thirds of the way. *The lamp changes sides at the moment when it is off.* At this moment [the light lies on the line $BC$][^map], for it is mixed from $B$ and $C$ alone.
+The weight of $A$ is an affine function, so it falls evenly from $\frac12$ to $-\frac14$. It is $0$ exactly once, after two thirds of the way. *The lamp changes sides at the moment when it is off.* At this moment [the light lies on the line $BC$][^map], for it is mixed from $B$ and $C$ alone.
 
 [^drift]: ![drift]
   The weights of the three lamps on the way from $P$ to $Q$.
@@ -105,7 +105,7 @@ The weight of $A$ is an affine function, so it falls [evenly from $\frac12$ to $
 [^map]: ![map]
   The same way in the plane of the colours.
 
-The same happens with every affine function $f \colon X \to K$ on an affine space $X$. If $f$ is not constant, its zeros form [a hyperplane](/read/dev.geo.affine.meet.when-flats-meet). The points with $f > 0$ and the points with $f < 0$ are the two *open sides* of this hyperplane.
+So it is [with the weights of the other lamps][^drift], except that they never reach $0$ on this way, and with every affine function $f \colon X \to K$ on an affine space $X$. If $f$ is not constant, its zeros form [a hyperplane](/read/dev.geo.affine.meet.when-flats-meet). The points with $f > 0$ and the points with $f < 0$ are the two *open sides* of this hyperplane.
 
 :::atom geo.between.crossing | To change sides one must cross
 Let $f$ be an affine function on $X$ that is not constant, and let $H$ be the hyperplane $\{f = 0\}$. Let $P$ and $Q$ be points that do not lie on $H$.
@@ -117,7 +117,7 @@ $$t = \frac{-f(P)}{f(Q) - f(P)} .$$
 
 We have all we need for the proof. If $f(P)$ and $f(Q)$ are both positive, a mixture of $P$ and $Q$ reads at least the lower of the two, and so it is not $0$. For two negative values one looks at the higher one. If the signs are different, then $(1 - t)f(P) + tf(Q) = 0$ has only the solution above, and it lies between $0$ and $1$.
 
-Let the light now wander in straight pieces, from corner to corner, and at last back to the first corner. Lamp $A$ is off at none of the corners. How often has it been carried across? Each time it changes sides, and in the end it stands where it stood at the beginning. So the number is even, however tangled the way was.
+Let the light now wander in straight pieces, from corner to corner, and at last back to the first corner. Lamp $A$ is off at none of the corners. You have kept the halves alike all the time, and you say that you carried lamp $A$ across seven times. Then you have miscounted. Each time the lamp changes sides, and in the end it stands where it stood at the beginning. So the number is even, however tangled the way was.
 
 :::atom geo.between.polygon | A closed path crosses an even number of times
 Let $H$ be a hyperplane, and let $P_1, \dots, P_n$ with $n \ge 2$ be points that do not lie on $H$. Put $P_{n+1} = P_1$. Then the number of indices $i$ with $1 \le i \le n$ for which $[P_i, P_{i+1}]$ meets $H$ is even.
@@ -201,6 +201,8 @@ A set $C$ of points is *convex* if it contains with any two points $P, Q$ the wh
 
 A disc is convex, a triangle with its inside, and every flat. Each open side of a hyperplane is convex, for a mixture of two points reads at least the lower of their values and at most the higher. The region between two circles with the same centre is not. The empty set is convex, for it has no two points that could fail. And if convex sets are intersected, the result is convex: two of its points lie in each of the sets, and so does the segment between them.
 
+This also completes the map of the countries. The points with one given list of signs are the intersection of three open sides, so they form a convex set. Seven lists occur, and each of them gives a single piece of the plane.
+
 ::drills convex
 
 Now we can describe the lights that the lamps in $S$ can show. A convex set that contains $S$ contains $P_1$, and then $M_2$, $M_3$ and so on, so it contains every mixture. And the mixtures are themselves a convex set. For if one joins two of them, $\sum \lambda_i P_i$ and $\sum \mu_j Q_j$, with the weights $1 - t$ and $t$, one gets an average of all these lamps with the weights $(1 - t)\lambda_i$ and $t\mu_j$. None of them is negative, and their sum is $(1 - t) + t = 1$. *A mixture of mixtures is a mixture.*
@@ -235,15 +237,15 @@ Blue minus red will do. It reads $-4$ at $A$, $0$ at $B$, $4$ at $C$ and $3$ at 
 
 ::drills outside
 
-An affine function throws a whole space onto a line, as parallel rays throw the shadow of a solid on the ground. It does not matter whether one first mixes and then takes the shadow, or first takes the shadows and then mixes them.
+An affine function that is not constant throws a whole space onto a line, as parallel rays throw the shadow of a solid on the ground. It does not matter whether one first mixes and then takes the shadow, or first takes the shadows and then mixes them.
 
 :::atom geo.between.images | Shadows of convex sets
 Let $f \colon X \to Y$ be an affine map between affine spaces over an ordered field. Then $f([P, Q]) = [f(P), f(Q)]$ for all points $P$ and $Q$. So images of convex sets are convex, and preimages of convex sets are convex, too. For every set $S$ of points of $X$ the image of the convex hull of $S$ is the convex hull of $f(S)$.
 :::
 
-So a function with real values, read at all mixtures of finitely many lamps, takes every value from the lowest lamp to the highest, and no other.
+So an affine function with real values, read at all mixtures of finitely many lamps, takes every value from the lowest lamp to the highest, and no other.
 
-If a light cannot be mixed, is there always an affine function that proves it? For finitely many lamps and real numbers there is. This is one answer to the question [when a wall fits between two sets](/read/dev.geo.between.wall.sea-and-garden). And if a light can be mixed, how many of the lamps must shine at a time? That question leads to [what few points decide](/read/dev.geo.helly.few.crumbs-and-coin).
+If a light cannot be mixed, is there always an affine function that proves it? For finitely many lamps and real numbers there is. Among the mixtures one is nearest to the light. Measure how far a point lies in the direction from this mixture to the light: no lamp reads more than the mixture, and the light does. Why this is so belongs to the question [when a wall fits between two sets](/read/dev.geo.between.wall.sea-and-garden). And if a light can be mixed, how many of the lamps must shine at a time? That question leads to [what few points decide](/read/dev.geo.helly.few.crumbs-and-coin).
 
 ## Would a hundred lamps do?
 
@@ -273,12 +275,12 @@ The mixture $Z$ reads $1$, the highest value there is. So every lamp that shines
 
 The circle has infinitely many points, and so neither a hundred such lamps nor a million show the whole disc. But almost the whole disc is cheap. Put $n \ge 3$ lamps [evenly on the circle][^seven]. The sides of the polygon between them have the distance $\cos\frac{\pi}{n}$ from the centre, so every colour up to this distance can be shown. For $n = 23$ this is more than $0.99$.
 
-And yet there are tables in which every colour is a mixture of the same *three* lamps. An international commission laid them down [in 1931](https://en.wikipedia.org/wiki/CIE_1931_color_space), from the measurements of Wright and Guild, and they are still in use. No weight in them is negative. The blue-green light that had the weight $-0.41$ has the weights $0.045$, $0.295$ and $0.660$ there. Even the standard for your screen uses these tables. It fixes the red lamp $R$ by the weights $0.64$, $0.33$ and $0.03$.
+And yet there are tables in which every colour is a mixture of the same *three* lamps. An international commission laid them down [in 1931](https://en.wikipedia.org/wiki/CIE_1931_color_space), from the measurements of Wright and Guild, and they are still in use. No weight in them is negative. The blue-green light that had the weight $-0.41$ has the weights $0.045$, $0.295$ and $0.660$ there. Even the standard for ordinary screens uses these tables. It fixes the red lamp $R$ by the weights $0.64$, $0.33$ and $0.03$.
 
 :::pause
 The border of the region of all colours is curved, too. How can three lamps be enough?
 +++
-Our proof was about lamps whose colours lie in the region. These three [lie outside it][^around]. No light has such a colour, so nobody can build these lamps. But one can calculate with them.
+Our proof was about lamps whose colours lie in the disc. Here the region of all colours takes its place, and these three lamps [lie outside it][^around]. No light has such a colour, so nobody can build these lamps. But one can calculate with them.
 :::
 
 [^around]: ![three-around]

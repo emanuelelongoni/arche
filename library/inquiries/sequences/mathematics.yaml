@@ -1,0 +1,121 @@
+# What the text states in its own words, for a certificate.
+- id: edge-of-a-table
+  place: 'The law "What the edge of a table knows", tries edge and silent'
+  claim: 'Let $m, n \ge 1$ and let $G$ be a commutative group. For $r \in G^m$ and $c \in G^n$ there is $x \in G^{m \times n}$ with $\sum_j x_{ij} = r_i$ for all $i$ and $\sum_i x_{ij} = c_j$ for all $j$ if and only if $\sum_i r_i = \sum_j c_j$. Call $x$ silent if all these sums are $0$. For every $y \in G^{(m-1) \times (n-1)}$ there is exactly one silent $x$ with $x_{ij} = y_{ij}$ for $i < m$, $j < n$. For $G = \mathbb Z$ and $m, n \ge 2$ every silent $x$ is a sum of integer multiples of tables that have $1$ at $(i, j)$ and $(m, n)$, $-1$ at $(i, n)$ and $(m, j)$ and $0$ elsewhere, with $i < m$, $j < n$.'
+  lean:
+    status: open
+- id: cards
+  place: 'Try cards'
+  claim: 'For each $x : \{1, \dots, 5\}^2 \to \mathbb Z/2$ there is exactly one $y : \{1, \dots, 6\}^2 \to \mathbb Z/2$ that agrees with $x$ on $\{1, \dots, 5\}^2$ and has all row sums and column sums $0$. If $y''$ differs from $y$ in exactly the field $(a, b)$, then $a$ is the only row of $y''$ with sum $1$ and $b$ the only column with sum $1$.'
+  lean:
+    status: open
+- id: reading-a-row
+  place: 'The law "How to read an exact row", tries zeros and three-rows'
+  claim: 'Let $D \xrightarrow{e} A \xrightarrow{f} B \xrightarrow{g} C$ be homomorphisms of commutative groups with $e(D) = \ker f$ and $f(A) = \ker g$. For $b \in B$ there is $x$ with $f(x) = b$ if and only if $g(b) = 0$. If $f(x) = b$, then for $x'' \in A$: $f(x'') = b$ if and only if $x'' = x + e(d)$ for some $d \in D$. In the row $\mathbb Z \to \mathbb Z \to \mathbb Z/k$ with multiplication by $j$ and the remainder map the image equals the kernel for $(j, k) = (2, 2)$, is strictly smaller for $(6, 2)$, and strictly larger for $(2, 6)$.'
+  lean:
+    status: open
+- id: lake
+  place: 'Try lake'
+  claim: 'Let $n \ge 1$ and let $\Delta : \mathbb R^n \to \mathbb R^n$ send $(h_1, \dots, h_n)$ to $(h_2 - h_1, \dots, h_n - h_{n-1}, h_1 - h_n)$. The kernel of $\Delta$ consists of the constant lists, and the image consists of the lists with sum $0$.'
+  lean:
+    status: open
+- id: changing-signs
+  place: 'Try alternate'
+  claim: 'Let $0 \to V_1 \to \dots \to V_k \to 0$ be an exact sequence of linear maps of finite-dimensional vector spaces. Then $\sum_i (-1)^i \dim V_i = 0$. For an exact sequence $0 \to A \to B \to C \to D \to 0$ of finite groups $|A| \cdot |C| = |B| \cdot |D|$.'
+  lean:
+    status: open
+- id: three-tables
+  place: 'The law "Three tables of one block", try layers'
+  claim: 'Let $m, n, p \ge 1$ and let $X, Y, Z$ be integer tables of the sizes $m \times n$, $n \times p$, $m \times p$. There is $x : \{1..m\} \times \{1..n\} \times \{1..p\} \to \mathbb Z$ with $X(i,j) = \sum_k x(i,j,k)$, $Y(j,k) = \sum_i x(i,j,k)$, $Z(i,k) = \sum_j x(i,j,k)$ for all $i, j, k$ if and only if $\sum_j X(i,j) = \sum_k Z(i,k)$, $\sum_i X(i,j) = \sum_k Y(j,k)$ and $\sum_j Y(j,k) = \sum_i Z(i,k)$ for all $i, j, k$.'
+  lean:
+    status: open
+- id: conditions-of-conditions
+  place: 'Try again'
+  claim: 'In the situation of `three-tables`, integers $u_i, v_j, w_k$ are of the form $u_i = \sum_j X(i,j) - \sum_k Z(i,k)$, $v_j = \sum_k Y(j,k) - \sum_i X(i,j)$, $w_k = \sum_i Z(i,k) - \sum_j Y(j,k)$ for some integer tables $X, Y, Z$ if and only if $\sum_i u_i + \sum_j v_j + \sum_k w_k = 0$. The real vector space of all real $m \times n \times p$ blocks for which all three tables are $0$ has the dimension $(m-1)(n-1)(p-1)$.'
+  lean:
+    status: open
+- id: three-friends
+  place: 'Try friends'
+  claim: 'The integer blocks $x(i,j,k)$, $i, j, k \in \{1, 2\}$, with $\sum_k x(i,j,k) = [i = j]$, $\sum_i x(i,j,k) = [j = k]$ and $\sum_j x(i,j,k) = [i \neq k]$ are exactly the following, one for each integer $a$: $x(1,1,1) = x(1,2,2) = x(2,2,1) = a$, $x(1,1,2) = x(2,1,1) = x(2,2,2) = 1 - a$, $x(1,2,1) = -a$, $x(2,1,2) = a - 1$. Each of them has a negative entry, and no real block with these sums has all entries $\ge 0$.'
+  lean:
+    status: open
+- id: north-west
+  place: 'Try northwest'
+  claim: 'Let $r_1, \dots, r_m$ and $c_1, \dots, c_n$ be natural numbers with the same sum, $m, n \ge 1$. There is an $m \times n$ table of natural numbers with the row sums $r_i$ and the column sums $c_j$.'
+  lean:
+    status: open
+- id: two-remainders
+  place: 'The law "Two remainders", tries teeth and feasts'
+  claim: 'Let $m, n \ge 1$, $d = \gcd(m, n)$, $\ell = \operatorname{lcm}(m, n)$. For integers $a, b$ there is an integer $N$ with $N \equiv a \pmod m$ and $N \equiv b \pmod n$ if and only if $d \mid a - b$. If $N$ is one, the others are exactly $N + k\ell$ with $k \in \mathbb Z$. And $d \ell = mn$.'
+  lean:
+    status: open
+- id: three-remainders
+  place: 'Tries third and lock'
+  claim: 'Let $m_1, m_2, m_3 \ge 1$ and $a_1, a_2, a_3$ be integers such that $\gcd(m_i, m_j)$ divides $a_i - a_j$ for all $i, j$. Then there is an integer $N$ with $N \equiv a_i \pmod{m_i}$ for $i = 1, 2, 3$. For $m = (12, 18, 10)$ exactly $180$ of the $2160$ triples of remainders are the remainders of an integer, and $(a, b, c)$ is one if and only if $6 \mid a - b$ and $2 \mid a - c$.'
+  lean:
+    status: open
+- id: three-lines
+  place: 'Try lines'
+  claim: 'For real polynomials $p, q$ in one variable with $p(0) = q(0)$ there is $P \in \mathbb R[x, y]$ with $P(0, t) = p(t)$ and $P(t, 0) = q(t)$. There is no $P \in \mathbb R[x, y]$ with $P(0, t) = 0$, $P(t, 0) = 0$ and $P(t, t) = t$ for all real $t$.'
+  lean:
+    status: open
+- id: one-fair-rule
+  place: 'The law "One fair rule", tries fair and only'
+  claim: 'Let $m, n \ge 2$ and $E = \{(r, c) \in \mathbb R^m \times \mathbb R^n : \sum r_i = \sum c_j\}$. There is exactly one linear map $s : E \to \mathbb R^{m \times n}$ such that $s(r, c)$ has the row sums $r_i$ and the column sums $c_j$, and $s(r \circ \sigma, c \circ \tau)_{ij} = s(r, c)_{\sigma(i) \tau(j)}$ for all permutations $\sigma$ of the rows and $\tau$ of the columns. It is $s(r, c)_{ij} = r_i / n + c_j / m - t / (mn)$ with $t = \sum r_i$. There is no additive map with these properties from the integer points of $E$ to the integer tables.'
+  lean:
+    status: open
+- id: ways-back
+  place: 'Try two-ways'
+  claim: 'Let $f : T \to E$ be a surjective linear map of vector spaces with kernel $K$, and let $s : E \to T$ be linear with $f \circ s = 1$. The linear maps $s'' : E \to T$ with $f \circ s'' = 1$ are exactly the maps $s + h$ with $h : E \to T$ linear and $h(E) \subseteq K$. For the real edges with equal totals and the silent tables ($m, n \ge 1$) the space of all linear maps from the one to the other has the dimension $(m + n - 1)(m - 1)(n - 1)$.'
+  lean:
+    status: open
+- id: proportion
+  place: 'Try proportion'
+  claim: 'Let $r \in \mathbb R^m$, $c \in \mathbb R^n$ have nonnegative entries and the same sum $t > 0$. The table $x_{ij} = r_i c_j / t$ has nonnegative entries, the row sums $r_i$ and the column sums $c_j$. If $r_2 = c_2 = 0$, then $r_2 / n + c_2 / m - t / (mn) < 0$.'
+  lean:
+    status: open
+- id: ninth-point
+  place: 'The law "The ninth point", try weights'
+  claim: 'Let $w = (1, -2, 1)$. For nine real numbers $v_{ij}$, $i, j \in \{0, 1, 2\}$, there is a real polynomial $P(x, y)$ of total degree at most $3$ with $P(i, j) = v_{ij}$ for all $i, j$ if and only if $\sum_{i, j} w_i w_j v_{ij} = 0$. So if a real polynomial of total degree at most $3$ vanishes at eight of the nine points, it vanishes at the ninth.'
+  lean:
+    status: open
+- id: zero-at-nine
+  place: 'Tries all-nine and higher'
+  claim: 'Let $f = x(x-1)(x-2)$, $g = y(y-1)(y-2)$ and $d \ge 3$. A real polynomial $P(x, y)$ of total degree at most $d$ vanishes at all nine points $(i, j)$ with $i, j \in \{0, 1, 2\}$ if and only if $P = af + bg$ with real polynomials $a, b$ of total degree at most $d - 3$. And $af + bg = 0$ if and only if there is a polynomial $c$ with $a = -cg$ and $b = cf$; if $a, b$ have degree at most $d - 3$, then $c = 0$ or $c$ has degree at most $d - 6$. For $d \ge 4$ all nine values can be prescribed.'
+  lean:
+    status: open
+- id: index-finite
+  place: 'Try finite'
+  claim: 'Let $A : V \to W$ be a linear map of finite-dimensional vector spaces. Then $\dim \ker A - \dim W / A(V) = \dim V - \dim W$. If $A, A'' : V \to V$ are linear with $V$ of finite dimension and $A'' A = 1$, then $A A'' = 1$. On the space of all real sequences the maps $R(a) = (0, a_0, a_1, \dots)$ and $B(a) = (a_1, a_2, \dots)$ satisfy $BR = 1$ and $RB \neq 1$.'
+  lean:
+    status: open
+- id: one-guest
+  place: 'The law "One guest too many", try tail'
+  claim: 'Let $L$ be the space of all real sequences $(a_0, a_1, \dots)$, let $p_n, q_n$ be real with $p_n \neq 0$ for all but finitely many $n$, and $T(a)_n = p_n a_{n+1} - q_n a_n$. Then $\ker T$ and $L / T(L)$ have finite dimension and $\dim \ker T = \dim L / T(L) + 1$.'
+  lean:
+    status: open
+- id: six-places
+  place: 'The law "Six places", try six'
+  claim: 'Let $A : U \to V$ and $C : V \to W$ be linear maps of vector spaces. The sequence $0 \to \ker A \to \ker CA \to \ker C \to V/A(U) \to W/CA(U) \to W/C(V) \to 0$ with the maps inclusion, $A$, $v \mapsto v + A(U)$, $v + A(U) \mapsto C(v) + CA(U)$ and $w + CA(U) \mapsto w + C(V)$ is exact. If $\ker A$, $V/A(U)$, $\ker C$, $W/C(V)$ have finite dimension, then so have $\ker CA$ and $W/CA(U)$, and $\dim \ker CA - \dim W/CA(U) = (\dim \ker A - \dim V/A(U)) + (\dim \ker C - \dim W/C(V))$.'
+  lean:
+    status: open
+- id: no-repair
+  place: 'Try repair'
+  claim: 'Let $L$ be the space of all real sequences, $N \ge 0$, and $T : L \to L$ linear with $T(a)_n = a_{n+1}$ for all $n \ge N$. Then $T$ is not injective.'
+  lean:
+    status: open
+- id: magic
+  place: 'Try square'
+  claim: 'Let $n \ge 3$. The real $n \times n$ tables in which all row sums, all column sums, $\sum_i x_{ii}$ and $\sum_i x_{i, n+1-i}$ are equal form a vector space of dimension $n^2 - 2n$.'
+  lean:
+    status: open
+- id: euler-operator
+  place: 'Try euler'
+  claim: 'Let $T(f) = x f'' - 3f$ on $\mathbb R[x]$. The kernel of $T$ is $\mathbb R x^3$, and $h$ is in the image if and only if its coefficient at $x^3$ is $0$. The linear map that agrees with $T$ on $x^k$ for $k \neq 3$ and sends $x^3$ to $x^3$ is bijective.'
+  lean:
+    status: open
+- id: sylvester
+  place: 'Try rank'
+  claim: 'Let $A : U \to V$ and $C : V \to W$ be linear maps of finite-dimensional vector spaces with $\dim V = n$. Then $\operatorname{rank} CA \ge \operatorname{rank} C + \operatorname{rank} A - n$, with equality if and only if $\ker C \subseteq A(U)$.'
+  lean:
+    status: open

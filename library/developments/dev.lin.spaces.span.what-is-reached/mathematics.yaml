@@ -1,6 +1,6 @@
 # The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
 - id: m1
-  place: The opening and "Everything that can be reached"
+  place: '"Every switch doubles what is possible" and "Dials"'
   claim: Let K be a field, a = (1,1,0), b = (0,1,1), c = (1,0,1) in K^3. If 1+1 is not 0 in K, then with h the inverse of 1+1 we have h(a + c - b) = (1,0,0),
     h(a + b - c) = (0,1,0), h(b + c - a) = (0,0,1), and a, b, c span K^3. If K is the field with two elements, then a + b = c, the span is {0, a, b, c},
     it consists of the states with an even number of ones, and these are four of the eight vectors. In particular every state that can be reached by adding
@@ -18,7 +18,7 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
-  place: '"How to show that something is out of reach"'
+  place: '"One line forbids it" and "There is no third case"'
   claim: 'Let V, W be vector spaces over a field, S a subset of V and v in V. If a linear map T : V -> W is zero on S and T(v) is not 0, then v is not in
     the span of S. Conversely, if v is not in the span of S, there is a linear map from V to K that is zero on S and not zero on v. On K^3 over the field
     with two elements x + y + z is zero on (1,1,0), (0,1,1), (1,0,1) and is 1 on (1,0,0).'
@@ -48,7 +48,7 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
-  place: '"Two subspaces together"'
+  place: '"Two players on one board"'
   claim: Let U, W be subspaces of a vector space. For u + w = u' + w' with u, u' in U and w, w' in W, the vector u - u' = w' - w lies in U and in W; conversely
     for d in U and W, u + w = (u + d) + (w - d). So for each vector of U + W the ways to write it as u + w correspond one to one to the vectors of the intersection
     of U and W. In a plane K^2 over any field, any two different lines through 0 are complements of each other.
@@ -106,3 +106,152 @@
     path: lean/Arche/Lessons/Astra/ClaimsDevLinSpacesSpanWhatIsReached1/Dials.lean
     declaration: Arche.Lessons.Astra.ClaimsDevLinSpacesSpanWhatIsReached1.Dials.certificate
     scope: "For all integers, the three dial outputs sum to twice x+y+z and cannot be any permutation of one, zero, zero."
+- id: m8
+  place: >-
+    "Every switch doubles what is possible" and "Two halves"
+  claim: >-
+    Let R be a subspace of a vector space over the field with two elements, and let v and t be vectors outside R. Then R and v + R have no common element,
+    r -> v + r is a one-to-one correspondence between them, and their union is the span of R and v. This span contains t if and only if v lies in t + R.
+  lean:
+    status: open
+    scope: To be written.
+- id: m9
+  place: >-
+    "Two halves"
+  claim: >-
+    Let n be at least 1, V = K^n over the field with two elements, and t = (1,0,...,0). Call a list v_1, ..., v_k safe if no v_i lies in the span of those
+    before it and t is not in the span of them all. Every safe list has at most n - 1 members, and if it has fewer than n - 1, it can be made longer. If
+    it has n - 1 members and R is its span, then V is the disjoint union of R and t + R, and for every v outside R the span of R and v contains t. After k
+    safe switches 2^k vectors lie in R and 2^k in t + R.
+  lean:
+    status: open
+    scope: To be written.
+- id: m10
+  place: >-
+    "One line forbids it", and the tool "game" with show=even
+  claim: >-
+    Let V = K^n over the field with two elements, t = (1,0,...,0), and R a subspace such that V is the disjoint union of R and t + R. The map T that is 0
+    on R and 1 on t + R is linear. It is the only linear map V -> K that is 0 on R and not 0 everywhere. If M is the set of the i with T(e_i) = 1, then
+    T(x) is the number of i in M with x_i = 1, taken modulo 2, and 1 is in M. So M is the only non-empty set of places such that every vector of R has an
+    even number of ones in it. For each set M that contains 1 there is exactly one such R; for n = 3 there are four.
+  lean:
+    status: open
+    scope: To be written.
+- id: m11
+  place: >-
+    "Dials"
+  claim: >-
+    Over every field let a = (1,1,0), b = (0,1,1), c = (1,0,1), t = (1,0,0) and T(x,y,z) = x - y + z. Then T(a) = T(b) = 0, T(t) = 1, T(c) = 1 + 1, and c
+    = (b - a) + 2t.
+  lean:
+    status: open
+    scope: To be written.
+- id: m12
+  place: >-
+    "There is no third case"
+  claim: >-
+    Let R be a subspace of a vector space over a field K and t a vector outside R. If e is a vector such that t lies in the span of R and e, then e lies
+    in R + Kt. If V is spanned by e_1, ..., e_n and the e_i are added to R one after another, each unless this would make t a member of the span, then the
+    last span R' does not contain t, every vector of V is r + lambda t with r in R' and lambda in K in exactly one way, and the map r + lambda t -> lambda is linear. It is zero on R' and has the value 1 at t.
+  lean:
+    status: open
+    scope: To be written.
+- id: m13
+  place: >-
+    "Two players on one board", the five lamps
+  claim: >-
+    Over the field with two elements let U be spanned by (1,1,0,0,0) and (1,1,1,0,0), and W by (0,0,1,1,1) and (0,0,0,1,1). Then the intersection of U and
+    W consists of 0 and (0,0,1,0,0), and every vector of U + W is u + w in exactly two ways.
+  lean:
+    status: open
+    scope: To be written.
+- id: m14
+  place: >-
+    "A tempting mistake"
+  claim: >-
+    Let V = K^3 over the field with two elements, t = (1,0,0), U = {0, t}, and let W and X be two different subspaces with four elements that do not
+    contain t. Then W + X = V, the intersection of U with W + X is U, and U meets each of W and X only in 0.
+  lean:
+    status: open
+    scope: To be written.
+- id: m15
+  place: >-
+    "Where one cannot divide"
+  claim: >-
+    If w is a whole number that is not a multiple of 4, then 2 is a sum of a multiple of 4 and a multiple of w. The number 1 is neither a multiple of 4
+    nor 2 plus such a multiple. A map from the integers to the integers that respects sums and is 0 at 4 is 0 everywhere. The map from the integers to Z/4 that sends a number to its residue class respects sums, is 0 at all multiples of 4 and not at 2.
+  lean:
+    status: open
+    scope: To be written.
+- id: m16
+  place: >-
+    "Where one cannot divide", last paragraph
+  claim: >-
+    Let K be a field, n at least 1, and t = (1,0,...,0) in K^n. Consider lists of vectors, from K^n or only from those with entries 0 and 1, in which none
+    lies in the span of those before it and t is not in the span of them all. Such a list has at most n - 1 members, and one with fewer members can be
+    made longer by a vector of the same kind.
+  lean:
+    status: open
+    scope: To be written.
+- id: m17
+  place: >-
+    The problem "Six lamps"
+  claim: >-
+    Over the field with two elements the linear maps K^6 -> K that are zero on (1,1,0,0,0,0), (0,1,1,0,0,0), (0,0,0,1,1,1) and 1 on (1,1,1,1,1,1) are
+    exactly the sums of the entries over the sets {1,2,3}, {1,2,3,4,5}, {1,2,3,4,6}, {1,2,3,5,6}. The three vectors together with e_4 and e_5 span the 32
+    vectors on which the sum over {1,2,3} is zero.
+  lean:
+    status: open
+    scope: To be written.
+- id: m18
+  place: >-
+    The problem "Brightness six"
+  claim: >-
+    Two players in turn name positive integers; each must lie outside the subgroup of the integers generated by the earlier ones, and whoever makes 6 a
+    member of the generated subgroup loses. The first player wins with the first number d if and only if d does not divide 6 and every smaller positive
+    divisor of d does. These d are 4, 9 and the primes from 5 on.
+  lean:
+    status: open
+    scope: To be written.
+- id: m19
+  place: >-
+    The problem "Can smaller spaces fill a large one?"
+  claim: >-
+    Let V be a vector space over a field K that is the union of n subspaces, none of which is V. Then K is finite and n is at least |K| + 1. Over the field with two elements let a and b be two different vectors of the plane K^2, neither of them 0. Then the plane is the union of the three subspaces {0, a}, {0, b}, {0, a + b}.
+  lean:
+    status: open
+    scope: To be written.
+- id: m20
+  place: >-
+    "You know it, or you know nothing", and the tool "secret"
+  claim: >-
+    Let V be a vector space over a field K, S a subset of V, v in V, and g a linear map V -> K. If v is in the span of S, every linear map V -> K that
+    agrees with g on S agrees with g at v. If v is not in the span of S, then for every c in K there is a linear map V -> K that agrees with g on S and
+    has the value c at v. If K is the field with two elements, V = K^n with n at least 1, t = (1,0,...,0) is not in the span of S, and T is a linear map
+    that is zero on S and 1 at t, then h -> h + T exchanges the linear maps h that agree with g on S and have h(t) = 0 with those that agree with g on S
+    and have h(t) = 1. So there are equally many of both kinds.
+  lean:
+    status: open
+    scope: To be written.
+- id: m21
+  place: >-
+    "Where one cannot divide", the eggs
+  claim: >-
+    If f is a map from the integers to the integers that respects sums, then f(4) = 2 f(2). So f(4) determines f(2), although 2 is not a multiple of 4.
+  lean:
+    status: open
+    scope: To be written.
+- id: m22
+  place: '"There is no third case", the pause after the proof'
+  claim: In K^3 over the rational numbers let a = (1,1,0), b = (0,1,1), t = e_1 = (1,0,0). Then a - e_2 = t, t is not in the span of a and e_3, and e_3 = (b - a) + t. The map
+    x - y is zero on a and e_3, 1 at e_1 and -1 at e_2. The map x - y + z is zero on a and b, 1 at e_1, -1 at e_2 and 1 at e_3.
+  lean:
+    status: open
+    scope: To be written.
+- id: m23
+  place: '"A tempting mistake", the note on three lines'
+  claim: Let K be a field and let (p, q) and (r, s) be vectors of K^2 that are not 0 and lie on two different lines through 0. Then D = ps - qr is not 0, and every (x, y) in K^2 is
+    (sx - ry)/D times (p, q) plus (py - qx)/D times (r, s).
+  lean:
+    status: open
+    scope: To be written.

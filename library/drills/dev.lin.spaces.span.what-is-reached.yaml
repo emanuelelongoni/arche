@@ -2,8 +2,8 @@ owner: dev.lin.spaces.span.what-is-reached
 piles:
 - name: lamps
   title: Within reach or not
-  show: 3
-  place: before "The smallest subspace"
+  show: 2
+  place: before "Dials"
   note: '*Two kinds of proof.* For what can be reached, name the presses. For what cannot, look for something that every
     press leaves unchanged. Decide first which of the two you are going to look for.'
   items:
@@ -68,6 +68,13 @@ piles:
       scope: The map 2x - y + z is zero on the three vectors and on all their combinations and has the value 2 at (1, 1,
         1), so (1, 1, 1) is not a combination. The other two maps are not zero on the first and on the second vector, and
         each has at some combination the same value as at (1, 1, 1), so they show nothing.
+- name: fields
+  title: The same vectors over other fields
+  show: 1
+  place: before "There is no third case"
+  note: '*By which number do you divide?* Calculate with letters as long as you can. At the end look at the numbers that
+    had to be different from $0$, and ask of each field whether they are.'
+  items:
   - id: dev.lin.spaces.span.what-is-reached/which-fields
     marks: {purpose: span-depends-on-the-field, capability: apply, about: [grp.linear.linear-span], needs: [], world: small
         fields, load: 2, belief: Whether vectors span does not depend on the field.}
@@ -102,7 +109,7 @@ piles:
 - name: smallest
   title: Without a single sum
   show: 1
-  place: before "Two subspaces together"
+  place: before "Two players on one board"
   note: '*Use the word smallest.* The true claims here can be proved without writing one combination. If you suspect that
     a claim is false, look for the smallest example you can think of.'
   items:
@@ -141,7 +148,7 @@ piles:
 - name: parts
   title: One way or several
   show: 2
-  place: before "A tempting mistake"
+  place: before "One way or many, with nothing in front of you"
   note: '*What can be moved across?* A vector written as a sum can perhaps be written so in another way. Before you count
     or decide, ask what could be taken from one part and given to another.'
   items:
@@ -166,8 +173,7 @@ piles:
       path: lean/Arche/Drills/Items/WhatIsReached.lean
       declaration: Arche.Drills.Items.WhatIsReached.how_many_ways
       scope: Over every field with three elements there are 3 ways for (1, 1, 1) and 3 for (0, 0, 0), with the parts that
-        the explanation names. For any two subspaces U and W of any vector space it is proved that every vector of U + W
-        can be written in as many ways as the common part has elements, and that one gets each other way from a given one
+        the explanation names. For any two subspaces U and W of any vector space it is proved that every vector of U + W can be written in as many ways as the common part has elements (the numbers are compared with Nat.card, which is 0 for every infinite set; the one-to-one correspondence itself, for infinite sets too, is the definition move in the same file), and that one gets each other way from a given one
         by moving exactly one common vector across.
   - id: dev.lin.spaces.span.what-is-reached/three-lines
     marks: {purpose: ways-to-split, capability: explain, about: [lin.spaces.sum], needs: [], world: plane, load: 2, belief: It
@@ -178,8 +184,7 @@ piles:
       way?
     answer: false
     explanation: Take three different lines through $0$ in the plane, for instance the multiples of $(1, 0)$, of $(0, 1)$
-      and of $(1, 1)$. Then $(1, 0) + (0, 1) + (0, 0) = (0, 0) + (0, 0) + (1, 1)$. What is needed is that each of the three
-      has only $0$ in common with the *sum* of the other two.
+      and of $(1, 1)$. Then $(1, 0) + (0, 1) + (0, 0) = (0, 0) + (0, 0) + (1, 1)$. What is needed is that each of the three has only $0$ in common with the *sum* of the other two. For if a vector can be written in two ways, subtract them. Then $(u - u') + (w - w') + (x - x') = 0$. So $u - u'$ lies in $U$ and in $W + X$. If these have only $0$ in common, then $u = u'$, and in the same way $w = w'$ and $x = x'$. Conversely, if a vector $u = w + x$ of $U$ is not $0$, it can be written as $u + 0 + 0$ and as $0 + w + x$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/WhatIsReached.lean
@@ -190,7 +195,7 @@ piles:
 - name: trap
   title: Where does it break?
   show: 1
-  place: before "One way or many, with nothing in front of you"
+  place: before "Where one cannot divide"
   note: '*Read every line as if it were yours.* A wrong proof can look very natural, and most of its lines are right. Ask
     of each line which fact allows it, and whether this fact was given.'
   items:

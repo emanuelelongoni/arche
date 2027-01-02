@@ -1,0 +1,54 @@
+reading: dev.lin.spaces.span.what-is-reached
+candidates:
+- title: Seven lamps
+  asks: >-
+    Seven lamps are dark. Two players take turns to build switches. Each switch is joined to some of the lamps, and to press it changes exactly these.
+    Each new switch must make a state possible that was not possible before. This time there are seven forbidden states, those in which exactly one lamp
+    is lit, no matter which, and whoever makes one of them possible loses. A switch is safe if it does not lose. What is the smallest number of safe
+    switches after which every further one loses?
+  decisions:
+  - compare the whole board with the possible states and those one lamp away from them, and not with a single forbidden state
+  - see that the bound can only be reached if these eight sets of states fill everything without overlapping
+  - build the board from several witnesses at once, and not from its switches
+  - give the seven lamps different marks, so that the witnesses can tell them apart
+  solution: >-
+    The answer is 4.
+
+    Fewer are not enough. Let R be the states that are possible after k safe switches, so that R has 2^k elements. Let e_1, ..., e_7 be the states with
+    one lit lamp. A new switch v loses exactly if e_i = v + r for some i and some r in R, that is, if v lies in one of the seven sets e_i + R. If every
+    further switch loses, then R and these seven sets together contain all 2^7 states. Each has 2^k elements, so 8 · 2^k ≥ 2^7, and k ≥ 4.
+
+    Four can be enough. Write the numbers of the lamps in binary form, 001, 010, 011, 100, 101, 110, 111. For each of the three places count the lit
+    lamps whose number has a 1 there, and let R be the set of the states in which all three counts are even. R is a subspace. For any state note which
+    of the three counts are odd, and read these three marks as a binary number. This is a linear map from the states to the triples of zeros and ones. If
+    only lamp i is lit, the marks are the number i itself, so no e_i lies in R, and every triple occurs. Each triple occurs equally often, since the
+    states with the marks of e_i are the set e_i + R. So R has 2^7 : 8 = 16 elements. As long as not all of R is possible, build another switch from R.
+    Each doubles the number of possible states, so after four switches exactly R is possible, and none of them was losing. Now let v be any state outside
+    R. Its marks are not 000, so they are the number i of a lamp. Then v + e_i has the marks 000 and lies in R, and v makes e_i possible. So every
+    further switch loses.
+  needs: [dev.lin.spaces.span.what-is-reached]
+  uses_subjects: [linear algebra]
+  for: reading
+  origin: >-
+    Ours as a game. The set R is the code that Richard Hamming published in 1950: if one sends a state of R and one lamp is changed on the way, the three
+    marks say which.
+  found: >-
+    One first plays as in the reading and builds switches for two lamps each. Then only an even number of lamps can be lit, and there are six safe moves. In the game of the reading, with one forbidden state, every finished board on seven lamps is described by one witness, and 64 states are possible on it. The step is to ask how many states a board can spoil: each
+    possible state spoils itself and its seven neighbours. So 16 states are the least, and to reach this the neighbourhoods must not overlap. For three
+    lamps this is easy to see: after the single switch for all three there is no safe one. Its board is described by two witnesses, and the values that they give to the lamps can be chosen as the numbers 1, 2, 3 in binary form.
+  next:
+    ask: >-
+      Suppose that nobody builds a losing switch as long as there is a safe one. How many safe switches can a game with seven lamps have? And who wins with three lamps, and who with seven, if both play as well
+      as they can?
+    answer: >-
+      Let R be the possible states when no safe switch is left. Call two states alike if their difference lies in R. The classes of alike states form a vector
+      space too, with 2^m elements, where 7 - m is the number of safe switches. Mark each lamp by the class of the state in which it alone is lit. No mark is 0, since
+      no forbidden state lies in R. And every class that is not 0 is a mark: a switch from a class without a lamp would be safe. So 2^m - 1 ≤ 7, and m is 1, 2 or 3.
+      (For m = 0 all states would be possible.) All three occur. Give the seven lamps as marks the triples, pairs or single digits of zeros and ones that are not all
+      0, each at least once. Send each state to the sum of the marks of its lit lamps, let R be the states that are sent to 0, and build 7 - m switches
+      that span R. So there are 6, 5 or 4 safe switches, and the next one loses.
+
+      With three lamps whoever begins wins, by building the switch for all three. With seven lamps whoever begins wins too, with a switch for five of the lamps. For this switch lies in R, so in the end the marks of these five add up to 0. If m = 1, all marks are 1, and five of them add up to 1. If m = 3, the seven marks are the seven triples,
+      whose sum is 0. So the marks of the other two lamps would add up to 0 as well, but they are different. So m = 2, there are five safe switches, and the
+      other player has to build the sixth. For 1 to 8 lamps whoever begins loses, wins, wins, wins, wins, loses, wins, loses, if both play as well as they can. Three programs that looked at all boards, written independently, agree on this. We know no rule for these, and have not searched the literature for one.
+  by: Opus 5.6

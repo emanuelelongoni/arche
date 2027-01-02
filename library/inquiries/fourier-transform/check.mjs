@@ -33,6 +33,7 @@ for (const n of [2, 3, 4, 5, 7]) {
 // Voices and pulses
 near("carry", 2 * Math.cos(1.3) ** 2, 1 + Math.cos(2.6)); near("pulse", mean((q) => Math.cos(TAU * 2.3 * q), -0.5, 0.5, 20000), X.S(2.3), 1e-7); ok("six voices", (108 - 60) / 8 === 6);
 // The golden row
+for (let a = -40; a <= 40; a += 1) for (let b = -40; b <= 40; b += 1) ok(`missing spot ${a} ${b}`, (X.spot(a, b)[1] < 1e-12) === (b === 2 * a && a !== 0));
 ok("steps", range(13).map((n) => (X.golden(n + 1) - X.golden(n) > 1.5 ? "L" : "S")).join("") === "SLSLLSLSLLSLL");
 for (const [a, b] of [[1, 1], [2, 1], [3, 2], [5, 3], [1, 0], [4, 1]]) { const [q, s] = X.spot(a, b), N = 60000, x = range(N).map(X.golden); near(`spot ${a} ${b}`, X.strength(x, q) / N ** 2, s, 2e-3); }
 [[1, 1, 1.17], [2, 1, 1.89], [3, 2, 3.07], [5, 3, 4.96]].forEach(([a, b, q]) => near("place", X.spot(a, b)[0], q, 0.006));

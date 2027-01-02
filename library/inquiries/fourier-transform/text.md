@@ -418,10 +418,10 @@ $$e^{-2\pi ix_n\xi} = e^{2\pi i(\alpha\xi - b)\{n\alpha\}} .$$
 The mean over all $n$ tends to $\int_0^1e^{2\pi i(\alpha\xi - b)t}dt$. That is the wave sum of a slit of width $1$! Its absolute value is $|S(\alpha\xi - b)|$ with the function $S$ of the pulses.
 :::
 
-If one puts in $\xi$, then $\alpha\xi - b = \frac{a\alpha - b}{1 + \alpha^2}$. So a spot is bright if $\frac ba$ is a good approximation of $\alpha$. The best ones are quotients of neighbouring Fibonacci numbers, $\frac11, \frac12, \frac23, \frac35, \dots$ They give spots at $1.17$, $1.89$, $3.07$, $4.96$, and so on. Each is $1.618$ times as far out as the one before.
+If one puts in $\xi$, then $\alpha\xi - b = \frac{a\alpha - b}{1 + \alpha^2}$. So a spot is bright if $\frac ba$ is a good approximation of $\alpha$. The best ones are quotients of neighbouring Fibonacci numbers, $\frac11, \frac12, \frac23, \frac35, \dots$ They give spots at $1.17$, $1.89$, $3.07$, $4.96$, and so on. Each is $1.618$ times as far out as the one before. If $b = 2a$, then $\frac{a\alpha - b}{1 + \alpha^2} = -a$, since $\alpha^2 = 1 - \alpha$. So these spots go out, except the one in the middle.
 
 :::law The golden row
-For $x_n = n + \alpha\lfloor n\alpha\rfloor$ with $\alpha = \frac{\sqrt5-1}2$ there is a bright spot at $\xi = \frac{a + b\alpha}{1 + \alpha^2}$, for whole $a$ and $b$, and its strength is $S\left(\frac{a\alpha - b}{1 + \alpha^2}\right)^2$. At all other $\xi$ the mean $m_N(\xi)$ tends to $0$.
+For $x_n = n + \alpha\lfloor n\alpha\rfloor$ with $\alpha = \frac{\sqrt5-1}2$ there is a bright spot at $\xi = \frac{a + b\alpha}{1 + \alpha^2}$, for whole $a$ and $b$, and its strength is $S\left(\frac{a\alpha - b}{1 + \alpha^2}\right)^2$. Only for $b = 2a \ne 0$ this is $0$, and the spot is missing. At all other $\xi$ the mean $m_N(\xi)$ tends to $0$.
 :::
 
 Where does the order come from? From a shadow. Put $m = \lfloor n\alpha\rfloor$. Then $x_n = n + \alpha m$. The points $(n, m)$ lie on the squared paper, just below the line $m = \alpha n$, and the sum $n + \alpha m$ tells how far along this line they are. So the row is the shadow of a strip of squared paper on a slanting line. The paper repeats itself, and the shadow remembers it.

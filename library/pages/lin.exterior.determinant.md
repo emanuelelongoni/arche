@@ -101,7 +101,7 @@ $[P + c, Q + c] = [P, Q] + [P, c] + [c, Q] + [c, c]$. Here $[c, c] = 0$ and $[c,
 In the two parts the cut is walked once in each direction, and $[P_1, P_k] + [P_k, P_1] = 0$.
 :::
 
-Every such meadow can be cut into triangles along lines between its corners. We use this without a proof. For each triangle one may move $O$ into a corner. Then the sum is twice the area of the triangle, if one walks with it on the left.
+Every such meadow [can be cut into triangles](/atom/top.second-proofs.triangulation) along lines between its corners. For each triangle one may move $O$ into a corner. Then the sum is twice the area of the triangle, if one walks with it on the left.
 
 The proof used very little: $[P, Q]$ is linear in $P$ and in $Q$, and $[c, c] = 0$. *Linear in $P$* means that $[P + P', Q] = [P, Q] + [P', Q]$ and $[tP, Q] = t\,[P, Q]$ for every number $t$. These two properties are what one wants in space too, and in $n$ dimensions. The long sum in the definition is what they lead to.
 

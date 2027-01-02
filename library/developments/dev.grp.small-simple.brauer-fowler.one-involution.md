@@ -125,7 +125,7 @@ The theorem is from 1955. It suggested a plan. Suppose that one wants to find al
 
 The plan needs an involution in the group. By Cauchy's theorem there is one if the order is even. Can the order of a finite simple group that is not abelian be odd? Burnside had asked this. In 1963 Feit and Thompson proved that it cannot. Their proof has more than $250$ pages. So the plan reaches every finite simple group that is not abelian.
 
-And it has worked in many cases. For instance it is known that $A_5$ is the only finite simple group with an involution whose centraliser has exactly four elements. Several of the simple groups that belong to no infinite family, the *sporadic* ones, were found in this way: one took a possible group $C$ and asked what a simple group with this centraliser would look like.
+And it has worked in many cases. For instance [$A_5$ is the only finite simple group with an involution whose centraliser has exactly four elements](/atom/grp.small-simple.a5-by-involution). Several of the simple groups that belong to no infinite family, the *sporadic* ones, were found in this way: one took a possible group $C$ and asked what a simple group with this centraliser would look like.
 
 Why just involutions? The main point where the proof used it is this. If $x$ and $y$ are their own inverses, $x$ turns the product $xy$ into its inverse. If $x$ and $y$ have order $3$, this happens only when $xy = e$.
 

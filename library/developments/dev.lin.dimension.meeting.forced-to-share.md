@@ -203,7 +203,7 @@ For (c): show that every sequence $s$ in $U + W$ satisfies $s_{n+8} = -s_{n+6} +
 
 (c) Let $s$ be in $U$. Then $s_{n+8} = s_n$ and $s_{n+6} = s_{n+2}$, so $s_{n+8} = -s_{n+6} + s_{n+2} + s_n$. Let $s$ be in $W$. Then $s_{n+8} = s_{n+2}$ and $s_{n+6} = s_n$, and the same equation holds. So it holds for sums too. Now let $a$ in $U$ and $b$ in $W$ agree in the first $8$ beats. Then $s = a - b$ lies in $U + W$, and its first $8$ entries are $0$. By the equation the next one is $0$, and so on. So $a = b$.
 
-With periods $p$ and $q$ the answer is $p + q - d$ beats, where $d$ is the greatest number that divides both. This is not proved here. Can you do it?
+With periods $p$ and $q$ the answer is $p + q - d$ beats, where $d$ is the greatest number that divides both. Can you prove it? [Here is a proof](/atom/lin.dimension.two-periods) to compare with yours.
 :::
 
 :::write no-common-factor proof | Two polynomials without a common factor

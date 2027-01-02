@@ -105,7 +105,7 @@ Compare with your guess.
 
 ## Three colours are enough for a difference
 
-Now suppose that there are more than two colours, and that *every colour has a prime ideal*. For numbers like ours this is always true, by a deep theorem that we only quote. We look for an element with factorisations of different length.
+Now suppose that there are more than two colours, and that *every colour has a prime ideal*. For numbers like ours [this is always true](/atom/nt.dedekind-zeta.class-primes), by a deep theorem. We look for an element with factorisations of different length.
 
 First let some colour $c$ have an order $n \ge 3$: the powers $c, c^2, \dots, c^{n - 1}$ are not white, and $c^n$ is. Let $P$ be a prime ideal of the colour $c$, and $Q$ one of the colour $c^{-1}$.
 
@@ -120,7 +120,7 @@ $P^nQ^n$ belongs to $\alpha\beta$ and also to $\gamma^n$. So $\alpha\beta$ is a 
 [^strings]: ![strings]
   The same eight beads, divided into four pairs and into two groups of four. This is the case of the number $81$ from the beginning.
 
-This explains the opening. The numbers $a + b\sqrt{-14}$ have four classes, the powers of one colour $c$ of order $4$. The ideal $(3)$ is $PQ$ with two prime ideals of the colours $c$ and $c^{-1}$. And $(5 + 2w)$ is $P^4$ or $Q^4$.
+This explains the opening. The numbers $a + b\sqrt{-14}$ have [four classes, the powers of one colour $c$ of order $4$](/atom/nt.dedekind-zeta.eg-four-colours). The ideal $(3)$ is $PQ$ with two prime ideals of the colours $c$ and $c^{-1}$. And $(5 + 2w)$ is $P^4$ or $Q^4$.
 
 Next let some colour $c$ have infinite order: no power $c^n$ with $n \ge 1$ is white. Take prime ideals $P$, $Q$, $S$, $U$ of the colours $c$, $c^{-1}$, $c^2$, $c^{-2}$. Then $P^2U$ and $Q^2S$ are white, and so are $PQ$ and $SU$. No proper nonempty part of any of these four strings is white. So all four belong to irreducible elements. And $P^2U \cdot Q^2S$ consists of the same beads as $PQ \cdot PQ \cdot SU$. There are two factors and three factors.
 
